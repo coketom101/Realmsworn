@@ -177,7 +177,6 @@ func _initialize():
 	var fast_wins = {}
 	var lost_battles = 0
 	var trials_taken = 0
-	var trial_gold = 0
 	var lost_kinds = {}   # stop type -> battles lost there
 	var lost_stops = {}   # "<type>/<stop id>" -> battles lost there
 	var bond_tiers = {}   # "<bond id> <tier>" -> runs that ended with that Deck Bond tier on ("bonds")
@@ -486,10 +485,10 @@ func _initialize():
 		print("%s%s%s: won %d/%d%s, average Nexus left on wins %.1f, losses at %s" % [deck, ("" if power == "" else " [%s]" % db.power_levels[power]["name"]), ("" if level <= 1 else " (level %d)" % level) + (" (all stars)" if args.has("stars") else "") + ("" if star_cap < 0 else " (%d stars)" % star_cap), won, runs, (" (secret bosses beaten %d)" % secret_wins) if secret_wins > 0 else "", float(nexus_total) / max(1, won), str(ends)] + ("" if mode_id != "base:mode_endless" else "  average floor %.1f" % (float(floors) / runs)))
 	for vk in variety:
 		print("%s battles %d repeats %d personalities %s" % [vk, variety[vk][0], variety[vk][1], JSON.stringify(variety[vk][2])])
-	if args.has("rounds"):
-		print("battles lost %d, by running out of cards %d" % [lost_battles, decked_losses])
 	if args.has("trials"):
 		print("trials taken %d" % trials_taken)
+	if args.has("rounds"):
+		print("battles lost %d, by running out of cards %d" % [lost_battles, decked_losses])
 		for stop in decked_at:
 			print("decked at %s %d" % [stop, decked_at[stop]])
 		for k in round_stats:

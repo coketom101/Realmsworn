@@ -1256,11 +1256,50 @@ func _refresh():
 	_plan_fx(old_rects, stale)
 	_start_choice_rise()
 	_remember_state()
+	if ui.is_inside_tree() and ui.effects_level() != "off":
+		_prefetch_fx.call_deferred(ui.game)
 	if not ui.intro.is_empty():
 		if ui.is_inside_tree() and ui.effects_level() == "full":
 			_show_intro(ui.intro)
 		ui.intro = {}
 	ui.render_count += 1
+
+# Game feel (round 22): the paintings the next moves may show start loading on loader threads after each redraw, so
+# a first countdown tick, level-up, keyword moment or region cast doesn't load its painting in the frame it plays
+# (a 1024 px sheet took 7-11 ms on the main thread, a phone several times that). Only what the board shows: your hand,
+# both boards and their landmarks (the enemy's hand stays unseen). PaintedFx.prefetch keeps it inside the cache budget.
+func _prefetch_fx(g):
+	if g == null or not is_same(g, ui.game) or ui.screen != "combat":
+		return
+	var Painted = Main.BattleFx.Painted
+	var els = []
+	var cards = []
+	var kws = []
+	for p in [0, 1]:
+		for l in g.players[p]["landmarks"]:
+			cards.append(str(l["card"]))
+			if int(l.get("countdown", -1)) > 0:
+				els.append_array(Painted.elements_of(["countdown_tick", "countdown_done"]))
+		for u in g.players[p]["board"]:
+			cards.append(str(u["card"]))
+			kws.append_array(g.keywords_of(u))
+	var roots = []
+	for id in cards + g.players[ui.ME]["hand"]:
+		var root = g.db.champion_root(id)
+		if root != "" and not roots.has(root):
+			roots.append(root)
+	if not roots.is_empty():
+		els.append_array(Painted.elements_of(["level_up"]))
+		for root in roots:
+			els.append(Painted.champion_element(root))
+	for id in g.players[ui.ME]["hand"] + cards:
+		var sig = Painted.region_signature(g.db.cards.get(g.db.base_of(id), {}).get("region", ""))
+		els.append(str(sig.get("element", "")))
+		els.append(str(sig.get("spell", "")))
+		kws.append_array(g.db.cards.get(g.db.base_of(id), {}).get("keywords", []))
+	for kw in kws:
+		els.append(Painted.own_painting({"id": kw}))
+	Painted.prefetch(els, 0.75, 3)
 
 # The sideways battle: the side columns (menu, Nexus gems, your deck and plate | the enemy's deck, mana and the
 # dial) either side of the table, the hand under the table.

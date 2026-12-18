@@ -3,7 +3,8 @@ extends SceneTree
 # profiler of the game that connects, and when the game quits prints the functions that took the most time (own time,
 # and time including what they call). Profiling slows calls down, so a function called very often looks bigger than
 # it is: confirm a finding with plain timings (tools/perf_report.gd) before changing code.
-#   godot --headless -s tools/perf_profiler.gd -- [port=6007] &      (TOPN=<n> lines, default 50)
+#   godot --headless -s tools/perf_profiler.gd -- [port=6007] &      (TOPN=<n> lines, default 50; SLOWFRAME=<ms> also
+#   names the functions inside every frame at least that long)
 #   godot --remote-debug tcp://127.0.0.1:6007 --headless --path . --audio-driver Dummy -s tools/perf_report.gd -- only=battle
 # Code that runs before the game's first frame (a tool's _initialize) is not seen: start the work a few frames later.
 var server = TCPServer.new()
@@ -81,6 +82,7 @@ func parse_frame(d):
 		idx += 2 + int(d[idx + 1])
 	var nf = int(d[idx]) / 5
 	idx += 1
+	var here = []
 	for i in range(nf):
 		var sig = d[idx]; var c = int(d[idx + 1]); var st = float(d[idx + 2]); var tt = float(d[idx + 3])
 		idx += 5
@@ -88,6 +90,14 @@ func parse_frame(d):
 		self_t[key] = self_t.get(key, 0.0) + st
 		total_t[key] = total_t.get(key, 0.0) + tt
 		calls[key] = calls.get(key, 0) + c
+		here.append([tt, st, c, key])
+	# SLOWFRAME=<ms>: name the script functions of every frame at least that long (a one-off stall, not a sum)
+	var slow = OS.get_environment("SLOWFRAME")
+	if slow != "" and float(d[1]) * 1000.0 >= float(slow):
+		here.sort_custom(func(a, b): return a[0] > b[0])
+		print("slow frame %d: %.1f ms" % [frames, float(d[1]) * 1000.0])
+		for h in here.slice(0, 12):
+			print("   %8.1f total %8.1f self %6d calls  %s" % [h[0] * 1000, h[1] * 1000, h[2], h[3]])
 
 func report():
 	print("frames %d" % frames)

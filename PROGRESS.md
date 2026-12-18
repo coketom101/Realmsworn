@@ -5274,3 +5274,28 @@ Tests: tests/suites/ux_round_2.gd.
   too). Probe after: 91.7 / 95.8 / 93.1 / 93.1 / 77.8% (before the round 91.7 / 95.8 / 93.1 / 93.1 / 79.2%: one
   Nightmare run in 72); Crown of Ash whole roster 93.7% (93.4% before the round). A chosen Normal or Hard plays the newer AI.
 - Tests: tests/suites/ai_attack_judgement.gd.
+
+## Game feel to 10, round 22 (2026-12-18)
+Thread "Raise game feel to a full 10". Goal: no frame of a battle waits for a picture to be read from disk.
+- The "first move of the first battle" stall (~120 ms) left after round 21 was the feel probe's own doing: it ran without the
+  game's background script warm-up, so the Codex warm-up 4 s in compiled its screen on the main thread. The probe now turns
+  `main.warmup_live` on as the real game does.
+- `tools/perf_profiler.gd` takes `SLOWFRAME=<ms>`: it names the script functions inside every frame at least that long, so a
+  one-off stall shows up instead of drowning in the run's totals.
+- Every painted layer goes through `PaintedFx._place`. A layer that starts at once and whose picture is not in memory no longer
+  reads it on the main thread (1024 px sheets 7-11 ms here, several times that on a phone; keyword pieces, champion bursts and
+  region signatures also called `_spawn` directly and always loaded in the frame): it waits for the loader thread
+  (`_spawn_when_in`, a tween on the effects' own clock so battle speed and hit-stops keep it in place, `WAIT_MAX` 0.1 s, then it
+  is made anyway). In the probe the waits were 0-28 ms (median 0).
+- `PaintedFx.prefetch(els, share, most)` (warm() uses it): finished thread loads go into the cache first (`_settle_loads`), so
+  every loaded painting counts against the budget, and new loads start only within `share` of it; `most` caps loads on their
+  way. After each battle redraw `battle_screen._prefetch_fx` asks for what the board may show next: countdown paintings when a
+  landmark is counting down, level-up and the champion's own painting for champions in your hand or on the board, region
+  signatures/spells and keyword pieces of your hand and both boards (the enemy's hand stays unseen), at most 3 loads at a time.
+- Probe 1x, 3 seeds, back to back against main (both with the warm-up on): longest frame 65.2 -> 45.8 ms, frames over 50 ms
+  5 -> 0, paintings read on the main thread ~30 -> 0; wait median 1.99 -> 1.98 s, cut 0, early 0, overrun 17 -> 16.
+- Looked at and left: the battle's last move records quests and goals (~15 ms) in the redraw frame; the frozen frame after a
+  redraw (BattleFx.absorb_hitch) already keeps the finisher from jumping.
+- Under xvfb with llvmpipe the renderer takes every core, so thread loads come in slower in `tools/anim_frames.gd` recordings
+  than in the game; compare recordings by what is on screen, not frame numbers (stalls shift the frame times).
+- Tests: tests/suites/painted_waits.gd.

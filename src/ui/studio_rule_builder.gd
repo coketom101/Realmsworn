@@ -251,6 +251,8 @@ func _param_editor(form, d, name, kind_name, depth, required):
 			host._option(row, Host.Vocab.SEASON_NAMES, d.get(name, "spring"), func(x): d[name] = x; host.commit())
 		"knot_pick":
 			_labeled_option(row, Host.Vocab.KNOT_PICKS.keys(), Host.Vocab.KNOT_PICKS, d.get(name, "cheapest"), func(x): d[name] = x; host.commit())
+		"equip_pick":
+			_labeled_option(row, Host.Vocab.EQUIP_PICKS.keys(), Host.Vocab.EQUIP_PICKS, d.get(name, "costliest"), func(x): d[name] = x; host.commit())
 		"unequip_into":
 			_labeled_option(row, Host.Vocab.UNEQUIP_INTO.keys(), Host.Vocab.UNEQUIP_INTO, d.get(name, "hand"), func(x): d[name] = x; host.commit())
 		"summon_side":

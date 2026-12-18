@@ -27,7 +27,10 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 from champion_buffs_list import PATCHES as BUFFS  # noqa: E402  (the buffs; this file is the machinery)
-from champion_identity_list import PATCHES as IDENTITY  # noqa: E402  (identity reworks, 2026-12-11)
+from champion_identity_list import PATCHES as IDENTITY_2026_12_11  # noqa: E402  (identity reworks, 2026-12-11)
+from champion_swaps_list import PATCHES as SWAPS  # noqa: E402  (playstyle swaps, 2026-12-18)
+
+IDENTITY = list(IDENTITY_2026_12_11) + list(SWAPS)
 
 # Identity reworks (tools/champion_identity_list.py) replace whole fields (abilities, text, level_up, effects, deck
 # cards). Their "before" values are too long to write by hand, so `--stamp` stores each field's current value in

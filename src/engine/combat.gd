@@ -1425,19 +1425,19 @@ func _strike_attacker(a, defender):
 		if excess > 0 and rampage:
 			excess = _rampage(att, blk, excess)
 		if excess > 0 and has_kw(att, "overwhelm"):
-			_lifesteal(att, damage_nexus(defender, excess + overwhelm_extra(att)))
+			_lifesteal(att, damage_nexus(defender, excess + overwhelm_extra(att), false))
 		if has_kw(att, "impact") and power > 0:
-			damage_nexus(defender, 1 + kw_bonus(att, "impact.damage"))
+			damage_nexus(defender, 1 + kw_bonus(att, "impact.damage"), false)
 	elif not a["was_blocked"] or has_kw(att, "overwhelm"):
 		if strike_power(att) <= 0:
 			return
-		var dealt = damage_nexus(defender, strike_power(att) + (overwhelm_extra(att) if rules >= KW_RULES and has_kw(att, "overwhelm") else 0))
+		var dealt = damage_nexus(defender, strike_power(att) + (overwhelm_extra(att) if rules >= KW_RULES and has_kw(att, "overwhelm") else 0), false)
 		fx.append({"t": "strike", "src": att["uid"], "nexus": defender, "amount": dealt, "nx": players[defender]["nexus"],
 			"card": att["card"], "blade": att.get("volley", false)})
 		_lifesteal(att, dealt)
 		_formidable_grows(att)
 		if has_kw(att, "impact"):
-			damage_nexus(defender, 1 + kw_bonus(att, "impact.damage"))
+			damage_nexus(defender, 1 + kw_bonus(att, "impact.damage"), false)
 		_queue_unit(att, "on_nexus_strike", {})
 		if regalia == defender:
 			claim_regalia(att["owner"])   # striking the holder's Nexus takes the crown
@@ -1492,7 +1492,9 @@ func _strike(source, target, amount = -1):
 			var fury = 2 if rules >= KW_RULES else 1
 			source["power"] += fury + kw_bonus(source, "fury.power")
 			source["health"] += fury + kw_bonus(source, "fury.health")
-		_queue_unit(source, "on_kill", {"event_card": target["card"]})   # the card it killed (Seal copies it)
+		# the card it killed (Seal copies it) and its keywords and stacks (op inherit: Vorath keeps what he kills)
+		_queue_unit(source, "on_kill", {"event_card": target["card"], "event_keywords": keywords_of(target),
+			"event_stacks": stack_counts(target)})
 		_broadcast(source["owner"], "ally_kills", {"event_unit": source["uid"], "event_card": target["card"]})
 	_after_strike(source)
 
@@ -2135,10 +2137,13 @@ func _pop(u):
 	_broadcast(p, "balloon_pops", {"event_card": of if of != "" else u["card"]})
 
 # Mantle: a unit takes the keywords (and stacks) that a dead unit had.
-func inherit(u, keywords, stacks):
+# helpful: only keywords a Notebook could give (no harmful ones, no Ephemeral or marks of what a unit is).
+func inherit(u, keywords, stacks, helpful = false):
 	if u == null:
 		return
 	for kw in keywords:
+		if helpful and (NOT_GIVEN.has(kw) or db.keywords.get(kw, {}).get("harmful", false) or db.keywords.get(kw, {}).get("antidote", false)):
+			continue
 		if is_stacking(kw):
 			add_stacks(u, kw, int(stacks.get(kw, 1)))
 		elif not u["keywords"].has(kw):
@@ -2751,7 +2756,8 @@ func spared_hit(u):
 	_queue_unit(u, "on_survive_damage", info)
 	_broadcast(p, "ally_survives_damage", info)
 
-func damage_nexus(p, amount):
+# noncombat: false for strikes in combat (and Impact), true for every other hit (spells, abilities, Wyrm bites).
+func damage_nexus(p, amount, noncombat = true):
 	# Keyword rule nexus.tough (standing-rule powers): every hit on this Nexus is that much smaller.
 	var guard = int(players[p].get("kw_rules", NO_RULES)["allies"].get("nexus.tough", 0))
 	if guard > 0 and amount > 0:
@@ -2783,7 +2789,9 @@ func damage_nexus(p, amount):
 		# Spite: each hit is an event for the side that took it (counters nexus_hits, nexus_hits_round).
 		_count(p, "nexus_hits", 1)
 		_count(p, "nexus_hits_round", 1)
-		_broadcast(p, "nexus_damaged", {"amount": dealt})
+		_broadcast(p, "nexus_damaged", {"amount": dealt, "noncombat": noncombat})
+		# Backlash (Tamsin, 2026-12-18): the other side hears it too (event_amount, damage_is_noncombat).
+		_broadcast(1 - p, "enemy_nexus_damaged", {"amount": dealt, "noncombat": noncombat})
 		# Boss phases: fires once per battle, the first time the Nexus is at half health or less.
 		var pl = players[p]
 		if not pl.get("half_fired", false) and pl["nexus"] > 0 and pl["nexus"] * 2 <= pl["max_nexus"]:

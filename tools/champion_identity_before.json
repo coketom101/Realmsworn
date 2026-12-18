@@ -219,6 +219,55 @@
   ],
   "text": "Round Start: The strongest and a random enemy get Contagion. One dies: Allies +1|+1, deal 1 to their Nexus."
  },
+ "base:ash_ledger": {
+  "effects.1.amount": 2,
+  "text": "Discard your 2 cheapest cards. Deal 2 to all enemies."
+ },
+ "base:nerra": {
+  "text": "When an ally strikes the enemy Nexus, I get +1|+0. Level up: allies strike the enemy Nexus 3 times."
+ },
+ "base:nerra_2": {
+  "text": "Nexus Strike: Rally (once a round). Level up: Allies strike the enemy Nexus 5 times."
+ },
+ "base:nerra_3": {
+  "text": "Allies deal 1 more to the enemy Nexus. Nexus Strike: Rally, others get Elusive this round (once a round)."
+ },
+ "base:orla": {
+  "text": "Play: Create an Iron Edge. Level up: you equip allies 3 times."
+ },
+ "base:orla_2": {
+  "text": "Round Start: Grant your equipped allies +1|+1. Level up: you equip allies 7 times."
+ },
+ "base:orla_3": {
+  "text": "Round Start: Equipped allies +2|+1. Equipping an ally grants it Quick Attack; the first each round draws 1."
+ },
+ "base:tamsin": {
+  "text": "When you cast a spell, deal 1 to the enemy Nexus. Level up: cast 4 spells."
+ },
+ "base:tamsin_2": {
+  "text": "When you cast a spell, deal 1 to the enemy Nexus, create a Ticking Shard. Level up: Cast 6 spells."
+ },
+ "base:tamsin_3": {
+  "text": "Round Start: Gain 1 spell mana. When you cast a spell, deal 2 to the enemy Nexus, create a Ticking Shard."
+ },
+ "base:vesna": {
+  "text": "When you discard a card, deal 1 to the weakest enemy. Level up: you have discarded 5 cards."
+ },
+ "base:vesna_2": {
+  "text": "When you discard, deal 2 to the weakest enemy. Round Start: Discard your cheapest card, draw 1. Level up: Discard 9 cards."
+ },
+ "base:vesna_3": {
+  "text": "When you discard, deal 2 to the weakest enemy, 1 to their Nexus. Round Start: Discard your cheapest, draw 2."
+ },
+ "beyond:abaket": {
+  "text": "Level up: your allies have Pounced 3 times."
+ },
+ "beyond:abaket_2": {
+  "text": "Round Start: Summon a Temple Kitten. Level up: your allies have Pounced 10 times."
+ },
+ "beyond:abaket_3": {
+  "text": "Round Start: Summon a Temple Kitten. Your other allies get +1|+0 this round."
+ },
  "beyond:ada": {
   "abilities": [
    {
@@ -628,6 +677,15 @@
   ],
   "text": "When you play a Gold Nugget, grant your allies +1|+0. Round Start: Dig up an extra Gold Nugget."
  },
+ "beyond:koharu": {
+  "text": "Level up: you've built 4 Tempo."
+ },
+ "beyond:koharu_2": {
+  "text": "When you play a card, I get +1|+0 this round. Level up: you've built 10 Tempo."
+ },
+ "beyond:koharu_3": {
+  "text": "When you play a card, I get +1|+0 this round and your other allies +1|+0 this round once."
+ },
  "beyond:ourin": {
   "abilities": [],
   "text": "Level up: your Sandglass has struck 3 times."
@@ -1009,6 +1067,15 @@
    "growth"
   ]
  },
+ "expansion1:dagny": {
+  "text": "Attack: Grant your allies +1|+0 this round and add 1 Gallop. Level up: 2 Gallops."
+ },
+ "expansion1:dagny_2": {
+  "text": "Attack: Allies +1|+0 this round, 1 Gallop. Rally the first time I attack each round. Level up: 4 Gallops."
+ },
+ "expansion1:dagny_3": {
+  "text": "Attack: Grant your allies +1|+1 this round. The first time I attack each round, Rally and draw 1."
+ },
  "expansion1:hask": {
   "abilities": [
    {
@@ -1078,6 +1145,24 @@
    }
   ],
   "text": "Attack: Grant attackers +2|+1 this round. Round Start: Summon two Yard Recruits."
+ },
+ "expansion1:hrodna": {
+  "abilities.0.effects.0.power": {
+   "count": "enemies"
+  },
+  "text": "Attack: I get +1|+0 this round per enemy. Level up: Rampage deals 6 damage."
+ },
+ "expansion1:hrodna_2": {
+  "abilities.0.effects.0.power": {
+   "count": "enemies"
+  },
+  "text": "Attack: +1|+0 this round per enemy. An ally with 5+ Power attacks: Rampage this round. Level up: Rampage deals 16."
+ },
+ "expansion1:hrodna_3": {
+  "abilities.0.effects.1.power": {
+   "count": "enemies"
+  },
+  "text": "Attack: Grant all attackers Rampage and +1|+0 this round per enemy."
  },
  "expansion1:vexa": {
   "abilities": [
@@ -1266,6 +1351,24 @@
    "removal",
    "death"
   ]
+ },
+ "voidwar:lyss": {
+  "text": "When summoned: Lock On the strongest enemy. Nexus Strike: Summon a Phantom Decoy. Level up: Summon 4 Holograms."
+ },
+ "voidwar:lyss_2": {
+  "text": "Round Start: Lock On the strongest enemy. Nexus Strike: Summon 2 Phantom Decoys. Level up: Summon 8 Holograms."
+ },
+ "voidwar:lyss_3": {
+  "text": "Round Start: Lock On the strongest enemy and summon 2 Phantom Decoys. Your Holograms have +1|+0 Everywhere."
+ },
+ "voidwar:vorath": {
+  "text": "When summoned: Devour the weakest enemy follower (I strike it; a kill feeds me). Level up: 3 mutations."
+ },
+ "voidwar:vorath_2": {
+  "text": "Attack: Devour the weakest enemy follower. Level up: 6 mutations."
+ },
+ "voidwar:vorath_3": {
+  "text": "Round Start: I get a random mutation. Attack: Devour the weakest enemy follower."
  },
  "voidwar:xyra": {
   "abilities": [

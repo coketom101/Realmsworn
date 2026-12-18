@@ -114,6 +114,8 @@ static func effect(db, e) -> String:
 				shown = str(v if v != null else "spring").capitalize()
 			"knot_pick":
 				shown = Vocab.KNOT_PICKS.get(v if v != null else "cheapest", "?")
+			"equip_pick":
+				shown = Vocab.EQUIP_PICKS.get(v if v != null else "costliest", "?")
 			"unequip_into":
 				shown = Vocab.UNEQUIP_INTO.get(v if v != null else "hand", "?")
 			"summon_side":

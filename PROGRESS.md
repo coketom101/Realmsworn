@@ -5397,3 +5397,28 @@ guided_tutorial_codex, tutorial_coach, classic_card_library_0_24, and tools/tuto
   picker on Android, which hands back a content:// path FileAccess can write, like Settings > Saves). The note
   names where the file went. PackManager.export_pack makes folders only for real paths.
 - Install, Update and Browse are unchanged. Tests tests/suites/pack_export_picker.gd. Not tried on a real phone.
+
+## Champion playstyle swaps (2026-12-18, thread "Check our champions cover LoR playstyles")
+Thomas: "Yep do the swap". The playstyle check (61 broad styles: 50 covered, 8 in part, 3 missing) proposed ten
+champions that shared their plan with another champion; each now plays one of the missing or thin styles. Only broad
+playstyles, every mechanic and word our own. Patches in tools/champion_swaps_list.py (applied by
+tools/champion_buffs.py with the identity reworks; old values stamped in tools/champion_identity_before.json). Every
+level-up counter, keyword and token stays and nothing is taken away (each form only gains).
+- Tamsin: Backlash, every 3 non-combat damage the enemy Nexus takes (2 at her last form) deals 1 to all enemies.
+- Vesna: Ash Ledger deals 1 more per Ledger cast this adventure (up to +4); a discarded Ledger counts too.
+- Nerra: after an ally strikes the enemy Nexus, allies summoned later that round get +1|+0 / +1|+1 / +2|+1.
+- Orla: Round Start arms your strongest ally with the next weapon of a rotating rack (Iron Edge, Hearthsteel Hammer,
+  Oathbound Plate; equip_from_hand pick "newest", new param kind equip_pick).
+- Hrodna: her Attack bonus also counts +1|+0 per 4 damage on the enemy Nexus; last form Rallies at Round Start while
+  the enemy Nexus is at half or less.
+- Dagny: Round Start summons Ephemeral Steppe Outriders (2 at her last form); her Attack gives Ephemeral allies +1|+1
+  more.
+- Lyss: Attack sends a Phantom Decoy with her Power into the attack (2 at her last form).
+- Vorath: keeps the helpful keywords and stacks of what he kills (strikes and devours).
+- Abaket: attackers with less Power than the strongest enemy get +2|+2 (+3|+1, then +3|+2).
+- Koharu: Dusk, units summoned after your first card each round get +1|+0 (+1|+1 later).
+- Engine: trigger `enemy_nexus_damaged`, `nexus_damaged` carries `noncombat`, op inherit `helpful`, on_kill and duel
+  wins carry the loser's keywords (EFFECT_ENGINE.md "Playstyle swaps"). Five texts in card_wording.LONG_OK (116-125).
+- card_power_pass.py gave Vesna's foe deck a weaker copy (Ash Ledger now rates 1.75) and re-picked Nerra's and Kael's.
+- Tests tests/suites/champion_swaps.gd. Sims (Nightmare Ashen Road, the ten: 58 -> 66 of 120) and report
+  docs/balance/champion_swaps_2026-12-18.md.

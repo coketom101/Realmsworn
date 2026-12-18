@@ -1325,7 +1325,26 @@
               "op": "buff",
               "target": "self",
               "power": {
-                "count": "enemies"
+                "add": [
+                  {
+                    "count": "enemies"
+                  },
+                  {
+                    "div": [
+                      {
+                        "sub": [
+                          {
+                            "nexus_max": "enemy"
+                          },
+                          {
+                            "nexus": "enemy"
+                          }
+                        ]
+                      },
+                      4
+                    ]
+                  }
+                ]
               },
               "health": 0,
               "duration": "round"
@@ -1333,7 +1352,7 @@
           ]
         }
       ],
-      "text": "Attack: I get +1|+0 this round per enemy. Level up: Rampage deals 6 damage.",
+      "text": "Attack: I get +1|+0 this round per enemy and per 4 damage the enemy Nexus has taken. Level up: Rampage deals 6.",
       "level_up": {
         "counter": "rampage_damage",
         "at_least": 6,
@@ -1369,7 +1388,26 @@
               "op": "buff",
               "target": "self",
               "power": {
-                "count": "enemies"
+                "add": [
+                  {
+                    "count": "enemies"
+                  },
+                  {
+                    "div": [
+                      {
+                        "sub": [
+                          {
+                            "nexus_max": "enemy"
+                          },
+                          {
+                            "nexus": "enemy"
+                          }
+                        ]
+                      },
+                      4
+                    ]
+                  }
+                ]
               },
               "health": 0,
               "duration": "round"
@@ -1399,7 +1437,7 @@
           ]
         }
       ],
-      "text": "Attack: +1|+0 this round per enemy. An ally with 5+ Power attacks: Rampage this round. Level up: Rampage deals 16.",
+      "text": "Attack: +1|+0 per enemy and per 4 enemy Nexus damage. 5+ Power allies attack: Rampage. Level up: Rampage deals 16.",
       "level_up": {
         "counter": "rampage_damage",
         "at_least": 16,
@@ -1441,15 +1479,59 @@
               "op": "buff",
               "target": "attacking_allies",
               "power": {
-                "count": "enemies"
+                "add": [
+                  {
+                    "count": "enemies"
+                  },
+                  {
+                    "div": [
+                      {
+                        "sub": [
+                          {
+                            "nexus_max": "enemy"
+                          },
+                          {
+                            "nexus": "enemy"
+                          }
+                        ]
+                      },
+                      4
+                    ]
+                  }
+                ]
               },
               "health": 0,
               "duration": "round"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "rally"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "mul": [
+                  {
+                    "nexus": "enemy"
+                  },
+                  2
+                ]
+              },
+              "op": "<=",
+              "right": {
+                "nexus_max": "enemy"
+              }
+            }
+          ]
         }
       ],
-      "text": "Attack: Grant all attackers Rampage and +1|+0 this round per enemy.",
+      "text": "Attack: Attackers get Rampage, +1|+0 per enemy and per 4 enemy Nexus damage. Round Start: Rally if it is at half.",
       "subtypes": [
         "gladiator"
       ],

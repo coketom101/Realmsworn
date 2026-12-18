@@ -90,6 +90,11 @@
            "amount": 1
           }
          ]
+        },
+        {
+         "op": "inherit",
+         "target": "event_unit",
+         "helpful": true
         }
        ]
       }
@@ -104,9 +109,19 @@
        "right": 1
       }
      ]
+    },
+    {
+     "trigger": "on_kill",
+     "effects": [
+      {
+       "op": "inherit",
+       "target": "self",
+       "helpful": true
+      }
+     ]
     }
    ],
-   "text": "When summoned: Devour the weakest enemy follower (I strike it; a kill feeds me). Level up: 3 mutations.",
+   "text": "Summon: Devour the weakest enemy follower. I keep the helpful keywords of what I kill. Level up: 3 mutations.",
    "level_up": {
     "counter": "mutations",
     "at_least": 3,
@@ -212,6 +227,11 @@
            "amount": 1
           }
          ]
+        },
+        {
+         "op": "inherit",
+         "target": "event_unit",
+         "helpful": true
         }
        ]
       }
@@ -226,9 +246,19 @@
        "right": 1
       }
      ]
+    },
+    {
+     "trigger": "on_kill",
+     "effects": [
+      {
+       "op": "inherit",
+       "target": "self",
+       "helpful": true
+      }
+     ]
     }
    ],
-   "text": "Attack: Devour the weakest enemy follower. Level up: 6 mutations.",
+   "text": "Attack: Devour the weakest enemy follower. I keep the helpful keywords of what I kill. Level up: 6 mutations.",
    "level_up": {
     "counter": "mutations",
     "at_least": 6,
@@ -403,6 +433,11 @@
            "amount": 1
           }
          ]
+        },
+        {
+         "op": "inherit",
+         "target": "event_unit",
+         "helpful": true
         }
        ]
       }
@@ -417,9 +452,19 @@
        "right": 1
       }
      ]
+    },
+    {
+     "trigger": "on_kill",
+     "effects": [
+      {
+       "op": "inherit",
+       "target": "self",
+       "helpful": true
+      }
+     ]
     }
    ],
-   "text": "Round Start: I get a random mutation. Attack: Devour the weakest enemy follower.",
+   "text": "Round Start: A random mutation. Attack: Devour the weakest enemy follower. I keep helpful keywords of my kills.",
    "subtypes": [
     "brood"
    ],

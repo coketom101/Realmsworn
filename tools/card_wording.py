@@ -78,6 +78,12 @@ LONG_OK = {
     # Texts over their limit that have no hand rewrite. Hand rewrites that stay over the limit carry their reason in
     # tools/card_wording_rewrites.json ("long"). Nothing passes LONG_CAP.
     "expansion1:power_the_door": "lists the seven sigils and what marks each",
+    # Playstyle swaps (2026-12-18): the old kit stays whole and the new style is added, cut as far as it goes.
+    "base:tamsin_2": "spell ping, Ticking Shard and Backlash, with the level-up",
+    "base:tamsin_3": "spell mana, spell ping, Ticking Shard and Backlash",
+    "base:vesna_2": "discard ping, Round Start loot and the growing Ash Ledger, with the level-up",
+    "expansion1:dagny": "Outriders, the attack buff with its Ephemeral share and Gallops, with the level-up",
+    "expansion1:dagny_2": "Outriders, the attack buff with its Ephemeral share, Gallops and Rally, with the level-up",
 }
 # Hand-written shorter texts (R3): id -> {"old", "new"}. --fix puts "new" in only while the text is still "old", so a
 # batch script that redesigns a card is never overwritten with words for the old design.

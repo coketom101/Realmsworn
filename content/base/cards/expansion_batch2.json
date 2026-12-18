@@ -500,9 +500,26 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "card_discarded",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ledger",
+              "amount": 1,
+              "scope": "adventure"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "base:ash_ledger"
+            }
+          ]
         }
       ],
-      "text": "When you discard a card, deal 1 to the weakest enemy. Level up: you have discarded 5 cards.",
+      "text": "When you discard a card, deal 1 to the weakest enemy. A discarded Ash Ledger still grows. Level up: 5 discards.",
       "champion": true,
       "level_up": {
         "counter": "cards_discarded",
@@ -559,9 +576,26 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "card_discarded",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ledger",
+              "amount": 1,
+              "scope": "adventure"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "base:ash_ledger"
+            }
+          ]
         }
       ],
-      "text": "When you discard, deal 2 to the weakest enemy. Round Start: Discard your cheapest card, draw 1. Level up: Discard 9 cards.",
+      "text": "Discard: 2 to the weakest enemy. Round Start: Discard cheapest, draw 1. Discarded Ash Ledgers grow. Level up: 9 discards.",
       "champion": true,
       "token": true,
       "art": {

@@ -516,3 +516,20 @@ Broad ideas from other card games rebuilt under our own names and rules (tools/c
 - **Shy**: a keyword with `"no_attack": true` keeps its unit from attacking (Combat.can_be_attacker); it still blocks.
 - **Growing up**: `transform {keep: true}` keeps every keyword and stack the unit had as well as the new card's (Evelune).
 - Target `strongest_ally_follower` (your strongest non-champion unit).
+
+## Playstyle swaps (2026-12-18, tools/champion_swaps_list.py)
+- `nexus_damaged` now also carries `noncombat` (condition `damage_is_noncombat`): false for strikes in combat (unblocked,
+  Overwhelm excess) and Impact, true for every other hit (spells, abilities, burn). `Combat.damage_nexus(p, amount,
+  noncombat = true)`.
+- Trigger `enemy_nexus_damaged`: the other side hears every hit on its opponent's Nexus, with the same `event_amount`
+  and `noncombat` (Tamsin's Backlash: count non-combat damage, every 3 hits all enemies).
+- `inherit {target, helpful}`: with `helpful: true` the target takes only keywords a unit may be given (no harmful
+  keywords, no Antidote, nothing in Combat.NOT_GIVEN such as Ephemeral or Vulnerable). `on_kill` and a won `duel`'s
+  `on_win` now carry the loser's `event_keywords` and `event_stacks`, so Vorath keeps what he kills.
+- `equip_from_hand` takes `pick: "newest"` (param kind `equip_pick`, Vocab.EQUIP_PICKS): the card that just came
+  to hand, so a `create` before it equips exactly that card (Orla's rack).
+- Patterns used without new words: a rotating Round Start gift (`compare {"mod": [{"round": true}, 3]} == n`, Orla's
+  rack), a spell that grows all adventure (`add_counter {scope: "adventure"}` read back with `{"counter", "scope":
+  "adventure"}`, Ash Ledger), a double that joins the attack (`volley` with the unit's own card and
+  `power: {"sub": [{"stat": "power", "of": "self"}, 2]}`, Lyss), Dusk (`ally_summoned` with
+  `cards_played_round >= 2`, Koharu).

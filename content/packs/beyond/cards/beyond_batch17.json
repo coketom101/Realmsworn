@@ -830,8 +830,35 @@
       "keywords": [
         "beyond:pounce"
       ],
-      "abilities": [],
-      "text": "Level up: your allies have Pounced 3 times.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "power",
+                "of": "event_unit"
+              },
+              "op": "<",
+              "right": {
+                "stat": "power",
+                "of": "strongest_enemy"
+              }
+            }
+          ]
+        }
+      ],
+      "text": "Attackers with less Power than the strongest enemy get +2|+2 this round. Level up: allies Pounce 3 times.",
       "champion": true,
       "level_up": {
         "counter": "pounces",
@@ -867,9 +894,35 @@
               "count": 1
             }
           ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 3,
+              "health": 1,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "power",
+                "of": "event_unit"
+              },
+              "op": "<",
+              "right": {
+                "stat": "power",
+                "of": "strongest_enemy"
+              }
+            }
+          ]
         }
       ],
-      "text": "Round Start: Summon a Temple Kitten. Level up: your allies have Pounced 10 times.",
+      "text": "Round Start: A Temple Kitten. Attackers weaker than the strongest enemy get +3|+1 this round. Level up: 10 Pounces.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -914,9 +967,35 @@
               "duration": "round"
             }
           ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 3,
+              "health": 2,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "power",
+                "of": "event_unit"
+              },
+              "op": "<",
+              "right": {
+                "stat": "power",
+                "of": "strongest_enemy"
+              }
+            }
+          ]
         }
       ],
-      "text": "Round Start: Summon a Temple Kitten. Your other allies get +1|+0 this round.",
+      "text": "Round Start: A Temple Kitten, other allies +1|+0 this round. Attackers weaker than the strongest enemy: +3|+2.",
       "champion": true,
       "token": true,
       "art": {

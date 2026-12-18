@@ -552,9 +552,38 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:steppe_outrider",
+              "count": 2
+            },
+            {
+              "op": "grant_keyword",
+              "target": "summoned",
+              "keyword": "ephemeral",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "round",
+              "with_keyword": "ephemeral"
+            }
+          ]
         }
       ],
-      "text": "Attack: Grant your allies +1|+1 this round. The first time I attack each round, Rally and draw 1.",
+      "text": "Round Start: 2 Ephemeral Outriders. Attack: Allies +1|+1 (Ephemeral +2|+2); first attack each round: Rally, draw 1.",
       "champion": true,
       "token": true,
       "art": {

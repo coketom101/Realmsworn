@@ -381,6 +381,9 @@ func _param(kind, v, extra, depth):
 		"knot_pick":
 			if not Vocab.KNOT_PICKS.has(v):
 				_err("pick must be one of " + str(Vocab.KNOT_PICKS.keys()))
+		"equip_pick":
+			if not Vocab.EQUIP_PICKS.has(v):
+				_err("pick must be one of " + str(Vocab.EQUIP_PICKS.keys()))
 		"until":
 			if v != "round_end":
 				_err("until must be round_end")

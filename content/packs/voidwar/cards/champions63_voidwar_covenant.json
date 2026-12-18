@@ -910,9 +910,33 @@
        "card": "voidwar:phantom_decoy"
       }
      ]
+    },
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "volley",
+       "card": "voidwar:phantom_decoy",
+       "count": 1,
+       "power": {
+        "max": [
+         0,
+         {
+          "sub": [
+           {
+            "stat": "power",
+            "of": "self"
+           },
+           2
+          ]
+         }
+        ]
+       }
+      }
+     ]
     }
    ],
-   "text": "When summoned: Lock On the strongest enemy. Nexus Strike: Summon a Phantom Decoy. Level up: Summon 4 Holograms.",
+   "text": "Summon: Lock On the strongest enemy. Attack: A Decoy with my Power. Nexus Strike: A Decoy. Level up: 4 Holograms.",
    "level_up": {
     "counter": "holograms",
     "at_least": 4,
@@ -970,9 +994,33 @@
        "count": 2
       }
      ]
+    },
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "volley",
+       "card": "voidwar:phantom_decoy",
+       "count": 1,
+       "power": {
+        "max": [
+         0,
+         {
+          "sub": [
+           {
+            "stat": "power",
+            "of": "self"
+           },
+           2
+          ]
+         }
+        ]
+       }
+      }
+     ]
     }
    ],
-   "text": "Round Start: Lock On the strongest enemy. Nexus Strike: Summon 2 Phantom Decoys. Level up: Summon 8 Holograms.",
+   "text": "Round Start: Lock On the strongest. Attack: A Decoy with my Power. Nexus Strike: 2 Decoys. Level up: 8 Holograms.",
    "level_up": {
     "counter": "holograms",
     "at_least": 8,
@@ -1040,9 +1088,33 @@
        "everywhere": true
       }
      ]
+    },
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "volley",
+       "card": "voidwar:phantom_decoy",
+       "count": 2,
+       "power": {
+        "max": [
+         0,
+         {
+          "sub": [
+           {
+            "stat": "power",
+            "of": "self"
+           },
+           2
+          ]
+         }
+        ]
+       }
+      }
+     ]
     }
    ],
-   "text": "Round Start: Lock On the strongest enemy and summon 2 Phantom Decoys. Your Holograms have +1|+0 Everywhere.",
+   "text": "Round Start: Lock On the strongest enemy, 2 Decoys. Attack: 2 Decoys with my Power. Holograms +1|+0 Everywhere.",
    "subtypes": [
     "covenant"
    ],

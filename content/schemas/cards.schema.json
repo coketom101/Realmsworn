@@ -757,7 +757,8 @@
             "costliest",
             "random",
             "unit_and_spell",
-            "last"
+            "last",
+            "newest"
           ]
         },
         "max_cost": {
@@ -1352,6 +1353,7 @@
             "on_barrier_break",
             "ally_barrier_breaks",
             "nexus_damaged",
+            "enemy_nexus_damaged",
             "nexus_overheals",
             "you_invert",
             "ally_throws"

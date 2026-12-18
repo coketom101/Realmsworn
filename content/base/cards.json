@@ -616,9 +616,96 @@
               "card": "base:iron_edge"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:iron_edge"
+            },
+            {
+              "op": "equip_from_hand",
+              "target": "strongest_ally",
+              "pick": "newest"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "mod": [
+                  {
+                    "round": true
+                  },
+                  3
+                ]
+              },
+              "op": "==",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:hearthsteel_hammer"
+            },
+            {
+              "op": "equip_from_hand",
+              "target": "strongest_ally",
+              "pick": "newest"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "mod": [
+                  {
+                    "round": true
+                  },
+                  3
+                ]
+              },
+              "op": "==",
+              "right": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:oath_plate"
+            },
+            {
+              "op": "equip_from_hand",
+              "target": "strongest_ally",
+              "pick": "newest"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "mod": [
+                  {
+                    "round": true
+                  },
+                  3
+                ]
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
         }
       ],
-      "text": "Play: Create an Iron Edge. Level up: you equip allies 3 times.",
+      "text": "Play: Create an Iron Edge. Round Start: Arm your strongest ally with the next rack weapon. Level up: equip 3 times.",
       "champion": true,
       "level_up": {
         "counter": "allies_equipped",
@@ -653,9 +740,96 @@
               "target": "all_equipped_allies"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:iron_edge"
+            },
+            {
+              "op": "equip_from_hand",
+              "target": "strongest_ally",
+              "pick": "newest"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "mod": [
+                  {
+                    "round": true
+                  },
+                  3
+                ]
+              },
+              "op": "==",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:hearthsteel_hammer"
+            },
+            {
+              "op": "equip_from_hand",
+              "target": "strongest_ally",
+              "pick": "newest"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "mod": [
+                  {
+                    "round": true
+                  },
+                  3
+                ]
+              },
+              "op": "==",
+              "right": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:oath_plate"
+            },
+            {
+              "op": "equip_from_hand",
+              "target": "strongest_ally",
+              "pick": "newest"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "mod": [
+                  {
+                    "round": true
+                  },
+                  3
+                ]
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
         }
       ],
-      "text": "Round Start: Grant your equipped allies +1|+1. Level up: you equip allies 7 times.",
+      "text": "Round Start: Equipped allies +1|+1, arm your strongest with the next rack weapon. Level up: equip 7 times.",
       "champion": true,
       "token": true,
       "art": {
@@ -1519,9 +1693,50 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "enemy_nexus_damaged",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "backlash",
+              "amount": {
+                "event_amount": true
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "damage_is_noncombat"
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": {
+                "counter_steps": "backlash",
+                "every": 3
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "backlash",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ],
-      "text": "When you cast a spell, deal 1 to the enemy Nexus. Level up: cast 4 spells.",
+      "text": "Spell cast: 1 to the enemy Nexus. Each 3 non-combat damage it takes: 1 to all enemies. Level up: 4 spells.",
       "champion": true,
       "level_up": {
         "counter": "spells_cast",
@@ -1564,9 +1779,50 @@
               "card": "base:ticking_shard"
             }
           ]
+        },
+        {
+          "trigger": "enemy_nexus_damaged",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "backlash",
+              "amount": {
+                "event_amount": true
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "damage_is_noncombat"
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": {
+                "counter_steps": "backlash",
+                "every": 3
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "backlash",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ],
-      "text": "When you cast a spell, deal 1 to the enemy Nexus, create a Ticking Shard. Level up: Cast 6 spells.",
+      "text": "Spell cast: 1 to their Nexus, a Ticking Shard. Each 3 non-combat damage there: 1 to all enemies. Level up: 6 spells.",
       "champion": true,
       "token": true,
       "art": {
@@ -1900,9 +2156,31 @@
               "type": "event_is_other"
             }
           ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "nexus_strikes_round"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ],
-      "text": "When an ally strikes the enemy Nexus, I get +1|+0. Level up: allies strike the enemy Nexus 3 times.",
+      "text": "When an ally strikes the enemy Nexus, I get +1|+0 and later summons this round +1|+0. Level up: 3 Nexus strikes.",
       "champion": true,
       "level_up": {
         "counter": "nexus_strikes",
@@ -1939,9 +2217,31 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "nexus_strikes_round"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ],
-      "text": "Nexus Strike: Rally (once a round). Level up: Allies strike the enemy Nexus 5 times.",
+      "text": "Nexus Strike: Rally (once a round). After a Nexus strike, later summons this round get +1|+1. Level up: 5 strikes.",
       "champion": true,
       "token": true,
       "art": {

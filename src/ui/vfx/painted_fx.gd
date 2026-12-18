@@ -226,13 +226,18 @@ static func built(kind) -> Texture2D:
 	return t
 
 # The everyday battle blows: their paintings load on threads at battle start (warm).
-const WARM_EFFECTS = ["impact", "nexus_hit", "death", "clash", "spell_resolve", "bolt_hurt"]
+# The round banner's sweep and the mana refill come first: they play on the first redraws after the opening hand.
+const WARM_EFFECTS = ["round_sweep", "mana_refill", "impact", "nexus_hit", "death", "clash", "spell_resolve", "bolt_hurt"]
 
 # Starts making what a battle's first blows draw, off the main thread. Paintings only up to half the cache budget
 # (phones have half the budget), so warming never pushes out a painting that is in use.
 static func warm(effects = WARM_EFFECTS):
 	if quality == "off":
 		return
+	# every code-made stand-in (7 x 85 kB, kept for good): one made on the main thread took ~13 ms mid-move
+	for kind in BUILTINS:
+		if not _built.has(kind) and not _built_tasks.has(kind):
+			_built_tasks[kind] = WorkerThreadPool.add_task(_make_built.bind(kind), false, "painted fx stand-in")
 	var want = []
 	var room = int(cache_mb * 1048576.0 * 0.5) - _tex_bytes
 	for name in effects:
@@ -256,6 +261,12 @@ static func warm(effects = WARM_EFFECTS):
 		if ResourceLoader.load_threaded_request(path, "", false) == OK:
 			_loading[path] = true
 			room -= cost
+
+# Waits for every stand-in still being made (main._exit_tree: an unwaited worker task crashed the game as it closed).
+static func finish_tasks():
+	for kind in _built_tasks.keys():
+		WorkerThreadPool.wait_for_task_completion(_built_tasks[kind])
+	_built_tasks.clear()
 
 static func _make_built(kind):
 	var img = _builtin_image(kind)
@@ -376,19 +387,62 @@ static func play(layer, name, global_pos, at = 0.0, opts = {}) -> Array:
 	var made = []
 	var origin = global_pos - (layer.get_global_rect().position if layer is Control else Vector2.ZERO)
 	var mul = float(opts.get("scale", 1.0))
+	var rot = float(opts.get("rotation", 0.0))
 	for l in layers(name, int(opts.get("seed", 0))):
 		if opts.has("tint"):
 			var tt = opts["tint"]
 			var c = l.get("tint", [1, 1, 1])
 			l["tint"] = [lerp(float(c[0]), float(tt[0]), 0.6), lerp(float(c[1]), float(tt[1]), 0.6), lerp(float(c[2]), float(tt[2]), 0.6)] + ([c[3]] if c.size() > 3 else [])
+		var start = at + float(l.get("delay", 0.0))
+		if start >= LATE_LOAD and _prepare(str(l.get("el", "soft"))):
+			_spawn_later(layer, origin, l, at, mul, rot, start * 0.5)
+			continue
 		if l.has("particles"):
 			made.append(_particles(layer, origin, l, at, mul))
 			continue
-		made.append(_spawn(layer, origin, l, at, mul, float(opts.get("rotation", 0.0))))
+		made.append(_spawn(layer, origin, l, at, mul, rot))
 	var sh = shock_of(name)
 	if not sh.is_empty():
 		made.append(shock(layer, global_pos, at, float(sh.get("size", 400)) * mul, float(sh.get("strength", 0.02)), float(sh.get("life", 0.5))))
 	return made
+
+# Game feel (2026-12-18): play() makes every layer when the move is planned, and a painting that was not loaded yet
+# was read from disk right then: a level-up 0.6 s into a move read its four paintings (~40 ms) in the frame the move
+# began, so the board hitched as it started. A layer that starts LATE_LOAD or later now asks for its picture on a
+# loader thread (or its code-made stand-in on a worker) and is made halfway to its start, when the picture is in.
+const LATE_LOAD = 0.15
+
+# Starts loading what layer element `el` draws when it is not in memory yet; true when it did (the layer can wait).
+static func _prepare(el) -> bool:
+	if BUILTINS.has(el) or not painted(el):
+		var kind = el if BUILTINS.has(el) else str(library().get("elements", {}).get(el, {}).get("fallback", "soft"))
+		kind = kind if BUILTINS.has(kind) else "soft"
+		if _built.has(kind):
+			return false
+		if not _built_tasks.has(kind):
+			_built_tasks[kind] = WorkerThreadPool.add_task(_make_built.bind(kind), false, "painted fx stand-in")
+		return true
+	if _tex.has(el) and is_instance_valid(_tex[el]):
+		return false
+	var path = element_path(el)
+	if _loading.has(path):
+		return true
+	if ResourceLoader.load_threaded_request(path, "", false) == OK:
+		_loading[path] = true
+		return true
+	return false
+
+# Makes the layer `lead` seconds (effect time) from now, `lead` sooner than it shows.
+static func _spawn_later(layer, origin, l, at, mul, rot, lead):
+	var t = _tween(layer)
+	t.tween_interval(lead)
+	t.tween_callback(func():
+		if not is_instance_valid(layer) or not layer.is_inside_tree():
+			return
+		if l.has("particles"):
+			_particles(layer, origin, l, at - lead, mul)
+		else:
+			_spawn(layer, origin, l, at - lead, mul, rot))
 
 # One settled layer (see layers()) as a sprite on the 2D layer, at origin (layer-local), running its life.
 static func _spawn(layer, origin, l, at, mul, extra_rot = 0.0) -> Sprite2D:

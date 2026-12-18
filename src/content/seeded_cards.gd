@@ -13,6 +13,59 @@ static func of(db) -> Dictionary:
 	var key = db.get_instance_id()
 	if _cache.has(key):
 		return _cache[key]
+	var saved = _load_saved(db)
+	if saved != null:
+		_cache[key] = saved
+		return saved
+	var out = _build(db)
+	_cache[key] = out
+	_save(db, out)
+	return out
+
+# Walking every card, power, relic, item and keyword takes ~170 ms on a desktop (more on a phone), and the first
+# battle's deck piles asked for it as the battle opened (game feel, 2026-12-18): the answer is saved under
+# user://seeded_cache, named after db.content_key (the exact content loaded), like the Codex index. Content without
+# a key is never saved.
+const SAVE_FORMAT = 1
+static var cache_dir = "user://seeded_cache"   # tests point it elsewhere
+static var save_enabled = true
+
+static func _saved_path(db) -> String:
+	if not save_enabled or str(db.get("content_key")) in ["", "<null>"]:
+		return ""
+	return cache_dir.path_join("seeded_%s.bin" % str(db.content_key).md5_text())
+
+static func _load_saved(db) -> Variant:
+	var path = _saved_path(db)
+	if path == "" or not FileAccess.file_exists(path):
+		return null
+	var f = FileAccess.open(path, FileAccess.READ)
+	if f == null:
+		return null
+	var data = f.get_var()
+	if typeof(data) != TYPE_DICTIONARY or int(data.get("format", 0)) != SAVE_FORMAT or str(data.get("key", "")) != str(db.content_key) \
+			or typeof(data.get("cards")) != TYPE_DICTIONARY:
+		return null
+	return data["cards"]
+
+static func _save(db, out):
+	var path = _saved_path(db)
+	if path == "":
+		return
+	DirAccess.make_dir_recursive_absolute(cache_dir)
+	for name in DirAccess.get_files_at(cache_dir):   # only the newest: a game that changes packs makes a new one
+		if name.begins_with("seeded_") and cache_dir.path_join(name) != path:
+			DirAccess.remove_absolute(cache_dir.path_join(name))
+	var tmp = "%s.%d.tmp" % [path, OS.get_process_id()]
+	var f = FileAccess.open(tmp, FileAccess.WRITE)
+	if f == null:
+		return
+	f.store_var({"format": SAVE_FORMAT, "key": str(db.content_key), "cards": out})
+	f.close()
+	if DirAccess.rename_absolute(tmp, path) != OK:
+		DirAccess.remove_absolute(tmp)
+
+static func _build(db) -> Dictionary:
 	var out = {}
 	for id in db.cards:
 		var c = db.cards[id]
@@ -43,7 +96,6 @@ static func of(db) -> Dictionary:
 			out[cid] = {"group": group_of(db, cid), "planted": f[1]}
 		elif f[1]:
 			out[cid]["planted"] = true
-	_cache[key] = out
 	return out
 
 static func _walk(x, found, depth):

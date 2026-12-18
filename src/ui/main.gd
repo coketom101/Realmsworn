@@ -1208,6 +1208,7 @@ func quit_game():
 func _exit_tree():
 	if menus != null and menus.codex_screen != null:
 		menus.codex_screen.finish_warm()
+	BattleFx.Painted.finish_tasks()
 
 # Cosmetics (src/progression/cosmetics.gd): card backs, board themes and Nexus styles unlocked by achievements.
 # Kept on the profile, so a fresh one is cheap; rebuilt when the profile or content changes.

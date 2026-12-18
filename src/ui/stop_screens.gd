@@ -97,6 +97,8 @@ func slide_room() -> float:
 
 const SLIDE_PAGE_REST = 262   # title bar 78, shop line 30, awning + FOR SALE 52, footer 76, gaps
 
+const SHELF_WORDS_WIDER = 1.5   # an item ware's words on the sliding shelf
+
 # The sideways phone shop slides its wares sideways (see show_shop); upright phones and PC fit them to the page.
 func sideways_phone_shelf() -> bool:
 	return Host.UITheme.phone_pages and not Host.UITheme.upright and not host.run().state.has("guided")
@@ -267,9 +269,16 @@ func _build_wares(parent, offer, scale, wrap):
 				host._bond_badge(b, scale)
 		if sideways_phone_shelf():
 			# the item's picture is on the card's own hexagon too; the short shelf gives its height to the cards
+			var dropped = false
 			for pic in col.find_children("ItemIcon", "TextureRect", true, false):
 				pic.get_parent().remove_child(pic)
 				pic.queue_free()
+				dropped = true
+			if dropped and col.get_node_or_null("UpgradeChoice") == null:   # UX round 7: the item's words were cut ("Grant your weakes..."); wider lines on the shelf,
+				# which slides sideways (more lines would make the column taller and every card on the shelf smaller)
+				for words in col.find_children("*", "Label", true, false):
+					if words.max_lines_visible == Host.SHOP_ITEM_LINES:
+						words.custom_minimum_size.x = round(words.custom_minimum_size.x * SHELF_WORDS_WIDER)
 		var chip = _price_chip(price.to_upper(), why == "", item["sold"])
 		var choice = col.get_node_or_null("UpgradeChoice")
 		if choice != null and sideways_phone_shelf():

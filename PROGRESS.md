@@ -5354,3 +5354,9 @@ guided_tutorial_codex, tutorial_coach, classic_card_library_0_24, and tools/tuto
 - Home page (src/ui/menu_screens.gd): the card fan now stays above the boxes in the panel's lower right (CardFan.keep_above(node): its band ends 10 px above each such node, re-laid out when one resizes). Before, NEW HERE?, the download offers and NEXT UP covered the lower half of the fanned cards on PC and phones.
 - Page tours (src/ui/page_tour.gd): the box moves up off the page's own ways on (buttons outside any scroll list ending in the page's lowest fifth, or the footer panel holding them; PageTour.clear_of is pure). On a sideways phone the Adventure page's tour box hid EMBARK. The box is placed in its layer's frame (inside screen_root's margins, so it no longer runs off the right edge) and again over the next PLACE_FRAMES frames, because the footer buttons still sit at 0,0 one frame after the page is built.
 - Tests tests/suites/ux_round_6.gd.
+
+## UX round 7 toward 10 (2026-12-18)
+- Sideways phone shop (src/ui/stop_screens.gd): an item ware's words were cut after three lines ("Grant your weakes..."). The sliding shelf drops the item's picture; its words now get lines SHELF_WORDS_WIDER (1.5x) wider instead. More lines would make the column taller, and the shelf's fit would shrink every card. An upgrade's versions keep their width. AdventureScreens.SHOP_ITEM_LINES names the 3.
+- Upright end page (AdventureScreens._result_chip): a level reward of 25+ letters now wraps. "Start adventures with Quick Study" stayed on one line beside the champion card and ran the page 4 px off a 600-wide screen (scroll_check 1080x2400 adventure_end OVER; on main too).
+- Sweeps: 16 more pages sideways (0 problems), 12 upright (that 1).
+- Tests tests/suites/ux_round_7.gd.

@@ -1253,7 +1253,8 @@ func is_midboss(n):
 # Version 14: longer max-star fights past the threat top (RunPressure.LONGER_NEXUS).
 # Version 15: shorter boss and elite fights on a new player's first road (RunPressure.FIRST_ROAD_NEXUS).
 # Version 16: your-champion-first draws (lead_cards) only for boosted player power, not Balanced.
-const ENEMY_TUNING = 16
+# Version 17: star powers no longer count as enemy threat on Balanced (RunPressure.balanced_star_discount).
+const ENEMY_TUNING = 17
 const BALANCED_LEAD_OFF = 16
 const ENEMY_SCALING_V1 = {"per_power": 4, "per_support": 6, "per_item": 2, "max": 60}
 const ENEMY_SCALING_V2 = {"per_power": 8, "per_support": 6, "per_item": 2, "max": 150}

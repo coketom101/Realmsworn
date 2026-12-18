@@ -1,5 +1,5 @@
 {
-  "about": "Targets for the Balanced power setting (Thomas, 2026-12-09). tools/balance_loop.py runs each scenario with tools/balance_sweep.py and checks its numbers. Ranges are [low, high] and inclusive. Power Fantasy is never tuned by this loop. Since 2026-12-11 the scenarios play with Deck Bonds on and a carried treasure (as the game does by default) and give every champion its own run seeds (spread), so one hard map or foe roll cannot decide a scenario.",
+  "about": "Targets for the Balanced power setting (Thomas, 2026-12-09). tools/balance_loop.py runs each scenario with tools/balance_sweep.py and checks its numbers. Ranges are [low, high] and inclusive. Power Fantasy is never tuned by this loop. Since 2026-12-11 the scenarios play with Deck Bonds on and a carried treasure (as the game does by default) and give every champion its own run seeds (spread), so one hard map or foe roll cannot decide a scenario. Since 2026-12-18 (enemy rules 17) stars count only part of a power toward Balanced enemy threat, so every star helps; the 1-star road with max stars may reach 95% (raising its enemies to hold 90% took a level-1 player with no stars from 29% to 26% of runs won).",
   "common_args": [
     "level=30",
     "stars",
@@ -19,7 +19,7 @@
       "targets": {
         "win_rate": [
           75,
-          90
+          95
         ],
         "avg_round": [
           7,

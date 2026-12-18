@@ -16,6 +16,7 @@ extends RefCounted
 #                                      arrive at its Round Start instead
 #   wake_round_star, wake_round_power  star powers (or adventure powers and relics) sleep until this round; their Game
 #                                      Start abilities go off at its Round Start (Combat._fire_powers)
+#   awake_powers                       (Powers) power ids that never sleep under wake_round_power (Champion's Call)
 #   alt_win_round                      (Champions) an alternative win (op win_game) before this round waits and lands
 #                                      at its Round Start, unless the battle ends first
 #   nexus_win_round                    (Champions) before this round the enemy Nexus holds at 1 instead of falling

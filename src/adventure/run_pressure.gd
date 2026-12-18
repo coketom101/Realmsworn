@@ -83,8 +83,28 @@ static func overflow(run) -> float:
 # old saves without start_powers) the powers held, as before.
 static func counted_powers(run) -> float:
 	if not applies(run) or not run.state.has("start_powers"):
-		return float(run.state.get("powers", []).size())
+		return float(run.state.get("powers", []).size()) - balanced_star_discount(run)
 	return float(run.state["start_powers"]) + float(run.state.get("stats", {}).get("power_offers", 0))
+
+# Enemy rules 17 (18 Dec 2026, Thomas's "stars make you weaker on Balanced"): on Balanced (player power below Power
+# Fantasy) a star power is dialled down (effects x0.6, asleep until Round 3) but counted as a whole power held, so
+# each one grew the enemy's Nexus and threat by more than it gave: the whole roster won 75% of Balanced Ashen Road
+# runs with no stars, 64% with one, 56% with three (tools/balance_sweep.py, every 2nd champion, level 30). Now the
+# n-th star power counts BALANCED_STAR_WEIGHTS[n] of a power there (the last weight for any beyond): the first stars
+# add little threat, so each one is a clear gain, and the later ones more, so max-star fights stay real.
+const BALANCED_STARS_TUNING = 17
+const BALANCED_STAR_WEIGHTS = [0.15, 0.15, 0.15, 0.25, 0.25, 0.4]
+static func balanced_star_discount(run) -> float:
+	if run.enemy_tuning() < BALANCED_STARS_TUNING or boosted(run) or run.prestige_tier() > 0:
+		return 0.0
+	var stars = 0
+	for id in run.state.get("powers", []):
+		if run.db.power_kind(id) == "star":
+			stars += 1
+	var off = 0.0
+	for i in range(stars):
+		off += 1.0 - float(BALANCED_STAR_WEIGHTS[min(i, BALANCED_STAR_WEIGHTS.size() - 1)])
+	return off
 
 # Engagement round 24 (enemy rules 12): the enemy Nexus used to grow by 6% for every support champion you held and
 # 2% for every card item in your deck, so taking a support, an item or a card that came with items made the rest of

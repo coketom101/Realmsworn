@@ -1557,11 +1557,18 @@ func show_chapter():
 # Several adventures in one phrase, the shared word once (UX round 1): "3 adventures (A, B, C)", or "5 Nightmares
 # (A, B, ...)" when every name starts "Nightmare: " (the lines repeated "the adventure" / "Nightmare:" before each).
 const NIGHTMARE_PREFIX = "Nightmare: "
+# UX round 4: at most GROUP_NAMES names, then "and n more" (an unlock of seven adventures ran to five lines).
+const GROUP_NAMES = 3
 func adventure_group(ids: Array) -> String:
 	var names = ids.map(func(id): return str(db().adventures.get(id, {}).get("name", id)))
+	var word = "adventures"
 	if names.all(func(n): return n.begins_with(NIGHTMARE_PREFIX)):
-		return "%d Nightmares (%s)" % [names.size(), ", ".join(PackedStringArray(names.map(func(n): return n.trim_prefix(NIGHTMARE_PREFIX))))]
-	return "%d adventures (%s)" % [names.size(), ", ".join(PackedStringArray(names))]
+		word = "Nightmares"
+		names = names.map(func(n): return n.trim_prefix(NIGHTMARE_PREFIX))
+	var shown = ", ".join(PackedStringArray(names.slice(0, GROUP_NAMES)))
+	if names.size() > GROUP_NAMES:
+		shown += " and %d more" % (names.size() - GROUP_NAMES)
+	return "%d %s (%s)" % [names.size(), word, shown]
 
 func _bundle_text(bundle):
 	var parts = []

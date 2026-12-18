@@ -26,9 +26,11 @@ func test_window_fits_the_screen_keeping_its_shape():
 func test_layout_change_waits_until_godot_has_finished_resizing():
 	# Changing the content scale inside size_changed let the rest of Godot's own window update put the picture back
 	# where the old scale had it (squeezed between bars) while clicks used the new one: it must run deferred.
-	var text = FileAccess.get_file_as_string("res://src/ui/main.gd")
-	check(text.contains("size_changed.connect(fit_window_shape, CONNECT_DEFERRED)"), "the screen-shape fit runs after the resize, not inside it")
-	check(not text.contains("size_changed.connect(fit_window_shape)"), "and nowhere inside it")
+	# The window code lives in src/ui/window_fit.gd since the 2026-12-18 refactor (main.gd forwards to it).
+	var text = FileAccess.get_file_as_string("res://src/ui/window_fit.gd")
+	check(text.contains("size_changed.connect(ui.fit_window_shape, CONNECT_DEFERRED)"), "the screen-shape fit runs after the resize, not inside it")
+	var both = text + FileAccess.get_file_as_string("res://src/ui/main.gd")
+	check(not both.contains("size_changed.connect(fit_window_shape)") and not both.contains("size_changed.connect(ui.fit_window_shape)"), "and nowhere inside it")
 	completed = true
 
 func test_tools_keep_their_own_window_size():

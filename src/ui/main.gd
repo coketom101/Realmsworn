@@ -1081,6 +1081,7 @@ func start_game(id, seed_value = -1):
 
 # Starts a battle from any encounter-shaped config (studio playtests use this directly).
 func start_config(enc, seed_value = -1):
+	leave_battle_db()   # not a run battle: today's content
 	_reset_animation_memory()
 	battle_serial += 1
 	plates_lit = [false, false]

@@ -154,6 +154,10 @@ static func check(data) -> Dictionary:
 		if bad != "":
 			return _fail("The adventure in that save is damaged (%s). Nothing was imported." % bad)
 		run = saves._ints(run)
+		# A battle's kept cards and powers (src/save/battle_freeze.gd) are never taken from a file: the battle replays
+		# on this game's content and keeps that from then on.
+		if typeof(run.get("combat")) == TYPE_DICTIONARY:
+			run["combat"].erase("content")
 	var out = {"format": FORMAT, "format_version": FORMAT_VERSION, "game_version": str(data.get("game_version", "")),
 		"exported_at": int(data.get("exported_at", 0)) if _num(data.get("exported_at")) else 0,
 		"profile_id": str(data.get("profile_id", "default")), "sandbox": bool(profile.get("sandbox", false)) or data.get("sandbox") == true,

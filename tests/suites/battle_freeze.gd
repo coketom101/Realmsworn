@@ -179,3 +179,17 @@ func test_battle_db_rebuilds_derived_cards():
 	check(BattleFreeze.differences(db, {"cards": {c: BattleFreeze.saved_form(db.cards[c])}}).is_empty(), "an entry read back from a save matches")
 	check(BattleFreeze.differences(db, {"cards": {c: old}}) == ["cards:" + c], "a changed one is found")
 	completed = true
+
+func test_imported_saves_bring_no_battle_content():
+	var SaveTransfer = load("res://src/save/save_transfer.gd")
+	var saves = SaveSystem.new("user://test_battle_freeze_import")
+	saves.save("default", saves.new_profile("default"))
+	var fake = {"cards": {"base:recruit": {"id": "base:recruit", "name": "Changed", "type": "unit", "cost": 0, "power": 99, "health": 99}}}
+	saves.save_run("default", {"save_version": 1, "adventure": ADV, "status": "combat", "deck": [], "powers": [], "relics": [],
+		"combat": {"seed": 3, "history": [], "config": {"player": {"cards": ["base:recruit"]}}, "content": fake}})
+	var r = SaveTransfer.read(SaveTransfer.to_text(SaveTransfer.bundle(saves, "default", "2.6.7", [], 1765000000)))
+	check(r["ok"], "the save reads")
+	var cmb = r["bundle"]["run"]["combat"]
+	check(not cmb.has("content"), "a battle's kept cards are not taken from a file")
+	check(cmb.has("config") and cmb["history"].is_empty(), "the rest of the battle comes over")
+	completed = true

@@ -119,14 +119,14 @@ stats('astra_rev:twice_fallen_giant', (7, 6), (8, 7))
 stats('astra_rev:echo_squire', (3, 1), (4, 2))
 
 # Sabine Underveil
-stats('expansion1:sabine', (4, 3), (5, 4))
-stats('expansion1:sabine_2', (5, 4), (6, 5))
-stats('expansion1:sabine_3', (7, 6), (8, 7))
+stats('expansion1:sabine', (4, 3), (5, 6))   # Health 4 -> 6 in gameplay round 2 (2026-12-18)
+stats('expansion1:sabine_2', (5, 4), (6, 7))   # Health 5 -> 7 in gameplay round 2
+stats('expansion1:sabine_3', (7, 6), (8, 9))   # Health 7 -> 9 in gameplay round 2
 # enemy lists use it, skipped: expansion1:courtier_of_smoke
 # enemy lists use it, skipped: expansion1:veiled_duelist
 stats('expansion1:mask_maker', (1, 2), (2, 3))
-stats('expansion1:ball_hostess', (3, 4), (4, 5))
-stats('expansion1:masked_dancer', (2, 2), (3, 3))
+stats('expansion1:ball_hostess', (3, 4), (4, 6))   # Health 5 -> 6 in gameplay round 2
+stats('expansion1:masked_dancer', (2, 2), (3, 4))   # Health 3 -> 4 in gameplay round 2
 
 # Sergeant Hask Drummond
 stats('expansion1:hask', (2, 3), (3, 4))
@@ -803,3 +803,71 @@ PATCHES.append(('beyond:calliope', 'text', "Level up: You've put 3 enemies to Sl
 # nothing: both now Slumber too.
 add('expansion1:snow_hare', 'keywords', 'expansion1:slumber')
 add('expansion1:barrow_keeper', 'keywords', 'expansion1:slumber')
+
+
+# Gameplay round 2 (2026-12-18, Thomas: buff the weakest champions, buffs only). Whole adventures on Nightmare Ashen
+# Road at max stars (Power Fantasy, Easy AI, bonds, treasure, spread; 12 runs each; roster about 9 of 12): Sabine 1,
+# Raskol 2, Kragmaw 3, Morel 3, Thale 4, Pascal 4. Their lost battles ended on rounds 2-6 with the enemy Nexus barely
+# touched and about 10 Nexus lost per won fight, so the buffs are mostly Health on their own (enemy-free) units, plus
+# a reach for Raskol, whose control fights ran to round 14. Cards that enemy lists use are left alone.
+# Sabine Underveil: her first form made no Masks by itself (her forms' and Ball Hostess/Masked Dancer's extra
+# Health is in their first buff lines above).
+level('expansion1:sabine', 4, 3)
+level('expansion1:sabine_2', 10, 7)
+add('expansion1:sabine', 'abilities', {"trigger": "on_summon", "effects": [{"op": "masquerade", "target": "self", "count": 2}]})
+# (the old text is kept whole inside the new one, so the patch is written out by hand, as Calliope's was)
+PATCHES.append(('expansion1:sabine', 'text', "When one of your Masks shatters, add 1 Ruse. Level up: 3 Ruses.",
+                "When summoned: Summon two Masks of me. When one of your Masks shatters, add 1 Ruse. Level up: 3 Ruses."))
+# Raskol Deepfield: sturdy, but nothing finished a fight.
+val('expansion1:raskol_2', 'abilities.0.effects.1.amount', 1, 2)
+text('expansion1:raskol_2', '1 to their Nexus', '2 to their Nexus')
+val('expansion1:raskol_3', 'abilities.0.effects.2.amount', 2, 3)
+text('expansion1:raskol_3', '2 to their Nexus', '3 to their Nexus')
+stats('expansion1:snow_hare_scout', (4, 5), (4, 6))
+stats('expansion1:ice_cartographer', (4, 5), (4, 6))
+# Kragmaw the Ruinous: lost on rounds 2-6, and reached his second level-up in under half his battles.
+stats('expansion1:kragmaw', (6, 6), (6, 8))
+stats('expansion1:kragmaw_2', (8, 8), (8, 10))
+stats('expansion1:kragmaw_3', (10, 10), (10, 12))
+level('expansion1:kragmaw_2', 6, 5)
+stats('expansion1:ruinsworn_cultist', (3, 3), (3, 4))
+stats('expansion1:causeway_stalker', (5, 4), (5, 5))
+stats('expansion1:rubble_gnasher', (5, 5), (5, 7))
+stats('expansion1:gorge_tyrant', (7, 7), (8, 9))
+# Mother Morel: her deck's units were small and plain.
+stats('expansion1:morel', (3, 3), (3, 4))
+stats('expansion1:morel_2', (3, 4), (4, 5))
+stats('expansion1:morel_3', (5, 6), (6, 7))
+stats('expansion1:puffball', (1, 2), (2, 3))
+stats('expansion1:mycelium_crawler', (3, 2), (3, 3))
+stats('expansion1:toadstool_guard', (3, 4), (3, 5))
+stats('expansion1:shelf_fungus_knight', (3, 5), (4, 6))
+stats('expansion1:gloom_cap', (1, 3), (2, 3))
+stats('expansion1:rotwood_hulk', (6, 6), (7, 8))
+# Ambrose Thale: his deck's units are in enemy lists, so his forms carry the buff.
+stats('beyond:thale', (3, 4), (3, 6))
+stats('beyond:thale_2', (4, 5), (5, 7))
+stats('beyond:thale_3', (6, 6), (7, 8))
+# Pascal Brightbow: quick fights, but his small units died to the first push.
+stats('expansion1:pascal', (3, 4), (3, 6))
+stats('expansion1:pascal_2', (4, 5), (4, 7))
+stats('expansion1:pascal_3', (6, 7), (6, 9))
+level('expansion1:pascal_2', 7, 6)
+stats('expansion1:harbour_fiddler', (3, 4), (3, 5))
+stats('expansion1:choir_of_gulls', (3, 4), (3, 5))
+stats('expansion1:tavern_tenor', (3, 4), (3, 5))
+stats('expansion1:deckhand_drummer', (3, 3), (3, 4))
+# Health alone moved them only from 17 to 18 of 72 runs won: they lost to attrition (9.4 Nexus lost per won fight,
+# the roster 4.2: it wins 31% of fights by Round 3, these 17%). So each also gets staying power on its level track,
+# and Sabine's Masks start paying out at her second form.
+for _champ in ["expansion1:champ_sabine", "expansion1:champ_raskol", "expansion1:champ_kragmaw", "expansion1:champ_morel",
+               "beyond:champ_thale", "expansion1:champ_pascal"]:
+    add(_champ, "level_rewards", {"level": 19, "reward": {"max_nexus": 5}, "text": "+5 starting Nexus health"})
+    add(_champ, "level_rewards", {"level": 22, "reward": {"regen": 2}, "text": "Regen +2: heal 2 Nexus health after every battle won"})
+add('expansion1:sabine_2', 'abilities', {"trigger": "mask_shatters", "effects": [{"op": "damage", "target": "enemy_nexus", "amount": 1}]})
+text('expansion1:sabine_2', 'When one of your Masks shatters, add 1 Ruse.', 'A Mask shatters: add 1 Ruse, 1 to the enemy Nexus.')
+# Thale and Morel still won 4 of 12 with the level-track buffs: both first forms did nothing when they arrived.
+add('beyond:thale', 'abilities', {"trigger": "on_summon", "effects": [{"op": "grant_keyword", "target": "all_allies", "keyword": "beyond:clue", "duration": "permanent"}]})
+PATCHES.append(('beyond:thale', 'text', "Level up: you've gathered 3 Clues.", "When summoned: Grant your allies Clue. Level up: you've gathered 3 Clues."))
+add('expansion1:morel', 'abilities', {"trigger": "on_summon", "effects": [{"op": "summon", "card": "expansion1:spore", "count": 2}, {"op": "add_counter", "counter": "spores", "amount": 2}]})
+PATCHES.append(('expansion1:morel', 'text', "When another ally dies: I get +1|+1. Level up: 5 Spores.", "When summoned: Summon 2 Spores. When another ally dies: I get +1|+1. Level up: 5 Spores."))

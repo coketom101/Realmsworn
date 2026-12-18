@@ -526,13 +526,25 @@
       "type": "unit",
       "cost": 3,
       "power": 3,
-      "health": 4,
+      "health": 6,
       "keywords": [
         "beyond:clue",
         "challenger"
       ],
-      "abilities": [],
-      "text": "Level up: you've gathered 3 Clues.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "beyond:clue",
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your allies Clue. Level up: you've gathered 3 Clues.",
       "champion": true,
       "level_up": {
         "counter": "clues",
@@ -552,8 +564,8 @@
       "name": "Thale, on the Trail",
       "type": "unit",
       "cost": 3,
-      "power": 4,
-      "health": 5,
+      "power": 5,
+      "health": 7,
       "keywords": [
         "beyond:clue",
         "challenger"
@@ -598,8 +610,8 @@
       "name": "Thale, Case Closed",
       "type": "unit",
       "cost": 3,
-      "power": 6,
-      "health": 6,
+      "power": 7,
+      "health": 8,
       "keywords": [
         "beyond:clue",
         "challenger"

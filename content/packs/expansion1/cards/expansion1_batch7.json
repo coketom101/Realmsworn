@@ -418,16 +418,27 @@
       "type": "unit",
       "cost": 4,
       "power": 5,
-      "health": 4,
+      "health": 6,
       "keywords": [
         "masquerade"
       ],
-      "abilities": [],
-      "text": "When one of your Masks shatters, add 1 Ruse. Level up: 4 Ruses.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "masquerade",
+              "target": "self",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon two Masks of me. When one of your Masks shatters, add 1 Ruse. Level up: 3 Ruses.",
       "champion": true,
       "level_up": {
         "counter": "ruses",
-        "at_least": 4,
+        "at_least": 3,
         "into": "expansion1:sabine_2"
       },
       "art": {
@@ -444,7 +455,7 @@
       "type": "unit",
       "cost": 4,
       "power": 6,
-      "health": 5,
+      "health": 7,
       "keywords": [
         "masquerade"
       ],
@@ -458,14 +469,24 @@
               "count": 2
             }
           ]
+        },
+        {
+          "trigger": "mask_shatters",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
         }
       ],
-      "text": "Round Start: Summon two Masks of me. When one of your Masks shatters, add 1 Ruse. Level up: 10 Ruses.",
+      "text": "Round Start: Summon two Masks of me. A Mask shatters: add 1 Ruse, 1 to the enemy Nexus. Level up: 7 Ruses.",
       "champion": true,
       "token": true,
       "level_up": {
         "counter": "ruses",
-        "at_least": 10,
+        "at_least": 7,
         "into": "expansion1:sabine_3"
       },
       "art": {
@@ -538,7 +559,7 @@
       "type": "unit",
       "cost": 4,
       "power": 8,
-      "health": 7,
+      "health": 9,
       "keywords": [
         "masquerade"
       ],

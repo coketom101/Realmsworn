@@ -324,8 +324,10 @@ CHAMPIONS = [
              GS(gem(), create(X + "gilded_mask"))),
         3: S("Guest List III", "Game Start: Create a Courtier of Smoke in hand and add 2 Ruses. When one of your Masks shatters, grant the real unit +2|+2.",
              GS(create(X + "courtier_of_smoke"), ctr("ruses", 2)), A("mask_shatters", buff("event_unit", 2, 2))),
-        4: S("Slippery Guests", "Your Masks have Elusive. Round Start: Your weakest ally summons a Mask of itself.",
-             A("ally_summoned", kw("event_unit", "elusive"), cond=[has_kw("mask")]),
+        # 4-star: was "Your Masks have Elusive", which kept Masks from blocking, her only defence (gameplay round 2,
+        # 2026-12-18: 4/12 Nightmare runs won with 3 stars, 1/12 with all).
+        4: S("Slippery Guests", "When one of your Masks shatters, heal your Nexus 1. Round Start: Your weakest ally summons a Mask of itself.",
+             A("mask_shatters", heal("own_nexus", 1)),
              RS(op("masquerade", target="weakest_ally", count=1), cond=[cmp(N("allies"), ">=", 1)])),
         5: S("Applause", "When one of your Masks shatters, grant your allies +1|+0 this round.",
              A("mask_shatters", temp("all_allies", 1, 0))),

@@ -686,3 +686,6 @@ check the code before relying on one.
 - Fixed: on Balanced, stars made you weaker (each counted as a whole enemy-threat power) and Champion's Call came on Round 3 (docs/balance/balanced_stars_2026-12-18.md, enemy rules 17, dial rule awake_powers). The Void War note above about both is out of date.
 - A level-1 champion with no stars wins only about 29% of Balanced Ashen Road runs (every 2nd champion, Easy AI). Balanced is opt-in for experienced players, but a new player who picks it meets a wall; not changed here.
 - The 1-star road with a max-star champion wins 93-94% on Balanced (target widened to 75-95%); raising its enemies would have hurt new players there.
+## Weak champions (2026-12-18)
+- Thale and Morel still win only 3-4 of 12 Nightmare Ashen runs at max stars after their buffs: their decks are plain units that enemy decks also use, so they need cards of their own (docs/balance/weak_champions_2026-12-18.md).
+- The Balanced Nightmare 9-10 enemy stats sit on a rounding cliff (0.72 -> 65%, 0.74 -> 50-52% won): tune that tier by its Nexus.

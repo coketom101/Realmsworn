@@ -1300,7 +1300,7 @@
       "type": "unit",
       "cost": 3,
       "power": 3,
-      "health": 3,
+      "health": 4,
       "champion": true,
       "keywords": [
         "expansion1:sporeburst"
@@ -1322,9 +1322,24 @@
               "type": "event_is_other"
             }
           ]
+        },
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:spore",
+              "count": 2
+            },
+            {
+              "op": "add_counter",
+              "counter": "spores",
+              "amount": 2
+            }
+          ]
         }
       ],
-      "text": "When another ally dies: I get +1|+1. Level up: 5 Spores.",
+      "text": "When summoned: Summon 2 Spores. When another ally dies: I get +1|+1. Level up: 5 Spores.",
       "level_up": {
         "counter": "spores",
         "at_least": 5,
@@ -1344,8 +1359,8 @@
       "name": "Morel, Mother of Spores",
       "type": "unit",
       "cost": 3,
-      "power": 3,
-      "health": 4,
+      "power": 4,
+      "health": 5,
       "champion": true,
       "token": true,
       "keywords": [
@@ -1391,8 +1406,8 @@
       "name": "Morel, the Rotwood",
       "type": "unit",
       "cost": 5,
-      "power": 5,
-      "health": 6,
+      "power": 6,
+      "health": 7,
       "champion": true,
       "token": true,
       "keywords": [
@@ -1465,8 +1480,8 @@
       "name": "Puffball",
       "type": "unit",
       "cost": 1,
-      "power": 1,
-      "health": 2,
+      "power": 2,
+      "health": 3,
       "keywords": [
         "expansion1:sporeburst"
       ],
@@ -1486,7 +1501,7 @@
       "type": "unit",
       "cost": 2,
       "power": 3,
-      "health": 2,
+      "health": 3,
       "keywords": [
         "expansion1:sporeburst"
       ],
@@ -1506,7 +1521,7 @@
       "type": "unit",
       "cost": 3,
       "power": 3,
-      "health": 4,
+      "health": 5,
       "keywords": [
         "expansion1:sporeburst"
       ],
@@ -1723,7 +1738,7 @@
       "name": "Gloom Cap",
       "type": "unit",
       "cost": 2,
-      "power": 1,
+      "power": 2,
       "health": 3,
       "keywords": [
         "expansion1:sporeburst"
@@ -1792,8 +1807,8 @@
       "name": "Shelf Fungus Knight",
       "type": "unit",
       "cost": 4,
-      "power": 3,
-      "health": 5,
+      "power": 4,
+      "health": 6,
       "keywords": [
         "expansion1:sporeburst",
         "tough"
@@ -2388,8 +2403,8 @@
       "name": "Rotwood Hulk",
       "type": "unit",
       "cost": 6,
-      "power": 6,
-      "health": 6,
+      "power": 7,
+      "health": 8,
       "keywords": [
         "expansion1:sporeburst",
         "overwhelm"

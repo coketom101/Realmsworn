@@ -7,7 +7,7 @@
       "type": "unit",
       "cost": 3,
       "power": 3,
-      "health": 4,
+      "health": 6,
       "champion": true,
       "keywords": [
         "expansion1:reprise"
@@ -45,7 +45,7 @@
       "type": "unit",
       "cost": 3,
       "power": 4,
-      "health": 5,
+      "health": 7,
       "champion": true,
       "token": true,
       "keywords": [
@@ -73,10 +73,10 @@
           ]
         }
       ],
-      "text": "When summoned and Round Start: Reprise your last spell, costing 1 less. Level up: You have Reprised 7 spells.",
+      "text": "When summoned and Round Start: Reprise your last spell, costing 1 less. Level up: You have Reprised 6 spells.",
       "level_up": {
         "counter": "reprises",
-        "at_least": 7,
+        "at_least": 6,
         "into": "expansion1:pascal_3"
       },
       "subtypes": [
@@ -94,7 +94,7 @@
       "type": "unit",
       "cost": 3,
       "power": 6,
-      "health": 7,
+      "health": 9,
       "champion": true,
       "token": true,
       "keywords": [
@@ -259,7 +259,7 @@
       "type": "unit",
       "cost": 2,
       "power": 3,
-      "health": 4,
+      "health": 5,
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -291,7 +291,7 @@
       "type": "unit",
       "cost": 3,
       "power": 3,
-      "health": 4,
+      "health": 5,
       "keywords": [
         "expansion1:reprise"
       ],
@@ -476,7 +476,7 @@
       "type": "unit",
       "cost": 1,
       "power": 3,
-      "health": 3,
+      "health": 4,
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -509,7 +509,7 @@
       "type": "unit",
       "cost": 2,
       "power": 3,
-      "health": 4,
+      "health": 5,
       "keywords": [
         "expansion1:reprise"
       ],

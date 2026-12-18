@@ -587,9 +587,9 @@
        "enemy_effects": 0.65
       },
       "nightmare_9_10": {
-       "enemy_nexus": 0.8,
-       "enemy_stats": 0.7,
-       "enemy_effects": 0.7
+       "enemy_nexus": 0.77,
+       "enemy_stats": 0.74,
+       "enemy_effects": 0.74
       },
       "stars_1_2": {
        "enemy_nexus": 1.25,

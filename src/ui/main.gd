@@ -1411,40 +1411,19 @@ func apply_settings():
 	_sync_cheerleader()
 	_sync_pet()
 
+const WINDOW_FIT = "res://src/ui/window_fit.gd"
+var _window = null
+func _window_part():
+	if _window == null:
+		_window = load(WINDOW_FIT).new(self)
+	return _window
+
 var _window_size_applied = "-"   # the window size last applied ("-": none yet)
 var edge_margins = [14, 14, 14, 14]   # the screen's margins now: left, top, right, bottom (tests read them)
 var _edge_timer = null
 
-# Keeps every screen clear of camera holes and rounded corners (SettingsModel.edge_margins). Runs when settings
-# change, when the window resizes and, on phones, every second (turning the phone round moves the camera hole
-# to the other side without changing the window size).
 func apply_edges():
-	if screen_root == null or not is_instance_valid(screen_root):
-		return
-	if is_inside_tree() and not get_viewport().size_changed.is_connected(apply_edges):
-		get_viewport().size_changed.connect(apply_edges)
-	if is_inside_tree() and OS.has_feature("mobile") and _edge_timer == null:
-		_edge_timer = Timer.new()
-		_edge_timer.wait_time = 1.0
-		_edge_timer.timeout.connect(apply_edges)
-		add_child(_edge_timer)
-		_edge_timer.start()
-	var settings = profile.get("settings", {}) if typeof(profile) == TYPE_DICTIONARY else {}
-	var safe = Rect2i()
-	var win = Vector2i.ZERO
-	var scale = 1.0
-	if is_inside_tree() and OS.has_feature("mobile"):
-		safe = DisplayServer.get_display_safe_area()
-		win = DisplayServer.window_get_size()
-		if win.x > 0:
-			scale = get_viewport().get_visible_rect().size.x / float(win.x)
-	var m = SettingsModel.edge_margins(settings, safe, win, scale, UITheme.touch)
-	if m == edge_margins and screen_root.get_theme_constant("margin_left") == m[0]:
-		return
-	edge_margins = m
-	var keys = ["margin_left", "margin_top", "margin_right", "margin_bottom"]
-	for i in range(4):
-		screen_root.add_theme_constant_override(keys[i], m[i])
+	return _window_part().apply_edges()
 
 
 # True when this is the game itself (its scene is the one the engine started), not a tool or a test that made
@@ -1453,84 +1432,21 @@ func apply_edges():
 func owns_window() -> bool:
 	return is_inside_tree() and get_tree().current_scene == self
 
-# The window mode to use: the saved choice, else full screen for the real game on a PC (Godot's own --windowed
-# switch asks for a window) and a window for tools.
 func window_mode(settings) -> String:
-	if settings.has("window_mode") or (owns_window() and not _asked_for_window()):
-		return SettingsModel.value(settings, "window_mode")
-	return "windowed"
+	return _window_part().window_mode(settings)
 
 static func _asked_for_window() -> bool:
 	var args = OS.get_cmdline_args()
 	return args.has("--windowed") or args.has("-w") or args.has("--resolution")
 
-# Window mode, window size, vsync and frame cap. Desktop only: phones and headless runs keep their own.
 func _apply_window(settings):
-	if DisplayServer.get_name() == "headless" or Engine.is_editor_hint() or OS.has_feature("mobile"):
-		return
-	var modes = {"windowed": DisplayServer.WINDOW_MODE_WINDOWED, "borderless": DisplayServer.WINDOW_MODE_FULLSCREEN,
-		"fullscreen": DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN}
-	var want = modes.get(window_mode(settings), DisplayServer.WINDOW_MODE_WINDOWED)
-	var now = DisplayServer.window_get_mode()
-	if want == DisplayServer.WINDOW_MODE_WINDOWED:
-		if now in [DisplayServer.WINDOW_MODE_FULLSCREEN, DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN]:
-			DisplayServer.window_set_mode(want)
-		# Only once the player picks a size, and then only when it changes (or the window leaves full screen),
-		# so a window resized by hand stays put and tools that size the window themselves are left alone.
-		# The real game opens its window at 1920x1080 (Thomas, 2026-12-06) until a size is picked; tools keep theirs.
-		var key = str(SettingsModel.value(settings, "window_size")) if settings.has("window_size") or owns_window() else ""
-		var size = SettingsModel.parse_size(key)
-		var changed = key != _window_size_applied or now != DisplayServer.WINDOW_MODE_WINDOWED
-		_window_size_applied = key
-		if changed and size != Vector2i.ZERO and now != DisplayServer.WINDOW_MODE_MAXIMIZED:
-			var screen = DisplayServer.screen_get_usable_rect(DisplayServer.window_get_current_screen())
-			size = SettingsModel.window_fit(size, screen.size)
-			if DisplayServer.window_get_size() != size:
-				DisplayServer.window_set_size(size)
-				DisplayServer.window_set_position(screen.position + (screen.size - size) / 2)
-	elif now != want:
-		DisplayServer.window_set_mode(want)
-	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if SettingsModel.value(settings, "vsync") else DisplayServer.VSYNC_DISABLED)
-	Engine.max_fps = SettingsModel.fps_limit(settings, TouchInput.is_phone())
-	if owns_window():
-		var win = get_window()
-		# Deferred, never inside the signal: size_changed fires in the middle of Godot's own window update
-		# (Window._update_viewport_size), and changing the content scale there let the rest of that update put the
-		# picture back where the old scale had it (squeezed between side bars), while clicks used the new scale. On a
-		# full-screen 1920x1080 PC everything was drawn 10% narrower and 96 px in, so clicks missed (0.40).
-		if not win.size_changed.is_connected(fit_window_shape):
-			win.size_changed.connect(fit_window_shape, CONNECT_DEFERRED)
-		fit_window_shape()
+	return _window_part()._apply_window(settings)
 
 # Fills the PC window whatever its shape (SettingsModel.desktop_fit): wide screens get a wider layout instead of
 # black bars at the sides. Runs when the window changes size or mode; a battle is laid out again for the new width.
 var layout_size = Vector2i(SettingsModel.LAYOUT_SIZE)   # the layout the window shows now (tests read it)
 func fit_window_shape(window_size = null):
-	var win = get_window() if is_inside_tree() else null
-	if window_size == null:
-		if win == null:
-			return
-		window_size = win.size
-	if UITheme.phone:
-		CardWidget.art_scale = 1.0   # phone pictures are small already (art pack): keep the layout-size tiers
-		fit_canvas()
-		return
-	var fit = SettingsModel.desktop_fit(window_size)
-	# screen pixels per layout pixel, so card pictures are picked for the size they are drawn on the screen
-	var base_size = SettingsModel.LAYOUT_SIZE if fit[1] else fit[0]
-	CardWidget.art_scale = max(1.0, min(float(window_size.x) / base_size.x, float(window_size.y) / base_size.y))
-	if win != null and owns_window():
-		var aspect = Window.CONTENT_SCALE_ASPECT_EXPAND if fit[1] else Window.CONTENT_SCALE_ASPECT_KEEP
-		if win.content_scale_aspect != aspect:
-			win.content_scale_aspect = aspect
-		var base = SettingsModel.LAYOUT_SIZE if fit[1] else fit[0]
-		if win.content_scale_size != base:
-			win.content_scale_size = base
-	if fit[0] == layout_size:
-		return
-	layout_size = fit[0]
-	if screen == "combat" and game != null:
-		_refresh.call_deferred()
+	return _window_part().fit_window_shape(window_size)
 
 # The phone layout (SettingsModel.phone_on) draws pages on a canvas SettingsModel.PHONE_HEIGHT tall, so they show
 # bigger on a phone; battles keep the 800 canvas (their table has a fixed height). Runs when the layout setting
@@ -1543,57 +1459,10 @@ func phone_board_wanted() -> bool:
 	return UITheme.phone and screen == "combat" and not (game != null and game.sandbox)
 
 func fit_canvas():
-	var pages = UITheme.phone and not PC_CANVAS.has(screen)
-	if pages != UITheme.phone_pages:   # into or out of a battle: its letters and buttons keep the PC sizes for now
-		UITheme.phone_pages = pages
-		TouchInput.min_button_h = SettingsModel.PHONE_BUTTON_H if pages else TouchInput.MIN_BUTTON_H
-		theme = UITheme.build()
-	# the phone board: a battle on the phone canvas (not the sandbox, whose tools drawer is a dense PC tool)
-	var battle = phone_board_wanted()
-	if battle != UITheme.phone_battle:
-		UITheme.phone_battle = battle
-		theme = UITheme.build()
-	var tall = SettingsModel.PHONE_HEIGHT if pages or battle else SettingsModel.LAYOUT_SIZE.y
-	if UITheme.phone and not pages and not battle and screen != "combat":
-		tall = SettingsModel.PHONE_TOOL_HEIGHT   # studio, sandbox, packs: the PC layout, a little bigger
-	var changed = TouchInput.base_height != tall
-	TouchInput.base_height = tall
-	if not is_inside_tree() or not (UITheme.phone or changed):
-		return
-	var win = get_window()
-	var shape = Vector2i(win.size)
-	if OS.has_feature("mobile"):
-		shape = DisplayServer.screen_get_size()
-		var turn = SettingsModel.screen_orientation(profile.get("settings", {}) if profile != null else {}, UITheme.phone)
-		if turn == "turn":
-			shape = Vector2i(win.size)   # the window follows the phone (sensor): its shape says which way up it is
-		elif (shape.x < shape.y) != (turn == "upright"):
-			shape = Vector2i(shape.y, shape.x)   # sideways (landscape) or upright (portrait), as Settings > Display asks
-	elif not UITheme.phone:
-		_set_upright(false)
-		if owns_window():
-			fit_window_shape()
-		elif win.content_scale_size != Vector2i.ZERO:
-			win.content_scale_size = TouchInput.layout_size(shape)
-		return
-	var want = TouchInput.layout_size(shape)
-	if upright_widen > want.x and TouchInput.upright_canvas(shape) and screen != "combat":
-		want = Vector2i(upright_widen, int(round(upright_widen * float(shape.y) / max(1, shape.x))))
-	win.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
-	if win.content_scale_size != want:
-		win.content_scale_size = want
-	layout_size = want
-	_set_upright(UITheme.phone and TouchInput.upright_canvas(shape))
+	return _window_part().fit_canvas()
 
-# The upright phone layout (Settings > Display "Screen", UITheme.upright): pages and the battle are drawn on a canvas
-# 600 wide and as tall as the screen allows. Turning the screen while a page shows draws that page again for its new
-# shape (a new screen is drawn anyway).
 func _set_upright(on):
-	if on == UITheme.upright:
-		return
-	UITheme.upright = on
-	if not _screen_changing and is_inside_tree():
-		_redraw_turned.call_deferred()
+	return _window_part()._set_upright(on)
 
 # Android: turn the screen as Settings > Display "Screen" asks (sideways = landscape, upright = portrait, turn = with
 # the phone). A PC window keeps its shape: with the phone layout a window taller than wide is upright.
@@ -1603,51 +1472,10 @@ var _orientation_applied = ""
 # they close (UI pass 5, 2026-12-11: the upright studio was drawn 1280 wide at a quarter of its size).
 const SIDEWAYS_TOOLS = ["studio", "sandbox", "packs"]
 func _apply_orientation(settings, phone_now):
-	var turn = SettingsModel.screen_orientation(settings, phone_now)
-	if phone_now and SIDEWAYS_TOOLS.has(screen):
-		turn = "sideways"
-	if turn == _orientation_applied or not OS.has_feature("mobile"):
-		return
-	_orientation_applied = turn
-	var to = {"sideways": DisplayServer.SCREEN_SENSOR_LANDSCAPE, "upright": DisplayServer.SCREEN_SENSOR_PORTRAIT,
-		"turn": DisplayServer.SCREEN_SENSOR}.get(turn, DisplayServer.SCREEN_SENSOR_LANDSCAPE)
-	DisplayServer.screen_set_orientation(to)
-	if is_inside_tree():
-		fit_canvas.call_deferred()
+	return _window_part()._apply_orientation(settings, phone_now)
 
-# The screen turned (or the window changed shape) under a page: draw what shows again for the new shape.
 func _redraw_turned():
-	if profile == null or screen_root == null:
-		return
-	match screen:
-		"combat":
-			if game != null:
-				_refresh()
-		"adventure":
-			if run != null:
-				show_run()
-		"settings":
-			menus.show_settings()
-			if menus.settings_screen != null:
-				menus.settings_screen.set_tab("display")
-		"menu":
-			menus.show_menu()
-		"champion":
-			menus.show_champions(menus.selected_champion)
-		"world_map":
-			menus.world_map().show()
-		"adventure_setup":
-			menus.adventure_setup().show()
-		"constellation":
-			menus.show_constellation(menus.selected_champion)
-		"quests":
-			menus.show_quests()
-		"modes":
-			menus.show_modes()
-		"tutorials":
-			menus.show_tutorials()
-		_:
-			pass   # other pages fit their new shape the next time they are drawn
+	return _window_part()._redraw_turned()
 
 # F11 or Alt+Enter: between full screen and a window (PC only). The choice is saved like the one in Settings.
 static func is_fullscreen_key(event) -> bool:
@@ -1657,16 +1485,7 @@ static func is_fullscreen_key(event) -> bool:
 	return (code == KEY_F11 and not event.alt_pressed) or (code in [KEY_ENTER, KEY_KP_ENTER] and event.alt_pressed)
 
 func toggle_fullscreen():
-	if OS.has_feature("mobile") or profile == null:
-		return
-	var settings = profile.get("settings", {})
-	profile["settings"] = settings
-	settings["window_mode"] = "borderless" if window_mode(settings) == "windowed" else "windowed"
-	SettingsModel.sync_legacy(settings)
-	save_profile()
-	_apply_window(settings)
-	if screen == "settings" and menus != null:
-		menus.show_settings()
+	return _window_part().toggle_fullscreen()
 
 func _input(event):
 	if _board != null and _board.feed_handed(event):

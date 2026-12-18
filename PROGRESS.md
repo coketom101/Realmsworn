@@ -5314,3 +5314,14 @@ Tests: tests/suites/ux_round_3.gd.
 - End-of-run reward list (src/ui/xp_results.gd): `_trim_list` measured overflow against `cols.size`, but a Control is never smaller than its minimum size, so it never saw any overflow and a sideways phone showed the NEXT line beside Start a new adventure. It now measures against the room the anchors give, and `trimmed()` (pure, tested) also grows the list back when a trim made before the rows wrapped left a gap.
 - `AdventureScreens.adventure_group` names at most three adventures, then "and n more" (an unlock of seven adventures ran to five lines).
 - Tests tests/suites/ux_round_4.gd. Sweeps: scroll_check of the end-of-run pages at 1280x800, 2400x1080 and 1080x2400 phone, 0 problems.
+
+
+## main.gd window part (2026-12-18)
+Refactor, no behaviour change (Thomas asked for a refactor of every area). main.gd's window and screen-shape code
+(apply_edges, window_mode, _apply_window, fit_window_shape, fit_canvas, _set_upright, _apply_orientation,
+_redraw_turned, toggle_fullscreen; about 200 lines) moved to src/ui/window_fit.gd; main keeps the vars and one-line
+forwarders, and signals still connect to the forwarders. tests/suites/window_1080p.gd reads the deferred
+size_changed connection from the new file. Checked: every suite that calls these functions, Python tests,
+tools/window_check.gd (its one failure, "a short press still enters the stop", happens on main too: the stop
+preview panel opens first since 2026-12-08), a short monkey run on PC and phone.
+

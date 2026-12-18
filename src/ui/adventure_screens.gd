@@ -1104,6 +1104,8 @@ func _on_give_up():
 # An item offer: the card as it would look with the item, with the item's name and text above it.
 # `beside` (sideways phone rewards, UI pass 10): the item's picture and words stand beside the card instead of
 # above it, so the three cards keep the page's height and line up at the top whatever the words' length.
+const SHOP_ITEM_LINES = 3   # phones: lines of an item's words above its card (wider on the sideways shop shelf)
+
 func _item_offer(parent, item_id, card_id, on_press, card_size, mark = "playable", icon_side = 72, beside = false, words_room = 0.0):
 	var it = db().items[item_id]
 	if beside and words_room > 0.0:
@@ -1153,7 +1155,7 @@ func _item_offer(parent, item_id, card_id, on_press, card_size, mark = "playable
 		# phones: wider lines, fewer of them; shrunk with the row (icon_side is 72 x its scale), or three upgrade
 		# choices of two versions each never fit one row on a sideways phone and the third went below the page
 		sub.custom_minimum_size.x = max(card_size.x, round(PHONE_ITEM_TEXT_W * clamp(icon_side / 72.0, 0.75, 1.0)))
-		sub.max_lines_visible = 3   # the rest on hold (the card's details name the whole item)
+		sub.max_lines_visible = SHOP_ITEM_LINES   # the rest on hold (the card's details name the whole item)
 		sub.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		sub.tooltip_text = it["text"]
 		sub.mouse_filter = Control.MOUSE_FILTER_PASS
@@ -1926,7 +1928,7 @@ func _result_chip(parent, tag, text, colour):
 	var l = ui._add_label(h, text, 13)
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var upright = UITheme.upright and UITheme.phone_pages
-	if text.length() > (70 if not upright else 40):
+	if text.length() > (70 if not upright else 24):   # upright: a 33-letter level reward beside the card ran 4 px off the page (UX round 7)
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		l.custom_minimum_size.x = 380 if not upright else 240   # fits the results hero at the 1280 layout (upright: 600)
 	else:

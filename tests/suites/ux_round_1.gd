@@ -12,7 +12,7 @@ func _adventure_ui():
 	return ui
 
 # A node of the page now on screen (pages swapped out wait for queue_free, and tests never see a frame).
-func _live(ui, node_name):
+func _live(ui, node_name) -> Variant:
 	for n in ui.screen_root.find_children(node_name, "", true, false):
 		var gone = false
 		var at = n

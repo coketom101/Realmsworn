@@ -1044,8 +1044,18 @@ func encounter_config():
 # run and needs nothing saved. An adventure with "node_effects": false rolls none (named effects still apply).
 const NO_EFFECT = "none"
 
+# The pool is worked out once per stop type and kept (_effect_pools): the map asks for every stop on every redraw,
+# and walking all powers took ~2 ms a stop (game feel 2026-12-18: a fifth of the time to open the map).
+var _effect_pools = {}
+
 func node_effect_pool(node_type):
 	var ids = adventure().get("node_effect_pool", [])
+	var key = "%s|%d|%s|%d|%d|%d" % [node_type, enemy_tuning(), adventure().get("nightmare", false), ids.hash(), db.powers.size(), db.get_instance_id()]
+	if not _effect_pools.has(key):
+		_effect_pools[key] = _node_effect_pool(node_type, ids)
+	return _effect_pools[key].duplicate()
+
+func _node_effect_pool(node_type, ids):
 	var out = []
 	if not ids.is_empty():
 		out = ids.filter(func(id): return db.powers.has(id))

@@ -311,6 +311,7 @@ func _ready():
 	menus = MenuScreens.new(self)
 	show_menu()
 	_start_updater()
+	_start_warmup.call_deferred()
 	if _smoke_test_wanted():
 		_smoke_test.call_deferred()
 
@@ -371,6 +372,18 @@ func _on_art_installed(ok, text):
 		show_menu()
 # In-game updates (src/update/): only for the real game (tests and tools keep their own save folders, and builds run
 # from the editor never install anything). The start-up check is skipped offline without a word.
+# The screens a player opens next compile on a worker thread while the menu is up (src/ui/script_warmup.gd), so the
+# first tap on Play, a champion or a battle doesn't stall. Only in the running game (warmup_live: null = owns_window()).
+const ScriptWarmup = preload("res://src/ui/script_warmup.gd")
+var warmup_live = null
+var warmup = null
+func _start_warmup():
+	if warmup != null or not is_inside_tree() or not (owns_window() if warmup_live == null else bool(warmup_live)):
+		return
+	warmup = ScriptWarmup.new()
+	warmup.name = "ScriptWarmup"
+	add_child(warmup)
+
 func _start_updater():
 	if save_root != "user://profiles" or _smoke_test_wanted() or DisplayServer.get_name() == "headless":
 		return
@@ -3045,8 +3058,16 @@ func _refresh():
 func _build_upright(layout):
 	return _screen_part()._build_upright(layout)
 
+# The page's usable width. Kept here, not in battle_screen.gd: menus ask for it too, and forwarding it made the first
+# menu compile the whole battle screen script (game feel 2026-12-18: ~0.36 s headless at start-up).
 func _content_w():
-	return _screen_part()._content_w()
+	var least = 960.0 if UITheme.phone_battle else 1280.0   # the phone board is laid out 600 tall (at least 960 wide)
+	if UITheme.upright:
+		least = float(SettingsModel.PHONE_HEIGHT)   # the upright layout: 600 wide
+	if UITheme.phone_pages and not UITheme.upright and is_inside_tree() and size.x >= 600.0:
+		least = size.x   # a sideways phone page is 600 tall and as wide as its shape: 1067 at 16:9 (the 1280 floor ran pages 165 px off it)
+	var w = size.x if is_inside_tree() and size.x >= least else least
+	return w - edge_margins[0] - edge_margins[2]
 
 func _table_w():
 	return _screen_part()._table_w()

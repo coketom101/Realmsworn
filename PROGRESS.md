@@ -5132,3 +5132,18 @@ Thomas: too many big units (cost 6-8) only said "deal 1 to all enemies" or "draw
 
 ## Release 2.6.7 (2026-12-13)
 - main.VERSION and project.godot config/version 2.6.7, notes in docs/releases/2.6.7.md (with the SYSTEM_REQUIREMENTS.md "For release notes" block). Holds PRs 349-449: UI passes 1-75 (PC, sideways and upright phones, scored 9.5 everywhere), gameplay engagement rounds 1-39 (enemy rules 8-16, unlock ladder, healer blessing/Train, shop showpiece, feats in reach, stop guide, Rime Matron rework) and game feel rounds 1-19. Thomas approved it on 12 Dec 22:59 UTC, to ship once engagement reached 9.5.
+
+## Game feel to 10, round 20 (2026-12-18)
+Thomas asked again for game feel (and every section's UX) at 10. Battles measured clean (tools/feel_probe.gd 1x: no
+cut moves, no early sounds, wait median 2.0 s), so this round went after the moments outside the battle and the pops
+the frame recorder still finds.
+- Menus answer the first tap at once: src/ui/script_warmup.gd compiles the screens a player opens next (world map,
+  adventure setup, battle screen and board, modes, constellation, relics, quests, stop and reward pages, settings,
+  cards, cosmetics, pets, Codex) on a worker thread a moment after the home menu shows (real game only,
+  main.warmup_live). main._content_w lives in main again (the home menu compiled the whole battle screen for it), and
+  AdventureRun.node_effect_pool keeps each stop type's pool. tools/screen_sweep.gd `warm`: Play 374 -> 58 ms, a
+  champion page 255 -> 90 ms, start a run 440 -> 290 ms (cloud PC, headless).
+- Landmarks sit in a slot like units, so they glide with their row (BattleFx.slide_landmarks) instead of popping, and
+  a new landmark lands by its cost like a summoned unit (BattleFx._land_new_landmarks): yours from the hand card,
+  an enemy's when its reveal flies to it (it used to sit on top of a unit through the whole reveal). The game waits
+  for the landing (BattleFx.landmarks_end). Tests tests/suites/menu_snappy.gd.

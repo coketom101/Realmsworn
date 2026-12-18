@@ -571,6 +571,10 @@ static func _collapses(s) -> bool:
 # Called on the new widgets straight away, before the first frame is drawn; play() lands the new values.
 static func hold(steps, widgets, orbs, more = {}):
 	var held = {}
+	var nl = more.get("new_lands", {})
+	for uid in nl:
+		if is_instance_valid(nl[uid]["w"]):
+			nl[uid]["w"].modulate.a = 0.0   # a new landmark is shown when it lands (_land_new_landmarks)
 	for s in steps:
 		if s["anim"] == "draw":
 			var hand = more.get("hand", [])
@@ -610,6 +614,73 @@ static func _redraw_sounds(steps, layer, sfx, names):
 		t.tween_interval(float(st[0]))
 		t.tween_callback(sfx.bind(st[1]))
 
+# A landmark new on the board lands as heavily as it costs, like a summoned unit (game feel 2026-12-18: it was simply
+# there, and an enemy's sat on top of its row's units through the whole reveal). Yours rises out of the hand card you
+# played; an enemy's waits for its reveal to fly to it.
+static func _land_new_landmarks(steps, layer, more, origin):
+	var nl = more.get("new_lands", {})
+	for uid in nl:
+		var e = nl[uid]
+		var w = e["w"]
+		if not is_instance_valid(w):
+			continue
+		var start = Rect2()
+		if int(e["side"]) == 0 and origin.get("card", "") == e["card"] and origin.has("rect"):
+			start = origin["rect"]
+		Weight.land(load("res://src/ui/battle_fx.gd"), layer, w, int(e["side"]), int(e["weight"]), landmark_at(steps, e), start)
+
+# When a new landmark starts to land: an enemy's once its reveal has flown to it, yours at once.
+static func landmark_at(steps, e) -> float:
+	if int(e["side"]) == 1:
+		for s in steps:
+			if s["anim"] == "reveal" and s.get("card", "") == e["card"]:
+				return float(s["at"]) + reveal_lead(int(s.get("weight", 0))) + REVEAL_FLY * 0.5
+	return 0.0
+
+# Seconds until the last new landmark has landed (the game waits for it like for the plan's own steps).
+static func landmarks_end(steps, new_lands) -> float:
+	var end = 0.0
+	for uid in new_lands:
+		end = max(end, landmark_at(steps, new_lands[uid]) + Weight.land_time(int(new_lands[uid]["weight"])))
+	return end
+
+# A card drawn somewhere else before this redraw starts there and glides to its new place when the board settles;
+# one that moves between the bench and the battle lane also grows or shrinks on the way. Units and landmarks alike
+# (each sits in its own slot, so the row doesn't lay it out again while it moves).
+static func _slide_home(w, old_rect: Rect2, settle_at: float):
+	if not is_instance_valid(w):
+		return
+	var now = w.get_global_rect()
+	var shift = old_rect.position - now.position
+	var grow = old_rect.size.x / now.size.x if now.size.x > 0 else 1.0
+	if shift.length() > 2.0 or abs(grow - 1.0) > 0.05:
+		var home = w.position
+		w.position = home + shift
+		var t = _tween(w).set_parallel(true)
+		t.tween_property(w, "position", home, 0.28).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT).set_delay(settle_at)
+		if abs(grow - 1.0) > 0.05:
+			# no hover while it grows or shrinks: the hover tween would fight over the scale
+			var filter = w.mouse_filter
+			w.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			w.pivot_offset = Vector2.ZERO
+			w.scale = Vector2(grow, grow)
+			t.tween_property(w, "scale", Vector2.ONE, 0.28).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT).set_delay(settle_at)
+			t.chain().tween_callback(func():
+				w.pivot_offset = w.size / 2
+				w.mouse_filter = filter)
+
+# Landmarks that moved in their row (a unit left it, one was added) glide there with the units (game feel
+# 2026-12-18: they popped to their new place, and vanished for a frame or two while the row was rebuilt).
+static func slide_landmarks(widgets: Dictionary, old_rects: Dictionary, steps: Array):
+	var settle_at = 0.0
+	for s in steps:
+		if s["anim"] == "settle":
+			settle_at = float(s["at"])
+	for uid in widgets:
+		if old_rects.has(uid):
+			_slide_home(widgets[uid], old_rects[uid], settle_at)
+
+
 # host: a node in the tree to own the tweens; layer: a full-screen Control for ghosts and bursts;
 # widgets: uid -> CardWidget now on the board; old_rects: uid -> global Rect2 from the previous render;
 # orbs: [your Nexus orb, enemy Nexus orb]; make_card: Callable(card_id, size) -> a CardWidget for ghosts.
@@ -640,31 +711,13 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 		if s["anim"] == "settle":
 			settle_at = float(s["at"])
 	for uid in widgets:
-		var w = widgets[uid]
-		if is_instance_valid(w) and old_rects.has(uid):
-			var now = w.get_global_rect()
-			var shift = old_rects[uid].position - now.position
-			# a unit that moves between the bench and the battle lane also changes size: it grows or shrinks on the way
-			var grow = old_rects[uid].size.x / now.size.x if now.size.x > 0 else 1.0
-			if shift.length() > 2.0 or abs(grow - 1.0) > 0.05:
-				var home = w.position
-				w.position = home + shift
-				var t = _tween(w).set_parallel(true)
-				t.tween_property(w, "position", home, 0.28).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT).set_delay(settle_at)
-				if abs(grow - 1.0) > 0.05:
-					# no hover while it grows or shrinks: the hover tween would fight over the scale
-					var filter = w.mouse_filter
-					w.mouse_filter = Control.MOUSE_FILTER_IGNORE
-					w.pivot_offset = Vector2.ZERO
-					w.scale = Vector2(grow, grow)
-					t.tween_property(w, "scale", Vector2.ONE, 0.28).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT).set_delay(settle_at)
-					t.chain().tween_callback(func():
-						w.pivot_offset = w.size / 2
-						w.mouse_filter = filter)
+		if old_rects.has(uid):
+			_slide_home(widgets[uid], old_rects[uid], settle_at)
 	# a champion about to level up shows its old face until the flip
 	for s in steps:
 		if s["anim"] == "level_up" and is_instance_valid(widgets.get(s["uid"])):
 			_old_face(widgets[s["uid"]], s, make_card)
+	_land_new_landmarks(steps, layer, more, origin)
 	# the dead first: their ghosts stand where they were until they fall, so a unit that dies in this move (an
 	# Ephemeral attacker, a Volley blade, an attacker killed by its blocker) can still be seen charging in
 	var ghosts = {}
@@ -1002,6 +1055,12 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 							if st["anim"] == "summon" and st.get("card", "") == s["card"] and int(st.get("side", 0)) == 1 and is_instance_valid(widgets.get(st["uid"])):
 								goal = widgets[st["uid"]]
 								break
+						if goal == null:
+							var nl = more.get("new_lands", {})
+							for uid in nl:
+								if nl[uid]["card"] == s["card"] and int(nl[uid]["side"]) == 1 and is_instance_valid(nl[uid]["w"]):
+									goal = nl[uid]["w"]   # a landmark: the reveal flies to its place
+									break
 						if goal == null and is_instance_valid(more.get("stack")):
 							goal = more["stack"].card_for(s["card"])   # a spell: the reveal lands on its stack card
 						_show_reveal(layer, c, at, center, goal, int(s.get("weight", 0)), more.get("sfx", Callable()))

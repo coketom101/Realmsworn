@@ -413,7 +413,13 @@ func _landmark_card(parent, l, side, card_size):
 	info.erase("cost")
 	if _is_target(l["uid"]):
 		info["status"] = ["(valid target)"]
-	ui.target_widgets[l["uid"]] = _card_widget(parent, _tile_info(info, side), "target" if _is_target(l["uid"]) else "none", card_size, true,
+	# in a fixed slot like a unit, so the settle can glide it to a new place in its row (BattleFx.slide_landmarks)
+	var slot = Control.new()
+	slot.custom_minimum_size = card_size
+	slot.size = card_size
+	slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(slot)
+	ui.target_widgets[l["uid"]] = _card_widget(slot, _tile_info(info, side), "target" if _is_target(l["uid"]) else "none", card_size, true,
 		_on_landmark.bind(l["uid"]), Main.CardView.details(ui.game, side, l["card"]))
 
 # [{"a": attacker uid, "b": blocker uid or -1, "side": attacking side}] in lane order, or [] when there is no fight.

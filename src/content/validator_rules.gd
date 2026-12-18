@@ -16,8 +16,54 @@ func _init(card_db):
 	for k in db.keywords:
 		keyword_ids[k] = true
 
+# Fail closed: a script error while an entry is checked (a field of a type no check expected) would stop that check
+# half way and could pass the entry. ScriptTrap counts engine errors raised on the checking thread; validate()
+# refuses the entry when the count moved (tests/suites/validator_fuzz.gd keeps the count at 0 for wrong types).
+class ScriptTrap extends Logger:
+	var count = 0
+	var thread = -1
+	func _log_error(_function, _file, _line, _code, _rationale, _editor_notify, _error_type, _backtraces):
+		if thread != -1 and OS.get_thread_caller_id() == thread:
+			count += 1
+	func _log_message(_message, _error):
+		pass
+
+static var _trap = null
+
+static func trap() -> ScriptTrap:
+	if _trap == null:
+		_trap = ScriptTrap.new()
+		OS.add_logger(_trap)
+	return _trap
+
 func _err(msg):
 	errors.append("%s: %s" % [where, msg])
+
+# Type-safe reads for untrusted entries (the checks below read many optional fields; a field of the wrong type is
+# an error, never a script error that would stop the check half way and pass the entry).
+func _list_of(e, key, label = "") -> Array:
+	if typeof(e) != TYPE_DICTIONARY or not e.has(key):
+		return []
+	if typeof(e[key]) != TYPE_ARRAY:
+		_err("%s must be a list" % (label if label != "" else key))
+		return []
+	return e[key]
+
+func _dict_of(e, key, label = "") -> Dictionary:
+	if typeof(e) != TYPE_DICTIONARY or not e.has(key):
+		return {}
+	if typeof(e[key]) != TYPE_DICTIONARY:
+		_err("%s must be an object" % (label if label != "" else key))
+		return {}
+	return e[key]
+
+func _text_of(e, key, label = "") -> String:
+	if typeof(e) != TYPE_DICTIONARY or not e.has(key) or e[key] == null:
+		return ""
+	if typeof(e[key]) != TYPE_STRING and typeof(e[key]) != TYPE_STRING_NAME:
+		_err("%s must be text" % (label if label != "" else key))
+		return ""
+	return str(e[key])
 
 # Pack images: "images/<name>.<png|jpg|jpeg|webp>", lowercase letters, digits, _ and -; nothing outside the pack.
 static func valid_image_path(path):
@@ -158,7 +204,8 @@ func _loops(id, nodes, key, state):
 	if state.get(id, 0) == 2 or not nodes.has(id):
 		return false
 	state[id] = 1
-	for nxt in nodes[id].get(key, []):
+	var links = nodes[id].get(key, []) if typeof(nodes[id]) == TYPE_DICTIONARY else []
+	for nxt in links if typeof(links) == TYPE_ARRAY else []:
 		if _loops(nxt, nodes, key, state):
 			return true
 	state[id] = 2
@@ -169,10 +216,13 @@ func _abilities(list, extra):
 		_err("abilities must be a list")
 		return
 	for a in list:
+		if typeof(a) != TYPE_DICTIONARY:
+			_err("an ability must be an object")
+			continue
 		if not Vocab.TRIGGERS.has(a.get("trigger", "")):
 			_err("unknown trigger " + str(a.get("trigger")))
 		_conditions(a.get("conditions", []), extra, 0)
-		for key in a.get("restriction", {}):
+		for key in _dict_of(a, "restriction"):
 			if not Vocab.RESTRICTIONS.has(key) or not _is_int(a["restriction"][key]) or int(a["restriction"][key]) < 1:
 				_err("bad restriction " + str(key))
 		if typeof(a.get("effects")) != TYPE_ARRAY or a["effects"].is_empty():
@@ -185,6 +235,9 @@ var _picks = 0  # how many targets the spell being checked picks (chosen2, chose
 func _effects(list, extra, depth, card_target):
 	if depth > MAX_DEPTH:
 		_err("effects nested too deeply")
+		return
+	if typeof(list) != TYPE_ARRAY:
+		_err("effects must be a list")
 		return
 	for e in list:
 		if typeof(e) != TYPE_DICTIONARY or not Vocab.OPS.has(e.get("op", "")):
@@ -203,6 +256,8 @@ func _effects(list, extra, depth, card_target):
 			_param(spec["params"][name], e[name], extra, depth)
 		for key in ["target", "holder"]:
 			var aim = e.get(key, "")
+			if typeof(aim) != TYPE_STRING:
+				continue   # _param already reported a target that is not a word
 			if aim == "chosen" and card_target == "":
 				_err("'chosen' needs a spell with a target")
 			elif aim in ["chosen2", "chosen3", "all_chosen"] and _picks < {"chosen2": 2, "chosen3": 3, "all_chosen": 2}[aim]:
@@ -216,6 +271,9 @@ func _effects(list, extra, depth, card_target):
 func _conditions(list, extra, depth):
 	if depth > MAX_DEPTH:
 		_err("conditions nested too deeply")
+		return
+	if typeof(list) != TYPE_ARRAY:
+		_err("conditions must be a list")
 		return
 	for c in list:
 		if typeof(c) != TYPE_DICTIONARY or not Vocab.CONDITIONS.has(c.get("type", "")):

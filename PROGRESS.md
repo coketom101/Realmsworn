@@ -5369,3 +5369,13 @@ guided_tutorial_codex, tutorial_coach, classic_card_library_0_24, and tools/tuto
 - Dial steps may carry `tier_ramp` {tier id: level} (PowerDials.ramped): the step's own numbers for that tier grow in with the run champion's level. The Balanced enemies step ramps the 1-2 star tier (enemy Nexus x1.25, stats/effects x1.3) to level 15. main freezes the dials with main._run_champion_level(); simulate_adventure.gd uses `level=`.
 - Ashen Road Balanced level 1/10/15/20/30: 71.1 (whole roster) / 81.2 / 76.4 / 77.1 / 80.6%. Report docs/balance/balanced_first_roads_2026-12-18.md; tests tests/suites/balanced_first_roads.gd.
 
+
+## Content checker never passes a broken entry (2026-12-18, thread "Rate every part of the game and fix weak spots")
+- A mutation fuzz (every field of real entries of every pack kind swapped for numbers, text, lists, objects, null)
+  found 79 places where the in-game validator (src/content/validator*.gd) hit a script error on a field of the wrong
+  type. Godot then stops that check half way and validate() returned no errors, so some broken pack or studio
+  entries loaded (a keyword with `"abilities": [5]` passed and would break battles later).
+- Every spot now gives a readable error (shared readers `_list_of`, `_dict_of`, `_text_of` in validator_rules.gd).
+  As a net, validate() refuses any entry whose check raised an engine error on its thread
+  (Validator.ScriptTrap, an OS logger): "could not be fully checked (a field has the wrong type)".
+- After the fix: about 650,000 fuzzed checks over six seeds with 0 script errors; full test run 64,294 checks, 0 failures. Tests tests/suites/validator_fuzz.gd.

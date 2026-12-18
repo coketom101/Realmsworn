@@ -989,8 +989,11 @@ def validate_power_dials(entries, keyword_ids):
                     errs.append(f"{sid}: tiers names an unknown difficulty tier {tid}")
                 elif not isinstance(nums, dict) or any(nk not in TIER_KEYS or not isinstance(nv, (int, float)) for nk, nv in nums.items()):
                     errs.append(f"{sid}: tiers.{tid} takes numbers for {', '.join(TIER_KEYS)}")
+            ramp = st.get("tier_ramp", {})
+            if not isinstance(ramp, dict) or any(rk not in (st.get("tiers") or {}) or not isinstance(rv, int) or not 2 <= rv <= 50 for rk, rv in ramp.items()):
+                errs.append(f"{sid}: tier_ramp is {{tier id: level 2-50}} for tiers this step has numbers for")
             for k in st:
-                if k not in ("id", "name", "order", "description", side, "strength", "tiers"):
+                if k not in ("id", "name", "order", "description", side, "strength", "tiers", "tier_ramp"):
                     errs.append(f"{sid}: unknown field {k} (a {side} dial's numbers go in its \"{side}\" block)")
             if "strength" in st and (side != "enemy" or not isinstance(st["strength"], (int, float)) or not 0.1 <= st["strength"] <= 10):
                 errs.append(f"{sid}: strength is a number from 0.1 to 10 on enemy dials only")

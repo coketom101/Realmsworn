@@ -39,6 +39,10 @@ extends RefCounted
 # dials (any time) applies from the next battle and saved battles replay with their own numbers. Battles saved
 # before the dials have no "power_dials" and keep their Power Fantasy level.
 # The Power Fantasy preset must resolve to exactly today's Story level with Weaker enemies (tests/suites/power_dials.gd).
+# A step may carry "tier_ramp" {tier id: level} (2026-12-18, gameplay round 4): its own numbers for that tier grow in
+# with the champion's level, nothing at level 1 and in full from that level (resolve's champion_level; -1 = unknown =
+# in full). Balanced's first roads use it so a fresh champion meets the plain Balanced enemy and a levelled one the
+# tougher tier (level 1 on the Ashen Road won 35% with the tier in full, 69% without).
 
 const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
 
@@ -159,7 +163,7 @@ static func matching_preset(db, picked) -> String:
 
 # The frozen battle block for a choice (see the header): {"preset", "name", "steps", "player", "enemy",
 # "strength", "reward_bonus"}. JSON-safe. Returns {} for the classic choice (no dials).
-static func resolve(db, picked_choice, tier_id = "") -> Dictionary:
+static func resolve(db, picked_choice, tier_id = "", champion_level = -1) -> Dictionary:
 	if typeof(picked_choice) != TYPE_DICTIONARY or str(picked_choice.get("preset", "")) == CLASSIC:
 		return {}
 	var picked = picked_choice.get("steps", {})
@@ -174,7 +178,7 @@ static func resolve(db, picked_choice, tier_id = "") -> Dictionary:
 			continue
 		# A step's own numbers for this difficulty tier ("tiers": {tier id: {TIER_INFO key: n}}; phase 5 tuning).
 		if str(tier_id) != "" and typeof(st.get("tiers")) == TYPE_DICTIONARY and typeof(st["tiers"].get(tier_id)) == TYPE_DICTIONARY:
-			step_tier = merge_tier(step_tier, st["tiers"][tier_id])
+			step_tier = merge_tier(step_tier, ramped(st, tier_id, champion_level))
 		var side_name = str(d.get("side", "player"))
 		var block = st.get(side_name, {})
 		# Advanced numbers: your own values for this dial's numbers replace the step's.
@@ -224,6 +228,22 @@ static func resolve(db, picked_choice, tier_id = "") -> Dictionary:
 		out["tier"] = str(tier_id)
 		if not is_equal_approx(float(tier.get("gold", 1.0)), 1.0):
 			out["gold_mult"] = float(tier["gold"])
+	return out
+
+# A step's numbers for a tier, eased toward no change while the champion is below the step's tier_ramp level:
+# multipliers move toward 1 and added gems or keyword boosts toward 0, in a straight line from level 1 (none) to the
+# ramp level (all of it).
+static func ramped(st, tier_id, champion_level) -> Dictionary:
+	var nums = st["tiers"][tier_id]
+	var ramp = st.get("tier_ramp", {})
+	var full = int(ramp.get(tier_id, 0)) if typeof(ramp) == TYPE_DICTIONARY else 0
+	if full <= 1 or champion_level < 1 or champion_level >= full:
+		return nums
+	var f = float(champion_level - 1) / float(full - 1)
+	var out = {}
+	for k in nums:
+		var adds = str(k).ends_with("_gems") or str(k).ends_with("_keywords")
+		out[k] = round(float(nums[k]) * f) if adds else 1.0 + (float(nums[k]) - 1.0) * f
 	return out
 
 # The difficulty tiers (content entry with "tiers": [{id, name, min, max, nightmare}]) in order.

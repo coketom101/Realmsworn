@@ -9,6 +9,7 @@ const DialText = preload("res://src/ui/dial_text.gd")
 const AIPlayer = preload("res://src/ai/ai_player.gd")
 const SaveSystem = preload("res://src/save/save_system.gd")
 const UserDirMigration = preload("res://src/save/user_dir_migration.gd")
+const BattleFreeze = preload("res://src/save/battle_freeze.gd")
 const CardView = preload("res://src/ui/card_view.gd")
 const AdventureRun = preload("res://src/adventure/adventure_run.gd")
 const Journeys = preload("res://src/progression/journeys.gd")
@@ -124,6 +125,7 @@ const DIM_COLOR = Color(0.62, 0.58, 0.72)
 const PROMPT_COLOR = Color("#e2b85a")
 
 var db
+var live_db = null   # the real database while a battle plays on its own kept content (db is then its copy; BattleFreeze)
 var game
 var ai
 var saves
@@ -442,6 +444,7 @@ func set_mood(mood):
 # Rebuilds the card database from the base pack plus the player's own pack. Entries that fail
 # validation are left out and reported. Returns the problem list, or null if base content is broken.
 func reload_content() -> Variant:
+	live_db = null
 	var fresh = CardDB.new()
 	packs = PackManager.new(packs_root, bundled_packs_root)
 	# base content and the bundled packs come from user://content_cache when nothing changed (src/content/content_cache.gd)
@@ -903,16 +906,29 @@ func start_run_battle():
 	# Rules version (Combat.RULES): a battle saved part-way before versioning was played under rules 1.
 	if not run.state["combat"].has("rules"):
 		run.state["combat"]["rules"] = 1 if not run.state["combat"].get("history", []).is_empty() else Combat.RULES
-	var cfg = run.encounter_config()
+	# The battle plays on the set-up and content it started with (src/save/battle_freeze.gd), so one saved half way
+	# carries on after an update; while kept content differs from today's, db is the battle's own copy.
+	leave_battle_db()
+	var frozen = BattleFreeze.prepare(run, db)
+	if frozen["db"] != db:
+		live_db = db
+		db = frozen["db"]
+	var cfg = frozen["config"]
+	if run.state["combat"]["history"].is_empty():
+		cfg = BattleFreeze.keep(run, db, cfg)   # a new battle keeps what it starts with
 	game = Combat.new(db, run.state["combat"]["seed"])
 	game.setup(cfg)
 	for action in run.state["combat"]["history"]:
 		if not game.apply(action):
 			push_warning("Saved battle could not be replayed; restarting it.")
+			leave_battle_db()
+			BattleFreeze.forget(run)
+			run.record_combat([])
+			cfg = BattleFreeze.keep(run, db, run.encounter_config())
 			game = Combat.new(db, run.state["combat"]["seed"])
 			game.setup(cfg)
-			run.record_combat([])
 			break
+	BattleFreeze.keep(run, db, cfg)   # a battle saved half way before this keeps its content from now on
 	ai = AIPlayer.new(cfg["enemy"].get("personality", "midrange"), ai_level(cfg["enemy"]), cfg["enemy"].get("ai_weights", {}))
 	ai_token += 1
 	if run.state.has("guided"):   # the guided adventure coaches its battles like lessons
@@ -934,6 +950,12 @@ func start_run_battle():
 	inspect_text = "Hover over any card to see its details."
 	_reset_selection()
 	_advance()
+
+# Back to the real database once a battle that played on its own kept content is off the screen.
+func leave_battle_db():
+	if live_db != null:
+		db = live_db
+		live_db = null
 
 # The two sides of an adventure battle's VS intro: your champion with its region's picture, the enemy by the
 # stop's name with the adventure's own painting (taken while the map is still the screen).
@@ -1059,6 +1081,7 @@ func start_game(id, seed_value = -1):
 
 # Starts a battle from any encounter-shaped config (studio playtests use this directly).
 func start_config(enc, seed_value = -1):
+	leave_battle_db()   # not a run battle: today's content
 	_reset_animation_memory()
 	battle_serial += 1
 	plates_lit = [false, false]
@@ -2848,6 +2871,8 @@ func font_trim_due() -> bool:
 	return due
 
 func _clear_screen():
+	if screen != "combat":
+		leave_battle_db()
 	close_run_viewer()
 	# the full card view belongs to the screen it was opened on: a new screen closes it (UX round 1: the upright
 	# card library's card view stayed over every later page); the same screen's redraws (a battle's) keep it

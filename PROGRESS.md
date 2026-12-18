@@ -5192,3 +5192,20 @@ Tests: tests/suites/ux_round_1.gd.
   signature slot, saved relic builds) <- progression.gd (adventure results, reward slots, champion test bench). A sorted
   line diff against the old file shows only the new section headers. No behaviour change; TEST_FILTER progress,
   prestige, relic, treasure, bench, mastery and journey pass.
+
+## Half-played battles after updates (2026-12-18)
+Thomas picked item 3 of the 18 Dec improvement list. A saved battle is its seed plus its moves; when an update changed
+anything the battle used, the moves no longer fitted and it started again from turn 1 (every release since 0.50).
+- src/save/battle_freeze.gd: when an adventure battle starts, run.state["combat"] keeps its set-up ("config", what
+  AdventureRun.encounter_config gave, in save-file form) and every content entry that set-up reaches ("content":
+  cards, items, powers, relics, keywords, decks, followed through each entry's own ids: level-up forms, made cards,
+  transforms). About 12 kB a battle (a run save of 28 kB). encounter_config returns the kept set-up while the battle
+  is on, so undo and match records use it too.
+- main.start_run_battle: kept content that still matches today's is used as it is. When any entry differs, the battle
+  plays on BattleFreeze.battle_db (the card database with the battle's entries laid over, derived cards rebuilt from
+  them) and main.db is that copy while the battle is on screen (main.live_db holds the real one; _clear_screen puts it
+  back for any other screen). A move that still does not fit restarts the battle on today's content, kept again.
+- Imported saves (Settings > Saves) never bring kept content: those battles replay on the game's own content.
+- Checked with real saves: 15 battles saved in 2.6.6 and 14 in this version carry on unchanged; 12 saved in 2.4 (with
+  this change on top) resumed on today's content: before, 9 played differently and 3 restarted; now 11 carry on exactly
+  and one restarts (an engine change, KNOWN_ISSUES). Tests tests/suites/battle_freeze.gd.

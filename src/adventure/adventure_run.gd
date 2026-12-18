@@ -915,6 +915,9 @@ func _cast_boss_pool():
 # ---------- combat ----------
 # Builds the Combat.setup() config for the current battle node.
 func encounter_config():
+	# A battle that has started keeps its set-up (src/save/battle_freeze.gd, kept by main.start_run_battle).
+	if typeof(state.get("combat", {}).get("config")) == TYPE_DICTIONARY:
+		return state["combat"]["config"].duplicate(true)
 	var n = current_node()
 	# An event's optional fight (src/adventure/wayfarers.gd) brings its own enemy.
 	var fight = state.get("fight", {})

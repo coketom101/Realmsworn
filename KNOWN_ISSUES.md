@@ -4,8 +4,9 @@
 - Not yet confirmed on real hardware: the Light (OpenGL) graphics engine and haptics on a phone, the upright phone
   layout, Save to file through Android's file picker, the PC in-game update with its art and music, and the 2.6.7
   changes. Every one of these passes its automated check in the cloud (tools/ named in CLAUDE.md).
-- A battle left half way restarts from its start after an update that changed the content it uses: the saved moves
-  are replayed against the new content, and the run itself carries on (battles do not freeze their content).
+- A battle left half way keeps the cards, powers and set-up it started with (since 2026-12-18), so an update no
+  longer restarts it. Battles saved by 2.6.7 or older still replay on the new content the first time, and an engine
+  change that is not gated by the rules version can still restart one ("Half-played battles after updates" below).
 - Enemy AI (all levels) plans one round at most: it plans the round's mana, combat tricks and lethal, but no combo
   across rounds. It never reads your hidden cards (tested).
 - Balanced power setting: star powers add more enemy threat than they give (base roster 51% wins with every star,
@@ -33,7 +34,7 @@ check the code before relying on one.
 - Level-ups apply to units on board only (not hand/deck), checked after an action finishes.
 - Cards that do not fit in a full hand (created or returned equipment) are lost. This is the intended rule (like drawing into a full hand), not a bug.
 - Balance of the new cards and encounter is untested.
-- Resuming a battle replays its saved actions. If content changed since the save, a replay can fail; the battle then restarts from its start (same seed).
+- Resuming a battle replays its saved actions. Since 2026-12-18 an adventure battle keeps the cards, powers and set-up it started with (src/save/battle_freeze.gd), so a content update no longer changes or restarts it; an engine change that is not gated by the rules version still can (see "Half-played battles after updates" below).
 - AI-vs-AI simulation of The Ashen Road wins about 27-36% of runs (most losses at the boss). A human should do better, but balance is untested with players.
 - Animations (0.27) come from comparing two renders, so moves the enemy makes at Speed: instant animate together. Quick Attack strikes are shown at the same moment as the blocker's strike back. Spells that resolve show their card; a spell that fizzles shows nothing. Played landmarks and equipment have no animation of their own.
 - The AI scores effect data heuristically. Win conditions (win_game effects) count in its evaluation, raise the worth of the units and landmarks that hold them on either side, and Normal tries its best plays on a copy to see their progress; it still has no plan that spans several rounds.
@@ -665,3 +666,10 @@ check the code before relying on one.
 - Under Power Fantasy 3- and 5-star roads stay near 100% at every Ascent level; the ladder bites from 7-star roads and Nightmares, where the road rule puts A11-20. Measured with easy AI and 72 of the champions, 2 runs each.
 - Power Fantasy Nightmares at A0 read about 88% with `spread` (the feel pass's 62% used shared seeds). Left as they are; raise them with `enemy_scaling_from {"8": ...}` if wanted.
 - The Balanced 3-4 star step (x1.1) was set from a single Undercity sweep (92.4% before), not re-measured after.
+
+## Half-played battles after updates (2026-12-18)
+- A battle keeps the content it started with only from the version that has this on. A battle left half way in 2.6.7 or older replays on the new content the first time (as before: it may play differently or restart) and keeps its content from then on.
+- Picks from a whole pool ("a random 2-cost spell", "a random follower") read today's cards, so a battle that makes one after an update can get a card it could not have got before.
+- Engine changes that are not gated by Combat.RULES still break replays: of 12 battles saved in 2.4, 11 carried on unchanged and one (Tokiko) restarted because an enemy move from 2.4 is no longer allowed by today's engine.
+- While a battle plays on its own copy of the cards, its screens show those cards (the old text and numbers), the rest of the game shows today's. The copy goes when the battle leaves the screen.
+- Match history replays (Battles > History) still use today's content: they keep their set-up but not their cards.

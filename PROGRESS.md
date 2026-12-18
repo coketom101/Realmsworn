@@ -5341,3 +5341,12 @@ tools/stop_popup_check.gd, tools/world_map_start_check.gd and monkey runs on PC 
 - The six weakest champions on Nightmare Ashen Road (max stars, Power Fantasy) got buffs only (tools/champion_buffs_list.py "Gameplay round 2"): +5 starting Nexus at level 19 and Regen +2 at level 22 for all six, sturdier forms and deck units, Sabine summons two Masks of herself and levels at 3/7 Ruses, Raskol's levelled forms hit the Nexus harder, Morel summons Spores, Thale grants Clue. Sabine's 4-star no longer gives Masks Elusive (they could not block). 12 runs each: 17 -> 35 of 72 won.
 - Nightmare first-battle deck-outs: already rare (12 of 340 lost runs), nothing changed.
 - Balanced Nightmare 9-10 enemy tier: Nexus 0.77, stats/effects 0.74 (hardest loop scenario 65.5% -> 52.3% after the AI rework). Report docs/balance/weak_champions_2026-12-18.md.
+
+## main.gd lessons and puzzles part (2026-12-18)
+Refactor, no behaviour change. main.gd's lesson, guided adventure and puzzle code (14 functions, about 230 lines:
+start_tutorial, next_lesson_id, on_tutorial_continue, _tutorial_panel, coach_target, start/skip_guided_tutorial,
+guided_to_tour, reset_tutorial, start_puzzle, next_puzzle, puzzle_hint, _puzzle_chip, _on_puzzle_hint) moved to
+src/ui/tutorial_flow.gd; main keeps the state and one-line forwarders. Checked: tutorial_redo, puzzles,
+guided_tutorial_codex, tutorial_coach, classic_card_library_0_24, and tools/tutorial_check.gd with real taps on PC
+(1920x1080) and phone (2400x1080 touch), 0 failures each.
+

@@ -1,6 +1,6 @@
 # Known issues and limits
 
-## Open now (checked 2026-12-18 against 2.6.7)
+## Open now (checked 2026-12-18 evening against main after PR 472)
 - Not yet confirmed on real hardware: the Light (OpenGL) graphics engine and haptics on a phone, the upright phone
   layout, Save to file through Android's file picker, the PC in-game update with its art and music, and the 2.6.7
   changes. Every one of these passes its automated check in the cloud (tools/ named in CLAUDE.md).
@@ -9,10 +9,14 @@
   change that is not gated by the rules version can still restart one ("Half-played battles after updates" below).
 - Enemy AI (all levels) plans one round at most: it plans the round's mana, combat tricks and lethal, but no combo
   across rounds. It never reads your hidden cards (tested).
-- Balanced power setting: star powers add more enemy threat than they give (base roster 51% wins with every star,
-  54% with none), and Champion's Call sleeps until Round 3 there. Power Fantasy (the default) is not affected.
-- Weakest champions in the latest sweeps: Vael'Kor, Gorvax and Lyss on Balanced; Mabyn, Kragmaw, Pascal, Ondine,
-  Raskol and Harrow in Nightmares, where a few first battles still end with the player out of cards.
+- Balanced power setting: every road is inside its target in the bot sims since 2026-12-18 (enemy rules 17: every
+  star helps; Champion's Call on Round 1; first roads grow tougher with champion level), but no person has played
+  Balanced yet. Measured in docs/balance/balanced_stars_2026-12-18.md and balanced_first_roads_2026-12-18.md.
+- Weakest champions: the 2026-12-18 buff rounds lifted the Nightmare outliers (docs/balance/weak_champions_2026-12-18.md,
+  weak_champions_round3_2026-12-18.md); Nightmare first battles end with the player out of cards in about 12 of 340
+  lost runs.
+- No controller or gamepad support, and menus cannot be walked with the keyboard (Thomas skipped controller support
+  on 2026-12-10).
 - Android: the signing key is committed to the repository (so every APK installs over the last one). It must be
   replaced before the app is registered for Android developer verification, which will make the new APK a separate
   install (docs/SECURITY_WARNINGS.md).

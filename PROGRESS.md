@@ -5379,3 +5379,13 @@ guided_tutorial_codex, tutorial_coach, classic_card_library_0_24, and tools/tuto
   As a net, validate() refuses any entry whose check raised an engine error on its thread
   (Validator.ScriptTrap, an OS logger): "could not be fully checked (a field has the wrong type)".
 - After the fix: about 650,000 fuzzed checks over six seeds with 0 script errors; full test run 64,294 checks, 0 failures. Tests tests/suites/validator_fuzz.gd.
+
+## Cards library opens twice as fast; docs brought up to date (2026-12-18, thread "Rate every part of the game and fix weak spots")
+- The cards library's first visit built the granted-keyword list (~250 ms on the cloud PC after every update, about
+  a second on a phone), sorted every card with a script comparison (~50 ms) and read every card's keywords. The
+  home menu's warm-up (src/ui/script_warmup.gd) now runs data jobs after the scripts, a 3 ms slice per frame:
+  CardLibrary.warm_step (granted list, saved as before) and warm_keywords (sorted list, keyword lists). The sort is a
+  native sort of "<key>\t<id>" strings. tools/screen_sweep.gd `warm`: first visit 527 -> 249 ms (again: 151 -> 144).
+  Tests tests/suites/library_warm.gd (the sliced build gives exactly the one-go lists).
+- KNOWN_ISSUES "Open now" and ROADMAP "Next" brought up to date with today's merges; four repeated CLAUDE.md notes
+  removed (the longer copy kept).

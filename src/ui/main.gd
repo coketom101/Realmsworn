@@ -392,6 +392,10 @@ func _start_warmup():
 		return
 	warmup = ScriptWarmup.new()
 	warmup.name = "ScriptWarmup"
+	# the cards library's keyword list (rebuilt after every update, ~250 ms on a desktop at its first visit)
+	warmup.jobs.append(func(budget):
+		var lib = preload("res://src/content/card_library.gd").shared(db)
+		return lib.warm_step(budget) and lib.warm_keywords(budget))
 	add_child(warmup)
 
 func _start_updater():

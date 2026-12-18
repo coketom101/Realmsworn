@@ -107,12 +107,21 @@ func cost_bucket(id):
 func all_ids():
 	if _sorted.is_empty():
 		# each card's sort key made once (building it inside the comparison made opening the library slow)
-		var keys = {}
+		# one string per card, "<key>\t<id>", sorted natively (a sort_custom over 10,000 cards took ~50 ms on a desktop)
+		var lines = PackedStringArray()
 		for id in db.content_card_ids():
-			keys[id] = _sort_key(id)
-		_sorted = keys.keys()
-		_sorted.sort_custom(func(a, b): return keys[a] < keys[b])
+			lines.append(_sort_line(id))
+		_sort_lines(lines)
 	return _sorted.duplicate()
+
+func _sort_line(id) -> String:
+	return "%s\t%s" % [_sort_key(id), id]
+
+func _sort_lines(lines):
+	lines.sort()
+	_sorted = []
+	for line in lines:
+		_sorted.append(line.get_slice("\t", 1))
 
 func _sort_key(id):
 	var c = db.cards[id]
@@ -202,25 +211,83 @@ func _granted_path() -> String:
 	return cache_dir.path_join("kw_%s.bin" % str(db.content_key).md5_text())
 
 func _load_granted():
-	_granted = {}
-	var path = _granted_path()
-	if path == "":
-		return
-	if FileAccess.file_exists(path):
-		var f = FileAccess.open(path, FileAccess.READ)
-		var data = f.get_var() if f != null else null
-		if typeof(data) == TYPE_DICTIONARY and int(data.get("format", 0)) == GRANTED_FORMAT and str(data.get("key", "")) == str(db.content_key) \
-				and typeof(data.get("granted")) == TYPE_DICTIONARY:
-			_granted = data["granted"]
-			_granted_done = true
-			return
-	for id in db.content_card_ids():
-		var c = db.cards[id]
+	while not warm_step(1 << 40):
+		pass
+
+# Builds the granted-keyword list a slice at a time (budget in microseconds), so the home menu can make it while the
+# player looks at the menu (src/ui/script_warmup.gd) instead of the first visit to the cards library paying ~250 ms
+# on a desktop (about a second on a phone) after every update. True once the list is complete (and saved).
+var _queue = []      # content card ids still to walk
+var _walked = 0
+
+func warm_step(budget_usec) -> bool:
+	if _granted_done:
+		return true
+	var start = Time.get_ticks_usec()
+	if _granted == null:
+		_granted = {}
+		if _read_saved():
+			return true
+		_queue = db.content_card_ids()
+		_walked = 0
+	while _walked < _queue.size():
+		var id = _queue[_walked]
+		_walked += 1
+		var c = db.cards.get(id, {})
 		var printed = c.get("keywords", [])
 		var more = PackedStringArray(entry_keywords(db, c).filter(func(k): return not printed.has(k)))
 		if not more.is_empty():
 			_granted[id] = more
+		if Time.get_ticks_usec() - start >= budget_usec and _walked < _queue.size():
+			return false
 	_granted_done = true
+	_queue = []
+	_save_granted()
+	return true
+
+# After warm_step: the sorted card list and every card's keyword list, which the cards library's first visit made in
+# one go (~50 ms on a desktop), a slice at a time. True when done.
+var _warm_ids = []
+var _warm_lines = PackedStringArray()
+var _primed = 0
+
+func warm_keywords(budget_usec) -> bool:
+	var start = Time.get_ticks_usec()
+	if _sorted.is_empty():
+		if _warm_ids.is_empty():
+			_warm_ids = db.content_card_ids()
+		while _warm_lines.size() < _warm_ids.size():
+			_warm_lines.append(_sort_line(_warm_ids[_warm_lines.size()]))
+			if Time.get_ticks_usec() - start >= budget_usec:
+				return false
+		_sort_lines(_warm_lines)
+		_warm_ids = []
+		_warm_lines = PackedStringArray()
+		return false   # the keyword lists from the next frame on
+	while _primed < _sorted.size():
+		keywords_of(_sorted[_primed])
+		_primed += 1
+		if Time.get_ticks_usec() - start >= budget_usec and _primed < _sorted.size():
+			return false
+	return true
+
+func _read_saved() -> bool:
+	var path = _granted_path()
+	if path == "" or not FileAccess.file_exists(path):
+		return false
+	var f = FileAccess.open(path, FileAccess.READ)
+	var data = f.get_var() if f != null else null
+	if typeof(data) == TYPE_DICTIONARY and int(data.get("format", 0)) == GRANTED_FORMAT and str(data.get("key", "")) == str(db.content_key) \
+			and typeof(data.get("granted")) == TYPE_DICTIONARY:
+		_granted = data["granted"]
+		_granted_done = true
+		return true
+	return false
+
+func _save_granted():
+	var path = _granted_path()
+	if path == "":
+		return
 	DirAccess.make_dir_recursive_absolute(cache_dir)
 	for name in DirAccess.get_files_at(cache_dir):   # only the newest: a game that changes packs makes a new one each time
 		if name.begins_with("kw_") and name.ends_with(".bin"):

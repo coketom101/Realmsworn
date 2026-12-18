@@ -1933,7 +1933,7 @@
    "type": "unit",
    "cost": 2,
    "power": 3,
-   "health": 3,
+   "health": 4,
    "abilities": [
     {
      "trigger": "on_summon",
@@ -1986,7 +1986,7 @@
    "type": "unit",
    "cost": 3,
    "power": 4,
-   "health": 5,
+   "health": 6,
    "abilities": [
     {
      "trigger": "mask_shatters",

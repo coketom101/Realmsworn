@@ -7479,7 +7479,7 @@
      "effects": 0.7
     },
     "expansion1:gloom_cap": {
-     "power": 1,
+     "power": 2,
      "health": 2,
      "effects": 0.7
     },
@@ -7499,8 +7499,8 @@
      "effects": 0.9
     },
     "expansion1:gorge_tyrant": {
-     "power": 5,
-     "health": 5
+     "power": 6,
+     "health": 6
     },
     "expansion1:grab_bag": {
      "effects": 0.8
@@ -8050,7 +8050,7 @@
     },
     "expansion1:mycelium_crawler": {
      "power": 2,
-     "health": 2
+     "health": 3
     },
     "expansion1:mycelium_web": {
      "effects": 0.6
@@ -8227,6 +8227,10 @@
     "expansion1:puddle_imp": {
      "effects": 0.7
     },
+    "expansion1:puffball": {
+     "power": 2,
+     "health": 2
+    },
     "expansion1:pyre_scribes_quill": {
      "effects": 0.75
     },
@@ -8363,8 +8367,8 @@
      "effects": 0.6
     },
     "expansion1:rotwood_hulk": {
-     "power": 4,
-     "health": 5
+     "power": 5,
+     "health": 6
     },
     "expansion1:rousing_shanty": {
      "effects": 0.6
@@ -8385,8 +8389,8 @@
      "effects": 0.87
     },
     "expansion1:rubble_gnasher": {
-     "power": 3,
-     "health": 4
+     "power": 4,
+     "health": 5
     },
     "expansion1:ruined_shrine": {
      "effects": 0.6
@@ -8541,7 +8545,7 @@
     },
     "expansion1:shelf_fungus_knight": {
      "power": 3,
-     "health": 3
+     "health": 4
     },
     "expansion1:shield_engineer": {
      "power": 4,
@@ -8800,9 +8804,9 @@
      "effects": 0.6
     },
     "expansion1:tavern_tenor": {
-     "power": 2,
+     "power": 3,
      "health": 3,
-     "effects": 0.92
+     "effects": 0.81
     },
     "expansion1:tax_collector": {
      "power": 2,
@@ -8897,7 +8901,7 @@
      "effects": 0.91
     },
     "expansion1:toadstool_guard": {
-     "power": 2,
+     "power": 3,
      "health": 3
     },
     "expansion1:tomb_ice_matron": {

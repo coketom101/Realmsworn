@@ -7,7 +7,7 @@
       "type": "unit",
       "cost": 4,
       "power": 6,
-      "health": 6,
+      "health": 8,
       "champion": true,
       "keywords": [
         "expansion1:ruin",
@@ -45,7 +45,7 @@
       "type": "unit",
       "cost": 4,
       "power": 8,
-      "health": 8,
+      "health": 10,
       "champion": true,
       "token": true,
       "keywords": [
@@ -65,10 +65,10 @@
           ]
         }
       ],
-      "text": "Round Start: Give me 1 Ruin. Level up: Ruin has destroyed 6 enemies.",
+      "text": "Round Start: Give me 1 Ruin. Level up: Ruin has destroyed 5 enemies.",
       "level_up": {
         "counter": "ruined",
-        "at_least": 6,
+        "at_least": 5,
         "into": "expansion1:kragmaw_3"
       },
       "subtypes": [
@@ -89,7 +89,7 @@
       "type": "unit",
       "cost": 4,
       "power": 10,
-      "health": 10,
+      "health": 12,
       "champion": true,
       "token": true,
       "keywords": [
@@ -140,7 +140,7 @@
       "type": "unit",
       "cost": 1,
       "power": 3,
-      "health": 3,
+      "health": 4,
       "abilities": [
         {
           "trigger": "on_death",
@@ -171,7 +171,7 @@
       "type": "unit",
       "cost": 4,
       "power": 5,
-      "health": 5,
+      "health": 7,
       "keywords": [
         "expansion1:ruin"
       ],
@@ -361,7 +361,7 @@
       "type": "unit",
       "cost": 3,
       "power": 5,
-      "health": 4,
+      "health": 5,
       "keywords": [
         "quick_attack"
       ],
@@ -621,8 +621,8 @@
       "name": "Gorge Tyrant",
       "type": "unit",
       "cost": 6,
-      "power": 7,
-      "health": 7,
+      "power": 8,
+      "health": 9,
       "keywords": [
         "expansion1:ruin",
         "fearsome"

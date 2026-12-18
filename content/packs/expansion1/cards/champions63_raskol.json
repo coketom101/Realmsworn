@@ -96,7 +96,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 1,
+              "amount": 2,
               "conditions": [
                 {
                   "type": "compare",
@@ -150,7 +150,7 @@
           ]
         }
       ],
-      "text": "Round Start: With a landmark, allies +1|+0, 1 to their Nexus; else a random Terrain. Level up: Terrains last 7 rounds.",
+      "text": "Round Start: With a landmark, allies +1|+0, 2 to their Nexus; else a random Terrain. Level up: Terrains last 7 rounds.",
       "level_up": {
         "counter": "terrain_rounds",
         "at_least": 7,
@@ -216,7 +216,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 2,
+              "amount": 3,
               "conditions": [
                 {
                   "type": "compare",
@@ -270,7 +270,7 @@
           ]
         }
       ],
-      "text": "Round Start: With a landmark, allies +1|+1, 1 to all enemies, 2 to their Nexus; else create a random Terrain.",
+      "text": "Round Start: With a landmark, allies +1|+1, 1 to all enemies, 3 to their Nexus; else create a random Terrain.",
       "subtypes": [
         "giant"
       ],
@@ -814,7 +814,7 @@
       "type": "unit",
       "cost": 1,
       "power": 4,
-      "health": 5,
+      "health": 6,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -1002,7 +1002,7 @@
       "type": "unit",
       "cost": 2,
       "power": 4,
-      "health": 5,
+      "health": 6,
       "abilities": [
         {
           "trigger": "round_start",

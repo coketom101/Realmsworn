@@ -259,22 +259,15 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sabine",
-      "text": "Your Masks have Elusive. Round Start: Your weakest ally summons a Mask of itself.",
+      "text": "When one of your Masks shatters, heal your Nexus 1. Round Start: Your weakest ally summons a Mask of itself.",
       "abilities": [
         {
-          "trigger": "ally_summoned",
+          "trigger": "mask_shatters",
           "effects": [
             {
-              "op": "grant_keyword",
-              "target": "event_unit",
-              "keyword": "elusive",
-              "duration": "permanent"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "event_unit_has_keyword",
-              "keyword": "mask"
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
             }
           ]
         },

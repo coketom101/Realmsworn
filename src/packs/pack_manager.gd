@@ -302,7 +302,8 @@ func export_pack(id, path, with_art = true):
 		if Validator.valid_music_path(f) and FileAccess.file_exists(full):
 			files[f] = {"file": full}
 	last_export = {"pictures": 0, "music": 0}
-	DirAccess.make_dir_recursive_absolute(path.get_base_dir())
+	if not str(path).begins_with("content://"):   # a phone's picked file has no folder to make
+		DirAccess.make_dir_recursive_absolute(path.get_base_dir())
 	var out = FileAccess.open(path, FileAccess.WRITE)
 	if out == null:
 		return false

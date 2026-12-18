@@ -181,12 +181,8 @@ func _pack_row(list, id, order):
 	v.add_child(actions)
 	# Export carries the pack's pictures and music; "without art" makes a small file of the content alone.
 	for with_art in [true, false]:
-		_small(actions, "Export" if with_art else "Export without art", func():
-			var ok = pm().export_pack(id, io_path, with_art)
-			var got = pm().last_export
-			note = ("Exported %s to %s (%d pictures, %d music files)." % [m["name"], io_path, got.get("pictures", 0), got.get("music", 0)]) \
-				if ok else "Could not write %s." % io_path
-			show()).tooltip_text = "Pictures and music travel in the file" if with_art else "Only the content: a much smaller file"
+		_small(actions, "Export" if with_art else "Export without art", func(): pick_export_file(id, with_art)) \
+			.tooltip_text = "Pictures and music travel in the file" if with_art else "Only the content: a much smaller file"
 	_small(actions, "Duplicate", func():
 		var new_id = _free_id(id + "_copy")
 		_changed(("Copied to %s." % new_id) if pm().duplicate_pack(id, new_id) else "Could not copy the pack."))
@@ -223,6 +219,50 @@ func _free_id(base):
 		id = "%s%d" % [base, n]
 		n += 1
 	return id
+
+# Export asks where to write through the system's file window (phones can't reach a typed user:// path; on
+# Android the native picker hands back a content:// path FileAccess can write). One window at a time.
+static var _dialog = null
+
+func export_dialog(id, with_art) -> FileDialog:
+	var dialog = FileDialog.new()
+	dialog.file_mode = FileDialog.FILE_MODE_SAVE_FILE
+	dialog.access = FileDialog.ACCESS_FILESYSTEM
+	dialog.filters = PackedStringArray(["*.json ; Pack files"])
+	dialog.title = "Export %s" % str(pm().manifest(id).get("name", id))
+	dialog.current_dir = OS.get_system_dir(OS.SYSTEM_DIR_DOCUMENTS)
+	dialog.current_file = export_file_name(id, with_art)
+	if OS.has_feature("android"):
+		dialog.use_native_dialog = true
+	dialog.size = Vector2i(900, 600)
+	dialog.file_selected.connect(func(path):
+		dialog.queue_free()
+		export_to(id, path, with_art)
+		show())
+	dialog.canceled.connect(func(): dialog.queue_free())
+	return dialog
+
+static func export_file_name(id, with_art) -> String:
+	var safe = str(id).replace(":", "_").replace("/", "_")
+	return "%s.json" % safe if with_art else "%s-no-art.json" % safe
+
+func pick_export_file(id, with_art):
+	if is_instance_valid(_dialog) and _dialog.visible:
+		_dialog.grab_focus()
+		return
+	_dialog = export_dialog(id, with_art)
+	ui.add_child(_dialog)
+	_dialog.popup_centered()
+
+# Writes the pack to `path` and says how it went (a content:// path is shown as "the chosen file").
+func export_to(id, path, with_art) -> bool:
+	var ok = pm().export_pack(id, path, with_art)
+	var got = pm().last_export
+	var where = "the chosen file" if str(path).begins_with("content://") else str(path)
+	var name = str(pm().manifest(id).get("name", id))
+	note = ("Exported %s to %s (%d pictures, %d music files)." % [name, where, got.get("pictures", 0), got.get("music", 0)]) \
+		if ok else "Could not write %s." % where
+	return ok
 
 func on_browse():
 	var dialog = FileDialog.new()

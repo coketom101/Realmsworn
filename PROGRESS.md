@@ -5389,3 +5389,11 @@ guided_tutorial_codex, tutorial_coach, classic_card_library_0_24, and tools/tuto
   Tests tests/suites/library_warm.gd (the sliced build gives exactly the one-go lists).
 - KNOWN_ISSUES "Open now" and ROADMAP "Next" brought up to date with today's merges; four repeated CLAUDE.md notes
   removed (the longer copy kept).
+
+## Pack Export asks where to save (2026-12-18, thread "Rate every part of the game and fix weak spots")
+- Packs > Export wrote to the path typed in the Pack file box (user://exports/pack.json by default), a folder a
+  phone player cannot open, so a pack could not leave a phone. Export and Export without art now open the system's
+  save window (packs_screen.export_dialog: Documents, "<pack id>.json" / "<pack id>-no-art.json"; the native
+  picker on Android, which hands back a content:// path FileAccess can write, like Settings > Saves). The note
+  names where the file went. PackManager.export_pack makes folders only for real paths.
+- Install, Update and Browse are unchanged. Tests tests/suites/pack_export_picker.gd. Not tried on a real phone.

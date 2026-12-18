@@ -5360,3 +5360,6 @@ guided_tutorial_codex, tutorial_coach, classic_card_library_0_24, and tools/tuto
 - Upright end page (AdventureScreens._result_chip): a level reward of 25+ letters now wraps. "Start adventures with Quick Study" stayed on one line beside the champion card and ran the page 4 px off a 600-wide screen (scroll_check 1080x2400 adventure_end OVER; on main too).
 - Sweeps: 16 more pages sideways (0 problems), 12 upright (that 1).
 - Tests tests/suites/ux_round_7.gd.
+## Weak champions, round 3 (2026-12-18, thread "Raise gameplay to a 10")
+- Thale and Morel get their own support cards at level 18 (Inspectors, Spore Mothers) and reach on their forms (Morel's later forms hit the enemy Nexus when an ally dies; Thale levels sooner, early items, Echo Rune on The Reveal). Nightmare Ashen 12 runs: Morel 3 -> 11, Thale 4 -> 5-6.
+- Whole-roster Nightmare Ashen sweep (72.1% won) named 18 more weak champions; all get +5 Nexus at level 19 and Regen +2 at level 22 (16 -> 44 of 114 won), and the worst six (Tamsin, Tokiko, Gorm, Juno, Hadda, Kethra) sturdier forms, sooner second level-ups and kit fixes (Gorm Overwhelm/Tough/Lifesteal: 0 -> 6 of 12). Hardest Balanced Nightmare unchanged at 52.3%. Report docs/balance/weak_champions_round3_2026-12-18.md.

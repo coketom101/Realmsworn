@@ -372,6 +372,32 @@
             ]
           },
           "text": "Add 2 Loop Knights to the starting deck"
+        },
+        {
+          "level": 19,
+          "reward": {
+            "max_nexus": 5
+          },
+          "text": "+5 starting Nexus health"
+        },
+        {
+          "level": 22,
+          "reward": {
+            "regen": 2
+          },
+          "text": "Regen +2: heal 2 Nexus health after every battle won"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:one_more_time",
+                "item": "base:item_echo_rune"
+              }
+            ]
+          },
+          "text": "Your One More Times start with Echo Rune (the spell happens twice)"
         }
       ],
       "synergies": [

@@ -147,7 +147,7 @@
       ],
       "level_rewards": [
         {
-          "level": 3,
+          "level": 1,
           "reward": {
             "items": [
               {
@@ -189,7 +189,7 @@
           "text": "Unlock the Inspector's Pocket Watch relic"
         },
         {
-          "level": 11,
+          "level": 1,
           "reward": {
             "items": [
               {
@@ -249,6 +249,28 @@
             "regen": 2
           },
           "text": "Regen +2: heal 2 Nexus health after every battle won"
+        },
+        {
+          "level": 18,
+          "reward": {
+            "cards": [
+              "beyond:inspector",
+              "beyond:inspector"
+            ]
+          },
+          "text": "Add 2 Inspectors to the starting deck"
+        },
+        {
+          "level": 16,
+          "reward": {
+            "items": [
+              {
+                "card": "beyond:the_reveal",
+                "item": "base:item_echo_rune"
+              }
+            ]
+          },
+          "text": "Your Reveals start with Echo Rune (the spell happens twice)"
         }
       ],
       "synergies": [

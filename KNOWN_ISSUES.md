@@ -689,3 +689,5 @@ check the code before relying on one.
 ## Weak champions (2026-12-18)
 - Thale and Morel still win only 3-4 of 12 Nightmare Ashen runs at max stars after their buffs: their decks are plain units that enemy decks also use, so they need cards of their own (docs/balance/weak_champions_2026-12-18.md).
 - The Balanced Nightmare 9-10 enemy stats sit on a rounding cliff (0.72 -> 65%, 0.74 -> 50-52% won): tune that tier by its Nexus.
+## Weak champions, round 3 (2026-12-18)
+- Thale still wins only about half his Nightmare Ashen runs at max stars (roster ~72%), Juno 2 of 6; both lean on deck cards that enemy lists share.

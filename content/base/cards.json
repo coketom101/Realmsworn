@@ -1506,8 +1506,8 @@
       "name": "Tamsin, Clockwright",
       "type": "unit",
       "cost": 3,
-      "power": 4,
-      "health": 6,
+      "power": 5,
+      "health": 7,
       "keywords": [],
       "abilities": [
         {
@@ -1542,8 +1542,8 @@
       "name": "Tamsin, Master of Gears",
       "type": "unit",
       "cost": 3,
-      "power": 4,
-      "health": 5,
+      "power": 6,
+      "health": 7,
       "keywords": [],
       "abilities": [
         {
@@ -1566,7 +1566,7 @@
           ]
         }
       ],
-      "text": "When you cast a spell, deal 1 to the enemy Nexus, create a Ticking Shard. Level up: Cast 8 spells.",
+      "text": "When you cast a spell, deal 1 to the enemy Nexus, create a Ticking Shard. Level up: Cast 6 spells.",
       "champion": true,
       "token": true,
       "art": {
@@ -1575,7 +1575,7 @@
       },
       "level_up": {
         "counter": "spells_cast",
-        "at_least": 8,
+        "at_least": 6,
         "into": "base:tamsin_3"
       },
       "subtypes": [
@@ -2617,9 +2617,13 @@
       "name": "Gorm the Devourer",
       "type": "unit",
       "cost": 4,
-      "power": 4,
-      "health": 6,
-      "keywords": [],
+      "power": 5,
+      "health": 7,
+      "keywords": [
+        "overwhelm",
+        "tough",
+        "lifesteal"
+      ],
       "abilities": [
         {
           "trigger": "round_start",
@@ -2629,9 +2633,19 @@
               "card": "base:morsel"
             }
           ]
+        },
+        {
+          "trigger": "on_kill",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
         }
       ],
-      "text": "Round Start: Summon a Morsel. Level up: 3 Morsels eaten.",
+      "text": "Round Start: Summon a Morsel. When I kill a unit, heal your Nexus 2. Level up: 3 Morsels eaten.",
       "champion": true,
       "level_up": {
         "counter": "morsels_eaten",
@@ -2651,10 +2665,13 @@
       "name": "Gorm, Endless Maw",
       "type": "unit",
       "cost": 4,
-      "power": 6,
-      "health": 8,
+      "power": 7,
+      "health": 9,
       "keywords": [
-        "regeneration"
+        "regeneration",
+        "overwhelm",
+        "tough",
+        "lifesteal"
       ],
       "abilities": [
         {
@@ -2678,7 +2695,7 @@
           ]
         }
       ],
-      "text": "Round Start: Summon 2 Morsels. When I kill a unit, heal your Nexus 2. Level up: 10 Morsels eaten.",
+      "text": "Round Start: Summon 2 Morsels. When I kill a unit, heal your Nexus 2. Level up: 7 Morsels eaten.",
       "champion": true,
       "token": true,
       "art": {
@@ -2687,7 +2704,7 @@
       },
       "level_up": {
         "counter": "morsels_eaten",
-        "at_least": 10,
+        "at_least": 7,
         "into": "base:gorm_3"
       },
       "subtypes": [

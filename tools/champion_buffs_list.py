@@ -189,11 +189,11 @@ stats('expansion1:dice_runner', (2, 2), (3, 3))
 stats('expansion1:house_banker', (3, 4), (4, 5))
 
 # Tokiko Minase
-stats('beyond:tokiko', (3, 3), (4, 4))
+stats('beyond:tokiko', (3, 3), (5, 5))
 level('beyond:tokiko', 3, 2)
-stats('beyond:tokiko_2', (4, 5), (5, 6))
-level('beyond:tokiko_2', 6, 4)
-stats('beyond:tokiko_3', (6, 6), (7, 7))
+stats('beyond:tokiko_2', (4, 5), (6, 7))
+level('beyond:tokiko_2', 6, 3)
+stats('beyond:tokiko_3', (6, 6), (8, 9))
 stats('beyond:deja_vu_girl', (2, 2), (3, 3))
 # enemy lists use it, skipped: beyond:clockwork_cat
 # enemy lists use it, skipped: beyond:clock_tower_keeper
@@ -343,9 +343,9 @@ stats('beyond:bone_collector', (2, 3), (3, 4))
 stats('beyond:stitched_brute', (5, 5), (6, 6))
 
 # Juno Kessler
-stats('beyond:juno', (3, 4), (4, 5))
-stats('beyond:juno_2', (5, 5), (6, 6))
-stats('beyond:juno_3', (6, 6), (7, 7))
+stats('beyond:juno', (3, 4), (4, 6))
+stats('beyond:juno_2', (5, 5), (6, 8))
+stats('beyond:juno_3', (6, 6), (8, 9))
 # enemy lists use it, skipped: beyond:script_kiddie
 # enemy lists use it, skipped: beyond:ghost_proxy
 # enemy lists use it, skipped: beyond:ice_breaker
@@ -438,7 +438,7 @@ level('expansion1:aldric_2', 20, 13)
 
 # Kilnmother Hadda
 level('expansion1:hadda', 4, 3)
-level('expansion1:hadda_2', 10, 7)
+level('expansion1:hadda_2', 10, 5)
 
 # Sister Mirabel
 level('astra_elight:mirabel', 4, 3)
@@ -871,3 +871,62 @@ add('beyond:thale', 'abilities', {"trigger": "on_summon", "effects": [{"op": "gr
 PATCHES.append(('beyond:thale', 'text', "Level up: you've gathered 3 Clues.", "When summoned: Grant your allies Clue. Level up: you've gathered 3 Clues."))
 add('expansion1:morel', 'abilities', {"trigger": "on_summon", "effects": [{"op": "summon", "card": "expansion1:spore", "count": 2}, {"op": "add_counter", "counter": "spores", "amount": 2}]})
 PATCHES.append(('expansion1:morel', 'text', "When another ally dies: I get +1|+1. Level up: 5 Spores.", "When summoned: Summon 2 Spores. When another ally dies: I get +1|+1. Level up: 5 Spores."))
+
+# Gameplay round 3 (2026-12-18): Thale and Morel still won 3-4 of 12 Nightmare runs. Their fights ran to round 9 with
+# nothing that reaches the enemy Nexus until the final form. Cards of their own join the deck at level 18 (their
+# support cards, which no enemy list uses), and their middle forms get reach.
+level_reward("beyond:champ_thale", 18, ["beyond:inspector"] * 2, "Add 2 Inspectors to the starting deck")
+level('beyond:thale_2', 8, 6)
+level_reward("expansion1:champ_morel", 18, ["expansion1:spore_mother"] * 2, "Add 2 Spore Mothers to the starting deck")
+add('expansion1:morel_2', 'abilities', {"trigger": "ally_dies", "effects": [{"op": "damage", "target": "enemy_nexus", "amount": 1}]})
+PATCHES.append(('expansion1:morel_2', 'text', 'When you summon a Spore: Grant it +1|+1. Level up: 12 Spores.', 'When you summon a Spore: Grant it +1|+1. An ally dies: 1 to the enemy Nexus. Level up: 12 Spores.'))
+add('expansion1:morel_3', 'abilities', {"trigger": "ally_dies", "effects": [{"op": "damage", "target": "enemy_nexus", "amount": 2}]})
+PATCHES.append(('expansion1:morel_3', 'text', 'When you summon a Spore: Grant it +2|+2. Round End: Summon a Spore.', 'When you summon a Spore: Grant it +2|+2. Round End: Summon a Spore. An ally dies: 2 to the enemy Nexus.'))
+early_item("beyond:champ_thale")
+val("beyond:champ_thale", "level_rewards.4.level", 11, 1)
+echo("beyond:champ_thale", "beyond:the_reveal", "Reveals")
+
+# Whole-roster Nightmare Ashen sweep after round 2 (72.1% won): these 18 lost their one run and won 0-1 of 6 more
+# (the roster ~72%). The same level-track staying power as the round-2 six.
+ROUND3_WEAK = ["base:champ_tamsin", "beyond:champ_juno", "beyond:champ_tokiko", "astra_elight:champ_ysmeine",
+               "astra_rev:champ_kethra", "base:champ_garrow", "base:champ_gorm", "beyond:champ_ada", "beyond:champ_aisling",
+               "beyond:champ_aunee", "beyond:champ_ixa", "beyond:champ_kestrel", "beyond:champ_ragna", "beyond:champ_rin",
+               "expansion1:champ_garn", "expansion1:champ_hadda", "expansion1:champ_sigrun", "hellbreak:champ_bridget"]
+for _champ in ROUND3_WEAK:
+    add(_champ, "level_rewards", {"level": 19, "reward": {"max_nexus": 5}, "text": "+5 starting Nexus health"})
+    add(_champ, "level_rewards", {"level": 22, "reward": {"regen": 2}, "text": "Regen +2: heal 2 Nexus health after every battle won"})
+# The six that still won at most 1 of 6 with that: their deck cards fill enemy lists, so the buffs go on their forms,
+# second level-ups and level rewards.
+stats('base:tamsin', (4, 6), (5, 7))
+stats('base:tamsin_2', (4, 5), (6, 7))
+stats('base:tamsin_3', (5, 6), (7, 8))
+level('base:tamsin_2', 8, 6)
+echo("base:champ_tamsin", "base:wind_the_mainspring", "Wind the Mainsprings")
+echo("beyond:champ_tokiko", "beyond:one_more_time", "One More Times")
+stats('base:gorm', (4, 6), (5, 7))
+stats('base:gorm_2', (6, 8), (7, 9))
+stats('base:gorm_3', (8, 10), (9, 11))
+level('base:gorm_2', 10, 7)
+level('beyond:juno_2', 10, 7)
+stats('expansion1:hadda', (3, 5), (4, 6))
+stats('expansion1:hadda_2', (4, 6), (5, 7))
+stats('expansion1:hadda_3', (6, 8), (7, 9))
+stats('astra_rev:kethra', (3, 5), (4, 6))
+stats('astra_rev:kethra_2', (4, 6), (5, 8))
+stats('astra_rev:kethra_3', (6, 8), (7, 9))
+level('astra_rev:kethra_2', 9, 7)
+# Gorm and Juno still lost from the first battle on (1 of 12 between them). Gorm is one big body that gets chump
+# blocked until his last form: Overwhelm from the start. Juno makes enemies unable to block but her allies hit softly.
+add('base:gorm', 'keywords', 'overwhelm')
+add('base:gorm_2', 'keywords', 'overwhelm')
+add('beyond:juno_2', 'abilities', {"trigger": "on_attack", "effects": [buff("all_allies", 1, 0, "round")]})
+add('beyond:juno_3', 'abilities', {"trigger": "on_attack", "effects": [buff("all_allies", 2, 0, "round")]})
+PATCHES.append(('beyond:juno_2', 'text', "Round Start: Hack the strongest enemy. Level up: you've Hacked 7 times.", "Round Start: Hack the strongest enemy. Attack: Allies get +1|+0 this round. Level up: you've Hacked 7 times."))
+PATCHES.append(('beyond:juno_3', 'text', 'Round Start: Hack every enemy with 4 or less Power.', 'Round Start: Hack every enemy with 4 or less Power. Attack: Allies get +2|+0 this round.'))
+# Gorm still won 0 of 6: he wins by Round 3 or his Nexus falls by Round 4-6. Healing from his kills starts at once.
+add('base:gorm', 'abilities', {"trigger": "on_kill", "effects": [{"op": "heal", "target": "own_nexus", "amount": 2}]})
+PATCHES.append(('base:gorm', 'text', "Round Start: Summon a Morsel. Level up: 3 Morsels eaten.", "Round Start: Summon a Morsel. When I kill a unit, heal your Nexus 2. Level up: 3 Morsels eaten."))
+add('base:gorm', 'keywords', 'tough')
+add('base:gorm_2', 'keywords', 'tough')
+add('base:gorm', 'keywords', 'lifesteal')
+add('base:gorm_2', 'keywords', 'lifesteal')

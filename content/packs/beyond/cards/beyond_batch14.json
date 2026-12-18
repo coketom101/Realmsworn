@@ -589,12 +589,12 @@
           ]
         }
       ],
-      "text": "Attack: Deal 1 to the strongest enemy per 2 Clues you've gathered. Level up: you've gathered 8 Clues.",
+      "text": "Attack: Deal 1 to the strongest enemy per 2 Clues you've gathered. Level up: you've gathered 6 Clues.",
       "champion": true,
       "token": true,
       "level_up": {
         "counter": "clues",
-        "at_least": 8,
+        "at_least": 6,
         "into": "beyond:thale_3"
       },
       "art": {

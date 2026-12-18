@@ -1384,9 +1384,19 @@
               "card": "expansion1:spore"
             }
           ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 1
+            }
+          ]
         }
       ],
-      "text": "When you summon a Spore: Grant it +1|+1. Level up: 12 Spores.",
+      "text": "When you summon a Spore: Grant it +1|+1. An ally dies: 1 to the enemy Nexus. Level up: 12 Spores.",
       "level_up": {
         "counter": "spores",
         "at_least": 12,
@@ -1445,9 +1455,19 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 2
+            }
+          ]
         }
       ],
-      "text": "When you summon a Spore: Grant it +2|+2. Round End: Summon a Spore.",
+      "text": "When you summon a Spore: Grant it +2|+2. Round End: Summon a Spore. An ally dies: 2 to the enemy Nexus.",
       "subtypes": [
         "witch"
       ],

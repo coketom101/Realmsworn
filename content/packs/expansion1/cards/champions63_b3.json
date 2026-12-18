@@ -648,8 +648,8 @@
       "name": "Kilnmother Hadda",
       "type": "unit",
       "cost": 4,
-      "power": 3,
-      "health": 5,
+      "power": 4,
+      "health": 6,
       "champion": true,
       "abilities": [
         {
@@ -700,8 +700,8 @@
       "name": "Hadda, Mother of Clay",
       "type": "unit",
       "cost": 4,
-      "power": 4,
-      "health": 6,
+      "power": 5,
+      "health": 7,
       "champion": true,
       "token": true,
       "abilities": [
@@ -740,10 +740,10 @@
           ]
         }
       ],
-      "text": "Round Start: Units in hand get +1|+1. You summon a Construct: 1 Golem, it gets +1|+0. Level up: 7 Golems.",
+      "text": "Round Start: Units in hand get +1|+1. You summon a Construct: 1 Golem, it gets +1|+0. Level up: 5 Golems.",
       "level_up": {
         "counter": "golems",
-        "at_least": 7,
+        "at_least": 5,
         "into": "expansion1:hadda_3"
       },
       "subtypes": [
@@ -760,8 +760,8 @@
       "name": "Hadda, the Great Kiln",
       "type": "unit",
       "cost": 4,
-      "power": 6,
-      "health": 8,
+      "power": 7,
+      "health": 9,
       "champion": true,
       "token": true,
       "abilities": [

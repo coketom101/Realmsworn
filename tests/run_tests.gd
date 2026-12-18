@@ -355,15 +355,19 @@ func _walk(run, steps = 80, win = true):
 			"defeated":
 				run.give_up()
 
+# Games come in mirrored pairs: the same decks and seed twice, with the two AI levels swapped, so deck and seat luck
+# cancel out and only the AI's play decides (2026-12-18: with a new pairing every game, buffing two base champions
+# flipped hard vs normal from 21-19 to 19-21; mirrored, the same change moves one game in 80).
 func _duel(level_a, level_b, games):
 	var champs = db.champions.keys()
 	champs.sort()
 	var wins = [0, 0]
 	var illegal = 0
 	for i in range(games):
-		var d0 = db.champions[champs[i % champs.size()]]["starter_deck"]
-		var d1 = db.champions[champs[(i * 7 + 3) % champs.size()]]["starter_deck"]
-		var gm = Combat.new(db, 100 + i)
+		var k = i / 2
+		var d0 = db.champions[champs[k % champs.size()]]["starter_deck"]
+		var d1 = db.champions[champs[(k * 7 + 3) % champs.size()]]["starter_deck"]
+		var gm = Combat.new(db, 100 + k)
 		gm.setup({"player": {"deck": d0, "nexus": 20}, "enemy": {"deck": d1, "nexus": 20}})
 		var lv = [level_a, level_b] if i % 2 == 0 else [level_b, level_a]
 		var bots = [AIPlayer.new("midrange", lv[0]), AIPlayer.new("midrange", lv[1])]

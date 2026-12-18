@@ -317,7 +317,7 @@
    "type": "unit",
    "cost": 3,
    "power": 4,
-   "health": 5,
+   "health": 6,
    "keywords": [
     "beyond:backdoor",
     "elusive"
@@ -379,7 +379,7 @@
    "type": "unit",
    "cost": 3,
    "power": 6,
-   "health": 6,
+   "health": 8,
    "keywords": [
     "beyond:backdoor",
     "elusive"
@@ -416,9 +416,21 @@
        "right": 1
       }
      ]
+    },
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
     }
    ],
-   "text": "Round Start: Hack the strongest enemy. Level up: you've Hacked 10 times.",
+   "text": "Round Start: Hack the strongest enemy. Attack: Allies get +1|+0 this round. Level up: you've Hacked 7 times.",
    "rarity": "epic",
    "region": "Neon Verge",
    "subtypes": [
@@ -432,7 +444,7 @@
    "champion": true,
    "level_up": {
     "counter": "hacks",
-    "at_least": 10,
+    "at_least": 7,
     "into": "beyond:juno_3"
    }
   },
@@ -441,8 +453,8 @@
    "name": "Juno, Ghost in Every Machine",
    "type": "unit",
    "cost": 3,
-   "power": 7,
-   "health": 7,
+   "power": 8,
+   "health": 9,
    "keywords": [
     "beyond:backdoor",
     "elusive"
@@ -481,9 +493,21 @@
        "right": 1
       }
      ]
+    },
+    {
+     "trigger": "on_attack",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 2,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
     }
    ],
-   "text": "Round Start: Hack every enemy with 4 or less Power.",
+   "text": "Round Start: Hack every enemy with 4 or less Power. Attack: Allies get +2|+0 this round.",
    "rarity": "epic",
    "region": "Neon Verge",
    "subtypes": [

@@ -239,6 +239,20 @@
             ]
           },
           "text": "Your Kiln Golems start with Giant's Pulse (+3|+3 and Regeneration)"
+        },
+        {
+          "level": 19,
+          "reward": {
+            "max_nexus": 5
+          },
+          "text": "+5 starting Nexus health"
+        },
+        {
+          "level": 22,
+          "reward": {
+            "regen": 2
+          },
+          "text": "Regen +2: heal 2 Nexus health after every battle won"
         }
       ],
       "synergies": [
@@ -490,6 +504,20 @@
             ]
           },
           "text": "Your Steam Smiths start with Giant's Pulse (+3|+3 and Regeneration)"
+        },
+        {
+          "level": 19,
+          "reward": {
+            "max_nexus": 5
+          },
+          "text": "+5 starting Nexus health"
+        },
+        {
+          "level": 22,
+          "reward": {
+            "regen": 2
+          },
+          "text": "Regen +2: heal 2 Nexus health after every battle won"
         }
       ],
       "synergies": [

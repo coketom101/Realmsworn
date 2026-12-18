@@ -826,8 +826,8 @@
       "name": "Tokiko Minase",
       "type": "unit",
       "cost": 3,
-      "power": 4,
-      "health": 4,
+      "power": 5,
+      "health": 5,
       "keywords": [
         "beyond:rewind"
       ],
@@ -895,8 +895,8 @@
       "name": "Tokiko, Twice-Lived",
       "type": "unit",
       "cost": 3,
-      "power": 5,
-      "health": 6,
+      "power": 6,
+      "health": 7,
       "keywords": [
         "beyond:rewind"
       ],
@@ -944,12 +944,12 @@
           ]
         }
       ],
-      "text": "When a Rewind ally dies, grant your allies +1|+0. Level up: you've Rewound 4 times.",
+      "text": "When a Rewind ally dies, grant your allies +1|+0. Level up: you've Rewound 3 times.",
       "champion": true,
       "token": true,
       "level_up": {
         "counter": "rewinds",
-        "at_least": 4,
+        "at_least": 3,
         "into": "beyond:tokiko_3"
       },
       "art": {
@@ -965,8 +965,8 @@
       "name": "Tokiko, Mistress of the Hour",
       "type": "unit",
       "cost": 3,
-      "power": 7,
-      "health": 7,
+      "power": 8,
+      "health": 9,
       "keywords": [
         "beyond:rewind"
       ],

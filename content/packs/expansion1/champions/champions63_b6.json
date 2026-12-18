@@ -378,6 +378,16 @@
             "regen": 2
           },
           "text": "Regen +2: heal 2 Nexus health after every battle won"
+        },
+        {
+          "level": 18,
+          "reward": {
+            "cards": [
+              "expansion1:spore_mother",
+              "expansion1:spore_mother"
+            ]
+          },
+          "text": "Add 2 Spore Mothers to the starting deck"
         }
       ],
       "synergies": [

@@ -20,7 +20,7 @@ func test_combat_clone_is_independent():
 	completed = true
 
 func test_ai_levels_differ_in_strength():
-	var hard = runner._duel("hard", "normal", 40)
+	var hard = runner._duel("hard", "normal", 80)
 	check(hard[2] == 0, "hard AI only makes legal moves")
 	check(hard[0] > hard[1], "hard beats normal more often: %d - %d" % [hard[0], hard[1]])
 	var easy = runner._duel("easy", "normal", 40)

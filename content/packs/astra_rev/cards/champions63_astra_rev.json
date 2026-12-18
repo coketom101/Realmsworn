@@ -2295,8 +2295,8 @@
       "name": "Kethra",
       "type": "unit",
       "cost": 4,
-      "power": 3,
-      "health": 5,
+      "power": 4,
+      "health": 6,
       "champion": true,
       "keywords": [
         "astra_rev:equivalence"
@@ -2343,8 +2343,8 @@
       "name": "Kethra, the Even Hand",
       "type": "unit",
       "cost": 4,
-      "power": 4,
-      "health": 6,
+      "power": 5,
+      "health": 8,
       "champion": true,
       "token": true,
       "keywords": [
@@ -2381,10 +2381,10 @@
           ]
         }
       ],
-      "text": "Round Start: If you have fewer units than the enemy, draw 1 and allies get +1|+1. Level up: 9 weighed away.",
+      "text": "Round Start: If you have fewer units than the enemy, draw 1 and allies get +1|+1. Level up: 7 weighed away.",
       "level_up": {
         "counter": "weighed",
-        "at_least": 9,
+        "at_least": 7,
         "into": "astra_rev:kethra_3"
       },
       "subtypes": [
@@ -2400,8 +2400,8 @@
       "name": "Kethra, the Last Judgement",
       "type": "unit",
       "cost": 4,
-      "power": 6,
-      "health": 8,
+      "power": 7,
+      "health": 9,
       "champion": true,
       "token": true,
       "keywords": [

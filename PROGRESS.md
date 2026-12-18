@@ -5184,3 +5184,11 @@ Thomas asked for every section raised to a 10, on PC and phone. A fresh sweep of
 - tests/suites/ui_pass_56.gd test_next_up_plan failed when run alone (the new profile's NEW HERE? offer holds the
   corner): it marks the tutorial as offered first.
 Tests: tests/suites/ux_round_1.gd.
+
+## Progression split (2026-12-18)
+- src/progression/progression.gd (1,569 lines) is now three layers with every function moved word for word:
+  progression_core.gd (profile, champion records, currencies, constellations, prestige, unlocks, duplicates) <-
+  progression_rewards.gd (champion XP and level rewards, Mastery, start bonuses, relics, relic ranks, Treasure Vault,
+  signature slot, saved relic builds) <- progression.gd (adventure results, reward slots, champion test bench). A sorted
+  line diff against the old file shows only the new section headers. No behaviour change; TEST_FILTER progress,
+  prestige, relic, treasure, bench, mastery and journey pass.

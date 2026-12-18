@@ -79,6 +79,8 @@ Behaviour stays the same in every step: same gameplay, saves and content/pack co
 - main.gd's window code is a part the same way (2026-12-18): src/ui/window_fit.gd holds the screen edge margins, the PC
   window mode and size, the layout fit for any window shape, the phone canvas (phone pages, phone board, upright),
   Android screen turning and the redraw after a turn. Its vars (edge_margins, layout_size ...) stay in main.gd.
+- main.gd's teaching battles are a part too (2026-12-18): src/ui/tutorial_flow.gd holds the lessons and their coach
+  panel, the guided adventure's start, skip and end tour, and Battles > Puzzles (start, next unsolved, hints).
 - Engine-side scripts that are one object (no `ui`/`host`) are split as a chain of `extends "res://..."` layers instead,
   so every check stays a plain method call: src/content/validator.gd (entry point: validate(), cards, items, powers,
   champions, constellations, economy, quests) extends validator_adventure.gd (adventures, stops, encounters, foes,

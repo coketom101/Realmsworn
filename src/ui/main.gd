@@ -2986,6 +2986,14 @@ var stack_view = null   # StackView while spells wait to resolve
 var stack_seen = 0       # spells on the stack at the last redraw (a new one flies in: StackView.arrive)
 var battle_menu_game = null   # the battle the open menu belongs to (a new battle starts with it closed)
 
+# The lessons, the guided adventure and the puzzles live in res://src/ui/tutorial_flow.gd (loaded on first use).
+const TUTORIAL_FLOW = "res://src/ui/tutorial_flow.gd"
+var _tutorial_flow = null
+func _tutorial_part():
+	if _tutorial_flow == null:
+		_tutorial_flow = load(TUTORIAL_FLOW).new(self)
+	return _tutorial_flow
+
 # ---------- puzzles (src/content/puzzles.gd) ----------
 # Battles > Puzzles: a set board per champion; win before this round ends.
 func show_puzzles():
@@ -2993,71 +3001,19 @@ func show_puzzles():
 	menus.show_battles()
 
 func start_puzzle(id):
-	var pz = Puzzles.find(id)
-	if pz == null or not Puzzles.playable(db, pz):
-		show_puzzles()
-		return
-	var cfg = Puzzles.config(pz)
-	cfg["puzzle_seed"] = int(pz.get("seed", 1))
-	start_config(cfg, int(pz.get("seed", 1)))
+	return _tutorial_part().start_puzzle(id)
 
-# The next unsolved puzzle after this one (in the list's order), or "" when every one is solved.
 func next_puzzle() -> String:
-	var list = Puzzles.available(db)
-	var at = -1
-	for i in range(list.size()):
-		if list[i]["id"] == battle_config.get("puzzle", ""):
-			at = i
-	for k in range(1, list.size() + 1):
-		var pz = list[(at + k) % list.size()]
-		if not Puzzles.is_solved(profile, pz["id"]):
-			return pz["id"]
-	return ""
+	return _tutorial_part().next_puzzle()
 
-# The hint for where you are: the next move of the winning line while your moves so far follow it.
 func puzzle_hint() -> String:
-	var pz = Puzzles.find(battle_config.get("puzzle", ""))
-	if pz == null or game == null:
-		return ""
-	var steps = pz.get("steps", [])
-	var line = pz.get("solution", [])
-	var mine = game.history.filter(func(a): return int(a.get("player", -1)) == ME and a.get("type", "") != "mulligan")
-	var on_line = mine.size() <= line.size()
-	for i in range(min(mine.size(), line.size())):
-		if JSON.stringify(mine[i]) != JSON.stringify(line[i]):
-			on_line = false
-	if not on_line:
-		return "You have left the winning line. Open the menu and Restart, then start with: %s." % str(steps[0] if not steps.is_empty() else "")
-	if mine.size() >= steps.size():
-		return "Finish the round: pass."
-	return "Next: %s." % str(steps[mine.size()])
+	return _tutorial_part().puzzle_hint()
 
-# The puzzle's goal as a chip in the top bar; pressing it shows the next move (and counts a hint).
 func _puzzle_chip(bar) -> Variant:
-	if not battle_config.has("puzzle") or game == null:
-		return null
-	var pz = Puzzles.find(battle_config["puzzle"])
-	if pz == null:
-		return null
-	var chip = Button.new()
-	chip.name = "PuzzleChip"
-	chip.text = "PUZZLE: WIN THIS ROUND  •  HINT"
-	chip.focus_mode = Control.FOCUS_NONE
-	UITheme.chip(chip, false)
-	chip.add_theme_color_override("font_color", Color("#9fe0ff"))
-	var goal = "Puzzle: %s\nBring the enemy Nexus to 0 before this round ends. The enemy can only block.\nPress for a hint." % str(pz.get("name", ""))
-	chip.tooltip_text = goal
-	chip.mouse_entered.connect(_on_inspect.bind(goal))
-	chip.pressed.connect(_on_puzzle_hint)
-	bar.add_child(chip)
-	return chip
+	return _tutorial_part()._puzzle_chip(bar)
 
 func _on_puzzle_hint():
-	if not battle_config.has("puzzle"):
-		return
-	Puzzles.note_hint(profile, battle_config["puzzle"])
-	save_profile()
-	_on_inspect("Hint\n" + puzzle_hint())
+	return _tutorial_part()._on_puzzle_hint()
 
 # The battle screen layout lives in res://src/ui/battle_screen.gd (loaded on first use); these forward to it.
 const BATTLE_SCREEN = "res://src/ui/battle_screen.gd"
@@ -3230,184 +3186,40 @@ const INSPECT_CARD_TOUCH = Vector2(296, 414)   # bigger with the touch layout
 const INSPECT_RELATED = Vector2(132, 185)   # a card the hovered card makes, in the hover panel
 const INSPECT_RELATED_MAX = 2   # the panel must stay inside the window under the card's keyword boxes
 
-# ---------- tutorial ----------
-# The guided adventure (tutorials.json "guided"): a short run on its own map, with a coach on every screen.
-# It needs the run slot, takes no unlocks, and pays nothing (see _apply_run_result).
+# ---------- tutorial (src/ui/tutorial_flow.gd) ----------
 func start_guided_tutorial():
-	var guide = Tutorial.guided()
-	if guide.is_empty() or not db.champions.has(guide.get("champion", "")):
-		return
-	profile["tutorial_prompted"] = true
-	saves.save(PROFILE, profile)
-	if saves.load_run(PROFILE) != null:
-		message = "Finish or abandon your current adventure first."
-		show_menu()
-		return
-	run = AdventureRun.new(db)
-	run.offer_style = power_offer_style()
-	run.set_girlfriend(girlfriend_on())
-	run.set_power_dials(power_dials())   # run-level power dial levers follow the settings
-	run.start(guide["adventure"].duplicate(true), guide["champion"], int(guide.get("seed", 1)))
-	run.state["guided"] = str(guide.get("id", "guided"))
-	save_run()
-	show_run()
+	return _tutorial_part().start_guided_tutorial()
 
-# Skips the guided adventure: from the first-launch offer, or by ending a guided run part-way.
 func skip_guided_tutorial():
-	profile["tutorial_prompted"] = true
-	if run != null and run.state.has("guided"):
-		saves.delete_run(PROFILE)
-		run = null
-	saves.save(PROFILE, profile)
-	show_menu()
+	return _tutorial_part().skip_guided_tutorial()
 
-# The guided adventure's end: close the finished run and show the Adventure page with its tour.
 func guided_to_tour():
-	if run != null and run.state.has("guided"):
-		end_run()
-	page_tours().start("adventure_setup", true)
+	return _tutorial_part().guided_to_tour()
 
 func page_tours():
 	if page_tour == null:
 		page_tour = PageTour.new(self)
 	return page_tour
 
-# Settings > Gameplay "Tutorial": forget what the tutorial has shown, so a new-player start comes again (the main
-# menu's offer, the page tours). Lessons and the guided adventure stay playable from the Tutorial page.
 func reset_tutorial():
-	profile.erase("tutorials")
-	profile.erase("tutorial_prompted")
-	if page_tour != null:
-		page_tour.active = false
-	save_profile()
+	return _tutorial_part().reset_tutorial()
 
 func start_tutorial(id):
-	var lesson = Tutorial.find(id)
-	if lesson == null:
-		return
-	start_config(Tutorial.battle_config(lesson), 1000 + Tutorial.lessons().find(lesson))
+	return _tutorial_part().start_tutorial(id)
 
 func next_lesson_id():
-	var all = Tutorial.lessons()
-	for i in range(all.size() - 1):
-		if all[i]["id"] == tutorial.lesson["id"]:
-			return all[i + 1]["id"]
-	return ""
+	return _tutorial_part().next_lesson_id()
 
 func on_tutorial_continue():
-	if tutorial != null:
-		tutorial.press_continue(game)
-		_click()
-		_refresh()
+	return _tutorial_part().on_tutorial_continue()
 
-# The lesson card at the top left: lesson name, step count, the tip, and Continue when the step asks for it.
 func _tutorial_panel():
-	tutorial.update(game)
-	var guided = tutorial.lesson.get("guided", false)
-	if tutorial.finished and not guided and not profile.get("tutorials", {}).has(tutorial.lesson["id"]):
-		if not profile.has("tutorials"):
-			profile["tutorials"] = {}
-		profile["tutorials"][tutorial.lesson["id"]] = true
-		save_profile()
-		if sound != null:
-			sound.play("level_up")
-	var panel = PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", UITheme.glow_box(Color(0.03, 0.05, 0.15, 0.97), UITheme.GOLD, Color(UITheme.GOLD, 0.25), 1, 10, 12))
-	panel.name = "CoachPanel"
-	# astralab's coach sits over the left end of the enemy's row, clear of the Nexus orbs and plates
-	panel.position = Vector2(LEFT_W + 6, 40)
-	if game.phase == "mulligan" and screen_root.size.y > 0:
-		panel.position.y = screen_root.size.y * 0.65   # the opening hand fills the middle: the coach waits below it
-	panel.custom_minimum_size = Vector2(330, 0)
-	panel.z_index = 10
-	var overlay = Control.new()
-	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	screen_root.add_child(overlay)
-	overlay.add_child(panel)
-	var v = VBoxContainer.new()
-	v.add_theme_constant_override("separation", 6)
-	panel.add_child(v)
-	var head = HBoxContainer.new()
-	v.add_child(head)
-	var t = _add_label(head, str(tutorial.lesson.get("name", "")).to_upper(), 13)
-	UITheme.heading(t, 13, UITheme.GOLD, 3, 700)
-	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var n = tutorial.steps().size()
-	_add_label(head, "%d/%d" % [min(tutorial.step + 1, n), n], 12, UITheme.DIM)
-	if tutorial.finished:
-		_add_label(v, "Battle won!" if guided else "Lesson complete!", 15, UITheme.GOOD).custom_minimum_size.x = 300
-		if guided:
-			_add_label(v, "Press Continue on the round ring to move on.", 13, UITheme.DIM).custom_minimum_size.x = 300
-			return
-		var row = HBoxContainer.new()
-		row.add_theme_constant_override("separation", 8)
-		v.add_child(row)
-		var next = next_lesson_id()
-		if next != "":
-			UITheme.primary(_bar_button(row, "Next lesson", start_tutorial.bind(next)))
-		_bar_button(row, "Lessons", menus.show_tutorials)
-		return
-	if tutorial.lost(game) and guided:
-		_add_label(v, "Not this time. Press Results on the round ring: a revive lets you try this battle again.", 14, UITheme.BAD).custom_minimum_size.x = 300
-		return
-	if tutorial.lost(game):
-		_add_label(v, "Not this time. Try the lesson again?", 14, UITheme.BAD).custom_minimum_size.x = 300
-		var row2 = HBoxContainer.new()
-		row2.add_theme_constant_override("separation", 8)
-		v.add_child(row2)
-		UITheme.primary(_bar_button(row2, "Try again", start_tutorial.bind(tutorial.lesson["id"])))
-		_bar_button(row2, "Lessons", menus.show_tutorials)
-		return
-	var tip = _add_label(v, Tutorial.text_of(tutorial.current(), UITheme.touch, UITheme.upright), 14)
-	tip.name = "CoachText"
-	tip.custom_minimum_size.x = 306
-	var aim = coach_target(Tutorial.point_of(tutorial.current()))
-	if aim != null:
-		var ring = CoachRing.new()
-		ring.name = "CoachPoint"
-		ring.target = aim
-		ring.calm = effects_level() == "off" or UITheme.reduced_motion
-		overlay.add_child(ring)
-	var foot = HBoxContainer.new()
-	foot.add_theme_constant_override("separation", 8)
-	v.add_child(foot)
-	if tutorial.current().get("wait", "") == "continue":
-		var b = _bar_button(foot, "Continue", on_tutorial_continue)
-		b.name = "CoachContinue"
-		UITheme.primary(b)
-		b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	else:
-		_add_label(foot, "Do it to go on.", 11, UITheme.FAINT).size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	if guided:
-		var gap = Control.new()
-		gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		foot.add_child(gap)
-		var sk = _bar_button(foot, "Skip tutorial", skip_guided_tutorial)
-		sk.name = "SkipTutorial"
-		sk.tooltip_text = "End the guided adventure. You can play it again from Tutorial on the main menu."
+	return _tutorial_part()._tutorial_panel()
 
 var pass_ring_widget = null
 
-# The table part a tutorial step points at (Tutorial.point_of), or null.
 func coach_target(point) -> Variant:
-	var t = null
-	match point:
-		"mana":
-			t = mana_widgets[ME]
-		"ring":
-			t = pass_ring_widget
-		"hand":
-			var cards = hand_widgets.filter(func(w): return is_instance_valid(w))
-			return cards if not cards.is_empty() else null
-		"token":
-			t = token_widgets[ME]
-		"board":
-			t = board_rows[ME]
-		"enemy_board":
-			t = board_rows[FOE]
-		"enemy_nexus":
-			t = nexus_widgets[FOE]
-	return t if is_instance_valid(t) else null
+	return _tutorial_part().coach_target(point)
 
 # The coach's ring around what it is talking about (src/ui/coach_ring.gd).
 const CoachRing = preload("res://src/ui/coach_ring.gd")

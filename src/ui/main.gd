@@ -894,7 +894,7 @@ func start_run_battle():
 	# Power dials: frozen the same way, only for a battle that has not started (one saved part-way before the dials
 	# keeps its Power Fantasy level). {} = the classic settings.
 	if not run.state["combat"].has("power_fantasy") and not run.state["combat"].has("power_dials"):
-		run.state["combat"]["power_dials"] = power_dials(PowerDials.tier_for(db, run.adventure()))
+		run.state["combat"]["power_dials"] = power_dials(PowerDials.tier_for(db, run.adventure()), _run_champion_level())
 	if not run.state["combat"].has("power_fantasy"):
 		run.state["combat"]["power_fantasy"] = power_fantasy()
 	if not run.state["combat"].has("enemy_strength"):
@@ -2039,8 +2039,14 @@ func power_fantasy():
 
 # The power dials from the settings, resolved for a battle (power_dials.gd); {} for the classic settings.
 # tier: a difficulty tier id (PowerDials.tier_for) whose own panel goes on top (adventure battles).
-func power_dials(tier = "") -> Dictionary:
-	return PowerDials.resolve(db, PowerDials.choice(db, profile.get("settings", {})), tier)
+# The run champion's level for the dials (PowerDials tier_ramp); -1 when the run has no profile champion.
+func _run_champion_level() -> int:
+	var champ = str(run.state.get("champion_id", "")) if run != null else ""
+	return int(progression.level(champ)) if progression != null and db.champions.has(champ) else -1
+
+# champion_level: the run champion's level, for tiers whose numbers grow in with it (PowerDials tier_ramp).
+func power_dials(tier = "", champion_level = -1) -> Dictionary:
+	return PowerDials.resolve(db, PowerDials.choice(db, profile.get("settings", {})), tier, champion_level)
 
 # The quick power switch (battle menu, adventure pages): Balanced <-> Power Fantasy, from the next battle on.
 func toggle_balanced():

@@ -98,7 +98,11 @@ func _initialize():
 				if b.begins_with("tier_") and b.contains("=") and my_tier != "":
 					st = PowerDials.set_tier_number(st, my_tier, b.get_slice("=", 0).substr(5), float(b.get_slice("=", 1)))
 			# the adventure's difficulty tier, as main.power_dials(tier) does in the game
-			dials = PowerDials.resolve(db, PowerDials.choice(db, st), PowerDials.tier_for(db, db.adventures.get(adv_for_tier, {})))
+			var sim_level = 1
+			for b in args:
+				if b.begins_with("level="):
+					sim_level = int(b.substr(6))
+			dials = PowerDials.resolve(db, PowerDials.choice(db, st), PowerDials.tier_for(db, db.adventures.get(adv_for_tier, {})), sim_level)
 			print("power dials: %s (%s)" % [dials.get("name", ""), PowerDials.describe(db, dials.get("steps", {}))])
 	var adv_id = args[1] if args.size() > 1 and args[1].contains(":") else db.adventures.keys()[0]
 	var level = 1

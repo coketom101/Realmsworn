@@ -5363,3 +5363,9 @@ guided_tutorial_codex, tutorial_coach, classic_card_library_0_24, and tools/tuto
 ## Weak champions, round 3 (2026-12-18, thread "Raise gameplay to a 10")
 - Thale and Morel get their own support cards at level 18 (Inspectors, Spore Mothers) and reach on their forms (Morel's later forms hit the enemy Nexus when an ally dies; Thale levels sooner, early items, Echo Rune on The Reveal). Nightmare Ashen 12 runs: Morel 3 -> 11, Thale 4 -> 5-6.
 - Whole-roster Nightmare Ashen sweep (72.1% won) named 18 more weak champions; all get +5 Nexus at level 19 and Regen +2 at level 22 (16 -> 44 of 114 won), and the worst six (Tamsin, Tokiko, Gorm, Juno, Hadda, Kethra) sturdier forms, sooner second level-ups and kit fixes (Gorm Overwhelm/Tough/Lifesteal: 0 -> 6 of 12). Hardest Balanced Nightmare unchanged at 52.3%. Report docs/balance/weak_champions_round3_2026-12-18.md.
+
+## Balanced first roads for new champions (gameplay round 4, 2026-12-18)
+- A fresh champion (level 1, no stars) on Balanced won 35.2% of the Ashen Road (whole roster). Max-star Balanced is inside every target (Ashen 93.0, Crown of Ash 80.1, Nightmare 8 75.6, hardest 52.3).
+- Dial steps may carry `tier_ramp` {tier id: level} (PowerDials.ramped): the step's own numbers for that tier grow in with the run champion's level. The Balanced enemies step ramps the 1-2 star tier (enemy Nexus x1.25, stats/effects x1.3) to level 15. main freezes the dials with main._run_champion_level(); simulate_adventure.gd uses `level=`.
+- Ashen Road Balanced level 1/10/15/20/30: 71.1 (whole roster) / 81.2 / 76.4 / 77.1 / 80.6%. Report docs/balance/balanced_first_roads_2026-12-18.md; tests tests/suites/balanced_first_roads.gd.
+

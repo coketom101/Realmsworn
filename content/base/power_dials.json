@@ -576,6 +576,9 @@
      "description": "Enemies as printed.",
      "enemy": {},
      "strength": 1.0,
+     "tier_ramp": {
+      "stars_1_2": 15
+     },
      "tiers": {
       "stars_7": {
        "enemy_stats": 0.9,

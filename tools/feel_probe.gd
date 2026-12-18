@@ -88,6 +88,7 @@ func _initialize():
 			root.content_scale_size = TouchInput.layout_size(Vector2i(2400, 1080))
 	ui = load("res://src/ui/main.tscn").instantiate()
 	ui.save_root = "user://feel_probe_profiles"
+	ui.warmup_live = true   # the screens compile in the background as in the real game (src/ui/script_warmup.gd)
 	root.add_child(ui)
 
 func _now() -> float:

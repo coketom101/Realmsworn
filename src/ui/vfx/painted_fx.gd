@@ -178,8 +178,14 @@ static func texture(id) -> Texture2D:
 			t = load(path)
 	if t == null:
 		return built(str(library().get("elements", {}).get(id, {}).get("fallback", "soft")))
+	_keep(id, t)
+	return t
+
+# Puts a painting in the cache as the most recently used and lets the oldest go past the budget.
+static func _keep(id, t):
 	if _tex.has(id):
 		_tex_bytes -= _bytes(_tex[id])
+		_tex.erase(id)
 	_tex[id] = t
 	_tex_bytes += _bytes(t)
 	var budget = int(cache_mb * 1048576.0)
@@ -189,7 +195,6 @@ static func texture(id) -> Texture2D:
 				break
 			_tex_bytes -= _bytes(_tex[k])
 			_tex.erase(k)
-	return t
 
 static func _bytes(t) -> int:
 	return t.get_width() * t.get_height() * 4 if t is Texture2D and is_instance_valid(t) else 0
@@ -206,7 +211,7 @@ static var _built = {}          # kind -> ImageTexture, never dropped
 static var _built_img = {}      # kind -> Image made by a worker, waiting for its texture
 static var _built_tasks = {}    # kind -> WorkerThreadPool task id
 static var _built_lock = Mutex.new()
-static var _loading = {}        # painting path -> true while ResourceLoader loads it on a thread
+static var _loading = {}        # painting path -> its element id while ResourceLoader loads it on a thread
 
 static func built(kind) -> Texture2D:
 	kind = str(kind) if BUILTINS.has(str(kind)) else "soft"
@@ -238,29 +243,72 @@ static func warm(effects = WARM_EFFECTS):
 	for kind in BUILTINS:
 		if not _built.has(kind) and not _built_tasks.has(kind):
 			_built_tasks[kind] = WorkerThreadPool.add_task(_make_built.bind(kind), false, "painted fx stand-in")
+	prefetch(elements_of(effects), 0.5)
+
+# The pictures the named effects draw, in their order.
+static func elements_of(effects) -> Array:
 	var want = []
-	var room = int(cache_mb * 1048576.0 * 0.5) - _tex_bytes
 	for name in effects:
 		for l in library().get("effects", {}).get(name, {}).get("layers", []):
 			var el = str(l.get("el", "soft"))
 			if not want.has(el):
 				want.append(el)
-	for el in want:
+	return want
+
+# Starts loading paintings on loader threads before an effect needs them (warm at battle start, then what the board
+# is about to show after each battle redraw: battle_screen._prefetch_fx). Paintings that have finished loading go into
+# the cache first, so everything loaded counts against the budget; new loads start, in the given order, only while
+# the cache plus the loads on their way stay under `share` of it, so fetching ahead never pushes out what is in use.
+# Stand-ins are made on worker threads as warm() does. `most` > 0 caps the loads on their way, so the loader threads
+# never queue so many guesses that a picture an effect is waiting for comes in late behind them.
+static func prefetch(els, share = 0.75, most = 0):
+	if quality == "off":
+		return
+	_settle_loads()
+	var room = int(cache_mb * 1048576.0 * share) - _tex_bytes
+	for path in _loading:
+		room -= _cost(str(_loading[path]))
+	for el in els:
+		el = str(el)
+		if el == "":
+			continue
 		if BUILTINS.has(el) or not painted(el):
 			var kind = el if BUILTINS.has(el) else str(library().get("elements", {}).get(el, {}).get("fallback", "soft"))
+			kind = kind if BUILTINS.has(kind) else "soft"
 			if not _built.has(kind) and not _built_tasks.has(kind):
 				_built_tasks[kind] = WorkerThreadPool.add_task(_make_built.bind(kind), false, "painted fx stand-in")
 			continue
 		var path = element_path(el)
 		if (_tex.has(el) and is_instance_valid(_tex[el])) or _loading.has(path):
 			continue
-		var fr = library().get("elements", {}).get(el, {}).get("frames", [1, 1])
-		var cost = (4194304 if int(fr[0]) * int(fr[1]) > 1 else 1048576)   # sheets are 1024 px, single pictures 512
+		if most > 0 and _loading.size() >= most:
+			break
+		var cost = _cost(el)
 		if cost > room:
 			continue
 		if ResourceLoader.load_threaded_request(path, "", false) == OK:
-			_loading[path] = true
+			_loading[path] = el
 			room -= cost
+
+# What a painting holds in memory once loaded: sheets are 1024 px, single pictures 512 (an estimate before it loads).
+static func _cost(el) -> int:
+	var fr = library().get("elements", {}).get(str(el), {}).get("frames", [1, 1])
+	return 4194304 if int(fr[0]) * int(fr[1]) > 1 else 1048576
+
+# Paintings whose thread loads are done go into the cache (most recent last), so no finished load is held outside it.
+static func _settle_loads():
+	for path in _loading.keys():
+		var st = ResourceLoader.load_threaded_get_status(path)
+		if st == ResourceLoader.THREAD_LOAD_FAILED or st == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+			_loading.erase(path)
+			continue
+		if st != ResourceLoader.THREAD_LOAD_LOADED:
+			continue
+		var el = str(_loading[path])
+		_loading.erase(path)
+		var t = ResourceLoader.load_threaded_get(path)
+		if t is Texture2D:
+			_keep(el, t)
 
 # Waits for every stand-in still being made (main._exit_tree: an unwaited worker task crashed the game as it closed).
 static func finish_tasks():
@@ -393,14 +441,9 @@ static func play(layer, name, global_pos, at = 0.0, opts = {}) -> Array:
 			var tt = opts["tint"]
 			var c = l.get("tint", [1, 1, 1])
 			l["tint"] = [lerp(float(c[0]), float(tt[0]), 0.6), lerp(float(c[1]), float(tt[1]), 0.6), lerp(float(c[2]), float(tt[2]), 0.6)] + ([c[3]] if c.size() > 3 else [])
-		var start = at + float(l.get("delay", 0.0))
-		if start >= LATE_LOAD and _prepare(str(l.get("el", "soft"))):
-			_spawn_later(layer, origin, l, at, mul, rot, start * 0.5)
-			continue
-		if l.has("particles"):
-			made.append(_particles(layer, origin, l, at, mul))
-			continue
-		made.append(_spawn(layer, origin, l, at, mul, rot))
+		var n = _place(layer, origin, l, at, mul, rot)
+		if n != null:
+			made.append(n)
 	var sh = shock_of(name)
 	if not sh.is_empty():
 		made.append(shock(layer, global_pos, at, float(sh.get("size", 400)) * mul, float(sh.get("strength", 0.02)), float(sh.get("life", 0.5))))
@@ -428,9 +471,60 @@ static func _prepare(el) -> bool:
 	if _loading.has(path):
 		return true
 	if ResourceLoader.load_threaded_request(path, "", false) == OK:
-		_loading[path] = true
+		_loading[path] = el
 		return true
 	return false
+
+# Makes a layer now when its picture is in memory, else asks for the picture on a thread (_prepare) and makes the
+# layer once it is in: one that starts LATE_LOAD or later halfway to its start (_spawn_later), one that starts at
+# once as soon as the picture is in (_spawn_when_in). null when the layer waits. Every painted layer goes through
+# here (effects, keyword pieces, champion bursts, region signatures and spells).
+static func _place(layer, origin, l, at, mul, rot = 0.0) -> Variant:
+	var start = at + float(l.get("delay", 0.0))
+	if _prepare(str(l.get("el", "soft"))):
+		if start >= LATE_LOAD:
+			_spawn_later(layer, origin, l, at, mul, rot, start * 0.5)
+		else:
+			_spawn_when_in(layer, origin, l, at, mul, rot)
+		return null
+	if l.has("particles"):
+		return _particles(layer, origin, l, at, mul)
+	return _spawn(layer, origin, l, at, mul, rot)
+
+# Game feel round 22 (2026-12-18): a layer that starts at once used to read its painting from disk in the frame the
+# move was drawn (a 1024 px sheet 7-11 ms on the cloud PC, several times that on a phone; keyword pieces, champion
+# bursts and region signatures every time the cache had let them go). Now it waits for the loader thread, looking
+# every frame, and comes in that much later: a frame or two. The wait runs on the effects' own clock (battle speed,
+# hit-stops), so the layer keeps its place against the rest of the effect. After WAIT_MAX it is made anyway (the
+# picture is then read in that frame, as before).
+const WAIT_MAX = 0.1
+
+static func _spawn_when_in(layer, origin, l, at, mul, rot):
+	var el = str(l.get("el", "soft"))
+	var made = [false]
+	var t = _tween(layer)
+	t.tween_method(func(waited):
+		if made[0] or not is_instance_valid(layer) or not layer.is_inside_tree():
+			return
+		if not _is_in(el) and waited < WAIT_MAX:
+			return
+		made[0] = true
+		var now_at = max(0.0, at - waited)
+		if l.has("particles"):
+			_particles(layer, origin, l, now_at, mul)
+		else:
+			_spawn(layer, origin, l, now_at, mul, rot), 0.0, WAIT_MAX, WAIT_MAX)
+
+# Is what layer element `el` draws ready to use without waiting (in memory, or its thread load or stand-in done)?
+static func _is_in(el) -> bool:
+	if BUILTINS.has(el) or not painted(el):
+		var kind = el if BUILTINS.has(el) else str(library().get("elements", {}).get(el, {}).get("fallback", "soft"))
+		kind = kind if BUILTINS.has(kind) else "soft"
+		return _built.has(kind) or not _built_tasks.has(kind) or WorkerThreadPool.is_task_completed(_built_tasks[kind])
+	if _tex.has(el) and is_instance_valid(_tex[el]):
+		return true
+	var path = element_path(el)
+	return not _loading.has(path) or ResourceLoader.load_threaded_get_status(path) != ResourceLoader.THREAD_LOAD_IN_PROGRESS
 
 # Makes the layer `lead` seconds (effect time) from now, `lead` sooner than it shows.
 static func _spawn_later(layer, origin, l, at, mul, rot, lead):
@@ -543,7 +637,7 @@ static func champion_burst(layer, root, global_pos, at, mul = 1.0) -> Variant:
 		"in": 0.2, "erode": [0.0, 1.0], "glow": 0.95, "warp": 0.02, "radial": 1, "rot": 0.0, "offset": [0.0, -48.0],
 		"delay": 0.35, "sheet": [1, 1, 1], "seed": 7.0, "drift": [0, -20]}
 	var origin = global_pos - (layer.get_global_rect().position if layer is Control else Vector2.ZERO)
-	return _spawn(layer, origin, l, at, mul)
+	return _place(layer, origin, l, at, mul)
 
 # ---------- keyword pieces and region signatures ----------
 
@@ -606,7 +700,7 @@ static func keyword_underlay(layer, global_pos, recipe, at, card_w = 120.0, reve
 	if quality == "light":
 		l["size"] = float(l["size"]) * 0.85
 	var origin = global_pos - (layer.get_global_rect().position if layer is Control else Vector2.ZERO)
-	return _spawn(layer, origin, l, at, 1.0)
+	return _place(layer, origin, l, at, 1.0)
 
 # A region's signature (vfx.json "regions": element + colour): a card of that region showing off. "" if none.
 static func region_signature(region) -> Dictionary:
@@ -621,7 +715,7 @@ static func signature(layer, region, global_pos, at, size = 260.0) -> Variant:
 		"spin": float(sig.get("spin", 25)), "life": 0.95, "in": 0.15, "erode": [0.0, 1.0], "glow": 1.2, "warp": 0.05,
 		"radial": 1, "rot": 0.0, "offset": [0.0, 0.0], "delay": 0.0, "sheet": sheet_of(str(sig["element"])), "seed": 3.0}
 	var origin = global_pos - (layer.get_global_rect().position if layer is Control else Vector2.ZERO)
-	return _spawn(layer, origin, l, at, 1.0)
+	return _place(layer, origin, l, at, 1.0)
 
 # A dear spell of a region: its own moving sheet (vfx.json regions[...].spell), lightly tinted by the region's colour.
 static func region_spell(layer, region, global_pos, at, size = 360.0) -> Variant:
@@ -634,7 +728,7 @@ static func region_spell(layer, region, global_pos, at, size = 360.0) -> Variant
 		"s0": 0.85, "s1": 1.1, "life": 0.95, "in": 0.04, "glow": 1.2, "radial": 1, "rot": 0.0, "offset": [0.0, 0.0],
 		"delay": 0.0, "sheet": sheet_of(el), "seed": 5.0}
 	var origin = global_pos - (layer.get_global_rect().position if layer is Control else Vector2.ZERO)
-	return _spawn(layer, origin, l, at, 1.0)
+	return _place(layer, origin, l, at, 1.0)
 
 # A ring of bent air spreading from global_pos (full quality and flashes on only).
 static func shock(layer, global_pos, at, size = 400.0, strength = 0.02, life = 0.5, light = Color(1.0, 0.85, 0.6)) -> Variant:

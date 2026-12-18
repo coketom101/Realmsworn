@@ -283,14 +283,29 @@ static func show(ui):
 	ui.render_count += 1
 	return page
 
-# Shrinks the reward list by what the columns ask for past their box (never below LIST_TRIM_MIN).
+# Fits the reward list to the room the columns have (never below LIST_TRIM_MIN).
 const LIST_TRIM_MIN = 60.0
 static func _trim_list(cols: Control, scroll: Control):
-	if not is_instance_valid(cols) or not is_instance_valid(scroll) or cols.size.y <= 0.0:
+	if not is_instance_valid(cols) or not is_instance_valid(scroll) or cols.size.y <= 0.0 or cols.get_parent() == null:
 		return
-	var over = cols.get_combined_minimum_size().y - cols.size.y
-	if over > 0.5 and scroll.custom_minimum_size.y > LIST_TRIM_MIN:
-		scroll.custom_minimum_size.y = max(LIST_TRIM_MIN, scroll.custom_minimum_size.y - ceil(over))
+	# the room the anchors give, not cols.size: a Control never shrinks below its minimum size, so a column that
+	# asks for too much is as tall as it asks and cols.size alone never shows the overflow (UX round 4: a sideways
+	# phone showed the NEXT line beside Start a new adventure)
+	var room = cols.get_parent().size.y * (cols.anchor_bottom - cols.anchor_top) - cols.offset_top + cols.offset_bottom
+	var content = scroll.get_child(0).get_combined_minimum_size().y if scroll.get_child_count() > 0 else 0.0
+	var h = trimmed(scroll.custom_minimum_size.y, cols.get_combined_minimum_size().y, min(cols.size.y, room), content)
+	if abs(h - scroll.custom_minimum_size.y) > 0.5:
+		scroll.custom_minimum_size.y = h
+
+# The list's new height when the columns want `want`, the anchors give `room` and the rows ask `content` (pure,
+# tested): shorter by what runs into the buttons, and taller again, up to its rows, when room is left (a trim
+# made while the rows were still unwrapped and tall left a gap under a one-row list).
+static func trimmed(list_h: float, want: float, room: float, content: float) -> float:
+	var over = want - room
+	if abs(over) <= 0.5:
+		return list_h
+	var h = list_h - (ceil(over) if over > 0.0 else floor(over))
+	return clamp(h, LIST_TRIM_MIN, max(LIST_TRIM_MIN, max(content, list_h)))
 
 # Game feel round 7 (from the engagement thread): the level line counts up with the bar instead of showing the
 # new level before the fill has reached it, each level crossed pops it, and the REACHED lines land once the bar

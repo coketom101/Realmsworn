@@ -1852,6 +1852,8 @@ func _prompt():
 	if ui.watching and not ui.replay_queue.is_empty():
 		return "Watching a replay: step %d of %d. Skip jumps to the end." % [ui.game.history.size(), ui.game.history.size() + ui.replay_queue.size()]
 	if ui.game.phase == "over":
+		if not ui.watching:   # (UX round 3: the result screen says it, with its own buttons)
+			return ""
 		if ui.game.winner == 2:
 			return "DRAW"
 		return "VICTORY!" if ui.game.winner == ui.ME else "DEFEAT"
@@ -1950,13 +1952,7 @@ func _build_controls(box):
 		_bar_button(box, "Main menu", ui.show_menu)
 		return
 	if ui.game.phase == "over":
-		if ui.run == null:
-			if ui.studio != null and (ui.battle_name.begins_with("Playtest") or ui.encounter_id.begins_with("custom:")):
-				_bar_button(box, "Back to studio", ui.show_studio)
-			if ui.battle_config.has("puzzle"):
-				_bar_button(box, "Puzzles", ui.show_puzzles)
-			_bar_button(box, "Main menu", ui.show_menu)
-		return
+		return   # (UX round 3: the result screen's own buttons; under the ring they said the same thing again)
 	if ui.game.phase == "mulligan" or ui.game.priority != ui.ME or ui.selected_hand != -1 or _my_choice():
 		return
 	if not _defending() and ui.game.can_attack(ui.ME):

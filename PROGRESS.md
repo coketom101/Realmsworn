@@ -5303,3 +5303,14 @@ Thread "Raise game feel to a full 10". Goal: no frame of a battle waits for a pi
 - Enemy rules 17 (AdventureRun.ENEMY_TUNING 17): on Balanced, star powers count only part of a power held toward enemy Nexus growth and threat (RunPressure.balanced_star_discount, BALANCED_STAR_WEIGHTS), so each star is a gain: whole roster on Ashen Road 0/3/6 stars 77/89/90% won (was 75/56/73%).
 - Power dial rule `awake_powers` (Balanced powers step: Champion's Call): the level-15 champion draw comes on Round 1 again.
 - Balanced enemy tiers raised for 5-6 star adventures and Nightmares; balance loop in range. Report docs/balance/balanced_stars_2026-12-18.md; tests tests/suites/balanced_stars.gd.
+## UX round 3 toward 10 (2026-12-18)
+- Battle result: the result screen (TableMoments.ResultScreen with its own ResultButtons) is the only way on. The
+  prompt under the dial no longer repeats VICTORY!/DEFEAT/DRAW and no Main menu / Puzzles / Back to studio buttons sit
+  under the dial any more (BattleScreen._prompt / _build_controls; replays still show their result and Main menu).
+  tools/studio_drive.gd presses the result screen's BACK TO STUDIO (case-insensitive): tolliver + quillon 0 failures.
+Tests: tests/suites/ux_round_3.gd.
+
+## UX round 4 toward 10 (2026-12-18)
+- End-of-run reward list (src/ui/xp_results.gd): `_trim_list` measured overflow against `cols.size`, but a Control is never smaller than its minimum size, so it never saw any overflow and a sideways phone showed the NEXT line beside Start a new adventure. It now measures against the room the anchors give, and `trimmed()` (pure, tested) also grows the list back when a trim made before the rows wrapped left a gap.
+- `AdventureScreens.adventure_group` names at most three adventures, then "and n more" (an unlock of seven adventures ran to five lines).
+- Tests tests/suites/ux_round_4.gd. Sweeps: scroll_check of the end-of-run pages at 1280x800, 2400x1080 and 1080x2400 phone, 0 problems.

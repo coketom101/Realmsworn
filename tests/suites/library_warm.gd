@@ -41,18 +41,11 @@ func test_card_order_is_cost_then_name():
 	check(bad == 0, "sorted by cost, then name: %d out of order" % bad)
 	completed = true
 
-func test_home_menu_queues_the_library_job():
-	var ui = runner.make_ui(3)
-	ui.warmup_live = true
-	ui.warmup = null
-	if ui.is_inside_tree():
-		ui._start_warmup()
-		check(ui.warmup != null and ui.warmup.jobs.size() >= 1, "a data job waits behind the scripts")
-	else:
-		# tests run outside the scene tree, where no warm-up starts: check the job itself
-		var job_lib = CardLibrary.shared(ui.db)
-		var calls = 1
-		while not (job_lib.warm_step(1 << 40) and job_lib.warm_keywords(1 << 40)) and calls < 10:
-			calls += 1
-		check(calls <= 3, "the job finishes in a few calls when given time: %d" % calls)
+func test_the_warm_job_finishes_when_given_time():
+	# tests run outside the scene tree, where main starts no warm-up: the job's own calls are checked here
+	var job_lib = CardLibrary.new(db)
+	var calls = 1
+	while not (job_lib.warm_step(1 << 40) and job_lib.warm_keywords(1 << 40)) and calls < 10:
+		calls += 1
+	check(calls <= 3, "the job finishes in a few calls when given time: %d" % calls)
 	completed = true

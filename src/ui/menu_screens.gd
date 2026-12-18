@@ -390,6 +390,10 @@ func show_menu():
 	_next_goals(hero, upright, corner == null or corner.get_child_count() == 0, saved)
 	if upright and fan != null:   # (a 16:9 phone: NEXT UP covered the top of the fan, UI pass 74)
 		fan.keep_clear(hero.get_node_or_null("NextGoals"), hero.get_node_or_null("HeroText"))
+	if fan != null and corner != null and corner.get_child_count() > 0:
+		fan.keep_above(corner)   # UX round 6: NEW HERE? (and the download offers) covered the fan's lower half
+	if fan != null and not upright and hero.get_node_or_null("NextGoals") != null:
+		fan.keep_above(hero.get_node("NextGoals"))   # ...and NEXT UP its cards' feet
 	ui.render_count += 1
 	# Every visit to the main menu asks quietly whether a newer version is out (when one is due): a phone keeps
 	# the game open for days, so asking only at start-up would miss releases.
@@ -786,7 +790,12 @@ class CardFan extends Control:
 	var wide = 0.20       # a card's width as a share of the fan's width at most
 	var above = null   # upright (UI pass 74): the fan stays between the NEXT UP box above and the words below
 	var below = null
+	var notices = []   # boxes in the fan's lower right (offers, NEXT UP): the fan ends above their tops
 	var _t = 0.0
+	func keep_above(node):
+		notices.append(node)
+		node.resized.connect(lay_out)
+		lay_out.call_deferred()
 	func keep_clear(top_node, bottom_node):
 		above = top_node
 		below = bottom_node
@@ -803,6 +812,9 @@ class CardFan extends Control:
 			top = above.position.y + above.size.y + 10.0
 		if is_instance_valid(below) and below.size.y > 0.0:
 			bottom = below.position.y - 8.0
+		for n in notices:
+			if is_instance_valid(n) and n.visible and n.size.y > 0.0 and is_inside_tree():
+				bottom = min(bottom, n.global_position.y - global_position.y - 10.0)
 		return [top, bottom]
 	func _ready():
 		resized.connect(lay_out)
@@ -814,7 +826,7 @@ class CardFan extends Control:
 			return
 		var h = min(size.y * tall, size.x * wide * 1.4)
 		var centre = Vector2(size.x * centre_x, size.y * centre_y)
-		if above != null or below != null:
+		if above != null or below != null or not notices.is_empty():
 			var band = _band()
 			var free = max(80.0, band[1] - band[0])
 			h = min(h, free * 0.92)

@@ -5350,3 +5350,7 @@ src/ui/tutorial_flow.gd; main keeps the state and one-line forwarders. Checked: 
 guided_tutorial_codex, tutorial_coach, classic_card_library_0_24, and tools/tutorial_check.gd with real taps on PC
 (1920x1080) and phone (2400x1080 touch), 0 failures each.
 
+## UX round 6 toward 10 (2026-12-18)
+- Home page (src/ui/menu_screens.gd): the card fan now stays above the boxes in the panel's lower right (CardFan.keep_above(node): its band ends 10 px above each such node, re-laid out when one resizes). Before, NEW HERE?, the download offers and NEXT UP covered the lower half of the fanned cards on PC and phones.
+- Page tours (src/ui/page_tour.gd): the box moves up off the page's own ways on (buttons outside any scroll list ending in the page's lowest fifth, or the footer panel holding them; PageTour.clear_of is pure). On a sideways phone the Adventure page's tour box hid EMBARK. The box is placed in its layer's frame (inside screen_root's margins, so it no longer runs off the right edge) and again over the next PLACE_FRAMES frames, because the footer buttons still sit at 0,0 one frame after the page is built.
+- Tests tests/suites/ux_round_6.gd.

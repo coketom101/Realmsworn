@@ -14,7 +14,8 @@ const FORMAT = 1
 const MAGIC = "RWCC"
 const KEEP = 3   # cache files kept
 # The scripts whose rules decide what loads (in an exported game they cannot be read; the version stands in for them).
-const LOADER_SCRIPTS = ["res://src/engine/card_db.gd", "res://src/content/validator.gd", "res://src/content/vocabulary.gd",
+const LOADER_SCRIPTS = ["res://src/engine/card_db.gd", "res://src/content/validator.gd", "res://src/content/validator_rules.gd",
+	"res://src/content/validator_adventure.gd", "res://src/content/vocabulary.gd",
 	"res://src/packs/pack_manager.gd", "res://src/content/content_cache.gd"]
 
 static var enabled = true

@@ -5226,3 +5226,15 @@ Cold first moments: things that happened for the first time stalled their frame.
   champions_unlocked once. Card library repeat open 144 -> 118 ms, quests 94 -> 84 ms (cloud PC, headless).
 - Left: the first move of the first battle still takes one ~120 ms frame on the cloud PC (new letters and widgets
   drawn for the first time, nothing loaded from disk). Tests tests/suites/cold_stalls.gd.
+
+## UX round 2 toward 10 (2026-12-18)
+- Battle result panel (TableMoments.ResultScreen): the veil is darkest from the crest down to under the buttons (was
+  darkest around their midpoint, so units showed through behind AGAIN / MAIN MENU on sideways phones); no ROUND label
+  on the centre line once the battle is over (it showed through the panel).
+- Big numbers read with thousands marks: UITheme.amount (50024 -> "50,024") on the constellation currency chips, the
+  champion page fragments chip and the end-of-run reward tiles.
+- Battles > History rows no longer repeat the two names in the facts line (HistoryScreen.same_words: a Play local
+  game's name is the title again).
+- The full card view belongs to a page, not only a screen: main.zoom_page() adds the Collection cards tab, so a view
+  opened in the card library closes on the Deckbuilder tab (both are screen "cards"; the upright sweep showed it).
+Tests: tests/suites/ux_round_2.gd.

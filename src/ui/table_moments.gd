@@ -244,12 +244,15 @@ class ResultScreen extends Control:
 		var c = spot["c"]
 		# the veil over the whole screen, darkest across the band that holds the words, lighter at the edges so
 		# the table still shows through
-		var mid_y = (c.y + spot["buttons_y"]) / 2
+		# (UX round 2: dark from the crest down to under the buttons, so no unit shows through behind them)
+		var band_top = c.y
+		var band_end = spot["buttons_y"] + 56
 		var bands = 32
 		for i in range(bands):
 			var y0 = h * i / bands
-			var d = abs((y0 + h / bands / 2) - mid_y) / (h / 2)
-			draw_rect(Rect2(0, y0, w, h / bands + 1), Color(0.01, 0.01, 0.04, 0.78 - 0.36 * clamp(d * 1.1, 0, 1)))
+			var y_mid = y0 + h / bands / 2
+			var d = max(0.0, max(band_top - y_mid, y_mid - band_end)) / (h / 2)
+			draw_rect(Rect2(0, y0, w, h / bands + 1), Color(0.01, 0.01, 0.04, 0.86 - 0.44 * clamp(d * 1.1, 0, 1)))
 		var gold = UITheme.GOLD_BRIGHT if win or draw_result else Color("#c98282")
 		var deep = UITheme.GOLD if win or draw_result else Color("#7a3a3a")
 		# rays behind the crest (a win) or a cracked ring (a loss)

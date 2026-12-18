@@ -309,7 +309,7 @@ func _build_table(box):
 	_spacer(box, ui.BAND_GAP)
 	var foe_lane = _board_zone(box, ui.FOE, ui.LANE_H, false)
 	# no round number under the opening hand: it peeked out beside the cards there (UX round 1)
-	var line = Main.CentreLine.new().setup(0 if ui.game.phase == "mulligan" else ui.game.round_num, not ui.combat_pairs().is_empty())
+	var line = Main.CentreLine.new().setup(0 if ui.game.phase in ["mulligan", "over"] else ui.game.round_num, not ui.combat_pairs().is_empty())
 	line.beam_on = ui.effects_level() == "full"
 	line.set_process(line.beam_on)
 	if ui.board_look().has("line"):

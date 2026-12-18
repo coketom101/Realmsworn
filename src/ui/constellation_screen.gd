@@ -53,9 +53,9 @@ func show_constellation(champ_id, back_to = null):
 	# what you can spend, as chips (the champion's own fragments first)
 	for chip in [["shard", "fragments"], ["shard", "wild_fragments"], ["star", "star_crystals"], ["spark", "nova_crystals"], ["gem", "gemstones"], ["star", "stardust"]]:
 		var amount = host.prog().currency(host.prog().currency_key(champ_id, chip[1]))
-		var label = "%s %d" % [Host.CURRENCY_NAMES[chip[1]], amount]
+		var label = "%s %s" % [Host.CURRENCY_NAMES[chip[1]], Host.UITheme.amount(amount)]
 		if Host.UITheme.phone:
-			label = "%d" % amount   # phones: the icon and the number (the name is the chip's hint): six chips ran off the edge
+			label = Host.UITheme.amount(amount)   # phones: the icon and the number (the name is the chip's hint): six chips ran off the edge
 		host._stat_chip(row, chip[0], label, Host.CURRENCY_NAMES[chip[1]]).name = "Currency_" + chip[1]
 	if const_id == "":
 		ui._add_label(page, "This champion has no constellation yet.")

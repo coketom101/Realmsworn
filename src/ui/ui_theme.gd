@@ -662,6 +662,15 @@ static func _check_icon(checked, enabled = true) -> ImageTexture:
 
 # "1 star crystal", "2 star crystals": a counted word in the singular for one (UI pass 28: quest and end-of-run
 # rewards said "1 Nova crystals"). Words that don't count (stardust, XP) and words not ending in "s" stay as they are.
+# A whole number with thousands marks for the eye: 50024 -> "50,024" (UX round 2: big currency totals).
+static func amount(n: int) -> String:
+	var digits = str(abs(n))
+	var out = ""
+	while digits.length() > 3:
+		out = "," + digits.substr(digits.length() - 3) + out
+		digits = digits.substr(0, digits.length() - 3)
+	return ("-" if n < 0 else "") + digits + out
+
 static func counted(n: int, word: String) -> String:
 	var w = word
 	if n == 1 and w.ends_with("s") and not w.to_lower().ends_with("xp") and not w.ends_with("ss"):

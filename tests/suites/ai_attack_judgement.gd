@@ -140,3 +140,33 @@ func test_blocks_weigh_what_the_rest_of_the_attack_leaves():
 	check(not ai2._block_plan(g2, 0, "smart").values().has(keep["uid"]), "one 8|8 at 20 Nexus: no chump block")
 	cleanup()
 	completed = true
+
+# Thomas keeps the power fantasy: an enemy raised to Normal/Hard by a floor (enemy pressure, power dial) above the
+# player's own Easy plays classic (the AI before round 1); a chosen Normal or Hard plays the newer AI.
+func test_floor_raised_enemies_play_classic():
+	var ui = make_ui(3)
+	ui.game = null
+	ui.profile["settings"]["ai_difficulty"] = "easy"
+	var raised = ui.enemy_ai({"ai_floor": "normal"})
+	check(raised.difficulty == "normal" and raised.classic, "Easy raised to Normal by a floor plays classic")
+	check(not ui.enemy_ai({}).classic, "plain Easy is Easy")
+	check(not ui.enemy_ai({"ai_level": "hard"}).classic, "a battle's own level is not a raise")
+	ui.profile["settings"]["ai_difficulty"] = "normal"
+	check(not ui.enemy_ai({"ai_floor": "normal"}).classic, "a chosen Normal plays the newer AI")
+	var hard = ui.enemy_ai({"ai_floor": "hard"})
+	check(hard.difficulty == "hard" and hard.classic, "Normal raised to Hard plays classic Hard")
+	# classic Normal attacks by the heuristic (no copies) and reads no trick in open mana
+	var g = make_game()
+	put(g, 1, unit("aijudge:a33", 3, 3))
+	put(g, 0, unit("aijudge:w25", 2, 5))
+	enemy_attacks_next(g)
+	var bot = AIPlayer.new("midrange", "normal")
+	bot.classic = true
+	bot._prepare(g, 1)
+	bot._choose_normal(g, 1)
+	check(bot.lookahead_runs == 0, "classic Normal attacks without copies")
+	g.players[0]["mana"] = 3
+	g.players[0]["hand"] = ["base:spark", "base:spark"]
+	check(bot.trick_threat(g, 0)["chance"] == 0.0, "classic reads no trick")
+	cleanup()
+	completed = true

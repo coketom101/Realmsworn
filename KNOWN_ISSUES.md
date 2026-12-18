@@ -675,9 +675,9 @@ check the code before relying on one.
 - Match history replays (Battles > History) still use today's content: they keep their set-up but not their cards.
 
 ## Enemy AI round 1 (2026-12-18)
-- Normal now judges attacks on copies of the battle, so elites and later encounters (which play at least Normal under
-  enemy pressure) hit harder: the Crown of Ash whole-roster win rate went 93.4 -> 88.2% with the player bot held
-  still. Balance follows in the gameplay thread.
+- The newer Normal/Hard play only when the player chose that level: enemies raised by a floor (enemy pressure, the
+  Enemies power dial) play classic (AIPlayer.classic) so the default road keeps its win rates. With the newer AI on
+  floors too, the Crown of Ash whole roster fell 93.4 -> 88.2%; a later round can bring that in with retuned floors.
 - Open-mana respect is a model (hand size and unspent mana), not a read of the player's cards; it made no difference
   in AI-vs-AI games and is untested against people.
 - Hard still plans one round at a time; a look-ahead to the next Round Start lost games because the opponent in the

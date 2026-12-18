@@ -46,6 +46,10 @@ var personality = "midrange"
 var difficulty = "normal"
 var tuning = {}
 var lookahead_runs = 0   # how many copies were played out (tests, tuning)
+# classic: plays Normal/Hard as before AI round 1 (2026-12-18): heuristic Normal attacks and no read of open mana.
+# Set for enemies raised above the player's own AI choice by a floor (power dial, enemy pressure), so the default
+# road (Power Fantasy, Easy) keeps its win rates and only a chosen Normal or Hard gets harder (Thomas: power fantasy).
+var classic = false
 var deck_style = ""      # archetype read from its own deck (auto and boss)
 var _w = {}              # the weights in use for this decision
 var _landmark_depth = 0     # landmark effects that score landmarks do not recurse
@@ -111,7 +115,7 @@ func _choose_normal(c, p):
 	if best != null and best["score"] > 0.0:
 		return best["action"]
 	if c.can_attack(p):
-		if difficulty == "normal":
+		if difficulty == "normal" and not classic:
 			return _normal_attack(c, p)
 		var group = _attackers(c, p)
 		if not group.is_empty():
@@ -2326,7 +2330,7 @@ func _goal_counter(c, p, counter):
 const TRICK_PER_CARD = 0.1
 const TRICK_MAX = 0.45
 func trick_threat(c, side):
-	if difficulty == "easy":
+	if difficulty == "easy" or classic:
 		return {"chance": 0.0, "bonus": Vector2i.ZERO}
 	var them = c.players[side]
 	var open = int(them["mana"]) + int(them["spell_mana"])

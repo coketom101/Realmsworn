@@ -336,6 +336,9 @@ func _initialize():
 							foe_level = str(foe_floor)
 						foe_level = load("res://src/adventure/run_pressure.gd").level_with_floor(str(foe_level), cfg["enemy"])
 						var bots = [player_script.new("midrange", player_level), enemy_script.new(cfg["enemy"]["personality"], foe_level, cfg["enemy"].get("ai_weights", {}))]
+						# raised above the chosen level by a floor: plays classic, as in the game (main.enemy_ai)
+						if "classic" in bots[1]:
+							bots[1].classic = foe_level != str(cfg["enemy"].get("ai_level", "normal" if enemy_ai == "" else enemy_ai))
 						# player_ai=passive: your side only keeps its hand, answers choices and passes (it never plays, attacks or
 						# blocks), to check that enemies still win against a player who does nothing.
 						var passive = args.has("player_ai=passive")

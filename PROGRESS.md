@@ -5268,4 +5268,9 @@ Tests: tests/suites/ux_round_2.gd.
   2-star 95.8 -> 95.8%, 3-star 93.1 -> 91.7%, 5-star 93.1 -> 84.7%, Nightmare 79.2 -> 77.8% (72 runs each). Whole
   roster on the Crown of Ash (5-star road, level 30, all stars, 287 runs): 93.4 -> 88.2%: elites and later encounters
   play at least Normal there (RunPressure.ai_floor). The balance thread was told.
+- Default road kept (coordinator, for Thomas's power fantasy: only a chosen higher difficulty gets harder): an enemy
+  raised above the player's own AI choice by a floor (enemy pressure or the Enemies power dial) plays classic
+  (AIPlayer.classic: the heuristic Normal attack and no open-mana read; main.enemy_ai sets it, simulate_adventure.gd
+  too). Probe after: 91.7 / 95.8 / 93.1 / 93.1 / 77.8% (before the round 91.7 / 95.8 / 93.1 / 93.1 / 79.2%: one
+  Nightmare run in 72); Crown of Ash whole roster 93.7% (93.4% before the round). A chosen Normal or Hard plays the newer AI.
 - Tests: tests/suites/ai_attack_judgement.gd.

@@ -929,7 +929,7 @@ func start_run_battle():
 			game.setup(cfg)
 			break
 	BattleFreeze.keep(run, db, cfg)   # a battle saved half way before this keeps its content from now on
-	ai = AIPlayer.new(cfg["enemy"].get("personality", "midrange"), ai_level(cfg["enemy"]), cfg["enemy"].get("ai_weights", {}))
+	ai = enemy_ai(cfg["enemy"])
 	ai_token += 1
 	if run.state.has("guided"):   # the guided adventure coaches its battles like lessons
 		var lesson = Tutorial.guided_lesson(Tutorial.guided(), run.state["node"])
@@ -1119,7 +1119,7 @@ func start_config(enc, seed_value = -1):
 	if enc.get("auto_keep", false):
 		for side in range(2):
 			game.apply({"type": "mulligan", "player": side, "indices": []})
-	ai = AIPlayer.new(enc["enemy"].get("personality", "midrange"), ai_level(enc["enemy"]), enc["enemy"].get("ai_weights", {}))
+	ai = enemy_ai(enc["enemy"])
 	ai_token += 1
 	screen = "combat"
 	recorded = false
@@ -1906,6 +1906,14 @@ func _ai_must_act():
 	if game.phase == "mulligan":
 		return not game.players[FOE]["mulligan_done"]
 	return game.priority == FOE
+
+# The enemy's AI player. One raised above the player's own choice by a floor (power dial, enemy pressure) plays
+# classic (AIPlayer.classic): the default road keeps its win rates, a chosen Normal or Hard plays the newer AI.
+func enemy_ai(enemy_cfg):
+	var level = ai_level(enemy_cfg)
+	var bot = AIPlayer.new(enemy_cfg.get("personality", "midrange"), level, enemy_cfg.get("ai_weights", {}))
+	bot.classic = level != str(enemy_cfg.get("ai_level", profile.get("settings", {}).get("ai_difficulty", PowerFantasy.DEFAULT_AI)))
+	return bot
 
 # How hard the AI plays: the battle's own "ai_level" if it sets one, else the player's setting.
 func ai_level(enemy_cfg):

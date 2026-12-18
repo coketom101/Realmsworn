@@ -526,6 +526,8 @@ Broad ideas from other card games rebuilt under our own names and rules (tools/c
 - `inherit {target, helpful}`: with `helpful: true` the target takes only keywords a unit may be given (no harmful
   keywords, no Antidote, nothing in Combat.NOT_GIVEN such as Ephemeral or Vulnerable). `on_kill` and a won `duel`'s
   `on_win` now carry the loser's `event_keywords` and `event_stacks`, so Vorath keeps what he kills.
+- `equip_from_hand` takes `pick: "newest"` (param kind `equip_pick`, Vocab.EQUIP_PICKS): the card that just came
+  to hand, so a `create` before it equips exactly that card (Orla's rack).
 - Patterns used without new words: a rotating Round Start gift (`compare {"mod": [{"round": true}, 3]} == n`, Orla's
   rack), a spell that grows all adventure (`add_counter {scope: "adventure"}` read back with `{"counter", "scope":
   "adventure"}`, Ash Ledger), a double that joins the attack (`volley` with the unit's own card and

@@ -622,8 +622,12 @@
           "effects": [
             {
               "op": "create",
-              "card": "base:iron_edge",
-              "fleeting": true
+              "card": "base:iron_edge"
+            },
+            {
+              "op": "equip_from_hand",
+              "target": "strongest_ally",
+              "pick": "newest"
             }
           ],
           "conditions": [
@@ -647,8 +651,12 @@
           "effects": [
             {
               "op": "create",
-              "card": "base:hearthsteel_hammer",
-              "fleeting": true
+              "card": "base:hearthsteel_hammer"
+            },
+            {
+              "op": "equip_from_hand",
+              "target": "strongest_ally",
+              "pick": "newest"
             }
           ],
           "conditions": [
@@ -672,8 +680,12 @@
           "effects": [
             {
               "op": "create",
-              "card": "base:oath_plate",
-              "fleeting": true
+              "card": "base:oath_plate"
+            },
+            {
+              "op": "equip_from_hand",
+              "target": "strongest_ally",
+              "pick": "newest"
             }
           ],
           "conditions": [
@@ -693,7 +705,7 @@
           ]
         }
       ],
-      "text": "Play: Create an Iron Edge. Round Start: Take the next weapon off the rack (Fleeting). Level up: equip 3 times.",
+      "text": "Play: Create an Iron Edge. Round Start: Arm your strongest ally with the next rack weapon. Level up: equip 3 times.",
       "champion": true,
       "level_up": {
         "counter": "allies_equipped",
@@ -735,6 +747,11 @@
             {
               "op": "create",
               "card": "base:iron_edge"
+            },
+            {
+              "op": "equip_from_hand",
+              "target": "strongest_ally",
+              "pick": "newest"
             }
           ],
           "conditions": [
@@ -759,6 +776,11 @@
             {
               "op": "create",
               "card": "base:hearthsteel_hammer"
+            },
+            {
+              "op": "equip_from_hand",
+              "target": "strongest_ally",
+              "pick": "newest"
             }
           ],
           "conditions": [
@@ -783,6 +805,11 @@
             {
               "op": "create",
               "card": "base:oath_plate"
+            },
+            {
+              "op": "equip_from_hand",
+              "target": "strongest_ally",
+              "pick": "newest"
             }
           ],
           "conditions": [
@@ -802,7 +829,7 @@
           ]
         }
       ],
-      "text": "Round Start: Equipped allies +1|+1, take the next weapon off the rack. Level up: equip allies 7 times.",
+      "text": "Round Start: Equipped allies +1|+1, arm your strongest with the next rack weapon. Level up: equip 7 times.",
       "champion": true,
       "token": true,
       "art": {

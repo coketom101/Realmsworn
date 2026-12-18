@@ -212,14 +212,14 @@
               "op": "buff",
               "target": "all_allies",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "round",
               "with_keyword": "ephemeral"
             }
           ]
         }
       ],
-      "text": "Round Start: An Ephemeral Outrider. Attack: Allies +1|+0 this round, Ephemeral +2|+0, a Gallop. Level up: 2 Gallops.",
+      "text": "Round Start: An Ephemeral Outrider. Attack: Allies +1|+0 this round, Ephemeral +2|+1, a Gallop. Level up: 2 Gallops.",
       "champion": true,
       "level_up": {
         "counter": "gallops",
@@ -299,14 +299,14 @@
               "op": "buff",
               "target": "all_allies",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "round",
               "with_keyword": "ephemeral"
             }
           ]
         }
       ],
-      "text": "Round Start: An Ephemeral Outrider. Attack: Allies +1|+0, Ephemeral +2|+0, a Gallop; Rally once a round. Level up: 4 Gallops.",
+      "text": "Round Start: An Ephemeral Outrider. Attack: Allies +1|+0, Ephemeral +2|+1, a Gallop; Rally once a round. Level up: 4 Gallops.",
       "champion": true,
       "token": true,
       "art": {

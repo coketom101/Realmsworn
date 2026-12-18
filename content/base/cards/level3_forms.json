@@ -96,8 +96,12 @@
           "effects": [
             {
               "op": "create",
-              "card": "base:iron_edge",
-              "improve_cost": 1
+              "card": "base:iron_edge"
+            },
+            {
+              "op": "equip_from_hand",
+              "target": "strongest_ally",
+              "pick": "newest"
             }
           ],
           "conditions": [
@@ -121,8 +125,12 @@
           "effects": [
             {
               "op": "create",
-              "card": "base:hearthsteel_hammer",
-              "improve_cost": 1
+              "card": "base:hearthsteel_hammer"
+            },
+            {
+              "op": "equip_from_hand",
+              "target": "strongest_ally",
+              "pick": "newest"
             }
           ],
           "conditions": [
@@ -146,8 +154,12 @@
           "effects": [
             {
               "op": "create",
-              "card": "base:oath_plate",
-              "improve_cost": 1
+              "card": "base:oath_plate"
+            },
+            {
+              "op": "equip_from_hand",
+              "target": "strongest_ally",
+              "pick": "newest"
             }
           ],
           "conditions": [
@@ -167,7 +179,7 @@
           ]
         }
       ],
-      "text": "Round Start: Equipped allies +2|+1, next rack weapon (1 cheaper). Equip: Quick Attack; first each round draws 1.",
+      "text": "Round Start: Equipped allies +2|+1; arm your strongest from the rack. Equip: Quick Attack, first a round draws 1.",
       "champion": true,
       "token": true,
       "art": {

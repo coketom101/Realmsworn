@@ -757,7 +757,8 @@
             "costliest",
             "random",
             "unit_and_spell",
-            "last"
+            "last",
+            "newest"
           ]
         },
         "max_cost": {

@@ -97,20 +97,20 @@ func test_nerra_haul_after_a_nexus_strike():
 func test_orla_weapon_rack_turns():
 	var d = runner.bundled_db()
 	var gm = game(d)
-	put(gm, 0, "base:orla_2")
+	var o = put(gm, 0, "base:orla_2")
 	var rack = ["base:iron_edge", "base:hearthsteel_hammer", "base:oath_plate"]
-	var got = []
+	var worn = []
 	for i in range(3):
-		gm.players[0]["hand"] = []
 		runner.end_round(gm)
 		gm._settle()
-		var weapons = gm.players[0]["hand"].map(func(id): return gm.db.base_of(gm.db.strip_mods(str(id)))).filter(func(id): return rack.has(id))
-		check(weapons.size() == 1, "round %d: one rack weapon (%s)" % [gm.round_num, str(gm.players[0]["hand"])])
-		got.append_array(weapons)
-	got.sort()
+		worn.append(gm.db.base_of(gm.db.strip_mods(str(o["equip"]))))
+	worn.sort()
 	var want = rack.duplicate()
 	want.sort()
-	check(got == want, "three rounds give the whole rack: " + str(got))
+	check(worn == want, "three Round Starts arm her with the whole rack: " + str(worn))
+	check(int(gm.players[0]["counters"].get("allies_equipped", 0)) >= 3, "each one counts as equipping an ally")
+	var back = gm.players[0]["hand"].map(func(id): return gm.db.base_of(gm.db.strip_mods(str(id)))).filter(func(id): return rack.has(id))
+	check(back.size() == 2, "the weapons she wore before go back to hand: " + str(back))
 	completed = true
 
 func test_hrodna_grows_as_the_enemy_nexus_falls():
@@ -176,10 +176,14 @@ func test_vorath_keeps_helpful_keywords():
 func test_abaket_underdogs_punch_up():
 	var d = runner.bundled_db()
 	var gm = game(d)
-	put(gm, 0, "beyond:abaket")
+	var a = put(gm, 0, "beyond:abaket")
 	var r = put(gm, 0, "base:recruit")
-	check(attack(gm, [r]), "attack declared")
-	check(gm.power_of(r) == 4, "a 2-Power attacker gets +2|+0 (%d)" % gm.power_of(r))
+	var big = put(gm, 1, "base:recruit")
+	big["power"] = 3
+	var pa = gm.power_of(a)
+	check(attack(gm, [r, a]), "attack declared")
+	check(gm.power_of(r) == 4, "an attacker weaker than the strongest enemy gets +2|+2 (%d)" % gm.power_of(r))
+	check(gm.power_of(a) <= pa + 1, "one as strong as the strongest enemy gets no underdog bonus (%d -> %d)" % [pa, gm.power_of(a)])
 	completed = true
 
 func test_koharu_dusk_after_the_first_card():

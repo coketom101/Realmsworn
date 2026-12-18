@@ -576,14 +576,14 @@
               "op": "buff",
               "target": "all_allies",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "round",
               "with_keyword": "ephemeral"
             }
           ]
         }
       ],
-      "text": "Round Start: 2 Ephemeral Outriders. Attack: Allies +1|+1 (Ephemeral +2|+1); first attack each round: Rally, draw 1.",
+      "text": "Round Start: 2 Ephemeral Outriders. Attack: Allies +1|+1 (Ephemeral +2|+2); first attack each round: Rally, draw 1.",
       "champion": true,
       "token": true,
       "art": {

@@ -106,6 +106,8 @@ const UNEQUIP_INTO = {"hand": "back to its owner's hand", "destroy": "destroyed"
 const SEASON_NAMES = ["spring", "summer", "autumn", "winter"]
 const KNOT_PICKS = {"cheapest": "your two cheapest cards", "unit_and_spell": "your cheapest unit and cheapest spell"}
 const PICKS = {"cheapest": "cheapest first", "costliest": "costliest first", "random": "at random"}
+# Which equipment card op equip_from_hand takes from hand (param kind "equip_pick"; Orla's rack takes the newest).
+const EQUIP_PICKS = {"costliest": "costliest first", "cheapest": "cheapest first", "random": "at random", "newest": "the newest"}
 # Where a stolen card comes from (param kind "zone").
 const ZONES = {"deck": "the top of the enemy deck", "hand": "the enemy hand (at random)", "loot": "the boss loot in the enemy deck"}
 
@@ -210,7 +212,7 @@ const OPS = {
 	"hone": {"params": {"target": "target", "amount": "value", "each": "bool", "all_items": "bool"}, "required": [], "text": "Hone {amount} (raise the lowest-rarity item on {target} a rarity)"},
 	"talisman": {"params": {"count": "value", "luck": "value"}, "required": [], "text": "Talisman: roll a rarity and grant {count} allies its stats and keywords"},
 	"throw_equipment": {"params": {"thrower": "target", "target": "target", "bonus": "value", "into": "unequip_into", "keep": "bool", "then": "effects"}, "required": [], "text": "{thrower} throws its equipment at {target} for its Power + {bonus}, then: {then}"},
-	"equip_from_hand": {"params": {"target": "target", "pick": "pick", "subtype": "string"}, "required": [], "text": "Equip {target} with an equipment card from your hand ({pick}) for free"},
+	"equip_from_hand": {"params": {"target": "target", "pick": "equip_pick", "subtype": "string"}, "required": [], "text": "Equip {target} with an equipment card from your hand ({pick}) for free"},
 	"pass_equipment": {"params": {"target": "target", "power": "value", "health": "value"}, "required": [], "text": "The equipment of the ally that died passes to {target}, which gets +{power}|+{health}"},
 	"conjure": {"params": {"card_type": "card_type", "subtype": "subtype", "max_cost": "value", "tokens": "bool"}, "required": [], "text": "Conjure (choose 1 of 3 {subtype} {card_type} cards to create in hand)"},
 }
@@ -360,6 +362,8 @@ static func default_param(kind) -> Variant:
 			return "hand"
 		"knot_pick":
 			return "cheapest"
+		"equip_pick":
+			return "costliest"
 		"season":
 			return "spring"
 		"item":

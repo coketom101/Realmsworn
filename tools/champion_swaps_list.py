@@ -7,12 +7,12 @@ champion (by card text) take one of those styles. Only broad playstyles: every m
   Tamsin    Backlash: every 3 non-combat damage the enemy Nexus takes hits every enemy (spell pings punish the board)
   Vesna     Ash Ledger, her champion spell, burns 1 more for every Ledger cast this adventure (up to +4)
   Nerra     The Haul: after an ally strikes the enemy Nexus this round, allies summoned later that round get stronger
-  Orla      The Weapon Rack: Round Start hands her the next weapon of a rotating set (Edge, Hammer, Plate)
+  Orla      The Weapon Rack: Round Start arms your strongest ally with the next weapon of a rotating set
   Hrodna    The finisher: her Attack bonus also grows with the damage the enemy Nexus has taken
   Dagny     Outriders: Round Start brings Ephemeral Steppe Outriders; her Attack buff gives Ephemeral riders more
   Lyss      The double: Attack sends a Phantom Decoy copy of her into the attack with her Power
   Vorath    He keeps the helpful keywords and stacks of everything he kills (strikes and devours)
-  Abaket    Underdogs: allies with 3 or less Power that attack get +2|+0 (her Temple Kittens most of all)
+  Abaket    Underdogs: attackers weaker than the strongest enemy get +2|+2 (her Temple Kittens most of all)
   Koharu    Dusk: units you play after your first card each round arrive stronger (Ilse plays the first card)
 
 Every level-up counter, keyword and token id stays and nothing is taken away: each form only gains (Thomas's Power
@@ -103,27 +103,29 @@ put(B + "nerra_3", text="Allies deal 1 more to the enemy Nexus. Nexus Strike: Ra
 
 # ----------------------------------------------------------------------------------------- Orla: the Weapon Rack
 # Was: "equip allies, equipped allies grow", as Hessa. Now her rack turns every Round Start: Iron Edge, Hearthsteel
-# Hammer, Oathbound Plate, then round again (Fleeting at her first form, kept after, 1 cheaper at her last).
+# Hammer, Oathbound Plate, then round again, each straight onto your strongest ally (it stays in hand without one).
 _RACK = [B + "iron_edge", B + "hearthsteel_hammer", B + "oath_plate"]
 
 
 def _rack(**create):
+    """Round Start: the next weapon off the rack goes straight onto your strongest ally (a worn one goes back to hand)."""
     out = []
     for i, weapon in enumerate(_RACK):
-        out.append(ab("round_start", [dict({"op": "create", "card": weapon}, **create)],
+        out.append(ab("round_start", [dict({"op": "create", "card": weapon}, **create),
+                                      {"op": "equip_from_hand", "target": "strongest_ally", "pick": "newest"}],
                       [{"type": "compare", "left": {"mod": [{"round": True}, 3]}, "op": "==", "right": (i + 1) % 3}]))
     return out
 
 
-for cid, create in ((B + "orla", {"fleeting": True}), (B + "orla_2", {}), (B + "orla_3", {"improve_cost": 1})):
+for cid, create in ((B + "orla", {}), (B + "orla_2", {}), (B + "orla_3", {})):
     for a in _rack(**create):
         add(cid, "abilities", a)
-put(B + "orla", text="Play: Create an Iron Edge. Round Start: Take the next weapon off the rack (Fleeting). "
-                     "Level up: equip 3 times.")
-put(B + "orla_2", text="Round Start: Equipped allies +1|+1, take the next weapon off the rack. Level up: "
-                       "equip allies 7 times.")
-put(B + "orla_3", text="Round Start: Equipped allies +2|+1, next rack weapon (1 cheaper). Equip: Quick "
-                       "Attack; first each round draws 1.")
+put(B + "orla", text="Play: Create an Iron Edge. Round Start: Arm your strongest ally with the next rack "
+                     "weapon. Level up: equip 3 times.")
+put(B + "orla_2", text="Round Start: Equipped allies +1|+1, arm your strongest with the next rack weapon. "
+                       "Level up: equip 7 times.")
+put(B + "orla_3", text="Round Start: Equipped allies +2|+1; arm your strongest from the rack. Equip: "
+                       "Quick Attack, first a round draws 1.")
 
 # ------------------------------------------------------------------------------------------ Hrodna: the finisher
 # Was: "attackers get +1|+0 per enemy", the attack buff a dozen champions share. Now she grows as the enemy Nexus
@@ -155,15 +157,15 @@ def _outriders(n):
                                "duration": "permanent"}])
 
 
-_RIDERS_CHARGE = ab("on_attack", [buff("all_allies", 1, 0, "round", with_keyword="ephemeral")])
+_RIDERS_CHARGE = ab("on_attack", [buff("all_allies", 1, 1, "round", with_keyword="ephemeral")])
 for cid, n in ((X1 + "dagny", 1), (X1 + "dagny_2", 1), (X1 + "dagny_3", 2)):
     add(cid, "abilities", _outriders(n))
     add(cid, "abilities", _RIDERS_CHARGE)
 put(X1 + "dagny", text="Round Start: An Ephemeral Outrider. Attack: Allies +1|+0 this round, Ephemeral "
-                       "+2|+0, a Gallop. Level up: 2 Gallops.")
-put(X1 + "dagny_2", text="Round Start: An Ephemeral Outrider. Attack: Allies +1|+0, Ephemeral +2|+0, a "
+                       "+2|+1, a Gallop. Level up: 2 Gallops.")
+put(X1 + "dagny_2", text="Round Start: An Ephemeral Outrider. Attack: Allies +1|+0, Ephemeral +2|+1, a "
                          "Gallop; Rally once a round. Level up: 4 Gallops.")
-put(X1 + "dagny_3", text="Round Start: 2 Ephemeral Outriders. Attack: Allies +1|+1 (Ephemeral +2|+1); first "
+put(X1 + "dagny_3", text="Round Start: 2 Ephemeral Outriders. Attack: Allies +1|+1 (Ephemeral +2|+2); first "
                          "attack each round: Rally, draw 1.")
 
 # ---------------------------------------------------------------------------------------------- Lyss: the double
@@ -204,24 +206,25 @@ put(VW + "vorath_3", text="Round Start: A random mutation. Attack: Devour the we
                           "helpful keywords of my kills.")
 
 # ---------------------------------------------------------------------------------------------- Abaket: underdogs
-# Was: Round Start token + team buff, as Tibbet. Now small cats punch up: any ally with 3 or less Power that attacks gets
-# +2|+0 (+2|+1 later), her Temple Kittens first of all.
+# Was: Round Start token + team buff, as Tibbet. Now small cats punch up: any attacker with less Power than the strongest
+# enemy gets +2|+1 this round (+3|+1, then +3|+2 later), her Temple Kittens first of all.
 
 
 def _underdog(p, h):
     return ab("ally_attacks", [buff("event_unit", p, h, "round")],
-              [{"type": "compare", "left": {"stat": "power", "of": "event_unit"}, "op": "<=", "right": 3}])
+              [{"type": "compare", "left": {"stat": "power", "of": "event_unit"}, "op": "<",
+                "right": {"stat": "power", "of": "strongest_enemy"}}])
 
 
-add(BY + "abaket", "abilities", _underdog(2, 0))
-add(BY + "abaket_2", "abilities", _underdog(2, 1))
-add(BY + "abaket_3", "abilities", _underdog(2, 1))
-put(BY + "abaket", text="Allies with 3 or less Power that attack get +2|+0 this round. Level up: your allies "
-                        "have Pounced 3 times.")
-put(BY + "abaket_2", text="Round Start: Summon a Temple Kitten. Allies with 3 or less Power attack: +2|+1 "
+add(BY + "abaket", "abilities", _underdog(2, 2))
+add(BY + "abaket_2", "abilities", _underdog(3, 1))
+add(BY + "abaket_3", "abilities", _underdog(3, 2))
+put(BY + "abaket", text="Attackers with less Power than the strongest enemy get +2|+2 this round. Level up: "
+                        "allies Pounce 3 times.")
+put(BY + "abaket_2", text="Round Start: A Temple Kitten. Attackers weaker than the strongest enemy get +3|+1 "
                           "this round. Level up: 10 Pounces.")
-put(BY + "abaket_3", text="Round Start: Summon a Temple Kitten, other allies +1|+0 this round. Allies with 3 "
-                          "or less Power attack: +2|+1.")
+put(BY + "abaket_3", text="Round Start: A Temple Kitten, other allies +1|+0 this round. Attackers weaker "
+                          "than the strongest enemy: +3|+2.")
 
 # ---------------------------------------------------------------------------------------------- Koharu: Dusk
 # Was: a blank first form and "play cards, grow" like other Tempo champions. Now she plays the late cards: a unit you

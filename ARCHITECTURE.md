@@ -65,7 +65,8 @@ Behaviour stays the same in every step: same gameplay, saves and content/pack co
   offers, update box); studio_screen.gd -> studio_rule_builder.gd (the
   TRIGGER/CONDITION/TARGET/EFFECT block editor, value forms) and studio_map_editor.gd (graph canvas, constellation and
   adventure map editors); adventure_screens.gd -> stop_screens.gd (shop, healer, card removal, event and trader
-  pages) and reward_screens.gd (reward choice, support champions, draft). A part holds `ui` (main.gd, a Node) and reaches its host as `host.<member>` (a getter:
+  pages), reward_screens.gd (reward choice, support champions, draft) and map_screen.gd (the map page, stop details,
+  TRAVEL card, stop preview, token walk; 2026-12-18). A part holds `ui` (main.gd, a Node) and reaches its host as `host.<member>` (a getter:
   ui.menus for menu parts, ui.adventure_ui for adventure parts, a weakref to the StudioScreen for studio parts), so no RefCounted cycle keeps either alive.
   Host constants and inner classes are `Host.<NAME>`. Never name a local or lambda parameter `host` in a part.
 - The battle screen in main.gd is split the same way: src/ui/battle_screen.gd holds the redraw (_refresh) and the

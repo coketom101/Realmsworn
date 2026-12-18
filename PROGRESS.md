@@ -5325,3 +5325,11 @@ size_changed connection from the new file. Checked: every suite that calls these
 tools/window_check.gd (its one failure, "a short press still enters the stop", happens on main too: the stop
 preview panel opens first since 2026-12-08), a short monkey run on PC and phone.
 
+## Adventure map page part (2026-12-18)
+Refactor, no behaviour change. The map page code in src/ui/adventure_screens.gd (show_map, the map bars and zoom,
+node_label/node_details/tier_text, the TRAVEL card and stop preview, trial badges, the token walk, entering a stop;
+19 functions, about 550 lines) moved to src/ui/map_screen.gd, loaded on first use like stop_screens.gd and
+reward_screens.gd; AdventureScreens keeps the vars, the static helpers and one-line forwarders. Checked: the 19
+suites that drive the map (adventure_flow, map_stops, stop_preview_record, wayfarers, classic_adventure ...),
+tools/stop_popup_check.gd, tools/world_map_start_check.gd and monkey runs on PC and phone.
+

@@ -3284,6 +3284,9 @@ func _fire_powers(p, trigger, info):
 	var wakes = {"star": int(dial_rule(p, "wake_round_star", 0)), "power": int(dial_rule(p, "wake_round_power", 0))}
 	wakes["relic"] = wakes["power"]
 	var sleepy = wakes["star"] > 1 or wakes["power"] > 1
+	# ...except the powers the dial names in awake_powers (18 Dec 2026: Champion's Call, the level-15 "Round 1: draw
+	# your champion", came on Round 3 there). Battles saved before keep their frozen dial block, so replay as before.
+	var awake = dial_rule(p, "awake_powers", []) if sleepy else []
 	for power_id in players[p]["powers"]:
 		var source = db.ability_source(power_id)
 		if source == null:
@@ -3295,7 +3298,7 @@ func _fire_powers(p, trigger, info):
 			continue
 		var late_start = false
 		if sleepy:
-			var wake = int(wakes.get(db.power_kind(power_id), 0))
+			var wake = 0 if typeof(awake) == TYPE_ARRAY and awake.has(str(power_id)) else int(wakes.get(db.power_kind(power_id), 0))
 			if wake > 1:
 				if trigger == "game_start" or round_num < wake:
 					continue

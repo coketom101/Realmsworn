@@ -274,6 +274,7 @@
        "relic_ascended": false,
        "legendary_weight": 0.5,
        "wake_round_power": 3,
+       "awake_powers": ["base:power_champions_call"],
        "rarity_sheet": "base:sheet_balanced_rarity"
       }
      }
@@ -581,14 +582,14 @@
        "enemy_effects": 0.9
       },
       "nightmare_7_8": {
-       "enemy_nexus": 0.85,
+       "enemy_nexus": 0.95,
        "enemy_stats": 0.65,
        "enemy_effects": 0.65
       },
       "nightmare_9_10": {
        "enemy_nexus": 0.8,
-       "enemy_stats": 0.65,
-       "enemy_effects": 0.65
+       "enemy_stats": 0.7,
+       "enemy_effects": 0.7
       },
       "stars_1_2": {
        "enemy_nexus": 1.25,
@@ -600,8 +601,9 @@
        "enemy_effects": 1.1
       },
       "stars_5_6": {
-       "enemy_stats": 1.07,
-       "enemy_effects": 1.07
+       "enemy_nexus": 1.1,
+       "enemy_stats": 1.12,
+       "enemy_effects": 1.12
       }
      }
     },

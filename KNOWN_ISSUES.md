@@ -682,3 +682,7 @@ check the code before relying on one.
   in AI-vs-AI games and is untested against people.
 - Hard still plans one round at a time; a look-ahead to the next Round Start lost games because the opponent in the
   copy never plays its hidden cards.
+## Balanced stars (2026-12-18)
+- Fixed: on Balanced, stars made you weaker (each counted as a whole enemy-threat power) and Champion's Call came on Round 3 (docs/balance/balanced_stars_2026-12-18.md, enemy rules 17, dial rule awake_powers). The Void War note above about both is out of date.
+- A level-1 champion with no stars wins only about 29% of Balanced Ashen Road runs (every 2nd champion, Easy AI). Balanced is opt-in for experienced players, but a new player who picks it meets a wall; not changed here.
+- The 1-star road with a max-star champion wins 93-94% on Balanced (target widened to 75-95%); raising its enemies would have hurt new players there.

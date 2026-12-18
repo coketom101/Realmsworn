@@ -5299,3 +5299,7 @@ Thread "Raise game feel to a full 10". Goal: no frame of a battle waits for a pi
 - Under xvfb with llvmpipe the renderer takes every core, so thread loads come in slower in `tools/anim_frames.gd` recordings
   than in the game; compare recordings by what is on screen, not frame numbers (stalls shift the frame times).
 - Tests: tests/suites/painted_waits.gd.
+## Balanced stars (2026-12-18, thread "Raise gameplay to a 10")
+- Enemy rules 17 (AdventureRun.ENEMY_TUNING 17): on Balanced, star powers count only part of a power held toward enemy Nexus growth and threat (RunPressure.balanced_star_discount, BALANCED_STAR_WEIGHTS), so each star is a gain: whole roster on Ashen Road 0/3/6 stars 77/89/90% won (was 75/56/73%).
+- Power dial rule `awake_powers` (Balanced powers step: Champion's Call): the level-15 champion draw comes on Round 1 again.
+- Balanced enemy tiers raised for 5-6 star adventures and Nightmares; balance loop in range. Report docs/balance/balanced_stars_2026-12-18.md; tests tests/suites/balanced_stars.gd.

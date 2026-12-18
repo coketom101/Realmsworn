@@ -1,7 +1,9 @@
 extends SceneTree
 # Dev tool: opens every screen of the game once (and the slow ones a second time) and times each opening: the call
 # plus the two frames after it (layout, freeing the old page). Prints one line per screen, then the slowest ones.
-#   godot --headless --path . --audio-driver Dummy -s tools/screen_sweep.gd -- [phone] [only=part,part] [over=<ms>] [fail=<ms>] [out=<file>]
+#   godot --headless --path . --audio-driver Dummy -s tools/screen_sweep.gd -- [phone] [only=part,part] [over=<ms>] [fail=<ms>] [out=<file>] [warm]
+# warm: let the game's script warm-up (src/ui/script_warmup.gd, on in the real game only) finish before timing, as a
+# player who waits a second on the menu gets it.
 # Headless = CPU only, the cloud machine; a phone is several times slower, so anything over ~150 ms here is a stall
 # there. `over` (default 250) marks lines with "SLOW". out=<file> writes {label: ms} as JSON (tools/perf_compare.py).
 # fail=<ms>: the run ends with exit code 1 when any screen took longer (CI's "Screen open times" job; it runs the
@@ -16,6 +18,7 @@ var over = 250.0
 var out_file = ""
 var fail_ms = 0.0
 var results = {}
+var warm = false
 
 func _initialize():
 	var view = Vector2i(1280, 800)
@@ -30,6 +33,8 @@ func _initialize():
 			over = float(a.substr(5))
 		elif a.begins_with("out="):
 			out_file = a.substr(4)
+		elif a == "warm":
+			warm = true
 		elif a.begins_with("fail="):
 			fail_ms = float(a.substr(5))
 	DisplayServer.window_set_size(view)
@@ -38,6 +43,8 @@ func _initialize():
 	_wipe("user://sweep_profiles")
 	ui = load("res://src/ui/main.gd").new()
 	ui.save_root = "user://sweep_profiles"
+	if warm:
+		ui.warmup_live = true
 	ui.size = Vector2(view)
 	root.add_child(ui)
 	_run.call_deferred()
@@ -74,6 +81,11 @@ func opened(label, f):
 func _run():
 	for i in range(5):
 		await process_frame
+	var t0 = Time.get_ticks_msec()
+	while warm and (ui.warmup == null or not ui.warmup.done):
+		await process_frame
+	if warm:
+		print("warm-up done after %d ms" % (Time.get_ticks_msec() - t0))
 	var ids = ui.db.champions.keys()
 	var champ = ids[min(40, ids.size() - 1)]
 	var adv = ui.db.adventures.keys()[0]

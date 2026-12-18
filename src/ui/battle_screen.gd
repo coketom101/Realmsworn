@@ -1390,13 +1390,7 @@ func _prompt_block(box, width, max_h):
 
 # Width inside the screen margins: 1252 on the 1280-wide layout, more on wide phones (TouchInput.layout_size).
 func _content_w():
-	var least = 960.0 if Main.UITheme.phone_battle else 1280.0   # the phone board is laid out 600 tall (at least 960 wide)
-	if Main.UITheme.upright:
-		least = float(Main.SettingsModel.PHONE_HEIGHT)   # the upright layout: 600 wide
-	if Main.UITheme.phone_pages and not Main.UITheme.upright and ui.is_inside_tree() and ui.size.x >= 600.0:
-		least = ui.size.x   # a sideways phone page is 600 tall and as wide as its shape: 1067 at 16:9 (the 1280 floor ran pages 165 px off it)
-	var w = ui.size.x if ui.is_inside_tree() and ui.size.x >= least else least
-	return w - ui.edge_margins[0] - ui.edge_margins[2]
+	return ui._content_w()
 
 func _table_w():
 	if Main.UITheme.upright:
@@ -2085,10 +2079,20 @@ func _plan_fx(old_rects, stale = null):
 	for uid in ui.target_widgets:
 		if not ui.unit_widgets.has(uid):
 			lands[uid] = ui.target_widgets[uid]
+	# landmarks that weren't on the board before this redraw land like a summoned unit (BattleFx._land_new_landmarks)
+	var new_lands = {}
+	for p in range(2):
+		for l in ui.game.players[p]["landmarks"]:
+			if lands.has(l["uid"]) and not ui._land_rects.has(l["uid"]):
+				new_lands[l["uid"]] = {"w": lands[l["uid"]], "side": p, "card": str(l["card"]),
+					"weight": Main.CardWeight.tier(int(ui.db.cards.get(Main.CardDB.base_of(str(l["card"])), {}).get("cost", 0)))}
 	var more = {"hand": ui.hand_widgets.duplicate(), "mana": ui.mana_widgets.duplicate(), "token": ui.token_widgets.duplicate(), "deck_nodes": ui.deck_piles.duplicate(),
 		"sfx": ui.sfx, "keyword": _fx_keyword, "banner": ui.result_banner, "flawless_reward": _flawless_text(),
 		"lands": lands, "land_rects": ui._land_rects.duplicate(), "mulligan_out": ui._mulligan_out.duplicate(), "mulligan_keep": ui._mulligan_keep.duplicate(), "foe_hand_node": ui.enemy_hand_strip,
-		"redraw_sounds": ui.redraw_sounds.duplicate(), "stack": ui.stack_view}
+		"redraw_sounds": ui.redraw_sounds.duplicate(), "stack": ui.stack_view, "new_lands": new_lands}
+	if not new_lands.is_empty():
+		var land_end = Main.BattleFx.landmarks_end(ui.last_fx_plan, new_lands)
+		ui.fx_end_ms = max(ui.fx_end_ms, Time.get_ticks_msec() + int(land_end / clamp(Main.BattleFx.speed, 0.25, 8.0) * 1000.0))
 	ui.redraw_sounds = []
 	ui._mulligan_out = []
 	ui._mulligan_keep = []
@@ -2175,6 +2179,13 @@ func _run_fx(steps, layer, widgets, old_rects, orbs, origin = {}, stale = null, 
 			if st.get("anim", "") == "death" and st.has("card"):
 				ui._fx_sides[st["card"]] = st.get("side", ui.ME)
 		Main.BattleFx.play(steps, layer, widgets, old_rects, orbs, _fx_card, center, origin, more)
+		var lands = {}
+		if ui.game != null:
+			for p in range(2):
+				for uid in ui.game.landmark_ids(p):
+					if ui.target_widgets.has(uid):
+						lands[uid] = ui.target_widgets[uid]
+		Main.BattleFx.slide_landmarks(lands, more.get("land_rects", {}), steps)
 
 # The screen is rebuilt after each move, so the hand card under the pointer is lifted again straight away
 # instead of waiting for the pointer to move.

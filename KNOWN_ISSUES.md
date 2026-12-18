@@ -1,26 +1,41 @@
 # Known issues and limits
-- 0.3 has been tested in Godot on Linux only; not yet played on Windows.
+
+## Open now (checked 2026-12-18 against 2.6.7)
+- Not yet confirmed on real hardware: the Light (OpenGL) graphics engine and haptics on a phone, the upright phone
+  layout, Save to file through Android's file picker, the PC in-game update with its art and music, and the 2.6.7
+  changes. Every one of these passes its automated check in the cloud (tools/ named in CLAUDE.md).
+- A battle left half way restarts from its start after an update that changed the content it uses: the saved moves
+  are replayed against the new content, and the run itself carries on (battles do not freeze their content).
+- Enemy AI (all levels) plans one round at most: it plans the round's mana, combat tricks and lethal, but no combo
+  across rounds. It never reads your hidden cards (tested).
+- Balanced power setting: star powers add more enemy threat than they give (base roster 51% wins with every star,
+  54% with none), and Champion's Call sleeps until Round 3 there. Power Fantasy (the default) is not affected.
+- Weakest champions in the latest sweeps: Vael'Kor, Gorvax and Lyss on Balanced; Mabyn, Kragmaw, Pascal, Ondine,
+  Raskol and Harrow in Nightmares, where a few first battles still end with the player out of cards.
+- Android: the signing key is committed to the repository (so every APK installs over the last one). It must be
+  replaced before the app is registered for Android developer verification, which will make the new APK a separate
+  install (docs/SECURITY_WARNINGS.md).
+- Windows: the .exe is not code-signed, so SmartScreen warns on first start (docs/SECURITY_WARNINGS.md has the
+  options; the Microsoft Store copy has no warning).
+- Content validator: a few deliberately broken entries (for example an ability that is a number instead of an
+  object) stop the in-game validator with a script error instead of a readable message. Shipped content never does
+  this; it matters only for hand-made pack files.
+- Tools only: tools/reward_tap_check.gd in mouse (PC) mode taps without the canvas scale, so every tap misses;
+  tools/hand_drag_check.gd failed once under load and passes alone.
+- Music made with ElevenLabs may only be used while the game is free with no ads (see "ElevenLabs music terms").
+
+## Early notes (0.3-0.30)
+Kept for their history; items fixed since have been removed. Later sections are dated and may also be out of date:
+check the code before relying on one.
 - AI (upgraded 2026-12-04, see PROGRESS.md "Smarter enemy AI"): Normal judges plays with a heuristic and checks only combat tricks and answers on a copy of the battle; Hard looks one action ahead (plus a play followed by an attack) and assumes the opponent answers only with blocks from its visible board, so neither plans multi-turn combos or guesses at the player's tricks. Since 2026-12-06 (PROGRESS.md "Smarter enemy AI, part 2") every level replaces a weak unit on a full board and swaps equipment for a clearly better piece; Normal and Hard plan the round's mana and lethal from spells plus the attack, but neither plans across rounds. Look-ahead copies use a separate random stream, so the AI never sees real future rolls; it does see its own next draw when it plays a draw effect on a copy. Hidden cards are never read (tested for Normal, Hard and the boss style). Balance tests measured with the old AI (Skarn/Lio retune) now run against a stronger AI on both sides.
 
-- Windows builds pass a headless smoke test on a Windows CI runner; the game itself was last played on a Windows PC at 0.1.
-- AI: Normal is a one-step heuristic; Hard (0.22) looks one move ahead, then plays the rest with the heuristic, so it still plans little around combos and level-ups. It keeps at most 2 landmarks. Hard never plays or scores the player's hidden cards (tested by swapping them); Easy and Normal read only public state by convention. Hard does not guess at the player's tricks.
-- UI: enemy moves play one at a time with the Enemy turns setting (0.22), but there is no attack/strike movement yet.
-- Studio: edits only the custom pack (user://packs/custom); other packs are managed on the Packs screen (install, enable, order, back up) but edited as JSON or by exporting and re-importing. No editors yet for constellations, adventure maps, rewards or card items (edit JSON for those). The champion editor covers basic fields only. Nested effects deeper than 3 levels and condition-type parameters are shown read-only. Invalid entries stay editable in the studio; the game leaves them out until fixed.
 - Full board: you replace one of your own units or landmarks (obliterated, no Last Breath) to play a new one. The AI does this only for a clear upgrade (2026-12-06); it never replaces a champion or a unit in combat.
 - Level-ups apply to units on board only (not hand/deck), checked after an action finishes.
-- Win condition is not checked between individual triggers.
 - Cards that do not fit in a full hand (created or returned equipment) are lost. This is the intended rule (like drawing into a full hand), not a bug.
-- Equipment cannot be removed or targeted by effects.
-- "summon" effects can only summon units, not landmarks.
 - Balance of the new cards and encounter is untested.
-- Adventures: 7 fixed maps plus generated maps in the modes (0.20). Generated maps reuse the enemies and events of the loaded adventures, so a pack that adds adventures also widens the random maps. Losing a battle ends the run unless a revive is left.
 - Resuming a battle replays its saved actions. If content changed since the save, a replay can fail; the battle then restarts from its start (same seed).
 - AI-vs-AI simulation of The Ashen Road wins about 27-36% of runs (most losses at the boss). A human should do better, but balance is untested with players.
-- Shop and reward cards come from one pool regardless of champion.
-- Map layout uses fixed x/y grid positions; very wide maps scroll.
-- Champion progression numbers are placeholders, not official Path of Champions values.
 - Animations (0.27) come from comparing two renders, so moves the enemy makes at Speed: instant animate together. Quick Attack strikes are shown at the same moment as the blocker's strike back. Spells that resolve show their card; a spell that fizzles shows nothing. Played landmarks and equipment have no animation of their own.
-- Multi-target spells: "Cast a copy of that spell" copies only the first pick, so chosen2/chosen3 effects do nothing on the copy. (Choosing several targets arrived with Capture and champion spells; cost modifiers, Foresee/Conjure and spell copies were added in 0.15.)
 - The AI scores effect data heuristically. Win conditions (win_game effects) count in its evaluation, raise the worth of the units and landmarks that hold them on either side, and Normal tries its best plays on a copy to see their progress; it still has no plan that spans several rounds.
 - Packs: overrides replace whole fields (no partial merges inside effect lists). (A Browse button was added in 0.23.)
 - Sandbox: replay rebuilds the battle from its seed and actions; the tools cannot yet undo a single step. Hotseat hides nothing between the two players.
@@ -28,7 +43,6 @@
 - Roster batch 1 (0.11) balance is untested with players. AI-vs-AI on The Ashen Road (40 runs each): Veyra 13, Ysolde 10, Orla 9, Nerra 6, Kael 4, Corvin 3, Tamsin 3 wins. The AI plays spell-heavy decks (Tamsin) and sacrifice decks (Corvin) poorly, so these numbers understate them.
 - Roster batch 2 (0.12) balance is untested with players. AI-vs-AI on The Ashen Road (40 runs each, after one tuning pass): Kaito 9, Grask 9, Sorvane 8, Specimen V 5, Vel'Zhar 4, Gorm 3, Varek 2 wins (batch 1 and the first three in the same range, 2-13). The AI picks challenge targets and sacrifice spells (Feast, Assimilate, Spend the Ranks) simply, so Varek and Gorm look weaker here than they may be.
 - Card items (0.13): a card's rules text is not rewritten for its items (except the countdown number); item names and gems show on the card and full item text in the details. The AI-only simulation always takes the first item offer. There are no item removal or upgrade stops yet, and the AI opponent does not choose items (enemy items are set per battle).
-- Sound (0.24): effects and music are made in code and simple by design; there is one music loop. Sounds were checked for range and timing in tests, not listened to on a Windows PC yet.
 - Undo (0.24) rebuilds the battle from the start, so it reveals nothing hidden but does let you see a card you drew and take the move back. In adventures it is off unless "Undo in adventures" is on.
 - Art kit (0.26.1): tools/art/generate_art.py was tested against a mock ComfyUI server and a mock OpenAI API only (no real OpenAI picture yet: needs an API key and API credit). Card pictures show in the card's art window, a band across the top of the card, so most of a portrait picture is only seen in the enlarged hover card. Since 0.29.1 every base card, relic, power and adventure has a picture (OpenAI, approved by Thomas); the Tamsin and Grask level 1/3 pictures were made with the older prompts the list has since improved. Since 0.30 card items can have their own picture (art/items), shown as an icon above an item offer; the card itself still shows the card's picture. The 0.30 relic and item pictures were made at low quality to save cost; they are shown small, so they read well.
 - Match history (0.26): replays rebuild a battle from its config and seed, so a battle whose cards changed since (studio edits, a pack update or a disabled pack) may stop partway with "an action no longer applies". Replays show side 1 at the bottom, labelled "You", even for hotseat games.

@@ -5147,3 +5147,16 @@ the frame recorder still finds.
   a new landmark lands by its cost like a summoned unit (BattleFx._land_new_landmarks): yours from the hand card,
   an enemy's when its reveal flies to it (it used to sit on top of a unit through the whole reveal). The game waits
   for the landing (BattleFx.landmarks_end). Tests tests/suites/menu_snappy.gd.
+
+## Code refactor and docs refresh (2026-12-18)
+Thomas asked for a refactor of every area (no behaviour change) and for the old documents to be brought up to date.
+- Content validator in three layers (PR 451): src/content/validator_rules.gd (state, errors, ids, references,
+  abilities, effects, conditions, values) <- validator_adventure.gd (encounters, foes, adventures, stops, events,
+  traders, rewards, music, curses, duos) <- validator.gd (validate(), cards, champions, items, powers, decks,
+  constellations, Marks, relic sets, journeys). Functions moved word for word; a lower layer never calls a higher
+  one. Checked by running old and new side by side on 58,392 validations (every loaded entry plus mutated copies):
+  0 differences. ContentCache.LOADER_SCRIPTS lists the new files.
+- Docs refreshed against 2.6.7: README (counts, modes, build, docs table), ROADMAP (phase status, ranked next list,
+  code health), COVERAGE (by brief section), ARCHITECTURE (folder table), KNOWN_ISSUES (new "Open now" top section;
+  the 0.3-0.30 list kept as early notes with fixed items removed), GAME_RULES, MODDING_GUIDE, TEST_REPORT (latest
+  full run: 63,704 checks, 1,994 tests, 0 failures). Stale PRs #55 and #97 closed (their files were already on main).

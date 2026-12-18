@@ -1,5 +1,11 @@
 # Modding
-Today: edit JSON in content/base, then run `python tools/validate_content.py`. See CONTENT_SCHEMA.md.
+Three ways in, easiest first: the in-game studio (no files to touch; "Export as pack" makes an installable pack),
+a pack folder under user://packs/<id> or content/packs/<id> (the same JSON as below, ids prefixed `<id>:`, managed on
+the Packs screen), or the base JSON itself. Base content is split into fragment files: CardDB loads
+`content/<pack>/<kind>.json`, then every `content/<pack>/<kind>/*.json` in name order, so add a new file rather than
+growing a big one. Check by-hand edits with `python tools/validate_content.py`; the game checks every pack and
+studio entry itself and leaves out the ones with problems. See CONTENT_SCHEMA.md for every field. The sections below
+are dated by the version that added them; everything they describe still works.
 Example card:
 ```json
 {"id":"base:pikeman","name":"Pikeman","type":"unit","cost":2,"power":2,"health":3,

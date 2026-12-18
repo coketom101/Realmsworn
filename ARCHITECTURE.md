@@ -5,42 +5,25 @@ content/<pack>/*.json -> CardDB -> Combat <- actions <- UI / AIPlayer / tests
                                      |-> Rng (seeded)
 SaveSystem (user://profiles)
 ```
-## Built
-| Module | Path |
-|---|---|
-| Combat engine | src/engine/combat.gd |
-| Effect engine | src/engine/effects.gd |
-| Card database | src/engine/card_db.gd |
-| AI | src/ai/ai_player.gd |
-| Save system | src/save/save_system.gd |
-| UI screens and input | src/ui/main.gd |
-| Card faces, details, styles | src/ui/card_view.gd |
-| Adventure run engine | src/adventure/adventure_run.gd |
-| Adventure screens, map drawing | src/ui/adventure_screens.gd, src/ui/map_view.gd |
-| Champion progression, relic loadouts | src/progression/progression.gd |
-| Menus, champion and constellation screens | src/ui/menu_screens.gd |
-| Theme and background | src/ui/ui_theme.gd, src/ui/starfield.gd |
-| Card drawing, HUD (Nexus orb, mana, damage numbers) | src/ui/card_widget.gd, src/ui/hud_widgets.gd |
-| Vocabulary, in-game validator, rules text | src/content/vocabulary.gd, validator.gd, describe.gd |
-| Content packs (mod manager) | src/packs/pack_manager.gd, src/ui/packs_screen.gd |
-| Graph editor canvas (constellations, maps) | src/ui/graph_canvas.gd |
-| Sandbox lab and profile | src/ui/sandbox_screen.gd (+ Combat sandbox actions) |
-| Card library (rules / screen) (0.24) | src/content/card_library.gd, src/ui/cards_screen.gd |
-| Play local setup (0.24) | src/ui/local_screen.gd |
-| Sound effects: CC0 files with generated fallbacks | src/ui/sound.gd, assets/sfx, tools/sfx/build_sfx.py |
-| Music: track choice (no UI, tested) and crossfading player | src/content/music_library.gd, src/ui/music_player.gd, content/base/music.json, assets/music |
-| Tournaments: round robin and brackets (rules / screen) (0.28) | src/sim/tournament.gd, src/ui/tournament_screen.gd |
-| Battle animations: plans from what changed between renders (0.27) | src/ui/battle_fx.gd (Combat.fx records plays, casts, strikes) |
-| Drop-in art folder; art list and batch generator (0.26.1) | src/content/art_folder.gd, tools/art/ |
-| Match history and replays (rules / screen) (0.26) | src/progression/match_history.gd, src/ui/history_screen.gd |
-| Tutorial lessons (0.25) | src/tutorial/tutorial.gd, content/base/tutorials.json |
-| Bot vs bot simulation (rules / screen) (0.25) | src/sim/batch_sim.gd, src/ui/sim_screen.gd |
-| Deckbuilder (rules / screen) (0.25) | src/content/deck_rules.gd, src/ui/deckbuilder_screen.gd |
-| Validator (dev, Python) | tools/validate_content.py |
-| Simulation, screenshots | tools/simulate_adventure.gd, tools/screenshot.gd |
+## Folders (2.6.7)
+| Folder | Holds | Main files |
+|---|---|---|
+| src/engine | The battle rules: one Combat object per battle, changed only through `Combat.apply(action)` | combat.gd, effects.gd (data-driven ops), card_db.gd (all loaded content), rng.gd, power_fantasy.gd, power_dials.gd, item_rarity.gd |
+| src/ai | The enemy: decisions, trade maths, goals, personalities | ai_player.gd, ai_combat_math.gd, ai_goals.gd, ai_personality.gd |
+| src/adventure | Runs (one JSON-safe state per run), maps, foes, modes and run rules | adventure_run.gd, map_generator.gd, modes.gd, foes.gd, wayfarers.gd, run_extras.gd, ascent.gd, ladder.gd, stories.gd, seasons.gd, run_code.gd, oaths.gd |
+| src/progression | The profile: champion levels, stars, relics, treasures, prestige, quests, pets | progression.gd, goals.gd, prestige.gd, marks.gd, journeys.gd, pets.gd, match_history.gd, run_history.gd |
+| src/content | Reading and checking content: vocabulary, validator, rules text, library, codex, art and music lookups | vocabulary.gd, validator*.gd, describe.gd, card_library.gd, codex.gd, art_folder.gd, content_cache.gd |
+| src/packs | The mod manager and Astralab import | pack_manager.gd, astralab_import.gd |
+| src/studio | Studio models without UI | studio_model.gd, champion_kit.gd, rule_fit.gd |
+| src/save | Saves, backups, migration, PC/phone transfer | save_system.gd, save_transfer.gd |
+| src/sim | Bot-vs-bot simulation and tournaments | batch_sim.gd, tournament.gd |
+| src/update | The in-game updater | updater.gd, update_service.gd |
+| src/tutorial, src/build, src/dev | Tutorial lessons, the build smoke test, screenshot scenarios for tools | tutorial.gd, smoke_test.gd, screen_scenarios.gd |
+| src/ui | Every screen, widget, animation and sound (139 scripts); main.gd is the game's root Node | main.gd, battle_screen.gd, battle_board.gd, battle_fx.gd, menu_screens.gd, adventure_screens.gd, card_widget.gd, studio_screen.gd, settings_screen.gd, ui_theme.gd |
+| content/, assets/, art/ | Game data (JSON, base and packs), sounds, music, fonts, pictures | content/base, content/packs/<id> |
+| tests/, tools/ | Godot suites (tests/suites/*.gd, found by tests/run_tests.gd) and pytest; tools, sims and content batch scripts | |
 
-## Planned modules
-champion, constellation, relic, item, encounter (phases/special rules), reward, progression, studio, mods. Each gets its own folder under src/ and its own JSON kind and schema.
+CLAUDE.md lists where every system lives in more detail, and the rules for changing it.
 
 ## Decisions
 - Units and landmarks are Dictionaries, so state can be serialised and compared. Landmarks are kept in their own list; equipment is a card id on the wearing unit.
@@ -48,9 +31,9 @@ champion, constellation, relic, item, encounter (phases/special rules), reward, 
 - Determinism: seed + action history reproduces a game (same content version).
 - Champions, powers and spells are data. Champion-specific code is not allowed in the engine.
 - Triggers go through one FIFO queue with a configurable step budget (`max_effect_steps`) against loops.
-- Relics, star powers and adventure powers will all be "powers": ability lists attached to a player.
+- Relics, star powers, adventure powers, Marks, pets and enemy effects are all "powers": ability lists attached to a player.
 - Content is never executed as code.
-- Python is a development tool only. The game will need its own in-engine validator before pack import ships.
+- Python is a development tool only. The game checks imported content with its own validator (src/content/validator*.gd).
 - Adventure runs are one JSON-safe Dictionary with their own seeded RNG state, so a run can be saved after any step. AdventureRun builds the Combat config for each battle; Combat knows nothing about adventures.
 - Mid-battle saves store the battle seed and action history, not the board. Resuming replays the actions (the engine is deterministic), which keeps saves small and avoids a second serialisation format.
 - Enemy mechanics such as "summon a Wisp every round" are ordinary powers on the enemy, not engine code.

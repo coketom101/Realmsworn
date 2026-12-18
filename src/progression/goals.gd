@@ -413,10 +413,14 @@ func state_value(q):
 				total += bought_stars(c)
 			return total
 		"champions_unlocked":
+			if _state_cache != null and _state_cache.has("champions_unlocked"):
+				return _state_cache["champions_unlocked"]
 			var n = 0
 			for c in db.champions:
 				if prog.is_unlocked(c):
 					n += 1
+			if _state_cache != null:
+				_state_cache["champions_unlocked"] = n
 			return n
 		"legend_level":
 			return legend_level()

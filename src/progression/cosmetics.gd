@@ -222,13 +222,17 @@ func look(slot) -> Dictionary:
 	return items[id].get("look", {}) if items.has(id) else {}
 
 # Owned cosmetics not yet seen on the Cosmetics screen ("NEW").
+# Every hub page's section list asks for the NEW count: the unlock checks run in one Goals.batch, so stats shared by
+# many achievements (stars of every champion, champions unlocked) are counted once, not once per cosmetic.
 func unseen() -> Array:
 	var seen = profile["cosmetics"]["seen"]
-	return order.filter(func(id): return is_owned(id) and not items[id].get("unlock", {}).get("default", false) and not seen.has(id))
+	var pick = func(): return order.filter(func(id): return not items[id].get("unlock", {}).get("default", false) and not seen.has(id) and is_owned(id))
+	return goals.batch(pick) if goals != null else pick.call()
 
 func mark_seen() -> void:
 	for id in unseen():
 		profile["cosmetics"]["seen"].append(id)
 
 func owned_count() -> Array:
-	return [order.filter(func(id): return is_owned(id)).size(), order.size()]
+	var count = func(): return order.filter(func(id): return is_owned(id)).size()
+	return [goals.batch(count) if goals != null else count.call(), order.size()]

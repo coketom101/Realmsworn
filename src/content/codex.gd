@@ -155,7 +155,15 @@ func keyword_counts(kind, filters = {}) -> Array:
 	return out
 
 # The values each filter can take in this kind, in a stable order: {sets, regions, rarities}.
+# Kept per kind (the entries never change for one Codex): every redraw of a tab asks again.
+var _facets = {}
+
 func facets(kind) -> Dictionary:
+	if not _facets.has(kind):
+		_facets[kind] = _make_facets(kind)
+	return _facets[kind].duplicate(true)
+
+func _make_facets(kind) -> Dictionary:
 	var sets = {}
 	var regions = {}
 	var rarities = {}

@@ -323,7 +323,16 @@ func grouped(ids, by):
 	return out
 
 # The choices each filter offers, from the loaded content.
+# Both lists are made once per library (one library per database; the Cards screen asks on every redraw).
+var _region_names = null
+var _set_ids = null
+
 func region_names():
+	if _region_names == null:
+		_region_names = _make_region_names()
+	return _region_names.duplicate()
+
+func _make_region_names():
 	var out = {}
 	for id in db.content_card_ids():
 		out[region_of(id)] = true
@@ -335,6 +344,11 @@ func region_names():
 	return list
 
 func set_ids():
+	if _set_ids == null:
+		_set_ids = _make_set_ids()
+	return _set_ids.duplicate()
+
+func _make_set_ids():
 	var out = {}
 	for id in db.content_card_ids():
 		out[set_of(id)] = true

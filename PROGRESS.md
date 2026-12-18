@@ -5209,3 +5209,20 @@ anything the battle used, the moves no longer fitted and it started again from t
 - Checked with real saves: 15 battles saved in 2.6.6 and 14 in this version carry on unchanged; 12 saved in 2.4 (with
   this change on top) resumed on today's content: before, 9 played differently and 3 restarted; now 11 carry on exactly
   and one restarts (an engine change, KNOWN_ISSUES). Tests tests/suites/battle_freeze.gd.
+
+## Game feel to 10, round 21 (2026-12-18)
+Cold first moments: things that happened for the first time stalled their frame.
+- Painted battle effects made every layer when the move was planned, so a level-up 0.6 s into a move read its four
+  paintings (~40 ms) in the frame the move began. Layers that start PaintedFx.LATE_LOAD (0.15 s) or later now load
+  on a loader thread and are made halfway to their start (PaintedFx._prepare / _spawn_later). Battle start makes all
+  seven code-made stand-ins on workers (one made on the main thread took ~13 ms mid-move) and warms the round
+  banner's and the mana refill's paintings first; main._exit_tree waits for the workers (PaintedFx.finish_tasks).
+- The deck piles' seeded-card index (SeededCards.of, ~190 ms on the cloud PC, a phone several times that) was built
+  as the first battle opened: it is saved under user://seeded_cache by db.content_key like the Codex index.
+- The Codex prep 4 s after the menu compiled codex_screen.gd on the main thread (~110 ms) when the script warm-up
+  had not reached it yet: it waits for the warm-up now (MenuScreens._warm_codex_now).
+- Menu pages redid work on every visit: CardLibrary keeps region_names/set_ids, Codex keeps facets per kind, and
+  Cosmetics.unseen/owned_count (every hub page's NEW count) run in one Goals.batch, which now also counts
+  champions_unlocked once. Card library repeat open 144 -> 118 ms, quests 94 -> 84 ms (cloud PC, headless).
+- Left: the first move of the first battle still takes one ~120 ms frame on the cloud PC (new letters and widgets
+  drawn for the first time, nothing loaded from disk). Tests tests/suites/cold_stalls.gd.

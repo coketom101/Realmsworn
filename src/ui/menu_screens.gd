@@ -890,10 +890,19 @@ func _warm_codex_later():
 	if _codex_warm_asked or not ui.is_inside_tree():
 		return
 	_codex_warm_asked = true
-	ui.get_tree().create_timer(4.0).timeout.connect(func():
-		if codex_screen == null:
-			codex_screen = load(CODEX_SCREEN).new(ui)
-		codex_screen.prewarm())
+	ui.get_tree().create_timer(4.0).timeout.connect(_warm_codex_now)
+
+# The Codex screen's script compiles in the game's script warm-up (src/ui/script_warmup.gd) on a worker thread: wait
+# for it, or load() here compiles it on the main thread (~110 ms on the home menu, more on a phone).
+func _warm_codex_now():
+	if not ui.is_inside_tree():
+		return
+	if ui.warmup != null and is_instance_valid(ui.warmup) and not ui.warmup.done:
+		ui.get_tree().create_timer(1.0).timeout.connect(_warm_codex_now)
+		return
+	if codex_screen == null:
+		codex_screen = load(CODEX_SCREEN).new(ui)
+	codex_screen.prewarm()
 
 # ---------- weekly cache ----------
 var cache_screen = null

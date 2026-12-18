@@ -79,6 +79,8 @@ func _draw():
 	var font = UITheme.display(700, 4)
 	if font == null:
 		font = get_theme_default_font()
+	if round_num < 1:
+		return
 	var pos = Vector2(18, y - 9)
 	draw_string_outline(font, pos, "ROUND %d" % round_num, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 4, Color(0, 0, 0, 0.7))
 	draw_string(font, pos, "ROUND %d" % round_num, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(1.0, 0.9, 0.7, 0.75))

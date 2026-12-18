@@ -40,6 +40,7 @@ func test_next_up_plan():
 	check(NextGoals.plan(ui, 1).size() == 1, "at most the rows asked for")
 	for r in rows:
 		check(float(r["frac"]) <= 1.0, "bars never overfill")
+	ui.profile["tutorial_prompted"] = true   # a new profile's NEW HERE? offer holds the corner (alone, this test failed)
 	ui.menus.show_menu()
 	check(ui.screen_root.find_child("NextGoals", true, false) != null, "the home panel shows it")
 	check(ui.screen_root.find_child("NextGoal_champion", true, false) != null or keys.find("champion") >= 4, "each row is a button")

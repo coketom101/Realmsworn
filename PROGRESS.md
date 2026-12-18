@@ -5160,3 +5160,27 @@ Thomas asked for a refactor of every area (no behaviour change) and for the old 
   code health), COVERAGE (by brief section), ARCHITECTURE (folder table), KNOWN_ISSUES (new "Open now" top section;
   the 0.3-0.30 list kept as early notes with fixed items removed), GAME_RULES, MODDING_GUIDE, TEST_REPORT (latest
   full run: 63,704 checks, 1,994 tests, 0 failures). Stale PRs #55 and #97 closed (their files were already on main).
+
+## UX round 1 toward 10 (2026-12-18)
+Thomas asked for every section raised to a 10, on PC and phone. A fresh sweep of 120 screens in three layouts
+(tools/scroll_check.gd shots=, PC 1280x800, sideways 2400x1080 phone, upright 1080x2400 phone) found:
+- The full card view (CardZoom) stayed open over every later page (upright Collection > Cards opens cards in it):
+  main._clear_screen now closes it when another screen opens (meta "screen"); a battle's own redraws keep it.
+- A menu page message (`ui.message`) followed the player to every later menu page: once a page header has shown it
+  (main.message_shown_on), the next screen clears it; a message set for the page about to open still waits for it.
+  Upright phones show it under the title bar (beside it, it squeezed BATTLES to "BAT").
+- End-of-run page (xp_results.gd): the reward list's guessed height could run under the buttons on a sideways phone;
+  XpResults._trim_list gives back what the columns ask for past their box after layout.
+- Unlock and NEXT lines name several adventures once: "2 adventures (A, B)", "5 Nightmares (A, B, ...)"
+  (AdventureScreens.adventure_group), not "the adventure" / "Nightmare:" before every name.
+- Defeat page: the painting fills the page and the choice sits in the side panel, the run panel in the drawer (the run
+  panel's long power list took half the page); "N battles won on this road so far." when N > 0.
+- Support champion choice on PC: the champion picture over each column whenever the page has the height
+  (reward_room - SUPPORT_REST_H), not only on 1500+ wide pages. Sideways phones have no room (tried).
+- Upright constellation: details panel 390 tall (UPRIGHT_DETAIL_H; a locked star's words were squeezed), and the
+  champion's name under the picture shrinks to fit between the 1 and 6 star (StarChart layout "name_room").
+- Champion Overview's third box says it is about prestige ("2 / 6 STARS - Prestige at six stars", "READY", tier).
+- Battles: no champion speech bubble under the result panel; no ROUND label under the opening hand.
+- tests/suites/ui_pass_56.gd test_next_up_plan failed when run alone (the new profile's NEW HERE? offer holds the
+  corner): it marks the tutorial as offered first.
+Tests: tests/suites/ux_round_1.gd.

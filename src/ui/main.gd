@@ -134,6 +134,9 @@ var screen = "menu":
 	set(v):
 		var was = screen
 		screen = v
+		if was != v and message_shown_on != "" and message_shown_on == was:
+			message = ""   # a message a menu page already showed does not follow the player to the next page (UX round 1)
+			message_shown_on = ""
 		if PC_CANVAS.has(was) != PC_CANVAS.has(v) or (was == "combat") != (v == "combat"):
 			if SIDEWAYS_TOOLS.has(was) != SIDEWAYS_TOOLS.has(v) and profile != null:
 				_apply_orientation(profile.get("settings", {}), UITheme.phone)
@@ -153,7 +156,12 @@ var mulligan_pick = []
 var attack_group = {}   # attacker uid -> challenged uid or -1
 var blocks = {}         # attacker uid -> blocker uid
 var recorded = false
-var message = ""
+var message = "":
+	set(v):
+		if v != message:
+			message_shown_on = ""   # a new message waits for the page it was set for
+		message = v
+var message_shown_on = ""   # the screen whose title bar showed `message` (MenuScreens page header)
 var inspect_text = "Hover over any card to see its details."
 var inspect_label
 var render_count = 0    # increases only when a screen finishes drawing
@@ -1672,6 +1680,7 @@ func open_card_zoom(info, action = {}) -> Variant:
 	layer.layer = 100
 	add_child(layer)
 	card_zoom = CardZoom.new()
+	card_zoom.set_meta("screen", screen)   # _clear_screen closes it when another screen opens
 	layer.add_child(card_zoom)
 	card_zoom.closed.connect(func(): card_zoom = null)
 	card_zoom.open(self, info, action)
@@ -2840,6 +2849,10 @@ func font_trim_due() -> bool:
 
 func _clear_screen():
 	close_run_viewer()
+	# the full card view belongs to the screen it was opened on: a new screen closes it (UX round 1: the upright
+	# card library's card view stayed over every later page); the same screen's redraws (a battle's) keep it
+	if card_zoom != null and is_instance_valid(card_zoom) and str(card_zoom.get_meta("screen", "")) != screen:
+		close_card_zoom()
 	if profile != null:
 		apply_cosmetics()   # an adventure shows its champion's own card back (looks per champion)
 	set_mood("screen")

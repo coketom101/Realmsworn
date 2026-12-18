@@ -479,12 +479,19 @@ func _on_reroll():
 	ui.show_run()
 
 const UPRIGHT_SUPPORT_MARGIN = 56.0   # the reward panel's glass and the page's sides
+const SUPPORT_REST_H = 300.0   # a support column without its picture, and the gaps round it
+const SUPPORT_BANNER_MIN = 110.0   # a shorter picture shows too little of the champion: leave it out
 
 func _support_offer(parent, champ_id, copies, on_press, items = [], scale = 1.0, reward = false):
 	var c = host.db().champions[champ_id]
 	var w = Host.SUPPORT_COL_W   # the page is wide enough for three; only the height gives way (scale)
-	var banner = reward and not Host.UITheme.phone and scale >= 0.99 and ui._content_w() >= 1500.0
-	if banner:   # a wide PC page (UI pass 12): wider columns under a picture of the champion
+	var banner_h = 0.0
+	if reward and not Host.UITheme.phone and scale >= 0.99:   # (a sideways phone's page has no room: tried, UX round 1)
+		# a picture of the champion over its column whenever the page has the height (UI pass 12 drew it on wide
+		# PC pages only; UX round 1: a 1280x800 page left 40% of itself empty under three small columns)
+		banner_h = clamp(reward_room().y - SUPPORT_REST_H, 0.0, Host.SUPPORT_BANNER_H)
+	var banner = banner_h >= SUPPORT_BANNER_MIN
+	if banner and ui._content_w() >= 1500.0:   # a wide PC page (UI pass 12): wider columns too
 		w = Host.SUPPORT_COL_W_WIDE
 	elif reward and Host.UITheme.upright and Host.UITheme.phone_pages:   # one a row: the page's width (UI pass 50)
 		w = max(w, ui._content_w() - UPRIGHT_SUPPORT_MARGIN)
@@ -516,7 +523,7 @@ func _support_offer(parent, champ_id, copies, on_press, items = [], scale = 1.0,
 	if banner:
 		var pic = Host.ArtTile.new().setup("", [], str(host.db().art_file(c["card"])))
 		pic.name = "SupportBanner"
-		pic.custom_minimum_size = Vector2(w - 24, Host.SUPPORT_BANNER_H)
+		pic.custom_minimum_size = Vector2(w - 24, banner_h)
 		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		col.add_child(pic)
 	var head = HBoxContainer.new()

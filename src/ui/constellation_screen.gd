@@ -84,7 +84,7 @@ func show_constellation(champ_id, back_to = null):
 	# the star details: picture, words, cost and the unlock button
 	var detail_panel = PanelContainer.new()
 	detail_panel.name = "StarDetails"
-	detail_panel.custom_minimum_size = Vector2(DETAIL_W_WIDE if big_details() and ui._content_w() >= 1500 else 330, 0) if not upright else Vector2(0, 330)
+	detail_panel.custom_minimum_size = Vector2(DETAIL_W_WIDE if big_details() and ui._content_w() >= 1500 else 330, 0) if not upright else Vector2(0, UPRIGHT_DETAIL_H)
 	detail_panel.add_theme_stylebox_override("panel", Host.UITheme.glass())
 	detail_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL if not upright else Control.SIZE_FILL
 	var side = VBoxContainer.new()   # the Prestige button (when there is one) sits over the star details
@@ -169,6 +169,7 @@ func _fill_star_details(box, champ_id, const_id, n, chosen):
 # PC (UI pass 41): the star details as a side panel of their own, the star's picture big and centred, its place
 # ("1 STAR") over its name, and the cards it makes as small cards under the words (the panel was mostly empty).
 const DETAIL_W_WIDE = 380
+const UPRIGHT_DETAIL_H = 390   # upright: under the chart; 330 squeezed a locked star's words to one line and a half (UX round 1)
 const BIG_PICTURE = 168.0
 # A short PC window (under LADDER_MIN_H, the 800 layout of 1280x800 and 1920x1080): a smaller picture for a star you
 # can't unlock yet, so its wrapped price chips, its reason and the Unlock button still fit (2.6.7 check: the page ran

@@ -1488,7 +1488,9 @@ var last_support_panels = []   # [{champion, cards: [shown card ids]}] of the la
 
 # ---------- defeat with a revive left ----------
 func show_defeated():
-	var parts = _layout("Defeated")
+	# the defeat painting fills the page and the choice sits in the side panel, run panel in the drawer, as the
+	# event, healer and trader pages do (UX round 1: the run panel's long power list took half the page)
+	var parts = _layout("Defeated", true)
 	var main = parts[0]
 	var n = run().current_node()
 	var left = int(run().state.get("revives", 0))
@@ -1496,7 +1498,12 @@ func show_defeated():
 	var cps = run().checkpoints_left()
 	if run().state.has("world"):
 		text = "Your Nexus fell. Spend a revive to fight this battle again, go back to the checkpoint at the start of this chapter (with the deck, Nexus and gold you had then), or end the world adventure. Chapter rewards you banked are kept either way."
-	var box = _scene(main, n.get("name", "Battle"), text, "champion", "defeat")
+	var box = _scene(main, n.get("name", "Battle"), text, "champion", "defeat", true)
+	var wins = int(run().state.get("stats", {}).get("wins", 0))
+	if wins > 0:   # how far the road has come, as a reason to revive
+		var far = ui._add_label(box, "%s won on this road so far." % UITheme.counted(wins, "battles"), 14, UITheme.DIM)
+		far.name = "DefeatSoFar"
+		far.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var rb = ui._add_button(box, "Revive (%d left)" % left, _on_revive)   # short: the gold caps are wide
 	rb.custom_minimum_size = Vector2(300, 46)
 	rb.disabled = left <= 0
@@ -1546,6 +1553,15 @@ func show_chapter():
 	b.name = "NextChapter"
 	UITheme.primary(b).custom_minimum_size = Vector2(300, 46)
 	ui.render_count += 1
+
+# Several adventures in one phrase, the shared word once (UX round 1): "3 adventures (A, B, C)", or "5 Nightmares
+# (A, B, ...)" when every name starts "Nightmare: " (the lines repeated "the adventure" / "Nightmare:" before each).
+const NIGHTMARE_PREFIX = "Nightmare: "
+func adventure_group(ids: Array) -> String:
+	var names = ids.map(func(id): return str(db().adventures.get(id, {}).get("name", id)))
+	if names.all(func(n): return n.begins_with(NIGHTMARE_PREFIX)):
+		return "%d Nightmares (%s)" % [names.size(), ", ".join(PackedStringArray(names.map(func(n): return n.trim_prefix(NIGHTMARE_PREFIX))))]
+	return "%d adventures (%s)" % [names.size(), ", ".join(PackedStringArray(names))]
 
 func _bundle_text(bundle):
 	var parts = []
@@ -2232,8 +2248,11 @@ func result_lines(result, state, won) -> Array:
 		else:
 			for id in champs:
 				names.append(db().champions.get(id, {}).get("name", id))
-		for id in opened.get("adventures", []):
-			names.append("the adventure " + str(db().adventures.get(id, {}).get("name", id)))
+		var advs = opened.get("adventures", [])
+		if advs.size() == 1:
+			names.append("the adventure " + str(db().adventures.get(advs[0], {}).get("name", advs[0])))
+		elif advs.size() > 1:
+			names.append(adventure_group(advs))
 		out.append(["UNLOCKED", "New: %s." % ", ".join(PackedStringArray(names)), UITheme.GOLD_BRIGHT])
 	for f in result.get("features", []):   # a road feature this win opened for a new player (src/progression/intro_features.gd)
 		var info = IntroFeatures.FEATURES.get(str(f), {})
@@ -2245,8 +2264,11 @@ func result_lines(result, state, won) -> Array:
 		var champs = next.get("champions", [])
 		if not champs.is_empty():
 			parts.append(("%d champions of %s" % [champs.size(), _regions_of(champs)]) if champs.size() > 2 else ", ".join(PackedStringArray(champs.map(func(id): return db().champions.get(id, {}).get("name", id)))))
-		for id in next.get("adventures", []):
-			parts.append(str(db().adventures.get(id, {}).get("name", id)))
+		var next_advs = next.get("adventures", [])
+		if next_advs.size() == 1:
+			parts.append(str(db().adventures.get(next_advs[0], {}).get("name", next_advs[0])))
+		elif next_advs.size() > 1:
+			parts.append(adventure_group(next_advs))
 		if not parts.is_empty():
 			out.append(["NEXT", "Win %d more adventure%s to unlock %s." % [int(next["wins"]), "" if int(next["wins"]) == 1 else "s", " and ".join(PackedStringArray(parts))], UITheme.GOLD])
 	if not result.get("first_win", {}).is_empty():

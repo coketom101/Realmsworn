@@ -150,6 +150,14 @@ func test_studio_screen_renders_every_kind_and_op():
 		check(ui.render_count == before + 2 and s.model.is_custom(k, s.selected), "duplicate renders: " + k)
 		s.on_delete()
 		check(s.selected == "", "delete clears selection: " + k)
+	completed = true
+
+# Split from the test above (2026-12-18): pages redrawn outside the scene tree are only freed between tests, and the
+# two halves together peaked at 2.8 GB in one CI part.
+func test_studio_rule_builder_draws_every_op_and_condition():
+	var ui = runner.make_studio_ui("b")
+	ui.show_studio()
+	var s = ui.studio
 	# One ability holding every effect and every condition, so each parameter editor is drawn.
 	s.select_kind("powers")
 	s.on_new()

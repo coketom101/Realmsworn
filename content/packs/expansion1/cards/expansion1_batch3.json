@@ -188,9 +188,38 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:steppe_outrider",
+              "count": 1
+            },
+            {
+              "op": "grant_keyword",
+              "target": "summoned",
+              "keyword": "ephemeral",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round",
+              "with_keyword": "ephemeral"
+            }
+          ]
         }
       ],
-      "text": "Attack: Grant your allies +1|+0 this round and add 1 Gallop. Level up: 2 Gallops.",
+      "text": "Round Start: An Ephemeral Outrider. Attack: Allies +1|+0 this round, Ephemeral +2|+0, a Gallop. Level up: 2 Gallops.",
       "champion": true,
       "level_up": {
         "counter": "gallops",
@@ -246,9 +275,38 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:steppe_outrider",
+              "count": 1
+            },
+            {
+              "op": "grant_keyword",
+              "target": "summoned",
+              "keyword": "ephemeral",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "round",
+              "with_keyword": "ephemeral"
+            }
+          ]
         }
       ],
-      "text": "Attack: Allies +1|+0 this round, 1 Gallop. Rally the first time I attack each round. Level up: 4 Gallops.",
+      "text": "Round Start: An Ephemeral Outrider. Attack: Allies +1|+0, Ephemeral +2|+0, a Gallop; Rally once a round. Level up: 4 Gallops.",
       "champion": true,
       "token": true,
       "art": {

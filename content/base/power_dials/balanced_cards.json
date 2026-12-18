@@ -1278,6 +1278,9 @@
      "health": 3,
      "effects": 0.93
     },
+    "base:ash_ledger": {
+     "effects": 0.6
+    },
     "base:ashen_second": {
      "power": 2,
      "health": 2

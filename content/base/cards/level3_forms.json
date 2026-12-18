@@ -90,9 +90,84 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:iron_edge",
+              "improve_cost": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "mod": [
+                  {
+                    "round": true
+                  },
+                  3
+                ]
+              },
+              "op": "==",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:hearthsteel_hammer",
+              "improve_cost": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "mod": [
+                  {
+                    "round": true
+                  },
+                  3
+                ]
+              },
+              "op": "==",
+              "right": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:oath_plate",
+              "improve_cost": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "mod": [
+                  {
+                    "round": true
+                  },
+                  3
+                ]
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
         }
       ],
-      "text": "Round Start: Equipped allies +2|+1. Equipping an ally grants it Quick Attack; the first each round draws 1.",
+      "text": "Round Start: Equipped allies +2|+1, next rack weapon (1 cheaper). Equip: Quick Attack; first each round draws 1.",
       "champion": true,
       "token": true,
       "art": {
@@ -295,9 +370,50 @@
               "card": "base:ticking_shard"
             }
           ]
+        },
+        {
+          "trigger": "enemy_nexus_damaged",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "backlash",
+              "amount": {
+                "event_amount": true
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "damage_is_noncombat"
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": {
+                "counter_steps": "backlash",
+                "every": 2
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "backlash",
+                "every": 2
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ],
-      "text": "Round Start: Gain 1 spell mana. When you cast a spell, deal 2 to the enemy Nexus, create a Ticking Shard.",
+      "text": "Round Start: +1 spell mana. Spell cast: 2 to their Nexus, a Ticking Shard. Each 2 non-combat damage there: 1 to all enemies.",
       "champion": true,
       "token": true,
       "art": {
@@ -446,9 +562,31 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "nexus_strikes_round"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ],
-      "text": "Allies deal 1 more to the enemy Nexus. Nexus Strike: Rally, others get Elusive this round (once a round).",
+      "text": "Allies deal 1 more to the enemy Nexus. Nexus Strike: Rally, others Elusive (once a round). Later summons +2|+1.",
       "champion": true,
       "token": true,
       "art": {
@@ -1284,9 +1422,26 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "card_discarded",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ledger",
+              "amount": 1,
+              "scope": "adventure"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "base:ash_ledger"
+            }
+          ]
         }
       ],
-      "text": "When you discard, deal 2 to the weakest enemy, 1 to their Nexus. Round Start: Discard your cheapest, draw 2.",
+      "text": "Discard: 2 to the weakest enemy, 1 to their Nexus (Ash Ledger grows). Round Start: Discard your cheapest, draw 2.",
       "champion": true,
       "token": true,
       "art": {

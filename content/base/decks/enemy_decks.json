@@ -189,10 +189,10 @@
       "format": "enemy",
       "cards": {
         "base:kael": 2,
-        "base:unbroken_promise": 3,
+        "base:warcry": 3,
         "base:pit_cur": 3,
         "base:bloodsworn_duelist": 3,
-        "base:blood_sport": 3,
+        "base:close_the_ledger": 3,
         "base:mark_the_prey": 3,
         "base:leech": 3
       }
@@ -269,10 +269,10 @@
         "base:nerra": 2,
         "base:powder_imp": 3,
         "base:broadside": 3,
-        "base:riptide": 1,
         "base:unbroken_promise": 2,
         "base:deckhand_cutthroat": 3,
         "base:smugglers_cove": 3,
+        "base:tidecallers_summons": 1,
         "base:reef_cutthroat": 3
       }
     },
@@ -464,11 +464,11 @@
       "cards": {
         "base:vesna": 2,
         "base:burn_the_notes": 3,
-        "base:rift_fiend": 1,
-        "base:unbroken_promise": 3,
+        "base:ashreader": 3,
+        "base:unbroken_promise": 1,
         "base:cinder_hound": 3,
+        "base:chill": 3,
         "base:ash_scrounger": 3,
-        "base:ash_ledger": 3,
         "base:emberheart_wyrm": 3
       }
     },

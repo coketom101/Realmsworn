@@ -1055,7 +1055,7 @@ static func _run(c, effect, ctx, depth = 0):
 		"inherit":
 			# The targets take the keywords and stacks of the unit that just died (ally_dies / enemy_dies).
 			for t in targets(c, effect.get("target", "self"), ctx):
-				c.inherit(c.find_unit(t), ctx.get("event_keywords", []), ctx.get("event_stacks", {}))
+				c.inherit(c.find_unit(t), ctx.get("event_keywords", []), ctx.get("event_stacks", {}), effect.get("helpful", false))
 		"steal_card":
 			for i in range(max(1, amount)):
 				c.steal_card(p, effect.get("from", "deck"))
@@ -1518,10 +1518,14 @@ static func _on_target(c, effect, t, ctx, amount):
 			var f = c.find_unit(fs[0]) if not fs.is_empty() else null
 			if f == null or f["doomed"] or f["uid"] == u["uid"]:
 				return
+			var loser_kws = c.keywords_of(u)
+			var loser_stacks = c.stack_counts(u)
 			c.fx.append({"t": "strike", "src": f["uid"], "dst": u["uid"], "amount": c.damage_unit(u, c.power_of(f), true), "hp": c.health_of(u), "card": f["card"]})
 			if u["doomed"] or c.health_of(u) <= 0:
 				var wctx = ctx.duplicate()
 				wctx["event_unit"] = f["uid"]
+				wctx["event_keywords"] = loser_kws   # op inherit in on_win takes what the loser had
+				wctx["event_stacks"] = loser_stacks
 				run_list(c, effect.get("on_win", []), wctx, 1)
 				c.won_duel(p, f["uid"])
 			elif c.power_of(u) > 0:

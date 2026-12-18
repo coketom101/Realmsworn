@@ -170,8 +170,31 @@
       "keywords": [
         "beyond:momentum"
       ],
-      "abilities": [],
-      "text": "Level up: you've built 4 Tempo.",
+      "abilities": [
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        }
+      ],
+      "text": "Allies summoned after your first card each round get +1|+0. Level up: you've built 4 Tempo.",
       "champion": true,
       "level_up": {
         "counter": "momentum",
@@ -208,9 +231,31 @@
               "duration": "round"
             }
           ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
         }
       ],
-      "text": "When you play a card, I get +1|+0 this round. Level up: you've built 10 Tempo.",
+      "text": "When you play a card, I get +1|+0 this round. Later summons each round get +1|+1. Level up: 10 Tempo.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -261,9 +306,31 @@
               "duration": "round"
             }
           ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
         }
       ],
-      "text": "When you play a card, I get +1|+0 this round and your other allies +1|+0 this round once.",
+      "text": "Play a card: I get +1|+0, other allies +1|+0 this round once. Summons after your first card each round +1|+1.",
       "champion": true,
       "token": true,
       "art": {

@@ -693,10 +693,29 @@
         {
           "op": "damage",
           "target": "all_enemies",
-          "amount": 2
+          "amount": {
+            "add": [
+              2,
+              {
+                "min": [
+                  {
+                    "counter": "ledger",
+                    "scope": "adventure"
+                  },
+                  4
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "op": "add_counter",
+          "counter": "ledger",
+          "amount": 1,
+          "scope": "adventure"
         }
       ],
-      "text": "Discard your 2 cheapest cards. Deal 2 to all enemies.",
+      "text": "Discard your 2 cheapest. Deal 2 to all enemies, +1 per Ledger cast this adventure (max 6).",
       "region": "Cinderholt",
       "art": {
         "motif": "flame",

@@ -686,6 +686,8 @@ func show_draft():
 	if side_phone:
 		gap.custom_minimum_size.y = 12
 		room.y += DRAFT_REST   # reward_room already leaves out the title, prompt and footer, and the reroll sits in the footer
+	elif not upright:
+		room.y += DRAFT_PC_SLACK
 	var fit = draft_fit(d["options"].size(), room, Vector2(164, 230) if Host.UITheme.phone else Vector2(204, 286), sep, upright)
 	var card_size = fit[0]
 	var row
@@ -778,6 +780,9 @@ static func draft_fit(n: int, room: Vector2, base: Vector2, sep: float, upright:
 	return [Vector2(floor(w), floor(w * ratio)), two > one and w > base.x]
 
 const DRAFT_REST = 120.0
+# PC (UX round 5): reward_room counts a reward page's run-panel hint and second title row, which the draft page has
+# not, so at 1280x800 its cards stopped a fifth of the page above the champion chip with nothing below them.
+const DRAFT_PC_SLACK = 100.0
 
 func _on_draft_reroll():
 	if host.run().draft_reroll():

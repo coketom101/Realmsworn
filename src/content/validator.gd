@@ -11,11 +11,24 @@ const LEVEL_CURRENCIES = ["fragments", "wild_fragments", "star_crystals", "nova_
 
 # `extra` holds entries from the pack being checked, so new entries can refer to each other.
 func validate(kind, entry, extra = {}) -> Array:
+	var guard = trap()
+	var outer = guard.thread != -1   # a check run inside another one (the studio checks parts of an entry)
+	var before = guard.count
+	guard.thread = OS.get_thread_caller_id()
+	var found = _validate(kind, entry, extra)
+	if not outer:
+		guard.thread = -1
+	if guard.count != before:
+		found.append("%s: could not be fully checked (a field has the wrong type); fix the entry" % where)
+	return found
+
+func _validate(kind, entry, extra) -> Array:
 	errors = []
-	_extra = extra
-	where = "%s %s" % [kind, str(entry.get("id", "?"))]
+	where = str(kind)
+	_extra = extra if typeof(extra) == TYPE_DICTIONARY else {}
 	if typeof(entry) != TYPE_DICTIONARY:
 		return ["%s is not an object" % kind]
+	where = "%s %s" % [kind, str(entry.get("id", "?"))]
 	if kind != "subtypes" and not valid_id(entry.get("id")):
 		_err("id must look like pack:name using a-z, 0-9 and _")
 	if typeof(entry.get("name", null)) != TYPE_STRING or entry.get("name", "") == "":
@@ -115,7 +128,7 @@ func _card(c, extra):
 		for stat in ["power", "health"]:
 			if not _is_int(c.get(stat)) or int(c.get(stat, -1)) < 0 or int(c.get(stat, 0)) > 99:
 				_err("%s must be a whole number from 0 to 99" % stat)
-		if t == "unit" and int(c.get("health", 0)) < 1:
+		if t == "unit" and _is_int(c.get("health")) and int(c.get("health", 0)) < 1:
 			_err("a unit needs at least 1 health")
 	if t == "spell":
 		if not Vocab.SPEEDS.has(c.get("speed", "")):
@@ -143,7 +156,7 @@ func _card(c, extra):
 		_err("only spells have speed, effects, targets and champion_spell_of")
 	if t == "landmark" and c.has("countdown") and (not _is_int(c["countdown"]) or int(c["countdown"]) < 1):
 		_err("countdown must be 1 or more")
-	for kw in c.get("keywords", []):
+	for kw in _list_of(c, "keywords"):
 		if not _is_keyword(kw, extra):
 			_err("unknown keyword " + str(kw))
 	if c.has("art"):
@@ -176,7 +189,9 @@ func _card(c, extra):
 	if c.has("target_subtype") and (typeof(c["target_subtype"]) != TYPE_STRING or not _subtype_name(c["target_subtype"])):
 		_err("target_subtype must be a subtype (a lowercase word)")
 	_abilities(c.get("abilities", []), extra)
-	if c.has("level_up"):
+	if c.has("level_up") and typeof(c["level_up"]) != TYPE_DICTIONARY:
+		_err("level_up must be {counter, at_least, into}")
+	elif c.has("level_up"):
 		var lu = c["level_up"]
 		var counter = str(lu.get("counter", ""))
 		if not Vocab.LEVEL_COUNTERS.has(counter) and not _counter_name(counter):
@@ -242,7 +257,7 @@ func _economy(e, extra):
 			_err(key + " must be an object")
 	# What curse heat pays (RunExtras.DEFAULT_PAY) and the duo partner's XP share.
 	if typeof(e.get("curses", {})) == TYPE_DICTIONARY:
-		for k in e.get("curses", {}):
+		for k in _dict_of(e, "curses"):
 			if not k in ["reward_percent_per_heat", "max_reward_percent", "gold_per_win_per_heat", "partner_xp_percent"]:
 				_err("curses has reward_percent_per_heat, max_reward_percent, gold_per_win_per_heat and partner_xp_percent")
 			elif not _int_range(e["curses"][k], 0, 1000):
@@ -264,7 +279,7 @@ func _economy(e, extra):
 		_err("item_scope must be card or all_copies")
 	# First victory per champion and adventure, and the comeback boon after an early loss (progression.gd).
 	if typeof(e.get("first_win", {})) == TYPE_DICTIONARY:
-		for k in e.get("first_win", {}):
+		for k in _dict_of(e, "first_win"):
 			if k in ["rewards", "per_difficulty"]:
 				_bundle(e["first_win"][k], "first_win " + k, extra, false)
 			else:
@@ -296,7 +311,7 @@ func _economy(e, extra):
 				_err("comeback has max_wins, count, rarity and rerolls")
 	if typeof(e.get("vault", {})) == TYPE_DICTIONARY:
 		var last = -1
-		for t in e.get("vault", {}).get("tiers", []):
+		for t in _list_of(e.get("vault", {}), "tiers", "vault tiers"):
 			if typeof(t) != TYPE_DICTIONARY or not _int_range(t.get("points"), last + 1, 100000):
 				_err("vault tiers need points that rise from tier to tier")
 				break
@@ -352,25 +367,25 @@ func _quest(q, extra):
 		_err("unknown stat " + str(q.get("stat")))
 	if not _int_range(q.get("target", 0), 1, 100000):
 		_err("target must be 1 to 100000")
-	if q.get("champion", "") != "" and not _has(null, q["champion"], extra, "champions"):
+	if _text_of(q, "champion") != "" and not _has(null, q["champion"], extra, "champions"):
 		_err("unknown champion " + str(q["champion"]))
-	if q.get("adventure", "") != "" and not _has(null, q["adventure"], extra, "adventures"):
+	if _text_of(q, "adventure") != "" and not _has(null, q["adventure"], extra, "adventures"):
 		_err("unknown adventure " + str(q["adventure"]))
-	if q.get("mode", "") != "" and not db.modes.has(q["mode"]):
+	if _text_of(q, "mode") != "" and not db.modes.has(q["mode"]):
 		_err("unknown mode " + str(q["mode"]))
 	if q.has("region") and typeof(q["region"]) != TYPE_STRING:
 		_err("region must be text")
-	var period = q.get("period", "")
+	var period = str(q["period"]) if typeof(q.get("period")) == TYPE_STRING else ""
 	if Vocab.STATE_GOAL_STATS.has(q.get("stat", "")) and period != "achievement":
 		_err("%s can only be counted by an achievement" % q["stat"])
-	if (q.get("region", "") != "" or q.get("mode", "") != "") and (q.get("champion", "") != "" or q.get("adventure", "") != ""):
+	if (_text_of(q, "region") != "" or _text_of(q, "mode") != "") and (_text_of(q, "champion") != "" or _text_of(q, "adventure") != ""):
 		_err("region and mode can't be combined with a champion or adventure")
-	if q.get("region", "") != "" and q.get("mode", "") != "":
+	if _text_of(q, "region") != "" and _text_of(q, "mode") != "":
 		_err("use region or mode, not both")
 	if q.has("each_champion"):
 		if typeof(q["each_champion"]) != TYPE_BOOL:
 			_err("each_champion must be true or false")
-		elif q["each_champion"] and (period != "achievement" or q.get("champion", "") != ""):
+		elif q["each_champion"] and (period != "achievement" or _text_of(q, "champion") != ""):
 			_err("each_champion is for achievements without a champion")
 	if q.has("pick"):
 		if not Vocab.QUEST_PICKS.has(q["pick"]):
@@ -379,7 +394,7 @@ func _quest(q, extra):
 			_err("pick is for daily, weekly and monthly quests")
 		elif q.get(q["pick"], "") != "":
 			_err("pick %s and a fixed %s can't be used together" % [q["pick"], q["pick"]])
-		elif q["pick"] == "region" and q.get("mode", "") != "" or q["pick"] != "region" and (q.get("region", "") != "" or q.get("mode", "") != ""):
+		elif q["pick"] == "region" and _text_of(q, "mode") != "" or q["pick"] != "region" and (_text_of(q, "region") != "" or _text_of(q, "mode") != ""):
 			_err("pick can't be combined with a region or mode")
 	if q.has("weight") and not _int_range(q["weight"], 1, 100):
 		_err("weight must be 1 to 100")
@@ -419,7 +434,7 @@ func _item(it, extra):
 		_err("upgrades_to: unknown item " + str(it["upgrades_to"]))
 	if it.has("countdown") and slots != ["landmark"]:
 		_err("countdown changes fit landmark items only")
-	for kw in it.get("keywords", []):
+	for kw in _list_of(it, "keywords"):
 		if not _is_keyword(kw, extra):   # pack keywords too (items batch 2 hands them out)
 			_err("unknown keyword " + str(kw))
 	var spell_only = slots == ["spell"]
@@ -439,13 +454,13 @@ func _item(it, extra):
 		_err("unknown champion " + str(it["champion"]))
 	# Offer rules (items batch 2): the power rules' champions, requires (deck only), synergy and weight.
 	_power_rules(it, extra)
-	for r in it.get("requires", []):
+	for r in _list_of(it, "requires"):
 		if typeof(r) == TYPE_DICTIONARY and not r.has("deck"):
 			_err("item requirements take {deck, at_least} only")
 	if typeof(it.get("subtypes", [])) != TYPE_ARRAY or typeof(it.get("fits", [])) != TYPE_ARRAY:
 		_err("subtypes and fits must be lists")
 	else:
-		for f in it.get("fits", []):
+		for f in _list_of(it, "fits"):
 			if not f in ITEM_FITS:
 				_err("unknown fit %s (one of %s)" % [str(f), ", ".join(PackedStringArray(ITEM_FITS))])
 		if not it.get("subtypes", []).is_empty() and not (slots.has("unit") or slots.has("champion")):
@@ -458,7 +473,7 @@ func _item(it, extra):
 		_err("adds_subtypes must be a list")
 	elif not it.get("adds_subtypes", []).is_empty() and not (slots.has("unit") or slots.has("champion")):
 		_err("adds_subtypes fits unit or champion items only")
-	if int(it.get("min_cost", 0)) > int(it.get("max_cost", 99)):
+	if _is_int(it.get("min_cost", 0)) and _is_int(it.get("max_cost", 99)) and int(it.get("min_cost", 0)) > int(it.get("max_cost", 99)):
 		_err("min_cost is more than max_cost")
 	# A relic's card half (tools/relic_halves.py) names its relic and rides on its champion's card.
 	if it.has("half_of") and (typeof(it["half_of"]) != TYPE_STRING or str(it.get("champion", "")) == ""):
@@ -504,7 +519,7 @@ func _power_rules(p, extra):
 	if typeof(p.get("requires", [])) != TYPE_ARRAY:
 		_err("requires must be a list")
 	else:
-		for r in p.get("requires", []):
+		for r in _list_of(p, "requires"):
 			if typeof(r) != TYPE_DICTIONARY or r.is_empty():
 				_err("each requirement is an object")
 				continue
@@ -576,10 +591,11 @@ func _deck(d, extra):
 		_card_ref(id, extra)
 		if not _is_int(cards[id]) or int(cards[id]) < 1 or int(cards[id]) > 6:
 			_err("copies of %s must be 1 to 6" % id)
+			continue
 		total += int(cards[id])
 	if total < 10 or total > 60:
 		_err("a deck needs 10 to 60 cards (has %d)" % total)
-	if d.has("champion") and d["champion"] != "" and not cards.has(d["champion"]):
+	if _text_of(d, "champion") != "" and not cards.has(d["champion"]):
 		_err("the champion card must be in the deck")
 
 func _champion(c, extra):
@@ -588,7 +604,7 @@ func _champion(c, extra):
 		_err("needs a known starter deck")
 	if not db.progression.has(c.get("progression", "base:default_levels")):
 		_err("unknown progression template")
-	if c.get("signature_relic", "") != "" and not _has(null, c["signature_relic"], extra, "relics"):
+	if _text_of(c, "signature_relic") != "" and not _has(null, c["signature_relic"], extra, "relics"):
 		_err("unknown signature relic")
 	var support = _ids_list(c.get("support_cards", []), "support cards")
 	if support.size() > 6:
@@ -692,6 +708,7 @@ func _constellation(c, extra):
 		var w = "node " + n["id"]
 		if not Vocab.STAR_NODE_KINDS.has(n.get("kind", "")):
 			_err("%s: kind must be one of %s" % [w, Vocab.STAR_NODE_KINDS])
+			continue
 		if n.get("kind", "") == "star" and not _int_range(n.get("star", 0), 1, 6):
 			_err("%s: a star node needs a star number from 1 to 6" % w)
 		if not _int_range(n.get("x", 0), 0, 40) or not _int_range(n.get("y", 0), 0, 20):
@@ -701,7 +718,7 @@ func _constellation(c, extra):
 				_err("%s requires unknown node %s" % [w, r])
 			elif r == n["id"]:
 				_err("%s requires itself" % w)
-		if n.get("replaces", "") != "" and not nodes.has(n["replaces"]):
+		if _text_of(n, "replaces") != "" and not nodes.has(n["replaces"]):
 			_err("%s replaces unknown node %s" % [w, n["replaces"]])
 		var cost = n.get("cost", {})
 		if typeof(cost) != TYPE_DICTIONARY:
@@ -814,6 +831,6 @@ func _journey(e, extra):
 			_err("each story part is {name, intro, outro} with text")
 	if story.is_empty() and typeof(e.get("legs")) != TYPE_ARRAY:
 		_err("needs a story or legs")
-	for leg in e.get("legs", []):
+	for leg in _list_of(e, "legs"):
 		if typeof(leg) != TYPE_DICTIONARY or (leg.has("adventure") and not _has(db.adventures, str(leg["adventure"]), extra, "adventures")):
 			_err("a leg names an unknown adventure")

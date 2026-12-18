@@ -18,9 +18,6 @@
   install (docs/SECURITY_WARNINGS.md).
 - Windows: the .exe is not code-signed, so SmartScreen warns on first start (docs/SECURITY_WARNINGS.md has the
   options; the Microsoft Store copy has no warning).
-- Content validator: a few deliberately broken entries (for example an ability that is a number instead of an
-  object) stop the in-game validator with a script error instead of a readable message. Shipped content never does
-  this; it matters only for hand-made pack files.
 - Tools only: tools/reward_tap_check.gd in mouse (PC) mode taps without the canvas scale, so every tap misses;
   tools/hand_drag_check.gd failed once under load and passes alone.
 - Music made with ElevenLabs may only be used while the game is free with no ads (see "ElevenLabs music terms").

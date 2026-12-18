@@ -17,7 +17,7 @@ func _encounter(e, extra):
 			_err("%s needs a known deck" % side)
 		if not _is_int(s.get("nexus", 20)) or int(s.get("nexus", 20)) < 1 or int(s.get("nexus", 20)) > 200:
 			_err("%s Nexus must be 1 to 200" % side)
-		for pw in s.get("powers", []):
+		for pw in _list_of(s, "powers", side + " powers"):
 			if not _has(null, pw, extra, "powers") and not _has(null, pw, extra, "relics"):
 				_err("unknown power " + str(pw))
 		if s.has("gems") and (not _is_int(s["gems"]) or int(s["gems"]) < 0 or int(s["gems"]) > 10):
@@ -39,11 +39,13 @@ func _encounter(e, extra):
 						_err("%s can only start on the board as a unit or landmark" % cid)
 	if e.has("music"):
 		_music_ref(e["music"], "music", extra)
-	if not Vocab.AI_LEVELS.has(e.get("enemy", {}).get("ai_level", "normal")):
-		_err("ai_level must be easy, normal or hard")
-	if not Vocab.PERSONALITIES.has(e.get("enemy", {}).get("personality", "midrange")):
-		_err("unknown AI personality")
-	_ai_weights(e.get("enemy", {}), "enemy")
+	var foe = e.get("enemy", {})
+	if typeof(foe) == TYPE_DICTIONARY:   # a missing or wrong enemy section is reported above
+		if not Vocab.AI_LEVELS.has(foe.get("ai_level", "normal")):
+			_err("ai_level must be easy, normal or hard")
+		if not Vocab.PERSONALITIES.has(foe.get("personality", "midrange")):
+			_err("unknown AI personality")
+		_ai_weights(foe, "enemy")
 
 # Archetype foes (src/adventure/foes.gd) that normal and elite battle stops roll from.
 func _foe(f, extra):
@@ -110,7 +112,7 @@ func _music(m):
 	_ids_list(m.get("adventures", []), "adventures")
 	for use in _ids_list(m.get("region_slots", []), "region_slots"):
 		if not use in ["map", "battle", "boss"]:
-			_err("unknown region slot %s (map, battle or boss)" % use)
+			_err("unknown region slot %s (map, battle or boss)" % str(use))
 	_ids_list(m.get("replaces", []), "replaces")
 	if m.has("loop") and typeof(m["loop"]) != TYPE_BOOL:
 		_err("loop must be true or false")
@@ -159,7 +161,9 @@ func _adventure(a, extra):
 		if req.has("adventures_won") and not _int_range(req["adventures_won"], 0, 99):
 			_err("unlock adventures_won must be 0 to 99")
 		for other in _ids_list(req.get("completed", []), "unlock completed"):
-			if not _has(null, other, extra, "adventures") and other != a.get("id", ""):
+			if typeof(other) != TYPE_STRING:
+				_err("unlock completed must list adventure ids")
+			elif not _has(null, other, extra, "adventures") and other != a.get("id", ""):
 				_err("unlock needs unknown adventure " + str(other))
 	if a.has("rewards"):
 		if typeof(a["rewards"]) != TYPE_DICTIONARY:
@@ -359,7 +363,9 @@ func _adventure(a, extra):
 		if seen.has(id) or not nodes.has(id):
 			continue
 		seen[id] = true
-		stack.append_array(nodes[id].get("next", []))
+		var links = nodes[id].get("next", []) if typeof(nodes[id]) == TYPE_DICTIONARY else []
+		if typeof(links) == TYPE_ARRAY:
+			stack.append_array(links)
 	for id in nodes:
 		if not seen.has(id):
 			_err("stop %s cannot be reached from the start" % id)
@@ -484,10 +490,12 @@ func _curse(c, extra):
 				_err("unknown %s change %s" % [part, k])
 			elif not _int_range(d[k], -999 if part == "start" else -100, 999 if part == "start" else 500):
 				_err("%s %s is out of range" % [part, k])
-	for k in c.get("unlock", {}):
+	if c.has("unlock") and typeof(c["unlock"]) != TYPE_DICTIONARY:
+		_err("unlock must be {adventures_won}")
+	for k in _dict_of(c, "unlock"):
 		if k != "adventures_won" or not _int_range(c["unlock"][k], 0, 999):
 			_err("unlock only knows adventures_won (0-999)")
-	if c.get("mutators", {}).is_empty() and c.get("start", {}).is_empty() and c.get("run", {}).is_empty():
+	if _dict_of(c, "mutators").is_empty() and _dict_of(c, "start").is_empty() and _dict_of(c, "run").is_empty():
 		_err("a curse needs mutators, start or run changes")
 	for k in ["encounter_effects", "elite_effects", "boss_effects", "final_effects"]:
 		if not _int_range(mut.get(k, 0), 0, 5):
@@ -509,7 +517,7 @@ func _duo(d, extra):
 		_err("needs either champions (a pair) or match (a rule)")
 	if has_pair:
 		var pair = d["champions"]
-		if typeof(pair) != TYPE_ARRAY or pair.size() != 2 or pair[0] == pair[1]:
+		if typeof(pair) != TYPE_ARRAY or pair.size() != 2 or typeof(pair[0]) != TYPE_STRING or typeof(pair[1]) != TYPE_STRING or pair[0] == pair[1]:
 			_err("champions must be two different champions")
 		else:
 			for id in pair:
@@ -517,14 +525,16 @@ func _duo(d, extra):
 					_err("unknown champion " + str(id))
 	if d.has("match"):
 		var m = d["match"]
-		var ok = typeof(m) == TYPE_DICTIONARY and m.size() == 1 and (["region", "playstyle"].has(m.get("same", "")) or m.get("any", false) == true \
-			or (typeof(m.get("styles")) == TYPE_ARRAY and m["styles"].size() == 2))
+		var ok = false
+		if typeof(m) == TYPE_DICTIONARY and m.size() == 1:
+			ok = ["region", "playstyle"].has(m.get("same", "")) or (typeof(m.get("any")) == TYPE_BOOL and m["any"]) \
+				or (typeof(m.get("styles")) == TYPE_ARRAY and m["styles"].size() == 2)
 		if not ok:
 			_err("match must be {same: region|playstyle}, {styles: [a, b]} or {any: true}")
 	for id in _ids_list(d.get("powers", []), "powers"):
 		if not _has(null, id, extra, "powers") and not _has(null, id, extra, "relics"):
 			_err("unknown power " + str(id))
-	for k in d.get("start", {}):
+	for k in _dict_of(d, "start"):
 		if not Vocab.CURSE_START.has(k) or not _int_range(d["start"][k], -50, 200):
 			_err("start %s must be nexus, gold, rerolls or revives, -50 to 200" % k)
 	if not _int_range(d.get("priority", 0), 0, 1000):
@@ -607,7 +617,7 @@ func _reward(r, w, extra, pools):
 		_err(w + ": min_rarity must be common, rare, epic or legendary")
 	if r.has("copies") and not _int_range(r["copies"], 1, 3):
 		_err(w + ": copies must be 1 to 3")
-	if r.get("pool", "") != "" and not pools.has(r["pool"]) and r["pool"] != "guest_stars":   # built-in pool (guest_stars.gd)
+	if _text_of(r, "pool") != "" and not pools.has(r["pool"]) and r["pool"] != "guest_stars":   # built-in pool (guest_stars.gd)
 		_err("%s: unknown pool %s" % [w, r["pool"]])
 	if not Vocab.REWARD_TARGETS.has(r.get("target", "")):
 		_err(w + ": target must be champion")

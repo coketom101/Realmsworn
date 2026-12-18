@@ -5240,3 +5240,32 @@ Cold first moments: things that happened for the first time stalled their frame.
 - Quests: "Featured Champion: <name>" shows as "Featured: <name>" (QuestsScreen.short_name; it took four lines in a
   sideways phone column).
 Tests: tests/suites/ux_round_2.gd.
+
+## Enemy AI round 1: Normal judges its attacks, open mana, blocks (2026-12-18)
+- Thomas (18 Dec): "improve the AI across the board". Measured first: a bench of the AI against a frozen copy of
+  itself (current rules, every bundled champion's starting deck, seats swapped) showed where Hard's edge over Normal
+  comes from. Hard beat Normal 62.8%; with only its block look-ahead or only its answer look-ahead it beat Normal
+  52.5% and 51.1% (noise), with only its main-phase look-ahead 62.9%. Inside that, judging attacks on copies of the
+  battle (and keeping units home when no attack group is worth it) was most of it.
+- Normal now picks its attack that way (AIPlayer._normal_attack: Hard's _best_attack with 2 block plans per group,
+  HOLD_ATTACK 0.25). Against the old Normal it wins 58.3% (control 51.4%), against the old Hard 47.1% (the old Normal
+  won 38.8%), at about 4 ms a decision instead of 3. Easy keeps the heuristic attack (its strength is unchanged:
+  50.9% vs control 50.3%), because Easy carries the power fantasy on default settings.
+- Open mana (AIPlayer.trick_threat, Normal and Hard only): the other side's unspent mana and spell mana and its hand
+  size (never which cards) give a chance of a combat trick and its size (+1|+1 to +3|+3). Attack trades, smart blocks
+  and, on copies, Hard's and Normal's attack values (_trick_copy buffs the blocker whose fight it turns around) count
+  what a trick would take away. Against AI opponents this changed no results (they seldom punish an attack with a
+  trick); it is there for players who do.
+- Blocks (every level): a block's Nexus value is measured after the rest of the attack lands, one block at a time
+  (_block_score). Two 8|8 attackers at 20 Nexus now draw a chump block that keeps the Nexus at 12 instead of 4.
+- Tried and left out (no gain against the frozen Hard, 240-320 games each): a next-round look-ahead for Hard (each
+  option played on to the next Round Start; the opponent in the copy cannot play its hidden cards, so it reads as
+  passive: 53.6% and 48.5% vs control 54.7%), 12 instead of 6 play candidates, every attack group of up to 4
+  attackers, play-then-attack follow-ups for every candidate. Hard is held back by how it judges a position
+  (evaluate), not by how many moves it tries.
+- Player win rates (tools/engagement_check.py, player bot held still with player_ai=<frozen copy>; new
+  simulate_adventure.gd args player_ai=<res:// script>, enemy_script=<res:// script>): runs won 1-star 91.7 -> 90.3%,
+  2-star 95.8 -> 95.8%, 3-star 93.1 -> 91.7%, 5-star 93.1 -> 84.7%, Nightmare 79.2 -> 77.8% (72 runs each). Whole
+  roster on the Crown of Ash (5-star road, level 30, all stars, 287 runs): 93.4 -> 88.2%: elites and later encounters
+  play at least Normal there (RunPressure.ai_floor). The balance thread was told.
+- Tests: tests/suites/ai_attack_judgement.gd.

@@ -31,6 +31,8 @@ extends SceneTree
 # rewards=skip skips every reward choice and rewards=last takes the last option offered (how much rewards matter);
 # skipkind=card,champion,item,upgrade,power,relic,loot skips only those kinds.
 # player_ai=passive: your side never plays, attacks or blocks (enemies must still win; tools/balance_loop.py).
+# player_ai=<res:// script> / enemy_script=<res:// script>: that side's AI script (measure an AI change against a frozen
+# copy of src/ai with the other side held still).
 # "engage" prints, per stop type, how close battles came (your Nexus low point as a share of the start, battles that
 # took you under half or a quarter, gross Nexus damage taken) and how many real choices you had (priority steps with
 # two or more different cards to play); tools/engagement_check.py reads these lines.
@@ -163,6 +165,15 @@ func _initialize():
 				block[pair.get_slice(":", 0)] = float(pair.get_slice(":", 1))
 			sc[key] = block
 			db.adventures[adv_id]["enemy_scaling"] = sc
+	# player_ai=<script> / enemy_script=<script>: play that side with another AI script (a frozen copy of src/ai, say), so an
+	# enemy AI change can be measured with the player bot held still.
+	var player_script = AIPlayer
+	var enemy_script = AIPlayer
+	for a in args:
+		if a.begins_with("player_ai=res://"):
+			player_script = load(a.substr(10))
+		elif a.begins_with("enemy_script=res://"):
+			enemy_script = load(a.substr(13))
 	var variety = {}   # "variety": stop type -> [battles, battles against an enemy already met this run, {personality: n}]
 	var enemy_ai = ""
 	var route = ""   # route=safe|greedy|smart: how the bot walks the map (default: a random open stop)
@@ -324,7 +335,7 @@ func _initialize():
 						if foe_floor != null and ["easy", "normal", "hard"].find(str(foe_floor)) > ["easy", "normal", "hard"].find(str(foe_level)):
 							foe_level = str(foe_floor)
 						foe_level = load("res://src/adventure/run_pressure.gd").level_with_floor(str(foe_level), cfg["enemy"])
-						var bots = [AIPlayer.new("midrange", player_level), AIPlayer.new(cfg["enemy"]["personality"], foe_level, cfg["enemy"].get("ai_weights", {}))]
+						var bots = [player_script.new("midrange", player_level), enemy_script.new(cfg["enemy"]["personality"], foe_level, cfg["enemy"].get("ai_weights", {}))]
 						# player_ai=passive: your side only keeps its hand, answers choices and passes (it never plays, attacks or
 						# blocks), to check that enemies still win against a player who does nothing.
 						var passive = args.has("player_ai=passive")

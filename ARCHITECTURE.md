@@ -82,3 +82,8 @@ Behaviour stays the same in every step: same gameplay, saves and content/pack co
   and the rule language: abilities, effects, conditions, parameters, values). A lower layer may never call a function of
   a higher one. Callers keep preloading validator.gd; its statics (valid_id, valid_image_path ...) are inherited.
   Every validator layer is in ContentCache.LOADER_SCRIPTS, so a change there rebuilds the content cache.
+- Progression in three layers the same way (2026-12-18): src/progression/progression.gd (adventure results, reward
+  slots, champion test bench) extends progression_rewards.gd (champion XP and level rewards, Mastery, start bonuses,
+  relics and relic ranks, Treasure Vault, signature slot, saved relic builds), which extends progression_core.gd
+  (profile, champion records, currencies, constellations, prestige, unlocks, duplicates). Callers keep preloading
+  progression.gd; MASTERY and the other constants are inherited.

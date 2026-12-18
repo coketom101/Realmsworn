@@ -37,7 +37,7 @@ ROADS = [[5, 3], [10, 5], [15, 7], [999, 0]]   # src/adventure/ascent.gd ROADS (
 PRESTIGE_STEP = 0.03   # prestige adventures are harder: a little less won per tier (a guess)
 PRESTIGE = {"cost_mult": [1.0, 1.5, 2.0, 3.0, 4.0], "reward_mult": [1.0, 1.5, 2.0, 2.5, 3.0],
             "nightmare_nova": [0, 1, 1, 1, 1]}   # src/progression/prestige.gd DEFAULT_RULES
-MASTERY_XP = 2000   # src/progression/progression.gd MASTERY
+MASTERY_XP = 2000   # src/progression/progression_rewards.gd MASTERY
 MASTERY_PAY = {"gemstones": 40, "stardust": 40, "wild_fragments": 4}
 MEANINGFUL = ("mastery", "level reward", "star", "bonus star", "adventure", "champion", "journey", "ascent", "prestige",
               "level milestone")

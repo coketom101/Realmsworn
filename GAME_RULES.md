@@ -1,8 +1,12 @@
 # Rules as implemented
-All balance numbers are placeholders.
+All numbers are our own (no official values). Sections are dated: a later section changes what an earlier one says,
+and the numbers of the early sections (0.3-0.6) now live in content (progression.json, economy, adventures), where
+they have been retuned many times since.
 
 ## Basics
-- 20 Nexus, 4 cards, one mulligan. 30-card decks, max 3 copies (no champion-copy cap yet).
+- 20 Nexus (adventures and power settings change it), an opening hand of 4 cards (gentle openings on easy roads draw
+  fewer), one mulligan. Adventure starting decks are 20 cards; Play local and the deckbuilder aim for 40, at most 3
+  copies of a card and 6 champion cards. Only one champion of a kind can be in play at once (rules 5, below).
 - Round: gems +1 (max 10), mana refills, each player draws 1, attack token alternates.
 - Spell mana: unspent mana banks at round end, max 3; spells and equipment can use it.
 - Board 6 slots shared by units and landmarks, hand 10. Drawing from an empty deck loses.
@@ -38,7 +42,7 @@ See content/base/keywords.json (34 keywords). Scout is simplified; last_breath i
 Foresee and Conjure are our own names for "look at the top cards and choose one" and "choose one of three cards to create".
 
 ## Champions and relics (0.4)
-Placeholder values: XP from level n to n+1 is 100 + 40 x (n - 1); 40 XP per battle win, 300 for completing The Ashen Road. Relic slots: 1 at level 1, 2 at level 4, 3 at level 10. Relics are not used up. A relic found in a run joins the inventory when the run ends, win or lose.
+First placeholder values (now in content/base/progression.json and the economy files): XP from level n to n+1 is 100 + 40 x (n - 1); 40 XP per battle win, 300 for completing The Ashen Road. Relic slots: 1 at level 1, 2 at level 4, 3 at level 10 (today: at most 3 free slots plus the signature relic's own slot). Relics are not used up. A relic found in a run joins the inventory when the run ends, win or lose.
 
 ## Constellations (0.6)
 Placeholder costs: stars cost 10/25/50/80/120/200 fragments, with crystals from 3 stars up; bonus stars cost gemstones. Completing The Ashen Road pays 20 fragments, 1 star crystal, 30 gemstones and 50 stardust (loss: 5 fragments, 5 gemstones), plus 2 fragments per battle won.
@@ -46,7 +50,7 @@ Placeholder costs: stars cost 10/25/50/80/120/200 fragments, with crystals from 
 ## Adventures (0.3)
 Values are our own placeholders, not official Path of Champions numbers.
 - Nexus health carries over between battles (minimum 1 after a win). Max Nexus 20 at the start.
-- Losing (or drawing) a battle ends the run. No revive tokens yet.
+- Losing (or drawing) a battle ends the run unless a revive is left (revives arrived in 0.18).
 - Rewards: battles pay gold and may offer a choice of 3 cards or powers (skippable). Powers already owned are not offered.
 - Shop: 3 cards (price 10 + 3 x cost) and 1 power (30/45/60 by rarity); remove one card for 25 gold per shop. The champion cannot be removed.
 - Healer: restores 8 Nexus health, up to the maximum.

@@ -1,4 +1,27 @@
-# Test report (2026-12-04)
+# Test report
+
+## How the game is tested (2.6.7, 2026-12-18)
+Every pull request and every change to main runs on GitHub Actions (.github/workflows/tests.yml); a red PR is never
+merged. Release notes (docs/releases/) say what was checked by hand or with the real-UI tools for each release.
+- Godot suite: `godot --headless --path . -s tests/run_tests.gd`, in three parts side by side (`TEST_SHARD=<i>/3`).
+  Each part fails on any failed check, a test that does not reach its end, or a SCRIPT ERROR, and warns from 3,000 MB
+  of memory (MEMORY_WARN_MB). The 258 older tests live in tests/run_tests.gd; everything since lives in
+  tests/suites/*.gd (one file per topic, found by the runner).
+- Python: `python tools/validate_content.py` (schema, references, card power curve) and `python -m pytest -q tests`
+  (content checks, art and sound coverage, uniqueness, star and kit audits, dead code, tool `--check` modes).
+- Screen open times: tools/screen_sweep.gd fails a screen that opens slower than 1,800 ms.
+- Android: every PR builds the APK.
+- Real-UI tools for bigger changes and releases: tools/monkey.gd (random play through the real UI, PC and phone),
+  playtest.gd, scroll_check.gd, battle_fit_check.gd, drag_check.gd, touch_check.gd, tutorial_check.gd and the others
+  named in CLAUDE.md, plus balance sweeps (tools/balance_sweep.py) and the AI measures in tools/ai/.
+
+## Latest full run (2026-12-18, main 2.6.7 plus the validator split, PR 451)
+63,704 checks, 0 failures, 1,994 tests (part 1: 23,657 checks, 674 tests, peak 2,854 MB; part 2: 17,380 checks,
+679 tests, 2,257 MB; part 3: 22,667 checks, 641 tests, 2,436 MB). Python: 212 passed, 2 skipped; content OK.
+Part 1 is near the 3,000 MB warning line: the next suite that adds memory there should look at what it leaves behind.
+
+Older results follow, newest first (0.x, Godot 4.7.2 Linux headless); later versions record their checks in docs/releases/.
+
 ## Version 0.30 (Godot 4.7.2 Linux headless)
 tests/run_tests.gd: 2847 checks, 0 failures, 179 tests. New: the 31 relics and 18 items exist with archetypes and the planned rarity spread, every item fits each slot it names, and every adventure offers the new relics. In battle: Rime Pin deals 1 to a Frostbitten enemy once per round; Bramble Clasp counts 2 of 3 survived hits; Crown of Echoes casts the first spell again (a 3-damage bolt kills a 5-health unit); Drowned Bell summons a Wisp and Warren Lantern buffs 4 allies; Tinderbox burns 2 of 3 discards; Skyroad Map only counts Elusive allies; Moth-eaten Page mills 2; Unbound Index waits until the enemy deck is 10 or fewer; Emberheart Reliquary revives 2 in round 5, once. Items: Giant's Pulse, Ink Stain, Rallying Banner, Spark Rune, Scrapper's Glove. Item pictures: found in art/items, shown as an offer icon, counted in Settings. Python: 24 passed. Screens checked with the 67 new pictures in place: an item reward and a shop.
 

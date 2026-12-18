@@ -1,30 +1,46 @@
 # Roadmap
-Legend: [x] verified, [~] written but unrun or partial, [ ] not started
-## Phase 1 Foundation
-[x] structure [x] Git [x] architecture docs [~] schemas (cards formal; adventures validated by code) [x] test runner [x] save foundation [x] Godot UI
-## Phase 2 Combat prototype
-[x] mana [x] cards/units [x] attack/block [x] spells [x] priority [x] Nexus [x] basic AI [x] test encounter
-## Phase 3 Effect engine
-[x] triggers/conditions/targets/queue [x] keywords (34; the brief's list done in 0.15) [~] champion level-up (3 counters) [x] equipment [x] landmarks/countdown [x] expressions and scaling [x] custom counters [ ] multi-target choice [x] cost modifiers in hand (0.15) [x] discard/Toss/Forge/spell copies/Foresee/Conjure (0.15)
-## Phase 4 Path of Champions play
-[~] roster (20 original champions; batch 1 in 0.11, batch 2 from Thomas's concepts in 0.12, batch 3 in 0.16) [x] star powers [x] relics (inventory, slots, loadouts, saved builds) [x] items (0.13) [x] adventure powers (9, rarity weights) [x] maps (fixed, branching) [x] rewards (cards, powers, gold) [x] shops [x] healers [x] bosses (6; phases at half Nexus, 0.17) [x] events [x] adventures (7, unlocks, mutators, Nightmare; 0.17) [x] random maps (0.20) [x] revive tokens and rerolls (0.18) [x] support champions (0.18)
-## Phase 5 Progression
-[x] levels 1-50 (editable table) [x] constellations (variants, bonus stars) [x] currencies [x] quests/challenges/achievements (0.19) [x] legend levels (0.19) [x] unlocks (rule-based) [x] adventure records on profile [x] mid-run saving
-## Phase 6 Studio
-[x] studio model (undo/redo, duplicate, search, filter, validation, save, import/export) [x] card editor [x] power/relic editor [x] deck editor [x] battle (encounter) editor [~] champion editor (basic fields) [x] visual rule builder (trigger, conditions, effects, limits, nested effects, expressions) [x] playtest [x] constellation editor (0.10, drag and drop) [x] adventure map editor (0.10, drag and drop, playtest from any stop) [x] reward editor (0.14) [x] quest editor (0.19) [x] card item editor (0.13) [~] settings screen (0.14: reward profile, replay pace, full screen)
-## Phase 7-9
-[~] presentation pass (0.8: new menu, battle board, map, champion and studio screens) [x] pack manager (0.9: several packs, enable/disable, order, dependencies, overrides and conflicts, import/update/duplicate/export, version backups and restore) [x] sandbox (0.9: battle lab, hotseat, tools, replay, state inspector, sandbox profile) [ ] content, balancing, advanced AI, Windows export
+Updated 2026-12-18 for version 2.6.7. Legend: [x] built and tested, [~] built with known limits, [ ] not started.
+Release history: docs/releases/. What each piece of work did: PROGRESS.md. Open problems: KNOWN_ISSUES.md.
 
-## Next milestones (from the 0.11 gap audit, COVERAGE.md)
-1. Card items: item system, starting-deck items, item stops, card item editor (done in 0.13); reward editor and settings (done in 0.14).
-2. Missing rules words (done in 0.15; several targets, Capture and champion spells done since, deck cost changes for named cards in 0.23).
-3. Roster batches 2 and 3 (done in 0.12 and 0.16); more relics and adventure powers next.
-4. Adventures 2-5 up to Nightmare, boss phases (done in 0.17: 7 adventures, 2 Nightmare); missing stop types next.
-5. Support champions, revive tokens, rerolls, saved relic builds (done in 0.18).
-6. Legend levels, quests, daily/weekly/monthly challenges, achievements (done in 0.19).
-7. Modes: random maps, daily seeded, weekly, boss rush, endless (done in 0.20); draft and double champion (done in 0.21); monthly trial, Nightmare of the week, Wild Draft, constellation trials and rule twists (modes batch, 2026-12-04).
-8. AI look-ahead, difficulty levels, paced enemy turns (done in 0.22); more styles next.
-9. Animations, settings, audio (done in 0.24), art import (card images from packs done in 0.23), accessibility, balance reports, Windows build.
-10. Astralab import (done in 0.23); new original champions Oren and Brisa (0.23).
-11. astralab.win baseline (0.24): Cards library, Undo/Redo, Auto pass, keyword hover boxes, card frames per type, Play local, vs splash, sound and music (done). Tutorial, Simulation screen and Deckbuilder (done in 0.25). Match history with replays, playback speed, Skip, effects level and a sound toggle (done in 0.26). Battle animations (done in 0.27). Tournaments and the sandbox extras, who goes first and unshuffled decks (done in 0.28). The astralab feature list is now covered.
-12. Original archetype expansion, in tested batches (never ports of existing cards). Batch 1 (0.29): deck-burn (Idris Vellum) and revive (Sefa Lanternwake). Relics and items batch 1 (0.30): 31 relics and 18 card items built around the archetypes, with rarities and pictures. Next batches: landmark builders, discard-to-power, frostbite control variants, spell-copying, swarm tokens. After that: an original archetype expansion of champions and cards (never one-for-one ports of LoR cards).
+## Phases of the project brief
+- Phase 1 Foundation: [x] project structure, Git and GitHub with CI on every pull request, architecture docs, content
+  schemas and two validators (Python and in-game), test runner (Godot suites in three CI parts plus pytest), saves
+  with backups and migration.
+- Phase 2 Combat prototype: [x] mana and spell mana, units, attacks and blocks, the spell stack, priority, Nexus, AI,
+  playable battles.
+- Phase 3 Effect engine: [x] triggers, conditions, targets, effects, limits, value expressions and counters, one
+  effect queue with a loop guard, 321 keywords (70 base), branching level-ups, equipment, landmarks, countdowns,
+  everywhere buffs, rules versions so old saves replay the same (Combat.RULES 7).
+- Phase 4 Path of Champions-style play: [x] 287 original champions with starting decks, champion spells, support
+  cards, signature relics, six star powers, Marks and final forms; relics, card items, adventure powers, branching
+  maps, rewards, shops, healers, events, traders, mid-bosses and two-phase final bosses.
+- Phase 5 Progression: [x] champion levels 1-50 and Mastery, constellations with bonus stars and prestige tiers,
+  currencies, relic and treasure levels to 10, quests, achievements, legend levels, unlocks one region per win.
+- Phase 6 Studio: [x] editors for cards, champions (forms, stars, deck, relics), powers, relics, items, keywords,
+  decks, battles, rewards, quests, constellations and adventure maps, with the visual rule builder, undo/redo,
+  validation, playtest and export as a pack.
+- Phase 7 Content: [x] Expansion 1, Worlds Beyond (10 sets of 10), three Astralab packs, Hellbreak, Void War, the
+  Forgotten One; 41 adventures from 1 star to Nightmare 10.
+- Phase 8 Advanced: [x] sandbox and champion test bench, simulation and balance tools, AI levels and personalities,
+  generated maps and modes, mod (pack) manager, power dials (Power Fantasy and Balanced).
+- Phase 9 Polish: [x] painted art for every card, power and relic, music and sound for every region, animations and
+  painted effects, phone layouts (sideways and upright), Windows and Android builds with in-game updates.
+  [~] still being tuned in rounds: UI (PROGRESS.md "UI pass toward 10"), game feel ("Game feel toward 10") and
+  gameplay engagement (docs/balance/engagement_2026-12-12.md).
+
+## Next (ranked 2026-12-18, waiting for Thomas's pick)
+1. A real-device playtest checklist: the Light renderer, haptics, the upright layout, Android save to file, PC
+   update and downloads, the 2.6.7 changes.
+2. Balanced power: stars cost more enemy threat than they give; Champion's Call sleeps until Round 3.
+3. Battles left half way restart after an update that changed content (content is not frozen per battle).
+4. Weak-champion buff round (Balanced and Nightmare outliers, Nightmare first-battle deck-outs).
+5. Android developer verification (needs a new signing key before registering; the committed key is public).
+6. Voice lines and more music after the ElevenLabs credit reset (7 January).
+7. Hard AI planning across rounds.
+8. Snares face down on the board, drag-to-target Signature Moves, a lane unfold animation.
+9. Store listing and an itch.io page.
+
+## Code health (refactor rounds)
+- 2026-12-11: main.gd, menu_screens.gd, adventure_screens.gd and studio_screen.gd split into parts; dead-code test.
+- 2026-12-18: second round (content validator in layers; more to follow). combat.gd, adventure_run.gd,
+  ai_player.gd and card_widget.gd are split only when no other thread is changing them.

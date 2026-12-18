@@ -5333,3 +5333,7 @@ reward_screens.gd; AdventureScreens keeps the vars, the static helpers and one-l
 suites that drive the map (adventure_flow, map_stops, stop_preview_record, wayfarers, classic_adventure ...),
 tools/stop_popup_check.gd, tools/world_map_start_check.gd and monkey runs on PC and phone.
 
+## UX round 5 toward 10 (2026-12-18)
+- Sideways phone shop (src/ui/stop_screens.gd): the sliding shelf moved a champion upgrade's price under its name by removing the panel's second child, meant to be the "Choose one version" line. Phones have left that line out since PR 402 (12 Dec), so it removed the row of versions instead, and the upgrade showed only a name and price and could not be bought. Now only a Label is removed. Version cards of one upgrade stand level (AdventureScreens._upgrade_offer, column ALIGNMENT_END).
+- PC draft (src/ui/reward_screens.gd): DRAFT_PC_SLACK 100. reward_room counts a reward page's hint and second title row, which the draft page lacks, so at 1280x800 the cards left a fifth of the page empty below them.
+- Tests tests/suites/ux_round_5.gd. A test that sets ui_layout on runner.make_adventure_ui must call save_profile after erasing it, or later suites (fullscreen_map_pan's shop fit) run at phone scale.

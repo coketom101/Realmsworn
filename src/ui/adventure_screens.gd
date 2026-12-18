@@ -1380,6 +1380,8 @@ func _upgrade_offer(parent, option, i, on_pick = Callable(), card_size = UPGRADE
 		var press = on_pick.bind(v) if on_pick.is_valid() else _on_upgrade.bind(i, v)
 		var b = _item_offer(row, versions[v], option["card"], press, card_size, "playable" if can else "none", icon_side)
 		b.name = "Version%d" % v
+		if b.get_parent() is VBoxContainer:   # versions with words of different lengths keep their cards level (UX round 5)
+			b.get_parent().alignment = BoxContainer.ALIGNMENT_END
 		if not can:
 			b.dim = true
 		if first == null:

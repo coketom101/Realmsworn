@@ -276,8 +276,11 @@ func _build_wares(parent, offer, scale, wrap):
 			# the sliding phone shelf is short: the price sits under the card's name instead of below both versions,
 			# in place of the "Choose one version" line
 			var inner = choice.get_child(0)
-			inner.get_child(1).queue_free()
-			inner.remove_child(inner.get_child(1))
+			var line = inner.get_child(1)
+			if line is Label:   # only the "Choose one version" line: phones leave it out, and then child 1 is the
+				# row of versions itself (UX round 5: the sideways shop dropped it, so the upgrade could not be bought)
+				inner.remove_child(line)
+				line.queue_free()
 			inner.add_child(chip)
 			inner.move_child(chip, 1)
 			chip.size_flags_horizontal = Control.SIZE_SHRINK_CENTER

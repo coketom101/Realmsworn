@@ -401,7 +401,7 @@ static func _tile_row(ui, parent, tiles, small := false, flow := false):
 		sb.set_corner_radius_all(10)
 		sb.set_content_margin_all(8 if not small else 4)
 		p.add_theme_stylebox_override("panel", sb)
-		p.tooltip_text = "%d %s" % [t[1], t[2].to_lower()]
+		p.tooltip_text = "%s %s" % [UITheme.amount(t[1]), t[2].to_lower()]
 		row.add_child(p)
 		var col = VBoxContainer.new()
 		col.add_theme_constant_override("separation", 2)
@@ -412,7 +412,7 @@ static func _tile_row(ui, parent, tiles, small := false, flow := false):
 		top.add_theme_constant_override("separation", 6)
 		col.add_child(top)
 		top.add_child(StatIcon.make(t[0], big))
-		var n = ui._add_label(top, "+%d" % t[1], big)
+		var n = ui._add_label(top, "+" + UITheme.amount(t[1]), big)
 		UITheme.heading(n, big, UITheme.GOLD_BRIGHT, 1, 800)
 		var cap = ui._add_label(col, t[2].to_upper(), 10 if not small else 9)
 		UITheme.heading(cap, 10 if not small else 9, UITheme.DIM, 2 if not small else 1, 700)

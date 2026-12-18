@@ -139,7 +139,10 @@ func _row(list, m):
 	var title = ui._add_label(col, "%s  vs  %s" % [str(sides[0].get("name", "Player 1")), str(sides[1].get("name", "Player 2"))], 15)
 	UITheme.heading(title, 15, UITheme.TEXT, 1, 700)
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # beside the Battles section list long names go over two lines
-	var facts = [MatchHistory.KIND_NAMES.get(str(m.get("kind", "")), "Battle"), str(m.get("name", "")),
+	var match_name = str(m.get("name", ""))
+	if same_words(match_name, title.text):   # (UX round 2: a Play local game's name is the title again)
+		match_name = ""
+	var facts = [MatchHistory.KIND_NAMES.get(str(m.get("kind", "")), "Battle"), match_name,
 		"%d round%s" % [int(m.get("rounds", 0)), "" if int(m.get("rounds", 0)) == 1 else "s"], when(int(m.get("time", 0))), "seed %d" % int(m.get("seed", 0))]
 	var f = ui._add_label(col, "  -  ".join(PackedStringArray(facts.filter(func(x): return x != ""))), 12, UITheme.DIM)
 	f.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # the facts go over two lines when the row is narrow
@@ -176,6 +179,10 @@ func _champ_art(side):
 	art.set_anchors_preset(Control.PRESET_FULL_RECT)
 	box.add_child(art)
 	return box
+
+# The same words, whatever the spacing and case ("A vs B" and "A  vs  B").
+static func same_words(a: String, b: String) -> bool:
+	return " ".join(a.to_lower().split(" ", false)) == " ".join(b.to_lower().split(" ", false))
 
 static func result_text(m):
 	match MatchHistory.result_of(m):

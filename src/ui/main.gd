@@ -1704,7 +1704,7 @@ func open_card_zoom(info, action = {}) -> Variant:
 	layer.layer = 100
 	add_child(layer)
 	card_zoom = CardZoom.new()
-	card_zoom.set_meta("screen", screen)   # _clear_screen closes it when another screen opens
+	card_zoom.set_meta("screen", zoom_page())   # _clear_screen closes it when another screen opens
 	layer.add_child(card_zoom)
 	card_zoom.closed.connect(func(): card_zoom = null)
 	card_zoom.open(self, info, action)
@@ -2871,13 +2871,20 @@ func font_trim_due() -> bool:
 	_trimmed_for = key
 	return due
 
+# The page a full card view belongs to: the screen, and for the Collection's cards its tab (round 2: the library and
+# the deckbuilder are both screen "cards", and a view opened in the library stayed over the deckbuilder).
+func zoom_page() -> String:
+	if screen == "cards" and cards_ui != null:
+		return "cards:" + str(cards_ui.tab)
+	return screen
+
 func _clear_screen():
 	if screen != "combat":
 		leave_battle_db()
 	close_run_viewer()
 	# the full card view belongs to the screen it was opened on: a new screen closes it (UX round 1: the upright
 	# card library's card view stayed over every later page); the same screen's redraws (a battle's) keep it
-	if card_zoom != null and is_instance_valid(card_zoom) and str(card_zoom.get_meta("screen", "")) != screen:
+	if card_zoom != null and is_instance_valid(card_zoom) and str(card_zoom.get_meta("screen", "")) != zoom_page():
 		close_card_zoom()
 	if profile != null:
 		apply_cosmetics()   # an adventure shows its champion's own card back (looks per champion)

@@ -248,6 +248,8 @@ static func short_name(n: String) -> String:
 	for lead in ["Monthly Challenge: ", "Weekly Challenge: ", "Daily Challenge: "]:
 		if n.begins_with(lead):
 			return n.substr(lead.length())
+	if n.begins_with("Featured Champion: "):   # (UX round 3: four lines in a sideways phone column)
+		return "Featured: " + n.substr(19)
 	return n
 
 func _quest_row(box, id, now = -1):

@@ -1669,7 +1669,7 @@ func _overview_section(body, id):
 	crow.add_theme_constant_override("h_separation", 10)
 	crow.add_theme_constant_override("v_separation", 6)
 	body.add_child(crow)
-	_stat_chip(crow, "shard", "%s fragments" % str(prog().currency(prog().currency_key(id, "fragments"))), "%s fragments: spend them on the constellation" % c["name"].get_slice(",", 0))
+	_stat_chip(crow, "shard", "%s fragments" % UITheme.amount(int(prog().currency(prog().currency_key(id, "fragments")))), "%s fragments: spend them on the constellation" % c["name"].get_slice(",", 0))
 	var rec = ChampionStats.short_text(champion_stats(id))
 	if rec != "":
 		_stat_chip(crow, "sword", rec, "Adventures with %s" % c["name"].get_slice(",", 0)).name = "RecordChip"

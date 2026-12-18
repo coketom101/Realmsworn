@@ -41,3 +41,9 @@ func test_card_view_closes_on_the_deckbuilder_tab():
 	check(ui.card_zoom == null, "the deckbuilder tab closes it (same screen, another page)")
 	ui.free()
 	completed = true
+
+func test_featured_champion_quest_name_is_short():
+	var Q = load("res://src/ui/quests_screen.gd")
+	check(Q.short_name("Featured Champion: Maren Quillwater") == "Featured: Maren Quillwater", "the featured quest drops the word Champion")
+	check(Q.short_name("Monthly Challenge: Pathfinder") == "Pathfinder", "group leads still go")
+	completed = true

@@ -5237,4 +5237,6 @@ Cold first moments: things that happened for the first time stalled their frame.
   game's name is the title again).
 - The full card view belongs to a page, not only a screen: main.zoom_page() adds the Collection cards tab, so a view
   opened in the card library closes on the Deckbuilder tab (both are screen "cards"; the upright sweep showed it).
+- Quests: "Featured Champion: <name>" shows as "Featured: <name>" (QuestsScreen.short_name; it took four lines in a
+  sideways phone column).
 Tests: tests/suites/ux_round_2.gd.

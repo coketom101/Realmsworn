@@ -197,6 +197,10 @@ static func show(ui):
 		scroll.custom_minimum_size = Vector2(0, 170 if not phone else 110)
 		scroll.custom_minimum_size.y = list_height(lines, ui.size, 2 if upright else (1 if phone else 0), (TILE_ROW if not upright else TILE_ROW_UPRIGHT) if not tiles.is_empty() and not (phone and not upright) else 0.0)
 		right.add_child(scroll)
+		# list_height is a guess from letter counts; once laid out, give back whatever still runs below the
+		# columns, so the last rows never slide under the buttons (UX round 1: a sideways phone showed a cut line
+		# of the unlock list between the buttons).
+		cols.sort_children.connect(func(): _trim_list.call_deferred(cols, scroll))
 		var list = VBoxContainer.new()
 		list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		list.add_theme_constant_override("separation", 6 if not phone else 3)
@@ -278,6 +282,15 @@ static func show(ui):
 			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ui.render_count += 1
 	return page
+
+# Shrinks the reward list by what the columns ask for past their box (never below LIST_TRIM_MIN).
+const LIST_TRIM_MIN = 60.0
+static func _trim_list(cols: Control, scroll: Control):
+	if not is_instance_valid(cols) or not is_instance_valid(scroll) or cols.size.y <= 0.0:
+		return
+	var over = cols.get_combined_minimum_size().y - cols.size.y
+	if over > 0.5 and scroll.custom_minimum_size.y > LIST_TRIM_MIN:
+		scroll.custom_minimum_size.y = max(LIST_TRIM_MIN, scroll.custom_minimum_size.y - ceil(over))
 
 # Game feel round 7 (from the engagement thread): the level line counts up with the bar instead of showing the
 # new level before the fill has reached it, each level crossed pops it, and the REACHED lines land once the bar

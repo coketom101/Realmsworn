@@ -308,7 +308,8 @@ func _build_table(box):
 	var foe_back = _board_zone(box, ui.FOE, ui.BACK_H, true)
 	_spacer(box, ui.BAND_GAP)
 	var foe_lane = _board_zone(box, ui.FOE, ui.LANE_H, false)
-	var line = Main.CentreLine.new().setup(ui.game.round_num, not ui.combat_pairs().is_empty())
+	# no round number under the opening hand: it peeked out beside the cards there (UX round 1)
+	var line = Main.CentreLine.new().setup(0 if ui.game.phase == "mulligan" else ui.game.round_num, not ui.combat_pairs().is_empty())
 	line.beam_on = ui.effects_level() == "full"
 	line.set_process(line.beam_on)
 	if ui.board_look().has("line"):
@@ -682,7 +683,8 @@ func _speech_bubble(overlay):
 			ui.boss_bubble = {"text": line, "until": now + Main.BUBBLE_MS, "new": true, "who": ui.battle_boss}
 	_hero_speech(now)
 	_show_bubble(overlay, ui.boss_bubble, ui.FOE, now)
-	_show_bubble(overlay, ui.hero_bubble, ui.ME, now)
+	if ui.game == null or ui.game.winner == -1:   # the result panel is up: your champion's play line would sit under it (UX round 1)
+		_show_bubble(overlay, ui.hero_bubble, ui.ME, now)
 
 # Your champion speaks (2026-12-08, Thomas): a line when you play its card and when it levels up, read from the
 # battle's fx (new entries only: a resumed or rebuilt battle stays quiet about what already happened).

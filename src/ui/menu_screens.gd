@@ -130,7 +130,8 @@ func _header(title, back = true, back_to = null):
 			t.text = title.substr(cut + 5).to_upper()
 			t = titles
 	if ui.message != "":
-		if UITheme.phone_pages:
+		ui.message_shown_on = ui.screen
+		if UITheme.phone_pages and not UITheme.upright:
 			# Phone layout: the message sits in the title bar beside the title (up to three lines), so it takes
 			# none of the page's height.
 			t.size_flags_horizontal = Control.SIZE_FILL
@@ -143,8 +144,10 @@ func _header(title, back = true, back_to = null):
 			m.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 			m.tooltip_text = ui.message
 			m.mouse_filter = Control.MOUSE_FILTER_PASS
-		else:
-			ui._add_label(page, ui.message, 15, UITheme.GOLD)
+		else:   # PC, and upright phones, whose 600 px bar squeezed the title to "BAT" beside it (UX round 1)
+			var pm = ui._add_label(page, ui.message, 15 if not UITheme.upright else 14, UITheme.GOLD)
+			pm.name = "PageMessage"
+			pm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	return page
 
 # ---------- hub pages (PoC look, 2026-12-08) ----------
@@ -1609,10 +1612,14 @@ func _overview_section(body, id):
 	var lvl = ChampionFilters.difficulty(db(), id)
 	var ptier = prog().prestige_tier(id)
 	var lit = int(prog().stars(id))
-	var prestige_note = "Light all six stars to start" if lit < 6 and ptier == 0 else ("Ready on the Constellation" if ptier == 0 else "Prestige tier")
+	# the third box names what it is in its small line, as the other two do (UX round 1: "NONE YET / Ready on the
+	# Constellation" did not say it was about prestige)
+	var prestige_big = Prestige.tier_name(ptier) if ptier > 0 else ("Ready" if lit >= 6 else "%d / 6 stars" % lit)
+	var prestige_note = "Prestige" if ptier > 0 else ("Prestige on the Constellation" if lit >= 6 else "Prestige at six stars")
+	var prestige_tone = PrestigeLook.colour(ptier) if ptier > 0 else (UITheme.GOLD_BRIGHT if lit >= 6 else UITheme.DIM)
 	for b in [[ChampionFilters.label_of(style), "Playstyle", Color("#e2785a"), ChampionFilters.hint_of(style), "sword"],
 			[ChampionFilters.label_of(lvl), "Difficulty", LEVEL_COLOURS.get(lvl, UITheme.GOLD), ChampionFilters.hint_of(lvl), "star"],
-			[Prestige.tier_name(ptier) if ptier > 0 else "None yet", prestige_note, PrestigeLook.colour(ptier) if ptier > 0 else UITheme.DIM,
+			[prestige_big, prestige_note, prestige_tone,
 				"Prestige tiers (Bronze to Diamond) power up stars, bonus stars and Marks. Prestige from the Constellation once all six stars are lit.", "gem"]]:
 		var p = PanelContainer.new()
 		p.size_flags_horizontal = Control.SIZE_EXPAND_FILL

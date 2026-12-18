@@ -18,6 +18,8 @@ const ARC = 130.0          # degrees from the top to the first and last main sta
 const OUTER = 1.34         # bonus stars sit this much further out than the main stars
 const STAR_R = 32.0
 const BONUS_R = 24.0
+const NAME_GAP = 6.0      # between the name under the picture and the stars at its sides
+const NAME_MIN_FS = 13
 
 var art_file = ""
 var champ_name = ""
@@ -144,7 +146,14 @@ static func layout(node_list, room: Vector2) -> Dictionary:
 	var ph = clamp(radii.y * 1.36, 160.0, 330.0)
 	var portrait = Rect2(Vector2(c.x - pw / 2.0, c.y - radii.y * 0.78), Vector2(pw, ph))
 	var plate = Rect2(Vector2(c.x - pw * 0.85, portrait.end.y + 6), Vector2(pw * 1.7, 40))
-	return {"points": points, "above": above, "portrait": portrait, "plate": plate, "centre": c, "radii": radii}
+	# the room the name has between the first and the last main star, which sit beside the plate (UX round 1: an
+	# upright phone's narrow chart drew 1 STAR and 6 STARS over the champion's name)
+	var name_room = room.x
+	if m > 1:
+		var a = points[main[0][2]["id"]].x
+		var b = points[main[m - 1][2]["id"]].x
+		name_room = abs(b - a) - 2.0 * (STAR_R + NAME_GAP)
+	return {"points": points, "above": above, "portrait": portrait, "plate": plate, "centre": c, "radii": radii, "name_room": name_room}
 
 func _picture():
 	if _tex == null and art_file != "":
@@ -256,6 +265,10 @@ func _draw_plate(rect: Rect2):
 	var title = champ_name.get_slice(",", 0).to_upper()
 	var fs = 20
 	var w = font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	var room = float(plan.get("name_room", w))
+	while w > room and fs > NAME_MIN_FS:   # smaller letters before the stars at its sides cover it
+		fs -= 1
+		w = font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 	var at = Vector2(rect.get_center().x - w / 2.0, rect.position.y + 18)
 	draw_string_outline(font, at, title, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 4, Color(0, 0, 0, 0.85))
 	draw_string(font, at, title, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, UITheme.GOLD_BRIGHT)

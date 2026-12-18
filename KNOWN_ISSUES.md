@@ -673,3 +673,12 @@ check the code before relying on one.
 - Engine changes that are not gated by Combat.RULES still break replays: of 12 battles saved in 2.4, 11 carried on unchanged and one (Tokiko) restarted because an enemy move from 2.4 is no longer allowed by today's engine.
 - While a battle plays on its own copy of the cards, its screens show those cards (the old text and numbers), the rest of the game shows today's. The copy goes when the battle leaves the screen.
 - Match history replays (Battles > History) still use today's content: they keep their set-up but not their cards.
+
+## Enemy AI round 1 (2026-12-18)
+- The newer Normal/Hard play only when the player chose that level: enemies raised by a floor (enemy pressure, the
+  Enemies power dial) play classic (AIPlayer.classic) so the default road keeps its win rates. With the newer AI on
+  floors too, the Crown of Ash whole roster fell 93.4 -> 88.2%; a later round can bring that in with retuned floors.
+- Open-mana respect is a model (hand size and unspent mana), not a read of the player's cards; it made no difference
+  in AI-vs-AI games and is untested against people.
+- Hard still plans one round at a time; a look-ahead to the next Round Start lost games because the opponent in the
+  copy never plays its hidden cards.

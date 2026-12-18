@@ -4,9 +4,10 @@ extends RefCounted
 #
 # Difficulty:
 #   easy   - the heuristic, but it sometimes skips a play or a block (deterministic, from the battle state).
-#   normal - scores each play from its effect data (generic target and effect evaluation), attacks and blocks by
-#            predicted trades (ai_combat_math.gd: Quick Attack, Barrier, Overwhelm, Tough...), and checks combat
-#            tricks and answers to enemy spells on a copy of the battle against simply passing.
+#   normal - scores each play from its effect data (generic target and effect evaluation), blocks by predicted trades
+#            (ai_combat_math.gd: Quick Attack, Barrier, Overwhelm, Tough...), picks its attack on copies of the battle
+#            against the defender's likely blocks, and checks combat tricks and answers to enemy spells on a copy of
+#            the battle against simply passing.
 #   hard   - look-ahead on Combat.clone() for every decision: its best plays (and a play followed by an attack),
 #            attacks judged against the defender's best block plans, block plans, tricks and answers. The copies
 #            are judged only on public things; the opponent in a copy blocks from its visible board and passes.
@@ -29,6 +30,11 @@ extends RefCounted
 # (centre, neighbours...), Balloons and pops, Prototype, Imprint/Sync, Swell, echo, Slumber, Engulf and Fortunes
 # are understood; deaths that pay out (Last Breath, pops, Recur) cost less in trades, attacks see the attacker's own
 # When I attack buffs and effects, and Dormant units wait while they grow.
+#
+# AI round 1 (2026-12-18): Normal picks its attack on copies of the battle the way Hard does (_normal_attack) and keeps
+# its units home when no attack group is worth it; Normal and Hard respect the other side's open mana (trick_threat:
+# a trade a cheap trick would turn around is worth less, in the attack heuristic, in blocks and, on copies, in
+# _attack_value); blocks weigh the Nexus damage they stop by what the rest of the attack leaves (every level).
 const Effects = preload("res://src/engine/effects.gd")
 const Personality = preload("res://src/ai/ai_personality.gd")
 const CMath = preload("res://src/ai/ai_combat_math.gd")
@@ -40,6 +46,10 @@ var personality = "midrange"
 var difficulty = "normal"
 var tuning = {}
 var lookahead_runs = 0   # how many copies were played out (tests, tuning)
+# classic: plays Normal/Hard as before AI round 1 (2026-12-18): heuristic Normal attacks and no read of open mana.
+# Set for enemies raised above the player's own AI choice by a floor (power dial, enemy pressure), so the default
+# road (Power Fantasy, Easy) keeps its win rates and only a chosen Normal or Hard gets harder (Thomas: power fantasy).
+var classic = false
 var deck_style = ""      # archetype read from its own deck (auto and boss)
 var _w = {}              # the weights in use for this decision
 var _landmark_depth = 0     # landmark effects that score landmarks do not recurse
@@ -105,10 +115,29 @@ func _choose_normal(c, p):
 	if best != null and best["score"] > 0.0:
 		return best["action"]
 	if c.can_attack(p):
+		if difficulty == "normal" and not classic:
+			return _normal_attack(c, p)
 		var group = _attackers(c, p)
 		if not group.is_empty():
 			return {"type": "attack", "player": p, "attackers": group}
 	return {"type": "pass", "player": p}
+
+# Normal picks its attack the way Hard does, on copies of the battle: each attack group worth trying (the heuristic
+# group, everyone, the safe attackers, all but the champions, the evasive ones) is played against the defender's
+# likely block plans from its visible board, and the group that leaves the best position goes in; when no group is
+# worth it, it keeps its units home (the round can still go on). The plain heuristic group attacked whenever any unit
+# had a good-looking trade; judged on copies, Normal won 58% of games against the old Normal and 47% against the old
+# Hard (the old Normal won 39% against it), at about 4 ms a decision (2026-12-18 AI round 1).
+const NORMAL_ATTACK_PLANS = 2
+const HOLD_ATTACK = 0.25   # an attack must leave the position at least this much better than not attacking
+func _normal_attack(c, p):
+	var att = _best_attack(c, p, NORMAL_ATTACK_PLANS)
+	if att == null:
+		var group = _attackers(c, p)
+		return {"type": "attack", "player": p, "attackers": group} if not group.is_empty() else {"type": "pass", "player": p}
+	if att["value"] - evaluate(c, p) + 0.3 * float(_w["aggression"]) <= HOLD_ATTACK:
+		return {"type": "pass", "player": p}
+	return att["action"]
 
 const HARMFUL_KEYWORDS = ["corrupted", "vulnerable"]
 
@@ -503,15 +532,15 @@ func _hard_main(c, p):
 	for o in options:
 		if best == null or o["score"] > best["score"]:
 			best = o
-	if best == null or best["score"] <= 0.25:
+	if best == null or best["score"] <= HOLD_ATTACK:
 		return {"type": "pass", "player": p}
 	return best["action"]
 
 # Attack groups judged against the defender's block plans: [{action, value}] best, or null.
-func _best_attack(c, p) -> Variant:
+func _best_attack(c, p, plans = 3) -> Variant:
 	var best = null
 	for group in _attack_options(c, p):
-		var v = _attack_value(c, p, group)
+		var v = _attack_value(c, p, group, plans)
 		if v == null:
 			continue
 		if best == null or v > best["value"]:
@@ -530,16 +559,49 @@ func _attack_value(c, p, group, plans = 3) -> Variant:
 		_run_out(s0)
 		return evaluate(s0, p)
 	var values = []
+	var trick = trick_threat(s0, 1 - p)
 	for plan in _block_options(s0, 1 - p, plans):
 		var s = _copy(s0)
 		if not s.apply({"type": "block", "player": 1 - p, "blocks": plan}):
 			continue
+		var st = _trick_copy(s, trick) if trick["chance"] > 0.0 else null
 		_run_out(s)
-		values.append(evaluate(s, p))
+		var v = evaluate(s, p)
+		if st != null:
+			_run_out(st)
+			v -= trick["chance"] * max(0.0, v - evaluate(st, p))
+		values.append(v)
 	if values.is_empty():
 		return null
 	var worst = values.min()
 	return 0.6 * worst + 0.4 * values[0]
+
+# The defender's likely trick after blocks, on a copy: +X|+X this round on the blocker whose fight it turns around
+# most (the attacker it would kill or the blocker it would save, the most valuable first). null when no fight turns.
+func _trick_copy(s, trick) -> Variant:
+	var best = null
+	var best_v = 0.0
+	for a in s.attacks:
+		if a["blocker"] == -1:
+			continue
+		var att = s.find_unit(a["attacker"])
+		var blk = s.find_unit(a["blocker"])
+		if att == null or blk == null:
+			continue
+		var before = CMath.duel(s, att, blk)
+		var after = CMath.duel(s, att, blk, Vector2i.ZERO, trick["bonus"])
+		var v = (_value(s, att) if after["att_dies"] and not before["att_dies"] else 0.0) \
+			+ (_value(s, blk) if before["blk_dies"] and not after["blk_dies"] else 0.0)
+		if v > best_v:
+			best_v = v
+			best = blk["uid"]
+	if best == null:
+		return null
+	var t = _copy(s)
+	var u = t.find_unit(best)
+	u["power_temp"] += trick["bonus"].x
+	u["health_temp"] += trick["bonus"].y
+	return t
 
 func _hard_defend(c, p):
 	var best = null
@@ -2260,6 +2322,25 @@ func _goal_counter(c, p, counter):
 			return true
 	return false
 
+# ---------- the other side's tricks ----------
+# What a side might do in a fight with the mana it has left, read from public things only: its unspent mana and
+# spell mana and how many cards it holds (never which cards). {chance, bonus}: the chance it holds a combat trick
+# it can cast now, and the trick as +X|+X on one of its units. Normal and Hard respect open mana (a trade that a
+# cheap trick turns around is worth less); Easy walks into tricks, as a beginner does.
+const TRICK_PER_CARD = 0.1
+const TRICK_MAX = 0.45
+func trick_threat(c, side):
+	if difficulty == "easy" or classic:
+		return {"chance": 0.0, "bonus": Vector2i.ZERO}
+	var them = c.players[side]
+	var open = int(them["mana"]) + int(them["spell_mana"])
+	var cards = them["hand"].size()
+	if open <= 0 or cards == 0:
+		return {"chance": 0.0, "bonus": Vector2i.ZERO}
+	var size = 1 + int(open >= 3) + int(open >= 6)
+	var chance = min(TRICK_MAX, TRICK_PER_CARD * cards) * (0.6 if open == 1 else 1.0)
+	return {"chance": chance, "bonus": Vector2i(size, size)}
+
 # ---------- blocks ----------
 func _blocks(c, p):
 	return _block_plan(c, p, "smart")
@@ -2288,6 +2369,7 @@ func _block_plan(c, p, mode):
 		incoming += CMath.unblocked_damage(c, att)
 	var safety = float(_w["safety"])
 	var chump = float(_w["chump"])
+	var trick = trick_threat(c, 1 - p) if mode == "smart" else {"chance": 0.0}
 	var pairs = []
 	for att in open:
 		var raw = CMath.unblocked_damage(c, att)
@@ -2296,9 +2378,7 @@ func _block_plan(c, p, mode):
 				continue
 			var out = CMath.duel(c, att, b)
 			var stopped = raw - out["nexus"]
-			var score = 0.0
-			if out["att_dies"] and not c.has_kw(att, "ephemeral"):
-				score += _loss(c, att, _value(c, att))
+			var kill = _loss(c, att, _value(c, att)) if out["att_dies"] and not c.has_kw(att, "ephemeral") else 0.0
 			var lost = _loss(c, b, _value(c, b)) if out["blk_dies"] else 0.0
 			match mode:
 				"safe":
@@ -2308,24 +2388,48 @@ func _block_plan(c, p, mode):
 					if not out["att_dies"] or c.has_kw(att, "ephemeral"):
 						continue
 				"wall":
-					score = stopped * 10.0 - lost
-					pairs.append({"att": att["uid"], "blk": b["uid"], "score": score, "stopped": stopped})
+					pairs.append({"att": att["uid"], "blk": b["uid"], "score": stopped * 10.0 - lost, "stopped": stopped})
 					continue
-			var stop_value = (_nexus_value(nexus) - _nexus_value(nexus - stopped)) * safety
-			if out["blk_dies"] and not out["att_dies"]:
-				stop_value *= chump   # a chump block: only the damage it stops pays for it
-			score += stop_value - lost
-			pairs.append({"att": att["uid"], "blk": b["uid"], "score": score, "stopped": stopped})
-	pairs.sort_custom(func(x, y): return x["score"] > y["score"])
+			var pr = {"att": att["uid"], "blk": b["uid"], "stopped": stopped, "kill": kill, "lost": lost,
+				"chump": out["blk_dies"] and not out["att_dies"]}
+			# The attacker's open mana: a trick on the attacker may turn a good block into a lost blocker.
+			if trick["chance"] > 0.0:
+				var ot = CMath.duel(c, att, b, trick["bonus"])
+				pr["trick"] = {"stopped": raw + trick["bonus"].x - ot["nexus"],
+					"kill": _loss(c, att, _value(c, att)) if ot["att_dies"] and not c.has_kw(att, "ephemeral") else 0.0,
+					"lost": _loss(c, b, _value(c, b)) if ot["blk_dies"] else 0.0, "chump": ot["blk_dies"] and not ot["att_dies"]}
+			pairs.append(pr)
 	var blocked_damage = 0
-	for pr in pairs:
-		if result.has(pr["att"]) or used.has(pr["blk"]):
-			continue
-		if mode == "smart" and pr["score"] <= 0.3:
-			continue
-		result[pr["att"]] = pr["blk"]
-		used.append(pr["blk"])
-		blocked_damage += pr["stopped"]
+	if mode == "wall":
+		pairs.sort_custom(func(x, y): return x["score"] > y["score"])
+		for pr in pairs:
+			if result.has(pr["att"]) or used.has(pr["blk"]):
+				continue
+			result[pr["att"]] = pr["blk"]
+			used.append(pr["blk"])
+			blocked_damage += pr["stopped"]
+	else:
+		# One block at a time, best first. The Nexus damage a block stops is worth what it is worth after the rest of
+		# the attack lands (two big attackers at 20 Nexus: a chump block that keeps it off 3 is worth a lot more than
+		# 10 points off a full Nexus), so each pick is judged against the damage still coming in.
+		var left = pairs.duplicate()
+		while not left.is_empty():
+			var after = nexus - (incoming - blocked_damage)
+			var best = null
+			for pr in left:
+				if result.has(pr["att"]) or used.has(pr["blk"]):
+					continue
+				pr["score"] = _block_score(pr, after, safety, chump)
+				if pr.has("trick"):
+					pr["score"] -= trick["chance"] * max(0.0, pr["score"] - _block_score(pr["trick"], after, safety, chump))
+				if best == null or pr["score"] > best["score"]:
+					best = pr
+			if best == null or (mode == "smart" and best["score"] <= 0.3):
+				break
+			left.erase(best)
+			result[best["att"]] = best["blk"]
+			used.append(best["blk"])
+			blocked_damage += best["stopped"]
 	# Never take lethal when blocks can prevent it: add the blocks that stop the most damage.
 	if mode in ["smart", "wall"] and incoming - blocked_damage >= nexus:
 		var by_stop = pairs.duplicate()
@@ -2340,6 +2444,13 @@ func _block_plan(c, p, mode):
 			blocked_damage += pr["stopped"]
 	return result
 
+# A block's worth when `after` is the Nexus left once the attack not yet blocked lands.
+func _block_score(pr, after, safety, chump):
+	var stop_value = (_nexus_value(after + pr["stopped"]) - _nexus_value(after)) * safety
+	if pr["chump"]:
+		stop_value *= chump   # a chump block: only the damage it stops pays for it
+	return pr["kill"] + stop_value - pr["lost"]
+
 # ---------- attacks ----------
 # The attack group by predicted trades: each attacker is matched against the defender's best block for it
 # (from the defender's visible board); it joins when the trade or the Nexus damage it brings is worth it.
@@ -2353,6 +2464,7 @@ func _attackers(c, p):
 		return []
 	var foe_nexus = c.players[foe]["nexus"]
 	var aggression = float(_w["aggression"])
+	var trick = trick_threat(c, foe)
 	var worth = {}
 	var loss = {}     # what a death costs its side, less what the death gives back (Last Breath, pops)
 	var bonus = {}    # this-round stats an attacker gives itself when it attacks
@@ -2401,6 +2513,10 @@ func _attackers(c, p):
 			var d = c.find_unit(challenge[u["uid"]])
 			var out = CMath.duel(c, u, d, bonus[u["uid"]])
 			gain = (loss[d["uid"]] if out["blk_dies"] else 0.0) - (loss[u["uid"]] if out["att_dies"] else 0.0) + 0.5
+			if trick["chance"] > 0.0:
+				var ct = CMath.duel(c, u, d, bonus[u["uid"]], trick["bonus"])
+				var gain_ct = (loss[d["uid"]] if ct["blk_dies"] else 0.0) - (loss[u["uid"]] if ct["att_dies"] else 0.0) + 0.5
+				gain -= trick["chance"] * max(0.0, gain - gain_ct)
 		else:
 			var raw = CMath.duel(c, u, null, bonus[u["uid"]])["nexus"]
 			var hit_value = (_nexus_value(foe_nexus) - _nexus_value(foe_nexus - raw)) * aggression
@@ -2423,6 +2539,12 @@ func _attackers(c, p):
 				var o = best_def["out"]
 				gain = (loss[best_def["d"]["uid"]] if o["blk_dies"] else 0.0) - (loss[u["uid"]] if o["att_dies"] else 0.0) \
 					+ (_nexus_value(foe_nexus) - _nexus_value(foe_nexus - o["nexus"])) * aggression
+				# The defender's open mana: a trick on its blocker may turn the trade around.
+				if trick["chance"] > 0.0:
+					var ot = CMath.duel(c, u, best_def["d"], bonus[u["uid"]], trick["bonus"])
+					var gain_t = (loss[best_def["d"]["uid"]] if ot["blk_dies"] else 0.0) - (loss[u["uid"]] if ot["att_dies"] else 0.0) \
+						+ (_nexus_value(foe_nexus) - _nexus_value(foe_nexus - ot["nexus"])) * aggression
+					gain -= trick["chance"] * max(0.0, gain - gain_t)
 		if c.has_kw(u, "ephemeral"):
 			gain += 1.0     # it dies at Round End anyway
 		# Its own When I attack effects (Footfall, Breath, Hurl, Backdoor...) go off just by attacking.

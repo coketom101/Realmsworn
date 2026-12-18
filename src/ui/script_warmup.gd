@@ -33,6 +33,10 @@ var loading = ""
 var kept = []          # the loaded scripts (the cache drops a resource nobody holds)
 var wait = START_AFTER
 var done = false
+# Data the same screens build on their first visit, made after the scripts a slice per frame (each job is a Callable
+# taking a budget in microseconds and returning true when finished; main._start_warmup adds them).
+var jobs = []
+const JOB_BUDGET_USEC = 3000
 
 func _ready():
 	queue = PATHS.duplicate()
@@ -56,5 +60,9 @@ func _process(delta):
 		if ResourceLoader.load_threaded_request(path, "", false) == OK:
 			loading = path
 			return
+	if not jobs.is_empty():
+		if jobs[0].call(JOB_BUDGET_USEC):
+			jobs.pop_front()
+		return
 	done = true
 	set_process(false)

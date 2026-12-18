@@ -25,20 +25,20 @@ Release history: docs/releases/. What each piece of work did: PROGRESS.md. Open 
   generated maps and modes, mod (pack) manager, power dials (Power Fantasy and Balanced).
 - Phase 9 Polish: [x] painted art for every card, power and relic, music and sound for every region, animations and
   painted effects, phone layouts (sideways and upright), Windows and Android builds with in-game updates.
-  [~] still being tuned in rounds: UI (PROGRESS.md "UI pass toward 10"), game feel ("Game feel toward 10") and
-  gameplay engagement (docs/balance/engagement_2026-12-12.md).
+  [~] still being tuned in rounds: UI and UX (PROGRESS.md "UI pass toward 10", "UX round"), game feel ("Game feel
+  toward 10"), gameplay engagement (docs/balance/engagement_2026-12-12.md) and Balanced power (docs/balance/).
 
-## Next (ranked 2026-12-18, waiting for Thomas's pick)
-1. A real-device playtest checklist: the Light renderer, haptics, the upright layout, Android save to file, PC
-   update and downloads, the 2.6.7 changes.
-2. Balanced power: stars cost more enemy threat than they give; Champion's Call sleeps until Round 3.
-3. Battles left half way restart after an update that changed content (content is not frozen per battle).
-4. Weak-champion buff round (Balanced and Nightmare outliers, Nightmare first-battle deck-outs).
-5. Android developer verification (needs a new signing key before registering; the committed key is public).
-6. Voice lines and more music after the ElevenLabs credit reset (7 January).
-7. Hard AI planning across rounds.
-8. Snares face down on the board, drag-to-target Signature Moves, a lane unfold animation.
-9. Store listing and an itch.io page.
+## Next (updated 2026-12-18 evening; scorecard https://claude.ai/artifact/AxSiGyJcY911jXxLny57Rx, 8.6/10)
+Done today from the morning list: Balanced stars (PR 462), half-played battles keep their content (PR 456), weak
+champion buffs and Balanced first roads (PRs 467, 471, 472), content checker hardening (PR 473).
+1. A real-device playtest (checklist doc of 2026-12-18): the Light renderer, haptics, the upright layout, Android
+   save to file, PC update and downloads, the 2.6.7 changes.
+2. Faster opening of the slowest screens (cards library, packs, studio, Codex).
+3. Android developer verification (needs a new signing key before registering; the committed key is public).
+4. Voice lines and more music after the ElevenLabs credit reset (7 January).
+5. Hard AI planning across rounds (tried 2026-12-18 with no gain in bot play; needs human playtests).
+6. Snares face down on the board, drag-to-target Signature Moves, a lane unfold animation.
+7. Store listing and an itch.io page; Windows code signing.
 
 ## Code health (refactor rounds)
 - 2026-12-11: main.gd, menu_screens.gd, adventure_screens.gd and studio_screen.gd split into parts; dead-code test.

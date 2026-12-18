@@ -180,11 +180,7 @@ func draw():
 	_place(panel, str(s.get("target", "")))
 	if ui.is_inside_tree():   # the page was just built: place the box again once its layout is done
 		var target_name = str(s.get("target", ""))
-		var held = weakref(panel)   # a weak hold: a lambda capturing a freed panel logs an engine error
-		ui.get_tree().process_frame.connect(func():
-			var p = held.get_ref()
-			if p != null:
-				_place(p, target_name), CONNECT_ONE_SHOT)
+		_place_later(weakref(panel), target_name, PLACE_FRAMES)
 	var ring = CoachRing.new()
 	ring.name = "PageTourRing"
 	ring.names = [str(s.get("target", ""))]
@@ -193,15 +189,77 @@ func draw():
 	ring.z_index = -1   # under the box
 	layer.add_child(ring)
 
+# Containers settle over a few frames (the footer's buttons still sit at 0,0 on the first one), so the box is
+# placed again on each of the next PLACE_FRAMES frames. `held` is a weak hold: a lambda capturing a freed panel
+# logs an engine error.
+const PLACE_FRAMES = 6
+
+func _place_later(held, target_name, left):
+	if left <= 0 or not ui.is_inside_tree():
+		return
+	ui.get_tree().process_frame.connect(func():
+		var p = held.get_ref()
+		if p != null and not p.is_queued_for_deletion():
+			_place(p, target_name)
+			_place_later(held, target_name, left - 1), CONNECT_ONE_SHOT)
+
 # The box sits at the bottom of the page on the side away from what it talks about.
 func _place(panel, target_name):
-	var page = ui.screen_root.size if ui.screen_root.size.x > 0 else Vector2(1280, 800)
+	var holder = panel.get_parent()   # the layer, inside screen_root's margins: place in its frame so the box stays on screen
+	var page = holder.size if holder is Control and holder.size.x > 0 else (ui.screen_root.size if ui.screen_root.size.x > 0 else Vector2(1280, 800))
 	var m = 24.0
 	var ps = panel.get_combined_minimum_size()
 	var target = CoachRing._newest(ui.screen_root, target_name) if target_name != "" else null
 	var left = true
 	if target != null and target.size.x > 0:
-		var c = target.get_global_rect().get_center() - ui.screen_root.get_global_rect().position
+		var c = target.get_global_rect().get_center() - (holder if holder is Control else ui.screen_root).get_global_rect().position
 		left = c.x > page.x * 0.5
 	var x = m if left else page.x - ps.x - m
-	panel.position = Vector2(max(m, x), max(m, page.y - ps.y - m - 64.0))
+	var at = Vector2(max(m, x), max(m, page.y - ps.y - m - 64.0))
+	panel.position = clear_of(at, ps, _footer_rects(page, panel.get_parent()), m)
+
+# The page's own ways on near its foot (buttons outside any scroll list, ending in its lowest fifth): the box stays
+# above them (UX round 6: on a sideways phone the Adventure page's tour box hid EMBARK).
+func _footer_rects(page: Vector2, layer) -> Array:
+	var out = []
+	if not ui.is_inside_tree():
+		return out
+	# in the layer's own frame, where the box is placed (screen_root is a MarginContainer: the layer sits inside its margins)
+	var origin = (layer if layer != null else ui.screen_root).get_global_rect().position
+	for b in ui.screen_root.find_children("*", "BaseButton", true, false):
+		if not b.is_visible_in_tree() or b.is_queued_for_deletion() or (layer != null and layer.is_ancestor_of(b)):
+			continue
+		var r = Rect2(b.get_global_rect().position - origin, b.size)
+		if r.end.y < page.y * 0.8:
+			continue
+		var at = b.get_parent()
+		var scrolled = false
+		while at != null and at != ui.screen_root:
+			scrolled = scrolled or at is ScrollContainer
+			at = at.get_parent()
+		if scrolled:
+			continue
+		# the whole footer panel the button sits on (its lines of text too, e.g. the upright "Journey leg" line)
+		var box = b.get_parent()
+		while box != null and box != ui.screen_root and not box is PanelContainer:
+			box = box.get_parent()
+		if box is PanelContainer and box != ui.screen_root:
+			var pr = Rect2(box.get_global_rect().position - origin, box.size)
+			if pr.position.y >= page.y * 0.6:
+				r = pr
+		out.append(r)
+	return out
+
+# `at` moved up until a box of `size` there covers none of `rects` (never above the margin `m`). Pure, tested.
+static func clear_of(at: Vector2, size: Vector2, rects: Array, m: float) -> Vector2:
+	var y = at.y
+	var moved = true
+	var turns = 0
+	while moved and turns <= rects.size():   # a move up can land on a rect checked earlier
+		moved = false
+		turns += 1
+		for r in rects:
+			if Rect2(Vector2(at.x, y), size).intersects(r):
+				y = r.position.y - 8.0 - size.y
+				moved = true
+	return Vector2(at.x, max(m, y))

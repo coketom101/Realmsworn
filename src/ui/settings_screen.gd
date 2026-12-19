@@ -208,8 +208,10 @@ func _hint(parent, text):
 	var more = "  [color=#%s]More[/color]" % UITheme.CAPTION.to_html(false)
 	var less = "  [color=#%s]Less[/color]" % UITheme.CAPTION.to_html(false)
 	r.text = short + more
+	r.focus_mode = Control.FOCUS_ALL   # Enter opens it too (KeyNav draws the focus ring)
+	r.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	r.gui_input.connect(func(ev):
-		if ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT and not ev.pressed:
+		if (ev is InputEventMouseButton and ev.button_index == MOUSE_BUTTON_LEFT and not ev.pressed) or ev.is_action_pressed("ui_accept"):
 			r.text = (text + less) if r.text.begins_with(short + more) else (short + more))
 	parent.add_child(r)
 	return r

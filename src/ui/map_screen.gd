@@ -147,6 +147,8 @@ func show_map():
 			if face != "":
 				b.picture = ui.CardWidget.card_texture(face, 128, false)
 		b.position = centers[n["id"]] - b.center()
+		if state == "open":
+			b.set_meta("primary", 2)   # the keyboard starts on the next stop to take (KeyNav; over DECK & POWERS)
 		b.pressed.connect(host._on_stop.bind(n["id"]))
 		host._hover(b, host.node_details(n))
 		if AdventureFeel.previews(n) and state != "done":

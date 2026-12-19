@@ -85,6 +85,7 @@ const Cheerleader = preload("res://src/ui/cheerleader.gd")
 const Pets = preload("res://src/progression/pets.gd")
 const BattlePet = preload("res://src/ui/battle_pet.gd")
 const TouchInput = preload("res://src/ui/touch_input.gd")
+const KeyNav = preload("res://src/ui/key_nav.gd")
 const AimLayer = preload("res://src/ui/aim_layer.gd")
 const CombatPreview = preload("res://src/ui/combat_preview.gd")
 # Screens most visits never open are loaded the first time they are (load(), not preload), so their code is not
@@ -239,6 +240,7 @@ var hero_game = null      # the battle hero_fx_seen counts in
 var hero_fx_seen = 0
 
 var touch_input = null   # TouchInput: long-press, drag-scroll and the back gesture on touch screens
+var key_nav = null       # KeyNav: arrow keys, Tab and Enter on menu pages, and the gold focus ring
 var art_download = null  # ArtDownload: the phone card art download (src/content/art_pack.gd), made on first use
 var art_offer_hidden = false   # "Later" on the main menu's card art panel (until the next start)
 var music_download = null   # ArtDownload for the phone music (src/content/music_pack.gd), made on first use
@@ -271,6 +273,9 @@ func _ready():
 	touch_input.card_view_at = zoom_at
 	touch_input.tap_up = func(): if screen != "combat": _hide_inspect()
 	add_child(touch_input)
+	if is_inside_tree():
+		key_nav = KeyNav.new(self)
+		key_nav.attach()
 	ref_peek = RefPeek.new(self)
 	add_child(ref_peek)
 	touch_input.ref_peek = ref_peek.long_press

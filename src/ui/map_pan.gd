@@ -122,6 +122,15 @@ func zoom_at(point, factor):
 	if zoom_changed.is_valid():
 		zoom_changed.call(zoom)
 
+# Keyboard focus (KeyNav): a stop moved to with the arrow keys is brought into the view.
+func show_control(c):
+	var r = get_global_rect().grow(-24.0)
+	var at = c.get_global_rect().get_center()
+	if r.size.x <= 0 or r.encloses(c.get_global_rect()):
+		return
+	var s = get_global_transform().get_scale()
+	pan_by((r.get_center() - at) / Vector2(maxf(s.x, 0.01), maxf(s.y, 0.01)))
+
 # Centres the view on a map point (at zoom 1 coordinates), as far as the map's edges allow.
 func focus_on(map_point):
 	_stop_glide()

@@ -311,6 +311,10 @@ func use_picture(path):
 	return err
 
 func browse_picture():
+	var shown = ui().open_file_window()
+	if shown != null:
+		shown.grab_focus()   # one file window at a time
+		return
 	var dialog = FileDialog.new()
 	dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
 	dialog.access = FileDialog.ACCESS_FILESYSTEM

@@ -221,8 +221,8 @@ func _free_id(base):
 	return id
 
 # Export asks where to write through the system's file window (phones can't reach a typed user:// path; on
-# Android the native picker hands back a content:// path FileAccess can write). One window at a time.
-static var _dialog = null
+# Android the native picker hands back a content:// path FileAccess can write). One window at a time
+# (main.open_file_window).
 
 func export_dialog(id, with_art) -> FileDialog:
 	var dialog = FileDialog.new()
@@ -247,12 +247,13 @@ static func export_file_name(id, with_art) -> String:
 	return "%s.json" % safe if with_art else "%s-no-art.json" % safe
 
 func pick_export_file(id, with_art):
-	if is_instance_valid(_dialog) and _dialog.visible:
-		_dialog.grab_focus()
+	var shown = ui.open_file_window()
+	if shown != null:
+		shown.grab_focus()   # one file window at a time
 		return
-	_dialog = export_dialog(id, with_art)
-	ui.add_child(_dialog)
-	_dialog.popup_centered()
+	var dialog = export_dialog(id, with_art)
+	ui.add_child(dialog)
+	dialog.popup_centered()
 
 # Writes the pack to `path` and says how it went (a content:// path is shown as "the chosen file").
 func export_to(id, path, with_art) -> bool:
@@ -265,6 +266,10 @@ func export_to(id, path, with_art) -> bool:
 	return ok
 
 func on_browse():
+	var shown = ui.open_file_window()
+	if shown != null:
+		shown.grab_focus()   # one file window at a time
+		return
 	var dialog = FileDialog.new()
 	dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
 	dialog.access = FileDialog.ACCESS_FILESYSTEM

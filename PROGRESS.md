@@ -5437,3 +5437,6 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
   words). Settings hints ("More") open with Enter. Battles keep KeyBindings and are left alone.
 - tools/key_nav_check.gd walks every scroll_check scenario with real key events (START, UNREACH, RING, HIDDEN,
   STUCK): 0 problems on PC 1280x800 and phone 2400x1080. Tests tests/suites/key_nav.gd.
+- One file window at a time across the game (main.open_file_window, used by Packs Browse/Export, Settings > Saves,
+  the download offers and the studio picture picker): the monkey had Packs' Export window and Saves' window open
+  together, an engine error (two exclusive windows).

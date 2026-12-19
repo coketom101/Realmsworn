@@ -1632,6 +1632,14 @@ func handle_key(event) -> String:
 			use_hand_card(i)   # a key plays, as a click does
 	return action
 
+# The file window already open, if any. The game opens one at a time: a second exclusive window is an engine error
+# (the monkey found two through Packs and Settings > Saves).
+func open_file_window() -> Variant:
+	for c in get_children():
+		if c is FileDialog and c.visible:
+			return c
+	return null
+
 func show_packs():
 	if packs_ui == null:
 		packs_ui = load(PACKS_SCREEN).new(self)

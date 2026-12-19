@@ -101,6 +101,10 @@ func _pack_offer(parent, kind):
 
 # Offline install: the .pck from the release page, picked with the system file picker.
 func _pick_pack_file(kind):
+	var shown = host.ui.open_file_window()
+	if shown != null:
+		shown.grab_focus()   # one file window at a time
+		return
 	var dialog = FileDialog.new()
 	dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
 	dialog.access = FileDialog.ACCESS_FILESYSTEM

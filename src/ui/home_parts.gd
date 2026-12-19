@@ -202,6 +202,7 @@ static func pill(row, text, callback, chosen = false, tip = "") -> Button:
 
 # The big PLAY button: filled gold with dark letters, brighter on hover.
 static func gold_button(b):
+	b.set_meta("primary", true)   # the page's main button: where the keyboard starts (KeyNav)
 	for st in ["normal", "hover", "pressed", "disabled"]:
 		var box = StyleBoxFlat.new()
 		box.bg_color = {"normal": Color("#c99a3e"), "hover": Color("#e2b85a"), "pressed": Color("#a77d2c"), "disabled": Color("#5a4a2a")}[st]

@@ -15,8 +15,9 @@
 - Weakest champions: the 2026-12-18 buff rounds lifted the Nightmare outliers (docs/balance/weak_champions_2026-12-18.md,
   weak_champions_round3_2026-12-18.md); Nightmare first battles end with the player out of cards in about 12 of 340
   lost runs.
-- No controller or gamepad support, and menus cannot be walked with the keyboard (Thomas skipped controller support
-  on 2026-12-10).
+- No controller or gamepad support (Thomas skipped controller support on 2026-12-10). Menus work with the keyboard
+  since 2026-12-19 (arrows, Tab, Enter, Esc); battles use their own keys. The studio's star and map editors are
+  drawing boards: their nodes are dragged with the mouse.
 - Android: the signing key is committed to the repository (so every APK installs over the last one). It must be
   replaced before the app is registered for Android developer verification, which will make the new APK a separate
   install (docs/SECURITY_WARNINGS.md).
@@ -108,7 +109,7 @@ check the code before relying on one.
 ## Adventure powers batch 1 and accessibility (2026-12-04)
 - The 48 new powers were played in one bot game each (no errors), not balanced against players. Legendary powers such as Everwinter (Frostbite all enemies each round) and Titan's Stride are meant to feel strong; watch them in play.
 - Card text size scales card text and names only; the rest of the UI keeps its sizes.
-- Keyboard shortcuts work in battle only (plus Escape for Back elsewhere). Keyboard focus navigation of menus is not there yet.
+- Keyboard shortcuts (KeyBindings) work in battle only; menu pages are walked with arrows, Tab, Enter and Esc (KeyNav, 2026-12-19).
 
 ## Regional starter decks (2026-12-04)
 - Adventure sim outliers at Ashen Road level 10 (60 runs, after the starter rework; all were outliers before it too): Sefa 51 and Oren 42 wins are high; Varek 5, Tamsin 6, Hollis 6 and Mirela 7 are low. Their decks or kits need their own tuning pass.

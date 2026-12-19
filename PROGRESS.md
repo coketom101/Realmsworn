@@ -5422,3 +5422,21 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
 - card_power_pass.py gave Vesna's foe deck a weaker copy (Ash Ledger now rates 1.75) and re-picked Nerra's and Kael's.
 - Tests tests/suites/champion_swaps.gd. Sims (Nightmare Ashen Road, the ten: 58 -> 66 of 120) and report
   docs/balance/champion_swaps_2026-12-18.md.
+
+## Menus work with the keyboard (2026-12-19, thread "Rate every part of the game and fix weak spots"; Thomas chose it)
+- On 15 main screens 134 of 294 things a mouse can click could not take keyboard focus (cards, picture tiles,
+  champion portraits, map stops, world map pins, the home rail and pills were made FOCUS_NONE), focus was never
+  drawn (the theme's focus box is empty) and an arrow key on a fresh page did nothing.
+- src/ui/key_nav.gd (main.key_nav, on its own CanvasLayer): outside battles every button drawn as a picture takes
+  focus (meta "no_key_focus" keeps one out; mouse_filter IGNORE pictures stay out); one gold ring follows the focused
+  control while the keyboard is in use (Control.has_focus(true): a click or tap gives hidden focus, so mouse and
+  touch players never see it); the first arrow or Tab on a page lands on its main button (meta "primary":
+  UITheme.primary and the home PLAY = 1, the map's next open stop = 2) or the top left control; the focused control
+  is scrolled into view (ScrollContainer.ensure_control_visible, MapPan.show_control) and told it is hovered, so
+  details boxes follow; after a press redraws the page the focus returns to the control in the same place (path and
+  words). Settings hints ("More") open with Enter. Battles keep KeyBindings and are left alone.
+- tools/key_nav_check.gd walks every scroll_check scenario with real key events (START, UNREACH, RING, HIDDEN,
+  STUCK): 0 problems on PC 1280x800 and phone 2400x1080. Tests tests/suites/key_nav.gd.
+- One file window at a time across the game (main.open_file_window, used by Packs Browse/Export, Settings > Saves,
+  the download offers and the studio picture picker): the monkey had Packs' Export window and Saves' window open
+  together, an engine error (two exclusive windows).

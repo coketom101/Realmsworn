@@ -532,6 +532,7 @@ static func primary(b):
 	if f != null:
 		b.add_theme_font_override("font", f)
 	b.add_theme_font_size_override("font_size", fs(16))   # Cinzel draws lower case as small caps, as astralab's buttons read
+	b.set_meta("primary", true)   # the page's main button: where the keyboard starts (KeyNav)
 	return b
 
 # A picked / unpicked choice box (astralab's "VS BOT" and "HOTSEAT" mode boxes): serif caps in a box.

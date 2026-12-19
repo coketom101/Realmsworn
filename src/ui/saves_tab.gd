@@ -148,11 +148,10 @@ func copy_code() -> String:
 	screen.show()
 	return code
 
-static var _dialog = null   # the open file window, if any (static: the tab is rebuilt on every redraw)
-
 func pick_export_file():
-	if is_instance_valid(_dialog) and _dialog.visible:
-		_dialog.grab_focus()   # one file window at a time
+	var shown = ui.open_file_window()
+	if shown != null:
+		shown.grab_focus()   # one file window at a time
 		return
 	var b = make_bundle()
 	var dialog = FileDialog.new()
@@ -171,7 +170,6 @@ func pick_export_file():
 		screen.show())
 	dialog.canceled.connect(func(): dialog.queue_free())
 	ui.add_child(dialog)
-	_dialog = dialog
 	dialog.popup_centered()
 
 # ---------- import ----------
@@ -203,8 +201,9 @@ func import_file(path) -> bool:
 	return offer(text, "a save file" if path.begins_with("content://") else path.get_file())
 
 func pick_import_file():
-	if is_instance_valid(_dialog) and _dialog.visible:
-		_dialog.grab_focus()   # one file window at a time
+	var shown = ui.open_file_window()
+	if shown != null:
+		shown.grab_focus()   # one file window at a time
 		return
 	var dialog = FileDialog.new()
 	dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
@@ -221,7 +220,6 @@ func pick_import_file():
 		screen.show())
 	dialog.canceled.connect(func(): dialog.queue_free())
 	ui.add_child(dialog)
-	_dialog = dialog
 	dialog.popup_centered()
 
 func paste_code(text = null):

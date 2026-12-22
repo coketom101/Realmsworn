@@ -11,6 +11,8 @@ const AdventureFeel = preload("res://src/ui/adventure_feel.gd")
 const RewardFeel = preload("res://src/ui/reward_feel.gd")
 
 const PANEL_MAX_W = 660.0
+const SIDE_MAX_H = 470.0
+const GROW_MAX = 1.4         # a roomy PC page (1920x1080) draws both sides and their words this much bigger
 const GAP = 16.0
 const PAD = 14.0
 const HEAD_H = 34.0          # a side's heading over its contents
@@ -20,6 +22,7 @@ const QUOTE_FROM = 300.0     # the captain's words only where a side is this tal
 var ui
 var host:
 	get: return ui.adventure_ui
+var grow = 1.0
 var card = null              # the captain's card on the page (it flies to your deck when it joins)
 
 func _init(screens):
@@ -58,7 +61,8 @@ func show():
 	sides.alignment = BoxContainer.ALIGNMENT_CENTER
 	sides.add_theme_constant_override("separation", int(GAP))
 	page.add_child(sides)
-	var side = Vector2(min(PANEL_MAX_W, room.x if upright else (room.x - GAP) / 2.0), min((room.y - GAP) / 2.0, 440.0) if upright else min(room.y, 470.0)).floor()
+	grow = 1.0 if phone else clamp(min(room.y / SIDE_MAX_H, (room.x - GAP) / (PANEL_MAX_W * 2.0)), 1.0, GROW_MAX)
+	var side = Vector2(min(PANEL_MAX_W * grow, room.x if upright else (room.x - GAP) / 2.0), min((room.y - GAP) / 2.0, 440.0) if upright else min(room.y, SIDE_MAX_H * grow)).floor()
 	_loot_side(sides, offer, side)
 	_recruit_side(sides, recruit, side)
 	var row = HBoxContainer.new()
@@ -96,10 +100,10 @@ func _panel(parent, node_name, title, colour, side: Vector2) -> Array:
 	var col = VBoxContainer.new()
 	col.add_theme_constant_override("separation", 8)
 	panel.add_child(col)
-	var head = ui._add_label(col, title, 15 if UITheme.phone_pages else 17)
-	UITheme.heading(head, 15 if UITheme.phone_pages else 17, colour, 2, 700)
+	var head = ui._add_label(col, title, 15 if UITheme.phone_pages else _pt(17))
+	UITheme.heading(head, 15 if UITheme.phone_pages else _pt(17), colour, 2, 700)
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	return [col, side - Vector2(PAD * 2.0, PAD * 2.0 + HEAD_H)]
+	return [col, side - Vector2(PAD * 2.0, PAD * 2.0 + HEAD_H * grow)]
 
 # What the reward page would open with, a row each: picture, name, rarity and rule.
 func _loot_side(parent, offer, side: Vector2):
@@ -107,8 +111,8 @@ func _loot_side(parent, offer, side: Vector2):
 	var parts = _panel(parent, "LootSide", "ITS LOOT: CHOOSE 1 OF %d" % options.size() if options.size() > 1 else "ITS LOOT", UITheme.GOLD_BRIGHT, side)
 	var inner = parts[1]
 	var n = max(1, options.size())
-	var row_h = floor(min((inner.y - 8.0 * (n - 1)) / n, 124.0))
-	var icon = min(row_h - 8.0, 76.0)
+	var row_h = floor(min((inner.y - 8.0 * (n - 1)) / n, 124.0 * grow))
+	var icon = min(row_h - 8.0, 76.0 * grow)
 	for id in options:
 		var info = host.power_info(id)
 		var rarity = str(host._rewards_part().reward_rarity(offer["kind"], id))
@@ -133,20 +137,20 @@ func _words(parent, title, rarity, tone, text, box: Vector2):
 	col.add_theme_constant_override("separation", 1)
 	col.custom_minimum_size.x = box.x
 	parent.add_child(col)
-	var nm = ui._add_label(col, title.to_upper(), 14)
-	UITheme.heading(nm, 14, tone, 1, 700)
+	var nm = ui._add_label(col, title.to_upper(), _pt(14))
+	UITheme.heading(nm, _pt(14), tone, 1, 700)
 	nm.name = "PowerName"
 	nm.text += "   " + rarity.to_upper() if rarity != "" else ""
 	nm.autowrap_mode = TextServer.AUTOWRAP_OFF
 	nm.clip_text = true
 	nm.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	nm.custom_minimum_size.x = box.x
-	var size = 14 if UITheme.phone_pages else 15
+	var size = 14 if UITheme.phone_pages else _pt(15)
 	var words = ui._add_label(col, text, size, UITheme.TEXT)
 	words.name = "PowerText"
 	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	words.custom_minimum_size.x = box.x
-	words.max_lines_visible = max(1, int((box.y - UITheme.fs(14) * 1.5) / (UITheme.fs(size) * 1.45)))
+	words.max_lines_visible = max(1, int((box.y - UITheme.fs(_pt(14)) * 1.5) / (UITheme.fs(size) * 1.45)))
 	words.text_overrun_behavior = TextServer.OVERRUN_TRIM_WORD_ELLIPSIS
 
 # The captain: its card, and beside it the power it brings, what it costs and what it says.
@@ -181,17 +185,21 @@ func _recruit_side(parent, recruit, side: Vector2):
 	top.set_meta("ref_source", recruit["power"])
 	top.mouse_filter = Control.MOUSE_FILTER_PASS
 	col.add_child(top)
-	var icon = 60.0
+	var icon = 60.0 * grow
 	top.add_child(AdventureFeel.PowerIcon.new().setup(Host.ArtFolder.find("powers", recruit["power"]), Recruits.COLOR, icon))
-	_words(top, str(power["name"]), "", Recruits.COLOR, Recruits.words(power), Vector2(room.x - icon - 10.0, room.y - (150.0 if quote else 84.0)))
+	_words(top, str(power["name"]), "", Recruits.COLOR, Recruits.words(power), Vector2(room.x - icon - 10.0, room.y - (150.0 if quote else 84.0) * grow))
 	var rank = Recruits.RANKS[Recruits.rank_of(id)]
 	_note(col, "Costs %d less and has +%d|+%d. You draw a recruit by Round 3." % [rank["cost"], rank["stats"], rank["stats"]], UITheme.DIM, room.x)
 	if quote:
 		var said = _note(col, "\u201c%s\u201d" % Recruits.line(Recruits.LINES, id + str(host.run().state.get("seed", 0))), UITheme.GOLD, room.x)
 		said.name = "RecruitQuote"
 
+# A letter size on this page.
+func _pt(size) -> int:
+	return int(round(size * grow))
+
 func _note(parent, text, colour, width):
-	var l = ui._add_label(parent, text, 14, colour)
+	var l = ui._add_label(parent, text, _pt(14), colour)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.custom_minimum_size.x = width
 	return l

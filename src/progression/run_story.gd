@@ -24,6 +24,7 @@ const RunRecap = preload("res://src/progression/run_recap.gd")
 
 const MAX_SCENES = 7
 const MAX_NOTES = 60
+const PERFECT_FIGHT = 3      # perfect taps in one battle that make a scene
 const BIG = 50              # the weight from which a moment keeps its place even when its picture is taken
 const FIXED = ["start", "best_turn", "toughest", "close_call", "end_won", "end_lost", "end_left"]
 const GOLD = "#f0c860"
@@ -55,6 +56,7 @@ const KINDS = {
 	"other_win": {"tag": "ANOTHER WAY TO WIN", "title": "{foe}", "text": "{how}", "weight": 48, "icon": "spark", "tint": "#9fb8e8"},
 	"guard": {"tag": "GUARD BROKEN", "title": "{foe}", "text": "You broke its guard {times} and left it wide open.", "weight": 42, "icon": "shield", "tint": "#ffb85a"},
 	"ultimate": {"tag": "ULTIMATE", "title": "{name}", "text": "Unleashed {times} on this road.", "weight": 31, "icon": "spark", "tint": "#80c8ff"},
+	"timing": {"tag": "PERFECT TIMING", "title": "{foe}", "text": "{times} in this fight your tap landed at the perfect moment.", "weight": 30, "icon": "spark", "tint": GOLD},
 	"levels": {"tag": "LEVEL UP", "title": "{name}", "text": "Your champions levelled up {times} along the way.", "weight": 28, "icon": "level", "tint": GOLD},
 	"star_card": {"tag": "STAR CARD", "title": "{name}", "text": "Played {times}, more than any other card.", "weight": 26, "icon": "card", "tint": "#a8c4ff"},
 	"flawless": {"tag": "UNTOUCHED", "title": "{foe}", "text": "{how}", "weight": 24, "icon": "shield", "tint": "#9fe0ff"},
@@ -302,6 +304,7 @@ static func _from_battles(state, list: Array, db) -> Array:
 	var flawless = 0
 	var clean = -1
 	var fast = -1
+	var timed = -1
 	for i in range(list.size()):
 		var b = list[i]
 		var won = b.get("won", false)
@@ -312,6 +315,8 @@ static func _from_battles(state, list: Array, db) -> Array:
 			out.append(_scene("giant", {"foe": b["name"], "parts": _times(int(b.get("parts", 0)), "part", "parts")}, _foe_pic(b), i + 1))
 		elif won and int(b.get("breaks", 0)) > 0:
 			out.append(_scene("guard", {"foe": b["name"], "times": _count_word(int(b["breaks"]))}, _foe_pic(b), i + 1))
+		if int(b.get("perfects", 0)) >= PERFECT_FIGHT and (timed < 0 or int(b["perfects"]) > int(list[timed]["perfects"])):
+			timed = i
 		if int(b.get("ults", 0)) > 0:
 			ults += int(b["ults"])
 			ult = b
@@ -330,6 +335,8 @@ static func _from_battles(state, list: Array, db) -> Array:
 	if ults > 0:
 		var card = str(ult.get("ult_card", ""))
 		out.append(_scene("ultimate", {"name": str(ult.get("ult", "Ultimate")), "times": _count_word(ults)}, "card:" + card if db.cards.has(card) else "", ult_at))
+	if timed >= 0:   # the fight with the most perfect taps (src/engine/timing.gd)
+		out.append(_scene("timing", {"foe": list[timed]["name"], "times": _count_word(int(list[timed]["perfects"]))}, _foe_pic(list[timed]), timed + 1))
 	if form != "":
 		out.append(_scene("levels", {"name": db.cards[form]["name"], "times": _count_word(levels)}, "card:" + form, form_at))
 	var top = RunRecap.totals(state)

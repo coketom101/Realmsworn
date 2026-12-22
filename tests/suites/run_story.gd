@@ -83,6 +83,21 @@ func test_notes_become_scenes_by_weight():
 	check(JSON.parse_string(JSON.stringify(st)) != null, "the notes are JSON-safe")
 	completed = true
 
+func test_perfect_timing_and_ultimates_have_scenes():
+	var g = make_game()
+	g._count(0, "perfect_timings", 1)
+	g._count(0, "perfect_timings", 2)
+	g._count(0, "ultimates", 1)
+	g.players[0]["ult"] = {"name": "Stormfall", "card": "base:champ_veyra"}
+	var b = RunRecap.battle_summary(g, 0, "Moor Hounds", "normal")
+	check(b["perfects"] == 3 and b["ults"] == 1, "a battle keeps its perfect taps and Ultimates")
+	check(b.get("ult", "") == "Stormfall" and b.get("ult_card", "") == "base:champ_veyra", "and which Ultimate it was, giant or not: " + str(b))
+	var s = RunStory._from_battles({}, [_battle("A", {"perfects": 2}), _battle("B", {"perfects": 5}), _battle("C", {"perfects": 3})], db)
+	var t = _one(s, "timing")
+	check(t.get("title", "") == "B" and t["text"].begins_with("5 times") and t["at"] == 2, "the fight with the most perfect taps: " + str(t))
+	check(_one(RunStory._from_battles({}, [_battle("A", {"perfects": 2})], db), "timing").is_empty(), "a tap or two is no scene")
+	completed = true
+
 func test_giants_and_recruits_have_scenes():
 	var giant = _battle("Hrimnar", {"type": "miniboss", "pic": "giant:hrimnar", "parts": 2})
 	var st = _state([giant, _battle("Boss", {"type": "boss", "low": 2, "taken": 18, "left": 2})])

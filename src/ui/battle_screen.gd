@@ -2355,6 +2355,9 @@ func _plan_fx(old_rects, stale = null):
 			Main.BattleFx.Painted.warm()   # the first blows' pictures, off the main thread
 	var events = ui.game.fx.slice(ui.fx_seen)
 	ui.fx_seen = ui.game.fx.size()
+	if not ui.timing_seen.is_empty():   # blows the timing rings already showed one by one
+		load("res://src/ui/timing_ui.gd").mark_shown(events, ui.timing_seen)
+		ui.timing_seen = {}
 	ui.last_fx_plan = Main.BattleFx.plan(ui.fx_before, Main.BattleFx.snapshot(ui.game), events, ui.effects_level())
 	# a redraw with nothing new to animate (a selection, a hover) keeps the wait of the animations before it, so the
 	# enemy's next move never comes early (it did: fx_end_ms went to 0 on every such redraw)

@@ -5693,3 +5693,24 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
   all stars 31 and 26. About as good as training, a little better, so the enemies did not change. A first version (the
   cheaper card added half its cost, bots fused into dear cards) won 29 and 21: a fused card must stay cheap to play.
 - Tests: tests/suites/card_fusion.gd. Shots: fuse_page, fuse_pick, fuse_moment, fused_battle. Sims: `fuse`.
+
+## Perfect timing (2026-12-22, Thomas: "give me those features as well")
+- When a fight starts, a ring closes over each pair in the lanes, left to right. A tap anywhere (mouse, finger, Space or
+  Enter) as it closes makes your unit hit harder (GOOD +10%, at least 1; PERFECT +25%, at least 2), or takes the same
+  share off an enemy's blow while you defend (GUARD, PERFECT GUARD; it still lands for 1). A missed tap costs nothing. A
+  tap too early spends that blow, so drumming on the screen does not pay.
+- Each blow is shown when it is judged, then the fight goes on with its deaths and effects as before. Three or more, all
+  perfect, is called out. Gold rings are your blows, blue ones the enemy's. Code-drawn, two code-made sounds, no art.
+- Rules src/engine/timing.gd (EFFECT_ENGINE.md "Perfect timing"), the rings src/ui/timing_ui.gd, hooks in main.gd
+  (timed_fight). The taps are saved with the pass that starts the fight, so resume, undo and replays play the same fight.
+- Setting Settings > Gameplay "Perfect timing": On, Easier (wider, no early misses), Off. Adventure battles keep what they
+  started with; also in Play local against the bot. Not in lessons, the guided adventure or puzzles, nor with battle
+  effects off or instant enemy turns. A help line shows until four taps were in time; after five fights without one tap a
+  notice says where to switch it off.
+- The enemies' answer is AdventureRun.TIMING_ANSWER, Nexus only on Power Fantasy and above, Nexus and strength on
+  Balanced (docs/balance/perfect_timing_2026-12-22.md). Sims: `timing`,
+  `timing=<perfect>,<good>`.
+- Giant bosses: a timed blow flies at the part you aim at and its damage shows there on the beat; the part's break and
+  the giant's fall come once the fight is over (scenario `timing_giant`).
+- Tests: tests/suites/perfect_timing.gd; real presses in the running game: tools/timing_check.gd (PC, phone sideways and
+  upright). Scenarios `timing`, `timing_guard`.

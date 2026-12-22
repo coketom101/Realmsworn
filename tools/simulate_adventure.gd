@@ -13,6 +13,9 @@ extends SceneTree
 # "guardlog": a line per boss battle with how often its guard broke (with heroics).
 # "fuse": the bot fuses two cards at the camp where it would have trained (healer=train: at every camp).
 # "heroics": Ultimates and chains on, as the game plays (heroics_nexus=, heroics_power= try the enemies' answer to them).
+# "timing": perfect timing on (src/engine/timing.gd), your blows timed as a middling player would (35% perfect, 40%
+# good); timing=<perfect>,<good> plays another hand (timing=0,0 never taps). timing_nexus=, timing_power= try the
+# enemies' answer to it (AdventureRun.TIMING_ANSWER).
 # ascent=N plays at that Ascent level (its level curses, src/adventure/ascent.gd), with or without curses=.
 # curses=a,b takes those curses (ids or the part after "curse_", e.g. curses=early_embers,stubborn_foes; "all" = every curse
 # that fits together); duo=<champion> brings that partner (duo=next pairs each champion with the next one in id order).
@@ -67,6 +70,18 @@ const Grudges = preload("res://src/adventure/grudges.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
 const Giants = preload("res://src/adventure/giants.gd")
+
+# The taps of a simulated player for the fight about to start: seeded by the battle, so sweeps repeat exactly.
+func _taps(g, args) -> Array:
+	var odds = [35, 40]
+	for a in args:
+		if a.begins_with("timing="):
+			odds = [int(a.substr(7).get_slice(",", 0)), int(a.substr(7).get_slice(",", 1))]
+	var hand = RandomNumberGenerator.new()
+	hand.seed = hash("%d:%d" % [g.rng.state, g.history.size()])
+	return g.attacks.map(func(_a):
+		var roll = hand.randi_range(0, 99)
+		return 2 if roll < odds[0] else 1 if roll < odds[0] + odds[1] else 0)
 
 func _initialize():
 	var args = OS.get_cmdline_user_args()
@@ -366,6 +381,14 @@ func _initialize():
 									if a.begins_with("heroics_%s=" % k):
 										for row in AdventureRun.HEROICS_ANSWER.values():
 											row[k] = int(a.get_slice("=", 1))
+						for a in args:   # perfect timing (src/engine/timing.gd)
+							if a == "timing" or a.begins_with("timing="):
+								run.state["combat"]["timing"] = true
+							for k in ["nexus", "power"]:
+								if a.begins_with("timing_%s=" % k):
+									for side in AdventureRun.TIMING_ANSWER.values():
+										for row in side.values():
+											row[k] = int(a.get_slice("=", 1))
 						var cfg = run.encounter_config()
 						if args.has("variety") and typeof(run.state.get("fight")) != TYPE_DICTIONARY:
 							var who = str(run.current_node().get("enemy", {}).get("foe", cfg["enemy"].get("deck", "list")))
@@ -433,6 +456,8 @@ func _initialize():
 									did_play[g.round_num] = true
 								else:
 									foe_play[g.round_num] = true
+							if g.players[0].has("timing") and g.starts_fight(act):
+								act["timing"] = _taps(g, args)
 							if not g.apply(act):
 								break
 						if args.has("guardlog") and g.players[1].has("guard"):   # GUARD <mid|final> <breaks> <rounds> <won>: how often bosses are broken

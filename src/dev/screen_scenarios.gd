@@ -724,7 +724,7 @@ func screenshot_setup(scenario):
 			ui.game.priority = ui.ME
 			ui.fx_seen = ui.game.fx.size()
 			ui._refresh()
-		"giant", "giant_aimed", "giant_fight", "giant_broken", "giant_many", "giant_breaks", "giant_fall":   # a giant boss (src/ui/giant_ui.gd); `giant=<id>` picks which
+		"giant", "giant_aimed", "giant_fight", "giant_broken", "giant_many", "giant_breaks", "giant_fall", "timing_giant":   # a giant boss (src/ui/giant_ui.gd); `giant=<id>` picks which
 			var which = "karghul"
 			for a in OS.get_cmdline_user_args():
 				if a.begins_with("giant="):
@@ -736,13 +736,16 @@ func screenshot_setup(scenario):
 			for side in ["player", "enemy"]:
 				gc[side]["ultimate"] = Heroics.ultimate_of_deck(ui.db, gc[side])
 				gc[side]["chains"] = Heroics.chains()
+			if scenario == "timing_giant":   # perfect timing (src/ui/timing_ui.gd) on blows at a giant's part
+				ui.timing_live = true
+				gc["player"]["timing"] = Heroics.data()["timing"].duplicate(true)
 			ui.profile["settings"]["enemy_pace"] = "instant"
 			ui.start_config(gc, 21)
 			for p in range(2):
 				ui.game.apply({"type": "mulligan", "player": p, "indices": []})
 			for i in range(6 if scenario == "giant_many" else 3):
 				ui.game.summon(ui.ME, "base:veyra" if i == 0 else "base:recruit")
-				if not scenario in ["giant_breaks", "giant_fall"]:
+				if not scenario in ["giant_breaks", "giant_fall", "timing_giant"]:
 					ui.game.summon(ui.FOE, "base:recruit")
 			ui.game.events.clear()
 			ui.game.priority = ui.ME
@@ -762,12 +765,50 @@ func screenshot_setup(scenario):
 				ui.game.apply({"type": "aim", "player": ui.ME, "part": 0})
 				ui.game.damage_nexus(ui.FOE, 6)
 				ui.game.events.clear()
+			if scenario == "timing_giant":   # three open blows: the part breaks on the second, the third goes to the core
+				ui.game.players[ui.FOE]["giant"]["parts"][2]["hp"] = 5
+				ui.game.players[ui.FOE]["hand"].clear()
+				ui.game.players[ui.ME]["attack_token"] = true
+				ui.game.apply({"type": "attack", "player": ui.ME, "attackers": ui.game.players[ui.ME]["board"].map(func(u): return {"attacker": u["uid"]})})
+				while ui.game.priority == ui.ME and ui.game.phase != "block":
+					ui.game.apply({"type": "pass", "player": ui.ME})
+				ui.game.apply({"type": "block", "player": ui.FOE, "blocks": {}})
+				ui.profile["settings"]["enemy_pace"] = "normal"
 			ui.fx_seen = ui.game.fx.size()
 			ui._refresh()
 			if scenario == "giant_fight":
 				ui.ai_enabled = false
 				ui._on_select_all()
 				ui._on_attack()
+		"timing", "timing_guard":
+			# a fight about to start with perfect timing on: your three attackers with two blockers across from them, or
+			# (timing_guard) the enemy's with two of your blockers. Your pass, or the enemy's, starts the rings.
+			ui.timing_live = true
+			var tc = {"name": "The Ashen Judge", "player": {"deck": "base:starter_veyra", "timing": Heroics.data()["timing"].duplicate(true)},
+				"enemy": {"deck": "base:starter_orla", "personality": "control"}}
+			ui.profile["settings"]["enemy_pace"] = "instant"
+			ui.start_config(tc, 21)
+			for p in range(2):
+				ui.game.apply({"type": "mulligan", "player": p, "indices": []})
+			var who = ui.ME if scenario == "timing" else ui.FOE
+			var line = [[], []]
+			for p in range(2):
+				for id in ["base:veyra", "base:recruit", "base:recruit"]:
+					var u = ui.game.summon(p, id)
+					u["power"] += 4 if p == who else 0
+					line[p].append(u["uid"])
+			ui.game.events.clear()
+			ui.game.players[ui.FOE]["hand"].clear()   # no tricks: its pass is next
+			ui.game.priority = who
+			for p in range(2):
+				ui.game.players[p]["attack_token"] = p == who
+			ui.game.apply({"type": "attack", "player": who, "attackers": line[who].map(func(uid): return {"attacker": uid})})
+			while ui.game.priority == who and ui.game.phase != "block":
+				ui.game.apply({"type": "pass", "player": who})
+			ui.game.apply({"type": "block", "player": 1 - who, "blocks": {line[who][0]: line[1 - who][0], line[who][1]: line[1 - who][1]}})
+			ui.fx_seen = ui.game.fx.size()
+			ui.profile["settings"]["enemy_pace"] = "normal"
+			ui._refresh()
 		"stack":
 			# spells waiting on the stack: the enemy's bolt at one of your units, your answer on top of it
 			ui.start_game("base:enc_hours", 21)

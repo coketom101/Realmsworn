@@ -97,7 +97,7 @@
      ]},
     {"id": "base:syn_thievery", "name": "Thievery", "description": "Steals cards and units from the enemy.",
      "rules": [
-       {"ops": ["steal_unit", "steal_card", "capture"]},
+       {"ops": ["steal_unit", "steal_card", "steal_power", "capture"]},
        {"keywords": ["pickpocket"]},
        {"triggers": ["you_steal", "you_capture"]}
      ]}

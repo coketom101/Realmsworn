@@ -1084,7 +1084,7 @@
         },
         "newest": {
           "type": "boolean",
-          "description": "rewrite: only the newest card in hand"
+          "description": "rewrite: only the newest card in hand; tumble: starts with the newest card itself"
         },
         "raise": {
           "type": "boolean",

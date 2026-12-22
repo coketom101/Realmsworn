@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "expansion1:relic_splinter_of_the_glass_throne",
+      "name": "Splinter of the Glass Throne",
+      "rarity": "epic",
+      "text": "Eirlys only. Round Start: Heal your other throne 3. When you change thrones: Refill 1 mana.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal_throne",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "trigger": "throne_changed",
+          "effects": [
+            {
+              "op": "refill_mana",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_eirlys"
+    }
+  ]
+}

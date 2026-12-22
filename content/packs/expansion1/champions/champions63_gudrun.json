@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "expansion1:champ_gudrun",
+      "name": "Gudrun Gatefall",
+      "card": "expansion1:gudrun",
+      "region": "Varrow Marches",
+      "homeland": "the toll-gates of the lower March",
+      "description": "Every lord on the border built a gate across Gudrun's road and charged her to walk home. She does not pay tolls any more. She keeps the hinges.",
+      "playstyle": "midrange",
+      "themes": [
+        "removal",
+        "growth"
+      ],
+      "difficulty": "beginner",
+      "starter_deck": "expansion1:starter_gudrun",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_hinge_of_the_first_gate",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:under_the_wall",
+        "expansion1:the_big_log"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:ladder_runner",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Ladder Runners start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:wall_walker"
+            ]
+          },
+          "text": "Add a Wall Walker to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:log_team",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Log Teams start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_hinge_of_the_first_gate"
+            ]
+          },
+          "text": "Unlock the Hinge of the First Gate relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:hinge_thief",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Hinge Thiefs start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:gudrun",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:crack_the_mortar",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Crack the Mortars start with Insight Rune"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:gate_goat",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Gate Goats start with Whetstone (+2|+0)"
+        }
+      ],
+      "synergies": [
+        "base:syn_assault",
+        "base:syn_thievery"
+      ],
+      "reward_cards": [
+        "expansion1:wall_walker",
+        "expansion1:all_together_now",
+        "expansion1:gatepost_trophies"
+      ]
+    }
+  ]
+}

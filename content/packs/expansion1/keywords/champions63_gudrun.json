@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "expansion1:batter",
+      "name": "Batter",
+      "text": "Batter N: Take N off the enemy's guard bar. When it breaks, they can't play or attack until the round ends.",
+      "ai_value": 0.0,
+      "board_fx": "cracks"
+    }
+  ]
+}

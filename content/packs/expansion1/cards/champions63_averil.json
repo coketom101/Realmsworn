@@ -1,0 +1,788 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:averil",
+      "name": "Averil Nightsend",
+      "type": "unit",
+      "cost": 4,
+      "power": 6,
+      "health": 7,
+      "champion": true,
+      "keywords": [
+        "expansion1:everburn"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "overcharge",
+              "toll": 4
+            },
+            {
+              "op": "charge_ultimate",
+              "amount": 40
+            }
+          ]
+        }
+      ],
+      "text": "Everburn 4. When summoned: Charge your Ultimate 40%. Level up: Use your Ultimate once.",
+      "level_up": {
+        "counter": "ultimates",
+        "at_least": 1,
+        "into": "expansion1:averil_2"
+      },
+      "subtypes": [
+        "smith"
+      ],
+      "region": "Cinderforge",
+      "art": {
+        "motif": "flame",
+        "hue": 15
+      }
+    },
+    {
+      "id": "expansion1:averil_2",
+      "name": "Averil, One More Hour",
+      "type": "unit",
+      "cost": 4,
+      "power": 8,
+      "health": 9,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:everburn"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "overcharge",
+              "toll": 3
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "overcharge",
+              "toll": 3
+            },
+            {
+              "op": "charge_ultimate",
+              "amount": 30
+            }
+          ]
+        },
+        {
+          "trigger": "ultimate_used",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Everburn 3. Round Start: Charge your Ultimate 30%. When you use it: Grant all allies +1|+1. Level up: Use it 3.",
+      "level_up": {
+        "counter": "ultimates",
+        "at_least": 3,
+        "into": "expansion1:averil_3"
+      },
+      "subtypes": [
+        "smith"
+      ],
+      "region": "Cinderforge",
+      "art": {
+        "motif": "flame",
+        "hue": 15
+      }
+    },
+    {
+      "id": "expansion1:averil_3",
+      "name": "Averil, the Last Candle",
+      "type": "unit",
+      "cost": 4,
+      "power": 10,
+      "health": 11,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:everburn",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "overcharge",
+              "toll": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "overcharge",
+              "toll": 2
+            },
+            {
+              "op": "charge_ultimate",
+              "amount": 50
+            }
+          ]
+        },
+        {
+          "trigger": "ultimate_used",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
+            }
+          ]
+        }
+      ],
+      "text": "Everburn 2. Round Start: Charge your Ultimate 50%. When you use it: Grant all allies +2|+2 and heal your Nexus 3.",
+      "subtypes": [
+        "smith"
+      ],
+      "region": "Cinderforge",
+      "art": {
+        "motif": "flame",
+        "hue": 15
+      }
+    },
+    {
+      "id": "expansion1:wick_apprentice",
+      "name": "Wick Apprentice",
+      "type": "unit",
+      "cost": 1,
+      "power": 4,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "charge_ultimate",
+              "amount": 10
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Charge your Ultimate 10%.",
+      "rarity": "common",
+      "region": "Cinderforge",
+      "subtypes": [
+        "smith"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 15
+      }
+    },
+    {
+      "id": "expansion1:night_bellows",
+      "name": "Night Bellows",
+      "type": "unit",
+      "cost": 2,
+      "power": 5,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "charge_ultimate",
+              "amount": 15
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Charge your Ultimate 15%.",
+      "rarity": "common",
+      "region": "Cinderforge",
+      "subtypes": [
+        "smith"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 15
+      }
+    },
+    {
+      "id": "expansion1:a_year_of_mine",
+      "name": "A Year of Mine",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "own_nexus",
+          "amount": 2
+        },
+        {
+          "op": "charge_ultimate",
+          "amount": 35
+        }
+      ],
+      "text": "Deal 2 to your Nexus. Charge your Ultimate 35%.",
+      "rarity": "common",
+      "region": "Cinderforge",
+      "art": {
+        "motif": "flame",
+        "hue": 15
+      }
+    },
+    {
+      "id": "expansion1:grey_at_thirty",
+      "name": "Grey at Thirty",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 7,
+      "abilities": [
+        {
+          "trigger": "ultimate_used",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you use your Ultimate: I get +2|+2.",
+      "rarity": "common",
+      "region": "Cinderforge",
+      "subtypes": [
+        "soldier"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 15
+      }
+    },
+    {
+      "id": "expansion1:nightsteel_blade",
+      "name": "Nightsteel Blade",
+      "type": "equipment",
+      "cost": 2,
+      "power": 3,
+      "health": 1,
+      "keywords": [
+        "quick_attack"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "charge_ultimate",
+              "amount": 10
+            }
+          ]
+        }
+      ],
+      "text": "Attack: Charge your Ultimate 10%.",
+      "rarity": "rare",
+      "region": "Cinderforge",
+      "art": {
+        "motif": "flame",
+        "hue": 15
+      }
+    },
+    {
+      "id": "expansion1:midnight_oil",
+      "name": "Midnight Oil",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "charge_ultimate",
+              "amount": 15
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Charge your Ultimate 15%.",
+      "rarity": "rare",
+      "region": "Cinderforge",
+      "art": {
+        "motif": "flame",
+        "hue": 15
+      }
+    },
+    {
+      "id": "expansion1:borrowed_tomorrow",
+      "name": "Borrowed Tomorrow",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "heal",
+          "target": "own_nexus",
+          "amount": 5
+        },
+        {
+          "op": "heal",
+          "target": "chosen",
+          "amount": 5
+        }
+      ],
+      "text": "Heal your Nexus 5 and an ally 5.",
+      "rarity": "common",
+      "region": "Cinderforge",
+      "art": {
+        "motif": "flame",
+        "hue": 15
+      }
+    },
+    {
+      "id": "expansion1:the_night_shift",
+      "name": "The Night Shift",
+      "type": "unit",
+      "cost": 4,
+      "power": 6,
+      "health": 8,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "ultimate_used",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you use your Ultimate: Grant all allies +1|+0.",
+      "rarity": "rare",
+      "region": "Cinderforge",
+      "subtypes": [
+        "smith"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 15
+      }
+    },
+    {
+      "id": "expansion1:both_ends_burning",
+      "name": "Both Ends",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "keywords": [
+        "expansion1:everburn"
+      ],
+      "effects": [
+        {
+          "op": "charge_ultimate",
+          "amount": 50
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Charge your Ultimate 50%. Draw 1.",
+      "champion_spell_of": "expansion1:averil",
+      "rarity": "epic",
+      "region": "Cinderforge",
+      "art": {
+        "motif": "flame",
+        "hue": 15
+      }
+    },
+    {
+      "id": "expansion1:soot_runner",
+      "name": "Soot Runner",
+      "type": "unit",
+      "cost": 1,
+      "power": 5,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "charge_ultimate",
+              "amount": 5
+            }
+          ]
+        }
+      ],
+      "text": "Attack: Charge your Ultimate 5%.",
+      "rarity": "common",
+      "region": "Cinderforge",
+      "subtypes": [
+        "smith"
+      ],
+      "support_of": "expansion1:champ_averil",
+      "art": {
+        "motif": "flame",
+        "hue": 15
+      }
+    },
+    {
+      "id": "expansion1:temper_sister",
+      "name": "Temper Sister",
+      "type": "unit",
+      "cost": 2,
+      "power": 4,
+      "health": 6,
+      "abilities": [
+        {
+          "trigger": "ultimate_used",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            }
+          ]
+        }
+      ],
+      "text": "When you use your Ultimate: Heal your Nexus 4.",
+      "rarity": "common",
+      "region": "Cinderforge",
+      "subtypes": [
+        "smith"
+      ],
+      "support_of": "expansion1:champ_averil",
+      "art": {
+        "motif": "flame",
+        "hue": 15
+      }
+    },
+    {
+      "id": "expansion1:strike_while_hot",
+      "name": "Strike While Hot",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 1,
+          "duration": "permanent"
+        },
+        {
+          "op": "charge_ultimate",
+          "amount": 10
+        }
+      ],
+      "text": "Grant an ally +2|+1. Charge your Ultimate 10%.",
+      "rarity": "common",
+      "region": "Cinderforge",
+      "support_of": "expansion1:champ_averil",
+      "art": {
+        "motif": "flame",
+        "hue": 15
+      }
+    },
+    {
+      "id": "expansion1:the_banked_fire",
+      "name": "The Banked Fire",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "ultimate_used",
+          "effects": [
+            {
+              "op": "charge_ultimate",
+              "amount": 30
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When you use your Ultimate: Charge it 30% and draw 1.",
+      "rarity": "common",
+      "region": "Cinderforge",
+      "support_of": "expansion1:champ_averil",
+      "art": {
+        "motif": "flame",
+        "hue": 15
+      }
+    },
+    {
+      "id": "expansion1:candle_golem",
+      "name": "Candle Golem",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 6,
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "charge_ultimate",
+              "amount": 20
+            }
+          ]
+        }
+      ],
+      "text": "Last Breath: Charge your Ultimate 20%.",
+      "rarity": "common",
+      "region": "Cinderforge",
+      "subtypes": [
+        "construct"
+      ],
+      "support_of": "expansion1:champ_averil",
+      "art": {
+        "motif": "flame",
+        "hue": 15
+      }
+    },
+    {
+      "id": "expansion1:quench_the_blade",
+      "name": "Quench the Blade",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 3,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "ultimates"
+              },
+              "op": "<",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 5,
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "ultimates"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        }
+      ],
+      "text": "Deal 3 to an enemy. If you've used your Ultimate: Deal 5 instead.",
+      "rarity": "rare",
+      "region": "Cinderforge",
+      "support_of": "expansion1:champ_averil",
+      "art": {
+        "motif": "flame",
+        "hue": 15
+      }
+    },
+    {
+      "id": "expansion1:forge_midwife",
+      "name": "Forge Midwife",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 8,
+      "keywords": [
+        "lifesteal"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "charge_ultimate",
+              "amount": 20
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Charge your Ultimate 20%.",
+      "rarity": "rare",
+      "region": "Cinderforge",
+      "subtypes": [
+        "smith"
+      ],
+      "support_of": "expansion1:champ_averil",
+      "art": {
+        "motif": "flame",
+        "hue": 15
+      }
+    },
+    {
+      "id": "expansion1:spend_it_all",
+      "name": "Spend It All",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "own_nexus",
+          "amount": 3
+        },
+        {
+          "op": "charge_ultimate",
+          "amount": 100
+        }
+      ],
+      "text": "Deal 3 to your Nexus. Charge your Ultimate 100%.",
+      "rarity": "epic",
+      "region": "Cinderforge",
+      "support_of": "expansion1:champ_averil",
+      "art": {
+        "motif": "flame",
+        "hue": 15
+      }
+    },
+    {
+      "id": "expansion1:cinder_matron",
+      "name": "Matron of the Last Forge",
+      "type": "unit",
+      "cost": 7,
+      "power": 9,
+      "health": 11,
+      "keywords": [
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "charge_ultimate",
+              "amount": 60
+            }
+          ]
+        },
+        {
+          "trigger": "ultimate_used",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 4,
+              "health": 4,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Charge your Ultimate 60%. When you use it: I get +4|+4.",
+      "own_big_unit": true,
+      "rarity": "epic",
+      "region": "Cinderforge",
+      "subtypes": [
+        "construct"
+      ],
+      "support_of": "expansion1:champ_averil",
+      "art": {
+        "motif": "flame",
+        "hue": 15
+      }
+    },
+    {
+      "id": "expansion1:lamp_tender",
+      "name": "Lamp Tender",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "charge_ultimate",
+              "amount": 10
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Charge your Ultimate 10%.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Cinderforge",
+      "subtypes": [
+        "smith"
+      ],
+      "art": {
+        "motif": "flame",
+        "hue": 15
+      }
+    },
+    {
+      "id": "expansion1:second_wind",
+      "name": "Bellows Breath",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "charge_ultimate",
+          "amount": 15
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Charge your Ultimate 15%. Draw 1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Cinderforge",
+      "art": {
+        "motif": "flame",
+        "hue": 15
+      }
+    }
+  ]
+}

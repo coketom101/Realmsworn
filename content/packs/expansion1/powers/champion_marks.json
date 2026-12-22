@@ -839,6 +839,41 @@
    ]
   },
   {
+   "id": "expansion1:power_mark_averil",
+   "name": "Mark of the Night Forge",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round End: Charge your Ultimate 10%, or 20% if your Nexus is hurt.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "charge_ultimate",
+       "amount": 10
+      },
+      {
+       "op": "charge_ultimate",
+       "amount": 10,
+       "conditions": [
+        {
+         "type": "compare",
+         "left": {
+          "nexus": "own"
+         },
+         "op": "<",
+         "right": {
+          "nexus_max": "own"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "expansion1:power_mark_ruska",
    "name": "Mark of the Longship",
    "rarity": "epic",
@@ -1833,6 +1868,33 @@
    ]
   },
   {
+   "id": "expansion1:power_mark_berengar",
+   "name": "Mark of the Speaking Wall",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When your Nexus strikes a unit: Give it -1|-0 and heal your Nexus 1.",
+   "abilities": [
+    {
+     "trigger": "nexus_strikes_unit",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": -1,
+       "health": 0,
+       "duration": "permanent"
+      },
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "expansion1:power_mark_brea",
    "name": "Mark of the Trapper",
    "rarity": "epic",
@@ -1871,6 +1933,37 @@
        "power": 0,
        "health": 1,
        "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_cosimo",
+   "name": "Mark of the Obliging Magistrate",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you pay a Bribe: Grant your strongest ally +1|+1 and stun the weakest enemy.",
+   "abilities": [
+    {
+     "trigger": "card_played",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
+       "op": "stun",
+       "target": "weakest_enemy"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "bribed"
       }
      ]
     }
@@ -1927,6 +2020,91 @@
      "conditions": [
       {
        "type": "played_from_edge"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_dominy",
+   "name": "Mark of the First Push",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When a Domino falls again: Deal 1 to the strongest enemy.",
+   "abilities": [
+    {
+     "trigger": "card_tumbles",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_eirlys",
+   "name": "Mark of the Stone Throne",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round End: On the Stone Throne, grant all allies +0|+1. On Glass, +1|+0.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent",
+       "conditions": [
+        {
+         "type": "on_throne",
+         "seat": 1
+        }
+       ]
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent",
+       "conditions": [
+        {
+         "type": "on_throne",
+         "seat": 2
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_gudrun",
+   "name": "Mark of the Uninvited",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Guard broken: Heal your Nexus 4 and draw 1.",
+   "abilities": [
+    {
+     "trigger": "guard_broken",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 4
+      },
+      {
+       "op": "draw",
+       "amount": 1
       }
      ]
     }
@@ -2125,6 +2303,34 @@
    ]
   },
   {
+   "id": "expansion1:power_mark_maddoc",
+   "name": "Mark of the Long Drover",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When a beast bursts out: Give it Tough and +1|+2.",
+   "abilities": [
+    {
+     "trigger": "beast_bursts",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "tough",
+       "duration": "permanent"
+      },
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "expansion1:power_mark_maelis",
    "name": "Mark of the Fog Queen",
    "rarity": "epic",
@@ -2163,6 +2369,40 @@
        "power": 2,
        "health": 0,
        "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_mudge",
+   "name": "Mark of the Following Bog",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you summon a Dollop: Grant it Tough and +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "tough",
+       "duration": "permanent"
+      },
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_is",
+       "card": "expansion1:dollop"
       }
      ]
     }
@@ -2246,6 +2486,25 @@
        "power": 1,
        "health": 1,
        "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_osbert",
+   "name": "Mark of the Wandering Brush",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you Rewrite a card: Refill 1 mana.",
+   "abilities": [
+    {
+     "trigger": "card_rewritten",
+     "effects": [
+      {
+       "op": "refill_mana",
+       "amount": 1
       }
      ]
     }
@@ -2364,6 +2623,28 @@
       {
        "type": "event_unit_has_keyword",
        "keyword": "expansion1:bane"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_wendell",
+   "name": "Mark of the Sorry Giant",
+   "rarity": "epic",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When your champion levels up: Give the strongest enemy -2|-0.",
+   "abilities": [
+    {
+     "trigger": "champion_levels_up",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_enemy",
+       "power": -2,
+       "health": 0,
+       "duration": "permanent"
       }
      ]
     }
@@ -3278,6 +3559,26 @@
        "duration": "permanent",
        "with_subtype": "deepkin",
        "everywhere": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_averil_6",
+   "name": "Mark of the Last Candle",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you use your Ultimate: Deal 2 to all enemies.",
+   "abilities": [
+    {
+     "trigger": "ultimate_used",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 2
       }
      ]
     }
@@ -4208,6 +4509,26 @@
    ]
   },
   {
+   "id": "expansion1:power_mark_berengar_6",
+   "name": "Mark of the Standing Castle",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Your Nexus gets +1 Power and Lifesteal.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "arm_nexus",
+       "power": 1,
+       "keyword": "lifesteal"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "expansion1:power_mark_brea_6",
    "name": "Mark of the Hungry Fen",
    "rarity": "legendary",
@@ -4286,6 +4607,37 @@
    ]
   },
   {
+   "id": "expansion1:power_mark_cosimo_6",
+   "name": "Mark of the Silent Bench",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you pay a Bribe: Silence the weakest enemy and give it -2|-0.",
+   "abilities": [
+    {
+     "trigger": "card_played",
+     "effects": [
+      {
+       "op": "silence",
+       "target": "weakest_enemy"
+      },
+      {
+       "op": "buff",
+       "target": "weakest_enemy",
+       "power": -2,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "bribed"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "expansion1:power_mark_cyrene_6",
    "name": "Mark of the Silent Court",
    "rarity": "legendary",
@@ -4328,6 +4680,69 @@
        "cards": "hand_edges",
        "power": 2,
        "health": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_dominy_6",
+   "name": "Mark of the Thousandth Stone",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round End: The last 3 Dominoes fall again.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "tumble",
+       "count": 3,
+       "newest": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_eirlys_6",
+   "name": "Mark of the Glass Throne",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When you change thrones: Frostbite the strongest and the weakest enemy.",
+   "abilities": [
+    {
+     "trigger": "throne_changed",
+     "effects": [
+      {
+       "op": "frostbite",
+       "target": "strongest_enemy"
+      },
+      {
+       "op": "frostbite",
+       "target": "weakest_enemy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_gudrun_6",
+   "name": "Mark of the Open Road",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Guard broken: Deal 4 to all enemies.",
+   "abilities": [
+    {
+     "trigger": "guard_broken",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 4
       }
      ]
     }
@@ -4546,6 +4961,43 @@
    ]
   },
   {
+   "id": "expansion1:power_mark_maddoc_6",
+   "name": "Mark of the Moving Horizon",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: If a beast has burst out, send a Moss Calf to the bottom of your deck and climb 2.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "herd",
+       "card": "expansion1:moss_calf",
+       "conditions": [
+        {
+         "type": "counter_at_least",
+         "counter": "bursts",
+         "value": 1
+        }
+       ]
+      },
+      {
+       "op": "climb",
+       "amount": 2,
+       "conditions": [
+        {
+         "type": "counter_at_least",
+         "counter": "bursts",
+         "value": 1
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "expansion1:power_mark_maelis_6",
    "name": "Mark of the Fog Fleet",
    "rarity": "legendary",
@@ -4618,6 +5070,36 @@
       {
        "op": "create",
        "card": "expansion1:pine_kit"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_mudge_6",
+   "name": "Mark of the Whole Bog",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round End: Summon a Dollop. Shuffle another into your deck.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "expansion1:dollop"
+      },
+      {
+       "op": "shuffle_into_deck",
+       "card": "expansion1:dollop",
+       "side": "own",
+       "count": 1
+      },
+      {
+       "op": "add_counter",
+       "counter": "dollops",
+       "amount": 1
       }
      ]
     }
@@ -4712,6 +5194,30 @@
        "health": 0,
        "duration": "permanent",
        "everywhere": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_osbert_6",
+   "name": "Mark of the Unwritten Sign",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "Round Start: Rewrite a card at random and smudge one of the enemy's.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "rewrite",
+       "rewrite": "any"
+      },
+      {
+       "op": "rewrite",
+       "rewrite": "smaller",
+       "side": "enemy"
       }
      ]
     }
@@ -4815,6 +5321,38 @@
        "target": "weakest_other_ally",
        "keyword": "expansion1:bane",
        "duration": "permanent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expansion1:power_mark_wendell_6",
+   "name": "Mark of the Flattened Garden",
+   "rarity": "legendary",
+   "archetype": "mark",
+   "kind": "mark",
+   "text": "When your champion levels up: Draw 1. Round End: Grant your champions Everywhere +1|+1.",
+   "abilities": [
+    {
+     "trigger": "champion_levels_up",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "everywhere": true
       }
      ]
     }

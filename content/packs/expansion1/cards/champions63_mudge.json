@@ -1,0 +1,819 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:mudge",
+      "name": "Mudge",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "champion": true,
+      "keywords": [
+        "expansion1:sodden"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:dollop",
+              "side": "own",
+              "count": 3
+            },
+            {
+              "op": "add_counter",
+              "counter": "dollops",
+              "amount": 3
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Shuffle 3 Dollops into your deck. Level up: 7 Dollops shuffled in.",
+      "level_up": {
+        "counter": "dollops",
+        "at_least": 7,
+        "into": "expansion1:mudge_2"
+      },
+      "subtypes": [
+        "elemental"
+      ],
+      "region": "Mirelight Fens",
+      "art": {
+        "motif": "maw",
+        "hue": 150
+      }
+    },
+    {
+      "id": "expansion1:mudge_2",
+      "name": "Mudge, Rather a Lot of It",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:sodden"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:dollop",
+              "side": "own",
+              "count": 2
+            },
+            {
+              "op": "add_counter",
+              "counter": "dollops",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Shuffle 2 Dollops into your deck. Level up: 16 Dollops shuffled in.",
+      "level_up": {
+        "counter": "dollops",
+        "at_least": 16,
+        "into": "expansion1:mudge_3"
+      },
+      "subtypes": [
+        "elemental"
+      ],
+      "region": "Mirelight Fens",
+      "art": {
+        "motif": "maw",
+        "hue": 150
+      }
+    },
+    {
+      "id": "expansion1:mudge_3",
+      "name": "Mudge, the Whole Bog",
+      "type": "unit",
+      "cost": 3,
+      "power": 8,
+      "health": 9,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:sodden",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:dollop",
+              "side": "own",
+              "count": 3
+            },
+            {
+              "op": "add_counter",
+              "counter": "dollops",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "trigger": "card_shuffled_in",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "expansion1:dollop"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Shuffle 3 Dollops into your deck. When one goes in: Heal your Nexus 1.",
+      "subtypes": [
+        "elemental"
+      ],
+      "region": "Mirelight Fens",
+      "art": {
+        "motif": "maw",
+        "hue": 150
+      }
+    },
+    {
+      "id": "expansion1:dollop",
+      "name": "Dollop",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "expansion1:sodden"
+      ],
+      "region": "Mirelight Fens",
+      "subtypes": [
+        "elemental"
+      ],
+      "token": true,
+      "art": {
+        "motif": "maw",
+        "hue": 150
+      }
+    },
+    {
+      "id": "expansion1:puddle_jumper",
+      "name": "Puddle Jumper",
+      "type": "unit",
+      "cost": 1,
+      "power": 4,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:dollop",
+              "side": "own",
+              "count": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "dollops",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Shuffle a Dollop into your deck.",
+      "rarity": "common",
+      "region": "Mirelight Fens",
+      "subtypes": [
+        "soldier"
+      ],
+      "art": {
+        "motif": "maw",
+        "hue": 150
+      }
+    },
+    {
+      "id": "expansion1:reed_wader",
+      "name": "Reed Wader",
+      "type": "unit",
+      "cost": 2,
+      "power": 4,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:dollop",
+              "side": "own",
+              "count": 2
+            },
+            {
+              "op": "add_counter",
+              "counter": "dollops",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Shuffle 2 Dollops into your deck.",
+      "rarity": "common",
+      "region": "Mirelight Fens",
+      "subtypes": [
+        "elemental"
+      ],
+      "art": {
+        "motif": "maw",
+        "hue": 150
+      }
+    },
+    {
+      "id": "expansion1:something_in_the_boots",
+      "name": "Something in the Boots",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "shuffle_into_deck",
+          "card": "expansion1:dollop",
+          "side": "own",
+          "count": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "dollops",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Shuffle a Dollop into your deck. Draw 1.",
+      "rarity": "common",
+      "region": "Mirelight Fens",
+      "art": {
+        "motif": "maw",
+        "hue": 150
+      }
+    },
+    {
+      "id": "expansion1:moss_hound",
+      "name": "Moss Hound",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 4,
+      "keywords": [
+        "expansion1:sodden"
+      ],
+      "rarity": "common",
+      "region": "Mirelight Fens",
+      "subtypes": [
+        "beast"
+      ],
+      "art": {
+        "motif": "maw",
+        "hue": 150
+      }
+    },
+    {
+      "id": "expansion1:the_rising_damp",
+      "name": "The Rising Damp",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "shuffle_into_deck",
+          "card": "expansion1:dollop",
+          "side": "own",
+          "count": 4
+        },
+        {
+          "op": "add_counter",
+          "counter": "dollops",
+          "amount": 4
+        }
+      ],
+      "text": "Shuffle 4 Dollops into your deck.",
+      "rarity": "rare",
+      "region": "Mirelight Fens",
+      "art": {
+        "motif": "maw",
+        "hue": 150
+      }
+    },
+    {
+      "id": "expansion1:leaky_cellar",
+      "name": "Leaky Cellar",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:dollop",
+              "side": "own",
+              "count": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "dollops",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Shuffle a Dollop into your deck.",
+      "rarity": "rare",
+      "region": "Mirelight Fens",
+      "art": {
+        "motif": "maw",
+        "hue": 150
+      }
+    },
+    {
+      "id": "expansion1:mudlark",
+      "name": "Mudlark",
+      "type": "unit",
+      "cost": 2,
+      "power": 5,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "card_shuffled_in",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "expansion1:dollop"
+            }
+          ]
+        }
+      ],
+      "text": "When a Dollop goes into your deck: I get +1|+0.",
+      "rarity": "common",
+      "region": "Mirelight Fens",
+      "subtypes": [
+        "pirate"
+      ],
+      "art": {
+        "motif": "maw",
+        "hue": 150
+      }
+    },
+    {
+      "id": "expansion1:bogfather",
+      "name": "Marsh Grandfather",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 7,
+      "keywords": [
+        "expansion1:sodden",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:dollop"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Summon a Dollop.",
+      "rarity": "rare",
+      "region": "Mirelight Fens",
+      "subtypes": [
+        "elemental"
+      ],
+      "art": {
+        "motif": "maw",
+        "hue": 150
+      }
+    },
+    {
+      "id": "expansion1:more_of_mudge",
+      "name": "More of Mudge",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "keywords": [
+        "expansion1:sodden"
+      ],
+      "effects": [
+        {
+          "op": "shuffle_into_deck",
+          "card": "expansion1:dollop",
+          "side": "own",
+          "count": 2
+        },
+        {
+          "op": "add_counter",
+          "counter": "dollops",
+          "amount": 2
+        },
+        {
+          "op": "summon",
+          "card": "expansion1:dollop"
+        }
+      ],
+      "text": "Shuffle 2 Dollops into your deck. Summon a Dollop.",
+      "champion_spell_of": "expansion1:mudge",
+      "rarity": "epic",
+      "region": "Mirelight Fens",
+      "art": {
+        "motif": "maw",
+        "hue": 150
+      }
+    },
+    {
+      "id": "expansion1:rain_caller",
+      "name": "Rain Caller",
+      "type": "unit",
+      "cost": 2,
+      "power": 4,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:dollop",
+              "side": "own",
+              "count": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "dollops",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Shuffle a Dollop into your deck.",
+      "rarity": "rare",
+      "region": "Mirelight Fens",
+      "subtypes": [
+        "mage"
+      ],
+      "support_of": "expansion1:champ_mudge",
+      "art": {
+        "motif": "maw",
+        "hue": 150
+      }
+    },
+    {
+      "id": "expansion1:splat",
+      "name": "Splat",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": {
+            "add": [
+              2,
+              {
+                "div": [
+                  {
+                    "copies_in_deck": "expansion1:dollop"
+                  },
+                  2
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "text": "Deal 2 to an enemy, plus 1 per 2 Dollops in your deck.",
+      "rarity": "rare",
+      "region": "Mirelight Fens",
+      "support_of": "expansion1:champ_mudge",
+      "art": {
+        "motif": "maw",
+        "hue": 150
+      }
+    },
+    {
+      "id": "expansion1:eel_basket",
+      "name": "Eel Basket",
+      "type": "unit",
+      "cost": 1,
+      "power": 3,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "on_death",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:dollop",
+              "side": "own",
+              "count": 2
+            },
+            {
+              "op": "add_counter",
+              "counter": "dollops",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "Last Breath: Shuffle 2 Dollops into your deck.",
+      "rarity": "common",
+      "region": "Mirelight Fens",
+      "subtypes": [
+        "beast"
+      ],
+      "support_of": "expansion1:champ_mudge",
+      "art": {
+        "motif": "maw",
+        "hue": 150
+      }
+    },
+    {
+      "id": "expansion1:lantern_wisp",
+      "name": "Fen Lantern",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "expansion1:sodden",
+        "elusive"
+      ],
+      "rarity": "common",
+      "region": "Mirelight Fens",
+      "subtypes": [
+        "elemental"
+      ],
+      "support_of": "expansion1:champ_mudge",
+      "art": {
+        "motif": "maw",
+        "hue": 150
+      }
+    },
+    {
+      "id": "expansion1:ladle_it_out",
+      "name": "Ladle It Out",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "expansion1:dollop",
+          "count": 2
+        }
+      ],
+      "text": "Summon 2 Dollops.",
+      "rarity": "common",
+      "region": "Mirelight Fens",
+      "support_of": "expansion1:champ_mudge",
+      "art": {
+        "motif": "maw",
+        "hue": 150
+      }
+    },
+    {
+      "id": "expansion1:duck_flotilla",
+      "name": "Duck Flotilla",
+      "type": "unit",
+      "cost": 2,
+      "power": 4,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "card_shuffled_in",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "random_ally",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "expansion1:dollop"
+            }
+          ]
+        }
+      ],
+      "text": "When a Dollop goes into your deck: Grant a random ally +0|+1.",
+      "rarity": "common",
+      "region": "Mirelight Fens",
+      "subtypes": [
+        "beast"
+      ],
+      "support_of": "expansion1:champ_mudge",
+      "art": {
+        "motif": "maw",
+        "hue": 150
+      }
+    },
+    {
+      "id": "expansion1:the_overflow_ditch",
+      "name": "The Overflow Ditch",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:dollop"
+            }
+          ]
+        }
+      ],
+      "text": "Round End: Summon a Dollop.",
+      "rarity": "epic",
+      "region": "Mirelight Fens",
+      "support_of": "expansion1:champ_mudge",
+      "art": {
+        "motif": "maw",
+        "hue": 150
+      }
+    },
+    {
+      "id": "expansion1:mud_bath",
+      "name": "Mud Bath",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "heal",
+          "target": "own_nexus",
+          "amount": 3
+        },
+        {
+          "op": "shuffle_into_deck",
+          "card": "expansion1:dollop",
+          "side": "own",
+          "count": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "dollops",
+          "amount": 1
+        }
+      ],
+      "text": "Heal your Nexus 3. Shuffle a Dollop into your deck.",
+      "rarity": "common",
+      "region": "Mirelight Fens",
+      "support_of": "expansion1:champ_mudge",
+      "art": {
+        "motif": "maw",
+        "hue": 150
+      }
+    },
+    {
+      "id": "expansion1:the_deep_end",
+      "name": "The Deep End",
+      "type": "unit",
+      "cost": 7,
+      "power": 6,
+      "health": 8,
+      "keywords": [
+        "expansion1:sodden",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:dollop",
+              "side": "own",
+              "count": 4
+            },
+            {
+              "op": "add_counter",
+              "counter": "dollops",
+              "amount": 4
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Shuffle 4 Dollops into your deck.",
+      "own_big_unit": true,
+      "rarity": "epic",
+      "region": "Mirelight Fens",
+      "subtypes": [
+        "elemental"
+      ],
+      "support_of": "expansion1:champ_mudge",
+      "art": {
+        "motif": "maw",
+        "hue": 150
+      }
+    },
+    {
+      "id": "expansion1:fen_ferryman",
+      "name": "Fen Ferryman",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:dollop",
+              "side": "own",
+              "count": 2
+            },
+            {
+              "op": "add_counter",
+              "counter": "dollops",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Shuffle 2 Dollops into your deck.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Mirelight Fens",
+      "subtypes": [
+        "pirate"
+      ],
+      "art": {
+        "motif": "maw",
+        "hue": 150
+      }
+    },
+    {
+      "id": "expansion1:bucket_of_bog",
+      "name": "Bucket of Bog",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "summon",
+          "card": "expansion1:dollop"
+        },
+        {
+          "op": "shuffle_into_deck",
+          "card": "expansion1:dollop",
+          "side": "own",
+          "count": 1
+        },
+        {
+          "op": "add_counter",
+          "counter": "dollops",
+          "amount": 1
+        }
+      ],
+      "text": "Summon a Dollop. Shuffle another into your deck.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Mirelight Fens",
+      "art": {
+        "motif": "maw",
+        "hue": 150
+      }
+    }
+  ]
+}

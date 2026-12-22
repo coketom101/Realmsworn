@@ -30,6 +30,9 @@ HUES = {
     "Saltspire": 190, "Starweald": 245, "Thornwild": 105, "Reign of Torment": 340, "Order of the Eternal Light": 48,
     "The Final Revelation": 230, "The Drake Clans": 12, "The Hollow Carnival": 300,
     "The Hellbreak": 285, "The Forgotten One": 35, "The Void War": 220,
+    # the eight small lands of Expansion 1 (ten champions, 2026-12-22)
+    "Gallowmere": 320, "Veilspire": 205, "Cinderforge": 15, "Thornhollow": 95, "Varrow Marches": 60,
+    "Mirelight Fens": 150, "Oakhallow": 80, "Greywall": 215,
 }
 # Worlds Beyond / Astralab regions -> themed looks file (tools/art/themed_looks/<name>.json)
 THEMED_FILE = {"Reign of Torment": "astra_torment", "Order of the Eternal Light": "astra_elight",

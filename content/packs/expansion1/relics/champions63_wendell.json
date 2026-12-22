@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "expansion1:relic_trampled_straw_hat",
+      "name": "Trampled Straw Hat",
+      "rarity": "epic",
+      "text": "Wendell only. When you cast a spell: Gain 1 Temper. When I level up: Grant all allies +0|+1.",
+      "abilities": [
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "rage",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "champion_levels_up",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_wendell"
+    }
+  ]
+}

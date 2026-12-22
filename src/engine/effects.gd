@@ -1269,7 +1269,7 @@ static func _run(c, effect, ctx, depth = 0):
 			# Signature Move (Ilyo): this side may use its champion's move `amount` more times each round.
 			c.players[p]["extra_moves"] = int(c.players[p].get("extra_moves", 0)) + max(1, amount)
 		"tumble":
-			lands().tumble(c, p, max(1, value(c, effect.get("count", 1), ctx)))
+			lands().tumble(c, p, max(1, value(c, effect.get("count", 1), ctx)), effect.get("newest", false))
 		"overcharge":
 			lands().overcharge(c, p, max(0, value(c, effect.get("toll", 0), ctx)))
 		"charge_ultimate":

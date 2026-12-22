@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_dominy",
+      "name": "The First Push (starter)",
+      "champion": "expansion1:dominy",
+      "format": "starter",
+      "cards": {
+        "expansion1:dominy": 2,
+        "expansion1:just_one_push": 2,
+        "expansion1:tile_carrier": 2,
+        "expansion1:cairn_nudger": 2,
+        "expansion1:row_setter": 2,
+        "expansion1:tip_the_next": 2,
+        "expansion1:slate_runner": 2,
+        "expansion1:clack": 2,
+        "expansion1:quarry_ox": 2,
+        "expansion1:the_long_row": 1,
+        "expansion1:the_last_stone": 1
+      }
+    }
+  ]
+}

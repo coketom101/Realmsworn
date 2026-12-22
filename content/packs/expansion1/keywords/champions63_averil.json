@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "expansion1:everburn",
+      "name": "Everburn",
+      "text": "Everburn N: Your Ultimate never burns out. It charges again, and every use after the first costs N Nexus health.",
+      "ai_value": 0.0,
+      "board_fx": "embers"
+    }
+  ]
+}

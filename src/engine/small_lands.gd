@@ -42,11 +42,11 @@ static func _tumble_card(c, p: int, id: String):
 	c._broadcast(p, "card_tumbles", {"event_card": id})
 
 # Op tumble: the last `count` cards played this round before the newest one Tumble again, newest first. Cards without a
-# Tumble of their own give your strongest ally +1|+0.
-static func tumble(c, p: int, count: int):
+# Tumble of their own give your strongest ally +1|+0. newest: starts with the newest card itself (Round End, attacks).
+static func tumble(c, p: int, count: int, newest := false):
 	var line = c.players[p].get("line", [])
 	for i in range(min(count, TUMBLE_MAX)):
-		var at = line.size() - 2 - i
+		var at = line.size() - (1 if newest else 2) - i
 		if at < 0:
 			return
 		_tumble_card(c, p, line[at])

@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "expansion1:champ_averil",
+      "name": "Averil Nightsend",
+      "card": "expansion1:averil",
+      "region": "Cinderforge",
+      "homeland": "the night forge below Cinder Hill",
+      "description": "The best steel in Cinderforge takes a year to temper. Averil found out whose year. She is twenty-six, her hair is white, and there is always one more blade to finish before morning.",
+      "playstyle": "midrange",
+      "themes": [
+        "sacrifice",
+        "growth"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "expansion1:starter_averil",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_the_white_lock",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:forge_midwife",
+        "expansion1:spend_it_all"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:wick_apprentice",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Wick Apprentices start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:the_night_shift"
+            ]
+          },
+          "text": "Add a The Night Shift to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:night_bellows",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Night Bellowss start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_the_white_lock"
+            ]
+          },
+          "text": "Unlock the The White Lock relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:grey_at_thirty",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Grey at Thirtys start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:averil",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:strike_while_hot",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Strike While Hots start with Insight Rune"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:soot_runner",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Soot Runners start with Whetstone (+2|+0)"
+        }
+      ],
+      "synergies": [
+        "base:syn_empower",
+        "base:syn_healing"
+      ],
+      "reward_cards": [
+        "expansion1:the_night_shift",
+        "expansion1:nightsteel_blade",
+        "expansion1:midnight_oil"
+      ]
+    }
+  ]
+}

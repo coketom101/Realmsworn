@@ -1,0 +1,808 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:eirlys",
+      "name": "Eirlys Highmere",
+      "type": "unit",
+      "cost": 4,
+      "power": 6,
+      "health": 8,
+      "champion": true,
+      "keywords": [
+        "expansion1:two_thrones"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent",
+              "conditions": [
+                {
+                  "type": "on_throne",
+                  "seat": 1
+                }
+              ]
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent",
+              "conditions": [
+                {
+                  "type": "on_throne",
+                  "seat": 2
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant all allies +0|+2 on the Stone Throne, or +2|+0 on Glass. Level up: Change thrones 2 times.",
+      "level_up": {
+        "counter": "thrones_changed",
+        "at_least": 2,
+        "into": "expansion1:eirlys_2"
+      },
+      "subtypes": [
+        "knight"
+      ],
+      "region": "Veilspire",
+      "art": {
+        "motif": "mirror",
+        "hue": 205
+      }
+    },
+    {
+      "id": "expansion1:eirlys_2",
+      "name": "Eirlys, Through the Ice",
+      "type": "unit",
+      "cost": 4,
+      "power": 8,
+      "health": 10,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:two_thrones"
+      ],
+      "abilities": [
+        {
+          "trigger": "throne_changed",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal_throne",
+              "amount": 3
+            }
+          ]
+        }
+      ],
+      "text": "When you change thrones: Grant all allies +1|+1 and heal your other throne 3. Level up: Change 5 times.",
+      "level_up": {
+        "counter": "thrones_changed",
+        "at_least": 5,
+        "into": "expansion1:eirlys_3"
+      },
+      "subtypes": [
+        "knight"
+      ],
+      "region": "Veilspire",
+      "art": {
+        "motif": "mirror",
+        "hue": 205
+      }
+    },
+    {
+      "id": "expansion1:eirlys_3",
+      "name": "Eirlys, Queen on Both Sides",
+      "type": "unit",
+      "cost": 4,
+      "power": 10,
+      "health": 13,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:two_thrones",
+        "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "throne_changed",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal_throne",
+              "amount": 4
+            },
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            }
+          ]
+        }
+      ],
+      "text": "When you change thrones: Grant all allies +2|+2, heal your other throne 4 and stun the strongest enemy.",
+      "subtypes": [
+        "knight"
+      ],
+      "region": "Veilspire",
+      "art": {
+        "motif": "mirror",
+        "hue": 205
+      }
+    },
+    {
+      "id": "expansion1:mirror_page",
+      "name": "Mirror Page",
+      "type": "unit",
+      "cost": 1,
+      "power": 4,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "throne_changed",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you change thrones: I get +1|+1.",
+      "rarity": "common",
+      "region": "Veilspire",
+      "subtypes": [
+        "knight"
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 205
+      }
+    },
+    {
+      "id": "expansion1:stone_guard",
+      "name": "Guard of the Stone Throne",
+      "type": "unit",
+      "cost": 2,
+      "power": 4,
+      "health": 7,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent",
+              "conditions": [
+                {
+                  "type": "on_throne",
+                  "seat": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: On the Stone Throne, I get +0|+2.",
+      "rarity": "common",
+      "region": "Veilspire",
+      "subtypes": [
+        "knight"
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 205
+      }
+    },
+    {
+      "id": "expansion1:glass_guard",
+      "name": "Guard of the Glass Throne",
+      "type": "unit",
+      "cost": 2,
+      "power": 6,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent",
+              "conditions": [
+                {
+                  "type": "on_throne",
+                  "seat": 2
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: On the Glass Throne, I get +2|+0.",
+      "rarity": "common",
+      "region": "Veilspire",
+      "subtypes": [
+        "knight"
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 205
+      }
+    },
+    {
+      "id": "expansion1:step_through",
+      "name": "Step Through",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "change_throne"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Change thrones. Draw 1.",
+      "rarity": "common",
+      "region": "Veilspire",
+      "art": {
+        "motif": "mirror",
+        "hue": 205
+      }
+    },
+    {
+      "id": "expansion1:stabbed_chair",
+      "name": "Daggers for Nobody",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "change_throne"
+        },
+        {
+          "op": "stun",
+          "target": "chosen"
+        }
+      ],
+      "text": "Change thrones. Stun an enemy.",
+      "rarity": "rare",
+      "region": "Veilspire",
+      "art": {
+        "motif": "mirror",
+        "hue": 205
+      }
+    },
+    {
+      "id": "expansion1:twice_sworn",
+      "name": "Twice-Sworn Knight",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 7,
+      "abilities": [
+        {
+          "trigger": "throne_changed",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "random_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you change thrones: Grant a random ally +1|+1.",
+      "rarity": "common",
+      "region": "Veilspire",
+      "subtypes": [
+        "knight"
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 205
+      }
+    },
+    {
+      "id": "expansion1:hall_of_two_chairs",
+      "name": "Hall of Two Chairs",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            },
+            {
+              "op": "heal_throne",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Heal your Nexus 1 and your other throne 2.",
+      "rarity": "rare",
+      "region": "Veilspire",
+      "art": {
+        "motif": "mirror",
+        "hue": 205
+      }
+    },
+    {
+      "id": "expansion1:ice_chamberlain",
+      "name": "Ice Chamberlain",
+      "type": "unit",
+      "cost": 4,
+      "power": 6,
+      "health": 8,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "change_throne"
+            },
+            {
+              "op": "heal_throne",
+              "amount": 5
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Change thrones. Heal your other throne 5.",
+      "rarity": "rare",
+      "region": "Veilspire",
+      "subtypes": [
+        "knight"
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 205
+      }
+    },
+    {
+      "id": "expansion1:the_other_side",
+      "name": "On the Other Side",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "keywords": [
+        "expansion1:two_thrones"
+      ],
+      "effects": [
+        {
+          "op": "change_throne"
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Change thrones. Grant all allies +1|+2.",
+      "champion_spell_of": "expansion1:eirlys",
+      "rarity": "epic",
+      "region": "Veilspire",
+      "art": {
+        "motif": "mirror",
+        "hue": 205
+      }
+    },
+    {
+      "id": "expansion1:doorkeeper_twins",
+      "name": "Doorkeeper of the Deep Hall",
+      "type": "unit",
+      "cost": 1,
+      "power": 3,
+      "health": 6,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "heal_throne",
+              "amount": 3
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Heal your other throne 3.",
+      "rarity": "common",
+      "region": "Veilspire",
+      "subtypes": [
+        "knight"
+      ],
+      "support_of": "expansion1:champ_eirlys",
+      "art": {
+        "motif": "mirror",
+        "hue": 205
+      }
+    },
+    {
+      "id": "expansion1:shard_courtier",
+      "name": "Shard Courtier",
+      "type": "unit",
+      "cost": 2,
+      "power": 5,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "random_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "on_throne",
+              "seat": 2
+            }
+          ]
+        }
+      ],
+      "text": "On the Glass Throne: When summoned: Deal 2 to an enemy at random.",
+      "rarity": "common",
+      "region": "Veilspire",
+      "subtypes": [
+        "knight"
+      ],
+      "support_of": "expansion1:champ_eirlys",
+      "art": {
+        "motif": "mirror",
+        "hue": 205
+      }
+    },
+    {
+      "id": "expansion1:granite_courtier",
+      "name": "Granite Courtier",
+      "type": "unit",
+      "cost": 2,
+      "power": 4,
+      "health": 6,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "on_throne",
+              "seat": 1
+            }
+          ]
+        }
+      ],
+      "text": "On the Stone Throne: When summoned: Grant all allies +0|+1.",
+      "rarity": "common",
+      "region": "Veilspire",
+      "subtypes": [
+        "knight"
+      ],
+      "support_of": "expansion1:champ_eirlys",
+      "art": {
+        "motif": "mirror",
+        "hue": 205
+      }
+    },
+    {
+      "id": "expansion1:shared_wound",
+      "name": "Shared Wound",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "heal",
+          "target": "own_nexus",
+          "amount": 4
+        },
+        {
+          "op": "heal_throne",
+          "amount": 4
+        }
+      ],
+      "text": "Heal your Nexus 4 and your other throne 4.",
+      "rarity": "common",
+      "region": "Veilspire",
+      "support_of": "expansion1:champ_eirlys",
+      "art": {
+        "motif": "mirror",
+        "hue": 205
+      }
+    },
+    {
+      "id": "expansion1:glass_verdict",
+      "name": "Glass Verdict",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 3,
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "on_throne",
+                "seat": 2
+              }
+            }
+          ]
+        },
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 5,
+          "conditions": [
+            {
+              "type": "on_throne",
+              "seat": 2
+            }
+          ]
+        }
+      ],
+      "text": "Deal 3 to an enemy, or 5 on the Glass Throne.",
+      "rarity": "rare",
+      "region": "Veilspire",
+      "support_of": "expansion1:champ_eirlys",
+      "art": {
+        "motif": "mirror",
+        "hue": 205
+      }
+    },
+    {
+      "id": "expansion1:moon_under_ice",
+      "name": "The Moon Under the Ice",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "throne_changed",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you change thrones: Draw 1. Round Start: Grant your weakest ally +1|+1.",
+      "rarity": "rare",
+      "region": "Veilspire",
+      "support_of": "expansion1:champ_eirlys",
+      "art": {
+        "motif": "mirror",
+        "hue": 205
+      }
+    },
+    {
+      "id": "expansion1:the_understudy",
+      "name": "The Reflection's Understudy",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 6,
+      "abilities": [
+        {
+          "trigger": "throne_falls",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 3,
+              "health": 3,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When a throne falls: Grant all allies +3|+3.",
+      "rarity": "epic",
+      "region": "Veilspire",
+      "subtypes": [
+        "knight"
+      ],
+      "support_of": "expansion1:champ_eirlys",
+      "art": {
+        "motif": "mirror",
+        "hue": 205
+      }
+    },
+    {
+      "id": "expansion1:raise_the_fallen",
+      "name": "Raise the Fallen Chair",
+      "type": "spell",
+      "cost": 4,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "heal_throne",
+          "amount": 10,
+          "raise": true
+        },
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 2,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Your other throne stands again and heals 10. Grant all allies +1|+2.",
+      "rarity": "epic",
+      "region": "Veilspire",
+      "support_of": "expansion1:champ_eirlys",
+      "art": {
+        "motif": "mirror",
+        "hue": 205
+      }
+    },
+    {
+      "id": "expansion1:the_tower_below",
+      "name": "The Tower Below",
+      "type": "unit",
+      "cost": 7,
+      "power": 8,
+      "health": 13,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "throne_changed",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "stun",
+              "target": "weakest_enemy"
+            }
+          ]
+        }
+      ],
+      "text": "When you change thrones: I get +2|+2 and stun the weakest enemy.",
+      "own_big_unit": true,
+      "rarity": "epic",
+      "region": "Veilspire",
+      "subtypes": [
+        "construct"
+      ],
+      "support_of": "expansion1:champ_eirlys",
+      "art": {
+        "motif": "mirror",
+        "hue": 205
+      }
+    },
+    {
+      "id": "expansion1:glazier_of_the_spire",
+      "name": "Spire Glazier",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Heal your Nexus 3.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Veilspire",
+      "subtypes": [
+        "knight"
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 205
+      }
+    },
+    {
+      "id": "expansion1:reflected_squire",
+      "name": "Reflected Squire",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "weakest_enemy"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Stun the weakest enemy.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Veilspire",
+      "subtypes": [
+        "knight"
+      ],
+      "art": {
+        "motif": "mirror",
+        "hue": 205
+      }
+    }
+  ]
+}

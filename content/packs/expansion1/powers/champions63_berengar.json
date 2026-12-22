@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_berengar_1",
+      "name": "One Stone Short",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_berengar",
+      "text": "Game Start: Your Nexus gets +2 Power. When it strikes a unit: Grant your strongest ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "arm_nexus",
+              "power": 2
+            }
+          ]
+        },
+        {
+          "trigger": "nexus_strikes_unit",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_berengar_2",
+      "name": "Fresh Mortar",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_berengar",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Doors That Bite, or your Doors That Bite in hand costs 1 less.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:doors_that_bite",
+              "improve_cost": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_berengar_3",
+      "name": "The Wall Has Opinions",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_berengar",
+      "text": "Round End: Your Nexus strikes the strongest enemy.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "nexus_strike",
+              "target": "strongest_enemy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_berengar_4",
+      "name": "Everyone Inside",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_berengar",
+      "text": "Your Nexus takes 1 less from every blow. When it takes damage: It gets +1 Power.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 1,
+              "on": "allies"
+            }
+          ]
+        },
+        {
+          "trigger": "nexus_damaged",
+          "effects": [
+            {
+              "op": "arm_nexus",
+              "power": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_berengar_5",
+      "name": "Mason's Mark",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_berengar",
+      "text": "Berengar carries Mason's Great Maul (+3|+3, Tough). When your Nexus strikes a unit: Grant your champions +1|+2.",
+      "abilities": [
+        {
+          "trigger": "nexus_strikes_unit",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_berengar_6",
+      "name": "The Castle Stands",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_berengar",
+      "text": "Round Start: Deal a third of your Nexus's Power, at least 2, to all enemies. Heal it 2.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": {
+                "max": [
+                  2,
+                  {
+                    "div": [
+                      {
+                        "nexus_power": true
+                      },
+                      3
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

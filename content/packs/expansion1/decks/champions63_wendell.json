@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_wendell",
+      "name": "The Sorry Giant (starter)",
+      "champion": "expansion1:wendell",
+      "format": "starter",
+      "cards": {
+        "expansion1:wendell": 2,
+        "expansion1:that_was_my_hat": 2,
+        "expansion1:bean_pole": 2,
+        "expansion1:nettle_hedger": 2,
+        "expansion1:trodden_marrow": 2,
+        "expansion1:the_other_gardener": 2,
+        "expansion1:deep_breaths": 1,
+        "expansion1:wasp_keeper": 2,
+        "expansion1:mole_catcher": 2,
+        "expansion1:compost_heap": 2,
+        "expansion1:mother_marrow": 1
+      }
+    }
+  ]
+}

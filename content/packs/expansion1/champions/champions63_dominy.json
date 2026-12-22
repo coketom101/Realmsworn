@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "expansion1:champ_dominy",
+      "name": "Dominy Fallstone",
+      "card": "expansion1:dominy",
+      "region": "Varrow Marches",
+      "homeland": "the stone rows above Fallstone hamlet",
+      "description": "Nobody remembers who raised the thousand stones of the March in one long row. Dominy found them, saw what they were for, and has been looking for the right moment to push ever since.",
+      "playstyle": "combo",
+      "themes": [
+        "engine",
+        "spells"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "expansion1:starter_dominy",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_the_hills_first_tile",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:stone_reader",
+        "expansion1:gravel_slide"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:tile_carrier",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Tile Carriers start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:leaning_giant"
+            ]
+          },
+          "text": "Add a Leaning Stone to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:cairn_nudger",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Cairn Nudgers start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_the_hills_first_tile"
+            ]
+          },
+          "text": "Unlock the The Hill's First Tile relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:row_setter",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Row Setters start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:dominy",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:tip_the_next",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Tip the Nexts start with Insight Rune"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:quarry_ox",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Quarry Oxs start with Whetstone (+2|+0)"
+        }
+      ],
+      "synergies": [
+        "base:syn_engine",
+        "base:syn_removal"
+      ],
+      "reward_cards": [
+        "expansion1:leaning_giant",
+        "expansion1:the_long_row",
+        "expansion1:counting_hill"
+      ]
+    }
+  ]
+}

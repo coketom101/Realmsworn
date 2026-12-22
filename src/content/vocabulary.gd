@@ -123,7 +123,7 @@ const ZONES = {"deck": "the top of the enemy deck", "hand": "the enemy hand (at 
 
 # op -> {params: {name: kind}, required: [names], text: template}
 const OPS = {
-	"tumble": {"params": {"count": "value"}, "required": [], "text": "The last {count} cards you played this round Tumble again"},
+	"tumble": {"params": {"count": "value", "newest": "bool"}, "required": [], "text": "The last {count} cards you played this round Tumble again"},
 	"overcharge": {"params": {"toll": "value"}, "required": [], "text": "Your Ultimate never burns out; every use after the first costs {toll} Nexus health"},
 	"charge_ultimate": {"params": {"amount": "value"}, "required": ["amount"], "text": "Charge your Ultimate {amount}%"},
 	"raise_guard": {"params": {"amount": "value"}, "required": ["amount"], "text": "The enemy Nexus gets a guard bar of {amount}"},

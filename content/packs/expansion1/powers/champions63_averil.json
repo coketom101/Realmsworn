@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_averil_1",
+      "name": "Lit Before Dawn",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_averil",
+      "text": "Game Start: Charge your Ultimate 40%. When you use your Ultimate: Grant your strongest ally +2|+2.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "overcharge",
+              "toll": 4
+            },
+            {
+              "op": "charge_ultimate",
+              "amount": 40
+            }
+          ]
+        },
+        {
+          "trigger": "ultimate_used",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_averil_2",
+      "name": "Apprentice's Tithe",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_averil",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create an A Year of Mine, or your A Year of Mine in hand costs 1 less.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:a_year_of_mine",
+              "improve_cost": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_averil_3",
+      "name": "White Hair, Red Steel",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_averil",
+      "text": "When your Nexus takes damage: Charge your Ultimate 10%.",
+      "abilities": [
+        {
+          "trigger": "nexus_damaged",
+          "effects": [
+            {
+              "op": "charge_ultimate",
+              "amount": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_averil_4",
+      "name": "The Forge Remembers",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_averil",
+      "text": "When you use your Ultimate: Rally.",
+      "abilities": [
+        {
+          "trigger": "ultimate_used",
+          "effects": [
+            {
+              "op": "rally"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_averil_5",
+      "name": "Hands of Pale Fire",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_averil",
+      "text": "Averil carries Hammer of Spent Years (+3|+2, Lifesteal). When you use your Ultimate: Grant your champions +2|+2 and heal your Nexus 2.",
+      "abilities": [
+        {
+          "trigger": "ultimate_used",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_averil_6",
+      "name": "No Candle Lasts Forever",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_averil",
+      "text": "Your Ultimate costs no Nexus health. Round Start: Charge it 40%.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "overcharge",
+              "toll": 0
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "overcharge",
+              "toll": 0
+            },
+            {
+              "op": "charge_ultimate",
+              "amount": 40
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

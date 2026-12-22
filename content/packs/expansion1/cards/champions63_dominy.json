@@ -1,0 +1,743 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:dominy",
+      "name": "Dominy Fallstone",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 6,
+      "champion": true,
+      "keywords": [
+        "expansion1:domino"
+      ],
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "tumble",
+              "count": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": "==",
+              "right": 3
+            }
+          ]
+        }
+      ],
+      "text": "When you play your third card in a round: The last 2 Dominoes fall again. Level up: 5 Dominoes fall again.",
+      "level_up": {
+        "counter": "tumbles",
+        "at_least": 5,
+        "into": "expansion1:dominy_2"
+      },
+      "subtypes": [
+        "mage"
+      ],
+      "region": "Varrow Marches",
+      "art": {
+        "motif": "spiral",
+        "hue": 60
+      }
+    },
+    {
+      "id": "expansion1:dominy_2",
+      "name": "Dominy, Stones in Motion",
+      "type": "unit",
+      "cost": 3,
+      "power": 7,
+      "health": 8,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:domino"
+      ],
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "tumble",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "text": "When you play a card: The last Domino falls once more. Level up: 14 Dominoes fall again.",
+      "level_up": {
+        "counter": "tumbles",
+        "at_least": 14,
+        "into": "expansion1:dominy_3"
+      },
+      "subtypes": [
+        "mage"
+      ],
+      "region": "Varrow Marches",
+      "art": {
+        "motif": "spiral",
+        "hue": 60
+      }
+    },
+    {
+      "id": "expansion1:dominy_3",
+      "name": "Dominy, Who Pushed the Mountain",
+      "type": "unit",
+      "cost": 3,
+      "power": 10,
+      "health": 10,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:domino",
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "tumble",
+              "count": 3
+            },
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you play a card: The last 3 Dominoes fall again and I get +1|+1.",
+      "subtypes": [
+        "mage"
+      ],
+      "region": "Varrow Marches",
+      "art": {
+        "motif": "spiral",
+        "hue": 60
+      }
+    },
+    {
+      "id": "expansion1:standing_tile",
+      "name": "Standing Tile",
+      "type": "spell",
+      "cost": 0,
+      "speed": "burst",
+      "keywords": [
+        "expansion1:domino"
+      ],
+      "effects": [
+        {
+          "op": "heal",
+          "target": "own_nexus",
+          "amount": 1
+        }
+      ],
+      "text": "Heal your Nexus 1. Domino: Grant your strongest ally +1|+1.",
+      "tumble": [
+        {
+          "op": "buff",
+          "target": "strongest_ally",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "region": "Varrow Marches",
+      "token": true,
+      "art": {
+        "motif": "spiral",
+        "hue": 60
+      }
+    },
+    {
+      "id": "expansion1:tile_carrier",
+      "name": "Tile Carrier",
+      "type": "unit",
+      "cost": 1,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "expansion1:domino"
+      ],
+      "text": "Domino: Grant your weakest ally +1|+1.",
+      "tumble": [
+        {
+          "op": "buff",
+          "target": "weakest_ally",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "rarity": "common",
+      "region": "Varrow Marches",
+      "subtypes": [
+        "mage"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 60
+      }
+    },
+    {
+      "id": "expansion1:cairn_nudger",
+      "name": "Cairn Nudger",
+      "type": "unit",
+      "cost": 2,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "expansion1:domino"
+      ],
+      "text": "Domino: Deal 2 to the weakest enemy.",
+      "tumble": [
+        {
+          "op": "damage",
+          "target": "weakest_enemy",
+          "amount": 2
+        }
+      ],
+      "rarity": "common",
+      "region": "Varrow Marches",
+      "subtypes": [
+        "mage"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 60
+      }
+    },
+    {
+      "id": "expansion1:row_setter",
+      "name": "Row Setter",
+      "type": "unit",
+      "cost": 2,
+      "power": 4,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:standing_tile",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Create 2 Standing Tiles.",
+      "rarity": "common",
+      "region": "Varrow Marches",
+      "subtypes": [
+        "mage"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 60
+      }
+    },
+    {
+      "id": "expansion1:tip_the_next",
+      "name": "Tip the Next",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "keywords": [
+        "expansion1:domino"
+      ],
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Draw 1. Domino: Deal 1 to the weakest enemy.",
+      "tumble": [
+        {
+          "op": "damage",
+          "target": "weakest_enemy",
+          "amount": 1
+        }
+      ],
+      "rarity": "common",
+      "region": "Varrow Marches",
+      "art": {
+        "motif": "spiral",
+        "hue": 60
+      }
+    },
+    {
+      "id": "expansion1:the_long_row",
+      "name": "The Long Row",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "keywords": [
+        "expansion1:domino"
+      ],
+      "effects": [
+        {
+          "op": "tumble",
+          "count": 4
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "The last 4 Dominoes fall again. Draw 1.",
+      "rarity": "rare",
+      "region": "Varrow Marches",
+      "art": {
+        "motif": "spiral",
+        "hue": 60
+      }
+    },
+    {
+      "id": "expansion1:leaning_giant",
+      "name": "Leaning Stone",
+      "type": "unit",
+      "cost": 4,
+      "power": 6,
+      "health": 8,
+      "keywords": [
+        "expansion1:domino",
+        "tough"
+      ],
+      "text": "Domino: Stun the strongest enemy.",
+      "tumble": [
+        {
+          "op": "stun",
+          "target": "strongest_enemy"
+        }
+      ],
+      "rarity": "rare",
+      "region": "Varrow Marches",
+      "subtypes": [
+        "construct"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 60
+      }
+    },
+    {
+      "id": "expansion1:counting_hill",
+      "name": "Counting Hill",
+      "type": "landmark",
+      "cost": 2,
+      "keywords": [
+        "expansion1:domino"
+      ],
+      "abilities": [
+        {
+          "trigger": "card_tumbles",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "random_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When a Domino falls again: Grant a random ally +1|+1.",
+      "rarity": "rare",
+      "region": "Varrow Marches",
+      "art": {
+        "motif": "spiral",
+        "hue": 60
+      }
+    },
+    {
+      "id": "expansion1:just_one_push",
+      "name": "Just One Push",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "keywords": [
+        "expansion1:domino"
+      ],
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "tumble",
+          "count": 2
+        }
+      ],
+      "text": "Draw 1. The last 2 Dominoes fall again.",
+      "champion_spell_of": "expansion1:dominy",
+      "rarity": "epic",
+      "region": "Varrow Marches",
+      "art": {
+        "motif": "spiral",
+        "hue": 60
+      }
+    },
+    {
+      "id": "expansion1:slate_runner",
+      "name": "Slate Runner",
+      "type": "unit",
+      "cost": 1,
+      "power": 5,
+      "health": 4,
+      "keywords": [
+        "expansion1:domino"
+      ],
+      "text": "Domino: Grant your strongest ally +2|+0.",
+      "tumble": [
+        {
+          "op": "buff",
+          "target": "strongest_ally",
+          "power": 2,
+          "health": 0,
+          "duration": "permanent"
+        }
+      ],
+      "rarity": "common",
+      "region": "Varrow Marches",
+      "subtypes": [
+        "mage"
+      ],
+      "support_of": "expansion1:champ_dominy",
+      "art": {
+        "motif": "spiral",
+        "hue": 60
+      }
+    },
+    {
+      "id": "expansion1:clack",
+      "name": "Clack",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "keywords": [
+        "expansion1:domino"
+      ],
+      "effects": [
+        {
+          "op": "create",
+          "card": "expansion1:standing_tile"
+        }
+      ],
+      "text": "Create a Standing Tile. Domino: Heal your Nexus 2.",
+      "tumble": [
+        {
+          "op": "heal",
+          "target": "own_nexus",
+          "amount": 2
+        }
+      ],
+      "rarity": "common",
+      "region": "Varrow Marches",
+      "support_of": "expansion1:champ_dominy",
+      "art": {
+        "motif": "spiral",
+        "hue": 60
+      }
+    },
+    {
+      "id": "expansion1:quarry_ox",
+      "name": "Quarry Ox",
+      "type": "unit",
+      "cost": 3,
+      "power": 6,
+      "health": 7,
+      "keywords": [
+        "expansion1:domino"
+      ],
+      "text": "Domino: Grant all allies +0|+1.",
+      "tumble": [
+        {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 0,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "rarity": "common",
+      "region": "Varrow Marches",
+      "subtypes": [
+        "beast"
+      ],
+      "support_of": "expansion1:champ_dominy",
+      "art": {
+        "motif": "spiral",
+        "hue": 60
+      }
+    },
+    {
+      "id": "expansion1:gravel_slide",
+      "name": "Gravel Slide",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "keywords": [
+        "expansion1:domino"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 3
+        }
+      ],
+      "text": "Deal 3 to an enemy. Domino: Deal 1 to all enemies.",
+      "tumble": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 1
+        }
+      ],
+      "rarity": "rare",
+      "region": "Varrow Marches",
+      "support_of": "expansion1:champ_dominy",
+      "art": {
+        "motif": "spiral",
+        "hue": 60
+      }
+    },
+    {
+      "id": "expansion1:stone_reader",
+      "name": "Stone Reader",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 7,
+      "abilities": [
+        {
+          "trigger": "card_tumbles",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When a Domino falls again: I get +1|+1.",
+      "rarity": "rare",
+      "region": "Varrow Marches",
+      "subtypes": [
+        "mage"
+      ],
+      "support_of": "expansion1:champ_dominy",
+      "art": {
+        "motif": "spiral",
+        "hue": 60
+      }
+    },
+    {
+      "id": "expansion1:second_thought",
+      "name": "Second Thought",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "keywords": [
+        "expansion1:domino"
+      ],
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 2
+        }
+      ],
+      "text": "Draw 2. Domino: Grant your weakest ally Tough.",
+      "tumble": [
+        {
+          "op": "grant_keyword",
+          "target": "weakest_ally",
+          "keyword": "tough",
+          "duration": "permanent"
+        }
+      ],
+      "rarity": "common",
+      "region": "Varrow Marches",
+      "support_of": "expansion1:champ_dominy",
+      "art": {
+        "motif": "spiral",
+        "hue": 60
+      }
+    },
+    {
+      "id": "expansion1:avalanche_goat",
+      "name": "Avalanche Goat",
+      "type": "unit",
+      "cost": 2,
+      "power": 5,
+      "health": 4,
+      "keywords": [
+        "expansion1:domino"
+      ],
+      "text": "Domino: Deal 1 to the enemy Nexus.",
+      "tumble": [
+        {
+          "op": "damage",
+          "target": "enemy_nexus",
+          "amount": 1
+        }
+      ],
+      "rarity": "common",
+      "region": "Varrow Marches",
+      "subtypes": [
+        "beast"
+      ],
+      "support_of": "expansion1:champ_dominy",
+      "art": {
+        "motif": "spiral",
+        "hue": 60
+      }
+    },
+    {
+      "id": "expansion1:the_first_stone",
+      "name": "The First Stone",
+      "type": "landmark",
+      "cost": 3,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:standing_tile"
+            },
+            {
+              "op": "add_counter",
+              "counter": "tumbles",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Create a Standing Tile. Your Dominoes count 1 more.",
+      "rarity": "common",
+      "region": "Varrow Marches",
+      "support_of": "expansion1:champ_dominy",
+      "art": {
+        "motif": "spiral",
+        "hue": 60
+      }
+    },
+    {
+      "id": "expansion1:the_last_stone",
+      "name": "The Last Stone",
+      "type": "unit",
+      "cost": 7,
+      "power": 10,
+      "health": 12,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "tumble",
+              "count": 10
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Every Domino you played this round falls again.",
+      "own_big_unit": true,
+      "rarity": "epic",
+      "region": "Varrow Marches",
+      "subtypes": [
+        "construct"
+      ],
+      "support_of": "expansion1:champ_dominy",
+      "art": {
+        "motif": "spiral",
+        "hue": 60
+      }
+    },
+    {
+      "id": "expansion1:fence_leaper",
+      "name": "Fence Leaper",
+      "type": "unit",
+      "cost": 2,
+      "power": 4,
+      "health": 3,
+      "keywords": [
+        "expansion1:domino"
+      ],
+      "text": "Domino: Grant a random ally +1|+1.",
+      "tumble": [
+        {
+          "op": "buff",
+          "target": "random_ally",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Varrow Marches",
+      "subtypes": [
+        "soldier"
+      ],
+      "art": {
+        "motif": "spiral",
+        "hue": 60
+      }
+    },
+    {
+      "id": "expansion1:knock_on",
+      "name": "Knock-On",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "keywords": [
+        "expansion1:domino"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        }
+      ],
+      "text": "Deal 2 to an enemy. Domino: Deal 1 to the weakest enemy.",
+      "tumble": [
+        {
+          "op": "damage",
+          "target": "weakest_enemy",
+          "amount": 1
+        }
+      ],
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Varrow Marches",
+      "art": {
+        "motif": "spiral",
+        "hue": 60
+      }
+    }
+  ]
+}

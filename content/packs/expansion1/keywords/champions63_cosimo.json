@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "expansion1:bribe",
+      "name": "Bribe",
+      "text": "Bribe N: When you play me, you pay N gold from your purse, if you have it, and my Bribe effect happens too.",
+      "ai_value": 0.0,
+      "board_fx": "gilded_thin"
+    }
+  ]
+}

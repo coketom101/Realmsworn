@@ -213,6 +213,60 @@
       ]
     },
     {
+      "id": "expansion1:sig_averil",
+      "name": "Hammer of Spent Years",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_averil",
+      "archetype": "star_signature",
+      "text": "+3|+2 and Lifesteal. Attack: Charge your Ultimate 15%.",
+      "power": 3,
+      "health": 2,
+      "keywords": [
+        "lifesteal"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "charge_ultimate",
+              "amount": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:sig_berengar",
+      "name": "Mason's Great Maul",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_berengar",
+      "archetype": "star_signature",
+      "text": "+3|+3 and Tough. Attack: Your Nexus gets +1 Power.",
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "arm_nexus",
+              "power": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "expansion1:sig_brannoc",
       "name": "Coal Gauntlet",
       "rarity": "legendary",
@@ -394,6 +448,39 @@
       ]
     },
     {
+      "id": "expansion1:sig_cosimo",
+      "name": "Signet of Good Conduct",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_cosimo",
+      "archetype": "star_signature",
+      "text": "+2|+3 and SpellShield. When you pay a Bribe: Heal your Nexus 2.",
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "bribed"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "expansion1:sig_cyrene",
       "name": "Silver Quill of Judgement",
       "rarity": "legendary",
@@ -518,6 +605,34 @@
       ]
     },
     {
+      "id": "expansion1:sig_dominy",
+      "name": "Pocket Waystone",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_dominy",
+      "archetype": "star_signature",
+      "text": "+2|+3 and SpellShield. Attack: The last 2 Dominoes fall again.",
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "tumble",
+              "count": 2,
+              "newest": true
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "expansion1:sig_dorrit",
       "name": "Silvered Lens",
       "rarity": "legendary",
@@ -567,6 +682,33 @@
               "op": "recruit",
               "count": 1,
               "max_cost": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:sig_eirlys",
+      "name": "Circlet of Both Courts",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_eirlys",
+      "archetype": "star_signature",
+      "text": "+1|+4 and Tough. When you change thrones: Draw 1.",
+      "power": 1,
+      "health": 4,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "throne_changed",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
             }
           ]
         }
@@ -679,6 +821,33 @@
           "effects": [
             {
               "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:sig_gudrun",
+      "name": "Gate-Iron Pauldrons",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_gudrun",
+      "archetype": "star_signature",
+      "text": "+3|+3 and Tough. Strike: Batter 1.",
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_strike",
+          "effects": [
+            {
+              "op": "batter",
               "amount": 1
             }
           ]
@@ -1257,6 +1426,33 @@
       ]
     },
     {
+      "id": "expansion1:sig_maddoc",
+      "name": "Great Curved Horn",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_maddoc",
+      "archetype": "star_signature",
+      "text": "+2|+3 and Overwhelm. Attack: Your beasts climb 2.",
+      "power": 2,
+      "health": 3,
+      "keywords": [
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "climb",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "expansion1:sig_maelis",
       "name": "Fog-Grey Veil",
       "rarity": "legendary",
@@ -1419,6 +1615,40 @@
               "op": "heal",
               "target": "self",
               "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:sig_mudge",
+      "name": "A Boot, Slightly Digested",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_mudge",
+      "archetype": "star_signature",
+      "text": "+1|+3 and Regeneration. Strike: Shuffle a Dollop into your deck.",
+      "power": 1,
+      "health": 3,
+      "keywords": [
+        "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_strike",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:dollop",
+              "side": "own",
+              "count": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "dollops",
+              "amount": 1
             }
           ]
         }
@@ -1612,6 +1842,33 @@
               "health": 1,
               "duration": "permanent",
               "with_keyword": "expansion1:partners"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:sig_osbert",
+      "name": "The Two-Ended Brush",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_osbert",
+      "archetype": "star_signature",
+      "text": "+2|+2 and Elusive. Attack: Rewrite a card at random.",
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "rewrite",
+              "rewrite": "any"
             }
           ]
         }
@@ -2470,6 +2727,34 @@
               "op": "add_counter",
               "counter": "overclocks",
               "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:sig_wendell",
+      "name": "Garden Fork, Bent",
+      "rarity": "legendary",
+      "applies_to": [
+        "champion"
+      ],
+      "champion": "expansion1:champ_wendell",
+      "archetype": "star_signature",
+      "text": "+2|+4 and Regeneration. Block: Gain 2 Temper.",
+      "power": 2,
+      "health": 4,
+      "keywords": [
+        "regeneration"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "rage",
+              "amount": 2
             }
           ]
         }

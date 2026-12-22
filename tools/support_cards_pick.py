@@ -30,7 +30,8 @@ def champion_files():
 def big_units():
     """A champion's own big units (tools/big_units_signature.py) are its cards, not support cards it brings along."""
     import big_units_signature
-    return {d.card for d in big_units_signature.designs()}
+    own = {d.card for d in big_units_signature.designs()}
+    return own | {cid for cid, c in card_curve.Db().cards.items() if c.get("own_big_unit")}
 
 
 def picks():

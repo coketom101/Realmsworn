@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "expansion1:sodden",
+      "name": "Sodden",
+      "text": "Sodden: When summoned, I get +1|+1 for each Dollop in your deck. When another goes in: I get +1|+1.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": {
+                "copies_in_deck": "expansion1:dollop"
+              },
+              "health": {
+                "copies_in_deck": "expansion1:dollop"
+              },
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "card_shuffled_in",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "expansion1:dollop"
+            }
+          ]
+        }
+      ],
+      "ai_value": 2.0,
+      "board_fx": "tide"
+    }
+  ]
+}

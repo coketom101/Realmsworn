@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "expansion1:two_thrones",
+      "name": "Two Thrones",
+      "text": "You have two Nexuses, the Stone Throne and the Glass Throne, and sit on one. Change once a round. You lose when both fall.",
+      "ai_value": 0.0,
+      "board_fx": "ward"
+    }
+  ]
+}

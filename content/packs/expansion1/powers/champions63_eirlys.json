@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_eirlys_1",
+      "name": "Practised Steps",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_eirlys",
+      "text": "Game Start: Add 1 throne change toward my level-up. When you change thrones: Grant your weakest ally +2|+2.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "thrones_changed",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "throne_changed",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_eirlys_2",
+      "name": "A Door in the Ice",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_eirlys",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Step Through, or your Step Through in hand costs 1 less.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:step_through",
+              "improve_cost": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_eirlys_3",
+      "name": "Court in Session",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_eirlys",
+      "text": "Round Start: On the Stone Throne, heal your Nexus 3. On the Glass Throne, deal 1 to all enemies.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3,
+              "conditions": [
+                {
+                  "type": "on_throne",
+                  "seat": 1
+                }
+              ]
+            },
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "on_throne",
+                  "seat": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_eirlys_4",
+      "name": "Never the Same Chair",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_eirlys",
+      "text": "Round End: Change thrones.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "change_throne"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_eirlys_5",
+      "name": "Circlet of Ice and Stone",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_eirlys",
+      "text": "Eirlys carries Circlet of Both Courts (+1|+4, Tough). When you change thrones: Grant your champions +2|+2.",
+      "abilities": [
+        {
+          "trigger": "throne_changed",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_eirlys_6",
+      "name": "Long Live Both Queens",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_eirlys",
+      "text": "When a throne falls: It stands again at half health. Kill the strongest enemy.",
+      "abilities": [
+        {
+          "trigger": "throne_falls",
+          "effects": [
+            {
+              "op": "heal_throne",
+              "amount": {
+                "div": [
+                  {
+                    "nexus_max": "own"
+                  },
+                  2
+                ]
+              },
+              "raise": true
+            },
+            {
+              "op": "kill",
+              "target": "strongest_enemy"
+            }
+          ],
+          "restriction": {
+            "per_game": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "expansion1:power_the_second_chair",
+      "name": "The Second Chair",
+      "rarity": "rare",
+      "kind": "level_power",
+      "champion": "expansion1:champ_eirlys",
+      "text": "Game Start: Raise the Glass Throne, a second Nexus with 50% of your health.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "second_throne",
+              "percent": 50
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_eirlys",
+      "name": "Who Sits Twice (starter)",
+      "champion": "expansion1:eirlys",
+      "format": "starter",
+      "cards": {
+        "expansion1:eirlys": 2,
+        "expansion1:the_other_side": 2,
+        "expansion1:mirror_page": 2,
+        "expansion1:stone_guard": 2,
+        "expansion1:glass_guard": 2,
+        "expansion1:step_through": 2,
+        "expansion1:twice_sworn": 2,
+        "expansion1:stabbed_chair": 1,
+        "expansion1:shard_courtier": 2,
+        "expansion1:granite_courtier": 2,
+        "expansion1:the_tower_below": 1
+      }
+    }
+  ]
+}

@@ -1781,6 +1781,26 @@
     "Sing louder. Something's singing back."
    ]
   },
+  "expansion1:averil": {
+   "champion": "expansion1:champ_averil",
+   "name": "Averil Nightsend",
+   "play": [
+    "One more shot in the cannon. It'll hold."
+   ],
+   "level": [
+    "Midnight can wait. I'm still working."
+   ]
+  },
+  "expansion1:berengar": {
+   "champion": "expansion1:champ_berengar",
+   "name": "Berengar Keystone",
+   "play": [
+    "Wipe your feet."
+   ],
+   "level": [
+    "I have stood still long enough."
+   ]
+  },
   "expansion1:brannoc": {
    "champion": "expansion1:champ_brannoc",
    "name": "Brannoc Emberjaw",
@@ -1851,6 +1871,16 @@
     "Together, we rule."
    ]
   },
+  "expansion1:cosimo": {
+   "champion": "expansion1:champ_cosimo",
+   "name": "Cosimo Marl",
+   "play": [
+    "Put your purse away, friend. Oh, it's mine."
+   ],
+   "level": [
+    "Everyone has a price. Yours was a bargain."
+   ]
+  },
   "expansion1:cyrene": {
    "champion": "expansion1:champ_cyrene",
    "name": "Cyrene Stillword",
@@ -1891,6 +1921,16 @@
     "The last Corrowmark stands!"
    ]
   },
+  "expansion1:dominy": {
+   "champion": "expansion1:champ_dominy",
+   "name": "Dominy Fallstone",
+   "play": [
+    "Shh. You only have to push the first one."
+   ],
+   "level": [
+    "Hear that? That's all of them, on their way."
+   ]
+  },
   "expansion1:dorrit": {
    "champion": "expansion1:champ_dorrit",
    "name": "Dorrit Glasswright",
@@ -1909,6 +1949,16 @@
    ],
    "level": [
     "A whole company from one market crowd!"
+   ]
+  },
+  "expansion1:eirlys": {
+   "champion": "expansion1:champ_eirlys",
+   "name": "Eirlys Highmere",
+   "play": [
+    "Two crowns, one head. Mind which one you strike."
+   ],
+   "level": [
+    "The ice is thin tonight. Come through it."
    ]
   },
   "expansion1:fen": {
@@ -1949,6 +1999,16 @@
    ],
    "level": [
     "The roots run deep, and they rise."
+   ]
+  },
+  "expansion1:gudrun": {
+   "champion": "expansion1:champ_gudrun",
+   "name": "Gudrun Gatefall",
+   "play": [
+    "Nice gate. I'll have the hinges."
+   ],
+   "level": [
+    "Knock, knock. That was me being polite."
    ]
   },
   "expansion1:hadda": {
@@ -2131,6 +2191,16 @@
     "New chapter! Turn the page, quick!"
    ]
   },
+  "expansion1:maddoc": {
+   "champion": "expansion1:champ_maddoc",
+   "name": "Maddoc Oxcall",
+   "play": [
+    "I've called. Now we wait for the ground to shake."
+   ],
+   "level": [
+    "Hear them? Best get off the road."
+   ]
+  },
   "expansion1:maelis": {
    "champion": "expansion1:champ_maelis",
    "name": "Maelis Fogwater",
@@ -2179,6 +2249,16 @@
    ],
    "level": [
     "The Rotwood takes you back."
+   ]
+  },
+  "expansion1:mudge": {
+   "champion": "expansion1:champ_mudge",
+   "name": "Mudge",
+   "play": [
+    "Glub. Room for one more?"
+   ],
+   "level": [
+    "There is rather a lot of me now. Sorry. Glub."
    ]
   },
   "expansion1:nim": {
@@ -2239,6 +2319,16 @@
    ],
    "level": [
     "Two hammers, one fire. Stand back."
+   ]
+  },
+  "expansion1:osbert": {
+   "champion": "expansion1:champ_osbert",
+   "name": "Osbert Daub",
+   "play": [
+    "You've spelled that wrong. Hold my ladder."
+   ],
+   "level": [
+    "There. Now it says what I meant."
    ]
   },
   "expansion1:ottavia": {
@@ -2499,6 +2589,16 @@
    ],
    "level": [
     "Overclocked! Everything at double!"
+   ]
+  },
+  "expansion1:wendell": {
+   "champion": "expansion1:champ_wendell",
+   "name": "Wendell Thornapple",
+   "play": [
+    "Mind the seedlings, please."
+   ],
+   "level": [
+    "That... was... my... MARROW."
    ]
   },
   "expansion1:wenna": {

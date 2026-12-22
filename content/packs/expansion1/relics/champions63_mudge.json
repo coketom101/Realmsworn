@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "expansion1:relic_jar_of_original_mud",
+      "name": "Jar of Original Mud",
+      "rarity": "epic",
+      "text": "Mudge only. Game Start: Shuffle 3 Dollops into your deck. Every third round: Summon one.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:dollop",
+              "side": "own",
+              "count": 3
+            },
+            {
+              "op": "add_counter",
+              "counter": "dollops",
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:dollop",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "mod": [
+                      {
+                        "round": true
+                      },
+                      3
+                    ]
+                  },
+                  "op": "==",
+                  "right": 0
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_mudge"
+    }
+  ]
+}

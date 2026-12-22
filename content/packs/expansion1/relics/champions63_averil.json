@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "expansion1:relic_the_white_lock",
+      "name": "The White Lock",
+      "rarity": "epic",
+      "text": "Averil only. When you use your Ultimate: Heal your Nexus 3 and refill 2 mana.",
+      "abilities": [
+        {
+          "trigger": "ultimate_used",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
+            },
+            {
+              "op": "refill_mana",
+              "amount": 2
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_averil"
+    }
+  ]
+}

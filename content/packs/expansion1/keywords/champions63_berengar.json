@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "expansion1:living_keep",
+      "name": "Living Keep",
+      "text": "Living Keep: Your Nexus has Power. It strikes back at units that strike it, and strikes the weakest enemy when you attack.",
+      "ai_value": 0.0,
+      "board_fx": "stone"
+    }
+  ]
+}

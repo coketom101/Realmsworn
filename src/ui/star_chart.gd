@@ -85,10 +85,9 @@ func _place():
 		var b = buttons[id]
 		b.caption_above = plan["above"].get(id, false)
 		b.position = points[id] - b.center()
-		if UITheme.phone_pages:
-			# Phone layout: the chart is short, so a bonus star outside the orbit is kept inside it.
-			var room = area() - b.get_combined_minimum_size().max(b.size)
-			b.position = b.position.clamp(Vector2.ZERO, room.max(Vector2.ZERO))
+		# a bonus star outside the orbit is kept inside a short chart (phones, and 800 px windows)
+		var room = area() - b.get_combined_minimum_size().max(b.size)
+		b.position = b.position.clamp(Vector2.ZERO, room.max(Vector2.ZERO))
 	queue_redraw()
 
 # Where everything goes in a chart of this size: {"points": {id: centre}, "above": {id: caption above the orb},
@@ -259,7 +258,7 @@ func _draw_portrait(rect: Rect2):
 			draw_polyline(o2, Color(col, 0.8), 1.4, true)
 
 func _draw_plate(rect: Rect2):
-	var font = UITheme.display(700, 2)
+	var font = UITheme.ui_font(600, 2)
 	if font == null:
 		font = get_theme_default_font()
 	var title = champ_name.get_slice(",", 0).to_upper()

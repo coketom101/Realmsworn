@@ -5,6 +5,44 @@ extends RefCounted
 # (main.ask_abandon_run) from the home screen, the adventure map and the battle menu.
 const UITheme = preload("res://src/ui/ui_theme.gd")
 
+# The dark behind a panel covers the whole window (the navigation bar and the edge margins too), wherever the panel's
+# own shade was laid out, and the panel itself swells in instead of appearing at once (modern UI, 2026-12-22).
+class Cover extends Control:
+	var dark = Color(0.004, 0.006, 0.03, 0.74)
+	func _init():
+		name = "Cover"
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		show_behind_parent = true
+	func _draw():
+		var full = get_viewport_rect().size if is_inside_tree() else Vector2(1280, 800)
+		draw_rect(Rect2(-global_position, full), dark)
+
+const RISE = 0.18
+static func dress(shade: ColorRect, box: Control):
+	var cover = Cover.new()
+	cover.dark = Color(cover.dark, max(shade.color.a, 0.5))
+	shade.color = Color(0, 0, 0, 0)
+	shade.add_child(cover)
+	shade.move_child(cover, 0)
+	box.add_theme_stylebox_override("panel", modal_box())
+	if not shade.is_inside_tree() or UITheme.reduced_motion:
+		return
+	shade.modulate.a = 0.0
+	box.scale = Vector2(0.94, 0.94)
+	var grow = func(): box.pivot_offset = box.size / 2.0
+	box.resized.connect(grow)
+	var t = shade.create_tween().set_parallel(true)
+	t.tween_property(shade, "modulate:a", 1.0, RISE).set_trans(Tween.TRANS_SINE)
+	t.tween_property(box, "scale", Vector2.ONE, RISE * 1.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+static func modal_box() -> StyleBoxFlat:
+	var s = UITheme.box(Color("#121935"), UITheme.HAIR_BRIGHT, 1, 16)
+	s.shadow_color = Color(0, 0, 0, 0.6)
+	s.shadow_size = 40
+	s.shadow_offset = Vector2(0, 12)
+	s.set_content_margin_all(26)
+	return s
+
 # ui: main (for its label and button helpers); name: the panel's node name (one open at a time per name).
 static func open(ui, panel_name, title, text, yes_text, no_text, on_yes) -> Control:
 	var old = ui.screen_root.find_child(panel_name, true, false)
@@ -37,8 +75,8 @@ static func open(ui, panel_name, title, text, yes_text, no_text, on_yes) -> Cont
 	shade.add_child(centre)
 	var box = PanelContainer.new()
 	box.mouse_filter = Control.MOUSE_FILTER_STOP
-	box.add_theme_stylebox_override("panel", UITheme.glow_box(Color(0.03, 0.04, 0.12, 0.98), UITheme.GOLD, Color(UITheme.GOLD, 0.25), 1, 12, 22))
 	centre.add_child(box)
+	dress(shade, box)
 	var v = VBoxContainer.new()
 	v.add_theme_constant_override("separation", 14)
 	box.add_child(v)

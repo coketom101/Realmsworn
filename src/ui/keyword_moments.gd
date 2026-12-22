@@ -492,7 +492,7 @@ class Badge extends Control:
 		draw_circle(c, 34, Color(0.03, 0.04, 0.1, 0.85))
 		draw_circle(c, 40, Color(color, 0.16))
 		draw_arc(c, 34, 0, TAU, 40, Color(color, 0.95), 2.5, true)
-		var font = UITheme.display(800, 1)
+		var font = UITheme.ui_font(600, 1)
 		if font == null:
 			font = get_theme_default_font()
 		if icon != null:

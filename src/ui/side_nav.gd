@@ -22,9 +22,8 @@ static func build(ui, parent, entries, active, active_kid = "") -> Dictionary:
 	panel.name = "SideNav"
 	panel.custom_minimum_size.x = PHONE_NAV_W if UITheme.phone_pages else NAV_W
 	var sb = StyleBoxFlat.new()
-	sb.bg_color = Color(0.015, 0.02, 0.07, 0.72)
-	sb.border_color = Color(UITheme.GOLD, 0.28)
-	sb.border_width_right = 1
+	sb.bg_color = UITheme.SURFACE
+	sb.set_corner_radius_all(12)
 	sb.content_margin_left = 6
 	sb.content_margin_right = 8
 	sb.content_margin_top = 8
@@ -73,9 +72,8 @@ static func _strip(ui, parent, entries, active, active_kid) -> Dictionary:
 	var panel = PanelContainer.new()
 	panel.name = "SideNav"
 	var sb = StyleBoxFlat.new()
-	sb.bg_color = Color(0.015, 0.02, 0.07, 0.72)
-	sb.border_color = Color(UITheme.GOLD, 0.28)
-	sb.border_width_bottom = 1
+	sb.bg_color = UITheme.SURFACE
+	sb.set_corner_radius_all(12)
 	sb.content_margin_left = 4
 	sb.content_margin_right = 4
 	sb.content_margin_top = 4
@@ -135,7 +133,7 @@ static func strip_tab(b, on, kid = false):
 	strip_button(b)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var f = UITheme.display(700 if on else 500, 1)
+	var f = UITheme.ui_font(600 if on else 400, 1)
 	if f != null:
 		b.add_theme_font_override("font", f)
 	for name in ["normal", "pressed", "focus", "disabled", "hover", "hover_pressed"]:
@@ -167,10 +165,10 @@ static func row(ui, parent, text, on, callback, kid = false) -> Button:
 		strip_button(b)   # a row in an upright strip or its foot is as wide as its words ("Champion page" showed "CH")
 	# a long name (ACCESSIBILITY on phones) closes up its letters rather than end in "..." (UI pass 10)
 	var tight = str(text).length() >= (12 if UITheme.phone_pages else 15)   # (PC: COSMETICS (8 NEW))
-	var f = UITheme.display(700 if on else 500, 1 if tight else 2)
+	var f = UITheme.ui_font(600 if on else 400, 0 if tight else 1)
 	if f != null:
 		b.add_theme_font_override("font", f)
-	b.add_theme_font_size_override("font_size", UITheme.fs((12 if kid else 14) if tight else (13 if kid else 15)))
+	b.add_theme_font_size_override("font_size", UITheme.fs((14 if kid else 15) if tight else (15 if kid else 17)))
 	var colour = UITheme.GOLD_BRIGHT if on else (UITheme.DIM if kid else UITheme.TEXT)
 	for c in ["font_color", "font_pressed_color", "font_focus_color"]:
 		b.add_theme_color_override(c, colour)
@@ -180,6 +178,7 @@ static func row(ui, parent, text, on, callback, kid = false) -> Button:
 	st.bg_color = Color(UITheme.GOLD, 0.12) if on else Color(0, 0, 0, 0)
 	st.border_color = UITheme.GOLD if on else Color(0, 0, 0, 0)
 	st.border_width_left = 3
+	st.set_corner_radius_all(8)
 	st.content_margin_left = 26 if kid else 12
 	st.content_margin_right = 6
 	st.content_margin_top = 2
@@ -218,7 +217,7 @@ class Badge extends Control:
 		sb.bg_color = UITheme.GOLD
 		sb.set_corner_radius_all(int(size.y / 2.0))
 		draw_style_box(sb, r)
-		var f = UITheme.display(800, 0)
+		var f = UITheme.ui_font(600, 0)
 		if f == null:
 			f = ThemeDB.fallback_font
 		var fs = 12

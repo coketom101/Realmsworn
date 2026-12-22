@@ -49,7 +49,7 @@ func _initialize():
 		[30, func(): _press("HomeTileChampions")],
 		[45, func(): ui.screenshot_setup("champion_relics")],
 		[80, func(): ui.screenshot_setup("champion_prestige")],
-		[75, func(): ui.menus.go_home()],
+		[75, func(): ui.show_menu()],
 		[30, func(): _press("HomeTilePlay")],
 		[55, func(): ui.menus.world_map().open_place("crimson_reach")],
 		[75, func(): ui.menus.world_map().set_map("beyond_realms")],

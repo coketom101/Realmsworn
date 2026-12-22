@@ -146,7 +146,7 @@ class RoundPortrait extends Button:
 			var b = c + Vector2(0, r + 2)
 			draw_circle(b, 13, Color(0.02, 0.03, 0.09))
 			draw_arc(b, 13, 0, TAU, 24, UITheme.GOLD, 2.0, true)
-			var font = UITheme.display(700, 0)
+			var font = UITheme.ui_font(600, 0)
 			if font == null:
 				font = get_theme_default_font()
 			var t = str(level)
@@ -448,7 +448,7 @@ static func trial_section(screens, n, t) -> Control:
 	var b = screens.ui._add_button(row, "TRIAL TAKEN: UNDO" if t["taken"] else "TAKE THE TRIAL", toggle_trial.bind(screens, str(n["id"])))
 	b.name = "TrialToggle"
 	if not t["taken"]:
-		UITheme.primary(b)
+		UITheme.pick(b)
 	b.tooltip_text = "The enemy gains this effect for this battle; win it for %d extra gold. Your choice stays until you go in." % int(t["gold"])
 	return box
 

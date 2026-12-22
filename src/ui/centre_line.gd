@@ -76,7 +76,7 @@ func _draw():
 	draw_line(Vector2(0, y - t * 0.3), Vector2(w, y - t * 0.3), Color(1.0, 0.89, 0.65, 0.55), 1.0)
 	if lit:
 		draw_line(Vector2(0, y), Vector2(w, y), Color(UITheme.GOLD_BRIGHT, 0.18), 12.0)
-	var font = UITheme.display(700, 4)
+	var font = UITheme.ui_font(600, 4)
 	if font == null:
 		font = get_theme_default_font()
 	if round_num < 1:

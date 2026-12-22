@@ -93,7 +93,7 @@ func show(page):
 		vb.add_theme_stylebox_override(st, flat)
 	var lv = OptionButton.new()
 	lv.name = "BotLevel"
-	var f = UITheme.display(700, 2)
+	var f = UITheme.ui_font(600, 2)
 	if f != null:
 		lv.add_theme_font_override("font", f)
 	lv.add_theme_font_size_override("font_size", UITheme.fs(13))

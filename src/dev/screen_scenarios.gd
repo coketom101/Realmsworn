@@ -675,9 +675,18 @@ func screenshot_setup(scenario):
 				ui.menus.show_constellation(vid, ui.menus.show_champions.bind(vid))
 			else:
 				ui.menus.show_champions(vid)
-		"home_fresh", "home_collection":   # the PoC-style home with no saved run, and with Collection open
+		"create":   # the making tools as picture tiles
+			ui.menus.show_create()
+		"notices":   # pop-up notices over a page, with the keyboard's key hints
+			ui.menus.show_champions("base:champ_veyra")
+			ui.shell.show_keys(true)
+			if ui.toasts != null:
+				for n in [ui.toasts.quest_notice(ui.goals.achievements()[0]), {"kind": "quest", "title": "QUEST COMPLETE", "line": "Win 3 adventures", "go": "quests", "icon": "coin"},
+						{"kind": "champion", "title": "CHAMPION UNLOCKED", "line": "Ysolde, Rime Oracle", "go": "champion", "id": "base:champ_ysolde", "icon": "star"}]:
+					ui.toasts.waiting.append(n)
+				ui.toasts._next()
+		"home_fresh":   # the home with no saved run
 			ui.saves.delete_run(ui.PROFILE)
-			ui.menus.menu_group = "collection" if scenario == "home_collection" else ""
 			ui.menus.show_menu()
 		"world_map", "world_map_panel", "world_map_beyond", "run_code":
 			ui.progression.add_xp("base:champ_veyra", 2500)
@@ -784,8 +793,7 @@ func screenshot_setup(scenario):
 			ui.menus.show_adventures()
 		"adventure_pick":
 			ui.menus.show_adventure_champions("base:adv_frostmere")
-		"menu_open", "menu_exit":
-			ui.menus.menu_group = "collection" if scenario == "menu_open" else ""
+		"menu_exit":
 			ui.menus.show_menu()
 			if scenario == "menu_exit":
 				ui.menus.open_exit_confirm()

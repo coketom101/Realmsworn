@@ -38,12 +38,17 @@ func apply_edges():
 		if win.x > 0:
 			scale = ui.get_viewport().get_visible_rect().size.x / float(win.x)
 	var m = SettingsModel.edge_margins(settings, safe, win, scale, UITheme.touch)
-	if m == ui.edge_margins and ui.screen_root.get_theme_constant("margin_left") == m[0]:
-		return
-	ui.edge_margins = m
 	var keys = ["margin_left", "margin_top", "margin_right", "margin_bottom"]
+	var same = m == ui.edge_margins
+	for i in range(4):   # the edge margins, and the room of the navigation bar (src/ui/shell.gd)
+		same = same and ui.screen_root.get_theme_constant(keys[i]) == m[i] + ui.shell_inset[i]
+	if same:
+		return
+	if m != ui.edge_margins and ui.shell != null:
+		ui.shell.built_for = ""   # (it keeps clear of a notch: laid out again by the next sync)
+	ui.edge_margins = m
 	for i in range(4):
-		ui.screen_root.add_theme_constant_override(keys[i], m[i])
+		ui.screen_root.add_theme_constant_override(keys[i], m[i] + ui.shell_inset[i])
 
 # The window mode to use: the saved choice, else full screen for the real game on a PC (Godot's own --windowed
 # switch asks for a window) and a window for tools.

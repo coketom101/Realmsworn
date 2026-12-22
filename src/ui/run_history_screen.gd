@@ -169,7 +169,7 @@ func _row(list, r):
 	badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var is_open = int(r.get("time", 0)) == open_time
 	var b = ui._add_button(row, "Hide" if is_open else "Recap", toggle.bind(int(r.get("time", 0))))
-	UITheme.primary(b)
+	UITheme.pick(b)
 	b.custom_minimum_size = Vector2(100, 38)
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	if is_open:

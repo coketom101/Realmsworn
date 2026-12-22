@@ -187,7 +187,7 @@ class RemoveMark extends Control:
 			draw_rect(r.grow(2 + i * 2), Color(1.0, 0.45, 0.15, 0.22 - i * 0.05), false, 2.0)
 		draw_rect(r, Color(0.35, 0.02, 0.0, 0.28))
 		# the banner across the lower middle: REMOVE and its price
-		var font = UITheme.display(800, 2)
+		var font = UITheme.ui_font(600, 2)
 		if font == null:
 			font = get_theme_default_font()
 		var band = Rect2(Vector2(0, size.y * 0.42), Vector2(size.x, 34))

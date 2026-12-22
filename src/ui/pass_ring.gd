@@ -186,7 +186,7 @@ func _paint_top(l):
 		l.draw_colored_polygon(tri, Color(0.92, 0.94, 1.0, 0.85 if active else 0.4))
 	# the caption fits the disc at its middle size, so its letters never change size as the disc breathes
 	var disc = _disc_full() * 0.96
-	var font = UITheme.display(800, 1)
+	var font = UITheme.ui_font(600, 1)
 	if font == null:
 		font = get_theme_default_font()
 	var big = r / 66.0

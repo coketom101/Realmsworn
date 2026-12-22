@@ -153,7 +153,7 @@ func _layout(title, drawer = false):
 	if not run().is_over():
 		var back = ui._add_button(top, "Back", ui.show_menu)
 		UITheme.back(back)
-		back.text = "<  SAVE & QUIT" if not upright else "<  QUIT"
+		back.text = "SAVE & QUIT" if not upright else "QUIT"
 		back.custom_minimum_size.x = 150 if not upright else 0
 		back.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	else:
@@ -161,7 +161,7 @@ func _layout(title, drawer = false):
 		var done = ui._add_button(top, "Back", ui.end_run_to_adventures)
 		done.name = "EndRunBack"
 		UITheme.back(done)
-		done.text = "<  ADVENTURES" if not upright else "<  DONE"
+		done.text = "ADVENTURES" if not upright else "DONE"
 		done.custom_minimum_size.x = 150 if not upright else 0
 		done.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	_title_prestige(top)
@@ -294,10 +294,8 @@ static func button_text_w(b, text) -> float:
 
 # The DECK & POWERS button that opens the run panel's drawer, added to `parent` (the title bar, or a finished run's
 # footer on PC).
-func drawer_toggle(parent, gold := true) -> Button:
-	var tog = ui._add_button(parent, "DECK", toggle_drawer)
-	if gold:
-		UITheme.primary(tog)
+func drawer_toggle(parent) -> Button:
+	var tog = ui._add_button(parent, "DECK", toggle_drawer)   # (a plain button: gold is for the page's main action)
 	tog.name = "RunPanelToggle"
 	# sized for the wider of its two texts: the bar is fitted once, and toggle_drawer only swaps the text (2.2
 	# sweep: a bar fitted with HIDE DECK grew 61 px past a 1280-wide window when the drawer closed)
@@ -465,7 +463,7 @@ func _build_sidebar(side):
 	# Everything in the run with pictures: champion, deck cards, powers and relics, items (run_viewer.gd).
 	var all = ui._add_button(side, "VIEW ALL" if UITheme.phone_pages else "VIEW ALL: CARDS, POWERS, ITEMS", ui.open_run_viewer.bind("deck"))
 	all.name = "RunViewerOpen"
-	UITheme.primary(all)
+	UITheme.pick(all)
 	all.tooltip_text = "See every card in your deck, your champion, powers, relics and items, with pictures."
 	side.add_child(UITheme.SectionTitle.new("Details"))
 	# Nothing in this panel may ask for more height than the page has: a panel taller than the screen pushes the
@@ -1660,7 +1658,7 @@ func show_end():
 	page_footer().add_child(foot)
 	foot.add_theme_constant_override("separation", 12)
 	if drawer_mode and drawer_in_footer():
-		var tog = drawer_toggle(foot, false)   # a plain button beside the end buttons: Start a new adventure stays the gold one
+		var tog = drawer_toggle(foot)   # beside the end buttons: Start a new adventure stays the gold one
 		tog.custom_minimum_size.y = 46
 	# Starting a new adventure goes to the adventure list (Thomas, 2026-12-06: it used to end at the main menu);
 	# Play again opens the setup page of this adventure and champion, where relics and stars can change first.

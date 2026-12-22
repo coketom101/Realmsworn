@@ -5,73 +5,15 @@ extends RefCounted
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 
-const RAIL_W = 116
-const PHONE_RAIL_W = 112
-const UPRIGHT_BAR_ROW = 64   # upright phones: the rail is a tab bar of two rows this tall along the foot
-
-# The rail's dark strip with a thin gold edge on the right.
-# `bottom`: the upright phone's tab bar along the foot of the screen, its gold edge on top.
-class Rail extends Control:
-	var bottom = false
-	func _draw():
-		var r = Rect2(Vector2.ZERO, size)
-		draw_polygon(PackedVector2Array([r.position, Vector2(r.end.x, 0), r.end, Vector2(0, r.end.y)]),
-			PackedColorArray([Color(0.02, 0.03, 0.09, 0.94), Color(0.04, 0.05, 0.13, 0.90), Color(0.04, 0.05, 0.13, 0.90), Color(0.02, 0.03, 0.09, 0.94)]))
-		if bottom:
-			draw_line(Vector2(0, 0), Vector2(size.x, 0), Color(UITheme.GOLD, 0.45), 1.0)
-			draw_line(Vector2(0, 3), Vector2(size.x, 3), Color(UITheme.GOLD, 0.12), 1.0)
-			return
-		draw_line(Vector2(size.x - 1, 0), Vector2(size.x - 1, size.y), Color(UITheme.GOLD, 0.45), 1.0)
-		draw_line(Vector2(size.x - 4, 0), Vector2(size.x - 4, size.y), Color(UITheme.GOLD, 0.12), 1.0)
-
-# One rail entry: a drawn icon over a short caption. The open section glows gold with a bar on its left edge; a
-# number badge (quests to claim) sits on the icon's top right.
-class RailButton extends Button:
-	var icon_kind = "home"
-	var caption = ""
-	var chosen = false
-	var badge = 0
-	var hover_sound = Callable()
-	func setup_rail(kind, cap, h) -> Button:
-		icon_kind = kind
-		caption = cap
-		text = ""
-		flat = true
-		focus_mode = Control.FOCUS_NONE
-		tooltip_text = cap.capitalize()
-		custom_minimum_size = Vector2(0, h)
-		set_meta("compact", true)
-		mouse_entered.connect(queue_redraw)
-		mouse_exited.connect(queue_redraw)
-		mouse_entered.connect(func():
-			if hover_sound.is_valid():
-				hover_sound.call())
-		return self
-	func _draw():
-		var hot = is_hovered() or chosen
-		if chosen:
-			draw_rect(Rect2(Vector2(6, 4), Vector2(size.x - 14, size.y - 8)), Color(UITheme.GOLD, 0.10))
-			draw_rect(Rect2(Vector2(0, 8), Vector2(4, size.y - 16)), UITheme.GOLD)
-		var col = UITheme.GOLD_BRIGHT if hot else Color(0.78, 0.70, 0.52, 0.92)
-		var font = UITheme.display(700, 2)
-		if font == null:
-			font = get_theme_default_font()
-		var fsz = UITheme.fs(11) if not UITheme.phone_pages else 13
-		var text_h = fsz + 4
-		var icon_box = min(size.y - text_h - 10, 34.0)
-		var c = Vector2(size.x / 2.0 - 2, 6 + icon_box / 2.0 + max(0.0, (size.y - text_h - 10 - icon_box) / 2.0))
-		RailIcons.draw(self, icon_kind, c, icon_box * 0.5, col)
-		var tw = font.get_string_size(caption, HORIZONTAL_ALIGNMENT_LEFT, -1, fsz).x
-		var ty = size.y - 7
-		draw_string(font, Vector2((size.x - 2 - tw) / 2.0, ty), caption, HORIZONTAL_ALIGNMENT_LEFT, -1, fsz, Color(col, 1.0 if hot else 0.85))
-		if badge > 0:
-			var b = c + Vector2(icon_box * 0.55, -icon_box * 0.45)
-			draw_circle(b, 10, Color("#c0392b"))
-			draw_arc(b, 10, 0, TAU, 20, Color(1, 1, 1, 0.7), 1.2, true)
-			var s = str(badge) if badge < 100 else "99"
-			var bf = get_theme_default_font()
-			var w = bf.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
-			draw_string(bf, b + Vector2(-w / 2.0, 4.5), s, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color.WHITE)
+# Where the pointer is on the window, -1..1 each way from the middle (0 on touch screens): the home screen leans by it.
+static func pointer_lean(c: Control) -> Vector2:
+	if UITheme.touch or not c.is_inside_tree():
+		return Vector2.ZERO
+	var full = c.get_viewport_rect().size
+	var at = c.get_viewport().get_mouse_position()
+	if not Rect2(Vector2.ZERO, full).has_point(at):
+		return Vector2.ZERO
+	return (at / full - Vector2(0.5, 0.5)) * 2.0
 
 # Line icons for the rail, drawn around a centre with a half size r.
 class RailIcons:
@@ -137,78 +79,197 @@ class RailIcons:
 		ci.draw_colored_polygon(pts, Color(0.03, 0.04, 0.1, 0.9))
 		ci.draw_polyline(pts, col, w, true)
 
-# The big picture panel: the picture fills it (cut to cover), a veil rises from the left and the bottom so the words
-# and PLAY read over any picture, and a thin gold rim goes round it.
+# The home picture: it fills the window and drifts slowly (one quad moved, never redrawn), with veils at the left, the
+# top and the foot so the words over it read on any painting.
 class Hero extends Control:
+	const DRIFT = 14.0   # pixels it wanders each way; the picture is that much bigger than the window
+	const LEAN = 10.0
+	const LAP = 36.0     # seconds for one round
 	var art_file = ""
-	func _ready():
-		resized.connect(queue_redraw)
+	var moves = false
+	var pic = Picture.new()
+	var veil = Veil.new()
+	var _t = 0.0
+	var _lean = Vector2.ZERO
+	func _init():
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
 		clip_contents = true
-	func _draw():
-		var rect = Rect2(Vector2.ZERO, size)
-		var body = StyleBoxFlat.new()
-		body.bg_color = Color("#0a0f26")
-		body.set_corner_radius_all(12)
-		draw_style_box(body, rect)
-		var tex = CardWidget.texture_for(self, art_file, size.x) if art_file != "" else null
-		var art = rect.grow(-2)
-		if tex != null:
-			var ts = tex.get_size()
-			var k = max(art.size.x / ts.x, art.size.y / ts.y)
-			var src = art.size / k
-			draw_texture_rect_region(tex, art, Rect2(Vector2((ts.x - src.x) * 0.5, (ts.y - src.y) * 0.4), src))
-		var dark = Color(0.02, 0.03, 0.09, 0.92)
-		var mid = art.position.x + art.size.x * 0.55
-		draw_polygon(PackedVector2Array([art.position, Vector2(mid, art.position.y), Vector2(mid, art.end.y), Vector2(art.position.x, art.end.y)]),
-			PackedColorArray([Color(dark, 0.75), Color(dark, 0.0), Color(dark, 0.0), Color(dark, 0.9)]))
-		var low = art.position.y + art.size.y * 0.5
-		draw_polygon(PackedVector2Array([Vector2(art.position.x, low), Vector2(art.end.x, low), art.end, Vector2(art.position.x, art.end.y)]),
-			PackedColorArray([Color(dark, 0.0), Color(dark, 0.0), Color(dark, 0.8), Color(dark, 0.95)]))
-		var rim = StyleBoxFlat.new()
-		rim.draw_center = false
-		rim.border_color = Color(UITheme.GOLD, 0.55)
-		rim.set_border_width_all(1)
-		rim.set_corner_radius_all(12)
-		draw_style_box(rim, rect)
+		add_child(pic)
+		add_child(veil)
+	func _ready():
+		pic.art_file = art_file
+		set_process(moves)
+		resized.connect(_fit)
+		_fit()
+	func _fit():
+		var m = Vector2.ONE * (DRIFT + LEAN)
+		pic.size = size + m * 2.0
+		pic.position = -m
+		veil.size = size
+		pic.queue_redraw()
+		veil.queue_redraw()
+	func _process(delta):
+		_t += delta
+		_lean = _lean.lerp(load("res://src/ui/home_parts.gd").pointer_lean(self) * -LEAN, 1.0 - exp(-4.0 * delta))
+		pic.position = Vector2(sin(TAU * _t / LAP), cos(TAU * _t / LAP * 0.7)) * DRIFT + _lean - Vector2.ONE * (DRIFT + LEAN)
 
-# A sub-menu pill along the top: rounded, dark glass, gold when it is the open one.
-static func pill(row, text, callback, chosen = false, tip = "") -> Button:
-	var b = Button.new()
-	b.text = text
-	b.tooltip_text = tip
-	b.focus_mode = Control.FOCUS_NONE
-	b.set_meta("compact", true)
-	var h = 60 if UITheme.phone_pages else 42
-	var upright = UITheme.phone_pages and UITheme.upright   # (upright: the pills wrap under the wordmark)
-	if upright:
-		h = 50
-	b.custom_minimum_size = Vector2(0, h)
-	var f = UITheme.display(700, 3)
-	if f != null:
-		b.add_theme_font_override("font", f)
-	b.add_theme_font_size_override("font_size", (13 if upright else 15) if UITheme.phone_pages else UITheme.fs(14))
-	for st in ["normal", "hover", "pressed"]:
-		var on = chosen or st != "normal"
-		var box = UITheme.glow_box(Color(0.10, 0.08, 0.03, 0.92) if chosen else Color(0.03, 0.05, 0.15, 0.80), Color(UITheme.GOLD, 0.95 if on else 0.45),
-			Color(UITheme.GOLD, 0.25 if on else 0.0), 1, h / 2, 6 if on else 0)
-		box.content_margin_left = (12 if upright else 14) if UITheme.phone_pages else 16
-		box.content_margin_right = box.content_margin_left
-		b.add_theme_stylebox_override(st, box)
-	b.add_theme_color_override("font_color", UITheme.GOLD_BRIGHT if chosen else UITheme.TEXT)
-	b.add_theme_color_override("font_hover_color", UITheme.GOLD_BRIGHT)
-	b.pressed.connect(callback)
-	row.add_child(b)
-	return b
+class Picture extends Control:
+	var art_file = ""
+	# The part of a picture that fills `box` without stretching; `high` is how far down the cut sits (0 top, 1 bottom).
+	static func cover(ts: Vector2, box: Vector2, high = 0.4) -> Rect2:
+		var k = max(box.x / ts.x, box.y / ts.y)
+		var src = box / k
+		return Rect2(Vector2((ts.x - src.x) * 0.5, (ts.y - src.y) * high), src)
+	func _init():
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+	func _draw():
+		var tex = CardWidget.texture_for(self, art_file, size.x) if art_file != "" else null
+		if tex == null:
+			draw_rect(Rect2(Vector2.ZERO, size), Color("#0a0f26"))
+			return
+		draw_texture_rect_region(tex, Rect2(Vector2.ZERO, size), cover(tex.get_size(), size, 0.35))
+
+class Veil extends Control:
+	func _init():
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+	func _shade(r: Rect2, tl, tr, br, bl):
+		var d = Color(0.012, 0.018, 0.06)
+		draw_polygon(PackedVector2Array([r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)]),
+			PackedColorArray([Color(d, tl), Color(d, tr), Color(d, br), Color(d, bl)]))
+	func _draw():
+		_shade(Rect2(0, 0, size.x * 0.62, size.y), 0.70, 0.0, 0.0, 0.82)
+		_shade(Rect2(0, 0, size.x, size.y * 0.22), 0.62, 0.62, 0.0, 0.0)
+		_shade(Rect2(0, size.y * 0.52, size.x, size.y * 0.48), 0.0, 0.0, 0.92, 0.92)
+
+# Your Legend level in a ring of its progress, then currencies as an icon and a number each, in one quiet pill.
+class Purse extends Button:
+	const StatIcon = preload("res://src/ui/stat_icon.gd")
+	var level = 1
+	var frac = 0.0
+	func setup(lvl, f, rows):
+		level = lvl
+		frac = clampf(f, 0.0, 1.0)
+		set_meta("compact", true)
+		var h = 48 if UITheme.phone_pages else 42
+		for st in ["normal", "hover", "pressed", "focus", "disabled", "hover_pressed"]:
+			var s = UITheme.box(Color(0.02, 0.03, 0.09, 0.72) if st != "hover" else Color(0.10, 0.13, 0.28, 0.92), UITheme.HAIR_BRIGHT, 1, h / 2)
+			add_theme_stylebox_override(st, s)
+		var row = HBoxContainer.new()
+		row.name = "PurseRow"
+		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_theme_constant_override("separation", 5)
+		add_child(row)
+		row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		row.offset_left = h + 8
+		row.offset_right = -14
+		var wide = h + 8.0 + 14.0
+		var font = UITheme.ui_font(500, 0)
+		var fsz = UITheme.fs(15)
+		for r in rows:
+			if row.get_child_count() > 0:
+				var gap = Control.new()
+				gap.custom_minimum_size.x = 8
+				gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				row.add_child(gap)
+				wide += 8 + 10
+			row.add_child(StatIcon.make(r["icon"], 17))
+			var l = Label.new()
+			l.text = r["text"]
+			l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			if font != null:
+				l.add_theme_font_override("font", font)
+			l.add_theme_font_size_override("font_size", fsz)
+			l.add_theme_color_override("font_color", UITheme.TEXT)
+			row.add_child(l)
+			wide += 17 + 5 + (font if font != null else ThemeDB.fallback_font).get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fsz).x
+		custom_minimum_size = Vector2(ceil(wide), h)
+	func _draw():
+		var r = size.y / 2.0
+		var c = Vector2(r, r)
+		draw_circle(c, r - 4, Color("#141b3a"))
+		draw_arc(c, r - 5, 0, TAU, 40, Color(1, 1, 1, 0.14), 3.0, true)
+		draw_arc(c, r - 5, -PI / 2, -PI / 2 + TAU * frac, 40, UITheme.GOLD, 3.0, true)
+		var f = UITheme.ui_font(600, 0)
+		if f == null:
+			f = ThemeDB.fallback_font
+		var s = str(level)
+		var fsz = 17
+		var w = f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, fsz).x
+		draw_string(f, c + Vector2(-w / 2.0, fsz * 0.38), s, HORIZONTAL_ALIGNMENT_LEFT, -1, fsz, UITheme.GOLD_BRIGHT)
+
+# A place as a big picture: the painting fills the tile, a title and a line stand at its foot; under the pointer the
+# picture comes closer and the rim lights up.
+class PictureTile extends Button:
+	var title = ""
+	var line = ""
+	var pic = Picture.new()
+	var near = 0.0
+	func setup(t, l, art):
+		title = t
+		line = l
+		tooltip_text = l
+		clip_contents = true
+		size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		size_flags_vertical = Control.SIZE_EXPAND_FILL
+		custom_minimum_size = Vector2(200, 160)
+		for st in ["normal", "hover", "pressed", "focus", "disabled", "hover_pressed"]:
+			add_theme_stylebox_override(st, StyleBoxEmpty.new())
+		pic.art_file = art
+		pic.show_behind_parent = true
+		add_child(pic)
+		var v = VBoxContainer.new()
+		v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		v.add_theme_constant_override("separation", 4)
+		add_child(v)
+		v.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+		v.grow_vertical = Control.GROW_DIRECTION_BEGIN
+		v.offset_left = 22
+		v.offset_right = -22
+		v.offset_bottom = -20
+		var a = Label.new()
+		a.text = t
+		a.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		UITheme.heading(a, 28, Color("#fff3d6"), 2, 700)
+		v.add_child(a)
+		var b = Label.new()
+		b.text = l
+		b.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		b.add_theme_font_size_override("font_size", UITheme.fs(14))
+		b.add_theme_color_override("font_color", UITheme.TEXT)
+		v.add_child(b)
+		resized.connect(_fit)
+		mouse_entered.connect(_go.bind(1.0))
+		mouse_exited.connect(_go.bind(0.0))
+	func _go(to):
+		if not is_inside_tree() or UITheme.reduced_motion:
+			_near(to)
+			return
+		create_tween().tween_method(_near, near, to, 0.25).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	func _near(v):
+		near = v
+		pic.scale = Vector2.ONE * (1.0 + 0.05 * v)
+		queue_redraw()
+	func _fit():
+		pic.size = size
+		pic.pivot_offset = size / 2.0
+		pic.queue_redraw()
+	func _draw():
+		var d = Color(0.012, 0.018, 0.06)
+		var y = size.y * 0.35
+		draw_polygon(PackedVector2Array([Vector2(0, y), Vector2(size.x, y), size, Vector2(0, size.y)]), PackedColorArray([Color(d, 0), Color(d, 0), Color(d, 0.94), Color(d, 0.94)]))
+		draw_rect(Rect2(Vector2.ZERO, size).grow(-1), UITheme.HAIR_BRIGHT.lerp(UITheme.GOLD, near), false, 2.0)
 
 # The big PLAY button: filled gold with dark letters, brighter on hover.
 static func gold_button(b):
 	b.set_meta("primary", true)   # the page's main button: where the keyboard starts (KeyNav)
 	for st in ["normal", "hover", "pressed", "disabled"]:
 		var box = StyleBoxFlat.new()
-		box.bg_color = {"normal": Color("#c99a3e"), "hover": Color("#e2b85a"), "pressed": Color("#a77d2c"), "disabled": Color("#5a4a2a")}[st]
-		box.border_color = Color("#f6dc96")
-		box.set_border_width_all(2)
-		box.set_corner_radius_all(6)
+		box.bg_color = {"normal": UITheme.GOLD, "hover": Color("#f6cf74"), "pressed": Color("#a77d2c"), "disabled": Color("#5a4a2a")}[st]
+		box.border_color = Color("#ffe9b0")
+		box.border_width_top = 2   # a lit upper edge
+		box.set_corner_radius_all(12)
 		box.shadow_color = Color(UITheme.GOLD, 0.35 if st == "hover" else 0.18)
 		box.shadow_size = 10 if st == "hover" else 5
 		box.content_margin_left = 24

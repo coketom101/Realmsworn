@@ -85,7 +85,7 @@ func test_upright_pages():
 	_phone(ui, true)
 	UITheme.upright = true
 	ui.menus.show_menu()
-	check(_last(ui, "HomeColumn") != null and _last(ui, "HomeRail") != null, "the home page: the rail and a column beside it")
+	check(_last(ui, "HomeColumn") != null and ui.shell.built_for.begins_with("bar"), "the home page: one column over the tab bar")
 	ui.menus.show_quests()
 	var nav = _last(ui, "SideNavScroll")
 	check(nav != null and nav.vertical_scroll_mode == ScrollContainer.SCROLL_MODE_DISABLED, "a hub's sections are a strip across the top")

@@ -86,6 +86,8 @@ const Pets = preload("res://src/progression/pets.gd")
 const BattlePet = preload("res://src/ui/battle_pet.gd")
 const TouchInput = preload("res://src/ui/touch_input.gd")
 const KeyNav = preload("res://src/ui/key_nav.gd")
+const Toasts = preload("res://src/ui/toasts.gd")
+const Shell = preload("res://src/ui/shell.gd")
 const AimLayer = preload("res://src/ui/aim_layer.gd")
 const CombatPreview = preload("res://src/ui/combat_preview.gd")
 # Screens most visits never open are loaded the first time they are (load(), not preload), so their code is not
@@ -133,6 +135,8 @@ var saves
 var profile
 var save_root = "user://profiles"  # tests point this elsewhere
 var screen_root
+var shell = null         # the navigation bar beside every menu page (src/ui/shell.gd)
+var shell_inset = [0, 0, 0, 0]   # the room it takes on the screen now: left, top, right, bottom
 var screen = "menu":
 	set(v):
 		var was = screen
@@ -240,6 +244,7 @@ var hero_game = null      # the battle hero_fx_seen counts in
 var hero_fx_seen = 0
 
 var touch_input = null   # TouchInput: long-press, drag-scroll and the back gesture on touch screens
+var toasts = null        # Toasts: notices of finished quests and new champions (src/ui/toasts.gd)
 var key_nav = null       # KeyNav: arrow keys, Tab and Enter on menu pages, and the gold focus ring
 var art_download = null  # ArtDownload: the phone card art download (src/content/art_pack.gd), made on first use
 var art_offer_hidden = false   # "Later" on the main menu's card art panel (until the next start)
@@ -276,6 +281,8 @@ func _ready():
 	if is_inside_tree():
 		key_nav = KeyNav.new(self)
 		key_nav.attach()
+		toasts = Toasts.new(self)
+		toasts.attach()
 	ref_peek = RefPeek.new(self)
 	add_child(ref_peek)
 	touch_input.ref_peek = ref_peek.long_press
@@ -298,6 +305,8 @@ func _ready():
 		margin.add_theme_constant_override(edge, 14)
 	add_child(margin)
 	screen_root = margin
+	shell = Shell.new(self)
+	add_child(shell)
 	if reload_content() == null:
 		_add_label(screen_root, "Content errors: " + str(db.errors))
 		if _smoke_test_wanted():
@@ -2739,6 +2748,7 @@ func _clear_screen():
 	if profile != null:
 		apply_cosmetics()   # an adventure shows its champion's own card back (looks per champion)
 	set_mood("screen")
+	_sync_shell()
 	_queue_music()
 	_queue_backdrop()
 	screen_root.modulate.a = 1.0
@@ -2796,7 +2806,23 @@ func _crossfades() -> bool:
 	var live = owns_window() if crossfade_live == null else bool(crossfade_live)
 	return live and is_inside_tree() and not UITheme.reduced_motion and effects_level() != "off"
 
+# The navigation bar follows the screen: which place is open, and the room it takes from the page.
+func _sync_shell():
+	if shell == null:
+		return
+	var inset = Shell.inset(screen) if menus != null else [0, 0, 0, 0]
+	if inset != shell_inset:
+		shell_inset = inset
+		apply_edges()
+	shell.sync()
+
 func _fade_in():
+	_sync_shell()   # (a screen that names itself after it cleared the page)
+	if toasts != null:
+		if screen == "combat":
+			toasts.clear()
+		else:
+			toasts.look_soon()
 	if screen == _faded_screen:
 		return
 	_faded_screen = screen
@@ -2963,7 +2989,7 @@ func _content_w():
 	if UITheme.phone_pages and not UITheme.upright and is_inside_tree() and size.x >= 600.0:
 		least = size.x   # a sideways phone page is 600 tall and as wide as its shape: 1067 at 16:9 (the 1280 floor ran pages 165 px off it)
 	var w = size.x if is_inside_tree() and size.x >= least else least
-	return w - edge_margins[0] - edge_margins[2]
+	return w - edge_margins[0] - edge_margins[2] - shell_inset[0] - shell_inset[2]
 
 func _table_w():
 	return _screen_part()._table_w()

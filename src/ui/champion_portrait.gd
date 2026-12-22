@@ -96,7 +96,7 @@ func _draw():
 	var band = Rect2(inner.position.x, inner.end.y - 30, inner.size.x, 30)
 	draw_rect(band, Color("#070a1a"))
 	draw_line(band.position, Vector2(band.end.x, band.position.y), Color(region_colour, 0.8), 1.5)
-	var font = UITheme.display(700, 1)
+	var font = UITheme.ui_font(600, 1)
 	if font == null:
 		font = get_theme_default_font()
 	var fs = 13
@@ -130,7 +130,7 @@ func _draw():
 		draw_arc(bc + Vector2(0, -2), 4.5, PI, TAU, 12, UITheme.FAINT, 2.0, true)
 	else:
 		var lv = str(level)
-		var lf = UITheme.display(800, 0)
+		var lf = UITheme.ui_font(600, 0)
 		if lf == null:
 			lf = font
 		var lw = lf.get_string_size(lv, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
@@ -145,7 +145,7 @@ func _draw():
 
 # NEW in a gold ribbon over the top left corner (UI pass 59: a champion the unlock ladder just opened).
 func _new_ribbon(inner):
-	var font = UITheme.display(800, 1)
+	var font = UITheme.ui_font(600, 1)
 	if font == null:
 		font = get_theme_default_font()
 	var fs = 11

@@ -260,7 +260,7 @@ class TierTrack extends Control:
 		var fill = clamp(float(points) / max(1.0, top), 0.0, 1.0)
 		draw_rect(Rect2(x0, y - 4, (x1 - x0) * fill, 8), Color("#ff9a4a"))
 		draw_rect(Rect2(x0, y - 4, (x1 - x0) * fill, 3), Color(1, 0.85, 0.6, 0.6))
-		var f = Theme_.display(800, 0)
+		var f = Theme_.ui_font(600, 0)
 		if f == null:
 			f = ThemeDB.fallback_font
 		for i in range(marks.size()):

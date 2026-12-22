@@ -190,7 +190,7 @@ func _lab_tab(page):
 
 func _caption(parent, text):
 	var l = ui._add_label(parent, text.to_upper(), 11, UITheme.GOLD_DIM)
-	var f = UITheme.display(700, 2)
+	var f = UITheme.ui_font(600, 2)
 	if f != null:
 		l.add_theme_font_override("font", f)
 	return l
@@ -366,7 +366,7 @@ func _zone(v, side, zone):
 	head.text = "%s  %d / %d%s" % [ZONE_WORDS[zone].to_upper(), list.size(), LIMITS[zone], "   - adding here" if on else "   - click to add here"]
 	head.add_theme_font_size_override("font_size", 12)
 	head.add_theme_color_override("font_color", UITheme.GOLD_BRIGHT if on else UITheme.DIM)
-	var f = UITheme.display(700, 2)
+	var f = UITheme.ui_font(600, 2)
 	if f != null:
 		head.add_theme_font_override("font", f)
 	head.pressed.connect(set_target.bind(side, zone))

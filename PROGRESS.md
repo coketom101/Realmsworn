@@ -5440,3 +5440,23 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
 - One file window at a time across the game (main.open_file_window, used by Packs Browse/Export, Settings > Saves,
   the download offers and the studio picture picker): the monkey had Packs' Export window and Saves' window open
   together, an engine error (two exclusive windows).
+
+## UI overhaul, part 1: one navigation bar, a new home and a new look (2026-12-22, thread "Redesign the UI to modern standards"; Thomas: "match modern video game standard", "feel like a total new game")
+- src/ui/shell.gd (main.shell, beside main.screen_root): a navigation bar that stays while menu pages change. PC and
+  sideways phones have a rail on the left (92 / 84 px), upright phones five tabs along the foot (72 px) with the other
+  four places as icons on the home page. Runs, battles, studio, sandbox and packs have no bar (Shell.HIDDEN). The room
+  it takes is main.shell_inset, added to the edge margins by WindowFit.apply_edges and left out by main._content_w().
+  Q and E step through the places; the keys that work show in the rail while the keyboard is in use.
+- PLAY goes on with a saved run from any page, else opens the world map. CREATE is a page of its own (three picture
+  tiles). The old home rail, pills and groups are gone; the button names tools press are the same.
+- Home: one full-window painting (the run's road, else a region of the day's champion) that drifts and leans with the
+  pointer, the champion's cards over it, one gold button. Level and currencies (HomeParts.Purse) stand in every menu
+  page's title bar; the constellation page no longer repeats the ones the bar shows.
+- Look (src/ui/ui_theme.gd): Oswald for buttons, tabs, labels and small headings (UITheme.ui_font), Cinzel only for
+  titles of 20 px and up; flat layered surfaces (SURFACE, SURFACE_2, SURFACE_3, HAIR); solid gold with dark letters
+  for the main action (UITheme.primary) and active chips only; thin pale scroll bars.
+- src/ui/toasts.gd (main.toasts): finished quests, achievements and unlocked champions slide in at the top right on any
+  page but a battle; a press opens the page they are about (in a run it only closes the notice).
+- Buttons lift a little under the mouse (press_feel.gd); questions darken the whole window (ConfirmPanel.dress).
+- "<name>  -  <part>" page titles are two lines in every layout; a long title ends in "..." instead of widening a page.
+- Tests tests/suites/modern_ui.gd.

@@ -7,8 +7,7 @@ func test_new_ribbon_until_seen():
 	var id = "base:champ_veyra"
 	ui.profile["new_champions"] = [id]
 	ui.menus.show_menu()
-	var rails = ui.screen_root.find_children("HomeTileChampions", "", true, false).filter(func(n): return not n.is_queued_for_deletion())
-	var rail = rails[-1] if not rails.is_empty() else null
+	var rail = ui.shell.buttons.get("champions")
 	check(rail != null and int(rail.badge) == 1, "the rail counts new champions (%s)" % [rail.badge if rail != null else "none"])
 	ui.menus.show_champions()
 	var w = ui.screen_root.find_child("Portrait_" + id, true, false)

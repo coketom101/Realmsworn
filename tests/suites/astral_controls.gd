@@ -12,7 +12,7 @@ func test_drop_downs_number_fields_and_slim_scroll_bars():
 	check(c.a > 0.5 and c.r > c.b, "the chevron is gold")
 	check(t.get_icon("up", "SpinBox") != null and t.get_icon("down_disabled", "SpinBox") != null, "number fields carry chevrons too")
 	var sb = t.get_stylebox("normal", "OptionButton")
-	check(sb.content_margin_left >= 12 and sb.border_color.a > 0.6, "a drop-down has room on the left and a pale rim")
+	check(sb.content_margin_left >= 12 and sb.border_width_left == 1 and sb.border_color.a > 0.1, "a drop-down has room on the left and a thin pale rim")
 	var grab = t.get_stylebox("grabber", "VScrollBar")
 	check(grab.content_margin_left + grab.content_margin_right == UITheme.RAIL * 2, "PC scroll bars are slim")
 	var h = t.get_stylebox("grabber", "HScrollBar")

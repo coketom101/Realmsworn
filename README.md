@@ -73,7 +73,8 @@ maps with a visual rule builder), the pack manager and the sandbox.
 | [PRIVACY.md](PRIVACY.md) | The game's network use (update checks and downloads only) |
 
 ## Credits
-- Font: Cinzel (c) The Cinzel Project Authors, SIL Open Font License 1.1 (assets/fonts/Cinzel-OFL.txt); symbols from
+- Fonts: Cinzel (c) The Cinzel Project Authors (titles) and Oswald (c) The Oswald Project Authors (buttons and labels), SIL Open
+  Font License 1.1 (assets/fonts/Cinzel-OFL.txt, Oswald-OFL.txt); symbols from
   DejaVu Sans (assets/fonts/DejaVu-LICENSE.txt).
 - Music: CC0 tracks from OpenGameArt (assets/music/CREDITS.md) and tracks made for the game with ElevenLabs.
 - Sound effects: CC0 packs from OpenGameArt (assets/sfx/CREDITS.md), sounds made in code, and sounds made for the

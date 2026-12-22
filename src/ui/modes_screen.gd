@@ -141,7 +141,7 @@ func show_modes():
 		if not scores.is_empty():
 			host.ui._add_button(foot, "High scores", show_high_scores.bind(id)).name = "HighScores"
 		if why == "":
-			Host.UITheme.primary(host.ui._add_button(foot, "Choose champion", show_adventure_champions.bind("", id)))
+			Host.UITheme.pick(host.ui._add_button(foot, "Choose champion", show_adventure_champions.bind("", id)))
 			if int(m.get("attempts", 0)) > 0:
 				var left = int(m["attempts"]) - (int(rec.get("attempts", 0)) if rec.get("key", "") == key else 0)
 				host.ui._add_label(foot, "%d attempt%s left" % [left, "" if left == 1 else "s"], 12, Host.UITheme.DIM)

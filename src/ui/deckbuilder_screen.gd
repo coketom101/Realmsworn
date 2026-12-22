@@ -342,7 +342,7 @@ func _editor(page):
 	page.add_child(body)
 	_pool(body)
 	_deck_holder = PanelContainer.new()
-	_deck_holder.custom_minimum_size = Vector2(380, 0) if not upright else Vector2(0, 0)
+	_deck_holder.custom_minimum_size = Vector2(380 if ui.menus.page_w() >= 970 else 340, 0) if not upright else Vector2(0, 0)   # (narrower on a 1280 window, beside the navigation bar)
 	if upright:
 		_deck_holder.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_deck_holder.add_theme_stylebox_override("panel", UITheme.panel_box())
@@ -463,7 +463,7 @@ func _deck_panel():
 	name_edit.text = str(rules.deck.get("name", ""))
 	name_edit.placeholder_text = "Deck name"
 	name_edit.max_length = 60
-	name_edit.add_theme_font_override("font", UITheme.display(600, 1))
+	name_edit.add_theme_font_override("font", UITheme.ui_font(600, 1))
 	name_edit.add_theme_font_size_override("font_size", UITheme.fs(16))
 	name_edit.text_changed.connect(func(t): rules.deck["name"] = t)
 	v.add_child(name_edit)
@@ -605,7 +605,7 @@ func _stats_box():
 	v.add_child(row)
 	var counts = type_counts()
 	var names = ["CHAMPIONS", "UNITS", "SPELLS", "LANDMARKS", "EQUIPMENT"]
-	if UITheme.phone_pages:
+	if UITheme.phone_pages or ui.menus.page_w() < 970:
 		names = ["CHAMPS", "UNITS", "SPELLS", "LANDS", "GEAR"]
 	for i in range(names.size()):
 		var col = VBoxContainer.new()

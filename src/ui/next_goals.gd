@@ -105,11 +105,11 @@ static func draw(ui, parent: Control, go: Dictionary, champ: String, width: floa
 	var panel = PanelContainer.new()
 	panel.name = "NextGoals"
 	var sb = StyleBoxFlat.new()
-	sb.bg_color = Color(0.03, 0.04, 0.09, 0.78)
-	sb.border_color = Color(UITheme.GOLD, 0.45)
+	sb.bg_color = Color(0.03, 0.045, 0.12, 0.84)
+	sb.border_color = UITheme.HAIR
 	sb.set_border_width_all(1)
-	sb.set_corner_radius_all(8)
-	sb.set_content_margin_all(10 if not phone else 8)
+	sb.set_corner_radius_all(14)
+	sb.set_content_margin_all(14 if not phone else 10)
 	panel.add_theme_stylebox_override("panel", sb)
 	panel.custom_minimum_size.x = width
 	parent.add_child(panel)

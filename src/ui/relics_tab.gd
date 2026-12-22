@@ -52,7 +52,7 @@ func _relic_tab(body, id):
 		var choose = ui._add_button(brow, "Close" if host.relic_pick_slot == i else ("Change" if slots[i] != "" else "Choose relic"), _on_relic_slot.bind(id, i))
 		choose.name = "ChooseRelic%d" % i
 		if slots[i] == "" and host.relic_pick_slot != i:
-			Host.UITheme.primary(choose)
+			Host.UITheme.pick(choose)
 		if slots[i] != "":
 			var rm = ui._add_button(brow, "Remove", _on_relic_set.bind(id, i, ""))
 			rm.name = "RemoveRelic%d" % i
@@ -231,8 +231,10 @@ func relic_choices(id, slot) -> Array:
 			out.append(rid)
 	return out
 
-static func relic_card_size() -> Vector2:
-	return Vector2(340, 138) if Host.UITheme.phone_pages else Vector2(320, 112)
+func relic_card_size() -> Vector2:
+	if Host.UITheme.phone_pages:
+		return Vector2(340, 138)
+	return Vector2(306 if ui._content_w() < 1220.0 else 320, 112)   # (two side by side on a 1280 window too)
 
 # One relic card of the picker: the whole card is the button.
 func _relic_choice(cell, id, slot, rid, current):

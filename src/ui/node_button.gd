@@ -104,7 +104,7 @@ func _draw():
 		badge.append(badge[0])
 		draw_polyline(badge, Color("#ffb85a"), 1.5, true)
 		_text_center(get_theme_default_font(), "!", tat + Vector2(0, 4), 10, Color("#1a0e04") if trial == "taken" else Color("#ffb85a"), false)
-	var font = UITheme.display(700, 1)
+	var font = UITheme.ui_font(600, 1)
 	if font == null:
 		font = get_theme_default_font()
 	var fs = 11
@@ -231,7 +231,7 @@ func _glyph(c, s, col):
 			draw_arc(c, s * 0.85, 0, TAU, 24, col, lw, true)
 			draw_arc(c, s * 0.5, 0, TAU, 24, col, 1.2, true)
 		"event":
-			var font = UITheme.display(900, 0)
+			var font = UITheme.ui_font(600, 0)
 			if font == null:
 				font = get_theme_default_font()
 			var fs = int(s * 2.2)

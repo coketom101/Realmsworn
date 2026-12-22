@@ -427,7 +427,7 @@ func _auto_pass_toggle():
 	ap.button_pressed = ui.auto_pass_on()
 	ap.focus_mode = Control.FOCUS_NONE
 	ap.tooltip_text = "Pass for me when I can't play a card or attack"
-	var apf = Main.UITheme.display(700, 2)
+	var apf = Main.UITheme.ui_font(600, 2)
 	if apf != null:
 		ap.add_theme_font_override("font", apf)
 	ap.add_theme_font_size_override("font_size", 12)
@@ -1440,7 +1440,7 @@ func _table_w():
 
 func _bar_button(parent, text, callback):
 	var b = ui._add_button(parent, text, callback)
-	var f = Main.UITheme.display(700, 2)
+	var f = Main.UITheme.ui_font(600, 2)
 	if f != null:
 		b.add_theme_font_override("font", f)
 	b.add_theme_font_size_override("font_size", 12)

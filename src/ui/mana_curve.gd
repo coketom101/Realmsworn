@@ -45,7 +45,7 @@ func _draw():
 	var n = t.size()
 	var slot = size.x / n
 	var bar_w = min(64.0, slot * 0.5)
-	var font = UITheme.display(700, 0)
+	var font = UITheme.ui_font(600, 0)
 	if font == null:
 		font = ThemeDB.fallback_font
 	var base_y = size.y - 30.0

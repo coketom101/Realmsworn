@@ -1,5 +1,5 @@
 extends "res://tests/suite.gd"
-# PoC look and feel, part 5 (2026-12-06): picture tiles on the home screen, champion portraits on the adventure
+# PoC look and feel, part 5 (2026-12-06): the home screen's big button, champion portraits on the adventure
 # champion choice, screens sliding in.
 const ChampionPortrait = preload("res://src/ui/champion_portrait.gd")
 
@@ -7,29 +7,17 @@ func _newest(ui, name) -> Variant:
 	var all = ui.screen_root.find_children(name, "", true, false)
 	return null if all.is_empty() else all[-1]
 
-func test_home_tiles_plan():
+func test_home_play_plan():
 	var ui = make_ui(81)
 	ui.saves.delete_run(ui.PROFILE)
-	var plan = ui.menus.home_tiles_plan()
-	check(plan.size() == 3, "three tiles")
-	check(plan.map(func(p): return p["name"]) == ["HomeTilePlay", "HomeTileChampions", "HomeTileQuests"], "play, champions, quests")
-	check(plan[0]["title"] == "ADVENTURE" and plan[0]["go"] == "adventures", "no saved run: the big tile starts an adventure")
-	check(plan[1]["go"] == "champions" and plan[2]["go"] == "quests", "the small tiles open champions and quests")
-	for p in plan:
-		check(str(p["art"]) != "", "%s has a picture" % p["name"])
+	var plan = ui.menus.home_play_plan()
+	check(plan["title"] == "ADVENTURE" and plan["go"] == "adventures", "no saved run: the big button starts an adventure")
+	check(str(plan["art"]) != "", "the home screen has a picture")
 	ui.start_adventure("base:adv_ashen_road", "base:starter_orla", 316)
-	plan = ui.menus.home_tiles_plan()
-	check(plan[0]["title"] == "CONTINUE" and plan[0]["go"] == "continue", "a saved run turns it into CONTINUE")
+	plan = ui.menus.home_play_plan()
+	check(plan["title"] == "CONTINUE" and plan["go"] == "continue", "a saved run turns it into CONTINUE")
+	check(str(plan["art"]) != "" and str(plan["line"]).contains("gold"), "with the run's own picture and numbers")
 	ui.saves.delete_run(ui.PROFILE)
-	ui.free()
-	completed = true
-
-func test_home_screen_has_the_tiles():
-	var ui = make_ui(82)
-	ui.saves.delete_run(ui.PROFILE)
-	ui.menus.show_menu()
-	for n in ["HomeTilePlay", "HomeTileChampions", "HomeTileQuests"]:
-		check(_newest(ui, n) != null, "%s is on the home screen" % n)
 	ui.free()
 	completed = true
 
@@ -56,33 +44,10 @@ func test_champion_choice_shows_portraits():
 	ui.free()
 	completed = true
 
-# The tidy home list (2026-12-06, Thomas: "main menu does look cluttered ... have a exit button for pc and phones").
-func test_home_list_is_short_and_grouped():
-	var ui = make_ui(84)
-	ui.menus.menu_group = ""
-	var plan = ui.menus.menu_plan()
-	var keys = plan.map(func(e): return e["key"])
-	check(keys == ["collection", "battles", "create", "tutorial", "settings", "exit"], "six entries: %s" % str(keys))
-	var kids = []
-	for e in plan:
-		for k in e.get("kids", []):
-			kids.append(k["key"])
-	check(kids == ["cards", "pets", "treasures", "codex", "cache", "studio", "sandbox", "packs"], "every old entry is still one tap inside a group (and the Treasure Vault): %s" % str(kids))
-	ui.menus.show_menu()
-	check(_newest(ui, "Menu_collection") != null and _newest(ui, "Menu_exit") != null, "groups and EXIT are on the list")
-	check(_newest(ui, "Menu_codex") == null or not _newest(ui, "Menu_codex").is_visible_in_tree(), "groups start closed")
-	ui.menus.toggle_menu_group("collection")
-	for k in ["cards", "codex", "cache"]:
-		check(_newest(ui, "Menu_" + k) != null, "opening COLLECTION shows %s" % k)
-	ui.menus.toggle_menu_group("collection")
-	check(ui.menus.menu_group == "", "and pressing it again closes it")
-	ui.free()
-	completed = true
-
 func test_exit_asks_then_quits():
 	var ui = make_ui(85)
 	ui.menus.show_menu()
-	check(_newest(ui, "Menu_exit").get_meta("back", false), "the back gesture on the home screen asks to leave")
+	check(ui.shell.buttons["exit"].get_meta("back_last", false), "the back gesture on the home screen asks to leave")
 	ui.menus.open_exit_confirm()
 	var box = _newest(ui, "ExitConfirm")
 	check(box != null, "EXIT asks first")

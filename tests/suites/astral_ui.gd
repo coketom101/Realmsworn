@@ -60,8 +60,7 @@ func test_home_list_and_fan():
 	check(fan != null and fan.get_child_count() >= 2, "the home screen shows a fan of cards")
 	var ids = ui.menus.home_fan_cards()
 	check(ids.size() >= 2 and ui.db.cards[ids[1]].get("champion", false), "the middle card is a champion")
-	for n in ["HomeTilePlay", "HomeTileChampions", "HomeTileQuests", "Menu_battles", "Menu_exit"]:
-		check(ui.screen_root.find_child(n, true, false) is Button, "%s is on the home list" % n)
+	check(ui.screen_root.find_child("HomeTilePlay", true, false) is Button, "with the big PLAY button")
 	ui.free()
 	completed = true
 

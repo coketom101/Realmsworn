@@ -1370,6 +1370,12 @@ func gilded_on() -> bool:
 		return false
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "gilded"))
 
+# Treasure comes in a chest you crack open (drama/reward_chest.gd, setting battle_drama): only the real game, or a tool
+# that sets chest_live, so tools and tests find the rewards at once.
+var chest_live = null
+func chest_on() -> bool:
+	return BattleFx.Drama.on() and is_inside_tree() and effects_level() != "off" and (owns_window() if chest_live == null else bool(chest_live))
+
 func stories_on() -> bool:
 	if not (owns_window() if stories_live == null else bool(stories_live)):
 		return false
@@ -1589,6 +1595,10 @@ func apply_settings():
 	BattleFx.Painted.quality = ("light" if TouchInput.is_phone() else "full") if painted == "auto" else painted
 	if UITheme.reduced_motion and BattleFx.Painted.quality == "full":
 		BattleFx.Painted.quality = "light"   # no bent-air rings or burning cards
+	var drama = SettingsModel.value(settings, "battle_drama")
+	BattleFx.Drama.level = ("light" if TouchInput.is_phone() else "full") if drama == "auto" else drama
+	if UITheme.reduced_motion:
+		BattleFx.Drama.level = "off"   # nothing hops, leans or shakes
 	CardShine.still = UITheme.reduced_motion
 	PetSprites.on = SettingsModel.value(settings, "painted_pets")
 	var ui_scale = SettingsModel.ui_text_scale(settings)
@@ -2825,6 +2835,7 @@ func update_music():
 	_music_queued = false
 	if music == null or music_lib == null:
 		return
+	fight_music.mix(music, fight_music.mood(fight_music.read(game, ME)) if screen == "combat" and game != null else {"mood": "off", "k": 1.0})
 	var req = music_request()
 	if req["key"] == music.current_key or (not music.pending.is_empty() and music.pending["key"] == req["key"]):
 		return
@@ -3197,6 +3208,8 @@ var fx_before = {}      # BattleFx.snapshot at the previous render
 var result_banner = null  # the VICTORY/DEFEAT words while a battle is over (the finishing blow holds them back)
 var danger_edges = null   # the red heartbeat at the screen edges while your Nexus is low (BattleJuice.Danger)
 var fx_seen = 0         # how much of game.fx the last render has shown
+var table_node = null   # the battle table (battle_table.gd), which carries the fight's marks (drama/board_scars.gd)
+var fight_music = BattleFx.FightMusic.new()   # the battle track follows the fight (drama/battle_music.gd)
 var fx_game = null      # the battle fx_seen belongs to
 var last_fx_plan = []   # the animation steps of the latest render (tests read it)
 var aim = null          # AimLayer: targeting arrow and drag-to-play

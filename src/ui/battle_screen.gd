@@ -1460,6 +1460,8 @@ func _refresh():
 	ui.screen_root.move_child(bt, 0)
 	_build_ground()
 	_giant(bt)
+	ui.table_node = bt
+	Main.BattleFx.Scars.lay(bt, ui.battle_serial)   # the cracks and scorches of this fight
 	_build_overlays()
 	if ui.battle_menu_open and is_same(ui.battle_menu_game, ui.game):
 		_add_battle_menu()   # over everything else on the table
@@ -1528,6 +1530,11 @@ func _prefetch_fx(g):
 		kws.append_array(g.db.cards.get(g.db.base_of(id), {}).get("keywords", []))
 	for kw in kws:
 		els.append(Painted.own_painting({"id": kw}))
+	for p in [0, 1]:   # a Nexus nearly gone: the other side's final blow (drama/finishers.gd) may be next, so it goes first
+		if g.players[p]["nexus"] <= 10 and Main.BattleFx.Drama.on():
+			var last = g.db.champion_root(hero_face(1 - p))
+			if last != "":
+				els = Main.BattleFx.Finishers.elements(last, _region_of_card(last)) + els
 	Painted.prefetch(els, 0.75, 3)
 
 # A giant boss (src/ui/giant_ui.gd): its painting under the table's glass, its parts' plates along the top.
@@ -2480,7 +2487,7 @@ func _plan_fx(old_rects, stale = null):
 	var more = {"hand": ui.hand_widgets.duplicate(), "mana": ui.mana_widgets.duplicate(), "token": ui.token_widgets.duplicate(), "deck_nodes": ui.deck_piles.duplicate(),
 		"sfx": ui.sfx, "keyword": _fx_keyword, "banner": ui.result_banner, "flawless_reward": _flawless_text(),
 		"lands": lands, "land_rects": ui._land_rects.duplicate(), "mulligan_out": ui._mulligan_out.duplicate(), "mulligan_keep": ui._mulligan_keep.duplicate(), "foe_hand_node": ui.enemy_hand_strip,
-		"ult": ui.ult_widgets.duplicate(), "heroes": ui.hero_widgets.duplicate(), "guards": ui.guard_widgets.duplicate(), "ground": ui.ground_view, "giants": [{}, {}] if ui.ME != 0 or ui.giant_widgets.is_empty() else [{}, ui.giant_widgets.duplicate()], "mission": ui.mission_widget, "mission_words": ui.game.mission, "ult_faces": [hero_art(ui.ME), hero_art(ui.FOE)], "leads": [ui.db.champion_root(hero_face(ui.ME)), ui.db.champion_root(hero_face(ui.FOE))], "redraw_sounds": ui.redraw_sounds.duplicate(), "stack": ui.stack_view, "new_lands": new_lands}
+		"ult": ui.ult_widgets.duplicate(), "heroes": ui.hero_widgets.duplicate(), "guards": ui.guard_widgets.duplicate(), "ground": ui.ground_view, "giants": [{}, {}] if ui.ME != 0 or ui.giant_widgets.is_empty() else [{}, ui.giant_widgets.duplicate()], "mission": ui.mission_widget, "mission_words": ui.game.mission, "ult_faces": [hero_art(ui.ME), hero_art(ui.FOE)], "leads": [ui.db.champion_root(hero_face(ui.ME)), ui.db.champion_root(hero_face(ui.FOE))], "table": ui.table_node, "redraw_sounds": ui.redraw_sounds.duplicate(), "stack": ui.stack_view, "new_lands": new_lands}
 	if not new_lands.is_empty():
 		var land_end = Main.BattleFx.landmarks_end(ui.last_fx_plan, new_lands)
 		ui.fx_end_ms = max(ui.fx_end_ms, Time.get_ticks_msec() + int(land_end / clamp(Main.BattleFx.speed, 0.25, 8.0) * 1000.0))

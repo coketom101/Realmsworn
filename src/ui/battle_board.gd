@@ -125,6 +125,9 @@ func _unit_slot(parent, u, side, card_size, compact, lane = false, ground = ""):
 	if not lane and ui.effects_level() == "full" and not Main.UITheme.reduced_motion and ui.is_inside_tree():
 		var data = ui.db.cards.get(ui.db.base_of(u["card"]), {})
 		Main.CardWeight.breathe(slot, int(u["uid"]), Main.CardWeight.tier(int(data.get("cost", 0)), bool(data.get("champion", false))))
+	if ui.effects_level() == "full" and not Main.UITheme.reduced_motion:
+		var left = int(ui.game.health_of(u))   # hurt badly, it sags and pants
+		Main.BattleFx.Reactions.rest(slot, u["uid"], left, left + int(u.get("damage", 0)))
 	return slot
 
 # Board cards are drawn as tiles (CardWidget): stats on the edge facing the centre line, and the looks of the

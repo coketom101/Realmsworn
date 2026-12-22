@@ -72,7 +72,8 @@ static func sheet_of(id) -> Array:
 # "flat" (it lies on the table: squashed to this part of its height, spinning in the plane of the table), "orbit" (it circles at this
 # distance: "turn0", "turn" in degrees), "behind"
 # (drawn before the host's other children: under a unit's card when the host is its slot), "z" (its z_index),
-# "ease_in" (a drift that speeds up: a missile) and "hold" (it keeps its full light to the end of its life).
+# "ease_in" (a drift that speeds up: a missile), "slam" (its size speeds up instead of settling: a seal coming down)
+# and "hold" (it keeps its full light to the end of its life).
 static func put(host, global_pos, spec, at = 0.0) -> Variant:
 	if quality == "off" or host == null or not is_instance_valid(host) or not host.is_inside_tree():
 		return null
@@ -425,7 +426,7 @@ static func _animate(node, m, l, at, base_scale, base_pos, move):
 	t.tween_interval(at + float(l["delay"]))
 	t.tween_callback(func(): node.visible = true)
 	t.set_parallel(true)
-	t.tween_method(func(v): node.scale = base_scale * v, s0, s1, life).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	t.tween_method(func(v): node.scale = base_scale * v, s0, s1, life).set_trans(Tween.TRANS_CUBIC if l.get("slam", false) else Tween.TRANS_QUAD).set_ease(Tween.EASE_IN if l.get("slam", false) else Tween.EASE_OUT)
 	t.tween_property(m, "shader_parameter/fade", 1.0, fin)
 	t.tween_property(m, "shader_parameter/flow", 1.0, life)
 	if float(er[1]) > float(er[0]):

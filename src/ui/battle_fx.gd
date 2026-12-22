@@ -14,6 +14,12 @@ const MissionUI = preload("res://src/ui/mission_ui.gd")
 const SmallLandsUI = preload("res://src/ui/small_lands_ui.gd")
 const GiantUI = preload("res://src/ui/giant_ui.gd")
 const BattlefieldView = preload("res://src/ui/battlefield_view.gd")
+const Reactions = preload("res://src/ui/drama/unit_reactions.gd")   # units flinch, brace, cheer and slump
+const Finishers = preload("res://src/ui/drama/finishers.gd")        # each champion's own final blow
+const Drama = preload("res://src/ui/drama/drama.gd")
+const Scars = preload("res://src/ui/drama/board_scars.gd")          # cracks and scorches that stay on the table
+const FightMusic = preload("res://src/ui/drama/battle_music.gd")
+const Deaths = preload("res://src/ui/drama/death_looks.gd")         # ash, ice, shadow...: deaths by what killed them
 const STRIKE_GAP = 0.28     # seconds between one strike and the next in a combat
 const LUNGE_IN = 0.13       # attacker moving to its target
 const LUNGE_OUT = 0.22      # and back
@@ -419,6 +425,8 @@ static func plan(before, after, events, level):
 		out = out.filter(func(st): return not (st["anim"] == "heal" and flipped.has(st.get("uid", -1))))
 	# the bigger moments: stat and keyword pops, spell bolts, kill callouts, combos, the finishing blow (battle_juice.gd)
 	Juice.extra(before, after, events, full, out, {"after_cast": after_cast, "struck": struck, "strikes": n})
+	Deaths.mark(before, events, out, full)
+	Finishers.mark(before, after, events, out, full)
 	# keywords doing their job: Barrier bursting, Overwhelm punching through, Lifesteal draining... (keyword_moments.gd)
 	Moments.extra(before, after, events, full, out, {"gap": gap, "lunge": LUNGE_IN, "after_cast": after_cast, "struck": struck, "start": s0})
 	# which units a buff reached, one after another, and cards in hand or deck that changed (buff_fx.gd)
@@ -463,6 +471,7 @@ static func plan(before, after, events, level):
 	out = SmallLandsUI.steps(events, out)
 	out = BattlefieldView.steps(events, out, full)   # living battlefields: lanes that change, burn or crack
 	out = MissionUI.steps(events, out, full)
+	out = Reactions.steps(before, after, events, out, full)
 	# a boss crossing into its next phase (its Nexus first at half, with a power waiting for it): painted cracks,
 	# a dark corona and a wall of smoke over its Nexus, once the blow that did it has landed
 	for p in range(2):
@@ -560,7 +569,7 @@ static func focus_steps(steps, struck_by_blows = {}) -> Array:
 # How long a plan takes to finish, in seconds.
 # The small after-touches of a move (mana gems filling, keyword pops, units sliding home): the enemy's next move
 # doesn't wait for them at full speed (main._ai_step fast-forwards what is left; game feel, 2026-12-12).
-const TAIL_ANIMS = ["settle", "mana", "kw", "gem", "token", "refill"]
+const TAIL_ANIMS = ["settle", "mana", "kw", "gem", "token", "refill", "react"]
 
 # The round banner reads in ROUND_READ; its last part (fading away) is an after-touch too (game feel round 5: two
 # round banners back to back, each waited out in full, made the longest waits for your turn, up to 5.7 s at 1x).
@@ -782,6 +791,14 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 				if how == "obliterate" and flashes:
 					Juice.shatter(layer, r, col, float(s["at"]) + 0.06, int(s["uid"]), 1.5)
 				continue
+			var look = Deaths.look(s, _zap_region({"src": s.get("src", -1), "side": s.get("from_side", 0), "at": s["at"]}, steps, widgets, more)) if s.has("by") else ""
+			if ghost != null and Deaths.play(layer, ghost, r, look, int(s.get("side", 0)), float(s["at"]), int(s["uid"])):
+				ghosts[s["uid"]] = ghost   # it burned, froze, rotted... away, whatever its weight
+				if more.get("sfx", Callable()).is_valid():
+					var cry = _tween(layer)
+					cry.tween_interval(float(s["at"]) + Deaths.crack_at(look))
+					cry.tween_callback(more["sfx"].bind(Deaths.SOUND[look]))
+				continue
 			if ghost != null and s.get("thrown", false):
 				_thrown(layer, ghost, r, float(s["at"]), int(s["uid"]))
 				ghosts[s["uid"]] = ghost
@@ -800,6 +817,8 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 				# your units' souls rise; enemies collapse into shadow
 				Painted.play(layer, "death" if s["side"] == 0 else "death_shadow", r.get_center(), float(s["at"]) + crack, {"seed": int(s["uid"]), "scale": clamp(r.size.x / 220.0, 0.5, 1.2),
 					"tint": [1.0, 0.6, 0.35] if s["side"] == 1 else [0.6, 0.8, 1.0]})
+	Haptics.schedule(steps, layer, speed, Drama.BLOW_LANDS if Drama.on() else 0.0)
+	_scar(steps, widgets, old_rects, orbs, more)
 	var origin_used = false
 	for sw in Entrance.sweeps(steps):
 		var box = Rect2()
@@ -831,6 +850,8 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 				BuffFx.play_step(layer, s, widgets, orbs, more)
 			"tick", "tick_done", "equip", "forge", "transform", "draw_foe", "token_pass", "mulligan", "gem":
 				FlowFx.play_step(layer, s, widgets, orbs, more, make_card)
+			"react":
+				Reactions.play(widgets.get(s["uid"]), s)
 			"focus":
 				var w = widgets.get(s["uid"])
 				if not is_instance_valid(w):
@@ -1114,11 +1135,13 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 					Juice.callout(layer, "COMBO x%d" % s["n"], spot, at, Color(0.55, 0.95, 1.0), 28 + min(s["n"], 6) * 3, s.get("punch", false), "", 0.4)
 			"finisher":
 				var orb = orbs[s["loser"]] if s["loser"] < orbs.size() else null
+				if s.get("own", false) and is_instance_valid(orb):
+					at += Finishers.start(layer, s, orb, widgets, more)   # the champion's own blow; the Nexus breaks as it lands
 				if s.get("slow", false):
 					_hit_stop(layer, at, Juice.SLOW_SCALE, Juice.SLOW_SECONDS)
 					_quake(layer.get_parent(), 18.0, at)
 				Juice.screen_flash(layer, Color(1.0, 0.95, 0.85) if s.get("win", false) else Color(0.8, 0.05, 0.05), at, 0.35)
-				if is_instance_valid(orb):
+				if is_instance_valid(orb) and not (at > float(s["at"]) and s.get("win", false) and Finishers.triumph(layer, s, center, at, more)):
 					Painted.play(layer, "victory" if s.get("win", false) else "defeat", center, at, {"seed": 4242})
 				if is_instance_valid(orb):
 					var orect = orb.get_global_rect()
@@ -1209,6 +1232,19 @@ static func _stat_region(s, w, widgets, more) -> String:
 static func _card_region(id, more) -> String:
 	var lookup = more.get("region_of", Callable())
 	return str(lookup.call(id)) if lookup.is_valid() and str(id) != "" else ""
+
+# The marks this move leaves on the table (drama/board_scars.gd): where the unit stood, or for a Nexus the table's edge
+# before it.
+static func _scar(steps, widgets, old_rects, orbs, more):
+	if not is_instance_valid(more.get("table")):
+		return
+	Scars.leave(more["table"], steps, func(s): return _zap_region(s, steps, widgets, more), func(m):
+		if m.has("nexus"):
+			var orb = orbs[m["nexus"]] if m["nexus"] < orbs.size() else null
+			return orb.get_global_rect().get_center() if is_instance_valid(orb) else Vector2.INF
+		if old_rects.has(m["uid"]):
+			return old_rects[m["uid"]].get_center()
+		return _center_of(widgets[m["uid"]]) if is_instance_valid(widgets.get(m["uid"])) else Vector2.INF)
 
 # Whose element a bolt throws: the unit that sent it, else the spell being cast or the card just played.
 static func _zap_region(s, steps, widgets, more) -> String:

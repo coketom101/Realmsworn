@@ -636,6 +636,8 @@ func _display(v):
 	_hint(v, "Light sweeps across card pictures, champion frames glow and sparks drift up through them. Reduce motion keeps the glow and stops the rest. Right-click a card, or hold a finger on it and let go, to see it full size with every keyword explained and every champion level.")
 	_choices(v, "Painted battle effects", "painted_fx", SettingsModel.CHOICES["painted_fx"])
 	_hint(v, "Painted fire, light, slashes and shards on hits, deaths, level-ups and big spells, with rings of bent air on the biggest blows. Light drops the bent air and burning cards and draws fewer pieces (Automatic picks it on phones).")
+	_choices(v, "Battle drama", "battle_drama", SettingsModel.CHOICES["battle_drama"])
+	_hint(v, "Champions end battles with their own final blow, units brace, flinch and cheer, deaths differ by what killed them, big blows scar the table, the music follows the fight and treasure chests crack open under your hand. Light shows fewer and smaller moments (Automatic picks it on phones). Off plays battles and rewards plainly.")
 	_toggle(v, "painted_pets", "Painted pets", "Hand-painted animated frames for Epic and Legendary pets and for Posy. Off draws them in the simpler code style.")
 
 func _sound(v):
@@ -722,7 +724,7 @@ func _controls(v):
 		("this device has one" if device else "none found on this device"))
 	_choices(v, "Long-press time", "long_press", SettingsModel.CHOICES["long_press"])
 	_hint(v, "How long to hold a finger on a card or button to see its details instead of playing it.")
-	_toggle(v, "vibrate", "Vibrate", "A short buzz when a long-press opens card details, and on big hits in battle (phones only).")
+	_toggle(v, "vibrate", "Vibrate", "A short buzz when a long-press opens card details, and in battle: a block, a heavy hit, a level-up and a win each feel different (phones only).")
 	_choices(v, "Tapping a card in your hand", "hand_tap", SettingsModel.CHOICES["hand_tap"])
 	_hint(v, "With the touch layout: Show the full card opens it big with every keyword explained and a Play button (drag a card onto the table to play it at once). Play the card plays or picks it straight away, as a mouse click does.")
 

@@ -732,6 +732,29 @@ func screenshot_setup(scenario):
 					guard += 1
 			ui.run.state["status"] = "map"
 			ui.show_run()
+		"map_hunter", "map_hunter_far", "map_hunter_near", "map_hunter_preview", "map_hunter_stop", "map_hunter_reward":
+			# the map Hunter (src/adventure/map_hunter.gd): on your trail, before the road's start, close enough to turn on,
+			# its preview, a quiet stop's card with it right behind you, and its reward
+			ui.saves.delete_run(ui.PROFILE)
+			ui.run = Main.AdventureRun.new(ui.db)   # (a 3-star road, still locked for this profile)
+			ui.run.start("base:adv_undercity", "base:champ_veyra", 42)
+			ui.run.set_hunter(true)
+			for i in range({"map_hunter_far": 1, "map_hunter_stop": 5}.get(scenario, 6)):
+				var next_stop = ui.run.available_nodes()[0]
+				ui.run.state["completed"].append(next_stop)
+				ui.run.state["position"] = next_stop
+			var hunter = ui.run.state["hunter"]
+			hunter["lead"] = {"map_hunter": 3, "map_hunter_far": 5, "map_hunter_stop": 1}.get(scenario, 2)
+			if scenario == "map_hunter_reward":
+				ui.run.enter("~hunter")
+				ui.run.finish_combat(0, 30)
+			ui.show_run()
+			if scenario == "map_hunter_preview":
+				ui.adventure_ui.open_stop_preview("~hunter")
+			elif scenario == "map_hunter_stop":
+				var quiet = ui.run.available_nodes().filter(func(id): return not ui.run.node(id)["type"] in ["encounter", "elite", "boss"])
+				if not quiet.is_empty():
+					ui.adventure_ui.open_stop_popup(quiet[0])
 		"map_up":   # the map running from the bottom to the top
 			ui.adventure_ui.map_direction = "up"
 			screenshot_setup("map")

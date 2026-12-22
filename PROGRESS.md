@@ -5596,3 +5596,22 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
 - Setting "Grudge foes" (Gameplay, on). Runs from a run code, the guided adventure and chained worlds have none.
 - Shots: grudge_lost, grudge_map, grudge_preview, grudge_battle, grudge_boss, grudge_settled. Tests:
   tests/suites/grudge_foes.gd. Sims: `grudge=elite|boss|home[:wins]`, docs/balance/grudge_foes_2026-12-22.md.
+
+## The Hunter on the map (2026-12-22, thread "Add a hunter that chases you"; Thomas picked it from the "spice" list)
+- On 3-star roads and harder (Nightmares too; not guided runs, the ladder, boss rush or maps under 8 stops) a Hunter
+  follows your trail. Battles keep your lead, any other stop costs one stop of it, beating an elite or a boss wins one
+  back. At none left it catches you as you enter a quiet stop: you fight it first (one mana gem more for it), then the
+  stop opens. Beating it then pays 40 gold and a rare or better power.
+- Within 2 stops you can turn on it from the map: 60 gold and a choice of legendary powers. Beaten, it is gone for the
+  road (an endless floor or a world chapter starts a new hunt).
+- Your lead at the start is worked out per map (MapHunter.start_lead): the smallest at which a walk that picks its stops
+  at random is caught at most half the time. See every road with tools/hunter_walks.gd (leads 5 to 11, 22-50% caught).
+- Rules src/adventure/map_hunter.gd; screen src/ui/hunter_ui.gd (token, chip, the crimson mark on the run bar's road),
+  the Hunter's own stop preview (TURN AND FIGHT) and a warning on each quiet stop's card. All drawn in code, no art.
+- The Hunter keeps no grudge when it ends a run, and measures its Nexus by the road's own elites, not by a grudge foe.
+- Setting Settings > Gameplay "The Hunter" (on). Run codes carry it (RunCode.FLAGS). Sims: `hunter`, `hunter=fight`; balance_sweep.py adds the catches up.
+- Shots: map_hunter, map_hunter_far, map_hunter_near, map_hunter_preview, map_hunter_stop, map_hunter_reward.
+- Bot runs (36 champions, engagement settings with `heroics`), adventures won without / with the Hunter / always turning
+  on it: The Undercity (3 stars) 86 / 86 / 94%, The Crown of Ash (5 stars) 67 / 67 / 78%, Nightmare Ashen Road
+  42 / 42 / 47%. It caught 15, 19 and 2 of the 36. Being caught costs nothing on average; turning on it pays.
+- Tests: tests/suites/map_hunter.gd.

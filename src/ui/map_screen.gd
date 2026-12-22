@@ -9,7 +9,9 @@ const Grudges = preload("res://src/adventure/grudges.gd")
 const AdventureFeel = preload("res://src/ui/adventure_feel.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const CardView = preload("res://src/ui/card_view.gd")
+const HunterUI = preload("res://src/ui/hunter_ui.gd")
 const MapFog = preload("res://src/adventure/map_fog.gd")
+const MapHunter = preload("res://src/adventure/map_hunter.gd")
 const MapPan = preload("res://src/ui/map_pan.gd")
 const MapView = preload("res://src/ui/map_view.gd")
 const MenuFx = preload("res://src/ui/menu_fx.gd")
@@ -41,9 +43,16 @@ func show_map():
 		lines.name = "MapLines"
 		lines.add_theme_constant_override("separation", 18)
 		main.add_child(lines)
-	var ask = ui._add_label(lines, "Choose your next stop." if not open.is_empty() else "", 15, ui.PROMPT_COLOR)
+	var ask_row = lines
+	if lines == main and MapHunter.active(host.run().state):   # upright phones: the Hunter's chip stands beside the question
+		ask_row = HBoxContainer.new()
+		main.add_child(ask_row)
+	var ask = ui._add_label(ask_row, "Choose your next stop." if not open.is_empty() else "", 15, ui.PROMPT_COLOR)
 	if lines != main:
 		ask.autowrap_mode = TextServer.AUTOWRAP_OFF
+	elif ask_row != main:
+		ask.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		HunterUI.add_chip(host, ask_row)
 	if host.run().can_claim_comeback():
 		var cb = UITheme.primary(ui._add_button(main, "Claim your comeback boon: a free power", host._on_comeback))
 		cb.name = "ComebackBoon"
@@ -177,6 +186,14 @@ func show_map():
 		var row = HBoxContainer.new()
 		row.alignment = BoxContainer.ALIGNMENT_END
 		foot.add_child(row)
+		if lines != main and HunterUI.add_chip(host, row) != null:   # the Hunter's chip, clear of the zoom buttons at its left
+			var before = Control.new()
+			before.custom_minimum_size.x = 124
+			row.add_child(before)
+			row.move_child(before, 0)
+			var gap = Control.new()
+			gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			row.add_child(gap)
 		# the quick power switch (power dials, Thomas 2026-12-09: Balanced any time, from the next battle on)
 		var pw = ui._add_button(row, "POWER: " + ui.power_preset_name().to_upper(), func():
 			ui.toggle_balanced()
@@ -216,6 +233,7 @@ func show_map():
 			token.add_child(pet)
 		host.map_token = token
 		host.map_centers = centers
+	host.hunter_token = HunterUI.add_token(host, view, centers, dir, Host.NODE_SIZE)   # and the Hunter behind you
 	host._map_hud(pan)
 	view.queue_redraw()
 	ui.render_count += 1
@@ -257,6 +275,8 @@ func _map_hud(pan):
 func node_label(n):
 	if typeof(n.get("grudge")) == TYPE_DICTIONARY:   # src/adventure/grudges.gd
 		return "Grudge boss" if n["type"] == "boss" else "Grudge"
+	if n.get("hunter", false):
+		return "On your trail"
 	if host.run().is_midboss(n):
 		return "Mid-boss"
 	if n["type"] == "item" and n.get("reward", {}).get("target", "") == "champion":
@@ -296,6 +316,9 @@ func node_details(n, drawn = false):
 		var back = RunPacing.recovery_percent(host.run().adventure())
 		if host.run().is_midboss(n) and not n.has("secret") and back > 0:
 			lines.append("Win: recover %s of the Nexus health you have lost." % ("all" if back >= 100 else "%d%%" % back))
+	var chase = MapHunter.stop_text(host.run().state, n)   # what resting here means with the Hunter behind you
+	if chase != "" and host.run().available_nodes().has(n["id"]):
+		lines.append(chase)
 	if n["type"] == "healer":
 		lines.append("Heals %d Nexus health." % int(n.get("heal", host.run().adventure().get("healer_amount", 8))))
 	if n["type"] == "upgrade":
@@ -404,11 +427,14 @@ func open_stop_popup(id):
 	# a sideways phone has little height: with the stop's sentence the picture gets shorter, so the card still fits
 	# above or below a stop at the map's closest zoom (tools/stop_popup_check.gd)
 	var pic_h = 110 if UITheme.phone_pages else 120
-	if StopGuide.purpose(host.run(), n) != "" and UITheme.phone_pages and not UITheme.upright:
+	var chase = MapHunter.stop_text(host.run().state, n)
+	if (StopGuide.purpose(host.run(), n) != "" or chase != "") and UITheme.phone_pages and not UITheme.upright:
 		pic_h = 64
 	pic.custom_minimum_size = Vector2(w - 24, pic_h)
 	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_child(pic)
+	if chase != "" and UITheme.phone_pages and not UITheme.upright:
+		pic.visible = false   # the Hunter's line takes the picture's place where there is so little height
 	var kind = ui._add_label(box, host.node_label(n).to_upper(), 22, UITheme.GOLD)
 	UITheme.heading(kind, 22, UITheme.GOLD, 4, 700)
 	kind.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -431,6 +457,12 @@ func open_stop_popup(id):
 		wl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		wl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		wl.custom_minimum_size.x = w - 24
+	if chase != "":
+		var hl = ui._add_label(box, chase, 13, HunterUI.RED_SOFT)
+		hl.name = "StopPopupHunter"
+		hl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		hl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		hl.custom_minimum_size.x = w - 24
 	var go = UITheme.primary(ui._add_button(box, "TRAVEL", host.go_from_preview.bind(str(id))))
 	go.name = "StopTravel"
 	go.custom_minimum_size.y = 54 if UITheme.phone_pages else 46
@@ -511,7 +543,10 @@ func open_stop_preview(id):
 	var n = host.run().node(id)
 	if n == null:
 		return
-	host.stop_preview = AdventureFeel.stop_preview(host, n, host.run().available_nodes().has(id))
+	if str(id) == MapHunter.ID:   # it shows what turning on it pays
+		n = n.duplicate(true)
+		n["reward"] = MapHunter.reward_for(host.run(), true)
+	host.stop_preview = AdventureFeel.stop_preview(host, n, host.run().available_nodes().has(id) or (str(id) == MapHunter.ID and MapHunter.can_fight(host.run().state)))
 	ui.screen_root.add_child(host.stop_preview)
 	AdventureFeel.ease_in(ui, host.stop_preview, host.stop_preview.find_child("StopPreviewPanel", false, false), "sheet" if UITheme.upright and UITheme.phone_pages else "slide")
 	host._show_stop_above_sheet(id)
@@ -546,6 +581,9 @@ func go_from_preview(id):
 	host._on_node(id)
 
 func _on_node(id):
+	if str(id) == MapHunter.ID and MapHunter.can_fight(host.run().state) and not host.token_walking:
+		host._enter_node(id)   # you turn on the Hunter: no road to walk
+		return
 	if not host.run().available_nodes().has(id):
 		ui.message = "You can't go there now. Pick a stop with a green border."
 		host.show_map()
@@ -583,6 +621,7 @@ func _walk_token_to(id) -> bool:
 	ui.sfx("map_move")
 	var token = host.map_token
 	MenuFx.walk(ui, token, time)
+	HunterUI.follow(host, host.hunter_token, str(id), host.map_centers, host.map_dir(), Host.NODE_SIZE, time)
 	var t = token.create_tween()
 	t.tween_method(func(f): token.position = AdventureFeel.walk_point(from, to, f), 0.0, 1.0, time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	t.tween_interval(0.08)

@@ -6,6 +6,8 @@ extends RefCounted
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const StatIcon = preload("res://src/ui/stat_icon.gd")
 const AdventureFeel = preload("res://src/ui/adventure_feel.gd")
+const HunterUI = preload("res://src/ui/hunter_ui.gd")
+const MapHunter = preload("res://src/adventure/map_hunter.gd")
 
 static var last = {}   # {"run": key, "nexus", "gold"} as the last page showed them, for the count up or down
 
@@ -72,11 +74,15 @@ static func champion_of(host, s) -> String:
 			return c
 	return ""
 
-# The road as one step per column of the map: [{kind: "stop"|"boss"|"final", done, here}] (hidden stops left out).
+# The road as one step per column of the map: [{kind: "stop"|"boss"|"final", done, here, hunter (it stands there)}] (hidden stops left out).
 static func steps_of(host) -> Array:
 	var run = host.run()
 	var s = run.state
 	var at = str(s.get("node", "")) if s.get("status", "") != "map" and str(s.get("node", "")) != "" else str(s.get("position", ""))
+	if at == MapHunter.ID:   # its fight is not a stop of the map: at the stop it caught you at, else where you stood
+		at = str(s["hunter"].get("then", ""))
+		at = at if at != "" else str(s.get("position", ""))
+	var hunted = HunterUI.road_column(run)
 	var cols = {}
 	for n in run.adventure().get("nodes", []):
 		if n.has("secret") or run.node(n["id"]) == null:
@@ -92,6 +98,8 @@ static func steps_of(host) -> Array:
 		cols[x] = c
 	var xs = cols.keys()
 	xs.sort()
+	if cols.has(hunted):
+		cols[hunted]["hunter"] = true
 	return xs.map(func(x): return cols[x])
 
 # A number that counts from what the last page showed to what it is now.
@@ -223,6 +231,9 @@ class Road extends Control:
 				draw_colored_polygon(PackedVector2Array([c + Vector2(0, -r), c + Vector2(r, 0), c + Vector2(0, r), c + Vector2(-r, 0)]), tone)
 			else:
 				draw_circle(c, 3.0, UITheme.GOLD if past else Color("#56608c"))
+			if st.get("hunter", false):   # the Hunter on your trail: a crimson claw mark over the step
+				draw_colored_polygon(PackedVector2Array([c + Vector2(-5, -8), c + Vector2(5, -8), c + Vector2(0, 1)]), HunterUI.RED)
+				draw_arc(c, 7.0, 0, TAU, 20, HunterUI.RED, 1.5, true)
 			if st["here"]:
 				draw_circle(c, 6.0, UITheme.GOLD_BRIGHT)
 				draw_arc(c, 9.0, 0, TAU, 24, Color(UITheme.GOLD, 0.6), 1.5, true)

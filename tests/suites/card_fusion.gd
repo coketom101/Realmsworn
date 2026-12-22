@@ -4,6 +4,7 @@ extends "res://tests/suite.gd"
 const Fusion = preload("res://src/engine/fusion.gd")
 const CampFusion = preload("res://src/adventure/camp_fusion.gd")
 const AdventureRun = preload("res://src/adventure/adventure_run.gd")
+const Recruits = preload("res://src/adventure/recruits.gd")
 const SaveSystem = preload("res://src/save/save_system.gd")
 const BattleFreeze = preload("res://src/save/battle_freeze.gd")
 const ADV = "base:adv_ashen_road"
@@ -161,6 +162,31 @@ func test_the_camp_keeps_a_deck_and_the_guided_run_plain():
 	run = _camp(["base:recruit", "base:bolt"])
 	run.state["guided"] = true
 	check(not CampFusion.can(run), "no fusing in the guided adventure")
+	completed = true
+
+# A recruited elite (src/adventure/recruits.gd) keeps its power and answers the call on either side of a fusion.
+func test_a_recruit_can_be_fused():
+	var elite = db.with_item("base:brute", "base:elite_shield_wall^recruit")
+	var item = elite.get_slice("@", 1)
+	var run = _camp([elite, "base:recruit"])
+	var inside = Fusion.fuse(db, "base:recruit", elite)
+	var led = Fusion.fuse(db, elite, "base:recruit")
+	for id in [inside, led]:
+		check(id != "" and Recruits.is_recruit_card(id), "it is still your recruit")
+		var c = db.cards[id]
+		check(c["cost"] == max(db.cards[elite]["cost"], db.cards["base:recruit"]["cost"]) \
+			and c["power"] == db.cards[elite]["power"] + db.cards["base:recruit"]["power"], "with the elite's size and cost")
+		check(c["abilities"].size() == db.cards[elite].get("abilities", []).size() + db.cards["base:recruit"].get("abilities", []).size(), "and its power")
+		var g = make_game()
+		runner.give(g, id)
+		check(runner.play_on(g) and g.error == "", "and can be played")
+	check(not Recruits.is_recruit(Fusion.item_of(elite)) and Recruits.is_recruit(item), "the fused half is no recruit's power by itself")
+	var ids = BattleFreeze._ids_in(inside)
+	check(ids.has("base:brute") and ids.has("base:elite_shield_wall"), "a kept battle keeps the unit and the power (%s)" % str(ids))
+	var made = CampFusion.fuse(run, "base:recruit", "base:brute")
+	check(Recruits.is_recruit_card(made), "the camp fuses it before plain copies")
+	run._add_card("base:recruit")
+	check(run.state["deck"][-1] == "base:recruit", "a later plain copy stays plain")
 	completed = true
 
 # ---------- battles ----------

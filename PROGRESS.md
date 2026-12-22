@@ -5544,3 +5544,19 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
   "Your Ultimate grows". Sims: `heroics` plays both, `guardlog` prints how often bosses break.
 - Fixed on the way: an enemy whose only move was its Ultimate passed early instead of using it (main.enemy_can_only_pass).
 - Tests: tests/suites/boss_guard.gd.
+
+## Portents: one rule both sides play under (2026-12-22, thread "Add shared battle Omens"; Thomas picked it from the spice proposal)
+- About a third of an adventure's battle stops (normal, elite, boss) have a Portent: one battle-wide rule given to you and
+  to the enemy alike, such as Crimson Moon (from Round 4 every unit hits harder) or Bog Mist. 30 of them: two for each base
+  region, which its roads favour, and twelve for any road. Called Portents because "Omen" is already a keyword.
+- Where you see it: a blue badge on the map stop, "PORTENT: BOTH SIDES PLAY UNDER IT" in the stop's details, a line under
+  the VS sign, a blue chip on the battle bar (folded into INFO on an upright phone), and the Codex.
+- src/adventure/portents.gd rolls it from the run's seed (MD5: hash() gave stops named one after another the same luck);
+  AdventureRun.encounter_config puts the power on both sides and the frozen battle keeps it. Runs carry state "portents"
+  from the setting (Settings > Gameplay); runs and battles saved before have none and replay unchanged.
+- Run codes are version 2: byte 15 holds run switches (RunCode.FLAGS). Codes from older games still work.
+- Strength (Ultimates and Chains on, 30 levels, all stars, 48 champions, one run each, wins without -> with):
+  Balanced Crown of Ash 41 -> 41, Balanced Nightmare Crown 20 -> 19, Power Fantasy Nightmare Crown 9 -> 10 (this last pair
+  ran before the MD5 roll and the new names). 70 wins of 144 both ways. No enemy numbers were changed.
+- 30 painted icons (OpenAI, low quality, $0.76). Tests: tests/suites/portents.gd, run_codes.gd, tests/test_portents.py.
+  Shots: portent_map, portent_preview, portent_battle; battle_fit_check takes `portent`; sims take `portents`.

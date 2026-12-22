@@ -2,8 +2,8 @@
  "schema_version": 1,
  "powers": [
   {
-   "id": "base:portent_blood_moon",
-   "name": "Blood Moon",
+   "id": "base:portent_crimson_moon",
+   "name": "Crimson Moon",
    "rarity": "rare",
    "text": "Portent. Round Start from Round 4: Grant all allies +1|+0 this round.",
    "abilities": [
@@ -34,8 +34,8 @@
    }
   },
   {
-   "id": "base:portent_war_drums",
-   "name": "War Drums",
+   "id": "base:portent_drums_at_dawn",
+   "name": "Drums at Dawn",
    "rarity": "rare",
    "text": "Portent. When an ally attacks, grant it +1|+0 this round.",
    "abilities": [
@@ -60,8 +60,8 @@
    }
   },
   {
-   "id": "base:portent_shield_wall",
-   "name": "Shield Wall",
+   "id": "base:portent_locked_shields",
+   "name": "Locked Shields",
    "rarity": "rare",
    "text": "Portent. Round Start: Grant your weakest ally +0|+2 this round.",
    "abilities": [
@@ -86,8 +86,8 @@
    }
   },
   {
-   "id": "base:portent_muster_call",
-   "name": "Muster Call",
+   "id": "base:portent_levy_horn",
+   "name": "Levy Horn",
    "rarity": "rare",
    "text": "Portent. Round Start on Round 3: Summon a Shieldwall Recruit.",
    "abilities": [
@@ -118,8 +118,8 @@
    }
   },
   {
-   "id": "base:portent_hailstorm",
-   "name": "Hailstorm",
+   "id": "base:portent_black_hail",
+   "name": "Black Hail",
    "rarity": "rare",
    "text": "Portent. Round End: Deal 1 to every enemy with 1 or less Power.",
    "abilities": [
@@ -175,8 +175,8 @@
    }
   },
   {
-   "id": "base:portent_overclock",
-   "name": "Overclock",
+   "id": "base:portent_runaway_gears",
+   "name": "Runaway Gears",
    "rarity": "rare",
    "text": "Portent. Round Start: Reduce the cost of your costliest card in hand by 1.",
    "abilities": [
@@ -333,8 +333,8 @@
    }
   },
   {
-   "id": "base:portent_low_tide",
-   "name": "Low Tide",
+   "id": "base:portent_ebbing_sea",
+   "name": "Ebbing Sea",
    "rarity": "rare",
    "text": "Portent. Round Start: Gain 1 spell mana.",
    "abilities": [
@@ -356,8 +356,8 @@
    }
   },
   {
-   "id": "base:portent_spring_tide",
-   "name": "Spring Tide",
+   "id": "base:portent_flood_moon",
+   "name": "Flood Moon",
    "rarity": "rare",
    "text": "Portent. Round Start on Round 6: Heal your Nexus 4.",
    "abilities": [
@@ -437,8 +437,8 @@
    }
   },
   {
-   "id": "base:portent_wild_growth",
-   "name": "Wild Growth",
+   "id": "base:portent_green_surge",
+   "name": "Green Surge",
    "rarity": "rare",
    "text": "Portent. When you summon an ally, grant it +0|+1.",
    "abilities": [
@@ -487,8 +487,8 @@
    }
   },
   {
-   "id": "base:portent_second_wind",
-   "name": "Second Wind",
+   "id": "base:portent_turning_wind",
+   "name": "Turning Wind",
    "rarity": "rare",
    "text": "Portent. When your Nexus first falls to half, heal it 5.",
    "abilities": [
@@ -509,8 +509,8 @@
    }
   },
   {
-   "id": "base:portent_bloodthirst",
-   "name": "Bloodthirst",
+   "id": "base:portent_brimming_chalice",
+   "name": "Brimming Chalice",
    "rarity": "rare",
    "text": "Portent. Round Start from Round 6: Grant all allies Lifesteal this round.",
    "abilities": [
@@ -632,8 +632,8 @@
    }
   },
   {
-   "id": "base:portent_rising_tide",
-   "name": "Rising Tide",
+   "id": "base:portent_swelling_sea",
+   "name": "Swelling Sea",
    "rarity": "rare",
    "text": "Portent. Round Start from Round 5: Grant all allies Overwhelm this round.",
    "abilities": [
@@ -683,8 +683,8 @@
    }
   },
   {
-   "id": "base:portent_rallying_cry",
-   "name": "Rallying Cry",
+   "id": "base:portent_lifted_banners",
+   "name": "Lifted Banners",
    "rarity": "rare",
    "text": "Portent. Round Start on Round 6: Rally.",
    "abilities": [
@@ -743,8 +743,8 @@
    }
   },
   {
-   "id": "base:portent_battle_hymn",
-   "name": "Battle Hymn",
+   "id": "base:portent_choir_of_the_fallen",
+   "name": "Choir of the Fallen",
    "rarity": "rare",
    "text": "Portent. When an ally kills a unit, grant it +1|+1.",
    "abilities": [

@@ -1947,7 +1947,7 @@ func _trial_chip(bar) -> Variant:
 
 # This battle's portent (src/adventure/portents.gd): a blue chip; both sides play under it.
 func _portent_chip(bar) -> Variant:
-	var src = ui.db.ability_source(ui.battle_portent) if ui.battle_portent != "" and ui.run != null else null
+	var src = ui.db.ability_source(ui.battle_portent) if ui.battle_portent != "" else null
 	if src == null:
 		return null
 	var chip = Button.new()

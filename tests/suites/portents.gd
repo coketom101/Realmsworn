@@ -36,6 +36,18 @@ func test_some_battle_stops_roll_one_and_it_never_changes():
 				check(Portents.is_portent(db, p), "a portent is a portent power")
 	var share = float(rolled) / max(1, battles)
 	check(share > 0.2 and share < 0.5, "about a third of battle stops roll one (%d of %d)" % [rolled, battles])
+	# Stops named one after another roll on their own (hash() gave neighbours the same luck: whole roads of portents).
+	var same = 0
+	var pairs = 0
+	for s in range(1, 9):
+		var run = _run(s)
+		var list = _battles(run)
+		for i in range(1, list.size()):
+			pairs += 1
+			if (run.portent_for(list[i]) != "") == (run.portent_for(list[i - 1]) != ""):
+				same += 1
+	var alike = float(same) / max(1, pairs)
+	check(alike > 0.4 and alike < 0.7, "neighbouring stops roll apart (alike %d of %d, 55%% by chance)" % [same, pairs])
 	var guided = _run(3)
 	guided.state["guided"] = {}
 	check(_battles(guided).all(func(n): return guided.portent_for(n) == ""), "guided runs have none")
@@ -121,6 +133,7 @@ func test_every_portent_plays_out():
 func test_map_badge_preview_and_battle_chip():
 	var ui = make_ui(71)
 	ui.portents_live = true
+	ui.profile["settings"].erase("portents")   # the default: on
 	ui.saves.delete_run(ui.PROFILE)
 	var id = ""
 	for s in range(300, 380):
@@ -141,6 +154,7 @@ func test_map_badge_preview_and_battle_chip():
 	if id != "":
 		ui.show_run()
 		var a = ui.adventure_ui
+		check(ui.screen_root.find_children("*", "", true, false).any(func(c): return c.get("portent") == true), "the map marks the stop")
 		a.open_stop_preview(id)
 		check(a.stop_preview != null and a.stop_preview.find_child("PortentCaption", true, false) != null, "the stop preview names the portent")
 		a.close_stop_preview()
@@ -155,5 +169,9 @@ func test_map_badge_preview_and_battle_chip():
 	ui.start_adventure(ADV, "base:starter_veyra", 301)
 	check(not ui.run.state.get("portents", false), "with the setting off a new run has none")
 	ui.saves.delete_run(ui.PROFILE)
+	# start_adventure saves the profile, which later suites share: leave the settings as they were
+	ui.profile["settings"].erase("portents")
+	ui.profile["settings"].erase("stop_preview")
+	ui.saves.save(ui.PROFILE, ui.profile)
 	ui.free()
 	completed = true

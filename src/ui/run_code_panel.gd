@@ -141,7 +141,7 @@ func refresh():
 	if input == null or not is_instance_valid(input):
 		return
 	if input.text.strip_edges() == "":
-		preview.text = "A run code is about 26 letters and digits, for example 4M2K-QX7A-..."
+		preview.text = "A run code is about 28 letters and digits, for example 4M2K-QX7A-..."
 		preview.add_theme_color_override("font_color", UITheme.DIM)
 		start_button.disabled = true
 		return

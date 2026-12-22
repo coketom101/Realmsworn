@@ -377,6 +377,28 @@ func screenshot_setup(scenario):
 						ui.adventure_ui.open_stop_preview(o)
 					return
 		return
+	if scenario in ["portent_map", "portent_preview", "portent_battle"]:   # Portents: the map badge, the preview, the battle's chip
+		var live = ui.portents_live
+		ui.portents_live = true
+		for s in range(300, 380):
+			ui.saves.delete_run(ui.PROFILE)
+			ui.start_adventure("base:adv_frostmere", "base:starter_veyra", s)
+			ui.run.enter("boon0")
+			ui.run.choose_reward(0)
+			var open = ui.run.available_nodes().filter(func(o): return ui.run.portent_for(ui.run.node(o)) != "")
+			if open.is_empty():
+				continue
+			if scenario == "portent_battle":
+				ui.run.enter(open[0])
+				ui.show_run()
+				ui._on_confirm_mulligan()
+			else:
+				ui.show_run()
+				if scenario == "portent_preview":
+					ui.adventure_ui.open_stop_preview(open[0])
+			break
+		ui.portents_live = live
+		return
 	match scenario:
 		"tournament_setup", "tournament_setup8", "tournament_bracket", "tournament_rr", "sandbox_setup":
 			if scenario == "sandbox_setup":

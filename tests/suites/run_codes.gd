@@ -44,7 +44,7 @@ func test_codes_read_back():
 	var curses = ["base:curse_early_embers", "base:curse_stubborn_foes"]
 	var code = RunCode.make(db, {"kind": "adventure", "id": ADV, "champion": CHAMP, "seed": 0x7ffffff1, "second": "base:champ_orla",
 		"curses": curses, "prestige": 3, "season": 2, "setup": setup, "content": db.content_key})
-	check(code.length() <= 50, "a duo + two curses code stays short: %s (%d)" % [code, code.length()])
+	check(code.length() <= 52, "a duo + two curses code stays short: %s (%d)" % [code, code.length()])
 	var info = RunCode.read(db, code)
 	check(info["error"] == "", "reads back: " + str(info.get("error", "")))
 	check(info["id"] == ADV and info["champion"] == CHAMP and info["second"] == "base:champ_orla", "ids: " + str([info.get("id"), info.get("champion"), info.get("second")]))
@@ -52,7 +52,7 @@ func test_codes_read_back():
 	check(info["season"].get("id", "") == str(Seasons.data()["seasons"][1]["id"]), "season by its place in the list")
 	check(RunCode.warnings(db, info, setup).is_empty(), "no notes when the setup matches")
 	var plain = RunCode.make(db, {"kind": "adventure", "id": ADV, "champion": CHAMP, "seed": 12345, "setup": setup, "content": db.content_key})
-	check(RunCode.normalize(plain).length() == 26, "a plain code is 26 letters: " + plain)
+	check(RunCode.normalize(plain).length() == 28, "a plain code is 28 letters: " + plain)
 	# Typed by hand: lower case, spaces, O for zero and l for one are all fine.
 	var sloppy = plain.to_lower().replace("-", " ").replace("0", "o").replace("1", "l")
 	check(RunCode.read(db, sloppy)["error"] == "", "sloppy typing still reads: " + sloppy)
@@ -167,4 +167,25 @@ func test_panel_and_copy_buttons():
 	ui.open_run_code("ZZZZ")
 	check(ui.run_code_panel.start_button.disabled and ui.run_code_panel.preview.text != "", "a bad code says why")
 	ui.run_code_panel.close()
+	completed = true
+
+# Version 2 (2026-12-22) added a byte of run switches; codes from older games still read, with every switch off.
+func test_older_codes_still_read():
+	var setup = RunCode.setup_of(db, {})
+	var fields = {"kind": "adventure", "id": ADV, "champion": CHAMP, "seed": 4711, "second": "base:champ_orla", "setup": setup,
+		"content": db.content_key, "stories": true, "portents": true}
+	var info = RunCode.read(db, RunCode.make(db, fields))
+	check(info["error"] == "" and info["portents"], "a new code carries its Portents")
+	check(RunCode.lines(db, info, setup).has("Portents: on"), "and the preview says so")
+	fields["portents"] = false
+	check(not RunCode.read(db, RunCode.make(db, fields))["portents"], "or that they are off")
+	# The same run as a version 1 code: no switch byte.
+	var b = RunCode.decode32(RunCode.normalize(RunCode.make(db, fields)))
+	var old = b.slice(0, 15)
+	old[0] = (1 << 5) | (old[0] & 31)
+	old.append_array(b.slice(16, 19))   # the partner
+	old.append(old.hex_encode().md5_buffer()[0])
+	var back = RunCode.read(db, RunCode.pretty(RunCode.encode32(old)))
+	check(back["error"] == "" and back["seed"] == 4711 and back["second"] == "base:champ_orla" and back["stories"], "a version 1 code reads: " + str(back.get("error", "")))
+	check(not back["portents"], "without Portents, which it never had")
 	completed = true

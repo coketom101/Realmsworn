@@ -136,7 +136,7 @@ func _process(_delta):
 			var r = b.get_global_rect()
 			var screen = ui.get_viewport().get_visible_rect()
 			var covered = false
-			for name in ["RunChampionChip", "MapZoom", "BackToMe"]:
+			for name in ["MapZoom", "BackToMe"]:
 				var n = find(name)
 				if n != null and n.get_global_rect().grow(4).has_point(r.get_center()):
 					covered = true   # under the champion chip or a map button: a player would move the map first

@@ -5,7 +5,6 @@ extends RefCounted
 # A new player (Progression.intro_wins() >= 0: the unlock ladder is on) also sees "NEW" on a kind of stop they have
 # never entered; entering one records it in profile["seen_stops"].
 
-const RunPressure = preload("res://src/adventure/run_pressure.gd")
 
 # Battle stops have their own preview (AdventureFeel's StopPreview), so these are the stops that use the TRAVEL card.
 const KINDS = ["shop", "healer", "event", "trader", "power", "relic", "item", "champion", "removal", "upgrade", "treasure", "gold"]
@@ -18,8 +17,8 @@ static func purpose(run, n: Dictionary) -> String:
 			return "Spend gold on cards, powers and items, or pay to remove a card from your deck."
 		"healer":
 			var heal = int(n.get("heal", run.adventure().get("healer_amount", 8)))
-			if RunPressure.healer_train(run):
-				return "Heal %d Nexus health, or train instead and upgrade a card when you are already healthy." % heal
+			if not run.state.has("guided"):
+				return "Make camp: heal %d Nexus health, upgrade a card, or scout the next boss so it starts weaker." % heal
 			return "Heal %d Nexus health." % heal
 		"event":
 			return "A story with a choice to make. Some choices cost gold or health for a reward."

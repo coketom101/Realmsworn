@@ -44,6 +44,9 @@ static func fogged(adv: Dictionary, state: Dictionary) -> Dictionary:
 				dist[nx] = int(dist[id]) + 1
 				queue.append(nx)
 	var see = sight(state)
+	var scouted = str(state.get("scouted", ""))
+	if nodes.has(scouted):   # the camp's scouts saw the whole road up to that boss
+		see = max(see, int(dist.get(scouted, 0)))
 	for id in nodes:
 		if always_shown(nodes[id]):
 			continue

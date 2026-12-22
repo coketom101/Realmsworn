@@ -3,6 +3,7 @@ extends RefCounted
 # src/ui/adventure_screens.gd (refactor, 2026-12-11); AdventureScreens loads it on first use and forwards its calls
 # here. `host` is the AdventureScreens, `ui` the running main.gd; AdventureScreens' constants and inner classes are
 # read as Host.<NAME>.
+const CardWidget = preload("res://src/ui/card_widget.gd")
 const Host = preload("res://src/ui/adventure_screens.gd")
 const OptionIcons = preload("res://src/ui/option_icons.gd")
 
@@ -14,6 +15,8 @@ func _init(screens):
 	ui = screens.ui
 
 # ---------- shop ----------
+const SHOP_SCENE = "base--story_reach_red_market"
+
 func show_shop():
 	var offer = host.run().state["offer"]
 	var parts = host._layout("Shop", true)
@@ -38,20 +41,14 @@ func show_shop():
 	main.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	main.add_theme_constant_override("separation", 10)
 	shelf_scroll.add_child(main)
-	# the wares sit on a glass counter under a "For sale" title
+	# the market's painting fills the page (UI overhaul part 3; it was a stall drawn in code), the wares stand on glass
+	Host.SceneBackdrop.add(ui.screen_root, scene_file(SHOP_SCENE), ui.edge_margins, ui.effects_level() if ui.is_inside_tree() else "off")
 	var counter = PanelContainer.new()
 	counter.name = "ShopCounter"
-	var wood = Host.UITheme.glass()
-	wood.bg_color = Color(0.07, 0.05, 0.04, 0.86)
-	wood.border_color = Color(Host.UITheme.GOLD, 0.4)
-	wood.content_margin_top = 12 + Host.ShopStallAwning
-	counter.add_theme_stylebox_override("panel", wood)
+	var glass = Host.UITheme.glass()
+	glass.bg_color = Color(0.02, 0.03, 0.08, 0.78)
+	counter.add_theme_stylebox_override("panel", glass)
 	main.add_child(counter)
-	# PoC feel part 6: a market stall around the wares (awning, lanterns, counter top), drawn in code
-	var stall = Host.SceneBackdrop.ShopStall.new()
-	stall.name = "ShopStall"
-	stall.flicker = ui.effects_level() == "full" and ui.is_inside_tree()
-	counter.add_child(stall)
 	var ware_box = VBoxContainer.new()
 	ware_box.add_theme_constant_override("separation", 8)
 	counter.add_child(ware_box)
@@ -95,7 +92,7 @@ func slide_room() -> float:
 	var page_h = ui.size.y if ui.is_inside_tree() and ui.size.y >= 400 else 600.0
 	return max(200.0, page_h - m[1] - m[3] - SLIDE_PAGE_REST - (26 if ui.message != "" else 0))
 
-const SLIDE_PAGE_REST = 262   # title bar 78, shop line 30, awning + FOR SALE 52, footer 76, gaps
+const SLIDE_PAGE_REST = 238   # run bar 78, shop line 30, FOR SALE 28, footer 76, gaps
 
 const SHELF_WORDS_WIDER = 1.5   # an item ware's words on the sliding shelf
 
@@ -162,7 +159,7 @@ func ware_room(with_panel, bar = 0.0) -> Vector2:
 	var m = ui.edge_margins
 	var page_h = ui.size.y if ui.is_inside_tree() and ui.size.y >= 600 else 800.0
 	var w = ui._content_w() - Host.UITheme.glass().get_minimum_size().x - (host.run_panel_room() if with_panel else 0.0) - bar
-	var h = page_h - m[1] - m[3] - Host.WARE_PAGE_REST - (Host.PHONE_PAGE_REST if Host.UITheme.phone else 0) - Host.ShopStallAwning - (26 if ui.message != "" else 0)
+	var h = page_h - m[1] - m[3] - Host.WARE_PAGE_REST - (Host.PHONE_PAGE_REST if Host.UITheme.phone else 0) - (26 if ui.message != "" else 0)
 	h -= remove_card_size().y - Host.SceneBackdrop.REMOVE_CARD.y   # (a tall PC page's bigger removal cards)
 	return Vector2(max(w, 200.0), max(h, 200.0))
 
@@ -235,24 +232,18 @@ func _build_wares(parent, offer, scale, wrap):
 		var is_card = item["kind"] == "card"
 		var col = VBoxContainer.new()
 		col.name = "Ware%d" % i
-		if not wrap:   # every ware stands on the shelf: prices on one line (UI pass 48: plain cards hung high)
-			col.alignment = BoxContainer.ALIGNMENT_END
 		row.add_child(col)
 		var b
 		if item["kind"] == "upgrade":
 			b = host._upgrade_offer(col, item, i, _on_buy_version.bind(i), version, why == "", icon)
 		elif item["kind"] == "item":
+			_ware_head(col, "ITEM", false)
 			b = host._item_offer(col, item["id"], item["card"], _on_buy.bind(i), card, "playable" if why == "" else "none", icon)
 		else:
-			# Same header height as an item offer, so every card in the row lines up.
 			var fits = host.synergy_names(item["id"]) if is_card else ""
 			var copies = host.run().card_copies(item["id"]) if is_card else 1
-			var head = ui._add_label(col, ("SYNERGY" if fits != "" else ("CARD" if is_card else ("SHOWPIECE" if item.get("showpiece", false) else "POWER"))) + (" x%d" % copies if copies > 1 else ""), 14)
-			head.name = "WareHead"
-			Host.UITheme.heading(head, 14, Host.UITheme.GOLD if fits != "" or item.get("showpiece", false) else Host.UITheme.FAINT, 2, 800)
-			head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			if scale >= 0.9:
-				ui._add_label(col, " ", 12)
+			_ware_head(col, ("SYNERGY" if fits != "" else ("CARD" if is_card else ("SHOWPIECE" if item.get("showpiece", false) else "POWER"))) + (" x%d" % copies if copies > 1 else ""),
+				fits != "" or item.get("showpiece", false))
 			var info = ui._card_info(host.arrival(item["id"], str(item.get("unit_item", "")))) if is_card else host.power_info(item["id"])
 			var detail = Host.CardView.card_info(host.db(), item["id"]) if is_card else host.power_face(item["id"])
 			if fits != "":
@@ -267,18 +258,12 @@ func _build_wares(parent, offer, scale, wrap):
 			host._hover(b, detail)
 			if is_card and not item["sold"] and host.bond_tier_up(item["id"], copies):
 				host._bond_badge(b, scale)
-		if sideways_phone_shelf():
-			# the item's picture is on the card's own hexagon too; the short shelf gives its height to the cards
-			var dropped = false
-			for pic in col.find_children("ItemIcon", "TextureRect", true, false):
-				pic.get_parent().remove_child(pic)
-				pic.queue_free()
-				dropped = true
-			if dropped and col.get_node_or_null("UpgradeChoice") == null:   # UX round 7: the item's words were cut ("Grant your weakes..."); wider lines on the shelf,
-				# which slides sideways (more lines would make the column taller and every card on the shelf smaller)
-				for words in col.find_children("*", "Label", true, false):
-					if words.max_lines_visible == Host.SHOP_ITEM_LINES:
-						words.custom_minimum_size.x = round(words.custom_minimum_size.x * SHELF_WORDS_WIDER)
+		_cards_first(col)
+		if sideways_phone_shelf() and item["kind"] == "item":   # UX round 7: the item's words were cut ("Grant your weakes..."); wider lines on the shelf,
+			# which slides sideways (more lines would make the column taller and every card on the shelf smaller)
+			for words in col.find_children("*", "Label", true, false):
+				if words.max_lines_visible == Host.SHOP_ITEM_LINES:
+					words.custom_minimum_size.x = round(words.custom_minimum_size.x * SHELF_WORDS_WIDER)
 		var chip = _price_chip(price.to_upper(), why == "", item["sold"])
 		var choice = col.get_node_or_null("UpgradeChoice")
 		if choice != null and sideways_phone_shelf():
@@ -295,10 +280,34 @@ func _build_wares(parent, offer, scale, wrap):
 			chip.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		else:
 			col.add_child(chip)
+			if item["kind"] == "item":   # right under the card like every other price, the item's words below it
+				var words_box = b.get_parent()
+				col.remove_child(chip)
+				words_box.add_child(chip)
+				words_box.move_child(chip, b.get_index() + 1)
 		if why != "":
 			b.dim = true
 	_settle_labels(row)
 	return row
+
+# The small line over a ware: what it is (gold when it fits your synergy or is the shop's showpiece).
+func _ware_head(col, text, gold):
+	var head = ui._add_label(col, text, 14)
+	head.name = "WareHead"
+	Host.UITheme.heading(head, 14, Host.UITheme.GOLD if gold else Host.UITheme.DIM, 2, 800)
+	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+
+# Every ware shows its card first and an item's words under it, so the cards stand in one row whatever is said about
+# them (UI overhaul part 3; the words used to stand on top and push their card down). The item's picture is on the
+# card's own hexagon, so it is not repeated.
+func _cards_first(col):
+	for pic in col.find_children("ItemIcon", "TextureRect", true, false):
+		pic.get_parent().remove_child(pic)
+		pic.queue_free()
+	for c in col.find_children("*", "Button", true, false):
+		if c is CardWidget and c.get_parent() is VBoxContainer and c.get_parent() != col:
+			c.get_parent().alignment = BoxContainer.ALIGNMENT_BEGIN
+			c.get_parent().move_child(c, 0)
 
 # A wrapping label only knows its height once it has a width, and before the first layout it has none (it would
 # report one word per line). Gives every wrapping label under `node` the width its column will have, so the row's
@@ -405,11 +414,14 @@ func _on_leave():
 func show_healer():
 	var parts = host._layout("Healer", true)
 	var main = parts[0]
-	var amount = host.run().heal_amount()
-	var box = _scene(main, host.run().current_node().get("name", "Healer"), "Rest here to restore up to %d Nexus health." % amount, "equipment", scene_id(host.run().current_node()), true)
+	var run = host.run()
+	var amount = run.heal_amount()
+	var guided = run.state.has("guided")
+	var box = _scene(main, run.current_node().get("name", "Healer"),
+		"Rest here to restore up to %d Nexus health." % amount if guided else "Make camp. There is time for one thing.", "equipment", scene_id(run.current_node()), true)
 	# what resting does, as a meter: your Nexus now and the part the rest gives back (UI review 2026-12-11: the
 	# panel held one line and one button over empty glass)
-	var st = host.run().state
+	var st = run.state
 	var now_hp = int(st.get("nexus", 0))
 	var top = int(st.get("max_nexus", now_hp))
 	var after = min(top, now_hp + amount)
@@ -420,33 +432,45 @@ func show_healer():
 	meter.top = top
 	meter.custom_minimum_size = Vector2(0, 30 if Host.UITheme.phone_pages else 34)
 	box.add_child(meter)
-	var note = ui._add_label(box, ("Your Nexus: %d / %d   ->   %d / %d after resting" % [now_hp, top, after, top]) if after > now_hp
-		else "Your Nexus is already full (%d / %d)." % [now_hp, top], 14, Host.UITheme.DIM)
-	note.name = "HealNote"
-	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var rest = Host.UITheme.primary(ui._add_button(box, "Rest (heal %d)" % amount if after > now_hp else "Rest and move on", _on_heal))
-	rest.name = "HealButton"
-	rest.custom_minimum_size = Vector2(260, 52 if Host.UITheme.phone_pages else 46)
-	# Train instead of resting: a card upgrade, Nexus left as it is (AdventureRun.train, boosted power only)
-	if host.run().can_train():
-		var train = ui._add_button(box, "Train instead (upgrade a card)", _on_train)
-		train.name = "HealTrain"
-		train.tooltip_text = "Skip the rest and choose one of %d card upgrades." % host.run().TRAIN_OPTIONS
-		train.custom_minimum_size = Vector2(260, 48 if Host.UITheme.phone_pages else 40)
-		if after <= now_hp:
-			Host.UITheme.primary(train)   # nothing to heal: training is the pick
+	var full = after <= now_hp
+	var rest_line = "Nexus %d to %d of %d" % [now_hp, after, top] if not full else "Your Nexus is already full"
+	if guided:
+		var note = ui._add_label(box, rest_line, 14, Host.UITheme.DIM)
+		note.name = "HealNote"
+		var go = Host.UITheme.primary(ui._add_button(box, "Rest (heal %d)" % amount if not full else "Rest and move on", _on_heal))
+		go.name = "HealButton"
+		go.custom_minimum_size = Vector2(260, 52 if Host.UITheme.phone_pages else 46)
+	else:
+		# the camp (2026-12-22, Thomas): rest, train a card or scout the boss, one of the three
+		_camp_choice(box, "HealButton", "heal", "Rest" if full else "Rest and heal %d" % (after - now_hp), rest_line, _on_heal)
+		var train = _camp_choice(box, "HealTrain", "card", "Train", "Upgrade a card: choose one of %d" % run.TRAIN_OPTIONS, _on_train)
+		train.disabled = not run.can_train()
+		var boss = run.scout_target()
+		if boss != null:
+			var known = run.is_scouted(boss)
+			var sc = _camp_choice(box, "HealScout", "sword", "Scout %s" % boss.get("name", "the boss"),
+				"Already scouted: it starts with %d%% less health" % run.SCOUT_PERCENT if known else "It starts with %d%% less health. See the road there" % run.SCOUT_PERCENT, _on_scout)
+			sc.disabled = not run.can_scout()
 	# the healer's blessing: more max Nexus for gold, once per healer (AdventureRun.buy_blessing)
-	var run = host.run()
-	if not run.state.has("guided"):
+	if not guided:
 		var used = str(run.state.get("blessed", "")) == str(run.state.get("node", ""))
 		var price = run.blessing_price()
-		var label = "Blessed: +%d max Nexus" % run.BLESSING_MAX if used else "Blessing: +%d max Nexus (%d gold)" % [run.BLESSING_MAX, price]
+		var label = "Blessed: +%d max Nexus" % run.BLESSING_MAX if used else "Also buy a blessing: +%d max Nexus, %d gold" % [run.BLESSING_MAX, price]
 		var bless = ui._add_button(box, label, _on_bless)
 		bless.name = "HealBlessing"
 		bless.disabled = not run.can_bless()
 		bless.tooltip_text = "" if used or run.can_bless() else "Costs %d gold. You have %d." % [price, int(run.state.get("gold", 0))]
 		bless.custom_minimum_size = Vector2(260, 48 if Host.UITheme.phone_pages else 40)
 	ui.render_count += 1
+
+# One of the camp's choices: what you do over what it brings, with its sign at the right.
+func _camp_choice(box, id, icon, title, line, on_press) -> Button:
+	var b = ui._add_button(box, "%s  -  %s" % [title, line], on_press)
+	b.name = id
+	Host.UITheme.option_box(b, title, line)
+	b.custom_minimum_size.y = 64 if Host.UITheme.phone_pages else 62
+	OptionIcons.place(b, [icon], 28.0)
+	return b
 
 # The healer's Nexus bar: red to your health now, green to where resting takes it, dark for the rest.
 class HealMeter extends Control:
@@ -657,6 +681,12 @@ func _on_train():
 	host.run().train()
 	ui.save_run()
 	ui.show_run()
+
+func _on_scout():
+	if host.run().scout():
+		ui.sfx("rise")
+		ui.save_run()
+		ui.show_run()
 
 func _on_heal():
 	ui.sfx("heal")

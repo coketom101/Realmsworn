@@ -28,14 +28,21 @@ func _init(screens):
 
 # ---------- map ----------
 func show_map():
-	host.bar_pills = false   # PoC's map (2026-12-08): the run's numbers sit with the champion at the bottom left
 	var parts = host._layout("Map", true)
-	host.bar_pills = true
 	var main = parts[0]
 	host.map_token = null
 	host.token_walking = false
 	var open = host.run().available_nodes()
-	ui._add_label(main, "Choose your next stop: glowing nodes are open." if not open.is_empty() else "", 15, ui.PROMPT_COLOR)
+	# what to do and the hint for hidden stops share one line where the page is wide (the road gets the height)
+	var lines = main
+	if not (UITheme.upright and UITheme.phone_pages):
+		lines = HBoxContainer.new()
+		lines.name = "MapLines"
+		lines.add_theme_constant_override("separation", 18)
+		main.add_child(lines)
+	var ask = ui._add_label(lines, "Choose your next stop." if not open.is_empty() else "", 15, ui.PROMPT_COLOR)
+	if lines != main:
+		ask.autowrap_mode = TextServer.AUTOWRAP_OFF
 	if host.run().can_claim_comeback():
 		var cb = UITheme.primary(ui._add_button(main, "Claim your comeback boon: a free power", host._on_comeback))
 		cb.name = "ComebackBoon"
@@ -52,9 +59,11 @@ func show_map():
 				hints.append(h)
 	# one line for both (2.6 playtest, Thomas: the map's text repeated itself, two lines saying the same first half)
 	if not hints.is_empty():
-		var hint = ui._add_label(main, host.secret_hint_line(hints), 13, Color(0.78, 0.6, 1.0))
+		var hint = ui._add_label(lines, host.secret_hint_line(hints), 13, Color(0.78, 0.6, 1.0))
 		hint.name = "SecretHint"
 		hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	# the map sits on a glass panel under a section title, like the run panel beside it
 	# PoC's map (2026-12-08): the road fills the page on the painted backdrop, no box around it
 	var panel = PanelContainer.new()
@@ -206,8 +215,7 @@ func show_map():
 	view.queue_redraw()
 	ui.render_count += 1
 
-# PoC's map corners (2026-12-08): your champion with its level and the run's numbers at the bottom left, zoom in,
-# zoom out and back to me down the right. Over the map, not in the page's column, so the road keeps its room.
+# Zoom in, zoom out and back to me in the map's bottom corner (the run's numbers are in the run bar). Over the map, not in the page's column, so the road keeps its room.
 func _map_hud(pan):
 	var layer = Control.new()
 	layer.name = "MapHud"
@@ -215,36 +223,22 @@ func _map_hud(pan):
 	layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.z_index = 12
 	ui.screen_root.add_child(layer)
-	var chip = host.champion_chip(false)
-	chip.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
-	chip.anchor_top = 1.0
-	chip.anchor_bottom = 1.0
-	chip.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	chip.offset_left = 12
-	# upright phones: the footer's POWER and ABANDON RUN share the bottom edge, so the chip stands above them
-	var lift = 64.0 if UITheme.upright and UITheme.phone_pages and host._footer != null and is_instance_valid(host._footer) and host._footer.visible else 0.0
-	chip.offset_top = -12 - lift
-	chip.offset_bottom = -12 - lift
-	layer.add_child(chip)
-	# zoom and back to me down the right
-	var side = VBoxContainer.new()
+	# bottom left, level with the footer's POWER and ABANDON RUN, where no stop is ever under them; upright phones
+	# (the road runs up the middle) have them above the footer at the right, under the thumb
+	var up = UITheme.upright and UITheme.phone_pages
+	var side = VBoxContainer.new() if up else HBoxContainer.new()
 	side.name = "MapZoom"
-	side.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
-	side.anchor_left = 1.0
-	side.anchor_right = 1.0
-	side.anchor_top = 0.5
-	side.anchor_bottom = 0.5
-	side.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	side.grow_vertical = Control.GROW_DIRECTION_BOTH
-	side.offset_right = -14
-	side.add_theme_constant_override("separation", 8)
-	if UITheme.upright and UITheme.phone_pages:
-		# upright (UI pass 22): bottom right, beside the champion chip, so the wider road's names stay clear of them
-		side.anchor_top = 1.0
-		side.anchor_bottom = 1.0
-		side.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	side.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT if up else Control.PRESET_BOTTOM_LEFT)
+	side.grow_horizontal = Control.GROW_DIRECTION_BEGIN if up else Control.GROW_DIRECTION_END
+	side.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	if up:
+		var lift = 64.0 if host._footer != null and is_instance_valid(host._footer) and host._footer.visible else 0.0
+		side.offset_right = -14
 		side.offset_top = -12 - lift
 		side.offset_bottom = -12 - lift
+	else:
+		side.offset_left = 4
+	side.add_theme_constant_override("separation", 8)
 	layer.add_child(side)
 	for z in [["+", 1.2, "Zoom in"], ["-", 1.0 / 1.2, "Zoom out"]]:
 		var b = ui._add_button(side, z[0], func(): pan.zoom_at(pan.size / 2.0, z[1]))

@@ -952,6 +952,8 @@ func encounter_config():
 	var nexus_pct = int(mut.get("enemy_nexus_percent", 0))
 	if nexus_pct != 0:
 		grown = max(1, int(round(float(nexus + grown) * (1.0 + nexus_pct / 100.0)))) - nexus
+	if is_scouted(n) and not (typeof(fight) == TYPE_DICTIONARY and fight.has("enemy")):   # you know its weak spots (the camp)
+		grown = max(1, int(round(float(nexus + grown) * (1.0 - SCOUT_PERCENT / 100.0)))) - nexus
 	var enemy = {"nexus": nexus + grown, "powers": enemy_powers,
 		"personality": foe.get("personality", "midrange"), "items": foe.get("items", []) + mut.get("enemy_items", [])}
 	if foe.has("cards"):
@@ -3123,10 +3125,11 @@ func buy_blessing() -> bool:
 # Train (engagement round 32): with boosted player power you healed most damage back inside the battle (Lifesteal
 # and heals), so you reached a healer already at full Nexus 57-86% of the time and the stop asked nothing. A healer
 # also lets you TRAIN instead of resting: choose one of TRAIN_OPTIONS card upgrades (like an upgrade stop) and leave
-# your Nexus as it is. Hurt, resting and training weigh against each other; full, training is the pick.
+# your Nexus as it is. Hurt, resting and training weigh against each other; full, training is the pick. (Balanced runs
+# had no training until the camp of 2026-12-22, when Thomas asked for the choice at every healer.)
 const TRAIN_OPTIONS = 2
 func can_train() -> bool:
-	return state.get("status", "") == "healer" and not state.has("guided") and RunPressure.healer_train(self)
+	return state.get("status", "") == "healer" and not state.has("guided")
 
 func train() -> bool:
 	if not can_train():
@@ -3135,6 +3138,41 @@ func train() -> bool:
 	state["stats"]["trained"] = int(state["stats"].get("trained", 0)) + 1
 	_grant({"choose": "upgrade", "count": TRAIN_OPTIONS})
 	return true
+
+# Scout (the camp, 2026-12-22): instead of resting, look at the next boss on the road. Its fight starts with
+# SCOUT_PERCENT less enemy Nexus health, and the road up to it is out of the fog (MapFog). One boss at a time.
+const SCOUT_PERCENT = 20
+func scout_target() -> Variant:
+	var seen = {}
+	var queue = [str(state.get("node", ""))]
+	while not queue.is_empty():
+		var n = node(queue.pop_front())
+		if n == null or seen.has(n["id"]) or is_hidden(n):
+			continue
+		seen[n["id"]] = true
+		if n.get("type", "") == "boss" and not state["completed"].has(n["id"]):
+			return n
+		queue.append_array(n.get("next", []))
+	return null
+
+func can_scout() -> bool:
+	if state.get("status", "") != "healer" or state.has("guided"):
+		return false
+	var boss = scout_target()
+	return boss != null and str(state.get("scouted", "")) != str(boss["id"])
+
+func scout() -> bool:
+	if not can_scout():
+		return false
+	var boss = scout_target()
+	state["scouted"] = str(boss["id"])
+	state["stats"]["scouted"] = int(state["stats"].get("scouted", 0)) + 1
+	_log("Scouted %s" % boss.get("name", "the boss"))
+	_finish_node()
+	return true
+
+func is_scouted(n) -> bool:
+	return n != null and str(state.get("scouted", "")) == str(n["id"])
 
 func use_healer():
 	if state["status"] != "healer":

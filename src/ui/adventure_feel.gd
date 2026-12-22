@@ -581,6 +581,8 @@ static func stakes(run, n) -> Array:
 		out.append(["sword", ("TOUGHER: +%d MANA" % RunPressure.ELITE_GEMS) if hard else "TOUGHER FIGHT", RISK])
 	elif t == "boss":
 		out.append(["sword", "BOSS FIGHT", RISK])
+		if run != null and run.is_scouted(n):
+			out.append(["heart", "SCOUTED: %d%% LESS HEALTH" % run.SCOUT_PERCENT, PAYS])
 	var r = n.get("reward", {})
 	if typeof(r) == TYPE_DICTIONARY and r.has("gold"):
 		out.append(["coin", "%d gold" % int(r["gold"]), PAYS])

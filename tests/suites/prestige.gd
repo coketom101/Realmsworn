@@ -378,11 +378,8 @@ func test_title_bar_and_name_plates_show_prestige():
 	var badge = _named(bar, "TitlePrestige") if bar != null else null
 	check(badge != null and badge.tier == 2, "the title bar shows the run's Silver difficulty")
 	check(badge != null and badge.tooltip_text.contains("Silver prestige adventure") and badge.tooltip_text.contains("Gold"), "its tooltip names both tiers: " + (badge.tooltip_text if badge != null else ""))
-	var caption_ok = false
-	for l in bar.find_children("*", "Label", true, false):
-		if l.text.contains("SILVER PRESTIGE"):
-			caption_ok = true
-	check(caption_ok, "the adventure line says SILVER PRESTIGE")
+	var road = _named(bar, "RunRoad")
+	check(road != null and road.words.contains("SILVER PRESTIGE"), "the adventure line says SILVER PRESTIGE")
 	ui.run.state["status"] = "combat"
 	ui._plate_prestige(row, 0)
 	ui._plate_prestige(row, 1)

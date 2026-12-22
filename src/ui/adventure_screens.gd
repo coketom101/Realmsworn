@@ -1,6 +1,7 @@
 extends RefCounted
 # Adventure screens: map, rewards, shop, healer, events and the end of a run.
 # Like the combat screen, these only read the run state and call AdventureRun methods.
+const RunBar = preload("res://src/ui/run_bar.gd")
 const RunCodePanel = preload("res://src/ui/run_code_panel.gd")
 const MapFog = preload("res://src/adventure/map_fog.gd")
 const RunPacing = preload("res://src/adventure/run_pacing.gd")
@@ -110,7 +111,6 @@ const DRAWER_TOP = 68       # the drawer starts under the title bar
 var stop_preview = null     # the map's open stop preview (AdventureFeel.stop_preview)
 var reward_pick = -1        # the reward choice tapped once (PoC: tap to choose, then SELECT; a second tap takes it too)
 var reward_select = null    # the SELECT button
-var bar_pills = true        # the title bar shows the run's numbers (the map shows them at its bottom left instead)
 var detail_scroll
 const PHONE_ITEM_TEXT_W = 200
 const PHONE_DETAIL_MIN_H = 44   # phone layout: the guided run's side panel also holds the guide
@@ -142,55 +142,26 @@ func _layout(title, drawer = false):
 	page.add_theme_constant_override("separation", 10)
 	ui.screen_root.add_child(page)
 	var s = run().state
-	# the title bar: a dark strip with a gold hairline, holding Back, the titles and the run's numbers as chips
+	# the bar across the top: the run bar, or a finished run's titles and numbers
 	var strip = PanelContainer.new()
 	strip.name = "TitleBar"
-	strip.add_theme_stylebox_override("panel", UITheme.title_bar())
+	var bar_look = UITheme.title_bar()
+	if not run().is_over():   # the run bar runs from edge to edge of the screen, like the menus' bars
+		bar_look.expand_margin_left = ui.edge_margins[0]
+		bar_look.expand_margin_top = ui.edge_margins[1]
+		bar_look.expand_margin_right = ui.edge_margins[2]
+		bar_look.content_margin_left = 4
+		bar_look.content_margin_right = 4
+		bar_look.content_margin_top = 2
+	strip.add_theme_stylebox_override("panel", bar_look)
 	page.add_child(strip)
 	var top = HBoxContainer.new()
 	top.add_theme_constant_override("separation", BAR_STEPS[0][0])   # _fit_title_bar narrows it when the bar is full
 	strip.add_child(top)
-	if not run().is_over():
-		var back = ui._add_button(top, "Back", ui.show_menu)
-		UITheme.back(back)
-		back.text = "SAVE & QUIT" if not upright else "QUIT"
-		back.custom_minimum_size.x = 150 if not upright else 0
-		back.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	if run().is_over():
+		_finished_bar(strip, top, title)
 	else:
-		# a finished run: Back ends it (rewards are already applied) and goes to the adventure list, to start another
-		var done = ui._add_button(top, "Back", ui.end_run_to_adventures)
-		done.name = "EndRunBack"
-		UITheme.back(done)
-		done.text = "ADVENTURES" if not upright else "DONE"
-		done.custom_minimum_size.x = 150 if not upright else 0
-		done.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_title_prestige(top)
-	var titles = VBoxContainer.new()
-	titles.add_theme_constant_override("separation", -4)
-	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	top.add_child(titles)
-	var adv_name = run().adventure()["name"].to_upper()
-	if run().prestige_tier() > 0:
-		# tier first: a full bar trims the end of this line
-		adv_name = "%s PRESTIGE  \u00b7  %s" % [Prestige.tier_name(run().prestige_tier()).to_upper(), adv_name]
-	var bar_name = UITheme.caption(ui._add_label(titles, adv_name, 12))
-	var title_fs = 26 if not upright else 20
-	var bar_title = UITheme.heading(ui._add_label(titles, title.to_upper(), title_fs), title_fs, UITheme.GOLD, 5 if not upright else 2, 700)
-	var pills = []
-	# PoC (2026-12-08): the champion chip with the run's numbers sits at the bottom left of every run page
-	var with_chip = bar_pills and not run().is_over()
-	for pill in [["NEXUS", "%d / %d" % [s["nexus"], s["max_nexus"]], Color("#ffd27a")], ["GOLD", str(s["gold"]), UITheme.GOLD_BRIGHT],
-			["DECK", str(s["deck"].size()), Color("#a8c4ff")], ["POWERS", str(s["powers"].size() + s.get("relics", []).size()), Color("#d8a8ff")],
-			["REVIVES", str(int(s.get("revives", 0))), Color("#9ff0c0")], ["REROLLS", str(int(s.get("rerolls", 0))), Color("#9fd8f0")]]:
-		if UITheme.phone and pill[0] in ["REVIVES", "REROLLS"] and pill[1] == "0":
-			continue   # phones: no room for empty counts beside the bigger letters (the title would end in "...")
-		if not bar_pills or with_chip or upright:
-			continue   # (upright: a finished run's page lists its numbers itself)   # the map and every page of a run in progress show these in the champion chip instead
-		pills.append(_pill(top, pill[0], pill[1], pill[2]))
-	# a finished run's PC page (UI pass 67) keeps its six number chips in the bar: its DECK button goes in the footer
-	if drawer_mode and not drawer_in_footer():
-		drawer_toggle(top)
-	_fit_title_bar(strip, top, [bar_name, bar_title], pills)
+		_run_bar(strip, top, title)
 	var columns = HBoxContainer.new() if not upright else VBoxContainer.new()   # (upright guided runs: the guide above)
 	columns.add_theme_constant_override("separation", 14 if not upright else 8)
 	columns.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -215,12 +186,8 @@ func _layout(title, drawer = false):
 	var foot_row = HBoxContainer.new() if not upright else VBoxContainer.new()   # (upright: the chip over the buttons)
 	foot_row.name = "PageFooterRow"
 	foot_row.add_theme_constant_override("separation", 14 if not upright else 6)
-	foot_row.visible = with_chip
+	foot_row.visible = false   # until the page puts its way out there (page_footer())
 	page_side.add_child(foot_row)
-	if with_chip:
-		var chip = champion_chip(true)
-		chip.size_flags_vertical = Control.SIZE_SHRINK_END
-		foot_row.add_child(chip)
 	_footer = VBoxContainer.new()
 	_footer.name = "PageFooter"
 	_footer.visible = false
@@ -283,6 +250,68 @@ func _layout(title, drawer = false):
 	ui.inspect_panel = hover
 	ui.inspect_label = null
 	return [main, side]
+
+# The run bar (src/ui/run_bar.gd) on every page of a run in progress.
+func _run_bar(strip, top, title):
+	var upright = UITheme.upright and UITheme.phone_pages
+	var back = ui._add_button(top, "Back", ui.show_menu)
+	UITheme.back(back)
+	UITheme.back_small(back)
+	back.tooltip_text = "Save and quit to the menu"
+	back.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_title_prestige(top)
+	var under = null
+	if upright:   # 600 wide: the road in a row of its own
+		strip.remove_child(top)
+		under = VBoxContainer.new()
+		under.add_theme_constant_override("separation", 4)
+		strip.add_child(under)
+		under.add_child(top)
+	RunBar.build(self, top, under, title)
+	if drawer_mode:
+		drawer_toggle(top)
+		if upright:
+			top.get_child(-1).size_flags_horizontal = Control.SIZE_EXPAND | Control.SIZE_SHRINK_END
+
+# The adventure's name in capitals, its prestige tier first (a full bar trims the end of the line).
+func run_name() -> String:
+	var adv_name = run().adventure()["name"].to_upper()
+	if run().prestige_tier() > 0:
+		return "%s PRESTIGE  \u00b7  %s" % [Prestige.tier_name(run().prestige_tier()).to_upper(), adv_name]
+	return adv_name
+
+# A finished run's title bar: Back ends it (rewards are already applied) and goes to the adventure list, to start
+# another; then the titles and the run's numbers as chips.
+func _finished_bar(strip, top, title):
+	var upright = UITheme.upright and UITheme.phone_pages
+	var s = run().state
+	var done = ui._add_button(top, "Back", ui.end_run_to_adventures)
+	done.name = "EndRunBack"
+	UITheme.back(done)
+	done.text = "ADVENTURES" if not upright else "DONE"
+	done.custom_minimum_size.x = 150 if not upright else 0
+	done.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_title_prestige(top)
+	var titles = VBoxContainer.new()
+	titles.add_theme_constant_override("separation", -4)
+	titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(titles)
+	var bar_name = UITheme.caption(ui._add_label(titles, run_name(), 12))
+	var title_fs = 26 if not upright else 20
+	var bar_title = UITheme.heading(ui._add_label(titles, title.to_upper(), title_fs), title_fs, UITheme.GOLD, 5 if not upright else 2, 700)
+	var pills = []
+	for pill in [["NEXUS", "%d / %d" % [s["nexus"], s["max_nexus"]], Color("#ffd27a")], ["GOLD", str(s["gold"]), UITheme.GOLD_BRIGHT],
+			["DECK", str(s["deck"].size()), Color("#a8c4ff")], ["POWERS", str(s["powers"].size() + s.get("relics", []).size()), Color("#d8a8ff")],
+			["REVIVES", str(int(s.get("revives", 0))), Color("#9ff0c0")], ["REROLLS", str(int(s.get("rerolls", 0))), Color("#9fd8f0")]]:
+		if UITheme.phone and pill[0] in ["REVIVES", "REROLLS"] and pill[1] == "0":
+			continue   # phones: no room for empty counts beside the bigger letters (the title would end in "...")
+		if upright:
+			continue   # (a finished run's page lists its numbers itself)
+		pills.append(_pill(top, pill[0], pill[1], pill[2]))
+	# a finished run's PC page (UI pass 67) keeps its six number chips in the bar: its DECK button goes in the footer
+	if drawer_mode and not drawer_in_footer():
+		drawer_toggle(top)
+	_fit_title_bar(strip, top, [bar_name, bar_title], pills)
 
 # How wide a button is with `text` in it: its font and padding, measured directly (a Button outside the scene tree
 # has no theme cache yet and reports no text width).
@@ -757,64 +786,6 @@ func show_map():
 
 func _map_hud(pan):
 	return _map_part()._map_hud(pan)
-
-# PoC's champion chip (2026-12-08): your champion's round portrait with its level, and the run's numbers (Nexus,
-# gold, deck, powers, rerolls, revives) beside it. The map floats it over its bottom left corner; every other run
-# page has it at the left of its footer, where the title bar's number pills used to be. `compact` is the footer's
-# smaller one. Tapping the portrait opens the run viewer (deck, powers, relics).
-func champion_chip(compact = true) -> PanelContainer:
-	var s = run().state
-	var chip = PanelContainer.new()
-	chip.name = "RunChampionChip"
-	var sb = UITheme.glass(false, 14)
-	sb.bg_color = Color(0.02, 0.03, 0.09, 0.9)
-	if compact:
-		sb.content_margin_top = 4
-		sb.content_margin_bottom = 4
-	chip.add_theme_stylebox_override("panel", sb)
-	chip.mouse_filter = Control.MOUSE_FILTER_STOP
-	var row = HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10 if compact else 12)
-	chip.add_child(row)
-	var card = str(s.get("champion", ""))
-	var champ_id = str(s.get("champion_id", ""))
-	if not db().champions.has(champ_id):
-		champ_id = ""
-		for id in db().champions:
-			if db().champions[id].get("card", "") == card:
-				champ_id = id
-				break
-	var size = (56.0 if UITheme.phone_pages else 52.0) if compact else (84.0 if UITheme.phone_pages else 80.0)
-	var por = AdventureFeel.RoundPortrait.new().setup_round(str(db().art_file(card)) if db().cards.has(card) else "",
-		ui.progression.level(champ_id) if champ_id != "" else 0, size)
-	por.name = "RunChampionPortrait"
-	por.set_meta("zoom_card", card)
-	por.tooltip_text = "Your deck, powers and relics"
-	por.pressed.connect(ui.open_run_viewer.bind("champion"))
-	row.add_child(por)
-	var stats = HBoxContainer.new()
-	stats.name = "RunStats"
-	stats.add_theme_constant_override("separation", 12 if compact else 14)
-	stats.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	row.add_child(stats)
-	# Regen (run pacing): Nexus health healed after every battle won, told in the Nexus tooltip.
-	var nexus_tip = "Nexus health" + ("\nRegen %d: heals %d after every battle won" % [int(s.get("regen", 0)), int(s.get("regen", 0))] if int(s.get("regen", 0)) > 0 else "")
-	for st in [["heart", "%d/%d" % [s["nexus"], s["max_nexus"]], nexus_tip, "Nexus"], ["coin", str(s["gold"]), "Gold", "Gold"],
-			["card", str(s["deck"].size()), "Cards in your deck", "Deck"], ["power", str(s["powers"].size() + s.get("relics", []).size()), "Powers and relics", "Powers"],
-			["reroll", str(int(s.get("rerolls", 0))), "Rerolls", "Rerolls"], ["revive", str(int(s.get("revives", 0))), "Revives", "Revives"]]:
-		var col = VBoxContainer.new()
-		col.name = "RunStat_" + st[3]
-		col.add_theme_constant_override("separation", 0)
-		col.tooltip_text = st[2]
-		col.mouse_filter = Control.MOUSE_FILTER_PASS
-		stats.add_child(col)
-		var ic = StatIcon.make(st[0], 20 if UITheme.phone_pages else 18)
-		ic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		col.add_child(ic)
-		var v = ui._add_label(col, st[1], 16 if compact else 17)
-		UITheme.heading(v, 16 if compact else 17, UITheme.TEXT, 1, 800)
-		v.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	return chip
 
 # Pixel centres of the stops on the map: columns from MapLayout (the road's order) and lanes it sorted so roads
 # cross as little as they can. "across" runs left to right, "up" from the bottom of the map to the top.
@@ -1498,7 +1469,6 @@ func _on_pick(i):
 static func change_sounds(before, after) -> Array:
 	return load("res://src/ui/stop_screens.gd").change_sounds(before, after)
 
-const ShopStallAwning = 24               # room at the top of the shop counter for its stall's awning
 const WARE_CARD = Vector2(150, 210)      # a card or power for sale at full size
 const WARE_VERSION = Vector2(120, 168)   # each card of an upgrade offer
 const WARE_SCALE_MIN = 0.55

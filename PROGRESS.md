@@ -5474,3 +5474,15 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
   page down. Outside the scene tree (tests) it is still a line on the page.
 - Settings: Restore defaults stands at the end of each section. Puzzles: tiles fill the row.
 - Tests in tests/suites/modern_ui.gd (part 2 section).
+
+## UI overhaul, part 3: adventure pages and the camp (2026-12-22, same thread)
+- Run bar (src/ui/run_bar.gd): one bar across the top of every page of a run: champion, Nexus as a bar, gold, deck,
+  powers, rerolls, revives, and the road as steps with bosses as diamonds. What changed since the last page counts up
+  or down on it. It replaces the title bar's page name and the champion chip at the bottom of the page. Finished runs
+  keep their number chips.
+- Shop: the wares stand in front of a painted market on one glass counter, cards first, the price right under each
+  card and its words under that. Map: stops you can't reach yet keep the colour of their kind, zoom buttons bottom
+  left, one line of prompt.
+- Camp: a healer stop is one choice of three. Rest (as before), Train (upgrade a card, now with every power setting)
+  or Scout (the next boss starts with 20% less Nexus and the map shows the road to it).
+- Tests: tests/suites/run_bar.gd, healer_train.gd.

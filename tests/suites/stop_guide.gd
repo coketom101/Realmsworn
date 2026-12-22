@@ -16,7 +16,8 @@ func test_every_travel_stop_kind_has_a_sentence():
 		check(text != "" and text.length() <= 120, "%s has a short sentence (%s)" % [kind, text])
 	check(StopGuide.purpose(run, {"type": "encounter"}) == "", "battle stops use their own preview")
 	check(StopGuide.purpose(run, {"type": "removal", "removals": 2}).begins_with("Remove up to 2 cards"), "removal names its count")
-	check(StopGuide.purpose(run, {"type": "healer", "heal": 12}).begins_with("Heal 12 Nexus"), "a healer names its amount")
+	var camp = StopGuide.purpose(run, {"type": "healer", "heal": 12})
+	check(camp.contains("12"), "a camp names how much it heals: " + camp)
 	check(StopGuide.purpose(run, {"type": "gold", "reward": {"gold": 35}}).begins_with("35 gold"), "a gold stop names its gold")
 	check(StopGuide.purpose(run, {"type": "item", "reward": {"choose": "item", "target": "champion"}}).contains("champions"), "a champion item stop says so")
 	completed = true

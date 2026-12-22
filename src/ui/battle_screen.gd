@@ -72,6 +72,7 @@ const UltimateUI = preload("res://src/ui/ultimate_ui.gd")
 const GuardUI = preload("res://src/ui/guard_ui.gd")
 const SmallLandsUI = preload("res://src/ui/small_lands_ui.gd")
 const LastStandUI = preload("res://src/ui/last_stand_ui.gd")
+const BountyUI = preload("res://src/ui/bounty_ui.gd")
 const GiantUI = preload("res://src/ui/giant_ui.gd")
 
 # A side's hero (hero_panel.gd): painting, name plate, Nexus gem.
@@ -160,6 +161,8 @@ func _guard(h, side, wide):
 func hero_art(side) -> String:
 	var g = ui.game.players[side].get("giant", {})
 	var own = GiantUI.art(g["id"]) if not g.is_empty() else ""
+	if own == "" and side == ui.FOE and not BountyUI.in_battle(ui).is_empty():
+		own = BountyUI.art(BountyUI.in_battle(ui)["id"])
 	return own if own != "" else ui.db.art_file(hero_face(side))
 
 # The card whose painting stands for a side (HeroPanel.face); who leads each side is worked out once a battle.
@@ -877,6 +880,8 @@ func _speech_bubble(overlay):
 func _grudge_line(moment) -> String:
 	if ui.run != null and str(ui.run.state.get("node", "")) == Main.RoadRival.ID:   # so does the road rival (src/adventure/road_rival.gd)
 		return Main.RoadRival.line(ui.run, moment, ui.seed_used)
+	if not BountyUI.in_battle(ui).is_empty():   # a hunted monster growls (src/progression/bounties.gd)
+		return Main.Bounties.speech(ui.run, ui.run.current_node(), moment)
 	var held = _grudge()
 	if held.is_empty():
 		return ""
@@ -1532,6 +1537,12 @@ func _prefetch_fx(g):
 func _giant(table_glass):
 	var g = ui.game.players[ui.FOE].get("giant", {})
 	if g.is_empty():
+		var beast = BountyUI.in_battle(ui)   # a monster of the bounty board stands there too
+		if not beast.is_empty():
+			table_glass.clear = true
+			var den = BountyUI.Beast.new().setup_beast(ui, beast["id"])
+			ui.screen_root.add_child(den)
+			ui.screen_root.move_child(den, 0)
 		return
 	table_glass.clear = true
 	var painting = GiantUI.Painting.new().setup(ui, str(g["id"]), g)

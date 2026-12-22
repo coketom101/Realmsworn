@@ -710,3 +710,7 @@ check the code before relying on one.
 ## The road rival (2026-12-22)
 - Not seen on a real phone yet; the pages were checked at phone sizes on a PC.
 - The simulated players pick their road without looking at what the rival would take, so the numbers in docs/balance/road_rival_2026-12-22.md are for people who ignore the race or always run it, not for people who weigh each stop.
+
+## Monster bounties (2026-12-22)
+- Not seen on a real phone yet; the pages were checked at phone sizes on a PC.
+- The bots' hunts are small samples (30 to 50 a row), and bots pick the right or wrong tool by order, not by weighing clues.

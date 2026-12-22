@@ -8,8 +8,9 @@ extends RefCounted
 const FEATURES = {
 	"trials": {"wins": 2, "name": "Battle trials", "text": "some battle stops offer a harder fight for extra gold"},
 	"oaths": {"wins": 3, "name": "Oaths", "text": "after an elite or mid-boss you can swear a vow that grows into a bigger power"},
+	"bounties": {"wins": 4, "name": "Monster bounties", "text": "the board under Quests > Bounties shows monsters to track, and new adventures have their tracks"},
 }
-const ORDER = ["trials", "oaths"]
+const ORDER = ["trials", "oaths", "bounties"]
 
 static func open_in(state: Dictionary, id: String) -> bool:
 	if not state.has("intro_wins") or not FEATURES.has(id):

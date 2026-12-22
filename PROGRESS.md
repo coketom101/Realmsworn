@@ -5822,3 +5822,22 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
 - A last stand you win is a scene of its own in the end page's story (RunStory.KINDS "last_stand") and earns "the Unbroken".
 - Shots: last_stand, last_stand_falls; film `last_stand` in tools/anim_frames.gd; `laststand` in tools/battle_fit_check.gd,
   simulate_adventure.gd and balance_sweep.py. Numbers in docs/balance/last_stand_2026-12-22.md. Tests: tests/suites/last_stand.gd.
+
+## Monster bounties (2026-12-22, thread "Add monster bounties across runs"; Thomas: "ok do all of them then")
+- Quests > Bounties is a board with three posters. You track one monster, and every new adventure, with any champion, has its
+  fresh tracks at two stops (three in its own land; a paw on the map, seen through the fog). Finish such a stop and you find
+  a clue: it rules out wrong hunting tools and shows one of the monster's powers.
+- From two clues on you can set out with the tool you think it fears. The hunt is a short road of its own: you meet the monster
+  half way and again in its lair. The right tool takes its hide power away and puts cards in your hand that wound it deeply.
+  A wrong one is crossed out for good, and you choose another for the lair. Fewer clues pay more.
+- Slaying it pays fragments, gemstones, stardust and more, plus its trophy relic, and it comes back to the board later, stronger and worth more.
+  A lost hunt keeps every clue. Ten monsters, six tools, ten trophies.
+- How it differs: a giant is a mid-boss you happen to meet, a grudge foe is one that beat you, the Hunter chases you within a run.
+  A bounty runs over several adventures and is about finding something out.
+- Rules src/progression/bounties.gd, content tools/bounties_batch1.py, pictures tools/art/bounty_art.py (27 paid pictures,
+  $0.86), pages src/ui/bounty_board.gd and src/ui/bounty_ui.gd. Setting Settings > Gameplay "Monster bounties" (on). New
+  players get the board with their fourth win (intro_features.gd). Balance: docs/balance/monster_bounties_2026-12-22.md.
+- The dark behind a panel that opens with its page now covers the whole window while the page slides in (confirm_panel.gd).
+- Shots: bounty, bounty_gate, bounty_new, bounty_ready, bounty_champion, bounty_tracks, bounty_travel, bounty_clue, bounty_hunt,
+  bounty_tool, bounty_preview, bounty_vs, bounty_battle, bounty_lair, bounty_end (`monster=<id>`). Tests:
+  tests/suites/bounties.gd, tests/test_bounties.py.

@@ -1,0 +1,359 @@
+{
+ "schema_version": 1,
+ "about": "Monster bounties, written by tools/bounties_batch1.py (src/progression/bounties.gd).",
+ "mode": "base:mode_hunt",
+ "numbers": {
+  "wins": 4,
+  "posters": 3,
+  "tracks": 2,
+  "home_tracks": 3,
+  "rules_out": [
+   2,
+   1,
+   1,
+   1
+  ],
+  "hunt_at": 2,
+  "early": {
+   "2": 50,
+   "3": 25
+  },
+  "sighting": [
+   8,
+   1
+  ],
+  "lair": [
+   13,
+   2
+  ],
+  "bite": [
+   20,
+   50
+  ],
+  "rank_bite": 10,
+  "lair_gems": 1,
+  "rank_nexus": 20,
+  "rank_pay": 25,
+  "max_rank": 5
+ },
+ "tools": [
+  {
+   "id": "flame",
+   "name": "Flame Pot",
+   "fears": "fire",
+   "ruled_out": [
+    "The ashes in its den are still warm. It sleeps in the embers.",
+    "It walked straight through a burning barn and never hurried."
+   ],
+   "found": "It circled the watchfire all night and would not step into the light of the flames.",
+   "effect": "Deal 2 to all enemies.",
+   "card": "base:bounty_flame",
+   "card_dud": "base:bounty_flame_dud",
+   "kit": "base:bounty_kit_flame",
+   "kit_dud": "base:bounty_kit_flame_dud"
+  },
+  {
+   "id": "frost",
+   "name": "Frost Snare",
+   "fears": "frost",
+   "ruled_out": [
+    "Its prints cross the frozen lake without one slip.",
+    "Frost on its fur, and not a single shiver mark. Cold is a blanket to it."
+   ],
+   "found": "It broke off the chase at the first snow and ran for the nearest warm cave.",
+   "effect": "Stun the strongest enemy.",
+   "card": "base:bounty_frost",
+   "card_dud": "base:bounty_frost_dud",
+   "kit": "base:bounty_kit_frost",
+   "kit_dud": "base:bounty_kit_frost_dud"
+  },
+  {
+   "id": "iron",
+   "name": "Barbed Harpoon",
+   "fears": "iron",
+   "ruled_out": [
+    "Broken spearheads lie all along its trail. Not one of them is bloody.",
+    "It bent the smith's gate like a reed and kept the hinges to chew on."
+   ],
+   "found": "One old arrowhead was enough: a dark stain, and a limp that never healed.",
+   "effect": "Deal 4 to the strongest enemy.",
+   "card": "base:bounty_iron",
+   "card_dud": "base:bounty_iron_dud",
+   "kit": "base:bounty_kit_iron",
+   "kit_dud": "base:bounty_kit_iron_dud"
+  },
+  {
+   "id": "sound",
+   "name": "Silver Bell",
+   "fears": "sound",
+   "ruled_out": [
+    "The chapel rang all night. It slept under the tower.",
+    "A hunting horn did nothing but tell it where to find the hunter."
+   ],
+   "found": "When the temple bell struck noon it dropped its kill and fled, shaking its head.",
+   "effect": "Silence the strongest enemy follower.",
+   "card": "base:bounty_sound",
+   "card_dud": "base:bounty_sound_dud",
+   "kit": "base:bounty_kit_sound",
+   "kit_dud": "base:bounty_kit_sound_dud"
+  },
+  {
+   "id": "venom",
+   "name": "Bitter Bait",
+   "fears": "poison",
+   "ruled_out": [
+    "It ate the nightshade patch, roots and all, and came back for more.",
+    "Three poisoned sheep, clean bones, and a very healthy beast."
+   ],
+   "found": "It was sick for two days after a bad mushroom. The trail is hard to miss.",
+   "effect": "Give the strongest enemy -3|-3.",
+   "card": "base:bounty_venom",
+   "card_dud": "base:bounty_venom_dud",
+   "kit": "base:bounty_kit_venom",
+   "kit_dud": "base:bounty_kit_venom_dud"
+  },
+  {
+   "id": "light",
+   "name": "Sun Lantern",
+   "fears": "light",
+   "ruled_out": [
+    "It basks on the hilltop at high noon like a cat.",
+    "The lighthouse beam crossed its eyes. It yawned."
+   ],
+   "found": "Every print stops at the edge of the shade. It has never once crossed open sunlight.",
+   "effect": "Give all allies +2|+1 this round.",
+   "card": "base:bounty_light",
+   "card_dud": "base:bounty_light_dud",
+   "kit": "base:bounty_kit_light",
+   "kit_dud": "base:bounty_kit_light_dud"
+  }
+ ],
+ "monsters": [
+  {
+   "id": "redmaw",
+   "name": "Redmaw",
+   "regions": [
+    "Crimson Reach",
+    "The Hellbreak",
+    "Reign of Torment"
+   ],
+   "danger": 3,
+   "foe": "base:foe_hunters_huntmaster",
+   "about": "A red hound the size of a barn. It follows armies, and it is never hungry for long.",
+   "powers": [
+    "base:bounty_redmaw_first",
+    "base:bounty_redmaw_second"
+   ],
+   "hide": "base:bounty_redmaw_hide",
+   "rage": "base:bounty_redmaw_rage",
+   "trophy": "base:trophy_redmaws_tusk",
+   "growls": [
+    "A growl you feel in your boots before you hear it.",
+    "It has stopped running. It was never running away."
+   ]
+  },
+  {
+   "id": "brass_locust",
+   "name": "The Brass Locust",
+   "regions": [
+    "Gearhaven",
+    "Neon Verge",
+    "The Starfall"
+   ],
+   "danger": 3,
+   "foe": "base:foe_clockwork_grand_mechanism",
+   "about": "It eats engines and lays more of itself. The mill district has gone very quiet.",
+   "powers": [
+    "base:bounty_brass_locust_first",
+    "base:bounty_brass_locust_second"
+   ],
+   "hide": "base:bounty_brass_locust_hide",
+   "rage": "base:bounty_brass_locust_rage",
+   "trophy": "base:trophy_locust_mainspring",
+   "growls": [
+    "Something in the dark winds itself up, click by click.",
+    "The nest is every machine you ever lost."
+   ]
+  },
+  {
+   "id": "old_grist",
+   "name": "Old Grist",
+   "regions": [
+    "Iron Dominion",
+    "The Void War",
+    "Order of the Eternal Light"
+   ],
+   "danger": 2,
+   "foe": "base:foe_bastion_iron_ranks",
+   "about": "Part boar, part millstone. It has ground three border forts to flour.",
+   "powers": [
+    "base:bounty_old_grist_first",
+    "base:bounty_old_grist_second"
+   ],
+   "hide": "base:bounty_old_grist_hide",
+   "rage": "base:bounty_old_grist_rage",
+   "trophy": "base:trophy_gristplate",
+   "growls": [
+    "Stone rolls over stone, somewhere uphill. It is getting closer.",
+    "Flour to the knee, and none of it is wheat."
+   ]
+  },
+  {
+   "id": "rimeantler",
+   "name": "Rimeantler",
+   "regions": [
+    "Frostmere",
+    "The Final Revelation"
+   ],
+   "danger": 3,
+   "foe": "base:foe_frost_glacier_court",
+   "about": "A stag of blue ice. Where it lowers its head, the village wells freeze for a year.",
+   "powers": [
+    "base:bounty_rimeantler_first",
+    "base:bounty_rimeantler_second"
+   ],
+   "hide": "base:bounty_rimeantler_hide",
+   "rage": "base:bounty_rimeantler_rage",
+   "trophy": "base:trophy_rimeantler_crown",
+   "growls": [
+    "The snow around you rises, very slowly, on antlers.",
+    "It lowers its head. Every breath in the cave turns white."
+   ]
+  },
+  {
+   "id": "kilnback",
+   "name": "Kilnback",
+   "regions": [
+    "Cinderholt",
+    "The Drake Clans"
+   ],
+   "danger": 4,
+   "foe": "base:foe_pyre_furnace_wardens",
+   "about": "A salamander with a burning kiln for a spine. It has already baked two towns.",
+   "powers": [
+    "base:bounty_kilnback_first",
+    "base:bounty_kilnback_second"
+   ],
+   "hide": "base:bounty_kilnback_hide",
+   "rage": "base:bounty_kilnback_rage",
+   "trophy": "base:trophy_kilnback_ember",
+   "growls": [
+    "The ground is warm. The ground should not be warm.",
+    "The kiln door stands open, and something in there blinks."
+   ]
+  },
+  {
+   "id": "fogspinner",
+   "name": "The Fogspinner",
+   "regions": [
+    "Hollowfen",
+    "The Gaslit Veil",
+    "The Forgotten One"
+   ],
+   "danger": 4,
+   "foe": "base:foe_grave_lantern_of_souls",
+   "about": "A spider that spins fog. People walk into it to look for the people who walked into it.",
+   "powers": [
+    "base:bounty_fogspinner_first",
+    "base:bounty_fogspinner_second"
+   ],
+   "hide": "base:bounty_fogspinner_hide",
+   "rage": "base:bounty_fogspinner_rage",
+   "trophy": "base:trophy_fogsilk_shroud",
+   "growls": [
+    "Eight soft steps. You only counted seven.",
+    "Every lantern lost in the fen hangs here, still lit."
+   ]
+  },
+  {
+   "id": "anchorjaw",
+   "name": "Anchorjaw",
+   "regions": [
+    "Saltspire",
+    "The Moonward Isles"
+   ],
+   "danger": 2,
+   "foe": "base:foe_raiders_black_sail_raiders",
+   "about": "An eel as long as a pier, with every anchor it ever swallowed still in its teeth.",
+   "powers": [
+    "base:bounty_anchorjaw_first",
+    "base:bounty_anchorjaw_second"
+   ],
+   "hide": "base:bounty_anchorjaw_hide",
+   "rage": "base:bounty_anchorjaw_rage",
+   "trophy": "base:trophy_anchor_tooth",
+   "growls": [
+    "The tide goes out much too fast.",
+    "Anchors on the ceiling. You are standing in its mouth."
+   ]
+  },
+  {
+   "id": "mirror_moth",
+   "name": "The Mirror Moth",
+   "regions": [
+    "Starweald",
+    "Hikari Academy",
+    "The Hollow Carnival"
+   ],
+   "danger": 5,
+   "foe": "base:foe_arcane_mirror_adept",
+   "about": "Its wings show you somebody you know. Whoever steps closer is not seen again.",
+   "powers": [
+    "base:bounty_mirror_moth_first",
+    "base:bounty_mirror_moth_second"
+   ],
+   "hide": "base:bounty_mirror_moth_hide",
+   "rage": "base:bounty_mirror_moth_rage",
+   "trophy": "base:trophy_moth_mirror",
+   "growls": [
+    "A friend waves from the treeline. They have been waving for a while.",
+    "A hundred of you look back, and one of them smiles first."
+   ]
+  },
+  {
+   "id": "burrow_queen",
+   "name": "The Burrow Queen",
+   "regions": [
+    "Thornwild",
+    "The Worldspine"
+   ],
+   "danger": 3,
+   "foe": "base:foe_wild_mossback_matriarch",
+   "about": "A mole the size of a hill, wearing the forest as a cloak. Farms go missing, houses and all.",
+   "powers": [
+    "base:bounty_burrow_queen_first",
+    "base:bounty_burrow_queen_second"
+   ],
+   "hide": "base:bounty_burrow_queen_hide",
+   "rage": "base:bounty_burrow_queen_rage",
+   "trophy": "base:trophy_burrow_claw",
+   "growls": [
+    "The path sinks a hand's width. Then another.",
+    "Roots, teeth, roots, teeth. The hill opens its eyes."
+   ]
+  },
+  {
+   "id": "sandgullet",
+   "name": "Sandgullet",
+   "regions": [
+    "Cinderholt",
+    "The Ashfall Frontier",
+    "The Gilded Necropolis"
+   ],
+   "danger": 5,
+   "foe": "base:foe_giants_titans_of_pass",
+   "about": "A worm that swallowed a caravan road, one caravan at a time. The dunes move when it breathes.",
+   "powers": [
+    "base:bounty_sandgullet_first",
+    "base:bounty_sandgullet_second"
+   ],
+   "hide": "base:bounty_sandgullet_hide",
+   "rage": "base:bounty_sandgullet_rage",
+   "trophy": "base:trophy_sandgullet_tooth",
+   "growls": [
+    "The dune ahead of you breathes in.",
+    "You are not on the sand any more. You are on its tongue."
+   ]
+  }
+ ]
+}

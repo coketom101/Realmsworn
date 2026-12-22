@@ -83,7 +83,7 @@ def enemy_power_ids():
         except ValueError:
             continue
         name = os.path.basename(f)
-        walk(data, name.startswith(("foes", "adventures", "encounters", "node_effects", "pack_adventures", "set_adventures", "portents", "giants")))
+        walk(data, name.startswith(("foes", "adventures", "encounters", "node_effects", "pack_adventures", "set_adventures", "portents", "giants", "bounties")))
     return found
 
 

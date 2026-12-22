@@ -7,6 +7,7 @@ const Gilded = preload("res://src/adventure/gilded.gd")   # golden foes
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const Grudges = preload("res://src/adventure/grudges.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
+const Bounties = preload("res://src/progression/bounties.gd")
 const Giants = preload("res://src/adventure/giants.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
@@ -39,6 +40,8 @@ static func go_text(n) -> String:
 		return "TURN AND FIGHT"
 	match str(n.get("type", "")):
 		"boss":
+			if not Bounties.of_enemy(n.get("enemy")).is_empty():
+				return "ENTER ITS LAIR" if n.get("lair", false) else "FACE IT"
 			return "FACE THE BOSS" if Giants.of_enemy(n.get("enemy")).is_empty() else "FACE THE GIANT"
 		"elite":
 			return "FIGHT THE ELITE"
@@ -317,6 +320,8 @@ static func stop_preview(screens, n, can_go) -> Control:
 		var race = RoadRival.preview_text(screens.run(), n, RoadRival.record_text(screens.ui.profile, str(screens.run().state.get("rival", {}).get("champion", ""))))
 		if race != "":
 			tinted_line(inside, "StopRival", race, RoadRival.SOFT, 15)
+	if screens.run() != null and Bounties.stop_text(screens.run(), n) != "":   # monster bounties (src/progression/bounties.gd)
+		tinted_line(inside, "StopBounty", Bounties.stop_text(screens.run(), n), BOUNTY_GREEN, 15)
 	# what the enemy plays: its style and deck at a glance (gap list #6, 2026-12-06), its style line as a quote
 	var brief = enemy_brief(screens.run(), screens.db(), n)
 	if brief["style_name"] != "" or brief["deck"]["total"] > 0:
@@ -331,7 +336,8 @@ static func stop_preview(screens, n, can_go) -> Control:
 		inside.add_child(style)
 	var listed = brief["powers"].filter(func(p): return p["kind"] != "trial" and p["kind"] != "portent")
 	for group in [["ITS PARTS: BREAK ONE TO END ITS POWER", listed.filter(func(p): return p["kind"] == "part")],   # giant bosses
-			["ENEMY POWERS", listed.filter(func(p): return p["kind"] != "part")]]:
+			["ITS HIDE: THE RIGHT TOOL OPENS IT", listed.filter(func(p): return p["kind"] == "hide")],   # a bounty's monster
+			["ENEMY POWERS", listed.filter(func(p): return not p["kind"] in ["part", "hide"])]]:
 		if group[1].is_empty():
 			continue
 		var cap = Label.new()
@@ -449,6 +455,9 @@ static func enemy_art(db, n) -> String:
 	var giant = Giants.of_enemy(n.get("enemy"))   # a giant shows itself, not its deck's champion
 	if not giant.is_empty() and ArtFolder.find("giants", giant["id"]) != "":
 		return ArtFolder.find("giants", giant["id"])
+	var beast = Bounties.of_enemy(n.get("enemy"))
+	if not beast.is_empty() and ArtFolder.find("bounties", beast["id"]) != "":
+		return ArtFolder.find("bounties", beast["id"])
 	var id = enemy_face(db, n)
 	if id == "" or not db.has_method("art_file"):
 		return ""
@@ -457,6 +466,7 @@ static func enemy_art(db, n) -> String:
 # ---------- what the enemy plays ----------
 
 const POWER_ICON = 60
+const BOUNTY_GREEN = Color("#a9e27c")   # fresh tracks, clues
 const ENEMY_RING = Color("#e06a5a")
 const EFFECT_RING = Color("#c08cff")
 const TRIAL_RING = Color("#ffb85a")
@@ -488,7 +498,7 @@ static func enemy_brief(run, db, n) -> Dictionary:
 		var p = db.ability_source(e[0])
 		var kind_dir = "relics" if db.relics.has(e[0]) else "powers"
 		out["powers"].append({"id": e[0], "name": str(p.get("name", e[0])), "kind": e[1],
-			"text": str(p.get("text", "")).trim_prefix("Enemy effect. ").trim_prefix("Enemy power. ").trim_prefix("Boss power. ").trim_prefix("Second phase. ").trim_prefix("Portent. "),
+			"text": str(p.get("text", "")).trim_prefix("Enemy effect. ").trim_prefix("Enemy power. ").trim_prefix("Boss power. ").trim_prefix("Second phase. ").trim_prefix("Portent. ").trim_prefix("Monster hide. ").trim_prefix("Monster. "),
 			"art_file": ArtFolder.find(kind_dir, e[0])})
 	return out
 
@@ -731,7 +741,7 @@ static func power_row(p) -> Control:
 	row.name = "EnemyPower"
 	row.set_meta("power_id", p["id"])
 	row.add_theme_constant_override("separation", 12)
-	var icon = PowerIcon.new().setup(p["art_file"], {"effect": EFFECT_RING, "trial": TRIAL_RING, "portent": PORTENT_RING}.get(p["kind"], ENEMY_RING), POWER_ICON)
+	var icon = PowerIcon.new().setup(p["art_file"], {"effect": EFFECT_RING, "trial": TRIAL_RING, "portent": PORTENT_RING, "hide": BOUNTY_GREEN}.get(p["kind"], ENEMY_RING), POWER_ICON)
 	row.add_child(icon)
 	var col = VBoxContainer.new()
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL

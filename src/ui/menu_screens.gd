@@ -26,6 +26,7 @@ const RUN_HISTORY_SCREEN = "res://src/ui/run_history_screen.gd"
 const COSMETICS_SCREEN = "res://src/ui/cosmetics_screen.gd"
 const PETS_SCREEN = "res://src/ui/pets_screen.gd"
 const CACHE_SCREEN = "res://src/ui/cache_screen.gd"
+const BOUNTY_BOARD = "res://src/ui/bounty_board.gd"   # monster bounties (src/progression/bounties.gd)
 const GILDED_SCREEN = "res://src/ui/gilded_screen.gd"   # the Gilded Collection book (src/progression/gilded_book.gd)
 const TREASURE_UI = "res://src/ui/treasure_ui.gd"
 const SETTINGS_SCREEN = "res://src/ui/settings_screen.gd"
@@ -218,11 +219,15 @@ func hub_sections(hub) -> Array:
 				{"id": "codex", "title": "Codex", "call": show_codex, "kids": codex_kids, "tip": "Every card, keyword, relic, power, boss and region"},
 				{"id": "cache", "title": "Weekly Cache", "call": show_cache, "tip": "It fills as you play this week and opens when the week turns over"}]
 		"quests":
-			return [
+			var out = [
 				{"id": "quests", "title": "Quests", "call": func(): quests_section = "quests"; show_quests(), "tip": "Legend level, daily, weekly and monthly quests"},
 				{"id": "achievements", "title": "Achievements", "call": func(): quests_section = "achievements"; show_quests(),
 					"kids": [{"id": "account", "title": "Account", "call": func(): _on_achievement_group("account")},
 						{"id": "champions", "title": "Champions", "call": func(): _on_achievement_group("champions")}]}]
+			if ui.bounties_on():
+				out.append({"id": "bounties", "title": "Bounties", "call": show_bounties, "badge": 0 if ui.Bounties.news(ui.profile).is_empty() else 1,
+					"tip": "Track a monster over several adventures, find out what it fears, then hunt it"})
+			return out
 		"battles":
 			var out = []
 			for t in BATTLES_TABS:
@@ -860,6 +865,13 @@ func _warm_codex_now():
 
 # ---------- weekly cache ----------
 var cache_screen = null
+var bounty_board = null
+
+func show_bounties():
+	if bounty_board == null:
+		bounty_board = load(BOUNTY_BOARD).new(ui, self)
+	bounty_board.show()
+
 var gilded_screen = null
 
 func show_gilded():

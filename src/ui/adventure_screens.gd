@@ -3,6 +3,8 @@ extends RefCounted
 # Like the combat screen, these only read the run state and call AdventureRun methods.
 const RunBar = preload("res://src/ui/run_bar.gd")
 const RunCodePanel = preload("res://src/ui/run_code_panel.gd")
+const Bounties = preload("res://src/progression/bounties.gd")
+const BOUNTY_GREEN = Color("#a9e27c")
 const Grudges = preload("res://src/adventure/grudges.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
 const MapFog = preload("res://src/adventure/map_fog.gd")
@@ -1763,6 +1765,8 @@ func result_lines(result, state, won) -> Array:
 		var took = gr.get("stolen", [])
 		out.push_front(["GRUDGE", "%s holds a grudge%s. It will come back in a later run." % [Grudges.title(db(), gr),
 			(" and took your " + str(db().powers.get(str(took[-1]), {}).get("name", "power"))) if not took.is_empty() else ""], Grudges.COLOR])
+	for l in Bounties.result_lines(db(), state):   # a monster slain or lost, clues found (src/progression/bounties.gd)
+		out.push_front([l[0], l[1], BOUNTY_GREEN])
 	var opened = result.get("unlocked", {})   # champions and adventures this run opened (Progression.apply_run)
 	if typeof(opened) == TYPE_DICTIONARY and not opened.is_empty():
 		var names = []

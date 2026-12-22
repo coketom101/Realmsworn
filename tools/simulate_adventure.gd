@@ -58,6 +58,9 @@ extends SceneTree
 # "rival" turns road rivals on (src/adventure/road_rival.gd, the game's default setting: about half of the roads of 2
 # stars and more; with "hunter" too, a road has one of them). rival=all puts one on every
 # road, rival=race also always goes to the stop the rival wants. The duel counts as stop type "rival".
+# base:mode_hunt plays bounty hunts (src/progression/bounties.gd), another monster every run (bounty_only=<id>: just that
+# one): tool=right (default) brings the tool it fears, tool=wrong a wrong one and the right one to the lair, tool=never
+# only wrong ones; rank=N a monster slain N times before. Prints "bounty <id> met N won W lair L" (hunts, slain, lairs reached).
 # "engage" prints, per stop type, how close battles came (your Nexus low point as a share of the start, battles that
 # took you under half or a quarter, gross Nexus damage taken) and how many real choices you had (priority steps with
 # two or more different cards to play); tools/engagement_check.py reads these lines.
@@ -74,6 +77,7 @@ const RunExtras = preload("res://src/adventure/run_extras.gd")
 const DeckBonds = preload("res://src/content/deck_bonds.gd")
 const Ascent = preload("res://src/adventure/ascent.gd")
 const Grudges = preload("res://src/adventure/grudges.gd")
+const Bounties = preload("res://src/progression/bounties.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
 const Heroics = preload("res://src/engine/heroics.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
@@ -238,6 +242,7 @@ func _initialize():
 	var fast_wins = {}
 	var lost_battles = 0
 	var trials_taken = 0
+	var bounty_stats = {}  # monster id -> [hunts, slain, lairs reached]
 	var giant_stats = {}   # giant id -> [met, won, parts broken]
 	var lost_kinds = {}   # stop type -> battles lost there
 	var lost_stops = {}   # "<type>/<stop id>" -> battles lost there
@@ -268,6 +273,8 @@ func _initialize():
 			# can't decide a whole sweep; without it every champion plays the same seeds 1..runs, as before.
 			if args.has("spread"):
 				run_seed = seed_value + 100 * (abs(hash(str(deck))) % 1000000)
+			if mode_id == Bounties.mode_id():
+				_bounty(profile, args, abs(hash(str(deck))) + seed_value)
 			if mode_id != "":
 				var built = modes.build(mode_id, 1796342400 + seed_value * 86400, seed_value)
 				target = built["adventure"]
@@ -375,6 +382,10 @@ func _initialize():
 				guard += 1
 				match run.state["status"]:
 					"map":
+						if bool(run.state.get("bounty_hunt", {}).get("pick", false)):   # the tool did not work: another one for the lair
+							var pack = Bounties.pack_tools(run.state["bounty_hunt"])
+							var weak = run.state["bounty_hunt"]["weak"]
+							Bounties.choose_tool(run, weak if not args.has("tool=never") else pack.filter(func(t): return t != weak)[0])
 						var opts = run.available_nodes()
 						var hidden = opts.filter(func(id): return run.node(id).has("secret"))
 						var pick = opts[0] if opts.size() == 1 else ""
@@ -677,6 +688,10 @@ func _initialize():
 						if args.has("offerlog"):
 							print("EVENT %s %d %s pick %d of %d" % [deck, seed_value, str(run.current_event().get("id", "?")), pick, run.event_options().size()])
 						run.pick_event(pick)
+			if Bounties.is_hunt(run):
+				var h = Bounties.hunt(run)
+				var bs = bounty_stats.get(h["monster"], [0, 0, 0])
+				bounty_stats[h["monster"]] = [bs[0] + 1, bs[1] + int(h["slain"]), bs[2] + int(run.state["node"] == run.adventure()["nodes"].back()["id"])]
 			floors += int(run.state.get("floor", 1))
 			if args.has("bonds"):
 				for e in DeckBonds.progress(db, run.state["deck"]):
@@ -711,6 +726,8 @@ func _initialize():
 		print("%s%s%s: won %d/%d%s, average Nexus left on wins %.1f, losses at %s" % [deck, ("" if power == "" else " [%s]" % db.power_levels[power]["name"]), ("" if level <= 1 else " (level %d)" % level) + (" (all stars)" if args.has("stars") else "") + ("" if star_cap < 0 else " (%d stars)" % star_cap), won, runs, (" (secret bosses beaten %d)" % secret_wins) if secret_wins > 0 else "", float(nexus_total) / max(1, won), str(ends)] + ("" if mode_id != "base:mode_endless" else "  average floor %.1f" % (float(floors) / runs)))
 	for vk in variety:
 		print("%s battles %d repeats %d personalities %s" % [vk, variety[vk][0], variety[vk][1], JSON.stringify(variety[vk][2])])
+	for bk in bounty_stats:
+		print("bounty %s met %d won %d lair %d" % [bk, bounty_stats[bk][0], bounty_stats[bk][1], bounty_stats[bk][2]])
 	for gk in giant_stats:
 		print("giant %s met %d won %d parts %d" % [gk, giant_stats[gk][0], giant_stats[gk][1], giant_stats[gk][2]])
 	if args.has("trials"):
@@ -848,3 +865,19 @@ func _add_grudge(run, spec: String):
 	for i in range(min(wins, Grudges.MAX_STOLEN)):
 		g["stolen"].append(pool[abs(hash("%d|sim_stolen|%d" % [salt, i])) % pool.size()])
 	Grudges.place(run, g, "")
+
+# A bounty hunt (base:mode_hunt): puts a monster on the board with two clues and packs the tool for it.
+func _bounty(profile, args, n):
+	var all = Bounties.data()["monsters"].map(func(m): return m["id"])
+	var right = not (args.has("tool=wrong") or args.has("tool=never"))
+	var id = all[n % all.size()]
+	var rank = 0
+	for a in args:
+		if a.begins_with("bounty_only="):
+			id = a.get_slice("=", 1)
+		if a.begins_with("rank="):
+			rank = int(a.get_slice("=", 1))
+	profile["adventures"]["won"] = 10
+	profile["bounties"] = {"seed": n * 7 + 1, "board": [id], "slain": {id: rank}, "cases": {id: {"clues": 2, "tried": [], "fails": 0, "seen": 2}}}
+	var weak = Bounties.weakness(profile, id)
+	Bounties.prepare(profile, id, weak if right else Bounties.tools_left(profile, id).filter(func(t): return t != weak)[0])

@@ -38,6 +38,7 @@ const LivingGround = preload("res://src/adventure/living_ground.gd")
 const Battlefield = preload("res://src/engine/battlefield.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
 const Giants = preload("res://src/adventure/giants.gd")
+const Bounties = preload("res://src/progression/bounties.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
 const VERSION = 1
 const COMBAT_TYPES = ["encounter", "elite", "boss"]
@@ -915,6 +916,7 @@ func _finish_node():
 		return
 	if not state["completed"].has(id):
 		state["completed"].append(id)
+	Bounties.after_stop(state, id)   # fresh tracks here: a clue (src/progression/bounties.gd)
 	state["position"] = id
 	state["offer"] = {}
 	state["combat"] = {}
@@ -1223,6 +1225,8 @@ func encounter_config():
 	if ground != "":
 		out["battlefield"] = Battlefield.config(ground)
 	Gilded.golden_config(self, n, out, fight)   # a golden foe flees after Round 3 (src/adventure/gilded.gd)
+	if not is_fight:
+		Bounties.arm(self, n, out)   # a bounty hunt: your tool, and the hide it takes away
 	out["player"]["purse"] = max(0, int(state["gold"]))   # what Bribes are paid from (src/engine/small_lands.gd)
 	return out
 
@@ -1281,6 +1285,10 @@ func stop_enemy_powers(n) -> Array:
 	for pw in foe.get("powers", []) + adventure().get("enemy_powers", []) + mut.get("enemy_powers", []) + season_powers("enemy_powers"):
 		if db.ability_source(pw) != null and not out.any(func(e): return e[0] == pw):
 			var kind = "stolen" if stolen.has(pw) else ("part" if db.powers.get(pw, {}).has("giant_part") else "power")
+			if db.powers.get(pw, {}).get("bounty", {}).get("part", "") == "hide":
+				kind = "hide"   # a monster's hide: the right hunting tool takes it away
+				if bool(state.get("bounty_hunt", {}).get("proven", false)):
+					continue
 			out.append([str(pw), kind])   # "stolen": a grudge foe took it from you; "part": gone once that part of the giant breaks
 	var effect = node_effect(n)
 	for pw in ([effect] if effect != "" else []) + extra_enemy_effects(n):
@@ -1772,6 +1780,7 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 		state["combat"] = {}
 		# Grudge foes (src/adventure/grudges.gd): an elite or boss that ends the run keeps a grudge (main records it).
 		var fell = Grudges.candidate(self, current_node())
+		Bounties.lost(self, current_node())   # a wrong hunting tool shows itself either way
 		if fell.is_empty():
 			state.erase("fell_to")
 		else:
@@ -1819,6 +1828,7 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 	if Grudges.won(self, won_node):
 		_log("Grudge settled: " + str(won_node.get("name", "")))
 		RunStory.note(state, "grudge")
+	Bounties.won(self, won_node)   # the monster of a hunt got away, or it is slain
 	MapHunter.on_win(state, won_node)   # an elite or boss win gains you a stop on the Hunter
 	Oaths.on_win(self)   # a sworn Oath counts the win and turns into its Vow at the last one
 	_quest_relics(was_flawless, won_node.get("type", "") if won_node != null and typeof(state.get("fight")) != TYPE_DICTIONARY else "")

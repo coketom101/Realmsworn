@@ -1,0 +1,1470 @@
+{
+ "schema_version": 1,
+ "powers": [
+  {
+   "id": "base:bounty_redmaw_first",
+   "name": "Taste for Battle",
+   "rarity": "epic",
+   "text": "Monster. When an ally kills a unit, grant it +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_kills",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "monster": "redmaw",
+    "part": "first"
+   }
+  },
+  {
+   "id": "base:bounty_redmaw_second",
+   "name": "The Red Pack",
+   "rarity": "epic",
+   "text": "Monster. Round Start from Round 2: Summon a Spectral Hound.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:spectral_hound"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "monster": "redmaw",
+    "part": "second"
+   }
+  },
+  {
+   "id": "base:bounty_redmaw_hide",
+   "name": "Bloodmatted Hide",
+   "rarity": "epic",
+   "text": "Monster hide. When an ally strikes the enemy Nexus, heal your Nexus 3.",
+   "abilities": [
+    {
+     "trigger": "ally_strikes_nexus",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 3
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "monster": "redmaw",
+    "part": "hide"
+   }
+  },
+  {
+   "id": "base:bounty_redmaw_rage",
+   "name": "The Last Hunt",
+   "rarity": "epic",
+   "text": "Second phase. Now: Grant all allies +1|+1. Round Start: Give your strongest ally Overwhelm.",
+   "abilities": [
+    {
+     "trigger": "nexus_half",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_ally",
+       "keyword": "overwhelm",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "monster": "redmaw",
+    "part": "rage"
+   },
+   "phase": 2
+  },
+  {
+   "id": "base:bounty_brass_locust_first",
+   "name": "Hatching Gears",
+   "rarity": "epic",
+   "text": "Monster. Round Start: Summon a Gear Sprite.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:gear_sprite"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "monster": "brass_locust",
+    "part": "first"
+   }
+  },
+  {
+   "id": "base:bounty_brass_locust_second",
+   "name": "Swarm Hum",
+   "rarity": "epic",
+   "text": "Monster. When you summon an ally, deal 1 to a random enemy.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "random_enemy",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "monster": "brass_locust",
+    "part": "second"
+   }
+  },
+  {
+   "id": "base:bounty_brass_locust_hide",
+   "name": "Riveted Shell",
+   "rarity": "epic",
+   "text": "Monster hide. Round Start: Give your strongest ally Barrier this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_ally",
+       "keyword": "barrier",
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "monster": "brass_locust",
+    "part": "hide"
+   }
+  },
+  {
+   "id": "base:bounty_brass_locust_rage",
+   "name": "The Swarm Unfolds",
+   "rarity": "epic",
+   "text": "Second phase. Now: Summon two Gear Sprites. Round Start: Grant all allies +1|+0.",
+   "abilities": [
+    {
+     "trigger": "nexus_half",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:gear_sprite",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "monster": "brass_locust",
+    "part": "rage"
+   },
+   "phase": 2
+  },
+  {
+   "id": "base:bounty_old_grist_first",
+   "name": "Grind to Flour",
+   "rarity": "epic",
+   "text": "Monster. Round End: Deal 2 to the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "monster": "old_grist",
+    "part": "first"
+   }
+  },
+  {
+   "id": "base:bounty_old_grist_second",
+   "name": "Rolling Charge",
+   "rarity": "epic",
+   "text": "Monster. When an ally attacks, grant it +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "monster": "old_grist",
+    "part": "second"
+   }
+  },
+  {
+   "id": "base:bounty_old_grist_hide",
+   "name": "Millstone Back",
+   "rarity": "epic",
+   "text": "Monster hide. Round Start: Grant all allies +0|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "monster": "old_grist",
+    "part": "hide"
+   }
+  },
+  {
+   "id": "base:bounty_old_grist_rage",
+   "name": "The Stone Turns",
+   "rarity": "epic",
+   "text": "Second phase. Now: Grant your strongest ally +3|+3 and Tough. Round End: Deal 2 to all enemies.",
+   "abilities": [
+    {
+     "trigger": "nexus_half",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 3,
+       "health": 3,
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "strongest_ally",
+       "keyword": "tough",
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "monster": "old_grist",
+    "part": "rage"
+   },
+   "phase": 2
+  },
+  {
+   "id": "base:bounty_rimeantler_first",
+   "name": "Lowered Crown",
+   "rarity": "epic",
+   "text": "Monster. Round Start: Frostbite the strongest enemy.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "frostbite",
+       "target": "strongest_enemy"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "monster": "rimeantler",
+    "part": "first"
+   }
+  },
+  {
+   "id": "base:bounty_rimeantler_second",
+   "name": "White Stampede",
+   "rarity": "epic",
+   "text": "Monster. Round Start from Round 3: Summon a Rime Thrall.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:rime_thrall"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 3
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "monster": "rimeantler",
+    "part": "second"
+   }
+  },
+  {
+   "id": "base:bounty_rimeantler_hide",
+   "name": "Coat of Rime",
+   "rarity": "epic",
+   "text": "Monster hide. When you summon an ally, grant it +0|+2.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 0,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "monster": "rimeantler",
+    "part": "hide"
+   }
+  },
+  {
+   "id": "base:bounty_rimeantler_rage",
+   "name": "Winter Lowers Its Head",
+   "rarity": "epic",
+   "text": "Second phase. Now: Stun all enemies. Round Start: Frostbite the weakest enemy.",
+   "abilities": [
+    {
+     "trigger": "nexus_half",
+     "effects": [
+      {
+       "op": "stun",
+       "target": "all_enemies"
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "frostbite",
+       "target": "weakest_enemy"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "monster": "rimeantler",
+    "part": "rage"
+   },
+   "phase": 2
+  },
+  {
+   "id": "base:bounty_kilnback_first",
+   "name": "Spitting Embers",
+   "rarity": "epic",
+   "text": "Monster. Round Start: Deal 1 to a random enemy, twice.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "random_enemy",
+       "amount": 1
+      },
+      {
+       "op": "damage",
+       "target": "random_enemy",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "monster": "kilnback",
+    "part": "first"
+   }
+  },
+  {
+   "id": "base:bounty_kilnback_second",
+   "name": "Baked Earth",
+   "rarity": "epic",
+   "text": "Monster. Round End from Round 2: Deal 3 to the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 3
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "monster": "kilnback",
+    "part": "second"
+   }
+  },
+  {
+   "id": "base:bounty_kilnback_hide",
+   "name": "Glazed Scales",
+   "rarity": "epic",
+   "text": "Monster hide. When an ally survives damage, grant it +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_survives_damage",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "monster": "kilnback",
+    "part": "hide"
+   }
+  },
+  {
+   "id": "base:bounty_kilnback_rage",
+   "name": "Open the Kiln",
+   "rarity": "epic",
+   "text": "Second phase. Now: Deal 3 to all enemies. Round End: Deal 1 to all enemies.",
+   "abilities": [
+    {
+     "trigger": "nexus_half",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 3
+      }
+     ]
+    },
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "monster": "kilnback",
+    "part": "rage"
+   },
+   "phase": 2
+  },
+  {
+   "id": "base:bounty_fogspinner_first",
+   "name": "Threads of Fog",
+   "rarity": "epic",
+   "text": "Monster. Round Start: Give the strongest enemy -2|-0 this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_enemy",
+       "power": -2,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "monster": "fogspinner",
+    "part": "first"
+   }
+  },
+  {
+   "id": "base:bounty_fogspinner_second",
+   "name": "Wrapped for Later",
+   "rarity": "epic",
+   "text": "Monster. When an enemy dies, summon a Wisp.",
+   "abilities": [
+    {
+     "trigger": "enemy_dies",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:wisp"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "monster": "fogspinner",
+    "part": "second"
+   }
+  },
+  {
+   "id": "base:bounty_fogspinner_hide",
+   "name": "Veil of Fog",
+   "rarity": "epic",
+   "text": "Monster hide. Round Start: Give your strongest ally Elusive this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_ally",
+       "keyword": "elusive",
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "monster": "fogspinner",
+    "part": "hide"
+   }
+  },
+  {
+   "id": "base:bounty_fogspinner_rage",
+   "name": "The Web Closes",
+   "rarity": "epic",
+   "text": "Second phase. Now: Summon two Wisps. Round End: Drain 2 from the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "nexus_half",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:wisp",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "drain",
+       "target": "enemy_nexus",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "monster": "fogspinner",
+    "part": "rage"
+   },
+   "phase": 2
+  },
+  {
+   "id": "base:bounty_anchorjaw_first",
+   "name": "Dragging Chains",
+   "rarity": "epic",
+   "text": "Monster. Round Start: Stun the weakest enemy.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "stun",
+       "target": "weakest_enemy"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "monster": "anchorjaw",
+    "part": "first"
+   }
+  },
+  {
+   "id": "base:bounty_anchorjaw_second",
+   "name": "Hull Breaker",
+   "rarity": "epic",
+   "text": "Monster. When an ally strikes the enemy Nexus, deal 1 to it.",
+   "abilities": [
+    {
+     "trigger": "ally_strikes_nexus",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "monster": "anchorjaw",
+    "part": "second"
+   }
+  },
+  {
+   "id": "base:bounty_anchorjaw_hide",
+   "name": "Slick Skin",
+   "rarity": "epic",
+   "text": "Monster hide. Round End: Heal all allies 2 and your Nexus 1.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "all_allies",
+       "amount": 2
+      },
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "monster": "anchorjaw",
+    "part": "hide"
+   }
+  },
+  {
+   "id": "base:bounty_anchorjaw_rage",
+   "name": "Man the Pumps",
+   "rarity": "epic",
+   "text": "Second phase. Now: Recall the strongest enemy. Round Start: Grant your weakest ally +1|+1.",
+   "abilities": [
+    {
+     "trigger": "nexus_half",
+     "effects": [
+      {
+       "op": "recall",
+       "target": "strongest_enemy"
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "monster": "anchorjaw",
+    "part": "rage"
+   },
+   "phase": 2
+  },
+  {
+   "id": "base:bounty_mirror_moth_first",
+   "name": "Borrowed Faces",
+   "rarity": "epic",
+   "text": "Monster. Round Start from Round 2: Create a copy of your strongest ally.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "create_copy",
+       "target": "strongest_ally"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "monster": "mirror_moth",
+    "part": "first"
+   }
+  },
+  {
+   "id": "base:bounty_mirror_moth_second",
+   "name": "Powder of Doubt",
+   "rarity": "epic",
+   "text": "Monster. Round Start: Give all enemies -1|-0 this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_enemies",
+       "power": -1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "monster": "mirror_moth",
+    "part": "second"
+   }
+  },
+  {
+   "id": "base:bounty_mirror_moth_hide",
+   "name": "Mirrored Wings",
+   "rarity": "epic",
+   "text": "Monster hide. When you summon an ally, grant it SpellShield.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "spellshield",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "monster": "mirror_moth",
+    "part": "hide"
+   }
+  },
+  {
+   "id": "base:bounty_mirror_moth_rage",
+   "name": "Every Face at Once",
+   "rarity": "epic",
+   "text": "Second phase. Now: Grant all allies +2|+1. Round Start: Silence the strongest enemy follower.",
+   "abilities": [
+    {
+     "trigger": "nexus_half",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 2,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "silence",
+       "target": "strongest_enemy_follower"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "monster": "mirror_moth",
+    "part": "rage"
+   },
+   "phase": 2
+  },
+  {
+   "id": "base:bounty_burrow_queen_first",
+   "name": "Under Your Feet",
+   "rarity": "epic",
+   "text": "Monster. Round End: Deal 1 to all enemies.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "monster": "burrow_queen",
+    "part": "first"
+   }
+  },
+  {
+   "id": "base:bounty_burrow_queen_second",
+   "name": "Brood of the Burrow",
+   "rarity": "epic",
+   "text": "Monster. When an ally dies, summon a Bramble Shrew.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:bramble_shrew"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": "<=",
+       "right": 3
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "monster": "burrow_queen",
+    "part": "second"
+   }
+  },
+  {
+   "id": "base:bounty_burrow_queen_hide",
+   "name": "Mossgrown Fur",
+   "rarity": "epic",
+   "text": "Monster hide. Round End: Heal your Nexus 3.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 3
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "monster": "burrow_queen",
+    "part": "hide"
+   }
+  },
+  {
+   "id": "base:bounty_burrow_queen_rage",
+   "name": "The Hill Stands Up",
+   "rarity": "epic",
+   "text": "Second phase. Now: Deal 4 to the strongest enemy. Round Start: Grant your strongest ally +2|+2.",
+   "abilities": [
+    {
+     "trigger": "nexus_half",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 4
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "monster": "burrow_queen",
+    "part": "rage"
+   },
+   "phase": 2
+  },
+  {
+   "id": "base:bounty_sandgullet_first",
+   "name": "Swallow Whole",
+   "rarity": "epic",
+   "text": "Monster. Round End from Round 3: Kill the weakest enemy.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "kill",
+       "target": "weakest_enemy"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 3
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "monster": "sandgullet",
+    "part": "first"
+   }
+  },
+  {
+   "id": "base:bounty_sandgullet_second",
+   "name": "Shifting Dunes",
+   "rarity": "epic",
+   "text": "Monster. Round Start: Grant your weakest ally +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "monster": "sandgullet",
+    "part": "second"
+   }
+  },
+  {
+   "id": "base:bounty_sandgullet_hide",
+   "name": "Sand Under the Skin",
+   "rarity": "epic",
+   "text": "Monster hide. When an ally survives damage, heal your Nexus 2.",
+   "abilities": [
+    {
+     "trigger": "ally_survives_damage",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "monster": "sandgullet",
+    "part": "hide"
+   }
+  },
+  {
+   "id": "base:bounty_sandgullet_rage",
+   "name": "The Dune Opens",
+   "rarity": "epic",
+   "text": "Second phase. Now: Deal 2 to all enemies. Round Start: Deal 3 to the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "nexus_half",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 2
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 3
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "monster": "sandgullet",
+    "part": "rage"
+   },
+   "phase": 2
+  },
+  {
+   "id": "base:bounty_kit_flame",
+   "name": "Hunting Kit: Flame Pot",
+   "rarity": "rare",
+   "text": "Hunting Kit. Round Start of Rounds 2, 3 and 4: Create a Flame Pot.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "create",
+       "card": "base:bounty_flame"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 2
+      }
+     ],
+     "restriction": {
+      "per_game": 3
+     }
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "tool": "flame"
+   }
+  },
+  {
+   "id": "base:bounty_kit_flame_dud",
+   "name": "Hunting Kit: Flame Pot",
+   "rarity": "rare",
+   "text": "Hunting Kit. Round Start of Rounds 2, 3 and 4: Create a Flame Pot.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "create",
+       "card": "base:bounty_flame_dud"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 2
+      }
+     ],
+     "restriction": {
+      "per_game": 3
+     }
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "tool": "flame"
+   }
+  },
+  {
+   "id": "base:bounty_kit_frost",
+   "name": "Hunting Kit: Frost Snare",
+   "rarity": "rare",
+   "text": "Hunting Kit. Round Start of Rounds 2, 3 and 4: Create a Frost Snare.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "create",
+       "card": "base:bounty_frost"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 2
+      }
+     ],
+     "restriction": {
+      "per_game": 3
+     }
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "tool": "frost"
+   }
+  },
+  {
+   "id": "base:bounty_kit_frost_dud",
+   "name": "Hunting Kit: Frost Snare",
+   "rarity": "rare",
+   "text": "Hunting Kit. Round Start of Rounds 2, 3 and 4: Create a Frost Snare.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "create",
+       "card": "base:bounty_frost_dud"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 2
+      }
+     ],
+     "restriction": {
+      "per_game": 3
+     }
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "tool": "frost"
+   }
+  },
+  {
+   "id": "base:bounty_kit_iron",
+   "name": "Hunting Kit: Barbed Harpoon",
+   "rarity": "rare",
+   "text": "Hunting Kit. Round Start of Rounds 2, 3 and 4: Create a Barbed Harpoon.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "create",
+       "card": "base:bounty_iron"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 2
+      }
+     ],
+     "restriction": {
+      "per_game": 3
+     }
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "tool": "iron"
+   }
+  },
+  {
+   "id": "base:bounty_kit_iron_dud",
+   "name": "Hunting Kit: Barbed Harpoon",
+   "rarity": "rare",
+   "text": "Hunting Kit. Round Start of Rounds 2, 3 and 4: Create a Barbed Harpoon.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "create",
+       "card": "base:bounty_iron_dud"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 2
+      }
+     ],
+     "restriction": {
+      "per_game": 3
+     }
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "tool": "iron"
+   }
+  },
+  {
+   "id": "base:bounty_kit_sound",
+   "name": "Hunting Kit: Silver Bell",
+   "rarity": "rare",
+   "text": "Hunting Kit. Round Start of Rounds 2, 3 and 4: Create a Silver Bell.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "create",
+       "card": "base:bounty_sound"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 2
+      }
+     ],
+     "restriction": {
+      "per_game": 3
+     }
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "tool": "sound"
+   }
+  },
+  {
+   "id": "base:bounty_kit_sound_dud",
+   "name": "Hunting Kit: Silver Bell",
+   "rarity": "rare",
+   "text": "Hunting Kit. Round Start of Rounds 2, 3 and 4: Create a Silver Bell.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "create",
+       "card": "base:bounty_sound_dud"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 2
+      }
+     ],
+     "restriction": {
+      "per_game": 3
+     }
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "tool": "sound"
+   }
+  },
+  {
+   "id": "base:bounty_kit_venom",
+   "name": "Hunting Kit: Bitter Bait",
+   "rarity": "rare",
+   "text": "Hunting Kit. Round Start of Rounds 2, 3 and 4: Create a Bitter Bait.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "create",
+       "card": "base:bounty_venom"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 2
+      }
+     ],
+     "restriction": {
+      "per_game": 3
+     }
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "tool": "venom"
+   }
+  },
+  {
+   "id": "base:bounty_kit_venom_dud",
+   "name": "Hunting Kit: Bitter Bait",
+   "rarity": "rare",
+   "text": "Hunting Kit. Round Start of Rounds 2, 3 and 4: Create a Bitter Bait.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "create",
+       "card": "base:bounty_venom_dud"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 2
+      }
+     ],
+     "restriction": {
+      "per_game": 3
+     }
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "tool": "venom"
+   }
+  },
+  {
+   "id": "base:bounty_kit_light",
+   "name": "Hunting Kit: Sun Lantern",
+   "rarity": "rare",
+   "text": "Hunting Kit. Round Start of Rounds 2, 3 and 4: Create a Sun Lantern.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "create",
+       "card": "base:bounty_light"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 2
+      }
+     ],
+     "restriction": {
+      "per_game": 3
+     }
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "tool": "light"
+   }
+  },
+  {
+   "id": "base:bounty_kit_light_dud",
+   "name": "Hunting Kit: Sun Lantern",
+   "rarity": "rare",
+   "text": "Hunting Kit. Round Start of Rounds 2, 3 and 4: Create a Sun Lantern.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "create",
+       "card": "base:bounty_light_dud"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 2
+      }
+     ],
+     "restriction": {
+      "per_game": 3
+     }
+    }
+   ],
+   "weight": 0,
+   "bounty": {
+    "tool": "light"
+   }
+  }
+ ]
+}

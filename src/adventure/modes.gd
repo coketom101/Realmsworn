@@ -10,7 +10,8 @@ const Rng = preload("res://src/engine/rng.gd")
 const World = preload("res://src/adventure/world.gd")
 const RunExtras = preload("res://src/adventure/run_extras.gd")
 const Ladder = preload("res://src/adventure/ladder.gd")
-const KINDS = ["random", "daily", "weekly", "monthly", "boss_rush", "endless", "draft", "double", "nightmare_week", "trial", "world", "ladder"]
+const Bounties = preload("res://src/progression/bounties.gd")
+const KINDS = ["random", "daily", "weekly", "monthly", "boss_rush", "endless", "draft", "double", "nightmare_week", "trial", "world", "ladder", "hunt"]
 
 var db
 var profile
@@ -22,7 +23,7 @@ func _init(card_db, profile_data):
 		profile["modes"] = {}
 
 func order():
-	var ids = db.modes.keys()
+	var ids = db.modes.keys().filter(func(id): return db.modes[id].get("kind", "") != "hunt")   # a hunt starts from its poster (Quests > Bounties)
 	ids.sort_custom(func(a, b): return [int(db.modes[a].get("order", 99)), a] < [int(db.modes[b].get("order", 99)), b])
 	return ids
 
@@ -67,6 +68,8 @@ func why_locked(mode_id, now):
 		return "Its chapters are not loaded."
 	if m.get("kind", "") == "ladder" and Ladder.done(m, Ladder.state(record(mode_id), period_key(mode_id, now))):
 		return "You reached the top of this month's ladder. A new one comes in %d day(s)." % max(1, int(ceil(seconds_left(mode_id, now) / 86400.0)))
+	if m.get("kind", "") == "hunt":
+		return Bounties.why_not_hunt(profile)
 	var limit = int(m.get("attempts", 0))
 	if limit > 0:
 		var r = record(mode_id)
@@ -113,6 +116,8 @@ func build(mode_id, now, random_seed):
 	if kind == "world":
 		opts["world"] = World.make(mode_id, m)
 		adv = World.chapter_adventure(db, opts["world"], 0)
+	if kind == "hunt":   # the monster and the tool chosen on the bounty board
+		adv = Bounties.build_hunt(db, profile, opts, seed_value)
 	if adv == null:
 		adv = MapGenerator.new(db).generate(seed_value, opts)
 	var player = _pick(rng, m.get("player_power_pool", []), int(m.get("player_powers", 0)))

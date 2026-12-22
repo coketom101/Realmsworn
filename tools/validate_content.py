@@ -1119,7 +1119,7 @@ def validate_power_levels(levels, keyword_ids):
                     errs.append(f"{lid} {side}: unknown key {k}")
     return errs
 
-MODE_KINDS = {"random", "daily", "weekly", "monthly", "boss_rush", "endless", "draft", "double", "nightmare_week", "trial", "world", "ladder"}
+MODE_KINDS = {"random", "daily", "weekly", "monthly", "boss_rush", "endless", "draft", "double", "nightmare_week", "trial", "world", "ladder", "hunt"}
 MODE_START_KEYS = {"nexus", "gold", "revives", "rerolls", "powers"}
 MODE_MUTATOR_KEYS = {"enemy_powers", "player_powers", "enemy_nexus", "enemy_items", "ai_level"}
 

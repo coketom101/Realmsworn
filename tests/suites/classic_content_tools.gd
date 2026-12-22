@@ -25,8 +25,8 @@ func test_in_game_validator_accepts_base_content():
 	for kind in ["cards", "items", "powers", "relics", "decks", "encounters", "champions", "constellations", "adventures"]:
 		var table = db.get(kind)
 		for id in table:
-			if (kind == "cards" and (str(id).contains("@") or str(id).contains("~"))) or str(id).contains("^") or str(id).contains("="):
-				continue   # derived cards (items, hand changes), prestige/level versions ("^") and Deck Bond tiers ("="), built by other tests
+			if (kind == "cards" and (str(id).contains("@") or str(id).contains("~"))) or str(id).contains("^") or str(id).contains("=") or str(id).begins_with("fused:"):
+				continue   # derived cards (items, hand changes, camp fusions), prestige/level versions ("^") and Deck Bond tiers ("="), built by other tests
 			bad.append_array(v.validate(kind, table[id]))
 	check(bad.is_empty(), "base content passes: " + str(bad.slice(0, 5)))
 	completed = true

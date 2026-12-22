@@ -11,7 +11,7 @@ extends RefCounted
 # never content: archetype "fused", never offered, takes none of a card's item places, one per card.
 #
 # What the fused card is (apply):
-#   cost        the dearer card's cost plus half the cheaper one's, rounded down, at most MAX_COST (or the dearer cost)
+#   cost        the dearer card's cost: the cheaper one comes along for free (it has left the deck, and the camp is spent)
 #   stats       both added up; keywords, stacks and subtypes of both
 #   effects     both, the leading card's first. A spell inside a unit goes off when the unit is summoned, inside an
 #               equipment when it is equipped, inside a landmark when it is placed; its targets are then picked by
@@ -23,7 +23,6 @@ const PREFIX = "fused:"
 const INNER = "&"
 const SEP = "@"           # CardDB.ITEM_SEP (card_db.gd preloads this file, so it cannot be named here)
 const ARCHETYPE = "fused"
-const MAX_COST = 10       # a fused card can always be paid at full mana
 const MAX_PICKS = 3       # targets one spell may ask for
 const SPEEDS = ["burst", "focus", "fast", "slow"]
 const PICKS = ["chosen", "chosen2", "chosen3"]
@@ -130,8 +129,7 @@ static func apply(db, c, item):
 	if part_id == "" or not db.cards.has(part_id):
 		return
 	var o = db.cards[part_id]
-	var hi = max(int(c["cost"]), int(o["cost"]))
-	c["cost"] = min(max(MAX_COST, hi), hi + min(int(c["cost"]), int(o["cost"])) / 2)
+	c["cost"] = max(int(c["cost"]), int(o["cost"]))
 	c["fused"] = part_id
 	if not c.get("champion", false):
 		c["name"] = fused_name(str(c["name"]), str(o["name"]))

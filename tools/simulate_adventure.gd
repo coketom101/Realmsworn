@@ -671,7 +671,9 @@ func _initialize():
 	quit()
 
 
-# The pair of deck cards a sensible player would fuse: most stats, keywords and effects for the mana, times the copies.
+# The pair of deck cards a sensible player would fuse: the most the leading card gains for the mana it now costs more,
+# times the copies, and nothing that ends up too dear to play early (a 4-cost champion fused with a 7-cost beast costs 9).
+const FUSE_COST_MAX = 5
 func _best_fusion(run) -> Array:
 	var ids = CampFusion.choices(run).map(func(c): return c["base"])
 	var best = []
@@ -679,9 +681,10 @@ func _best_fusion(run) -> Array:
 	for i in range(ids.size()):
 		for j in range(i, ids.size()):
 			var p = CampFusion.plan(run, ids[i], ids[j])
-			if not p.has("id"):
+			if not p.has("id") or int(run.db.cards[p["id"]]["cost"]) > FUSE_COST_MAX:
 				continue
-			var score = (_worth(run.db.cards[p["id"]]) - 0.5 * _worth(run.db.cards[p["lead"]]) - 0.5 * _worth(run.db.cards[p["part"]])) * p["made"]
+			var dearer = int(run.db.cards[p["id"]]["cost"]) - int(run.db.cards[p["lead"]]["cost"])
+			var score = (_worth(run.db.cards[p["id"]]) - _worth(run.db.cards[p["lead"]]) - 4.0 * dearer) * p["made"]
 			if score > best_score:
 				best_score = score
 				best = [ids[i], ids[j]]
@@ -689,7 +692,7 @@ func _best_fusion(run) -> Array:
 
 func _worth(c) -> float:
 	return int(c.get("power", 0)) + int(c.get("health", 0)) + 2.0 * c.get("keywords", []).size() \
-		+ 2.5 * (c.get("abilities", []).size() + c.get("effects", []).size()) - 2.0 * int(c["cost"])
+		+ 2.5 * (c.get("abilities", []).size() + c.get("effects", []).size())
 
 # The treasure a champion would carry in a sim: a given id, or ("fit") one of its region that fits its playstyle,
 # else one of its playstyle, else one of its region.

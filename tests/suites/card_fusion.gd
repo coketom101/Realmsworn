@@ -38,7 +38,7 @@ func test_two_units_become_one():
 	var b = db.cards["base:brute"]
 	var c = db.cards[id]
 	check(c["power"] == a["power"] + b["power"] and c["health"] == a["health"] + b["health"], "stats add up")
-	check(c["cost"] == max(a["cost"], b["cost"]) + min(a["cost"], b["cost"]) / 2, "the cheaper card costs half")
+	check(c["cost"] == max(a["cost"], b["cost"]), "at the dearer card's cost")
 	check(b.get("keywords", []).all(func(k): return c["keywords"].has(k)), "with the other card's keywords")
 	check(db.base_of(id) == "base:recruit" and c["name"] != a["name"], "it counts as the first card under a new name (%s)" % c["name"])
 	check(db.art_file(id) == db.art_file("base:recruit") and db.fused_art(id) == db.art_file("base:brute"), "it shows both pictures")

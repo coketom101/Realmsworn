@@ -5677,8 +5677,8 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
 ## Card fusion at the camp (2026-12-22, Thomas: "give me those features as well")
 - A healer's camp has a fourth choice, Fuse: merge two cards of your deck into one card with both effects. It takes the
   camp's one action, as resting, training and scouting do.
-- The fused card costs the dearer card plus half the cheaper one (at most 10), adds up both stats and has the keywords,
-  effects and items of both. A spell inside a unit goes off when it is summoned (inside equipment: when equipped) and
+- The fused card costs as much as the dearer of the two, adds up both stats and has the keywords, effects and items of
+  both. A spell inside a unit goes off when it is summoned (inside equipment: when equipped) and
   picks its own target; two spells become one spell that shares its target where it can. A champion stays the champion
   and keeps the fusion through its level-ups.
 - Copies pair up: 3 + 2 copies make 2 fused cards and leave 1 plain one. A card fuses with its own copy too ("Twin ...").

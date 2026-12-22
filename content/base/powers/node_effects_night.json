@@ -195,7 +195,7 @@
     "only": "night",
     "tiers": [
      3,
-     8
+     13
     ]
    }
   },
@@ -203,7 +203,7 @@
    "id": "base:fx_night_black_sky",
    "name": "Black Sky",
    "rarity": "epic",
-   "text": "Enemy effect. When you summon an ally, grant it Fearsome and +1|+0.",
+   "text": "Enemy effect. When you summon an ally, grant it Fearsome.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -212,13 +212,6 @@
        "op": "grant_keyword",
        "target": "event_unit",
        "keyword": "fearsome",
-       "duration": "permanent"
-      },
-      {
-       "op": "buff",
-       "target": "event_unit",
-       "power": 1,
-       "health": 0,
        "duration": "permanent"
       }
      ]
@@ -269,7 +262,7 @@
     "only": "night",
     "tiers": [
      6,
-     13
+     9
     ]
    }
   },

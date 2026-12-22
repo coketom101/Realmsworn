@@ -17,6 +17,7 @@ const Oaths = preload("res://src/adventure/oaths.gd")
 const Heroics = preload("res://src/engine/heroics.gd")
 const RunPressure = preload("res://src/adventure/run_pressure.gd")
 const StatIcon = preload("res://src/ui/stat_icon.gd")
+const BattlefieldView = preload("res://src/ui/battlefield_view.gd")
 
 const BATTLE_TYPES = ["encounter", "elite", "boss"]
 
@@ -348,6 +349,10 @@ static func stop_preview(screens, n, can_go) -> Control:
 		pcap.add_theme_color_override("font_color", PORTENT_RING)
 		inside.add_child(pcap)
 		inside.add_child(power_row(p))
+	# Living battlefields (src/engine/battlefield.gd): what the three lanes will do, round by round.
+	var ground = screens.run().battlefield_for(n) if screens.run() != null and previews(n) else ""
+	if ground != "":
+		inside.add_child(BattlefieldView.section(ground))
 	# Battle trials (AdventureRun.trial_for): one more enemy effect you may take on for gold when you win.
 	var trial = trial_entry(screens.run(), screens.db(), n) if can_go else {}
 	if not trial.is_empty():

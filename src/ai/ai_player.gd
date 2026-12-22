@@ -40,6 +40,7 @@ const Effects = preload("res://src/engine/effects.gd")
 const Personality = preload("res://src/ai/ai_personality.gd")
 const CMath = preload("res://src/ai/ai_combat_math.gd")
 const Giant = preload("res://src/engine/giant.gd")
+const Battlefield = preload("res://src/engine/battlefield.gd")
 const Goals = preload("res://src/ai/ai_goals.gd")
 const DIFFICULTIES = ["easy", "normal", "hard"]
 const LOOKAHEAD_CANDIDATES = 6
@@ -726,6 +727,8 @@ func _attack_options(c, p):
 		if not blockable:
 			evasive.append(entry)
 	for group in [heuristic, everyone, safe, no_champions, evasive]:
+		if not c.field.is_empty() and group != heuristic:
+			group = _on_ground(c, p, group)
 		var key = JSON.stringify(group)
 		if not group.is_empty() and not seen.has(key):
 			seen[key] = true
@@ -2711,4 +2714,60 @@ func _attackers(c, p):
 			if i < others.size():
 				ordered.append(others[i])
 		group = ordered
-	return group
+	return _on_ground(c, p, group)
+
+# Living ground (src/engine/battlefield.gd): puts an attack group in the lanes that suit it best. Each attacker is
+# worth something on each ground (the damage it brings when nobody blocks, and the trade the defender would pick, or
+# the enemy it challenges), and the best way to share out the lanes, two attackers each, wins.
+func _on_ground(c, p, group):
+	if c.field.is_empty() or group.is_empty():
+		return group
+	var lanes = c.field["lanes"]
+	var worth = []
+	for e in group:
+		var by_kind = {}
+		for kind in lanes:
+			if not by_kind.has(kind):
+				by_kind[kind] = _ground_worth(c, p, e, kind)
+		worth.append(by_kind)
+	var best = _share_lanes(worth, lanes, 0, [0, 0, 0])
+	var out = []
+	for i in range(group.size()):
+		var e = group[i].duplicate()
+		e["lane"] = best["to"][i]
+		out.append(e)
+	return out
+
+func _share_lanes(worth, lanes, i, held) -> Dictionary:
+	if i >= worth.size():
+		return {"v": 0.0, "to": []}
+	var best = {"v": -INF, "to": []}
+	for lane in range(lanes.size()):
+		if held[lane] >= Battlefield.ROOM:
+			continue
+		held[lane] += 1
+		var rest = _share_lanes(worth, lanes, i + 1, held)
+		held[lane] -= 1
+		var v = worth[i][lanes[lane]] + rest["v"]
+		if v > best["v"]:
+			best = {"v": v, "to": [lane] + rest["to"]}
+	return best
+
+func _ground_worth(c, p, entry, kind) -> float:
+	var u = c.find_unit(entry["attacker"])
+	var foe_nexus = c.players[1 - p]["nexus"]
+	var own = _loss(c, u, _value(c, u))
+	var pulled = c.find_unit(entry.get("challenge", -1))
+	var free = CMath.duel(c, u, null, Vector2i.ZERO, Vector2i.ZERO, false, kind)
+	var open = _nexus_value(foe_nexus) - _nexus_value(foe_nexus - free["nexus"]) - (own if free["att_dies"] else 0.0)
+	var worst = open
+	for d in ([pulled] if pulled != null else c.players[1 - p]["board"]):
+		if pulled == null and not c.can_block(d, u):
+			continue
+		var out = CMath.duel(c, u, d, Vector2i.ZERO, Vector2i.ZERO, pulled != null, kind)
+		var v = (_loss(c, d, _value(c, d)) if out["blk_dies"] else 0.0) - (own if out["att_dies"] else 0.0) \
+			+ _nexus_value(foe_nexus) - _nexus_value(foe_nexus - out["nexus"])
+		if pulled != null:
+			return v
+		worst = min(worst, v)
+	return 0.4 * open + 0.6 * worst

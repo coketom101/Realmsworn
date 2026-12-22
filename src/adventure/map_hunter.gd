@@ -147,8 +147,9 @@ static func make_stop(run, adv) -> Dictionary:
 	var foe_id = pick_foe(run, adv)
 	if foe_id != "":
 		enemy = run.foes().enemy_with(enemy, foe_id)
-	enemy["trial"] = run.NO_EFFECT      # the chase is enough: no trial and no portent on top
+	enemy["trial"] = run.NO_EFFECT      # the chase is enough: no trial, portent or living ground on top
 	enemy["portent"] = run.NO_EFFECT
+	enemy["battlefield"] = run.NO_EFFECT
 	return {"id": ID, "type": "elite", "hunter": true, "name": "The Hunter", "description": "It has followed your trail since the road began.",
 		"next": [], "enemy": enemy, "reward": CAUGHT_REWARD.duplicate(true)}
 

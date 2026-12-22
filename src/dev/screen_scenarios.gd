@@ -4,6 +4,7 @@ extends RefCounted
 # the game itself never parses them: main.screenshot_setup() and main.fx_demo_step() load this file on first use
 # and forward here. `ui` is the running main.gd; main's constants and preloads are read as Main.<NAME>.
 const Heroics = preload("res://src/engine/heroics.gd")
+const Battlefield = preload("res://src/engine/battlefield.gd")
 const BossGuard = preload("res://src/engine/boss_guard.gd")
 const Giants = preload("res://src/adventure/giants.gd")
 const GiantUI = preload("res://src/ui/giant_ui.gd")
@@ -556,6 +557,29 @@ func screenshot_setup(scenario):
 					ui.adventure_ui.open_stop_preview(open[0])
 			break
 		ui.portents_live = live
+		return
+	if scenario in ["ground_map", "ground_preview", "ground_battle", "ground_attack", "ground_full", "ground_block"]:   # living battlefields
+		var live = ui.ground_live
+		ui.ground_live = true
+		for s in range(300, 460):
+			ui.saves.delete_run(ui.PROFILE)
+			ui.start_adventure("base:adv_frostmere", "base:starter_veyra", s)
+			ui.run.enter("boon0")
+			ui.run.choose_reward(0)
+			var open = ui.run.available_nodes().filter(func(o): return ui.run.battlefield_for(ui.run.node(o)) != "")
+			if open.is_empty():
+				continue
+			if scenario in ["ground_map", "ground_preview"]:
+				ui.show_run()
+				if scenario == "ground_preview":
+					ui.adventure_ui.open_stop_preview(open[0])
+			else:
+				ui.run.enter(open[0])
+				ui.show_run()
+				ui._on_confirm_mulligan()
+				_ground_table(scenario)
+			break
+		ui.ground_live = live
 		return
 	match scenario:
 		"tournament_setup", "tournament_setup8", "tournament_bracket", "tournament_rr", "sandbox_setup":
@@ -1828,3 +1852,40 @@ func screenshot_setup(scenario):
 				ui.run.state["completed"] = ["a1", "b1", "c1"]
 				ui.run.enter("d1")
 			ui.show_run()
+
+# A living battlefield with fire, ice and flood on the table: open lanes, an attack being lined up, a full one, or
+# your blocks.
+func _ground_table(scenario):
+	var g = ui.game
+	if is_instance_valid(ui.intro_node):
+		ui.intro_node.queue_free()
+	g.field = Battlefield.config("broken_elements")
+	g.field["cracked"] = [0, 0, 0]
+	g.round_num = 4
+	g.field["lanes"] = Battlefield.ground_at(g.field, 4)
+	var mine = ["base:recruit", "base:veyra", "base:recruit", "base:recruit", "base:recruit", "base:recruit"]
+	for p in [ui.ME, ui.FOE]:
+		var want = 6 if scenario == "ground_full" else 3
+		while g.players[p]["board"].size() < want:
+			var u = g.summon(p, "base:recruit" if p == ui.FOE else mine[g.players[p]["board"].size()])
+			if u == null:
+				break
+		for u in g.players[p]["board"]:
+			u["ready"] = true
+	g.fx.clear()
+	g.phase = "main"
+	g.priority = ui.ME
+	g.stack = []
+	g.players[ui.ME]["attack_token"] = scenario != "ground_block"
+	g.players[ui.FOE]["attack_token"] = scenario == "ground_block"
+	ui.fx_before = {}
+	if scenario == "ground_block":
+		var list = []
+		for u in g.players[ui.FOE]["board"]:
+			list.append({"attacker": u["uid"], "challenge": -1})
+		g.priority = ui.FOE
+		g.apply({"type": "attack", "player": ui.FOE, "attackers": list})
+		ui.blocks[g.attacks[1]["attacker"]] = g.players[ui.ME]["board"][0]["uid"]
+	elif scenario != "ground_battle":
+		ui._on_select_all()
+	ui._refresh()

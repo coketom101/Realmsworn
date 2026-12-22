@@ -400,7 +400,7 @@ static func _dress(run):
 	var enemy = {"nexus": int(rv["base"]) + int(rv["nexus"]), "cards": cards, "personality": PERSONALITY.get(str(champ.get("playstyle", "")), "midrange"),
 		"powers": haul_of(run.state, ["power", "relic"]).map(func(f): return f["id"]),
 		"items": haul_of(run.state, ["item"]).map(func(f): return {"card": f["on"], "item": f["id"]}),
-		"effect": run.NO_EFFECT, "trial": run.NO_EFFECT, "portent": run.NO_EFFECT, "fixed": true}   # their finds are the twist
+		"effect": run.NO_EFFECT, "trial": run.NO_EFFECT, "portent": run.NO_EFFECT, "battlefield": run.NO_EFFECT, "fixed": true}   # their finds are the twist
 	rv["stop"] = {"id": ID, "type": "elite", "rival": true, "name": rv["name"], "description": "Your rival on this road.",
 		"next": [], "enemy": enemy, "reward": reward_for(run)}
 

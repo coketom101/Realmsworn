@@ -2,7 +2,7 @@ extends SceneTree
 # Dev tool: the battle page must fit the window with every prompt and button set of the right column (0.40: on
 # the phone layout, choosing attackers put Select all, Pass instead and Clear on three rows and the page grew
 # 21 px taller than the screen; 46 px while picking a Challenger target).
-#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/battle_fit_check.gd -- <width> <height> [touch] [phone] [sandbox] [plain] [heroics] [portent] [golden] [lands] [giant] [edge=<space>] [shots=<dir>]
+#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/battle_fit_check.gd -- <width> <height> [touch] [phone] [sandbox] [plain] [heroics] [portent] [ground] [golden] [lands] [giant] [edge=<space>] [shots=<dir>]
 # With "phone" the set-up battle is shown as a normal battle (the phone board, 600 canvas); add "sandbox" to keep
 # the sandbox's own battle (PC canvas and its tools drawer).
 # Ends with "battle fit check: N failures".
@@ -49,6 +49,9 @@ func _put(i):
 		var Giants = load("res://src/adventure/giants.gd")
 		load("res://src/engine/giant.gd").setup(ui.game.players[ui.FOE], {"giant": Giants.config(Giants.giant("karghul"))})
 		ui.game.players[ui.FOE]["giant"]["aim"] = 2
+	if OS.get_cmdline_user_args().has("ground"):   # a living battlefield: three lanes, its chip on the bar
+		var Battlefield = load("res://src/engine/battlefield.gd")
+		Battlefield.setup(ui.game, Battlefield.config("broken_elements"))
 	if OS.get_cmdline_user_args().has("golden"):   # a golden foe's chip in the bar
 		ui.game.flee_round = 3
 	if OS.get_cmdline_user_args().has("lands"):   # second thrones, Nexuses that fight, a Bribe in hand and a row of Dominoes (src/ui/small_lands_ui.gd)
@@ -65,7 +68,7 @@ func _put(i):
 func _measure(i):
 	var page = ui.screen_root
 	var window = ui.get_global_rect()
-	var ok = page.size.y <= window.size.y + 1
+	var ok = page.size.y <= window.size.y + 1 and page.size.x <= window.size.x + 1
 	if not ok:
 		failures += 1
 	var buttons = []
@@ -84,7 +87,7 @@ func _measure(i):
 				for col in layout.get_child(1).get_children():
 					parts.append("%s %d" % [col.get_class(), col.get_combined_minimum_size().y])
 		print("      asks: ", ", ".join(parts))
-	print("%s  %s: the page is %d tall in a window of %d (asks for %d); attackers %d, buttons %s" % ["ok  " if ok else "FAIL", STATES[i], page.size.y, window.size.y, page.get_combined_minimum_size().y, ui.attack_group.size(), buttons])
+	print("%s  %s: the page is %d x %d in a window of %d x %d (asks for %d x %d); attackers %d, buttons %s" % ["ok  " if ok else "FAIL", STATES[i], page.size.x, page.size.y, window.size.x, window.size.y, page.get_combined_minimum_size().x, page.get_combined_minimum_size().y, ui.attack_group.size(), buttons])
 
 func _process(_d):
 	frames += 1

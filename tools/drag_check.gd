@@ -1,7 +1,8 @@
 extends SceneTree
 # Dev tool: drags board units into the attack lane with real input events, by mouse and by finger, in a running game.
-#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/drag_check.gd -- [mouse|touch] [WxH] [out.png] [phone]
+#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/drag_check.gd -- [mouse|touch] [WxH] [out.png] [phone] [ground]
 # "phone" (anywhere): the phone layout (the phone board on its 600 canvas); positions are turned into window pixels.
+# "ground": the same on a living battlefield (src/engine/battlefield.gd), then drags and taps into each lane.
 # Prints one "ok"/"FAIL" line per check and "drag check: N failures". The headless suite covers drop_unit_on's rules;
 # this covers what only a running scene tree does: the press, the motion events reaching the unit, the drop.
 const TouchInput = preload("res://src/ui/touch_input.gd")
@@ -26,7 +27,7 @@ func _initialize():
 		mode = args[0]
 	if args.size() > 1 and "x" in args[1]:
 		view = Vector2i(int(args[1].get_slice("x", 0)), int(args[1].get_slice("x", 1)))
-	if args.size() > 2 and args[2] != "phone" and args[2] != "hold":
+	if args.size() > 2 and not args[2] in ["phone", "hold", "ground"]:
 		out = args[2]
 	if args.has("hold"):
 		hold = 50
@@ -122,6 +123,10 @@ func _lane_point():
 	var r = lane.get_parent().get_global_rect() if is_instance_valid(lane.get_parent()) else lane.get_global_rect()
 	return Vector2(r.get_center().x, r.position.y + r.size.y * 0.5)
 
+func _in_lane(n):
+	var r = ui.lane_rows[ui.ME].get_parent().get_global_rect()
+	return Vector2(r.position.x + r.size.x * (n + 0.5) / 3.0, r.get_center().y)
+
 func _process(_delta):
 	frame += 1
 	if frame < wait_until:
@@ -150,6 +155,9 @@ func _process(_delta):
 			gm.stack.clear()
 			gm.priority = 0
 			gm.players[0]["attack_token"] = true
+			if OS.get_cmdline_user_args().has("ground"):
+				var Battlefield = load("res://src/engine/battlefield.gd")
+				Battlefield.setup(gm, Battlefield.config("broken_elements"))
 			ui._refresh()
 			wait_until = frame + 5
 		1:
@@ -198,6 +206,26 @@ func _process(_delta):
 			check(ui.attack_group.get(duel["uid"], -2) == foe2["uid"], "%s: a Challenger dragged onto an enemy challenges it" % mode)
 			if out != "":
 				root.get_texture().get_image().save_png(out.get_basename() + "_challenge.png")
+			if ui.game.field.is_empty():
+				return _finish()
+			ui.attack_group = {}
+			ui.attack_lanes = {}
+			ui._refresh()
+		10, 12:   # living ground: from the back row into the left lane, then from there to the right one
+			var w = ui.unit_widgets[units[0]["uid"]]
+			drag(w.get_global_rect().get_center(), _in_lane(0 if step == 10 else 2))
+		11, 13:
+			var want = 0 if step == 11 else 2
+			check(ui.attack_lanes.get(units[0]["uid"], -1) == want, "%s: dropped in lane %d it stands there (%s)" % [mode, want, str(ui.attack_lanes)])
+			if step == 13:
+				ui.selected_unit = units[0]["uid"]
+				ui._refresh()
+		14:
+			tap(_in_lane(1))
+		15:
+			check(ui.attack_lanes.get(units[0]["uid"], -1) == 1, "%s: a tap on a lane moves the picked attacker there (%s)" % [mode, str(ui.attack_lanes)])
+			if out != "":
+				root.get_texture().get_image().save_png(out.get_basename() + "_lanes.png")
 			return _finish()
 	step += 1
 	wait_until = frame + 4

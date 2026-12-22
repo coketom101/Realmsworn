@@ -11,6 +11,7 @@ const UltimateUI = preload("res://src/ui/ultimate_ui.gd")
 const GuardUI = preload("res://src/ui/guard_ui.gd")
 const SmallLandsUI = preload("res://src/ui/small_lands_ui.gd")
 const GiantUI = preload("res://src/ui/giant_ui.gd")
+const BattlefieldView = preload("res://src/ui/battlefield_view.gd")
 const STRIKE_GAP = 0.28     # seconds between one strike and the next in a combat
 const LUNGE_IN = 0.13       # attacker moving to its target
 const LUNGE_OUT = 0.22      # and back
@@ -455,6 +456,7 @@ static func plan(before, after, events, level):
 	out = GiantUI.steps(events, out, full)   # before the guard: what a part breaking off does to it comes after
 	out = GuardUI.steps(events, out, full)
 	out = SmallLandsUI.steps(events, out)
+	out = BattlefieldView.steps(events, out, full)   # living battlefields: lanes that change, burn or crack
 	# a boss crossing into its next phase (its Nexus first at half, with a power waiting for it): painted cracks,
 	# a dark corona and a wall of smoke over its Nexus, once the blow that did it has landed
 	for p in range(2):
@@ -975,6 +977,10 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 				GuardUI.play(layer, s, more.get("guards", [null, null])[s["side"]], more.get("heroes", [null, null])[s["side"]], center)
 				if s["anim"] == "guard_break" and s["full"]:
 					_quake(layer.get_parent(), 12.0, at)
+			"ground", "ground_burn", "ground_crack":
+				var on = widgets.get(s.get("uid", -1))
+				var spot = _center_of(on) if is_instance_valid(on) else (old_rects[s["uid"]].get_center() if old_rects.has(s.get("uid", -1)) else null)
+				BattlefieldView.play(layer, s, more.get("ground"), spot, _tween)
 			"ult_ready":
 				var um = more.get("ult", [null, null])[s["side"]]
 				if is_instance_valid(um):

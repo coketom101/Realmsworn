@@ -30,6 +30,8 @@ extends SceneTree
 # Godot processes can split one sweep (tools/balance_sweep.py does that and adds the results up).
 # "bonds" turns Deck Bonds on (the game's default setting); with "rounds" it prints the bond tiers runs ended with
 # ("bond tier <bond> <tier> <runs>") and battles lost per stop type ("lost kind <type> <n>").
+# "ground" turns living battlefields on (the game's default setting; src/adventure/living_ground.gd). ground_chance=100
+# puts them in every battle, which shows their effect clearly; ground_nexus=, ground_power= try LivingGround.EASE.
 # "portents" turns Portents on (the game's default setting; src/adventure/portents.gd).
 # grudge=elite|boss|home[:wins] puts a grudge foe (src/adventure/grudges.gd) on every map: an elite or the final boss of
 # this road that ended `wins` runs before (default 1), holding an epic universal power for each win (at most two). It
@@ -74,6 +76,7 @@ const Recruits = preload("res://src/adventure/recruits.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
 const Giants = preload("res://src/adventure/giants.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
+const LivingGround = preload("res://src/adventure/living_ground.gd")
 
 # The taps of a simulated player for the fight about to start: seeded by the battle, so sweeps repeat exactly.
 func _taps(g, args) -> Array:
@@ -331,6 +334,14 @@ func _initialize():
 				run.set_stories(true)   # story events and road moments (src/adventure/stories.gd)
 			if args.has("portents"):
 				run.set_portents(true)   # a rule both sides play under in about a third of battles (src/adventure/portents.gd)
+			if args.has("ground"):
+				run.set_living_ground(true)   # lanes that burn, freeze or flood (src/adventure/living_ground.gd)
+				for a in args:
+					if a.begins_with("ground_chance="):
+						LivingGround.CHANCE = int(a.get_slice("=", 1))
+					for k in LivingGround.EASE:
+						if a.begins_with("ground_%s=" % k):
+							LivingGround.EASE[k] = int(a.get_slice("=", 1))
 			for a in args:
 				if a.begins_with("grudge="):
 					_add_grudge(run, a.substr(7))

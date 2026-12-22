@@ -177,6 +177,10 @@ func test_older_codes_still_read():
 	var info = RunCode.read(db, RunCode.make(db, fields))
 	check(info["error"] == "" and info["portents"], "a new code carries its Portents")
 	check(RunCode.lines(db, info, setup).has("Portents: on"), "and the preview says so")
+	check(not info["living_ground"], "and no living battlefields when the run had none")
+	fields["living_ground"] = true
+	var both = RunCode.read(db, RunCode.make(db, fields))
+	check(both["living_ground"] and both["portents"], "living battlefields travel beside the Portents")
 	fields["portents"] = false
 	check(not RunCode.read(db, RunCode.make(db, fields))["portents"], "or that they are off")
 	# The same run as a version 1 code: no switch byte.

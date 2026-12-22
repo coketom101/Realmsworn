@@ -3,6 +3,7 @@ extends RefCounted
 # State changes only through apply(action). Units and landmarks are plain Dictionaries.
 const Rng = preload("res://src/engine/rng.gd")
 const Effects = preload("res://src/engine/effects.gd")
+const Heroics = preload("res://src/engine/heroics.gd")
 const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
 const PowerDials = preload("res://src/engine/power_dials.gd")
 const ItemRarity = preload("res://src/engine/item_rarity.gd")
@@ -163,6 +164,7 @@ func setup(config):
 			"kw_rules": {"allies": {}, "enemies": {}}, "treasure": str(s.get("treasure", "")), "everywhere": [],
 			"persist": _persist(s.get("persist", {})), "heart_shield": max(0, int(s.get("heart_shield", 0))),
 			"lead": _lead_kinds(s.get("lead", []))})
+		Heroics.setup(players[-1], s)
 	sandbox = config.get("sandbox", false)
 	round_limit = max(0, int(config.get("round_limit", 0)))
 	for p in range(2):
@@ -844,6 +846,18 @@ func _move(p):
 	_broadcast(p, "signature_move", {"event_unit": u["uid"]})
 	return true
 
+# ---------- Ultimates (src/engine/heroics.gd, 2026-12-22) ----------
+func can_ultimate(p) -> bool:
+	return phase == "main" and p == priority and choices.is_empty() and stack.is_empty() and Heroics.ready(self, p)
+
+func _ultimate(p) -> bool:
+	if not can_ultimate(p):
+		return false
+	Heroics.unleash(self, p)
+	_resolve_events()
+	_check_winner()
+	return true
+
 func can_attack(p):
 	if not choices.is_empty() or phase != "main" or p != priority or not stack.is_empty() or not players[p]["attack_token"]:
 		return false
@@ -904,6 +918,8 @@ func legal_actions(p):
 			out.append({"type": "play", "player": p, "index": i})
 	if can_move(p):
 		out.append({"type": "move", "player": p})
+	if can_ultimate(p):
+		out.append({"type": "ultimate", "player": p})
 	if phase == "block" and stack.is_empty() and p != attacking_player:
 		out.append({"type": "block", "player": p, "blocks": {}})
 	else:
@@ -937,6 +953,8 @@ func apply(action):
 			ok = _choose(p, int(action.get("index", -1)))
 		"move":
 			ok = _move(p)
+		"ultimate":
+			ok = _ultimate(p)
 	if ok:
 		history.append(action.duplicate(true))
 		_settle()
@@ -974,6 +992,8 @@ func _mulligan(p, indices):
 func _pay(p, c):
 	var pl = players[p]
 	var cost = play_cost(p, c)
+	if pl.has("ult"):
+		Heroics.charge(self, p, Heroics.SPENT, cost)
 	if c["type"] in SPELL_MANA_TYPES:
 		var from_bank = min(cost, pl["spell_mana"])
 		pl["spell_mana"] -= from_bank
@@ -1089,6 +1109,8 @@ func _note_play(p, id, uid = -1):
 	var info = {"event_card": id, "event_unit": uid}
 	_broadcast(p, "card_played", info)
 	_broadcast(1 - p, "enemy_plays", info.duplicate())
+	if players[p].has("chains"):
+		Heroics.chain(self, p)
 
 # Run recaps: how often each card (by its base id) was played this battle, in players[p]["plays"].
 func _recap_play(p, id):
@@ -3230,6 +3252,8 @@ func _queue_list(abilities, trigger, info, p, source, key_prefix, adv_id):
 
 # Side-wide events reach that side's units, landmarks, powers and relics.
 func _broadcast(p, trigger, info):
+	if players[p].has("ult"):
+		Heroics.charge(self, p, trigger)
 	# Echo (op echo, star powers): a side's event of this trigger goes off 1 + echo times (at most 1 + MAX_ECHO).
 	var times = 1 + min(MAX_ECHO, int(players[p].get("echo", NO_ECHO).get(trigger, 0)))
 	for i in range(times):

@@ -533,3 +533,13 @@ Broad ideas from other card games rebuilt under our own names and rules (tools/c
   "adventure"}`, Ash Ledger), a double that joins the attack (`volley` with the unit's own card and
   `power: {"sub": [{"stat": "power", "of": "self"}, 2]}`, Lyss), Dusk (`ally_summoned` with
   `cards_played_round >= 2`, Koharu).
+
+## Ultimates and Chains (2026-12-22, src/engine/heroics.gd, assets/heroics/heroics.json)
+A side's battle set-up may carry `ultimate` {name, text, how, need, charge {trigger: points}, effects, card} and
+`chains` [{at, text, effects}]; without them nothing changes, so old saved battles replay as before.
+- The Ultimate charges when an event in `charge` happens for its side (any trigger word, or `mana_spent` once per mana a
+  card cost). At `need` points the side with priority may take the action `{"type": "ultimate", "player": p}`: free,
+  Burst speed, once a battle. State: `players[p].ult` (the set-up plus `points`, `used`). fx: `ult_ready`, `ultimate`.
+- A chain step pays when the side plays its `at`-th card of the round (counter `cards_played_round`). fx: `chain`.
+- `Heroics.ultimate_for(champion)` = the core of its playstyle + a twist of its region. A new region needs a `twists` row.
+- `legal_actions` lists the action when it can be taken: tools and AIs that walk the list must accept it.

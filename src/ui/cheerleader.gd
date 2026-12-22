@@ -264,7 +264,7 @@ const FreeSpot = preload("res://src/ui/free_spot.gd")
 const SPOT_SIDES = [104.0, 88.0, 72.0, 60.0, 52.0]   # as big as the free corner allows (Thomas, 2026-12-08)
 var _spot_key = []
 var _settled_in = -1     # the battle whose spot is taken (battle_serial)
-var spot = null   # her disc's place (global Rect2), null = under the name plate as before
+var spot = null   # her disc's place (global Rect2), null = on her hero's painting
 func _place():
 	var root = ui.screen_root if is_instance_valid(ui.screen_root) else null
 	if root == null or not root.is_inside_tree():
@@ -290,20 +290,26 @@ func _place():
 		scale = Vector2.ONE * (spot.size.x / SIDE)
 		global_position = spot.position
 		return
-	scale = Vector2.ONE
 	var plate = root.find_child("SidePlate%d" % ui.ME, true, false)
 	if plate == null or not plate.is_inside_tree():
 		return
 	var r = plate.get_global_rect()
-	global_position = Vector2(r.position.x, r.end.y + 10)
+	scale = Vector2.ONE * (SPOT_SIDES[-1] / SIDE)
+	global_position = Vector2(r.end.x - SPOT_SIDES[-1] - 4.0, r.end.y + SPOT_SIDES[-1] * 0.4)
 
 # Her disc's rectangle among `solid` ones: room for the disc plus her head above it (PAINTED_SCALE).
+# Upright, your hero fills that corner: she stands wherever the left two thirds of the page have room, else over the
+# far end of the hero's painting (_place), never on the Nexus gem.
 static func pick_spot(solid: Array, view: Vector2) -> Variant:
-	for s in SPOT_SIDES:
-		var tall = s * 1.3
-		var r = FreeSpot.find(solid, FreeSpot.bottom_left(view), tall)
-		if r != null:
-			return Rect2(r.position.x + (tall - s) / 2.0, r.end.y - s, s, s)
+	var places = [FreeSpot.bottom_left(view)]
+	if view.y > view.x:
+		places.append(Rect2(4.0, view.y * 0.08, view.x * 0.66, view.y * 0.92 - 4.0))
+	for place in places:
+		for s in SPOT_SIDES:
+			var tall = s * 1.3
+			var r = FreeSpot.find(solid, place, tall)
+			if r != null:
+				return Rect2(r.position.x + (tall - s) / 2.0, r.end.y - s, s, s)
 	return null
 
 # A little shower of hearts rising from `at` (global position). Off with Battle effects off.

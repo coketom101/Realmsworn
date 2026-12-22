@@ -5,6 +5,8 @@ extends RefCounted
 # plan() is plain data and tested headless. The "effects" setting picks how much runs:
 #   full: everything (lunges, fly-ins, shakes, the cast card); reduced: flashes and fades only; off: nothing.
 
+const UITheme = preload("res://src/ui/ui_theme.gd")
+const UltimateUI = preload("res://src/ui/ultimate_ui.gd")
 const STRIKE_GAP = 0.28     # seconds between one strike and the next in a combat
 const LUNGE_IN = 0.13       # attacker moving to its target
 const LUNGE_OUT = 0.22      # and back
@@ -433,6 +435,7 @@ static func plan(before, after, events, level):
 			for st in out:
 				st["at"] = float(st["at"]) + lead
 			out = reveals + out
+	out = UltimateUI.steps(events, out, full)
 	# a boss crossing into its next phase (its Nexus first at half, with a power waiting for it): painted cracks,
 	# a dark corona and a wall of smoke over its Nexus, once the blow that did it has landed
 	for p in range(2):
@@ -914,6 +917,19 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 					var lat = at + (FLIP_HALF if w.has_meta("new_face") else 0.0)
 					Painted.play(layer, "level_up", _center_of(w), lat, {"scale": 1.0 if s.get("big", true) else 0.7})
 					Painted.champion_burst(layer, str(s.get("root", "")), _center_of(w), lat + 0.08, 1.0 if s.get("big", true) else 0.7)
+			"ultimate":
+				UltimateUI.cut_in(layer, str(more.get("ult_faces", ["", ""])[s["side"]]), s, at, _tween)
+				if s["full"]:
+					_quake(layer.get_parent(), 9.0, at + UltimateUI.LEAD)
+			"ult_ready":
+				var um = more.get("ult", [null, null])[s["side"]]
+				if is_instance_valid(um):
+					Painted.play(layer, "mana_refill", _center_of(um), at, {"scale": 0.7})
+					Juice.ring(layer, _center_of(um), UltimateUI.FULL if s["side"] == 0 else UltimateUI.FOE, at, 1.6)
+			"chain":
+				var home = orbs[s["side"]] if s["side"] < orbs.size() else null
+				var spot = Vector2(center.x, _center_of(home).y) if is_instance_valid(home) and not UITheme.upright else center + Vector2(0, 150.0 if s["side"] == 0 else -150.0)
+				Juice.callout(layer, "CHAIN %d" % s["n"], spot, at, UltimateUI.FULL if s["side"] == 0 else UltimateUI.FOE, 34, s["full"], str(s["text"]), 0.7)
 			"phase":
 				var porb = orbs[s["side"]] if s["side"] < orbs.size() else null
 				if is_instance_valid(porb):

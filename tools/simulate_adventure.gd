@@ -10,6 +10,7 @@ extends SceneTree
 # power=heroic (or a level id such as base:power_mythic) plays at that Power Fantasy level (power_levels.json).
 # enemy=weaker (or 0.85, much_weaker, printed) applies the enemy strength modifier; the default is as printed.
 # Draft modes: the bot takes the suggested card (AdventureRun.draft_suggest); pick=first takes the first one offered.
+# "heroics": Ultimates and chains on, as the game plays (heroics_nexus=, heroics_power= try the enemies' answer to them).
 # ascent=N plays at that Ascent level (its level curses, src/adventure/ascent.gd), with or without curses=.
 # curses=a,b takes those curses (ids or the part after "curse_", e.g. curses=early_embers,stubborn_foes; "all" = every curse
 # that fits together); duo=<champion> brings that partner (duo=next pairs each champion with the next one in id order).
@@ -316,6 +317,13 @@ func _initialize():
 						# "bonds": Deck Bonds on, as the game's default setting does (main.start_run_battle freezes it per battle)
 						if args.has("bonds"):
 							run.state["combat"]["bonds"] = true
+						if args.has("heroics"):   # Ultimates and chains (src/engine/heroics.gd), the game's default setting
+							run.state["combat"]["heroics"] = true
+							for a in args:   # try numbers: heroics_nexus=<percent>, heroics_power=<percent> (AdventureRun.HEROICS_ANSWER)
+								for k in ["nexus", "power"]:
+									if a.begins_with("heroics_%s=" % k):
+										for row in AdventureRun.HEROICS_ANSWER.values():
+											row[k] = int(a.get_slice("=", 1))
 						var cfg = run.encounter_config()
 						if args.has("variety") and typeof(run.state.get("fight")) != TYPE_DICTIONARY:
 							var who = str(run.current_node().get("enemy", {}).get("foe", cfg["enemy"].get("deck", "list")))

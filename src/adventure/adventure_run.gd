@@ -12,6 +12,7 @@ const ItemRarity = preload("res://src/engine/item_rarity.gd")
 const Wayfarers = preload("res://src/adventure/wayfarers.gd")
 const RelicSets = preload("res://src/content/relic_sets.gd")
 const DeckBonds = preload("res://src/content/deck_bonds.gd")
+const Heroics = preload("res://src/engine/heroics.gd")
 const RunExtras = preload("res://src/adventure/run_extras.gd")
 const Ascent = preload("res://src/adventure/ascent.gd")
 const Synergies = preload("res://src/content/synergies.gd")
@@ -950,6 +951,9 @@ func encounter_config():
 		grown = total - nexus
 	# Percent mutators (Ascent levels): the enemy's whole Nexus, then its unit/champion stats and effect numbers.
 	var nexus_pct = int(mut.get("enemy_nexus_percent", 0))
+	var answer = heroics_answer()   # tougher enemies where you have an Ultimate and chains
+	if answer["nexus"] != 0:
+		nexus_pct = int(round((1.0 + nexus_pct / 100.0) * (1.0 + answer["nexus"] / 100.0) * 100.0)) - 100
 	if nexus_pct != 0:
 		grown = max(1, int(round(float(nexus + grown) * (1.0 + nexus_pct / 100.0)))) - nexus
 	if is_scouted(n) and not (typeof(fight) == TYPE_DICTIONARY and fight.has("enemy")):   # you know its weak spots (the camp)
@@ -998,6 +1002,8 @@ func encounter_config():
 		if pg > 0:
 			enemy["gems"] = min(10, int(enemy.get("gems", 1)) + pg)
 	var power_pct = int(mut.get("enemy_power_percent", 0))
+	if answer["power"] != 0:
+		power_pct = int(round((1.0 + power_pct / 100.0) * (1.0 + answer["power"] / 100.0) * 100.0)) - 100
 	if power_pct != 0:
 		var pm2 = enemy.get("power_mult", {"unit_stats": 1.0, "champion_stats": 1.0, "effects": 1.0})
 		for k in ["unit_stats", "champion_stats", "effects"]:
@@ -1031,7 +1037,16 @@ func encounter_config():
 	# before versioning, the current rules for one not started yet (sims drive runs without main).
 	var cmb = state.get("combat", {})
 	var rules_now = int(cmb.get("rules", 1 if not cmb.get("history", []).is_empty() else CombatRules.RULES))
-	return {"rules": rules_now, "enemy_strength": strength, "power_dials": dials if typeof(dials) == TYPE_DICTIONARY else {}, "name": fight.get("name", n.get("name", "Battle")) if typeof(fight) == TYPE_DICTIONARY else n.get("name", "Battle"), "description": n.get("description", ""), "power_fantasy": level,
+	var player_extra = {}
+	# Ultimates and chains (src/engine/heroics.gd): only in a battle that froze them on (main.start_run_battle, setting
+	# "heroics"). You have both; every enemy chains its cards, and bosses have an Ultimate of their own.
+	if bool(cmb.get("heroics", false)):
+		player_extra = {"ultimate": Heroics.ultimate_for(db.champions.get(state.get("champion_id", ""), {"card": Heroics.lead_card(db, {"cards": state["deck"]})})),
+			"chains": Heroics.chains()}
+		enemy["chains"] = Heroics.chains()
+		if str(n.get("type", "")) == "boss" and not is_fight:
+			enemy["ultimate"] = Heroics.ultimate_of_enemy(db, enemy, str(n.get("name", "")), str(adv.get("region", "")))
+	var out = {"rules": rules_now, "enemy_strength": strength, "power_dials": dials if typeof(dials) == TYPE_DICTIONARY else {}, "name": fight.get("name", n.get("name", "Battle")) if typeof(fight) == TYPE_DICTIONARY else n.get("name", "Battle"), "description": n.get("description", ""), "power_fantasy": level,
 		"node_effect": effect, "trial": trial, "enemy_nexus_bonus": grown, "enemy_power_growth": growth,
 		"player": {"cards": state["deck"].duplicate(), "nexus": state["nexus"], "lead": lead_cards(),
 			"max_nexus": state["max_nexus"], "powers": player_powers, "treasure": str(state.get("treasure", "")),
@@ -1040,6 +1055,8 @@ func encounter_config():
 			"open_play": RunPacing.playable_open(self),
 			"persist": state.get("persist", {"counters": {}, "uses": {}}).duplicate(true)},
 		"enemy": enemy}
+	out["player"].merge(player_extra)
+	return out
 
 # ---------- enemy effects on battle stops ----------
 # Every battle stop gives its enemy one extra power, its "effect", shown on the map before you choose the stop.
@@ -1302,6 +1319,23 @@ const NIGHTMARE_THREAT = {"start": 2.0, "per": 5.0, "max": 1.2, "stats": 0.58, "
 # deck with a 6-8 cost unit in it ran out in long or draw-heavy first fights and lost them at full health.
 const SPARE_DECK = 10
 const NIGHTMARE_RAMP = {"ramp_start": 50, "ramp_per_win": 50}
+
+# What the enemies get for your Ultimate and chains (Thomas, 2026-12-22: raise the enemies, never lower the player):
+# their Nexus and their stats and effect numbers, in percent, in battles that have them on. Normal adventures and
+# Nightmares apart. Tuned with tools/balance_loop.py `heroics`. A static var so the sims can try numbers.
+static var HEROICS_ANSWER = {"normal": {"nexus": 20, "power": 10}, "nightmare": {"nexus": 15, "power": 8}}
+
+# The answer grows with the powers that count (RunPressure.counted_powers): a champion with all its stars has nearly
+# all of it from the first battle, a brand-new one (no powers yet) meets the same enemies as before and the tougher
+# ones only later in the run.
+const HEROICS_FULL_AT = 6.0
+
+func heroics_answer() -> Dictionary:
+	if not bool(state.get("combat", {}).get("heroics", false)):
+		return {"nexus": 0, "power": 0}
+	var full = HEROICS_ANSWER["nightmare" if adventure().get("nightmare", false) else "normal"]
+	var share = clampf(RunPressure.counted_powers(self) / HEROICS_FULL_AT, 0.0, 1.0)
+	return {"nexus": int(round(full["nexus"] * share)), "power": int(round(full["power"] * share))}
 
 func enemy_scaling():
 	var tuning = enemy_tuning()

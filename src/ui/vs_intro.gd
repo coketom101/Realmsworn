@@ -30,6 +30,7 @@ var cards = []
 var first_pill = null
 var seam = null
 var diamond = null
+var tall = false          # upright: the halves are stacked
 var _leaving = false
 var stamp = null          # the ELITE / BOSS stamp on a ranked foe's half (null for a plain battle)
 var _shake = null
@@ -104,42 +105,49 @@ func setup(ui, info: Dictionary, first_side: int) -> Control:
 	veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	veil.size = Vector2(w, h)
 	add_child(veil)
+	# an upright phone stacks the halves, the enemy's over yours, as they sit on the table; else they are side by side
+	tall = h > w * 1.1
+	var hw = w if tall else w / 2.0
+	var hh = h / 2.0 if tall else h
+	var top = hh * 0.17 if tall else h * 0.13
 	for s in range(2):
 		var half = Control.new()
 		half.name = "Half%d" % s
 		half.clip_contents = true
 		half.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		half.size = Vector2(w / 2.0, h)
-		half.position = Vector2(s * w / 2.0, 0)
+		half.size = Vector2(hw, hh)
+		half.position = home_of(s)
 		add_child(half)
 		halves.append(half)
 		var pic = Picture.new()
 		pic.path = sides[s]["picture"]
 		pic.size = half.size
 		pic.pivot_offset = half.size / 2.0
-		pic.toward_seam = 1.0 if s == 0 else -1.0
+		pic.toward_seam = 0.0 if tall else (1.0 if s == 0 else -1.0)
 		half.add_child(pic)
 		pictures.append(pic)
-		var cx = w / 4.0
-		var nm = ui._add_label(half, sides[s]["name"].to_upper(), 46)
-		UITheme.heading(nm, 46, Color("#f3e6c4") if s == 0 else Color("#e6ecf8"), 4, 700)
+		var cx = hw / 2.0
+		var name_size = fit_size(str(sides[s]["name"]).to_upper(), 46, hw - 40.0)
+		var nm = ui._add_label(half, sides[s]["name"].to_upper(), name_size)
+		UITheme.heading(nm, name_size, Color("#f3e6c4") if s == 0 else Color("#e6ecf8"), 4, 700)
 		nm.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.75))
 		nm.add_theme_constant_override("outline_size", 6)
 		nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		nm.autowrap_mode = TextServer.AUTOWRAP_OFF
 		nm.clip_text = true
-		nm.size = Vector2(w / 2.0 - 40, 64)
-		nm.position = Vector2(20, h * 0.20)
+		nm.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		nm.size = Vector2(hw - 40, 64)
+		nm.position = Vector2(20, top)
 		names.append(nm)
 		var bd = Badges.new()
 		bd.regions = sides[s]["regions"]
-		bd.size = Vector2(w / 2.0, 30)
-		bd.position = Vector2(0, h * 0.20 + 70)
+		bd.size = Vector2(hw, 30)
+		bd.position = Vector2(0, top + 70)
 		bd.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		half.add_child(bd)
 		badges.append(bd)
 		var ch = sides[s]["champions"]
-		var ch_h = clamp(h * 0.36, 160.0, 420.0)
+		var ch_h = clamp(hh * (0.44 if tall else 0.5), 160.0, 560.0)
 		var ch_w = ch_h * 0.46
 		var gap = 12.0
 		var row_w = ch.size() * ch_w + max(ch.size() - 1, 0) * gap
@@ -148,7 +156,7 @@ func setup(ui, info: Dictionary, first_side: int) -> Control:
 			var holder = Control.new()
 			holder.size = Vector2(ch_w, ch_h + 26)
 			holder.pivot_offset = Vector2(ch_w / 2.0, ch_h / 2.0)
-			holder.position = Vector2(cx - row_w / 2.0 + i * (ch_w + gap), h * 0.20 + 112)
+			holder.position = Vector2(cx - row_w / 2.0 + i * (ch_w + gap), top + 112)
 			holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			half.add_child(holder)
 			var card = CardWidget.new()
@@ -185,7 +193,7 @@ func setup(ui, info: Dictionary, first_side: int) -> Control:
 			stamp.colour = r[1]
 			stamp.size = Vector2(220, 46)
 			stamp.pivot_offset = stamp.size / 2.0
-			stamp.position = Vector2(cx - 110, max(8.0, h * 0.20 - 58))
+			stamp.position = Vector2(cx - 110, max(8.0, top - 58))
 			stamp.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			half.add_child(stamp)
 		if sides[s]["first"]:
@@ -194,13 +202,15 @@ func setup(ui, info: Dictionary, first_side: int) -> Control:
 			first_pill.text = "GOES FIRST"
 			first_pill.size = Vector2(130, 28)
 			first_pill.pivot_offset = first_pill.size / 2.0
-			first_pill.position = Vector2(cx - 65, h * 0.20 + 112 + ch_h + (50 if ch.size() > 1 else 40))
+			first_pill.position = Vector2(cx - 65, top + 112 + ch_h + (50 if ch.size() > 1 else 40))
 			first_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			half.add_child(first_pill)
 	seam = Seam.new()
-	seam.size = Vector2(24, h)
-	seam.position = Vector2(w / 2.0 - 12, 0)
-	seam.pivot_offset = Vector2(12, h / 2.0)
+	var seam_l = w if tall else h
+	seam.size = Vector2(24, seam_l)
+	seam.pivot_offset = Vector2(12, seam_l / 2.0)
+	seam.position = Vector2(w / 2.0, h / 2.0) - seam.pivot_offset
+	seam.rotation = PI / 2.0 if tall else 0.0
 	seam.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(seam)
 	diamond = Diamond.new()
@@ -213,16 +223,34 @@ func setup(ui, info: Dictionary, first_side: int) -> Control:
 	gui_input.connect(func(e): if (e is InputEventMouseButton or e is InputEventScreenTouch) and e.pressed: leave(true))
 	return self
 
+# Where a side's half stands, and where it waits off the screen.
+func home_of(s: int) -> Vector2:
+	if tall:
+		return Vector2(0, size.y / 2.0 if s == 0 else 0.0)
+	return Vector2(s * size.x / 2.0, 0)
+
+func away_of(s: int) -> Vector2:
+	if tall:
+		return Vector2(0, size.y if s == 0 else -size.y / 2.0)
+	return Vector2(-size.x / 2.0 if s == 0 else size.x, 0)
+
+# The biggest letters, up to `most`, that show the whole of a name in `room`.
+static func fit_size(text: String, most: int, room: float) -> int:
+	var f = UITheme.display(700, 4)
+	if f == null:
+		return most
+	var w = f.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, most).x + 8.0
+	return most if w <= room else max(18, int(most * room / w))
+
 # The arrival, the hold and the exit (astralab's numbers).
 func play():
 	if not is_inside_tree():
 		return
-	var w = size.x
 	var t = create_tween().set_parallel(true)
 	veil.modulate.a = 0.0
 	t.tween_property(veil, "modulate:a", 1.0, VEIL_IN)
-	Motion.prop(t, halves[0], "position", Vector2(-w / 2.0, 0), Vector2.ZERO, 0.6, Motion.SLIDE_IN)
-	Motion.prop(t, halves[1], "position", Vector2(w, 0), Vector2(w / 2.0, 0), 0.6, Motion.SLIDE_IN)
+	for s in range(2):
+		Motion.prop(t, halves[s], "position", away_of(s), home_of(s), 0.6, Motion.SLIDE_IN)
 	for p in pictures:
 		Motion.prop(t, p, "scale", Vector2(1.12, 1.12), Vector2.ONE, 7.0, Motion.SLIDE_IN)
 	Motion.prop(t, seam, "scale", Vector2(1, 0), Vector2.ONE, 0.5, Motion.SLIDE_IN, 0.25)
@@ -289,11 +317,10 @@ func leave(hurry: bool):
 	if _shake != null and _shake.is_valid():
 		_shake.kill()
 	_sfx("vs_whoosh")
-	var w = size.x
 	var d = 0.3 if hurry else LEAVE
 	var t = create_tween().set_parallel(true)
-	Motion.prop(t, halves[0], "position", halves[0].position, Vector2(-w / 2.0, 0), d, Motion.SLIDE_OUT)
-	Motion.prop(t, halves[1], "position", halves[1].position, Vector2(w, 0), d, Motion.SLIDE_OUT)
+	for s in range(2):
+		Motion.prop(t, halves[s], "position", halves[s].position, away_of(s), d, Motion.SLIDE_OUT)
 	t.tween_property(diamond, "modulate:a", 0.0, d * 0.6)
 	t.tween_property(seam, "modulate:a", 0.0, d * 0.6)
 	if veil != null:
@@ -328,6 +355,8 @@ class Picture extends Control:
 		draw_rect(Rect2(Vector2.ZERO, size), Color(dark, 0.18))
 		draw_polygon(PackedVector2Array([Vector2(0, h * 0.55), Vector2(w, h * 0.55), Vector2(w, h), Vector2(0, h)]),
 			PackedColorArray([Color(dark, 0), Color(dark, 0), Color(dark, 0.85), Color(dark, 0.85)]))
+		if toward_seam == 0.0:
+			return
 		var edge = w if toward_seam > 0 else 0.0
 		var inner = w * 0.7 if toward_seam > 0 else w * 0.3
 		draw_polygon(PackedVector2Array([Vector2(inner, 0), Vector2(edge, 0), Vector2(edge, h), Vector2(inner, h)]),

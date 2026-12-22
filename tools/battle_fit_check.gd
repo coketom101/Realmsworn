@@ -2,7 +2,7 @@ extends SceneTree
 # Dev tool: the battle page must fit the window with every prompt and button set of the right column (0.40: on
 # the phone layout, choosing attackers put Select all, Pass instead and Clear on three rows and the page grew
 # 21 px taller than the screen; 46 px while picking a Challenger target).
-#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/battle_fit_check.gd -- <width> <height> [touch] [phone] [sandbox] [plain] [edge=<space>] [shots=<dir>]
+#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/battle_fit_check.gd -- <width> <height> [touch] [phone] [sandbox] [plain] [heroics] [edge=<space>] [shots=<dir>]
 # With "phone" the set-up battle is shown as a normal battle (the phone board, 600 canvas); add "sandbox" to keep
 # the sandbox's own battle (PC canvas and its tools drawer).
 # Ends with "battle fit check: N failures".
@@ -39,6 +39,10 @@ func _put(i):
 		ui.message = ui.CHALLENGE_HINT
 	if i == 3:
 		ui.message = "That card needs a target, and there is nothing it can aim at on the board right now. Play it later."
+	if OS.get_cmdline_user_args().has("heroics"):   # both sides with an Ultimate, yours with chain marks
+		var Heroics = load("res://src/engine/heroics.gd")
+		for p in range(2):
+			Heroics.setup(ui.game.players[p], {"ultimate": Heroics.ultimate_for({"playstyle": "aggro", "region": "", "card": "base:veyra"}), "chains": Heroics.chains()})
 	ui.ai_enabled = true   # as in an adventure: the AUTO PASS switch is part of the column
 	ui._refresh()
 

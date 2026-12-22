@@ -58,29 +58,28 @@ func test_gear_menu_holds_the_old_bar_buttons():
 	completed = true
 
 func test_each_side_owns_its_corner():
-	# PoC layout (2026-12-08): the enemy's plate top left in the bar, yours bottom left; the Nexus gems either side
-	# of the centre bar in the left column; your deck by your back row, the enemy's top right
+	# UI overhaul part 4: each side has a hero in the left column (painting, name plate, Nexus gem), the enemy's over
+	# yours; the gear opens the top bar; your deck by your back row, the enemy's top right
 	var ui = make_ui(32)
-	var plates = [_named(ui.screen_root, "SidePlate0"), _named(ui.screen_root, "SidePlate1")]
-	check(plates[0] != null and plates[1] != null, "both name plates are drawn")
-	if plates[0] != null and plates[1] != null:
-		var me = ui.ME
-		var foe = 1 - me
-		var orb_me = ui.nexus_widgets[me]
-		var orb_foe = ui.nexus_widgets[foe]
-		var col = orb_me.get_parent()
-		check(plates[foe].get_parent().name == "BattleBar" and plates[foe].get_index() == 0, "the enemy plate opens the top bar (top left)")
-		check(plates[me].get_parent() == col and plates[me].get_index() == col.get_child_count() - 1, "your plate is the last thing in the left column (bottom left)")
-		check(orb_foe.get_parent() == col and orb_foe.get_index() < orb_me.get_index(), "the enemy's Nexus above yours, both in the left column")
-		check(_named(col, "BattleMenuButton") != null, "the gear sits under the enemy plate, at the top of the left column")
-		check(_named(plates[foe], "PlateName%d" % foe).text == ui.side_name(foe), "the enemy plate names the battle")
+	var me = ui.ME
+	var foe = 1 - me
+	var heroes = [_named(ui.screen_root, "Hero0"), _named(ui.screen_root, "Hero1")]
+	check(heroes[0] != null and heroes[1] != null, "both heroes are drawn")
+	if heroes[0] != null and heroes[1] != null:
+		var col = heroes[me].get_parent()
+		check(heroes[foe].get_parent() == col and heroes[foe].get_index() < heroes[me].get_index(), "the enemy's hero stands over yours")
+		for p in range(2):
+			check(ui.nexus_widgets[p].get_parent() == heroes[p], "side %d's Nexus sits on its hero" % p)
+			check(_named(heroes[p], "SidePlate%d" % p) != null, "side %d's name plate too" % p)
+		check(_named(heroes[foe], "PlateName%d" % foe).text == ui.side_name(foe), "the enemy plate names the battle")
+	var menu_row = _named(ui.screen_root, "BattleMenuRow")
+	check(menu_row != null and menu_row.get_index() == 0 and _named(menu_row, "BattleMenuButton") != null, "the gear opens the top bar")
 	var piles = ui.deck_piles
 	check(piles[0] != null and piles[1] != null, "both decks are shown")
-	if piles[0] != null and piles[1] != null:
+	if piles[0] != null and piles[1] != null and heroes[me] != null:
 		var col_of = func(p): return p.get_parent().get_parent()
-		var me_col = col_of.call(piles[ui.ME])
-		check(me_col == ui.nexus_widgets[ui.ME].get_parent(), "your deck sits in the left column by your back row")
-		check(col_of.call(piles[1 - ui.ME]) != me_col, "the enemy's deck sits in the right column")
+		check(col_of.call(piles[me]) == heroes[me].get_parent(), "your deck sits in the left column by your back row")
+		check(col_of.call(piles[foe]) != col_of.call(piles[me]), "the enemy's deck sits in the right column")
 	var table = _named(ui.screen_root, "BattleTable")
 	check(table != null and table.get_index() == 0, "the framed table is drawn under everything")
 	if table != null:

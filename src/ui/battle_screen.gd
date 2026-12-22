@@ -29,30 +29,118 @@ func _effect_chip(bar) -> Variant:
 	bar.add_child(chip)
 	return chip
 
+# The left column (UI overhaul part 4): the enemy's hero over the centre line and yours under it, each with its name
+# plate and its Nexus gem, then your deck and your champions' level-up progress by your hand.
 func _build_left(box):
-	# PoC layout (2026-12-08): the menu buttons under the enemy's name plate (which sits top left in the bar), the
-	# enemy's Nexus gem just above the gold centre bar and yours just below it, your deck by your back row and your
-	# name plate in the bottom left corner
 	box.add_theme_constant_override("separation", 0)
-	var menu_row = HBoxContainer.new()
-	menu_row.name = "BattleMenuRow"
-	menu_row.add_theme_constant_override("separation", 4 if Main.UITheme.phone_battle else 8)
-	box.add_child(menu_row)
-	Main.BattleMenu.bar_left(ui, menu_row)
-	var top_h = menu_row.get_combined_minimum_size().y
-	_spacer(box, ui.CENTRE_Y - 4 - 92 - top_h - _side_lift())
-	box.add_child(_nexus_orb(ui.FOE))
-	_spacer(box, 8)
-	box.add_child(_nexus_orb(ui.ME))
-	var gap = Control.new()
-	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	box.add_child(gap)
+	var phone = Main.UITheme.phone_battle
+	var room = ui.CENTRE_Y - 6 - _side_lift()
+	var foe_h = min(room, HERO_MAX_H)
+	_spacer(box, room - foe_h)
+	_hero(box, ui.FOE, foe_h)
+	_spacer(box, 10)
+	var mine = _hero(box, ui.ME, HERO_PHONE_H if phone else foe_h)
+	if phone:
+		mine.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	else:
+		var gap = Control.new()
+		gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		box.add_child(gap)
+	var foot = 4 if phone else 6
+	_spacer(box, foot)
 	_deck_pile(box, ui.ME)   # your deck by your back row (the enemy's is top right, by theirs)
-	var foot = 2 if Main.UITheme.phone_battle else 4
 	_spacer(box, foot)
 	box.add_child(Main.ChampionTracker.new().setup(ui.game, ui.ME))   # your champions' level-up progress
-	_spacer(box, foot)
-	_side_plate(box, ui.ME)
+	if not phone and ui.is_inside_tree() and ui.size.y > 0:   # on a low window your hero gives way, never the page
+		var rest = -mine.custom_minimum_size.y
+		for c in box.get_children():
+			rest += c.get_combined_minimum_size().y
+		var room_mine = ui.size.y - ui.edge_margins[1] - ui.edge_margins[3] - BAR_H - rest
+		mine.custom_minimum_size.y = clampf(room_mine, HERO_PHONE_H, foe_h)
+
+const HERO_MAX_H = 300.0
+const BAR_H = 48.0             # the top bar and the gap under it
+const HERO_PHONE_H = 116.0    # the least your hero's painting takes on a sideways phone
+const HeroPanel = preload("res://src/ui/hero_panel.gd")
+const UltimateUI = preload("res://src/ui/ultimate_ui.gd")
+
+# A side's hero (hero_panel.gd): painting, name plate, Nexus gem.
+func _hero(box, side, height, wide = Main.LEFT_W) -> Control:
+	var tint = Color("#5aa2ff") if side == ui.ME else Color("#ff6a5a")
+	var h = HeroPanel.new().setup(ui.db.art_file(hero_face(side)), tint, plate_acting(side), side == ui.FOE)
+	h.name = "Hero%d" % side
+	h.custom_minimum_size = Vector2(wide, height)
+	box.add_child(h)
+	_side_plate(h, side)
+	var plate = h.get_child(h.get_child_count() - 1)
+	h.dress(_nexus_orb(side), plate)
+	if ui.game.phase == "mulligan":
+		h.self_modulate = Main.MULLIGAN_DIM
+	if side == ui.FOE and not Main.UITheme.upright:
+		var m = _ult_meter(side, 50.0)   # a boss's Ultimate, charging on its painting's shoulder
+		if m != null:
+			h.add_child(m)
+			m.position = Vector2(wide - 54, 34)
+	return h
+
+# The card whose painting stands for a side (HeroPanel.face); who leads each side is worked out once a battle.
+var _leads = {}
+func hero_face(side) -> String:
+	if _leads.get("battle", -1) != ui.battle_serial:
+		var cfg = ui.run.encounter_config() if ui.run != null and ui.run.state.get("status", "") == "combat" else ui.battle_config
+		_leads = {"battle": ui.battle_serial}
+		for s in range(2):
+			var c = cfg.get(["player", "enemy"][s], {})
+			var own = str(ui.run.state.get("champion", "")) if s == 0 and ui.run != null else ""
+			_leads[s] = ui.db.base_of(own) if ui.db.cards.has(own) else HeroPanel.lead_of(ui.db, c["cards"] if c.has("cards") else (ui.db.deck_list(c["deck"]) if c.has("deck") else []))
+	return HeroPanel.face(ui.game, side, str(_leads.get(side, "")))
+
+# ---------- Ultimates and Chains (src/engine/heroics.gd, src/ui/ultimate_ui.gd) ----------
+var ult_armed = -1   # touch: the move count when the Ultimate was tapped once (the second tap lets it go)
+
+func _ult_meter(side, d) -> Variant:
+	var u = ui.game.players[side].get("ult", {})
+	if u.is_empty():
+		return null
+	var mine = side == ui.ME
+	var can = mine and ui.game.can_ultimate(side) and not ui.watching
+	var art = str(u.get("card", ""))
+	var m = UltimateUI.Meter.new().setup(u, ui.db.art_file(art if ui.db.cards.has(art) else hero_face(side)), mine, can, d)
+	var text = UltimateUI.words(u, mine)
+	m.tooltip_text = text
+	m.armed = mine and ult_armed == ui.game.history.size()
+	m.mouse_entered.connect(ui._on_inspect.bind(text))
+	m.pressed.connect(func(): use_ultimate(text) if mine else ui._on_inspect(text))
+	ui.ult_widgets[side] = m
+	return m
+
+# Pressing the button (or its key): on touch the first tap shows what it does, so a stray thumb never spends it.
+func use_ultimate(text = ""):
+	if ui.watching or not ui.game.can_ultimate(ui.ME):
+		if text != "":
+			ui._on_inspect(text)
+		return
+	if Main.UITheme.touch and ult_armed != ui.game.history.size():
+		ult_armed = ui.game.history.size()
+		var m = ui.ult_widgets[ui.ME]
+		if is_instance_valid(m):
+			m.armed = true
+			m.queue_redraw()
+		ui._on_inspect(text if text != "" else UltimateUI.words(ui.game.players[ui.ME]["ult"], true))
+		return
+	ult_armed = -1
+	ui._do({"type": "ultimate", "player": ui.ME})
+
+# The marks of this round's chain, under your mana.
+func _chain_marks(box) -> Variant:
+	var list = ui.game.players[ui.ME].get("chains", [])
+	if list.is_empty() or ui.game.phase == "mulligan":
+		return null
+	var c = UltimateUI.Chain.new().setup(int(ui.game.players[ui.ME]["counters"].get("cards_played_round", 0)), list)
+	c.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	box.add_child(c)
+	return c
 
 # The phone board with a bigger Screen edge space (Medium, Large) has no slack under the side columns: the Nexus
 # orbs and the dial sit up to 28 px above the centre line instead of pushing the page past the screen.
@@ -94,7 +182,6 @@ func _side_plate(box, side):
 	plate.name = "SidePlate%d" % side
 	plate.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	plate.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	plate.custom_minimum_size.x = Main.PLATE_W if side == ui.ME else Main.FOE_PLATE_W   # the enemy's has the bar's room
 	var pill = Main.UITheme.box(Color(0.03, 0.045, 0.11, 0.9), Color(0.80, 0.82, 0.92, 0.35), 2, 12)   # a name plate, not a text box (UI pass 2026-12-11)
 	var acting = plate_acting(side)
 	var was = ui.plates_lit[side]
@@ -271,7 +358,7 @@ func _grow_upright_table():
 	var lane = min(Main.UPRIGHT_GROW["lane"], floor(spare * 0.25))
 	var back = min(Main.UPRIGHT_GROW["back"], floor(spare * 0.25))
 	if spare < 0:   # a short screen or a big Screen edge space: the bands give up some height instead
-		lane = -min(24.0, ceil(-spare * 0.3))
+		lane = -min(27.0, ceil(-spare * 0.3))
 		back = -min(14.0, ceil(-spare * 0.2))
 	ui.LANE_H += int(lane)
 	ui.BACK_H += int(back)
@@ -390,7 +477,11 @@ func _build_right(box):
 	holder.add_child(ring)
 	_spacer(box, 4)
 	box.add_child(_mana_row(ui.ME))
-	_spacer(box, 8)
+	# a sideways phone has no room for these two beside the attack buttons, so they step back while you line up a fight
+	var roomy = not Main.UITheme.phone_battle or (ui.attack_group.is_empty() and ui.blocks.is_empty())
+	if roomy:
+		_chain_marks(box)
+	_spacer(box, 6)
 	var prompt = ui._add_label(box, _prompt(), 13, Main.PROMPT_COLOR)
 	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	prompt.custom_minimum_size.x = Main.RIGHT_W
@@ -418,6 +509,10 @@ func _build_right(box):
 	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_child(gap)
+	var ult = _ult_meter(ui.ME, 90.0 if Main.UITheme.phone_battle else (80.0 if ui.size.y < 880.0 else 136.0)) if roomy else null
+	if ult != null:   # your Ultimate in the corner, under your thumb on a phone
+		ult.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		box.add_child(ult)
 	_spacer(box, 6)
 
 func _auto_pass_toggle():
@@ -1213,6 +1308,7 @@ func _refresh():
 			ui._land_rects[uid] = w.get_global_rect()
 	ui.unit_widgets = {}
 	ui.nexus_widgets = [null, null]
+	ui.ult_widgets = [null, null]
 	ui.hand_widgets = []
 	ui.choice_widgets = []
 	ui.target_widgets = {}
@@ -1328,32 +1424,23 @@ func _build_columns(layout):
 func _build_upright(layout):
 	var foe = HBoxContainer.new()
 	foe.name = "UprightFoe"
-	foe.add_theme_constant_override("separation", 6)
+	foe.add_theme_constant_override("separation", 10)
 	layout.add_child(foe)
-	var tools = VBoxContainer.new()
-	tools.add_theme_constant_override("separation", 2)
-	foe.add_child(tools)
-	var menu_row = HBoxContainer.new()
-	menu_row.name = "BattleMenuRow"
-	menu_row.add_theme_constant_override("separation", 4)
-	tools.add_child(menu_row)
-	Main.BattleMenu.bar_left(ui, menu_row)
-	_deck_pile(tools, ui.FOE)
+	_hero(foe, ui.FOE, 112.0, 210.0)
+	var foe_ult = _ult_meter(ui.FOE, 64.0)   # a boss's Ultimate beside its hero
+	if foe_ult != null:
+		foe_ult.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		foe.add_child(foe_ult)
 	var gap = Control.new()
 	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	foe.add_child(gap)
-	# the enemy's Nexus over its mana: side by side they made the row 46 px wider than the 600 px page, which pushed
-	# the dial and the speed chip off the right edge (UI review 2026-12-11)
 	var foe_side = VBoxContainer.new()
 	foe_side.name = "UprightFoeSide"
-	foe_side.add_theme_constant_override("separation", -6)
+	foe_side.add_theme_constant_override("separation", 4)
 	foe.add_child(foe_side)
-	var foe_orb = _nexus_orb(ui.FOE)
-	foe_orb.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	foe_side.add_child(foe_orb)
-	var foe_mana = _mana_row(ui.FOE)
-	foe_side.add_child(foe_mana)
+	foe_side.add_child(_mana_row(ui.FOE))
+	_deck_pile(foe_side, ui.FOE)
 	var room = Control.new()
 	room.name = "UprightRoom"
 	room.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -1368,32 +1455,35 @@ func _build_upright(layout):
 	mine.name = "UprightMine"
 	mine.add_theme_constant_override("separation", 8)
 	layout.add_child(mine)
-	var a = VBoxContainer.new()
-	a.add_theme_constant_override("separation", 2)
-	mine.add_child(a)
-	a.add_child(_nexus_orb(ui.ME))
-	_deck_pile(a, ui.ME)
+	var hero = _hero(mine, ui.ME, 150.0, Main.UPRIGHT_ORB_W)
+	hero.size_flags_vertical = Control.SIZE_FILL
 	var b = VBoxContainer.new()
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	b.add_theme_constant_override("separation", 2)
 	mine.add_child(b)
 	b.add_child(_mana_row(ui.ME))
+	_chain_marks(b)
 	var text_w = _content_w() - Main.UPRIGHT_ORB_W - Main.UPRIGHT_RING - 16 - 8
 	_prompt_block(b, text_w, Main.PHONE_PROMPT_H)
-	var plate_gap = Control.new()
-	plate_gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	plate_gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	b.add_child(plate_gap)
-	_side_plate(b, ui.ME)
+	var low_gap = Control.new()
+	low_gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	low_gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(low_gap)
+	var low = HBoxContainer.new()
+	low.add_theme_constant_override("separation", 8)
+	b.add_child(low)
+	_deck_pile(low, ui.ME)
+	low.add_child(Main.ChampionTracker.new().setup(ui.game, ui.ME))   # your champions' level-up progress
 	var c = VBoxContainer.new()
-	c.add_theme_constant_override("separation", 2)
+	c.add_theme_constant_override("separation", 4)
 	mine.add_child(c)
 	var holder = CenterContainer.new()
 	c.add_child(holder)
 	holder.add_child(_pass_ring(Main.UPRIGHT_RING))
-	var tracker = Main.ChampionTracker.new().setup(ui.game, ui.ME)   # your champions' level-up progress
-	tracker.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	c.add_child(tracker)
+	var ult = _ult_meter(ui.ME, 88.0)
+	if ult != null:
+		ult.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		c.add_child(ult)
 
 # The round button (the dial): its words and what pressing it does come from _primary().
 func _pass_ring(ring_d) -> Control:
@@ -1471,7 +1561,11 @@ func _top_bar(box):
 	bar.name = "BattleBar"
 	bar.add_theme_constant_override("separation", 8)
 	box.add_child(bar)
-	_side_plate(bar, ui.FOE)   # PoC layout: the enemy's name plate in the top left corner (the menu buttons sit under it)
+	var menu_row = HBoxContainer.new()
+	menu_row.name = "BattleMenuRow"
+	menu_row.add_theme_constant_override("separation", 4 if Main.UITheme.phone_battle else 8)
+	bar.add_child(menu_row)
+	Main.BattleMenu.bar_left(ui, menu_row)
 	if ui.game.sandbox:
 		Main.UITheme.primary(_bar_button(bar, "Close tools" if ui.show_tools else "Tools", _on_toggle_tools))
 		_bar_button(bar, "Hide state" if ui.show_state else "State", _on_toggle_state).tooltip_text = "Inspect the game state and the effect queue"
@@ -2126,7 +2220,7 @@ func _plan_fx(old_rects, stale = null):
 	var more = {"hand": ui.hand_widgets.duplicate(), "mana": ui.mana_widgets.duplicate(), "token": ui.token_widgets.duplicate(), "deck_nodes": ui.deck_piles.duplicate(),
 		"sfx": ui.sfx, "keyword": _fx_keyword, "banner": ui.result_banner, "flawless_reward": _flawless_text(),
 		"lands": lands, "land_rects": ui._land_rects.duplicate(), "mulligan_out": ui._mulligan_out.duplicate(), "mulligan_keep": ui._mulligan_keep.duplicate(), "foe_hand_node": ui.enemy_hand_strip,
-		"redraw_sounds": ui.redraw_sounds.duplicate(), "stack": ui.stack_view, "new_lands": new_lands}
+		"ult": ui.ult_widgets.duplicate(), "ult_faces": [ui.db.art_file(hero_face(ui.ME)), ui.db.art_file(hero_face(ui.FOE))], "redraw_sounds": ui.redraw_sounds.duplicate(), "stack": ui.stack_view, "new_lands": new_lands}
 	if not new_lands.is_empty():
 		var land_end = Main.BattleFx.landmarks_end(ui.last_fx_plan, new_lands)
 		ui.fx_end_ms = max(ui.fx_end_ms, Time.get_ticks_msec() + int(land_end / clamp(Main.BattleFx.speed, 0.25, 8.0) * 1000.0))

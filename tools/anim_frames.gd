@@ -83,6 +83,11 @@ func _initialize():
 		scenario = "boss_phase_late"
 		triggers = {170: 30}
 		last = 320
+	if args.size() > 2 and args[2] == "ultimate":
+		# your Ultimate (cut-in, then what it does), and the third card of a chain
+		scenario = "heroics_ready"
+		triggers = {12: 50, 120: 51}
+		last = 190
 	if args.size() > 2 and args[2] == "enemy_play":
 		# the enemy plays a unit: shown big in the middle, then it lands in its row
 		triggers = {12: 18}

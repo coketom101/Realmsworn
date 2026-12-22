@@ -396,6 +396,7 @@ func _grow_upright_table():
 # ~190 px of nothing while the units stayed small). Lanes, back rows and every card on them grow together; the
 # bars and the right column keep their size. Outside the scene tree (tests) nothing grows.
 const PC_GROW_MAX = 1.35   # the most the table and its cards grow
+const PORTENT_COLOUR = Color("#7fd6ff")   # portents (src/adventure/portents.gd), as on the map badge
 func _grow_pc_table():
 	if not ui.is_inside_tree() or ui.size.y <= 0 or (ui.game != null and ui.game.sandbox and ui.show_tools):
 		return
@@ -1620,6 +1621,7 @@ func _top_bar(box):
 	_effect_chip(rest)
 	_intent_chip(rest)
 	_trial_chip(rest)
+	_portent_chip(rest)
 	ui._puzzle_chip(rest)
 	_din_chip(rest)
 	_gambit_chip(rest)
@@ -1642,7 +1644,7 @@ func _top_bar(box):
 # of "ENEMY EFFECT: ..."). When they don't fit, several fold into "ENEMY INFO (n)", and when that is still too wide
 # the chip says only "INFO"; a tap or hover lists every text. Chips that act (Signature Move, Surge) never fold.
 const FOE_PLATE_LEAST = 190.0
-const INFO_CHIPS = ["EffectChip", "IntentChip", "TrialChip", "DinChip", "SnareChip"]
+const INFO_CHIPS = ["EffectChip", "IntentChip", "TrialChip", "PortentChip", "DinChip", "SnareChip"]
 func _fold_info_chips(bar, rest_box, rest):
 	var info = []
 	var need = 0.0
@@ -1940,6 +1942,25 @@ func _trial_chip(bar) -> Variant:
 	chip.mouse_entered.connect(ui._on_inspect.bind(text))
 	chip.pressed.connect(ui._on_inspect.bind(text))
 	chip.set_meta("ref_source", ui.battle_trial)
+	bar.add_child(chip)
+	return chip
+
+# This battle's portent (src/adventure/portents.gd): a blue chip; both sides play under it.
+func _portent_chip(bar) -> Variant:
+	var src = ui.db.ability_source(ui.battle_portent) if ui.battle_portent != "" else null
+	if src == null:
+		return null
+	var chip = Button.new()
+	chip.name = "PortentChip"
+	chip.text = "PORTENT: " + str(src["name"]).to_upper()
+	chip.focus_mode = Control.FOCUS_NONE
+	Main.UITheme.chip(chip, false)
+	chip.add_theme_color_override("font_color", PORTENT_COLOUR)
+	var text = "Portent: %s\n%s\nYou and the enemy both play under it this battle." % [src["name"], str(src["text"]).trim_prefix("Portent. ")]
+	chip.tooltip_text = text
+	chip.mouse_entered.connect(ui._on_inspect.bind(text))
+	chip.pressed.connect(ui._on_inspect.bind(text))
+	chip.set_meta("ref_source", ui.battle_portent)
 	bar.add_child(chip)
 	return chip
 

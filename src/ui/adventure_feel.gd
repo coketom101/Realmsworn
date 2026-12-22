@@ -287,7 +287,7 @@ static func stop_preview(screens, n, can_go) -> Control:
 		style.add_theme_font_size_override("font_size", UITheme.fs(15))
 		style.add_theme_color_override("font_color", UITheme.TEXT)
 		inside.add_child(style)
-	var listed = brief["powers"].filter(func(p): return p["kind"] != "trial")
+	var listed = brief["powers"].filter(func(p): return p["kind"] != "trial" and p["kind"] != "portent")
 	if not listed.is_empty():
 		var cap = Label.new()
 		cap.text = "ENEMY POWERS"
@@ -295,6 +295,15 @@ static func stop_preview(screens, n, can_go) -> Control:
 		inside.add_child(cap)
 		for p in listed:
 			inside.add_child(power_row(p))
+	# Portents (src/adventure/portents.gd): one rule both sides play under in this battle.
+	for p in brief["powers"].filter(func(p): return p["kind"] == "portent"):
+		var pcap = Label.new()
+		pcap.name = "PortentCaption"
+		pcap.text = "PORTENT: BOTH SIDES PLAY UNDER IT"
+		UITheme.caption(pcap)
+		pcap.add_theme_color_override("font_color", PORTENT_RING)
+		inside.add_child(pcap)
+		inside.add_child(power_row(p))
 	# Battle trials (AdventureRun.trial_for): one more enemy effect you may take on for gold when you win.
 	var trial = trial_entry(screens.run(), screens.db(), n) if can_go else {}
 	if not trial.is_empty():
@@ -388,6 +397,7 @@ const POWER_ICON = 60
 const ENEMY_RING = Color("#e06a5a")
 const EFFECT_RING = Color("#c08cff")
 const TRIAL_RING = Color("#ffb85a")
+const PORTENT_RING = Color("#7fd6ff")   # portents: a rule both sides play under
 
 # What a battle stop's enemy brings, for the stop preview (pure data, tested):
 # {style_name, style_text, personality, deck: {total, units, spells, other, avg_cost, keywords [names]},
@@ -415,7 +425,7 @@ static func enemy_brief(run, db, n) -> Dictionary:
 		var p = db.ability_source(e[0])
 		var kind_dir = "relics" if db.relics.has(e[0]) else "powers"
 		out["powers"].append({"id": e[0], "name": str(p.get("name", e[0])), "kind": e[1],
-			"text": str(p.get("text", "")).trim_prefix("Enemy effect. ").trim_prefix("Enemy power. ").trim_prefix("Boss power. ").trim_prefix("Second phase. "),
+			"text": str(p.get("text", "")).trim_prefix("Enemy effect. ").trim_prefix("Enemy power. ").trim_prefix("Boss power. ").trim_prefix("Second phase. ").trim_prefix("Portent. "),
 			"art_file": ArtFolder.find(kind_dir, e[0])})
 	return out
 
@@ -651,7 +661,7 @@ static func power_row(p) -> Control:
 	row.name = "EnemyPower"
 	row.set_meta("power_id", p["id"])
 	row.add_theme_constant_override("separation", 12)
-	var icon = PowerIcon.new().setup(p["art_file"], {"effect": EFFECT_RING, "trial": TRIAL_RING}.get(p["kind"], ENEMY_RING), POWER_ICON)
+	var icon = PowerIcon.new().setup(p["art_file"], {"effect": EFFECT_RING, "trial": TRIAL_RING, "portent": PORTENT_RING}.get(p["kind"], ENEMY_RING), POWER_ICON)
 	row.add_child(icon)
 	var col = VBoxContainer.new()
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL

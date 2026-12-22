@@ -233,6 +233,7 @@ var content_problems = []
 var battle_config = {}    # last battle started outside an adventure, for "Play again"
 var battle_effect = ""    # the enemy effect of the adventure stop being fought ("" outside adventures)
 var battle_trial = ""     # the battle trial taken for this stop (AdventureRun.trial_for), "" when none
+var battle_portent = ""   # this battle's portent, a rule both sides play under (src/adventure/portents.gd), "" when none
 var battle_boss = ""      # the boss's name when this battle is a boss stop: it talks in a speech bubble (BossLines)
 var boss_region = ""      # its adventure's region, for bosses without lines of their own
 var boss_said = {}        # moments (intro/phase/defeat/win) already said this battle
@@ -562,6 +563,7 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 	else:
 		run.start(adventure_id, who, seed_value)
 	run.set_stories(stories_on() if pending_code.is_empty() else bool(pending_code.get("stories", false)))   # story events (src/adventure/stories.gd); a shared run keeps the sharer's
+	run.set_portents(portents_on() if pending_code.is_empty() else bool(pending_code.get("portents", false)))   # portents (src/adventure/portents.gd); a shared run keeps the sharer's
 	_pay_curses()
 	_stamp_run_code()
 	profile["adventures"]["started"] += 1
@@ -746,6 +748,7 @@ func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):
 		run.start(built["adventure"], who, built["seed"], {}, [], kind, built["opts"])
 	run.state["mode_id"] = mode_id
 	run.set_stories(stories_on() if pending_code.is_empty() else bool(pending_code.get("stories", false)))   # story events (src/adventure/stories.gd); a shared run keeps the sharer's
+	run.set_portents(portents_on() if pending_code.is_empty() else bool(pending_code.get("portents", false)))   # portents (src/adventure/portents.gd); a shared run keeps the sharer's
 	_pay_curses()
 	_stamp_run_code()
 	modes.start_attempt(mode_id, local_now(), who)
@@ -958,6 +961,7 @@ func start_run_battle():
 	battle_name = cfg["name"]
 	battle_effect = str(cfg.get("node_effect", ""))
 	battle_trial = str(cfg.get("trial", ""))
+	battle_portent = str(cfg.get("portent", ""))
 	_boss_setup()
 	encounter_id = ""
 	seed_used = run.state["combat"]["seed"]
@@ -989,7 +993,11 @@ func _run_intro(cfg: Dictionary) -> Dictionary:
 		theirs["kind"] = str(run.current_node().get("type", ""))   # a boss or elite comes in with painted smoke and sigils
 	if backgrounds != null:
 		theirs["picture"] = str(backgrounds.pick(backdrop_context()).get("path", ""))
-	return {"sides": [mine, theirs]}
+	var out = {"sides": [mine, theirs]}
+	var portent = db.ability_source(str(cfg.get("portent", ""))) if str(cfg.get("portent", "")) != "" else null
+	if portent != null:   # a rule both sides play under (src/adventure/portents.gd), named under the VS diamond
+		out["portent"] = {"name": str(portent.get("name", "")), "text": str(portent.get("text", "")).trim_prefix("Portent. ")}
+	return out
 
 func _on_battle_done():
 	if run == null or run.state.get("status", "") != "combat":
@@ -1122,6 +1130,7 @@ func start_config(enc, seed_value = -1):
 	battle_config = enc
 	battle_effect = ""
 	battle_trial = ""
+	battle_portent = ""
 	if seed_value < 0 and enc.has("puzzle_seed"):
 		seed_value = int(enc["puzzle_seed"])   # a puzzle always plays its own seed (Restart and TRY AGAIN too)
 	if seed_value < 0:
@@ -1278,6 +1287,14 @@ func map_fog_on() -> bool:
 	if not (owns_window() if fog_live == null else bool(fog_live)):
 		return false
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "map_fog"))
+
+# Portents (src/adventure/portents.gd, setting "portents"): like story events, only the real game (or a test/tool that
+# sets portents_live) turns them on for a new run, so runs that tests, tools and sims start stay as they were.
+var portents_live = null
+func portents_on() -> bool:
+	if not (owns_window() if portents_live == null else bool(portents_live)):
+		return false
+	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "portents"))
 
 func stories_on() -> bool:
 	if not (owns_window() if stories_live == null else bool(stories_live)):

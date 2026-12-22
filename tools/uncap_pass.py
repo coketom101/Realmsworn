@@ -25,7 +25,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KINDS = ("cards", "keywords", "relics", "powers", "items")
-ENEMY_PREFIXES = ("boss_", "elite_", "fx_", "nightmare_", "curse_", "miniboss_", "foe_")
+ENEMY_PREFIXES = ("boss_", "elite_", "fx_", "nightmare_", "curse_", "miniboss_", "foe_",
+                  "portent_")   # a Portent is a rule for both sides (tools/portents_batch1.py), and its round is part of the rule
 ENEMY_TEXT = ("Boss power", "Miniboss power", "Elite power", "Enemy effect", "Nightmare", "Curse.")
 
 # trigger -> ops that can make the same trigger fire again inside one resolution

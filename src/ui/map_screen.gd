@@ -151,6 +151,8 @@ func show_map():
 		b.tier = host.run().stop_tier(n)
 		if state == "open" and host.run().trial_for(n) != "":
 			b.trial = "taken" if host.run().trial_taken(n) else "offered"   # an amber trial badge (battle trials)
+		if state != "done" and host.run().portent_for(n) != "":
+			b.portent = true   # a blue badge: a portent, a rule both sides play under (src/adventure/portents.gd)
 		if n["type"] in ["encounter", "elite", "boss"]:   # battles show the face of who you meet there
 			var face = AdventureFeel.enemy_art(host.db(), n)
 			if face != "":

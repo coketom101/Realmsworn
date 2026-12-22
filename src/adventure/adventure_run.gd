@@ -28,6 +28,7 @@ const GuestStars = preload("res://src/adventure/guest_stars.gd")
 const Stories = preload("res://src/adventure/stories.gd")
 const GirlfriendMode = preload("res://src/progression/girlfriend_mode.gd")
 const RelicRanks = preload("res://src/progression/relic_ranks.gd")
+const Portents = preload("res://src/adventure/portents.gd")
 const VERSION = 1
 const COMBAT_TYPES = ["encounter", "elite", "boss"]
 const NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion",
@@ -373,6 +374,13 @@ func set_stories(on):
 		Stories.place(self)
 	else:
 		state.erase("stories")
+
+# Portents (src/adventure/portents.gd): main turns them on from the "portents" setting right after start().
+func set_portents(on):
+	if on:
+		state["portents"] = true
+	else:
+		state.erase("portents")
 
 func set_girlfriend(on):
 	if on:
@@ -944,6 +952,10 @@ func encounter_config():
 	var trial = str(state["trial"]["power"]) if trial_taken(n) and not (typeof(fight) == TYPE_DICTIONARY and fight.has("enemy")) else ""
 	if trial != "" and not enemy_powers.has(trial):
 		enemy_powers.append(trial)
+	# The stop's portent (src/adventure/portents.gd): one rule both sides play under, given to each side.
+	var portent = portent_for(n) if not (typeof(fight) == TYPE_DICTIONARY and fight.has("enemy")) else ""
+	if portent != "" and not enemy_powers.has(portent):
+		enemy_powers.append(portent)
 	var nexus = enemy_base_nexus(n, foe)
 	var grown = enemy_nexus_bonus(nexus)
 	var ptier = prestige_tier()
@@ -1017,7 +1029,7 @@ func encounter_config():
 	for pw in RelicSets.bonus_powers(db, state.get("relics", [])):
 		if not player_powers.has(pw):
 			player_powers.append(pw)
-	for pw in mut.get("player_powers", []) + pet_powers() + season_powers():
+	for pw in mut.get("player_powers", []) + pet_powers() + season_powers() + ([portent] if portent != "" else []):
 		if not player_powers.has(pw):
 			player_powers.append(pw)
 	# Deck Bonds (src/content/deck_bonds.gd): only in a battle that froze them on (main.start_run_battle, setting
@@ -1049,7 +1061,7 @@ func encounter_config():
 			enemy["ultimate"] = Heroics.ultimate_of_enemy(db, enemy, str(n.get("name", "")), str(adv.get("region", "")))
 			enemy["guard"] = BossGuard.config(Heroics.data().get("guard", {}), not is_midboss(n))   # break the boss
 	var out = {"rules": rules_now, "enemy_strength": strength, "power_dials": dials if typeof(dials) == TYPE_DICTIONARY else {}, "name": fight.get("name", n.get("name", "Battle")) if typeof(fight) == TYPE_DICTIONARY else n.get("name", "Battle"), "description": n.get("description", ""), "power_fantasy": level,
-		"node_effect": effect, "trial": trial, "enemy_nexus_bonus": grown, "enemy_power_growth": growth,
+		"node_effect": effect, "trial": trial, "portent": portent, "enemy_nexus_bonus": grown, "enemy_power_growth": growth,
 		"player": {"cards": state["deck"].duplicate(), "nexus": state["nexus"], "lead": lead_cards(),
 			"max_nexus": state["max_nexus"], "powers": player_powers, "treasure": str(state.get("treasure", "")),
 			"heart_shield": GirlfriendMode.HEART_SHIELDS if cmb.get("girlfriend", false) else 0,
@@ -1125,7 +1137,14 @@ func stop_enemy_powers(n) -> Array:
 		var tp = str(state["trial"]["power"])
 		if not out.any(func(e): return e[0] == tp):
 			out.append([tp, "trial"])
+	var portent = portent_for(n)
+	if portent != "" and not out.any(func(e): return e[0] == portent):
+		out.append([portent, "portent"])
 	return out
+
+# The portent of a battle stop: a rule both sides play under (src/adventure/portents.gd); "" when none.
+func portent_for(n) -> String:
+	return Portents.for_stop(self, n)
 
 # ---------- boss phases ----------
 # Every final boss (the boss that ends a map: fixed, generated, secret or an endless floor's) turns into a second

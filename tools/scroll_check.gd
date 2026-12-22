@@ -22,7 +22,7 @@ const SCENARIOS = ["menu", "home_fresh", "create", "notices", "champions", "cham
 	"deckbuilder_edit", "tutorials", "history", "run_history", "run_recap", "local", "local_message", "codex", "codex_keyword",
 	"codex_boss", "codex_beyond", "settings", "settings_display", "settings_accessibility", "settings_controls",
 	"settings_gameplay", "settings_sound", "settings_saves", "packs", "studio_overview", "studio_overview_pick", "studio", "studio_rules", "studio_stars", "studio_map",
-	"studio_rewards", "studio_items", "studio_champion", "simulation", "simulation_all", "tournament_setup", "tournament_setup8", "map_preview_elite", "tournament_bracket",
+	"studio_rewards", "studio_items", "studio_champion", "simulation", "simulation_all", "tournament_setup", "tournament_setup8", "map_preview_elite", "portent_map", "portent_preview", "tournament_bracket",
 	"tournament_rr", "sandbox_setup", "relic_builds", "map", "map_crown", "random_map", "reward", "item_reward",
 	"support_reward", "midboss_reward", "shop", "event", "support_pick", "revive", "draft", "double_pick",
 	"adventure_end", "guided_map", "guided_offer", "guided_reward", "replay", "mulligan", "combat", "choice",

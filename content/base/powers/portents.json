@@ -1,0 +1,794 @@
+{
+ "schema_version": 1,
+ "powers": [
+  {
+   "id": "base:portent_crimson_moon",
+   "name": "Crimson Moon",
+   "rarity": "rare",
+   "text": "Portent. Round Start from Round 4: Grant all allies +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 4
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "portent": {
+    "regions": [
+     "Crimson Reach"
+    ]
+   }
+  },
+  {
+   "id": "base:portent_drums_at_dawn",
+   "name": "Drums at Dawn",
+   "rarity": "rare",
+   "text": "Portent. When an ally attacks, grant it +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "portent": {
+    "regions": [
+     "Crimson Reach"
+    ]
+   }
+  },
+  {
+   "id": "base:portent_locked_shields",
+   "name": "Locked Shields",
+   "rarity": "rare",
+   "text": "Portent. Round Start: Grant your weakest ally +0|+2 this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 0,
+       "health": 2,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "portent": {
+    "regions": [
+     "Iron Dominion"
+    ]
+   }
+  },
+  {
+   "id": "base:portent_levy_horn",
+   "name": "Levy Horn",
+   "rarity": "rare",
+   "text": "Portent. Round Start on Round 3: Summon a Shieldwall Recruit.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:shieldwall_recruit"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 3
+      }
+     ],
+     "restriction": {
+      "per_game": 1
+     }
+    }
+   ],
+   "weight": 0,
+   "portent": {
+    "regions": [
+     "Iron Dominion"
+    ]
+   }
+  },
+  {
+   "id": "base:portent_black_hail",
+   "name": "Black Hail",
+   "rarity": "rare",
+   "text": "Portent. Round End: Deal 1 to every enemy with 1 or less Power.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1,
+       "max_power": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "portent": {
+    "regions": [
+     "Frostmere"
+    ]
+   }
+  },
+  {
+   "id": "base:portent_long_night",
+   "name": "Long Night",
+   "rarity": "rare",
+   "text": "Portent. Round Start on Round 5: Draw 1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 5
+      }
+     ],
+     "restriction": {
+      "per_game": 1
+     }
+    }
+   ],
+   "weight": 0,
+   "portent": {
+    "regions": [
+     "Frostmere"
+    ]
+   }
+  },
+  {
+   "id": "base:portent_runaway_gears",
+   "name": "Runaway Gears",
+   "rarity": "rare",
+   "text": "Portent. Round Start: Reduce the cost of your costliest card in hand by 1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "reduce_cost",
+       "cards": "costliest_hand_card",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "portent": {
+    "regions": [
+     "Gearhaven"
+    ]
+   }
+  },
+  {
+   "id": "base:portent_clockwork_rush",
+   "name": "Clockwork Rush",
+   "rarity": "rare",
+   "text": "Portent. Round Start on Round 4: Gain 1 mana gem.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "gain_gem",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 4
+      }
+     ],
+     "restriction": {
+      "per_game": 1
+     }
+    }
+   ],
+   "weight": 0,
+   "portent": {
+    "regions": [
+     "Gearhaven"
+    ]
+   }
+  },
+  {
+   "id": "base:portent_ember_rain",
+   "name": "Ember Rain",
+   "rarity": "rare",
+   "text": "Portent. Round End: Deal 1 to the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "portent": {
+    "regions": [
+     "Cinderholt"
+    ]
+   }
+  },
+  {
+   "id": "base:portent_forgefire",
+   "name": "Forgefire",
+   "rarity": "rare",
+   "text": "Portent. When you equip an ally, grant it +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_equipped",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "portent": {
+    "regions": [
+     "Cinderholt"
+    ]
+   }
+  },
+  {
+   "id": "base:portent_bog_mist",
+   "name": "Bog Mist",
+   "rarity": "rare",
+   "text": "Portent. When you summon an ally with 1 or less Power, grant it Elusive.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "elusive",
+       "duration": "permanent",
+       "max_power": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "portent": {
+    "regions": [
+     "Hollowfen"
+    ]
+   }
+  },
+  {
+   "id": "base:portent_grave_chill",
+   "name": "Grave Chill",
+   "rarity": "rare",
+   "text": "Portent. When an ally dies, draw 1. Once a round.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ],
+   "weight": 0,
+   "portent": {
+    "regions": [
+     "Hollowfen"
+    ]
+   }
+  },
+  {
+   "id": "base:portent_ebbing_sea",
+   "name": "Ebbing Sea",
+   "rarity": "rare",
+   "text": "Portent. Round Start: Gain 1 spell mana.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "gain_spell_mana",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "portent": {
+    "regions": [
+     "Saltspire"
+    ]
+   }
+  },
+  {
+   "id": "base:portent_flood_moon",
+   "name": "Flood Moon",
+   "rarity": "rare",
+   "text": "Portent. Round Start on Round 6: Heal your Nexus 4.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 4
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 6
+      }
+     ],
+     "restriction": {
+      "per_game": 1
+     }
+    }
+   ],
+   "weight": 0,
+   "portent": {
+    "regions": [
+     "Saltspire"
+    ]
+   }
+  },
+  {
+   "id": "base:portent_shooting_star",
+   "name": "Shooting Star",
+   "rarity": "rare",
+   "text": "Portent. When your champion levels up, draw 1.",
+   "abilities": [
+    {
+     "trigger": "champion_levels_up",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "portent": {
+    "regions": [
+     "Starweald"
+    ]
+   }
+  },
+  {
+   "id": "base:portent_starlit_ward",
+   "name": "Starlit Ward",
+   "rarity": "rare",
+   "text": "Portent. Round Start: Grant your strongest ally Barrier this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_ally",
+       "keyword": "barrier",
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "portent": {
+    "regions": [
+     "Starweald"
+    ]
+   }
+  },
+  {
+   "id": "base:portent_green_surge",
+   "name": "Green Surge",
+   "rarity": "rare",
+   "text": "Portent. When you summon an ally, grant it +0|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "portent": {
+    "regions": [
+     "Thornwild"
+    ]
+   }
+  },
+  {
+   "id": "base:portent_regrowth",
+   "name": "Regrowth",
+   "rarity": "rare",
+   "text": "Portent. Round End: Heal all allies 2.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "all_allies",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "portent": {
+    "regions": [
+     "Thornwild"
+    ]
+   }
+  },
+  {
+   "id": "base:portent_turning_wind",
+   "name": "Turning Wind",
+   "rarity": "rare",
+   "text": "Portent. When your Nexus first falls to half, heal it 5.",
+   "abilities": [
+    {
+     "trigger": "nexus_half",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 5
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "portent": {
+    "regions": []
+   }
+  },
+  {
+   "id": "base:portent_brimming_chalice",
+   "name": "Brimming Chalice",
+   "rarity": "rare",
+   "text": "Portent. Round Start from Round 6: Grant all allies Lifesteal this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "lifesteal",
+       "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 6
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "portent": {
+    "regions": []
+   }
+  },
+  {
+   "id": "base:portent_heroes_hour",
+   "name": "Heroes' Hour",
+   "rarity": "rare",
+   "text": "Portent. Round Start: Grant your champions +1|+1 this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 1,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "portent": {
+    "regions": []
+   }
+  },
+  {
+   "id": "base:portent_spellwind",
+   "name": "Spellwind",
+   "rarity": "rare",
+   "text": "Portent. When you cast a spell, draw 1. Once a round.",
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ],
+   "weight": 0,
+   "portent": {
+    "regions": []
+   }
+  },
+  {
+   "id": "base:portent_swift_winds",
+   "name": "Swift Winds",
+   "rarity": "rare",
+   "text": "Portent. Round Start: Grant your strongest ally Quick Attack this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_ally",
+       "keyword": "quick_attack",
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "portent": {
+    "regions": []
+   }
+  },
+  {
+   "id": "base:portent_duelists_moon",
+   "name": "Duelist's Moon",
+   "rarity": "rare",
+   "text": "Portent. Round Start: Grant your strongest ally Challenger this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_ally",
+       "keyword": "challenger",
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "portent": {
+    "regions": []
+   }
+  },
+  {
+   "id": "base:portent_swelling_sea",
+   "name": "Swelling Sea",
+   "rarity": "rare",
+   "text": "Portent. Round Start from Round 5: Grant all allies Overwhelm this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "overwhelm",
+       "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 5
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "portent": {
+    "regions": []
+   }
+  },
+  {
+   "id": "base:portent_gentle_rain",
+   "name": "Gentle Rain",
+   "rarity": "rare",
+   "text": "Portent. Round End: Heal your Nexus 1.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "portent": {
+    "regions": []
+   }
+  },
+  {
+   "id": "base:portent_lifted_banners",
+   "name": "Lifted Banners",
+   "rarity": "rare",
+   "text": "Portent. Round Start on Round 6: Rally.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "rally"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 6
+      }
+     ],
+     "restriction": {
+      "per_game": 1
+     }
+    }
+   ],
+   "weight": 0,
+   "portent": {
+    "regions": []
+   }
+  },
+  {
+   "id": "base:portent_thin_veil",
+   "name": "Thin Veil",
+   "rarity": "rare",
+   "text": "Portent. Round Start on Round 3: Reduce the cost of spells in hand by 1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "reduce_cost",
+       "cards": "hand_spells",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 3
+      }
+     ],
+     "restriction": {
+      "per_game": 1
+     }
+    }
+   ],
+   "weight": 0,
+   "portent": {
+    "regions": []
+   }
+  },
+  {
+   "id": "base:portent_choir_of_the_fallen",
+   "name": "Choir of the Fallen",
+   "rarity": "rare",
+   "text": "Portent. When an ally kills a unit, grant it +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_kills",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "portent": {
+    "regions": []
+   }
+  },
+  {
+   "id": "base:portent_hardened",
+   "name": "Hardened",
+   "rarity": "rare",
+   "text": "Portent. When an ally survives damage, grant it +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "ally_survives_damage",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "portent": {
+    "regions": []
+   }
+  }
+ ]
+}

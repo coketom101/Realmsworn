@@ -16,6 +16,8 @@ var mark = ""   # a third line, such as the enemy effect of a battle stop; draws
 const MARK_COLOR = Color(0.82, 0.6, 1.0)
 var picture = null   # a Texture2D drawn inside the orb instead of the glyph (star powers with a picture)
 var trial = ""   # "offered" or "taken": a battle trial badge on the upper left (AdventureRun.trial_for)
+const PORTENT_COLOUR = Color("#7fd6ff")
+var portent = false   # a blue badge on the lower right: this battle has a portent, a rule both sides play under
 var tier = ""   # "rare" or "epic": a stop tier gem on the lower left of the orb (src/adventure/wayfarers.gd)
 const TIER_COLORS = {"rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0)}
 # What kind of stop it is at a glance (UI overhaul part 3): the ring and the sign of a stop you can't enter yet carry
@@ -111,6 +113,14 @@ func _draw():
 		badge.append(badge[0])
 		draw_polyline(badge, Color("#ffb85a"), 1.5, true)
 		_text_center(get_theme_default_font(), "!", tat + Vector2(0, 4), 10, Color("#1a0e04") if trial == "taken" else Color("#ffb85a"), false)
+	if portent:
+		var pat = c + Vector2(r * 0.72, r * 0.62)   # lower right (upper right is the stop effect rune)
+		var pd = 7.0
+		var pb = PackedVector2Array([pat + Vector2(0, -pd), pat + Vector2(pd, 0), pat + Vector2(0, pd), pat + Vector2(-pd, 0)])
+		draw_colored_polygon(pb, Color("#0e2230"))
+		pb.append(pb[0])
+		draw_polyline(pb, PORTENT_COLOUR, 1.5, true)
+		draw_circle(pat, 2.4, PORTENT_COLOUR)
 	var font = UITheme.ui_font(600, 1)
 	if font == null:
 		font = get_theme_default_font()

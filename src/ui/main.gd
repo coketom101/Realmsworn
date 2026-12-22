@@ -3613,12 +3613,17 @@ func _unit_info(u):
 		status.append("[" + game.card(u["equip"])["name"] + "]")
 	if u.get("silenced", false):
 		status.append("SILENCED")
-	return {"id": u["card"], "name": data["name"], "kind": "champion" if game.is_champion(u) else "unit", "type": "unit",
+	var out = {"id": u["card"], "name": data["name"], "kind": "champion" if game.is_champion(u) else "unit", "type": "unit",
 		"power": game.power_of(u), "health": game.health_of(u), "base_power": data["power"], "base_health": data["health"],
 		"damaged": u["damage"] > 0, "keywords": _unit_kw_names(u), "keyword_ids": game.keywords_of(u), "status": status, "text": data.get("text", ""),
 		"art": data.get("art", {}), "art_file": db.art_file(u["card"]), "items": _item_marks(data.get("items", [])),
 		"level": champion_level(u["card"]), "gilded": Gilded.is_gilded(u["card"]),
-		"fused": data.get("fused", ""), "fused_file": db.fused_art(u["card"])}
+		"fused": data.get("fused", ""), "fused_file": db.fused_art(u["card"]), "rarity": str(data.get("rarity", "common")),
+		"region": card_region(u["card"])}   # rarity and region choose its frame (card_frame.gd)
+	var accent = FrameAccents.look_of(data)
+	if accent != "":
+		out["frame_accent"] = accent
+	return out
 
 # Which form of its champion a card is: 1 for the card you play, 2 after one level-up, 3 for the final form
 # (also 1 for cards that are no champion form). Board tiles show a pip per level gained.

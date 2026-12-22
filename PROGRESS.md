@@ -5752,3 +5752,22 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
 - No paid art or audio: the paintings, the painted effects (star_unlock, prestige) and the sounds were in the game already.
 - Shots: showroom, showroom_new, showroom_max. Frames: tools/menu_fx_frames.gd only=star / only=star_six.
 - Tests: tests/suites/champion_showroom.gd. Not seen on a real phone yet.
+
+## Card frames for every region and rarity (2026-12-22, Thomas: "a fresh frame for each region and rarity, so a legendary looks legendary at a glance")
+- Every region, Worlds Beyond set and pack (33) has a frame of its own material and ornament: Crimson Reach lacquer and
+  thorns, Gearhaven brass and cogs, Thornwild living wood, Frostmere ice, and so on. The three Void War factions have one each,
+  cards of no region wear plain steel ("wayfarer"), Gilded copies a gold one.
+- Over it lies the rarity's trim: a small mount with a gem (common), silver and blue enamel (rare), violet spires (epic),
+  blazing gold wings (legendary), a crown (champion). Board and lane cards show the same trim and the gem between their stats,
+  so rarity can be read in a fight; board units carry their region and rarity now (main._unit_info).
+- No paid art: tools/art/card_frames.py makes the pictures in code (relief engine frame_forge.py, shapes in
+  card_frame_designs.py) into assets/card_frames (43 small pictures, about 90 kB each in the game). `only=<names>`, `sheet=<png>`,
+  `--imports` after Godot has imported new ones, `--check` (in tests, needs no numpy).
+- src/ui/card_frame.gd puts the pieces round a card of any size: one draw call for the frame, one for the trim, in place of the
+  old rims, gem and ornaments drawn as lines. Pictures load on a thread (the old plain rim stands in for a moment); the store keeps
+  24 on PC and 14 on phones.
+- Only the parts of a piece that hold any picture are drawn (assets/card_frames/cuts.json, `--cuts`), and a board card no longer
+  paints a filled box under its picture. Measured against main on the phone's Mobile renderer (lavapipe, 2400x1080,
+  tools/frame_check.gd, median frame): battle 144 / 145 ms and 155 / 158 ms (new / main), card library 113 / 109 ms, 3-12% fewer
+  draw calls, 6-8 MB more picture memory. tools/battle_board_perf.gd (OpenGL): PC 109 / 108 ms, phone 170 / 165 ms.
+- Shots: tools/card_frames_sheet.gd (`only=`, `w=`, `page=`). Tests: tests/suites/card_frame_regions.gd, tests/test_card_frames.py.

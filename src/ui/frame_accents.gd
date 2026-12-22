@@ -4,6 +4,8 @@ extends RefCounted
 #   industrial (Iron Covenant)  rivets down both sides and hazard chevrons on the top corners, gunmetal and amber
 #   crystal    (Ascendancy)     faceted crystal shards growing over the four corners and a thin glowing inner line
 #   organic    (Abyssal Brood)  veins creeping up from the bottom corners with small swollen nodes
+# Since 2026-12-22 the factions have frames of their own (card_frame.gd, tools/art/card_frames.py ACCENT_FRAMES); this trim
+# is drawn only while a frame's picture is not in.
 # A new faction look: add its subtype to FACTIONS and a _draw_<look> function. Tests: tests/suites/voidwar_engine.gd.
 
 const FACTIONS = {"covenant": "industrial", "ascendant": "crystal", "brood": "organic"}

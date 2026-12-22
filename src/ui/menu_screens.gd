@@ -191,6 +191,8 @@ func hub_page(title, hub, section, kid = "", back_to = null) -> VBoxContainer:
 	if key != hub_key and hub_key.get_slice("/", 0) == str(hub) and ui.screen == ui._faded_screen and ui._crossfades() and content.is_inside_tree():
 		content.modulate.a = 0.0
 		content.create_tween().tween_property(content, "modulate:a", 1.0, HUB_FADE).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		var order = hub_sections(hub).map(func(s): return str(s.get("id", "")))
+		MenuFx.page_turns(ui, content, order, hub_key.get_slice("/", 1), str(section))
 	hub_key = key
 	return content
 
@@ -2227,8 +2229,12 @@ func _on_champion_tab(id, tab):
 		relic_pick_slot = -1
 		if is_instance_valid(detail_scroll):
 			detail_scroll.scroll_vertical = 0
+	var was = champion_tab
+	var room = detail_scroll.get_global_rect() if is_instance_valid(detail_scroll) else Rect2()
 	champion_tab = tab
 	show_champions(id)
+	if tab != was and is_instance_valid(detail_scroll):
+		MenuFx.page_turns(ui, detail_scroll, CHAMPION_SECTIONS.map(func(t): return str(t[0])), was, str(tab), room)
 
 # A roster tap: the champion's page, or (while another page asked for a champion) back to that page with it.
 func pick_champion(id):

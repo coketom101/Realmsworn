@@ -3,6 +3,7 @@ extends RefCounted
 # weeks waiting to be opened, and relic picks from opened caches. The rules live in src/progression/vault.gd.
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const StatIcon = preload("res://src/ui/stat_icon.gd")
+const Chest = preload("res://src/ui/drama/reward_chest.gd")
 const XpResults = preload("res://src/ui/xp_results.gd")
 const TILE_GAP = 12
 const TILE_MIN_W = 300.0   # a tier tile; fewer columns below it (two at least, so six tiers make three rows)
@@ -225,7 +226,13 @@ func _relic_pick(box, v, options):
 			face.tooltip_text = "You own this relic: it would turn into " + _bundle(ui.progression.duplicate_value(id)) + "."
 
 func _on_open(i):
-	ui.sfx("chest")
+	if ui.chest_on():
+		Chest.show_over(ui, "Tier %d cache" % int(ui.vault().sealed()[i]["tier"]), _open.bind(i))
+	else:
+		ui.sfx("chest")
+		_open(i)
+
+func _open(i):
 	last_opened = ui.vault().open_sealed(i)
 	ui.save_profile()
 	show()

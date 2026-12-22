@@ -7,6 +7,7 @@ const UITheme = preload("res://src/ui/ui_theme.gd")
 const StatIcon = preload("res://src/ui/stat_icon.gd")
 const AdventureFeel = preload("res://src/ui/adventure_feel.gd")
 const HunterUI = preload("res://src/ui/hunter_ui.gd")
+const GoldPour = preload("res://src/ui/drama/gold_pour.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
 const RivalUI = preload("res://src/ui/rival_ui.gd")
@@ -61,6 +62,8 @@ static func build(host, top, under, title: String) -> Control:
 		n.add_theme_font_size_override("font_size", UITheme.fs(17))
 		n.add_theme_color_override("font_color", UITheme.TEXT)
 		pair.add_child(n)
+		if st[2] == "Gold" and int(st[1]) > int(from.get("gold", st[1])):
+			GoldPour.pour(ui, n, int(st[1]) - int(from["gold"]))   # coins stream into the purse
 	var road = Road.new().setup(steps_of(host), "%s  \u00b7  %s" % [host.run_name(), title.to_upper()])
 	road.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	(under if under != null else top).add_child(road)

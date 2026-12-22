@@ -9,10 +9,12 @@ shader_type canvas_item;
 uniform float dim = 0.5;
 uniform float fade = 1.0;
 uniform vec3 tint = vec3(0.05, 0.07, 0.16);
+uniform vec4 turn = vec4(0.0);                         // the fight's light: its colour, and how much of it
 void fragment() {
 	vec4 c = texture(TEXTURE, UV);
 	float lum = dot(c.rgb, vec3(0.299, 0.587, 0.114));
 	vec3 col = mix(c.rgb, vec3(lum), 0.25);                // a little less saturated, so paintings sit together
+	col = mix(col, lum * turn.rgb * 1.7, turn.a);
 	col = mix(col, tint, 0.18) * (1.0 - dim);
 	float vig = smoothstep(1.05, 0.3, length((UV - 0.5) * vec2(1.15, 1.0)));
 	COLOR = vec4(col * mix(0.45, 1.0, vig), c.a * fade);
@@ -51,8 +53,16 @@ func set_mood(m):
 	if not DIM.has(m):
 		return
 	mood = m
+	if not m in ["battle", "giant"]:
+		set_turn(Color.WHITE, 0.0)
 	for t in layers:
 		t.material.set_shader_parameter("dim", DIM[m])
+
+# The light of the fight on the painting (drama/mood_light.gd). k: 0 as it is painted .. 1.
+const TURN = 0.45
+func set_turn(c: Color, k: float):
+	for t in layers:
+		t.material.set_shader_parameter("turn", Vector4(c.r, c.g, c.b, TURN * k))
 
 static func _texture(path, max_width = 0) -> Variant:
 	var img = ArtFolder.load_image(path)

@@ -29,7 +29,7 @@ const PROFILES = [
 	{"lift": 46.0, "grow": 1.32, "hang": 0.0, "drop": 0.26, "quake": 2.0, "dust": 1.0, "chips": 0, "wave": false, "jolt": 0.0, "stop": 0.0, "dim": 0.0, "squash": 0.05},
 	{"lift": 64.0, "grow": 1.42, "hang": 0.06, "drop": 0.3, "quake": 4.0, "dust": 1.25, "chips": 6, "wave": false, "jolt": 1.5, "stop": 0.0, "dim": 0.0, "squash": 0.07},
 	{"lift": 86.0, "grow": 1.58, "hang": 0.14, "drop": 0.3, "quake": 7.0, "dust": 1.55, "chips": 12, "wave": true, "jolt": 3.0, "stop": 0.05, "dim": 0.12, "squash": 0.1},
-	{"lift": 112.0, "grow": 1.78, "hang": 0.24, "drop": 0.3, "quake": 11.0, "dust": 1.95, "chips": 20, "wave": true, "jolt": 5.0, "stop": 0.09, "dim": 0.24, "squash": 0.13},
+	{"lift": 112.0, "grow": 1.78, "hang": 0.24, "drop": 0.3, "quake": 14.0, "dust": 1.95, "chips": 20, "wave": true, "jolt": 5.0, "stop": 0.09, "dim": 0.24, "squash": 0.13},
 ]
 
 static func profile(t) -> Dictionary:
@@ -294,11 +294,14 @@ static func breathe(slot, uid: int, t: int):
 	if not is_instance_valid(slot) or not slot.is_inside_tree():
 		return
 	slot.pivot_offset = slot.size / 2
+	slot.set_meta("breathes", true)   # its reactions (drama/unit_reactions.gd) go through pose_scale, this writes the scale
 	var tw = slot.create_tween().set_loops()
 	tw.tween_method(func(_k):
 		if is_instance_valid(slot):
 			slot.pivot_offset = slot.size / 2
-			slot.scale = Vector2.ONE * breath_at(Time.get_ticks_msec() / 1000.0, uid, t), 0.0, 1.0, 1.0)
+			var hard = 1.9 if slot.has_meta("tired") else 1.0   # a unit low on Health pants
+			var breath = breath_at(Time.get_ticks_msec() / 1000.0 * hard, uid, t)
+			slot.scale = slot.get_meta("pose_scale", Vector2.ONE) * (1.0 + (breath - 1.0) * hard), 0.0, 1.0, 1.0)
 
 # Everything that happens the moment it hits the table.
 static func _impact(fx, layer, w, side, t, neighbours, champion):

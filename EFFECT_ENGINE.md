@@ -550,3 +550,31 @@ A side's battle set-up may carry `ultimate` {name, text, how, need, charge {trig
   side's Ultimate take pips off. At 0 it is broken until the round ends (no plays, moves, Ultimate or attacks; it still
   blocks), the other side gets the attack token, and next round the guard is back with `more` pips more. State
   `players[p].guard`; fx `guard`, `guard_break`, `guard_back`; counter `guard_breaks` (of the side that broke it).
+
+## The eight small lands (2026-12-22, src/engine/small_lands.gd, src/engine/card_rewrite.gd)
+Ten champions, one rule each. All of it is off until a card or power of theirs turns it on, so older battles replay the same.
+- Domino (Dominy): card field `tumble` (effects): they happen when the card is played and once more when the next card is.
+  Op `tumble` {count, newest} sets the last cards of the round off again. State `players[p].line`; counter `tumbles`;
+  trigger `card_tumbles`; fx `tumble`.
+- Everburn (Averil): op `overcharge` {toll}: the Ultimate can be used again and again, every use after the first costs
+  `toll` Nexus health (0 = free). Op `charge_ultimate` {amount} (percent). Trigger `ultimate_used`, counter `ultimates`.
+- Batter (Gudrun): op `raise_guard` {amount} puts a guard bar before the enemy Nexus (a boss keeps its own), `batter`
+  {amount} wears it down, `steal_power` {count, otherwise}. A power stolen in an adventure is yours for the run. Breaking
+  a guard already gives you the attack token, so never add Rally to a "Guard broken" ability. Trigger `guard_broken`,
+  counters `guard_breaks`, `powers_stolen`; fx `power_stolen`.
+- Bribe (Cosimo): card field `bribe` N: playing it pays N gold of your purse (the run's gold in adventures, 15 elsewhere),
+  condition `bribed`. A play may carry `"bribe": false`. Op `fill_purse`; counters `bribes`, `bribe_gold`; fx `bribe`. A
+  lost battle gives the gold back.
+- Two Thrones (Eirlys): op `second_throne` {percent} or card field `thrones` (percent, for a deck that holds it): a second
+  Nexus. Action `{"type": "throne", "player": p}` (once a round), op `change_throne`, `heal_throne` {amount, raise}. You lose
+  only when both have fallen. Condition `on_throne` {seat}; triggers `throne_changed`, `throne_falls`; fx `throne`.
+- Rewrite (Osbert): op `rewrite` {rewrite, ask, newest, side}: a card in hand gets an ink item and its text changes with it
+  (bigger numbers, everyone, twice, or smaller for the enemy). Choice kind `rewrite`; trigger `card_rewritten`; fx `rewrite`.
+- Climb (Maddoc): card field `climbs` N (+ `climb_growth` [power, health]): the unit starts at the bottom of the deck, moves N
+  cards up each Round Start, grows, and bursts onto the board from the top. Ops `climb` {amount}, `herd` {card, count, same};
+  trigger `beast_bursts`; counters `climbs`, `bursts`; fx `climb`.
+- Sodden (Mudge): value `{"copies_in_deck": <card id>}`, trigger `card_shuffled_in` (once per card).
+- Gentle Soul (Wendell): card field `calms` {power, health}: at Round End the champion goes back to its first form and keeps
+  that much per level it had climbed. Op `boil_over` counts as a level-up. Trigger `on_calm`.
+- Living Keep (Berengar): op `arm_nexus` {power, keyword}: the Nexus strikes back at attackers and joins your attacks; op
+  `nexus_strike` {target}. Trigger `nexus_strikes_unit`, counter `nexus_blows`; fx `keep`.

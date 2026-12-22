@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_gudrun",
-      "text": "Game Start: Guard the enemy Nexus with 4. When an ally strikes the enemy Nexus: Batter 2.",
+      "text": "Game Start: Guard the enemy Nexus with 4. Round Start: Batter 2. When an ally strikes the enemy Nexus: Batter 1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -19,11 +19,20 @@
           ]
         },
         {
-          "trigger": "ally_strikes_nexus",
+          "trigger": "round_start",
           "effects": [
             {
               "op": "batter",
               "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "batter",
+              "amount": 1
             }
           ]
         }

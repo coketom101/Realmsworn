@@ -157,3 +157,25 @@ func test_the_battle_screen_shows_the_rules():
 	check(keep != null and keep.number == 3, "and the Power of a Nexus that fights")
 	check(ui.screen_root.find_child("ThroneChip", true, false) != null, "with the chip to change thrones")
 	completed = true
+
+func test_the_screen_keeps_up_with_every_champion():
+	var ui = runner.make_ui(5)
+	ui.reload_content()
+	for name in ["dominy", "averil", "gudrun", "cosimo", "eirlys", "osbert", "maddoc", "mudge", "wendell", "berengar"]:
+		var side = {"deck": X + "starter_" + name, "chains": Heroics.chains()}
+		if not ui.db.decks.has(side["deck"]):
+			check(false, "%s's deck is in the game" % name)
+			continue
+		side["ultimate"] = Heroics.ultimate_of_deck(ui.db, side)
+		ui.start_config({"rules": Combat.RULES, "name": "Trial", "hotseat": true, "player": side, "enemy": {"deck": "base:starter_orla"}}, 11)
+		var bot = AIPlayer.new("", "normal")
+		var steps = 0
+		while ui.game.phase != "over" and steps < 40:
+			steps += 1
+			var p = ui.game.priority if ui.game.phase != "mulligan" else (0 if not ui.game.players[0]["mulligan_done"] else 1)
+			ui._do(bot.choose(ui.game, p))
+			if ui.game.error != "":
+				check(false, "%s: %s" % [name, ui.game.error])
+				break
+		check(steps >= 5 and ui.last_fx_plan is Array, "%s plays on the real battle screen: %d moves" % [name, steps])
+	completed = true

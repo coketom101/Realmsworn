@@ -110,7 +110,12 @@ static func badges(ui, hero: Control, side: int):
 	var place = func():
 		var ends = hero.size.x - 2.0 - (56.0 if not mine and pl.has("ult") and not UITheme.upright else 0.0)   # left of a boss's Ultimate
 		for i in range(shown.size()):
-			shown[i].position = Vector2(ends - (i + 1) * (BADGE.x + 2.0), SHOULDER) if hero.size.y >= ROOM else Vector2(2.0 + i * (BADGE.x + 4.0), hero.size.y + 3.0)
+			if hero.size.y >= ROOM:
+				shown[i].position = Vector2(ends - (i + 1) * (BADGE.x + 2.0), SHOULDER)
+			elif not mine and not UITheme.upright:   # (your panel is right under it: beside it, on the table's edge)
+				shown[i].position = Vector2(hero.size.x + 4.0, hero.size.y - (i + 1) * (BADGE.y + 2.0))
+			else:
+				shown[i].position = Vector2(2.0 + i * (BADGE.x + 4.0), hero.size.y + 3.0)
 	hero.resized.connect(place)
 	place.call()
 

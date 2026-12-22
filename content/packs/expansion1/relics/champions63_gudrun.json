@@ -5,20 +5,15 @@
       "id": "expansion1:relic_hinge_of_the_first_gate",
       "name": "Hinge of the First Gate",
       "rarity": "epic",
-      "text": "Gudrun only. Game Start: Guard the enemy Nexus with 4. Round Start: Batter 1.",
+      "text": "Gudrun only. Round Start: Guard the enemy Nexus with 3, then Batter 1.",
       "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "raise_guard",
-              "amount": 4
-            }
-          ]
-        },
         {
           "trigger": "round_start",
           "effects": [
+            {
+              "op": "raise_guard",
+              "amount": 3
+            },
             {
               "op": "batter",
               "amount": 1

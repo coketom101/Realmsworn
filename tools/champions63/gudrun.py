@@ -94,8 +94,8 @@ ch.deck = {X + "gudrun": 2, X + "knock_knock": 2, X + "ladder_runner": 2, X + "l
            X + "the_walking_ram": 1}
 ch.reward_cards = [X + "wall_walker", X + "all_together_now", X + "gatepost_trophies"]
 ch.stars = {
-    1: S("No Such Thing as Locked", "Game Start: Guard the enemy Nexus with 4. When an ally strikes the enemy Nexus: "
-         "Batter 2.", gs(guard(4)), ab("ally_strikes_nexus", batter(2))),
+    1: S("No Such Thing as Locked", "Game Start: Guard the enemy Nexus with 4. Round Start: Batter 2. When an ally strikes "
+         "the enemy Nexus: Batter 1.", gs(guard(4)), rs(batter(2)), ab("ally_strikes_nexus", batter(1))),
     2: S("Travelling Light", "Game Start: Gain 1 mana gem and create a Loose Brick in hand.",
          gs(gem(), create(X + "loose_brick"))),
     3: S("Hinges for Breakfast", "Guard broken: Grant your champions +3|+3 and your strongest ally +4|+0.",
@@ -111,8 +111,8 @@ ch.alone3 = True
 ch.sig = ("Gate-Iron Pauldrons", 3, 3, ["tough"])
 ch.sig_text = "+3|+3 and Tough. Strike: Batter 1."
 ch.sig_abilities = [ab("on_strike", batter(1))]
-ch.relic = ("Hinge of the First Gate", "Game Start: Guard the enemy Nexus with 4. Round Start: Batter 1.",
-            [gs(guard(4)), rs(batter(1))])
+ch.relic = ("Hinge of the First Gate", "Round Start: Guard the enemy Nexus with 3, then Batter 1.",
+            [rs(guard(3), batter(1))])
 ch.mark3 = ("Mark of the Uninvited", "The door was open. It is now.", "Guard broken: Heal your Nexus 4 and draw 1.",
             [broken(heal("own_nexus", 4), draw(1))])
 ch.mark6 = ("Mark of the Open Road", "There used to be a wall here.",

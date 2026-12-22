@@ -32,7 +32,7 @@ def test_schema_vocabulary_matches_engine():
         assert f'"{op}"' in src, op
     for t in SCHEMA["$defs"]["effect"]["properties"]["target"]["enum"]:
         assert f'"{t}"' in src, t
-    engine = (ROOT / "src/engine/combat.gd").read_text() + (ROOT / "src/engine/small_lands.gd").read_text()
+    engine = "".join(f.read_text() for f in sorted((ROOT / "src/engine").glob("*.gd")))
     for spec in SCHEMA["$defs"]["card"]["properties"]["target"]["enum"]:
         assert f'"{spec}"' in engine, spec
     for t in SCHEMA["$defs"]["ability"]["properties"]["trigger"]["enum"]:

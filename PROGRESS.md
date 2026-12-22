@@ -5615,3 +5615,24 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
   on it: The Undercity (3 stars) 86 / 86 / 94%, The Crown of Ash (5 stars) 67 / 67 / 78%, Nightmare Ashen Road
   42 / 42 / 47%. It caught 15, 19 and 2 of the 36. Being caught costs nothing on average; turning on it pays.
 - Tests: tests/suites/map_hunter.gd.
+
+## Ten champions for the small regions (2026-12-22, Thomas: "make it 10 and fit it in regions that dont have many champions")
+- Nine of the pitched ideas and a tenth of our own, in the eight regions that had one champion each (Expansion 1):
+  Dominy Fallstone (Varrow Marches, Dominoes that fall again with the next card), Averil Nightsend (Cinderforge, an Ultimate
+  that never burns out), Gudrun Gatefall (Varrow Marches, breaks guards and steals powers), Cosimo Marl (Gallowmere, bribes
+  paid with the run's gold), Eirlys Highmere (Veilspire, two thrones to switch between), Osbert Daub (Greywall, rewrites the
+  words on cards), Maddoc Oxcall (Oakhallow, beasts that climb the deck), Mudge (Mirelight Fens, a bog that fills the deck),
+  Wendell Thornapple (Thornhollow, levels up again and again and calms down each night) and Berengar Keystone (Greywall, the
+  tenth: his Nexus itself fights).
+- Each has the full kit: three forms, 20-card deck with a champion spell and big units, support cards, six stars, bonus
+  stars, signature relic and item, two Marks, a pack keyword, lines, sounds, a puzzle, journey story and general cards for
+  its region. The eight regions also have an Ultimate twist of their own now (it keeps the 5 healing they had).
+- Rules: src/engine/small_lands.gd and card_rewrite.gd (EFFECT_ENGINE.md "The eight small lands"). On screen
+  (src/ui/small_lands_ui.gd): badges on the hero painting for the second throne and the Nexus's Power, chips to change
+  thrones, switch bribes off and see the row of Dominoes, words that pop up when a rule does its job, History lines.
+- Build: `sh tools/champions63/add_new.sh <names>` builds only the named kits and puts every other champion's files back.
+- Art about $9.50 (380 pictures; forms high, relics medium, the rest low). Sheet: art/new_champions/small_regions_ten.jpg.
+- Balance: docs/balance/small_regions_2026-12-22.md. Fixed on the way: the champion faces in the level-up tracker turned
+  white on an upright phone (champion_tracker.gd holds its picture now).
+- Tests: tests/suites/small_lands_engine.gd, small_lands_champions.gd. Shots: land_thrones, land_bribe, land_domino,
+  land_keep, land_rewrite, land_climb, land_siege, land_ultimate; `lands` in tools/battle_fit_check.gd.

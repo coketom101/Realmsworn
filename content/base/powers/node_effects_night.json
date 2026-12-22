@@ -1,0 +1,311 @@
+{
+ "schema_version": 1,
+ "powers": [
+  {
+   "id": "base:fx_night_starlight",
+   "name": "Cold Starlight",
+   "rarity": "common",
+   "text": "Enemy effect. Round Start: Grant your weakest ally +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "node_effect": {
+    "nodes": [
+     "encounter",
+     "elite",
+     "boss"
+    ],
+    "weight": 2,
+    "only": "night",
+    "tiers": [
+     0,
+     5
+    ]
+   }
+  },
+  {
+   "id": "base:fx_night_shadows",
+   "name": "Long Shadows",
+   "rarity": "common",
+   "text": "Enemy effect. Round Start: Grant your strongest ally Fearsome this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_ally",
+       "keyword": "fearsome",
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "node_effect": {
+    "nodes": [
+     "encounter",
+     "elite",
+     "boss"
+    ],
+    "weight": 2,
+    "only": "night",
+    "tiers": [
+     0,
+     5
+    ]
+   }
+  },
+  {
+   "id": "base:fx_night_asleep",
+   "name": "Caught Asleep",
+   "rarity": "common",
+   "text": "Enemy effect. Game Start: Summon a Spectral Hound.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:spectral_hound"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "node_effect": {
+    "nodes": [
+     "encounter",
+     "elite",
+     "boss"
+    ],
+    "weight": 2,
+    "only": "night",
+    "tiers": [
+     0,
+     5
+    ]
+   }
+  },
+  {
+   "id": "base:fx_night_moonlit_blades",
+   "name": "Moonlit Blades",
+   "rarity": "rare",
+   "text": "Enemy effect. When an ally strikes the enemy Nexus, grant it +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_strikes_nexus",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "node_effect": {
+    "nodes": [
+     "encounter",
+     "elite",
+     "boss"
+    ],
+    "weight": 2,
+    "only": "night",
+    "tiers": [
+     3,
+     8
+    ]
+   }
+  },
+  {
+   "id": "base:fx_night_grave_mist",
+   "name": "Grave Mist",
+   "rarity": "rare",
+   "text": "Enemy effect. When an ally dies, grant your strongest ally +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "node_effect": {
+    "nodes": [
+     "encounter",
+     "elite",
+     "boss"
+    ],
+    "weight": 2,
+    "only": "night",
+    "tiers": [
+     3,
+     8
+    ]
+   }
+  },
+  {
+   "id": "base:fx_night_star_milk",
+   "name": "Milk of Stars",
+   "rarity": "rare",
+   "text": "Enemy effect. Round Start: Heal your Nexus 2.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "node_effect": {
+    "nodes": [
+     "encounter",
+     "elite",
+     "boss"
+    ],
+    "weight": 2,
+    "only": "night",
+    "tiers": [
+     3,
+     8
+    ]
+   }
+  },
+  {
+   "id": "base:fx_night_black_sky",
+   "name": "Black Sky",
+   "rarity": "epic",
+   "text": "Enemy effect. When you summon an ally, grant it Fearsome and +1|+0.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "fearsome",
+       "duration": "permanent"
+      },
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "node_effect": {
+    "nodes": [
+     "encounter",
+     "elite",
+     "boss"
+    ],
+    "weight": 2,
+    "only": "night",
+    "tiers": [
+     6,
+     13
+    ]
+   }
+  },
+  {
+   "id": "base:fx_night_witching_hour",
+   "name": "The Witching Hour",
+   "rarity": "epic",
+   "text": "Enemy effect. Round Start: Grant all allies +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "node_effect": {
+    "nodes": [
+     "encounter",
+     "elite",
+     "boss"
+    ],
+    "weight": 2,
+    "only": "night",
+    "tiers": [
+     6,
+     13
+    ]
+   }
+  },
+  {
+   "id": "base:fx_night_moon_tide",
+   "name": "Moon Tide",
+   "rarity": "epic",
+   "text": "Enemy effect. Round End: Grant your strongest ally +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "node_effect": {
+    "nodes": [
+     "encounter",
+     "elite",
+     "boss"
+    ],
+    "weight": 2,
+    "only": "night",
+    "tiers": [
+     6,
+     13
+    ]
+   }
+  }
+ ]
+}

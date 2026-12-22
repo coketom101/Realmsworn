@@ -6,6 +6,7 @@ extends Control
 #
 #   plan(db, info, first) -> pure data for each side {name, deck, champions, regions, picture} (tested)
 #   setup(ui, info, first) builds it; play() runs the animation (only inside the scene tree).
+const SceneBackdrop = preload("res://src/ui/scene_backdrop.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const DeckBanner = preload("res://src/ui/deck_banner.gd")
@@ -124,6 +125,8 @@ func setup(ui, info: Dictionary, first_side: int) -> Control:
 		pic.size = half.size
 		pic.pivot_offset = half.size / 2.0
 		pic.toward_seam = 0.0 if tall else (1.0 if s == 0 else -1.0)
+		if s == 1 and typeof(info.get("night")) == TYPE_DICTIONARY:   # their ground by moonlight (src/adventure/day_night.gd)
+			pic.modulate = SceneBackdrop.NIGHT_TINT
 		half.add_child(pic)
 		pictures.append(pic)
 		var cx = hw / 2.0
@@ -223,6 +226,18 @@ func setup(ui, info: Dictionary, first_side: int) -> Control:
 		pl.size = Vector2(min(w - 40.0, 720.0), 70)
 		pl.position = Vector2((w - pl.size.x) / 2.0, h * 0.5 + 70)
 		pl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var night = info.get("night", {})   # a battle at night (src/adventure/day_night.gd), over the VS diamond
+	if typeof(night) == TYPE_DICTIONARY and str(night.get("name", "")) != "":
+		var nl = ui._add_label(self, "NIGHT: %s\n%s" % [str(night["name"]).to_upper(), str(night.get("text", ""))], 18, Color("#b9c6ff"))
+		nl.name = "NightLine"
+		nl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		nl.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+		nl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		nl.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+		nl.add_theme_constant_override("outline_size", 6)
+		nl.size = Vector2(min(w - 40.0, 720.0), 70)
+		nl.position = Vector2((w - nl.size.x) / 2.0, h * 0.5 - 140)
+		nl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	gui_input.connect(func(e): if (e is InputEventMouseButton or e is InputEventScreenTouch) and e.pressed: leave(true))
 	return self
 

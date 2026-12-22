@@ -25,7 +25,7 @@ const SCENARIOS = ["menu", "home_fresh", "create", "notices", "champions", "cham
 	"studio_rewards", "studio_items", "studio_champion", "simulation", "simulation_all", "tournament_setup", "tournament_setup8", "map_preview_elite", "portent_map", "portent_preview", "tournament_bracket",
 	"tournament_rr", "sandbox_setup", "relic_builds", "map", "map_hunter", "map_hunter_preview", "map_hunter_stop", "map_rival", "map_rival_preview", "map_rival_stop", "map_rival_boss", "map_rival_reward", "map_rival_end", "recruit_choice", "recruit_choice_relic", "recruit_choice_grudge", "recruit_preview", "recruit_deck", "map_crown", "random_map", "reward", "item_reward",
 	"support_reward", "midboss_reward", "shop", "event", "support_pick", "revive", "draft", "double_pick",
-	"adventure_end", "run_story", "run_story_lost", "run_story_long", "run_story_history", "guided_map", "guided_offer", "guided_reward", "replay", "mulligan", "combat", "choice",
+	"adventure_end", "day_map", "night_map", "night_preview", "night_camp", "run_story", "run_story_lost", "run_story_long", "run_story_history", "guided_map", "guided_offer", "guided_reward", "replay", "mulligan", "combat", "choice",
 	"victory", "gilded", "gilded_empty", "gilded_reward", "gilded_shop", "golden_map", "golden_preview", "golden_combat", "golden_fled",
 	"grudge_lost", "grudge_map", "grudge_preview", "grudge_battle", "grudge_boss", "grudge_settled",
 	"giant", "giant_many", "giant_broken", "giant_map", "giant_preview"]

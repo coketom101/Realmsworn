@@ -9,11 +9,14 @@ shader_type canvas_item;
 uniform float dim = 0.5;
 uniform float fade = 1.0;
 uniform vec3 tint = vec3(0.05, 0.07, 0.16);
+uniform float night = 0.0;                                // 1: the painting by moonlight (day_night.gd)
 void fragment() {
 	vec4 c = texture(TEXTURE, UV);
 	float lum = dot(c.rgb, vec3(0.299, 0.587, 0.114));
 	vec3 col = mix(c.rgb, vec3(lum), 0.25);                // a little less saturated, so paintings sit together
 	col = mix(col, tint, 0.18) * (1.0 - dim);
+	vec3 moonlit = vec3(dot(col, vec3(0.3, 0.45, 0.25))) * vec3(0.5, 0.66, 1.25) + vec3(0.0, 0.006, 0.03);
+	col = mix(col, moonlit, night * 0.85);
 	float vig = smoothstep(1.05, 0.3, length((UV - 0.5) * vec2(1.15, 1.0)));
 	COLOR = vec4(col * mix(0.45, 1.0, vig), c.a * fade);
 }
@@ -21,6 +24,7 @@ void fragment() {
 # How dark each screen is (0 = as painted, 1 = black): menus show more of the picture than battles.
 const DIM = {"menu": 0.32, "screen": 0.58, "map": 0.5, "battle": 0.48, "giant": 0.3}
 const FADE_TIME = 0.6
+const NIGHT_TIME = 1.6   # how long dusk and dawn take
 
 var current_path = ""
 var mood = "screen"
@@ -53,6 +57,26 @@ func set_mood(m):
 	mood = m
 	for t in layers:
 		t.material.set_shader_parameter("dim", DIM[m])
+
+# Night on the road (src/adventure/day_night.gd): the painting turns moonlit, or back.
+var night = false
+var _night_tween = null
+func set_night(on: bool):
+	if on == night:
+		return
+	night = on
+	if _night_tween != null:
+		_night_tween.kill()
+	var from = float(layers[0].material.get_shader_parameter("night")) if layers[0].material.get_shader_parameter("night") != null else 0.0
+	if animate and is_inside_tree():
+		_night_tween = create_tween()
+		_night_tween.tween_method(_light, from, 1.0 if on else 0.0, NIGHT_TIME)
+	else:
+		_light(1.0 if on else 0.0)
+
+func _light(v: float):
+	for t in layers:
+		t.material.set_shader_parameter("night", v)
 
 static func _texture(path, max_width = 0) -> Variant:
 	var img = ArtFolder.load_image(path)

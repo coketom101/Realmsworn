@@ -1374,7 +1374,7 @@ def validate_music(music, folder, adventures=(), encounters=()):
     return errs
 
 FOE_KEYS = {"id", "name", "archetype", "description", "tiers", "stops", "cards", "deck", "personality", "ai_weights",
-            "ai_level", "powers", "regions", "weight", "gems", "spell_mana", "hand", "board", "style"}
+            "ai_level", "powers", "regions", "weight", "gems", "spell_mana", "hand", "board", "style", "night"}
 FOE_ARCHETYPES = {"horde", "frost", "pyre", "giants", "raiders", "arcane", "grave", "blood", "bastion", "clockwork",
                   "forge", "wild", "legion", "hex", "hunters"}   # src/adventure/foes.gd ARCHETYPES
 
@@ -1394,6 +1394,8 @@ def validate_foes(foes, cards, deck_ids, power_ids):
             errs.append(f"{fid}: needs a name")
         if "style" in f and not (isinstance(f["style"], str) and len(f["style"]) <= 120):
             errs.append(f"{fid}: style must be text of at most 120 characters")
+        if not isinstance(f.get("night", False), bool):
+            errs.append(f"{fid}: night must be true or false")
         if f.get("archetype") not in FOE_ARCHETYPES:
             errs.append(f"{fid}: archetype must be one of {sorted(FOE_ARCHETYPES)}")
         t = f.get("tiers")

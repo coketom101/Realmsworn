@@ -5802,3 +5802,20 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
   battle replays into the same tale), src/progression/run_story.gd (what the story says), src/ui/story_page.gd (how it is
   drawn), src/ui/xp_results.gd (the page). Pictures the game already has; nothing was bought.
 - Shots: run_story, run_story_lost, run_story_long, run_story_history. Tests: tests/suites/run_story.gd, run_story_page.gd.
+
+## Day and night on the road (2026-12-22, thread "Add day and night to adventures"; Thomas: "ok do all of them then" to "the road moves from day to night. Nights are harder, pay better and bring out different foes")
+- Every road of 8 or more stops goes from day to night and back: night falls after 4 to 6 stops, lasts 3, and dawn always
+  breaks before the last boss. At night the enemy has a bigger Nexus and one more effect, night foes come out (20 of them
+  with 12 powers of their own, 9 night effects), and a win pays 15 to 40 more gold and one more reward to choose from.
+- A camp at night offers sleep until dawn, which moves every later night too; training, fusing or scouting there means
+  walking on in the dark for the better pay. That is the choice the feature adds.
+- On screen: nights lie over the map as a starry sky with a dusk and a dawn edge (src/ui/night_ui.gd), a chip counts down
+  to the next change, the run bar's road has its nights in blue, paintings turn moonlit at night (Backdrop.set_night,
+  a shader grade; scenes and the VS entrance are tinted), and the preview, battle bar and VS entrance name the effect.
+  The run's story can have a scene "Won in the dark". The Encroaching Dark is another thing: lands on the world map.
+- Rules src/adventure/day_night.gd; content tools/night_batch1.py (`--check` in tests/test_night_batch1.py), looks
+  tools/art/night_looks.json (21 pictures, $0.53). Setting Settings > Gameplay "Day and night" (on), run codes flag 64
+  (all eight of that byte are taken now), sims `night`. New players get it after their first win.
+- Balance: docs/balance/day_and_night_2026-12-22.md.
+- Shots: day_map, night_map, night_preview, night_battle, night_camp. Tests: tests/suites/day_night.gd; battle_fit_check
+  takes `night`.

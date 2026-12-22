@@ -32,6 +32,8 @@ extends SceneTree
 # ("bond tier <bond> <tier> <runs>") and battles lost per stop type ("lost kind <type> <n>").
 # "ground" turns living battlefields on (the game's default setting; src/adventure/living_ground.gd). ground_chance=100
 # puts them in every battle, which shows their effect clearly; ground_nexus=, ground_power= try LivingGround.EASE.
+# "night" turns day and night on (the game's default setting; src/adventure/day_night.gd). night_nexus= and
+# night_power= try what a night battle adds to the enemy, night_foes= the percent of its stops with a night foe.
 # "portents" turns Portents on (the game's default setting; src/adventure/portents.gd).
 # grudge=elite|boss|home[:wins] puts a grudge foe (src/adventure/grudges.gd) on every map: an elite or the final boss of
 # this road that ended `wins` runs before (default 1), holding an epic universal power for each win (at most two). It
@@ -77,6 +79,7 @@ const MapHunter = preload("res://src/adventure/map_hunter.gd")
 const Giants = preload("res://src/adventure/giants.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
 const LivingGround = preload("res://src/adventure/living_ground.gd")
+const DayNight = preload("res://src/adventure/day_night.gd")
 
 # The taps of a simulated player for the fight about to start: seeded by the battle, so sweeps repeat exactly.
 func _taps(g, args) -> Array:
@@ -351,6 +354,16 @@ func _initialize():
 				if args.has("giants=sure"):
 					run.state["giants"] = true
 					Giants.place(run, true)
+			if args.has("night"):
+				for a in args:
+					for k in ["nexus", "power"]:
+						if a.begins_with("night_%s=" % k):
+							for row in DayNight.HARDER:
+								DayNight.HARDER[row][k] = int(a.get_slice("=", 1))
+					if a.begins_with("night_foes="):
+						for t in DayNight.FOE_CHANCE:
+							DayNight.FOE_CHANCE[t] = int(a.get_slice("=", 1))
+				run.set_day_night(true)   # day and night (src/adventure/day_night.gd)
 			if args.has("rival"):
 				run.set_rival(true)   # the road rival (src/adventure/road_rival.gd)
 			elif (args.has("rival=all") or args.has("rival=race")) and RoadRival.fits(run):

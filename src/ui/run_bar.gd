@@ -8,6 +8,7 @@ const StatIcon = preload("res://src/ui/stat_icon.gd")
 const AdventureFeel = preload("res://src/ui/adventure_feel.gd")
 const HunterUI = preload("res://src/ui/hunter_ui.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
+const DayNight = preload("res://src/adventure/day_night.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
 const RivalUI = preload("res://src/ui/rival_ui.gd")
 
@@ -100,6 +101,8 @@ static func steps_of(host) -> Array:
 			c["done"] = true
 		if n["id"] == at:
 			c["here"] = true
+		if DayNight.is_night(run, n):
+			c["night"] = true
 		cols[x] = c
 	var xs = cols.keys()
 	xs.sort()
@@ -225,6 +228,14 @@ class Road extends Control:
 		for i in range(steps.size()):
 			if steps[i]["here"]:
 				here = i
+		for i in range(steps.size()):   # the road's nights (src/adventure/day_night.gd): a dark blue bed under them
+			if steps[i].get("night", false):
+				var from = x0 + gap * (i - 0.5)
+				draw_rect(Rect2(from, y - 8, gap, 16), Color("#2c3f9c", 0.55))
+				if i == 0 or not steps[i - 1].get("night", false):
+					draw_circle(Vector2(from, y), 8, Color("#2c3f9c", 0.55))
+				if i == steps.size() - 1 or not steps[i + 1].get("night", false):
+					draw_circle(Vector2(from + gap, y), 8, Color("#2c3f9c", 0.55))
 		draw_line(Vector2(x0, y), Vector2(x0 + long, y), Color(1, 1, 1, 0.13), 2.0)
 		if here > 0:
 			draw_line(Vector2(x0, y), Vector2(x0 + gap * here, y), UITheme.GOLD, 2.0)

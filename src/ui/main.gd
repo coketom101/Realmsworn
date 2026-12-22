@@ -1,5 +1,6 @@
 extends Control
 # Placeholder-art UI. It reads engine state and sends actions; it never changes state itself.
+const DayNight = preload("res://src/adventure/day_night.gd")
 const CardDB = preload("res://src/engine/card_db.gd")
 const RunRecords = preload("res://src/progression/run_records.gd")
 const Gilded = preload("res://src/adventure/gilded.gd")   # gilded cards and golden foes
@@ -240,6 +241,7 @@ var content_problems = []
 var battle_config = {}    # last battle started outside an adventure, for "Play again"
 var battle_effect = ""    # the enemy effect of the adventure stop being fought ("" outside adventures)
 var battle_trial = ""     # the battle trial taken for this stop (AdventureRun.trial_for), "" when none
+var battle_night = ""     # a battle at night: its effect's id, or "night" (src/adventure/day_night.gd), "" by day
 var battle_portent = ""   # this battle's portent, a rule both sides play under (src/adventure/portents.gd), "" when none
 var battle_boss = ""      # the boss's name when this battle is a boss stop: it talks in a speech bubble (BossLines)
 var boss_region = ""      # its adventure's region, for bosses without lines of their own
@@ -575,6 +577,7 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 	run.set_living_ground(ground_on() if pending_code.is_empty() else bool(pending_code.get("living_ground", false)))   # lanes that burn, freeze or flood (src/adventure/living_ground.gd)
 	run.set_gilded(gilded_on() and pending_code.is_empty())   # gilded cards and golden foes (src/adventure/gilded.gd)
 	run.set_giants(giants_on() if pending_code.is_empty() else bool(pending_code.get("giants", false)))   # giant bosses (src/adventure/giants.gd)
+	run.set_day_night(night_on() if pending_code.is_empty() else bool(pending_code.get("day_night", false)))   # day and night (src/adventure/day_night.gd), once grudge foes and giants stand
 	run.set_rival(rival_on() if pending_code.is_empty() else bool(pending_code.get("rival", false)))   # the road rival (src/adventure/road_rival.gd); before the Hunter: a road has one of them
 	run.set_hunter(hunt_on() if pending_code.is_empty() else bool(pending_code.get("hunter", false)))   # the map Hunter (src/adventure/map_hunter.gd)
 	run.set_recruiting(recruits_on())   # beaten elites may join you (src/adventure/recruits.gd)
@@ -767,6 +770,7 @@ func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):
 	run.set_living_ground(ground_on() if pending_code.is_empty() else bool(pending_code.get("living_ground", false)))   # lanes that burn, freeze or flood (src/adventure/living_ground.gd)
 	run.set_gilded(gilded_on() and pending_code.is_empty())   # gilded cards and golden foes (src/adventure/gilded.gd)
 	run.set_giants(giants_on() if pending_code.is_empty() else bool(pending_code.get("giants", false)))   # giant bosses (src/adventure/giants.gd)
+	run.set_day_night(night_on() if pending_code.is_empty() else bool(pending_code.get("day_night", false)))   # day and night (src/adventure/day_night.gd), once grudge foes and giants stand
 	run.set_rival(rival_on() if pending_code.is_empty() else bool(pending_code.get("rival", false)))   # the road rival (src/adventure/road_rival.gd); before the Hunter: a road has one of them
 	run.set_hunter(hunt_on() if pending_code.is_empty() else bool(pending_code.get("hunter", false)))   # the map Hunter (src/adventure/map_hunter.gd)
 	run.set_recruiting(recruits_on())   # beaten elites may join you (src/adventure/recruits.gd)
@@ -985,6 +989,7 @@ func start_run_battle():
 	battle_effect = str(cfg.get("node_effect", ""))
 	battle_trial = str(cfg.get("trial", ""))
 	battle_portent = str(cfg.get("portent", ""))
+	battle_night = str(cfg.get("night", ""))
 	_boss_setup()
 	encounter_id = ""
 	seed_used = run.state["combat"]["seed"]
@@ -1023,6 +1028,9 @@ func _run_intro(cfg: Dictionary) -> Dictionary:
 	var portent = db.ability_source(str(cfg.get("portent", ""))) if str(cfg.get("portent", "")) != "" else null
 	if portent != null:   # a rule both sides play under (src/adventure/portents.gd), named under the VS diamond
 		out["portent"] = {"name": str(portent.get("name", "")), "text": str(portent.get("text", "")).trim_prefix("Portent. ")}
+	var dark = db.ability_source(str(cfg["night"])) if cfg.has("night") else null
+	if dark != null:   # a battle at night (src/adventure/day_night.gd)
+		out["night"] = {"name": str(dark["name"]), "text": str(dark["text"]).trim_prefix("Enemy effect. ")}
 	if cfg.has("battlefield"):   # living ground (src/engine/battlefield.gd), named in the same place
 		out["battlefield"] = {"name": str(cfg["battlefield"]["name"]), "text": str(cfg["battlefield"]["text"])}
 	return out
@@ -1039,6 +1047,8 @@ func _on_battle_done():
 	if run.current_node() != null:   # the face the map showed for this stop, so the run's story shows the same foe
 		var face = AdventureFeel.enemy_face(db, run.current_node())
 		told["foe"] = db.base_of(face) if face != "" else told["foe"]
+	if battle_night != "":
+		told["night"] = true
 	RunRecap.add_battle(run.state, told)
 	var flawless = flawless_gold() if game.winner == ME and int(game.players[ME].get("nexus_lost", 0)) == 0 and not game.fled else 0
 	if game.fled and typeof(run.state.get("combat")) == TYPE_DICTIONARY:
@@ -1174,6 +1184,7 @@ func start_config(enc, seed_value = -1):
 	battle_effect = ""
 	battle_trial = ""
 	battle_portent = ""
+	battle_night = ""
 	if seed_value < 0 and enc.has("puzzle_seed"):
 		seed_value = int(enc["puzzle_seed"])   # a puzzle always plays its own seed (Restart and TRY AGAIN too)
 	if seed_value < 0:
@@ -1345,6 +1356,13 @@ func ground_on() -> bool:
 	if not (owns_window() if ground_live == null else bool(ground_live)):
 		return false
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "living_ground"))
+
+# Day and night on the road (src/adventure/day_night.gd, setting "day_night"): the same rule, for new runs.
+var night_live = null
+func night_on() -> bool:
+	if not (owns_window() if night_live == null else bool(night_live)):
+		return false
+	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "day_night"))
 
 # Gilded cards and golden foes (setting "gilded", src/adventure/gilded.gd): like story events, only the real game
 # (or a test/tool that sets gilded_live) turns them on, and never a run started from a shared run code.
@@ -2818,6 +2836,7 @@ func update_backdrop():
 	if backdrop == null or backgrounds == null:
 		return
 	backdrop.animate = is_inside_tree() and effects_level() != "off"
+	backdrop.set_night(battle_night != "" if screen == "combat" else (screen == "adventure" and run != null and DayNight.now(run)))
 	var on = profile == null or profile.get("settings", {}).get("backgrounds", true)
 	# the adventure choice shows the chosen leg's or adventure's own picture (src/ui/adventure_picker.gd)
 	var own = backdrop_picture if screen == "choose_adventure" else ""

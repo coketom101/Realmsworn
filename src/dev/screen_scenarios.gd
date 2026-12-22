@@ -558,6 +558,32 @@ func screenshot_setup(scenario):
 			break
 		ui.portents_live = live
 		return
+	if scenario in ["day_map", "night_map", "night_preview", "night_battle", "night_camp", "night_intro"]:   # day and night
+		var live = ui.night_live
+		ui.night_live = true
+		for s in range(300, 460):
+			ui.saves.delete_run(ui.PROFILE)
+			ui.start_adventure("base:adv_frostmere", "base:starter_veyra", s)
+			if scenario == "day_map":
+				ui.show_run()
+				break
+			var stop = _walk_to_night("healer" if scenario == "night_camp" else "encounter")
+			if stop == "":
+				continue
+			if scenario in ["night_map", "night_preview"]:
+				ui.show_run()
+				if scenario == "night_preview":
+					ui.adventure_ui.open_stop_preview(stop)
+			else:
+				if scenario == "night_camp":
+					ui.run.state["nexus"] = int(ui.run.state["max_nexus"]) / 2
+				ui.run.enter(stop)
+				ui.show_run()
+				if scenario == "night_battle":
+					ui._on_confirm_mulligan()
+			break
+		ui.night_live = live
+		return
 	if scenario in ["ground_map", "ground_preview", "ground_battle", "ground_attack", "ground_full", "ground_block"]:   # living battlefields
 		var live = ui.ground_live
 		ui.ground_live = true
@@ -1946,3 +1972,18 @@ func _story_run(scenario: String):
 		ui.menus.battles_tab = "runs"
 		ui.menus.show_battles()
 		ui.menus.run_history_screen.toggle(int(ui.run_history.runs[0]["time"]))
+
+# Walks the run to where it can enter a night stop of `type` and gives that stop ("" when this road has none).
+func _walk_to_night(type) -> String:
+	var DayNight = load("res://src/adventure/day_night.gd")
+	var run = ui.run
+	for step in range(40):
+		var open = run.available_nodes()
+		if open.is_empty():
+			break
+		for id in open:
+			if str(run.node(id)["type"]) == type and DayNight.is_night(run, run.node(id)):
+				return id
+		run.state["completed"].append(open[0])
+		run.state["position"] = open[0]
+	return ""

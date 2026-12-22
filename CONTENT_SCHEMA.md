@@ -291,3 +291,9 @@ contain `=` (tier powers are built as `<id>=<tier>[=<subtype>]` by src/content/d
 
 ## The road rival (2026-12-22)
 - An adventure may carry `"rival": false`: no rival races the player on it (src/adventure/road_rival.gd). Without it, half of the 2-star and harder roads and Nightmares of 8 or more stops have one when the setting `road_rival` is on. A road with a rival has no Hunter.
+
+## Day and night (2026-12-22, src/adventure/day_night.gd)
+- foe `night: true`: only met at night (Foes.pool leaves it out). Night foes, their powers and the night effects come from tools/night_batch1.py.
+- power `node_effect.only: "night"`: an effect only night battles get, on top of the stop's own; `node_effect.tiers` [lowest, highest] = the road difficulties it is for.
+- An adventure may carry `"night": false`: it stays in daylight. Without it every road of 8 or more stops has nights when the setting `day_night` is on.
+- Run state: `night` {from, day, last, at: {stop id: column}}; a stop that met a night foe keeps its day enemy in `by_day`. Battle config: `night` = the effect's id, or "night".

@@ -79,3 +79,10 @@ Values are our own placeholders, not official Path of Champions numbers.
 - Frozen: both strike at half strength (rounded up); the fight breaks the ice and the lane is Flooded next round.
 - Flooded: what is left of the attacker's strike after its blocker flows on to the Nexus.
 - Only units that fight are touched, never the back row. The ground changes at each Round Start in the battlefield's own pattern, and the board shows what each lane turns into next.
+
+## Day and night (2026-12-22)
+- A road goes by day and night: you set out by day, night falls after 4 to 6 stops and lasts 3 stops, then 5 stops of day and 3 of night take turns. The last boss is always met by day. The map shows every night from the start, and a chip counts down to nightfall and dawn.
+- A battle at night: the enemy has more Nexus health (15% on Power Fantasy; 10% and 3% stronger units on Balanced) and one more effect, a night one. Many normal and elite stops have a night foe instead of their day foe.
+- It pays more: 15 gold for a battle, 25 for an elite, 40 for a boss, and one more option when it lets you choose a reward.
+- Resting at a camp at night is sleeping until dawn: the next stop is morning and a whole day lies ahead. Training, fusing and scouting let the night go on.
+- The Hunter, a rival's duel and an event's fight have no time of day. Not on roads under 8 stops, in the guided adventure, in a new player's first run or in the Champion Ladder.

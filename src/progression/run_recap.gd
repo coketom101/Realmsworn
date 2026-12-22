@@ -31,6 +31,9 @@ static func battle_summary(game, me, name, node_type = "", power = "") -> Dictio
 		out["breaks"] = game.tale.total(me, "breaks")
 		out["ults"] = game.tale.total(me, "ultimates")
 		out["form"] = game.tale.last_form(me)
+	if foe.has("giant"):   # a giant boss (src/engine/giant.gd) stands in the story as its own painting
+		out["pic"] = "giant:" + str(foe["giant"]["id"])
+		out["parts"] = int(foe["giant"].get("broken", 0))
 		if out["ults"] > 0:
 			out["ult"] = str(mine.get("ult", {}).get("name", ""))
 			out["ult_card"] = str(mine.get("ult", {}).get("card", ""))

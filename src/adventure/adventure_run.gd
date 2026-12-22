@@ -3056,6 +3056,7 @@ func recruit_elite() -> bool:
 	state["stats"]["cards_added"] += 1
 	state["stats"]["recruited"] = int(state["stats"].get("recruited", 0)) + 1
 	state["recruits"] = state.get("recruits", []) + [{"unit": r["unit"], "card": id, "name": r["name"], "power": r["power"]}]
+	RunStory.note(state, "recruit", {"name": db.cards[id]["name"]}, "card:" + str(r["unit"]))
 	_log("Recruited: %s of %s" % [db.cards[id]["name"], r["name"]])
 	_after_offer(offer)
 	return true

@@ -5787,3 +5787,18 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
 - Setting Settings > Gameplay "Living battlefields" (on). Run codes carry it (RunCode.FLAGS). Sims take `ground`.
 - Shots: ground_map, ground_preview, ground_battle, ground_attack, ground_full, ground_block. Tests:
   tests/suites/living_battlefields.gd, tests/test_battlefields.py; battle_fit_check and drag_check take `ground`.
+
+## The run as a story (2026-12-22, thread "Turn the end-of-run page into a story"; Thomas: "Make all the changes unless it costs me")
+- The end of a run is one comic page: up to seven painted scenes in the order they happened (setting out, the best turn,
+  the toughest foe, how it ended, and the run's biggest other moments), your Nexus along the road with the scenes'
+  numbers under the battles they happened in, and the final deck with a star on every card won on the road. A run earns
+  a name ("Veyra the Hard to Kill"). Experience and rewards stand beside it; an upright phone stacks them.
+- A lost run shows its close call and where it ended ("So close: it had 5 health left in Round 4"), and a run that paid
+  no experience has its story too. Battles > Runs opens finished runs with the same page; older runs keep their recap.
+- Best turn: the round with the most Nexus damage (and its share of the enemy Nexus), kills, level-ups, Ultimates, guard
+  breaks and parts, a little more in elite and boss fights. Toughest foe: a won battle weighed by how low your Nexus
+  got, its length and its rank; a foe that beat you once always wins.
+- Pieces: src/engine/battle_tale.gd (Combat.tale, round by round notes no rule reads; AI copies have none, a resumed
+  battle replays into the same tale), src/progression/run_story.gd (what the story says), src/ui/story_page.gd (how it is
+  drawn), src/ui/xp_results.gd (the page). Pictures the game already has; nothing was bought.
+- Shots: run_story, run_story_lost, run_story_long, run_story_history. Tests: tests/suites/run_story.gd, run_story_page.gd.

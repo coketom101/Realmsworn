@@ -17,7 +17,7 @@ extends RefCounted
 #     moment is one row in KINDS and that one call; the page needs no change.
 # KINDS row: "tag" (small caps over the scene), "title" and "text" with {words} from the note, "weight" (how likely it
 # is to make the page: 60+ always shows when there is room, below 30 only fills it), "icon" (stat_icon.gd), "tint".
-# picture: "card:<id>", "power:<id>", "relic:<id>", "adventure:<id>", "region:<name>:<1-4>" or "" (a big icon instead).
+# picture: "card:<id>", "power:<id>", "relic:<id>", "adventure:<id>", "giant:<id>", "region:<name>:<1-4>" or "" (a big icon instead).
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const RegionArt = preload("res://src/content/region_art.gd")
 const RunRecap = preload("res://src/progression/run_recap.gd")
@@ -38,17 +38,20 @@ const KINDS = {
 	# noted by the features themselves
 	"secret_boss": {"tag": "SECRET BOSS", "title": "{foe}", "text": "You found what the road was hiding, and beat it.", "weight": 78, "icon": "star", "tint": "#c79bff"},
 	"grudge": {"tag": "GRUDGE SETTLED", "title": "{foe}", "text": "It ended an earlier run of yours. Not this one.", "weight": 74, "icon": "sword", "tint": "#ff7a5a"},
+	"recruit": {"tag": "AN ENEMY JOINS", "title": "{name}", "text": "Beaten by you, then won over: it left its captain to fight for you.", "weight": 62, "icon": "unit", "tint": "#8fe0a8"},
 	"revive": {"tag": "BACK FROM DEFEAT", "title": "{foe}", "text": "It beat you once. You got up and went again.", "weight": 66, "icon": "revive", "tint": "#f08ab8"},
 	"hunter": {"tag": "THE HUNTER", "title": "{foe}", "text": "{how}", "weight": 64, "icon": "sword", "tint": "#e08a5a"},
 	"treasure": {"tag": "TREASURE WON", "title": "{name}", "text": "Yours for good, in the Treasure Vault.", "weight": 58, "icon": "gem", "tint": GOLD},
 	"golden": {"tag": "GOLDEN FOE", "title": "{foe}", "text": "Caught before it could run off with its gold.", "weight": 56, "icon": "coin", "tint": "#ffd264"},
 	"oath_kept": {"tag": "OATH KEPT", "title": "{name}", "text": "Sworn on the road, and kept to the end.", "weight": 52, "icon": "power", "tint": "#d8a8ff"},
 	"oath_broken": {"tag": "OATH BROKEN", "title": "{name}", "text": "Sworn on the road, and lost to {foe}.", "weight": 36, "icon": "power", "tint": "#e07a7a"},
+	"fusion": {"tag": "FUSED AT THE CAMP", "title": "{name}", "text": "You made one card of {a} and {b}.", "weight": 44, "icon": "card", "tint": "#ffb85a"},
 	"trial": {"tag": "TRIAL WON", "title": "{foe}", "text": "You asked for a harder fight and won it anyway.", "weight": 38, "icon": "skill", "tint": "#7fd08a"},
 	"power": {"tag": "A GREAT POWER", "title": "{name}", "text": "{text}", "weight": 34, "icon": "power", "tint": "#d8a8ff"},
 	"relic": {"tag": "RELIC FOUND", "title": "{name}", "text": "{text}", "weight": 32, "icon": "relic", "tint": "#d8a8ff"},
 	"support": {"tag": "AN ALLY JOINS", "title": "{name}", "text": "Joined your deck and stayed for the rest of the road.", "weight": 30, "icon": "unit", "tint": "#7fd08a"},
 	# read from the battles
+	"giant": {"tag": "GIANT FELLED", "title": "{foe}", "text": "You broke {parts} off it before it came down.", "weight": 66, "icon": "shield", "tint": "#ffb85a"},
 	"other_win": {"tag": "ANOTHER WAY TO WIN", "title": "{foe}", "text": "{how}", "weight": 48, "icon": "spark", "tint": "#9fb8e8"},
 	"guard": {"tag": "GUARD BROKEN", "title": "{foe}", "text": "You broke its guard {times} and left it wide open.", "weight": 42, "icon": "shield", "tint": "#ffb85a"},
 	"ultimate": {"tag": "ULTIMATE", "title": "{name}", "text": "Unleashed {times} on this road.", "weight": 31, "icon": "spark", "tint": "#80c8ff"},
@@ -98,7 +101,7 @@ static func moments(state: Dictionary, db, status := "") -> Array:
 	for m in main + ([ended] if not ended.is_empty() else []):
 		seen[m["pic"]] = true
 	for m in extras:   # a big moment in the same battle as the toughest foe is not lost to it: it shows the land instead
-		if m["weight"] >= BIG and seen.has(m["pic"]):
+		if m["weight"] >= BIG and seen.has(m["pic"]) and m["k"] != "giant":
 			m["pic"] = _land(state, db, int(m["at"]))
 	var picked = []
 	var room = MAX_SCENES - main.size() - (0 if ended.is_empty() else 1)
@@ -305,7 +308,9 @@ static func _from_battles(state, list: Array, db) -> Array:
 		if won and str(b.get("how", "")) in ["deck", "rule"]:
 			out.append(_scene("other_win", {"foe": b["name"], "how": "It ran out of cards before you ran out of patience." if b["how"] == "deck" else
 				"Beaten with its Nexus still at %d." % int(b.get("foe_left", 0))}, _foe_pic(b), i + 1))
-		if won and int(b.get("breaks", 0)) > 0:
+		if won and str(b.get("pic", "")).begins_with("giant:"):
+			out.append(_scene("giant", {"foe": b["name"], "parts": _times(int(b.get("parts", 0)), "part", "parts")}, _foe_pic(b), i + 1))
+		elif won and int(b.get("breaks", 0)) > 0:
 			out.append(_scene("guard", {"foe": b["name"], "times": _count_word(int(b["breaks"]))}, _foe_pic(b), i + 1))
 		if int(b.get("ults", 0)) > 0:
 			ults += int(b["ults"])
@@ -355,7 +360,7 @@ static func picture(db, pic: String) -> String:
 			return str(db.art_file(id)) if db.cards.has(id) else ""
 		"region":
 			return RegionArt.find(id.get_slice(":", 0), int(id.get_slice(":", 1)))
-		"power", "relic", "adventure", "item", "background":
+		"power", "relic", "adventure", "item", "background", "giant":
 			return ArtFolder.find(kind + "s", id)
 	return ArtFolder.find(kind, id)
 
@@ -379,7 +384,7 @@ static func final_deck(state, db) -> Array:
 			n[id] = int(n.get(id, 0)) + 1
 	var ids = n.keys()
 	ids.sort_custom(func(a, b): return [int(db.cards[a].get("cost", 0)), str(db.cards[a]["name"]), a] < [int(db.cards[b].get("cost", 0)), str(db.cards[b]["name"]), b])
-	return ids.map(func(id): return {"id": id, "n": n[id], "new": not began.has(db.base_of(id))})
+	return ids.map(func(id): return {"id": id, "n": n[id], "new": not began.has(db.base_of(id)) or db.cards[id].get("fused", "") != ""})
 
 # ---------- the name the run earned ----------
 static func epithet(state, db, status := "") -> String:

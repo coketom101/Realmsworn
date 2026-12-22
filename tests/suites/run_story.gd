@@ -83,6 +83,18 @@ func test_notes_become_scenes_by_weight():
 	check(JSON.parse_string(JSON.stringify(st)) != null, "the notes are JSON-safe")
 	completed = true
 
+func test_giants_and_recruits_have_scenes():
+	var giant = _battle("Hrimnar", {"type": "miniboss", "pic": "giant:hrimnar", "parts": 2})
+	var st = _state([giant, _battle("Boss", {"type": "boss", "low": 2, "taken": 18, "left": 2})])
+	RunStory.note(st, "recruit", {"name": "Elite Recruit"}, "card:base:recruit")
+	var s = RunStory.moments(st, db)
+	check(_one(s, "giant").get("text", "").contains("2 parts") and RunStory.picture(db, _one(s, "giant")["pic"]) != "", "a giant as its own painting: " + str(_one(s, "giant")))
+	check(_one(s, "recruit").get("title", "") == "Elite Recruit", "a captain that changed sides")
+	# the giant was the toughest foe too: one scene, not two
+	s = RunStory.moments(_state([giant]), db)
+	check(_one(s, "toughest").get("pic", "") == "giant:hrimnar" and _one(s, "giant").is_empty(), "never drawn twice")
+	completed = true
+
 func test_every_kind_is_complete():
 	for k in RunStory.KINDS:
 		var row = RunStory.KINDS[k]

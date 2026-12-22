@@ -77,6 +77,7 @@ func test_roster_and_adventure_pick_filter_on_screen():
 	check(shown.size() > 0 and shown.size() < all, "skill level filter on the roster: %d" % shown.size())
 	ui.menus.set_champion_filters("", "", "", "")
 	ui.menus.show_champions("base:champ_veyra")
+	ui.menus._on_champion_tab("base:champ_veyra", "gameplan")   # (it opens on the showroom)
 	var root: Node = ui
 	var tags = root.find_child("ProfileTags", true, false)
 	check(tags != null and tags.get_child_count() >= 1 and root.find_child("OverviewBoxes", true, false) != null, "the champion page shows playstyle and skill level (boxes) and themes (tags)")

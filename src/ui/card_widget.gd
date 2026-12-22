@@ -29,6 +29,7 @@ const Motifs = preload("res://src/ui/art_motifs.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const ArtPack = preload("res://src/content/art_pack.gd")
 const FrameAccents = preload("res://src/ui/frame_accents.gd")
+const CardFrame = preload("res://src/ui/card_frame.gd")   # the frame of each region and the trim of each rarity
 const GildedLook = preload("res://src/ui/gilded_look.gd")   # Gilded copies (src/adventure/gilded.gd)
 const KeywordFx = preload("res://src/ui/keyword_fx.gd")
 const CardShine = preload("res://src/ui/card_shine.gd")
@@ -176,6 +177,7 @@ func setup(card_info, card_mark = "none", is_compact = false):
 	wide = tile and info.get("full_art", false)
 	text = ""
 	flat = true
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS   # the frame pictures shrink a lot on small cards
 	for st in ["normal", "hover", "pressed", "focus", "disabled", "hover_pressed"]:
 		add_theme_stylebox_override(st, _EMPTY_BOX)   # medallion cards have open corners: no theme box may show there
 	focus_mode = Control.FOCUS_NONE
@@ -509,25 +511,36 @@ func _draw_tile():
 			var g = 8 - i * 2
 			draw_style_box(_rounded(Color(0, 0, 0, 0), Color(glow, 0.12 + 0.09 * i), g, radius + 4), frame_r.grow(g))
 	draw_style_box(_rounded(Color(0, 0, 0, 0), Color(0, 0, 0, 0.5), 6, radius + 2), Rect2(frame_r.position + Vector2(2, 4), frame_r.size))
-	draw_style_box(_rounded(Color("#0a0f26"), Color(0, 0, 0, 0), 0, radius), frame_r)
+	# the dark edge round the picture as a ring (the picture always fills its own rect)
+	draw_style_box(_rounded(Color(0, 0, 0, 0), Color("#0a0f26"), int(ceil(3.0 * s)) + 2, radius), frame_r)
 	var art = frame_r.grow(-3.0 * s)
 	_draw_tile_art(art)
 	KeywordFx.draw(self, art, fx_styles, "over", t, _fx_seed)
 	_tile_words(art, s)
-	# Frame: bright steel for units, a gold double rim for champions, the type colour for landmarks.
-	var rim = Color("#c9d2ee") if _kind() == "unit" else frame
-	draw_style_box(_rounded(Color(0, 0, 0, 0), Color("#1a2040"), int(round(4.0 * s)), radius), frame_r)
-	draw_style_box(_rounded(Color(0, 0, 0, 0), Color(rim, 0.95), int(round((2.0 if not champ else 2.5) * s)), radius), frame_r)
-	draw_style_box(_rounded(Color(0, 0, 0, 0), Color(1, 1, 1, 0.16), 1, max(2, radius - 3)), frame_r.grow(-3.0 * s))
-	if champ:
-		draw_style_box(_rounded(Color(0, 0, 0, 0), Color(frame, 0.6), 1, max(2, radius - 4)), frame_r.grow(-4.5 * s))
-	if wide:
-		_lane_trim(frame_r, s, rim, champ)
+	# Frame: the region's own with the rarity's trim (card_frame.gd). Until its picture is in: bright steel for units, a gold double rim for champions, the type colour for landmarks.
+	var framed = _frame_pictures()
+	if framed:
+		var q = CardFrame.tile_scale(frame_r, 5.4 * s)
+		# the trim lies under the region's band here: on so narrow a frame it would hide it, and its inner edge still shows
+		CardFrame.draw(self, frame_refs[1], frame_r, q, "tile")
+		CardFrame.draw(self, frame_refs[0], frame_r, q, "tile")
+	else:
+		var rim = Color("#c9d2ee") if _kind() == "unit" else frame
+		draw_style_box(_rounded(Color(0, 0, 0, 0), Color("#1a2040"), int(round(4.0 * s)), radius), frame_r)
+		draw_style_box(_rounded(Color(0, 0, 0, 0), Color(rim, 0.95), int(round((2.0 if not champ else 2.5) * s)), radius), frame_r)
+		draw_style_box(_rounded(Color(0, 0, 0, 0), Color(1, 1, 1, 0.16), 1, max(2, radius - 3)), frame_r.grow(-3.0 * s))
+		if champ:
+			draw_style_box(_rounded(Color(0, 0, 0, 0), Color(frame, 0.6), 1, max(2, radius - 4)), frame_r.grow(-4.5 * s))
+		if wide:
+			_lane_trim(frame_r, s, rim, champ)
 	KeywordFx.draw(self, frame_r, fx_styles, "frame", t, _fx_seed)
 	var top = stats_top()
 	var stat_y = frame_r.position.y if top else frame_r.end.y
 	var icon_y = frame_r.end.y if top else frame_r.position.y
 	var r = tile_badge_r()
+	if framed and not champ and int(info.get("countdown", -1)) < 0:
+		# the rarity's gem in its mount, between Power and Health
+		CardFrame.draw_mount(self, frame_refs[1], Vector2(frame_r.get_center().x, stat_y), 0.30 * s, top)
 	if champ:
 		# a champion's crest sits between its stats, with a gold pip under it for each level it has gained
 		var crest = Vector2(frame_r.get_center().x, stat_y + 4.0 * s)
@@ -1737,6 +1750,7 @@ static func _hold(node, key, tex):
 
 # Waits for every picture being decoded and hands them to their cards (tests, screenshots).
 static func finish_art():
+	CardFrame.finish()
 	while not _jobs.is_empty():
 		var busy = false
 		for key in _jobs:
@@ -1967,7 +1981,8 @@ static func _rounded(bg, border, width, radius):
 # the lower picture, the keyword on a pill under it, the rules text below and Power/Health plates in the bottom
 # corners; spells, equipment and landmarks show their picture in a round medallion over a steel body, a strip
 # under the orb holds the type's sign, and a dark panel in the type's colour holds name, type pill and text.
-# A rarity gem sits on the bottom edge of every card. Only the layout follows astralab; every shape is our own.
+# Since 2026-12-22 the rim is the region's own frame with the rarity's trim over it (card_frame.gd); the plain rim and
+# the gem on the bottom edge described here stand in while its picture loads. Only the layout follows astralab; every shape is our own.
 const ORB_AT = Vector2(0.115, 0.11)   # the cost orb's centre, times the card's width
 const ORB_R = 0.125
 const PLATE_W = 0.27                  # Power and Health plates, times the width
@@ -2086,6 +2101,16 @@ func _layout_astral(w, h, s, scale_t):
 	text_label.position = Vector2(margin, text_top)
 	text_label.size = Vector2(tw, max(8.0, min(bottom, h - 2.0) - text_top + 2.0))
 
+# The pictures of this card's frame and of its rarity's trim: [frame, trim], kept here for as long as the card shows
+# them. False (and the plain rim is drawn) until both are in.
+var frame_refs = [null, null]
+
+func _frame_pictures() -> bool:
+	var body = CardFrame.texture(CardFrame.name_of(info), self)
+	var trim = CardFrame.texture("rarity_" + CardFrame.rarity_of(info), self)
+	frame_refs = [body, trim] if body != null and trim != null else [null, null]
+	return frame_refs[0] != null
+
 func _draw_astral(rect: Rect2):
 	if astral.is_empty():
 		return
@@ -2099,14 +2124,16 @@ func _draw_astral(rect: Rect2):
 		# a ring, not a filled box: the card's own body hides the middle (UI pass 11: each overlapping hand card
 		# painted its whole area twice more for a 5 px edge)
 		draw_style_box(_rounded(Color(0, 0, 0, 0), Color(0, 0, 0, 0.45), 8, radius + 2), Rect2(3, 5, w, h))
+	_frame_pictures()
 	if windowed():
 		_draw_windowed_body(rect, frame, s, radius)
 	else:
 		_draw_full_art_body(rect, champ, s, radius)
-	if str(info.get("frame_accent", "")) != "":   # faction borders (src/ui/frame_accents.gd)
+	var framed = frame_refs[0] != null
+	if not framed and str(info.get("frame_accent", "")) != "":   # faction borders (src/ui/frame_accents.gd)
 		FrameAccents.draw(self, str(info["frame_accent"]), rect, s)
 	if GildedLook.is_on(info):   # a Gilded copy's gold rim
-		GildedLook.draw_card(self, rect, s, windowed(), medallion()[0].y + medallion()[1] * 0.42 if windowed() else 0.0)
+		GildedLook.draw_card(self, rect, s, windowed(), medallion()[0].y + medallion()[1] * 0.42 if windowed() else 0.0, framed)
 	# the name in big capitals, one line or two
 	var name_col = Color("#fbf3df") if not champ else Color("#fff1c8")
 	var name = str(info.get("name", "")).to_upper()
@@ -2156,12 +2183,13 @@ func _draw_astral(rect: Rect2):
 			col = UITheme.good()
 		var label = ("+%d" % int(info["health"])) if windowed() and int(info["health"]) > 0 else str(info["health"])
 		_stat_plate(plate, false, Color("#e2464f").lerp(Color("#ff7a5a"), stat_pop), Color("#8c1424"), label, col, stat_pop)
-	# rarity gem on the bottom edge
-	var rarity = "champion" if champ else str(info.get("rarity", "common"))
-	var gem_c = Vector2(w / 2, h - 0.02 * w)
-	_diamond(gem_c, 0.06 * w, 0.042 * w, Color(0.02, 0.03, 0.08, 0.95))
-	_diamond(gem_c, 0.045 * w, 0.03 * w, RARITY_GEMS.get(rarity, RARITY_GEMS["common"]))
-	draw_colored_polygon(PackedVector2Array([gem_c + Vector2(-0.045 * w, 0), gem_c + Vector2(0, -0.03 * w), gem_c + Vector2(0.045 * w, 0)]), Color(1, 1, 1, 0.3))
+	# rarity gem on the bottom edge (the frame's trim brings its own, in its mount)
+	if not framed:
+		var rarity = "champion" if champ else str(info.get("rarity", "common"))
+		var gem_c = Vector2(w / 2, h - 0.02 * w)
+		_diamond(gem_c, 0.06 * w, 0.042 * w, Color(0.02, 0.03, 0.08, 0.95))
+		_diamond(gem_c, 0.045 * w, 0.03 * w, RARITY_GEMS.get(rarity, RARITY_GEMS["common"]))
+		draw_colored_polygon(PackedVector2Array([gem_c + Vector2(-0.045 * w, 0), gem_c + Vector2(0, -0.03 * w), gem_c + Vector2(0.045 * w, 0)]), Color(1, 1, 1, 0.3))
 	if dim:
 		draw_style_box(_rounded(Color(0, 0, 0, 0.38), Color(0, 0, 0, 0), 0, radius), rect)
 
@@ -2266,7 +2294,9 @@ func _draw_full_art_body(rect: Rect2, champ: bool, s: float, radius: float):
 	var h = size.y
 	var metal = METALS["champion" if champ else "unit"]
 	# the dark edge round the picture as a ring (the picture always fills its own rect, _draw_art)
-	draw_style_box(_rounded(Color(0, 0, 0, 0), Color("#0a0f26"), int(ceil(3.0 * s)) + 2, radius), rect)
+	var framed = frame_refs[0] != null
+	if not framed:
+		draw_style_box(_rounded(Color(0, 0, 0, 0), Color("#0a0f26"), int(ceil(3.0 * s)) + 2, radius), rect)
 	_draw_art(rect.grow(-3.0 * s))
 	# a dark veil rises behind the name and text so they read over any picture
 	var vt = astral["block_top"] - 26.0 * s
@@ -2277,7 +2307,12 @@ func _draw_full_art_body(rect: Rect2, champ: bool, s: float, radius: float):
 		PackedColorArray([Color(VEIL, 0.0), Color(VEIL, 0.0), Color(VEIL, 0.82), Color(VEIL, 0.82)]))
 	draw_polygon(PackedVector2Array([Vector2(x0, vm), Vector2(x1, vm), Vector2(x1, h - 3.0 * s), Vector2(x0, h - 3.0 * s)]),
 		PackedColorArray([Color(VEIL, 0.82), Color(VEIL, 0.82), Color(VEIL, 0.95), Color(VEIL, 0.95)]))
-	# the metal rim: a bright outer line, the metal band and a dark inner line
+	if framed:
+		CardFrame.draw(self, frame_refs[0], rect, w / 512.0)
+		CardFrame.draw(self, frame_refs[1], rect, w / 512.0)
+		_draw_tab(CardFrame.TRIM[CardFrame.rarity_of(info)], champ, s)
+		return
+	# (while the frame's picture loads) the metal rim: a bright outer line, the metal band and a dark inner line
 	var bw = max(2.0, 3.4 * s)
 	draw_style_box(_rounded(Color(0, 0, 0, 0), metal.darkened(0.35), int(round(bw)), radius), rect)
 	draw_style_box(_rounded(Color(0, 0, 0, 0), metal, int(round(bw * 0.6)), radius), rect.grow(-bw * 0.2))
@@ -2351,9 +2386,18 @@ func _draw_windowed_body(rect: Rect2, frame: Color, s: float, radius: float):
 	var bt = c.y + r * 0.42
 	var steel_top = STEEL.lerp(frame, 0.10)
 	var steel_bot = STEEL_DARK.lerp(frame, 0.12)
+	var framed = frame_refs[0] != null
+	if framed:   # the body is filled with the region's own material
+		var fills = CardFrame.body(CardFrame.name_of(info))
+		steel_top = fills[0].lerp(frame, 0.06)
+		steel_bot = fills[1].lerp(frame, 0.06)
 	# the strip under the cost orb and the body below the medallion
 	var strip = Rect2(0.02 * w, ORB_AT.y * w, 0.17 * w, bt - ORB_AT.y * w + radius)
 	_shaded(round_rect_points(strip, 4.0 * s), steel_top.lightened(0.08), steel_top, strip.position.y, strip.end.y)
+	if framed:
+		var edge = round_rect_points(strip, 4.0 * s)
+		edge.append(edge[0])
+		draw_polyline(edge, steel_bot, max(1.0, 1.6 * s), true)
 	var body = Rect2(0, bt, w, h - bt)
 	draw_style_box(_rounded(Color(0, 0, 0, 0.45), Color(0, 0, 0, 0), 0, radius + 2), Rect2(body.position + Vector2(3, 5), body.size))
 	_shaded(round_rect_points(body, radius), steel_top, steel_bot, bt, h)
@@ -2361,18 +2405,25 @@ func _draw_windowed_body(rect: Rect2, frame: Color, s: float, radius: float):
 	body_line.append(body_line[0])
 	draw_polyline(body_line, Color(0, 0, 0, 0.55), max(1.0, 1.2 * s), true)
 	_body_pattern(Rect2(0, bt + 4.0 * s, w, h - bt - 8.0 * s), Color(1, 1, 1, 1))
+	if framed:
+		CardFrame.draw(self, frame_refs[0], body, w / 512.0, "body")
 	# the medallion: a steel ring with the type's colour inside and four studs, the picture cut round
 	draw_circle(c + Vector2(0, 2.0 * s), r + ring + 1.0, Color(0, 0, 0, 0.45))
 	var ring_pts = PackedVector2Array()
 	for i in range(48):
 		ring_pts.append(c + Vector2.from_angle(TAU * i / 48.0) * (r + ring))
-	_shaded(ring_pts, steel_top.lightened(0.25), steel_bot, c.y - r - ring, c.y + r + ring)
+	if not framed:
+		_shaded(ring_pts, steel_top.lightened(0.25), steel_bot, c.y - r - ring, c.y + r + ring)
 	_draw_round_art(c, r)
+	if framed:
+		CardFrame.draw_ring(self, frame_refs[0], c, r + ring)
+		CardFrame.draw_ring(self, frame_refs[1], c, r + ring)
 	draw_arc(c, r, 0, TAU, 64, Color(frame, 0.95), max(1.2, 1.7 * s), true)
-	draw_arc(c, r + ring, 0, TAU, 64, Color(0, 0, 0, 0.5), max(1.0, 1.1 * s), true)
-	draw_arc(c, r + ring - 1.0, PI * 1.05, PI * 1.6, 24, Color(1, 1, 1, 0.35), 1.0, true)
-	for a in [PI * 0.25, PI * 0.75, PI * 1.25, PI * 1.75]:
-		_diamond(c + Vector2.from_angle(a) * (r + ring * 0.5), ring * 0.42, ring * 0.42, Color(frame.lightened(0.3), 0.95))
+	if not framed:
+		draw_arc(c, r + ring, 0, TAU, 64, Color(0, 0, 0, 0.5), max(1.0, 1.1 * s), true)
+		draw_arc(c, r + ring - 1.0, PI * 1.05, PI * 1.6, 24, Color(1, 1, 1, 0.35), 1.0, true)
+		for a in [PI * 0.25, PI * 0.75, PI * 1.25, PI * 1.75]:
+			_diamond(c + Vector2.from_angle(a) * (r + ring * 0.5), ring * 0.42, ring * 0.42, Color(frame.lightened(0.3), 0.95))
 	if _type() == "spell":
 		_keystone(Vector2(c.x, c.y - r - ring + 1.0 * s), frame)
 	else:
@@ -2384,6 +2435,9 @@ func _draw_windowed_body(rect: Rect2, frame: Color, s: float, radius: float):
 	var fill = frame.darkened(0.78).lerp(Color("#0a0f26"), 0.25)
 	draw_style_box(_rounded(Color(fill, 0.98), Color(UITheme.GOLD, 0.8), max(1, int(round(1.1 * s))), int(round(4.0 * s))), pr)
 	draw_style_box(_rounded(Color(0, 0, 0, 0), Color(frame, 0.4), 1, int(round(3.0 * s))), pr.grow(-2.5 * s))
+	if framed:
+		CardFrame.draw(self, frame_refs[1], body, w / 512.0, "body")
+		return
 	for x in [pr.position.x + 1.0 * s, pr.end.x - 1.0 * s]:
 		_star(Vector2(x, pr.position.y + 1.0 * s), 4.0 * s, UITheme.GOLD)
 

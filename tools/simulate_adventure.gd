@@ -42,6 +42,10 @@ extends SceneTree
 # this road that ended `wins` runs before (default 1), holding an epic universal power for each win (at most two). It
 # stands in for a normal battle, as on another road; home = the final boss itself carries the grudge. Its battles count
 # as stop type "grudge" in the "rounds" and "lost kind" lines, so they compare with the normal elites and bosses.
+# "live" plays with everything the real game has on by default (LIVE: add a new feature there): Ultimates, Chains, Portents,
+# the Hunter, giant bosses, recruited elites, card fusion, perfect timing, stories, gilded cards and golden foes ("gilded"
+# alone turns just those on), Deck Bonds, and a grudge foe (an elite that won once) in half of the runs. Use it for every
+# "how hard is the game now" question (tools/balance_recheck.py); leave it out to compare one feature with none.
 # "spread" gives every champion its own run seeds (maps, foes and rolls differ per champion; see run_seed).
 # route=safe|greedy|smart walks the map by stop type instead of at random (does the route matter?).
 # "variety" prints per stop type how many battles were against an enemy (foe or enemy deck) already met earlier in the
@@ -113,8 +117,15 @@ func _taps(g, args) -> Array:
 		var roll = hand.randi_range(0, 99)
 		return 2 if roll < odds[0] else 1 if roll < odds[0] + odds[1] else 0)
 
+# What "live" stands for (the grudge foe is added per run, _add_grudge).
+const LIVE = ["heroics", "portents", "rival", "hunter", "stories", "gilded", "ground", "bonds", "giants", "recruit", "fuse", "timing", "laststand", "missions"]
+
 func _initialize():
 	var args = OS.get_cmdline_user_args()
+	if args.has("live"):
+		for f in LIVE:
+			if not args.has(f):
+				args.append(f)
 	var runs = int(args[0]) if args.size() > 0 else 20
 	var db = CardDB.new()
 	db.load_pack("res://content/base")
@@ -376,6 +387,10 @@ func _initialize():
 				if a.begins_with("missions="):
 					run.set_missions(true)
 					_give_missions(run, a.substr(9))
+			if args.has("gilded"):
+				run.set_gilded(true)   # gilded cards and golden foes (src/adventure/gilded.gd)
+			if args.has("live") and ("%d|sim_live" % int(run.state.get("seed", 0))).md5_text().substr(0, 7).hex_to_int() % 2 == 0:
+				_add_grudge(run, "elite")   # a grudge foe comes back in about half of the runs that can meet one
 			for a in args:
 				if a.begins_with("grudge="):
 					_add_grudge(run, a.substr(7))
@@ -442,8 +457,9 @@ func _initialize():
 							for a in args:   # try numbers: heroics_nexus=<percent>, heroics_power=<percent> (AdventureRun.HEROICS_ANSWER)
 								for k in ["nexus", "power"]:
 									if a.begins_with("heroics_%s=" % k):
-										for row in AdventureRun.HEROICS_ANSWER.values():
-											row[k] = int(a.get_slice("=", 1))
+										for setting in AdventureRun.HEROICS_ANSWER.values():
+											for row in setting.values():
+												row[k] = int(a.get_slice("=", 1))
 						if args.has("laststand"):
 							for a in args:
 								for k in ["might", "draw"]:

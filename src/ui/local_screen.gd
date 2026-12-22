@@ -1,6 +1,7 @@
 extends RefCounted
 # Play local: any two decks against each other, vs the AI (with a difficulty and style) or hotseat
 # (you play both sides on one screen). Decks are picked from searchable tiles, or left as a random deck.
+const Heroics = preload("res://src/engine/heroics.gd")
 const LazyList = preload("res://src/ui/lazy_list.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const Vocab = preload("res://src/content/vocabulary.gd")
@@ -465,6 +466,10 @@ func build_config(seed_used):
 	var names = [ui.db.decks[chosen[0]].get("name", chosen[0]), ui.db.decks[chosen[1]].get("name", chosen[1])]
 	var cfg = {"name": "%s vs %s" % names, "player": {"deck": chosen[0]},
 		"enemy": {"deck": chosen[1], "personality": style, "ai_level": level}, "hotseat": mode == "hotseat", "source": "local"}
+	if ui.heroics_on():   # Ultimates and chains for both sides (src/engine/heroics.gd)
+		for side in ["player", "enemy"]:
+			cfg[side]["ultimate"] = Heroics.ultimate_of_deck(ui.db, cfg[side])
+			cfg[side]["chains"] = Heroics.chains()
 	return cfg
 
 func start():

@@ -5486,3 +5486,24 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
 - Camp: a healer stop is one choice of three. Rest (as before), Train (upgrade a card, now with every power setting)
   or Scout (the next boss starts with 20% less Nexus and the map shows the road to it).
 - Tests: tests/suites/run_bar.gd, healer_train.gd.
+
+## UI overhaul, part 4: the battle, Ultimates and Chains (2026-12-22, same thread)
+- Battle screen: each side has a hero in the left column (src/ui/hero_panel.gd: painting, name plate, Nexus gem; yours
+  shows the levelled painting once your champion levels), the menu buttons open the top bar, and the table is one open
+  pane of dark glass lit in both sides' colours towards a line of light (battle_table.gd, centre_line.gd). Upright
+  phones: the enemy's hero top left, yours bottom left.
+- Ultimates (src/engine/heroics.gd): your champion charges one huge move by playing its own way (six playstyles x a
+  twist per region); the round button bottom right (key R; on touch the first tap explains, the second lets go). Boss
+  stops have one too, shown on their portrait and warned about in the battle bar when it is ready.
+- Chains: the third card of a round draws 1, the fifth refills 3 mana and gives allies +1|+1 this round. Marks under
+  your mana. Every enemy has chains as well. Thomas knows them as "Momentum", which is a keyword already.
+- Setting "Ultimates and Chains" (`heroics`, on; real game only, main.heroics_live for tests and tools). A battle keeps
+  what it started with (run.state.combat.heroics).
+- Animation: UltimateUI.steps adds the cut-in, the chain call and the "ready" burst to BattleFx.plan; record with
+  tools/anim_frames.gd `ultimate`. Shots: scenarios heroics, heroics_ready, heroics_boss.
+- Versus page: halves stacked on upright phones, names sized to fit, bigger paintings.
+- Enemies answer (Thomas: raise the enemies, never lower the player): with Ultimates and Chains on, the enemy Nexus and
+  the enemy's stats and effects grow by AdventureRun.HEROICS_ANSWER (normal roads 20% and 10%, Nightmares 15% and 8%),
+  scaled by the powers that count for the run (full from HEROICS_FULL_AT), so a brand-new champion starts against the
+  same enemies as before. Sims: `heroics` (+ `heroics_nexus=`, `heroics_power=`); docs/balance/heroics_2026-12-22.md.
+- Tests: tests/suites/heroics.gd, poc_battle_layout.gd; tools/battle_fit_check.gd takes `heroics`.

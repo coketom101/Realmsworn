@@ -3,6 +3,7 @@ extends RefCounted
 # that tools/anim_frames.gd and the recording tools animate. Moved out of src/ui/main.gd (refactor, 2026-12-11) so
 # the game itself never parses them: main.screenshot_setup() and main.fx_demo_step() load this file on first use
 # and forward here. `ui` is the running main.gd; main's constants and preloads are read as Main.<NAME>.
+const Heroics = preload("res://src/engine/heroics.gd")
 const Main = preload("res://src/ui/main.gd")
 
 var ui
@@ -15,6 +16,14 @@ func fx_demo_step(n):
 	var pace = ui.playback_speed()
 	ui.profile["settings"]["enemy_pace"] = "instant"
 	match n:
+		50:   # your Ultimate (heroics_ready scenario)
+			ui._do({"type": "ultimate", "player": ui.ME})
+		51:   # the card that makes a chain of three
+			for a in ui.game.legal_actions(ui.ME):
+				if a["type"] == "play":
+					ui.game.players[ui.ME]["counters"]["cards_played_round"] = 2
+					ui._do(a)
+					break
 		30:   # the boss crosses into its second phase (boss_phase scenarios, tools/anim_frames.gd boss/boss_late)
 			ui.game.players[ui.FOE]["nexus"] = ui.game.players[ui.FOE]["max_nexus"] / 2 + 1
 			ui.game.damage_nexus(ui.FOE, 2)
@@ -449,6 +458,33 @@ func screenshot_setup(scenario):
 		"combat":
 			ui.start_game("base:enc_hours", 21)
 			ui._on_confirm_mulligan()
+		"heroics", "heroics_ready", "heroics_boss":   # Ultimates and chains on a table with units on both sides
+			ui.heroics_live = true
+			var hc = {"name": "The Ashen Judge", "player": {"deck": "base:starter_veyra"}, "enemy": {"deck": "base:starter_orla", "personality": "control"}}
+			for side in ["player", "enemy"]:
+				hc[side]["ultimate"] = Heroics.ultimate_of_deck(ui.db, hc[side])
+				hc[side]["chains"] = Heroics.chains()
+			ui.profile["settings"]["enemy_pace"] = "instant"
+			ui.start_config(hc, 21)
+			for p in range(2):
+				ui.game.apply({"type": "mulligan", "player": p, "indices": []})
+			for id in ["base:veyra", "base:recruit", "base:recruit"]:
+				ui.game.summon(ui.ME, id)
+				ui.game.summon(ui.FOE, "base:recruit")
+			ui.game.events.clear()
+			for p in range(2):
+				ui.game.players[p]["ult"]["points"] = 62 if p == 0 else 45
+			ui.game.players[ui.ME]["counters"]["cards_played_round"] = 2
+			if scenario != "heroics":
+				ui.game.players[ui.ME]["ult"]["points"] = 100
+				ui.game.players[ui.FOE]["ult"]["points"] = 100
+			ui.game.priority = ui.ME
+			ui.fx_seen = ui.game.fx.size()
+			ui._refresh()
+			if scenario == "heroics_boss":
+				ui.ai_enabled = false
+				ui.game.priority = ui.FOE
+				ui._do({"type": "ultimate", "player": ui.FOE})
 		"stack":
 			# spells waiting on the stack: the enemy's bolt at one of your units, your answer on top of it
 			ui.start_game("base:enc_hours", 21)

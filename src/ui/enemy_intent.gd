@@ -53,6 +53,9 @@ static func summary(game, side) -> Dictionary:
 	if game == null or game.phase in ["over", "mulligan"]:
 		return {}
 	var out = {}
+	var u = game.players[side].get("ult", {})
+	if not u.is_empty() and not u["used"] and int(u["points"]) >= int(u["need"]):
+		out["ultimate"] = {"name": str(u["name"]), "text": str(u["text"])}   # charged: it can come at any moment
 	var re = round_end(game, side)
 	if not re.is_empty():
 		out["round_end"] = re
@@ -68,6 +71,8 @@ static func summary(game, side) -> Dictionary:
 static func chip_text(s) -> String:
 	if s.is_empty():
 		return ""
+	if s.has("ultimate"):
+		return "ULTIMATE READY: %s" % str(s["ultimate"]["name"]).to_upper()
 	var first = ""
 	var count = 0
 	for key in ["round_end", "next_round"]:
@@ -85,6 +90,9 @@ static func chip_text(s) -> String:
 # The full list for the hover box and the inspect panel.
 static func describe(s) -> String:
 	var lines = []
+	if s.has("ultimate"):
+		lines.append("The enemy's Ultimate is ready:")
+		lines.append("  %s: %s" % [s["ultimate"]["name"], s["ultimate"]["text"]])
 	var heads = {"round_end": "At the end of this round:", "next_round": "At the start of next round:"}
 	for key in ["round_end", "next_round"]:
 		if s.has(key):

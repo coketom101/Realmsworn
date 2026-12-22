@@ -162,7 +162,7 @@ static func bolt_kind(steps, uid) -> String:
 
 static func duration_of(anim) -> float:
 	return {"finisher": 1.7, "flawless": 1.4, "swift": 1.4, "callout": 1.1, "combo": 0.9, "keyword": 1.0, "bolt": 0.5, "zap": 0.5, "tag": 1.1, "pile": 1.4,
-		"lift": 0.95, "hand_buff": 1.1, "everywhere": 1.3}.get(anim, 0.5)
+		"lift": 0.95, "hand_buff": 1.1, "everywhere": 1.3, "ultimate": 1.3, "ult_ready": 0.6, "chain": 1.0}.get(anim, 0.5)
 
 # ---------- play side ----------
 

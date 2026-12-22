@@ -524,6 +524,11 @@ func _hard_main(c, p):
 		var sm = _simulate(c, p, {"type": "move", "player": p})
 		if sm != null:
 			options.append({"action": {"type": "move", "player": p}, "score": evaluate(sm, p) - base})
+	var ult = _ultimate_option(c, p)
+	if ult != null:
+		var su = _simulate(c, p, ult["action"])
+		if su != null:
+			options.append({"action": ult["action"], "score": max(evaluate(su, p) - base, 0.5 * ult["score"])})
 	if can_attack:
 		var att = _best_attack(c, p)
 		if att != null:
@@ -797,6 +802,9 @@ func _best_play(c, p) -> Variant:
 		var info = c.card(c.players[p]["hand"][a["index"]])
 		plays.append({"action": a, "score": _score_action(c, p, info, a)})
 	var mv = _move_option(c, p)
+	var ult = _ultimate_option(c, p)
+	if ult != null and (mv == null or ult["score"] >= mv["score"]):
+		mv = ult
 	if plays.is_empty():
 		return mv
 	var planning = difficulty != "easy" and c.phase == "main" and c.stack.is_empty() and c.priority == p
@@ -820,6 +828,24 @@ func _move_option(c, p) -> Variant:
 	var mv = c.move_of(p)
 	var v = _score_list(c, p, mv.get("effects", []), -1, [], c.move_source(p)["uid"]) - 0.25 * float(mv.get("cost", 0))
 	return {"action": {"type": "move", "player": p}, "score": v, "rank": v}
+
+# The side's Ultimate (Combat.can_ultimate, src/engine/heroics.gd): {action, score, rank}, or null while it should
+# wait. It comes once a battle, so it is kept until it does real work, and a Rally in it is kept until the attack is
+# spent.
+const ULTIMATE_MIN = 3.5
+func _ultimate_option(c, p) -> Variant:
+	if not c.can_ultimate(p):
+		return null
+	var effects = c.players[p]["ult"]["effects"]
+	if effects.any(func(e): return e["op"] == "rally"):
+		if c.players[p]["attack_token"] or not c.players[p]["board"].any(func(u): return c.can_be_attacker(u)):
+			return null
+	if effects.any(func(e): return e["op"] == "refill_mana") and c.players[p]["mana"] > 3 and not c.players[p]["hand"].is_empty():
+		return null   # spend the mana first
+	var v = _score_list(c, p, effects, -1, [], -1)
+	if v < ULTIMATE_MIN and c.players[p]["nexus"] > 6:
+		return null
+	return {"action": {"type": "ultimate", "player": p}, "score": v, "rank": v}
 
 # A play's heuristic score; a replace play pays for the unit or landmark it obliterates.
 func _score_action(c, p, info, a):

@@ -62,25 +62,22 @@ func setup(round_value, fight_on):
 	custom_minimum_size.y = 2
 	return self
 
-# PoC layout (2026-12-08): a gold rod in a dark groove across the framed field (battle_table.gd carries it on to the
-# screen's edges), a glint running along it, and the round number above its left end.
+# UI overhaul part 4: a thin line of light that fades out at both ends, and the round in a small pill at its left.
 func _draw():
 	var y = size.y / 2
 	var w = size.x
-	var gold = Color("#d9ad5c").lerp(tint, 0.15)
+	var col = Color("#ffe0a0").lerp(tint, 0.25)
 	if lit:
-		gold = gold.lerp(UITheme.GOLD_BRIGHT, 0.4)
-	var t = 4.0 if size.x > 900 else 3.0
-	draw_line(Vector2(0, y), Vector2(w, y), Color("#2a1d0d"), t + 4)
-	draw_line(Vector2(0, y), Vector2(w, y), gold.darkened(0.15), t)
-	draw_line(Vector2(0, y - t * 0.3), Vector2(w, y - t * 0.3), Color(1.0, 0.89, 0.65, 0.55), 1.0)
-	if lit:
-		draw_line(Vector2(0, y), Vector2(w, y), Color(UITheme.GOLD_BRIGHT, 0.18), 12.0)
-	var font = UITheme.ui_font(600, 4)
-	if font == null:
-		font = get_theme_default_font()
+		col = UITheme.GOLD_BRIGHT
+	var pts = PackedVector2Array([Vector2(0, y), Vector2(w * 0.25, y), Vector2(w * 0.75, y), Vector2(w, y)])
+	draw_polyline_colors(pts, PackedColorArray([Color(col, 0.0), Color(col, 0.28 if lit else 0.12), Color(col, 0.28 if lit else 0.12), Color(col, 0.0)]), 12.0)
+	draw_polyline_colors(pts, PackedColorArray([Color(col, 0.0), Color(col, 0.95), Color(col, 0.95), Color(col, 0.0)]), 2.5 if lit else 2.0)
 	if round_num < 1:
 		return
-	var pos = Vector2(18, y - 9)
-	draw_string_outline(font, pos, "ROUND %d" % round_num, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, 4, Color(0, 0, 0, 0.7))
-	draw_string(font, pos, "ROUND %d" % round_num, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(1.0, 0.9, 0.7, 0.75))
+	var font = UITheme.ui_font(600, 2)
+	if font == null:
+		font = get_theme_default_font()
+	var t = "ROUND %d" % round_num
+	var tw = font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
+	draw_style_box(UITheme.box(Color(0.014, 0.02, 0.05, 0.92), Color(col, 0.4), 1, 12), Rect2(14, y - 12, tw + 22, 24))
+	draw_string(font, Vector2(25, y + 5), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color("#ffe9bf"))

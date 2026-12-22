@@ -11,6 +11,7 @@ const ACTIONS = [
 	["undo", "Undo", {"key": KEY_Z, "ctrl": true}],
 	["redo", "Redo", {"key": KEY_Y, "ctrl": true}],
 	["skip", "Skip the enemy's moves", {"key": KEY_S}],
+	["ultimate", "Use your Ultimate", {"key": KEY_R}],
 	["log", "Show or hide the battle log", {"key": KEY_L}],
 	["hand_1", "Play hand card 1", {"key": KEY_1}],
 	["hand_2", "Play hand card 2", {"key": KEY_2}],

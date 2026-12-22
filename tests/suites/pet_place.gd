@@ -37,3 +37,11 @@ func test_posy_takes_the_bottom_left():
 	check(spot != null and spot.position.x < VIEW.x * 0.33 and _clear(spot, solid), "Posy finds room in the bottom left: %s" % str(spot))
 	check(spot != null and _clear(Rect2(spot.position.x, spot.position.y - spot.size.y * 0.3, spot.size.x, spot.size.y * 1.3), solid), "with room for her head above her disc")
 	completed = true
+
+# Upright, your hero panel (its Nexus gem) fills the bottom left: she stands above the table instead, never on the gem.
+func test_posy_upright_keeps_off_the_nexus_gem():
+	var view = Vector2(600, 1333)
+	var solid = [Rect2(24, 1166, 150, 150), Rect2(24, 972, 552, 190), Rect2(24, 368, 552, 604), Rect2(24, 66, 210, 126), Rect2(180, 1166, 416, 150)]
+	var spot = Cheerleader.pick_spot(solid, view)
+	check(spot != null and _clear(spot, solid) and spot.end.y <= 368, "Posy stands in the free band above the table: %s" % str(spot))
+	completed = true

@@ -1,11 +1,9 @@
 extends Control
-# The framed battle table (PoC layout, 2026-12-08, Thomas: "everything needs to adapt from Path of Champions"):
-# the battle sits on a table drawn over the region's painting. The two back rows are stone shelves, the field
-# between them (both attack lanes) is slate inside a bronze and gold frame with corner pieces, and the gold
-# centre bar runs on past the frame to both edges of the screen, through the Nexus gems on the left and the dial
-# on the right. Everything is drawn here in code, under the battle's own controls; it never takes input and never
-# moves anything (the rows, lanes and cards keep their places). Our own design: no picture, frame or icon from
-# any other game.
+# The battle table (2026-12-22, UI overhaul part 4; the framed table of 2026-12-08 before it): one open pane of dark
+# glass over the region's painting, with no frames or shelves in it. The two halves lift towards the middle in their
+# side's colour (the enemy's ember above, your blue below), a line of light parts them, and your half glows while it
+# is your move. Everything is drawn here in code, under the battle's own controls; it never takes input and never
+# moves anything (the rows, lanes and cards keep their places). One mesh: no texture, no shader.
 const UITheme = preload("res://src/ui/ui_theme.gd")
 
 var parts = {}      # "foe_back", "foe_lane", "my_lane", "my_back", "line": the table's controls (main._build_table)
@@ -13,10 +11,9 @@ var phone = false
 var turn_glow = 0.0   # 0..1: your back row glows while it is your move
 var slot = Vector2.ZERO   # a back-row tile's size (main.BOARD_CARD), for the empty rows' card places
 
-const BRONZE = Color("#7a5a2c")
-const BRONZE_DARK = Color("#2a1d0d")
-const GOLD = Color("#d9ad5c")
-const GOLD_LIGHT = Color("#ffe3a6")
+const LIGHT = Color("#ffe3a6")
+const EMBER = Color("#c8402e")
+const BLUE = Color("#2f6fe0")
 
 func setup(table_parts: Dictionary, is_phone: bool, my_turn: bool):
 	parts = table_parts
@@ -48,63 +45,93 @@ func field_rect() -> Rect2:
 		return Rect2()
 	return Rect2(a.position, Vector2(a.size.x, b.end.y - a.position.y))
 
+# The whole table: both back rows and the lanes between them.
+func table_rect() -> Rect2:
+	var a = rect_of("foe_back")
+	var b = rect_of("my_back")
+	if a.size.x <= 0 or b.size.x <= 0:
+		return field_rect()
+	return Rect2(a.position, Vector2(a.size.x, b.end.y - a.position.y))
+
 func _draw():
 	if size.x <= 0:
 		return
-	var field = field_rect()
-	if field.size.x <= 0:
+	var r = table_rect()
+	if r.size.x <= 0:
 		return
 	var line = rect_of("line")
-	var cy = line.get_center().y if line.size.x > 0 else field.get_center().y
-	# the gold bar beyond the frame, out to both screen edges
-	_bar(Vector2(0, cy), Vector2(field.position.x, cy))
-	_bar(Vector2(field.end.x, cy), Vector2(size.x, cy))
+	var cy = line.get_center().y if line.size.x > 0 else r.get_center().y
+	# each half lifts towards the middle in its side's colour (the board look you wear tints them), a light parts the
+	# two sides, and on your move light rises from your edge
+	var foe = EMBER.lerp(_tint_of("foe_back", EMBER), 0.35)
+	var mine = BLUE.lerp(_tint_of("my_back", BLUE), 0.8 if UITheme.sweetheart else 0.35)
+	_pane(r, cy, foe, mine)
+	# where the lanes begin: a hairline that fades out at both ends
+	for key in ["foe_lane", "my_lane"]:
+		var l = rect_of(key)
+		if l.size.x > 0:
+			_hair(l.position.x, l.end.x, l.position.y - 2.0 if key == "foe_lane" else l.end.y + 2.0, Color(1, 1, 1, 0.13))
 	for key in ["foe_back", "my_back"]:
-		var r = rect_of(key)
-		if r.size.x > 0:
-			_shelf(r, key == "my_back")
-	_field(field)
-	_frame(field, cy)
+		if rect_of(key).size.x > 0 and _row_empty(parts.get(key)):
+			_ghost_slots(rect_of(key))
+	if turn_glow > 0.0:
+		_hair(r.position.x, r.end.x, r.end.y - 1.5, Color(0.55, 0.8, 1.0, 0.95 * turn_glow), 3.0)
 
-# The gold centre bar: a dark groove with a gold rod and a bright line along its top.
-func _bar(a: Vector2, b: Vector2):
-	if b.x - a.x < 2:
-		return
-	var w = 3.0 if phone else 4.0
-	draw_line(a, b, Color(BRONZE_DARK, 0.9), w + 4)
-	draw_line(a, b, GOLD.darkened(0.15), w)
-	draw_line(a + Vector2(0, -w * 0.3), b + Vector2(0, -w * 0.3), Color(GOLD_LIGHT, 0.55), 1.0)
+const CORNER = 18.0
+const SEAM = 22.0   # how far the middle light reaches
 
-# A back row (UI review 2026-12-11, "arena" look): a tinted pane of dark glass over the region's painting rather than
-# an opaque stone shelf, with a thin bronze-and-gold rim, a shade along its inner edge and, on your move, a soft
-# blue glow. One rounded box and a few lines: as cheap as the stone it replaced.
-func _shelf(r: Rect2, mine: bool):
-	var box = StyleBoxFlat.new()
-	box.bg_color = Color(0.035, 0.045, 0.085, 0.62)
-	box.set_corner_radius_all(8)
-	var own = parts.get("my_back" if mine else "foe_back")
-	var rim = BRONZE
-	if own != null and is_instance_valid(own) and "tint" in own:
-		rim = BRONZE.lerp(own.tint, 0.65 if UITheme.sweetheart else 0.18)   # the board look you wear tints the rim (Girlfriend mode: pink)
-	box.border_color = Color(rim.lightened(0.15), 0.9)
-	box.set_border_width_all(2)
-	draw_style_box(box, r)
-	# the side that faces away from the centre line is darker (depth), and a thin gold line runs inside the rim
-	var far_y = r.end.y if mine else r.position.y
-	var dir = -1.0 if mine else 1.0
-	for i in range(10):
-		var y = far_y + dir * (3 + i * 2)
-		draw_line(Vector2(r.position.x + 6, y), Vector2(r.end.x - 6, y), Color(0, 0, 0, 0.12 - i * 0.012), 2.0)
-	draw_rect(r.grow(-4), Color(GOLD, 0.16), false, 1.0)
-	if _row_empty(own):
-		_ghost_slots(r)
-	if mine and turn_glow > 0.0:
-		var glow = StyleBoxFlat.new()
-		glow.bg_color = Color(0.3, 0.55, 1.0, 0.07 * turn_glow)
-		glow.set_corner_radius_all(8)
-		glow.border_color = Color(0.45, 0.7, 1.0, 0.55 * turn_glow)
-		glow.set_border_width_all(2)
-		draw_style_box(glow, r.grow(-3))
+# The whole pane in one layer: every light on it is mixed into the glass's own colour at each height, so a frame pays
+# for each pixel of the table once (five see-through layers over each other cost 3 ms a frame on a software renderer).
+func _pane(r: Rect2, cy: float, foe: Color, mine: Color):
+	var glass = Color(0.014, 0.02, 0.05, 0.66)
+	var reach = min(cy - r.position.y, r.end.y - cy) * 0.82
+	var rise = min(120.0, (r.end.y - cy) * 0.45) if turn_glow > 0.0 else 0.0
+	var edge = r.end.y - CORNER
+	var ys = [r.position.y, r.end.y, cy - reach, cy - SEAM, cy, cy + SEAM, cy + reach, edge - rise, edge]
+	for i in range(5):   # the rounded corners
+		var dy = CORNER * (1.0 - cos(i * PI / 8.0))
+		ys.append(r.position.y + dy)
+		ys.append(r.end.y - dy)
+	ys.sort()
+	var pts = PackedVector2Array()
+	var cols = PackedColorArray()
+	var idx = PackedInt32Array()
+	for y in ys:
+		if y < r.position.y or y > r.end.y:
+			continue
+		for low in ([false, true] if is_equal_approx(y, cy) else [y > cy]):   # the colours change over at the line
+			var c = glass
+			var near = clampf(1.0 - absf(y - cy) / max(1.0, reach), 0.0, 1.0)
+			c = c.blend(Color(mine, 0.26 * near) if low else Color(foe, 0.24 * near))
+			c = c.blend(Color(LIGHT, 0.13 * clampf(1.0 - absf(y - cy) / SEAM, 0.0, 1.0)))
+			if rise > 0.0:
+				c = c.blend(Color(0.35, 0.62, 1.0, 0.22 * turn_glow * clampf((y - edge + rise) / rise, 0.0, 1.0)))
+			var d = CORNER - min(y - r.position.y, r.end.y - y)
+			var inset = CORNER - sqrt(max(0.0, CORNER * CORNER - d * d)) if d > 0.0 else 0.0
+			var n = pts.size()
+			pts.append(Vector2(r.position.x + inset, y))
+			pts.append(Vector2(r.end.x - inset, y))
+			cols.append(c)
+			cols.append(c)
+			if n >= 2:
+				idx.append_array([n - 2, n - 1, n, n - 1, n + 1, n])
+	RenderingServer.canvas_item_add_triangle_array(get_canvas_item(), idx, pts, cols)
+	var rim = StyleBoxFlat.new()
+	rim.draw_center = false
+	rim.border_color = Color(1, 1, 1, 0.07)
+	rim.set_border_width_all(1)
+	rim.set_corner_radius_all(int(CORNER))
+	draw_style_box(rim, r)
+
+func _tint_of(key, other: Color) -> Color:
+	var own = parts.get(key)
+	return own.tint if own != null and is_instance_valid(own) and "tint" in own else other
+
+# A level line that is brightest in the middle and gone at both ends.
+func _hair(x0: float, x1: float, y: float, col: Color, w := 1.5):
+	var mid = (x0 + x1) / 2.0
+	var none = Color(col, 0.0)
+	draw_polyline_colors(PackedVector2Array([Vector2(x0, y), Vector2(mid, y), Vector2(x1, y)]), PackedColorArray([none, col, none]), w)
 
 # True when a back row shows no card at all (its units' row inside the band is empty).
 func _row_empty(band) -> bool:
@@ -133,89 +160,8 @@ func _ghost_slots(r: Rect2):
 	var y0 = r.position.y + (r.size.y - h) / 2.0
 	var box = StyleBoxFlat.new()
 	box.draw_center = false   # outlines only: a filled place costs fill on a phone's GPU for little look
-	box.border_color = Color(GOLD, 0.16)
+	box.border_color = Color(1, 1, 1, 0.09)
 	box.set_border_width_all(1)
-	box.set_corner_radius_all(6)
+	box.set_corner_radius_all(10)
 	for i in range(n):
 		draw_style_box(box, Rect2(x0 + i * (w + gap), y0, w, h))
-
-# The field (both attack lanes): dark glass that lets the painting show, darkest at the frame and lifting towards
-# the centre line, where each side's lane takes a faint glow of its colour (the enemy's ember, your blue). Drawn as
-# a handful of gradient quads (vertex colours), no textures and no shader.
-func _field(r: Rect2):
-	var cy = r.get_center().y
-	var line = rect_of("line")
-	if line.size.x > 0:
-		cy = line.get_center().y
-	# each half lifts from the frame towards the centre line, where it takes its side's colour (the enemy's ember,
-	# your blue): two quads in all, so the field costs no more fill than the slate it replaced
-	var edge = Color(0.02, 0.03, 0.06, 0.74)
-	var foe_mid = Color(0.13, 0.08, 0.11, 0.48)
-	var my_mid = Color(0.06, 0.10, 0.19, 0.48)
-	_grad(Rect2(r.position, Vector2(r.size.x, cy - r.position.y)), edge, foe_mid)
-	_grad(Rect2(Vector2(r.position.x, cy), Vector2(r.size.x, r.end.y - cy)), my_mid, edge)
-	# side shades so the field reads as a sunk arena, not a flat sheet
-	var sw = min(r.size.x * 0.1, 120.0)
-	_hgrad(Rect2(r.position.x, r.position.y, sw, r.size.y), Color(0, 0, 0, 0.3), Color(0, 0, 0, 0.0))
-	_hgrad(Rect2(r.end.x - sw, r.position.y, sw, r.size.y), Color(0, 0, 0, 0.0), Color(0, 0, 0, 0.3))
-	# the centre seam: a soft gold light either side of the bar (the bar itself is drawn by _frame/_bar)
-	_grad(Rect2(r.position.x, cy - 14.0, r.size.x, 14.0), Color(GOLD_LIGHT, 0.0), Color(GOLD_LIGHT, 0.16))
-	_grad(Rect2(r.position.x, cy, r.size.x, 14.0), Color(GOLD_LIGHT, 0.16), Color(GOLD_LIGHT, 0.0))
-	# a faint ring in the middle of the arena (a duelling circle), two arcs only
-	var c = Vector2(r.get_center().x, cy)
-	var rad = min(r.size.y * 0.42, r.size.x * 0.2)
-	draw_arc(c, rad, 0, TAU, 64, Color(GOLD_LIGHT, 0.07), 2.0, true)
-	draw_arc(c, rad * 0.72, 0, TAU, 48, Color(GOLD_LIGHT, 0.045), 1.0, true)
-
-# A vertical gradient quad: `top` colour at the top edge, `bottom` at the bottom.
-func _grad(r: Rect2, top: Color, bottom: Color):
-	if r.size.x <= 0 or r.size.y <= 0:
-		return
-	var pts = PackedVector2Array([r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)])
-	draw_polygon(pts, PackedColorArray([top, top, bottom, bottom]))
-
-# A horizontal gradient quad: `left` colour at the left edge, `right` at the right.
-func _hgrad(r: Rect2, left: Color, right: Color):
-	if r.size.x <= 0 or r.size.y <= 0:
-		return
-	var pts = PackedVector2Array([r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)])
-	draw_polygon(pts, PackedColorArray([left, right, right, left]))
-
-# The frame round the field: a dark outer band, a bronze band with a gold rod in it, a bright inner line, square
-# corner pieces and a gold medallion where the centre bar meets each side.
-func _frame(r: Rect2, cy: float):
-	var t = 5.0 if phone else 7.0
-	var o = r.grow(t)
-	var bands = [[o, BRONZE_DARK, t], [r.grow(t * 0.6), BRONZE, t * 0.45], [r.grow(t * 0.35), GOLD.darkened(0.1), 2.0], [r.grow(1), Color(GOLD_LIGHT, 0.45), 1.0]]
-	for b in bands:
-		_rect_line(b[0].grow(-b[2] / 2.0) if b[0] == o else b[0], b[1], b[2])
-	var cs = t * 2.2
-	for p in [o.position, Vector2(o.end.x, o.position.y), o.end, Vector2(o.position.x, o.end.y)]:
-		_corner(p, cs)
-	for x in [o.position.x + t / 2.0, o.end.x - t / 2.0]:
-		_medallion(Vector2(x, cy), t * 1.25)
-
-func _rect_line(r: Rect2, col: Color, w: float):
-	draw_rect(r, col, false, w)
-
-# A square corner piece turned 45 degrees: bronze with a gold edge and a dark gem in it.
-func _corner(p: Vector2, s: float):
-	var pts = PackedVector2Array([p + Vector2(0, -s), p + Vector2(s, 0), p + Vector2(0, s), p + Vector2(-s, 0)])
-	draw_colored_polygon(pts, BRONZE_DARK)
-	var inner = PackedVector2Array()
-	for q in pts:
-		inner.append(p + (q - p) * 0.78)
-	draw_colored_polygon(inner, BRONZE)
-	var ring = inner.duplicate()
-	ring.append(inner[0])
-	draw_polyline(ring, GOLD, 1.5, true)
-	draw_circle(p, s * 0.26, Color("#1b2a3a"))
-	draw_circle(p + Vector2(-s * 0.08, -s * 0.08), s * 0.09, Color(0.7, 0.85, 1.0, 0.7))
-
-# Where the centre bar meets the frame: a round gold boss.
-func _medallion(c: Vector2, r: float):
-	draw_circle(c, r + 2, BRONZE_DARK)
-	draw_circle(c, r, GOLD.darkened(0.2))
-	draw_circle(c + Vector2(-r * 0.2, -r * 0.25), r * 0.55, GOLD)
-	draw_circle(c + Vector2(-r * 0.35, -r * 0.4), r * 0.18, Color(GOLD_LIGHT, 0.9))
-	draw_arc(c, r, 0, TAU, 24, Color(GOLD_LIGHT, 0.5), 1.0, true)

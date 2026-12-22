@@ -921,6 +921,8 @@ func start_run_battle():
 		run.state["combat"]["girlfriend"] = girlfriend_on()
 	if not run.state["combat"].has("bonds"):   # Deck Bonds, frozen the same way (never for a battle saved part-way before them)
 		run.state["combat"]["bonds"] = bonds_on() and run.state["combat"].get("history", []).is_empty()
+	if not run.state["combat"].has("heroics"):   # Ultimates and chains (src/engine/heroics.gd), frozen the same way
+		run.state["combat"]["heroics"] = heroics_on() and not run.state.has("guided") and run.state["combat"].get("history", []).is_empty()
 	# Rules version (Combat.RULES): a battle saved part-way before versioning was played under rules 1.
 	if not run.state["combat"].has("rules"):
 		run.state["combat"]["rules"] = 1 if not run.state["combat"].get("history", []).is_empty() else Combat.RULES
@@ -1290,6 +1292,14 @@ func bonds_on() -> bool:
 		return false
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "deck_bonds"))
 
+# Ultimates and chains (setting "heroics", src/engine/heroics.gd): like Deck Bonds, on in the real game or for a test or
+# tool that sets heroics_live, and frozen per battle.
+var heroics_live = null
+func heroics_on() -> bool:
+	if not (owns_window() if heroics_live == null else bool(heroics_live)):
+		return false
+	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "heroics"))
+
 func girlfriend_on() -> bool:
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "girlfriend_mode"))
 
@@ -1634,6 +1644,10 @@ func handle_key(event) -> String:
 			skip()
 		"log":
 			_on_toggle_log()
+		"ultimate":
+			if watching or not game.can_ultimate(ME):
+				return ""
+			_screen_part().use_ultimate()
 		_:
 			var i = int(action.trim_prefix("hand_")) - 1
 			if watching or i < 0 or i >= game.players[ME]["hand"].size():
@@ -2332,7 +2346,7 @@ func _auto_pass_due():
 	if game.can_attack(ME):
 		return false
 	for a in game.legal_actions(ME):
-		if a["type"] == "play":
+		if a["type"] == "play" or a["type"] == "ultimate":   # a charged Ultimate is a move worth waiting for
 			return false
 	return true
 
@@ -2948,6 +2962,7 @@ var last_stack = 0     # spells on the stack at the previous render (a resolve s
 var seen_units = {}
 var unit_widgets = {}   # uid -> CardWidget on the board now
 var nexus_widgets = [null, null]
+var ult_widgets = [null, null]   # the Ultimate buttons (src/ui/ultimate_ui.gd)
 var board_rows = [null, null]   # each side's back row (units not in the fight)
 var lane_rows = [null, null]    # each side's attack lane, meeting at the centre line
 var unit_drag = {}      # a board unit being dragged into or out of the lane: {uid, side, w, at, grab, dragging}
@@ -3158,8 +3173,6 @@ var tokens_seen = [false, false]    # which sides held the attack token then (a 
 # A side's name plate (PoC layout): a dark bronze-edged plate, the enemy's in the top left corner and yours in the
 # bottom left, with the side's region crest, its name and Passed once it has passed. The plate of the side that is
 # acting is lit. The attack token is the sword beside that side's mana on the right.
-const PLATE_W = LEFT_W
-const FOE_PLATE_W = 280
 
 # The table has four bands, like a card table seen from above: the enemy's back row, the enemy's attack lane,
 # your attack lane and your back row, with the two lanes meeting at the centre line. Units wait in the back
@@ -3192,7 +3205,7 @@ const PHONE_PROMPT_H = 58    # ...and three prompt lines under it instead of fou
 # A taller screen than 16:9 upright gives its spare height to the table (a shorter one, or a bigger Screen edge
 # space, takes it from the table): lanes and back rows grow, and their cards
 # with them (the bars, your hand and the dial keep their size). UPRIGHT_REST is the height of everything but the table.
-const UPRIGHT_REST = 600.0
+const UPRIGHT_REST = 660.0
 const UPRIGHT_GROW = {"lane": 64.0, "back": 72.0}   # the most each band grows (back rows hold units longest: UI pass 4)
 
 var table_parts = {}   # the table's bands and centre line, for the framed table drawn under them (battle_table.gd)

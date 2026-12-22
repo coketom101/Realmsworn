@@ -693,3 +693,6 @@ check the code before relying on one.
 - The Balanced Nightmare 9-10 enemy stats sit on a rounding cliff (0.72 -> 65%, 0.74 -> 50-52% won): tune that tier by its Nexus.
 ## Weak champions, round 3 (2026-12-18)
 - Thale still wins only about half his Nightmare Ashen runs at max stars (roster ~72%), Juno 2 of 6; both lean on deck cards that enemy lists share.
+## UI overhaul, the battle (2026-12-22)
+- The new battle screen holds more pictures in memory than the old one: about 8 MB more video memory on PC and 22 MB on a phone (hero paintings); frame time is level with before.
+- The enemies' answer to Ultimates and Chains was tuned with bots, which let the Ultimate go as soon as it is ready; people who save it for the right moment may find battles a little easier.

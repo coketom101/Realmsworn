@@ -7,6 +7,8 @@ const CardDB = preload("res://src/engine/card_db.gd")
 const ChampionFilters = preload("res://src/content/champion_filters.gd")
 const CardText = preload("res://src/ui/card_text.gd")
 
+const Heroics = preload("res://src/engine/heroics.gd")
+
 const MAX_KEYWORDS = 12
 
 # The champion card and every levelled form, in level order: [[card id, level number], ...].
@@ -142,6 +144,9 @@ static func plan(db, champ_id) -> Array:
 			"text": ChampionFilters.hint_of(style) + "."})
 	for t in ChampionFilters.themes(db, champ_id):
 		out.append({"icon": "spark", "title": ChampionFilters.label_of(t), "text": ChampionFilters.hint_of(t) + "."})
+	var u = Heroics.ultimate_for(c)
+	if not u.is_empty():
+		out.append({"icon": "star", "title": "Ultimate: " + str(u["name"]), "text": "%s Charge it: %s." % [u["text"], str(u["how"]).to_lower()]})
 	for step in level_steps(db, champ_id):
 		out.append({"icon": "level", "title": "Level %d" % step["level"], "text": step["text"]})
 	var lvl = ChampionFilters.difficulty(db, champ_id)

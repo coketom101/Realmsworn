@@ -155,7 +155,7 @@ func _tab(tabs, text, k):
 
 func _bar(parent, text, callback):
 	var b = _btn(parent, text, callback)
-	var f = UITheme.display(700, 2)
+	var f = UITheme.ui_font(600, 2)
 	if f != null:
 		b.add_theme_font_override("font", f)
 	b.add_theme_font_size_override("font_size", 12)

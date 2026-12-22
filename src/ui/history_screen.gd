@@ -156,7 +156,7 @@ func _row(list, m):
 	badge.custom_minimum_size.x = 110
 	badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var w = ui._add_button(row, "Watch", watch.bind(m))
-	UITheme.primary(w)
+	UITheme.pick(w)
 	w.custom_minimum_size = Vector2(100, 38)
 	w.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 

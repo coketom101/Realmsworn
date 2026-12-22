@@ -109,7 +109,7 @@ static func _draw_letter(canvas: CanvasItem, c: Vector2, r: float, region_name: 
 	for p in pts:
 		inner.append(c + (p - c) * 0.62)
 	canvas.draw_colored_polygon(inner.slice(0, 6), Color(col, 0.35))
-	var f = UITheme.display(700, 0)
+	var f = UITheme.ui_font(600, 0)
 	if f == null:
 		f = ThemeDB.fallback_font
 	var letter = region_name.strip_edges().trim_prefix("The ").substr(0, 1).to_upper()

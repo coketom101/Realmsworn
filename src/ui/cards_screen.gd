@@ -136,7 +136,7 @@ func refresh_results():
 	_fill_results(_right)
 	ui.render_count += 1
 
-const GROUP_NAME_MAX = 300.0
+const GROUP_NAME_MAX = 230.0
 func _fill_results(right):
 	# the bar wraps (phones: with the details panel open it was wider than the page; UI pass 21: a 1280x800 PC
 	# window too, 128 px, 511 with the details open)

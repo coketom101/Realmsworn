@@ -431,7 +431,7 @@ class Tile extends Button:
 				sb.set_corner_radius_all(int(size.y / 2))
 				sb.anti_aliasing = true
 				draw_style_box(sb, Rect2(Vector2(1, 1), size - Vector2(2, 2)))
-				var f = UITheme.display(600, 0)
+				var f = UITheme.ui_font(600, 0)
 				if f == null:
 					f = ThemeDB.fallback_font
 				var sz = f.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, PILL_FONT)
@@ -481,7 +481,7 @@ class Tile extends Button:
 					_text(c, label if label != "" else "?", int(r * 0.6))
 	const PILL_FONT = 12
 	static func pill_width(t: String) -> float:
-		var f = UITheme.display(600, 0)
+		var f = UITheme.ui_font(600, 0)
 		if f == null:
 			f = ThemeDB.fallback_font
 		return ceil(f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, PILL_FONT).x) + 24.0
@@ -498,7 +498,7 @@ class Tile extends Button:
 		draw_string(f, Vector2((size.x - w) / 2.0, base_y), shown, HORIZONTAL_ALIGNMENT_LEFT, -1, fs,
 			Color("#f6ecd0") if is_picked() else Color("#c4cae0"))
 	func _text(c, t, fsize):
-		var f = UITheme.display(700, 0)
+		var f = UITheme.ui_font(600, 0)
 		if f == null:
 			f = ThemeDB.fallback_font
 		var sz = f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fsize)

@@ -72,7 +72,7 @@ func open(text = ""):
 		centre.anchor_bottom = 0.62
 	shade.add_child(centre)
 	var box = PanelContainer.new()
-	box.add_theme_stylebox_override("panel", UITheme.glow_box(Color(0.03, 0.04, 0.12, 0.98), UITheme.GOLD, Color(UITheme.GOLD, 0.25), 1, 12, 18 if UITheme.phone_pages else 22))
+	load("res://src/ui/confirm_panel.gd").dress(shade, box)
 	centre.add_child(box)
 	var v = VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8 if UITheme.phone_pages else 12)

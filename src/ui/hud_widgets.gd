@@ -153,7 +153,7 @@ func _ready():
 		t.chain().tween_callback(queue_free)
 
 func _draw():
-	var font = UITheme.display(800, 0)
+	var font = UITheme.ui_font(600, 0)
 	if font == null:
 		font = get_theme_default_font()
 	match kind:

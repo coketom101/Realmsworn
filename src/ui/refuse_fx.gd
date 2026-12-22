@@ -88,7 +88,7 @@ static func _words(card: Control, text: String, layer: Control):
 	label.text = text
 	label.add_theme_color_override("font_color", Color(1.0, 0.86, 0.84))
 	label.add_theme_font_size_override("font_size", UITheme.fs(13))
-	var font = UITheme.display(700, 1)
+	var font = UITheme.ui_font(600, 1)
 	if font != null:
 		label.add_theme_font_override("font", font)
 	plate.add_child(label)

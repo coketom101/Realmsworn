@@ -92,7 +92,7 @@ func _run():
 	var M = ui.menus
 	var steps = []
 	steps.append(["home", func(): ui.show_menu()])
-	steps.append(["home: collection group", func(): M.toggle_menu_group("collection")])
+	steps.append(["create", func(): M.show_create()])
 	steps.append(["adventures", func(): M.show_adventures()])
 	steps.append(["adventure champions", func(): M.show_adventure_champions(adv)])
 	steps.append(["modes", func(): M.show_modes()])

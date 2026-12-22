@@ -525,9 +525,12 @@ static func is_back_text(t) -> bool:
 # The screen's Back button: one styled by UITheme.back() (meta "back"), else a visible button labelled Back.
 # The last one in tree order wins (the most recently opened screen or panel).
 static func back_button(root) -> Variant:
-	var found = [null, null]
+	var found = [null, null, null]
 	_find_back(root, found)
-	return found[0] if found[0] != null else found[1]
+	for b in found:
+		if b != null:
+			return b
+	return null
 
 static func _find_back(n, found):
 	if (n is Window or n is CanvasItem) and not n.visible:
@@ -535,6 +538,8 @@ static func _find_back(n, found):
 	if n is BaseButton and not n.disabled:
 		if n.has_meta("back"):
 			found[0] = n
+		elif n.has_meta("back_last"):   # the navigation bar's EXIT on the home screen: only when nothing else goes back
+			found[2] = n
 		elif n is Button and is_back_text(n.text):
 			found[1] = n
 	for c in n.get_children():

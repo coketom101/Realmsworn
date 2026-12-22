@@ -52,6 +52,7 @@ const RegionIcon = preload("res://src/ui/region_icon.gd")
 const Prestige = preload("res://src/progression/prestige.gd")
 const PrestigeLook = preload("res://src/ui/prestige_look.gd")
 const PrestigeBadge = preload("res://src/ui/prestige_badge.gd")
+const Shell = preload("res://src/ui/shell.gd")
 const CURRENCY_NAMES = {"fragments": "Fragments", "wild_fragments": "Wild fragments", "star_crystals": "Star crystals",
 	"nova_crystals": "Nova crystals", "gemstones": "Gemstones", "stardust": "Stardust", "pet_treats": "Pet Treats"}
 const RARITY_COLORS = {"common": Color(0.75, 0.78, 0.85), "rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0),
@@ -101,34 +102,37 @@ func _header(title, back = true, back_to = null):
 	UITheme.heading(t, 28, UITheme.GOLD, 5, 700)
 	t.autowrap_mode = TextServer.AUTOWRAP_OFF
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	if upright_pages():   # (upright, 600 wide: a smaller title that ends in "..." rather than widen the page)
+	# a long title ends in "..." rather than widen the page
+	t.clip_text = true
+	t.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	t.custom_minimum_size.x = 60
+	t.tooltip_text = title
+	t.mouse_filter = Control.MOUSE_FILTER_PASS
+	t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	if upright_pages():   # 600 wide: a smaller title
 		top.add_theme_constant_override("separation", 12)
 		UITheme.heading(t, 21, UITheme.GOLD, 2, 700)
-		t.clip_text = true
-		t.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		t.custom_minimum_size.x = 60
-		t.tooltip_text = title
-		t.mouse_filter = Control.MOUSE_FILTER_PASS
-		t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		var cut = title.find("  -  ")
-		if cut > 0:
-			# "<name>  -  <part>" (a champion's Constellation, an adventure's Get ready): the name as a small line
-			# over the part, as the adventure pages do, so neither ends in "..." on 600 px (UI pass 16)
-			var titles = VBoxContainer.new()
-			titles.name = "TitleLines"
-			titles.add_theme_constant_override("separation", 0)
-			titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			titles.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-			top.add_child(titles)
-			top.move_child(titles, t.get_index())
-			var kicker = UITheme.caption(ui._add_label(titles, title.substr(0, cut).to_upper(), 12))
-			kicker.clip_text = true
-			kicker.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-			kicker.custom_minimum_size.x = 60
-			t.get_parent().remove_child(t)
-			titles.add_child(t)
-			t.text = title.substr(cut + 5).to_upper()
-			t = titles
+	var cut = title.find("  -  ")
+	if cut > 0:
+		# "<name>  -  <part>" (a champion's Constellation, an adventure's Get ready): the name as a small line over the
+		# part, as the adventure pages do (UI pass 16 upright; everywhere since the navigation bar took its width)
+		var titles = VBoxContainer.new()
+		titles.name = "TitleLines"
+		titles.add_theme_constant_override("separation", 0 if upright_pages() else -4)
+		titles.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		titles.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		top.add_child(titles)
+		top.move_child(titles, t.get_index())
+		var kicker = UITheme.caption(ui._add_label(titles, title.substr(0, cut).to_upper(), 12))
+		kicker.clip_text = true
+		kicker.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		kicker.custom_minimum_size.x = 60
+		t.get_parent().remove_child(t)
+		titles.add_child(t)
+		t.text = title.substr(cut + 5).to_upper()
+		if not upright_pages():
+			UITheme.heading(t, 22, UITheme.GOLD, 4, 700)
+		t = titles
 	if ui.message != "":
 		ui.message_shown_on = ui.screen
 		if UITheme.phone_pages and not UITheme.upright:
@@ -148,6 +152,8 @@ func _header(title, back = true, back_to = null):
 			var pm = ui._add_label(page, ui.message, 15 if not UITheme.upright else 14, UITheme.GOLD)
 			pm.name = "PageMessage"
 			pm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	if Shell.shows_on(ui.screen) and not upright_pages() and not (UITheme.phone_pages and (ui.message != "" or ui.screen == "world_map")):   # (a phone's map bar holds its tabs)
+		resources(top)
 	return page
 
 # ---------- hub pages (PoC look, 2026-12-08) ----------
@@ -263,11 +269,10 @@ class Rule extends Control:
 			draw_rect(Rect2(size.x * t, 0, size.x / n + 1, 1), Color(0.89, 0.72, 0.35, 0.55 * (1.0 - t)))
 
 # ---------- main menu ----------
-# The home screen like the PoC home (Thomas, 2026-12-08: "this is the design i am after for both pc and phone"; one
-# layout for PC and phone): a left rail of icon buttons (Home, Play, Champions, Quests, Collection, Battles, Create,
-# Settings, Exit), a row of sub-menu pills along the top (a group's screens when Collection or Create is open, else
-# Home, Tutorial and Credits) and one big picture panel with PLAY (CONTINUE when a run is saved) and the featured
-# champion's cards floating on its right. Notices (update, downloads, tutorial) keep their corner column.
+# The home screen (rebuilt 2026-12-22, Thomas: "feel like a total new game to play"): one painting fills the whole
+# window behind the navigation bar (src/ui/shell.gd), the region of the day's champion, or the road of the saved
+# run. It drifts slowly and leans with the pointer; the champion's cards float over it, the words and PLAY stand at
+# the lower left, your level and currencies at the top right and NEXT UP at the lower right.
 func show_menu():
 	_warm_codex_later()
 	ui.screen = "menu"
@@ -275,98 +280,95 @@ func show_menu():
 	ui._clear_screen()
 	ui.set_mood("menu")
 	var phone = UITheme.phone_pages
+	var upright = UITheme.upright and phone
 	var page = Control.new()
+	page.name = "HomePage"
 	page.set_anchors_preset(Control.PRESET_FULL_RECT)
 	ui.screen_root.add_child(page)
 	var saved = ui.saves.load_run(ui.PROFILE)
-	var go = {"cards": ui.show_cards, "pets": show_pets, "treasures": show_treasures, "codex": show_codex, "cache": show_cache, "battles": show_battles, "studio": ui.open_studio,
-		"sandbox": ui.show_sandbox, "packs": ui.show_packs, "tutorial": show_tutorials, "settings": show_settings, "credits": show_credits,
-		"exit": open_exit_confirm, "adventures": show_champion_first, "continue": ui.resume_adventure, "champions": show_champions, "quests": show_quests}
-	var tiles = home_tiles_plan()
-	var upright = UITheme.upright and phone
-	var rail_w = HomeParts.PHONE_RAIL_W if phone else HomeParts.RAIL_W
-	_home_rail(page, rail_w, go, tiles)
-	if upright:
-		rail_w = 0   # (the rail is a tab bar along the foot)
-	var left = rail_w + (20 if phone else 28)
-	var right = 20 if phone else 28
-	# the top row: the wordmark, then the pills
-	var column = null   # upright: the wordmark, the pills (wrapping) and the picture panel in one column
+	var plan = home_play_plan()
+	var go = {"continue": ui.resume_adventure, "adventures": show_champion_first}
+	var hero = HomeParts.Hero.new()
+	hero.name = "HomePicture"
+	hero.art_file = _home_picture(saved, str(plan["art"]))
+	hero.moves = ui.is_inside_tree() and ui.effects_level() != "off" and not UITheme.reduced_motion
+	page.add_child(hero)
+	hero.set_anchors_preset(Control.PRESET_FULL_RECT)
+	hero.offset_left = -(ui.edge_margins[0] + ui.shell_inset[0])   # out to the window's own edges
+	hero.offset_top = -(ui.edge_margins[1] + ui.shell_inset[1])
+	hero.offset_right = ui.edge_margins[2] + ui.shell_inset[2]
+	hero.offset_bottom = ui.edge_margins[3] + ui.shell_inset[3]
+	var side = 0 if upright else (14 if phone else 26)
+	# the top row: the wordmark, then your level and currencies
+	var column = null
 	if upright:
 		column = VBoxContainer.new()
 		column.name = "HomeColumn"
-		column.add_theme_constant_override("separation", 8)
+		column.add_theme_constant_override("separation", 10)
+		column.set_anchors_preset(Control.PRESET_FULL_RECT)
 		page.add_child(column)
-		column.anchor_right = 1.0
-		column.anchor_bottom = 1.0
-		column.offset_left = 12
-		column.offset_right = -12
-		column.offset_top = 8
-		column.offset_bottom = -(2 * HomeParts.UPRIGHT_BAR_ROW + 16)
-	var top = HBoxContainer.new() if not upright else VBoxContainer.new()
+	var top = HBoxContainer.new()
 	top.name = "HomeTop"
-	top.add_theme_constant_override("separation", 20 if not upright else 6)
+	top.add_theme_constant_override("separation", 12 if upright else 20)
 	if upright:
 		column.add_child(top)
 	else:
 		page.add_child(top)
 		top.anchor_right = 1.0
-		top.offset_left = left
-		top.offset_right = -right
-		top.offset_top = 10 if phone else 18
+		top.offset_left = side
+		top.offset_right = -side + (0 if phone else 12)
+		top.offset_top = 0 if phone else 10
 	var logo = _title_logo(top)
 	if logo is TextureRect:
-		var h = 64.0 if phone else 78.0
-		if upright:
-			h = 52.0
+		var h = 50.0 if upright else (58.0 if phone else 72.0)
 		logo.custom_minimum_size = Vector2(h * logo.texture.get_width() / float(logo.texture.get_height()), h)
-	var pills = HBoxContainer.new() if not upright else HFlowContainer.new()
-	if upright:
-		pills.add_theme_constant_override("h_separation", 8)
-		pills.add_theme_constant_override("v_separation", 8)
-	pills.name = "HomePills"
-	pills.add_theme_constant_override("separation", 10)
-	pills.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	top.add_child(pills)
-	_home_pills(pills, go)
 	var fill = Control.new()
 	fill.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	top.add_child(fill)
-	var mark = ui._add_label(top, "%s  %s" % [GameInfo.NAME.to_upper(), ui.VERSION], 12)
-	mark.name = "HomeVersion"
-	UITheme.heading(mark, 12, UITheme.FAINT, 4, 600)
-	mark.autowrap_mode = TextServer.AUTOWRAP_OFF
-	mark.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	mark.visible = menu_group == "" and not upright   # a group's five pills need the room
-	if upright:
-		fill.queue_free()
-		top.remove_child(fill)
-	# the big picture panel
-	var hero = HomeParts.Hero.new()
-	hero.name = "HomeHero"
-	hero.art_file = str(tiles[0]["art"])
-	if upright:
-		hero.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		column.add_child(hero)
+	if upright:   # the places the five tabs at the foot have no room for
+		var more = {}
+		for e in ui.shell.entries():
+			more[e["key"]] = e
+		for k in ["battles", "create", "settings", "exit"]:
+			var b = ui.shell.item(more[k], false, true)
+			b.name = "Menu_" + k
+			b.custom_minimum_size = Vector2(62, 56)
+			b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			if k == "exit":
+				b.set_meta("back", true)
+			top.add_child(b)
+		var purse = HBoxContainer.new()
+		column.add_child(purse)
+		resources(purse)
 	else:
-		page.add_child(hero)
-		hero.anchor_right = 1.0
-		hero.anchor_bottom = 1.0
-		hero.offset_left = left
-		hero.offset_right = -right
-		hero.offset_top = (10 + 64 + 12) if phone else (18 + 78 + 18)
-		hero.offset_bottom = -(14 if phone else 22)
-	_card_fan(hero)
-	var fan = hero.get_node_or_null("CardFan")
+		resources(top)
+	# the stage: everything that stands on the picture
+	var stage = Control.new()
+	stage.name = "HomeHero"
+	stage.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if upright:
+		stage.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		column.add_child(stage)
+	else:
+		page.add_child(stage)
+		stage.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		stage.offset_left = side
+		stage.offset_top = 62 if phone else 90
+		stage.offset_right = -side + (0 if phone else 12)
+	_card_fan(stage)
+	var fan = stage.get_node_or_null("CardFan")
 	if fan != null:
-		fan.centre_y = 0.40 if phone else 0.44
-		fan.tall = 0.62 if phone else 0.66
-		if upright:   # the full-width panel (UI pass 13): a bigger fan in the middle, above the words
+		fan.centre_x = 0.72
+		fan.centre_y = 0.38 if phone else 0.40
+		fan.tall = 0.70 if phone else 0.66
+		fan.lean = hero.moves
+		if upright:
 			fan.centre_x = 0.5
-			fan.wide = 0.30
+			fan.wide = 0.36
 			fan.centre_y = 0.36
 		fan.lay_out()
-	_hero_words(hero, tiles[0], saved, go)
+	_hero_words(stage, plan, saved, go)
 	if saved == null and wants_tutorial_offer():
 		_tutorial_offer(page)
 	# One notice at a time in the corner (more would run off a phone screen): a card art or music download in
@@ -379,124 +381,96 @@ func show_menu():
 		_pack_offer(page, pack_offer_kind())
 	var corner = page.get_node_or_null("CornerOffers")
 	if corner != null:
-		corner.offset_top = -(30 if phone else 44)
+		corner.offset_right = -(0 if upright else (side if phone else side - 12))
+		corner.offset_left = corner.offset_right
+		corner.offset_top = -(6 if phone else 22)
 		corner.offset_bottom = corner.offset_top
 		if phone:
 			corner.custom_minimum_size.x = 480
-		if upright:   # above PLAY and its words, inside the picture panel
+		if upright:   # above PLAY and its words
 			corner.custom_minimum_size.x = 430
-			corner.offset_top = -(250 + 2 * HomeParts.UPRIGHT_BAR_ROW + 2)   # (the tab bar is under the panel)
+			corner.offset_top = -190
 			corner.offset_bottom = corner.offset_top
-	_next_goals(hero, upright, corner == null or corner.get_child_count() == 0, saved)
+	_next_goals(stage, upright, corner == null or corner.get_child_count() == 0, saved)
 	if upright and fan != null:   # (a 16:9 phone: NEXT UP covered the top of the fan, UI pass 74)
-		fan.keep_clear(hero.get_node_or_null("NextGoals"), hero.get_node_or_null("HeroText"))
+		fan.keep_clear(stage.get_node_or_null("NextGoals"), stage.get_node_or_null("HeroText"))
 	if fan != null and corner != null and corner.get_child_count() > 0:
 		fan.keep_above(corner)   # UX round 6: NEW HERE? (and the download offers) covered the fan's lower half
-	if fan != null and not upright and hero.get_node_or_null("NextGoals") != null:
-		fan.keep_above(hero.get_node("NextGoals"))   # ...and NEXT UP its cards' feet
+	if fan != null and not upright and stage.get_node_or_null("NextGoals") != null:
+		fan.keep_above(stage.get_node("NextGoals"))   # ...and NEXT UP its cards' feet
 	ui.render_count += 1
 	# Every visit to the main menu asks quietly whether a newer version is out (when one is due): a phone keeps
 	# the game open for days, so asking only at start-up would miss releases.
 	if ui.updater != null:
 		ui.updater.auto_check(ui.SettingsModel.value(ui.profile.get("settings", {}), "update_check"))
 
-# The rail: Home (this screen), Play, Champions, Quests, the two groups, Battles and Settings, with Exit and the
-# version at the bottom. Play, Champions and Quests keep the old tile names (HomeTile*) for tools and tests.
-func _home_rail(page, rail_w, go, tiles):
-	var phone = UITheme.phone_pages
-	# upright phones (UI pass 13): a tab bar of two rows along the foot instead of a rail that took a fifth of
-	# the 600 px width from the picture panel
-	var bar = phone and UITheme.upright
-	var rail = HomeParts.Rail.new()
-	rail.name = "HomeRail"
-	rail.bottom = bar
-	page.add_child(rail)
-	rail.anchor_bottom = 1.0
-	rail.offset_left = 0
-	rail.offset_right = rail_w
-	rail.offset_top = 0
-	rail.offset_bottom = 0
-	if bar:
-		rail.anchor_top = 1.0
-		rail.anchor_right = 1.0
-		rail.offset_right = 0
-		rail.offset_top = -(2 * HomeParts.UPRIGHT_BAR_ROW + 8)
-	var col = VBoxContainer.new()
-	if bar:
-		col = GridContainer.new()
-		col.columns = 5
-		col.add_theme_constant_override("h_separation", 0)
-		col.add_theme_constant_override("v_separation", 0)
-	col.name = "HomeRailList"
-	col.add_theme_constant_override("separation", 0)
-	rail.add_child(col)
-	col.anchor_right = 1.0
-	col.anchor_bottom = 1.0
-	col.offset_top = 2 if phone else 14
-	col.offset_bottom = -(2 if phone else 10)
-	if bar:
-		col.offset_top = 6
-		col.offset_left = 4
-		col.offset_right = -4
-	var h = HomeParts.UPRIGHT_BAR_ROW if bar else (62 if phone else 70)
-	var ready = ui.goals.claimable_count() if ui.goals != null else 0
-	var entries = [
-		{"name": "Menu_home", "icon": "home", "text": "HOME", "go": go_home, "chosen": menu_group == ""},
-		{"name": "Menu_play", "icon": "play", "text": "PLAY", "go": go[tiles[0]["go"]], "tip": tiles[0]["lines"][0]},
-		{"name": "HomeTileChampions", "icon": "champions", "text": "CHAMPIONS", "go": go["champions"], "tip": tiles[1]["lines"][0], "badge": prog().new_champions().size()},
-		{"name": "HomeTileQuests", "icon": "quests", "text": "QUESTS", "go": go["quests"], "tip": tiles[2]["lines"][0], "badge": ready}]
-	for e in menu_plan():
-		if e["key"] in ["tutorial", "exit"]:
-			continue   # Tutorial is a pill on Home; Exit sits at the bottom
-		entries.append({"name": "Menu_" + e["key"], "icon": e["key"], "text": e["title"], "tip": e.get("tip", ""),
-			"go": toggle_menu_group.bind(e["key"]) if e.has("kids") else go[e["key"]], "chosen": menu_group == e["key"]})
-	for e in entries:
-		var b = _rail_button(col, e, h)
-		if bar:
-			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	if not bar:
-		var gap = Control.new()
-		gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		gap.custom_minimum_size.y = 0
-		col.add_child(gap)
-	var ex = _rail_button(col, {"name": "Menu_exit", "icon": "exit", "text": "EXIT", "go": go["exit"], "tip": "Close the game (your progress and your run are saved as you play)"}, h)
-	if bar:
-		ex.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	ex.set_meta("back", true)   # the Android back gesture on the home screen asks to leave the game
+# The home picture: the saved run's road, else a painting of the featured champion's region (another each day).
+func _home_picture(saved, fallback) -> String:
+	if saved == null:
+		var ids = home_fan_cards()
+		var champ = ids[1] if ids.size() > 1 else (ids[0] if not ids.is_empty() else "")
+		if champ != "":
+			var region = str(db().cards[champ].get("region", ""))
+			for id in db().champions:
+				if str(db().champions[id].get("card", "")) == champ:
+					region = str(db().champions[id].get("region", region))
+			var pic = preload("res://src/content/region_art.gd").find(region, 1 + int(ui.local_now() / 86400.0) % 4)
+			if pic != "":
+				return pic
+	return fallback
 
-func go_home():
-	menu_group = ""
-	show_menu()
+# PLAY in the navigation bar: on with the saved run, else the world map.
+func go_play():
+	if ui.saves.load_run(ui.PROFILE) != null:
+		ui.resume_adventure()
+	else:
+		show_champion_first()
 
-func _rail_button(col, e, h) -> Button:
-	var b = HomeParts.RailButton.new()
-	b.setup_rail(e["icon"], e["text"], h)
-	b.name = e["name"]
-	b.chosen = e.get("chosen", false)
-	b.badge = int(e.get("badge", 0))
-	b.tooltip_text = e.get("tip", "") if e.get("tip", "") != "" else e["text"].capitalize()
-	b.hover_sound = ui.sfx.bind("hover")
-	b.pressed.connect(e["go"])
+# CREATE: the three making tools as picture tiles (a page of its own since the navigation bar, 2026-12-22).
+func show_create():
+	ui.screen = "create"
+	var page = _header("Create")
+	var upright = upright_pages()
+	var row = HBoxContainer.new() if not upright else VBoxContainer.new()
+	row.name = "CreateTiles"
+	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	row.add_theme_constant_override("separation", 18 if not upright else 12)
+	page.add_child(row)
+	var go = {"studio": ui.open_studio, "sandbox": ui.show_sandbox, "packs": ui.show_packs}
+	for k in create_plan():
+		var t = HomeParts.PictureTile.new()
+		t.name = "Menu_" + k["key"]
+		t.setup(k["title"], k["tip"], ArtFolder.find("backgrounds", k["art"]))
+		t.pressed.connect(go[k["key"]])
+		t.pressed.connect(ui._click)
+		row.add_child(t)
+	ui.render_count += 1
+
+func create_plan() -> Array:
+	var n = ui.packs.pack_ids().size() if ui.packs != null else 0
+	return [{"key": "studio", "title": "Studio", "art": "gearhaven", "tip": "Make your own cards, powers, relics, decks, battles and champions"},
+		{"key": "sandbox", "title": "Sandbox", "art": "iron_dominion", "tip": "Battle lab with every testing tool, and a separate profile with everything unlocked"},
+		{"key": "packs", "title": "Packs", "art": "starweald", "tip": "Install, enable, order and back up content packs" + (". %d installed" % n if n > 0 else "")}]
+
+# Your Legend level and the currencies champions grow on, as they stand now: the right end of every menu page's
+# title bar and of the home screen. A press opens Quests, where they come from.
+const PURSE = [["star_crystals", "star", "Star crystals: light a champion's stars"], ["gemstones", "gem", "Gemstones: bonus stars, Marks and treasures"],
+	["stardust", "spark", "Stardust: relic levels and Marks"]]
+func resources(parent) -> Control:
+	var b = HomeParts.Purse.new()
+	b.name = "Purse"
+	var rows = []
+	for c in PURSE:
+		rows.append({"icon": c[1], "text": "MAX" if ui.profile.get("sandbox", false) else UITheme.amount(prog().currency(c[0]))})
+	var lp = ui.goals.legend_progress() if ui.goals != null else [0, 0]
+	b.setup(ui.goals.legend_level() if ui.goals != null else 1, float(lp[0]) / lp[1] if int(lp[1]) > 0 else 1.0, rows)
+	b.tooltip_text = "Legend level %d%s\n%s" % [b.level, "  (%d / %d XP)" % [lp[0], lp[1]] if int(lp[1]) > 0 else "",
+		"\n".join(PURSE.map(func(c): return c[2]))]
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	b.pressed.connect(show_quests)
 	b.pressed.connect(ui._click)
-	col.add_child(b)
+	parent.add_child(b)
 	return b
-
-# The pills along the top: the open group's screens, else Tutorial (with lessons done) and Credits (the rail's own
-# Home button says where you are; a HOME pill beside it said it twice, UI review 2026-12-11).
-func _home_pills(row, go):
-	var open = {}
-	for e in menu_plan():
-		if e.has("kids") and menu_group == e["key"]:
-			open = e
-	if not open.is_empty():
-		for kid in open["kids"]:
-			HomeParts.pill(row, kid["title"], go[kid["key"]], false, kid.get("tip", "")).name = "Menu_" + kid["key"]
-		return
-	for e in menu_plan():
-		if e["key"] == "tutorial":
-			var t = HomeParts.pill(row, "TUTORIAL", go["tutorial"], false, e.get("tip", "") + ("  (%s)" % e["caption"] if e.get("caption", "") != "" else ""))
-			t.name = "Menu_tutorial"
-	HomeParts.pill(row, "CREDITS", go["credits"], false, "Who made the art, music and sounds").name = "PillCredits"
 
 # NEXT UP (src/ui/next_goals.gd, UI pass 57): bottom right of the picture panel (top on upright phones), where the
 # corner notices sit too, so it waits while one is showing.
@@ -516,9 +490,6 @@ func _next_goals(hero, upright, corner_free, saved = null):
 		return
 	if upright:
 		box.anchor_right = 1.0
-		box.offset_left = 18
-		box.offset_right = -18
-		box.offset_top = 16
 		return
 	box.anchor_left = 1.0
 	box.anchor_right = 1.0
@@ -526,11 +497,11 @@ func _next_goals(hero, upright, corner_free, saved = null):
 	box.anchor_bottom = 1.0
 	box.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	box.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	box.offset_right = -(18 if phone else 30)
-	box.offset_bottom = -(14 if phone else 26)
+	box.offset_right = 0
+	box.offset_bottom = -(6 if phone else 26)
 
 # The words on the big panel, bottom left: what PLAY does, its line, PLAY itself and the run's Abandon.
-func _hero_words(hero, tile, saved, go):
+func _hero_words(hero, plan, saved, go):
 	var phone = UITheme.phone_pages
 	var v = VBoxContainer.new()
 	v.name = "HeroText"
@@ -538,8 +509,8 @@ func _hero_words(hero, tile, saved, go):
 	hero.add_child(v)
 	v.anchor_top = 1.0
 	v.anchor_bottom = 1.0
-	v.offset_left = 26 if phone else 40
-	v.offset_bottom = -(18 if phone else 30)
+	v.offset_left = 8 if phone else 14
+	v.offset_bottom = -(6 if phone else 26)
 	v.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	var kicker = ui._add_label(v, "YOUR ADVENTURE" if saved != null else "ADVENTURES", 13)
 	UITheme.heading(kicker, 13 if not phone else 14, UITheme.GOLD, 5, 700)
@@ -547,18 +518,18 @@ func _hero_words(hero, tile, saved, go):
 	if saved != null:
 		adv_name = saved["generated"].get("name", "") if saved.has("generated") else str(db().adventures.get(str(saved.get("adventure", "")), {}).get("name", ""))
 	var title = ui._add_label(v, adv_name.to_upper() if adv_name != "" else "CHOOSE YOUR ROAD", 40)
-	UITheme.heading(title, 30 if phone else 40, UITheme.GOLD_BRIGHT, 3, 800)
+	UITheme.heading(title, 34 if phone else 52, Color("#fff3d6"), 2, 800)
 	title.autowrap_mode = TextServer.AUTOWRAP_OFF
 	var upright = UITheme.upright and phone
 	if upright:   # the upright home is about 430 wide: the words wrap
 		v.anchor_right = 1.0
-		v.offset_right = -20
-		v.offset_left = 20
+		v.offset_right = 0
+		v.offset_left = 0
 		title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		UITheme.heading(title, 26, UITheme.GOLD_BRIGHT, 2, 800)
+		UITheme.heading(title, 30, Color("#fff3d6"), 1, 800)
 	title.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.7))
 	title.add_theme_constant_override("shadow_offset_y", 3)
-	var said = tile["lines"][0]
+	var said = plan["line"]
 	if saved != null and adv_name != "" and said.begins_with(adv_name + "  -  "):
 		said = said.substr(adv_name.length() + 5)   # the title already names the adventure
 	var line = ui._add_label(v, said if saved != null else "Pick a place on the world map and set out with your champion", 15, UITheme.TEXT)
@@ -578,15 +549,15 @@ func _hero_words(hero, tile, saved, go):
 	var row = HBoxContainer.new() if not upright else VBoxContainer.new()   # (upright: Abandon goes under PLAY)
 	row.add_theme_constant_override("separation", 18 if not upright else 4)
 	v.add_child(row)
-	var play = ui._add_button(row, tile["title"] if saved != null else "PLAY", go[tile["go"]])
-	play.name = tile["name"]
+	var play = ui._add_button(row, plan["title"] if saved != null else "PLAY", go[plan["go"]])
+	play.name = "HomeTilePlay"
 	HomeParts.gold_button(play)
-	play.custom_minimum_size = Vector2(250, 60) if phone else Vector2(280, 64)
-	play.add_theme_font_size_override("font_size", 22 if phone else 24)
-	var f = UITheme.display(800, 4)
+	play.custom_minimum_size = Vector2(270, 64) if phone else Vector2(320, 76)
+	play.add_theme_font_size_override("font_size", 26 if phone else 30)
+	var f = UITheme.ui_font(600, 4)
 	if f != null:
 		play.add_theme_font_override("font", f)
-	play.tooltip_text = tile["lines"][0]
+	play.tooltip_text = plan["line"]
 	if saved != null:
 		var ab = ui._add_button(row, "Abandon this run", ui.ask_abandon_run)
 		ab.name = "AbandonRun"
@@ -594,41 +565,6 @@ func _hero_words(hero, tile, saved, go):
 		ab.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		ab.add_theme_font_size_override("font_size", UITheme.fs(13))
 		ab.add_theme_color_override("font_color", UITheme.DIM)
-
-# The home list (pure data, tested): [{key, title, caption, tip, kids}]. Entries with kids are groups that open in
-# place (menu_group); the rest go straight to their screen.
-var menu_group = ""
-
-func menu_plan() -> Array:
-	var lesson_ids = ui.Tutorial.lessons().map(func(l): return l["id"])
-	if not ui.Tutorial.guided().is_empty():
-		lesson_ids.append(ui.Tutorial.guided()["id"])
-	var lessons_done = lesson_ids.filter(func(id): return ui.profile.get("tutorials", {}).has(id)).size()
-	var n = ui.packs.pack_ids().size() if ui.packs != null else 0
-	var cache = _cache_caption()
-	var plan = [
-		{"key": "collection", "title": "COLLECTION", "caption": "Cards, Pets, Treasures, Codex, Weekly Cache" + (("  -  " + cache) if cache != "" else ""),
-			"tip": "Every card and the deckbuilder, your treasures, the Codex of everything in the game, and the Weekly Cache",
-			"kids": [{"key": "cards", "title": "CARDS", "tip": "Every card with filters, and the deckbuilder for your own decks"},
-				{"key": "pets", "title": "PETS", "tip": "Your pets: wear one, pet it, and adopt new ones with Pet Treats"},
-				{"key": "treasures", "title": "TREASURES", "tip": "The Treasure Vault: every treasure you won from bosses, and where they level up to 10"},
-				{"key": "codex", "title": "CODEX", "tip": "Every card, keyword, relic, power, boss and region, with lore and where to find each one"},
-				{"key": "cache", "title": "WEEKLY CACHE", "tip": "The Weekly Cache: it fills as you play this week and opens when the week turns over"}]},
-		{"key": "battles", "title": "BATTLES", "tip": "Play local, champion puzzles, simulation, tournaments, history of past battles, set battles"},
-		{"key": "create", "title": "CREATE", "caption": "Studio, Sandbox, Packs" + (("  -  %d installed" % n) if n > 0 else ""),
-			"tip": "Make your own content, test anything in the sandbox, and manage content packs",
-			"kids": [{"key": "studio", "title": "STUDIO", "tip": "Make your own cards, powers, relics, decks, battles and champions"},
-				{"key": "sandbox", "title": "SANDBOX", "tip": "Battle lab with every testing tool, and a separate profile with everything unlocked"},
-				{"key": "packs", "title": "PACKS", "tip": "Install, enable, order and back up content packs"}]},
-		{"key": "tutorial", "title": "TUTORIAL", "caption": "" if lessons_done == 0 or lessons_done >= lesson_ids.size() else "%d of %d lessons done" % [lessons_done, lesson_ids.size()],
-			"tip": "A guided first adventure, short lessons (mana, attacking, blocking, spells, keywords, champions, a first battle) and a tour of the Adventure page"},
-		{"key": "settings", "title": "SETTINGS", "tip": "Reward profile, display, sound and battle options"},
-		{"key": "exit", "title": "EXIT", "tip": "Close the game (your progress and your run are saved as you play)"}]
-	return plan
-
-func toggle_menu_group(key):
-	menu_group = "" if menu_group == key else key
-	show_menu()
 
 # Leaving the game: a small panel over the home screen, never an OS dialog. EXIT GAME saves and quits (on PC and
 # on phones alike); STAY is its back button, so the back gesture closes it again.
@@ -651,8 +587,8 @@ func open_exit_confirm():
 	centre.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	shade.add_child(centre)
 	var box = PanelContainer.new()
-	box.add_theme_stylebox_override("panel", UITheme.glow_box(Color(0.03, 0.04, 0.12, 0.98), UITheme.GOLD, Color(UITheme.GOLD, 0.25), 1, 12, 22))
 	centre.add_child(box)
+	load("res://src/ui/confirm_panel.gd").dress(shade, box)
 	var v = VBoxContainer.new()
 	v.add_theme_constant_override("separation", 14)
 	box.add_child(v)
@@ -677,8 +613,9 @@ func open_exit_confirm():
 	leave.custom_minimum_size = Vector2(160, 44)
 	ui._click()
 
-# The home screen's picture tiles (Continue when a run is saved, Champions, Quests): what each shows and opens.
-func home_tiles_plan() -> Array:
+# What the home screen's big button does: carry on with the saved run, else set out on a new adventure. {title,
+# line, art, go}.
+func home_play_plan() -> Dictionary:
 	var saved = ui.saves.load_run(ui.PROFILE)
 	var adv_id = ""
 	if saved != null and db().adventures.has(str(saved.get("adventure", ""))):
@@ -687,37 +624,14 @@ func home_tiles_plan() -> Array:
 		var ids = db().adventures.keys()
 		ids.sort()
 		adv_id = "base:adv_ashen_road" if db().adventures.has("base:adv_ashen_road") else ids[0]
-	var champ_card = ""
-	if saved != null and db().cards.has(str(saved.get("champion", ""))):
-		champ_card = str(saved["champion"])
-	else:
-		var champs = db().champions.keys()
-		champs.sort()
-		for id in champs:
-			if db().cards.has(db().champions[id].get("card", "")) and prog().is_unlocked(id):
-				champ_card = db().champions[id]["card"]
-				break
-	var ready = ui.goals.claimable_count() if ui.goals != null else 0
-	var play_line = "Choose a road and a champion"
+	var line = "Choose a road and a champion"
 	if saved != null:
 		var adv_name = saved["generated"].get("name", "") if saved.has("generated") else str(db().adventures.get(adv_id, {}).get("name", ""))
-		play_line = "%s  -  Nexus %d/%d  -  %d gold" % [adv_name, int(saved.get("nexus", 0)), int(saved.get("max_nexus", 0)), int(saved.get("gold", 0))]
+		line = "%s  -  Nexus %d/%d  -  %d gold" % [adv_name, int(saved.get("nexus", 0)), int(saved.get("max_nexus", 0)), int(saved.get("gold", 0))]
 		if not ui.missing_content(saved).is_empty():
-			play_line = "Needs content that is not loaded: enable its pack to continue"
-	var quest_line = "Legend %d" % (ui.goals.legend_level() if ui.goals != null else 1)
-	if ready > 0:
-		quest_line += "  -  %d ready to claim" % ready
-	var looks = ui.cosmetics().unseen().size() if ui.cosmetics() != null else 0
-	if looks > 0:
-		quest_line += "  -  %d new cosmetic%s" % [looks, "" if looks == 1 else "s"]
-	return [
-		{"name": "HomeTilePlay", "title": "CONTINUE" if saved != null else "ADVENTURE",
-			"lines": [play_line],
-			"art": _play_art(saved, adv_id), "go": "continue" if saved != null else "adventures"},
-		{"name": "HomeTileChampions", "title": "CHAMPIONS", "lines": ["Levels, stars and relics"],
-			"art": db().art_file(champ_card) if champ_card != "" else "", "go": "champions"},
-		{"name": "HomeTileQuests", "title": "QUESTS", "lines": [quest_line],
-			"art": ArtFolder.find("backgrounds", "starweald"), "go": "quests"}]
+			line = "Needs content that is not loaded: enable its pack to continue"
+	return {"title": "CONTINUE" if saved != null else "ADVENTURE", "line": line, "art": _play_art(saved, adv_id),
+		"go": "continue" if saved != null else "adventures"}
 
 # The big home picture: the saved run's adventure, else the painted world map the Play button opens.
 func _play_art(saved, adv_id) -> String:
@@ -792,6 +706,8 @@ class CardFan extends Control:
 	var below = null
 	var notices = []   # boxes in the fan's lower right (offers, NEXT UP): the fan ends above their tops
 	var _t = 0.0
+	var lean = false     # the cards lean with the pointer, nearer than the picture behind them
+	var _off = Vector2.ZERO
 	func keep_above(node):
 		notices.append(node)
 		node.resized.connect(lay_out)
@@ -846,13 +762,15 @@ class CardFan extends Control:
 			c.rotation = c.get_meta("home_rot")
 	func _process(delta):
 		_t += delta
+		if lean:
+			_off = _off.lerp(preload("res://src/ui/home_parts.gd").pointer_lean(self) * -16.0, 1.0 - exp(-6.0 * delta))
 		var i = 0
 		for c in get_children():
 			if not c.has_meta("home_pos"):
 				continue
 			var k = c.get_meta("home_rot")
 			var phase = TAU * (_t / DRIFT_S) + (float(c.get_meta("fan_slot", 0.0)) + 1.0) * TAU / 3.0
-			c.position = c.get_meta("home_pos") + Vector2(0, sin(phase) * 7.0)
+			c.position = c.get_meta("home_pos") + Vector2(0, sin(phase) * 7.0) + _off * (1.0 if float(c.get_meta("fan_slot", 0.0)) == 0.0 else 0.6)
 			c.rotation = c.get_meta("home_rot") + deg_to_rad(sin(phase + 0.8) * 1.2)
 			i += 1
 
@@ -933,15 +851,13 @@ func show_cache():
 		cache_screen = load(CACHE_SCREEN).new(ui, self)
 	cache_screen.show()
 
-func _cache_caption():
+# Weekly Caches waiting to be opened: the navigation bar marks Collection while there are any.
+func caches_waiting() -> int:
 	if ui.goals == null:
-		return ""
+		return 0
 	var v = ui.vault()
 	v.refresh(ui.local_now())
-	var waiting = v.sealed().size() + v.pending().size()
-	if waiting > 0:
-		return "%d ready to open" % waiting
-	return "Tier %d  -  %d embers" % [v.tier(), v.points()] if v.points() > 0 else ""
+	return v.sealed().size() + v.pending().size()
 
 func _relic_count():
 	var n = 0
@@ -1210,7 +1126,7 @@ func _champion_nav(cols, id):
 	var c = db().champions[id]
 	var left = VBoxContainer.new()
 	left.name = "ChampionNav"
-	left.custom_minimum_size.x = 230 if UITheme.phone_pages else 250
+	left.custom_minimum_size.x = champion_nav_w()
 	left.add_theme_constant_override("separation", 2 if UITheme.phone_pages else 4)
 	cols.add_child(left)
 	var top = HBoxContainer.new()
@@ -1247,24 +1163,9 @@ func _champion_nav(cols, id):
 	left.add_child(sp)
 	for t in CHAMPION_SECTIONS:
 		var on = champion_tab == t[0] or (t[0] == "gameplan" and champion_tab in ["journey", "record"])
-		var b = ui._add_button(left, ("◆  " if on else "     ") + t[1].to_upper(), _on_champion_tab.bind(id, t[0]))
+		var b = SideNav.row(ui, left, t[1], on, _on_champion_tab.bind(id, t[0]))
 		b.name = "ChampionSection_" + t[0]
-		b.set_meta("chip", true)   # phones: 48 px rows (seven 56 px buttons ran off a phone's screen)
-		b.flat = true
-		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.custom_minimum_size.y = 38 if UITheme.phone_pages else 40   # (42 left a sideways phone page 20 px too tall)
-		var f = UITheme.display(700 if on else 500, 2)
-		if f != null:
-			b.add_theme_font_override("font", f)
-		b.add_theme_font_size_override("font_size", UITheme.fs(16))
-		b.add_theme_color_override("font_color", UITheme.TEXT if on else UITheme.DIM)
-		b.add_theme_color_override("font_hover_color", UITheme.GOLD_BRIGHT)
-		var slim = StyleBoxEmpty.new()   # the theme's button margins made seven rows too tall for a phone
-		slim.content_margin_left = 4
-		slim.content_margin_top = 2
-		slim.content_margin_bottom = 2
-		for st in ["normal", "hover", "pressed", "focus", "hover_pressed"]:
-			b.add_theme_stylebox_override(st, slim)
 	var fill = Control.new()
 	fill.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	left.add_child(fill)
@@ -1369,7 +1270,7 @@ func _champion_card_column(cols, id):
 	right.name = "ChampionCardColumn"
 	right.add_theme_constant_override("separation", 10)
 	cols.add_child(right)
-	var size = Vector2(176, 246) if UITheme.phone_pages else Vector2(220, 308)
+	var size = champion_card_size()
 	var holder = Control.new()
 	holder.custom_minimum_size = size + Vector2(4, 6)
 	right.add_child(holder)
@@ -1653,7 +1554,7 @@ func _overview_section(body, id):
 		p.add_child(v)
 		var big = ui._add_label(v, str(b[0]).to_upper(), 20)
 		var up_fs = 14 if str(b[0]).length() <= 10 else 12   # upright: "INTERMEDIATE" needed 139 px of 132 (UI pass 17)
-		UITheme.heading(big, up_fs if UITheme.upright else (17 if UITheme.phone_pages else 20), b[2], 1 if UITheme.phone_pages else 3, 700)
+		UITheme.heading(big, up_fs if UITheme.upright else (17 if UITheme.phone_pages else 18), b[2], 1, 700)
 		big.clip_text = true   # a long word ("INTERMEDIATE") may not widen the page
 		big.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		big.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1722,15 +1623,15 @@ func _bonus_tiles(parent, id, b):
 		p.name = "Chip_" + t[0]
 		p.tooltip_text = t[3]
 		p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		var sb = UITheme.box(Color(0.02, 0.04, 0.12, 0.72), Color(StatIcon.COLOURS.get(t[0], UITheme.GOLD), 0.5), 1, 10)
-		sb.content_margin_left = 10
-		sb.content_margin_right = 10
+		var sb = UITheme.box(UITheme.SURFACE_2, UITheme.HAIR, 1, 10)   # one quiet rim for all: the icon has the colour
+		sb.content_margin_left = 7   # (10 made six tiles 12 px too wide beside the navigation bar at 1280)
+		sb.content_margin_right = 7
 		sb.content_margin_top = 6
 		sb.content_margin_bottom = 6
 		p.add_theme_stylebox_override("panel", sb)
 		grid.add_child(p)
 		var row = HBoxContainer.new()
-		row.add_theme_constant_override("separation", 8)
+		row.add_theme_constant_override("separation", 7)
 		row.alignment = BoxContainer.ALIGNMENT_CENTER
 		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		p.add_child(row)
@@ -1742,7 +1643,7 @@ func _bonus_tiles(parent, id, b):
 		col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		row.add_child(col)
 		var big = ui._add_label(col, t[1], 20 if not UITheme.upright else 17)
-		UITheme.heading(big, 20 if not UITheme.upright else 17, UITheme.GOLD_BRIGHT, 1, 800)
+		UITheme.heading(big, 19 if not UITheme.upright else 17, UITheme.GOLD_BRIGHT, 1, 700)
 		big.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		big.autowrap_mode = TextServer.AUTOWRAP_OFF
 		var word = ui._add_label(col, t[2], 12, UITheme.DIM)
@@ -1901,11 +1802,20 @@ func _level_section(body, id):
 # then every card once with how many copies, cheapest first. Cards gained from stars and levels are counted in.
 # Click (or tap) a card to see it full size.
 # The room the champion page leaves its middle section: the page less the left list, the card column and gaps.
+# The champion page's side columns: narrower on a window with little width beside the navigation bar (1280 wide).
+func champion_nav_w() -> float:
+	return 220.0 if UITheme.phone_pages or ui._content_w() < 1220.0 else 250.0
+
+func champion_card_size() -> Vector2:
+	if UITheme.phone_pages:
+		return Vector2(176, 246)
+	return Vector2(190, 266) if ui._content_w() < 1220.0 else Vector2(220, 308)
+
 func champion_section_w() -> float:
 	if upright_pages():
 		return ui._content_w() - 24.0
-	var nav = 230.0 if UITheme.phone_pages else 250.0
-	var card = 180.0 if UITheme.phone_pages else 224.0
+	var nav = champion_nav_w()
+	var card = champion_card_size().x + 4.0
 	return ui._content_w() - nav - card - 2.0 * (12.0 if UITheme.phone_pages else 18.0) - 28.0
 
 # The starting deck's cards as big as the section lets them be, in at most two rows (UI review 2026-12-11: ten
@@ -2824,7 +2734,7 @@ func show_battles():
 		ui._add_label(col, "%s  vs  %s" % [mine["name"], theirs["name"]], 12, UITheme.DIM)
 		ui._add_label(col, enc.get("description", ""), 12)
 		var go = ui._add_button(row, "Fight", ui.start_game.bind(id))
-		UITheme.primary(go)
+		UITheme.pick(go)
 		go.custom_minimum_size = Vector2(90, 40)
 		go.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	ui.render_count += 1
@@ -2839,7 +2749,7 @@ func wants_tutorial_offer() -> bool:
 func _tutorial_offer(page):
 	var panel = PanelContainer.new()
 	panel.name = "TutorialOffer"
-	panel.add_theme_stylebox_override("panel", UITheme.glow_box(Color(0.03, 0.05, 0.15, 0.95), UITheme.GOLD, Color(UITheme.GOLD, 0.25), 1, 10, 12))
+	panel.add_theme_stylebox_override("panel", UITheme.panel_box(14))
 	_corner(page).add_child(panel)
 	var v = VBoxContainer.new()
 	v.add_theme_constant_override("separation", 6)
@@ -3001,7 +2911,7 @@ func show_tutorials():
 		var go = ui._add_button(row, "Play" if not done.has(l["id"]) else "Again", ui.start_tutorial.bind(l["id"]))
 		go.name = "Lesson_" + str(l["id"])
 		if not done.has(l["id"]):
-			UITheme.primary(go)
+			UITheme.pick(go)
 		go.custom_minimum_size = Vector2(100, 40)
 		go.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var tours = ui.Tutorial.tours()
@@ -3025,7 +2935,7 @@ func show_tutorials():
 			var tb = ui._add_button(trow, "Again" if seen else "Show me", func(): ui.page_tours().start(tr["id"], true))
 			tb.name = "Tour_" + str(tr["id"])
 			if not seen:
-				UITheme.primary(tb)
+				UITheme.pick(tb)
 			tb.custom_minimum_size = Vector2(110, 40)
 			tb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var again = HBoxContainer.new()
@@ -3124,7 +3034,7 @@ func show_credits():
 		ui._add_label(row, line[1], 12, UITheme.DIM)
 	UITheme.caption(ui._add_label(v, "ART", 13))
 	var found_art = art_credit_lines()
-	ui._add_label(v, "Card, relic, power and adventure pictures were made for this game%s. Fonts: Cinzel, SIL Open Font License; DejaVu Sans (symbols), DejaVu Fonts licence." % (
+	ui._add_label(v, "Card, relic, power and adventure pictures were made for this game%s. Fonts: Cinzel and Oswald, SIL Open Font License; DejaVu Sans (symbols), DejaVu Fonts licence." % (
 		", except the found artworks listed below" if not found_art.is_empty() else ""), 12, UITheme.DIM)
 	for line in found_art:
 		var row = VBoxContainer.new()

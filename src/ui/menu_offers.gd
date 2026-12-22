@@ -47,7 +47,7 @@ func _pack_offer(parent, kind):
 	var nm = w["node"]
 	var panel = PanelContainer.new()
 	panel.name = nm + "Offer"
-	panel.add_theme_stylebox_override("panel", Host.UITheme.glow_box(Color(0.03, 0.05, 0.15, 0.95), Host.UITheme.GOLD, Color(Host.UITheme.GOLD, 0.25), 1, 10, 12))
+	panel.add_theme_stylebox_override("panel", Host.UITheme.panel_box(14))
 	_corner(parent).add_child(panel)
 	var v = VBoxContainer.new()
 	v.add_theme_constant_override("separation", 6)
@@ -155,7 +155,7 @@ func wants_update_offer() -> bool:
 func _update_offer(parent):
 	var panel = PanelContainer.new()
 	panel.name = "UpdateOffer"
-	panel.add_theme_stylebox_override("panel", Host.UITheme.glow_box(Color(0.03, 0.05, 0.15, 0.95), Host.UITheme.GOLD, Color(Host.UITheme.GOLD, 0.25), 1, 10, 12))
+	panel.add_theme_stylebox_override("panel", Host.UITheme.panel_box(14))
 	_corner(parent).add_child(panel)
 	update_box(panel, false)
 

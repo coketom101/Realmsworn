@@ -101,7 +101,7 @@ static func draw_icon(canvas: CanvasItem, c: Vector2, r: float, entry: Dictionar
 # A small dark tag with gold text (an item's "x2", a column's "+3").
 static func draw_tag(canvas: CanvasItem, c: Vector2, r: float, text: String, font: Font = null):
 	if font == null:
-		font = UITheme.display(700, 0)
+		font = UITheme.ui_font(600, 0)
 	if font == null:
 		font = ThemeDB.fallback_font
 	var fs = max(8, int(round(r * 0.95)))
@@ -132,7 +132,7 @@ static func draw_column(canvas: CanvasItem, x: float, top: float, room: float, e
 		rim.append(rim[0])
 		canvas.draw_polyline(rim, Color(UITheme.GOLD, 0.9), max(1.0, rr * 0.14), true)
 		if font == null:
-			font = UITheme.display(700, 0)
+			font = UITheme.ui_font(600, 0)
 		if font == null:
 			font = ThemeDB.fallback_font
 		var text = "+%d" % plan["more"]

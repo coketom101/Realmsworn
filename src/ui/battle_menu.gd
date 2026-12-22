@@ -192,7 +192,7 @@ static func _item(parent, text, callback) -> Button:
 	b.text = text
 	b.focus_mode = Control.FOCUS_NONE
 	b.custom_minimum_size = Vector2(300, 40 if UITheme.phone_battle else (46 if UITheme.touch else 38))   # (phone board: 600 canvas)
-	var f = UITheme.display(700, 2)
+	var f = UITheme.ui_font(600, 2)
 	if f != null:
 		b.add_theme_font_override("font", f)
 	b.add_theme_font_size_override("font_size", UITheme.fs(13))

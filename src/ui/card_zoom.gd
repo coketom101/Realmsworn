@@ -212,7 +212,7 @@ func _build():
 	var close_b = Button.new()
 	UITheme.back(close_b)
 	close_b.name = "ZoomClose"
-	close_b.text = "<  BACK" if stack.size() > 1 else "CLOSE"
+	close_b.text = "BACK" if stack.size() > 1 else "CLOSE"
 	close_b.pressed.connect(back)
 	bar.add_child(close_b)
 	if stack.size() == 1 and action.has("call") and action["call"] is Callable and action["call"].is_valid():

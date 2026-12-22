@@ -70,7 +70,7 @@ func _pets_row(body, cos):
 	ui._add_label(col, "Pet Treats: %d" % cos.treats(), 13, UITheme.GOLD)
 	var b = ui._add_button(col, "Open Pets", func(): ui.menus.show_pets(ui.menus.show_cosmetics))
 	b.name = "OpenPets"
-	UITheme.primary(b)
+	UITheme.pick(b)
 
 func _tile(flow, cos, id):
 	var item = cos.items[id]
@@ -115,7 +115,7 @@ func _tile(flow, cos, id):
 	var b = ui._add_button(v, "Wearing" if worn else ("Wear" if owned else "Locked"), wear.bind(id))
 	b.disabled = worn or not owned
 	if owned and not worn:
-		UITheme.primary(b)
+		UITheme.pick(b)
 	tiles[id] = b
 
 # A preview of a cosmetic, drawn the way the battle draws it.

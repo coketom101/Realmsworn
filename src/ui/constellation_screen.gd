@@ -51,7 +51,10 @@ func show_constellation(champ_id, back_to = null):
 		spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(spacer)
 	# what you can spend, as chips (the champion's own fragments first)
+	var in_bar = page.find_child("Purse", true, false) != null   # the title bar already counts three of them
 	for chip in [["shard", "fragments"], ["shard", "wild_fragments"], ["star", "star_crystals"], ["spark", "nova_crystals"], ["gem", "gemstones"], ["star", "stardust"]]:
+		if in_bar and Host.PURSE.any(func(c): return c[0] == chip[1]):
+			continue
 		var amount = host.prog().currency(host.prog().currency_key(champ_id, chip[1]))
 		var label = "%s %s" % [Host.CURRENCY_NAMES[chip[1]], Host.UITheme.amount(amount)]
 		if Host.UITheme.phone:

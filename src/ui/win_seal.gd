@@ -34,7 +34,7 @@ static func draw(ci: CanvasItem, c: Vector2, r: float, tier: int, text := "", ni
 		var s = r * 0.34
 		ci.draw_polyline(PackedVector2Array([c + Vector2(-s, 0), c + Vector2(-s * 0.25, s * 0.75), c + Vector2(s * 1.05, -s * 0.8)]), col.lightened(0.2), max(1.6, r * 0.16), true)
 	else:
-		var font = UITheme.display(800, 0)
+		var font = UITheme.ui_font(600, 0)
 		if font == null:
 			font = ThemeDB.fallback_font
 		var fs = int(round(r * 0.9))

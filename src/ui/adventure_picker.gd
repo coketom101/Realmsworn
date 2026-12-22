@@ -196,7 +196,7 @@ func _arrow(parent, text, callback):
 	var b = ui._add_button(parent, text, callback)
 	b.custom_minimum_size = Vector2(ARROW_W, 120)
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	var f = UITheme.display(700, 2)
+	var f = UITheme.ui_font(600, 2)
 	if f != null:
 		b.add_theme_font_override("font", f)
 	b.add_theme_font_size_override("font_size", 26)

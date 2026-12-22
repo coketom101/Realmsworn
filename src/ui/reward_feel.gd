@@ -542,7 +542,7 @@ class XpFill extends Control:
 		draw_circle(bc, r + 3, Color(UITheme.GOLD_BRIGHT, 0.25 + 0.5 * _pop))
 		draw_circle(bc, r, Color("#0b1330"))
 		draw_arc(bc, r, 0, TAU, 48, tint, 2.5, true)
-		var font = UITheme.display(800, 1)
+		var font = UITheme.ui_font(600, 1)
 		if font == null:
 			font = get_theme_default_font()
 		var fs = int(r * 0.95)

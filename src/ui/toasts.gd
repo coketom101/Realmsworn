@@ -1,0 +1,229 @@
+extends Control
+# Pop-up notices (2026-12-22, UI overhaul): what you just finished slides in at the top right (upright phones: across
+# the top) and leaves by itself, on any page but a battle. Before, a finished quest only showed as a number on Home.
+#  - quests and achievements ready to claim, and champions unlocked, since the last look (news(), pure);
+#  - a press opens the page it is about; in an adventure it only closes the notice (the run stays on screen);
+#  - at most MOST at a time; the rest wait, and a long list ends in one "and n more". In an adventure one at a time, over
+#    the middle of the title bar, so no reward or stop is covered; a finished run's own pages list what it earned, so
+#    nothing pops up over them (it is told on the next page);
+# main._fade_in asks for a look after each new page (look_soon), LOOK_AFTER later so it never lands in a page's own
+# redraw. The first look after a start or a profile switch only learns what is already there.
+const UITheme = preload("res://src/ui/ui_theme.gd")
+const StatIcon = preload("res://src/ui/stat_icon.gd")
+
+const MOST = 3
+const LOOK_AFTER = 0.55
+const HOLD = 4.2
+const SLIDE = 0.30
+const WIDTH = 330.0
+const GAP = 8.0
+
+var ui
+var known = {}         # {"quests": {id: true}, "champions": {id: true}} at the last look
+var known_for = null   # the profile it was learnt from
+var waiting = []       # notices still to show
+var shown = []         # Notice controls on screen, top first
+var _look_serial = 0
+
+func _init(main_ui):
+	ui = main_ui
+	name = "Toasts"
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+
+func attach():
+	var layer = CanvasLayer.new()
+	layer.name = "ToastLayer"
+	layer.layer = 110   # over pages and their panels, under the keyboard's focus ring
+	layer.add_child(self)
+	ui.add_child(layer)
+
+# ---------- what is new ----------
+# The entries of `now` that `before` did not have (pure).
+static func news(before: Dictionary, now: Array) -> Array:
+	return now.filter(func(id): return not before.has(id))
+
+# The list cut to `most` notices: when there are more, the last one stands for the rest (pure).
+static func trimmed(list: Array, most: int) -> Array:
+	if list.size() <= most:
+		return list
+	var out = list.slice(0, most - 1)
+	out.append({"kind": "more", "title": "AND %d MORE" % (list.size() - most + 1), "line": "Ready to claim on the Quests page", "go": "quests", "icon": "star"})
+	return out
+
+func _run_over() -> bool:
+	return ui.screen == "adventure" and ui.run != null and ui.run.is_over()
+
+func look_soon():
+	if not is_inside_tree():
+		return
+	_look_serial += 1
+	var mine = _look_serial
+	get_tree().create_timer(LOOK_AFTER).timeout.connect(func():
+		if is_instance_valid(self) and mine == _look_serial:
+			look())
+
+# Compares what can be claimed now with the last look and queues a notice for each new thing. Returns the notices.
+func look() -> Array:
+	if ui.screen == "combat" or _run_over() or ui.goals == null or ui.progression == null or ui.profile == null:
+		return []
+	var quests = ui.goals.claimable()
+	var champs = ui.progression.new_champions()
+	var first = not is_same(known_for, ui.profile)
+	var out = []
+	if not first:
+		if ui.screen != "quests":   # (that page shows them itself)
+			for id in news(known["quests"], quests):
+				out.append(quest_notice(id))
+		for id in news(known["champions"], champs):
+			out.append({"kind": "champion", "title": "CHAMPION UNLOCKED", "line": str(ui.db.champions.get(id, {}).get("name", id)), "go": "champion", "id": id, "icon": "star"})
+	known_for = ui.profile
+	known = {"quests": _set_of(quests), "champions": _set_of(champs)}
+	out = trimmed(out, MOST)
+	for n in out:
+		waiting.append(n)
+	_next()
+	return out
+
+static func _set_of(list) -> Dictionary:
+	var d = {}
+	for x in list:
+		d[x] = true
+	return d
+
+func quest_notice(id) -> Dictionary:
+	var q = ui.goals.quest(id)
+	var ach = str(q.get("period", "")) == "achievement"
+	return {"kind": "achievement" if ach else "quest", "title": "ACHIEVEMENT" if ach else "QUEST COMPLETE", "line": str(q.get("name", id)),
+		"go": "achievements" if ach else "quests", "icon": "star" if ach else "coin"}
+
+# ---------- on screen ----------
+func _next():
+	if not is_inside_tree():
+		return
+	while not waiting.is_empty() and shown.size() < (1 if ui.screen == "adventure" else MOST):
+		_show(waiting.pop_front())
+
+func _show(n):
+	var t = Notice.new()
+	t.name = "Toast"
+	t.setup(n)
+	add_child(t)
+	shown.append(t)
+	t.pressed.connect(_pressed.bind(t, n))
+	var w = min(WIDTH, size.x - 24.0)
+	t.size = Vector2(w, t.custom_minimum_size.y)
+	var to = _spot(shown.size() - 1)
+	t.position = to
+	ui.sfx("rise")
+	if not UITheme.reduced_motion:
+		t.position = to + (Vector2(0, -40) if UITheme.upright or ui.screen == "adventure" else Vector2(60, 0))
+		t.modulate.a = 0.0
+		var tw = t.create_tween().set_parallel(true)
+		tw.tween_property(t, "position", to, SLIDE).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT)
+		tw.tween_property(t, "modulate:a", 1.0, SLIDE * 0.7)
+	t.left = HOLD
+
+func _spot(i) -> Vector2:
+	var m = ui.edge_margins
+	var w = min(WIDTH, size.x - 24.0)
+	if ui.screen == "adventure":
+		return Vector2((size.x - w) / 2.0, max(12.0, m[1] - 2.0))
+	var x = (size.x - w) / 2.0 if UITheme.upright else size.x - w - max(14.0, m[2])
+	var y = max(10.0, m[1]) + (74.0 if not UITheme.upright else 84.0)   # under the title bar
+	for k in range(i):
+		y += shown[k].size.y + GAP
+	return Vector2(x, y)
+
+func _pressed(t, n):
+	close(t)
+	if ui.screen == "adventure" or ui.menus == null:
+		return   # a press must not throw you out of a run
+	ui._click()
+	match str(n.get("go", "")):
+		"champion": ui.menus.show_champions(n["id"])
+		"achievements":
+			ui.menus.quests_section = "achievements"
+			ui.menus.show_quests()
+		"quests":
+			ui.menus.quests_section = "quests"
+			ui.menus.show_quests()
+
+func close(t):
+	if not shown.has(t):
+		return
+	shown.erase(t)
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	t.set_process(false)
+	if UITheme.reduced_motion or not t.is_inside_tree():
+		t.queue_free()
+	else:
+		var tw = t.create_tween()
+		tw.tween_property(t, "modulate:a", 0.0, 0.2)
+		tw.tween_callback(t.queue_free)
+	for i in range(shown.size()):   # the ones below move up
+		var to = _spot(i)
+		if UITheme.reduced_motion or not is_inside_tree():
+			shown[i].position = to
+		else:
+			shown[i].create_tween().tween_property(shown[i], "position", to, 0.22).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_next()
+
+# A battle has the whole screen: notices still up are put away.
+func clear():
+	waiting.clear()
+	for t in shown.duplicate():
+		shown.erase(t)
+		t.queue_free()
+
+class Notice extends Button:
+	var left = 0.0      # seconds it still stays; waits while the pointer is on it
+	var kind = ""
+	var title = ""
+	var line = ""
+	func setup(n):
+		kind = str(n["kind"])
+		title = str(n["title"])
+		line = str(n["line"])
+		set_meta("compact", true)
+		set_meta("no_key_focus", true)
+		focus_mode = Control.FOCUS_NONE
+		custom_minimum_size = Vector2(0, 62)
+		for st in ["normal", "hover", "pressed", "focus", "disabled", "hover_pressed"]:
+			var s = UITheme.box(Color(0.045, 0.058, 0.14, 0.97) if st != "hover" else Color(0.09, 0.11, 0.24, 0.98), UITheme.HAIR_BRIGHT, 1, 10)
+			s.shadow_color = Color(0, 0, 0, 0.5)
+			s.shadow_size = 14
+			add_theme_stylebox_override(st, s)
+		var icon = StatIcon.make(str(n.get("icon", "star")), 26)
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(icon)
+		icon.position = Vector2(20, 18)
+		icon.size = Vector2(26, 26)
+		var v = VBoxContainer.new()
+		v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		v.alignment = BoxContainer.ALIGNMENT_CENTER
+		v.add_theme_constant_override("separation", 0)
+		add_child(v)
+		v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		v.offset_left = 60
+		v.offset_right = -14
+		for part in [[title, 13, UITheme.GOLD, true], [line, 15, UITheme.TEXT, false]]:
+			var l = Label.new()
+			l.text = part[0]
+			l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			l.clip_text = true
+			l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			l.add_theme_font_size_override("font_size", part[1])
+			l.add_theme_color_override("font_color", part[2])
+			var f = UITheme.ui_font(600, 2) if part[3] else null
+			if f != null:
+				l.add_theme_font_override("font", f)
+			v.add_child(l)
+	func _process(delta):
+		if left <= 0.0 or is_hovered():
+			return
+		left -= delta
+		if left <= 0.0:
+			get_parent().close(self)
+	func _draw():
+		draw_rect(Rect2(1, 10, 3, size.y - 20), UITheme.GOLD)

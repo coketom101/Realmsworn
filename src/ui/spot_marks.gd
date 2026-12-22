@@ -116,7 +116,7 @@ class Look:
 		return HURT if bool(db.keywords.get(str(kw), {}).get("harmful", false)) else HELP
 
 	static func font():
-		var f = UITheme.display(700, 1)
+		var f = UITheme.ui_font(600, 1)
 		return f if f != null else ThemeDB.fallback_font
 
 	# Adds the aura and the painting behind `owner_ctl`, centred on `centre`, the painting `side` px square.

@@ -132,7 +132,7 @@ func slot_section(body, champ):
 		var b = ui._add_button(row, "Close" if picking == champ else ("Change" if chosen != "" else "Choose treasure"), toggle_picker.bind(champ))
 		b.name = "ChooseTreasure"
 		if chosen == "" and picking != champ:
-			UITheme.primary(b)
+			UITheme.pick(b)
 	if chosen != "":
 		var rm = ui._add_button(row, "Remove", choose.bind(champ, ""))
 		rm.name = "RemoveTreasure"

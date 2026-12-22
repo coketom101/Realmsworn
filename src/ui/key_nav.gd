@@ -22,7 +22,11 @@ const PAD = 3.0
 const RESTORE_FRAMES = 6   # frames a redrawn page gets to build before the old focus is looked for
 
 var ui
-var keyboard = false        # the last input was a keyboard move
+var keyboard = false:       # the last input was a keyboard move
+	set(v):
+		if keyboard != v and ui != null and ui.shell != null:
+			ui.shell.show_keys(v)
+		keyboard = v
 var last_key = ""           # where the visible focus was (see key_of)
 var lost = -1               # frames since the focused control left the tree while the keyboard was in use (-1 none)
 var hovered = null          # the control told it is hovered by the keyboard

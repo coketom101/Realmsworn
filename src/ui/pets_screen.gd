@@ -207,7 +207,7 @@ func _tile(parent, id, size):
 	b.tooltip_text = c.unlock_text(id) if not owned else ""
 	b.disabled = worn or (not owned and not c.can_adopt(id))
 	if (owned and not worn) or c.can_adopt(id):
-		UITheme.primary(b)
+		UITheme.pick(b)
 	buttons[id] = b
 
 func _button_text(id) -> String:

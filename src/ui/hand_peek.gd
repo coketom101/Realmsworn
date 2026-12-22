@@ -62,7 +62,7 @@ func spine_rect() -> Rect2:
 	return Rect2(room - 4.0 - SPINE_W, size.y * SPINE_TOP, SPINE_W, size.y * (SPINE_END - SPINE_TOP))
 
 func _draw():
-	var font = UITheme.display(700, 0)
+	var font = UITheme.ui_font(600, 0)
 	if font == null:
 		font = get_theme_default_font()
 	if spine:

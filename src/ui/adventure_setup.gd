@@ -1120,7 +1120,7 @@ func _testing_section(body):
 	b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	b.custom_minimum_size = Vector2(260, 56 if UITheme.phone_pages else 40)
 	if not on:
-		UITheme.primary(b)
+		UITheme.pick(b)
 
 func _partner_pick(slot, champ, chosen):
 	var c = db().champions[champ]

@@ -27,7 +27,7 @@ extends SceneTree
 # "bonds" turns Deck Bonds on (the game's default setting); with "rounds" it prints the bond tiers runs ended with
 # ("bond tier <bond> <tier> <runs>") and battles lost per stop type ("lost kind <type> <n>").
 # "laststand" turns the last stand on (once a run, src/engine/last_stand.gd; the game's default setting): a line per
-# last stand and "last stands N won M in R runs" at the end; might=, fallen= and draw= try its numbers.
+# last stand and "last stands N won M in R runs" at the end; might= and draw= try its numbers.
 # "portents" turns Portents on (the game's default setting; src/adventure/portents.gd).
 # grudge=elite|boss|home[:wins] puts a grudge foe (src/adventure/grudges.gd) on every map: an elite or the final boss of
 # this road that ended `wins` runs before (default 1), holding an epic universal power for each win (at most two). It
@@ -361,9 +361,9 @@ func _initialize():
 											row[k] = int(a.get_slice("=", 1))
 						if args.has("laststand"):
 							for a in args:
-								for k in ["might", "fallen", "draw"]:
+								for k in ["might", "draw"]:
 									if a.begins_with(k + "="):
-										Heroics.data()["last_stand"][k] = int(a.get_slice("=", 1))
+										Heroics.data()["last_stand"][k] = float(a.get_slice("=", 1))
 							run.state["combat"]["last_stand"] = run.can_last_stand()
 						var cfg = run.encounter_config()
 						if args.has("variety") and typeof(run.state.get("fight")) != TYPE_DICTIONARY:

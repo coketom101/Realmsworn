@@ -58,7 +58,7 @@ static func fighting(game, me: int) -> bool:
 
 static func rules_text(game, side: int) -> String:
 	var n = LastStand.might(game, side)
-	var times = "twice" if n == 2 else "%d times" % n
+	var times = {1.5: "half again", 2.0: "twice"}.get(n, "%.1f times" % n)
 	return "Last stand\nThe final round. Your Nexus can't break, and your allies and all your damage hit %s as hard. Win before this round ends, or the battle is lost. It comes once in an adventure." % times
 
 static func chip(ui, bar, me: int) -> Variant:
@@ -66,7 +66,7 @@ static func chip(ui, bar, me: int) -> Variant:
 		return null
 	var c = Button.new()
 	c.name = "LastStandChip"
-	c.text = "LAST STAND: DAMAGE x%d" % LastStand.might(ui.game, me)
+	c.text = "LAST STAND: DAMAGE x" + str(snappedf(LastStand.might(ui.game, me), 0.1)).trim_suffix(".0")
 	c.focus_mode = Control.FOCUS_NONE
 	UITheme.chip(c, false)
 	c.add_theme_color_override("font_color", GOLD)

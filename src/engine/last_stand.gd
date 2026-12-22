@@ -1,8 +1,8 @@
 extends RefCounted
 # Last stand (2026-12-22, Thomas): once an adventure, the blow that would lose you a battle doesn't. Your Nexus holds at
 # 1, the round is cut short and one final round begins in which your whole side is powered up: you attack first with all
-# your mana, your Ultimate is ready, your champion and your strongest fallen allies are back on the board, your allies'
-# Power and all your damage count double and nothing can break your Nexus. Win before that round ends, or fall.
+# your mana, your Ultimate is ready, your champion is back on the board, your allies' Power and all the damage you do
+# are half again as high and nothing can break your Nexus. Win before that round ends, or fall.
 # Combat only knows what a side's config brings, "last_stand": {numbers} (so a saved battle keeps them); without it
 # nothing here runs. Numbers: assets/heroics/heroics.json "last_stand". Who gets one: AdventureRun.can_last_stand.
 #   players[p].stand = the numbers plus "state":
@@ -72,7 +72,6 @@ static func begin(c, p: int):
 			c.fx.append({"t": "ult_ready", "p": p})
 	if s.get("champion", false):
 		_champion_returns(c, p)
-	_fallen_return(c, p, int(s.get("fallen", 0)))
 	for i in range(int(s.get("draw", 0))):
 		c.draw_card(p)
 
@@ -100,26 +99,10 @@ static func _champion_returns(c, p: int):
 					pl[zone].remove_at(at)
 			break
 
-# The strongest fallen followers rise again.
-static func _fallen_return(c, p: int, count: int):
-	var pl = c.players[p]
-	for i in range(count):
-		var best = -1
-		var most = -1
-		for j in range(pl["dead"].size()):
-			var info = c.card(pl["dead"][j])
-			if info.get("champion", false) or info.get("type", "") != "unit":
-				continue
-			var worth = int(info.get("power", 0)) + int(info.get("health", 0))
-			if worth >= most:
-				most = worth
-				best = j
-		if best == -1 or not c.has_room(p):
-			return
-		var id = pl["dead"][best]
-		pl["dead"].remove_at(best)
-		c.summon(p, id)
-
 # How many times over side p's Power and damage count (1 outside its final round).
-static func might(c, p: int) -> int:
-	return max(1, int(c.players[p]["stand"].get("might", 2))) if c.stand_side == p else 1
+static func might(c, p: int) -> float:
+	return maxf(1.0, float(c.players[p]["stand"].get("might", 1.5))) if c.stand_side == p else 1.0
+
+# Side p's Power or damage `n` in its final round.
+static func raised(c, p: int, n: int) -> int:
+	return int(round(n * might(c, p)))

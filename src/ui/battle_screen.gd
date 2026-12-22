@@ -471,6 +471,7 @@ func _build_table(box):
 	# no round number under the opening hand: it peeked out beside the cards there (UX round 1)
 	var line = Main.CentreLine.new().setup(0 if ui.game.phase in ["mulligan", "over"] else ui.game.round_num, not ui.combat_pairs().is_empty())
 	line.last_round = int(ui.game.flee_round)
+	line.final = ui.game.stand_side != -1
 	line.beam_on = ui.effects_level() == "full"
 	line.set_process(line.beam_on)
 	if ui.board_look().has("line"):
@@ -931,8 +932,8 @@ func _danger_edges():
 	v.strength = d
 	v.beat = ui.effects_level() == "full" and ui.is_inside_tree()
 	v.z_index = 12
-	v.position = Vector2(-ui.edge_margins[0], -ui.edge_margins[1])
-	v.size = Vector2(_content_w() + ui.edge_margins[0] + ui.edge_margins[2], max(800.0, ui.size.y))
+	v.bleed = ui.edge_margins
+	v.size = Vector2(_content_w(), max(800.0, ui.size.y))
 	ui.screen_root.add_child(v)
 	v.start()
 	ui.danger_edges = v

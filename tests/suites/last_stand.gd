@@ -59,20 +59,25 @@ func test_the_fatal_blow_starts_a_final_round():
 	check(gm.phase == "over" and gm.winner == 1, "the round ends without a win: fallen")
 	completed = true
 
-func test_power_and_damage_double():
+func test_power_and_damage_grow():
 	var gm = battle()
+	gm.players[0]["stand"]["might"] = 2
 	var u = gm.summon(0, "base:recruit")
 	var foe = gm.summon(1, "base:recruit")
 	var was = gm.power_of(u)
 	var foe_was = gm.power_of(foe)
 	fell(gm)
-	var might = int(Heroics.data()["last_stand"]["might"])
-	check(might >= 2 and gm.power_of(u) == was * might, "your allies' Power doubles: %d from %d" % [gm.power_of(u), was])
+	var might = 2
+	check(might >= 2 and gm.power_of(u) == was * might, "your allies' Power grows: %d from %d" % [gm.power_of(u), was])
 	check(gm.power_of(foe) == foe_was, "the enemy's does not")
 	gm.players[1]["nexus"] = 20
 	var dealt = gm.players[1]["nexus"]
 	gm.Effects.run_list(gm, [{"op": "damage", "amount": 3, "target": "enemy_nexus"}], {"player": 0, "source": u["uid"]})
 	check(dealt - gm.players[1]["nexus"] == 3 * might, "damage from effects too: %d" % (dealt - gm.players[1]["nexus"]))
+	var own = gm.summon(0, "base:recruit")
+	own["health"] = 9
+	gm.Effects.run_list(gm, [{"op": "damage", "amount": 3, "target": "self"}], {"player": 0, "source": own["uid"]})
+	check(gm.health_of(own) == 6, "what your cards do to your own side does not grow")
 	gm.players[1]["nexus"] = gm.power_of(u)
 	gm.players[1]["board"].clear()
 	check(gm.apply({"type": "attack", "player": 0, "attackers": [{"attacker": u["uid"]}]}), "attack: %s" % gm.error)
@@ -238,7 +243,7 @@ func test_what_the_battle_shows():
 	ui.screenshot_setup("last_stand")
 	check(ui.game.stand_side == ui.ME, "the scenario is in the final round")
 	var chip = ui.screen_root.find_child("LastStandChip", true, false)
-	check(chip != null and "x2" in chip.text, "a chip names it")
+	check(chip != null and "x1.5" in chip.text, "a chip names it")
 	check(ui.prompt_label.text.begins_with("Last stand"), "the prompt says what is at stake: %s" % ui.prompt_label.text)
 	check(ui.danger_edges != null and ui.danger_edges.tint == LastStandUI.EMBER, "the edges burn gold")
 	check(ui.music_request()["key"].begins_with("stand:"), "the boss's music plays")

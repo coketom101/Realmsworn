@@ -868,6 +868,7 @@ class Danger extends Control:
 	var strength = 0.5
 	var tint = Color(0.75, 0.02, 0.05)   # a last stand burns gold instead (last_stand_ui.gd)
 	var beat = true
+	var bleed = [0, 0, 0, 0]   # the screen's margins (left, top, right, bottom): the page is a container that keeps this inside them
 
 	func start():
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -883,8 +884,9 @@ class Danger extends Control:
 			t.tween_interval(gap)
 
 	func _draw():
-		var w = size.x
-		var h = size.y
+		draw_set_transform(-Vector2(bleed[0], bleed[1]))
+		var w = size.x + bleed[0] + bleed[2]
+		var h = size.y + bleed[1] + bleed[3]
 		var d = lerp(50.0, 120.0, strength)
 		var a = lerp(0.16, 0.38, strength)
 		var red = Color(tint, a)

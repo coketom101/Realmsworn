@@ -5652,3 +5652,22 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
 - The loot is rolled before the choice, so a seed gives the same loot with the setting on or off.
 - Shots: recruit_choice, recruit_choice_relic, recruit_choice_grudge, recruit_preview, recruit_battle, recruit_deck. Sims:
   `recruit`. Numbers in docs/balance/recruit_elites_2026-12-22.md. Tests: tests/suites/recruits.gd.
+
+## A last stand before defeat (2026-12-22, thread "Add a last stand before defeat"; Thomas: "go for it as long does not cost")
+- Once in every adventure, a battle you would lose gives you one final round instead: your Nexus holds at 1 and nothing
+  breaks it, you attack first with full mana, your Ultimate is ready, your champion is back on the board, you draw a card
+  more and your allies' Power and your damage are half again as high. Win in that round, or the battle is lost.
+- It comes by itself with the first loss of a run, whichever way you lose (Nexus, empty deck, special victory). Fall and
+  everything is as before: a revive retries the battle (without another stand), a foe may keep a grudge. Win and no
+  revive is spent, and your Nexus is mended to at least half, as a revive would do.
+- Not in the guided adventure or in battles outside adventures. Setting "Last stand" (Gameplay, on).
+- Rules src/engine/last_stand.gd (EFFECT_ENGINE.md "Last stand"), run side AdventureRun.can_last_stand and
+  finish_combat. The enemy AI is unchanged; the bots' own final round is AIPlayer._last_stand (everything, then attack).
+- On screen (src/ui/last_stand_ui.gd): the blow rings off the Nexus, LAST STAND slams in where the round's banner would
+  be, the edges burn gold, FINAL ROUND on the table's middle line, a chip with the rules, the boss's music, a feat on the
+  result screen, a line in History, the run's story and the defeat page. Auto pass never ends the round for you.
+  All of it is code or art and sound the game had: no cost.
+- Fixed on the way: the red glow of a low Nexus stopped at the page's margins and showed as a box; it reaches the
+  window's edges now.
+- Shots: last_stand, last_stand_falls; film `last_stand` in tools/anim_frames.gd; `laststand` in tools/battle_fit_check.gd,
+  simulate_adventure.gd and balance_sweep.py. Numbers in docs/balance/last_stand_2026-12-22.md. Tests: tests/suites/last_stand.gd.

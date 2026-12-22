@@ -2,7 +2,7 @@ extends SceneTree
 # Dev tool: the battle page must fit the window with every prompt and button set of the right column (0.40: on
 # the phone layout, choosing attackers put Select all, Pass instead and Clear on three rows and the page grew
 # 21 px taller than the screen; 46 px while picking a Challenger target).
-#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/battle_fit_check.gd -- <width> <height> [touch] [phone] [sandbox] [plain] [heroics] [portent] [golden] [lands] [edge=<space>] [shots=<dir>]
+#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/battle_fit_check.gd -- <width> <height> [touch] [phone] [sandbox] [plain] [heroics] [portent] [golden] [lands] [laststand] [edge=<space>] [shots=<dir>]
 # With "phone" the set-up battle is shown as a normal battle (the phone board, 600 canvas); add "sandbox" to keep
 # the sandbox's own battle (PC canvas and its tools drawer).
 # Ends with "battle fit check: N failures".
@@ -55,6 +55,9 @@ func _put(i):
 		if i == 0:
 			ui.game.players[ui.ME]["hand"].append("expansion1:cosimo")
 		ui.game.players[ui.ME]["line"] = ["expansion1:tile_carrier", "expansion1:cairn_nudger"]
+	if OS.get_cmdline_user_args().has("laststand"):   # the final round of a last stand (src/ui/last_stand_ui.gd)
+		ui.game.players[ui.ME]["stand"] = {"state": "on", "might": 1.5}
+		ui.game.stand_side = ui.ME
 	ui.ai_enabled = true   # as in an adventure: the AUTO PASS switch is part of the column
 	ui._refresh()
 

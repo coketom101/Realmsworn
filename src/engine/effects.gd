@@ -631,8 +631,6 @@ static func _run(c, effect, ctx, depth = 0):
 		# spells.double: your spells' damage and drain count twice (once however many copies of the rule).
 		if int(c.players[p].get("kw_rules", c.NO_RULES)["allies"].get("spells.double", 0)) > 0:
 			amount *= 2
-	if c.stand_side == p and effect["op"] in ["damage", "drain"]:   # a last stand's final round: all your damage
-		amount *= LastStand.might(c, p)
 	match effect["op"]:
 		"draw":
 			# side "enemy": the opponent draws. card: draw that card from the deck (if there is one).
@@ -1453,6 +1451,10 @@ static func _on_target(c, effect, t, ctx, amount):
 		if mu != null and mu.has("mask_of") and mu["owner"] != p:
 			c.shatter_mask(mu)
 			return
+	if c.stand_side == p and effect["op"] in ["damage", "drain"]:   # a last stand's final round (what hurts your own side stays as it is)
+		var hurt = c.find_unit(t) if typeof(t) == TYPE_INT else null
+		if hurt["owner"] != p if hurt != null else str(t) == "nexus%d" % (1 - p):
+			amount = LastStand.raised(c, p, amount)
 	if typeof(t) == TYPE_STRING:
 		var side = 0 if t == "nexus0" else 1
 		if effect["op"] in ["damage", "drain"] and amount > 0:

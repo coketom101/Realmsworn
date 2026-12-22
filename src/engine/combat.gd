@@ -510,7 +510,7 @@ func equip_bonus(u, stat):
 
 func power_of(u):
 	var n = plain_power(u)
-	return n * LastStand.might(self, u["owner"]) if stand_side == u["owner"] else n   # a last stand's final round
+	return LastStand.raised(self, u["owner"], n) if stand_side == u["owner"] else n   # a last stand's final round
 
 # Its Power before a last stand doubles it.
 func plain_power(u):
@@ -570,7 +570,8 @@ func spell_bonus(p) -> int:
 # Formidable units strike with their Health instead of their Power.
 func strike_power(u):
 	if has_kw(u, "formidable"):
-		return 0 if u["frozen"] else max(0, health_of(u)) * (LastStand.might(self, u["owner"]) if stand_side == u["owner"] else 1)
+		var n = 0 if u["frozen"] else max(0, health_of(u))
+		return LastStand.raised(self, u["owner"], n) if stand_side == u["owner"] else n
 	return power_of(u)
 
 # Gloom: +2|+0 while its owner's Nexus has 10 or less health (rules 4: or half its maximum, gloom_line).

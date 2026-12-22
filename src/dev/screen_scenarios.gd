@@ -27,6 +27,16 @@ func fx_demo_step(n):
 					ui.game.players[ui.ME]["counters"]["cards_played_round"] = 2
 					ui._do(a)
 					break
+		52:   # the blow that starts a last stand ("last_stand_falls")
+			land_fatal_blow()
+			ui._refresh()
+		53:   # ... and the attack that wins it
+			ui._do({"type": "attack", "player": ui.ME, "attackers": ui.game.board_ids(ui.ME).map(func(uid): return {"attacker": uid})})
+			for i in range(4):
+				if ui.game.phase == "block":
+					ui._do({"type": "block", "player": ui.game.priority, "blocks": []})
+				elif ui.game.phase == "combat_response":
+					ui._do({"type": "pass", "player": ui.game.priority})
 		30:   # the boss crosses into its second phase (boss_phase scenarios, tools/anim_frames.gd boss/boss_late)
 			ui.game.players[ui.FOE]["nexus"] = ui.game.players[ui.FOE]["max_nexus"] / 2 + 1
 			ui.game.damage_nexus(ui.FOE, 2)

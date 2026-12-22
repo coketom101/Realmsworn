@@ -699,3 +699,6 @@ check the code before relying on one.
 ## Gilded cards and golden foes (2026-12-22)
 - The rates (1 in 40 cards, 1 in 50 battle stops) and the pay are first guesses: no sims, because both are off in tests and sims. At these rates a full page of one region takes many runs.
 - The enemy AI does not know that a golden foe flees: it plays its usual game instead of stalling until Round 3 ends.
+## Giant bosses (2026-12-22)
+- Balance comes from bots (Easy AI playing your side), which aim by a simple rule: people who break the right part first will find giants easier than the sims say. On the Nightmare road the bots beat 57% of giants, about as often as its other bosses.
+- Not seen on a real phone yet. A giant's battle costs 2 to 4% more time per frame than another boss's on the test machine.

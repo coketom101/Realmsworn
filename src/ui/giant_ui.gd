@@ -21,7 +21,7 @@ const ASPECT = 1.5          # the paintings are 3 : 2 (tools/art/giant_art.py)
 const PLATE_W = 190.0
 const PLATE_GAP = 8.0
 # The prompt in place of "your turn" until you have taken aim once (profile "giant_aimed").
-const HINT = "A giant! Tap one of its parts to aim your Nexus hits at it. A broken part loses its power."
+const HINT = "A giant! Tap a part to aim there. Break it to end its power."
 
 static func hint(ui) -> String:
 	if ui.profile == null or ui.profile.get("giant_aimed", false) or Giant.faced_by(ui.game, ui.ME).is_empty():

@@ -5652,3 +5652,24 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
 - The loot is rolled before the choice, so a seed gives the same loot with the setting on or off.
 - Shots: recruit_choice, recruit_choice_relic, recruit_choice_grudge, recruit_preview, recruit_battle, recruit_deck. Sims:
   `recruit`. Numbers in docs/balance/recruit_elites_2026-12-22.md. Tests: tests/suites/recruits.gd.
+
+## Giant bosses (2026-12-22, thread "Add giant bosses with breakable parts"; Thomas: "give me those features as well")
+- On 2-star roads and harder, in 70% of runs (from the third win on), one mid-boss is a giant: one of twelve, each with
+  a painting of its own that fills the enemy's side of the table, and three parts with health and a power each.
+- Tap a part (its plate at the top of the table) to aim: your hits on the enemy Nexus land there, and what is left over
+  goes on to the giant's core. A broken part loses its power, tears half its health off the core, takes 2 pips off the
+  guard and pays 15 gold on a win. One part of some giants is plating: it takes 2 to 4 off each hit on the core while it
+  stands. With every part broken the giant is TOPPLED: its guard breaks and you may attack again.
+- Rules src/engine/giant.gd (action `aim`, on top of boss_guard.gd), road src/adventure/giants.gd, data
+  assets/giants/giants.json from `python tools/giants_batch1.py`, look src/ui/giant_ui.gd (Painting, Plate, Row and the
+  steps part_hit, part_break, giant_topple). Sideways the painting is the battle's backdrop (backdrop.frame), so it
+  costs no extra layer; the view tilts to show the part you aim at. Upright it is one mesh over the enemy's half.
+- Also: a bigger stop in a ring of stones on the map, its parts in the stop's panel, a title card on the versus page, a
+  tip in the prompt until you have aimed once, the battle's history, the Codex (each part names its giant), undo.
+- Setting Settings > Gameplay "Giant bosses" (on). Run codes carry it (RunCode.FLAGS). The AI aims too (AIPlayer._aim).
+- Art: twelve OpenAI paintings ($0.50, Thomas approved "Paint all twelve"), art/giants (1280 wide, 960 on phones); the
+  36 part icons are cut from them (tools/art/giant_art.py), no extra cost.
+- Sims (`giants`, `giants=sure`): docs/balance/giant_bosses_2026-12-22.md. Runs won with a giant on every road against
+  none: The Undercity 83.3 / 84.7%, Nightmare Ashen Road 44.4 / 45.8% (72 champions each): level within noise.
+- Shots: giant, giant_aimed, giant_fight, giant_broken, giant_many, giant_map, giant_preview, giant_vs (`giant=<id>`);
+  films: anim_frames.gd giant, giant_fall. Tests: tests/suites/giants.gd, tests/test_giants.py.

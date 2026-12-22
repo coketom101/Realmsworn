@@ -9,6 +9,10 @@ const RunPacing = preload("res://src/adventure/run_pacing.gd")
 const Portents = preload("res://src/adventure/portents.gd")
 const Grudges = preload("res://src/adventure/grudges.gd")
 const RunCode = preload("res://src/adventure/run_code.gd")
+const GiantUI = preload("res://src/ui/giant_ui.gd")
+const BoardHistory = preload("res://src/ui/board_history.gd")
+const AdventureFeel = preload("res://src/ui/adventure_feel.gd")
+const VsIntro = preload("res://src/ui/vs_intro.gd")
 const SettingsModel = preload("res://src/ui/settings_model.gd")
 
 const PLAIN = {"id": "test", "name": "Test Giant", "tear": 50, "wear": 2, "gold": 15, "parts": [
@@ -211,7 +215,7 @@ func test_every_region_meets_its_giants():
 		check(not Giants.pool(Portents.region_of(adv), Giants._roll(a_run(id, 3, false))).is_empty(), "%s has giants" % id)
 	completed = true
 
-func run_at_giant(heroics = true):
+func run_at_giant(heroics = true) -> Variant:
 	for s in range(1, 40):
 		var run = a_run("base:adv_undercity", s)
 		var stops = giant_stops(run)
@@ -280,4 +284,47 @@ func test_run_codes_and_setting():
 	ui.profile["settings"]["giant_bosses"] = false
 	check(not ui.giants_on(), "and off when you say so")
 	ui.profile["settings"].erase("giant_bosses")
+	completed = true
+
+# ---------- on the screen ----------
+func test_tapping_a_part_takes_aim():
+	var ui = make_ui(3)
+	ui.screenshot_setup("giant")
+	var row = ui.screen_root.find_child("GiantParts", true, false)
+	check(row != null and row.plates.size() == 3, "a plate for each part")
+	check(GiantUI.hint(ui) != "" and ui._screen_part()._prompt() == GiantUI.HINT, "the prompt says how, the first time")
+	GiantUI.press(ui, 1)
+	check(int(ui.game.players[1]["giant"]["aim"]) == 1, "a tap aims")
+	check(GiantUI.hint(ui) == "", "and the tip has done its job")
+	GiantUI.press(ui, 1)
+	check(int(ui.game.players[1]["giant"]["aim"]) == Giant.CORE, "a second tap goes back to the core")
+	ui.game.players[1]["giant"]["parts"][1]["hp"] = 0
+	GiantUI.press(ui, 1)
+	check(int(ui.game.players[1]["giant"]["aim"]) == Giant.CORE, "a broken part is no target")
+	completed = true
+
+func test_blows_land_on_the_part():
+	var events = [{"t": "part_hit", "p": 1, "part": 2, "amount": 5, "left": 0, "name": "The Eye"}, {"t": "part_break", "p": 1, "part": 2, "name": "The Eye"},
+		{"t": "giant_topple", "p": 1}, {"t": "strike", "src": 5, "nexus": 1, "amount": 6}]
+	var steps = GiantUI.steps(events, [{"anim": "lunge", "at": 0.4, "nexus": 1}], true)
+	var by = {}
+	for st in steps:
+		by[st["anim"]] = st
+	check(int(by["lunge"]["part"]) == 2 and int(by["lunge"]["giant"]) == 1, "the strike flies at the part")
+	check(is_equal_approx(by["part_hit"]["at"], 0.4 + GiantUI.LAND), "the hit shows as it lands: %s" % str(by["part_hit"]))
+	check(by["part_break"]["at"] > by["part_hit"]["at"] and by["giant_topple"]["at"] > by["part_break"]["at"], "then it breaks, then the giant falls")
+	check(GiantUI.aim_point({"anim": "part_hit", "part": 1}, [{}, {}]) == null and GiantUI.aim_point({"part": 1, "giant": 1}, [{}, {}]) == null, "no giant, no spot")
+	var said = BoardHistory.entries(db, {}, {}, events).map(func(e): return e["text"])
+	check(said.has("The Eye broken: its power is gone") and said.has("The giant is toppled"), "the battle's history tells it: %s" % str(said))
+	completed = true
+
+func test_the_stop_shows_its_giant():
+	var run = run_at_giant()
+	var n = run.current_node()
+	check(AdventureFeel.enemy_art(db, n).contains("art/giants/"), "its own painting, not its deck's champion")
+	check(AdventureFeel.go_text(n) == "FACE THE GIANT", "the button says who waits")
+	var words = AdventureFeel.stakes(run, n, true).map(func(st): return st[1])
+	check(words.has("GIANT: 3 PARTS TO BREAK") and words.has("+15 gold per part"), "what is at stake: %s" % str(words))
+	var sides = VsIntro.plan(db, {"sides": [{"name": "You", "cards": ["base:veyra"]}, {"name": n["name"], "cards": ["base:recruit"], "picture": "x.jpg", "kind": "giant", "alone": true}]}, 0)
+	check(sides[1]["champions"].is_empty() and sides[1]["rank"] == "giant" and not sides[0]["champions"].is_empty(), "alone on its half of the versus page")
 	completed = true

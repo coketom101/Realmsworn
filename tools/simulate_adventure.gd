@@ -11,6 +11,7 @@ extends SceneTree
 # enemy=weaker (or 0.85, much_weaker, printed) applies the enemy strength modifier; the default is as printed.
 # Draft modes: the bot takes the suggested card (AdventureRun.draft_suggest); pick=first takes the first one offered.
 # "guardlog": a line per boss battle with how often its guard broke (with heroics).
+# "fuse": the bot fuses two cards at the camp where it would have trained (healer=train: at every camp).
 # "heroics": Ultimates and chains on, as the game plays (heroics_nexus=, heroics_power= try the enemies' answer to them).
 # ascent=N plays at that Ascent level (its level curses, src/adventure/ascent.gd), with or without curses=.
 # curses=a,b takes those curses (ids or the part after "curse_", e.g. curses=early_embers,stubborn_foes; "all" = every curse
@@ -50,6 +51,7 @@ extends SceneTree
 # "engage" prints, per stop type, how close battles came (your Nexus low point as a share of the start, battles that
 # took you under half or a quarter, gross Nexus damage taken) and how many real choices you had (priority steps with
 # two or more different cards to play); tools/engagement_check.py reads these lines.
+const CampFusion = preload("res://src/adventure/camp_fusion.gd")
 const CardDB = preload("res://src/engine/card_db.gd")
 const Combat = preload("res://src/engine/combat.gd")
 const AIPlayer = preload("res://src/ai/ai_player.gd")
@@ -580,7 +582,13 @@ func _initialize():
 						# healer=train always trains, default trains when resting would give back under half its amount.
 						var missing = int(run.state["max_nexus"]) - heal_in
 						var train = run.can_train() and not args.has("healer=heal") and (args.has("healer=train") or missing * 2 < run.heal_amount())
-						if train:
+						# fuse: the camp's fusion (src/adventure/camp_fusion.gd) wherever training would have been the choice
+						var pair = _best_fusion(run) if train and args.has("fuse") else []
+						if not pair.is_empty():
+							var fused_id = CampFusion.fuse(run, pair[0], pair[1])
+							if args.has("offerlog"):   # FUSE <champion> <seed> <fused card>
+								print("FUSE %s %d %s" % [deck, seed_value, fused_id])
+						elif train:
 							run.train()
 						else:
 							run.use_healer()
@@ -662,6 +670,29 @@ func _initialize():
 				es.get("foe1", 0), es.get("dead1", 0), es.get("foe2", 0), es.get("dead2", 0)])
 	quit()
 
+
+# The pair of deck cards a sensible player would fuse: the most the leading card gains for the mana it now costs more,
+# times the copies, and nothing that ends up too dear to play early (a 4-cost champion fused with a 7-cost beast costs 9).
+const FUSE_COST_MAX = 5
+func _best_fusion(run) -> Array:
+	var ids = CampFusion.choices(run).map(func(c): return c["base"])
+	var best = []
+	var best_score = 0.0
+	for i in range(ids.size()):
+		for j in range(i, ids.size()):
+			var p = CampFusion.plan(run, ids[i], ids[j])
+			if not p.has("id") or int(run.db.cards[p["id"]]["cost"]) > FUSE_COST_MAX:
+				continue
+			var dearer = int(run.db.cards[p["id"]]["cost"]) - int(run.db.cards[p["lead"]]["cost"])
+			var score = (_worth(run.db.cards[p["id"]]) - _worth(run.db.cards[p["lead"]]) - 4.0 * dearer) * p["made"]
+			if score > best_score:
+				best_score = score
+				best = [ids[i], ids[j]]
+	return best
+
+func _worth(c) -> float:
+	return int(c.get("power", 0)) + int(c.get("health", 0)) + 2.0 * c.get("keywords", []).size() \
+		+ 2.5 * (c.get("abilities", []).size() + c.get("effects", []).size())
 
 # The treasure a champion would carry in a sim: a given id, or ("fit") one of its region that fits its playstyle,
 # else one of its playstyle, else one of its region.

@@ -190,7 +190,7 @@ func item_results(champ, card_id, find = "") -> Array:
 	var needle = find.strip_edges().to_lower()
 	var out = []
 	for iid in db().items:
-		if str(iid).contains(Prestige.SEP):
+		if str(iid).contains(Prestige.SEP) or str(iid).begins_with("fused:"):
 			continue
 		var it = db().items[iid]
 		if needle != "" and not str(it.get("name", "")).to_lower().contains(needle) and not str(it.get("text", "")).to_lower().contains(needle):

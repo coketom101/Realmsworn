@@ -6,8 +6,10 @@ extends RefCounted
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const Host = preload("res://src/ui/adventure_screens.gd")
 const OptionIcons = preload("res://src/ui/option_icons.gd")
+const CampFusion = preload("res://src/adventure/camp_fusion.gd")
 
 var ui
+var fuse_page = null   # the Fuse page, made on first use
 var host:
 	get: return ui.adventure_ui
 
@@ -446,6 +448,8 @@ func show_healer():
 		_camp_choice(box, "HealButton", "heal", "Rest" if full else "Rest and heal %d" % (after - now_hp), rest_line, _on_heal)
 		var train = _camp_choice(box, "HealTrain", "card", "Train", "Upgrade a card: choose one of %d" % run.TRAIN_OPTIONS, _on_train)
 		train.disabled = not run.can_train()
+		if CampFusion.can(run):
+			_camp_choice(box, "HealFuse", "fuse", "Fuse", "Merge two cards into one with both effects", show_fuse)
 		var boss = run.scout_target()
 		if boss != null:
 			var known = run.is_scouted(boss)
@@ -464,12 +468,20 @@ func show_healer():
 		bless.custom_minimum_size = Vector2(260, 48 if Host.UITheme.phone_pages else 40)
 	ui.render_count += 1
 
+# The camp's Fuse page (src/ui/fuse_screen.gd).
+func show_fuse():
+	ui.sfx("click")
+	if fuse_page == null:
+		fuse_page = load("res://src/ui/fuse_screen.gd").new(host)
+	fuse_page.show()
+
 # One of the camp's choices: what you do over what it brings, with its sign at the right.
 func _camp_choice(box, id, icon, title, line, on_press) -> Button:
 	var b = ui._add_button(box, "%s  -  %s" % [title, line], on_press)
 	b.name = id
 	Host.UITheme.option_box(b, title, line)
-	b.custom_minimum_size.y = 64 if Host.UITheme.phone_pages else 62
+	# (sideways phones: the camp's five rows fit the page without scrolling)
+	b.custom_minimum_size.y = (64 if Host.UITheme.upright else 55) if Host.UITheme.phone_pages else 62
 	OptionIcons.place(b, [icon], 28.0)
 	return b
 

@@ -103,6 +103,11 @@ func _initialize():
 		scenario = "giant_breaks" if args[2] == "giant" else "giant_fall"
 		triggers = {12: 52, 40: 53, 62: 54}
 		last = 165
+	if args.size() > 2 and args[2].begins_with("mission_"):
+		# a battle with a mission: mission_escort (the caravan is struck), mission_gate (planks break, then the last ones)
+		scenario = args[2]
+		triggers = {60: 60, 130: 61} if scenario == "mission_gate" else {60: 60}
+		last = 220 if scenario == "mission_gate" else 170
 	if args.size() > 2 and args[2] == "enemy_play":
 		# the enemy plays a unit: shown big in the middle, then it lands in its row
 		triggers = {12: 18}

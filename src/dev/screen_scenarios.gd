@@ -22,6 +22,27 @@ func fx_demo_step(n):
 	var pace = ui.playback_speed()
 	ui.profile["settings"]["enemy_pace"] = "instant"
 	match n:
+		60, 61:   # a mission moves (mission_<kind> scenarios): 60 the enemy attacks (or your attack on the gate), 61 its last step
+			var g = ui.game
+			var side = ui.FOE if g.mission["kind"] == "escort" and n == 60 else ui.ME
+			for u in g.players[1 - side]["board"].duplicate():
+				g.obliterate(u)
+			while g.players[side]["board"].size() < 2:
+				g.summon(side, "base:recruit")
+			if n == 61:
+				g.mission["count"] = int(g.mission["goal"]) - 2
+			g.fx.clear()
+			ui.fx_seen = 0
+			g.phase = "main"
+			g.attacks = []
+			g.players[side]["attack_token"] = true
+			g.priority = side
+			ui.fx_before = Main.BattleFx.snapshot(g)
+			ui._do({"type": "attack", "player": side, "attackers": g.players[side]["board"].map(func(u): return {"attacker": u["uid"]})})
+			if g.phase == "block":
+				ui._do({"type": "block", "player": 1 - side, "blocks": {}})
+			while g.phase == "combat_response":
+				ui._do({"type": "pass", "player": g.priority})
 		50:   # your Ultimate (heroics_ready scenario)
 			ui._do({"type": "ultimate", "player": ui.ME})
 		51:   # the card that makes a chain of three
@@ -671,6 +692,8 @@ func screenshot_setup(scenario):
 				_ground_table(scenario)
 			break
 		ui.ground_live = live
+	if scenario.begins_with("mission_"):   # battles with a mission: mission_map, mission_preview, mission_intro, mission_<kind> (some rounds in)
+		_mission_shot(scenario.trim_prefix("mission_"))
 		return
 	match scenario:
 		"tournament_setup", "tournament_setup8", "tournament_bracket", "tournament_rr", "sandbox_setup":
@@ -2070,3 +2093,44 @@ func _story_run(scenario: String):
 		ui.menus.battles_tab = "runs"
 		ui.menus.show_battles()
 		ui.menus.run_history_screen.toggle(int(ui.run_history.runs[0]["time"]))
+
+# Battles with a mission (src/adventure/missions.gd): every open stop gets one, the battle is shown some rounds in.
+func _mission_shot(what: String):
+	ui.saves.delete_run(ui.PROFILE)
+	ui.start_adventure("base:adv_frostmere", "base:starter_veyra", 304)
+	ui.run.enter("boon0")
+	ui.run.choose_reward(0)
+	ui.run.set_missions(true)
+	ui.run.state["map_nodes"] = ui.run.adventure()["nodes"].duplicate(true)
+	var kinds = ["escort", "gate", "ritual", "hold"]
+	var intro = what == "intro"
+	if intro:
+		what = "hold"
+	for i in range(ui.run.available_nodes().size()):
+		ui.run.node(ui.run.available_nodes()[i])["enemy"]["mission"] = what if kinds.has(what) else kinds[i % 4]
+	var stop = ui.run.available_nodes()[0]
+	if not kinds.has(what):
+		ui.show_run()
+		if what == "preview":
+			ui.adventure_ui.open_stop_preview(stop)
+		return
+	ui.run.enter(stop)
+	ui.show_run()
+	if intro:
+		return
+	if ui.intro_node != null and is_instance_valid(ui.intro_node):   # (the shot skips the VS intro)
+		ui.intro_node.queue_free()
+		ui.intro_node = null
+	ui._on_confirm_mulligan()
+	var g = ui.game
+	for i in range(3):
+		g.summon(0, "base:recruit")
+	for i in range(2):
+		g.summon(1, "base:recruit")
+	g.round_num = 4
+	g.mission["count"] = 3
+	if what == "escort":
+		g.mission["hp"] = ceili(g.mission["max_hp"] * 0.7)
+	g.fx.clear()
+	ui.fx_seen = 0
+	ui._refresh()

@@ -44,6 +44,7 @@ const KINDS = {
 	"tracks": {"tag": "FRESH TRACKS", "title": "{name}", "text": "You found a clue about it on this road.", "weight": 40, "icon": "spark", "tint": "#a9e27c"},
 	"recruit": {"tag": "AN ENEMY JOINS", "title": "{name}", "text": "Beaten by you, then won over: it left its captain to fight for you.", "weight": 62, "icon": "unit", "tint": "#8fe0a8"},
 	"last_stand": {"tag": "LAST STAND", "title": "{foe}", "text": "It had you beaten. You had one round left, and won it.", "weight": 72, "icon": "heart", "tint": GOLD},
+	"mission": {"tag": "MISSION DONE", "title": "{foe}", "text": "{how}", "weight": 57, "icon": "star", "tint": "#8fd4c0"},
 	"rival": {"tag": "RIVAL BEATEN", "title": "{foe}", "text": "{how}", "weight": 68, "icon": "sword", "tint": "#a9c2ff"},
 	"revive": {"tag": "BACK FROM DEFEAT", "title": "{foe}", "text": "It beat you once. You got up and went again.", "weight": 66, "icon": "revive", "tint": "#f08ab8"},
 	"hunter": {"tag": "THE HUNTER", "title": "{foe}", "text": "{how}", "weight": 64, "icon": "sword", "tint": "#e08a5a"},

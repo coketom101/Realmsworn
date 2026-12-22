@@ -5823,6 +5823,31 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
 - Shots: last_stand, last_stand_falls; film `last_stand` in tools/anim_frames.gd; `laststand` in tools/battle_fit_check.gd,
   simulate_adventure.gd and balance_sweep.py. Numbers in docs/balance/last_stand_2026-12-22.md. Tests: tests/suites/last_stand.gd.
 
+## Battles with a mission (2026-12-22, thread "Add battles with a mission"; Thomas: "go for it as long does not cost")
+- About one battle or elite stop in five has another way to win than the enemy Nexus: Hold the line (last until Round n
+  ends), Escort the caravan (it rolls a step each round, two when you hold more units; enemy strikes hit it instead of your
+  Nexus), Stop the ritual (every enemy death puts out a candle), Break the gate (every hit on their Nexus breaks a plank, a
+  big one two). Doing it wins at once and pays 12 to 25 gold on top. A failed mission never loses the battle: the
+  ritual's beast or the gate's reinforcements come, the caravan is gone, and their Nexus is still there to break.
+- Their Nexus is thicker in these battles (it stays the slow way), and hold and ritual foes get small reinforcements.
+  Nothing of yours changes. All numbers per road difficulty: assets/missions/missions.json.
+- Rules src/engine/mission.gd (battle config `mission`, absent = none, so saved battles replay), the road's side
+  src/adventure/missions.gd (rolled from the seed; never at bosses, first battles, secret stops, golden, grudge,
+  Hunter or rival battles, never with a portent or a living battlefield), what the AI makes of it src/ai/ai_mission.gd: the enemy races against Hold, strikes
+  at the caravan while it can still fall, keeps its units home and trades less while candles burn, and chump-blocks for
+  the gate; the bots on your side play for the mission as well.
+- On screen: src/ui/mission_ui.gd, all drawn in code (a caravan on its road, candles round a circle, a gate losing
+  planks, a line of shields), in the top bar or over your hand's room upright; a flag on the map stop, a section with the
+  same picture in the battle preview, a line in the VS entrance, "ROUND n OF m", lines in the battle History and the
+  result. Sounds are existing ones. No paid art or audio.
+- With the last stand: the round it cuts short doesn't count for or against the mission, the final round does. The run's
+  story has a scene for a mission done (RunStory kind `mission`, the words are "story" in missions.json).
+- Setting Settings > Gameplay "Battles with a mission" (on). Run codes carry it (RunCode.FLAGS missions 32).
+- Tests tests/suites/battle_missions.gd. Shots: scenarios mission_map, mission_preview, mission_intro, mission_hold,
+  mission_escort, mission_ritual, mission_gate; film: tools/anim_frames.gd `mission_escort` / `mission_gate`; fit:
+  tools/battle_fit_check.gd `mission=<kind>`. Sims: `missions` (as in the game) or `missions=mix` / `missions=<kind>` (every
+  battle has one). Balance: docs/balance/battle_missions_2026-12-22.md.
+
 ## Monster bounties (2026-12-22, thread "Add monster bounties across runs"; Thomas: "ok do all of them then")
 - Quests > Bounties is a board with three posters. You track one monster, and every new adventure, with any champion, has its
   fresh tracks at two stops (three in its own land; a paw on the map, seen through the fog). Finish such a stop and you find

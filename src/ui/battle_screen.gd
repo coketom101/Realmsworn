@@ -70,6 +70,7 @@ const HERO_PHONE_H = 116.0    # the least your hero's painting takes on a sidewa
 const HeroPanel = preload("res://src/ui/hero_panel.gd")
 const UltimateUI = preload("res://src/ui/ultimate_ui.gd")
 const GuardUI = preload("res://src/ui/guard_ui.gd")
+const MissionUI = preload("res://src/ui/mission_ui.gd")
 const SmallLandsUI = preload("res://src/ui/small_lands_ui.gd")
 const LastStandUI = preload("res://src/ui/last_stand_ui.gd")
 const BountyUI = preload("res://src/ui/bounty_ui.gd")
@@ -483,7 +484,7 @@ func _build_table(box):
 	var foe_lane = _board_zone(box, ui.FOE, ui.LANE_H, false)
 	# no round number under the opening hand: it peeked out beside the cards there (UX round 1)
 	var line = Main.CentreLine.new().setup(0 if ui.game.phase in ["mulligan", "over"] else ui.game.round_num, not ui.combat_pairs().is_empty())
-	line.last_round = int(ui.game.flee_round)
+	line.last_round = int(ui.game.flee_round) if int(ui.game.flee_round) > 0 else MissionUI.Mission.last_round(ui.game)
 	line.final = ui.game.stand_side != -1
 	line.beam_on = ui.effects_level() == "full"
 	line.set_process(line.beam_on)
@@ -1428,6 +1429,7 @@ func _refresh():
 	ui.hero_widgets = [null, null]
 	ui.guard_widgets = [null, null]
 	ui.giant_widgets = {}
+	ui.mission_widget = null
 	ui.ult_widgets = [null, null]
 	ui.hand_widgets = []
 	ui.choice_widgets = []
@@ -1601,6 +1603,8 @@ func _build_upright(layout):
 	room.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	room.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layout.add_child(room)
+	if not ui.game.mission.is_empty():
+		_mission_strip(room, 0)
 	var table = VBoxContainer.new()
 	table.name = "UprightTable"
 	table.add_theme_constant_override("separation", ui.TABLE_SEP)
@@ -1767,7 +1771,36 @@ func _top_bar(box):
 	if Main.UITheme.phone_battle and ui.ai_enabled and ui.game.phase != "over":
 		bar.add_child(_auto_pass_toggle())   # the phone board: the right column has no room left for it
 	Main.BattleMenu.bar_right(ui, bar)
+	if not ui.game.mission.is_empty() and not Main.UITheme.upright:
+		_mission_strip(bar, menu_row.get_index() + 1)
 	_fold_info_chips(bar, rest_box, rest)
+
+# The battle's mission (src/ui/mission_ui.gd): in the top bar beside the menu buttons, as wide as the chips leave it, or
+# upright across the free band over the enemy's hand.
+func _mission_strip(parent, place: int):
+	var upright = Main.UITheme.upright
+	var strip = MissionUI.make(ui.game, upright)
+	parent.add_child(strip)
+	parent.move_child(strip, place)
+	if upright:
+		strip.set_anchors_and_offsets_preset(Control.PRESET_HCENTER_WIDE)
+		strip.offset_top = -MissionUI.TALL / 2.0
+		strip.offset_bottom = MissionUI.TALL / 2.0
+	else:
+		var need = 8.0
+		for c in parent.get_children():
+			if c != strip and c.name != "BarRest":
+				need += c.get_combined_minimum_size().x + 8.0
+		for c in parent.get_node("BarRest").get_child(0).get_children():
+			if c is Button:
+				need += c.get_combined_minimum_size().x + 8.0
+		strip.custom_minimum_size = Vector2(clampf(ui._content_w() - need - 8.0, MissionUI.BAR_LEAST, MissionUI.BAR.x), MissionUI.BAR.y)
+		strip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var text = MissionUI.words(ui.game)
+	strip.tooltip_text = text
+	strip.mouse_entered.connect(ui._on_inspect.bind(text))
+	strip.gui_input.connect(func(e): if e is InputEventMouseButton and e.pressed: ui._on_inspect(text))
+	ui.mission_widget = strip
 
 # UI pass 19: on a narrow bar (an upright phone) the info chips ran past the clipped box and showed cut off ("ENEMY"
 # of "ENEMY EFFECT: ..."). When they don't fit, several fold into "ENEMY INFO (n)", and when that is still too wide
@@ -2458,7 +2491,7 @@ func _plan_fx(old_rects, stale = null):
 	var more = {"hand": ui.hand_widgets.duplicate(), "mana": ui.mana_widgets.duplicate(), "token": ui.token_widgets.duplicate(), "deck_nodes": ui.deck_piles.duplicate(),
 		"sfx": ui.sfx, "keyword": _fx_keyword, "banner": ui.result_banner, "flawless_reward": _flawless_text(),
 		"lands": lands, "land_rects": ui._land_rects.duplicate(), "mulligan_out": ui._mulligan_out.duplicate(), "mulligan_keep": ui._mulligan_keep.duplicate(), "foe_hand_node": ui.enemy_hand_strip,
-		"ult": ui.ult_widgets.duplicate(), "heroes": ui.hero_widgets.duplicate(), "guards": ui.guard_widgets.duplicate(), "ground": ui.ground_view, "giants": [{}, {}] if ui.ME != 0 or ui.giant_widgets.is_empty() else [{}, ui.giant_widgets.duplicate()], "ult_faces": [hero_art(ui.ME), hero_art(ui.FOE)], "leads": [ui.db.champion_root(hero_face(ui.ME)), ui.db.champion_root(hero_face(ui.FOE))], "redraw_sounds": ui.redraw_sounds.duplicate(), "stack": ui.stack_view, "new_lands": new_lands}
+		"ult": ui.ult_widgets.duplicate(), "heroes": ui.hero_widgets.duplicate(), "guards": ui.guard_widgets.duplicate(), "ground": ui.ground_view, "giants": [{}, {}] if ui.ME != 0 or ui.giant_widgets.is_empty() else [{}, ui.giant_widgets.duplicate()], "mission": ui.mission_widget, "mission_words": ui.game.mission, "ult_faces": [hero_art(ui.ME), hero_art(ui.FOE)], "leads": [ui.db.champion_root(hero_face(ui.ME)), ui.db.champion_root(hero_face(ui.FOE))], "redraw_sounds": ui.redraw_sounds.duplicate(), "stack": ui.stack_view, "new_lands": new_lands}
 	if not new_lands.is_empty():
 		var land_end = Main.BattleFx.landmarks_end(ui.last_fx_plan, new_lands)
 		ui.fx_end_ms = max(ui.fx_end_ms, Time.get_ticks_msec() + int(land_end / clamp(Main.BattleFx.speed, 0.25, 8.0) * 1000.0))
@@ -2466,6 +2499,7 @@ func _plan_fx(old_rects, stale = null):
 	ui._mulligan_out = []
 	ui._mulligan_keep = []
 	Main.BattleFx.hold(ui.last_fx_plan, ui.unit_widgets, ui.nexus_widgets, more)
+	MissionUI.hold(ui.mission_widget, ui.last_fx_plan)
 	var layer = Control.new()
 	layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.z_index = 15

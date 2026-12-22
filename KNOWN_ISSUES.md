@@ -711,6 +711,11 @@ check the code before relying on one.
 - Not seen on a real phone yet; the pages were checked at phone sizes on a PC.
 - The simulated players pick their road without looking at what the rival would take, so the numbers in docs/balance/road_rival_2026-12-22.md are for people who ignore the race or always run it, not for people who weigh each stop.
 
+## Battles with a mission (2026-12-22)
+- Balance comes from bots with every battle a mission (docs/balance/battle_missions_2026-12-22.md); a real run has about one in five. Strong decks on Nightmare roads often break the thicker Nexus before the mission is done.
+- The enemy AI plans against a mission one round at a time, as it does everything else.
+- Not seen on a real phone yet.
+
 ## Monster bounties (2026-12-22)
 - Not seen on a real phone yet; the pages were checked at phone sizes on a PC.
 - The bots' hunts are small samples (30 to 50 a row), and bots pick the right or wrong tool by order, not by weighing clues.

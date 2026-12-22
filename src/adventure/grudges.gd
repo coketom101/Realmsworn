@@ -35,7 +35,7 @@ const LOG_MAX = 30             # trophy log entries kept (profile["grudge_trophi
 const COLOR = Color("#ff7a6a")   # the grudge red on the map, the stop preview and the end page
 const RARITY_RANK = {"common": 0, "rare": 1, "epic": 2, "legendary": 3}
 # Keys of a stop's enemy block that stay with the stop, not the grudge.
-const STOP_KEYS = ["nexus", "effect", "loot", "fallback", "phase", "trial", "fixed", "foe_rolled", "grudge", "portent", "battlefield"]
+const STOP_KEYS = ["nexus", "effect", "loot", "fallback", "phase", "trial", "fixed", "foe_rolled", "grudge", "portent", "battlefield", "mission"]
 
 # ---------- at a loss ----------
 # The grudge a loss at stop n would make, or {} (normal battles, event fights and the guided adventure keep none).

@@ -35,6 +35,9 @@ extends SceneTree
 # "ground" turns living battlefields on (the game's default setting; src/adventure/living_ground.gd). ground_chance=100
 # puts them in every battle, which shows their effect clearly; ground_nexus=, ground_power= try LivingGround.EASE.
 # "portents" turns Portents on (the game's default setting; src/adventure/portents.gd).
+# "missions" turns battles with a mission on (the game's default setting; src/adventure/missions.gd); missions=hold|
+# escort|ritual|gate|mix gives every normal and elite battle one (mix = by stop). With either, each of those battles
+# prints "MISSION <kind or -> <stop type> <rounds> <won> <done|lost|open>" (tools/balance_sweep.py adds them up).
 # grudge=elite|boss|home[:wins] puts a grudge foe (src/adventure/grudges.gd) on every map: an elite or the final boss of
 # this road that ended `wins` runs before (default 1), holding an epic universal power for each win (at most two). It
 # stands in for a normal battle, as on another road; home = the final boss itself carries the grudge. Its battles count
@@ -353,6 +356,12 @@ func _initialize():
 					for k in LivingGround.EASE:
 						if a.begins_with("ground_%s=" % k):
 							LivingGround.EASE[k] = int(a.get_slice("=", 1))
+			if args.has("missions"):
+				run.set_missions(true)
+			for a in args:
+				if a.begins_with("missions="):
+					run.set_missions(true)
+					_give_missions(run, a.substr(9))
 			for a in args:
 				if a.begins_with("grudge="):
 					_add_grudge(run, a.substr(7))
@@ -505,6 +514,11 @@ func _initialize():
 								break
 						if args.has("guardlog") and g.players[1].has("guard"):   # GUARD <mid|final> <breaks> <rounds> <won>: how often bosses are broken
 							print("GUARD %s %d %d %d" % ["mid" if run.is_midboss(run.current_node()) else "final", int(g.players[1]["guard"]["breaks"]), g.round_num, 1 if g.winner == 0 else 0])
+						if run.state.has("missions") and run.current_node()["type"] in ["encounter", "elite"]:
+							print("MISSION %s %s %d %d %s" % [g.mission.get("kind", "-"), run.current_node()["type"], g.round_num, 1 if g.winner == 0 else 0, g.mission.get("state", "-")])
+						if g.mission.get("state", "") == "won":
+							run.state["combat"]["mission_gold"] = int(g.mission.get("gold", 0))
+							run.state["combat"]["mission_kind"] = str(g.mission["kind"])
 						if args.has("engage"):
 							var now_end = int(g.players[0]["nexus"])
 							hit_taken += max(0, last_nexus - now_end)
@@ -840,6 +854,16 @@ func _kind_of(n) -> String:
 	return "grudge" if n.has("grudge") else ("rival" if n.get("rival", false) else ("giant" if n.get("enemy", {}).has("giant") else str(n.get("type", "?"))))
 
 # grudge=elite|boss|home[:wins]: one of this road's own elites (or its final boss) comes back as a grudge foe.
+# missions=<kind|mix>: every normal and elite battle of the map gets that mission (mix: a different one per stop).
+func _give_missions(run, kind: String):
+	var kinds = ["hold", "escort", "ritual", "gate"]
+	var nodes = run.adventure()["nodes"].duplicate(true)
+	for i in range(nodes.size()):
+		var n = nodes[i]
+		if str(n["type"]) in ["encounter", "elite"] and typeof(n.get("enemy")) == TYPE_DICTIONARY:
+			n["enemy"]["mission"] = kinds[("%d|%s" % [int(run.state.get("seed", 0)), n["id"]]).md5_text().substr(0, 6).hex_to_int() % kinds.size()] if kind == "mix" else kind
+	run.state["map_nodes"] = nodes
+
 func _add_grudge(run, spec: String):
 	var home = spec.begins_with("home")
 	var kind = "boss" if home else spec.get_slice(":", 0)

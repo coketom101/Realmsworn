@@ -158,11 +158,15 @@ FLAT = {
     "transform": 3.0, "win_game": 3.0, "gain_power": 3.0, "shuffle_into_deck": 1.0, "set_stats": 3.0,
      "din": 0.5, "lose_power": 0.0, "discard": 0.0,
     "regalia": 4.0, "coalesce": 2.0, "reprise": 3.5,
+    # the eight small lands (src/engine/small_lands.gd)
+    "tumble": 2.5, "overcharge": 3.0, "steal_power": 5.0, "second_throne": 4.0, "change_throne": 1.0, "rewrite": 2.5,
+    "climb": 2.0, "herd": 2.5, "boil_over": 2.0, "nexus_strike": 3.0,
 }
 PER_AMOUNT = {
     "draw": 2.0, "recruit": 4.5, "refill_mana": 1.0, "gain_spell_mana": 1.0, "reduce_cost": 1.0, "foresee": 0.6,
     "advance_countdown": 1.0, "mill": 1.0, "steal_card": 2.0, "toss": 0.2, "gain_gold": 0.5, "hone": 1.5,
     "forge": 1.5, "volley": 1.5, "swell": 1.0, "discord": 3.5, "ripen": 2.5,
+    "charge_ultimate": 0.08, "raise_guard": 0.6, "batter": 1.0, "fill_purse": 0.15, "heal_throne": 0.4,
 }
 HARMFUL = {"damage", "kill", "stun", "frostbite", "silence", "capture", "toss"}
 UNRATED_OPS = {"win_game", "gain_power", "gambit", "masquerade", "knot", "din", "set_stats", "talisman", "outfit"}

@@ -4,6 +4,7 @@ extends RefCounted
 const Rng = preload("res://src/engine/rng.gd")
 const Effects = preload("res://src/engine/effects.gd")
 const Heroics = preload("res://src/engine/heroics.gd")
+const SmallLands = preload("res://src/engine/small_lands.gd")
 const BossGuard = preload("res://src/engine/boss_guard.gd")
 const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
 const PowerDials = preload("res://src/engine/power_dials.gd")
@@ -171,6 +172,8 @@ func setup(config):
 			"persist": _persist(s.get("persist", {})), "heart_shield": max(0, int(s.get("heart_shield", 0))),
 			"lead": _lead_kinds(s.get("lead", []))})
 		Heroics.setup(players[-1], s)
+		if s.has("purse"):   # the run's gold, for Bribes (small_lands.gd)
+			players[-1]["purse"] = max(0, int(s["purse"]))
 	sandbox = config.get("sandbox", false)
 	round_limit = max(0, int(config.get("round_limit", 0)))
 	flee_round = max(0, int(config.get("flee_round", 0)))
@@ -857,7 +860,8 @@ func _move(p):
 
 # ---------- Ultimates (src/engine/heroics.gd, 2026-12-22) ----------
 func can_ultimate(p) -> bool:
-	return phase == "main" and p == priority and choices.is_empty() and stack.is_empty() and Heroics.ready(self, p) and not BossGuard.broken(self, p)
+	return phase == "main" and p == priority and choices.is_empty() and stack.is_empty() and Heroics.ready(self, p) and not BossGuard.broken(self, p) \
+		and players[p]["nexus"] > SmallLands.ultimate_toll(self, p)
 
 func _ultimate(p) -> bool:
 	if not can_ultimate(p):
@@ -929,6 +933,8 @@ func legal_actions(p):
 		out.append({"type": "move", "player": p})
 	if can_ultimate(p):
 		out.append({"type": "ultimate", "player": p})
+	if SmallLands.can_change_throne(self, p):
+		out.append({"type": "throne", "player": p})
 	if phase == "block" and stack.is_empty() and p != attacking_player:
 		out.append({"type": "block", "player": p, "blocks": {}})
 	else:
@@ -949,7 +955,7 @@ func apply(action):
 		"mulligan":
 			ok = _mulligan(p, action.get("indices", []))
 		"play":
-			ok = _play(p, action.get("index", -1), action.get("target", -1), action.get("targets", []), action.get("replace", -1), bool(action.get("surge", true)))
+			ok = _play(p, action.get("index", -1), action.get("target", -1), action.get("targets", []), action.get("replace", -1), bool(action.get("surge", true)), bool(action.get("bribe", true)))
 		"attack":
 			ok = _attack(p, action.get("attackers", []))
 		"block":
@@ -964,6 +970,9 @@ func apply(action):
 			ok = _move(p)
 		"ultimate":
 			ok = _ultimate(p)
+		"throne":
+			ok = SmallLands.can_change_throne(self, p) and SmallLands.change_throne(self, p, "chosen", false)
+			_resolve_events()
 	if ok:
 		history.append(action.duplicate(true))
 		_settle()
@@ -1010,7 +1019,8 @@ func _pay(p, c):
 	pl["mana"] -= cost
 
 # surge false: a Surge card is played without its extra cost (the player turned Surge off in the battle bar).
-func _play(p, index, target, targets = [], replace = -1, surge = true):
+# bribe false: the same for the gold of a Bribe card.
+func _play(p, index, target, targets = [], replace = -1, surge = true, bribe = true):
 	if not can_play(p, index, replace):
 		return false
 	var id = players[p]["hand"][index]
@@ -1050,6 +1060,7 @@ func _play(p, index, target, targets = [], replace = -1, surge = true):
 			_pay(p, extra)
 			players[p]["surged"] = true
 			_count(p, "surges", 1)
+	players[p]["bribed"] = c.has("bribe") and bribe and SmallLands.pay_bribe(self, p, int(c["bribe"]))
 	players[p]["hand"].remove_at(index)
 	_cadence(p, c)
 	# Hand changes end here: a unit keeps its stat changes (see summon) but not Fleeting; other cards go back to plain.
@@ -1115,6 +1126,7 @@ func _note_play(p, id, uid = -1):
 	if din >= 0:
 		_add_din(p, din_of(id))
 	_recap_play(p, id)
+	SmallLands.note_play(self, p, id)
 	var info = {"event_card": id, "event_unit": uid}
 	_broadcast(p, "card_played", info)
 	_broadcast(1 - p, "enemy_plays", info.duplicate())
@@ -1273,6 +1285,8 @@ func _attack(p, list):
 	_log("P%d: attacked with %s" % [p, ", ".join(PackedStringArray(names))])
 	_count(p, "attacks", 1)
 	_count(p, "attacks_round", 1)
+	if players[p].has("keep"):
+		SmallLands.nexus_joins(self, p)
 	for i in range(used.size()):
 		var uid = used[i]
 		_queue_unit(find_unit(uid), "on_attack", {})
@@ -1462,6 +1476,12 @@ func _strike_attacker(a, defender):
 	elif not a["was_blocked"] or has_kw(att, "overwhelm"):
 		if strike_power(att) <= 0:
 			return
+		var answers = players[defender].has("keep")   # a Nexus that fights (small_lands.gd)
+		if answers and SmallLands.keep_has(self, defender, "quick_attack"):
+			answers = false
+			SmallLands.nexus_strikes(self, defender, att)
+			if health_of(att) <= 0:
+				return
 		var dealt = damage_nexus(defender, strike_power(att) + (overwhelm_extra(att) if rules >= KW_RULES and has_kw(att, "overwhelm") else 0), false)
 		fx.append({"t": "strike", "src": att["uid"], "nexus": defender, "amount": dealt, "nx": players[defender]["nexus"],
 			"card": att["card"], "blade": att.get("volley", false)})
@@ -1476,6 +1496,8 @@ func _strike_attacker(a, defender):
 		_count(att["owner"], "nexus_strikes_round", 1)
 		_broadcast(att["owner"], "ally_strikes_nexus", {"event_unit": att["uid"]})
 		_after_strike(att)
+		if answers:
+			SmallLands.nexus_strikes(self, defender, att)
 
 # Rampage (63 new champions): the damage left over after killing the blocker hits the strongest other enemy. Returns
 # what is still left after that (an Overwhelm unit sends it on to the Nexus).
@@ -1921,6 +1943,11 @@ func draw_card(p, quiet = false, wanted = ""):
 			next_uid += 1
 			_broadcast(p, "ally_countdown_completes", {"event_card": id})
 			return
+	# Climb (Rowena): a war beast that is drawn bursts out at once, and the drawer draws again.
+	if not quiet and card(id).has("climbs") and has_room(p) and SmallLands.burst(self, p, id):
+		if not pl["deck"].is_empty():
+			draw_card(p, quiet, wanted)
+		return
 	# Recur: a follower that went back to the top of the deck on death comes straight back into play when drawn.
 	if not quiet and pl.get("recurring", []).has(id) and has_room(p):
 		pl["recurring"].erase(id)
@@ -2713,6 +2740,8 @@ func _choose(p, index):
 			list.append({"call": picked, "pay": ch.get("pay", []), "source": ch.get("source", -1), "snap": _gambit_snapshot(1 - p)})
 			players[p]["gambits"] = list
 			_log("P%d: makes a Gambit" % p)
+		"rewrite":
+			SmallLands.put_rewritten(self, p, ch["from"][index], picked, p)
 		"path":
 			# The champion may have left the board (or changed form) while the choice waited.
 			var u = find_unit(ch.get("uid", -1))
@@ -2831,6 +2860,8 @@ func damage_nexus(p, amount, noncombat = true):
 			_broadcast(p, "nexus_half", {})
 		if pl.has("guard"):
 			BossGuard.on_hit(self, p, dealt)
+		if pl["nexus"] <= 0 and pl.has("throne"):
+			SmallLands.throne_fell(self, p)
 	return dealt
 
 func heal_nexus(p, amount):
@@ -3932,7 +3963,7 @@ func _apply_everywhere(p, u):
 
 # A side's Nexus without the Power Fantasy multiplier (what an adventure keeps after the battle).
 func base_nexus(p):
-	var n = players[p]["nexus"]
+	var n = SmallLands.nexus_after(players[p])
 	var mult = pf(p)["nexus"]
 	if is_equal_approx(mult, 1.0) or n <= 0:
 		return n
@@ -4067,6 +4098,7 @@ func _start_round():
 		for key in ["dial_star_cards_round", "cards_played_round", "enemy_cards_played_round", "attacks_round", "beats_round", "nexus_hits_round", "spells_cast_round", "nexus_strikes_round", "chimes_rung_round", "countdowns_round"]:
 			pl["counters"].erase(key)
 		pl.erase("saga")
+		pl.erase("line")   # Tumble: a new line of cards each round
 		pl["song_last"] = pl.get("song", [])
 		pl["song"] = []
 		pl["on_beat"] = false
@@ -4106,6 +4138,8 @@ func _start_round():
 		turn_season(1)
 	_check_deaths()
 	_call_treasure()
+	for p in [attacker, 1 - attacker]:
+		SmallLands.climb(self, p)
 	_round_starting = true
 	for p in [attacker, 1 - attacker]:
 		_broadcast(p, "round_start", {})   # units, landmarks, powers (and op echo "round_start")
@@ -4128,6 +4162,9 @@ func _end_round():
 		_fire_powers(p, "round_end", {})
 	_resolve_events()
 	_unveil_all()
+	for p in range(2):
+		SmallLands.calm(self, p)
+	_resolve_events()
 	return_borrowed()
 	_fade_fleeting()
 	for p in range(2):

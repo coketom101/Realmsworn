@@ -201,6 +201,8 @@ static func step_text(g, a) -> String:
 			return "Choose " + name
 		"move":
 			return "Use your champion's Signature Move"
+		"throne":
+			return "Sit on your other throne"
 		"pass":
 			return "Pass to let it resolve" if not g.stack.is_empty() or g.phase == "combat_response" else "Pass"
 	return str(a)

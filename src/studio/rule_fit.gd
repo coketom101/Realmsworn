@@ -12,11 +12,13 @@ const EVENT_UNIT = ["ally_equipped", "ally_summoned", "ally_kills", "ally_strike
 	"champion_levels_up", "on_block", "ally_blocks", "on_damaged", "you_heal", "ally_forged", "enemy_frostbitten",
 	"on_support", "you_steal", "you_capture", "ally_wins_duel", "ally_refuses_death", "ally_gains_stacks", "on_struck",
 	"ally_grafted", "ally_honed", "ally_joins", "talisman_rolled", "mask_shatters", "knot_played", "gambit_pays",
-	"on_survive_damage", "ally_survives_damage", "reflection_shatters", "card_played", "enemy_plays"]
+	"on_survive_damage", "ally_survives_damage", "reflection_shatters", "card_played", "enemy_plays",
+	"beast_bursts", "nexus_strikes_unit"]
 # Triggers whose event names a card ("that card").
 const EVENT_CARD = ["on_kill", "on_death", "spell_cast", "card_drawn", "card_discarded", "card_created", "landmark_destroyed",
 	"you_steal", "you_capture", "ally_refuses_death", "on_rival_defeated", "ally_joins", "on_beat", "knot_played",
-	"card_played", "enemy_plays", "ally_dies", "enemy_dies", "reflection_shatters", "discord_kill"]
+	"card_played", "enemy_plays", "ally_dies", "enemy_dies", "reflection_shatters", "discord_kill",
+	"card_tumbles", "card_rewritten", "beast_bursts", "card_shuffled_in", "nexus_strikes_unit"]
 # Targets that a "When an ally ..." trigger most likely meant as "that unit".
 const GROUP_TARGETS = ["ally_champions", "all_allies", "other_allies", "strongest_ally", "weakest_ally", "random_ally",
 	"strongest_other_ally", "weakest_other_ally", "all_equipped_allies", "attacking_allies", "summoned"]

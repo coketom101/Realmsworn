@@ -4,6 +4,14 @@ extends RefCounted
 # Numbers in effects may be plain integers or value expressions (see value()).
 const ItemRarity = preload("res://src/engine/item_rarity.gd")
 const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
+static var _lands = null
+
+# (small_lands.gd preloads this file, so it is loaded on first use)
+static func lands():
+	if _lands == null:
+		_lands = load("res://src/engine/small_lands.gd")
+	return _lands
+
 const MAX_REPEAT = 20
 const MAX_DEPTH = 8
 
@@ -16,6 +24,7 @@ const MAX_DEPTH = 8
 #   {"nexus_max": "own"|"enemy"} | {"event_amount": true} | {"mod": [a, b]} (a modulo b, never negative)
 #   {"subtype_count": id, "in": "board"|"enemies"|"landmarks"|"hand"|"deck"|"dead"} (your cards of a subtype; default your board)
 #   {"region_count": region name, "in": "board"|"hand"|"deck"|"dead"} (your cards that print that region)
+#   {"copies_in_deck": card id} | {"nexus_power": true} | {"purse": true} | {"other_throne": true} (small_lands.gd)
 #   {"add": [...]} {"mul": [...]} {"sub": [a, b]} {"div": [a, b]} {"min": [...]} {"max": [...]}
 static func value(c, v, ctx, depth = 0) -> int:
 	if typeof(v) == TYPE_INT:
@@ -86,6 +95,16 @@ static func value(c, v, ctx, depth = 0) -> int:
 		# How much the event moved: the damage a Nexus took (nexus_damaged), the healing past full (nexus_overheals),
 		# the healing done (you_heal).
 		return int(ctx.get("amount", 0))
+	# The eight small lands (small_lands.gd): copies of a card in your deck, your Nexus's own Power, your coins, the
+	# health of the throne you are not sitting on.
+	if v.has("copies_in_deck"):
+		return lands().copies_in_deck(c, p, str(v["copies_in_deck"]))
+	if v.has("nexus_power"):
+		return lands().keep_power(c, p)
+	if v.has("purse"):
+		return lands().purse(c, p)
+	if v.has("other_throne"):
+		return int(c.players[p].get("throne", {}).get("nexus", 0))
 	if v.has("mod"):
 		var m = value(c, v["mod"][1], ctx, depth + 1)
 		return 0 if m == 0 else posmod(value(c, v["mod"][0], ctx, depth + 1), m)
@@ -276,6 +295,12 @@ static func condition(c, cond, ctx):
 		"surged":
 			# Surge (Ivo): its extra Surge cost was paid when the card was played.
 			return bool(c.players[ctx["player"]].get("surged", false))
+		"bribed":
+			# Bribe (Cosimo): the gold of the card just played was paid.
+			return bool(c.players[ctx["player"]].get("bribed", false))
+		"on_throne":
+			# Two thrones (Eirlys): you sit on throne 1 (your own Nexus) or 2.
+			return c.players[p].has("throne") and lands().seat_of(c, p) == int(cond.get("seat", 1))
 		"holds_regalia":
 			# The Regalia (Aurenne): side own (default) or enemy holds the crown right now.
 			return c.regalia == (1 - p if str(cond.get("side", "own")) == "enemy" else p)
@@ -778,6 +803,8 @@ static func _run(c, effect, ctx, depth = 0):
 					spot = c.rng.next_int(span)
 				deck.insert(spot, effect["card"])
 				c.fx.append({"t": "cards", "how": "shuffle", "p": into_side, "card": effect["card"]})   # UI only: it flies into the deck
+				if into_side == p:
+					c._broadcast(p, "card_shuffled_in", {"event_card": effect["card"]})
 		"rally":
 			c.players[p]["attack_token"] = true
 		"share_keywords":
@@ -1241,6 +1268,52 @@ static func _run(c, effect, ctx, depth = 0):
 		"extra_moves":
 			# Signature Move (Ilyo): this side may use its champion's move `amount` more times each round.
 			c.players[p]["extra_moves"] = int(c.players[p].get("extra_moves", 0)) + max(1, amount)
+		"tumble":
+			lands().tumble(c, p, max(1, value(c, effect.get("count", 1), ctx)))
+		"overcharge":
+			lands().overcharge(c, p, max(0, value(c, effect.get("toll", 0), ctx)))
+		"charge_ultimate":
+			lands().charge_ultimate(c, p, amount)
+		"raise_guard":
+			lands().raise_guard(c, p, amount)
+		"batter":
+			# Takes pips off the enemy Nexus's guard bar (nothing without one).
+			c.BossGuard.wear(c, 1 - p, amount, "hit")
+		"steal_power":
+			# otherwise: what happens when the enemy has no power left to take.
+			if lands().steal_powers(c, p, max(1, value(c, effect.get("count", 1), ctx))) == 0:
+				run_list(c, effect.get("otherwise", []), ctx, depth + 1)
+		"fill_purse":
+			lands().fill_purse(c, p, amount)
+		"second_throne":
+			lands().second_throne(c, p, value(c, effect.get("percent", 50), ctx))
+		"change_throne":
+			lands().change_throne(c, p, "effect")
+		"heal_throne":
+			# The throne you are not sitting on heals (a fallen one stays fallen unless raise is true).
+			var th = c.players[p].get("throne", {})
+			if not th.is_empty() and (int(th["nexus"]) > 0 or effect.get("raise", false)):
+				th["nexus"] = min(int(th["max"]), int(th["nexus"]) + c.effect_amount(p, amount, ctx))
+		"rewrite":
+			lands().rewrite(c, p, str(effect.get("rewrite", "any")), effect.get("ask", false),
+				effect.get("side", "own") == "enemy", effect.get("newest", false))
+		"climb":
+			lands().climb(c, p, amount)
+		"herd":
+			var beast = str(effect.get("card", ""))
+			if effect.get("same", false) and str(_event_card(c, ctx)) != "":
+				beast = str(_event_card(c, ctx))   # the unit that just died, with the items on it
+			lands().herd(c, p, beast, max(1, value(c, effect.get("count", 1), ctx)))
+		"boil_over":
+			for t in targets(c, effect.get("target", "self"), ctx):
+				lands().boil_over(c, c.find_unit(t))
+		"arm_nexus":
+			lands().arm_nexus(c, p, c.effect_amount(p, value(c, effect.get("power", 0), ctx), ctx), str(effect.get("keyword", "")))
+		"nexus_strike":
+			for t in targets(c, effect.get("target", "weakest_enemy"), ctx):
+				var nu2 = c.find_unit(t) if typeof(t) == TYPE_INT else null
+				if nu2 != null:
+					lands().nexus_strikes(c, p, nu2)
 		"unweave":
 			# Unweave (Cyrene): the newest enemy spell on the stack is cancelled (it never resolves; with max_cost, only
 			# a spell costing that much or less). Counter unwoven.

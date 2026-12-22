@@ -146,12 +146,15 @@ static func unleash(c, p: int):
 	u["uses"] = int(u.get("uses", 1)) - 1
 	u["used"] = u["uses"] <= 0
 	u["points"] = 0
+	if u.has("toll"):   # it never burns out, but every use after the first costs Nexus health (small_lands.gd)
+		load("res://src/engine/small_lands.gd").ultimate_paid(c, p)
 	c._count(p, "ultimates", 1)
 	c.fx.append({"t": "ultimate", "p": p, "card": str(u.get("card", "")), "name": str(u["name"]), "text": str(u["text"])})
 	c._log("P%d: %s" % [p, u["name"]])
 	Effects.run_list(c, u["effects"], {"player": p, "source": -1})
 	if c.players[1 - p].has("guard"):
 		BossGuard.wear(c, 1 - p, int(c.players[1 - p]["guard"]["ultimate"]) + int(u.get("guard", 0)), "ultimate")
+	c._broadcast(p, "ultimate_used", {})
 
 # Side p played a card: its place in this round's chain may pay.
 static func chain(c, p: int):

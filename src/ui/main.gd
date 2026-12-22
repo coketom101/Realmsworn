@@ -1006,6 +1006,9 @@ func _run_intro(cfg: Dictionary) -> Dictionary:
 		theirs["kind"] = str(run.current_node().get("type", ""))   # a boss or elite comes in with painted smoke and sigils
 	if backgrounds != null:
 		theirs["picture"] = str(backgrounds.pick(backdrop_context()).get("path", ""))
+	var giant = str(cfg["enemy"].get("giant", {}).get("id", ""))
+	if ArtFolder.find("giants", giant) != "":   # a giant fills its half by itself (src/adventure/giants.gd)
+		theirs.merge({"picture": ArtFolder.find("giants", giant), "kind": "giant", "alone": true}, true)
 	var out = {"sides": [mine, theirs]}
 	var portent = db.ability_source(str(cfg.get("portent", ""))) if str(cfg.get("portent", "")) != "" else null
 	if portent != null:   # a rule both sides play under (src/adventure/portents.gd), named under the VS diamond

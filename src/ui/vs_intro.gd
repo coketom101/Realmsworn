@@ -14,7 +14,7 @@ const Motion = preload("res://src/ui/astral_motion.gd")
 
 # A ranked foe's half gets a stamp over its name that slams down after the diamond (game feel round 7, from the
 # engagement thread: elites got tougher and their arrival looked like any battle's).
-const RANKS = {"elite": ["ELITE", Color("#ffb85a")], "boss": ["BOSS", Color("#ff6a5a")]}
+const RANKS = {"elite": ["ELITE", Color("#ffb85a")], "boss": ["BOSS", Color("#ff6a5a")], "giant": ["GIANT", Color("#ff8a4a")]}
 const STAMP_AT = 1.0      # seconds into the intro the stamp lands (the cards have risen by then)
 const STAMP_FALL = 0.2
 const HOLD = 5.0          # astralab starts leaving after about five seconds
@@ -86,7 +86,7 @@ static func plan(db, info: Dictionary, first_side: int) -> Array:
 		var nm = str(given.get("name", info.get("names", ["Player 1", "Player 2"])[side]))
 		var rank = str(given.get("kind", ""))
 		out.append({"name": nm, "deck": str(given.get("label", deck.get("name", deck_id))),
-			"champions": champs, "regions": regions, "picture": picture, "first": side == first_side,
+			"champions": champs if not given.get("alone", false) else [], "alone": bool(given.get("alone", false)), "regions": regions, "picture": picture, "first": side == first_side,
 			"rank": rank if RANKS.has(rank) else ""})
 	return out
 
@@ -127,6 +127,9 @@ func setup(ui, info: Dictionary, first_side: int) -> Control:
 		half.add_child(pic)
 		pictures.append(pic)
 		var cx = hw / 2.0
+		if sides[s]["alone"]:   # a giant: its name at the foot of its painting, and nothing in front of it
+			_giant_title(half, str(sides[s]["name"]), hw, hh)
+			continue
 		var name_size = fit_size(str(sides[s]["name"]).to_upper(), 46, hw - 40.0)
 		var nm = ui._add_label(half, sides[s]["name"].to_upper(), name_size)
 		UITheme.heading(nm, name_size, Color("#f3e6c4") if s == 0 else Color("#e6ecf8"), 4, 700)
@@ -186,25 +189,9 @@ func setup(ui, info: Dictionary, first_side: int) -> Control:
 			side_cards.append(holder)
 		cards.append(side_cards)
 		if sides[s]["rank"] != "":
-			var r = RANKS[sides[s]["rank"]]
-			stamp = Stamp.new()
-			stamp.name = "RankStamp"
-			stamp.text = r[0]
-			stamp.colour = r[1]
-			stamp.size = Vector2(220, 46)
-			stamp.pivot_offset = stamp.size / 2.0
-			stamp.position = Vector2(cx - 110, max(8.0, top - 58))
-			stamp.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			half.add_child(stamp)
+			_stamp(half, sides[s]["rank"], cx, max(8.0, top - 58))
 		if sides[s]["first"]:
-			first_pill = Pill.new()
-			first_pill.name = "GoesFirst"
-			first_pill.text = "GOES FIRST"
-			first_pill.size = Vector2(130, 28)
-			first_pill.pivot_offset = first_pill.size / 2.0
-			first_pill.position = Vector2(cx - 65, top + 112 + ch_h + (50 if ch.size() > 1 else 40))
-			first_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			half.add_child(first_pill)
+			_goes_first(half, cx, top + 112 + ch_h + (50 if ch.size() > 1 else 40))
 	seam = Seam.new()
 	var seam_l = w if tall else h
 	seam.size = Vector2(24, seam_l)
@@ -234,6 +221,50 @@ func setup(ui, info: Dictionary, first_side: int) -> Control:
 		pl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	gui_input.connect(func(e): if (e is InputEventMouseButton or e is InputEventScreenTouch) and e.pressed: leave(true))
 	return self
+
+func _goes_first(half: Control, cx: float, y: float):
+	first_pill = Pill.new()
+	first_pill.name = "GoesFirst"
+	first_pill.text = "GOES FIRST"
+	first_pill.size = Vector2(130, 28)
+	first_pill.pivot_offset = first_pill.size / 2.0
+	first_pill.position = Vector2(cx - 65, y)
+	first_pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	half.add_child(first_pill)
+
+# ELITE, BOSS or GIANT, over the enemy's name.
+func _stamp(half: Control, rank: String, cx: float, y: float):
+	stamp = Stamp.new()
+	stamp.name = "RankStamp"
+	stamp.text = RANKS[rank][0]
+	stamp.colour = RANKS[rank][1]
+	stamp.size = Vector2(220, 46)
+	stamp.pivot_offset = stamp.size / 2.0
+	stamp.position = Vector2(cx - 110, y)
+	stamp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	half.add_child(stamp)
+
+# A giant's title: the stamp, its name in big letters and what it is called under it ("Karghul, the Walking Siege").
+func _giant_title(half: Control, full: String, hw: float, hh: float):
+	var y = hh * (0.5 if tall else 0.68)
+	_stamp(half, "giant", hw / 2.0, y - 58)
+	var said = full.split(", ", true, 1)
+	for i in range(said.size()):
+		var words = said[i].to_upper()
+		var fs = fit_size(words, 60 if i == 0 else 26, hw - 40.0)
+		var l = _ui._add_label(half, words, fs)
+		UITheme.heading(l, fs, Color("#ffe2c0") if i == 0 else Color("#ffb98a"), 4, 700)
+		l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
+		l.add_theme_constant_override("outline_size", 8)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.autowrap_mode = TextServer.AUTOWRAP_OFF
+		l.size = Vector2(hw - 40, 74 if i == 0 else 36)
+		l.position = Vector2(20, y + (0 if i == 0 else 70))
+		if i == 0:
+			names.append(l)
+	cards.append([])
+	if first == 1:
+		_goes_first(half, hw / 2.0, y - 96)
 
 # Where a side's half stands, and where it waits off the screen.
 func home_of(s: int) -> Vector2:

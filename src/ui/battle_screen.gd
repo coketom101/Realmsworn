@@ -2136,6 +2136,9 @@ func _prompt():
 		if ui.game.attacking_player != ui.ME:
 			return "The fight is about to start. Answer with a combat spell, or let it begin."
 		return "Blocks are set. Play a combat spell, or start the fight."
+	var tip = GiantUI.hint(ui)
+	if tip != "":
+		return tip
 	if ui.game.can_attack(ui.ME):
 		return "Your turn: drag units up to attack, play a green card, or pass."
 	return "Your turn: play a green card, or pass."

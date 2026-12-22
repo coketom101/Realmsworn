@@ -320,6 +320,34 @@ func _guided_codex_shot(scenario):
 				"codex_beyond":
 					cs.toggle("sets", "beyond")
 
+# Giant bosses on the road (src/adventure/giants.gd): giant_map, giant_preview (its stop's panel) and giant_vs (the
+# versus page before the fight). `giant=<id>` picks which.
+func _giant_road_shot(scenario):
+	var which = "karghul"
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("giant="):
+			which = a.substr(6)
+	ui.heroics_live = true
+	ui.saves.delete_run(ui.PROFILE)
+	ui.start_adventure("base:adv_ashen_road", "base:champ_veyra", 81)
+	var nodes = ui.run.adventure()["nodes"].duplicate(true)
+	var stop = Giants.spots(ui.run.adventure())[0]["id"]
+	for n in nodes:
+		if n["id"] == stop:
+			Giants.become(n, Giants.giant(which))
+	ui.run.state["map_nodes"] = nodes
+	for n in nodes:   # one stop before it, so it is in view
+		if (n.get("next", []) as Array).has(stop):
+			ui.run.state["position"] = n["id"]
+	ui.run.state["status"] = "map"
+	if scenario == "giant_vs":
+		ui.run.enter(stop)
+		ui.start_run_battle()
+		return
+	ui.show_run()
+	if scenario == "giant_preview":   # once the map has settled in its window
+		ui.get_tree().create_timer(0.3).timeout.connect(func(): ui.adventure_ui.open_stop_preview(stop))
+
 # Grudge foes (src/adventure/grudges.gd): grudge_lost (the end page of the run an elite ended), then the run it comes
 # back in: grudge_map, grudge_preview, grudge_battle (its first line), grudge_boss (a boss on its own road) and grudge_settled (the end page after beating it).
 func _grudge_shot(scenario):
@@ -429,6 +457,9 @@ func screenshot_setup(scenario):
 							ui.game.fx.append({"t": "play", "p": ui.ME, "card": str(ui.db.champions["base:champ_veyra"]["card"]), "type": "unit"})
 							ui._refresh()
 						return
+		return
+	if scenario in ["giant_map", "giant_preview", "giant_vs"]:
+		_giant_road_shot(scenario)
 		return
 	if scenario.begins_with("grudge_"):
 		_grudge_shot(scenario)

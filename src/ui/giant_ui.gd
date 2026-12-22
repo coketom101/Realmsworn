@@ -20,7 +20,13 @@ const HEALTH = Color("#e5484d")
 const ASPECT = 1.5          # the paintings are 3 : 2 (tools/art/giant_art.py)
 const PLATE_W = 190.0
 const PLATE_GAP = 8.0
-const HINT = "A giant! Tap one of its parts to aim at it: your hits on the enemy Nexus then land there. A broken part loses its power."
+# The prompt in place of "your turn" until you have taken aim once (profile "giant_aimed").
+const HINT = "A giant! Tap one of its parts to aim your Nexus hits at it. A broken part loses its power."
+
+static func hint(ui) -> String:
+	if ui.profile == null or ui.profile.get("giant_aimed", false) or Giant.faced_by(ui.game, ui.ME).is_empty():
+		return ""
+	return HINT
 
 static func art(id) -> String:
 	return ArtFolder.find("giants", str(id))
@@ -66,8 +72,8 @@ class Kit:
 		var picking = ui._is_target(nexus)
 		var to = i if picking or int(g["aim"]) != i else Giant.CORE
 		if ui.game.apply({"type": "aim", "player": ui.ME, "part": to}):
-			if ui.message == HINT:
-				ui.message = ""
+			if ui.profile != null:
+				ui.profile["giant_aimed"] = true
 			ui.sfx("click")
 			if ui.run != null and ui.run.state.get("status", "") == "combat":
 				ui.run.record_combat(ui.game.history)

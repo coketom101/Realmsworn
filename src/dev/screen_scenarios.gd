@@ -1638,18 +1638,31 @@ func screenshot_setup(scenario):
 			ui.progression.save_relic_build("base:champ_veyra", "Burn")
 			ui.menus.champion_tab = "relics"
 			ui.menus.show_champions("base:champ_veyra")
-		"map", "reward", "shop", "event", "adventure_combat", "enemy_intent", "run_intro", "item_reward", "support_reward", "support_hover", "midboss_reward", "adventure_end", "xp_results", "power_reward", "relic_reward", "healer_stop", "trader_stop":
+		"map", "reward", "shop", "event", "adventure_combat", "enemy_intent", "run_intro", "item_reward", "support_reward", "support_hover", "midboss_reward", "adventure_end", "xp_results", "fuse_page", "fuse_pick", "fuse_moment", "fused_battle", "power_reward", "relic_reward", "healer_stop", "trader_stop":
 			ui.saves.delete_run(ui.PROFILE)
 			ui.start_adventure("base:adv_ashen_road", "base:starter_veyra", 42)
 			if scenario == "map":
 				return
 			ui.run.enter("boon0")   # the opening power
 			ui.run.choose_reward(0)
-			if scenario in ["adventure_combat", "enemy_intent", "run_intro"]:
+			if scenario in ["adventure_combat", "enemy_intent", "run_intro", "fused_battle"]:
+				var fused = []
+				if scenario == "fused_battle":   # cards fused at the camp, in hand and on the board
+					for pair in [["base:shieldbearer", "base:bolt"], ["beyond:holo_streamer", "base:hedgerow_archer"], ["base:wraith_lord", "base:brute"],
+							["base:iron_edge", "base:spark"], ["base:bolt", "beyond:wind_shear"], ["base:veyra", "base:shroud_reaper"]]:
+						fused.append(ui.db.Fusion.fuse(ui.db, pair[0], pair[1]))
+					fused.erase("")
 				ui.run.enter("a1")
 				ui.show_run()
 				if scenario != "run_intro":
 					ui._on_confirm_mulligan()
+				if scenario == "fused_battle":
+					ui.game.players[ui.ME]["hand"] = fused.duplicate()
+					ui.game.players[ui.ME]["mana"] = 10
+					for id in fused.slice(0, 3) + fused.slice(-1):
+						ui.game.summon(ui.ME, id)
+					ui.game.events.clear()
+					ui._refresh()
 				if scenario == "enemy_intent":   # a boss's warnings: a Round Start power from round 3 and a half-health phase
 					ui.game.players[ui.FOE]["powers"] += ["base:boss_rime_matron", "base:boss_brass_foreman"]
 					ui.game.round_num = 2
@@ -1690,6 +1703,30 @@ func screenshot_setup(scenario):
 				ui.run.state["position"] = "d1"
 				ui.run.enter("mid1")
 				ui.run.finish_combat(0, 15)
+			elif scenario in ["fuse_page", "fuse_pick", "fuse_moment"]:   # the camp's Fuse page: a full deck, and two cards on the forge
+				ui.run.choose_reward(0)
+				for n in ui.run.adventure()["nodes"]:
+					if n["type"] == "healer":
+						ui.run.state["node"] = n["id"]
+						break
+				ui.run.state["status"] = "healer"
+				ui.show_run()
+				ui.adventure_ui._stops_part().show_fuse()
+				if scenario != "fuse_page":
+					var page = ui.adventure_ui._stops_part().fuse_page
+					var bases = page.entries.map(func(e): return e["base"])
+					var units = bases.filter(func(b): return ui.db.cards[b]["type"] == "unit" and not ui.db.cards[b].get("champion", false))
+					var spells = bases.filter(func(b): return ui.db.cards[b]["type"] == "spell")
+					page._on_card(units[0])
+					for b in spells + units.slice(1):
+						if page.why_dim(b) == "":
+							page._on_card(b)
+							break
+					if scenario == "fuse_moment":   # FUSE pressed: the two cards meet
+						for i in range(3):
+							await ui.get_tree().process_frame
+						page._on_fuse()
+				return
 			elif scenario == "healer_stop" or scenario == "trader_stop":   # the first healer or trader of the adventure
 				ui.run.choose_reward(0)
 				var kind = scenario.get_slice("_", 0)

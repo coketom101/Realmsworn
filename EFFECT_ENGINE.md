@@ -593,3 +593,13 @@ Ten champions, one rule each. All of it is off until a card or power of theirs t
   that much per level it had climbed. Op `boil_over` counts as a level-up. Trigger `on_calm`.
 - Living Keep (Berengar): op `arm_nexus` {power, keyword}: the Nexus strikes back at attackers and joins your attacks; op
   `nexus_strike` {target}. Trigger `nexus_strikes_unit`, counter `nexus_blows`; fx `keep`.
+
+## Card fusion (2026-12-22, src/engine/fusion.gd)
+- A fused card is a derived id: `<leading card>@<its items>@fused:<other card>&<its items>`. CardDB builds it on demand; it counts as the
+  leading card everywhere (`base_of`), and level-ups, recalls, copies, saves and frozen battles carry it like any item.
+- Card field `fused` = the other card's id. Abilities and effects that came from the other card carry `fused: <card id>`, so the
+  Balanced card sheet scales each half by its own entry.
+- Ability field `aim`: one target word per pick (`strongest_enemy`, `strongest_enemy_follower`, `self`, `weakest_other_ally`,
+  `strongest_other_ally`, ...). Combat.aim_targets resolves them when the ability fires and puts them in `chosen` /
+  `chosen2` / `chosen3`, so a spell's effects work unchanged inside a unit, equipment or landmark. No rolls: the AI asks it too.
+- Ability field `spell: true`: its damage counts as spell damage. Only Fusion writes these fields; they are not for content files.

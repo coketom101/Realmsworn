@@ -606,7 +606,17 @@ static func run_list(c, list, ctx, depth = 0):
 		c.close_choices()
 
 # A spell effect a card item added carries "item": while it runs, ctx says so (power dials: Combat.effect_source).
+# One the card fused into this spell brought carries "fused": its numbers follow that card's sheet entry (fusion.gd).
 static func run(c, effect, ctx, depth = 0):
+	if effect.has("fused") and ctx.get("sheet_card") != effect["fused"]:
+		var own = ctx.get("sheet_card")
+		ctx["sheet_card"] = effect["fused"]
+		run(c, effect, ctx, depth)
+		if own == null:
+			ctx.erase("sheet_card")
+		else:
+			ctx["sheet_card"] = own
+		return
 	if not effect.has("item") or ctx.has("item"):
 		_run(c, effect, ctx, depth)
 		return

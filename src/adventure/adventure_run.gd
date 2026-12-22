@@ -26,6 +26,7 @@ const StarEffects = preload("res://src/progression/star_effects.gd")
 const Oaths = preload("res://src/adventure/oaths.gd")
 const GuestStars = preload("res://src/adventure/guest_stars.gd")
 const Stories = preload("res://src/adventure/stories.gd")
+const Fusion = preload("res://src/engine/fusion.gd")   # cards fused at the camp (src/adventure/camp_fusion.gd)
 const Gilded = preload("res://src/adventure/gilded.gd")   # gilded cards and golden foes
 const Grudges = preload("res://src/adventure/grudges.gd")
 const GirlfriendMode = preload("res://src/progression/girlfriend_mode.gd")
@@ -2140,7 +2141,7 @@ func _weighted_item(ids, weights):
 # ---------- item offer rules (items batch 2) ----------
 # Archetypes never offered as random items (rewards, shops, support items): upgrade stops' items, trader burdens,
 # bonus-star items and the 5-star signature items. An item with "weight": 0 is never offered either.
-const ITEM_NOT_OFFERED = ["upgrade", "burden", "bonus_star", "star_signature", "relic_half", "gilded", "recruit"]
+const ITEM_NOT_OFFERED = ["upgrade", "burden", "bonus_star", "star_signature", "relic_half", "gilded", "recruit", "fused"]
 func item_offered(id) -> bool:
 	var it = db.items.get(id, {})
 	return not it.is_empty() and not ITEM_NOT_OFFERED.has(str(it.get("archetype", ""))) and float(it.get("weight", 1.0)) > 0.0
@@ -3061,12 +3062,15 @@ func deck_items(base_id) -> Array:
 	for id in state.get("deck", []):
 		if db.base_of(id) != base_id:
 			continue
-		var list = db.items_on(id).filter(func(it): return _follows_copies(it))
+		var list = db.items_on(id).filter(func(it): return _follows_copies(it, base_id))
 		if list.size() > best.size():
 			best = list
 	return best
 
-func _follows_copies(item_id) -> bool:
+func _follows_copies(item_id, base_id = "") -> bool:
+	# A card fused in at the camp stays with the copies that were fused; a champion's later copies take it too.
+	if Fusion.is_item(item_id):
+		return db.cards.get(base_id, {}).get("champion", false)
 	# Trader burdens, the Gilded foil (src/adventure/gilded.gd) and a recruited elite's power stay on their own copy.
 	if Recruits.is_recruit(item_id):
 		return false
@@ -3082,7 +3086,7 @@ func _spread_items(deck_index):
 			continue
 		var id = deck[i]
 		for it in db.items_on(source):
-			if not db.items_on(id).has(it) and _follows_copies(it):
+			if not db.items_on(id).has(it) and _follows_copies(it, base):
 				id = _with_item_or_same(id, it)
 		deck[i] = id
 

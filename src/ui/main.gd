@@ -3455,6 +3455,9 @@ func _card_info(id):
 		out["art"] = data["art"]
 	if db.art_file(id) != "":
 		out["art_file"] = db.art_file(id)
+	if data.has("fused"):
+		out["fused"] = data["fused"]   # a card fused at the camp (src/engine/fusion.gd): both pictures, split by a seam
+		out["fused_file"] = db.fused_art(id)
 	if data.has("items"):
 		out["items"] = _item_marks(data["items"])
 	if Gilded.is_gilded(id):
@@ -3553,7 +3556,8 @@ func _unit_info(u):
 		"power": game.power_of(u), "health": game.health_of(u), "base_power": data["power"], "base_health": data["health"],
 		"damaged": u["damage"] > 0, "keywords": _unit_kw_names(u), "keyword_ids": game.keywords_of(u), "status": status, "text": data.get("text", ""),
 		"art": data.get("art", {}), "art_file": db.art_file(u["card"]), "items": _item_marks(data.get("items", [])),
-		"level": champion_level(u["card"]), "gilded": Gilded.is_gilded(u["card"])}
+		"level": champion_level(u["card"]), "gilded": Gilded.is_gilded(u["card"]),
+		"fused": data.get("fused", ""), "fused_file": db.fused_art(u["card"])}
 
 # Which form of its champion a card is: 1 for the card you play, 2 after one level-up, 3 for the final form
 # (also 1 for cards that are no champion form). Board tiles show a pip per level gained.

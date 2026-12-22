@@ -1170,8 +1170,11 @@ func _score_play_raw(c, p, info, target, targets = []):
 
 func _ability_effects_score(c, p, info, triggers):
 	var lists = []
+	var aimed = {}   # place in lists -> an ability that picks its own targets (a spell fused into the card, fusion.gd)
 	for ab in info.get("abilities", []):
 		if ab.get("trigger", "") in triggers:
+			if ab.has("aim"):
+				aimed[lists.size()] = ab
 			lists.append(ab.get("effects", []))
 	# Pack keywords with their own When summoned effects (Engulf, Kiln, Clanbond, Imprint, Lullaby, Clockwork...).
 	if info.get("type", "") == "unit":
@@ -1185,8 +1188,10 @@ func _ability_effects_score(c, p, info, triggers):
 	# A unit card's own When summoned effects are scored with the unit on the board (a stand-in on the right end),
 	# so "grant me +1|+1", "the allies beside me" and "the ally in the centre" read the board it will land on.
 	var stand_in = _stand_in(c, p, info) if info.get("type", "") == "unit" and "on_summon" in triggers else null
-	for effects in lists:
-		total += 0.6 * _score_list(c, p, effects, -1, [], STAND_IN if stand_in != null else -1)
+	for i in range(lists.size()):
+		var me = STAND_IN if stand_in != null else -1
+		var picks = c.aim_targets(aimed[i], {"player": p, "source": me}) if aimed.has(i) else []
+		total += 0.6 * _score_list(c, p, lists[i], picks[0] if not picks.is_empty() else -1, picks if picks.size() > 1 else [], me)
 	if stand_in != null:
 		c.players[p]["board"].erase(stand_in)
 	return total

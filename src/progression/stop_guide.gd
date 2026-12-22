@@ -18,7 +18,7 @@ static func purpose(run, n: Dictionary) -> String:
 		"healer":
 			var heal = int(n.get("heal", run.adventure().get("healer_amount", 8)))
 			if not run.state.has("guided"):
-				return "Make camp: heal %d Nexus health, upgrade a card, or scout the next boss so it starts weaker." % heal
+				return "Make camp: heal %d Nexus health, upgrade a card, fuse two cards into one, or scout the next boss so it starts weaker." % heal
 			return "Heal %d Nexus health." % heal
 		"event":
 			return "A story with a choice to make. Some choices cost gold or health for a reward."

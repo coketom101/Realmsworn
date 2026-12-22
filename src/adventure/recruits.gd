@@ -19,6 +19,7 @@ extends RefCounted
 # On only when main turns it on (state "recruiting", setting "recruit_elites"; the real game, or a test/tool that sets
 # main.recruits_live; sims: `recruit`). state["recruits"] = [{unit, card, name, power}] tells the story of the run.
 const Foes = preload("res://src/adventure/foes.gd")
+const Fusion = preload("res://src/engine/fusion.gd")
 
 const SEP = "^"              # as Prestige.SEP: lists of items skip ids that hold it
 const ITEM_SEP = "@"         # as CardDB.ITEM_SEP
@@ -47,14 +48,14 @@ const PLAIN = "base:elite_shield_wall"
 # ---------- the item ----------
 static func is_recruit(item_id) -> bool:
 	var s = str(item_id)
-	return s.contains(SEP) and RANKS.has(s.get_slice(SEP, 1))
+	return s.contains(SEP) and RANKS.has(s.get_slice(SEP, 1)) and not Fusion.is_item(s)
 
 static func is_recruit_card(card_id) -> bool:
 	return rank_of(card_id) != ""
 
-# The rank a recruit's card wears ("" for any other card).
+# The rank a recruit's card wears ("" for any other card). A recruit fused into another card at the camp still counts.
 static func rank_of(card_id) -> String:
-	for part in str(card_id).get_slice("~", 0).split(ITEM_SEP):
+	for part in str(card_id).get_slice("~", 0).replace(Fusion.INNER, ITEM_SEP).split(ITEM_SEP):
 		if is_recruit(part):
 			return part.get_slice(SEP, 1)
 	return ""

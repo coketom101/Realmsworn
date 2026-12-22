@@ -2334,7 +2334,7 @@ func _item_box(e):
 	var name = ui._add_label(names, str(e.get("name", it.get("name", ""))).to_upper() + ("" if count < 2 else "  x%d" % count), 13)
 	Main.UITheme.heading(name, 13, col.lightened(0.25), 2, 700)
 	name.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var kind = ui._add_label(names, "%s item" % str(e.get("rarity", it.get("rarity", "common"))).capitalize(), 10, Main.UITheme.DIM)
+	var kind = ui._add_label(names, "%s item" % str(e.get("rarity", it.get("rarity", "common"))).capitalize() if str(it.get("archetype", "")) != "fused" else "Card fusion", 10, Main.UITheme.DIM)
 	kind.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var t = ui._add_label(v, str(it.get("text", "")), 12, Main.UITheme.TEXT)
 	t.custom_minimum_size.x = 256

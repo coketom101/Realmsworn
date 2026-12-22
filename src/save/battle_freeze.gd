@@ -14,17 +14,18 @@ extends RefCounted
 # Not covered: picks from a whole pool ("a random 2-cost spell") read the database as it is now, and engine code
 # changes are the rules version's job (Combat.RULES).
 const CardDB = preload("res://src/engine/card_db.gd")
+const Fusion = preload("res://src/engine/fusion.gd")
 const SaveSystem = preload("res://src/save/save_system.gd")
 
 const KINDS = ["cards", "items", "powers", "relics", "keywords", "decks"]
 # Separators of ids that are built on demand, never content: items "@", hand changes "~", treasure/prestige levels "^",
-# relic ranks "+", Deck Bond tiers "=" (card_db.gd, relic_ranks.gd, prestige.gd, deck_bonds.gd).
+# cards fused at the camp "fused:" (fusion.gd), relic ranks "+", Deck Bond tiers "=" (card_db.gd, relic_ranks.gd, prestige.gd, deck_bonds.gd).
 const DERIVED_SEPS = ["@", "~", "^", "+", "="]
 
 # True for an id that names content, not a card or power built on demand.
 static func plain(id) -> bool:
 	var s = str(id)
-	if s.begins_with(CardDB.KNOT_PREFIX):
+	if s.begins_with(CardDB.KNOT_PREFIX) or Fusion.is_item(s):
 		return false
 	for sep in DERIVED_SEPS:
 		if s.contains(sep):
@@ -82,7 +83,8 @@ static func _ids_in(s: String) -> Array:
 	var out = []
 	var parts = CardDB.knot_parts(s) if s.begins_with(CardDB.KNOT_PREFIX) else [s]
 	for p in parts:
-		var bare = CardDB.strip_mods(p)
+		# a fused card ("a@item@fused:b&item"): both cards and their items
+		var bare = CardDB.strip_mods(p).replace("@" + Fusion.PREFIX, "@").trim_prefix(Fusion.PREFIX).replace(Fusion.INNER, "@")
 		for piece in bare.split("@"):
 			var id = piece.get_slice("^", 0).get_slice("+", 0).get_slice("=", 0)
 			if id != "" and not out.has(id):

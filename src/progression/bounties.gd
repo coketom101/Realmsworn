@@ -335,7 +335,7 @@ static func _place(db, n: Dictionary, m: Dictionary, rank_now: int, lair: bool):
 	var nexus = (int(size[0]) + int(size[1]) * int(m["danger"])) * (1.0 + rank_now * int(numbers().get("rank_nexus", 0)) / 100.0)
 	var enemy = {"nexus": int(round(nexus)), "powers": (m["powers"] if lair else m["powers"].slice(0, 1)) + [m["hide"]], "personality": "boss", "fixed": true,
 		"bounty": m["id"], "phase": m["rage"] if lair else NONE}
-	for k in ["effect", "portent", "battlefield", "trial"]:
+	for k in ["effect", "portent", "battlefield", "trial", "mission"]:
 		enemy[k] = NONE
 	var foe = db.foes.get(str(m["foe"]), {})   # it leads the beasts of its land
 	for k in ["cards", "personality", "ai_weights"]:

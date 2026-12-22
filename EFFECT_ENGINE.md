@@ -543,3 +543,10 @@ A side's battle set-up may carry `ultimate` {name, text, how, need, charge {trig
 - A chain step pays when the side plays its `at`-th card of the round (counter `cards_played_round`). fx: `chain`.
 - `Heroics.ultimate_for(champion)` = the core of its playstyle + a twist of its region. A new region needs a `twists` row.
 - `legal_actions` lists the action when it can be taken: tools and AIs that walk the list must accept it.
+- An Ultimate may also carry `start` (percent charged at the start), `uses` (times a battle, default 1) and `guard`
+  (extra pips it takes off a guard): what upgrades add (`Heroics.grown`, heroics.json "upgrades").
+- Break the boss (src/engine/boss_guard.gd): an enemy side may carry `guard` {pips, hit_percent, hit_min, ultimate, more}.
+  Chain steps with `guard`, hits on its Nexus of at least hit_percent of its maximum (never under hit_min) and the other
+  side's Ultimate take pips off. At 0 it is broken until the round ends (no plays, moves, Ultimate or attacks; it still
+  blocks), the other side gets the attack token, and next round the guard is back with `more` pips more. State
+  `players[p].guard`; fx `guard`, `guard_break`, `guard_back`; counter `guard_breaks` (of the side that broke it).

@@ -2,13 +2,13 @@ extends Control
 # Small icons drawn in code (no picture files), for the Champions page and anywhere a number or a short
 # label reads better with a symbol: StatIcon.make("heart", 18). Every kind has a colour of its own.
 #   heart (Nexus), coin (gold), heal, gem (relic slot), shard (fragments), star, sword (playstyle),
-#   spark (theme), level (level up), skill, relic, card, unit, spell, reroll, revive, power, item, lock
+#   spark (theme), level (level up), skill, relic, card, unit, spell, reroll, revive, power, item, lock, shield
 const COLOURS = {
 	"heart": Color("#e0605a"), "coin": Color("#e8c060"), "heal": Color("#7fd08a"), "gem": Color("#b48cff"),
 	"shard": Color("#8fc8ff"), "star": Color("#f0d070"), "sword": Color("#e2b85a"), "spark": Color("#9fb8e8"),
 	"level": Color("#f0c860"), "skill": Color("#7fd08a"), "relic": Color("#d8a8ff"), "card": Color("#a8c4ff"),
 	"unit": Color("#e0a070"), "spell": Color("#80c8ff"), "reroll": Color("#c0d0f0"), "revive": Color("#f08ab8"),
-	"power": Color("#d8a8ff"), "item": Color("#e0b070"), "lock": Color("#8890a8"),
+	"power": Color("#d8a8ff"), "item": Color("#e0b070"), "lock": Color("#8890a8"), "shield": Color("#ffc24a"),
 }
 
 var kind = "star"
@@ -42,6 +42,11 @@ func _draw():
 			draw_circle(c, r * 0.92, colour.darkened(0.35))
 			draw_circle(c, r * 0.74, colour)
 			draw_rect(Rect2(c + Vector2(-r * 0.12, -r * 0.42), Vector2(r * 0.24, r * 0.84)), colour.darkened(0.4))
+		"shield":
+			var pts = PackedVector2Array([c + Vector2(-r * 0.8, -r * 0.8), c + Vector2(r * 0.8, -r * 0.8), c + Vector2(r * 0.8, r * 0.05),
+				c + Vector2(0, r * 0.95), c + Vector2(-r * 0.8, r * 0.05)])
+			draw_colored_polygon(pts, colour)
+			draw_colored_polygon(PackedVector2Array([pts[0], c + Vector2(0, -r * 0.8), c + Vector2(0, r * 0.95), pts[4]]), colour.lightened(0.3))
 		"heal":
 			var w = r * 0.5
 			draw_rect(Rect2(c + Vector2(-w / 2, -r * 0.85), Vector2(w, r * 1.7)), colour)

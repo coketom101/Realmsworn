@@ -60,10 +60,12 @@ func _build_left(box):
 		mine.custom_minimum_size.y = clampf(room_mine, HERO_PHONE_H, foe_h)
 
 const HERO_MAX_H = 300.0
+const GUARD_Y = 33.0           # the guard bar, just under the name plate
 const BAR_H = 48.0             # the top bar and the gap under it
 const HERO_PHONE_H = 116.0    # the least your hero's painting takes on a sideways phone
 const HeroPanel = preload("res://src/ui/hero_panel.gd")
 const UltimateUI = preload("res://src/ui/ultimate_ui.gd")
+const GuardUI = preload("res://src/ui/guard_ui.gd")
 
 # A side's hero (hero_panel.gd): painting, name plate, Nexus gem.
 func _hero(box, side, height, wide = Main.LEFT_W) -> Control:
@@ -81,8 +83,32 @@ func _hero(box, side, height, wide = Main.LEFT_W) -> Control:
 		var m = _ult_meter(side, 50.0)   # a boss's Ultimate, charging on its painting's shoulder
 		if m != null:
 			h.add_child(m)
-			m.position = Vector2(wide - 54, 34)
+			m.position = Vector2(wide - 54, 34 + (14 if ui.game.players[side].has("guard") else 0))
+	_guard(h, side, wide)
+	ui.hero_widgets[side] = h
 	return h
+
+# A boss's guard (src/engine/boss_guard.gd): its pips under the name plate, cracks over the painting while it is broken.
+func _guard(h, side, wide):
+	var g = ui.game.players[side].get("guard", {})
+	if g.is_empty():
+		return
+	if int(g["left"]) <= 0:
+		var cr = GuardUI.Cracks.new()
+		h.add_child(cr)
+		cr.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		cr.offset_top = HeroPanel.PLATE_H
+		h.move_child(cr, 0)
+	var bar = GuardUI.Bar.new().setup(g, wide - 8.0)
+	h.add_child(bar)
+	bar.position = Vector2(4, GUARD_Y)
+	var text = GuardUI.words(ui.game, side)
+	bar.tooltip_text = text
+	bar.mouse_entered.connect(ui._on_inspect.bind(text))
+	bar.gui_input.connect(func(e):
+		if e is InputEventMouseButton and e.pressed:
+			ui._on_inspect(text))
+	ui.guard_widgets[side] = bar
 
 # The card whose painting stands for a side (HeroPanel.face); who leads each side is worked out once a battle.
 var _leads = {}
@@ -1311,6 +1337,8 @@ func _refresh():
 			ui._land_rects[uid] = w.get_global_rect()
 	ui.unit_widgets = {}
 	ui.nexus_widgets = [null, null]
+	ui.hero_widgets = [null, null]
+	ui.guard_widgets = [null, null]
 	ui.ult_widgets = [null, null]
 	ui.hand_widgets = []
 	ui.choice_widgets = []
@@ -2221,7 +2249,7 @@ func _plan_fx(old_rects, stale = null):
 	var more = {"hand": ui.hand_widgets.duplicate(), "mana": ui.mana_widgets.duplicate(), "token": ui.token_widgets.duplicate(), "deck_nodes": ui.deck_piles.duplicate(),
 		"sfx": ui.sfx, "keyword": _fx_keyword, "banner": ui.result_banner, "flawless_reward": _flawless_text(),
 		"lands": lands, "land_rects": ui._land_rects.duplicate(), "mulligan_out": ui._mulligan_out.duplicate(), "mulligan_keep": ui._mulligan_keep.duplicate(), "foe_hand_node": ui.enemy_hand_strip,
-		"ult": ui.ult_widgets.duplicate(), "ult_faces": [ui.db.art_file(hero_face(ui.ME)), ui.db.art_file(hero_face(ui.FOE))], "leads": [ui.db.champion_root(hero_face(ui.ME)), ui.db.champion_root(hero_face(ui.FOE))], "redraw_sounds": ui.redraw_sounds.duplicate(), "stack": ui.stack_view, "new_lands": new_lands}
+		"ult": ui.ult_widgets.duplicate(), "heroes": ui.hero_widgets.duplicate(), "guards": ui.guard_widgets.duplicate(), "ult_faces": [ui.db.art_file(hero_face(ui.ME)), ui.db.art_file(hero_face(ui.FOE))], "leads": [ui.db.champion_root(hero_face(ui.ME)), ui.db.champion_root(hero_face(ui.FOE))], "redraw_sounds": ui.redraw_sounds.duplicate(), "stack": ui.stack_view, "new_lands": new_lands}
 	if not new_lands.is_empty():
 		var land_end = Main.BattleFx.landmarks_end(ui.last_fx_plan, new_lands)
 		ui.fx_end_ms = max(ui.fx_end_ms, Time.get_ticks_msec() + int(land_end / clamp(Main.BattleFx.speed, 0.25, 8.0) * 1000.0))

@@ -10,6 +10,7 @@ extends SceneTree
 # power=heroic (or a level id such as base:power_mythic) plays at that Power Fantasy level (power_levels.json).
 # enemy=weaker (or 0.85, much_weaker, printed) applies the enemy strength modifier; the default is as printed.
 # Draft modes: the bot takes the suggested card (AdventureRun.draft_suggest); pick=first takes the first one offered.
+# "guardlog": a line per boss battle with how often its guard broke (with heroics).
 # "heroics": Ultimates and chains on, as the game plays (heroics_nexus=, heroics_power= try the enemies' answer to them).
 # ascent=N plays at that Ascent level (its level curses, src/adventure/ascent.gd), with or without curses=.
 # curses=a,b takes those curses (ids or the part after "curse_", e.g. curses=early_embers,stubborn_foes; "all" = every curse
@@ -393,6 +394,8 @@ func _initialize():
 									foe_play[g.round_num] = true
 							if not g.apply(act):
 								break
+						if args.has("guardlog") and g.players[1].has("guard"):   # GUARD <mid|final> <breaks> <rounds> <won>: how often bosses are broken
+							print("GUARD %s %d %d %d" % ["mid" if run.is_midboss(run.current_node()) else "final", int(g.players[1]["guard"]["breaks"]), g.round_num, 1 if g.winner == 0 else 0])
 						if args.has("engage"):
 							var now_end = int(g.players[0]["nexus"])
 							hit_taken += max(0, last_nexus - now_end)

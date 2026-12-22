@@ -163,7 +163,7 @@ static func bolt_kind(steps, uid) -> String:
 
 static func duration_of(anim) -> float:
 	return {"finisher": 1.7, "flawless": 1.4, "swift": 1.4, "callout": 1.1, "combo": 0.9, "keyword": 1.0, "bolt": 0.5, "zap": 0.5, "tag": 1.1, "pile": 1.4,
-		"lift": 0.95, "great_mark": 0.6, "hand_buff": 1.1, "everywhere": 1.3, "ultimate": 1.3, "ult_ready": 0.6, "chain": 1.0}.get(anim, 0.5)
+		"lift": 0.95, "great_mark": 0.6, "hand_buff": 1.1, "everywhere": 1.3, "ultimate": 1.3, "ult_ready": 0.6, "chain": 1.0, "guard": 0.4, "guard_break": 1.4, "guard_back": 0.5}.get(anim, 0.5)
 
 # ---------- play side ----------
 
@@ -905,6 +905,11 @@ static func sound_times(steps) -> Array:
 		if st["anim"] == "summon" and st.get("fly", false):
 			# a played unit's thud when it hits the table: deeper the dearer the card (card_weight.gd)
 			out.append([at + Weight.impact_time(st.get("weight", 0), st.get("slam", false)), Weight.sound_of(st.get("weight", 0))])
+			continue
+		if st["anim"] == "guard_break":   # a boss's guard going to pieces (guard_ui.gd)
+			out.append([at, "land_3"])
+			out.append([at + 0.06, "tear"])
+			out.append([at + 0.1, "vs_impact"])
 			continue
 		if st["anim"] == "phase":
 			# a boss turning: the slam under its painted cracks, the gong as SECOND PHASE lands (game feel round 7)

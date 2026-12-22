@@ -8,6 +8,7 @@ const CardWidget = preload("res://src/ui/card_widget.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const Foes = preload("res://src/adventure/foes.gd")
 const Oaths = preload("res://src/adventure/oaths.gd")
+const Heroics = preload("res://src/engine/heroics.gd")
 const RunPressure = preload("res://src/adventure/run_pressure.gd")
 const StatIcon = preload("res://src/ui/stat_icon.gd")
 
@@ -265,7 +266,7 @@ static func stop_preview(screens, n, can_go) -> Control:
 	inside.add_child(title)
 	# the stakes at a glance (UI pass 55, from the engagement thread: a route choice must read before you pick it):
 	# how hard this fight is against a plain one, and what a win pays
-	var st = stakes(screens.run(), n)
+	var st = stakes(screens.run(), n, screens.ui.heroics_on())
 	if not st.is_empty():
 		var srow = HFlowContainer.new()
 		srow.name = "StopStakes"
@@ -572,7 +573,7 @@ static func _chip(row, text, colour, chip_name):
 # and an Oath when one may be sworn after it. Pure (tests/suites/ui_pass_55.gd).
 const RISK = Color("#e88a6a")
 const PAYS = Color("#9fd89a")
-static func stakes(run, n) -> Array:
+static func stakes(run, n, heroic = false) -> Array:
 	var out = []
 	var t = str(n.get("type", ""))
 	if t == "elite":
@@ -581,6 +582,8 @@ static func stakes(run, n) -> Array:
 		out.append(["sword", ("TOUGHER: +%d MANA" % RunPressure.ELITE_GEMS) if hard else "TOUGHER FIGHT", RISK])
 	elif t == "boss":
 		out.append(["sword", "BOSS FIGHT", RISK])
+		if heroic:   # its guard bar (src/engine/boss_guard.gd)
+			out.append(["shield", "GUARD %d: BREAK IT" % int(Heroics.data()["guard"]["boss" if n.get("next", []).is_empty() else "midboss"]), RISK])
 		if run != null and run.is_scouted(n):
 			out.append(["heart", "SCOUTED: %d%% LESS HEALTH" % run.SCOUT_PERCENT, PAYS])
 	var r = n.get("reward", {})
@@ -609,6 +612,8 @@ static func stakes(run, n) -> Array:
 			_:
 				out.append(["spark", what.capitalize() + tag, PAYS])
 		step = step.get("then")
+	if heroic and t == "boss" and not n.get("next", []).is_empty():
+		out.append(["star", "Your Ultimate grows", PAYS])
 	if run != null and Oaths.offer_here(run, n):
 		out.append(["star", "Oath", PAYS])
 	return out

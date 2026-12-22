@@ -13,6 +13,7 @@ const Wayfarers = preload("res://src/adventure/wayfarers.gd")
 const RelicSets = preload("res://src/content/relic_sets.gd")
 const DeckBonds = preload("res://src/content/deck_bonds.gd")
 const Heroics = preload("res://src/engine/heroics.gd")
+const BossGuard = preload("res://src/engine/boss_guard.gd")
 const RunExtras = preload("res://src/adventure/run_extras.gd")
 const Ascent = preload("res://src/adventure/ascent.gd")
 const Synergies = preload("res://src/content/synergies.gd")
@@ -1041,11 +1042,12 @@ func encounter_config():
 	# Ultimates and chains (src/engine/heroics.gd): only in a battle that froze them on (main.start_run_battle, setting
 	# "heroics"). You have both; every enemy chains its cards, and bosses have an Ultimate of their own.
 	if bool(cmb.get("heroics", false)):
-		player_extra = {"ultimate": Heroics.ultimate_for(db.champions.get(state.get("champion_id", ""), {"card": Heroics.lead_card(db, {"cards": state["deck"]})})),
+		player_extra = {"ultimate": my_ultimate(),
 			"chains": Heroics.chains()}
 		enemy["chains"] = Heroics.chains()
 		if str(n.get("type", "")) == "boss" and not is_fight:
 			enemy["ultimate"] = Heroics.ultimate_of_enemy(db, enemy, str(n.get("name", "")), str(adv.get("region", "")))
+			enemy["guard"] = BossGuard.config(Heroics.data().get("guard", {}), not is_midboss(n))   # break the boss
 	var out = {"rules": rules_now, "enemy_strength": strength, "power_dials": dials if typeof(dials) == TYPE_DICTIONARY else {}, "name": fight.get("name", n.get("name", "Battle")) if typeof(fight) == TYPE_DICTIONARY else n.get("name", "Battle"), "description": n.get("description", ""), "power_fantasy": level,
 		"node_effect": effect, "trial": trial, "enemy_nexus_bonus": grown, "enemy_power_growth": growth,
 		"player": {"cards": state["deck"].duplicate(), "nexus": state["nexus"], "lead": lead_cards(),
@@ -1251,6 +1253,16 @@ func trial_taken(n) -> bool:
 	var t = state.get("trial", {})
 	return n != null and typeof(t) == TYPE_DICTIONARY and str(t.get("node", "")) == str(n.get("id", "")) and db.ability_source(str(t.get("power", ""))) != null
 
+# Who leads the run, as an entry of db.champions (a run without one is led by its deck's first champion card).
+func champion_entry() -> Dictionary:
+	if db.champions.has(state.get("champion_id", "")):
+		return db.champions[state["champion_id"]]
+	return Heroics.champion_of(db, Heroics.lead_card(db, {"cards": state["deck"]}), str(state.get("deck_id", "-")))
+
+# The run's Ultimate with every upgrade it has gathered.
+func my_ultimate() -> Dictionary:
+	return Heroics.grown(Heroics.ultimate_for(champion_entry()), state.get("ult_ups", []))
+
 # A boss stop with more stops after it is a mid-boss (the last boss ends the adventure).
 func is_midboss(n):
 	return n != null and n.get("type", "") == "boss" and not n.get("next", []).is_empty()
@@ -1322,8 +1334,8 @@ const NIGHTMARE_RAMP = {"ramp_start": 50, "ramp_per_win": 50}
 
 # What the enemies get for your Ultimate and chains (Thomas, 2026-12-22: raise the enemies, never lower the player):
 # their Nexus and their stats and effect numbers, in percent, in battles that have them on. Normal adventures and
-# Nightmares apart. Tuned with tools/balance_loop.py `heroics`. A static var so the sims can try numbers.
-static var HEROICS_ANSWER = {"normal": {"nexus": 20, "power": 10}, "nightmare": {"nexus": 15, "power": 8}}
+# Nightmares apart. Tuned with tools/balance_loop.py `heroics`. The Nightmare row went up with Break the boss. A static var so the sims can try numbers.
+static var HEROICS_ANSWER = {"normal": {"nexus": 20, "power": 10}, "nightmare": {"nexus": 20, "power": 18}}
 
 # The answer grows with the powers that count (RunPressure.counted_powers): a champion with all its stars has nearly
 # all of it from the first battle, a brand-new one (no powers yet) meets the same enemies as before and the tougher
@@ -1612,6 +1624,7 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 		state["gold"] += int(flawless_gold)
 		state["stats"]["gold_earned"] += int(flawless_gold)
 		_log("Flawless victory: %d gold" % int(flawless_gold))
+	var heroic = bool(state["combat"].get("heroics", false))
 	state["combat"] = {}
 	_log("Victory: " + current_node().get("name", "battle"))
 	_recover(won_node if typeof(state.get("fight")) != TYPE_DICTIONARY else null)
@@ -1654,6 +1667,9 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 	# Oaths: after an elite or a boss that is not the last stop, you may swear one (or skip).
 	if not event_fight and Oaths.offer_here(self, current_node()):
 		reward = _with_tail(reward, {"choose": "power", "pool": Oaths.POOL, "count": Oaths.OFFER})
+	# Your Ultimate grows after a mid-boss: one of two upgrades (src/engine/heroics.gd).
+	if not event_fight and is_midboss(current_node()) and heroic:
+		reward = _with_tail(reward, {"choose": "ultimate", "count": 2})
 	_grant(reward)
 	# PoC's reward page says "You also receive +N gold": everything this win paid (stop reward, bounties, trials,
 	# flawless, curses, powers), kept on the first choice it offers
@@ -1852,6 +1868,8 @@ func why_cannot_reroll():
 		return "There is nothing to reroll."
 	if int(state.get("rerolls", 0)) <= 0:
 		return "No rerolls left."
+	if state["offer"].get("kind", "") == "ultimate":
+		return "These two are all there is this time."
 	return ""
 
 # Spends a reroll for new options. Options just shown are left out when there are enough others.
@@ -2455,6 +2473,8 @@ func _roll_choices(kind, count, pool_name, exclude = [], min_rarity = "", target
 		return fresh.slice(0, count)
 	if kind == "loot":
 		return _roll_loot(count, exclude)
+	if kind == "ultimate":
+		return Heroics.upgrade_offer(champion_entry(), state.get("ult_ups", []), int(state.get("seed", 0)))
 	if kind == "item":
 		var offers = _roll_item_offers(count + exclude.size(), pool_name, target)
 		var seen = exclude.map(func(o): return o["item"])
@@ -2778,6 +2798,9 @@ func choose_reward(index):
 		elif offer["kind"] == "loot":
 			_claim_loot(id)   # into the Treasure Vault for good (Progression.apply_run), not into this run's deck
 			_log("Treasure won: " + db.cards[id]["name"])
+		elif offer["kind"] == "ultimate":
+			state["ult_ups"] = state.get("ult_ups", []) + [id]
+			_log("Ultimate grown: " + str(Heroics.upgrade(id).get("name", id)))
 		elif offer["kind"] == "champion":
 			_add_support(id, int(offer.get("copies", 2)), offer.get("support_items", {}).get(id, []))
 		elif offer["kind"] in ["item", "upgrade"]:

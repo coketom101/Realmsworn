@@ -4,6 +4,7 @@ extends RefCounted
 const Rng = preload("res://src/engine/rng.gd")
 const Effects = preload("res://src/engine/effects.gd")
 const Heroics = preload("res://src/engine/heroics.gd")
+const BossGuard = preload("res://src/engine/boss_guard.gd")
 const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
 const PowerDials = preload("res://src/engine/power_dials.gd")
 const ItemRarity = preload("res://src/engine/item_rarity.gd")
@@ -747,6 +748,8 @@ func why_not_playable(p, hand_index, replace = -1):
 		return "Finish the mulligan first."
 	if p != priority:
 		return "It is not your turn to act."
+	if BossGuard.broken(self, p):
+		return "Broken: no cards until the round ends."
 	if hand_index < 0 or hand_index >= players[p]["hand"].size():
 		return "No such card."
 	var id = players[p]["hand"][hand_index]
@@ -822,7 +825,7 @@ func moves_left(p) -> int:
 	return 1 + int(players[p].get("extra_moves", 0)) - used
 
 func can_move(p):
-	if phase != "main" or p != priority or not choices.is_empty() or not stack.is_empty():
+	if phase != "main" or p != priority or not choices.is_empty() or not stack.is_empty() or BossGuard.broken(self, p):
 		return false
 	if moves_left(p) <= 0:
 		return false
@@ -848,7 +851,7 @@ func _move(p):
 
 # ---------- Ultimates (src/engine/heroics.gd, 2026-12-22) ----------
 func can_ultimate(p) -> bool:
-	return phase == "main" and p == priority and choices.is_empty() and stack.is_empty() and Heroics.ready(self, p)
+	return phase == "main" and p == priority and choices.is_empty() and stack.is_empty() and Heroics.ready(self, p) and not BossGuard.broken(self, p)
 
 func _ultimate(p) -> bool:
 	if not can_ultimate(p):
@@ -859,7 +862,7 @@ func _ultimate(p) -> bool:
 	return true
 
 func can_attack(p):
-	if not choices.is_empty() or phase != "main" or p != priority or not stack.is_empty() or not players[p]["attack_token"]:
+	if not choices.is_empty() or phase != "main" or p != priority or not stack.is_empty() or not players[p]["attack_token"] or BossGuard.broken(self, p):
 		return false
 	for u in players[p]["board"]:
 		if can_be_attacker(u):
@@ -2820,6 +2823,8 @@ func damage_nexus(p, amount, noncombat = true):
 			pl["half_fired"] = true
 			_log("P%d: Nexus at half health" % p)
 			_broadcast(p, "nexus_half", {})
+		if pl.has("guard"):
+			BossGuard.on_hit(self, p, dealt)
 	return dealt
 
 func heal_nexus(p, amount):
@@ -4043,6 +4048,8 @@ func _start_round():
 			return
 	for p in range(2):
 		var pl = players[p]
+		if pl.has("guard"):
+			BossGuard.round_start(self, p)
 		pl["gems"] = min(MAX_GEMS, pl["gems"] + 1)
 		_give_pending_gems(pl)
 		pl["mana"] = pl["gems"]

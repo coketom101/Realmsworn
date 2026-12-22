@@ -4,6 +4,7 @@ extends RefCounted
 # the game itself never parses them: main.screenshot_setup() and main.fx_demo_step() load this file on first use
 # and forward here. `ui` is the running main.gd; main's constants and preloads are read as Main.<NAME>.
 const Heroics = preload("res://src/engine/heroics.gd")
+const BossGuard = preload("res://src/engine/boss_guard.gd")
 const Main = preload("res://src/ui/main.gd")
 
 var ui
@@ -355,6 +356,14 @@ func screenshot_setup(scenario):
 							ui._refresh()
 						return
 		return
+	if scenario == "ultimate_grows":   # after a mid-boss: what your Ultimate gains (src/engine/heroics.gd upgrades)
+		ui.saves.delete_run(ui.PROFILE)
+		ui.start_adventure("base:adv_ashen_road", "base:starter_veyra", 303)
+		ui.run.enter("boon0")
+		ui.run.state["ult_ups"] = ["ult:head_start"]
+		ui.run._grant({"choose": "ultimate", "count": 2})
+		ui.show_run()
+		return
 	if scenario == "trial_map" or scenario == "trial_preview":   # battle trials: the map badge and the stop preview
 		for s in range(300, 380):
 			ui.saves.delete_run(ui.PROFILE)
@@ -458,12 +467,14 @@ func screenshot_setup(scenario):
 		"combat":
 			ui.start_game("base:enc_hours", 21)
 			ui._on_confirm_mulligan()
-		"heroics", "heroics_ready", "heroics_boss":   # Ultimates and chains on a table with units on both sides
+		"heroics", "heroics_ready", "heroics_boss", "guard", "guard_last", "guard_broken":   # Ultimates and chains on a table with units on both sides
 			ui.heroics_live = true
 			var hc = {"name": "The Ashen Judge", "player": {"deck": "base:starter_veyra"}, "enemy": {"deck": "base:starter_orla", "personality": "control"}}
 			for side in ["player", "enemy"]:
 				hc[side]["ultimate"] = Heroics.ultimate_of_deck(ui.db, hc[side])
 				hc[side]["chains"] = Heroics.chains()
+			if scenario != "heroics":
+				hc["enemy"]["guard"] = BossGuard.config(Heroics.data()["guard"], true)
 			ui.profile["settings"]["enemy_pace"] = "instant"
 			ui.start_config(hc, 21)
 			for p in range(2):
@@ -479,6 +490,10 @@ func screenshot_setup(scenario):
 				ui.game.players[ui.ME]["ult"]["points"] = 100
 				ui.game.players[ui.FOE]["ult"]["points"] = 100
 			ui.game.priority = ui.ME
+			if scenario in ["guard", "guard_last"]:   # guard_last: your Ultimate takes the last of it
+				ui.game.players[ui.FOE]["guard"]["left"] = 5 if scenario == "guard" else 3
+			if scenario == "guard_broken":
+				BossGuard.wear(ui.game, ui.FOE, 99, "hit")
 			ui.fx_seen = ui.game.fx.size()
 			ui._refresh()
 			if scenario == "heroics_boss":

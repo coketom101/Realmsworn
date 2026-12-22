@@ -6,6 +6,7 @@ extends RefCounted
 const Host = preload("res://src/ui/adventure_screens.gd")
 const CardDB = preload("res://src/engine/card_db.gd")
 const ManaCurve = preload("res://src/ui/mana_curve.gd")
+const UltimateUI = preload("res://src/ui/ultimate_ui.gd")
 
 var ui
 var host:
@@ -19,7 +20,7 @@ func show_reward():
 	var offer = host.run().state["offer"]
 	host.reward_pick = -1
 	var kinds = {"card": "Choose a card", "power": "Choose a power", "item": "Choose an item", "upgrade": "Choose an upgrade", "relic": "Choose a relic",
-		"champion": "Choose a support champion", "loot": "Boss loot"}
+		"champion": "Choose a support champion", "loot": "Boss loot", "ultimate": "Your Ultimate grows"}
 	# sideways phones (pass 61): the page is short, so what to do goes in the title bar and the gold sits on the
 	# prompt's line; the big title and the gold line were 56 px the cards had to give up
 	var side_phone = Host.UITheme.phone_pages and not Host.UITheme.upright
@@ -32,6 +33,8 @@ func show_reward():
 		"relic": "Choose a relic. It goes to your inventory when the adventure ends.",
 		"champion": "Choose a support champion. Their card and signature cards join your deck.",
 		"loot": "Boss treasure! Pick one to keep in your Treasure Vault for good. Carry one treasure into each adventure from a champion's Relics tab; one you own already gains a free level."}
+	if offer["kind"] == "ultimate":
+		prompts["ultimate"] = "Choose what it gains for the rest of this adventure."
 	if offer["kind"] == "item" and offer.get("target", "") == "champion":
 		prompts["item"] = "Choose an item for one of your champions. It stays on that card for the rest of this adventure."
 	if offer["kind"] == "champion" and not offer.get("support_items", {}).is_empty():
@@ -60,9 +63,11 @@ func show_reward():
 	big.visible = not side_phone   # (the title bar says it there)
 	if offer["kind"] == "upgrade" and offer["options"].any(func(o): return Host.AdventureRunScript.upgrade_versions(o).size() > 1):
 		prompts["upgrade"] = "Choose a card and one of its upgraded versions. It stays on that card for the rest of this adventure."
+	var ult_h = _ultimate_row(main) if offer["kind"] == "ultimate" else 0.0
 	var head = ui._add_label(main, prompts.get(offer["kind"], "Choose a reward."), 14 if Host.UITheme.phone else 17, ui.PROMPT_COLOR)
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var room = reward_room()
+	room.y -= ult_h
 	var font = head.get_theme_font("font")
 	var gold_text = "You also receive +%d gold" % int(offer.get("gold_won", 0))
 	var prompt_row = main
@@ -142,6 +147,7 @@ func show_reward():
 	rb.name = "RewardReroll"
 	rb.custom_minimum_size.x = 160
 	rb.disabled = host.run().why_cannot_reroll() != ""
+	rb.visible = offer["kind"] != "ultimate"
 	rb.tooltip_text = "Spend a reroll for new choices. Champion levels give rerolls."
 	var sk = ui._add_button(skip_row, "Skip", host._on_reward.bind(-1))
 	sk.custom_minimum_size.x = 120
@@ -161,6 +167,31 @@ func show_reward():
 	below.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	parts[0].add_child(below)
 	ui.render_count += 1
+
+# Your Ultimate as it is now, over what it may gain: its round button and its words. Returns the height it takes.
+func _ultimate_row(box) -> float:
+	var u = host.run().my_ultimate()
+	var side_phone = Host.UITheme.phone_pages and not Host.UITheme.upright
+	var d = 76.0 if side_phone else 120.0
+	var row = HBoxContainer.new()
+	row.name = "UltimateNow"
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 16)
+	box.add_child(row)
+	var shown = u.duplicate()
+	shown["points"] = u["need"]
+	shown["used"] = false
+	var m = UltimateUI.Meter.new().setup(shown, host.db().art_file(str(u.get("card", ""))), true, false, d)
+	m.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(m)
+	var words = VBoxContainer.new()
+	words.alignment = BoxContainer.ALIGNMENT_CENTER
+	words.custom_minimum_size.x = min(560.0, reward_room().x - d - 24.0)
+	row.add_child(words)
+	var name = ui._add_label(words, u["name"], 22)
+	Host.UITheme.heading(name, 22, Color("#efe6d6"), 1, 700)
+	ui._add_label(words, u["text"], 14 if Host.UITheme.phone else 16)
+	return d + 6.0
 
 # The room the reward choices have: Vector2(width, height), beside the run panel.
 func reward_room() -> Vector2:
@@ -256,7 +287,8 @@ func _build_reward_row(parent, offer, scale, wrap):
 			var m = Host.RewardFeel.PowerMedallion.new().setup(host.power_info(id), reward_rarity(offer["kind"], id), box, wide)
 			m.name = "Medallion%d" % i
 			m.pressed.connect(host._press_reward.bind(i))
-			m.set_meta("ref_source", id)
+			if offer["kind"] != "ultimate":   # (no content entry: its words say it all)
+				m.set_meta("ref_source", id)
 			row.add_child(m)
 			host._hover(m, host.power_face(id))
 			faces.append(m)
@@ -456,6 +488,8 @@ func reward_rarity(kind, id):
 			return "epic" if host.db().cards.get(id, {}).get("champion", false) else ("legendary" if host.db().cards.get(id, {}).get("loot", false) else "common")
 		"loot":
 			return "legendary"
+		"ultimate":
+			return "epic"
 	var src = host.db().ability_source(id)
 	return src.get("rarity", "common") if src != null else "common"
 

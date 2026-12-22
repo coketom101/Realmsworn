@@ -88,6 +88,11 @@ func _initialize():
 		scenario = "heroics_ready"
 		triggers = {12: 50, 120: 51}
 		last = 190
+	if args.size() > 2 and args[2] == "guard":
+		# a boss's guard: your Ultimate takes the last pips and breaks it
+		scenario = "guard_last"
+		triggers = {12: 50}
+		last = 130
 	if args.size() > 2 and args[2] == "enemy_play":
 		# the enemy plays a unit: shown big in the middle, then it lands in its row
 		triggers = {12: 18}

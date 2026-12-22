@@ -9,6 +9,7 @@ const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const RelicSets = preload("res://src/content/relic_sets.gd")
+const Heroics = preload("res://src/engine/heroics.gd")
 const DeckBonds = preload("res://src/content/deck_bonds.gd")
 const LazyList = preload("res://src/ui/lazy_list.gd")
 const CardForms = preload("res://src/content/card_forms.gd")
@@ -75,6 +76,11 @@ static func sections(db, state) -> Dictionary:
 		powers.append({"id": id, "name": str(p.get("name", id)), "text": str(p.get("text", "")), "rarity": str(p.get("rarity", "common")),
 			"kind": "relic" if relic else "power", "copies": owned.count(id),
 			"art": ArtFolder.find("relics" if relic else "powers", RelicSets.RelicRanks.base_of(id) if relic else id)})
+	for up in state.get("ult_ups", []):   # what your Ultimate gained after mid-bosses (src/engine/heroics.gd)
+		var g = Heroics.upgrade(str(up))
+		if not g.is_empty():
+			powers.append({"id": str(up), "name": g["name"], "text": g["text"], "rarity": "epic", "kind": "ultimate upgrade", "copies": 1,
+				"art": ArtFolder.find("powers", str(g.get("art", "")))})
 	for pw in RelicSets.bonus_powers(db, state.get("relics", [])):
 		var sp = db.powers.get(pw, {})
 		powers.append({"id": pw, "name": str(sp.get("name", pw)), "text": str(sp.get("text", "")), "rarity": "legendary", "kind": "set bonus",

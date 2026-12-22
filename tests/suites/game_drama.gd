@@ -103,6 +103,10 @@ func test_the_finisher_belongs_to_who_struck_last():
 	check(is_equal_approx(out[1]["at"], 0.6 + Finishers.LAND), "the feats wait for it")
 	var names = Fx.Juice.sound_times(out).map(func(s): return s[1])
 	check(names.has("vs_whoosh") and names.has("explode"), "it winds up, then the Nexus goes")
+	var won = [{"anim": "finisher", "loser": 1, "win": true, "at": 0.4, "slow": true}, {"anim": "flawless", "at": 0.6}]
+	Finishers.mark(before, before, [{"t": "strike", "src": 2, "nexus": 1, "amount": 5}, {"t": "mission", "how": "won", "kind": "gate"}], won, true)
+	check(not won[0].has("own") and is_equal_approx(won[1]["at"], 0.6), "a mission done leaves the Nexus standing: no blow on it, nothing waits")
+	check(Fx.Camera.moments(won).is_empty(), "and the camera stays put")
 	completed = true
 
 func test_the_table_keeps_its_marks():

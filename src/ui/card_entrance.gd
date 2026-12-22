@@ -86,7 +86,7 @@ static func show_time(weight) -> float:
 # Does this summon step get the showcase? A card you played yourself, colossal or a champion.
 static func shown_big(st) -> bool:
 	return st.get("anim", "") == "summon" and int(st.get("side", 1)) == 0 and st.get("fly", false) \
-		and (int(st.get("weight", 0)) >= 3 or bool(st.get("champ", false)))
+		and (int(st.get("weight", 0)) >= 3 or bool(st.get("champ", false)) or bool(st.get("legend", false)))
 
 # What does not wait for the card to land: the landing itself and the small change of paying for it.
 const AT_ONCE = ["summon", "showcase", "reveal", "mana", "combo", "chain", "round", "token", "draw", "gem", "ult_ready"]
@@ -111,6 +111,8 @@ static func steps(events, out, full) -> Array:
 		if land == null:
 			continue
 		var first = float(land["at"])
+		if e.has("legend"):
+			land["legend"] = true   # drama/signature.gd shows it its own way
 		var died = out.any(func(o): return o["anim"] == "death")
 		if shown_big(land):
 			land["slam"] = true

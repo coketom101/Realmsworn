@@ -2,7 +2,8 @@ extends "res://tools/play_showcase.gd"
 # Dev tool: a short film of the battle drama effects (src/ui/drama): deaths by what killed them, units that react,
 # scars on the table and the champions' final blows. Film it as tools/play_showcase.gd says:
 #   ... -s tools/drama_showcase.gd -- acts=die:frostmere,fight,big,finish:base:champ_veyra [phone] [drama=full|light|off]
-# acts: die:<region> three enemies burned by that region's element (the first by a frozen, cursed look for "frozen",
+# acts: land:<region> its weather, calm and then as a storm; turn: the lead changes hands twice (the board's light); ult: your
+# Ultimate; die:<region> three enemies burned by that region's element (the first by a frozen, cursed look for "frozen",
 # "curse"); fight: an attack with blocks, a kill and a heavy hit; low: one of yours hurt badly, then healed;
 # chest: a boss's treasure cracked open, its legendary choices and the gold it pays; finish:<champion id> that champion's last blow; every other act is one of play_showcase's cards.
 const Effects = preload("res://src/engine/effects.gd")
@@ -20,7 +21,7 @@ func _start():
 	super()
 
 func _own(act: String) -> bool:
-	return act.begins_with("die:") or act.begins_with("finish:") or act in ["fight", "low", "nexus", "chest"]
+	return act.begins_with("land:") or act in ["turn", "ult", "partners", "hurt"] or act.begins_with("die:") or act.begins_with("finish:") or act in ["fight", "low", "nexus", "chest"]
 
 func _act(id):
 	if not _own(id):
@@ -30,6 +31,14 @@ func _act(id):
 	if id == "chest":
 		return
 	var g = ui.game
+	if id.begins_with("land:") or id == "ult":
+		if id != "ult":
+			ui._land = {"battle": ui.battle_serial, "region": id.substr(5).replace("_", " ")}
+		for p in range(2):
+			g.players[p]["nexus"] = int(g.players[p]["max_nexus"])
+		ui.fx_before = {}
+		ui._refresh()
+		return
 	ui.fx_before = {}
 	if g.phase == "over" or id.begins_with("finish:"):
 		ui.screenshot_setup("combat")
@@ -84,6 +93,30 @@ func _play():
 	var g = ui.game
 	var me = g.players[0]["board"]
 	var foe = g.players[1]["board"]
+	if id.begins_with("land:"):
+		g.players[1]["nexus"] = 3
+		ui._refresh()
+		return
+	if id == "partners":   # a hand of cards that work together; one is picked up
+		g.players[0]["mana"] = 10
+		g.players[0]["hand"] = ["base:veyra", "base:veincut_initiate", "base:siphon", "base:hall_of_scars", "base:crimson_tidecaller", "base:open_vein"]
+		ui._refresh()
+		ui.get_tree().create_timer(1.2).timeout.connect(func(): ui.BattleFx.LivingHand.glow(ui, 0))
+		return
+	if id == "hurt":       # both heroes take blows, one after the other
+		Effects.run_list(g, [{"op": "damage", "target": "own_nexus", "amount": 9}], {"player": 0, "source": me[1]["uid"]}, 1)
+		g._resolve_events()
+		ui._refresh()
+		return
+	if id == "turn":
+		Effects.run_list(g, [{"op": "damage", "target": "enemy_nexus", "amount": 14}, {"op": "damage", "target": "all_enemies", "amount": 9}], {"player": 0, "source": me[1]["uid"]}, 1)
+		g._resolve_events()
+		ui._refresh()
+		return
+	if id == "ult":
+		g.players[0]["ult"] = {"name": "Showcase", "text": "Deal 2 to all enemies.", "need": 1, "points": 1, "used": false, "charge": {}, "how": "", "effects": [{"op": "damage", "target": "all_enemies", "amount": 2}], "card": ""}
+		todo = [{"type": "ultimate", "player": 0}]
+		return
 	if id == "die:frozen" or id == "die:curse":
 		for u in [foe[1], foe[3]] if id == "die:curse" else [foe[1], foe[2]]:
 			if id == "die:frozen":

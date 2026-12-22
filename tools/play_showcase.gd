@@ -140,6 +140,9 @@ func _lead(id):
 func _act(id):
 	var card = ACTS[id][0] if ACTS.has(id) else id
 	var side = ACTS[id][1] if ACTS.has(id) else 0
+	if card.begins_with("foe:"):
+		card = card.substr(4)
+		side = 1
 	var g = ui.game
 	while g.players[side]["board"].size() > 4:
 		g.players[side]["board"].pop_back()

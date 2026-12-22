@@ -18,6 +18,12 @@ const Reactions = preload("res://src/ui/drama/unit_reactions.gd")   # units flin
 const Finishers = preload("res://src/ui/drama/finishers.gd")        # each champion's own final blow
 const Drama = preload("res://src/ui/drama/drama.gd")
 const Scars = preload("res://src/ui/drama/board_scars.gd")          # cracks and scorches that stay on the table
+const Signature = preload("res://src/ui/drama/signature.gd")        # each legendary card's own way in
+const Camera = preload("res://src/ui/drama/camera.gd")              # the screen leans in on the great moments
+const LivingHand = preload("res://src/ui/drama/living_hand.gd")     # playable cards rise, partners glow
+const Portraits = preload("res://src/ui/drama/portraits.gd")         # the heroes wince, gloat and wear down
+const MoodLight = preload("res://src/ui/drama/mood_light.gd")       # the board's light follows the fight
+const Weather = preload("res://src/ui/drama/weather.gd")            # snow, embers, rain over the table
 const FightMusic = preload("res://src/ui/drama/battle_music.gd")
 const Deaths = preload("res://src/ui/drama/death_looks.gd")         # ash, ice, shadow...: deaths by what killed them
 const STRIKE_GAP = 0.28     # seconds between one strike and the next in a combat
@@ -189,6 +195,7 @@ static func plan(before, after, events, level):
 	for e in events:
 		if e.get("shown", false) and e.has("dst") and int(e.get("hp", 0)) <= -OVERKILL_BY:
 			overkill[e["dst"]] = true
+	var all = events       # the whole fight: who struck whom still says how a unit falls and whose the last blow was
 	events = events.filter(func(e): return not e.get("shown", false))   # blows already seen (timing_ui.gd)
 	var out = []
 	var impact = {}        # uid or "nexus0"/"nexus1" -> when it is first struck
@@ -425,8 +432,8 @@ static func plan(before, after, events, level):
 		out = out.filter(func(st): return not (st["anim"] == "heal" and flipped.has(st.get("uid", -1))))
 	# the bigger moments: stat and keyword pops, spell bolts, kill callouts, combos, the finishing blow (battle_juice.gd)
 	Juice.extra(before, after, events, full, out, {"after_cast": after_cast, "struck": struck, "strikes": n})
-	Deaths.mark(before, events, out, full)
-	Finishers.mark(before, after, events, out, full)
+	Deaths.mark(before, all, out, full)
+	Finishers.mark(before, after, all, out, full)
 	# keywords doing their job: Barrier bursting, Overwhelm punching through, Lifesteal draining... (keyword_moments.gd)
 	Moments.extra(before, after, events, full, out, {"gap": gap, "lunge": LUNGE_IN, "after_cast": after_cast, "struck": struck, "start": s0})
 	# which units a buff reached, one after another, and cards in hand or deck that changed (buff_fx.gd)
@@ -464,6 +471,7 @@ static func plan(before, after, events, level):
 				st["at"] = float(st["at"]) + lead
 			out = reveals + out
 	out = Entrance.steps(events, out, full)
+	out = Signature.steps(events, out, full, reveal_lead)
 	out = UltimateUI.steps(events, out, full)
 	out = GiantUI.steps(events, out, full)   # before the guard: what a part breaking off does to it comes after
 	out = GuardUI.steps(events, out, full)
@@ -471,7 +479,7 @@ static func plan(before, after, events, level):
 	out = SmallLandsUI.steps(events, out)
 	out = BattlefieldView.steps(events, out, full)   # living battlefields: lanes that change, burn or crack
 	out = MissionUI.steps(events, out, full)
-	out = Reactions.steps(before, after, events, out, full)
+	out = Reactions.steps(before, after, all, out, full)
 	# a boss crossing into its next phase (its Nexus first at half, with a power waiting for it): painted cracks,
 	# a dark corona and a wall of smoke over its Nexus, once the blow that did it has landed
 	for p in range(2):
@@ -485,6 +493,10 @@ static func plan(before, after, events, level):
 
 const REVEAL_LEAD = 0.7      # an enemy play shown in the middle before it lands (turn 0.18 s, then it is read)
 const REVEAL_HANG = [0.0, 0.0, 0.18, 0.4]   # extra hold for heavy and colossal enemy cards (Weight tiers)
+
+# How long a reveal step holds its card up (less when its signature has already shown it, drama/signature.gd).
+static func reveal_time(s) -> float:
+	return float(s.get("lead", reveal_lead(s.get("weight", 0))))
 
 static func reveal_lead(weight) -> float:
 	return REVEAL_LEAD + (READ_REVEAL if readable else 0.0) + REVEAL_HANG[clampi(int(weight), 0, REVEAL_HANG.size() - 1)]
@@ -590,7 +602,7 @@ static func core_duration(steps):
 static func duration(steps):
 	var end = 0.0
 	for s in steps:
-		end = max(end, float(s["at"]) + ((0.22 + cast_hold() + RELEASE if s.get("full", false) else cast_hold() + 0.5) if s["anim"] == "cast" else (float(s.get("hold", 0.9)) + 0.2 if s["anim"] == "focus" else (1.2 if s["anim"] == "level_up" else (ROUND_BANNER if s["anim"] == "round" else (reveal_lead(s.get("weight", 0)) + REVEAL_FLY if s["anim"] == "reveal" else (Weight.land_time(s.get("weight", 0), s.get("slam", false)) if s["anim"] == "summon" and s.get("fly", false) else Juice.duration_of(s["anim"]))))))))
+		end = max(end, float(s["at"]) + ((0.22 + cast_hold() + RELEASE if s.get("full", false) else cast_hold() + 0.5) if s["anim"] == "cast" else (float(s.get("hold", 0.9)) + 0.2 if s["anim"] == "focus" else (1.2 if s["anim"] == "level_up" else (ROUND_BANNER if s["anim"] == "round" else (reveal_time(s) + REVEAL_FLY if s["anim"] == "reveal" else (Weight.land_time(s.get("weight", 0), s.get("slam", false)) if s["anim"] == "summon" and s.get("fly", false) else Juice.duration_of(s["anim"]))))))))
 		if s["anim"] in ["buff", "debuff"]:
 			end = max(end, float(s["at"]) + Juice.STAT_SHOWN)   # the plate's new numbers (Juice.stat_burst)
 		elif s["anim"] in ["nexus_hit", "nexus_heal"]:
@@ -599,6 +611,8 @@ static func duration(steps):
 			end = max(end, float(s["at"]) + Weight.collapse_time(s.get("weight", 0)) + 0.3)   # the dust settling
 		if s["anim"] == "showcase":
 			end = max(end, float(s["at"]) + Entrance.show_time(s["weight"]))
+		if s["anim"] == "signature":
+			end = max(end, float(s["at"]) + Signature.duration())
 		if FlowFx.DURATION.has(s["anim"]):
 			end = max(end, float(s["at"]) + FlowFx.duration_of(s["anim"]))
 	return end
@@ -676,8 +690,8 @@ static func landmark_at(steps, e) -> float:
 	if int(e["side"]) == 1:
 		for s in steps:
 			if s["anim"] == "reveal" and s.get("card", "") == e["card"]:
-				return float(s["at"]) + reveal_lead(int(s.get("weight", 0))) + REVEAL_FLY * 0.5
-	return 0.0
+				return float(s["at"]) + reveal_time(s) + REVEAL_FLY * 0.5
+	return Signature.ends(steps, e["card"])
 
 # Seconds until the last new landmark has landed (the game waits for it like for the plan's own steps).
 static func landmarks_end(steps, new_lands) -> float:
@@ -767,6 +781,7 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 		if s["anim"] == "level_up" and is_instance_valid(widgets.get(s["uid"])):
 			_old_face(widgets[s["uid"]], s, make_card)
 	var from_hand_card = origin
+	var signed = {}   # card -> where its signature left it (drama/signature.gd)
 	# the dead first: their ghosts stand where they were until they fall, so a unit that dies in this move (an
 	# Ephemeral attacker, a Volley blade, an attacker killed by its blocker) can still be seen charging in
 	var ghosts = {}
@@ -819,6 +834,12 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 					"tint": [1.0, 0.6, 0.35] if s["side"] == 1 else [0.6, 0.8, 1.0]})
 	Haptics.schedule(steps, layer, speed, Drama.BLOW_LANDS if Drama.on() else 0.0)
 	_scar(steps, widgets, old_rects, orbs, more)
+	Portraits.play(steps, more.get("heroes", [null, null]), more.get("worn", []))
+	Camera.play(steps, func(m):
+		if m["how"] == "legend":
+			return center
+		var c = orbs[m["nexus"]] if m.has("nexus") else (more.get("heroes", [null, null])[m["side"]] if m.has("side") else widgets.get(m["uid"]))
+		return _center_of(c) if is_instance_valid(c) else old_rects.get(m.get("uid", -1), Rect2(Vector2.INF, Vector2.ZERO)).get_center())
 	var origin_used = false
 	for sw in Entrance.sweeps(steps):
 		var box = Rect2()
@@ -1172,6 +1193,16 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 						var root = more["root_of"].call(s["card"]) if more.has("root_of") else ""
 						# the unit then drops from the middle of the table instead of from your hand
 						origin = {"card": s["card"], "uid": s["uid"], "rect": Entrance.showcase(layer, c, _card_region(s["card"], more), s, center, start, Painted.champion_element(root))}
+			"signature":
+				if make_card.is_valid():
+					var c = make_card.call(s["card"], Entrance.SHOW_SIZE)
+					if c != null:
+						var name = str(c.info.get("name", "")) if "info" in c and typeof(c.info) == TYPE_DICTIONARY else ""
+						signed[s["card"]] = Signature.play(layer, c, _card_region(s["card"], more), s, center, name, more.get("sfx", Callable()))
+						_quake(layer.get_parent(), 9.0, at + Signature.LAND)
+						if int(s["side"]) == 0:   # what the card does next starts from the middle of the table
+							origin = {"card": s["card"], "uid": s["uid"], "rect": signed[s["card"]]}
+							from_hand_card = origin
 			"reveal":
 				if make_card.is_valid():
 					var c = make_card.call(s["card"], Vector2(168, 236))
@@ -1189,8 +1220,9 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 									break
 						if goal == null and is_instance_valid(more.get("stack")):
 							goal = more["stack"].card_for(s["card"])   # a spell: the reveal lands on its stack card
-						Entrance.cast(layer, _card_region(s["card"], more), center - Vector2(0, 40), at, int(s.get("weight", 0)), 0.3)
-						_show_reveal(layer, c, at, center, goal, int(s.get("weight", 0)), more.get("sfx", Callable()))
+						if not s.has("lead"):
+							Entrance.cast(layer, _card_region(s["card"], more), center - Vector2(0, 40), at, int(s.get("weight", 0)), 0.3)
+						_show_reveal(layer, c, at, center, goal, 0 if s.has("lead") else int(s.get("weight", 0)), more.get("sfx", Callable()), float(s.get("lead", -1.0)))
 			"cast":
 				if make_card.is_valid():
 					var c = make_card.call(s["card"], Vector2(168, 236))
@@ -1199,6 +1231,8 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 						if not origin_used and s["side"] == 0 and origin.get("card", "") == s["card"] and origin.has("rect"):
 							origin_used = true
 							start = origin["rect"]
+						elif signed.has(s["card"]):
+							start = signed[s["card"]]
 						_show_cast(layer, c, s["side"], at, center, start, s.get("full", false))
 						if s.get("full", false):
 							Painted.play(layer, "spell_resolve", center, at + 0.22 + cast_hold(), {"seed": int(s["side"]) * 13 + int(at * 10),
@@ -1894,7 +1928,7 @@ static func _release(layer, card):
 # moment to be read, then shrinks away into its place on the table (goal: the unit's widget, when there is one).
 # weight: heavy and colossal cards are held longer and swell while they are held, the table darkens behind them,
 # and a colossal one lands its reveal with a rumble and a short quake.
-static func _show_reveal(layer, card, at, center, goal = null, weight = 0, sfx = Callable()):
+static func _show_reveal(layer, card, at, center, goal = null, weight = 0, sfx = Callable(), lead = -1.0):
 	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(card)
 	_caption(card, "ENEMY PLAYS", 1)
@@ -1903,14 +1937,14 @@ static func _show_reveal(layer, card, at, center, goal = null, weight = 0, sfx =
 	var home = center - card.size / 2 - Vector2(0, 40)
 	card.position = home
 	card.pivot_offset = card.size / 2
-	card.scale = Vector2(0.0, 0.92)
+	card.scale = Vector2(0.0, 0.92) if lead < 0.0 else Vector2.ONE * (Entrance.SHOW_SIZE.x * 1.05 / card.size.x)   # (its signature stood there)
 	card.modulate.a = 0.0
 	card.z_index = 8
 	var t = _tween(card)
 	t.tween_interval(at)
 	t.tween_property(card, "modulate:a", 1.0, 0.06)
 	t.parallel().tween_property(card, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	var hold = max(0.0, reveal_lead(weight) - 0.18)
+	var hold = max(0.0, (reveal_lead(weight) if lead < 0.0 else lead) - 0.18)
 	if weight >= 2:
 		t.tween_property(card, "scale", Vector2.ONE * (1.0 + 0.05 * (weight - 1)), hold).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 		if flashes:
@@ -2098,6 +2132,8 @@ static func _row_of(w, widgets) -> Array:
 			out.append(o)
 	return out
 
+const GUST = 11.0   # a shake this strong drives the weather too
+
 # Shakes the whole battle screen. A new shake replaces one still running, and the screen always ends where it started.
 static func _quake(target, strength, at):
 	if not (shake or Haptics.on) or not is_instance_valid(target):
@@ -2110,6 +2146,8 @@ static func _quake(target, strength, at):
 		Haptics.thump(strength, hurry)   # the phone feels the blow too (haptics.gd)
 		if not shake:
 			return
+		if strength >= GUST:
+			Weather.gust()
 		var old = target.get_meta("quake_tween") if target.has_meta("quake_tween") else null
 		if old != null and old.is_valid():
 			old.kill()

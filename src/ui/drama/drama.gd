@@ -5,6 +5,12 @@ extends RefCounted
 #   death_looks.gd     deaths by what killed them                  board_scars.gd  cracks and scorches that stay
 #   battle_music.gd    the music follows the fight                 reward_chest.gd hold a chest to crack it open
 #   gold_pour.gd       coins pour into your purse
+# and the second set (Thomas, the same day: "Is more game feels you can add"):
+#   camera.gd          the screen leans in on great moments        living_hand.gd  playable cards rise, partners glow
+#   portraits.gd       the heroes wince, gloat and crack           weather.gd      each land's weather, on table and map
+#   mood_light.gd      gold when you lead, red when you trail      journey.gd      footsteps along the map's roads
+#   ground_sounds.gd   the steps' and menus' sounds, made in code  menu_weight.gd  relics lock in, pages turn, stars ring
+#   signature.gd       each legendary card's own way in            instant_replay.gd the best moment again after a win
 # light: the same moments with fewer pieces and fewer units moving; off: battles and rewards as they were before.
 const Painted = preload("res://src/ui/vfx/painted_fx.gd")
 const BLOW_LANDS = 0.62   # seconds a champion's final blow takes to land (finishers.gd); the sounds and buzzes know it too

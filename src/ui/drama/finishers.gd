@@ -19,8 +19,12 @@ const EMBLEM = 300.0  # the emblem as it lands, in layout px
 static func mark(before, after, events, out, full) -> Array:
 	if not full or not Drama.on():
 		return out
+	var mission = events.any(func(e): return str(e.get("t", "")) == "mission" and str(e["how"]) == "won")
 	for s in out:
 		if s["anim"] != "finisher":
+			continue
+		if mission:         # the Nexus still stands: MISSION COMPLETE is the moment (mission_ui.gd), with the plain golden end
+			s["quiet"] = true
 			continue
 		var side = 1 - int(s["loser"])
 		var uid = -1

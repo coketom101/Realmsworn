@@ -447,7 +447,7 @@ static func _animate(node, m, l, at, base_scale, base_pos, move):
 	return t
 
 # Plays an effect centred on global_pos (a point on the 2D board) after `at` seconds. opts: scale (size multiplier),
-# tint ([r,g,b] mixed into every layer), seed, rotation (degrees added to every layer). Returns the nodes made.
+# tint ([r,g,b] mixed into every layer; a fourth number: how opaque), seed, rotation (degrees added to every layer). Returns the nodes made.
 static func play(layer, name, global_pos, at = 0.0, opts = {}) -> Array:
 	if layer == null or not is_instance_valid(layer) or not layer.is_inside_tree():
 		return []
@@ -458,8 +458,10 @@ static func play(layer, name, global_pos, at = 0.0, opts = {}) -> Array:
 	for l in layers(name, int(opts.get("seed", 0))):
 		if opts.has("tint"):
 			var tt = opts["tint"]
+			if tt is Color:
+				tt = [tt.r, tt.g, tt.b]
 			var c = l.get("tint", [1, 1, 1])
-			l["tint"] = [lerp(float(c[0]), float(tt[0]), 0.6), lerp(float(c[1]), float(tt[1]), 0.6), lerp(float(c[2]), float(tt[2]), 0.6)] + ([c[3]] if c.size() > 3 else [])
+			l["tint"] = [lerp(float(c[0]), float(tt[0]), 0.6), lerp(float(c[1]), float(tt[1]), 0.6), lerp(float(c[2]), float(tt[2]), 0.6)] + ([tt[3]] if tt.size() > 3 else [c[3]] if c.size() > 3 else [])
 		var n = _place(layer, origin, l, at, mul, rot)
 		if n != null:
 			made.append(n)

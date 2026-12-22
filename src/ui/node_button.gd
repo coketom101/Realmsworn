@@ -30,6 +30,8 @@ var grudge = false   # a grudge foe waits here (src/adventure/grudges.gd): a red
 const GRUDGE_COLOR = Color("#ff7a6a")
 var giant = false   # a giant boss (src/adventure/giants.gd): a ring of eight stones round the orb
 const GIANT_COLOR = Color("#ff9a5a")
+var claimed = false   # the road rival took this stop (src/adventure/road_rival.gd): a blue pennant on the orb
+const CLAIMED_COLOR = Color("#4f7dff")
 var caption_above = false   # the caption goes over the orb (stars in the upper half of the constellation)
 var selected = false        # a white ring: the star whose details are showing
 
@@ -131,6 +133,11 @@ func _draw():
 			draw_line(cat + Vector2(x - 2.0, -5.0), cat + Vector2(x + 2.0, 5.0), Color(GRUDGE_COLOR, a), 1.6, true)
 	if picture == null:
 		_glyph(c, r * 0.5, ink)
+	if claimed:
+		var foot = c + Vector2(r * 0.25, -r * 0.35)
+		var top = foot - Vector2(0, r * 0.95)
+		draw_line(foot, top, Color("#dfe6ff"), 2.0, true)
+		draw_colored_polygon(PackedVector2Array([top, top + Vector2(r * 0.85, r * 0.26), top + Vector2(0, r * 0.52)]), CLAIMED_COLOR)
 	if TIER_COLORS.has(tier):
 		var gat = c + Vector2(-r * 0.72, r * 0.62)
 		var g = 6.5 if tier == "epic" else 5.5

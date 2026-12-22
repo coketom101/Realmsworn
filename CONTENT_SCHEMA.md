@@ -286,3 +286,6 @@ contain `=` (tier powers are built as `<id>=<tier>[=<subtype>]` by src/content/d
 
 ## The Hunter (2026-12-22)
 - An adventure may carry `"hunter": false`: no Hunter follows the player on it (src/adventure/map_hunter.gd). Without it, 3-star and harder roads and Nightmares of 8 or more stops hunt when the setting `map_hunter` is on.
+
+## The road rival (2026-12-22)
+- An adventure may carry `"rival": false`: no rival races the player on it (src/adventure/road_rival.gd). Without it, half of the 2-star and harder roads and Nightmares of 8 or more stops have one when the setting `road_rival` is on. A road with a rival has no Hunter.

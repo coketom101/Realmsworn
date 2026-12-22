@@ -348,6 +348,56 @@ func _giant_road_shot(scenario):
 	if scenario == "giant_preview":   # once the map has settled in its window
 		ui.get_tree().create_timer(0.3).timeout.connect(func(): ui.adventure_ui.open_stop_preview(stop))
 
+func _rival_shot(scenario):
+	ui.saves.delete_run(ui.PROFILE)
+	ui.profile["settings"]["enemy_pace"] = "instant"
+	ui.run = Main.AdventureRun.new(ui.db)
+	ui.run.start("base:adv_undercity", "base:champ_veyra", 42)
+	ui.run.state["race"] = true
+	Main.RoadRival.begin(ui.run, "base:champ_kaito")
+	var gate = scenario in ["map_rival_gate", "map_rival_boss", "map_rival_reward", "map_rival_battle", "map_rival_end"]
+	for i in range(60):
+		var open = ui.run.available_nodes().filter(func(id): return not ui.run.node(id).has("secret"))
+		var want = Main.RoadRival.eye(ui.run.state)
+		if want == "" if gate else (i >= 6 and open.size() > 1 and want != ""):
+			break
+		var other = open.filter(func(id): return id != want)
+		_rival_stop(other[0] if not other.is_empty() else open[0])
+	var last = ui.run.available_nodes()[0]
+	if scenario in ["map_rival_reward", "map_rival_battle", "map_rival_end"]:
+		ui.run.enter(last)
+	if scenario == "map_rival_reward":
+		ui.run.finish_combat(0, 30)
+	elif scenario == "map_rival_end":
+		ui.run.finish_combat(1, 0)
+	ui.show_run()
+	if scenario == "map_rival_battle":
+		ui._on_confirm_mulligan()
+	elif scenario == "map_rival_preview":
+		ui.adventure_ui.open_stop_preview(Main.RoadRival.ID)
+	elif scenario == "map_rival_boss":
+		ui.adventure_ui.open_stop_preview(last)
+	elif scenario == "map_rival_stop":
+		var quiet = ui.run.available_nodes().filter(func(id): return not ui.run.node(id)["type"] in ["encounter", "elite", "boss"])
+		if not quiet.is_empty():
+			ui.adventure_ui.open_stop_popup(quiet[0])
+
+# One stop, done the short way: the battle won, the first reward taken.
+func _rival_stop(id):
+	ui.run.enter(id)
+	var guard = 0
+	while ui.run.state["status"] != "map" and guard < 20:
+		guard += 1
+		match ui.run.state["status"]:
+			"combat":
+				ui.run.finish_combat(0, 40)
+			"reward":
+				ui.run.choose_reward(0)
+			"event":
+				ui.run.pick_event(ui.run.event_options().size() - 1)
+			_:
+				ui.run.leave()
+
 # Grudge foes (src/adventure/grudges.gd): grudge_lost (the end page of the run an elite ended), then the run it comes
 # back in: grudge_map, grudge_preview, grudge_battle (its first line), grudge_boss (a boss on its own road) and grudge_settled (the end page after beating it).
 func _grudge_shot(scenario):
@@ -956,6 +1006,10 @@ func screenshot_setup(scenario):
 				ui._do({"type": "play", "player": ui.ME, "index": ui.game.players[ui.ME]["hand"].size() - 1})
 				return
 			ui.show_run()
+		"map_rival", "map_rival_preview", "map_rival_stop", "map_rival_gate", "map_rival_boss", "map_rival_reward", "map_rival_battle", "map_rival_end":
+			# the road rival (src/adventure/road_rival.gd): racing you along the map, their preview, a stop's card that says
+			# what they take, waiting before the last boss, the boss's preview, the prize for beating them, the duel, the end page
+			_rival_shot(scenario)
 		"map_up":   # the map running from the bottom to the top
 			ui.adventure_ui.map_direction = "up"
 			screenshot_setup("map")

@@ -35,6 +35,7 @@ const Portents = preload("res://src/adventure/portents.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
 const Giants = preload("res://src/adventure/giants.gd")
+const RoadRival = preload("res://src/adventure/road_rival.gd")
 const VERSION = 1
 const COMBAT_TYPES = ["encounter", "elite", "boss"]
 const NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion",
@@ -408,9 +409,24 @@ func set_giants(on):
 func set_hunter(on):
 	if on:
 		state["hunt"] = true
-		MapHunter.cast(self)
 	else:
 		state.erase("hunt")
+	_cast_hunter()
+
+# The road rival (src/adventure/road_rival.gd): main turns it on from the "road_rival" setting, before the Hunter.
+func set_rival(on):
+	if on:
+		state["race"] = true
+		RoadRival.cast(self)
+	else:
+		state.erase("race")
+		state.erase("rival")
+
+# A road has a rival or the Hunter, never both.
+func _cast_hunter():
+	if state.get("hunt", false) and not RoadRival.active(state):
+		MapHunter.cast(self)
+	else:
 		state.erase("hunter")
 
 # Recruit your enemies (src/adventure/recruits.gd): main turns it on from the "recruit_elites" setting after start().
@@ -419,6 +435,11 @@ func set_recruiting(on):
 		state["recruiting"] = true
 	else:
 		state.erase("recruiting")
+
+# A new map (an endless floor, a world chapter) starts a new race or a new hunt.
+func _cast_chasers():
+	set_rival(state.get("race", false))
+	_cast_hunter()
 
 func set_girlfriend(on):
 	if on:
@@ -608,6 +629,8 @@ func adventure():
 func node(node_id) -> Variant:
 	if str(node_id) == MapHunter.ID:   # the Hunter's battle is a stop that is not on the map (src/adventure/map_hunter.gd)
 		return state["hunter"]["stop"] if typeof(state.get("hunter")) == TYPE_DICTIONARY and state["hunter"].has("stop") else null
+	if str(node_id) == RoadRival.ID:   # so is the rival's duel (src/adventure/road_rival.gd)
+		return state["rival"]["stop"] if typeof(state.get("rival")) == TYPE_DICTIONARY else null
 	for n in adventure()["nodes"]:
 		if n["id"] == node_id:
 			return n
@@ -711,6 +734,11 @@ func enter(node_id):
 	if not available_nodes().has(node_id):
 		return false
 	var n = node(node_id)
+	if RoadRival.bars(self, n):   # the rival waits in front of the last boss: the duel comes first
+		RoadRival.begin_fight(self)
+		_fight_off_map(RoadRival.ID)
+		return true
+	RoadRival.on_move(self, str(node_id))
 	# The Hunter follows you; at a rest stop it may catch you, and you fight it before the stop opens.
 	if MapHunter.on_move(state, n):
 		_hunter_fight(str(node_id))
@@ -719,7 +747,11 @@ func enter(node_id):
 
 func _hunter_fight(then):
 	MapHunter.begin_fight(self, then)
-	state["node"] = MapHunter.ID
+	_fight_off_map(MapHunter.ID)
+
+# A battle at a stop that is not on the map (the Hunter's, the rival's).
+func _fight_off_map(id):
+	state["node"] = id
 	state["offer"] = {}
 	for k in ["trial", "notice", "fight"]:
 		state.erase(k)
@@ -863,6 +895,14 @@ func _finish_node():
 		if then != "":
 			_open_stop(then)
 		return
+	if id == RoadRival.ID:   # the rival is beaten: back where you stood, the last boss is next
+		state["node"] = ""
+		state["offer"] = {}
+		state["combat"] = {}
+		state["status"] = "map"
+		RoadRival.finish(self)
+		_sync_rng()
+		return
 	if not state["completed"].has(id):
 		state["completed"].append(id)
 	state["position"] = id
@@ -878,6 +918,7 @@ func _finish_node():
 		_log("Adventure complete!")
 	else:
 		state["status"] = "map"
+		RoadRival.after_stop(self)   # the rival picks up what you left and looks for the next stop
 		Stories.after_stop(self, node(id))   # a road moment may follow a normal battle win
 	_sync_rng()
 
@@ -895,13 +936,12 @@ func _next_floor():
 	cast_foes()
 	Stories.place(self)
 	Giants.place(self)
-	if state.get("hunt", false):
-		MapHunter.cast(self)   # a new floor starts a new hunt
 	state["xp"] += int(adventure().get("xp", {}).get("completion", 0))
 	state["position"] = ""
 	state["completed"] = []
 	state["node"] = ""
 	state["status"] = "map"
+	_cast_chasers()
 	heal_nexus(int(adventure().get("healer_amount", 8)))
 	_log("Floor %d begins." % f)
 
@@ -930,14 +970,13 @@ func next_chapter():
 	Stories.place(self)
 	state["floor"] = int(w["chapter"]) + 1
 	Giants.place(self)
-	if state.get("hunt", false):
-		MapHunter.cast(self)   # a new chapter starts a new hunt
 	state["position"] = ""
 	state["completed"] = []
 	state["node"] = ""
 	state["offer"] = {}
 	state["combat"] = {}
 	state["status"] = "map"
+	_cast_chasers()
 	heal_nexus(int(w.get("heal", World.DEFAULT_HEAL)))
 	_log("Chapter %d begins: %s" % [int(w["chapter"]) + 1, adv["name"]])
 	_sync_rng()
@@ -1105,7 +1144,7 @@ func encounter_config():
 			pm2[k] = float(pm2.get(k, 1.0)) * (1.0 + power_pct / 100.0)
 		enemy["power_mult"] = pm2
 	# Enemy pressure (src/adventure/run_pressure.gd, enemy rules 8): smarter elites/bosses, growth past the threat top.
-	RunPressure.apply(self, enemy, "encounter" if is_fight else str(n.get("type", "encounter")))
+	RunPressure.apply(self, enemy, "encounter" if is_fight else ("rival" if n.get("rival", false) else str(n.get("type", "encounter"))))
 	if n.get("hunter", false) and not bool(state["hunter"].get("early", false)):   # it caught you: it strikes first
 		enemy["gems"] = min(10, int(enemy.get("gems", 1)) + MapHunter.CAUGHT_GEMS)
 	var player_powers = state["powers"] + state.get("relics", [])
@@ -1141,6 +1180,8 @@ func encounter_config():
 		player_extra = {"ultimate": my_ultimate(),
 			"chains": Heroics.chains()}
 		enemy["chains"] = Heroics.chains()
+		if n.get("rival", false):   # a champion like you: their own Ultimate, but no boss guard
+			enemy["ultimate"] = Heroics.ultimate_for(db.champions.get(str(state["rival"]["champion"]), {}))
 		if str(n.get("type", "")) == "boss" and not is_fight:
 			enemy["ultimate"] = Heroics.ultimate_of_enemy(db, enemy, str(n.get("name", "")), str(adv.get("region", "")))
 			enemy["guard"] = BossGuard.config(Heroics.data().get("guard", {}), not is_midboss(n))   # break the boss
@@ -2207,6 +2248,8 @@ func _pool(kind, pool_name):
 		return out
 	if kind == "power" and pool_name == Oaths.POOL:
 		return Oaths.pool(self)
+	if kind == "power" and pool_name == RoadRival.POOL:
+		return RoadRival.pool(self)
 	if kind == "power" and pool_name == GuestStars.POOL:
 		return GuestStars.pool(self)
 	if kind == "power" and pool_name == "" and adventure().get("universal_powers", true):
@@ -2358,7 +2401,7 @@ func boss_offer_now() -> bool:
 	if n == null or typeof(state.get("fight")) == TYPE_DICTIONARY:
 		return false
 	var t = n.get("type", "")
-	return t == "boss" or n.get("hunter", false) or (t == "elite" and adventure().get("nightmare", false))
+	return t == "boss" or n.get("hunter", false) or n.get("rival", false) or (t == "elite" and adventure().get("nightmare", false))
 
 # How many deck cards carry a tag: card type, keyword (or keyword stacks), subtype, or a word its abilities use
 # (an op such as "frostbite", a keyword it grants, a card it makes).
@@ -2930,6 +2973,7 @@ func choose_reward(index):
 	if index >= offer["options"].size():
 		return false
 	_count_power_offer(offer)
+	RoadRival.left_behind(state, RoadRival.others(offer, index))
 	if index >= 0:
 		var id = offer["options"][index]
 		if offer["kind"] == "card":
@@ -2979,6 +3023,7 @@ func recruit_elite() -> bool:
 		return false
 	var offer = state["offer"]
 	_count_power_offer(offer)
+	RoadRival.left_behind(state, RoadRival.others(offer, -1))   # the rival may pick up its loot (src/adventure/road_rival.gd)
 	var id = _join_deck(r["card"])
 	state["stats"]["cards_added"] += 1
 	state["stats"]["recruited"] = int(state["stats"].get("recruited", 0)) + 1
@@ -3304,6 +3349,8 @@ func remove_card(deck_index):
 func leave():
 	if state["status"] not in ["shop", "healer", "removal", "trader"]:
 		return false
+	if state["status"] == "shop":
+		RoadRival.left_behind(state, RoadRival.unsold(state["offer"]))
 	_finish_node()
 	return true
 

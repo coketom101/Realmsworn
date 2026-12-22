@@ -12,6 +12,7 @@ const CardWidget = preload("res://src/ui/card_widget.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const Foes = preload("res://src/adventure/foes.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
+const RoadRival = preload("res://src/adventure/road_rival.gd")
 const Oaths = preload("res://src/adventure/oaths.gd")
 const Heroics = preload("res://src/engine/heroics.gd")
 const RunPressure = preload("res://src/adventure/run_pressure.gd")
@@ -70,6 +71,9 @@ class ChampionToken extends Control:
 	var art_file = ""
 	var bob = 0.0
 	var moving = true
+	var ring = UITheme.GOLD          # the road rival's portrait wears its own colour (src/ui/rival_ui.gd)
+	var ring_bright = UITheme.GOLD_BRIGHT
+	var beside = 0                   # 1: it stands to the right of its stop and points left at it, -1: to the left (0: above it)
 
 	func setup(file):
 		name = "ChampionToken"
@@ -88,10 +92,14 @@ class ChampionToken extends Control:
 		var c = Vector2(32, 30 + lift)
 		var r = 24.0
 		# shadow on the road, a pointer down to the stop
-		draw_circle(Vector2(32, 76), 10 - lift * 0.6, Color(0, 0, 0, 0.35))
-		draw_colored_polygon(PackedVector2Array([c + Vector2(-9, r - 2), c + Vector2(9, r - 2), Vector2(32, 68 + lift * 0.5)]), UITheme.GOLD)
+		if beside != 0:
+			var edge = Vector2(beside * (2 - r), 0)
+			draw_colored_polygon(PackedVector2Array([c + edge - Vector2(0, 9), c + edge + Vector2(0, 9), Vector2(32 - beside * 38, 30 + lift * 0.5)]), ring)
+		else:
+			draw_circle(Vector2(32, 76), 10 - lift * 0.6, Color(0, 0, 0, 0.35))
+			draw_colored_polygon(PackedVector2Array([c + Vector2(-9, r - 2), c + Vector2(9, r - 2), Vector2(32, 68 + lift * 0.5)]), ring)
 		for i in range(5):
-			draw_circle(c, r + 9 - i * 1.6, Color(UITheme.GOLD, 0.05 + i * 0.03))
+			draw_circle(c, r + 9 - i * 1.6, Color(ring, 0.05 + i * 0.03))
 		draw_circle(c, r + 3, Color(0.02, 0.03, 0.09, 0.95))
 		var tex = CardWidget.card_texture(art_file, 64, false) if art_file != "" else null
 		if tex != null:
@@ -108,7 +116,7 @@ class ChampionToken extends Control:
 			draw_colored_polygon(pts, Color.WHITE, uvs, tex)
 		else:
 			draw_circle(c, r, Color(0.14, 0.16, 0.3))
-		draw_arc(c, r + 1.5, 0, TAU, 40, UITheme.GOLD_BRIGHT, 3.0, true)
+		draw_arc(c, r + 1.5, 0, TAU, 40, ring_bright, 3.0, true)
 
 # PoC's corner portrait (2026-12-08): the champion's face in a gold ring with its level on a badge at the foot.
 class RoundPortrait extends Button:
@@ -303,13 +311,11 @@ static func stop_preview(screens, n, can_go) -> Control:
 		for k in range(st.size()):
 			_stake_chip(srow, st[k], "Stake%d" % k)
 	if n.get("hunter", false):   # how the chase works, before anything else (src/adventure/map_hunter.gd)
-		var chase = Label.new()
-		chase.name = "StopHunterRules"
-		chase.text = MapHunter.rules_text(screens.run().state)
-		chase.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		chase.add_theme_font_size_override("font_size", UITheme.fs(15))
-		chase.add_theme_color_override("font_color", Color("#ff9a86"))
-		inside.add_child(chase)
+		tinted_line(inside, "StopHunterRules", MapHunter.rules_text(screens.run().state), Color("#ff9a86"), 15)
+	if screens.run() != null:   # the road rival (src/adventure/road_rival.gd): their own page, and what this stop means for the race
+		var race = RoadRival.preview_text(screens.run(), n, RoadRival.record_text(screens.ui.profile, str(screens.run().state.get("rival", {}).get("champion", ""))))
+		if race != "":
+			tinted_line(inside, "StopRival", race, RoadRival.SOFT, 15)
 	# what the enemy plays: its style and deck at a glance (gap list #6, 2026-12-06), its style line as a quote
 	var brief = enemy_brief(screens.run(), screens.db(), n)
 	if brief["style_name"] != "" or brief["deck"]["total"] > 0:
@@ -382,17 +388,28 @@ static func stop_preview(screens, n, can_go) -> Control:
 	close.name = "StopClose"
 	close.text = "CLOSE"
 	if can_go:
-		var go = UITheme.primary(screens.ui._add_button(row, go_text(n), screens.go_from_preview.bind(str(n["id"]))))
+		var go = UITheme.primary(screens.ui._add_button(row, RoadRival.go_text(screens.run(), n, go_text(n)), screens.go_from_preview.bind(str(n["id"]))))
 		go.name = "StopGo"
 		go.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		go.custom_minimum_size.y = 56 if UITheme.phone_pages else 50
 	else:
 		var why = Label.new()
-		why.text = "Too far behind you to turn on." if n.get("hunter", false) else "Not on your road yet."
+		why.text = "Too far behind you to turn on." if n.get("hunter", false) else ("Waiting at the last boss." if n.get("rival", false) else "Not on your road yet.")
 		why.add_theme_color_override("font_color", UITheme.DIM)
 		why.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(why)
 	return veil
+
+# A wrapped line in its own colour (the Hunter's and the rival's words, here and on the map's TRAVEL card).
+static func tinted_line(box, name: String, text: String, tone: Color, size: int) -> Label:
+	var l = Label.new()
+	l.name = name
+	l.text = text
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.add_theme_font_size_override("font_size", UITheme.fs(size))
+	l.add_theme_color_override("font_color", tone)
+	box.add_child(l)
+	return l
 
 # The enemy's painting cut to a wide banner (cover), fading into the panel at its foot.
 class EnemyBanner extends Control:
@@ -629,7 +646,7 @@ static func stakes(run, n, heroic = false) -> Array:
 	var t = str(n.get("type", ""))
 	if t == "elite":
 		# 3-star roads and harder (RunPressure.hard_elite, boosted power settings): the elite opens with extra gems
-		var hard = run != null and RunPressure.applies(run) and RunPressure.hard_elite(run)
+		var hard = run != null and not n.get("rival", false) and RunPressure.applies(run) and RunPressure.hard_elite(run)
 		out.append(["sword", ("TOUGHER: +%d MANA" % RunPressure.ELITE_GEMS) if hard else "TOUGHER FIGHT", RISK])
 	elif t == "boss":
 		var parts = Giants.of_enemy(n.get("enemy")).get("parts", []).size()

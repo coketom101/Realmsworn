@@ -83,20 +83,23 @@ static func add_chip(host, row) -> Variant:
 	var s = host.run().state
 	if not MapHunter.active(s):
 		return null
-	var near = MapHunter.can_fight(s)
-	var b = host.ui._add_button(row, MapHunter.chip_text(s), host.open_stop_preview.bind(MapHunter.ID))
-	b.name = "HunterChip"
+	return chip(host, row, "HunterChip", MapHunter.chip_text(s), MapHunter.ID, MapHunter.rules_text(s), RED, RED_SOFT, MapHunter.can_fight(s))
+
+# A coloured chip that opens an off-map stop's preview (the Hunter's here, the rival's in rival_ui.gd); `strong`: lit up.
+static func chip(host, row, name: String, words: String, id: String, tip: String, tone: Color, soft: Color, strong: bool) -> Button:
+	var b = host.ui._add_button(row, words, host.open_stop_preview.bind(id))
+	b.name = name
 	UITheme.chip(b, false)
 	b.icon = null
 	for st in ["normal", "pressed", "hover", "hover_pressed"]:
 		var sb = b.get_theme_stylebox(st).duplicate()
-		sb.bg_color = Color(RED, (0.42 if near else 0.2) + (0.12 if st.begins_with("hover") else 0.0))
-		sb.border_color = Color(RED, 0.9 if near else 0.45)
+		sb.bg_color = Color(tone, (0.42 if strong else 0.2) + (0.12 if st.begins_with("hover") else 0.0))
+		sb.border_color = Color(tone, 0.9 if strong else 0.45)
 		sb.set_border_width_all(1)
 		b.add_theme_stylebox_override(st, sb)
 	for c in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-		b.add_theme_color_override(c, Color.WHITE if near else RED_SOFT)
-	b.tooltip_text = MapHunter.rules_text(s)
+		b.add_theme_color_override(c, Color.WHITE if strong else soft)
+	b.tooltip_text = tip
 	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	return b
 

@@ -51,6 +51,9 @@ extends SceneTree
 # it caught, runs that fought it early, runs it never caught), the stop count where it caught runs and losses to it.
 # "recruit" takes every beaten elite's captain in place of its loot (src/adventure/recruits.gd); without it the choice is
 # never offered. Prints "recruits N in M runs, on the board in B of C battles that had one".
+# "rival" turns road rivals on (src/adventure/road_rival.gd, the game's default setting: about half of the roads of 2
+# stars and more; with "hunter" too, a road has one of them). rival=all puts one on every
+# road, rival=race also always goes to the stop the rival wants. The duel counts as stop type "rival".
 # "engage" prints, per stop type, how close battles came (your Nexus low point as a share of the start, battles that
 # took you under half or a quarter, gross Nexus damage taken) and how many real choices you had (priority steps with
 # two or more different cards to play); tools/engagement_check.py reads these lines.
@@ -70,6 +73,7 @@ const Grudges = preload("res://src/adventure/grudges.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
 const Giants = preload("res://src/adventure/giants.gd")
+const RoadRival = preload("res://src/adventure/road_rival.gd")
 
 # The taps of a simulated player for the fight about to start: seeded by the battle, so sweeps repeat exactly.
 func _taps(g, args) -> Array:
@@ -336,6 +340,11 @@ func _initialize():
 				if args.has("giants=sure"):
 					run.state["giants"] = true
 					Giants.place(run, true)
+			if args.has("rival"):
+				run.set_rival(true)   # the road rival (src/adventure/road_rival.gd)
+			elif (args.has("rival=all") or args.has("rival=race")) and RoadRival.fits(run):
+				run.state["race"] = true
+				RoadRival.begin(run)
 			if args.has("hunter") or args.has("hunter=fight"):
 				run.set_hunter(true)   # the map Hunter (src/adventure/map_hunter.gd)
 			if args.has("noloot"):
@@ -354,7 +363,9 @@ func _initialize():
 						var opts = run.available_nodes()
 						var hidden = opts.filter(func(id): return run.node(id).has("secret"))
 						var pick = opts[0] if opts.size() == 1 else ""
-						if args.has("secrets") and not hidden.is_empty():
+						if args.has("rival=race") and opts.has(RoadRival.eye(run.state)):
+							pick = RoadRival.eye(run.state)
+						elif args.has("secrets") and not hidden.is_empty():
 							pick = hidden[0]
 						elif route != "":
 							pick = _route_pick(run, opts, route)
@@ -777,7 +788,7 @@ func _passive_action(g, p) -> Dictionary:
 
 # The stop type a battle counts as: grudge stops are elites, counted on their own.
 func _kind_of(n) -> String:
-	return "grudge" if n.has("grudge") else ("giant" if n.get("enemy", {}).has("giant") else str(n.get("type", "?")))
+	return "grudge" if n.has("grudge") else ("rival" if n.get("rival", false) else ("giant" if n.get("enemy", {}).has("giant") else str(n.get("type", "?"))))
 
 # grudge=elite|boss|home[:wins]: one of this road's own elites (or its final boss) comes back as a grudge foe.
 func _add_grudge(run, spec: String):

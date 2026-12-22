@@ -707,3 +707,6 @@ check the code before relying on one.
 - Tried with sent taps under a software renderer only, never on a real phone. The windows are a little kinder after the blow for slow screens; if taps feel late on Thomas's phone, widen or shift TimingUI.PERFECT_IN and GOOD_IN (the "Easier" setting is there meanwhile).
 - The rings are a visual cue only: there is no sound that leads up to the beat.
 - Bots "tap" at fixed odds (35% perfect, 40% good). A player who lands nearly every blow gets more than the enemies' answer takes back.
+## The road rival (2026-12-22)
+- Not seen on a real phone yet; the pages were checked at phone sizes on a PC.
+- The simulated players pick their road without looking at what the rival would take, so the numbers in docs/balance/road_rival_2026-12-22.md are for people who ignore the race or always run it, not for people who weigh each stop.

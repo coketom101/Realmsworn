@@ -821,7 +821,7 @@ func _boss_setup():
 	ui.hero_bubble = {}
 	var node = ui.run.current_node() if ui.run != null else null
 	var grudge = node != null and typeof(node.get("grudge")) == TYPE_DICTIONARY   # grudge foes talk too (src/adventure/grudges.gd)
-	if node == null or (str(node.get("type", "")) != "boss" and not grudge) or ui.run.state.has("guided"):
+	if node == null or (str(node.get("type", "")) != "boss" and not grudge and not node.get("rival", false)) or ui.run.state.has("guided"):
 		return
 	ui.battle_boss = ui.battle_name
 	ui.boss_region = str(ui.run.adventure().get("region", ""))
@@ -870,6 +870,8 @@ func _speech_bubble(overlay):
 
 # A grudge foe's line for the moment: it remembers the champion and the power it took ("" at other stops).
 func _grudge_line(moment) -> String:
+	if ui.run != null and str(ui.run.state.get("node", "")) == Main.RoadRival.ID:   # so does the road rival (src/adventure/road_rival.gd)
+		return Main.RoadRival.line(ui.run, moment, ui.seed_used)
 	var held = _grudge()
 	if held.is_empty():
 		return ""
@@ -2239,6 +2241,8 @@ func _show_intro(info):
 	v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	v.play()
 	var kind = str(info.get("sides", [{}, {}])[1].get("kind", "")) if info.get("sides", []).size() > 1 else ""
+	if kind == "rival":   # their duel is an elite's fight (src/adventure/road_rival.gd)
+		kind = "elite"
 	if kind in ["boss", "elite"] and ui.effects_level() == "full":
 		var half = v.get_global_rect()
 		Main.BattleFx.Painted.play(v, kind + "_entrance", half.position + Vector2(half.size.x * 0.75, half.size.y * 0.5), 0.45, {"seed": 9})

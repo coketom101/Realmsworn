@@ -34,7 +34,10 @@ static func kinds_for(text) -> Array:
 
 # Puts the icons at the right end of a choice made by UITheme.option_box (and keeps its words clear of them).
 static func add(b: Control, text, side := 20.0) -> Variant:
-	var kinds = kinds_for(text)
+	return place(b, kinds_for(text), side)
+
+# The same with the icons named.
+static func place(b: Control, kinds: Array, side := 20.0) -> Variant:
 	if kinds.is_empty():
 		return null
 	var row = HBoxContainer.new()

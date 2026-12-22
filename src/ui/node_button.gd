@@ -18,6 +18,10 @@ var picture = null   # a Texture2D drawn inside the orb instead of the glyph (st
 var trial = ""   # "offered" or "taken": a battle trial badge on the upper left (AdventureRun.trial_for)
 var tier = ""   # "rare" or "epic": a stop tier gem on the lower left of the orb (src/adventure/wayfarers.gd)
 const TIER_COLORS = {"rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0)}
+# What kind of stop it is at a glance (UI overhaul part 3): the ring and the sign of a stop you can't enter yet carry
+# its kind's colour. Open stops stay gold.
+const KIND_COLORS = {"battle": Color("#d98a86"), "elite": Color("#f0985a"), "boss": Color("#f0645c"), "shop": Color("#e6c36a"),
+	"healer": Color("#74d69c"), "event": Color("#c39bf0"), "relic": Color("#6fd0d8"), "item": Color("#6fd0d8"), "gold": Color("#e6c36a")}
 var caption_above = false   # the caption goes over the orb (stars in the upper half of the constellation)
 var selected = false        # a white ring: the star whose details are showing
 
@@ -57,7 +61,10 @@ func _draw():
 	var wave = 0.5 + 0.5 * sin(pulse * PI)
 	var ring = Color("#3a4677")
 	var fill = Color("#0a1233")
-	var ink = Color("#6f78a8")
+	var ink = Color("#8d97c8")
+	if KIND_COLORS.has(glyph):
+		ring = Color(KIND_COLORS[glyph], 0.6)
+		ink = Color(KIND_COLORS[glyph], 0.9)
 	match state:
 		"open":
 			for i in range(6):
@@ -82,7 +89,7 @@ func _draw():
 	draw_circle(c + Vector2(-r * 0.25, -r * 0.3), r * 0.5, Color(1, 1, 1, 0.05))
 	if picture != null:
 		_picture_disc(c, r - 2.0)
-	draw_arc(c, r, 0, TAU, 48, ring, 2.0 if state != "locked" else 1.2, true)
+	draw_arc(c, r, 0, TAU, 48, ring, 2.0 if state != "locked" else 1.6, true)
 	if glyph == "boss":
 		draw_arc(c, r + 4, 0, TAU, 48, Color(ring, 0.6), 1.0, true)
 	if selected:
@@ -108,7 +115,7 @@ func _draw():
 	if font == null:
 		font = get_theme_default_font()
 	var fs = 11
-	var col = UITheme.TEXT if state != "locked" else UITheme.FAINT
+	var col = UITheme.TEXT if state != "locked" else UITheme.DIM
 	if state == "open":
 		col = UITheme.GOLD_BRIGHT
 	var cap_y = c.y + r + 16
@@ -118,7 +125,7 @@ func _draw():
 		sub_y = c.y - r - 9
 	_text_center(font, caption.to_upper(), Vector2(c.x, cap_y), fs, col)
 	if sub != "":
-		_text_center(get_theme_default_font(), sub, Vector2(c.x, sub_y), 11, Color(UITheme.DIM, 0.9 if state != "locked" else 0.6))
+		_text_center(get_theme_default_font(), sub, Vector2(c.x, sub_y), 11, Color(UITheme.DIM, 0.9 if state != "locked" else 0.75))
 	if mark != "":
 		var at = c + Vector2(r * 0.72, -r * 0.72)
 		var d = 6.0
@@ -138,7 +145,7 @@ func _picture_disc(c, r):
 		var d = Vector2(cos(ang), sin(ang))
 		pts.append(c + d * r)
 		uvs.append(Vector2(0.5, 0.5) + d * 0.5)
-	var tint = Color.WHITE if state == "done" else (Color(0.85, 0.85, 0.9) if state == "open" else Color(0.38, 0.38, 0.45))
+	var tint = Color.WHITE if state == "done" else (Color(0.85, 0.85, 0.9) if state == "open" else Color(0.6, 0.6, 0.68))
 	var cols = PackedColorArray()
 	cols.resize(pts.size())
 	cols.fill(tint)

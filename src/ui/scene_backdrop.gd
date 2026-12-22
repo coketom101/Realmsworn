@@ -1,8 +1,7 @@
 extends RefCounted
 # Stop backdrops (PoC look and feel, part 6, 2026-12-06): events, healers and traders paint their scene over the
-# whole page behind the story and its choices (dimmed, slowly drifting closer with full effects), and the shop is
-# a lantern-lit market stall around the wares. All drawn in code from pictures the game already ships (art/scenes);
-# no new paintings (a painted shop scene can come later with the phone art pack).
+# whole page behind the story and its choices (dimmed, slowly drifting closer with full effects), and so does the shop
+# (UI overhaul part 3: a painted market). Pictures the game already ships (art/scenes).
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 
@@ -82,67 +81,6 @@ class SceneBackdrop extends Control:
 	func _shade(rect: Rect2, top: Color, bottom: Color):
 		var pts = PackedVector2Array([rect.position, Vector2(rect.end.x, rect.position.y), rect.end, Vector2(rect.position.x, rect.end.y)])
 		draw_polygon(pts, PackedColorArray([top, top, bottom, bottom]))
-
-# The shop's market stall: a striped awning with a scalloped edge over the wares, two hanging lanterns that glow
-# (and flicker gently with full effects) and a wooden counter top under them. Sits behind the wares in the shop's
-# counter panel.
-class ShopStall extends Control:
-	const AWNING = 22.0
-	var flicker = true
-	var t = 0.0
-
-	func _ready():
-		mouse_filter = Control.MOUSE_FILTER_IGNORE
-		set_process(flicker)
-
-	func _process(delta):
-		t += delta
-		queue_redraw()
-
-	func _draw():
-		var w = size.x
-		# warm light falling on the wares
-		for i in range(8):
-			var a = 0.035 - i * 0.004
-			draw_rect(Rect2(w * (0.08 + i * 0.01), 0, w * (0.84 - i * 0.02), size.y * (0.55 + i * 0.05)), Color(1.0, 0.72, 0.35, max(a, 0.0)))
-		# the awning over the top edge
-		var top = -AWNING - 12.0   # just under the counter panel's top edge (it leaves room for the awning)
-		var stripes = max(6, int(w / 46.0))
-		var sw = w / stripes
-		for i in range(stripes):
-			var col = Color("#5a1a1e") if i % 2 == 0 else Color("#2a1418")
-			draw_rect(Rect2(i * sw, top, sw + 1, AWNING), col)
-			# the scalloped edge
-			var pts = PackedVector2Array()
-			var cx = i * sw + sw / 2.0
-			for k in range(13):
-				var ang = PI * k / 12.0
-				pts.append(Vector2(cx - cos(ang) * sw / 2.0, top + AWNING + sin(ang) * 7.0))
-			draw_colored_polygon(pts, col)
-		draw_line(Vector2(0, top), Vector2(w, top), UITheme.GOLD_DIM, 2.0)
-		draw_line(Vector2(0, top + AWNING), Vector2(w, top + AWNING), Color(UITheme.GOLD, 0.5), 1.0)
-		# lanterns hanging from hooks on the stall's two posts, at the sides below the "For sale" title
-		for side in [0, 1]:
-			var x = -2.0 if side == 0 else w + 2.0
-			var post = Rect2(Vector2(x - 4, top + AWNING), Vector2(8, size.y - top - AWNING + 4))
-			draw_rect(post, Color("#2e1d10"))
-			draw_rect(Rect2(post.position, Vector2(2, post.size.y)), Color("#5a3a1e"))
-			var hx = x + (14.0 if side == 0 else -14.0)
-			var glow = 0.85 + (0.15 * sin(t * 5.3 + side * 2.0) * sin(t * 2.1) if flicker else 0.0)
-			var c = Vector2(hx, 92)
-			draw_line(Vector2(x, 66), Vector2(hx, 66), Color("#3a2a14"), 3.0)
-			draw_line(Vector2(hx, 66), c - Vector2(0, 12), Color(UITheme.GOLD_DIM, 0.9), 1.5)
-			for i in range(6):
-				draw_circle(c, 46 - i * 7, Color(1.0, 0.7, 0.3, 0.035 * glow * (i + 1)))
-			draw_rect(Rect2(c - Vector2(7, 11), Vector2(14, 22)), Color(1.0, 0.78, 0.4, glow))
-			draw_rect(Rect2(c - Vector2(7, 11), Vector2(14, 22)), Color("#3a2a14"), false, 2.0)
-			draw_rect(Rect2(c - Vector2(9, 14), Vector2(18, 4)), Color("#3a2a14"))
-			draw_rect(Rect2(c + Vector2(-9, 10), Vector2(18, 4)), Color("#3a2a14"))
-		# the counter top along the bottom edge
-		var y = size.y + 4
-		draw_rect(Rect2(-6, y, w + 12, 12), Color("#3b2514"))
-		draw_rect(Rect2(-6, y, w + 12, 3), Color("#6a4423"))
-		draw_line(Vector2(-6, y + 12), Vector2(w + 6, y + 12), Color(UITheme.GOLD_DIM, 0.6), 1.0)
 
 # The shop's card removal tray (Thomas, 2026-12-06: "can the remove a card display the cards as well make it unique"):
 # each card of the deck sits in an ember-lit tray, and the one under the pointer glows like a coal with a REMOVE

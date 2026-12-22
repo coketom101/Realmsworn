@@ -249,11 +249,6 @@ const SHOWPIECE_COUNTS = 0.5
 static func showpiece(run) -> bool:
 	return applies(run) and float(run.adventure().get("difficulty", 1)) >= SHOWPIECE_FROM
 
-# Healers that train (engagement round 32, AdventureRun.train): only for boosted player power, where in-battle
-# healing left you at full Nexus at most healers; Balanced runs carry their damage and keep the plain healer.
-static func healer_train(run) -> bool:
-	return applies(run)
-
 const ENCOUNTER_HARD_BELOW = 0.5
 const ENCOUNTER_HARD_FROM = 2
 static func ai_floor(run, node_type: String) -> String:

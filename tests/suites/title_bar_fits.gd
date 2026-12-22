@@ -59,7 +59,7 @@ func test_a_bar_with_huge_numbers_still_fits():
 		s["node"] = at[0]
 	s["status"] = "healer"
 	ui.show_run()
-	check(not ui.screen_root.find_children("RunChampionChip", "", true, false).is_empty(), "a stop page shows the champion chip")
+	check(not ui.screen_root.find_children("RunChampionPortrait", "", true, false).is_empty(), "a stop page shows the champion on the run bar")
 	s["status"] = "lost"
 	ui.show_run()
 	var screens = ui.adventure_ui

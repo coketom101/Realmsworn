@@ -821,6 +821,9 @@ func _show_bubble(overlay, bubble: Dictionary, side: int, now):
 	var orb = ui.nexus_widgets[side] if ui.nexus_widgets.size() > side else null
 	if orb != null and is_instance_valid(orb):
 		b.follow(orb)
+		for w in ui.unit_widgets.values():   # the slot a unit stands in, which stays put while the unit lands or lunges
+			b.avoid.append(w.get_parent() if w.get_parent() is Control else w)
+		b.avoid.append_array(ui.hand_widgets)
 	overlay.add_child(b)
 
 # Your Nexus is low: the screen edges glow red, beating like a heart (still with reduced effects; none when off).
@@ -1389,9 +1392,7 @@ func _prefetch_fx(g):
 		for root in roots:
 			els.append(Painted.champion_element(root))
 	for id in g.players[ui.ME]["hand"] + cards:
-		var sig = Painted.region_signature(g.db.cards.get(g.db.base_of(id), {}).get("region", ""))
-		els.append(str(sig.get("element", "")))
-		els.append(str(sig.get("spell", "")))
+		els.append_array(Main.BattleFx.Entrance.elements(_region_of_card(id)))   # its entrance (card_entrance.gd)
 		kws.append_array(g.db.cards.get(g.db.base_of(id), {}).get("keywords", []))
 	for kw in kws:
 		els.append(Painted.own_painting({"id": kw}))
@@ -2220,7 +2221,7 @@ func _plan_fx(old_rects, stale = null):
 	var more = {"hand": ui.hand_widgets.duplicate(), "mana": ui.mana_widgets.duplicate(), "token": ui.token_widgets.duplicate(), "deck_nodes": ui.deck_piles.duplicate(),
 		"sfx": ui.sfx, "keyword": _fx_keyword, "banner": ui.result_banner, "flawless_reward": _flawless_text(),
 		"lands": lands, "land_rects": ui._land_rects.duplicate(), "mulligan_out": ui._mulligan_out.duplicate(), "mulligan_keep": ui._mulligan_keep.duplicate(), "foe_hand_node": ui.enemy_hand_strip,
-		"ult": ui.ult_widgets.duplicate(), "ult_faces": [ui.db.art_file(hero_face(ui.ME)), ui.db.art_file(hero_face(ui.FOE))], "redraw_sounds": ui.redraw_sounds.duplicate(), "stack": ui.stack_view, "new_lands": new_lands}
+		"ult": ui.ult_widgets.duplicate(), "ult_faces": [ui.db.art_file(hero_face(ui.ME)), ui.db.art_file(hero_face(ui.FOE))], "leads": [ui.db.champion_root(hero_face(ui.ME)), ui.db.champion_root(hero_face(ui.FOE))], "redraw_sounds": ui.redraw_sounds.duplicate(), "stack": ui.stack_view, "new_lands": new_lands}
 	if not new_lands.is_empty():
 		var land_end = Main.BattleFx.landmarks_end(ui.last_fx_plan, new_lands)
 		ui.fx_end_ms = max(ui.fx_end_ms, Time.get_ticks_msec() + int(land_end / clamp(Main.BattleFx.speed, 0.25, 8.0) * 1000.0))
@@ -2262,7 +2263,8 @@ func _region_of_card(id) -> String:
 		return ""
 	var cards = ui.game.db.cards
 	var c = cards.get(str(id), cards.get(ui.db.base_of(str(id)), {}))
-	return str(c.get("region", "")) if typeof(c) == TYPE_DICTIONARY else ""
+	var r = str(c.get("region", "")) if typeof(c) == TYPE_DICTIONARY else ""
+	return r if r != "" else str(ui.card_region(id))   # a champion's own cards print none: theirs is the champion's
 
 # The old page goes once the new one is laid out. Effects still showing on its layer (a stat number, a burst, a
 # banner) used to vanish with it at full strength; they now fade out over the new page instead, where they were.
@@ -2305,6 +2307,7 @@ func _run_fx(steps, layer, widgets, old_rects, orbs, origin = {}, stale = null, 
 		var strip = more.get("foe_hand_node")
 		more["foe_hand"] = strip.get_global_rect() if is_instance_valid(strip) else Rect2()
 		more["region_of"] = func(id): return _region_of_card(id)
+		more["root_of"] = func(id): return ui.db.champion_root(id)
 		ui._fx_sides = {}
 		for st in steps:
 			if st.get("anim", "") == "death" and st.has("card"):

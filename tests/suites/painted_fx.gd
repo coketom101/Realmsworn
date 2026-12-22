@@ -131,7 +131,4 @@ func test_regions_have_spell_sheets_and_particles_follow_quality():
 	check(full.size() == 1 and light.size() == 1 and int(light[0]["particles"]) < int(full[0]["particles"]), "light quality throws fewer particles")
 	for name in ["summon_heavy", "mana_refill", "shield", "death_shadow", "death_burn", "pierce", "shatter"]:
 		check(Painted.has_effect(name), "the %s effect exists" % name)
-	var layer = Control.new()
-	check(Painted.region_spell(layer, "Frostmere", Vector2.ZERO, 0.0) == null, "nothing outside the tree")
-	layer.free()
 	completed = true

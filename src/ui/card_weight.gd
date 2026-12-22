@@ -9,6 +9,7 @@ extends RefCounted
 # BattleFx.shake/flashes switch the screen shake and the flashes off as before.
 
 const Motion = preload("res://src/ui/astral_motion.gd")
+const Painted = preload("res://src/ui/vfx/painted_fx.gd")
 
 const NAMES = ["light", "medium", "heavy", "colossal"]
 
@@ -36,14 +37,19 @@ static func profile(t) -> Dictionary:
 
 const RISE = 0.16   # seconds a played card takes to rise from your hand (or fade in) to where it hangs
 
+# slam: a card shown big in the middle of the table first (card_entrance.gd) comes straight down from there.
+const SLAM = 0.3
+
 # Seconds from the start of the landing to the impact.
-static func impact_time(t) -> float:
+static func impact_time(t, slam = false) -> float:
+	if slam:
+		return SLAM
 	var p = profile(t)
 	return RISE + float(p["hang"]) + float(p["drop"])
 
 # Seconds the whole landing takes (impact plus the settle and the dust).
-static func land_time(t) -> float:
-	return impact_time(t) + 0.4
+static func land_time(t, slam = false) -> float:
+	return impact_time(t, slam) + 0.4
 
 # The thud at the impact: deeper and longer the heavier the card.
 static func sound_of(t) -> String:
@@ -155,7 +161,7 @@ static func collapse(fx, layer, ghost, rect, side, t, at):
 # Drops widget w onto its place. side 0 = yours (it comes from below), 1 = the enemy's (from above).
 # start: the global rect it comes from (your hand card), or Rect2() to drop from straight above its place.
 # neighbours: the other unit widgets on that side (they jolt as it lands). Returns nothing; tweens own everything.
-static func land(fx, layer, w, side, t, at, start = Rect2(), neighbours = [], champion = false):
+static func land(fx, layer, w, side, t, at, start = Rect2(), neighbours = [], champion = false, slam = false):
 	if not is_instance_valid(w) or not w.is_inside_tree():
 		return   # tweens need the scene tree (tests and tools outside it just show the card where it is)
 	var p = profile(t)
@@ -171,6 +177,13 @@ static func land(fx, layer, w, side, t, at, start = Rect2(), neighbours = [], ch
 	# from your hand it rises out of the hand card's place; otherwise it fades in at the hang point
 	var a0 = home + (start.get_center() - w.global_position) if from_hand else peak   # (a centre when from_hand)
 	var s0 = clamp(start.size.x / max(1.0, w.size.x), 0.6, 1.6) if from_hand else g
+	slam = slam and from_hand
+	var rise = 0.0 if slam else RISE
+	if slam:
+		hang = 0.0
+		drop = SLAM
+		peak = a0 - w.size / 2
+		g = clamp(start.size.x / max(1.0, w.size.x), 1.0, 2.2)
 	var shadow = Shadow.new()
 	shadow.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	shadow.show_behind_parent = true
@@ -183,7 +196,7 @@ static func land(fx, layer, w, side, t, at, start = Rect2(), neighbours = [], ch
 	var power = 2.0 if int(t) <= 0 else (3.0 if int(t) == 1 else 4.5)   # the heavier, the more sudden the fall
 	# one driver for the whole flight, so the card's size and pivot are read every frame (a new card may be laid out
 	# after this is called): RISE to the hang point, HANG (a slow turn and bob), then DROP onto the slot
-	var pre = RISE + hang
+	var pre = rise + hang
 	var apply = func(k):
 		if not is_instance_valid(w):
 			return
@@ -194,7 +207,7 @@ static func land(fx, layer, w, side, t, at, start = Rect2(), neighbours = [], ch
 		var sc = 1.0
 		var rot = 0.0
 		var hgt = 1.0
-		if sec < RISE:
+		if sec < rise:
 			var e = Motion.curve_at(sec / RISE, Motion.HOVER)
 			pos = peak
 			if from_hand:
@@ -204,7 +217,7 @@ static func land(fx, layer, w, side, t, at, start = Rect2(), neighbours = [], ch
 				pos = a0.lerp(ctrl, e).lerp(ctrl.lerp(pk, e), e) - w.size / 2
 			sc = lerp(s0, g, e)
 		elif sec < pre:
-			var u = (sec - RISE) / max(0.001, hang)
+			var u = (sec - rise) / max(0.001, hang)
 			pos = peak + Vector2(0, -6.0 * dir * sin(PI * u))
 			sc = g
 			rot = wob * sin(PI * u)
@@ -295,19 +308,21 @@ static func _impact(fx, layer, w, side, t, neighbours, champion):
 	var tint = Color(0.75, 0.82, 1.0) if side == 0 else Color(1.0, 0.72, 0.6)
 	if champion:
 		tint = Color(1.0, 0.85, 0.45)
-	fx._burst(layer, foot, tint, 0.0, float(p["dust"]), fx.LAND_BURST + 0.08 * int(t))
+	if Painted.quality == "off":   # else its element bursts out from under it (card_entrance.gd)
+		fx._burst(layer, foot, tint, 0.0, float(p["dust"]), fx.LAND_BURST + 0.08 * int(t))
 	fx._quake(layer.get_parent(), float(p["quake"]), 0.0)
 	if float(p["stop"]) > 0.0 and fx.shake:
 		fx._hit_stop(layer, 0.0, 0.08, float(p["stop"]))
 	if fx.flashes:
 		if int(p["chips"]) > 0:
 			_chips(fx, layer, foot, int(p["chips"]), tint, int(t), side)
-		if p["wave"]:
+		if p["wave"] and Painted.quality == "off":   # else its element's ring opens there (card_entrance.gd)
 			_wave(fx, layer, Vector2(r.get_center().x, foot.y), r.size.x * (1.6 + 0.5 * int(t)), tint)
 		if int(t) >= 3:
-			_flash(fx, layer, 0.16)
+			_flash(fx, layer, 0.06)   # a wink: its element's own light does the rest (card_entrance.gd)
 		if champion:
-			fx._rays(layer, r.get_center(), r.size.x * 2.4, 0.0, 0.55)
+			# behind the card, in its own slot: the light must not cover the champion
+			fx._rays(layer, r.get_center(), r.size.x * 2.4, 0.0, 0.45, w.get_parent() if w.get_parent() is Control else null)
 	var jolt = float(p["jolt"])
 	if jolt > 0.0 and fx.shake:
 		for n in neighbours:

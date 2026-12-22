@@ -402,10 +402,11 @@ static func play_step(layer, s, widgets, old_rects, orbs, more):
 				Sigils.play(layer, rect, Sigils.effect_recipe(s.get("op", "")), at, 0.9, false, w)
 		"arrive":
 			if rect.size != Vector2.ZERO:
-				var i = 0
-				for kw in s.get("kws", []):
-					Sigils.play(layer, rect, Sigils.recipe(kw), at + i * 0.14, 0.85, false, w)
-					i += 1
+				# side by side over the card's upper edge, so they read as two keywords and leave the card to be seen
+				var kws = s.get("kws", [])
+				for i in range(kws.size()):
+					var off = Vector2((i - (kws.size() - 1) / 2.0) * rect.size.x * 0.62, -rect.size.y * 0.5)
+					Sigils.play(layer, rect, Sigils.recipe(kws[i]), at + i * 0.14, 0.5, false, w, off)
 		"lost":
 			if rect.size != Vector2.ZERO:
 				Sigils.play(layer, rect, Sigils.recipe(s.get("kw", "")), at, 0.9, true, w)

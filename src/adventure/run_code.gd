@@ -28,7 +28,7 @@ const SettingsModel = preload("res://src/ui/settings_model.gd")
 const VERSION = 2
 # Byte 15: run features that are rolled from the run seed and can be turned off in Settings. A new one takes the next
 # free bit and its key goes in for_run, lines and main's start.
-const FLAGS = {"hunter": 1, "portents": 2, "giants": 4, "rival": 8, "living_ground": 8, "rival": 8}
+const FLAGS = {"hunter": 1, "portents": 2, "giants": 4, "rival": 8, "living_ground": 16}
 const ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
 const OFFERS = ["wild", "mixed", "focused"]
 # Game modes whose run is decided by the run seed alone. Daily, weekly and monthly maps already match for everyone

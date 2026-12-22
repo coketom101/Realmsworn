@@ -10,6 +10,7 @@ const BoardHistory = preload("res://src/ui/board_history.gd")
 const CMath = preload("res://src/ai/ai_combat_math.gd")
 const CombatPreview = preload("res://src/ui/combat_preview.gd")
 const LivingGround = preload("res://src/adventure/living_ground.gd")
+const RoadRival = preload("res://src/adventure/road_rival.gd")
 const RunCode = preload("res://src/adventure/run_code.gd")
 const SaveSystem = preload("res://src/save/save_system.gd")
 const ADV = "base:adv_ashen_road"
@@ -247,6 +248,10 @@ func test_about_a_quarter_of_battle_stops():
 		bosses += _battles(hard).filter(func(n): return n["type"] == "boss" and hard.battlefield_for(n) != "").size()
 	check(bosses > 0, "harder roads have bosses on living ground (%d)" % bosses)
 	var guided = _run(3)
+	for s in range(1, 13):
+		var raced = _run(s, true, "base:adv_crown_of_ash")
+		RoadRival.begin(raced, "base:champ_veyra")
+		check(raced.battlefield_for(raced.node(RoadRival.ID)) == "", "the duel with your rival is on plain ground")
 	guided.state["guided"] = {}
 	check(_battles(guided).all(func(n): return guided.battlefield_for(n) == ""), "guided runs have none")
 	completed = true
@@ -324,6 +329,10 @@ func test_new_champions_meet_softer_enemies():
 	completed = true
 
 func test_run_codes_carry_it():
+	var taken = 0
+	for key in RunCode.FLAGS:
+		check(taken & int(RunCode.FLAGS[key]) == 0, key + " has a bit of its own")
+		taken |= int(RunCode.FLAGS[key])
 	var run = _run(7)
 	run.state["share_code"] = {}
 	check(RunCode.FLAGS.has("living_ground"), "run codes know the setting")

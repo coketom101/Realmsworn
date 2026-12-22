@@ -893,6 +893,7 @@ func _enter_node(id, sound = true):
 # token is already there): then the stop opens at once, as in tests.
 var map_token = null       # the map's champion token (AdventureFeel.ChampionToken), while the map is on screen
 var map_centers = {}       # the map's stop centres, in the map view's coordinates
+var hunter_token = null    # the map's Hunter token (src/ui/hunter_ui.gd), null when nothing hunts you
 var token_walking = false  # the token is on its way: further taps wait
 var last_walk = {}         # {"stop", "from", "to", "time"} of the last walk (tests and tools read it)
 func _walk_token_to(id) -> bool:

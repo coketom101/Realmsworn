@@ -40,6 +40,9 @@ extends SceneTree
 # player_ai=passive: your side never plays, attacks or blocks (enemies must still win; tools/balance_loop.py).
 # player_ai=<res:// script> / enemy_script=<res:// script>: that side's AI script (measure an AI change against a frozen
 # copy of src/ai with the other side held still).
+# "hunter" turns the map Hunter on (src/adventure/map_hunter.gd, the game's default setting on 3-star roads and
+# harder); hunter=fight also turns on it at the first chance. Prints "hunter caught C early E escaped S" (runs
+# it caught, runs that fought it early, runs it never caught), the stop count where it caught runs and losses to it.
 # "engage" prints, per stop type, how close battles came (your Nexus low point as a share of the start, battles that
 # took you under half or a quarter, gross Nexus damage taken) and how many real choices you had (priority steps with
 # two or more different cards to play); tools/engagement_check.py reads these lines.
@@ -55,6 +58,7 @@ const RunExtras = preload("res://src/adventure/run_extras.gd")
 const DeckBonds = preload("res://src/content/deck_bonds.gd")
 const Ascent = preload("res://src/adventure/ascent.gd")
 const Grudges = preload("res://src/adventure/grudges.gd")
+const MapHunter = preload("res://src/adventure/map_hunter.gd")
 
 func _initialize():
 	var args = OS.get_cmdline_user_args()
@@ -215,6 +219,7 @@ func _initialize():
 		var ends = {}
 		var nexus_total = 0
 		var secret_wins = 0
+		var hunt = {"caught": 0, "early": 0, "escaped": 0, "caught_at": 0, "lost_to": 0, "none": 0}
 		for seed_value in range(1, runs + 1):
 			var run = AdventureRun.new(db)
 			var target = adv_id
@@ -298,6 +303,8 @@ func _initialize():
 			for a in args:
 				if a.begins_with("grudge="):
 					_add_grudge(run, a.substr(7))
+			if args.has("hunter") or args.has("hunter=fight"):
+				run.set_hunter(true)   # the map Hunter (src/adventure/map_hunter.gd)
 			if args.has("noloot"):
 				run.state["boss_loot"] = false
 			if seed_value == 1 and run.heat() > 0 and deck == champs[0]:
@@ -321,9 +328,14 @@ func _initialize():
 						else:
 							pick = opts[run.rng.next_int(opts.size())]
 						# "trials": take every battle trial offered (harder fight for gold, AdventureRun.take_trial)
-						if args.has("trials") and run.take_trial(pick):
-							trials_taken += 1
-						run.enter(pick)
+						if args.has("hunter=fight") and MapHunter.can_fight(run.state):
+							run.enter(MapHunter.ID)   # turn and fight the Hunter at once
+						else:
+							if args.has("trials") and run.take_trial(pick):
+								trials_taken += 1
+							run.enter(pick)
+							if str(run.state.get("node", "")) == MapHunter.ID:
+								hunt["caught_at"] += run.state["completed"].size() + 1
 					"combat":
 						var g = Combat.new(db, run.state["combat"]["seed"])
 						# "bonds": Deck Bonds on, as the game's default setting does (main.start_run_battle freezes it per battle)
@@ -573,6 +585,14 @@ func _initialize():
 						var bk = "%s %d" % [str(e.get("bond", "?")), int(e.get("tier", 0))]
 						bond_tiers[bk] = int(bond_tiers.get(bk, 0)) + 1
 			secret_wins += run.state.get("secret_bosses", []).size()
+			var hs = run.state.get("hunter", {})
+			if typeof(hs) != TYPE_DICTIONARY or hs.is_empty():
+				hunt["none"] += 1
+			elif bool(hs.get("beaten", false)) or str(run.state.get("node", "")) == MapHunter.ID:
+				hunt["early" if bool(hs.get("early", false)) else "caught"] += 1
+				hunt["lost_to"] += 0 if bool(hs.get("beaten", false)) else 1
+			else:
+				hunt["escaped"] += 1
 			if args.has("growthlog"):   # what the run gathered that grows the enemy (supports, items) per win
 				print("GROWTH pct %d wins %d supports %d items %d start_items %d power_offers %d" % [int(run.enemy_scaling_percent()), int(run.state.get("stats", {}).get("wins", 0)), run.state.get("supports", []).size(), run.run_items(), items_at_start, int(run.state.get("stats", {}).get("power_offers", 0))])
 			if run.state["status"] == "won":
@@ -581,6 +601,8 @@ func _initialize():
 			else:
 				var at = run.state["node"]
 				ends[at] = ends.get(at, 0) + 1
+		if args.has("hunter") or args.has("hunter=fight"):
+			print("  %s hunter caught %d early %d escaped %d (no hunt %d), caught after %.1f stops, runs lost to it %d" % [deck, hunt["caught"], hunt["early"], hunt["escaped"], hunt["none"], float(hunt["caught_at"]) / max(1, hunt["caught"]), hunt["lost_to"]])
 		if args.has("forms"):
 			print("  %s level-ups: first in %d of %d battles, second in %d" % [deck, first_battles, battles, second_battles])
 		print("%s%s%s: won %d/%d%s, average Nexus left on wins %.1f, losses at %s" % [deck, ("" if power == "" else " [%s]" % db.power_levels[power]["name"]), ("" if level <= 1 else " (level %d)" % level) + (" (all stars)" if args.has("stars") else "") + ("" if star_cap < 0 else " (%d stars)" % star_cap), won, runs, (" (secret bosses beaten %d)" % secret_wins) if secret_wins > 0 else "", float(nexus_total) / max(1, won), str(ends)] + ("" if mode_id != "base:mode_endless" else "  average floor %.1f" % (float(floors) / runs)))

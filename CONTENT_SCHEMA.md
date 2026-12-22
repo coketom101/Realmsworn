@@ -282,3 +282,6 @@ Advanced numbers (phase 4): settings `power_overrides` {"<dial id>": {"<key>": n
 with that keyword (printed or from items); `"subtype": "*"` (Kinship) counts each subtype separately and its texts
 and abilities may use `{subtype}`, `{name}`, `{plural}`, `{a_name}`. Every tier whose count is met is on. Ids may not
 contain `=` (tier powers are built as `<id>=<tier>[=<subtype>]` by src/content/deck_bonds.gd).
+
+## The Hunter (2026-12-22)
+- An adventure may carry `"hunter": false`: no Hunter follows the player on it (src/adventure/map_hunter.gd). Without it, 3-star and harder roads and Nightmares of 8 or more stops hunt when the setting `map_hunter` is on.

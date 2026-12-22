@@ -9,6 +9,7 @@ const Grudges = preload("res://src/adventure/grudges.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const Foes = preload("res://src/adventure/foes.gd")
+const MapHunter = preload("res://src/adventure/map_hunter.gd")
 const Oaths = preload("res://src/adventure/oaths.gd")
 const Heroics = preload("res://src/engine/heroics.gd")
 const RunPressure = preload("res://src/adventure/run_pressure.gd")
@@ -30,6 +31,8 @@ static func token_stop(state, nodes) -> String:
 
 # The words on a preview's go button.
 static func go_text(n) -> String:
+	if n.get("hunter", false):
+		return "TURN AND FIGHT"
 	match str(n.get("type", "")):
 		"boss":
 			return "FACE THE BOSS"
@@ -248,6 +251,9 @@ static func stop_preview(screens, n, can_go) -> Control:
 	scroll.add_child(inside)
 	# the enemy's painting across the top, the name over its foot
 	var art = enemy_art(screens.db(), n)
+	if art == "" and n.get("hunter", false):   # the Hunter wears the picture of its strongest card
+		var best = key_cards(screens.db(), enemy_cards(screens.db(), n["enemy"]))
+		art = str(screens.db().art_file(best[0])) if not best.is_empty() else ""
 	if art == "":
 		art = ArtFolder.find("adventures", str(screens.run().state.get("adventure", "")))
 	var banner = EnemyBanner.new()
@@ -294,6 +300,14 @@ static func stop_preview(screens, n, can_go) -> Control:
 		inside.add_child(srow)
 		for k in range(st.size()):
 			_stake_chip(srow, st[k], "Stake%d" % k)
+	if n.get("hunter", false):   # how the chase works, before anything else (src/adventure/map_hunter.gd)
+		var chase = Label.new()
+		chase.name = "StopHunterRules"
+		chase.text = MapHunter.rules_text(screens.run().state)
+		chase.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		chase.add_theme_font_size_override("font_size", UITheme.fs(15))
+		chase.add_theme_color_override("font_color", Color("#ff9a86"))
+		inside.add_child(chase)
 	# what the enemy plays: its style and deck at a glance (gap list #6, 2026-12-06), its style line as a quote
 	var brief = enemy_brief(screens.run(), screens.db(), n)
 	if brief["style_name"] != "" or brief["deck"]["total"] > 0:
@@ -369,7 +383,7 @@ static func stop_preview(screens, n, can_go) -> Control:
 		go.custom_minimum_size.y = 56 if UITheme.phone_pages else 50
 	else:
 		var why = Label.new()
-		why.text = "Not on your road yet."
+		why.text = "Too far behind you to turn on." if n.get("hunter", false) else "Not on your road yet."
 		why.add_theme_color_override("font_color", UITheme.DIM)
 		why.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(why)
@@ -624,7 +638,7 @@ static func stakes(run, n, heroic = false) -> Array:
 		guard += 1
 		var what = str(step.get("choose", ""))
 		var rar = str(step.get("min_rarity", ""))
-		var tag = (" (%s+)" % rar) if rar != "" and rar != "common" else ""
+		var tag = (" (%s)" % rar) if rar == "legendary" else (" (%s+)" % rar) if rar != "" and rar != "common" else ""
 		match what:
 			"power":
 				out.append(["power", "Power" + tag, PAYS])

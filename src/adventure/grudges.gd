@@ -42,6 +42,8 @@ const STOP_KEYS = ["nexus", "effect", "loot", "fallback", "phase", "trial", "fix
 static func candidate(run, n) -> Dictionary:
 	if n == null or run.state.has("guided") or typeof(run.state.get("fight")) == TYPE_DICTIONARY:
 		return {}
+	if n.get("hunter", false):   # the map Hunter comes back on every hard road anyway (src/adventure/map_hunter.gd)
+		return {}
 	var g = n.get("grudge", {})
 	if typeof(g) == TYPE_DICTIONARY and not g.is_empty():   # the grudge stop itself beat you again: it grows
 		return {"key": str(g["key"]), "power": stolen_power(run.db, run.state, g.get("stolen", []))}

@@ -27,6 +27,7 @@ DECKED_AT = re.compile(r"^decked at (\S+) (\d+)")
 LOST_KIND = re.compile(r"^lost kind (\S+) (\d+)")
 LOST_STOP = re.compile(r"^lost stop (\S+) (\d+)")
 BOND_TIER = re.compile(r"^bond tier (\S+) (\d+) (\d+)")
+HUNTER = re.compile(r"^\s+\S+ hunter caught (\d+) early (\d+) escaped (\d+) \(no hunt (\d+)\), caught after ([\d.]+) stops, runs lost to it (\d+)")
 ROUNDS = re.compile(r"^rounds (\S+)\s+won\s+(\d+) battles: average round ([\d.]+) \(longest (\d+)\), enemy Nexus at start ([\d.]+), by round 3 (\d+), round 8\+ (\d+), Nexus lost (\d+)")
 
 
@@ -80,8 +81,13 @@ def add_up(outs):
     lost_kinds = {}
     lost_stops = {}
     bonds = {}
+    hunts = [0, 0, 0, 0, 0]   # caught, early, escaped, no hunt, runs lost to the Hunter
     for out in outs:
         for line in out.splitlines():
+            m = HUNTER.match(line)
+            if m:
+                for i, g in enumerate([1, 2, 3, 4, 6]):
+                    hunts[i] += int(m.group(g))
             m = LOST_STOP.match(line)
             if m:
                 lost_stops[m.group(1)] = lost_stops.get(m.group(1), 0) + int(m.group(2))
@@ -124,7 +130,7 @@ def add_up(outs):
                 r["lost"] += int(m.group(8))
     return {"won": won, "played": played, "champs": champs, "forms": forms, "rounds": rounds, "lost": lost,
             "decked": decked, "fast": fast, "decked_at": decked_at,
-            "lost_kinds": lost_kinds, "lost_stops": lost_stops, "bonds": bonds}
+            "lost_kinds": lost_kinds, "lost_stops": lost_stops, "bonds": bonds, "hunts": hunts}
 
 
 def report(adv, extra, res, dump=None):
@@ -139,6 +145,9 @@ def report(adv, extra, res, dump=None):
     decked_at = res.get("decked_at", {})
     if decked_at:
         print("  out of cards at: " + ", ".join("%s %d" % kv for kv in sorted(decked_at.items(), key=lambda kv: -kv[1])))
+    hunts = res.get("hunts", [])
+    if sum(hunts):   # "hunter" argument (src/adventure/map_hunter.gd)
+        print("  the Hunter caught %d runs, %d turned on it, %d got away, %d had no hunt; %d runs lost to it" % tuple(hunts))
     lost_kinds = res.get("lost_kinds", {})
     if lost_kinds:
         print("  battles lost by stop type: " + ", ".join("%s %d" % kv for kv in sorted(lost_kinds.items(), key=lambda kv: -kv[1])))

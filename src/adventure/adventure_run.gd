@@ -31,6 +31,7 @@ const Grudges = preload("res://src/adventure/grudges.gd")
 const GirlfriendMode = preload("res://src/progression/girlfriend_mode.gd")
 const RelicRanks = preload("res://src/progression/relic_ranks.gd")
 const Portents = preload("res://src/adventure/portents.gd")
+const MapHunter = preload("res://src/adventure/map_hunter.gd")
 const VERSION = 1
 const COMBAT_TYPES = ["encounter", "elite", "boss"]
 const NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion",
@@ -391,6 +392,15 @@ func set_gilded(on):
 	else:
 		state.erase("gilded")
 
+# The Hunter (src/adventure/map_hunter.gd): main turns it on from the "map_hunter" setting right after start().
+func set_hunter(on):
+	if on:
+		state["hunt"] = true
+		MapHunter.cast(self)
+	else:
+		state.erase("hunt")
+		state.erase("hunter")
+
 func set_girlfriend(on):
 	if on:
 		state["girlfriend"] = true
@@ -577,6 +587,8 @@ func adventure():
 	return _frozen_adv
 
 func node(node_id) -> Variant:
+	if str(node_id) == MapHunter.ID:   # the Hunter's battle is a stop that is not on the map (src/adventure/map_hunter.gd)
+		return state["hunter"]["stop"] if typeof(state.get("hunter")) == TYPE_DICTIONARY and state["hunter"].has("stop") else null
 	for n in adventure()["nodes"]:
 		if n["id"] == node_id:
 			return n
@@ -672,8 +684,32 @@ func _log(line):
 
 # ---------- moving on the map ----------
 func enter(node_id):
+	if str(node_id) == MapHunter.ID:   # turn and fight the Hunter (src/adventure/map_hunter.gd)
+		if not MapHunter.can_fight(state):
+			return false
+		_hunter_fight("")
+		return true
 	if not available_nodes().has(node_id):
 		return false
+	var n = node(node_id)
+	# The Hunter follows you; at a rest stop it may catch you, and you fight it before the stop opens.
+	if MapHunter.on_move(state, n):
+		_hunter_fight(str(node_id))
+		return true
+	return _open_stop(node_id)
+
+func _hunter_fight(then):
+	MapHunter.begin_fight(self, then)
+	state["node"] = MapHunter.ID
+	state["offer"] = {}
+	for k in ["trial", "notice", "fight"]:
+		state.erase(k)
+	state["status"] = "combat"
+	state["combat"] = {"seed": rng.next_int(0x7fffffff), "history": [], "rules": CombatRules.RULES}
+	_sync_rng()
+
+# Opens a stop you have moved to (enter() has checked it is open).
+func _open_stop(node_id):
 	var n = node(node_id)
 	state["node"] = node_id
 	state["offer"] = {}
@@ -798,6 +834,16 @@ func _finish_node():
 		return
 	state.erase("story_now")
 	var id = state["node"]
+	if id == MapHunter.ID:   # the Hunter is beaten: back where you stood, and on into the stop it caught you at
+		var then = MapHunter.finish(state)
+		state["node"] = ""
+		state["offer"] = {}
+		state["combat"] = {}
+		state["status"] = "map"
+		_sync_rng()
+		if then != "":
+			_open_stop(then)
+		return
 	if not state["completed"].has(id):
 		state["completed"].append(id)
 	state["position"] = id
@@ -829,6 +875,8 @@ func _next_floor():
 	state["generated"] = MapGenerator.new(db).generate(rng.next_int(0x7fffffff), opts)
 	cast_foes()
 	Stories.place(self)
+	if state.get("hunt", false):
+		MapHunter.cast(self)   # a new floor starts a new hunt
 	state["xp"] += int(adventure().get("xp", {}).get("completion", 0))
 	state["position"] = ""
 	state["completed"] = []
@@ -861,6 +909,8 @@ func next_chapter():
 	cast_foes()
 	Stories.place(self)
 	state["floor"] = int(w["chapter"]) + 1
+	if state.get("hunt", false):
+		MapHunter.cast(self)   # a new chapter starts a new hunt
 	state["position"] = ""
 	state["completed"] = []
 	state["node"] = ""
@@ -1035,6 +1085,8 @@ func encounter_config():
 		enemy["power_mult"] = pm2
 	# Enemy pressure (src/adventure/run_pressure.gd, enemy rules 8): smarter elites/bosses, growth past the threat top.
 	RunPressure.apply(self, enemy, "encounter" if is_fight else str(n.get("type", "encounter")))
+	if n.get("hunter", false) and not bool(state["hunter"].get("early", false)):   # it caught you: it strikes first
+		enemy["gems"] = min(10, int(enemy.get("gems", 1)) + MapHunter.CAUGHT_GEMS)
 	var player_powers = state["powers"] + state.get("relics", [])
 	# Relic sets (src/content/relic_sets.gd): matching relics turn on their set bonuses.
 	for pw in RelicSets.bonus_powers(db, state.get("relics", [])):
@@ -1642,6 +1694,7 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 	state.erase("fell_to")   # a loss before a revive no longer counts
 	if Grudges.won(self, won_node):
 		_log("Grudge settled: " + str(won_node.get("name", "")))
+	MapHunter.on_win(state, won_node)   # an elite or boss win gains you a stop on the Hunter
 	Oaths.on_win(self)   # a sworn Oath counts the win and turns into its Vow at the last one
 	_quest_relics(was_flawless, won_node.get("type", "") if won_node != null and typeof(state.get("fight")) != TYPE_DICTIONARY else "")
 	# Curses pay extra gold for every battle won (economy "curses" gold_per_win_per_heat; main sets it).
@@ -2255,7 +2308,7 @@ func boss_offer_now() -> bool:
 	if n == null or typeof(state.get("fight")) == TYPE_DICTIONARY:
 		return false
 	var t = n.get("type", "")
-	return t == "boss" or (t == "elite" and adventure().get("nightmare", false))
+	return t == "boss" or n.get("hunter", false) or (t == "elite" and adventure().get("nightmare", false))
 
 # How many deck cards carry a tag: card type, keyword (or keyword stacks), subtype, or a word its abilities use
 # (an op such as "frostbite", a keyword it grants, a card it makes).

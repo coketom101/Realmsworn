@@ -26,7 +26,7 @@ const ROUND_WAIT = 0.95      # its moments at a Round Start wait for the round's
 const HINT = "A wild monster! Tap it to hunt it. The last hit takes its power."
 
 static func hint(ui) -> String:
-	if ui.profile == null or ui.profile.get("monster_hunted", false) or not Monster.here(ui.game):
+	if ui.profile == null or ui.profile.get("monster_hunted", false) or not Monster.here(ui.game) or Monster.watching(ui.game):
 		return ""
 	return HINT
 
@@ -58,7 +58,9 @@ class Kit:
 		var m = ui.game.monster
 		var move = Monster.next_move(m)
 		var out = "%s. A wild monster: it belongs to nobody and attacks both sides." % m["name"]
-		if m["state"] == "coming":
+		if Monster.watching(ui.game):
+			out += "\nIt holds back while the last stand is fought."
+		elif m["state"] == "coming":
 			out += "\nIt arrives at the start of Round %d." % int(m["arrives"])
 		else:
 			out += "\n%d of %d health. At each Round Start it attacks. Next: %s." % [int(m["hp"]), int(m["max"]), Monster.MOVES[move]]
@@ -68,14 +70,14 @@ class Kit:
 		out += "\nWhoever lands the last hit takes its power: %s" % power_text(ui.db, m["power"])
 		if int(m.get("gold", 0)) > 0:
 			out += "\nAlso worth %d gold if you win." % int(m["gold"])
-		if m["state"] == "here":
+		if m["state"] == "here" and not Monster.watching(ui.game):
 			out += "\nYou are hunting it. Press again to stop." if m["hunters"][ui.ME] else "\nPress to hunt it: your hits on the enemy Nexus land on it first."
 		return out
 
 	# A press: start or stop the hunt, which is free and shows nothing hidden. While a card waits for a target and may
 	# take the enemy Nexus, the press starts the hunt and picks the Nexus, so the hit lands on the monster.
 	static func press(ui):
-		if ui.watching or ui.game == null or not ui.held_move.is_empty() or not Monster.here(ui.game):
+		if ui.watching or ui.game == null or not ui.held_move.is_empty() or not Monster.here(ui.game) or Monster.watching(ui.game):
 			return
 		var nexus = ui.game.nexus_id(ui.FOE)
 		var picking = ui._is_target(nexus)
@@ -143,7 +145,7 @@ class Plate extends Control:
 		var info = Monsters.find(m["id"])
 		face = Vector2(float(info.get("face", [0.5, 0.2])[0]), float(info.get("face", [0.5, 0.2])[1]))
 		file = ui.db.art_file(str(m["card"]))
-		state = str(m["state"])
+		state = "watching" if Monster.watching(ui.game) and m["state"] != "slain" else str(m["state"])
 		hp = int(m["hp"])
 		move = Monster.next_move(m)
 		angry = Monster.angry_with(m)
@@ -200,7 +202,7 @@ class Plate extends Control:
 		queue_redraw()
 
 	func show_now():   # everything as the battle has it now
-		state = str(m["state"])
+		state = "watching" if Monster.watching(ui.game) and m["state"] != "slain" else str(m["state"])
 		move = Monster.next_move(m)
 		angry = Monster.angry_with(m)
 		bites = [Monster.bite(m, 0), Monster.bite(m, 1)]
@@ -219,7 +221,7 @@ class Plate extends Control:
 		var f = UITheme.ui_font(700, 1)
 		if f == null:
 			f = ThemeDB.fallback_font
-		var tint = Color(0.55, 0.58, 0.64) if state == "coming" else Color.WHITE.lerp(Color(2.0, 1.6, 1.4), flash)
+		var tint = Color(0.55, 0.58, 0.64) if state in ["coming", "watching"] else Color.WHITE.lerp(Color(2.0, 1.6, 1.4), flash)
 		var tall = size.y >= 150.0
 		var low = size.y < 80.0     # upright's strip: its marks stand among the words, not on the small picture
 		var pic = Rect2(4, 4, size.x - 8, size.y * 0.4) if tall else Rect2(4, 4, (size.y - 8) * (1.8 if low else 1.0), size.y - 8)
@@ -297,6 +299,10 @@ class Plate extends Control:
 	# Its next attack. Both sides take the same (what its anger adds is on its picture), so one number says it.
 	func _next(f: Font, at: Vector2, w: float, room: float, with_anger = false):
 		var fs = UITheme.fs(12)
+		if state == "watching":
+			Kit.line(self, f, "IT HOLDS BACK", at, w, fs, Color("#ffe9b0"))
+			_text("The last stand is yours alone.", at + Vector2(0, fs + 3), w, room)
+			return
 		var title = "NEXT: %s" % str(Monster.MOVES[move]).to_upper()
 		Kit.line(self, f, title, at, w, fs, Color("#ffe9b0"))
 		var words = Monster.says(move, min(bites[0], bites[1]))

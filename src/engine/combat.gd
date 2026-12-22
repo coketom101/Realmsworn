@@ -5,6 +5,7 @@ const Rng = preload("res://src/engine/rng.gd")
 const Effects = preload("res://src/engine/effects.gd")
 const Heroics = preload("res://src/engine/heroics.gd")
 const SmallLands = preload("res://src/engine/small_lands.gd")
+const LastStand = preload("res://src/engine/last_stand.gd")
 const BossGuard = preload("res://src/engine/boss_guard.gd")
 const Giant = preload("res://src/engine/giant.gd")
 const Timing = preload("res://src/engine/timing.gd")
@@ -100,6 +101,7 @@ var round_limit = 0
 # enemy flees. The battle ends with you as the winner (the run goes on) and `fled` true (no golden reward). 0 = never.
 var flee_round = 0
 var fled = false
+var stand_side = -1   # the side fighting its last stand's final round (src/engine/last_stand.gd), -1 = nobody
 var field = {}   # a living battlefield: lanes that burn, freeze or flood (src/engine/battlefield.gd); {} = plain ground
 var monster = {}   # a wild monster that attacks both sides (src/engine/monster.gd); {} = none
 var regalia = -1   # the Regalia (Aurenne): the player holding the crown, -1 while nobody has claimed it this battle
@@ -138,7 +140,7 @@ func kw_buffs_on() -> bool:
 # The copy has no history or log; its random numbers continue from the same state.
 const CLONE_FIELDS = ["players", "round_num", "priority", "phase", "winner", "attacks", "attacking_player", "stack", "passes",
 	"next_uid", "events", "choices", "sandbox", "max_effect_steps", "error", "first_attacker", "din", "season", "rules", "regalia", "round_limit",
-	"flee_round", "fled", "field", "monster"]
+	"flee_round", "fled", "field", "monster", "stand_side"]
 
 func clone():
 	var c = get_script().new(db, 1)
@@ -184,6 +186,7 @@ func setup(config):
 			"persist": _persist(s.get("persist", {})), "heart_shield": max(0, int(s.get("heart_shield", 0))),
 			"lead": _lead_kinds(s.get("lead", []))})
 		Heroics.setup(players[-1], s)
+		LastStand.setup(players[-1], s)
 		if s.has("purse"):   # the run's gold, for Bribes (small_lands.gd)
 			players[-1]["purse"] = max(0, int(s["purse"]))
 		Giant.setup(players[-1], s)
@@ -520,6 +523,11 @@ func equip_bonus(u, stat):
 	return card(u["equip"]).get(stat, 0) + (u.get("forge", 0) if stat == "power" else 0)
 
 func power_of(u):
+	var n = plain_power(u)
+	return LastStand.raised(self, u["owner"], n) if stand_side == u["owner"] else n   # a last stand's final round
+
+# Its Power before a last stand doubles it.
+func plain_power(u):
 	if u["frozen"]:
 		return 0
 	return max(0, u["power"] + u["power_temp"] + equip_bonus(u, "power") + _deep_bonus(u) + _gloom_bonus(u) + _stack_stat(u, "power") + _rule_power(u))
@@ -585,7 +593,8 @@ func ground_of(u) -> String:
 
 func base_strike(u):
 	if has_kw(u, "formidable"):
-		return 0 if u["frozen"] else max(0, health_of(u))
+		var n = 0 if u["frozen"] else max(0, health_of(u))
+		return LastStand.raised(self, u["owner"], n) if stand_side == u["owner"] else n
 	return power_of(u)
 
 # Gloom: +2|+0 while its owner's Nexus has 10 or less health (rules 4: or half its maximum, gloom_line).
@@ -2340,7 +2349,7 @@ func swap_stats(u, p):
 	u["damage"] = 0
 	u["power_temp"] = 0
 	u["health_temp"] = 0
-	u["power"] += hp - power_of(u)
+	u["power"] += hp - plain_power(u)
 	u["health"] += pw - health_of(u)
 	_count(p, "inverts", 1)
 	_log("%s is inverted (%d|%d)" % [card(u["card"])["name"], power_of(u), health_of(u)])
@@ -2889,6 +2898,8 @@ func damage_nexus(p, amount, noncombat = true, by = -1):
 		split = Giant.take(self, p, amount)
 		amount = split["core"] + split["tear"]
 	var dealt = min(max(0, amount), players[p]["nexus"])
+	if players[p].has("stand") and LastStand.unbreakable(self, p):
+		dealt = 0
 	# Girlfriend mode's Heart Shield (config side "heart_shield", src/progression/girlfriend_mode.gd): the first
 	# blow that would take this Nexus to 0 leaves it at 1 instead, once per shield.
 	if dealt > 0 and dealt >= players[p]["nexus"] and int(players[p].get("heart_shield", 0)) > 0:
@@ -2901,7 +2912,7 @@ func damage_nexus(p, amount, noncombat = true, by = -1):
 	# Ottoline's chained charges and Vosk's stacked Overclocks): on the lower Champions steps the other side's Nexus
 	# holds at 1 until that round, the Nexus twin of alt_win_round.
 	var hold_until = int(dial_rule(1 - p, "nexus_win_round", 0))
-	if dealt > 0 and dealt >= players[p]["nexus"] and round_num < hold_until:
+	if dealt > 0 and dealt >= players[p]["nexus"] and round_num < hold_until and stand_side != 1 - p:
 		dealt = players[p]["nexus"] - 1
 		if not players[p].get("nexus_held", false):
 			players[p]["nexus_held"] = true
@@ -3582,6 +3593,9 @@ func _settle():
 		priority = choices[0]["player"]
 	elif phase == "over":
 		choices.clear()
+	elif phase == "main" and stack.is_empty() and attacks.is_empty() and LastStand.due(self) != LastStand.NO_STAND:
+		_end_round()   # the fatal blow has landed and all that was going on is over: the final round starts now
+		_settle()
 
 # One champion of each kind (rules 2): while a champion is on your board, copies of it in your hand (any of its forms)
 # turn into its champion spell (CardDB.champion_spell_for; Champion's Echo if it has none yet). The spell, once cast,
@@ -4126,7 +4140,7 @@ func _sandbox(p, action):
 
 # Alternative victory conditions end the game through here.
 func declare_winner(p, reason):
-	if phase == "over":
+	if phase == "over" or (players[1 - p].has("stand") and stand_side != 1 - p and LastStand.saves(self, 1 - p)):
 		return
 	_store_legacy()
 	winner = p
@@ -4139,7 +4153,7 @@ func _check_winner():
 		return
 	var lost = []
 	for p in range(2):
-		lost.append(players[p]["nexus"] <= 0 or players[p]["decked"])
+		lost.append((players[p]["nexus"] <= 0 or players[p]["decked"]) and not LastStand.saves(self, p))
 	if lost[0] and lost[1]:
 		winner = 2
 	elif lost[0]:
@@ -4190,6 +4204,9 @@ func _call_recruit():
 func _start_round():
 	round_num += 1
 	var attacker = (round_num - 1 + first_attacker) % 2
+	var stand = LastStand.due(self)   # the final round of a last stand: that side attacks, whoever's round it was
+	if stand != LastStand.NO_STAND:
+		attacker = stand
 	passes = 0
 	phase = "main"
 	priority = attacker
@@ -4232,6 +4249,8 @@ func _start_round():
 			draw_card(p)
 			_count(p, "regalia_rounds", 1)
 		_grow_hand(p)
+	if stand != LastStand.NO_STAND:
+		LastStand.begin(self, stand)
 	# Bide (Wilmot): waiting cards count down and go off.
 	for p in range(2):
 		_tick_bide(p)
@@ -4314,6 +4333,8 @@ func _end_round():
 	if phase != "over" and flee_round > 0 and round_num >= flee_round:
 		fled = true
 		declare_winner(0, "the golden foe fled")
+	if phase != "over" and stand_side != -1:
+		declare_winner(1 - stand_side, "the last stand has fallen")
 	if phase != "over":
 		_start_round()
 

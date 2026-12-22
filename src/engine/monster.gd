@@ -7,6 +7,8 @@ extends RefCounted
 #    Nexus. Both sides can hunt it.
 #  - It turns on whoever hurt it most since its last attack: that side takes `rage` more.
 #  - It never finishes a fight itself: a Nexus it hits keeps at least 1 health.
+#  - In a last stand's final round (last_stand.gd) it holds back: it attacks nobody, and the side that must win now can't
+#    waste its hits on it.
 #  - Whoever lands the last hit takes its power for the rest of the battle (it works at once) and is paid `gold` for a
 #    win.
 # Attacks (MOVES): maul = the strongest unit of each side, sweep = every unit for half, slam = each Nexus,
@@ -41,8 +43,13 @@ static func here(c) -> bool:
 static func hunting(c, p: int) -> bool:
 	return here(c) and c.monster["hunters"][p]
 
+# A last stand's final round: the monster only watches.
+static func watching(c) -> bool:
+	return c.stand_side != -1
+
 static func can_hunt(c, p: int, on: bool) -> bool:
-	return here(c) and not c.phase in ["mulligan", "over"] and c.choices.is_empty() and c.monster["hunters"][p] != on
+	return here(c) and not c.phase in ["mulligan", "over"] and c.choices.is_empty() and c.monster["hunters"][p] != on \
+		and not (on and c.stand_side == p)
 
 static func hunt(c, p: int, on: bool) -> bool:
 	if not can_hunt(c, p, on):
@@ -80,6 +87,9 @@ static func says(move: String, n: int) -> String:
 
 static func round_start(c):
 	var m = c.monster
+	if watching(c):
+		m["hunters"][c.stand_side] = false
+		return
 	if m["state"] == "coming" and c.round_num >= int(m.get("arrives", 2)):
 		m["state"] = "here"
 		c.fx.append({"t": "monster_come", "name": m["name"], "hp": m["hp"]})

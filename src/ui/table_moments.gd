@@ -134,7 +134,14 @@ static func result_of(game, me) -> Dictionary:
 		line = "Fell in round %d. The enemy's Nexus had %d left." % [int(game.round_num), max(0, int(theirs["nexus"]))]
 	# feats the result screen shows as chips: a win without any damage to your Nexus is FLAWLESS
 	var feats = []
-	if win and int(mine.get("nexus_lost", 0)) == 0:
+	var stood = bool(mine["persist"].get("last_stand", false))   # it came to a last stand (src/engine/last_stand.gd)
+	if stood:
+		if win:
+			feats.append({"text": "LAST STAND", "sub": "Won in the final round"})
+			line = "Beaten, and still standing: won in the final round."
+		elif not draw:
+			line = "Your last stand fell. The enemy's Nexus had %d left." % max(0, int(theirs["nexus"]))
+	if win and not stood and int(mine.get("nexus_lost", 0)) == 0:
 		feats.append({"text": "FLAWLESS", "sub": ""})
 	if bool(game.get("fled")):   # a golden foe that got away (src/adventure/gilded.gd): no win, no loss
 		return {"title": "IT GOT AWAY", "line": "The golden foe fled at the end of round %d." % int(game.round_num), "win": true, "draw": false, "feats": [], "fled": true}

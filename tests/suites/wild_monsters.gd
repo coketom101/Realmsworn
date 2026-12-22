@@ -423,3 +423,23 @@ func test_the_stops_preview():
 		check(m["name"].to_upper() in v.find_child("MonsterCaption", true, false).text, "%s introduces itself" % m["id"])
 		v.free()
 	completed = true
+
+# The final round of a last stand (last_stand.gd): the monster holds back, and hits meant for the enemy are not lost on it.
+func test_it_holds_back_in_a_last_stand():
+	var g = beast_game({"moves": ["maul"]})
+	g.players[0]["stand"] = {"state": "ready", "might": 1.5}
+	next_round(g)
+	var u = runner.put(g, 0, "base:recruit")
+	u["health"] = 9
+	check(g.apply({"type": "hunt", "player": 0, "on": true}), "you hunt it")
+	g.damage_nexus(0, 999)
+	g._check_winner()
+	g._settle()
+	check(g.stand_side == 0 and g.phase == "main", "the final round")
+	check(int(u["damage"]) == 0 and int(g.monster["turn"]) == 0, "the monster attacks nobody")
+	check(not Monster.hunting(g, 0) and not g.apply({"type": "hunt", "player": 0, "on": true}), "your hits go for the enemy now")
+	var hp = int(g.monster["hp"])
+	var was = g.players[1]["nexus"]
+	g.damage_nexus(1, 5, true, 0)
+	check(int(g.monster["hp"]) == hp and g.players[1]["nexus"] < was, "the enemy Nexus takes them")
+	completed = true

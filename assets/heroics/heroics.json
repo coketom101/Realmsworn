@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "about": "Ultimates and Chains (src/engine/heroics.gd). A champion's Ultimate is the core of its playstyle plus a twist of its region; upgrades: what it can gain after a mid-boss (any champion, or one playstyle). guard: a boss's guard bar (src/engine/boss_guard.gd). timing: what a well-timed tap is worth on a blow, [percent, at least] (src/engine/timing.gd).",
+ "about": "Ultimates and Chains (src/engine/heroics.gd). A champion's Ultimate is the core of its playstyle plus a twist of its region; upgrades: what it can gain after a mid-boss (any champion, or one playstyle). guard: a boss's guard bar (src/engine/boss_guard.gd). last_stand: the final round once an adventure (src/engine/last_stand.gd): might = how many times over your Power and damage count, champion = your champion takes the field, draw = extra cards. timing: what a well-timed tap is worth on a blow, [percent, at least] (src/engine/timing.gd).",
  "need": 100,
  "always": {"round_start": 8, "champion_levels_up": 20},
  "cores": {
@@ -65,6 +65,7 @@
  ],
  "timing": {"good": [10, 1], "perfect": [25, 2]},
  "guard": {"boss": 8, "midboss": 6, "hit_percent": 8, "hit_min": 4, "ultimate": 3, "more": 2},
+ "last_stand": {"might": 1.5, "champion": true, "draw": 1},
  "upgrades": {
   "any": [
    {"id": "short_fuse", "art": "base:power_loose_sparks", "name": "Short Fuse", "text": "It needs a quarter less charge.", "need_percent": -25},

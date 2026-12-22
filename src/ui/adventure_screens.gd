@@ -987,9 +987,12 @@ func show_defeated():
 	var n = run().current_node()
 	var left = int(run().state.get("revives", 0))
 	var text = "Your Nexus fell. Spend a revive to fight this battle again from the start (your Nexus health is as it was before the battle), or end the adventure."
+	var stand = run().state.get("last_stand", {})
 	var cps = run().checkpoints_left()
 	if run().state.has("world"):
 		text = "Your Nexus fell. Spend a revive to fight this battle again, go back to the checkpoint at the start of this chapter (with the deck, Nexus and gold you had then), or end the world adventure. Chapter rewards you banked are kept either way."
+	if not stand.is_empty() and not stand.get("won", false) and not stand.get("told", false):   # it fell in this very battle
+		text = text.replace("Your Nexus fell.", "Your last stand fell; there is one in an adventure.")
 	var box = _scene(main, n.get("name", "Battle"), text, "champion", "defeat", true)
 	var wins = int(run().state.get("stats", {}).get("wins", 0))
 	if wins > 0:   # how far the road has come, as a reason to revive

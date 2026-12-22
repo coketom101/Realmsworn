@@ -69,13 +69,14 @@ const HeroPanel = preload("res://src/ui/hero_panel.gd")
 const UltimateUI = preload("res://src/ui/ultimate_ui.gd")
 const GuardUI = preload("res://src/ui/guard_ui.gd")
 const SmallLandsUI = preload("res://src/ui/small_lands_ui.gd")
+const GiantUI = preload("res://src/ui/giant_ui.gd")
 
 # A side's hero (hero_panel.gd): painting, name plate, Nexus gem.
 func _hero(box, side, height, wide = Main.LEFT_W) -> Control:
 	var tint = Color("#5aa2ff") if side == ui.ME else Color("#ff6a5a")
 	if side == ui.FOE and int(ui.game.flee_round) > 0:
 		tint = Color("#ffd264")   # a golden foe (src/adventure/gilded.gd)
-	var h = HeroPanel.new().setup(ui.db.art_file(hero_face(side)), tint, plate_acting(side), side == ui.FOE)
+	var h = HeroPanel.new().setup(hero_art(side), tint, plate_acting(side), side == ui.FOE)
 	h.name = "Hero%d" % side
 	h.custom_minimum_size = Vector2(wide, height)
 	box.add_child(h)
@@ -151,6 +152,12 @@ func _guard(h, side, wide):
 		if e is InputEventMouseButton and e.pressed:
 			ui._on_inspect(text))
 	ui.guard_widgets[side] = bar
+
+# The painting that stands for a side: a giant boss's own (src/ui/giant_ui.gd), else its leading card's.
+func hero_art(side) -> String:
+	var g = ui.game.players[side].get("giant", {})
+	var own = GiantUI.art(g["id"]) if not g.is_empty() else ""
+	return own if own != "" else ui.db.art_file(hero_face(side))
 
 # The card whose painting stands for a side (HeroPanel.face); who leads each side is worked out once a battle.
 var _leads = {}
@@ -498,6 +505,10 @@ func _enemy_hand(box):
 	var n = ui.game.players[ui.FOE]["hand"].size()
 	var step = 34.0
 	var left = (_table_w() - (58 + step * max(0, n - 1))) / 2.0
+	if ui.game.players[ui.FOE].has("giant") and not Main.UITheme.upright:   # a giant's plates stand in the middle: its hand to their left
+		var room = (_table_w() - GiantUI.row_width(ui.game.players[ui.FOE]["giant"]["parts"].size())) / 2.0 - 12.0
+		step = clampf((room - 58.0 - 8.0) / max(1, n - 1), 4.0, 34.0)
+		left = 8.0
 	strip.tooltip_text = "Enemy hand: %d card(s)" % n
 	for i in range(n):
 		var w = Main.CardWidget.new()
@@ -1401,6 +1412,7 @@ func _refresh():
 	ui.nexus_widgets = [null, null]
 	ui.hero_widgets = [null, null]
 	ui.guard_widgets = [null, null]
+	ui.giant_widgets = {}
 	ui.ult_widgets = [null, null]
 	ui.hand_widgets = []
 	ui.choice_widgets = []
@@ -1434,6 +1446,7 @@ func _refresh():
 	bt.slot = ui.BOARD_CARD
 	ui.screen_root.add_child(bt)
 	ui.screen_root.move_child(bt, 0)
+	_giant(bt)
 	_build_overlays()
 	if ui.battle_menu_open and is_same(ui.battle_menu_game, ui.game):
 		_add_battle_menu()   # over everything else on the table
@@ -1487,6 +1500,19 @@ func _prefetch_fx(g):
 	for kw in kws:
 		els.append(Painted.own_painting({"id": kw}))
 	Painted.prefetch(els, 0.75, 3)
+
+# A giant boss (src/ui/giant_ui.gd): its painting under the table's glass, its parts' plates along the top.
+func _giant(table_glass):
+	var g = ui.game.players[ui.FOE].get("giant", {})
+	if g.is_empty():
+		return
+	table_glass.clear = true
+	var painting = GiantUI.Painting.new().setup(ui, str(g["id"]), g)
+	ui.screen_root.add_child(painting)
+	ui.screen_root.move_child(painting, 0)
+	var row = GiantUI.Row.new().setup(ui, ui.enemy_hand_strip, ui.screen_root.find_child("BattleBar", true, false), ui.screen_root.find_child("UprightRoom", true, false))
+	ui.screen_root.add_child(row)
+	ui.giant_widgets = {"painting": painting, "row": row}
 
 # The sideways battle: the side columns (menu, Nexus gems, your deck and plate | the enemy's deck, mana and the
 # dial) either side of the table, the hand under the table.
@@ -1723,6 +1749,13 @@ func _fold_info_chips(bar, rest_box, rest):
 		if c != rest_box:
 			others += c.get_combined_minimum_size().x + 8.0
 	var room = ui._content_w() - others - 8.0
+	if ui.game.players[ui.FOE].has("giant") and not Main.UITheme.upright:   # its parts' plates stand in the bar's middle (giant_ui.gd)
+		var after = 0.0
+		for c in bar.get_children():
+			if c.get_index() > rest_box.get_index():
+				after += c.get_combined_minimum_size().x + 8.0
+		var plates_end = Main.LEFT_W + 10.0 + (_table_w() + GiantUI.row_width(ui.game.players[ui.FOE]["giant"]["parts"].size())) / 2.0
+		room = min(room, ui._content_w() - after - plates_end - 16.0)
 	var plate = bar.get_node_or_null("SidePlate%d" % ui.FOE)
 	if need > room and plate != null and plate.custom_minimum_size.x > FOE_PLATE_LEAST:
 		var give = min(need - room, plate.custom_minimum_size.x - FOE_PLATE_LEAST)   # the enemy's plate gives room first
@@ -2352,7 +2385,7 @@ func _plan_fx(old_rects, stale = null):
 	var more = {"hand": ui.hand_widgets.duplicate(), "mana": ui.mana_widgets.duplicate(), "token": ui.token_widgets.duplicate(), "deck_nodes": ui.deck_piles.duplicate(),
 		"sfx": ui.sfx, "keyword": _fx_keyword, "banner": ui.result_banner, "flawless_reward": _flawless_text(),
 		"lands": lands, "land_rects": ui._land_rects.duplicate(), "mulligan_out": ui._mulligan_out.duplicate(), "mulligan_keep": ui._mulligan_keep.duplicate(), "foe_hand_node": ui.enemy_hand_strip,
-		"ult": ui.ult_widgets.duplicate(), "heroes": ui.hero_widgets.duplicate(), "guards": ui.guard_widgets.duplicate(), "ult_faces": [ui.db.art_file(hero_face(ui.ME)), ui.db.art_file(hero_face(ui.FOE))], "leads": [ui.db.champion_root(hero_face(ui.ME)), ui.db.champion_root(hero_face(ui.FOE))], "redraw_sounds": ui.redraw_sounds.duplicate(), "stack": ui.stack_view, "new_lands": new_lands}
+		"ult": ui.ult_widgets.duplicate(), "heroes": ui.hero_widgets.duplicate(), "guards": ui.guard_widgets.duplicate(), "giants": [{}, {}] if ui.ME != 0 or ui.giant_widgets.is_empty() else [{}, ui.giant_widgets.duplicate()], "ult_faces": [hero_art(ui.ME), hero_art(ui.FOE)], "leads": [ui.db.champion_root(hero_face(ui.ME)), ui.db.champion_root(hero_face(ui.FOE))], "redraw_sounds": ui.redraw_sounds.duplicate(), "stack": ui.stack_view, "new_lands": new_lands}
 	if not new_lands.is_empty():
 		var land_end = Main.BattleFx.landmarks_end(ui.last_fx_plan, new_lands)
 		ui.fx_end_ms = max(ui.fx_end_ms, Time.get_ticks_msec() + int(land_end / clamp(Main.BattleFx.speed, 0.25, 8.0) * 1000.0))

@@ -73,7 +73,7 @@ static func take(c, p: int, amount: int) -> Dictionary:
 		out["part"] = min(amount, int(part["hp"]))
 		out["core"] = amount - out["part"]
 		part["hp"] = int(part["hp"]) - out["part"]
-		c.fx.append({"t": "part_hit", "p": p, "part": i, "amount": out["part"], "left": part["hp"], "max": part["max"]})
+		c.fx.append({"t": "part_hit", "p": p, "part": i, "amount": out["part"], "left": part["hp"], "max": part["max"], "name": part["name"]})
 		c._log("P%d: %s took %d damage" % [p, part["name"], out["part"]])
 		if int(part["hp"]) <= 0:
 			out["tear"] = _break(c, p, i)
@@ -93,7 +93,7 @@ static func _break(c, p: int, i: int) -> int:
 		var store = c.players[1 - p]["persist"]["counters"]
 		store["gold_won"] = int(store.get("gold_won", 0)) + gold
 	c._count(1 - p, "parts_broken", 1)
-	c.fx.append({"t": "part_break", "p": p, "part": i})
+	c.fx.append({"t": "part_break", "p": p, "part": i, "name": part["name"]})
 	c._log("P%d: %s broken! Its power is gone" % [p, part["name"]])
 	if standing(g).is_empty():
 		c.fx.append({"t": "giant_topple", "p": p})

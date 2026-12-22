@@ -45,7 +45,7 @@ static func entries(db, before: Dictionary, after: Dictionary, events: Array) ->
 				var src = card_of.call(e.get("src", ""))
 				var side = side_of.call(e.get("src", ""))
 				if e.has("nexus"):
-					struck_nexus[int(e["nexus"])] += int(e.get("amount", 0))
+					struck_nexus[int(e["nexus"])] += int(e.get("amount", 0))   # what a giant's part took of it comes off at "part_hit"
 					out.append({"round": rnd, "side": side, "card": src, "kind": "nexus",
 						"text": "%s hit the %s Nexus for %d" % [whose.call(side, src), "enemy" if side == 0 else "your", int(e.get("amount", 0))]})
 				elif int(e.get("amount", 0)) > 0:
@@ -56,6 +56,13 @@ static func entries(db, before: Dictionary, after: Dictionary, events: Array) ->
 					"text": "%s levelled up" % whose.call(int(e.get("p", 0)), e["card"])})
 			"ultimate":
 				out.append({"round": rnd, "side": int(e["p"]), "card": str(e["card"]), "kind": "ultimate", "text": "Ultimate: %s" % e["name"]})
+			"part_hit":
+				struck_nexus[int(e["p"])] -= int(e["amount"])
+				out.append({"round": rnd, "side": 1 - int(e["p"]), "card": "", "kind": "nexus", "text": "%s took %d (%d left)" % [str(e.get("name", "A part")), int(e["amount"]), int(e["left"])]})
+			"part_break":
+				out.append({"round": rnd, "side": 1 - int(e["p"]), "card": "", "kind": "ultimate", "text": "%s broken: its power is gone" % str(e.get("name", "A part"))})
+			"giant_topple":
+				out.append({"round": rnd, "side": 1 - int(e["p"]), "card": "", "kind": "ultimate", "text": "The giant is toppled"})
 			"guard_break":
 				out.append({"round": rnd, "side": 1 - int(e["p"]), "card": "", "kind": "ultimate", "text": "%s guard broken" % ("The enemy's" if int(e["p"]) == 1 else "Your")})
 			"champion_call":

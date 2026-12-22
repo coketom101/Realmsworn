@@ -16,6 +16,8 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "art"))
+from giant_art import SPOTS  # noqa: E402  (where each part sits in the painting)
 from powers3_lib import ab, dmg, heal, kw, op, perm, summon, temp, ROOT, write_json  # noqa: E402
 
 GIANTS_FILE = "assets/giants/giants.json"
@@ -25,6 +27,9 @@ POWERS_FILE = "content/base/powers/giants.json"
 # gold = paid per broken part after a win, chance = percent of fitting runs that meet a giant, difficulty = the
 # easiest road that has them, wins = the battles a new player has won first.
 NUMBERS = {"tear": 50, "wear": 2, "gold": 15, "chance": 70, "difficulty": 2, "wins": 2}
+
+
+LOWEST = 0.5   # a part's aim mark stands no lower in the painting: your half of the table starts there
 
 
 def later(n):
@@ -108,7 +113,7 @@ def giants():
     out = []
     for key, name, regions, about, parts in GIANTS:
         out.append({"id": key, "name": name, "regions": regions, "about": about,
-                    "parts": [dict([("id", k), ("name", n), ("power", power_id(key, k)), ("share", share)] + ([("plating", plating)] if plating else []))
+                    "parts": [dict([("id", k), ("name", n), ("power", power_id(key, k)), ("share", share), ("spot", [SPOTS[key][k][0], min(LOWEST, SPOTS[key][k][1])])] + ([("plating", plating)] if plating else []))
                               for k, n, share, plating, _t, _a in parts]})
     return {"schema_version": 1, "about": "Giant bosses, written by tools/giants_batch1.py (src/engine/giant.gd, src/adventure/giants.gd).",
             "numbers": NUMBERS, "giants": out}

@@ -24,20 +24,32 @@
      "id": "ram",
      "name": "The Ram Horn",
      "power": "base:giant_karghul_ram",
-     "share": 22
+     "share": 22,
+     "spot": [
+      0.17,
+      0.28
+     ]
     },
     {
      "id": "tower",
      "name": "The Chained Tower",
      "power": "base:giant_karghul_tower",
      "share": 26,
+     "spot": [
+      0.73,
+      0.2
+     ],
      "plating": 2
     },
     {
      "id": "drums",
      "name": "The Thunder Drums",
      "power": "base:giant_karghul_drums",
-     "share": 20
+     "share": 20,
+     "spot": [
+      0.5,
+      0.5
+     ]
     }
    ]
   },
@@ -56,19 +68,31 @@
      "name": "The Iron Gate",
      "power": "base:giant_ninth_wall_gate",
      "share": 28,
+     "spot": [
+      0.51,
+      0.47
+     ],
      "plating": 3
     },
     {
      "id": "ballista",
      "name": "The Great Ballista",
      "power": "base:giant_ninth_wall_ballista",
-     "share": 20
+     "share": 20,
+     "spot": [
+      0.17,
+      0.2
+     ]
     },
     {
      "id": "barracks",
      "name": "The Barracks",
      "power": "base:giant_ninth_wall_barracks",
-     "share": 22
+     "share": 22,
+     "spot": [
+      0.78,
+      0.26
+     ]
     }
    ]
   },
@@ -85,19 +109,31 @@
      "name": "The Ice Mantle",
      "power": "base:giant_hrimnar_mantle",
      "share": 28,
+     "spot": [
+      0.78,
+      0.42
+     ],
      "plating": 3
     },
     {
      "id": "fist",
      "name": "The Frozen Fist",
      "power": "base:giant_hrimnar_fist",
-     "share": 22
+     "share": 22,
+     "spot": [
+      0.16,
+      0.25
+     ]
     },
     {
      "id": "crown",
      "name": "The Blizzard Crown",
      "power": "base:giant_hrimnar_crown",
-     "share": 20
+     "share": 20,
+     "spot": [
+      0.49,
+      0.14
+     ]
     }
    ]
   },
@@ -115,19 +151,31 @@
      "id": "piston",
      "name": "The Piston Arm",
      "power": "base:giant_thunderworks_piston",
-     "share": 24
+     "share": 24,
+     "spot": [
+      0.2,
+      0.28
+     ]
     },
     {
      "id": "boiler",
      "name": "The Boiler",
      "power": "base:giant_thunderworks_boiler",
-     "share": 20
+     "share": 20,
+     "spot": [
+      0.51,
+      0.38
+     ]
     },
     {
      "id": "line",
      "name": "The Endless Belt",
      "power": "base:giant_thunderworks_line",
-     "share": 24
+     "share": 24,
+     "spot": [
+      0.84,
+      0.33
+     ]
     }
    ]
   },
@@ -144,20 +192,32 @@
      "id": "jaw",
      "name": "The Molten Jaw",
      "power": "base:giant_cindermaw_jaw",
-     "share": 24
+     "share": 24,
+     "spot": [
+      0.51,
+      0.24
+     ]
     },
     {
      "id": "hide",
      "name": "The Obsidian Hide",
      "power": "base:giant_cindermaw_hide",
      "share": 28,
+     "spot": [
+      0.73,
+      0.36
+     ],
      "plating": 3
     },
     {
      "id": "embers",
      "name": "The Ember Vents",
      "power": "base:giant_cindermaw_embers",
-     "share": 18
+     "share": 18,
+     "spot": [
+      0.29,
+      0.22
+     ]
     }
    ]
   },
@@ -175,19 +235,31 @@
      "id": "hand",
      "name": "The Root Hand",
      "power": "base:giant_mirefather_hand",
-     "share": 22
+     "share": 22,
+     "spot": [
+      0.22,
+      0.5
+     ]
     },
     {
      "id": "lantern",
      "name": "The Lantern Eye",
      "power": "base:giant_mirefather_lantern",
-     "share": 20
+     "share": 20,
+     "spot": [
+      0.49,
+      0.2
+     ]
     },
     {
      "id": "belly",
      "name": "The Bog Belly",
      "power": "base:giant_mirefather_belly",
      "share": 26,
+     "spot": [
+      0.8,
+      0.5
+     ],
      "plating": 2
     }
    ]
@@ -205,20 +277,32 @@
      "id": "claw",
      "name": "The Crusher Claw",
      "power": "base:giant_reef_claw",
-     "share": 22
+     "share": 22,
+     "spot": [
+      0.16,
+      0.35
+     ]
     },
     {
      "id": "shell",
      "name": "The Coral Shell",
      "power": "base:giant_reef_shell",
      "share": 30,
+     "spot": [
+      0.48,
+      0.22
+     ],
      "plating": 4
     },
     {
      "id": "siphon",
      "name": "The Tide Siphon",
      "power": "base:giant_reef_siphon",
-     "share": 20
+     "share": 20,
+     "spot": [
+      0.87,
+      0.22
+     ]
     }
    ]
   },
@@ -235,20 +319,32 @@
      "id": "hand",
      "name": "The Raised Hand",
      "power": "base:giant_oromel_hand",
-     "share": 24
+     "share": 24,
+     "spot": [
+      0.14,
+      0.22
+     ]
     },
     {
      "id": "mantle",
      "name": "The Star Mantle",
      "power": "base:giant_oromel_mantle",
      "share": 26,
+     "spot": [
+      0.6,
+      0.5
+     ],
      "plating": 2
     },
     {
      "id": "sky",
      "name": "The Falling Sky",
      "power": "base:giant_oromel_sky",
-     "share": 20
+     "share": 20,
+     "spot": [
+      0.85,
+      0.22
+     ]
     }
    ]
   },
@@ -265,20 +361,32 @@
      "id": "arms",
      "name": "The Thorn Arms",
      "power": "base:giant_briar_arms",
-     "share": 22
+     "share": 22,
+     "spot": [
+      0.14,
+      0.32
+     ]
     },
     {
      "id": "bark",
      "name": "The Old Bark",
      "power": "base:giant_briar_bark",
      "share": 28,
+     "spot": [
+      0.5,
+      0.3
+     ],
      "plating": 3
     },
     {
      "id": "seeds",
      "name": "The Seed Crown",
      "power": "base:giant_briar_seeds",
-     "share": 20
+     "share": 20,
+     "spot": [
+      0.86,
+      0.17
+     ]
     }
    ]
   },
@@ -294,20 +402,32 @@
      "id": "fist",
      "name": "The Stone Fist",
      "power": "base:giant_colossus_fist",
-     "share": 24
+     "share": 24,
+     "spot": [
+      0.14,
+      0.42
+     ]
     },
     {
      "id": "shield",
      "name": "The Sunken Shield",
      "power": "base:giant_colossus_shield",
      "share": 28,
+     "spot": [
+      0.88,
+      0.5
+     ],
      "plating": 3
     },
     {
      "id": "eye",
      "name": "The Burning Eye",
      "power": "base:giant_colossus_eye",
-     "share": 18
+     "share": 18,
+     "spot": [
+      0.48,
+      0.22
+     ]
     }
    ]
   },
@@ -321,20 +441,32 @@
      "id": "hand",
      "name": "The Grave Hand",
      "power": "base:giant_marrowgant_hand",
-     "share": 22
+     "share": 22,
+     "spot": [
+      0.2,
+      0.3
+     ]
     },
     {
      "id": "cage",
      "name": "The Rib Cage",
      "power": "base:giant_marrowgant_cage",
      "share": 24,
+     "spot": [
+      0.78,
+      0.5
+     ],
      "plating": 2
     },
     {
      "id": "skull",
      "name": "The Crowned Skull",
      "power": "base:giant_marrowgant_skull",
-     "share": 20
+     "share": 20,
+     "spot": [
+      0.5,
+      0.2
+     ]
     }
    ]
   },
@@ -348,20 +480,32 @@
      "id": "hand",
      "name": "The Thunder Hand",
      "power": "base:giant_vorthun_hand",
-     "share": 22
+     "share": 22,
+     "spot": [
+      0.17,
+      0.42
+     ]
     },
     {
      "id": "cloak",
      "name": "The Cloud Cloak",
      "power": "base:giant_vorthun_cloak",
      "share": 24,
+     "spot": [
+      0.78,
+      0.4
+     ],
      "plating": 2
     },
     {
      "id": "eye",
      "name": "The Storm Eye",
      "power": "base:giant_vorthun_eye",
-     "share": 20
+     "share": 20,
+     "spot": [
+      0.5,
+      0.2
+     ]
     }
    ]
   }

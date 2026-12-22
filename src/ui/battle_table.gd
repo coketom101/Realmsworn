@@ -8,6 +8,7 @@ const UITheme = preload("res://src/ui/ui_theme.gd")
 
 var parts = {}      # "foe_back", "foe_lane", "my_lane", "my_back", "line": the table's controls (main._build_table)
 var phone = false
+var clear = false     # a giant boss stands behind the enemy's half (src/ui/giant_ui.gd): the glass there lets it show
 var turn_glow = 0.0   # 0..1: your back row glows while it is your move
 var slot = Vector2.ZERO   # a back-row tile's size (main.BOARD_CARD), for the empty rows' card places
 
@@ -100,7 +101,7 @@ func _pane(r: Rect2, cy: float, foe: Color, mine: Color):
 		if y < r.position.y or y > r.end.y:
 			continue
 		for low in ([false, true] if is_equal_approx(y, cy) else [y > cy]):   # the colours change over at the line
-			var c = glass
+			var c = Color(glass, 0.2) if clear and not low else glass
 			var near = clampf(1.0 - absf(y - cy) / max(1.0, reach), 0.0, 1.0)
 			c = c.blend(Color(mine, 0.26 * near) if low else Color(foe, 0.24 * near))
 			c = c.blend(Color(LIGHT, 0.13 * clampf(1.0 - absf(y - cy) / SEAM, 0.0, 1.0)))

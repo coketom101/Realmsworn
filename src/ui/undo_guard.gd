@@ -1,7 +1,7 @@
 extends RefCounted
 # Take back (no UI, tested): the one-step undo adventures allow. A move can be taken back only while it revealed
 # nothing and the opponent has not answered it:
-#   - it is your own last move (only passes, by either side, may have followed it);
+#   - it is your own last move (only passes, by either side, or taking aim at a giant's part may have followed it);
 #   - since it, nothing hidden came out: the random stream is where it was, both decks are as they were and the
 #     enemy hand has not changed (no draws, no random picks, no enemy plays).
 # Mulligans can never be taken back. Taking a move back rebuilds the battle from its seed without that move
@@ -29,7 +29,7 @@ static func safe_index(game, marked, me) -> int:
 	if int(a.get("player", -1)) != me or str(a.get("type", "")) in ["mulligan", "sandbox"]:
 		return -1
 	for j in range(i + 1, h.size()):
-		if str(h[j].get("type", "")) != "pass":
+		if not str(h[j].get("type", "")) in ["pass", "aim"]:
 			return -1
 	if signature(game, me) != str(marked.get("sig", "")):
 		return -1

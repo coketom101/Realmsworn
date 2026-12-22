@@ -2725,6 +2725,12 @@ func update_backdrop():
 		# battle's region or adventure); with paintings off it stands in the night sky as before
 		if background != null:
 			background.set_mood("nebula")
+		var giant = game.players[FOE].get("giant", {})   # a giant boss stands there itself (src/ui/giant_ui.gd)
+		var its_art = ArtFolder.find("giants", giant["id"]) if not giant.is_empty() and not UITheme.upright else ""
+		backdrop.set_mood("giant" if its_art != "" else "battle")
+		if its_art != "":
+			backdrop.show_picture(its_art)
+			return
 		backdrop.show_picture(backgrounds.pick(backdrop_context()).get("path", "") if on else "", BATTLE_PAINTING_W)
 		return
 	if screen == "constellation":
@@ -3051,6 +3057,7 @@ var nexus_widgets = [null, null]
 var ult_widgets = [null, null]   # the Ultimate buttons (src/ui/ultimate_ui.gd)
 var hero_widgets = [null, null]   # both heroes' paintings (hero_panel.gd)
 var guard_widgets = [null, null]   # a boss's guard bar (src/ui/guard_ui.gd)
+var giant_widgets = {}   # a giant boss's painting and plates (src/ui/giant_ui.gd)
 var board_rows = [null, null]   # each side's back row (units not in the fight)
 var lane_rows = [null, null]    # each side's attack lane, meeting at the centre line
 var unit_drag = {}      # a board unit being dragged into or out of the lane: {uid, side, w, at, grab, dragging}

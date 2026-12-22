@@ -1291,6 +1291,8 @@ func screenshot_setup(scenario):
 				ui.profile["journeys"] = {sid: {"done": [0]}}
 			ui.menus.champion_tab = "showroom"
 			ui.menus.show_champions(sid)
+		"dark_map", "dark_place", "dark_next", "dark_all", "dark_heart", "dark_freed_place", "dark_story", "dark_dawn", "dark_run", "dark_battle", "dark_end":
+			dark_shot(scenario)   # the Encroaching Dark (src/ui/dark_ui.gd)
 		"champion_deck", "champion_looks", "champion_marks":
 			ui.progression.add_xp("base:champ_veyra", 2500)
 			ui.menus.champion_tab = scenario.trim_prefix("champion_")
@@ -2055,3 +2057,43 @@ func _mission_shot(what: String):
 	g.fx.clear()
 	ui.fx_seen = 0
 	ui._refresh()
+
+# The Encroaching Dark a few weeks in: three places held at three depths, one reached for, two freed.
+func dark_shot(scenario):
+	var Dark = Main.EncroachingDark
+	ui.dark_live = true
+	ui.progression.add_xp("base:champ_veyra", 2500)
+	ui.profile["last_champion"] = "base:champ_veyra"
+	ui.profile["adventures"]["won"] = 30
+	ui.saves.delete_run(ui.PROFILE)
+	var pool = Dark.data()["curses"]
+	ui.profile["dark"] = {"chapter": 1, "runs": 20, "tick": 1, "next": "crimson_reach", "seed": 7, "broken": 5 if scenario == "dark_heart" else 2,
+		"hearts": 0, "rest": 0, "warded": {}, "news": [], "held": {"frostmere": {"wins": 2, "age": 4, "curses": [pool[0], pool[1]], "since": 4},
+		"gearhaven": {"wins": 1, "age": 2, "curses": [pool[2], pool[3]], "since": 9}, "hollowfen": {"wins": 0, "age": 0, "curses": [pool[4], pool[5]], "since": 17}},
+		"freed": {"saltspire": {"times": 2, "rank": 2, "until": 30}, "starweald": {"times": 1, "rank": 1, "until": 18}}}
+	var s = ui.profile["dark"]
+	var world = ui.menus.world_map()
+	match scenario:
+		"dark_story":
+			s["news"] = [{"t": "fell", "place": "hollowfen"}]
+		"dark_dawn":
+			s["news"] = [{"t": "freed", "place": "saltspire", "rank": 1}]
+		"dark_run", "dark_battle", "dark_end":
+			var aid = ui.db.adventures.keys().filter(func(a): return Dark.WorldMaps.place_of(a, ui.db.adventures[a])["place"] == "frostmere" and not ui.db.adventures[a].get("nightmare", false))
+			ui.start_adventure(aid[0], "base:champ_veyra", 5)
+			if scenario == "dark_battle":
+				ui.run.enter_node(ui.run.available_nodes()[0])
+				while ui.run.state["status"] == "reward":
+					ui.run.choose_reward(0)
+				ui.run.enter_node(ui.run.available_nodes()[0])
+				ui.show_run()
+			elif scenario == "dark_end":
+				ui.run.state["status"] = "won"
+				ui.show_run()
+			return
+	world.open("base:champ_veyra")
+	match scenario:
+		"dark_place", "dark_next", "dark_freed_place":
+			world.open_place({"dark_place": "frostmere", "dark_next": "crimson_reach", "dark_freed_place": "saltspire"}[scenario])
+		"dark_all", "dark_heart":
+			world.open_place("~dark")

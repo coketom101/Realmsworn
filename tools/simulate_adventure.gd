@@ -64,6 +64,9 @@ extends SceneTree
 # "engage" prints, per stop type, how close battles came (your Nexus low point as a share of the start, battles that
 # took you under half or a quarter, gross Nexus damage taken) and how many real choices you had (priority steps with
 # two or more different cards to play); tools/engagement_check.py reads these lines.
+# "dark=0|1|2" plays the road as the Encroaching Dark holds it at Dusk, Night or Midnight (src/progression/encroaching_dark.gd;
+# its curses change with the seed, or dark_curse=<power id> after it for just that one). "dawn=1|2" gives each champion the perk of its own land at that rank.
+const EncroachingDark = preload("res://src/progression/encroaching_dark.gd")
 const CampFusion = preload("res://src/adventure/camp_fusion.gd")
 const CardDB = preload("res://src/engine/card_db.gd")
 const Combat = preload("res://src/engine/combat.gd")
@@ -83,6 +86,19 @@ const MapHunter = preload("res://src/adventure/map_hunter.gd")
 const Giants = preload("res://src/adventure/giants.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
 const LivingGround = preload("res://src/adventure/living_ground.gd")
+
+func _go_dark(run, level, run_seed):
+	var pool = EncroachingDark.data()["curses"]
+	var at = int(run_seed) % pool.size()
+	var age = level * EncroachingDark.num("deepen_every")
+	var profile = {"dark": {"chapter": 1, "runs": 1, "rest": 0, "held": {"frostmere": {"wins": 0, "age": age, "curses": [pool[at], pool[(at + 3) % pool.size()]]}}}}
+	run.state["dark"] = EncroachingDark.terms(run.db, profile, "frostmere")
+
+func _add_dawn(run, rank):
+	var freed = {}
+	for p in EncroachingDark.all_places():
+		freed[p["id"]] = {"times": rank, "rank": rank, "until": 0}
+	run.state["lasting"] = EncroachingDark.perks_of(run.db, {"dark": {"freed": freed}}, [str(run.state.get("champion_id", ""))])
 
 # The taps of a simulated player for the fight about to start: seeded by the battle, so sweeps repeat exactly.
 func _taps(g, args) -> Array:
@@ -379,6 +395,13 @@ func _initialize():
 			run.state["enemy_strength"] = enemy_strength
 			if not dials.is_empty():
 				run.state["power_dials"] = dials
+			for a in args:
+				if a.begins_with("dark="):   # a road the Encroaching Dark holds
+					_go_dark(run, int(a.substr(5)), run_seed)
+				elif a.begins_with("dark_curse=") and run.state.has("dark"):   # after dark=: just this curse
+					run.state["dark"]["curses"] = [a.substr(11)]
+				elif a.begins_with("dawn="):   # with the dawn perk of the champion's own land, at this rank
+					_add_dawn(run, int(a.substr(5)))
 			var guard = 0
 			while not run.is_over() and guard < (400 if kind == "endless" else 200):
 				guard += 1

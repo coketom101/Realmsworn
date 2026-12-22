@@ -715,3 +715,8 @@ check the code before relying on one.
 - Balance comes from bots with every battle a mission (docs/balance/battle_missions_2026-12-22.md); a real run has about one in five. Strong decks on Nightmare roads often break the thicker Nexus before the mission is done.
 - The enemy AI plans against a mission one round at a time, as it does everything else.
 - Not seen on a real phone yet.
+
+## The Encroaching Dark (2026-12-22)
+- How fast it spreads (a place every three runs) is a first guess: bots measure single roads, not weeks of play.
+- The low, far-away music was only checked by its settings, not by ear on a phone; if it sounds muddy on small speakers, raise MusicPlayer.SHADE_CUTOFF.
+- A run shared by code leaves out the Dark and the perks, so its rewards can differ from the sharer's dark run.

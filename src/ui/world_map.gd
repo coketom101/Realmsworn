@@ -84,6 +84,7 @@ func show():
 		map_id = shown[0] if not shown.is_empty() else ""
 	var keep = panel_scroll.scroll_vertical if ui.screen == "world_map" and is_instance_valid(panel_scroll) else 0
 	ui.screen = "world_map"
+	var dark = ui.dark_ui().look(place_id)   # the Encroaching Dark (src/ui/dark_ui.gd)
 	menus.selected_champion = champ
 	var page = menus._header("Adventures", true, back)
 	page.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -113,12 +114,15 @@ func show():
 	view = WorldMapView.new().setup(ArtFolder.find("maps", str(m.get("art", ""))))
 	view.name = "WorldMapView"
 	view.inset_left = SIDE_W + 16.0
+	view.inset_top = DARK_ROOM if dark and not menus.upright_pages() and not banner_in_bar() else 0.0
 	if menus.upright_pages():
 		_upright_map(area)
 	else:
 		view.set_anchors_preset(Control.PRESET_FULL_RECT)
 		area.add_child(view)
 	var leg_adv = _leg_adventure()
+	if dark:
+		view.add_veil(ui.dark_ui().veil(view, m.get("places", [])))
 	for p in m.get("places", []):
 		if not g.has(p["id"]):
 			continue
@@ -133,10 +137,14 @@ func show():
 		pin.tooltip_text = "%s\n%d of %d adventures completed" % [p["name"], pr[0], pr[1]] + (("\n%d of %d rewards claimed (each adventure pays its first %d winning champions)" % [slots["used"], slots["count"], slots["per"]]) if slots["count"] > 0 else "")
 		pin.chosen = p["id"] == place_id
 		pin.glow = leg_adv != "" and ids.has(leg_adv)
+		if dark:
+			pin.dark = ui.dark_ui().pin_state(p["id"])
 		pin.pressed.connect(open_place.bind(p["id"]))
 		view.add_pin(pin, Vector2(float(p["x"]), float(p["y"])))
 	_side(area, g)
 	_champion_chip(area)
+	if dark:
+		_dark_banner(area)
 	if menus.upright_pages():
 		for t in area.get_node("WorldMapSide").get_children():
 			t.custom_minimum_size = Vector2(0, UPRIGHT_TILE_H)
@@ -144,6 +152,8 @@ func show():
 	if place_id != "":
 		_panel(area, g)
 		menus._restore_scroll(panel_scroll, keep)
+	if dark:
+		ui.dark_ui().story_soon(self)
 	ui.render_count += 1
 
 func back():
@@ -151,6 +161,42 @@ func back():
 		back_to.call()
 	else:
 		menus.show_menu()
+
+# The Encroaching Dark's banner: over the middle of the map, upright phones between the tiles and the map.
+const DARK_ROOM = 58.0
+
+# Sideways phones: in the title bar, where there is room for it, so the map keeps its height.
+func banner_in_bar() -> bool:
+	return UITheme.phone_pages and not menus.upright_pages() and ui._content_w() > 1060.0
+
+func _dark_banner(area):
+	var b = ui.dark_ui().banner(self)
+	var h = ui.dark_ui().BANNER_H
+	if banner_in_bar():
+		var bar = area.get_parent().get_node("TitleBar").get_child(0)
+		bar.add_child(b)
+		bar.move_child(b, bar.get_node("PageTitle").get_index() + 1)
+		b.custom_minimum_size = Vector2(252, h)
+		b.title = "THE DARK NEARS" if not b.pips.is_empty() else "THE DARK"
+		b.line = ui.dark_ui().status_line(true)
+		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		return
+	area.add_child(b)
+	if menus.upright_pages():
+		b.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+		b.offset_left = 8
+		b.offset_right = -8
+		b.offset_top = UPRIGHT_TILE_H + 18.0
+	else:
+		var taken = panel_width() + 8.0 if place_id != "" else 0.0   # the open side panel
+		var room = ui._content_w() - view.inset_left - taken
+		var wide = min(430.0, room - 12.0)
+		var mid = (view.inset_left - taken) / 2.0
+		b.set_anchors_preset(Control.PRESET_CENTER_TOP)
+		b.offset_left = mid - wide / 2.0
+		b.offset_right = mid + wide / 2.0
+		b.offset_top = 8.0
+	b.offset_bottom = b.offset_top + h
 
 # The maps along the title bar (Regions, Worlds Beyond, Astralab), only those with adventures for this champion.
 func _map_tabs(bar, shown):
@@ -476,6 +522,7 @@ func _panel(area, g):
 		panel.offset_top = 0
 		panel.offset_bottom = 0
 	area.add_child(panel)
+	var overview = place_id == ui.dark_ui().OVERVIEW   # the Encroaching Dark's own page: no adventures, no START
 	var col = VBoxContainer.new()
 	col.add_theme_constant_override("separation", 8)
 	panel.add_child(col)
@@ -486,7 +533,7 @@ func _panel(area, g):
 	var region = str(p.get("regions", [""])[0]) if not p.get("regions", []).is_empty() else ""
 	if region != "" and RegionIcon.has_icon(region):
 		head.add_child(RegionIcon.make(region, 30))
-	var t = ui._add_label(head, str(p.get("name", "More adventures")).to_upper(), 20, UITheme.GOLD)
+	var t = ui._add_label(head, str(p.get("name", "More adventures" if not overview else "The Encroaching Dark")).to_upper(), 20, UITheme.GOLD)
 	UITheme.heading(t, 20, UITheme.GOLD, 2, 700)
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	t.clip_text = true
@@ -507,6 +554,11 @@ func _panel(area, g):
 	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	body.add_theme_constant_override("separation", 8)
 	scroll.add_child(body)
+	if overview:
+		ui.dark_ui().overview(self, body)
+		return
+	if ui.dark_on():
+		ui.dark_ui().place_block(body, place_id)
 	if ids.size() > 1:
 		for aid in ids:
 			_adventure_row(body, aid)
@@ -578,7 +630,8 @@ func _details(body, aid):
 	if adv.get("nightmare", false):
 		tile.tag = "NIGHTMARE"
 		tile.tag_color = Color(1.0, 0.45, 0.5)
-	tile.setup(str(adv["name"]).to_upper(), [], ArtFolder.find("adventures", aid))
+	var its_dark = ui.dark_ui().panel_picture(place_id) if ui.dark_on() else ""
+	tile.setup(str(adv["name"]).to_upper(), [], its_dark if its_dark != "" else ArtFolder.find("adventures", aid))
 	tile.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	body.add_child(tile)
 	var lines = []

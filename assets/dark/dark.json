@@ -1,0 +1,232 @@
+{
+ "schema_version": 1,
+ "wake_wins": 5,
+ "wake_places": 2,
+ "spread_every": 3,
+ "max_held": 6,
+ "deepen_every": 2,
+ "wins_to_free": 3,
+ "nightmare_wins": 2,
+ "safe_runs": 24,
+ "ward_runs": 9,
+ "heart_after": 5,
+ "rest_runs": 8,
+ "chapter_nexus": 5,
+ "chapter_nexus_max": 20,
+ "max_rank": 2,
+ "protected": [
+  "iron_dominion",
+  "thornwild"
+ ],
+ "levels": [
+  {
+   "name": "Dusk",
+   "nexus": 4,
+   "nexus_boosted": 5,
+   "curses": 1,
+   "reward_options": 1,
+   "gold_percent": 20,
+   "pay": 25
+  },
+  {
+   "name": "Night",
+   "nexus": 7,
+   "nexus_boosted": 7,
+   "curses": 1,
+   "reward_options": 1,
+   "gold_percent": 30,
+   "pay": 40
+  },
+  {
+   "name": "Midnight",
+   "nexus": 10,
+   "nexus_boosted": 10,
+   "curses": 2,
+   "reward_options": 1,
+   "gold_percent": 40,
+   "pay": 60
+  }
+ ],
+ "free_reward": {
+  "gemstones": 60,
+  "stardust": 200,
+  "wild_fragments": 5
+ },
+ "curses": [
+  "base:dark_lanterns",
+  "base:dark_drinks",
+  "base:dark_shadows",
+  "base:dark_graves",
+  "base:dark_creeping",
+  "base:dark_fog",
+  "base:dark_starless",
+  "base:dark_hunger"
+ ],
+ "mode": "base:mode_dark_heart",
+ "king": {
+  "name": "The Unlit King",
+  "description": "It wore a crown once, and the crown had candles. Final boss.",
+  "enemy": {
+   "deck": "base:foe_starter_mordaunt",
+   "nexus": 20,
+   "powers": [
+    "base:dark_king"
+   ],
+   "personality": "control"
+  },
+  "reward": {}
+ },
+ "places": {
+  "frostmere": {
+   "perk": "base:dawn_frostmere",
+   "fell": "The lamps on the lake went out one by one. Now the ice is black all the way down.",
+   "freed": "Morning found the ice again. The cairns are warm to the touch."
+  },
+  "starweald": {
+   "perk": "base:dawn_starweald",
+   "fell": "The monks counted the stars at dusk and stopped at none.",
+   "freed": "One star, then a dozen, then the whole sky at once."
+  },
+  "cinderholt": {
+   "perk": "base:dawn_cinderholt",
+   "fell": "The great forges went cold in a single night. Nobody saw who shut the vents.",
+   "freed": "The first hammer rang at dawn. By noon the whole mountain was singing."
+  },
+  "ashfall_keep": {
+   "perk": "base:dawn_ashfall_keep",
+   "fell": "Even the tyrant's own watchmen have left the walls. Something else walks them now.",
+   "freed": "The five towers stand empty in the sun. The road past them is safe.",
+   "everyone": true
+  },
+  "thornwild": {
+   "perk": "base:dawn_thornwild",
+   "fell": "The round doors are shut and the hedges have grown over the paths.",
+   "freed": "Every hedge in the valley flowered on the same morning."
+  },
+  "iron_dominion": {
+   "perk": "base:dawn_iron_dominion",
+   "fell": "The column marched into the fog at noon. The drums stopped a minute later.",
+   "freed": "The banners are up on every wall, and the whole city turned out to salute you."
+  },
+  "gearhaven": {
+   "perk": "base:dawn_gearhaven",
+   "fell": "The great wheels turned slower, and slower, and then the city was quiet.",
+   "freed": "Somebody found the big lever. The whole city coughed, shook and started."
+  },
+  "the_rift": {
+   "perk": "base:dawn_the_rift",
+   "fell": "It came up out of the crack in the ground, as if it had been waiting there.",
+   "freed": "The crack is closed. Grass is growing along the seam.",
+   "everyone": true
+  },
+  "hollowfen": {
+   "perk": "base:dawn_hollowfen",
+   "fell": "The marsh lights are gone. The dead have stopped answering.",
+   "freed": "The lights are back on the water, and they are only lights."
+  },
+  "crimson_reach": {
+   "perk": "base:dawn_crimson_reach",
+   "fell": "The pits are silent. No crowd, no drums, only the fog on the sand.",
+   "freed": "They held a feast in the biggest pit. You were carried in."
+  },
+  "saltspire": {
+   "perk": "base:dawn_saltspire",
+   "fell": "Every lighthouse on the coast went dark in one evening. Three ships were still out.",
+   "freed": "All the lights are burning again. The third ship came home this morning."
+  },
+  "starfall": {
+   "perk": "base:dawn_starfall",
+   "fell": "The wreck's last beacon blinked twice and stopped.",
+   "freed": "The beacon is on, and far away something has begun to answer."
+  },
+  "moonward_isles": {
+   "perk": "base:dawn_moonward_isles",
+   "fell": "They set the lanterns afloat as they do each year. The sea took them all.",
+   "freed": "A thousand paper lanterns went out on the tide, and every one stayed lit."
+  },
+  "hikari_academy": {
+   "perk": "base:dawn_hikari_academy",
+   "fell": "The evening bell rang, and the morning bell did not.",
+   "freed": "Class starts at eight again. Nobody has ever been so glad to be late."
+  },
+  "ashfall_frontier": {
+   "perk": "base:dawn_ashfall_frontier",
+   "fell": "The noon train never came. Then noon stopped coming too.",
+   "freed": "You could hear the whistle from three valleys away. It was right on time."
+  },
+  "gaslit_veil": {
+   "perk": "base:dawn_gaslit_veil",
+   "fell": "The gas failed on every street at once. The doors were locked from outside.",
+   "freed": "There is a lamp in every window tonight, and the curtains are open."
+  },
+  "gilded_necropolis": {
+   "perk": "base:dawn_gilded_necropolis",
+   "fell": "The tombs were built to face the sunrise. They have been waiting for days.",
+   "freed": "The first light went down the long hall and touched every golden face."
+  },
+  "drake_clans": {
+   "perk": "base:dawn_drake_clans",
+   "fell": "The drakes would not leave their roosts. They know what is in the clouds.",
+   "freed": "The whole clan was in the air at sunrise, just to see it."
+  },
+  "hollow_carnival": {
+   "perk": "base:dawn_hollow_carnival",
+   "fell": "The music kept playing after the lights went out. Nobody was at the organ.",
+   "freed": "Tickets are free tonight. The wheel is lit from top to bottom."
+  },
+  "neon_verge": {
+   "perk": "base:dawn_neon_verge",
+   "fell": "Forty million lights, and then the hum of nothing at all.",
+   "freed": "The city came back one block at a time, all the way to the horizon."
+  },
+  "worldspine": {
+   "perk": "base:dawn_worldspine",
+   "fell": "The giants lay down and pulled the clouds over themselves.",
+   "freed": "The mountain opened one eye, looked at you, and moved over to let the sun in."
+  },
+  "hellbreak": {
+   "perk": "base:dawn_hellbreak",
+   "fell": "Even the things under the street are afraid of it.",
+   "freed": "The fires went out, the streetlights came on, and somebody started a car."
+  },
+  "varrow_marches": {
+   "perk": "base:dawn_varrow_marches",
+   "fell": "The signposts all point the same way now. Nobody who followed them came back.",
+   "freed": "Wagons on every road by evening. Somebody has repainted the signs.",
+   "also": [
+    "Greywall",
+    "Veilspire",
+    "Thornhollow",
+    "Gallowmere",
+    "Oakhallow",
+    "Cinderforge",
+    "Mirelight Fens"
+   ]
+  },
+  "forgotten_one": {
+   "perk": "base:dawn_forgotten_one",
+   "fell": "The streetlamps went out up to number nine. Then number nine.",
+   "freed": "Someone left the porch light on for you."
+  },
+  "void_war": {
+   "perk": "base:dawn_void_war",
+   "fell": "All three fleets reported the same thing: no stars ahead. Then no reports.",
+   "freed": "Three enemy fleets, one signal, and for one hour nobody fired."
+  },
+  "eternal_light": {
+   "perk": "base:dawn_eternal_light",
+   "fell": "The choir reached the last verse, and could not hear itself.",
+   "freed": "They sang it again from the first verse, with the doors open."
+  },
+  "reign_of_torment": {
+   "perk": "base:dawn_reign_of_torment",
+   "fell": "The jailers ran first. They left the keys behind.",
+   "freed": "The gates are open and the chains are in the river."
+  },
+  "final_revelation": {
+   "perk": "base:dawn_final_revelation",
+   "fell": "It was written that the sky would end. It was not written like this.",
+   "freed": "The last page was not the last page after all."
+  }
+ }
+}

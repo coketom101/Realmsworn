@@ -1763,6 +1763,10 @@ func result_lines(result, state, won) -> Array:
 		var took = gr.get("stolen", [])
 		out.push_front(["GRUDGE", "%s holds a grudge%s. It will come back in a later run." % [Grudges.title(db(), gr),
 			(" and took your " + str(db().powers.get(str(took[-1]), {}).get("name", "power"))) if not took.is_empty() else ""], Grudges.COLOR])
+	if typeof(result.get("dark")) == TYPE_DICTIONARY:   # the Encroaching Dark (src/ui/dark_ui.gd)
+		out.append_array(ui.dark_ui().result_lines(result["dark"]))
+	if int(result.get("dark_bonus", 0)) > 0:
+		out.append(["DARK ROAD", "+%d%% XP and rewards" % int(result["dark_bonus"]), ui.dark_ui().VIOLET])
 	var opened = result.get("unlocked", {})   # champions and adventures this run opened (Progression.apply_run)
 	if typeof(opened) == TYPE_DICTIONARY and not opened.is_empty():
 		var names = []

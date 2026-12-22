@@ -274,6 +274,10 @@ func _power_caption(p) -> String:
 		return "Portent"
 	if p.has("giant_part"):
 		return "Giant part"
+	if p.get("dark_curse", false):
+		return "Dark curse"
+	if p.get("dawn", false):
+		return "Dawn perk"
 	if p.has("set_bonus"):
 		return "Relic set bonus"
 	if ["Enemy power", "Miniboss power", "Boss power", "Second phase", "Elite power", "Nightmare elite", "Nightmare."].any(func(w): return str(p.get("text", "")).begins_with(w)):
@@ -627,13 +631,17 @@ func _power_detail(id) -> Dictionary:
 	var lore_line = _pick(lore.get("power", {}).get(str(p.get("rarity", "common")), []), id)
 	if p.get("kind", "") == "star_power":
 		lore_line = _pick(lore.get("star", []), id)
-	elif _power_caption(p) in ["Enemy power", "Enemy effect", "Giant part"]:
+	elif _power_caption(p) in ["Enemy power", "Enemy effect", "Giant part", "Dark curse"]:
 		lore_line = _pick(lore.get("enemy_power", []), id)
 	if p.has("node_effect"):
 		out.append("Enemy effect: can be rolled on %s stops %s." % [", ".join(PackedStringArray(p["node_effect"].get("nodes", ["battle"]))),
 			"in Nightmare adventures only" if str(p["node_effect"].get("only", "")) == "nightmare" else "in any adventure"])
 	if p.has("giant_part"):
 		out.append("Part of a giant boss: %s. Break the part and this power is gone." % Giants.giant(p["giant_part"].get("giant", "")).get("name", "a giant"))
+	if p.get("dark_curse", false):
+		out.append("The Encroaching Dark: enemies have it on the roads of a place the Dark holds.")
+	if p.get("dawn", false):
+		out.append("The Encroaching Dark: yours for good once you free its place on the world map.")
 	if p.has("portent"):
 		var regions = p["portent"].get("regions", [])
 		out.append("Portent: both sides play under it. Rolled on battle stops %s." % ("on any road" if regions.is_empty() else "of " + ", ".join(PackedStringArray(regions))))

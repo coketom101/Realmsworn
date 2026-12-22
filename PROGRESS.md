@@ -5861,6 +5861,8 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
 - Rules src/adventure/day_night.gd; content tools/night_batch1.py (`--check` in tests/test_night_batch1.py), looks
   tools/art/night_looks.json (21 pictures, $0.53). Setting Settings > Gameplay "Day and night" (on), run codes flag 64
   (all eight of that byte are taken now), sims `night`. New players get it after their first win.
-- Balance: docs/balance/day_and_night_2026-12-22.md.
+- Balance (bot runs, all features on): Power Fantasy loses 1 to 4 points of wins on normal roads and about 7 in Nightmares,
+  Balanced nothing; all inside their targets but the hardest Balanced Nightmare, which was under it before
+  (docs/balance/day_and_night_2026-12-22.md).
 - Shots: day_map, night_map, night_preview, night_battle, night_camp. Tests: tests/suites/day_night.gd; battle_fit_check
   takes `night`.

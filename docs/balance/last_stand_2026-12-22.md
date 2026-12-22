@@ -19,7 +19,7 @@ Nightmare Ashen Road, all six stars, Power Fantasy:
 
 On Balanced at x2 the bots won 11 of 12 on that road and 15 of 18 on the Crown of Ash, which is no gamble any more. At
 x1.5 a last stand is a little better than a coin flip, and most begin with the enemy's Nexus nearly full. Bringing two
-fallen allies back as well was tried and dropped for the same reason.
+fallen allies back as well was tried on Balanced (14 of 18 on the Crown of Ash), changed nothing and was dropped.
 
 ## Adventures won
 

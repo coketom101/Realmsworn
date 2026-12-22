@@ -16616,6 +16616,198 @@
 			]
 		},
 		{
+			"id": "puzzle_expansion1_champ_averil",
+			"champion": "expansion1:champ_averil",
+			"name": "Averil Nightsend: One Clean Swing",
+			"seed": 1007,
+			"rules": 7,
+			"player": {
+				"gems": 6,
+				"spell_mana": 2,
+				"nexus": 10,
+				"board": [
+					"expansion1:averil_2",
+					"expansion1:wick_apprentice",
+					"expansion1:temper_sister",
+					"expansion1:cinder_matron"
+				],
+				"hand": [
+					"expansion1:both_ends_burning",
+					"expansion1:a_year_of_mine",
+					"expansion1:borrowed_tomorrow",
+					"expansion1:strike_while_hot",
+					"expansion1:night_bellows"
+				],
+				"cards": []
+			},
+			"enemy": {
+				"gems": 1,
+				"nexus": 14,
+				"board": [
+					"base:gate_trumpeter",
+					"base:levy_captain"
+				],
+				"cards": [
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan"
+				]
+			},
+			"difficulty": 3,
+			"solution": [
+				{
+					"type": "play",
+					"player": 0,
+					"index": 2,
+					"target": 2
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 3
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 1
+				},
+				{
+					"type": "attack",
+					"player": 0,
+					"attackers": [
+						{
+							"attacker": 1
+						},
+						{
+							"attacker": 2
+						},
+						{
+							"attacker": 3
+						},
+						{
+							"attacker": 4
+						},
+						{
+							"attacker": 7
+						}
+					]
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 1,
+					"target": 4
+				},
+				{
+					"type": "pass",
+					"player": 0
+				}
+			],
+			"steps": [
+				"Play Borrowed Tomorrow on your Wick Apprentice",
+				"Play Night Bellows",
+				"Play A Year of Mine",
+				"Attack with Averil, One More Hour, Wick Apprentice, Temper Sister, Matron of the Last Forge, Night Bellows",
+				"Play Strike While Hot on your Matron of the Last Forge",
+				"Pass to let it resolve"
+			]
+		},
+		{
+			"id": "puzzle_expansion1_champ_berengar",
+			"champion": "expansion1:champ_berengar",
+			"name": "Berengar Keystone: Breaking Point",
+			"seed": 1000,
+			"rules": 7,
+			"player": {
+				"gems": 8,
+				"spell_mana": 1,
+				"nexus": 10,
+				"board": [
+					"expansion1:plank_masons",
+					"expansion1:wall_warden"
+				],
+				"hand": [
+					"expansion1:berengar",
+					"expansion1:raise_the_ramparts",
+					"expansion1:doors_that_bite",
+					"expansion1:mortar_boy"
+				],
+				"cards": []
+			},
+			"enemy": {
+				"gems": 1,
+				"nexus": 10,
+				"board": [
+					"base:mossbark_treant",
+					"base:leech"
+				],
+				"cards": [
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan"
+				]
+			},
+			"difficulty": 1,
+			"solution": [
+				{
+					"type": "play",
+					"player": 0,
+					"index": 1
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 2
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 1
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 0
+				},
+				{
+					"type": "attack",
+					"player": 0,
+					"attackers": [
+						{
+							"attacker": 1
+						},
+						{
+							"attacker": 2
+						},
+						{
+							"attacker": 5
+						},
+						{
+							"attacker": 6
+						}
+					]
+				},
+				{
+					"type": "pass",
+					"player": 0
+				}
+			],
+			"steps": [
+				"Play Raise the Ramparts",
+				"Play Mortar Boy",
+				"Play Doors That Bite",
+				"Play Berengar Keystone",
+				"Attack with Masons at Lunch, Warden of the North Wall, Mortar Boy, Berengar Keystone",
+				"Pass to let it resolve"
+			]
+		},
+		{
 			"id": "puzzle_expansion1_champ_brannoc",
 			"champion": "expansion1:champ_brannoc",
 			"name": "Brannoc Emberjaw: Crack the Shield",
@@ -17207,6 +17399,99 @@
 			]
 		},
 		{
+			"id": "puzzle_expansion1_champ_cosimo",
+			"champion": "expansion1:champ_cosimo",
+			"name": "Cosimo Marl: Into the Breach",
+			"seed": 1008,
+			"rules": 7,
+			"player": {
+				"gems": 9,
+				"spell_mana": 2,
+				"nexus": 10,
+				"board": [
+					"expansion1:hired_blades",
+					"expansion1:the_grand_jury"
+				],
+				"hand": [
+					"expansion1:cosimo",
+					"expansion1:name_your_price",
+					"expansion1:sealed_envelope",
+					"expansion1:purse_carrier"
+				],
+				"cards": []
+			},
+			"enemy": {
+				"gems": 1,
+				"nexus": 17,
+				"board": [
+					"base:oathsworn_page",
+					"base:moth"
+				],
+				"cards": [
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan"
+				]
+			},
+			"difficulty": 3,
+			"solution": [
+				{
+					"type": "play",
+					"player": 0,
+					"index": 1,
+					"target": 3
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 2
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 0
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 0
+				},
+				{
+					"type": "attack",
+					"player": 0,
+					"attackers": [
+						{
+							"attacker": 1
+						},
+						{
+							"attacker": 2
+						},
+						{
+							"attacker": 5
+						},
+						{
+							"attacker": 6
+						}
+					]
+				},
+				{
+					"type": "pass",
+					"player": 0
+				}
+			],
+			"steps": [
+				"Play Name Your Price on the enemy's Oathsworn Page",
+				"Play Purse Carrier",
+				"Play Cosimo Marl",
+				"Play Sealed Envelope",
+				"Attack with Hired Blades, The Grand Jury, Purse Carrier, Cosimo, a Friend to Everyone",
+				"Pass to let it resolve"
+			]
+		},
+		{
 			"id": "puzzle_expansion1_champ_cyrene",
 			"champion": "expansion1:champ_cyrene",
 			"name": "Cyrene Stillword: Open the Gate",
@@ -17627,6 +17912,99 @@
 			]
 		},
 		{
+			"id": "puzzle_expansion1_champ_dominy",
+			"champion": "expansion1:champ_dominy",
+			"name": "Dominy Fallstone: Before the Bell",
+			"seed": 1009,
+			"rules": 7,
+			"player": {
+				"gems": 6,
+				"spell_mana": 1,
+				"nexus": 10,
+				"board": [
+					"expansion1:the_last_stone"
+				],
+				"hand": [
+					"expansion1:dominy",
+					"expansion1:tip_the_next",
+					"expansion1:slate_runner",
+					"expansion1:cairn_nudger"
+				],
+				"cards": []
+			},
+			"enemy": {
+				"gems": 1,
+				"nexus": 7,
+				"board": [
+					"base:cairn_echo",
+					"base:thornback_brute",
+					"base:hope_torchbearer",
+					"base:gate_trumpeter"
+				],
+				"cards": [
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan"
+				]
+			},
+			"difficulty": 3,
+			"solution": [
+				{
+					"type": "play",
+					"player": 0,
+					"index": 3
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 0
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 1
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 0
+				},
+				{
+					"type": "attack",
+					"player": 0,
+					"attackers": [
+						{
+							"attacker": 1
+						},
+						{
+							"attacker": 6
+						},
+						{
+							"attacker": 7
+						},
+						{
+							"attacker": 8
+						}
+					]
+				},
+				{
+					"type": "pass",
+					"player": 0
+				}
+			],
+			"steps": [
+				"Play Cairn Nudger",
+				"Play Dominy Fallstone",
+				"Play Slate Runner",
+				"Play Tip the Next",
+				"Attack with The Last Stone, Cairn Nudger, Dominy Fallstone, Slate Runner",
+				"Pass to let it resolve"
+			]
+		},
+		{
 			"id": "puzzle_expansion1_champ_dorrit",
 			"champion": "expansion1:champ_dorrit",
 			"name": "Dorrit Glasswright: The Perfect Line",
@@ -17802,6 +18180,100 @@
 				"Play Ebba Stonemarch",
 				"Play Raw Levy",
 				"Attack with Levy Captain, Drill-Yard Sergeant, Militia Captain, Ebba Stonemarch, Raw Levy",
+				"Pass to let it resolve"
+			]
+		},
+		{
+			"id": "puzzle_expansion1_champ_eirlys",
+			"champion": "expansion1:champ_eirlys",
+			"name": "Eirlys Highmere: Before the Bell",
+			"seed": 1009,
+			"rules": 7,
+			"player": {
+				"gems": 8,
+				"spell_mana": 2,
+				"nexus": 10,
+				"board": [
+					"expansion1:eirlys",
+					"expansion1:mirror_page",
+					"expansion1:stone_guard"
+				],
+				"hand": [
+					"expansion1:the_other_side",
+					"expansion1:step_through",
+					"expansion1:stabbed_chair",
+					"expansion1:the_tower_below",
+					"expansion1:glass_guard"
+				],
+				"cards": []
+			},
+			"enemy": {
+				"gems": 1,
+				"nexus": 19,
+				"board": [
+					"base:moth"
+				],
+				"cards": [
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan"
+				]
+			},
+			"difficulty": 3,
+			"solution": [
+				{
+					"type": "play",
+					"player": 0,
+					"index": 4
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 1
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 1,
+					"target": 4
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 0
+				},
+				{
+					"type": "attack",
+					"player": 0,
+					"attackers": [
+						{
+							"attacker": 5
+						},
+						{
+							"attacker": 1
+						},
+						{
+							"attacker": 2
+						},
+						{
+							"attacker": 3
+						}
+					]
+				},
+				{
+					"type": "pass",
+					"player": 0
+				}
+			],
+			"steps": [
+				"Play Guard of the Glass Throne",
+				"Play Step Through",
+				"Play Daggers for Nobody on the enemy's Lantern Moth",
+				"Play On the Other Side",
+				"Attack with Guard of the Glass Throne, Eirlys Highmere, Mirror Page, Guard of the Stone Throne",
 				"Pass to let it resolve"
 			]
 		},
@@ -18188,6 +18660,134 @@
 				"Play Root Song on your Root Tender",
 				"Play Rowanne of the World-Root",
 				"Attack with Rowanne of the World-Root, Thorn-Ring Druid, Root Tender, Sprout",
+				"Pass to let it resolve"
+			]
+		},
+		{
+			"id": "puzzle_expansion1_champ_gudrun",
+			"champion": "expansion1:champ_gudrun",
+			"name": "Gudrun Gatefall: Through the Wall",
+			"seed": 1007,
+			"rules": 7,
+			"player": {
+				"gems": 8,
+				"spell_mana": 1,
+				"nexus": 10,
+				"board": [
+					"expansion1:gudrun",
+					"expansion1:gate_goat",
+					"expansion1:the_walking_ram",
+					"expansion1:log_team"
+				],
+				"hand": [
+					"expansion1:knock_knock",
+					"expansion1:loose_brick",
+					"expansion1:crack_the_mortar",
+					"expansion1:toll_refuser",
+					"expansion1:hinge_thief"
+				],
+				"cards": []
+			},
+			"enemy": {
+				"gems": 1,
+				"nexus": 40,
+				"board": [
+					"base:brute"
+				],
+				"cards": [
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan"
+				]
+			},
+			"difficulty": 2,
+			"solution": [
+				{
+					"type": "play",
+					"player": 0,
+					"index": 0,
+					"target": 4
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 3
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 0
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 1
+				},
+				{
+					"type": "attack",
+					"player": 0,
+					"attackers": [
+						{
+							"attacker": 1
+						},
+						{
+							"attacker": 2
+						},
+						{
+							"attacker": 3
+						},
+						{
+							"attacker": 4
+						},
+						{
+							"attacker": 6
+						},
+						{
+							"attacker": 7
+						}
+					]
+				},
+				{
+					"type": "pass",
+					"player": 0
+				},
+				{
+					"type": "attack",
+					"player": 0,
+					"attackers": [
+						{
+							"attacker": 1
+						},
+						{
+							"attacker": 3
+						},
+						{
+							"attacker": 4
+						},
+						{
+							"attacker": 6
+						},
+						{
+							"attacker": 7
+						}
+					]
+				},
+				{
+					"type": "pass",
+					"player": 0
+				}
+			],
+			"steps": [
+				"Play Knock Knock on your Log Team",
+				"Play Hinge Thief",
+				"Play Loose Brick",
+				"Play Toll Refuser",
+				"Attack with Gudrun Gatefall, Gate Goat, Grandfather Ram, Log Team, Hinge Thief, Toll Refuser",
+				"Pass to let it resolve",
+				"Attack with Gudrun, Through the Gate, Grandfather Ram, Log Team, Hinge Thief, Toll Refuser",
 				"Pass to let it resolve"
 			]
 		},
@@ -19951,6 +20551,103 @@
 			]
 		},
 		{
+			"id": "puzzle_expansion1_champ_maddoc",
+			"champion": "expansion1:champ_maddoc",
+			"name": "Maddoc Oxcall: Nothing Held Back",
+			"seed": 1008,
+			"rules": 7,
+			"player": {
+				"gems": 9,
+				"spell_mana": 1,
+				"nexus": 10,
+				"board": [
+					"expansion1:salt_lick_sister"
+				],
+				"hand": [
+					"expansion1:maddoc",
+					"expansion1:come_by",
+					"expansion1:fresh_tracks",
+					"expansion1:horn_at_dawn",
+					"expansion1:drove_dog"
+				],
+				"cards": []
+			},
+			"enemy": {
+				"gems": 1,
+				"nexus": 14,
+				"board": [
+					"base:gate_trumpeter",
+					"base:shieldbearer",
+					"base:alley_magpie",
+					"base:drill_yard_sergeant"
+				],
+				"cards": [
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan"
+				]
+			},
+			"difficulty": 3,
+			"solution": [
+				{
+					"type": "play",
+					"player": 0,
+					"index": 4
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 3
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 1
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 0
+				},
+				{
+					"type": "attack",
+					"player": 0,
+					"attackers": [
+						{
+							"attacker": 1
+						},
+						{
+							"attacker": 6
+						},
+						{
+							"attacker": 7
+						},
+						{
+							"attacker": 8
+						},
+						{
+							"attacker": 9
+						}
+					]
+				},
+				{
+					"type": "pass",
+					"player": 0
+				}
+			],
+			"steps": [
+				"Play Drove Dog",
+				"Play Horn at Dawn",
+				"Play Come By!",
+				"Play Maddoc Oxcall",
+				"Attack with Salt-Lick Sister, Drove Dog, Old Thunder, Maddoc Oxcall, Old Thunder",
+				"Pass to let it resolve"
+			]
+		},
+		{
 			"id": "puzzle_expansion1_champ_maelis",
 			"champion": "expansion1:champ_maelis",
 			"name": "Maelis Fogwater: Crack the Shield",
@@ -20418,6 +21115,102 @@
 				"Play Mother Morel",
 				"Play Spore Cloud",
 				"Attack with Rotwood Hulk, Toadstool Guard, Mycelium Crawler, Spore, Mother Morel, Spore",
+				"Pass to let it resolve"
+			]
+		},
+		{
+			"id": "puzzle_expansion1_champ_mudge",
+			"champion": "expansion1:champ_mudge",
+			"name": "Mudge: Into the Breach",
+			"seed": 1003,
+			"rules": 7,
+			"player": {
+				"gems": 8,
+				"spell_mana": 0,
+				"nexus": 10,
+				"board": [
+					"expansion1:moss_hound",
+					"expansion1:rain_caller"
+				],
+				"hand": [
+					"expansion1:mudge",
+					"expansion1:more_of_mudge",
+					"expansion1:something_in_the_boots",
+					"expansion1:eel_basket",
+					"expansion1:the_deep_end"
+				],
+				"cards": []
+			},
+			"enemy": {
+				"gems": 1,
+				"nexus": 18,
+				"board": [
+					"base:star_chart_sibyl",
+					"base:cairn_echo"
+				],
+				"cards": [
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan"
+				]
+			},
+			"difficulty": 1,
+			"solution": [
+				{
+					"type": "play",
+					"player": 0,
+					"index": 0
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 0
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 1
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 0
+				},
+				{
+					"type": "attack",
+					"player": 0,
+					"attackers": [
+						{
+							"attacker": 1
+						},
+						{
+							"attacker": 2
+						},
+						{
+							"attacker": 5
+						},
+						{
+							"attacker": 6
+						},
+						{
+							"attacker": 7
+						}
+					]
+				},
+				{
+					"type": "pass",
+					"player": 0
+				}
+			],
+			"steps": [
+				"Play Mudge",
+				"Play More of Mudge",
+				"Play Eel Basket",
+				"Play Something in the Boots",
+				"Attack with Moss Hound, Rain Caller, Mudge, Dollop, Eel Basket",
 				"Pass to let it resolve"
 			]
 		},
@@ -21004,6 +21797,116 @@
 				"Play Imre, the Bellows Boy",
 				"Attack with Coal Runner, Ash Pup, Orsolya and Imre, One Fire, Anvil Twin",
 				"Play Call for Help",
+				"Pass to let it resolve"
+			]
+		},
+		{
+			"id": "puzzle_expansion1_champ_osbert",
+			"champion": "expansion1:champ_osbert",
+			"name": "Osbert Daub: The Hidden Path",
+			"seed": 1000,
+			"rules": 7,
+			"player": {
+				"gems": 9,
+				"spell_mana": 1,
+				"nexus": 10,
+				"board": [
+					"expansion1:the_word_giant",
+					"expansion1:town_crier",
+					"expansion1:letter_boy"
+				],
+				"hand": [
+					"expansion1:osbert",
+					"expansion1:read_it_again",
+					"expansion1:one_small_change",
+					"expansion1:bill_poster"
+				],
+				"cards": []
+			},
+			"enemy": {
+				"gems": 1,
+				"nexus": 20,
+				"board": [
+					"base:harbour_pickpocket",
+					"base:reed_stalker",
+					"base:crimson_war_rhino",
+					"base:recruit"
+				],
+				"cards": [
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan"
+				]
+			},
+			"difficulty": 1,
+			"solution": [
+				{
+					"type": "play",
+					"player": 0,
+					"index": 2
+				},
+				{
+					"type": "choose",
+					"player": 0,
+					"index": 2
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 1
+				},
+				{
+					"type": "choose",
+					"player": 0,
+					"index": 0
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 0
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 0
+				},
+				{
+					"type": "attack",
+					"player": 0,
+					"attackers": [
+						{
+							"attacker": 2
+						},
+						{
+							"attacker": 3
+						},
+						{
+							"attacker": 8
+						},
+						{
+							"attacker": 1
+						},
+						{
+							"attacker": 9
+						}
+					]
+				},
+				{
+					"type": "pass",
+					"player": 0
+				}
+			],
+			"steps": [
+				"Play One Small Change",
+				"Choose Bill Poster",
+				"Play Read It Again",
+				"Choose Bill Poster",
+				"Play Osbert Daub",
+				"Play Bill Poster",
+				"Attack with Hoarse Town Crier, Letter Boy, Osbert, Fresh Paint, The Word GIANT, Bill Poster",
 				"Pass to let it resolve"
 			]
 		},
@@ -23571,6 +24474,101 @@
 				"Attack with Vosk the Overclocker, Piston Titan",
 				"Play Redline Lever on your Piston Titan",
 				"Play Overdrive on your Piston Titan",
+				"Pass to let it resolve"
+			]
+		},
+		{
+			"id": "puzzle_expansion1_champ_wendell",
+			"champion": "expansion1:champ_wendell",
+			"name": "Wendell Thornapple: Crack the Shield",
+			"seed": 1006,
+			"rules": 7,
+			"player": {
+				"gems": 8,
+				"spell_mana": 0,
+				"nexus": 10,
+				"board": [
+					"expansion1:nettle_hedger",
+					"expansion1:the_other_gardener"
+				],
+				"hand": [
+					"expansion1:wendell",
+					"expansion1:that_was_my_hat",
+					"expansion1:trodden_marrow",
+					"expansion1:deep_breaths",
+					"expansion1:compost_heap",
+					"expansion1:mole_catcher"
+				],
+				"cards": []
+			},
+			"enemy": {
+				"gems": 1,
+				"nexus": 20,
+				"board": [
+					"base:garrison_commander",
+					"base:thornback_brute"
+				],
+				"cards": [
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan"
+				]
+			},
+			"difficulty": 3,
+			"solution": [
+				{
+					"type": "play",
+					"player": 0,
+					"index": 0
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 2,
+					"target": 5
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 3
+				},
+				{
+					"type": "attack",
+					"player": 0,
+					"attackers": [
+						{
+							"attacker": 1
+						},
+						{
+							"attacker": 2
+						},
+						{
+							"attacker": 5
+						},
+						{
+							"attacker": 6
+						}
+					]
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 1
+				},
+				{
+					"type": "pass",
+					"player": 0
+				}
+			],
+			"steps": [
+				"Play Wendell Thornapple",
+				"Play Deep Breaths on your Wendell Thornapple",
+				"Play Mole Catcher",
+				"Attack with Nettle Hedger, The Other Gardener, Wendell Thornapple, Mole Catcher",
+				"Play Trodden Marrow",
 				"Pass to let it resolve"
 			]
 		},

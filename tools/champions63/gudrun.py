@@ -40,9 +40,9 @@ B.form("gudrun_2", "Gudrun, Through the Gate", 4, 7, 9, [BAT],
        "the grey-braided woman bursting shoulder first through an oak gate, splinters and iron bands flying",
        level_up=lu("guard_breaks", 2, "gudrun_3"))
 B.form("gudrun_3", "Gudrun, No Door Too Great", 4, 10, 12, [BAT, "overwhelm"],
-       "Attack: Batter 5. Guard broken: Steal a power, grant all allies +3|+2 and Rally.",
+       "Attack: Batter 5. Guard broken: Steal a power, grant all allies +3|+2 and stun all enemies.",
        [ab("on_summon", guard(5)), ab("on_attack", batter(5)), broken(steal(perm("self", 3, 3)), perm("all_allies", 3, 2),
-                                                                     rally())],
+                                                                     stun("all_enemies"))],
        "the grey-braided woman standing on a fallen fortress wall wearing its gates as pauldrons, keys of many castles on her "
        "belt")
 
@@ -94,18 +94,18 @@ ch.deck = {X + "gudrun": 2, X + "knock_knock": 2, X + "ladder_runner": 2, X + "l
            X + "the_walking_ram": 1}
 ch.reward_cards = [X + "wall_walker", X + "all_together_now", X + "gatepost_trophies"]
 ch.stars = {
-    1: S("No Such Thing as Locked", "Game Start: Guard the enemy Nexus with 5. When an ally strikes the enemy Nexus: "
-         "Batter 2.", gs(guard(5)), ab("ally_strikes_nexus", batter(2))),
+    1: S("No Such Thing as Locked", "Game Start: Guard the enemy Nexus with 4. When an ally strikes the enemy Nexus: "
+         "Batter 2.", gs(guard(4)), ab("ally_strikes_nexus", batter(2))),
     2: S("Travelling Light", "Game Start: Gain 1 mana gem and create a Loose Brick in hand.",
          gs(gem(), create(X + "loose_brick"))),
     3: S("Hinges for Breakfast", "Guard broken: Grant your champions +3|+3 and your strongest ally +4|+0.",
          broken(perm("ally_champions", 3, 3), perm("strongest_ally", 4, 0))),
-    4: S("What Was Yours", "Round Start: If you've broken a guard, grant all allies +2|+2.",
-         rs(when(perm("all_allies", 2, 2), cmp(C("guard_breaks"), ">=", 1)))),
+    4: S("What Was Yours", "Round Start: If you've broken a guard, heal your Nexus 4 and grant all allies +2|+2.",
+         rs(when(heal("own_nexus", 4), cmp(C("guard_breaks"), ">=", 1)), when(perm("all_allies", 2, 2), cmp(C("guard_breaks"), ">=", 1)))),
     5: S("Shoulder First", "When your champion attacks: Batter 2 and grant it +2|+2.",
          ab("ally_attacks", batter(2), perm("event_unit", 2, 2), cond=cond("event_unit_is_champion"))),
-    6: S("The House Is Mine", "Guard broken: Steal 2 powers. If there are none, draw 2 and gain 2 mana gems.",
-         broken(op("steal_power", count=2, otherwise=[draw(2), gem(2)]))),
+    6: S("The House Is Mine", "Guard broken: Stun all enemies and steal 2 powers. If there are none, draw 2 and gain 2 mana gems.",
+         broken(stun("all_enemies"), op("steal_power", count=2, otherwise=[draw(2), gem(2)]))),
 }
 ch.alone3 = True
 ch.sig = ("Gate-Iron Pauldrons", 3, 3, ["tough"])

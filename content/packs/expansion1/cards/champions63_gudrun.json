@@ -190,12 +190,13 @@
               "duration": "permanent"
             },
             {
-              "op": "rally"
+              "op": "stun",
+              "target": "all_enemies"
             }
           ]
         }
       ],
-      "text": "Attack: Batter 5. Guard broken: Steal a power, grant all allies +3|+2 and Rally.",
+      "text": "Attack: Batter 5. Guard broken: Steal a power, grant all allies +3|+2 and stun all enemies.",
       "subtypes": [
         "soldier"
       ],

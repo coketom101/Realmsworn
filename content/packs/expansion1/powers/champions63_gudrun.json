@@ -7,14 +7,14 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_gudrun",
-      "text": "Game Start: Guard the enemy Nexus with 5. When an ally strikes the enemy Nexus: Batter 2.",
+      "text": "Game Start: Guard the enemy Nexus with 4. When an ally strikes the enemy Nexus: Batter 2.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
               "op": "raise_guard",
-              "amount": 5
+              "amount": 4
             }
           ]
         },
@@ -93,11 +93,26 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_gudrun",
-      "text": "Round Start: If you've broken a guard, grant all allies +2|+2.",
+      "text": "Round Start: If you've broken a guard, heal your Nexus 4 and grant all allies +2|+2.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "guard_breaks"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            },
             {
               "op": "buff",
               "target": "all_allies",
@@ -156,11 +171,15 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_gudrun",
-      "text": "Guard broken: Steal 2 powers. If there are none, draw 2 and gain 2 mana gems.",
+      "text": "Guard broken: Stun all enemies and steal 2 powers. If there are none, draw 2 and gain 2 mana gems.",
       "abilities": [
         {
           "trigger": "guard_broken",
           "effects": [
+            {
+              "op": "stun",
+              "target": "all_enemies"
+            },
             {
               "op": "steal_power",
               "count": 2,

@@ -454,7 +454,6 @@ func _lane_columns(row) -> Array:
 		col.alignment = BoxContainer.ALIGNMENT_CENTER
 		col.add_theme_constant_override("separation", LANE_PAIR_GAP)
 		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		col.custom_minimum_size.x = floor(ui._table_w() / Battlefield.LANES) - 2.0
 		col.mouse_filter = Control.MOUSE_FILTER_PASS
 		var detail = BattlefieldView.detail(ui.game, lane)
 		col.mouse_entered.connect(ui._on_inspect.bind(detail))
@@ -622,9 +621,9 @@ func lane_card_size(n, in_column = false):
 # An empty lane shows a faint hint while you can attack or must block.
 func _fill_lane(row, side, pairs):
 	ui.lane_rows[side] = row
-	var living = not ui.game.field.is_empty() and not ui.game.phase in ["mulligan", "over"]
+	var living = not ui.game.field.is_empty() and ui.game.phase != "mulligan"   # (the last blow too: its pairs keep their lanes)
 	if pairs.is_empty():
-		if living and side == ui.FOE:
+		if living and side == ui.FOE and ui.game.phase != "over":
 			_lane_columns(row)
 		var hint = ""
 		if side == ui.ME and not ui.watching and ui.game.priority == ui.ME and ui.game.phase == "main" and ui.game.can_attack(ui.ME) and ui.selected_hand == -1:

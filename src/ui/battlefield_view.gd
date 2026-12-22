@@ -13,7 +13,7 @@ const Painted = preload("res://src/ui/vfx/painted_fx.gd")
 const GROUND_SHADER = preload("res://src/ui/ground.gdshader")
 
 const COLOURS = {"": Color("#9aa7c8"), "fire": Color("#ff9448"), "ice": Color("#a8e4ff"), "flood": Color("#4fb4ff")}
-const LOOK = {"fire": {"warp": 0.0035, "pace": 0.9, "glow": 0.45}, "flood": {"warp": 0.007, "pace": 0.8, "glow": 0.3}}
+const LOOK = {"fire": {"warp": 0.0035, "pace": 0.9, "glow": 0.4}, "flood": {"warp": 0.007, "pace": 0.8, "glow": 0.6}}
 # What a lane does as its ground comes alive (painted elements, src/ui/vfx/painted_fx.gd), and the sound of it.
 const ARRIVE = {
 	"fire": {"el": "fire_pillar", "tint": [1.0, 0.72, 0.4], "size": 210.0, "s0": 0.7, "s1": 1.1, "life": 0.7, "glow": 1.1},
@@ -372,10 +372,9 @@ class Patch:
 		var r = get_parent().lane_rect(lane_no)
 		if r.size.x <= 0:
 			return
-		var xs = [0.0, FADE, 1.0 - FADE, 1.0]
-		var ys = [0.0, 0.2, 0.8, 1.0]
-		var ax = [1.0 if join[0] else 0.0, 1.0, 1.0, 1.0 if join[1] else 0.0]
-		var ay = [0.12, 1.0, 1.0, 0.12]
+		# columns and rows of the mesh: close enough together for the shader's waves, with the fades between them
+		var xs = [0.0, FADE, 0.24, 0.36, 0.5, 0.64, 0.76, 1.0 - FADE, 1.0]
+		var ys = [0.0, 0.2, 0.35, 0.5, 0.65, 0.8, 1.0]
 		# the picture is square: show a window of it in the lane's own shape, another one in each lane
 		var tall = min(1.0, r.size.y / r.size.x)
 		var wide = min(1.0, r.size.x / r.size.y)
@@ -387,12 +386,16 @@ class Patch:
 		var idx = PackedInt32Array()
 		if join[0] or join[1]:
 			from.y = (1.0 - tall) * 0.6
-		for j in range(4):
-			for i in range(4):
+		for j in range(ys.size()):
+			for i in range(xs.size()):
+				var a = 0.12 if j == 0 or j == ys.size() - 1 else 1.0
+				if (i == 0 and not join[0]) or (i == xs.size() - 1 and not join[1]):
+					a = 0.0
 				pts.append(r.position + Vector2(xs[i], ys[j]) * r.size)
-				cols.append(Color(1, 1, 1, PAINT * ax[i] * ay[j]))
+				cols.append(Color(1, 1, 1, PAINT * a))
 				uvs.append(from + Vector2((1.0 - xs[i] if flip else xs[i]) * wide, ys[j] * tall))
-				if i < 3 and j < 3:
-					var n = j * 4 + i
-					idx.append_array([n, n + 1, n + 4, n + 1, n + 5, n + 4])
+				if i < xs.size() - 1 and j < ys.size() - 1:
+					var n = j * xs.size() + i
+					var under = n + xs.size()
+					idx.append_array([n, n + 1, under, n + 1, under + 1, under])
 		RenderingServer.canvas_item_add_triangle_array(get_canvas_item(), idx, pts, cols, uvs, PackedInt32Array(), PackedFloat32Array(), tex.get_rid())

@@ -1474,11 +1474,11 @@ func _refresh():
 
 # Living battlefields (src/engine/battlefield.gd): the lanes' ground right over the table, their words over the lanes.
 func _build_ground():
-	if ui.game.field.is_empty() or ui.game.phase in ["mulligan", "over"]:
+	if ui.game.field.is_empty() or ui.game.phase == "mulligan":
 		return
 	var pairs = ui.combat_pairs()
 	var moving = ui.effects_level() == "full" and not Main.UITheme.reduced_motion
-	for words in [false, true]:
+	for words in ([false] if ui.game.phase == "over" else [false, true]):
 		var v = BattlefieldView.new()
 		ui.screen_root.add_child(v)
 		if not words:

@@ -2062,6 +2062,8 @@ static func said_line(t: String, foe := 1) -> String:
 		if SAID_VERBS.has(rest.get_slice(" ", 0)):
 			return "%s %s" % [who, rest]
 		return "%s: %s" % [who, rest]
+	if t.begins_with("The ") and " lane" in t:   # living ground (src/engine/battlefield.gd) belongs to neither side
+		return t
 	return "Enemy: " + t
 
 func _advance():

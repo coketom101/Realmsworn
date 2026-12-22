@@ -7,6 +7,7 @@ const Progression = preload("res://src/progression/progression.gd")
 const RunCode = preload("res://src/adventure/run_code.gd")
 const SaveSystem = preload("res://src/save/save_system.gd")
 const Validator = preload("res://src/content/validator.gd")
+const Missions = preload("res://src/adventure/missions.gd")
 const HeistUI = preload("res://src/ui/heist_ui.gd")
 const T0 = 1796342400   # 2026-12-04 00:00 UTC
 const ID = "base:mode_heist"
@@ -334,4 +335,15 @@ func test_the_grand_heist_bites_harder():
 	_to_battle(run)
 	run.state["heist"]["alarm"] = 12
 	check(not HeistUI.effect_text(run.state, 12).contains("stronger"), "not in the Midnight Heist")
+	completed = true
+
+func test_no_mission_at_the_way_out():
+	var fights = 0
+	for s in range(1, 40):
+		var run = _run(s)
+		run.state["missions"] = true
+		check(Missions.for_stop(run, run.node(Heist.EXIT)).is_empty(), "job %d: the captain is a straight fight" % s)
+		for n in run.adventure()["nodes"]:
+			fights += 0 if Missions.for_stop(run, n).is_empty() else 1
+	check(fights > 0, "but fights inside have them")
 	completed = true

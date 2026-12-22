@@ -19,6 +19,7 @@ const Heroics = preload("res://src/engine/heroics.gd")
 const RunPressure = preload("res://src/adventure/run_pressure.gd")
 const StatIcon = preload("res://src/ui/stat_icon.gd")
 const BattlefieldView = preload("res://src/ui/battlefield_view.gd")
+const MissionUI = preload("res://src/ui/mission_ui.gd")
 
 const BATTLE_TYPES = ["encounter", "elite", "boss"]
 
@@ -330,6 +331,10 @@ static func stop_preview(screens, n, can_go) -> Control:
 		style.add_theme_font_size_override("font_size", UITheme.fs(15))
 		style.add_theme_color_override("font_color", UITheme.TEXT)
 		inside.add_child(style)
+	# A battle with a mission (src/adventure/missions.gd): another way to win it.
+	var mission = screens.run().mission_for(n) if previews(n) and screens.run() != null else {}
+	if not mission.is_empty():
+		inside.add_child(mission_section(mission))
 	var listed = brief["powers"].filter(func(p): return p["kind"] != "trial" and p["kind"] != "portent")
 	for group in [["ITS PARTS: BREAK ONE TO END ITS POWER", listed.filter(func(p): return p["kind"] == "part")],   # giant bosses
 			["ENEMY POWERS", listed.filter(func(p): return p["kind"] != "part")]]:
@@ -492,6 +497,28 @@ static func enemy_brief(run, db, n) -> Dictionary:
 			"text": str(p.get("text", "")).trim_prefix("Enemy effect. ").trim_prefix("Enemy power. ").trim_prefix("Boss power. ").trim_prefix("Second phase. ").trim_prefix("Portent. "),
 			"art_file": ArtFolder.find(kind_dir, e[0])})
 	return out
+
+# ---------- battles with a mission ----------
+
+static func mission_section(m) -> Control:
+	var box = VBoxContainer.new()
+	box.name = "MissionSection"
+	box.add_theme_constant_override("separation", 5)
+	var cap = Label.new()
+	cap.name = "MissionCaption"
+	cap.text = "MISSION: " + str(m["name"]).to_upper()
+	UITheme.caption(cap)
+	cap.add_theme_color_override("font_color", MissionUI.colour(m["kind"]))
+	box.add_child(cap)
+	box.add_child(MissionUI.sample(m))
+	var words = Label.new()
+	words.name = "MissionText"
+	words.text = "%s Mission done: +%d gold." % [MissionUI.Mission.words(m), int(m.get("gold", 0))]
+	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	words.add_theme_font_size_override("font_size", UITheme.fs(14))
+	words.add_theme_color_override("font_color", UITheme.TEXT)
+	box.add_child(words)
+	return box
 
 # ---------- battle trials ----------
 

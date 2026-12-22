@@ -33,6 +33,7 @@ const RunStory = preload("res://src/progression/run_story.gd")   # moments for t
 const GirlfriendMode = preload("res://src/progression/girlfriend_mode.gd")
 const RelicRanks = preload("res://src/progression/relic_ranks.gd")
 const Portents = preload("res://src/adventure/portents.gd")
+const Missions = preload("res://src/adventure/missions.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
 const LivingGround = preload("res://src/adventure/living_ground.gd")
 const Battlefield = preload("res://src/engine/battlefield.gd")
@@ -400,6 +401,13 @@ func set_living_ground(on):
 		state["living_ground"] = true
 	else:
 		state.erase("living_ground")
+
+# Battles with a mission (src/adventure/missions.gd): main turns them on from the "missions" setting after start().
+func set_missions(on):
+	if on:
+		state["missions"] = true
+	else:
+		state.erase("missions")
 
 # Gilded cards and golden foes (src/adventure/gilded.gd): main turns them on from the "gilded" setting after start().
 func set_gilded(on):
@@ -1094,6 +1102,7 @@ func encounter_config():
 	var portent = portent_for(n) if not (typeof(fight) == TYPE_DICTIONARY and fight.has("enemy")) else ""
 	if portent != "" and not enemy_powers.has(portent):
 		enemy_powers.append(portent)
+	var mission = mission_for(n) if not (typeof(fight) == TYPE_DICTIONARY and fight.has("enemy")) else {}
 	var nexus = enemy_base_nexus(n, foe)
 	var grown = enemy_nexus_bonus(nexus)
 	var ptier = prestige_tier()
@@ -1115,6 +1124,8 @@ func encounter_config():
 		grown = max(1, int(round(float(nexus + grown) * (1.0 + Heist.percent(state) / 100.0)))) - nexus
 	if is_scouted(n) and not (typeof(fight) == TYPE_DICTIONARY and fight.has("enemy")):   # you know its weak spots (the camp)
 		grown = max(1, int(round(float(nexus + grown) * (1.0 - SCOUT_PERCENT / 100.0)))) - nexus
+	if not mission.is_empty():   # another way to win, so its Nexus is the long way round
+		grown = int(round(float(nexus + grown) * (1.0 + float(mission.get("nexus_percent", 0)) / 100.0))) - nexus
 	var enemy = {"nexus": nexus + grown, "powers": enemy_powers,
 		"personality": foe.get("personality", "midrange"), "items": foe.get("items", []) + mut.get("enemy_items", [])}
 	if foe.has("cards"):
@@ -1229,6 +1240,8 @@ func encounter_config():
 	var ground = battlefield_for(n) if not is_fight else ""   # lanes that burn, freeze or flood (src/engine/battlefield.gd)
 	if ground != "":
 		out["battlefield"] = Battlefield.config(ground)
+	if not mission.is_empty():
+		out["mission"] = mission
 	Gilded.golden_config(self, n, out, fight)   # a golden foe flees after Round 3 (src/adventure/gilded.gd)
 	out["player"]["purse"] = max(0, int(state["gold"]))   # what Bribes are paid from (src/engine/small_lands.gd)
 	return out
@@ -1312,6 +1325,10 @@ func portent_for(n) -> String:
 # The living battlefield of a battle stop (src/engine/battlefield.gd "id"); "" when its ground is plain.
 func battlefield_for(n) -> String:
 	return LivingGround.for_stop(self, n)
+
+# The mission of a battle stop as its battle config (src/adventure/missions.gd); {} when it has none.
+func mission_for(n) -> Dictionary:
+	return Missions.for_stop(self, n)
 
 # ---------- boss phases ----------
 # Every final boss (the boss that ends a map: fixed, generated, secret or an endless floor's) turns into a second
@@ -1821,6 +1838,7 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 	state["stats"]["wins"] += 1
 	if purse_left != null:
 		state["gold"] = min(int(state["gold"]), int(purse_left))
+	Missions.after_win(self)   # the mission's own pay (src/adventure/missions.gd)
 	Gilded.after_win(self)   # a golden foe beaten before it fled (src/adventure/gilded.gd)
 	state.erase("fell_to")   # a loss before a revive no longer counts
 	if Grudges.won(self, won_node):

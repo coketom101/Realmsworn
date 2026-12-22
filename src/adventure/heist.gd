@@ -73,6 +73,7 @@ static func dress_map(nodes) -> void:
 			n["description"] = "The last door out. While the place is quiet, nobody stands here."
 			n["reward"] = {}
 			n["enemy"]["fixed"] = true
+			n["way_out"] = true   # a straight fight: no mission here (src/adventure/missions.gd)
 	for n in nodes:
 		n["id"] = names.get(n["id"], n["id"])
 		n["next"] = n["next"].map(func(id): return names.get(id, id))

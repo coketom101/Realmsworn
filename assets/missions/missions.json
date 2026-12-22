@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "about": "Battles with a mission (src/adventure/missions.gd rolls them, src/engine/mission.gd plays them). Lists of four numbers are for roads of 1-2 stars, 3-5 stars, 6-7 stars and Nightmares. Words in braces become the battle's own numbers and names ({big}: Mission.words).",
+  "chance": 20,
+  "need_units": 9,
+  "gold": [12, 15, 20, 25],
+  "missions": {
+    "hold": {
+      "name": "Hold the line", "short": "Hold until Round {goal} ends",
+      "text": "Hold out until Round {goal} ends and you win. {waves}",
+      "won": "The line held", "lost": "",
+      "story": "You held the line until help came.",
+      "goal": [4, 5, 5, 6], "nexus_percent": [60, 70, 90, 110], "wave_from": [3, 3, 3, 2], "wave_every": [2, 2, 2, 2]
+    },
+    "escort": {
+      "name": "Escort the caravan", "short": "Bring the caravan {goal} steps",
+      "text": "Bring the caravan {goal} steps down the road and you win. It rolls 1 step each round, 2 when you end the round with more units than the enemy. Enemy strikes hit the caravan, not your Nexus. If it falls, only their Nexus is left.",
+      "won": "The caravan is safe", "lost": "The caravan is lost",
+      "story": "You brought the caravan through, whatever they threw at it.",
+      "goal": [6, 6, 6, 7], "nexus_percent": [40, 50, 75, 90], "health_percent": [70, 60, 60, 60], "health_min": [12, 14, 16, 18]
+    },
+    "ritual": {
+      "name": "Stop the ritual", "short": "Put out {goal} candles by Round {rounds}",
+      "text": "Each enemy unit that dies puts out a candle. Put out all {goal} before Round {rounds} ends and you win. Fail, and {beast} answers the call.",
+      "won": "The ritual is broken", "lost": "The ritual is complete",
+      "story": "You put out every candle before the ritual was done.",
+      "goal": [4, 5, 5, 6], "rounds": [6, 6, 6, 6], "nexus_percent": [40, 50, 60, 60], "wave_from": [2, 2, 2, 2], "wave_every": [2, 2, 2, 2], "beast_bonus": [1, 2, 3, 4]
+    },
+    "gate": {
+      "name": "Break the gate", "short": "Break {goal} planks by Round {rounds}",
+      "text": "Every hit on the enemy Nexus breaks a plank of the gate, a {big} breaks 2. Break all {goal} before Round {rounds} ends and you win. Fail, and help pours out of it.",
+      "won": "The gate is down", "lost": "The gate held",
+      "story": "You broke the gate down, plank by plank.",
+      "goal": [7, 9, 11, 12], "rounds": [6, 6, 7, 7], "nexus_percent": [40, 50, 75, 90], "big_percent": [15, 15, 15, 15], "big_min": [5, 6, 7, 8]
+    }
+  }
+}

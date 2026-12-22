@@ -5,6 +5,7 @@ extends RefCounted
 # and forward here. `ui` is the running main.gd; main's constants and preloads are read as Main.<NAME>.
 const Heroics = preload("res://src/engine/heroics.gd")
 const BossGuard = preload("res://src/engine/boss_guard.gd")
+const GildedBook = preload("res://src/progression/gilded_book.gd")
 const Main = preload("res://src/ui/main.gd")
 
 var ui
@@ -485,6 +486,74 @@ func screenshot_setup(scenario):
 				# the path choice panel, for a screenshot
 				ui.game.players[ui.ME]["board"][1]["kills"] = 2
 				ui.game._settle()
+			ui._refresh()
+		"gilded", "gilded_empty", "gilded_reward", "gilded_shop", "golden_map", "golden_preview", "golden_combat", "golden_fled":   # src/adventure/gilded.gd
+			ui.gilded_live = true
+			ui.profile.erase("gilded")
+			if scenario == "gilded_empty":
+				ui.menus.show_gilded()
+				return
+			if scenario == "gilded":   # a filled page and a started one in one region, a few cards in two more
+				var kept = {}
+				for id in ui.db.content_card_ids():
+					var c = ui.db.cards[id]
+					if Main.Gilded.item_for(ui.db, id) == "" or not c.get("reward_pool", false):
+						continue
+					var region = GildedBook.region_of(ui.db, id)
+					if not kept.has(region) and kept.size() >= 3:
+						continue
+					kept[region] = kept.get(region, [])
+					if kept[region].size() < [11, 3, 5][kept.keys().find(region)]:
+						kept[region].append(id)
+				var ids = []
+				for region in kept:
+					ids += kept[region]
+				GildedBook.note_run(ui.db, ui.profile, {"golden_won": 2, "deck": ids.map(func(id): return ui.db.with_item(id, Main.Gilded.item_for(ui.db, id)))})
+				ui.menus.show_gilded()
+				return
+			ui.saves.delete_run(ui.PROFILE)
+			ui.start_adventure("base:adv_ashen_road", "base:starter_veyra", 42)
+			ui.run.enter("boon0")
+			ui.run.choose_reward(0)
+			if scenario.begins_with("golden"):
+				var stop = ui.run.adventure()["nodes"].filter(func(n): return n["id"] == "a1")[0]
+				while not Main.Gilded.is_golden(ui.run, stop):   # a seed whose first battle is a golden foe
+					ui.run.state["seed"] = int(ui.run.state["seed"]) + 1
+				ui.show_run()
+				if scenario == "golden_preview":
+					ui.adventure_ui._on_stop("a1")
+				elif scenario != "golden_map":
+					ui.run.enter("a1")
+					ui.show_run()
+					ui._on_confirm_mulligan()
+					for id in ["base:shieldbearer", "base:recruit"]:   # gold on the table and in the hand
+						ui.game.summon(ui.ME, ui.db.with_item(id, Main.Gilded.ITEM_UNIT))
+					ui.game.players[ui.ME]["hand"] = [ui.db.with_item("base:shieldbearer", Main.Gilded.ITEM_UNIT), "base:recruit", ui.db.with_item("base:bolt", Main.Gilded.ITEM_COST)]
+					ui.game.events.clear()
+					if scenario == "golden_fled":
+						ui.profile["settings"]["auto_continue"] = false
+						ui.game.round_num = ui.game.flee_round
+						ui.game._end_round()
+						ui._advance()
+					ui._refresh()
+				return
+			ui.run.state["gold"] = 80
+			ui.run.enter("a1")
+			ui.run.finish_combat(0, 15)
+			if scenario == "gilded_shop":
+				ui.run.choose_reward(0)
+				ui.run.state["position"] = "c1"
+				ui.run.state["completed"] = ["a1", "b1", "c1"]
+				ui.run.enter("d1")
+				for item in ui.run.state["offer"]["items"]:
+					if item["kind"] == "card":
+						item["gilded"] = Main.Gilded.item_for(ui.db, item["id"])
+						break
+			else:
+				var offer = ui.run.state["offer"]
+				var first = offer["options"].filter(func(o): return typeof(o) == TYPE_STRING and Main.Gilded.item_for(ui.db, o) != "")[0]
+				offer["gilded"] = {first: Main.Gilded.item_for(ui.db, first)}
+			ui.show_run()
 			ui._refresh()
 		"combat":
 			ui.start_game("base:enc_hours", 21)

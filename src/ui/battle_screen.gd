@@ -70,6 +70,8 @@ const GuardUI = preload("res://src/ui/guard_ui.gd")
 # A side's hero (hero_panel.gd): painting, name plate, Nexus gem.
 func _hero(box, side, height, wide = Main.LEFT_W) -> Control:
 	var tint = Color("#5aa2ff") if side == ui.ME else Color("#ff6a5a")
+	if side == ui.FOE and int(ui.game.flee_round) > 0:
+		tint = Color("#ffd264")   # a golden foe (src/adventure/gilded.gd)
 	var h = HeroPanel.new().setup(ui.db.art_file(hero_face(side)), tint, plate_acting(side), side == ui.FOE)
 	h.name = "Hero%d" % side
 	h.custom_minimum_size = Vector2(wide, height)
@@ -424,6 +426,7 @@ func _build_table(box):
 	var foe_lane = _board_zone(box, ui.FOE, ui.LANE_H, false)
 	# no round number under the opening hand: it peeked out beside the cards there (UX round 1)
 	var line = Main.CentreLine.new().setup(0 if ui.game.phase in ["mulligan", "over"] else ui.game.round_num, not ui.combat_pairs().is_empty())
+	line.last_round = int(ui.game.flee_round)
 	line.beam_on = ui.effects_level() == "full"
 	line.set_process(line.beam_on)
 	if ui.board_look().has("line"):

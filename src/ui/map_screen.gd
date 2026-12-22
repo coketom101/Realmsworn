@@ -270,7 +270,7 @@ func node_details(n, drawn = false):
 		var nexus = host.run().enemy_base_nexus(n)
 		var grown = host.run().enemy_nexus_bonus(nexus)
 		lines.append("Enemy: %s, Nexus %d%s" % [deck_name, nexus + grown, (" (+%d for your strength)" % grown) if grown > 0 else ""])
-		if Host.Gilded.is_golden(host.run(), n):
+		if Host.Gilded.is_golden(host.run(), n) and not drawn:
 			lines.append(Host.Gilded.golden_text())
 		var style = host.run().foes().archetype_text(foe)
 		if style != "" and not drawn:

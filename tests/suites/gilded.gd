@@ -172,7 +172,6 @@ func test_golden_stops_set_up_and_pay():
 	run.state["combat"] = {"seed": 1}
 	var cfg = run.encounter_config()
 	check(int(cfg.get("flee_round", 0)) == Gilded.FLEE_ROUND and cfg.get("golden", false), "the battle flees after Round %d" % Gilded.FLEE_ROUND)
-	check(str(cfg["name"]).begins_with(Gilded.GOLDEN_PREFIX), "and is named golden")
 	check(run.finish_combat(0, int(run.state["nexus"])), "the win counts")
 	check(int(run.state.get("golden_won", 0)) == 1, "a golden foe beaten before it fled is noted for the pay")
 	# one that got away pays nothing extra
@@ -238,6 +237,11 @@ func test_card_look_and_page():
 	check(ui.gilded_on(), "the setting is on by default")
 	GildedBook.book(ui.profile)["order"] = [unit]
 	GildedBook.book(ui.profile)["cards"] = {unit: GildedBook.region_of(db, unit)}
+	var line = load("res://src/ui/centre_line.gd").new().setup(2, false)
+	check(line.round_text() == "ROUND 2", "a plain battle counts its rounds")
+	line.last_round = Gilded.FLEE_ROUND
+	check(line.round_text() == "ROUND 2 OF 3", "a golden foe's battle says which round is its last")
+	line.free()
 	ui.menus.show_gilded()
 	check(ui.screen == "gilded", "Collection > Gilded opens")
 	check(ui.screen_root.find_child("GildedCard_" + unit.validate_node_name(), true, false) != null, "the book shows the kept card")

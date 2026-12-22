@@ -7,8 +7,9 @@ const GildedBook = preload("res://src/progression/gilded_book.gd")
 const Gilded = preload("res://src/adventure/gilded.gd")
 const CardView = preload("res://src/ui/card_view.gd")
 const GOLD = Color("#ffd264")
-const CARD = Vector2(112, 156)
-const PHONE_CARD = Vector2(96, 134)
+const SHAPE = 1.4         # a card's height for its width
+const CARD_MAX = 190.0    # cards grow with the page up to this width
+const GAP = 8
 
 var ui
 var menus
@@ -33,7 +34,8 @@ func show():
 	ui._add_label(box, "Now and then a reward or shop card comes Gilded: a gold-foil copy with +1|+1 (spells and other cards cost 1 less). Every Gilded card you finish an adventure with is kept here under its region. Each page of %d pays %d gemstones, and filled pages unlock gold card backs. Golden foes flee at the end of Round %d: beat one first for %d gemstones and %d Pet Treats." % [GildedBook.PAGE_SIZE, GildedBook.PAGE_GEMS, Gilded.FLEE_ROUND, Gilded.GOLDEN_GEMS, Gilded.GOLDEN_TREATS], 15, UITheme.DIM)
 	var p = ui.profile
 	var b = GildedBook.book(p)
-	var sum = ui._add_label(box, "%d GILDED CARDS   %d PAGES FILLED   %d GOLDEN FOES BEATEN" % [GildedBook.count(p), GildedBook.pages_done(p), int(b.get("golden_won", 0))], 13)
+	var sum = ui._add_label(box, "   ".join(PackedStringArray([_count(GildedBook.count(p), "GILDED CARD"), _count(GildedBook.pages_done(p), "PAGE") + " FILLED",
+		_count(int(b.get("golden_won", 0)), "GOLDEN FOE") + " BEATEN"])), 13)
 	sum.name = "GildedSummary"
 	UITheme.heading(sum, 13, GOLD, 3, 800)
 	_backs(box)
@@ -64,41 +66,49 @@ func _backs(box):
 		chip.name = "GildedBack_" + str(id)
 		chip.text = "%s: %s" % [str(cos.items[id].get("name", id)), cos.unlock_text(id)]
 		UITheme.chip(chip, cos.is_owned(id))
-		chip.add_theme_color_override("font_color", GOLD if cos.is_owned(id) else UITheme.DIM)
 		chip.tooltip_text = str(cos.items[id].get("text", ""))
 		chip.pressed.connect(menus.show_cosmetics)
 		row.add_child(chip)
 
+func _count(n: int, what: String) -> String:
+	return "%d %s%s" % [n, what, "" if n == 1 else "S"]
+
+# One region: rows of a page each (two rows a page on an upright phone), the open page's empty places drawn faintly.
 func _region(box, region: String, ids: Array):
 	var full = ids.size() / GildedBook.PAGE_SIZE
 	var on_page = ids.size() % GildedBook.PAGE_SIZE
-	box.add_child(UITheme.SectionTitle.new(region, "%d   page %d: %d/%d" % [ids.size(), full + 1, on_page, GildedBook.PAGE_SIZE]))
-	var flow = HFlowContainer.new()
-	flow.name = "GildedRegion_" + region.validate_node_name()
-	flow.add_theme_constant_override("h_separation", 8)
-	flow.add_theme_constant_override("v_separation", 8)
-	box.add_child(flow)
-	var size = PHONE_CARD if UITheme.phone_pages else CARD
+	var note = "%d page%s filled" % [full, "" if full == 1 else "s"] if on_page == 0 else "page %d: %d of %d" % [full + 1, on_page, GildedBook.PAGE_SIZE]
+	box.add_child(UITheme.SectionTitle.new(region, note))
+	var grid = GridContainer.new()
+	grid.name = "GildedRegion_" + region.validate_node_name()
+	grid.columns = GildedBook.PAGE_SIZE / 2 if UITheme.upright else GildedBook.PAGE_SIZE
+	grid.add_theme_constant_override("h_separation", GAP)
+	grid.add_theme_constant_override("v_separation", GAP)
+	box.add_child(grid)
+	var w = floor(min(CARD_MAX, (menus.page_w() - 24.0 - GAP * (grid.columns - 1)) / grid.columns))
+	var size = Vector2(w, round(w * SHAPE))
 	for id in ids:
 		var shown = _gilded_id(str(id))
-		if shown == "":
+		if shown == "":   # its pack is off: the place stays, so pages keep their shape
+			grid.add_child(_empty_place(size))
 			continue
-		var info = ui._card_info(shown)
-		var w = ui._card_widget(flow, info, "none", size, false, func(): pass, CardView.card_info(ui.db, shown))
-		w.name = "GildedCard_" + str(id).validate_node_name()
-		w.set_meta("zoom_card", shown)
-	# the open slots of the page being filled
-	for i in range(GildedBook.PAGE_SIZE - on_page if on_page > 0 or ids.is_empty() else 0):
-		var slot = Panel.new()
-		slot.custom_minimum_size = size
-		var sb = StyleBoxFlat.new()
-		sb.bg_color = Color(0.1, 0.08, 0.03, 0.35)
-		sb.border_color = Color(GOLD, 0.25)
-		sb.set_border_width_all(1)
-		sb.set_corner_radius_all(9)
-		slot.add_theme_stylebox_override("panel", sb)
-		slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		flow.add_child(slot)
+		var card = ui._card_widget(grid, ui._card_info(shown), "none", size, false, func(): pass, CardView.card_info(ui.db, shown))
+		card.name = "GildedCard_" + str(id).validate_node_name()
+		card.set_meta("zoom_card", shown)
+	for i in range(GildedBook.PAGE_SIZE - on_page if on_page > 0 else 0):
+		grid.add_child(_empty_place(size))
+
+func _empty_place(size: Vector2) -> Panel:
+	var slot = Panel.new()
+	slot.custom_minimum_size = size
+	var sb = StyleBoxFlat.new()
+	sb.bg_color = Color(0.1, 0.08, 0.03, 0.35)
+	sb.border_color = Color(GOLD, 0.25)
+	sb.set_border_width_all(1)
+	sb.set_corner_radius_all(9)
+	slot.add_theme_stylebox_override("panel", sb)
+	slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return slot
 
 # The card as a Gilded copy, to draw it in gold ("" when the card is gone from the content).
 func _gilded_id(base_id: String) -> String:

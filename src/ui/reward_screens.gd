@@ -340,7 +340,9 @@ func _build_reward_row(parent, offer, scale, wrap):
 		if fits != "":
 			_synergy_badge(b, scale)
 		if is_card and host.bond_tier_up(id, copies_now):
-			host._bond_badge(b, scale)
+			host._bond_badge(b, scale, 1 if gild != "" else 0)
+		if gild != "":
+			host._gilded_badge(b, scale)
 		faces.append(b)
 	host._reward_faces = faces
 	host._settle_labels(row)

@@ -650,23 +650,31 @@ func bond_tier_up(card_id, copies := 1) -> bool:
 	return DeckBonds.feeds(db(), run().state["deck"], card_id, copies).any(func(f): return f["tier_text"] != "")
 
 # A small "BOND" ribbon across the bottom of an offered card that turns a bond tier on.
-func _bond_badge(widget, scale = 1.0):
+func _bond_badge(widget, scale = 1.0, row = 0):
+	_foot_tag(widget, "BondBadge", "BOND UP", Color("#bfe8ff"), Color("#5aa0d0"), scale, row)
+
+# A Gilded offer says so on its card (src/adventure/gilded.gd).
+func _gilded_badge(widget, scale = 1.0):
+	_foot_tag(widget, "GildedBadge", "GILDED", Color("#ffe9a0"), Color("#ffd264"), scale)
+
+# A small tag on a card's lower edge; `row` 1 stands above one that is already there.
+func _foot_tag(widget, node_name, text, letters, rim, scale, row = 0):
 	var tag = Label.new()
-	tag.name = "BondBadge"
-	tag.text = "BOND UP"
+	tag.name = node_name
+	tag.text = text
 	tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	UITheme.heading(tag, max(9, int(round(11 * scale))), Color("#bfe8ff"), 2, 800)
+	UITheme.heading(tag, max(9, int(round(11 * scale))), letters, 2, 800)
 	var st = StyleBoxFlat.new()
 	st.bg_color = Color(0.02, 0.05, 0.09, 0.88)
-	st.border_color = Color("#5aa0d0")
+	st.border_color = rim
 	st.set_border_width_all(1)
 	st.set_corner_radius_all(4)
 	st.content_margin_left = 6
 	st.content_margin_right = 6
 	tag.add_theme_stylebox_override("normal", st)
 	tag.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
-	tag.position.y += 8
+	tag.position.y += 8 - row * round(22 * max(0.8, scale))
 	widget.add_child(tag)
 
 # The deck as rows for the run panel: [{id, name, cost, copies, items}] by cost, then name.

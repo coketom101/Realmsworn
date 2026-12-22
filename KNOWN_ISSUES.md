@@ -696,3 +696,6 @@ check the code before relying on one.
 ## UI overhaul, the battle (2026-12-22)
 - The new battle screen holds more pictures in memory than the old one: about 8 MB more video memory on PC and 22 MB on a phone (hero paintings); frame time is level with before.
 - The enemies' answer to Ultimates and Chains was tuned with bots, which let the Ultimate go as soon as it is ready; people who save it for the right moment may find battles a little easier.
+## Gilded cards and golden foes (2026-12-22)
+- The rates (1 in 40 cards, 1 in 50 battle stops) and the pay are first guesses: no sims, because both are off in tests and sims. At these rates a full page of one region takes many runs.
+- The enemy AI does not know that a golden foe flees: it plays its usual game instead of stalling until Round 3 ends.

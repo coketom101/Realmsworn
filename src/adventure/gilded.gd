@@ -28,7 +28,6 @@ const GOLDEN_CHANCE = 50   # 1 in 50 normal battle stops
 const FLEE_ROUND = 3
 const GOLDEN_GEMS = 30
 const GOLDEN_TREATS = 15
-const GOLDEN_PREFIX = "Golden "
 
 static func on(run) -> bool:
 	return run != null and bool(run.state.get("gilded", false))
@@ -97,7 +96,6 @@ static func golden_config(run, n, cfg: Dictionary, fight) -> void:
 		return
 	cfg["flee_round"] = FLEE_ROUND
 	cfg["golden"] = true
-	cfg["name"] = GOLDEN_PREFIX + str(cfg.get("name", "Foe"))
 
 # After a won battle (AdventureRun.finish_combat, before it clears state "combat"): a golden foe beaten before it fled
 # counts for the run's pay. main marks a battle whose foe fled with state combat "fled".

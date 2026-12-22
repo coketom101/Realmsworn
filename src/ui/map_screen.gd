@@ -19,6 +19,7 @@ const MapFog = preload("res://src/adventure/map_fog.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
 const MapPan = preload("res://src/ui/map_pan.gd")
 const MapView = preload("res://src/ui/map_view.gd")
+const Journey = preload("res://src/ui/drama/journey.gd")
 const MenuFx = preload("res://src/ui/menu_fx.gd")
 const NightUI = preload("res://src/ui/night_ui.gd")
 const NodeButton = preload("res://src/ui/node_button.gd")
@@ -154,6 +155,7 @@ func show_map():
 		pan.open_on((lo + hi) / 2, ui.map_last.get("offset") if ui.map_last.get("key", "") == key else null)
 		pan.moved = func(o): ui.map_last = {"key": key, "offset": o}
 	var done = host.run().state["completed"]
+	var walked = []   # the roads you came along (they keep your footprints)
 	for n in nodes:
 		for nxt in n["next"]:
 			if not centers.has(nxt):
@@ -161,6 +163,10 @@ func show_map():
 			var travelled = done.has(n["id"]) and (done.has(nxt) or open.has(nxt))
 			var color = Color(0.89, 0.72, 0.35) if travelled else Color(0.45, 0.52, 0.85, 0.55)
 			view.lines.append([centers[n["id"]], centers[nxt], color, 3.0 if travelled else 1.5, 1 if dir == "up" else 0])
+			if done.has(n["id"]) and done.has(nxt):
+				walked.append([centers[n["id"]], centers[nxt]])
+	Journey.prints(ui, view, walked, 1 if dir == "up" else 0, _land())
+	Journey.weather(pan, hash(host.run().state.get("seed", 0)), _land(), Journey.far(nodes, str(host.run().state.get("position", ""))))
 	var gone = host.run().state.get("rival", {}).get("gone", {})
 	var fog = MapFog.fogged(host.run().adventure(), host.run().state) if ui.has_method("map_fog_on") and ui.map_fog_on() else {}
 	for n in nodes:
@@ -676,6 +682,14 @@ func _enter_node(id, sound = true):
 	ui.save_run()
 	ui.show_run()
 
+func _map_nodes() -> Array:
+	return host.run().adventure().get("nodes", [])
+
+# The land this road runs through (what is underfoot and in the air).
+func _land() -> String:
+	var r = str(host.run().adventure().get("region", ""))
+	return ui.backgrounds.region_key(r) if ui.backgrounds != null else r
+
 func _walk_token_to(id) -> bool:
 	if not is_instance_valid(host.map_token) or not host.map_token.is_inside_tree() or host.map_token.is_queued_for_deletion():
 		return false
@@ -683,7 +697,7 @@ func _walk_token_to(id) -> bool:
 		return false
 	var from = host.map_token.position
 	var to = AdventureFeel.token_spot(host.map_centers[id], host.map_token.size, Host.NODE_SIZE, host.map_dir())
-	var time = AdventureFeel.walk_time(from, to)
+	var time = Journey.walk_time(AdventureFeel.walk_time(from, to))
 	if time <= 0.0:
 		return false
 	host.token_walking = true
@@ -691,10 +705,16 @@ func _walk_token_to(id) -> bool:
 	host.close_stop_preview()
 	ui.sfx("map_move")
 	var token = host.map_token
-	MenuFx.walk(ui, token, time)
 	HunterUI.follow(host, host.hunter_token, str(id), host.map_centers, host.map_dir(), Host.NODE_SIZE, time)
-	var t = token.create_tween()
-	t.tween_method(func(f): token.position = AdventureFeel.walk_point(from, to, f), 0.0, 1.0, time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	t.tween_interval(0.08)
+	var t
+	if Journey.Drama.on():   # step by step along the road
+		var at = AdventureFeel.token_stop(host.run().state, _map_nodes())
+		t = Journey.walk(ui, token.get_parent(), token, from, to, host.map_centers.get(at, host.map_centers[id]), host.map_centers[id],
+			1 if host.map_dir() == "up" else 0, time, _land(), Journey.far(_map_nodes(), str(id)))
+	else:
+		MenuFx.walk(ui, token, time)
+		t = token.create_tween()
+		t.tween_method(func(f): token.position = AdventureFeel.walk_point(from, to, f), 0.0, 1.0, time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		t.tween_interval(0.08)
 	t.tween_callback(host._enter_node.bind(id, false))
 	return true

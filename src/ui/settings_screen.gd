@@ -544,6 +544,8 @@ func _gameplay(v):
 	_hint(v, "When a fight starts, a ring closes over each blow. Tap anywhere (or press Space) as it closes: your unit hits harder, or the enemy's blow is softened. A missed tap costs nothing. Easier: wider timing and no early misses. Off: fights play by themselves, and enemies don't get the small boost that answers it. On and Off count from your next battle.")
 	_choices(v, "Answer window", "answer_window", SettingsModel.CHOICES["answer_window"], SettingsModel.value(st, "answer_window"))
 	_hint(v, "When the enemy casts a spell, attacks or blocks, the battle waits for your answer. When I can answer: it waits while you hold a card that can answer, and otherwise shows the enemy's spell for a moment before it lands. Always wait for me: it waits every time, until you press the dial. Don't wait: Auto pass lets spells you can't answer land at once.")
+	_choices(v, "Instant replay", "instant_replay", SettingsModel.CHOICES["instant_replay"], SettingsModel.value(st, "instant_replay"))
+	_hint(v, "After a win, the best moment of the battle plays again in slow motion. Great moments: by itself after a really good one, and any tap or key skips it. Only when I ask: with WATCH AGAIN on the victory screen.")
 	for opt in [["auto_pass", "Auto pass", "Pass for me when I can't play a card or attack (blocking is always mine to choose)."],
 			["auto_continue", "Go on after a win", "After you win an adventure battle, carry on to the rewards and the map by itself once the victory has shown."],
 			["lane_text", "Rules text on fighting units", "Attacking and blocking units show their full art; with this on, a short rules text is laid over the picture too. Hovering (or a long press) always shows the whole card."],
@@ -637,6 +639,8 @@ func _display(v):
 	_hint(v, "Light sweeps across card pictures, champion frames glow and sparks drift up through them. Reduce motion keeps the glow and stops the rest. Right-click a card, or hold a finger on it and let go, to see it full size with every keyword explained and every champion level.")
 	_choices(v, "Painted battle effects", "painted_fx", SettingsModel.CHOICES["painted_fx"])
 	_hint(v, "Painted fire, light, slashes and shards on hits, deaths, level-ups and big spells, with rings of bent air on the biggest blows. Light drops the bent air and burning cards and draws fewer pieces (Automatic picks it on phones).")
+	_choices(v, "Battle drama", "battle_drama", SettingsModel.CHOICES["battle_drama"])
+	_hint(v, "Champions end battles with their own final blow, units brace, flinch and cheer, deaths differ by what killed them, big blows scar the table, the music follows the fight and treasure chests crack open under your hand. Light shows fewer and smaller moments (Automatic picks it on phones). Off plays battles and rewards plainly.")
 	_toggle(v, "painted_pets", "Painted pets", "Hand-painted animated frames for Epic and Legendary pets and for Posy. Off draws them in the simpler code style.")
 
 func _sound(v):
@@ -723,7 +727,7 @@ func _controls(v):
 		("this device has one" if device else "none found on this device"))
 	_choices(v, "Long-press time", "long_press", SettingsModel.CHOICES["long_press"])
 	_hint(v, "How long to hold a finger on a card or button to see its details instead of playing it.")
-	_toggle(v, "vibrate", "Vibrate", "A short buzz when a long-press opens card details, and on big hits in battle (phones only).")
+	_toggle(v, "vibrate", "Vibrate", "A short buzz when a long-press opens card details, and in battle: a block, a heavy hit, a level-up and a win each feel different (phones only).")
 	_choices(v, "Tapping a card in your hand", "hand_tap", SettingsModel.CHOICES["hand_tap"])
 	_hint(v, "With the touch layout: Show the full card opens it big with every keyword explained and a Play button (drag a card onto the table to play it at once). Play the card plays or picks it straight away, as a mouse click does.")
 

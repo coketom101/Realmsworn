@@ -73,6 +73,7 @@ const TableMoments = preload("res://src/ui/table_moments.gd")
 const Motion = preload("res://src/ui/astral_motion.gd")
 const MULLIGAN_DIM = Color(1, 1, 1, 0.38)
 var mulligan_shown = -1   # battle_serial whose opening hand has risen in (once per battle)
+const InstantReplay = preload("res://src/ui/drama/instant_replay.gd")   # the best moment again after a win
 const BattleFx = preload("res://src/ui/battle_fx.gd")
 const MenuFx = preload("res://src/ui/menu_fx.gd")
 const BattleJuice = preload("res://src/ui/battle_juice.gd")
@@ -1388,6 +1389,12 @@ func gilded_on() -> bool:
 		return false
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "gilded"))
 
+# Treasure comes in a chest you crack open (drama/reward_chest.gd, setting battle_drama): only the real game, or a tool
+# that sets chest_live, so tools and tests find the rewards at once.
+var chest_live = null
+func chest_on() -> bool:
+	return BattleFx.Drama.on() and is_inside_tree() and effects_level() != "off" and (owns_window() if chest_live == null else bool(chest_live))
+
 func stories_on() -> bool:
 	if not (owns_window() if stories_live == null else bool(stories_live)):
 		return false
@@ -1403,6 +1410,19 @@ func hunt_on() -> bool:
 
 # Recruit your enemies (src/adventure/recruits.gd, setting recruit_elites): the same rule, for new runs. Nothing about it
 # is rolled, so a run started from a shared code follows your own setting.
+# Instant replay of a won battle's best moment (drama/instant_replay.gd): only the real game, or a tool that sets this.
+var replay_live = null
+var instant_replay = null   # the one playing now
+
+func replay_on() -> bool:
+	return is_inside_tree() and (owns_window() if replay_live == null else bool(replay_live)) and replay_mode() != "off"
+
+func replay_mode() -> String:
+	return str(SettingsModel.value(profile.get("settings", {}) if profile != null else {}, "instant_replay"))
+
+func watch_moment():
+	InstantReplay.start(self, Callable())
+
 var recruits_live = null
 
 func recruits_on() -> bool:
@@ -1607,6 +1627,11 @@ func apply_settings():
 	BattleFx.Painted.quality = ("light" if TouchInput.is_phone() else "full") if painted == "auto" else painted
 	if UITheme.reduced_motion and BattleFx.Painted.quality == "full":
 		BattleFx.Painted.quality = "light"   # no bent-air rings or burning cards
+	var drama = SettingsModel.value(settings, "battle_drama")
+	BattleFx.Drama.level = ("light" if TouchInput.is_phone() else "full") if drama == "auto" else drama
+	if UITheme.reduced_motion:
+		BattleFx.Drama.level = "off"   # nothing hops, leans or shakes
+	BattleFx.Camera.on = BattleFx.shake   # (both move the whole screen)
 	CardShine.still = UITheme.reduced_motion
 	PetSprites.on = SettingsModel.value(settings, "painted_pets")
 	var ui_scale = SettingsModel.ui_text_scale(settings)
@@ -2159,9 +2184,11 @@ func _advance():
 		break
 	skip_pending = false
 	var won_run_battle = false
+	var won_now = false
 	if game.phase == "over" and not recorded:
 		recorded = true
-		won_run_battle = run != null and game.winner == ME and not watching
+		won_now = game.winner == ME and not watching
+		won_run_battle = run != null and won_now
 		if battle_config.has("puzzle"):
 			Puzzles.note_try(profile, battle_config["puzzle"], game.winner == ME)
 			saves.save(PROFILE, profile)
@@ -2193,6 +2220,12 @@ func _advance():
 		get_tree().create_timer(max(AnswerWindow.ANSWER_PAUSE / battle_speed(), fx_left() + READ_BEAT / battle_speed())).timeout.connect(_after_block_pause.bind(game, answer_pause_step))
 	if won_run_battle:
 		_queue_auto_continue()
+	if won_now and (run == null or not auto_continue_on()) and InstantReplay.offered(self):
+		get_tree().create_timer(auto_continue_delay()).timeout.connect(_replay_moment.bind(battle_serial))   # then back to the victory screen
+
+func _replay_moment(serial):
+	if serial == battle_serial and InstantReplay.wanted(self):
+		watch_moment()
 
 # When the enemy blocks your attack and Auto pass would resolve the fight at once, the blockers first stand in the
 # lanes across from your attackers for BLOCK_PAUSE seconds (shorter at a higher battle speed), so a block is never
@@ -2259,6 +2292,8 @@ func _queue_auto_continue():
 func _auto_continue(serial):
 	if serial != battle_serial or screen != "combat" or run == null or game == null or game.phase != "over" or game.winner != ME:
 		return
+	if InstantReplay.wanted(self) and InstantReplay.start(self, _on_battle_done):
+		return   # the best moment once more, then on (any tap skips it)
 	_on_battle_done()
 
 # ---------- playback: speed, skip, effects, sound ----------
@@ -2830,6 +2865,11 @@ func sfx(name):
 	if sound != null:
 		sound.play(name)
 
+# The same, higher or lower (footsteps on the map, relics that click).
+func sound_at(name, pitch: float):
+	if sound != null:
+		sound.play(name, pitch)
+
 # ---------- music ----------
 # Screens ask for music whenever they redraw; the check runs once at the end of the frame, after the screen has
 # set ui.screen and the run status. The same moment (key) never restarts its track.
@@ -2843,6 +2883,7 @@ func update_music():
 	_music_queued = false
 	if music == null or music_lib == null:
 		return
+	fight_music.mix(music, fight_music.mood(fight_music.read(game, ME)) if screen == "combat" and game != null and instant_replay == null else {"mood": "off", "k": 1.0})
 	var req = music_request()
 	if req["key"] == music.current_key or (not music.pending.is_empty() and music.pending["key"] == req["key"]):
 		return
@@ -2934,6 +2975,16 @@ func _battle_region() -> String:
 					return r
 	return ""
 
+# Whose land the battle stands in, as its painting has it: its adventure's region, else _battle_region(). Kept for the
+# battle, because the cards it is read from come and go.
+var _land = {}
+func battle_land() -> String:
+	if _land.get("battle", -1) != battle_serial:
+		var adv = run.adventure() if run != null and run.state.get("status", "") == "combat" else {}
+		var r = str(adv.get("region", ""))
+		_land = {"battle": battle_serial, "region": backgrounds.region_key(r if r != "" else _battle_region()) if backgrounds != null else ""}
+	return _land["region"]
+
 # What should play now: {key, ctx (for MusicLibrary.track_for), wait (true: let a stinger finish first)}.
 # Once a victory/defeat stinger has ended on a screen that stays (a battle's result, a finished run), the map or
 # menu music comes back instead of silence.
@@ -2949,8 +3000,8 @@ func _music_moment() -> Dictionary:
 	var adv = run.adventure() if run != null else {}
 	var aid = str(adv.get("id", run.state.get("adventure", "") if run != null else ""))
 	if screen == "combat" and game != null:
-		if game.phase == "over":
-			var slot = "victory" if game.winner == ME else "defeat"
+		if game.phase == "over" or instant_replay != null:   # (the victory plays on through a replay)
+			var slot = "victory" if game.winner == ME or instant_replay != null else "defeat"
 			return {"key": "%s:%d" % [slot, battle_serial], "ctx": {"slot": slot, "adventure": adv}, "wait": false}
 		var ctx = {"slot": "battle", "adventure": adv}
 		if run != null and run.state.get("status", "") == "combat":
@@ -3023,8 +3074,10 @@ func _clear_screen():
 	# Letter sheets of sizes the old screens used (memory, ui_theme.gd). Not on a battle's own redraws: the battle
 	# uses more sizes than the limit, so every move threw away every letter and the next frame drew them all again
 	# (about 30 ms on a PC, the biggest part of each redraw's hitch; 2026-12-12 game feel round 12).
-	if font_trim_due():
-		UITheme.trim_font_cache()
+	if font_trim_due() and UITheme.trim_font_cache():
+		# what stays while the page changes (the VS picture, the menu bar, notices, a page fading out) has drawn its
+		# letters from the old sheets: without a new drawing they turn into white boxes (seen on the VS names, 2026-12-22)
+		propagate_call("queue_redraw")
 	_fade_in.call_deferred()
 	if upright_widen != 0 and screen != _widen_screen:
 		upright_widen = 0   # a new screen starts on the upright canvas again
@@ -3216,6 +3269,8 @@ var fx_before = {}      # BattleFx.snapshot at the previous render
 var result_banner = null  # the VICTORY/DEFEAT words while a battle is over (the finishing blow holds them back)
 var danger_edges = null   # the red heartbeat at the screen edges while your Nexus is low (BattleJuice.Danger)
 var fx_seen = 0         # how much of game.fx the last render has shown
+var table_node = null   # the battle table (battle_table.gd), which carries the fight's marks (drama/board_scars.gd)
+var fight_music = BattleFx.FightMusic.new()   # the battle track follows the fight (drama/battle_music.gd)
 var fx_game = null      # the battle fx_seen belongs to
 var last_fx_plan = []   # the animation steps of the latest render (tests read it)
 var aim = null          # AimLayer: targeting arrow and drag-to-play

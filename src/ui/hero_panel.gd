@@ -14,6 +14,12 @@ var art_file = ""
 var tint = Color.WHITE
 var lit = false
 var away = false   # mirrored: the enemy looks towards you
+# how the hero takes the fight (drama/portraits.gd moves these)
+var wear = 0.0          # 0 fresh .. 1 beaten: the painting darkens and bleeds red at its edges, and its glass cracks
+var lean = Vector2.ZERO # the painting pushed aside inside its frame, in parts of the panel
+var swell = 0.0         # and grown (0.1: a tenth bigger); any lean or turn needs some, or its edge would show
+var turn = 0.0          # and turned, in radians
+var flush = Color.WHITE # its light: red as it is hurt, gold as it gloats
 
 func setup(path: String, side_tint: Color, acting: bool, mirrored: bool):
 	art_file = path
@@ -83,6 +89,8 @@ const DEEP = 0.12     # and how much of the picture's light is left there
 func _piece(pts: PackedVector2Array, room: Rect2, col: Color, tex = null, uv_of = null):
 	var y0 = max(0.0, size.y - FOOT)
 	var y1 = size.y - ROUND
+	if tex != null:
+		col = col * flush * Color(1.0 - 0.2 * wear, 1.0 - 0.42 * wear, 1.0 - 0.42 * wear)
 	for band in [Vector2(0, y0), Vector2(y0, y1), Vector2(y1, size.y)]:
 		var box = Rect2(room.position.x, max(band.x, room.position.y), room.size.x, 0)
 		box.end.y = min(band.y, room.end.y)
@@ -121,16 +129,59 @@ func _draw():
 		var src = Rect2(Vector2.ZERO, room.size / k)
 		src.position = Vector2((ts.x - src.size.x) * 0.5, clampf(face_top(art_file, tex), 0.0, ts.y - src.size.y))
 		_piece(pts, room, Color.WHITE, tex, func(p):
-			var q = (p - room.position) / room.size
+			var q = ((p - room.position) / room.size - Vector2(0.5, 0.5) - lean) / (1.0 + swell)
+			q = Vector2(q.x * room.size.x, q.y * room.size.y).rotated(-turn) / room.size + Vector2(0.5, 0.5)
 			return (src.position + src.size * Vector2(1.0 - q.x if away else q.x, q.y)) / ts)
 		if wide:   # its left edge comes out of the ground
 			var fade = Rect2(room.position, Vector2(room.size.x * 0.45, room.size.y - 1.0))
 			var base = Color(ground.r * 0.5, ground.g * 0.5, ground.b * 0.5, 1.0)
 			var none = Color(base, 0.0)
 			draw_polygon(PackedVector2Array([fade.position, Vector2(fade.end.x, fade.position.y), fade.end, Vector2(fade.position.x, fade.end.y)]), PackedColorArray([ground, Color(ground, 0.0), none, base]))
+		if wear > 0.0:
+			_worn(room)
 	pts.append(pts[0])
 	if lit:
 		draw_polyline(pts, Color(tint, 0.28), 8.0, true)
 		draw_polyline(pts, tint.lightened(0.35), 2.5, true)
 	else:
 		draw_polyline(pts, Color(tint.lerp(Color("#8a93b8"), 0.6), 0.55), 1.5, true)
+
+# The marks of the fight on the painting: red light closing in from its edges, and cracks in the glass over it that
+# grow from the corners with every blow. The same hero cracks the same way.
+func _worn(room: Rect2):
+	var red = Color(0.75, 0.03, 0.02, 0.5 * wear)
+	var none = Color(red, 0.0)
+	var w = room.size.x * (0.16 + 0.2 * wear)
+	for left in [true, false]:
+		var x0 = room.position.x + 1.0 if left else room.end.x - 1.0
+		var x1 = x0 + (w if left else -w)
+		var y1 = room.end.y - ROUND
+		draw_polygon(PackedVector2Array([Vector2(x0, room.position.y), Vector2(x1, room.position.y), Vector2(x1, y1), Vector2(x0, y1)]), PackedColorArray([red, none, none, red]))
+	var rng = RandomNumberGenerator.new()
+	rng.seed = hash(art_file)
+	for i in range(CRACKS):
+		var from = float(i) / CRACKS   # the first ones are there after a light beating
+		var grown = clampf((wear - from) / (1.0 - from) * 1.6, 0.0, 1.0) if wear > from else 0.0
+		var side = i % 2 == 0
+		var at = Vector2(room.position.x if side else room.end.x, room.position.y + room.size.y * rng.randf_range(0.08, 0.72))
+		var dir = Vector2(1.0 if side else -1.0, rng.randf_range(-0.7, 0.9)).normalized()
+		_crack(at, dir, room.size.x * 0.62 * grown, rng, 2.2, room)
+
+const CRACKS = 6
+func _crack(at: Vector2, dir: Vector2, length: float, rng, wide: float, room: Rect2):
+	var line = PackedVector2Array([at])
+	var steps = 6
+	var forks = []
+	for i in range(steps):
+		dir = dir.rotated(rng.randf_range(-0.6, 0.6))
+		var fork = rng.randf() < 0.45
+		at = (at + dir * length / steps).clamp(room.position, room.end)
+		line.append(at)
+		if fork and wide > 1.2:
+			forks.append([at, dir.rotated(0.9 if rng.randf() < 0.5 else -0.9)])
+	if length < 4.0:
+		return
+	draw_polyline(line, Color(0, 0, 0, 0.75), wide + 1.6)
+	draw_polyline(line, Color(1.0, 0.92, 0.86, 0.85), max(1.0, wide * 0.5))
+	for f in forks:
+		_crack(f[0], f[1], length * 0.45, rng, wide * 0.55, room)

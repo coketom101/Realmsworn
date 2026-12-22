@@ -15,6 +15,7 @@ extends RefCounted
 # card, so a card is never covered by its own entrance.
 const Painted = preload("res://src/ui/vfx/painted_fx.gd")
 const Weight = preload("res://src/ui/card_weight.gd")
+const Reactions = preload("res://src/ui/drama/unit_reactions.gd")
 
 # What each element family is made of (the family is the region's spell sheet, vfx.json "regions"): ring = opens flat
 # on the table, mark = glows there afterwards, rise = stands up behind a heavy card, shot = its missile, bit = the
@@ -43,7 +44,7 @@ const NEUTRAL = {"element": "rune_circle", "colour": "#ffd27a", "spell": "spell_
 const RING = [1.8, 2.1, 2.6, 3.1]
 const BURST = [1.7, 2.1, 2.6, 3.1]
 const BITS = [7, 12, 18, 26]
-const HOP = [2.0, 4.0, 9.0, 15.0]   # px the other units are lifted as the wave passes under them
+const HOP = [1.0, 5.0, 13.0, 24.0]   # px the other units are lifted as the wave passes under them
 const WAVE_SPEED = 1500.0           # px a second it runs across the table
 const MARK_TIME = 1.3               # seconds the element glows on the table afterwards
 
@@ -85,7 +86,7 @@ static func show_time(weight) -> float:
 # Does this summon step get the showcase? A card you played yourself, colossal or a champion.
 static func shown_big(st) -> bool:
 	return st.get("anim", "") == "summon" and int(st.get("side", 1)) == 0 and st.get("fly", false) \
-		and (int(st.get("weight", 0)) >= 3 or bool(st.get("champ", false)))
+		and (int(st.get("weight", 0)) >= 3 or bool(st.get("champ", false)) or bool(st.get("legend", false)))
 
 # What does not wait for the card to land: the landing itself and the small change of paying for it.
 const AT_ONCE = ["summon", "showcase", "reveal", "mana", "combo", "chain", "round", "token", "draw", "gem", "ult_ready"]
@@ -110,6 +111,8 @@ static func steps(events, out, full) -> Array:
 		if land == null:
 			continue
 		var first = float(land["at"])
+		if e.has("legend"):
+			land["legend"] = true   # drama/signature.gd shows it its own way
 		var died = out.any(func(o): return o["anim"] == "death")
 		if shown_big(land):
 			land["slam"] = true
@@ -189,6 +192,12 @@ static func land(layer, w, region, weight, at, impact, side, others = [], champ 
 	if champ or t >= 3:
 		Painted.shock(layer, seat, hit, wide * 3.4, 0.03, 0.55)
 	wave(others, seat, hit, HOP[t])
+	if t >= 2:   # the nearest ones rock away from it
+		for n in others:
+			if is_instance_valid(n) and n.is_inside_tree():
+				var way = n.get_global_rect().get_center() - seat
+				if way.length() > 8.0 and way.length() < 340.0 + 120.0 * t:
+					Reactions.rock(n, 1.0 if way.x > 0 else -1.0, (0.55 if t == 2 else 1.0) * (1.0 - way.length() / 900.0), hit + way.length() / WAVE_SPEED)
 
 # The blow runs through the table: every other unit is lifted a little as it passes, the near ones first and highest.
 static func wave(others, from: Vector2, at, height):
@@ -209,7 +218,7 @@ static func wave(others, from: Vector2, at, height):
 			if is_instance_valid(n):
 				var y = -up * sin(PI * k)
 				n.position.y += y - last[0]
-				last[0] = y, 0.0, 1.0, 0.26)
+				last[0] = y, 0.0, 1.0, 0.24 + 0.005 * height)
 		t.tween_callback(func():
 			if is_instance_valid(n):
 				n.position.y -= last[0]

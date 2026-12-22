@@ -45,3 +45,15 @@ def test_elements_import_lossy():
         if f.endswith(".webp"):
             with open(os.path.join(d, f + ".import"), encoding="utf-8") as fh:
                 assert "compress/mode=1" in fh.read(), f
+
+
+def test_battle_drama_pictures():
+    """The marks a fight leaves on the table and the treasure chest (tools/art/drama_art.py, 2026-12-22)."""
+    r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "art", "drama_art.py"), "--check"], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    d = os.path.join(ROOT, "assets", "vfx", "drama")
+    for f in os.listdir(d):
+        if f.endswith(".webp"):
+            assert os.path.getsize(os.path.join(d, f)) < 200 * 1024, f
+            with open(os.path.join(d, f + ".import"), encoding="utf-8") as fh:
+                assert "compress/mode=1" in fh.read(), f

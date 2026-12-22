@@ -5848,6 +5848,46 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
   tools/battle_fit_check.gd `mission=<kind>`. Sims: `missions` (as in the game) or `missions=mix` / `missions=<kind>` (every
   battle has one). Balance: docs/balance/battle_missions_2026-12-22.md.
 
+## Battle drama: eight game feel effects (2026-12-22, thread "Add eight new game feel effects"; Thomas: "Yep please go head")
+- Everything new is in src/ui/drama/, on or off with Settings > Display "Battle drama" (battle_drama: auto = full on a PC,
+  light on phones; off with Reduce motion). None of it changes the rules, a save or how long the enemy waits.
+- Weight by size: small units land lightly, from cost 5 up the neighbours are thrown up and rock, and the heaviest shake
+  the table harder (card_weight.gd and card_entrance.gd had most of this; the wave and the shake grew).
+- Units that react (unit_reactions.gd): they brace as a blow comes, flinch when a neighbour dies, the killer roars and its
+  allies cheer; a unit at a third of its Health or less slumps and breathes fast.
+- Deaths by cause (death_looks.gd): ash, ice, shadow, rot, shock, light or stone, from the region of what killed it, from
+  Frostbite, or from a curse. A plain blow in a fight falls as before.
+- Marks on the table (board_scars.gd): a big blow, an elemental death or a colossal landing leaves a painted mark in the
+  table until the battle ends (14 at most, 7 in light; plain pictures under the cards, nothing redrawn each frame).
+- Final blows (finishers.gd): the champion that struck last (else the one that leads the side) ends the battle with a
+  blow of its own, built from its emblem, colours, movement (assets/champion_fx.json) and its region's element.
+- Music that follows the fight (battle_music.gd): the battle track opens up with your Chain, goes thin and dull when your
+  Nexus is nearly gone, and swells when your attack could win. Filters and volume on the music's own bus; no new tracks.
+- Vibration patterns (haptics.gd): block, crit, chain, level-up, final blow, win, loss, chest and legendary.
+- Rewards: a treasure stop, a boss's treasure and the Weekly Cache come in a chest you hold to crack open (reward_chest.gd,
+  main.chest_on(), real game or main.chest_live); won gold pours into the purse (gold_pour.gd); the first legendary of a
+  page holds its breath before it turns (reward_reveal.gd HOLD).
+- Art: ten small OpenAI pictures ($0.44): eight table marks and the chest, assets/vfx/drama, from tools/art/drama_art.py
+  (`--check` in tests/test_vfx_art.py).
+- Film any of it with tools/drama_showcase.gd (`acts=die:<region>,fight,low,nexus,chest,finish:<champion>`, `drama=light`).
+  Tests: tests/suites/game_drama.gd. Vibration and the music's filters have not been tried on a real phone.
+
+## Battle drama, second set: nine more game feel effects (2026-12-22, same thread; Thomas: "Is more game feels yoy can add", then "Have all those excepted voices")
+- All in src/ui/drama/ and all follow Settings > Display "Battle drama" (full on a PC, light on phones, off = as before). Nothing painted, $0: code, existing paintings and sounds made in code. No voices (Thomas).
+- Camera (camera.gd): the page grows about the Nexus as the last blow falls, about the hero at an Ultimate, a nudge when a champion or a heavy unit dies, a slow push while a legendary stands. Off with "Screen shake". It only ever zooms in from the whole picture, so no edge shows; a redraw hands the zoom to the new page (on_page).
+- Living hand (living_hand.gd, src/content/partners.gd): cards you can play stand a little higher and hop up when they become playable; picking one up lights the cards in hand and on the table that work with it (read from triggers, counters and what cards make; fit() is symmetric).
+- Portraits (portraits.gd, drawn by hero_panel.gd): wince, gloat, relief, fall, triumph, and the picture cracks and darkens as its Nexus falls.
+- Weather (weather.gd): sixteen kinds, one per element family, so a new region has one through its vfx.json "regions" row. It rises when a Nexus is under 60% and storms under 30%, a heavy blow blows it about, and it lies along the table's edges. On the adventure map too (full only), rising towards the boss.
+- Mood light (mood_light.gd): warm gold when you lead, dark red when you trail, from Nexus and board; a band of light crosses when the lead changes hands.
+- Journey (journey.gd, ground_sounds.gd): the token walks the road's own curve in steps, with the ground's sound (eight grounds) sinking in pitch towards the boss, dust in the land's colour, and footprints left on every road walked.
+- Menus with weight (menu_weight.gd): a relic drops and locks into its slot, champion tabs and hub sections turn like a page (forwards or back), the six stars ring up a scale.
+- Signature entrances (signature.gd): every legendary card (167 today) arrives in its own way the first time it is played in a battle. Sixteen ways in the region's element; choose() deals them out so that no two legendaries of a region share one (tested over every pack). A new legendary needs nothing. Yours replaces the showcase, the enemy's shortens its reveal: about half a second more.
+- Instant replay (instant_replay.gd): after a win the battle's best move plays again at half speed between black bars; any tap, click, key or the back gesture skips it. By itself only for a great moment (score of 10, never two battles in a row unless a boss) and before the rewards; WATCH AGAIN on the victory screen for any good one; Settings > Gameplay "Instant replay" (great moments / only when I ask / off). It shows a copy rebuilt from the seed and moves; the real battle, its History, saves and records are never touched (KEPT). Real game only (main.replay_live for tools).
+- With perfect timing on, its rings show a fight's blows one by one (timing_ui.gd _land): those blows now make units brace, flinch and slump, heroes wince and the table crack too, and the redraw after the fight still knows who struck whom (BattleFx.plan passes the whole fight to Deaths, Finishers and Reactions). InstantReplay.ringed carries what the rings took off the Nexus.
+- Fixed on the way: the names on the VS picture could turn into white boxes, when a new battle emptied the letter sheets after the picture was drawn (main._clear_screen now redraws what stays on the screen).
+- Films: tools/drama_showcase.gd acts land:<region>, turn, ult, partners, hurt, any legendary card id, foe:<card id> (the enemy plays it). Tests: tests/suites/game_drama2.gd.
+- Not tried on a real phone: how strong the weather and the camera feel there, and the sounds on phone speakers.
+
 ## Day and night on the road (2026-12-22, thread "Add day and night to adventures"; Thomas: "ok do all of them then" to "the road moves from day to night. Nights are harder, pay better and bring out different foes")
 - Every road of 8 or more stops goes from day to night and back: night falls after 4 to 6 stops, lasts 3, and dawn always
   breaks before the last boss. At night the enemy has a bigger Nexus and one more effect, night foes come out (20 of them

@@ -224,6 +224,8 @@ class ResultScreen extends Control:
 				UITheme.primary(b)
 			else:
 				UITheme.back(b)   # the quiet look of a way out (not the back gesture's button)
+				if a[0] == "WATCH AGAIN":
+					b.icon = null   # not a way out: no arrow pointing back
 				b.remove_meta("back")
 			b.text = str(a[0])
 			b.custom_minimum_size = Vector2(220 if a.size() > 2 and a[2] else 180, 50)

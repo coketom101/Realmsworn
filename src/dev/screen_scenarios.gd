@@ -1186,6 +1186,25 @@ func screenshot_setup(scenario):
 				ui.menus.world_map().open_place("crimson_reach")
 			elif scenario == "world_map_beyond":
 				ui.menus.world_map().set_map("beyond_realms")
+		"showroom", "showroom_new", "showroom_max":   # the champion page's first section (src/ui/champion_showroom.gd)
+			ui.saves.delete_run(ui.PROFILE)
+			var sid = "base:champ_veyra"
+			ui.profile["constellations"] = {}
+			ui.profile["prestige"] = {}
+			ui.profile["journeys"] = {}
+			if scenario != "showroom_new":
+				ui.progression.add_xp(sid, 25000)
+				for k in ["star_crystals", "nova_crystals", "gemstones", "stardust", "fragments:" + sid]:
+					ui.progression.add_currency(k, 2000 if scenario == "showroom_max" else 400)
+				ui.progression.grant_relic("base:relic_whetstone")
+				ui.progression.equip_relic(sid, 0, "base:relic_whetstone")
+				var con = ui.progression.active_constellation(sid)
+				for n in ui.db.constellations[con]["nodes"]:
+					if scenario == "showroom_max" or n["id"] in ["s1", "s2", "s3", "b_blessing"]:
+						ui.progression.unlock_node(con, n["id"])
+				ui.profile["journeys"] = {sid: {"done": [0]}}
+			ui.menus.champion_tab = "showroom"
+			ui.menus.show_champions(sid)
 		"champion_deck", "champion_looks", "champion_marks":
 			ui.progression.add_xp("base:champ_veyra", 2500)
 			ui.menus.champion_tab = scenario.trim_prefix("champion_")

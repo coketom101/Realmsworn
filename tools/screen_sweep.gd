@@ -98,7 +98,7 @@ func _run():
 	steps.append(["modes", func(): M.show_modes()])
 	steps.append(["champions", func(): M.show_champions()])
 	steps.append(["champions: pick one", func(): M.show_champions(champ)])
-	for t in ["gameplan", "relics", "rewards", "deck", "journey", "marks", "record"]:
+	for t in ["showroom", "gameplan", "relics", "rewards", "deck", "journey", "marks", "record"]:
 		steps.append(["champion tab " + t, func(): M._on_champion_tab(champ, t)])
 	steps.append(["constellation", func(): M.show_constellation(champ)])
 	steps.append(["constellation again", func(): M.show_constellation(ids[3])])

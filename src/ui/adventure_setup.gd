@@ -297,7 +297,7 @@ func _switch_profile(name, start_tab):
 # The champion page (stars, Marks, looks, deck, plan); its Back comes back here.
 func open_champion_page():
 	menus.champion_back = show
-	menus.champion_tab = "gameplan"
+	menus.champion_tab = "showroom"
 	menus.show_champions(champion())
 
 func set_tab(t):

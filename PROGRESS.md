@@ -5736,3 +5736,19 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
 - Shots: map_rival, map_rival_preview, map_rival_stop, map_rival_gate, map_rival_boss, map_rival_battle,
   map_rival_reward, map_rival_end. Sims `rival`, `rival=all`, `rival=race`: docs/balance/road_rival_2026-12-22.md.
 - Tests: tests/suites/road_rival.gd.
+
+## Champion showroom and the constellation remade (2026-12-22, Thomas: "Make all the changes unless it costs me")
+- The champion page opens on a new first section, "Champion" (src/ui/champion_showroom.gd): the champion's own painting
+  across the whole window in the light of its region (it leans a little with the mouse), its name, line, level and the next
+  chapter of its Journey on the left, its six stars on an arc on the right, relics, treasure and Marks on a shelf at its feet.
+  Every piece opens its own section. Chips I II III change the painting, name and line to that level form in place.
+  The Gameplan section is still there as "Overview". Upright phones: painting and arc on top, the words under them.
+- The constellation (src/ui/star_chart.gd): no oval frame any more; the whole painting stands in the sky, asleep in night
+  blue and brighter with every star lit. Lit stars shine, light runs along the lines between them, all six set a halo turning
+  behind the champion. Stars grow on big windows.
+- Unlocking (star_chart.ignite): light runs to the star from the stars it hangs on, motes fall in, then it bursts with its
+  power's name across the sky, the other lit stars answer and the next stars open. The sixth lights the whole map.
+  Effects off or Reduce motion: the star is simply lit.
+- No paid art or audio: the paintings, the painted effects (star_unlock, prestige) and the sounds were in the game already.
+- Shots: showroom, showroom_new, showroom_max. Frames: tools/menu_fx_frames.gd only=star / only=star_six.
+- Tests: tests/suites/champion_showroom.gd. Not seen on a real phone yet.

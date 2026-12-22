@@ -200,12 +200,20 @@ func test_book_pages_and_run_pay():
 	run.state["deck"] = deck
 	run.state["status"] = "lost"
 	run.state["golden_won"] = 1
+	# what the same run pays by itself (a fresh profile, no Gilded copies, no golden foe)
+	var plain = run.state.duplicate(true)
+	plain["deck"] = [units[0]]
+	plain.erase("golden_won")
+	var plain_pr = Progression.new(db, SaveSystem.new().new_profile("p"))
+	var plain_before = plain_pr.currency("gemstones")
+	plain_pr.apply_run(plain)
+	var own_gems = plain_pr.currency("gemstones") - plain_before
 	var gems_before = pr.currency("gemstones")
 	var treats_before = pr.currency("pet_treats")
 	var result = pr.apply_run(run.state)
 	check(GildedBook.count(profile) == units.size(), "every Gilded copy joins the book once, win or lose")
 	check(GildedBook.pages_done(profile) == 1, "a full page of %d" % GildedBook.PAGE_SIZE)
-	check(pr.currency("gemstones") - gems_before == GildedBook.PAGE_GEMS + Gilded.GOLDEN_GEMS, "the page and the golden foe pay gemstones")
+	check(pr.currency("gemstones") - gems_before == own_gems + GildedBook.PAGE_GEMS + Gilded.GOLDEN_GEMS, "the page and the golden foe pay gemstones on top of the run's own (%d, run %d)" % [pr.currency("gemstones") - gems_before, own_gems])
 	check(pr.currency("pet_treats") - treats_before >= Gilded.GOLDEN_TREATS, "the golden foe pays Pet Treats")
 	check(typeof(result.get("gilded")) == TYPE_DICTIONARY and result["gilded"]["new"].size() == units.size(), "the result lists the new cards")
 	check(Gilded.result_text(db, result["gilded"]).contains("page"), "and the end page says so")

@@ -7,7 +7,6 @@ extends RefCounted
 const FRAME = Color("#f2c44c")
 const RIM = Color("#ffe9a0")
 const DEEP = Color("#7a5212")
-const TINT = Color("#ffd264")   # the shine layer's foil
 
 static func is_on(info: Dictionary) -> bool:
 	return bool(info.get("gilded", false)) and not info.get("back", false)

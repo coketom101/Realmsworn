@@ -573,6 +573,7 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 	_place_grudge()
 	run.set_portents(portents_on() if pending_code.is_empty() else bool(pending_code.get("portents", false)))   # portents (src/adventure/portents.gd); a shared run keeps the sharer's
 	run.set_living_ground(ground_on() if pending_code.is_empty() else bool(pending_code.get("living_ground", false)))   # lanes that burn, freeze or flood (src/adventure/living_ground.gd)
+	run.set_wild_monsters(monsters_on() if pending_code.is_empty() else bool(pending_code.get("wild_monsters", false)))   # a monster that attacks both sides (src/adventure/monsters.gd)
 	run.set_gilded(gilded_on() and pending_code.is_empty())   # gilded cards and golden foes (src/adventure/gilded.gd)
 	run.set_giants(giants_on() if pending_code.is_empty() else bool(pending_code.get("giants", false)))   # giant bosses (src/adventure/giants.gd)
 	run.set_rival(rival_on() if pending_code.is_empty() else bool(pending_code.get("rival", false)))   # the road rival (src/adventure/road_rival.gd); before the Hunter: a road has one of them
@@ -765,6 +766,7 @@ func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):
 	_place_grudge()
 	run.set_portents(portents_on() if pending_code.is_empty() else bool(pending_code.get("portents", false)))   # portents (src/adventure/portents.gd); a shared run keeps the sharer's
 	run.set_living_ground(ground_on() if pending_code.is_empty() else bool(pending_code.get("living_ground", false)))   # lanes that burn, freeze or flood (src/adventure/living_ground.gd)
+	run.set_wild_monsters(monsters_on() if pending_code.is_empty() else bool(pending_code.get("wild_monsters", false)))   # a monster that attacks both sides (src/adventure/monsters.gd)
 	run.set_gilded(gilded_on() and pending_code.is_empty())   # gilded cards and golden foes (src/adventure/gilded.gd)
 	run.set_giants(giants_on() if pending_code.is_empty() else bool(pending_code.get("giants", false)))   # giant bosses (src/adventure/giants.gd)
 	run.set_rival(rival_on() if pending_code.is_empty() else bool(pending_code.get("rival", false)))   # the road rival (src/adventure/road_rival.gd); before the Hunter: a road has one of them
@@ -1025,6 +1027,8 @@ func _run_intro(cfg: Dictionary) -> Dictionary:
 		out["portent"] = {"name": str(portent.get("name", "")), "text": str(portent.get("text", "")).trim_prefix("Portent. ")}
 	if cfg.has("battlefield"):   # living ground (src/engine/battlefield.gd), named in the same place
 		out["battlefield"] = {"name": str(cfg["battlefield"]["name"]), "text": str(cfg["battlefield"]["text"])}
+	if cfg.has("monster"):   # a wild monster is on its way (src/engine/monster.gd)
+		out["monster"] = {"name": str(cfg["monster"]["name"]), "text": "It attacks both sides. Whoever lands the last hit takes its power."}
 	return out
 
 func _on_battle_done():
@@ -1044,6 +1048,9 @@ func _on_battle_done():
 	if game.fled and typeof(run.state.get("combat")) == TYPE_DICTIONARY:
 		run.state["combat"]["fled"] = true   # a golden foe that got away pays no golden reward (src/adventure/gilded.gd)
 	run.finish_combat(game.winner, game.base_nexus(ME), game.players[ME]["persist"], flawless)
+	if game.winner == ME and int(game.monster.get("by", -1)) == ME:   # a wild monster fell to you (src/engine/monster.gd)
+		RunStory.note(run.state, "monster", {"name": str(game.monster["name"]), "power": str(db.powers.get(game.monster["power"], {}).get("name", ""))},
+			"card:" + str(game.monster["card"]))
 	save_run()
 	show_run()
 
@@ -1345,6 +1352,13 @@ func ground_on() -> bool:
 	if not (owns_window() if ground_live == null else bool(ground_live)):
 		return false
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "living_ground"))
+
+# Wild monsters (src/adventure/monsters.gd, setting "wild_monsters"): the same rule, for new runs.
+var monsters_live = null
+func monsters_on() -> bool:
+	if not (owns_window() if monsters_live == null else bool(monsters_live)):
+		return false
+	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "wild_monsters"))
 
 # Gilded cards and golden foes (setting "gilded", src/adventure/gilded.gd): like story events, only the real game
 # (or a test/tool that sets gilded_live) turns them on, and never a run started from a shared run code.
@@ -2059,7 +2073,7 @@ static func enemy_said(lines, foe := 1) -> String:
 # A log line in words for the prompt: "P1: passed" reads "Enemy passed", "P1: played X" "Enemy played X" (UI pass 48:
 # the prompt showed the raw "Enemy: P1: passed"); other lines keep "Enemy: " in front, the player's own "You: ".
 const SAID_VERBS = ["passed", "played", "attacked", "declared", "discarded", "equipped", "chose", "casts", "makes", "ties",
-	"takes", "tossed", "stole", "seized", "recruited", "put", "won"]
+	"takes", "hit", "landed", "tossed", "stole", "seized", "recruited", "put", "won"]
 
 static func said_line(t: String, foe := 1) -> String:
 	if t.length() > 4 and t[0] == "P" and t[2] == ":" and (t[1] == "0" or t[1] == "1"):
@@ -2068,7 +2082,8 @@ static func said_line(t: String, foe := 1) -> String:
 		if SAID_VERBS.has(rest.get_slice(" ", 0)):
 			return "%s %s" % [who, rest]
 		return "%s: %s" % [who, rest]
-	if t.begins_with("The ") and " lane" in t:   # living ground (src/engine/battlefield.gd) belongs to neither side
+	# living ground (src/engine/battlefield.gd) and a wild monster (src/engine/monster.gd) belong to neither side
+	if (t.begins_with("The ") and " lane" in t) or " attacks both sides" in t or " joins the fight" in t:
 		return t
 	return "Enemy: " + t
 
@@ -3158,6 +3173,7 @@ var nexus_widgets = [null, null]
 var ult_widgets = [null, null]   # the Ultimate buttons (src/ui/ultimate_ui.gd)
 var hero_widgets = [null, null]   # both heroes' paintings (hero_panel.gd)
 var guard_widgets = [null, null]   # a boss's guard bar (src/ui/guard_ui.gd)
+var monster_widget = null   # a wild monster's plate (src/ui/monster_ui.gd)
 var giant_widgets = {}   # a giant boss's painting and plates (src/ui/giant_ui.gd)
 var board_rows = [null, null]   # each side's back row (units not in the fight)
 var lane_rows = [null, null]    # each side's attack lane, meeting at the centre line

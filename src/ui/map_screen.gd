@@ -174,6 +174,7 @@ func show_map():
 			b.portent = true   # a blue badge: a portent, a rule both sides play under (src/adventure/portents.gd)
 		if state != "done" and host.run().battlefield_for(n) != "":
 			b.ground = Battlefield.kinds(host.run().battlefield_for(n))   # its lanes burn, freeze or flood
+		b.monster = state != "done" and host.run().monster_for(n) != ""   # a green claw: a wild monster joins (src/adventure/monsters.gd)
 		if n["type"] in ["encounter", "elite", "boss"]:   # battles show the face of who you meet there
 			var face = AdventureFeel.enemy_art(host.db(), n)
 			if face != "":

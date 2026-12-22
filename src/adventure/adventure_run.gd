@@ -35,6 +35,7 @@ const RelicRanks = preload("res://src/progression/relic_ranks.gd")
 const Portents = preload("res://src/adventure/portents.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
 const LivingGround = preload("res://src/adventure/living_ground.gd")
+const Monsters = preload("res://src/adventure/monsters.gd")
 const Battlefield = preload("res://src/engine/battlefield.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
 const Giants = preload("res://src/adventure/giants.gd")
@@ -398,6 +399,13 @@ func set_living_ground(on):
 		state["living_ground"] = true
 	else:
 		state.erase("living_ground")
+
+# Wild monsters (src/adventure/monsters.gd): main turns them on from the "wild_monsters" setting after start().
+func set_wild_monsters(on):
+	if on:
+		state["wild_monsters"] = true
+	else:
+		state.erase("wild_monsters")
 
 # Gilded cards and golden foes (src/adventure/gilded.gd): main turns them on from the "gilded" setting after start().
 func set_gilded(on):
@@ -1217,6 +1225,9 @@ func encounter_config():
 	var ground = battlefield_for(n) if not is_fight else ""   # lanes that burn, freeze or flood (src/engine/battlefield.gd)
 	if ground != "":
 		out["battlefield"] = Battlefield.config(ground)
+	var beast = monster_for(n) if not is_fight else ""   # a wild monster attacks both sides (src/engine/monster.gd)
+	if beast != "":
+		out["monster"] = Monsters.config(beast)
 	Gilded.golden_config(self, n, out, fight)   # a golden foe flees after Round 3 (src/adventure/gilded.gd)
 	out["player"]["purse"] = max(0, int(state["gold"]))   # what Bribes are paid from (src/engine/small_lands.gd)
 	return out
@@ -1300,6 +1311,10 @@ func portent_for(n) -> String:
 # The living battlefield of a battle stop (src/engine/battlefield.gd "id"); "" when its ground is plain.
 func battlefield_for(n) -> String:
 	return LivingGround.for_stop(self, n)
+
+# The wild monster that joins a battle stop (src/adventure/monsters.gd "id"); "" when none does.
+func monster_for(n) -> String:
+	return Monsters.for_stop(self, n)
 
 # ---------- boss phases ----------
 # Every final boss (the boss that ends a map: fixed, generated, secret or an endless floor's) turns into a second

@@ -79,3 +79,10 @@ Values are our own placeholders, not official Path of Champions numbers.
 - Frozen: both strike at half strength (rounded up); the fight breaks the ice and the lane is Flooded next round.
 - Flooded: what is left of the attacker's strike after its blocker flows on to the Nexus.
 - Only units that fight are touched, never the back row. The ground changes at each Round Start in the battlefield's own pattern, and the board shows what each lane turns into next.
+
+## Wild monsters: three-way battles (2026-12-22)
+- Some battles on the road have a third fighter that belongs to nobody. The map marks them with a green claw, the stop's preview says who it is. It arrives in Round 2 and attacks both sides at every Round Start after that; what it does next is always on show.
+- Its attacks: Maul (the strongest unit of each side), Sweep (every unit, half as hard), Slam (each Nexus), Cold breath (Frostbite and half as hard on the strongest unit), Roar (Stuns the strongest unit), Gulp (twice as hard on the weakest unit, and it heals by that). A side without units takes the hit on its Nexus. It never lands the last blow on a Nexus.
+- Tap it to hunt it, tap again to stop: free, at any time. While you hunt, every hit of yours on the enemy Nexus lands on the monster first and only the rest goes on to the Nexus. The enemy can hunt it too.
+- It turns on whoever hurt it most since its last attack: that side takes half as much again.
+- Whoever lands the last hit takes its power for the rest of the battle, at once. If that is you, it also pays 15 gold when you win.

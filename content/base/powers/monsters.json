@@ -1,0 +1,355 @@
+{
+ "schema_version": 1,
+ "powers": [
+  {
+   "id": "base:monster_tyrant",
+   "name": "Redjaw's Hunger",
+   "rarity": "epic",
+   "text": "Monster power. Round Start: Give your strongest ally +3|+0 and Overwhelm this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 3,
+       "health": 0,
+       "duration": "round"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "strongest_ally",
+       "keyword": "overwhelm",
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "monster_power": "tyrant"
+  },
+  {
+   "id": "base:monster_yeti",
+   "name": "Grumm's Fury",
+   "rarity": "epic",
+   "text": "Monster power. Round Start: Frostbite the strongest enemy.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "frostbite",
+       "target": "strongest_enemy"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "monster_power": "yeti"
+  },
+  {
+   "id": "base:monster_wyrm",
+   "name": "Breath of the First Winter",
+   "rarity": "epic",
+   "text": "Monster power. Round Start: Deal 1 to all enemies.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "monster_power": "wyrm"
+  },
+  {
+   "id": "base:monster_golem",
+   "name": "Number Nine's Furnace",
+   "rarity": "epic",
+   "text": "Monster power. Round Start: Grant your strongest ally +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "monster_power": "golem"
+  },
+  {
+   "id": "base:monster_magma",
+   "name": "Burrok's Blood",
+   "rarity": "epic",
+   "text": "Monster power. Round End: Deal 3 to the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 3
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "monster_power": "magma"
+  },
+  {
+   "id": "base:monster_hydra",
+   "name": "Another Head",
+   "rarity": "epic",
+   "text": "Monster power. When an ally dies, grant your strongest ally +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "monster_power": "hydra"
+  },
+  {
+   "id": "base:monster_matron",
+   "name": "Skitter's Children",
+   "rarity": "epic",
+   "text": "Monster power. Round Start: Summon a Broodling.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:broodling"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "monster_power": "matron"
+  },
+  {
+   "id": "base:monster_kraken",
+   "name": "Barnacle's Grip",
+   "rarity": "epic",
+   "text": "Monster power. Round Start: Stun the weakest enemy.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "stun",
+       "target": "weakest_enemy"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "monster_power": "kraken"
+  },
+  {
+   "id": "base:monster_stag",
+   "name": "Light of the Fallen Stag",
+   "rarity": "epic",
+   "text": "Monster power. Round Start: Draw 1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "monster_power": "stag"
+  },
+  {
+   "id": "base:monster_behemoth",
+   "name": "Moss on Every Shoulder",
+   "rarity": "epic",
+   "text": "Monster power. Round Start: Grant all allies +0|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "monster_power": "behemoth"
+  },
+  {
+   "id": "base:monster_hound",
+   "name": "Howl over Harrow Moor",
+   "rarity": "epic",
+   "text": "Monster power. Round Start: Give all allies Fearsome this round and your strongest ally +2|+0.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "all_allies",
+       "keyword": "fearsome",
+       "duration": "round"
+      },
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 2,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "monster_power": "hound"
+  },
+  {
+   "id": "base:monster_crocodile",
+   "name": "Patience Rewarded",
+   "rarity": "epic",
+   "text": "Monster power. Round Start: Deal 3 to the weakest enemy.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 3
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "monster_power": "crocodile"
+  },
+  {
+   "id": "base:monster_wurm",
+   "name": "The Long Swallow",
+   "rarity": "epic",
+   "text": "Monster power. Round End: Deal 2 to the weakest enemy and heal your Nexus 2.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 2
+      },
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "monster_power": "wurm"
+  },
+  {
+   "id": "base:monster_roc",
+   "name": "Under Wide Shadow",
+   "rarity": "epic",
+   "text": "Monster power. Round Start: Give your strongest ally +2|+0 and Elusive this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 2,
+       "health": 0,
+       "duration": "round"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "strongest_ally",
+       "keyword": "elusive",
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "monster_power": "roc"
+  },
+  {
+   "id": "base:monster_wyvern",
+   "name": "Sarrith's Clutch",
+   "rarity": "epic",
+   "text": "Monster power. Round Start: Summon a Spark Whelp.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:spark_whelp"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "monster_power": "wyvern"
+  },
+  {
+   "id": "base:monster_eagle",
+   "name": "Skytalon's Lightning",
+   "rarity": "epic",
+   "text": "Monster power. When an ally attacks, deal 1 to a random enemy.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "random_enemy",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "monster_power": "eagle"
+  }
+ ]
+}

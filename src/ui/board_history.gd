@@ -7,6 +7,7 @@ const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const SmallLandsUI = preload("res://src/ui/small_lands_ui.gd")
 const Battlefield = preload("res://src/engine/battlefield.gd")
+const Monster = preload("res://src/engine/monster.gd")
 
 const MAX_ENTRIES = 200
 const PANEL_W = 340.0
@@ -64,6 +65,20 @@ static func entries(db, before: Dictionary, after: Dictionary, events: Array) ->
 				out.append({"round": rnd, "side": 1 - int(e["p"]), "card": "", "kind": "ultimate", "text": "%s broken: its power is gone" % str(e.get("name", "A part"))})
 			"giant_topple":
 				out.append({"round": rnd, "side": 1 - int(e["p"]), "card": "", "kind": "ultimate", "text": "The giant is toppled"})
+			"monster_come":
+				out.append({"round": rnd, "side": -1, "card": "", "kind": "round", "text": "%s joined the fight" % str(e["name"])})
+			"monster_act":
+				out.append({"round": rnd, "side": -1, "card": "", "kind": "round", "text": "The monster attacked both sides: %s" % str(Monster.MOVES.get(e["move"], "")).to_lower()})
+			"monster_bite":
+				if int(e["amount"]) > 0:
+					var to = int(e["nexus"]) if e.has("nexus") else int(side_of.call(e["uid"]))
+					out.append({"round": rnd, "side": to, "card": "" if e.has("nexus") else card_of.call(e["uid"]), "kind": "strike", "text": "The monster hit %s for %d" % [
+						("your Nexus" if to == 0 else "the enemy Nexus") if e.has("nexus") else whose.call(to, card_of.call(e["uid"]), false), int(e["amount"])]})
+			"monster_hit":
+				struck_nexus[1 - int(e["p"])] -= int(e["amount"])
+				out.append({"round": rnd, "side": int(e["p"]), "card": "", "kind": "nexus", "text": "%s took %d (%d left)" % [str(e["name"]), int(e["amount"]), int(e["left"])]})
+			"monster_slain":
+				out.append({"round": rnd, "side": int(e["p"]), "card": "", "kind": "ultimate", "text": "Slew %s and took its power" % str(e["name"])})
 			"ground":
 				if str(e["kind"]) != "":
 					out.append({"round": rnd, "side": -1, "card": "", "kind": "round", "text": "%s lane: %s" % [Battlefield.PLACES[int(e["lane"])].capitalize(), Battlefield.NAMES[str(e["kind"])].to_lower()]})

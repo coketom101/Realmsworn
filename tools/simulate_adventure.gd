@@ -32,6 +32,9 @@ extends SceneTree
 # ("bond tier <bond> <tier> <runs>") and battles lost per stop type ("lost kind <type> <n>").
 # "ground" turns living battlefields on (the game's default setting; src/adventure/living_ground.gd). ground_chance=100
 # puts them in every battle, which shows their effect clearly; ground_nexus=, ground_power= try LivingGround.EASE.
+# "monsters" turns wild monsters on (the game's default setting; src/adventure/monsters.gd). monsters_chance=100 puts one in
+# every battle and elite that has no other special rule. Prints "monster <id> met N won W player P
+# enemy E": battles, battles won, slain by you, slain by the enemy.
 # "portents" turns Portents on (the game's default setting; src/adventure/portents.gd).
 # grudge=elite|boss|home[:wins] puts a grudge foe (src/adventure/grudges.gd) on every map: an elite or the final boss of
 # this road that ended `wins` runs before (default 1), holding an epic universal power for each win (at most two). It
@@ -77,6 +80,7 @@ const MapHunter = preload("res://src/adventure/map_hunter.gd")
 const Giants = preload("res://src/adventure/giants.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
 const LivingGround = preload("res://src/adventure/living_ground.gd")
+const Monsters = preload("res://src/adventure/monsters.gd")
 
 # The taps of a simulated player for the fight about to start: seeded by the battle, so sweeps repeat exactly.
 func _taps(g, args) -> Array:
@@ -236,6 +240,7 @@ func _initialize():
 	var lost_battles = 0
 	var trials_taken = 0
 	var giant_stats = {}   # giant id -> [met, won, parts broken]
+	var monster_stats = {}   # monster id -> [met, battles won, slain by you, slain by the enemy]
 	var lost_kinds = {}   # stop type -> battles lost there
 	var lost_stops = {}   # "<type>/<stop id>" -> battles lost there
 	var bond_tiers = {}   # "<bond id> <tier>" -> runs that ended with that Deck Bond tier on ("bonds")
@@ -342,6 +347,11 @@ func _initialize():
 					for k in LivingGround.EASE:
 						if a.begins_with("ground_%s=" % k):
 							LivingGround.EASE[k] = int(a.get_slice("=", 1))
+			if args.has("monsters"):
+				run.set_wild_monsters(true)   # a monster that attacks both sides (src/adventure/monsters.gd)
+				for a in args:
+					if a.begins_with("monsters_chance="):
+						Monsters.chance = int(a.get_slice("=", 1))
 			for a in args:
 				if a.begins_with("grudge="):
 					_add_grudge(run, a.substr(7))
@@ -513,6 +523,13 @@ func _initialize():
 						if g.players[1].has("giant"):
 							var gs = giant_stats.get(g.players[1]["giant"]["id"], [0, 0, 0])
 							giant_stats[g.players[1]["giant"]["id"]] = [gs[0] + 1, gs[1] + (1 if g.winner == 0 else 0), gs[2] + int(g.players[1]["giant"]["broken"])]
+						if not g.monster.is_empty():
+							var ms = monster_stats.get(g.monster["id"], [0, 0, 0, 0])
+							ms[0] += 1
+							ms[1] += 1 if g.winner == 0 else 0
+							if g.monster["state"] == "slain":
+								ms[2 + int(g.monster["by"])] += 1
+							monster_stats[g.monster["id"]] = ms
 						if g.phase != "over":
 							printerr("Battle stalled: seed %d %s" % [seed_value, g.error])
 							run.finish_combat(1, 0)
@@ -692,6 +709,8 @@ func _initialize():
 		print("%s battles %d repeats %d personalities %s" % [vk, variety[vk][0], variety[vk][1], JSON.stringify(variety[vk][2])])
 	for gk in giant_stats:
 		print("giant %s met %d won %d parts %d" % [gk, giant_stats[gk][0], giant_stats[gk][1], giant_stats[gk][2]])
+	for mk in monster_stats:
+		print("monster %s met %d won %d player %d enemy %d" % ([mk] + monster_stats[mk]))
 	if args.has("trials"):
 		print("trials taken %d" % trials_taken)
 	if args.has("rounds"):

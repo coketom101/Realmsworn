@@ -30,6 +30,7 @@ BOND_TIER = re.compile(r"^bond tier (\S+) (\d+) (\d+)")
 HUNTER = re.compile(r"^\s+\S+ hunter caught (\d+) early (\d+) escaped (\d+) \(no hunt (\d+)\), caught after ([\d.]+) stops, runs lost to it (\d+)")
 RECRUITS = re.compile(r"^\s+\S+ recruits (\d+) in (\d+) runs, played in (\d+) of (\d+) battles")
 GIANT = re.compile(r"^giant (\S+) met (\d+) won (\d+) parts (\d+)")
+MONSTER = re.compile(r"^monster (\S+) met (\d+) won (\d+) player (\d+) enemy (\d+)")
 ROUNDS = re.compile(r"^rounds (\S+)\s+won\s+(\d+) battles: average round ([\d.]+) \(longest (\d+)\), enemy Nexus at start ([\d.]+), by round 3 (\d+), round 8\+ (\d+), Nexus lost (\d+)")
 
 
@@ -84,6 +85,7 @@ def add_up(outs):
     lost_stops = {}
     bonds = {}
     giants = {}   # giant id -> [met, won, parts broken]
+    monsters = {}   # monster id -> [met, battles won, slain by you, slain by the enemy]
     hunts = [0, 0, 0, 0, 0]   # caught, early, escaped, no hunt, runs lost to the Hunter
     recruits = [0, 0, 0, 0]   # elites that joined, runs, battles one was played in, battles with one in the deck
     for out in outs:
@@ -99,6 +101,11 @@ def add_up(outs):
             if m:
                 g = giants.setdefault(m.group(1), [0, 0, 0])
                 for i in range(3):
+                    g[i] += int(m.group(i + 2))
+            m = MONSTER.match(line)
+            if m:
+                g = monsters.setdefault(m.group(1), [0, 0, 0, 0])
+                for i in range(4):
                     g[i] += int(m.group(i + 2))
             m = LOST_STOP.match(line)
             if m:
@@ -142,7 +149,7 @@ def add_up(outs):
                 r["lost"] += int(m.group(8))
     return {"won": won, "played": played, "champs": champs, "forms": forms, "rounds": rounds, "lost": lost,
             "decked": decked, "fast": fast, "decked_at": decked_at,
-            "lost_kinds": lost_kinds, "lost_stops": lost_stops, "bonds": bonds, "hunts": hunts, "recruits": recruits, "giants": giants}
+            "lost_kinds": lost_kinds, "lost_stops": lost_stops, "bonds": bonds, "hunts": hunts, "recruits": recruits, "giants": giants, "monsters": monsters}
 
 
 def report(adv, extra, res, dump=None):
@@ -163,6 +170,11 @@ def report(adv, extra, res, dump=None):
     recruits = res.get("recruits", [])
     if sum(recruits):   # "recruit" argument (src/adventure/recruits.gd)
         print("  %d elites recruited in %d runs, played in %d of %d battles" % tuple(recruits))
+    monsters = res.get("monsters", {})
+    if monsters:   # "monsters" argument (src/adventure/monsters.gd)
+        t = [sum(g[i] for g in monsters.values()) for i in range(4)]
+        print("  wild monsters met %d (%.1f a run), battles won %.1f%%, slain by you %.1f%%, by the enemy %.1f%%: " % (t[0], t[0] / max(1, played), 100.0 * t[1] / t[0], 100.0 * t[2] / t[0], 100.0 * t[3] / t[0])
+              + ", ".join("%s %d/%d (%d-%d)" % (k, g[1], g[0], g[2], g[3]) for k, g in sorted(monsters.items(), key=lambda kv: kv[1][1] / kv[1][0])))
     giants = res.get("giants", {})
     if giants:   # "giants" argument (src/adventure/giants.gd)
         met = sum(g[0] for g in giants.values())

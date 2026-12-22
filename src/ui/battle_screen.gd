@@ -72,6 +72,8 @@ const UltimateUI = preload("res://src/ui/ultimate_ui.gd")
 const GuardUI = preload("res://src/ui/guard_ui.gd")
 const SmallLandsUI = preload("res://src/ui/small_lands_ui.gd")
 const GiantUI = preload("res://src/ui/giant_ui.gd")
+const MonsterUI = preload("res://src/ui/monster_ui.gd")
+const Monster = preload("res://src/engine/monster.gd")
 
 # A side's hero (hero_panel.gd): painting, name plate, Nexus gem.
 func _hero(box, side, height, wide = Main.LEFT_W) -> Control:
@@ -1418,6 +1420,7 @@ func _refresh():
 	ui.hero_widgets = [null, null]
 	ui.guard_widgets = [null, null]
 	ui.giant_widgets = {}
+	ui.monster_widget = null
 	ui.ult_widgets = [null, null]
 	ui.hand_widgets = []
 	ui.choice_widgets = []
@@ -1452,7 +1455,9 @@ func _refresh():
 	ui.screen_root.add_child(bt)
 	ui.screen_root.move_child(bt, 0)
 	_build_ground()
-	_giant(bt)
+	_giant(bt, layout)
+	if MonsterUI.shows(ui):   # a wild monster between the two sides
+		ui.monster_widget = MonsterUI.Plate.new().setup(ui, layout.find_child("UprightRoom", true, false))
 	_build_overlays()
 	if ui.battle_menu_open and is_same(ui.battle_menu_game, ui.game):
 		_add_battle_menu()   # over everything else on the table
@@ -1524,7 +1529,8 @@ func _prefetch_fx(g):
 	Painted.prefetch(els, 0.75, 3)
 
 # A giant boss (src/ui/giant_ui.gd): its painting under the table's glass, its parts' plates along the top.
-func _giant(table_glass):
+# (layout: this redraw's own page; screen_root may still hold the last one, whose controls are about to go.)
+func _giant(table_glass, layout):
 	var g = ui.game.players[ui.FOE].get("giant", {})
 	if g.is_empty():
 		return
@@ -1532,7 +1538,7 @@ func _giant(table_glass):
 	var painting = GiantUI.Painting.new().setup(ui, str(g["id"]), g)
 	ui.screen_root.add_child(painting)
 	ui.screen_root.move_child(painting, 0)
-	var row = GiantUI.Row.new().setup(ui, ui.enemy_hand_strip, ui.screen_root.find_child("BattleBar", true, false), ui.screen_root.find_child("UprightRoom", true, false))
+	var row = GiantUI.Row.new().setup(ui, ui.enemy_hand_strip, layout.find_child("BattleBar", true, false), layout.find_child("UprightRoom", true, false))
 	ui.screen_root.add_child(row)
 	ui.giant_widgets = {"painting": painting, "row": row}
 
@@ -1732,6 +1738,7 @@ func _top_bar(box):
 	_trial_chip(rest)
 	_portent_chip(rest)
 	_battlefield_chip(rest)
+	_monster_chip(rest)
 	_golden_chip(rest)
 	ui._puzzle_chip(rest)
 	_din_chip(rest)
@@ -1756,7 +1763,7 @@ func _top_bar(box):
 # of "ENEMY EFFECT: ..."). When they don't fit, several fold into "ENEMY INFO (n)", and when that is still too wide
 # the chip says only "INFO"; a tap or hover lists every text. Chips that act (Signature Move, Surge) never fold.
 const FOE_PLATE_LEAST = 190.0
-const INFO_CHIPS = ["EffectChip", "IntentChip", "TrialChip", "PortentChip", "BattlefieldChip", "GoldenChip", "DinChip", "SnareChip"]
+const INFO_CHIPS = ["EffectChip", "IntentChip", "TrialChip", "PortentChip", "BattlefieldChip", "MonsterChip", "GoldenChip", "DinChip", "SnareChip"]
 func _fold_info_chips(bar, rest_box, rest):
 	var info = []
 	var need = 0.0
@@ -2106,6 +2113,32 @@ func _battlefield_chip(bar) -> Variant:
 	bar.add_child(chip)
 	return chip
 
+# A wild monster (src/engine/monster.gd): when it comes, how it stands, and in the end who has its power.
+func _monster_chip(bar) -> Variant:
+	if ui.game == null or ui.game.monster.is_empty():
+		return null
+	var m = ui.game.monster
+	var chip = Button.new()
+	chip.name = "MonsterChip"
+	var power = str(ui.db.powers.get(m["power"], {}).get("name", "")).to_upper()
+	match str(m["state"]):
+		"coming":
+			chip.text = "MONSTER: ROUND %d" % int(m["arrives"])
+		"here":
+			chip.text = "MONSTER: %d HEALTH" % int(m["hp"])
+		_:
+			chip.text = "%s: %s" % ["YOU TOOK" if m["by"] == ui.ME else "ENEMY TOOK", power]
+	chip.focus_mode = Control.FOCUS_NONE
+	Main.UITheme.chip(chip, false)
+	chip.add_theme_color_override("font_color", MonsterUI.COLOUR if m["by"] != ui.FOE else MonsterUI.FOE_HUNT)
+	var text = MonsterUI.Kit.words(ui) if m["state"] != "slain" else "%s fell. %s its power for the rest of this battle: %s" % [m["name"],
+		"You have" if m["by"] == ui.ME else "The enemy has", MonsterUI.Kit.power_text(ui.db, m["power"])]
+	chip.tooltip_text = text
+	chip.mouse_entered.connect(ui._on_inspect.bind(text))
+	chip.pressed.connect(ui._on_inspect.bind(text))
+	bar.add_child(chip)
+	return chip
+
 # A golden foe (src/adventure/gilded.gd, Combat flee_round): a gold chip counting the rounds until it flees.
 func _golden_chip(bar) -> Variant:
 	if ui.game == null or int(ui.game.flee_round) <= 0:
@@ -2180,7 +2213,7 @@ func _prompt():
 		if ui.game.attacking_player != ui.ME:
 			return "The fight is about to start. Answer with a combat spell, or let it begin."
 		return "Blocks are set. Play a combat spell, or start the fight."
-	var tip = GiantUI.hint(ui)
+	var tip = GiantUI.hint(ui) + MonsterUI.hint(ui)   # (a battle has one of them at most)
 	if tip != "":
 		return tip
 	if ui.game.can_attack(ui.ME):
@@ -2438,7 +2471,7 @@ func _plan_fx(old_rects, stale = null):
 	var more = {"hand": ui.hand_widgets.duplicate(), "mana": ui.mana_widgets.duplicate(), "token": ui.token_widgets.duplicate(), "deck_nodes": ui.deck_piles.duplicate(),
 		"sfx": ui.sfx, "keyword": _fx_keyword, "banner": ui.result_banner, "flawless_reward": _flawless_text(),
 		"lands": lands, "land_rects": ui._land_rects.duplicate(), "mulligan_out": ui._mulligan_out.duplicate(), "mulligan_keep": ui._mulligan_keep.duplicate(), "foe_hand_node": ui.enemy_hand_strip,
-		"ult": ui.ult_widgets.duplicate(), "heroes": ui.hero_widgets.duplicate(), "guards": ui.guard_widgets.duplicate(), "ground": ui.ground_view, "giants": [{}, {}] if ui.ME != 0 or ui.giant_widgets.is_empty() else [{}, ui.giant_widgets.duplicate()], "ult_faces": [hero_art(ui.ME), hero_art(ui.FOE)], "leads": [ui.db.champion_root(hero_face(ui.ME)), ui.db.champion_root(hero_face(ui.FOE))], "redraw_sounds": ui.redraw_sounds.duplicate(), "stack": ui.stack_view, "new_lands": new_lands}
+		"ult": ui.ult_widgets.duplicate(), "heroes": ui.hero_widgets.duplicate(), "guards": ui.guard_widgets.duplicate(), "ground": ui.ground_view, "monster": ui.monster_widget, "monster_region": _region_of_card(str(ui.game.monster.get("card", ""))), "giants": [{}, {}] if ui.ME != 0 or ui.giant_widgets.is_empty() else [{}, ui.giant_widgets.duplicate()], "ult_faces": [hero_art(ui.ME), hero_art(ui.FOE)], "leads": [ui.db.champion_root(hero_face(ui.ME)), ui.db.champion_root(hero_face(ui.FOE))], "redraw_sounds": ui.redraw_sounds.duplicate(), "stack": ui.stack_view, "new_lands": new_lands}
 	if not new_lands.is_empty():
 		var land_end = Main.BattleFx.landmarks_end(ui.last_fx_plan, new_lands)
 		ui.fx_end_ms = max(ui.fx_end_ms, Time.get_ticks_msec() + int(land_end / clamp(Main.BattleFx.speed, 0.25, 8.0) * 1000.0))

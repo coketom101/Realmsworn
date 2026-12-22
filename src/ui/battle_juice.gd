@@ -163,7 +163,7 @@ static func bolt_kind(steps, uid) -> String:
 
 static func duration_of(anim) -> float:
 	return {"finisher": 1.7, "flawless": 1.4, "swift": 1.4, "callout": 1.1, "combo": 0.9, "keyword": 1.0, "bolt": 0.5, "zap": 0.5, "tag": 1.1, "pile": 1.4,
-		"lift": 0.95, "great_mark": 0.6, "hand_buff": 1.1, "everywhere": 1.3, "ultimate": 1.3, "ult_ready": 0.6, "chain": 1.0, "part_hit": 0.5, "part_break": 1.2, "giant_topple": 1.0, "guard": 0.4, "guard_break": 1.4, "guard_back": 0.5, "land_note": 1.2, "ground": 0.8, "ground_burn": 0.55, "ground_crack": 0.6}.get(anim, 0.5)
+		"lift": 0.95, "great_mark": 0.6, "hand_buff": 1.1, "everywhere": 1.3, "ultimate": 1.3, "ult_ready": 0.6, "chain": 1.0, "part_hit": 0.5, "part_break": 1.2, "giant_topple": 1.0, "monster_come": 1.2, "monster_act": 0.9, "monster_hit": 0.5, "monster_slain": 1.7, "guard": 0.4, "guard_break": 1.4, "guard_back": 0.5, "land_note": 1.2, "ground": 0.8, "ground_burn": 0.55, "ground_crack": 0.6}.get(anim, 0.5)
 
 # ---------- play side ----------
 
@@ -916,6 +916,18 @@ static func sound_times(steps) -> Array:
 		if st["anim"] == "giant_topple":
 			out.append([at + 0.42, "land_3"])
 			out.append([at + 0.5, "vs_impact"])
+			continue
+		if st["anim"] == "monster_hit":   # wild monsters (monster_ui.gd)
+			out.append([at, "nexus"])
+			continue
+		if st["anim"] in ["monster_come", "monster_act"]:
+			out.append([at, "vs_impact" if st["anim"] == "monster_come" else "land_2"])
+			out.append([at + 0.1, "land_3"])
+			continue
+		if st["anim"] == "monster_slain":
+			out.append([at, "land_3"])
+			out.append([at + 0.05, "tear"])
+			out.append([at + 0.6, "reward" if st["side"] == 0 else "kw_pop"])
 			continue
 		if st["anim"] == "guard_break":   # a boss's guard going to pieces (guard_ui.gd)
 			out.append([at, "land_3"])

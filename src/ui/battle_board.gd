@@ -5,6 +5,7 @@ extends RefCounted
 # constants and preloads are read as Main.<NAME>.
 const Main = preload("res://src/ui/main.gd")
 const RefuseFx = preload("res://src/ui/refuse_fx.gd")
+const MonsterUI = preload("res://src/ui/monster_ui.gd")
 const Battlefield = preload("res://src/engine/battlefield.gd")
 const BattlefieldView = preload("res://src/ui/battlefield_view.gd")
 const LANE_PAIR_GAP = 8   # between the two fights of one living lane
@@ -610,7 +611,7 @@ func _end_fight_lane(for_game, step):
 # Size of one lane card for n pairs: full width while they fit across the table. With more pairs the cards get
 # narrower but keep their height (the picture is cut narrower, the stats and icons stay as big).
 func lane_card_size(n, in_column = false):
-	var room = floor(ui._table_w() / Battlefield.LANES) - 14 if in_column else ui._table_w() - 24
+	var room = floor(ui._table_w() / Battlefield.LANES) - 14 if in_column else ui._table_w() - 24 - MonsterUI.lane_room(ui)
 	var gap = LANE_PAIR_GAP if in_column else Main.LANE_GAP
 	var w = floor(min(ui.LANE_CARD.x, (room - gap * max(0, n - 1)) / float(max(1, n))))
 	if w >= Main.LANE_CARD_MIN_W:
@@ -638,6 +639,7 @@ func _fill_lane(row, side, pairs):
 				all.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 				Main.UITheme.primary(all)
 				all.tooltip_text = "Send every unit that can attack into the lane (key A)"
+			_monster_room(row)
 		return
 	var size = lane_card_size(pairs.size())
 	var columns = _lane_columns(row) if living else []
@@ -667,6 +669,18 @@ func _fill_lane(row, side, pairs):
 			if challenger != -1:
 				_challenge_slot(slot, challenger)
 			into.add_child(slot)
+	_monster_room(row)
+
+# A wild monster's plate stands at the end of both lanes (monster_ui.gd): the fights keep clear of it.
+func _monster_room(row):
+	var beside = MonsterUI.lane_room(ui)
+	if beside <= 0.0:
+		return
+	var gap = Control.new()
+	gap.name = "MonsterRoom"
+	gap.custom_minimum_size.x = beside - Main.LANE_GAP
+	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(gap)
 
 # The open place across from your Challenger while you line up an attack: tapping it picks that attacker, so the
 # next tap on an enemy challenges it.

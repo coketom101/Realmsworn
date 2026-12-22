@@ -12,6 +12,7 @@ const Juice = preload("res://src/ui/battle_juice.gd")
 const Haptics = preload("res://src/ui/haptics.gd")
 const KeyBindings = preload("res://src/ui/key_bindings.gd")
 const Timing = preload("res://src/engine/timing.gd")
+const Monster = preload("res://src/engine/monster.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 
 const HIT_COL = Color("#ffcf5a")     # your blow
@@ -28,7 +29,7 @@ const EASY_LATE = 1.3       # and after it (the unit waits at its target for a l
 const EARLY_FROM = -0.32    # a tap from here to the good window is too early and spends the blow (no drumming)
 const HINT_HITS = 4         # the line of help shows until this many taps were in time
 const QUIET_FIGHTS = 5      # after this many fights in a row without one tap, the off switch is pointed out once
-const STEPS = ["lunge", "clash", "hit", "nexus_hit", "kw", "part_hit"]   # of a pair's plan: the rest waits for the end
+const STEPS = ["lunge", "clash", "hit", "nexus_hit", "kw", "part_hit", "monster_hit"]   # of a pair's plan: the rest waits for the end
 
 var ui = null
 var action = {}
@@ -91,7 +92,7 @@ static func by_pair(events: Array) -> Dictionary:
 			"blow_end":
 				out[now]["nexus"] = e["nexus"]
 				now = -1
-			"strike", "part_hit":   # part_hit: the blow landed on a giant's part (giant_ui.gd puts it there)
+			"strike", "part_hit", "monster_hit":   # part_hit: the blow landed on a giant's part (giant_ui.gd puts it there)
 				if now >= 0:
 					out[now]["fx"].append(e)
 					if e["t"] == "strike":
@@ -130,7 +131,7 @@ static func mark_shown(events: Array, seen: Dictionary):
 				now = int(e["i"])
 			"blow_end":
 				now = -1
-			"strike", "timing", "part_hit":
+			"strike", "timing", "part_hit", "monster_hit":
 				if seen.has(now):
 					e["shown"] = true
 
@@ -279,6 +280,8 @@ func _goal(b) -> Vector2:
 		var giant = game.players[1 - game.attacking_player].get("giant", {})
 		if not giant.is_empty() and int(giant["aim"]) >= 0 and is_instance_valid(ui.giant_widgets.get("painting")):
 			return BattleFx._center_of(ui.giant_widgets["painting"].spots[int(giant["aim"])])   # the part you aim at
+		if is_instance_valid(ui.monster_widget) and Monster.hunting(game, game.attacking_player):
+			return BattleFx._center_of(ui.monster_widget)   # the wild monster you hunt
 		var orb = ui.nexus_widgets[1 - game.attacking_player]
 		return BattleFx._center_of(orb) if is_instance_valid(orb) else Vector2.ZERO
 	var w = ui.unit_widgets.get(b["to"])
@@ -310,7 +313,7 @@ func _land(b):
 		there = w.position
 		w.position = b["home"]   # what the hit does to it (a shake) starts from its own place
 	BattleFx.play(kept, layer, ui.unit_widgets, {}, ui.nexus_widgets, Callable(), Vector2.ZERO, {}, {"sfx": ui.sfx, "keyword": ui._fx_keyword,
-		"giants": [{}, ui.giant_widgets.duplicate()] if not ui.giant_widgets.is_empty() else [{}, {}]})
+		"giants": [{}, ui.giant_widgets.duplicate()] if not ui.giant_widgets.is_empty() else [{}, {}], "monster": ui.monster_widget})
 	if there != null:
 		w.position = there
 		var tw = create_tween()

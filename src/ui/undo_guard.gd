@@ -29,7 +29,7 @@ static func safe_index(game, marked, me) -> int:
 	if int(a.get("player", -1)) != me or str(a.get("type", "")) in ["mulligan", "sandbox"]:
 		return -1
 	for j in range(i + 1, h.size()):
-		if not str(h[j].get("type", "")) in ["pass", "aim"]:
+		if not str(h[j].get("type", "")) in ["pass", "aim", "hunt"]:
 			return -1
 	if signature(game, me) != str(marked.get("sig", "")):
 		return -1

@@ -1,7 +1,7 @@
 extends RefCounted
 # Map fog (2026-12-11, Thomas picked "on by default" after the study of runs at every star level): stops farther
 # than your sight from where you are, or have been, show as unknown on the adventure map. Bosses and power stops
-# always show. Sight is BASE_SIGHT steps plus the run's "vision" (champion levels, powers and relics may add it).
+# always show, and so does a grudge foe (src/adventure/grudges.gd). Sight is BASE_SIGHT steps plus the run's "vision" (champion levels, powers and relics may add it).
 # Display only: it never changes which stops are open, so saved runs, sims and run codes are unchanged.
 # Setting "map_fog" (on by default) turns it off; guided runs never have it.
 
@@ -12,7 +12,7 @@ static func sight(state: Dictionary) -> int:
 	return BASE_SIGHT + max(0, int(state.get("vision", 0)))
 
 static func always_shown(n: Dictionary) -> bool:
-	return str(n.get("type", "")) in ALWAYS_SHOWN
+	return str(n.get("type", "")) in ALWAYS_SHOWN or n.has("grudge")
 
 # Ids of the stops hidden in fog: {id: true}. Distances count steps along the road from where you stand and every
 # stop you have finished (so side roads you passed stay as you saw them); the first stops are one step away.

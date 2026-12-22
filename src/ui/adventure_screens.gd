@@ -3,6 +3,7 @@ extends RefCounted
 # Like the combat screen, these only read the run state and call AdventureRun methods.
 const RunBar = preload("res://src/ui/run_bar.gd")
 const RunCodePanel = preload("res://src/ui/run_code_panel.gd")
+const Grudges = preload("res://src/adventure/grudges.gd")
 const MapFog = preload("res://src/adventure/map_fog.gd")
 const RunPacing = preload("res://src/adventure/run_pacing.gd")
 const RunRecords = preload("res://src/progression/run_records.gd")
@@ -1745,6 +1746,15 @@ func result_lines(result, state, won) -> Array:
 	if not result.get("treasure_levels", []).is_empty():
 		var names = result["treasure_levels"].map(func(id): return db().cards.get(id, {}).get("name", id))
 		out.append(["TREASURE LEVELS", "Won again, so it gained a free level: %s." % ", ".join(PackedStringArray(names)), UITheme.GOLD_BRIGHT])
+	# Grudge foes (src/adventure/grudges.gd): a grudge settled, or (first on the list) the foe that ended this run keeps one
+	if typeof(result.get("grudge_settled")) == TYPE_DICTIONARY:
+		var gs = result["grudge_settled"]
+		out.append(["GRUDGE SETTLED", "You beat %s. Its trophy is yours: %s." % [gs.get("title", ""), db().relics.get(str(gs.get("trophy", "")), {}).get("name", "a trophy relic")], Grudges.COLOR])
+	if typeof(result.get("grudge")) == TYPE_DICTIONARY:
+		var gr = result["grudge"]
+		var took = gr.get("stolen", [])
+		out.push_front(["GRUDGE", "%s holds a grudge%s. It will come back in a later run." % [Grudges.title(db(), gr),
+			(" and took your " + str(db().powers.get(str(took[-1]), {}).get("name", "power"))) if not took.is_empty() else ""], Grudges.COLOR])
 	var opened = result.get("unlocked", {})   # champions and adventures this run opened (Progression.apply_run)
 	if typeof(opened) == TYPE_DICTIONARY and not opened.is_empty():
 		var names = []

@@ -27,6 +27,7 @@ const Oaths = preload("res://src/adventure/oaths.gd")
 const GuestStars = preload("res://src/adventure/guest_stars.gd")
 const Stories = preload("res://src/adventure/stories.gd")
 const Gilded = preload("res://src/adventure/gilded.gd")   # gilded cards and golden foes
+const Grudges = preload("res://src/adventure/grudges.gd")
 const GirlfriendMode = preload("res://src/progression/girlfriend_mode.gd")
 const RelicRanks = preload("res://src/progression/relic_ranks.gd")
 const Portents = preload("res://src/adventure/portents.gd")
@@ -1134,9 +1135,10 @@ func stop_enemy_powers(n) -> Array:
 		return out
 	var foe = foes().playable(n.get("enemy", {}))
 	var mut = run_mutators()
+	var stolen = n.get("grudge", {}).get("stolen", []) if typeof(n.get("grudge")) == TYPE_DICTIONARY else []
 	for pw in foe.get("powers", []) + adventure().get("enemy_powers", []) + mut.get("enemy_powers", []) + season_powers("enemy_powers"):
 		if db.ability_source(pw) != null and not out.any(func(e): return e[0] == pw):
-			out.append([str(pw), "power"])
+			out.append([str(pw), "stolen" if stolen.has(pw) else "power"])   # "stolen": a grudge foe took it from you
 	var effect = node_effect(n)
 	for pw in ([effect] if effect != "" else []) + extra_enemy_effects(n):
 		if not out.any(func(e): return e[0] == pw):
@@ -1603,6 +1605,12 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 	state["persist"]["counters"].erase("gold_won")
 	if winner != 0:
 		state["combat"] = {}
+		# Grudge foes (src/adventure/grudges.gd): an elite or boss that ends the run keeps a grudge (main records it).
+		var fell = Grudges.candidate(self, current_node())
+		if fell.is_empty():
+			state.erase("fell_to")
+		else:
+			state["fell_to"] = fell
 		Oaths.on_loss(self)   # a sworn Oath breaks: its harm stays (src/adventure/oaths.gd)
 		# A revive token restarts this battle (new shuffle, same Nexus as before it) instead of ending the run;
 		# in a world adventure a checkpoint can take the run back to the start of the chapter.
@@ -1631,6 +1639,9 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 	state["nexus"] = clamp(nexus_left, 1, state["max_nexus"])
 	state["stats"]["wins"] += 1
 	Gilded.after_win(self)   # a golden foe beaten before it fled (src/adventure/gilded.gd)
+	state.erase("fell_to")   # a loss before a revive no longer counts
+	if Grudges.won(self, won_node):
+		_log("Grudge settled: " + str(won_node.get("name", "")))
 	Oaths.on_win(self)   # a sworn Oath counts the win and turns into its Vow at the last one
 	_quest_relics(was_flawless, won_node.get("type", "") if won_node != null and typeof(state.get("fight")) != TYPE_DICTIONARY else "")
 	# Curses pay extra gold for every battle won (economy "curses" gold_per_win_per_heat; main sets it).

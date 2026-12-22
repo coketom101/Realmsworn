@@ -172,7 +172,7 @@ func relic_options(rng, count, min_rarity):
 	ids.sort()
 	for id in ids:
 		var r = db.relics[id]
-		if r.get("champion", "") != "" or RARITY_RANK.get(r.get("rarity", "common"), 0) < RARITY_RANK.get(min_rarity, 0):
+		if r.get("champion", "") != "" or r.get("trophy", false) or RARITY_RANK.get(r.get("rarity", "common"), 0) < RARITY_RANK.get(min_rarity, 0):
 			continue
 		if r.get("rarity", "common") == "legendary" and min_rarity != "legendary":
 			continue

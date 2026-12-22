@@ -167,7 +167,7 @@ func complete(run_state) -> Dictionary:
 
 func _new_relic(rarity, champ, index) -> String:
 	var ids = db.relics.keys().filter(func(id): return db.relics[id].get("rarity", "common") == rarity and not db.relics[id].get("champion", "") \
-		and not prog.owned(id) and not db.relics[id].get("signature", false))
+		and not prog.owned(id) and not db.relics[id].get("signature", false) and not db.relics[id].get("trophy", false))
 	ids.sort()
 	if ids.is_empty():
 		return ""

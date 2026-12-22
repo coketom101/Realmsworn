@@ -5,6 +5,7 @@ extends RefCounted
 # loads it on first use and forwards its calls here. `ui` is the running main.gd (its vars and battle state stay
 # there); main's constants and preloads are read as Main.<NAME>. The board, lanes and hand are src/ui/battle_board.gd.
 const Main = preload("res://src/ui/main.gd")
+const Grudges = preload("res://src/adventure/grudges.gd")
 
 var ui
 
@@ -87,8 +88,44 @@ func _hero(box, side, height, wide = Main.LEFT_W) -> Control:
 			h.add_child(m)
 			m.position = Vector2(wide - 54, 34 + (14 if ui.game.players[side].has("guard") else 0))
 	_guard(h, side, wide)
+	if side == ui.FOE:
+		_grudge_title(h, wide)
 	ui.hero_widgets[side] = h
 	return h
+
+# The grudge of the foe in this battle (src/adventure/grudges.gd), {} at every other stop.
+func _grudge() -> Dictionary:
+	var node = ui.run.current_node() if ui.run != null and ui.run.state.get("status", "") == "combat" and ui.battle_name == str(ui.run.current_node().get("name", "")) else null
+	var held = node.get("grudge") if node != null else null
+	return held if typeof(held) == TYPE_DICTIONARY else {}
+
+# A grudge foe's earned title ("Bane of Veyra") in red under its name plate, or under the guard bar of a boss (short of
+# its Ultimate's dial there).
+func _grudge_title(h, wide):
+	var held = _grudge()
+	if held.is_empty():
+		return
+	var band = Label.new()
+	band.name = "GrudgeTitle"
+	band.text = Grudges.title(ui.db, held).trim_prefix(str(held.get("name", ""))).trim_prefix(", ").to_upper()
+	band.add_theme_font_override("font", Main.UITheme.ui_font(700, 1))
+	band.add_theme_font_size_override("font_size", Main.UITheme.fs(11))
+	band.add_theme_color_override("font_color", Grudges.COLOR)
+	band.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	band.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	var back = StyleBoxFlat.new()
+	back.bg_color = Color("#2a0a08", 0.88)
+	back.set_corner_radius_all(4)
+	back.content_margin_left = 4
+	back.content_margin_right = 4
+	band.add_theme_stylebox_override("normal", back)
+	h.add_child(band)
+	var guarded = ui.game.players[ui.FOE].has("guard")
+	band.position = Vector2(4, GUARD_Y + (GuardUI.BAR_H + 3.0 if guarded else 0.0))
+	band.size = Vector2(wide - (62.0 if guarded and not Main.UITheme.upright else 8.0), 18)
+	band.tooltip_text = Grudges.brief(ui.db, held)
+	band.mouse_filter = Control.MOUSE_FILTER_PASS
+	band.mouse_entered.connect(ui._on_inspect.bind(band.tooltip_text))
 
 # A boss's guard (src/engine/boss_guard.gd): its pips under the name plate, cracks over the painting while it is broken.
 func _guard(h, side, wide):
@@ -257,6 +294,9 @@ func _side_plate(box, side):
 # The name on a side's plate: the enemy is the battle's name; you are your champion in an adventure, else your profile.
 func side_name(side) -> String:
 	if side == ui.FOE:
+		var held = _grudge()
+		if not held.is_empty():
+			return str(held.get("name", ui.battle_name))   # its title stands on the painting (_grudge_title)
 		return ui.battle_name if ui.battle_name != "" else "Enemy"
 	if not ui.ai_enabled:
 		return "Player %d" % (side + 1)
@@ -766,7 +806,8 @@ func _boss_setup():
 	ui.boss_bubble = {}
 	ui.hero_bubble = {}
 	var node = ui.run.current_node() if ui.run != null else null
-	if node == null or str(node.get("type", "")) != "boss" or ui.run.state.has("guided"):
+	var grudge = node != null and typeof(node.get("grudge")) == TYPE_DICTIONARY   # grudge foes talk too (src/adventure/grudges.gd)
+	if node == null or (str(node.get("type", "")) != "boss" and not grudge) or ui.run.state.has("guided"):
 		return
 	ui.battle_boss = ui.battle_name
 	ui.boss_region = str(ui.run.adventure().get("region", ""))
@@ -803,13 +844,22 @@ func _speech_bubble(overlay):
 			ui.intro_node.tree_exited.connect(_after_intro, ui.CONNECT_ONE_SHOT)
 	elif m != "" and not ui.boss_said.has(m):
 		ui.boss_said[m] = true
-		var line = Main.BossLines.pick(ui.battle_boss, ui.boss_region, m, ui.seed_used)
+		var line = _grudge_line(m)
+		if line == "":
+			line = Main.BossLines.pick(ui.battle_boss, ui.boss_region, m, ui.seed_used)
 		if line != "":
 			ui.boss_bubble = {"text": line, "until": now + Main.BUBBLE_MS, "new": true, "who": ui.battle_boss}
 	_hero_speech(now)
 	_show_bubble(overlay, ui.boss_bubble, ui.FOE, now)
 	if ui.game == null or ui.game.winner == -1:   # the result panel is up: your champion's play line would sit under it (UX round 1)
 		_show_bubble(overlay, ui.hero_bubble, ui.ME, now)
+
+# A grudge foe's line for the moment: it remembers the champion and the power it took ("" at other stops).
+func _grudge_line(moment) -> String:
+	var held = _grudge()
+	if held.is_empty():
+		return ""
+	return Grudges.line(ui.db, held, moment, str(ui.run.state.get("champion_id", "")), ui.seed_used)
 
 # Your champion speaks (2026-12-08, Thomas): a line when you play its card and when it levels up, read from the
 # battle's fx (new entries only: a resumed or rebuilt battle stays quiet about what already happened).

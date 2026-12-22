@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {"id": "base:trophy_grudgebreaker_horn", "name": "Grudgebreaker Horn", "rarity": "epic", "trophy": true, "archetype": "aggro",
+      "text": "When your Nexus first falls to half, Rally and grant all allies +1|+0 this round.",
+      "abilities": [{"trigger": "nexus_half", "effects": [{"op": "rally"}, {"op": "buff", "target": "all_allies", "power": 1, "health": 0, "duration": "round"}]}]},
+    {"id": "base:trophy_shattered_crown", "name": "Shattered Tyrant's Crown", "rarity": "epic", "trophy": true, "archetype": "midrange",
+      "text": "When an ally kills a unit, grant it +1|+1 and heal your Nexus 1.",
+      "abilities": [{"trigger": "ally_kills", "effects": [{"op": "buff", "target": "event_unit", "power": 1, "health": 1, "duration": "permanent"}, {"op": "heal", "target": "own_nexus", "amount": 1}]}]},
+    {"id": "base:trophy_victors_tally", "name": "Victor's Tally", "rarity": "epic", "trophy": true, "archetype": "control",
+      "text": "When an enemy dies, grant your weakest follower +1|+0 and Tough.",
+      "abilities": [{"trigger": "enemy_dies", "effects": [{"op": "grant_keyword", "target": "weakest_ally_follower", "keyword": "tough", "duration": "permanent"}, {"op": "buff", "target": "weakest_ally_follower", "power": 1, "health": 0, "duration": "permanent"}]}]},
+    {"id": "base:trophy_last_laugh", "name": "The Last Laugh", "rarity": "epic", "trophy": true, "archetype": "midrange",
+      "text": "When an ally dies, deal 1 to the strongest enemy.",
+      "abilities": [{"trigger": "ally_dies", "effects": [{"op": "damage", "target": "strongest_enemy", "amount": 1}]}]},
+    {"id": "base:trophy_unbowed_standard", "name": "Unbowed Standard", "rarity": "epic", "trophy": true, "archetype": "defense",
+      "text": "Round End: Heal all allies 1 and grant them +0|+1.",
+      "abilities": [{"trigger": "round_end", "effects": [{"op": "heal", "target": "all_allies", "amount": 1}, {"op": "buff", "target": "all_allies", "power": 0, "health": 1, "duration": "permanent"}]}]},
+    {"id": "base:trophy_cold_reckoning", "name": "Cold Reckoning", "rarity": "epic", "trophy": true, "archetype": "spells",
+      "text": "When your Nexus first falls to half, draw 2 and gain 3 spell mana.",
+      "abilities": [{"trigger": "nexus_half", "effects": [{"op": "draw", "amount": 2}, {"op": "gain_spell_mana", "amount": 3}]}]},
+    {"id": "base:trophy_hunters_due", "name": "Hunter's Due", "rarity": "epic", "trophy": true, "archetype": "aggro",
+      "text": "When an ally strikes the enemy Nexus, heal your Nexus 2 and grant all allies +1|+0 this round.",
+      "abilities": [{"trigger": "ally_strikes_nexus", "effects": [{"op": "heal", "target": "own_nexus", "amount": 2}, {"op": "buff", "target": "all_allies", "power": 1, "health": 0, "duration": "round"}]}]},
+    {"id": "base:trophy_debt_repaid", "name": "Debt Repaid", "rarity": "epic", "trophy": true, "archetype": "champion",
+      "text": "When your champion levels up, refill 2 mana and draw 1.",
+      "abilities": [{"trigger": "champion_levels_up", "effects": [{"op": "refill_mana", "amount": 2}, {"op": "draw", "amount": 1}]}]}
+  ]
+}

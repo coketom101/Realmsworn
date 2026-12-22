@@ -5,6 +5,7 @@ extends RefCounted
 # screen. All drawn in code, our own design. The pure parts are tested (tests/suites/poc_adventure_feel.gd).
 const Gilded = preload("res://src/adventure/gilded.gd")   # golden foes
 const UITheme = preload("res://src/ui/ui_theme.gd")
+const Grudges = preload("res://src/adventure/grudges.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const Foes = preload("res://src/adventure/foes.gd")
@@ -273,6 +274,15 @@ static func stop_preview(screens, n, can_go) -> Control:
 		gold.add_theme_font_size_override("font_size", UITheme.fs(15))
 		gold.add_theme_color_override("font_color", Color("#ffd264"))
 		inside.add_child(gold)
+	# Grudge foes (src/adventure/grudges.gd): who it beat, what it took, the trophy it pays
+	if typeof(n.get("grudge")) == TYPE_DICTIONARY:
+		var grudge = Label.new()
+		grudge.name = "StopGrudge"
+		grudge.text = Grudges.brief(screens.db(), n["grudge"])
+		grudge.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		grudge.add_theme_font_size_override("font_size", UITheme.fs(15))
+		grudge.add_theme_color_override("font_color", Grudges.COLOR)
+		inside.add_child(grudge)
 	# the stakes at a glance (UI pass 55, from the engagement thread: a route choice must read before you pick it):
 	# how hard this fight is against a plain one, and what a win pays
 	var st = stakes(screens.run(), n, screens.ui.heroics_on())
@@ -678,7 +688,7 @@ static func power_row(p) -> Control:
 	row.add_child(col)
 	var title = Label.new()
 	title.name = "PowerName"
-	title.text = p["name"].to_upper() + {"effect": "   STOP EFFECT", "phase": "   SECOND PHASE"}.get(p["kind"], "")
+	title.text = p["name"].to_upper() + {"effect": "   STOP EFFECT", "phase": "   SECOND PHASE", "stolen": "   TAKEN FROM YOU"}.get(p["kind"], "")
 	UITheme.heading(title, 15, UITheme.GOLD_BRIGHT, 1, 700)
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(title)

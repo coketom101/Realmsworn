@@ -269,6 +269,8 @@ func _power_caption(p) -> String:
 		return "Star power"
 	if p.has("node_effect"):
 		return "Enemy effect"
+	if p.has("portent"):
+		return "Portent"
 	if p.has("set_bonus"):
 		return "Relic set bonus"
 	if ["Enemy power", "Miniboss power", "Boss power", "Second phase", "Elite power", "Nightmare elite", "Nightmare."].any(func(w): return str(p.get("text", "")).begins_with(w)):
@@ -627,6 +629,9 @@ func _power_detail(id) -> Dictionary:
 	if p.has("node_effect"):
 		out.append("Enemy effect: can be rolled on %s stops %s." % [", ".join(PackedStringArray(p["node_effect"].get("nodes", ["battle"]))),
 			"in Nightmare adventures only" if str(p["node_effect"].get("only", "")) == "nightmare" else "in any adventure"])
+	if p.has("portent"):
+		var regions = p["portent"].get("regions", [])
+		out.append("Portent: both sides play under it. Rolled on battle stops %s." % ("on any road" if regions.is_empty() else "of " + ", ".join(PackedStringArray(regions))))
 	if p.get("universal", false):
 		out.append("Offered at power stops in every adventure.")
 	var champs = []

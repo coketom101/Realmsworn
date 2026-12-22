@@ -220,6 +220,18 @@ func setup(ui, info: Dictionary, first_side: int) -> Control:
 	diamond.position = Vector2(w / 2.0 - 56, h * 0.5 - 56)
 	diamond.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(diamond)
+	# A portent (src/adventure/portents.gd): one rule both sides play under, named under the VS diamond.
+	var portent = info.get("portent", {})
+	if typeof(portent) == TYPE_DICTIONARY and str(portent.get("name", "")) != "":
+		var pl = ui._add_label(self, "PORTENT: %s\n%s" % [str(portent["name"]).to_upper(), str(portent.get("text", ""))], 18, Color("#7fd6ff"))
+		pl.name = "PortentLine"
+		pl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		pl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		pl.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+		pl.add_theme_constant_override("outline_size", 6)
+		pl.size = Vector2(min(w - 40.0, 720.0), 70)
+		pl.position = Vector2((w - pl.size.x) / 2.0, h * 0.5 + 70)
+		pl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	gui_input.connect(func(e): if (e is InputEventMouseButton or e is InputEventScreenTouch) and e.pressed: leave(true))
 	return self
 

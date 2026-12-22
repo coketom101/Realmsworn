@@ -5,6 +5,7 @@ extends RefCounted
 # (BattleFx.snapshot before and after a move, Combat.fx): entries() is pure data and tested.
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
+const SmallLandsUI = preload("res://src/ui/small_lands_ui.gd")
 
 const MAX_ENTRIES = 200
 const PANEL_W = 340.0
@@ -60,6 +61,10 @@ static func entries(db, before: Dictionary, after: Dictionary, events: Array) ->
 			"champion_call":
 				out.append({"round": rnd, "side": int(e.get("p", 0)), "card": str(e["card"]), "kind": "call",
 					"text": "called %s" % name_of.call(e["card"])})
+			_:
+				var n = SmallLandsUI.note(e, name_of)
+				if not n.is_empty():
+					out.append({"round": rnd, "side": n["side"], "card": n["card"], "kind": "land", "text": n["text"]})
 	for uid in units_b:
 		if not units_a.has(uid):
 			out.append({"round": rnd, "side": int(units_b[uid]["side"]), "card": str(units_b[uid]["card"]), "kind": "died",

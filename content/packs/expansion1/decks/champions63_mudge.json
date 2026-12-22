@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_mudge",
+      "name": "The Bog That Follows You Home (starter)",
+      "champion": "expansion1:mudge",
+      "format": "starter",
+      "cards": {
+        "expansion1:mudge": 2,
+        "expansion1:more_of_mudge": 2,
+        "expansion1:puddle_jumper": 2,
+        "expansion1:reed_wader": 2,
+        "expansion1:something_in_the_boots": 2,
+        "expansion1:moss_hound": 2,
+        "expansion1:mudlark": 2,
+        "expansion1:rain_caller": 1,
+        "expansion1:eel_basket": 2,
+        "expansion1:duck_flotilla": 2,
+        "expansion1:the_deep_end": 1
+      }
+    }
+  ]
+}

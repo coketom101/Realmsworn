@@ -362,6 +362,18 @@
    "text": "One voice is a sailor. Twenty is a storm."
   },
   {
+   "id": "expansion1:mark_averil",
+   "name": "Mark of the Night Forge",
+   "champion": "expansion1:champ_averil",
+   "power": "expansion1:power_mark_averil",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "One more hour. Just one more."
+  },
+  {
    "id": "expansion1:mark_ruska",
    "name": "Mark of the Longship",
    "champion": "expansion1:champ_ruska",
@@ -746,6 +758,18 @@
    "text": "The ice keeps what it swallows."
   },
   {
+   "id": "expansion1:mark_berengar",
+   "name": "Mark of the Speaking Wall",
+   "champion": "expansion1:champ_berengar",
+   "power": "expansion1:power_mark_berengar",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "It asks you to wipe your feet."
+  },
+  {
    "id": "expansion1:mark_brea",
    "name": "Mark of the Trapper",
    "champion": "expansion1:champ_brea",
@@ -770,6 +794,18 @@
    "text": "Every pilgrim on the stair gets a chime. Every chime gets a pilgrim."
   },
   {
+   "id": "expansion1:mark_cosimo",
+   "name": "Mark of the Obliging Magistrate",
+   "champion": "expansion1:champ_cosimo",
+   "power": "expansion1:power_mark_cosimo",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "It is not corruption if everybody is happy."
+  },
+  {
    "id": "expansion1:mark_cyrene",
    "name": "Mark of the Last Word",
    "champion": "expansion1:champ_cyrene",
@@ -792,6 +828,42 @@
     "gemstones": 50
    },
    "text": "Always the outside card. Always."
+  },
+  {
+   "id": "expansion1:mark_dominy",
+   "name": "Mark of the First Push",
+   "champion": "expansion1:champ_dominy",
+   "power": "expansion1:power_mark_dominy",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "It only ever takes one."
+  },
+  {
+   "id": "expansion1:mark_eirlys",
+   "name": "Mark of the Stone Throne",
+   "champion": "expansion1:champ_eirlys",
+   "power": "expansion1:power_mark_eirlys",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Sit. The mountain will hold you."
+  },
+  {
+   "id": "expansion1:mark_gudrun",
+   "name": "Mark of the Uninvited",
+   "champion": "expansion1:champ_gudrun",
+   "power": "expansion1:power_mark_gudrun",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "The door was open. It is now."
   },
   {
    "id": "expansion1:mark_halja",
@@ -878,6 +950,18 @@
    "text": "Every story is already written. She only reads it out loud."
   },
   {
+   "id": "expansion1:mark_maddoc",
+   "name": "Mark of the Long Drover",
+   "champion": "expansion1:champ_maddoc",
+   "power": "expansion1:power_mark_maddoc",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "Three days' walk. Two, if it is angry."
+  },
+  {
    "id": "expansion1:mark_maelis",
    "name": "Mark of the Fog Queen",
    "champion": "expansion1:champ_maelis",
@@ -900,6 +984,18 @@
     "gemstones": 50
    },
    "text": "Nothing in the Twinwood grows up alone."
+  },
+  {
+   "id": "expansion1:mark_mudge",
+   "name": "Mark of the Following Bog",
+   "champion": "expansion1:champ_mudge",
+   "power": "expansion1:power_mark_mudge",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "You washed it off. You think you washed it off."
   },
   {
    "id": "expansion1:mark_odran",
@@ -936,6 +1032,18 @@
     "gemstones": 50
    },
    "text": "Two sparks, one fire."
+  },
+  {
+   "id": "expansion1:mark_osbert",
+   "name": "Mark of the Wandering Brush",
+   "champion": "expansion1:champ_osbert",
+   "power": "expansion1:power_mark_osbert",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "It said NO. Now it says NOW."
   },
   {
    "id": "expansion1:mark_ottoline",
@@ -984,6 +1092,18 @@
     "gemstones": 50
    },
    "text": "Beautiful, patient, and never to be touched."
+  },
+  {
+   "id": "expansion1:mark_wendell",
+   "name": "Mark of the Sorry Giant",
+   "champion": "expansion1:champ_wendell",
+   "power": "expansion1:power_mark_wendell",
+   "stars": 3,
+   "cost": {
+    "stardust": 200,
+    "gemstones": 50
+   },
+   "text": "He left a cabbage on every doorstep."
   },
   {
    "id": "expansion1:mark_wilmot",
@@ -1356,6 +1476,18 @@
     "gemstones": 150
    },
    "text": "Sing loud enough and something sings back."
+  },
+  {
+   "id": "expansion1:mark_averil_6",
+   "name": "Mark of the Last Candle",
+   "champion": "expansion1:champ_averil",
+   "power": "expansion1:power_mark_averil_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "It never went out. She did, for a moment."
   },
   {
    "id": "expansion1:mark_ruska_6",
@@ -1742,6 +1874,18 @@
    "text": "Under the glacier, everything waits."
   },
   {
+   "id": "expansion1:mark_berengar_6",
+   "name": "Mark of the Standing Castle",
+   "champion": "expansion1:champ_berengar",
+   "power": "expansion1:power_mark_berengar_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The siege ended when the castle walked over."
+  },
+  {
    "id": "expansion1:mark_brea_6",
    "name": "Mark of the Hungry Fen",
    "champion": "expansion1:champ_brea",
@@ -1766,6 +1910,18 @@
    "text": "When the whole mountain sings, nobody stands still."
   },
   {
+   "id": "expansion1:mark_cosimo_6",
+   "name": "Mark of the Silent Bench",
+   "champion": "expansion1:champ_cosimo",
+   "power": "expansion1:power_mark_cosimo_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The court will now hear nothing."
+  },
+  {
    "id": "expansion1:mark_cyrene_6",
    "name": "Mark of the Silent Court",
    "champion": "expansion1:champ_cyrene",
@@ -1788,6 +1944,42 @@
     "gemstones": 150
    },
    "text": "He keeps one card up his sleeve. It is a knife."
+  },
+  {
+   "id": "expansion1:mark_dominy_6",
+   "name": "Mark of the Thousandth Stone",
+   "champion": "expansion1:champ_dominy",
+   "power": "expansion1:power_mark_dominy_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "The last stone in the row was never a stone."
+  },
+  {
+   "id": "expansion1:mark_eirlys_6",
+   "name": "Mark of the Glass Throne",
+   "champion": "expansion1:champ_eirlys",
+   "power": "expansion1:power_mark_eirlys_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "Everything it reflects, it keeps."
+  },
+  {
+   "id": "expansion1:mark_gudrun_6",
+   "name": "Mark of the Open Road",
+   "champion": "expansion1:champ_gudrun",
+   "power": "expansion1:power_mark_gudrun_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "There used to be a wall here."
   },
   {
    "id": "expansion1:mark_halja_6",
@@ -1874,6 +2066,18 @@
    "text": "The last page is the one she writes first."
   },
   {
+   "id": "expansion1:mark_maddoc_6",
+   "name": "Mark of the Moving Horizon",
+   "champion": "expansion1:champ_maddoc",
+   "power": "expansion1:power_mark_maddoc_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "It was not a hill."
+  },
+  {
    "id": "expansion1:mark_maelis_6",
    "name": "Mark of the Fog Fleet",
    "champion": "expansion1:champ_maelis",
@@ -1896,6 +2100,18 @@
     "gemstones": 150
    },
    "text": "Two by two, the forest stands up."
+  },
+  {
+   "id": "expansion1:mark_mudge_6",
+   "name": "Mark of the Whole Bog",
+   "champion": "expansion1:champ_mudge",
+   "power": "expansion1:power_mark_mudge_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "It is not in the swamp. It is the swamp."
   },
   {
    "id": "expansion1:mark_odran_6",
@@ -1932,6 +2148,18 @@
     "gemstones": 150
    },
    "text": "Whatever they make, they make together."
+  },
+  {
+   "id": "expansion1:mark_osbert_6",
+   "name": "Mark of the Unwritten Sign",
+   "champion": "expansion1:champ_osbert",
+   "power": "expansion1:power_mark_osbert_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "He left one blank. It worries people."
   },
   {
    "id": "expansion1:mark_ottoline_6",
@@ -1980,6 +2208,18 @@
     "gemstones": 150
    },
    "text": "Her garden is open to everyone. Once."
+  },
+  {
+   "id": "expansion1:mark_wendell_6",
+   "name": "Mark of the Flattened Garden",
+   "champion": "expansion1:champ_wendell",
+   "power": "expansion1:power_mark_wendell_6",
+   "stars": 6,
+   "cost": {
+    "stardust": 500,
+    "gemstones": 150
+   },
+   "text": "It will grow back. It always does."
   },
   {
    "id": "expansion1:mark_wilmot_6",

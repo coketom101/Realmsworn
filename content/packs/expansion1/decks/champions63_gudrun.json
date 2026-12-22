@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_gudrun",
+      "name": "The Uninvited (starter)",
+      "champion": "expansion1:gudrun",
+      "format": "starter",
+      "cards": {
+        "expansion1:gudrun": 2,
+        "expansion1:knock_knock": 2,
+        "expansion1:ladder_runner": 2,
+        "expansion1:log_team": 2,
+        "expansion1:hinge_thief": 2,
+        "expansion1:crack_the_mortar": 2,
+        "expansion1:toll_refuser": 2,
+        "expansion1:gate_goat": 2,
+        "expansion1:rubble_picker": 2,
+        "expansion1:loose_brick": 1,
+        "expansion1:the_walking_ram": 1
+      }
+    }
+  ]
+}

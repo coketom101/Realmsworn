@@ -28,6 +28,14 @@ static func value(db, v) -> String:
 	if v.has("stacks"):
 		var kw = _kw_name(db, v["stacks"])
 		return "[%s on %s]" % [kw, Vocab.TARGETS.get(v.get("of", "self"), "?")]
+	if v.has("copies_in_deck"):
+		return "[copies of %s in your deck]" % (db.cards[v["copies_in_deck"]]["name"] if db.cards.has(v["copies_in_deck"]) else _extra("cards", v["copies_in_deck"]))
+	if v.has("nexus_power"):
+		return "[your Nexus's Power]"
+	if v.has("purse"):
+		return "[gold in your purse]"
+	if v.has("other_throne"):
+		return "[your other throne's health]"
 	if v.has("spent"):
 		return "[N spent]"
 	if v.has("event_cost"):
@@ -116,6 +124,8 @@ static func effect(db, e) -> String:
 				shown = Vocab.KNOT_PICKS.get(v if v != null else "cheapest", "?")
 			"equip_pick":
 				shown = Vocab.EQUIP_PICKS.get(v if v != null else "costliest", "?")
+			"rewrite":
+				shown = Vocab.REWRITES.get(v if v != null else "any", "?")
 			"unequip_into":
 				shown = Vocab.UNEQUIP_INTO.get(v if v != null else "hand", "?")
 			"summon_side":

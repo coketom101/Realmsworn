@@ -1134,6 +1134,7 @@ func encounter_config():
 		"enemy": enemy}
 	out["player"].merge(player_extra)
 	Gilded.golden_config(self, n, out, fight)   # a golden foe flees after Round 3 (src/adventure/gilded.gd)
+	out["player"]["purse"] = max(0, int(state["gold"]))   # what Bribes are paid from (src/engine/small_lands.gd)
 	return out
 
 # ---------- enemy effects on battle stops ----------
@@ -1655,6 +1656,10 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 	# Gold won in battle (op gain_gold) is paid only for a win.
 	var gold_won = int(state["persist"]["counters"].get("gold_won", 0))
 	state["persist"]["counters"].erase("gold_won")
+	var purse_left = state["persist"].get("purse_left", null)   # gold after this battle's Bribes; a lost battle gives it back
+	var stolen = state["persist"].get("powers_stolen", [])
+	state["persist"].erase("purse_left")
+	state["persist"].erase("powers_stolen")
 	if winner != 0:
 		state["combat"] = {}
 		# Grudge foes (src/adventure/grudges.gd): an elite or boss that ends the run keeps a grudge (main records it).
@@ -1681,6 +1686,11 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 		state["stats"]["flawless"] = int(state["stats"].get("flawless", 0)) + 1
 	var won_node = current_node()
 	if won_node != null and typeof(state.get("fight")) != TYPE_DICTIONARY:
+		if won_node.get("type", "") == "boss":   # (a power stolen from a boss is yours for the adventure)
+			for id in stolen:
+				if db.powers.has(id) and state["powers"].count(id) == 0:
+					state["powers"].append(id)
+					_log("Stolen from the boss: %s" % db.powers[id]["name"])
 		match won_node.get("type", ""):
 			"elite":
 				state["stats"]["elites_won"] = int(state["stats"].get("elites_won", 0)) + 1
@@ -1690,6 +1700,8 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 					state["secret_bosses"] = state.get("secret_bosses", []) + [won_node["id"]]
 	state["nexus"] = clamp(nexus_left, 1, state["max_nexus"])
 	state["stats"]["wins"] += 1
+	if purse_left != null:
+		state["gold"] = min(int(state["gold"]), int(purse_left))
 	Gilded.after_win(self)   # a golden foe beaten before it fled (src/adventure/gilded.gd)
 	state.erase("fell_to")   # a loss before a revive no longer counts
 	if Grudges.won(self, won_node):

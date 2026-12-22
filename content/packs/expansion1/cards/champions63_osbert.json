@@ -1,0 +1,738 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:osbert",
+      "name": "Osbert Daub",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 4,
+      "champion": true,
+      "keywords": [
+        "expansion1:rewrite"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "rewrite",
+              "rewrite": "any",
+              "ask": true
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Rewrite a card in your hand. Level up: Rewrite 3 cards.",
+      "level_up": {
+        "counter": "rewrites",
+        "at_least": 3,
+        "into": "expansion1:osbert_2"
+      },
+      "subtypes": [
+        "mage"
+      ],
+      "region": "Greywall",
+      "art": {
+        "motif": "lantern",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:osbert_2",
+      "name": "Osbert, Fresh Paint",
+      "type": "unit",
+      "cost": 3,
+      "power": 5,
+      "health": 5,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:rewrite"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "rewrite",
+              "rewrite": "any",
+              "ask": true
+            },
+            {
+              "op": "rewrite",
+              "rewrite": "smaller",
+              "side": "enemy"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Rewrite a card, and smudge one of the enemy's. Level up: Rewrite 8 cards.",
+      "level_up": {
+        "counter": "rewrites",
+        "at_least": 8,
+        "into": "expansion1:osbert_3"
+      },
+      "subtypes": [
+        "mage"
+      ],
+      "region": "Greywall",
+      "art": {
+        "motif": "lantern",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:osbert_3",
+      "name": "Osbert, Author of the Street",
+      "type": "unit",
+      "cost": 3,
+      "power": 8,
+      "health": 7,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:rewrite"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "rewrite",
+              "rewrite": "any",
+              "ask": true
+            },
+            {
+              "op": "rewrite",
+              "rewrite": "any",
+              "ask": true
+            }
+          ]
+        },
+        {
+          "trigger": "card_rewritten",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Rewrite 2 cards. When you Rewrite a card: Grant all allies +1|+1.",
+      "subtypes": [
+        "mage"
+      ],
+      "region": "Greywall",
+      "art": {
+        "motif": "lantern",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:letter_boy",
+      "name": "Letter Boy",
+      "type": "unit",
+      "cost": 1,
+      "power": 3,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "random_enemy",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Deal 1 to an enemy at random.",
+      "rarity": "common",
+      "region": "Greywall",
+      "subtypes": [
+        "mage"
+      ],
+      "art": {
+        "motif": "lantern",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:bill_poster",
+      "name": "Bill Poster",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Grant your strongest ally +1|+1.",
+      "rarity": "common",
+      "region": "Greywall",
+      "subtypes": [
+        "mage"
+      ],
+      "art": {
+        "motif": "lantern",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:one_small_change",
+      "name": "One Small Change",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "keywords": [
+        "expansion1:rewrite"
+      ],
+      "effects": [
+        {
+          "op": "rewrite",
+          "rewrite": "any",
+          "ask": true
+        }
+      ],
+      "text": "Rewrite a card in your hand.",
+      "rarity": "common",
+      "region": "Greywall",
+      "art": {
+        "motif": "lantern",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:wet_paint",
+      "name": "Wet Paint",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 2
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Deal 2 to an enemy. Draw 1.",
+      "rarity": "common",
+      "region": "Greywall",
+      "art": {
+        "motif": "lantern",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:spelling_mistress",
+      "name": "Spelling Mistress",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "card_rewritten",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you Rewrite a card: I get +2|+1.",
+      "rarity": "common",
+      "region": "Greywall",
+      "subtypes": [
+        "mage"
+      ],
+      "art": {
+        "motif": "lantern",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:signwrights_row",
+      "name": "Signwright's Row",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "card_rewritten",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "random_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you Rewrite a card: Grant a random ally +1|+1.",
+      "rarity": "rare",
+      "region": "Greywall",
+      "art": {
+        "motif": "lantern",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:two_headed_guard",
+      "name": "The Dogs",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "random_enemy"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Stun an enemy at random.",
+      "rarity": "rare",
+      "region": "Greywall",
+      "subtypes": [
+        "beast"
+      ],
+      "art": {
+        "motif": "lantern",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:bold_type",
+      "name": "Bold Type",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "target": "ally_unit",
+      "keywords": [
+        "expansion1:rewrite"
+      ],
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+        },
+        {
+          "op": "rewrite",
+          "rewrite": "any",
+          "ask": true
+        }
+      ],
+      "text": "Grant an ally +2|+2. Rewrite a card in your hand.",
+      "rarity": "rare",
+      "region": "Greywall",
+      "art": {
+        "motif": "lantern",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:read_it_again",
+      "name": "Read It Again",
+      "type": "spell",
+      "cost": 2,
+      "speed": "burst",
+      "keywords": [
+        "expansion1:rewrite"
+      ],
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "rewrite",
+          "rewrite": "any",
+          "ask": true
+        }
+      ],
+      "text": "Draw 1. Rewrite a card in your hand.",
+      "champion_spell_of": "expansion1:osbert",
+      "rarity": "epic",
+      "region": "Greywall",
+      "art": {
+        "motif": "lantern",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:ladder_holder",
+      "name": "Ladder Holder",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "card_rewritten",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you Rewrite a card: I get +1|+0.",
+      "rarity": "common",
+      "region": "Greywall",
+      "subtypes": [
+        "mage"
+      ],
+      "support_of": "expansion1:champ_osbert",
+      "art": {
+        "motif": "lantern",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:market_rumour",
+      "name": "Market Rumour",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "buff",
+          "target": "random_ally",
+          "power": 1,
+          "health": 1,
+          "duration": "permanent"
+        }
+      ],
+      "text": "Draw 1. Grant an ally at random +1|+1.",
+      "rarity": "common",
+      "region": "Greywall",
+      "support_of": "expansion1:champ_osbert",
+      "art": {
+        "motif": "lantern",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:ink_cat",
+      "name": "Ink Cat",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "rewrite",
+              "rewrite": "smaller",
+              "side": "enemy"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Smudge a card in the enemy's hand.",
+      "rarity": "common",
+      "region": "Greywall",
+      "subtypes": [
+        "beast"
+      ],
+      "support_of": "expansion1:champ_osbert",
+      "art": {
+        "motif": "lantern",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:no_entry",
+      "name": "No Entry",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "effects": [
+        {
+          "op": "stun",
+          "target": "chosen"
+        },
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 1
+        }
+      ],
+      "text": "Stun an enemy. Deal 1 to it.",
+      "rarity": "common",
+      "region": "Greywall",
+      "support_of": "expansion1:champ_osbert",
+      "art": {
+        "motif": "lantern",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:town_crier",
+      "name": "Hoarse Town Crier",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your weakest ally +1|+1.",
+      "rarity": "common",
+      "region": "Greywall",
+      "subtypes": [
+        "mage"
+      ],
+      "support_of": "expansion1:champ_osbert",
+      "art": {
+        "motif": "lantern",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:the_blank_sign",
+      "name": "The Blank Sign",
+      "type": "landmark",
+      "cost": 3,
+      "keywords": [
+        "expansion1:rewrite"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "rewrite",
+              "rewrite": "any",
+              "ask": true
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Rewrite a card in your hand.",
+      "rarity": "epic",
+      "region": "Greywall",
+      "support_of": "expansion1:champ_osbert",
+      "art": {
+        "motif": "lantern",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:master_gilder",
+      "name": "Master Letterer",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "rewrite",
+              "rewrite": "any",
+              "ask": true
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Rewrite a card, then draw 1.",
+      "rarity": "rare",
+      "region": "Greywall",
+      "subtypes": [
+        "mage"
+      ],
+      "support_of": "expansion1:champ_osbert",
+      "art": {
+        "motif": "lantern",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:strike_that",
+      "name": "Strike That",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "strongest_enemy",
+          "amount": 3
+        },
+        {
+          "op": "rewrite",
+          "rewrite": "smaller",
+          "side": "enemy"
+        }
+      ],
+      "text": "Deal 3 to the strongest enemy. Smudge an enemy card.",
+      "rarity": "common",
+      "region": "Greywall",
+      "support_of": "expansion1:champ_osbert",
+      "art": {
+        "motif": "lantern",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:the_word_giant",
+      "name": "The Word GIANT",
+      "type": "unit",
+      "cost": 7,
+      "power": 7,
+      "health": 8,
+      "keywords": [
+        "overwhelm"
+      ],
+      "abilities": [
+        {
+          "trigger": "card_rewritten",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When you Rewrite a card: I get +2|+2.",
+      "own_big_unit": true,
+      "rarity": "epic",
+      "region": "Greywall",
+      "subtypes": [
+        "construct"
+      ],
+      "support_of": "expansion1:champ_osbert",
+      "art": {
+        "motif": "lantern",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:chalk_urchin",
+      "name": "Chalk Urchin",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "rewrite",
+              "rewrite": "any"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Rewrite a card at random.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Greywall",
+      "subtypes": [
+        "mage"
+      ],
+      "art": {
+        "motif": "lantern",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:small_print",
+      "name": "Small Print",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "effects": [
+        {
+          "op": "rewrite",
+          "rewrite": "smaller",
+          "side": "enemy"
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Smudge a card in the enemy's hand. Draw 1.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Greywall",
+      "art": {
+        "motif": "lantern",
+        "hue": 215
+      }
+    }
+  ]
+}

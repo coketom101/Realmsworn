@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "expansion1:relic_the_hills_first_tile",
+      "name": "The Hill's First Tile",
+      "rarity": "epic",
+      "text": "Dominy only. When you play your third card in a round: Create 2 Standing Tiles.",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:standing_tile",
+              "count": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": "==",
+              "right": 3
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_dominy"
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "expansion1:champ_eirlys",
+      "name": "Eirlys Highmere",
+      "card": "expansion1:eirlys",
+      "region": "Veilspire",
+      "homeland": "the Hall of Two Chairs",
+      "description": "The tower of Veilspire has a twin in the ice below it, and the twin has a throne too. When assassins came for the queen, Eirlys stood up, sat down on the other side of the ice, and watched them stab an empty chair.",
+      "playstyle": "control",
+      "themes": [
+        "defence",
+        "growth"
+      ],
+      "difficulty": "intermediate",
+      "starter_deck": "expansion1:starter_eirlys",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_splinter_of_the_glass_throne",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:the_understudy",
+        "expansion1:raise_the_fallen"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:mirror_page",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Mirror Pages start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:ice_chamberlain"
+            ]
+          },
+          "text": "Add a Ice Chamberlain to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:stone_guard",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Guard of the Stone Thrones start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_splinter_of_the_glass_throne"
+            ]
+          },
+          "text": "Unlock the Splinter of the Glass Throne relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:glass_guard",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Guard of the Glass Thrones start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:eirlys",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:step_through",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Step Throughs start with Insight Rune"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:twice_sworn",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Twice-Sworn Knights start with Padded Vest (+0|+3)"
+        }
+      ],
+      "synergies": [
+        "base:syn_bulwark",
+        "base:syn_healing"
+      ],
+      "reward_cards": [
+        "expansion1:ice_chamberlain",
+        "expansion1:stabbed_chair",
+        "expansion1:hall_of_two_chairs"
+      ]
+    }
+  ]
+}

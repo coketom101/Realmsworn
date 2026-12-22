@@ -112,7 +112,11 @@ TRIGGER_OPS = {"ally_forged": "forge", "enemy_frostbitten": "frostbite", "you_ca
                "you_steal": "steal_card", "foreseen": "foresee", "ally_honed": "hone", "ally_grafted": "graft",
                "card_discarded": "discard", "gambit_pays": "gambit", "mask_shatters": "masquerade",
                "reflection_shatters": "reflect", "knot_played": "knot", "talisman_rolled": "talisman",
-               "season_turns": "season", "ally_wins_duel": "duel", "discord_kill": "discord"}
+               "season_turns": "season", "ally_wins_duel": "duel", "discord_kill": "discord",
+               "card_tumbles": "tumble", "guard_broken": "batter", "card_rewritten": "rewrite", "beast_bursts": "climb",
+               "ultimate_used": "charge_ultimate", "throne_changed": "change_throne", "champion_levels_up": "boil_over"}
+# A counter that answers one of the plan's ops: every climb is longer, every boil over counts as a level-up.
+COUNTER_OPS = {"climb_more": "climb", "champion_levelups": "boil_over"}
 # Keywords that work as a pair: Vulnerable enemies are what a Challenger champion hunts.
 KEYWORD_PAIRS = {"challenger": {"vulnerable"}, "vulnerable": {"challenger"}}
 # Ops that stand for a bucket the synergy rules don't catch on a power (no card type, odd targets).
@@ -245,8 +249,12 @@ def hooks_of(db, entry, follow_tokens=True):
             for v in _as_list(x.get("cards")) + _as_list(x.get("pool")):
                 if isinstance(v, str) and ":" in v:
                     h.cards.add(v)
+            if isinstance(x.get("copies_in_deck"), str):
+                h.cards.add(x["copies_in_deck"])
             if isinstance(x.get("counter"), str):
                 h.counters.add(x["counter"])
+                if x["counter"] in COUNTER_OPS:
+                    h.ops.add(COUNTER_OPS[x["counter"]])
             if isinstance(x.get("counter_steps"), str):
                 h.counters.add(x["counter_steps"])
             if isinstance(x.get("count"), str) and x["count"] not in GENERIC_COUNTS:
@@ -280,8 +288,12 @@ def hooks_of(db, entry, follow_tokens=True):
             for v in x:
                 walk(v)
 
-    for key in ("abilities", "effects", "level_up", "level_paths", "move"):
+    for key in ("abilities", "effects", "level_up", "level_paths", "move", "tumble"):
         walk(entry.get(key))
+    # The eight small lands (src/engine/small_lands.gd): a card field that is a rule of its own.
+    for key, op_name in (("tumble", "tumble"), ("bribe", "fill_purse"), ("climbs", "climb"), ("rewrite", "rewrite")):
+        if entry.get(key):
+            h.ops.add(op_name)
     if isinstance(entry.get("move"), dict):
         # Signature Move (Ilyo): the move button is the plan; cards that answer it or add uses fit.
         h.triggers.add("signature_move")

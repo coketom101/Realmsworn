@@ -657,6 +657,32 @@ func screenshot_setup(scenario):
 				ui.ai_enabled = false
 				ui.game.priority = ui.FOE
 				ui._do({"type": "ultimate", "player": ui.FOE})
+		"land_thrones", "land_bribe", "land_domino", "land_keep", "land_rewrite", "land_climb", "land_siege", "land_ultimate":
+			# the ten champions of the small lands: what each one's rule adds to the table (src/ui/small_lands_ui.gd)
+			var land_of = {"land_thrones": "eirlys", "land_bribe": "cosimo", "land_domino": "dominy", "land_keep": "berengar", "land_rewrite": "osbert",
+				"land_climb": "maddoc", "land_siege": "gudrun", "land_ultimate": "averil"}[scenario]
+			ui.heroics_live = true
+			var lc = {"rules": Main.Combat.RULES, "name": "The Ashen Judge", "player": {"deck": "expansion1:starter_" + land_of}, "enemy": {"deck": "base:starter_orla"}}
+			lc["player"]["ultimate"] = Heroics.ultimate_of_deck(ui.db, lc["player"])
+			lc["player"]["chains"] = Heroics.chains()
+			ui.profile["settings"]["enemy_pace"] = "instant"
+			ui.start_config(lc, 21)
+			for p in range(2):
+				ui.game.apply({"type": "mulligan", "player": p, "indices": []})
+			ui.game.players[ui.ME]["gems"] = 6
+			ui.game.players[ui.ME]["mana"] = 6
+			ui.game.summon(ui.ME, "expansion1:" + land_of)
+			ui.game.summon(ui.FOE, "base:recruit")
+			ui.game._resolve_events()
+			if scenario in ["land_thrones", "land_keep"]:   # both sides, to see where the badges go on each painting
+				for p in range(2):
+					Main.Combat.SmallLands.second_throne(ui.game, p, 50)
+					Main.Combat.SmallLands.arm_nexus(ui.game, p, 3, "")
+			if scenario == "land_domino":
+				ui.game.players[ui.ME]["line"] = ["expansion1:tile_carrier", "expansion1:cairn_nudger"]
+			ui.game.priority = ui.ME
+			ui.fx_seen = ui.game.fx.size()
+			ui._refresh()
 		"stack":
 			# spells waiting on the stack: the enemy's bolt at one of your units, your answer on top of it
 			ui.start_game("base:enc_hours", 21)

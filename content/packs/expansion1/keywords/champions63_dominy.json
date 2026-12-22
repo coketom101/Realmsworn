@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "expansion1:domino",
+      "name": "Domino",
+      "text": "Domino: This happens when you play me, and again when you play your next card this round.",
+      "ai_value": 0.0,
+      "board_fx": "impact"
+    }
+  ]
+}

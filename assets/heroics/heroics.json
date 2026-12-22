@@ -49,6 +49,14 @@
   "The Hellbreak": {"name": "Hellbound", "text": "Your strongest ally gets +3|+0 and Challenger this round.", "effects": [{"op": "buff", "target": "strongest_ally", "power": 3, "duration": "round"}, {"op": "grant_keyword", "target": "strongest_ally", "keyword": "challenger", "duration": "round"}]},
   "The Forgotten One": {"name": "Forgotten", "text": "Silence the strongest enemy.", "effects": [{"op": "silence", "target": "strongest_enemy"}]},
   "The Void War": {"name": "Void", "text": "Grant allies Overwhelm and +1|+0.", "effects": [{"op": "grant_keyword", "target": "all_allies", "keyword": "overwhelm"}, {"op": "buff", "target": "all_allies", "power": 1}]},
+  "Cinderforge": {"name": "Forgelit", "text": "Heal your Nexus 5. Your strongest ally gets +3|+0 this round.", "effects": [{"op": "heal", "target": "own_nexus", "amount": 5}, {"op": "buff", "target": "strongest_ally", "power": 3, "duration": "round"}]},
+  "Gallowmere": {"name": "Crooked", "text": "Heal your Nexus 5. The strongest enemy gets -2|-0 this round.", "effects": [{"op": "heal", "target": "own_nexus", "amount": 5}, {"op": "buff", "target": "strongest_enemy", "power": -2, "duration": "round"}]},
+  "Greywall": {"name": "Walled", "text": "Heal your Nexus 5. Grant allies +0|+2.", "effects": [{"op": "heal", "target": "own_nexus", "amount": 5}, {"op": "buff", "target": "all_allies", "health": 2}]},
+  "Mirelight Fens": {"name": "Mired", "text": "Heal your Nexus 5. Stun the weakest enemy.", "effects": [{"op": "heal", "target": "own_nexus", "amount": 5}, {"op": "stun", "target": "weakest_enemy"}]},
+  "Oakhallow": {"name": "Horned", "text": "Heal your Nexus 5. Give allies Overwhelm this round.", "effects": [{"op": "heal", "target": "own_nexus", "amount": 5}, {"op": "grant_keyword", "target": "all_allies", "keyword": "overwhelm", "duration": "round"}]},
+  "Thornhollow": {"name": "Briar", "text": "Heal your Nexus 5. Deal 1 to all enemies.", "effects": [{"op": "heal", "target": "own_nexus", "amount": 5}, {"op": "damage", "target": "all_enemies", "amount": 1}]},
+  "Varrow Marches": {"name": "Border", "text": "Heal your Nexus 5. Grant allies +1|+0.", "effects": [{"op": "heal", "target": "own_nexus", "amount": 5}, {"op": "buff", "target": "all_allies", "power": 1}]},
+  "Veilspire": {"name": "Mirrored", "text": "Heal your Nexus 5. Draw 1.", "effects": [{"op": "heal", "target": "own_nexus", "amount": 5}, {"op": "draw", "amount": 1}]},
   "": {"name": "Heroic", "text": "Heal your Nexus 5.", "effects": [{"op": "heal", "target": "own_nexus", "amount": 5}]}
  },
  "chains": [

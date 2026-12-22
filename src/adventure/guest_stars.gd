@@ -25,10 +25,12 @@ const GENERIC_TRIGGERS = ["game_start", "round_start", "round_end", "ally_summon
 	"ally_dies", "ally_kills", "ally_strikes_nexus", "ally_survives_damage", "ally_equipped", "ally_barrier_breaks",
 	"ally_countdown_completes", "enemy_dies", "enemy_plays", "enemy_draws", "enemy_frostbitten", "card_played",
 	"card_drawn", "card_created", "card_discarded", "spell_cast", "you_heal", "nexus_damaged", "landmark_destroyed"]
-const OWNER_CONDITIONS = ["champion_on_board", "event_card_is", "holds_regalia", "surged", "played_from_edge", "took_path"]
+const OWNER_CONDITIONS = ["champion_on_board", "event_card_is", "holds_regalia", "surged", "played_from_edge", "took_path",
+	"bribed", "on_throne"]
 # Ops that only mean something inside one champion's own system (or end the game on its terms).
 const OWNER_OPS = ["win_game", "din", "gambit", "unveil", "distort", "discord", "amalgam", "masquerade", "harmonize",
-	"reprise", "balloon", "duel", "graft", "mark_spot", "bide", "grant_studied", "knot", "season"]
+	"reprise", "balloon", "duel", "graft", "mark_spot", "bide", "grant_studied", "knot", "season",
+	"tumble", "overcharge", "second_throne", "change_throne", "heal_throne", "rewrite", "climb", "herd", "boil_over", "arm_nexus", "nexus_strike"]
 
 static var _cache = {}   # content_key -> sorted portable star ids (plain strings, safe to keep between tests)
 static var _set = {}     # the same ids as a set

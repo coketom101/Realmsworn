@@ -46,13 +46,14 @@ const SCALED = {
 	"damage": ["amount"], "drain": ["amount"], "heal": ["amount"], "buff": ["power", "health"],
 	"buff_hand": ["power", "health"], "add_stacks": ["amount"], "forge": ["amount"], "advance_countdown": ["amount"],
 	"gain_spell_mana": ["amount"], "gain_gold": ["amount"], "keyword_rule": ["amount"], "swell": ["amount"],
-	"tax": ["amount"], "volley": ["amount"],
+	"tax": ["amount"], "volley": ["amount"], "arm_nexus": ["power"], "heal_throne": ["amount"],
 }
 # Abilities holding one of these ops go off once whatever the tier (draws once a round, no hand clog, one-off changes).
 const NO_REPEAT = ["draw", "create", "create_copy", "copy_to_hand", "conjure", "foresee", "win_game", "transform",
 	"echo", "gain_power", "lose_power", "discard", "steal_card", "knot", "gambit", "masquerade", "talisman", "outfit",
 	"hone", "graft", "recruit", "mill", "shuffle_into_deck", "summon_copy", "toss", "saga", "iterate", "reflect",
-	"duel", "capture", "steal_unit", "season", "din", "balloon", "inherit", "pass_equipment", "swap_stats", "set_stats", "distort"]
+	"duel", "capture", "steal_unit", "season", "din", "balloon", "inherit", "pass_equipment", "swap_stats", "set_stats", "distort",
+	"steal_power", "herd", "rewrite", "boil_over", "second_throne", "overcharge", "change_throne"]
 const NUMERALS = ["", "I", "II", "III", "IV"]
 
 static func base_of(id) -> String:

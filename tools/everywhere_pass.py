@@ -124,7 +124,7 @@ def _walk_effects(effects, out):
         if not isinstance(e, dict):
             continue
         out.append(e)
-        for k in ("effects", "then", "else", "per_kill", "on_win", "pay"):
+        for k in ("effects", "then", "else", "otherwise", "per_kill", "on_win", "pay"):
             if isinstance(e.get(k), list):
                 _walk_effects(e[k], out)
         if isinstance(e.get("options"), list):

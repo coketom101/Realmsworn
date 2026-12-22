@@ -812,6 +812,33 @@
       ]
     },
     {
+      "id": "expansion1:journey_averil",
+      "name": "The Journey of Averil Nightsend",
+      "champion": "expansion1:champ_averil",
+      "story": [
+        {
+          "name": "The Order for Tomorrow",
+          "intro": "{adventure} needs a hundred blades by morning. No smith alive can do it.",
+          "outro": "Averil can. In the morning there were a hundred blades, and one more white hair."
+        },
+        {
+          "name": "The Cold Anvil",
+          "intro": "The anvil of {adventure} has gone cold and will not take a spark.",
+          "outro": "She lit it with the only thing she had left to burn: next Tuesday."
+        },
+        {
+          "name": "The Year Collector",
+          "intro": "Something in {adventure} has been buying years from the desperate.",
+          "outro": "It tried to buy hers. She sold it one, white hot."
+        },
+        {
+          "name": "The Last Candle",
+          "intro": "The sun is late over {adventure}. Somebody has to keep the light until it comes.",
+          "outro": "Averil burned all night. At dawn she put down the hammer, and slept."
+        }
+      ]
+    },
+    {
       "id": "expansion1:journey_ruska",
       "name": "The Journey of Ruska Redmane",
       "champion": "expansion1:champ_ruska",
@@ -1676,6 +1703,33 @@
       ]
     },
     {
+      "id": "expansion1:journey_berengar",
+      "name": "The Journey of Berengar Keystone",
+      "champion": "expansion1:champ_berengar",
+      "story": [
+        {
+          "name": "The Draughty Hall",
+          "intro": "There is a draught in {adventure}, and the masons cannot find where it comes in.",
+          "outro": "Berengar was sighing. He stopped when somebody asked him how he was."
+        },
+        {
+          "name": "The Siege of Tuesday",
+          "intro": "An army has brought ladders to {adventure}. The wall has been watching them count the rungs.",
+          "outro": "It let them get to the top. Then it leaned."
+        },
+        {
+          "name": "The New Gate",
+          "intro": "The council of {adventure} wants to knock a new gate through the north wall.",
+          "outro": "They held a vote. The wall voted twice."
+        },
+        {
+          "name": "The Last Stone Short",
+          "intro": "One wall is still a stone short, beyond {adventure}, and the enemy knows it.",
+          "outro": "Berengar stood up. All of him."
+        }
+      ]
+    },
+    {
       "id": "expansion1:journey_brea",
       "name": "The Journey of Brea Thornwick",
       "champion": "expansion1:champ_brea",
@@ -1730,6 +1784,33 @@
       ]
     },
     {
+      "id": "expansion1:journey_cosimo",
+      "name": "The Journey of Cosimo Marl",
+      "champion": "expansion1:champ_cosimo",
+      "story": [
+        {
+          "name": "The Usual Arrangement",
+          "intro": "Somebody in {adventure} has stopped paying the magistrate. This has never happened.",
+          "outro": "Cosimo went to ask why. They had run out of money. He lent them some."
+        },
+        {
+          "name": "The Honest Judge",
+          "intro": "A new judge has come to {adventure}, and she cannot be bought.",
+          "outro": "Everyone has a price, said Cosimo. Hers was a fair trial. It cost him dearly."
+        },
+        {
+          "name": "A City on Credit",
+          "intro": "The ledgers of {adventure} do not balance. They have not balanced for two hundred years.",
+          "outro": "He read them all in one night and quietly burned the last page."
+        },
+        {
+          "name": "The Verdict",
+          "intro": "The whole of {adventure} has come to court, and Cosimo is in the dock.",
+          "outro": "The jury found him not guilty. They were very comfortable chairs."
+        }
+      ]
+    },
+    {
       "id": "expansion1:journey_cyrene",
       "name": "The Journey of Cyrene Stillword",
       "champion": "expansion1:champ_cyrene",
@@ -1780,6 +1861,87 @@
           "name": "The House Always Wins",
           "intro": "The house in {adventure} has never lost a game.",
           "outro": "Dace dealt from the edge all night. The house is his now."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_dominy",
+      "name": "The Journey of Dominy Fallstone",
+      "champion": "expansion1:champ_dominy",
+      "story": [
+        {
+          "name": "The Row Nobody Raised",
+          "intro": "A row of stones runs straight through {adventure}, and no one will say why.",
+          "outro": "Dominy put an ear to the first one. It was waiting."
+        },
+        {
+          "name": "The Gap in the Line",
+          "intro": "One stone is missing in {adventure}. Without it the row will never finish.",
+          "outro": "She stood in the gap herself until the villagers dragged a new one up the hill."
+        },
+        {
+          "name": "A Very Small Push",
+          "intro": "An army is camped at the end of the row in {adventure}.",
+          "outro": "They heard a clack, far away. Then another, closer."
+        },
+        {
+          "name": "The Last Stone",
+          "intro": "The row ends at a mountain beyond {adventure}, and the mountain is leaning.",
+          "outro": "Dominy smiled, wiped the chalk from her finger, and pushed."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_eirlys",
+      "name": "The Journey of Eirlys Highmere",
+      "champion": "expansion1:champ_eirlys",
+      "story": [
+        {
+          "name": "The Empty Audience",
+          "intro": "Petitioners in {adventure} kneel to an empty throne and swear it answers them.",
+          "outro": "It does. You have to look at the floor."
+        },
+        {
+          "name": "The Assassin's Mistake",
+          "intro": "A blade was sent from {adventure} for the queen on the stone chair.",
+          "outro": "It found the chair. The queen was having tea on the other side of the ice."
+        },
+        {
+          "name": "The Thaw",
+          "intro": "Spring has come too early to {adventure}, and the ice under the tower is thinning.",
+          "outro": "Eirlys sat very still for a week, one hand on each throne, until the frost came back."
+        },
+        {
+          "name": "The Third Chair",
+          "intro": "There is another tower in {adventure}, and another queen, and she has been waiting.",
+          "outro": "They talked all night. In the morning only one of them stood up, and nobody asked which."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_gudrun",
+      "name": "The Journey of Gudrun Gatefall",
+      "champion": "expansion1:champ_gudrun",
+      "story": [
+        {
+          "name": "The Toll",
+          "intro": "A new gate stands across the road to {adventure}. The toll is everything you have.",
+          "outro": "Gudrun had a log. It turned out to be the right change."
+        },
+        {
+          "name": "The Lord of Seven Doors",
+          "intro": "The lord of {adventure} sleeps behind seven doors, each stronger than the last.",
+          "outro": "She knocked on all seven. He answered the eighth, which was a window."
+        },
+        {
+          "name": "The Gate Without a Wall",
+          "intro": "A single gate stands alone in {adventure}, and nobody dares walk around it.",
+          "outro": "Gudrun walked around it. Then she came back and broke it anyway, on principle."
+        },
+        {
+          "name": "The Way Home",
+          "intro": "One gate is left between Gudrun and her own front door in {adventure}.",
+          "outro": "It was open. Her mother had left a lamp in the window."
         }
       ]
     },
@@ -1973,6 +2135,33 @@
       ]
     },
     {
+      "id": "expansion1:journey_maddoc",
+      "name": "The Journey of Maddoc Oxcall",
+      "champion": "expansion1:champ_maddoc",
+      "story": [
+        {
+          "name": "The Horn at Dusk",
+          "intro": "Every night a horn sounds over {adventure}, and every night something answers, closer.",
+          "outro": "Maddoc found the horn-blower. It was a small girl who had lost a cow. It was not lost any more."
+        },
+        {
+          "name": "The Bridge at {adventure}",
+          "intro": "The bridge will hold a cart and two horses. Maddoc's herd is on the other side.",
+          "outro": "It held. Then it did not. The river goes around it now."
+        },
+        {
+          "name": "The Market That Closed Early",
+          "intro": "The market of {adventure} was promised one bull, for the feast.",
+          "outro": "It arrived. It ate the feast. Everyone agreed it was fair."
+        },
+        {
+          "name": "The Hill That Walked",
+          "intro": "There is a new hill beyond {adventure}. It was not there last week.",
+          "outro": "Maddoc took off his hat to it. It lowered its head to him."
+        }
+      ]
+    },
+    {
       "id": "expansion1:journey_maelis",
       "name": "The Journey of Maelis Fogwater",
       "champion": "expansion1:champ_maelis",
@@ -2023,6 +2212,33 @@
           "name": "The Old Twins",
           "intro": "Two ancient beasts sleep under {adventure}, apart for a thousand years.",
           "outro": "Merrit brought them back together. The whole wood woke up to watch."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_mudge",
+      "name": "The Journey of Mudge",
+      "champion": "expansion1:champ_mudge",
+      "story": [
+        {
+          "name": "The Damp Patch",
+          "intro": "There is a damp patch on the ceiling of the inn at {adventure}. It has eyes.",
+          "outro": "It only wanted to see the fire. Somebody moved a chair for it."
+        },
+        {
+          "name": "The Missing Cart",
+          "intro": "A cart went into the fen near {adventure} and did not come out.",
+          "outro": "Mudge gave it back. And the four carts from last year. And a tax collector."
+        },
+        {
+          "name": "The Drainage Works",
+          "intro": "Engineers have come to {adventure} to drain the fen.",
+          "outro": "They pumped for a month. The fen was very polite about it, and sat in their tents."
+        },
+        {
+          "name": "High Water",
+          "intro": "The river is over its banks at {adventure}, and the dyke will not hold.",
+          "outro": "Something large and green lay down in the gap, and went to sleep."
         }
       ]
     },
@@ -2104,6 +2320,33 @@
           "name": "One Fire",
           "intro": "A thing of living ice sleeps under {adventure}.",
           "outro": "Alone, either twin would have frozen. Together they made a fire it could not put out."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_osbert",
+      "name": "The Journey of Osbert Daub",
+      "champion": "expansion1:champ_osbert",
+      "story": [
+        {
+          "name": "Beware of the Dogs",
+          "intro": "Every sign in {adventure} has changed overnight, and so has everything they point to.",
+          "outro": "Osbert apologised to both dogs and moved on."
+        },
+        {
+          "name": "The Misspelled Bridge",
+          "intro": "The sign in {adventure} says BRIGDE, and nobody can cross it.",
+          "outro": "He fixed one letter. The river looked embarrassed."
+        },
+        {
+          "name": "A Sign for the King",
+          "intro": "The walls of {adventure} want a sign that will keep an army out.",
+          "outro": "He painted CLOSED. The army tried the handle, then went home."
+        },
+        {
+          "name": "The Blank Board",
+          "intro": "Somebody in {adventure} is painting over Osbert's signs with nothing at all.",
+          "outro": "He wrote THE END, looked at it for a while, and added a question mark."
         }
       ]
     },
@@ -2212,6 +2455,33 @@
           "name": "The Black Bloom",
           "intro": "The great black rose of {adventure} blooms once a century.",
           "outro": "Sorrel picked it at midnight. Every thorn in the Hollowfen turned to follow her home."
+        }
+      ]
+    },
+    {
+      "id": "expansion1:journey_wendell",
+      "name": "The Journey of Wendell Thornapple",
+      "champion": "expansion1:champ_wendell",
+      "story": [
+        {
+          "name": "The Marrow Show",
+          "intro": "The vegetable show of {adventure} has three judges and one very large entrant.",
+          "outro": "Wendell came second. Everyone held their breath. He clapped, and the tent fell down."
+        },
+        {
+          "name": "The Short Cut",
+          "intro": "An army has taken a short cut to {adventure}, straight through a certain garden.",
+          "outro": "He does not remember the afternoon. The army does."
+        },
+        {
+          "name": "The Apology",
+          "intro": "Wendell has come to {adventure} to say sorry, and nobody will open the gate.",
+          "outro": "He left the basket outside and mended the wall while he waited."
+        },
+        {
+          "name": "The Quiet Evening",
+          "intro": "Nothing at all has happened in {adventure} today. Wendell is watering the beans.",
+          "outro": "It was the best day of his life."
         }
       ]
     },

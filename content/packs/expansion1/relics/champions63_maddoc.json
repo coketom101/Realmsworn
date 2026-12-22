@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "expansion1:relic_bell_of_the_lead_cow",
+      "name": "Bell of the Lead Cow",
+      "rarity": "epic",
+      "text": "Maddoc only. Round Start: Your beasts climb 1. When a beast bursts out: Draw 1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "climb",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "beast_bursts",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_maddoc"
+    }
+  ]
+}

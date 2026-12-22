@@ -54,7 +54,7 @@ class Badge extends Control:
 		var c = Vector2(26, 25)
 		var r = 22.0
 		draw_circle(c, r + 3, Color(0.02, 0.03, 0.09, 0.9))
-		var tex = CardWidget.card_texture(str(entry.get("art_file", "")), 64, false) if str(entry.get("art_file", "")) != "" else null
+		var tex = CardWidget.texture_for(self, str(entry.get("art_file", "")), 64)   # (held here: a phone's small cache let the picture go and the faces turned white)
 		if tex != null:
 			# the face from the upper middle of the picture, inside a circle (a fan of triangles)
 			var ts = tex.get_size()

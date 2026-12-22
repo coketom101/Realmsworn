@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_gudrun_1",
+      "name": "No Such Thing as Locked",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_gudrun",
+      "text": "Game Start: Guard the enemy Nexus with 4. Round Start: Batter 2. When an ally strikes the enemy Nexus: Batter 1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "raise_guard",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "batter",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "batter",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_gudrun_2",
+      "name": "Travelling Light",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_gudrun",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Loose Brick, or your Loose Brick in hand costs 1 less.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:loose_brick",
+              "improve_cost": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_gudrun_3",
+      "name": "Hinges for Breakfast",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_gudrun",
+      "text": "Guard broken: Grant your champions +3|+3 and your strongest ally +4|+0.",
+      "abilities": [
+        {
+          "trigger": "guard_broken",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 3,
+              "health": 3,
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 4,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_gudrun_4",
+      "name": "What Was Yours",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_gudrun",
+      "text": "Round Start: If you've broken a guard, heal your Nexus 6 and grant all allies +2|+3.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "guard_breaks"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 3,
+              "duration": "permanent",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "guard_breaks"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_gudrun_5",
+      "name": "Shoulder First",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_gudrun",
+      "text": "Gudrun carries Gate-Iron Pauldrons (+3|+3, Tough). When your champion attacks: Batter 2 and grant it +2|+2.",
+      "abilities": [
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "batter",
+              "amount": 2
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_gudrun_6",
+      "name": "The House Is Mine",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_gudrun",
+      "text": "Guard broken: Stun all enemies and steal 2 powers. If there are none, draw 2 and gain 2 mana gems.",
+      "abilities": [
+        {
+          "trigger": "guard_broken",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "all_enemies"
+            },
+            {
+              "op": "steal_power",
+              "count": 2,
+              "otherwise": [
+                {
+                  "op": "draw",
+                  "amount": 2
+                },
+                {
+                  "op": "gain_gem",
+                  "amount": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

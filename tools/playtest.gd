@@ -4,7 +4,7 @@ extends SceneTree
 # Your side is played by the Hard AI. Route ("only=" picks some, comma separated):
 #   tutorial   the guided adventure (The Proving Path), start to finish
 #   duo        a normal adventure with two curses and a duo partner, to its end (boss and boss loot included)
-#   beyond     an adventure with a Worlds Beyond champion
+#   beyond     an adventure with a Worlds Beyond champion (champ=<id>: with that champion instead)
 #   codex      every Codex tab, and a pack card's entry
 #   menus      the main screens (champions, adventures, quests, cosmetics, battles, settings, packs, studio, credits)
 #   oldsave    with old=<folder of an older version's saves>: copies them in, checks the profile, resumes the saved
@@ -195,8 +195,12 @@ func _duo():
 func _beyond():
 	var adv = _adventure_with_boss()
 	var champ = ""
+	for a in OS.get_cmdline_user_args():   # champ=<champion id>: that one instead (new champions, tools/champions63)
+		if a.begins_with("champ="):
+			champ = a.substr(6)
+			ui.profile["adventures"]["won"] = max(60, int(ui.profile["adventures"]["won"]))   # (open to everyone by then)
 	for c in _unlocked_for(adv):
-		if str(c).begins_with("beyond:"):
+		if champ == "" and str(c).begins_with("beyond:"):
 			champ = c
 			break
 	if champ == "":

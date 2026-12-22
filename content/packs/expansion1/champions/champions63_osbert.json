@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "champions": [
+    {
+      "id": "expansion1:champ_osbert",
+      "name": "Osbert Daub",
+      "card": "expansion1:osbert",
+      "region": "Greywall",
+      "homeland": "Signwright's Row, Greywall market",
+      "description": "Osbert paints signs. One night, a little drunk, he changed BEWARE OF THE DOG to BEWARE OF THE DOGS, and in the morning there were two. He has been very careful with his spelling since, and not careful with anything else.",
+      "playstyle": "combo",
+      "themes": [
+        "spells",
+        "engine"
+      ],
+      "difficulty": "expert",
+      "starter_deck": "expansion1:starter_osbert",
+      "progression": "base:default_levels",
+      "signature_relic": "expansion1:relic_tin_of_honest_red",
+      "unlock": {
+        "adventures_won": 2
+      },
+      "support_cards": [
+        "expansion1:master_gilder",
+        "expansion1:the_blank_sign"
+      ],
+      "level_rewards": [
+        {
+          "level": 3,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:letter_boy",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Letter Boys start with Padded Vest (+0|+3)"
+        },
+        {
+          "level": 5,
+          "reward": {
+            "cards": [
+              "expansion1:two_headed_guard"
+            ]
+          },
+          "text": "Add a The Dogs to the starting deck"
+        },
+        {
+          "level": 7,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:bill_poster",
+                "item": "base:item_whetstone"
+              }
+            ]
+          },
+          "text": "Your Bill Posters start with Whetstone (+2|+0)"
+        },
+        {
+          "level": 9,
+          "reward": {
+            "relics": [
+              "expansion1:relic_tin_of_honest_red"
+            ]
+          },
+          "text": "Unlock the Tin of Honest Red relic"
+        },
+        {
+          "level": 11,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:wet_paint",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your Wet Paints start with Insight Rune"
+        },
+        {
+          "level": 13,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:osbert",
+                "item": "base:item_champions_crest"
+              }
+            ]
+          },
+          "text": "Your champion cards start with Champion's Crest (+1|+1 and Tough)"
+        },
+        {
+          "level": 20,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:no_entry",
+                "item": "base:item_insight_rune"
+              }
+            ]
+          },
+          "text": "Your No Entrys start with Insight Rune"
+        },
+        {
+          "level": 24,
+          "reward": {
+            "items": [
+              {
+                "card": "expansion1:spelling_mistress",
+                "item": "base:item_padded_vest"
+              }
+            ]
+          },
+          "text": "Your Spelling Mistresss start with Padded Vest (+0|+3)"
+        }
+      ],
+      "synergies": [
+        "base:syn_spells",
+        "base:syn_engine"
+      ],
+      "reward_cards": [
+        "expansion1:two_headed_guard",
+        "expansion1:bold_type",
+        "expansion1:signwrights_row"
+      ]
+    }
+  ]
+}

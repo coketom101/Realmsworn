@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "relics": [
+    {
+      "id": "expansion1:relic_the_white_silk_glove",
+      "name": "The White Silk Glove",
+      "rarity": "epic",
+      "text": "Cosimo only. Game Start: Put 12 gold in your purse. When you pay a Bribe: Put 1 gold back.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "fill_purse",
+              "amount": 12
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "fill_purse",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "bribed"
+            }
+          ]
+        }
+      ],
+      "champion": "expansion1:champ_cosimo"
+    }
+  ]
+}

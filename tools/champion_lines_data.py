@@ -82,6 +82,17 @@ LINES = {
     "astra_torment:champ_ysgarde": ("I remember every slight. Every one.", "Your name is in the ledger now."),
     "astra_torment:champ_grizelda": ("Every lord's paid me for a curse. Your turn.", "The bog bubbles. The curse is cooked."),
     "astra_torment:champ_brask": ("I wait for the end of the day.", "The wounded are tired. Now I swing."),
+    # ---------- the ten of the small lands (2026-12-22) ----------
+    "expansion1:champ_dominy": ("Shh. You only have to push the first one.", "Hear that? That's all of them, on their way."),
+    "expansion1:champ_averil": ("One more shot in the cannon. It'll hold.", "Midnight can wait. I'm still working."),
+    "expansion1:champ_gudrun": ("Nice gate. I'll have the hinges.", "Knock, knock. That was me being polite."),
+    "expansion1:champ_cosimo": ("Put your purse away, friend. Oh, it's mine.", "Everyone has a price. Yours was a bargain."),
+    "expansion1:champ_eirlys": ("Two crowns, one head. Mind which one you strike.", "The ice is thin tonight. Come through it."),
+    "expansion1:champ_osbert": ("You've spelled that wrong. Hold my ladder.", "There. Now it says what I meant."),
+    "expansion1:champ_maddoc": ("I've called. Now we wait for the ground to shake.", "Hear them? Best get off the road."),
+    "expansion1:champ_mudge": ("Glub. Room for one more?", "There is rather a lot of me now. Sorry. Glub."),
+    "expansion1:champ_wendell": ("Mind the seedlings, please.", "That... was... my... MARROW."),
+    "expansion1:champ_berengar": ("Wipe your feet.", "I have stood still long enough."),
 }
 
 # ---------- Worlds Beyond ----------

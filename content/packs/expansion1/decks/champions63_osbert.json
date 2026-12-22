@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_osbert",
+      "name": "The Wandering Brush (starter)",
+      "champion": "expansion1:osbert",
+      "format": "starter",
+      "cards": {
+        "expansion1:osbert": 2,
+        "expansion1:read_it_again": 2,
+        "expansion1:letter_boy": 2,
+        "expansion1:bill_poster": 2,
+        "expansion1:one_small_change": 2,
+        "expansion1:wet_paint": 2,
+        "expansion1:spelling_mistress": 2,
+        "expansion1:ladder_holder": 1,
+        "expansion1:no_entry": 2,
+        "expansion1:town_crier": 2,
+        "expansion1:the_word_giant": 1
+      }
+    }
+  ]
+}

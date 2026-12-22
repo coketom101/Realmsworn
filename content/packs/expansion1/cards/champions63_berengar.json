@@ -1,0 +1,774 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:berengar",
+      "name": "Berengar Keystone",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 7,
+      "champion": true,
+      "keywords": [
+        "expansion1:living_keep"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "arm_nexus",
+              "power": 2
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Your Nexus gets +2 Power. Level up: Your Nexus strikes 3 times.",
+      "level_up": {
+        "counter": "nexus_blows",
+        "at_least": 3,
+        "into": "expansion1:berengar_2"
+      },
+      "subtypes": [
+        "construct"
+      ],
+      "region": "Greywall",
+      "art": {
+        "motif": "banner",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:berengar_2",
+      "name": "Berengar, the Wall Leans In",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 9,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:living_keep"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "arm_nexus",
+              "power": 3
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "arm_nexus",
+              "power": 1
+            }
+          ]
+        },
+        {
+          "trigger": "nexus_strikes_unit",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Your Nexus gets +1 Power. When it strikes a unit: Grant all allies +1|+1. Level up: 8 strikes.",
+      "level_up": {
+        "counter": "nexus_blows",
+        "at_least": 8,
+        "into": "expansion1:berengar_3"
+      },
+      "subtypes": [
+        "construct"
+      ],
+      "region": "Greywall",
+      "art": {
+        "motif": "banner",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:berengar_3",
+      "name": "Berengar, the Castle Stands Up",
+      "type": "unit",
+      "cost": 4,
+      "power": 8,
+      "health": 13,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:living_keep",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "champion_levels_up",
+          "effects": [
+            {
+              "op": "arm_nexus",
+              "power": 2,
+              "keyword": "overwhelm"
+            },
+            {
+              "op": "arm_nexus",
+              "power": 0,
+              "keyword": "double_attack"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "arm_nexus",
+              "power": 2,
+              "keyword": "overwhelm"
+            },
+            {
+              "op": "arm_nexus",
+              "power": 0,
+              "keyword": "double_attack"
+            }
+          ]
+        },
+        {
+          "trigger": "nexus_strikes_unit",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Your Nexus gets +2 Power, Overwhelm and Double Attack. When it strikes a unit: Allies get +1|+1.",
+      "subtypes": [
+        "construct"
+      ],
+      "region": "Greywall",
+      "art": {
+        "motif": "banner",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:mortar_boy",
+      "name": "Mortar Boy",
+      "type": "unit",
+      "cost": 1,
+      "power": 3,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "arm_nexus",
+              "power": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Your Nexus gets +1 Power.",
+      "rarity": "common",
+      "region": "Greywall",
+      "subtypes": [
+        "construct"
+      ],
+      "art": {
+        "motif": "banner",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:arrow_slit_archer",
+      "name": "Arrow-Slit Archer",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 3,
+      "abilities": [
+        {
+          "trigger": "nexus_strikes_unit",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When your Nexus strikes a unit: I get +1|+1.",
+      "rarity": "common",
+      "region": "Greywall",
+      "subtypes": [
+        "construct"
+      ],
+      "art": {
+        "motif": "banner",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:murder_holes",
+      "name": "Murder Holes",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "keywords": [
+        "expansion1:living_keep"
+      ],
+      "effects": [
+        {
+          "op": "nexus_strike",
+          "target": "chosen"
+        }
+      ],
+      "text": "Your Nexus strikes an enemy.",
+      "rarity": "common",
+      "region": "Greywall",
+      "art": {
+        "motif": "banner",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:wall_warden",
+      "name": "Warden of the North Wall",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 5,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "arm_nexus",
+              "power": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Your Nexus gets +1 Power.",
+      "rarity": "common",
+      "region": "Greywall",
+      "subtypes": [
+        "construct"
+      ],
+      "art": {
+        "motif": "banner",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:raise_the_ramparts",
+      "name": "Raise the Ramparts",
+      "type": "spell",
+      "cost": 3,
+      "speed": "slow",
+      "keywords": [
+        "expansion1:living_keep"
+      ],
+      "effects": [
+        {
+          "op": "arm_nexus",
+          "power": 2
+        },
+        {
+          "op": "heal",
+          "target": "own_nexus",
+          "amount": 4
+        }
+      ],
+      "text": "Your Nexus gets +2 Power. Heal it 4.",
+      "rarity": "common",
+      "region": "Greywall",
+      "art": {
+        "motif": "banner",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:the_north_tower",
+      "name": "The North Tower",
+      "type": "landmark",
+      "cost": 3,
+      "keywords": [
+        "expansion1:living_keep"
+      ],
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "nexus_strike",
+              "target": "weakest_enemy"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Your Nexus strikes the weakest enemy.",
+      "rarity": "rare",
+      "region": "Greywall",
+      "art": {
+        "motif": "banner",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:gargoyle_lookout",
+      "name": "Gargoyle Lookout",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "elusive"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "arm_nexus",
+              "power": 1,
+              "keyword": "quick_attack"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Your Nexus gets Quick Attack and +1 Power.",
+      "rarity": "rare",
+      "region": "Greywall",
+      "subtypes": [
+        "construct"
+      ],
+      "art": {
+        "motif": "banner",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:doors_that_bite",
+      "name": "Doors That Bite",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "keywords": [
+        "expansion1:living_keep"
+      ],
+      "effects": [
+        {
+          "op": "arm_nexus",
+          "power": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1
+        }
+      ],
+      "text": "Your Nexus gets +1 Power. Draw 1.",
+      "rarity": "common",
+      "region": "Greywall",
+      "art": {
+        "motif": "banner",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:the_wall_remembers",
+      "name": "The Wall Remembers",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "keywords": [
+        "expansion1:living_keep"
+      ],
+      "effects": [
+        {
+          "op": "arm_nexus",
+          "power": 1
+        },
+        {
+          "op": "nexus_strike",
+          "target": "chosen"
+        }
+      ],
+      "text": "Your Nexus gets +1 Power and strikes an enemy.",
+      "champion_spell_of": "expansion1:berengar",
+      "rarity": "epic",
+      "region": "Greywall",
+      "art": {
+        "motif": "banner",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:night_porter",
+      "name": "Night Porter",
+      "type": "unit",
+      "cost": 1,
+      "power": 2,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "nexus_strikes_unit",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "When your Nexus strikes a unit: Heal it 1.",
+      "rarity": "common",
+      "region": "Greywall",
+      "subtypes": [
+        "construct"
+      ],
+      "support_of": "expansion1:champ_berengar",
+      "art": {
+        "motif": "banner",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:plank_masons",
+      "name": "Masons at Lunch",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "nexus_strikes_unit",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "When your Nexus strikes a unit: I get +1|+1.",
+      "rarity": "common",
+      "region": "Greywall",
+      "subtypes": [
+        "construct"
+      ],
+      "support_of": "expansion1:champ_berengar",
+      "art": {
+        "motif": "banner",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:hold_the_gate",
+      "name": "Hold the Gate",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "ally_unit",
+      "keywords": [
+        "expansion1:living_keep"
+      ],
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 0,
+          "health": 4,
+          "duration": "permanent"
+        },
+        {
+          "op": "nexus_strike",
+          "target": "weakest_enemy"
+        }
+      ],
+      "text": "Grant an ally +0|+4. Your Nexus strikes the weakest enemy.",
+      "rarity": "common",
+      "region": "Greywall",
+      "support_of": "expansion1:champ_berengar",
+      "art": {
+        "motif": "banner",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:chimney_ghost",
+      "name": "Chimney Ghost",
+      "type": "unit",
+      "cost": 3,
+      "power": 4,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "arm_nexus",
+              "power": 0,
+              "keyword": "lifesteal"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Your Nexus gets Lifesteal.",
+      "rarity": "rare",
+      "region": "Greywall",
+      "subtypes": [
+        "wraith"
+      ],
+      "support_of": "expansion1:champ_berengar",
+      "art": {
+        "motif": "banner",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:falling_masonry",
+      "name": "Falling Masonry",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "keywords": [
+        "expansion1:living_keep"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 2
+        },
+        {
+          "op": "arm_nexus",
+          "power": 1
+        }
+      ],
+      "text": "Deal 2 to all enemies. Your Nexus gets +1 Power.",
+      "rarity": "rare",
+      "region": "Greywall",
+      "support_of": "expansion1:champ_berengar",
+      "art": {
+        "motif": "banner",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:the_kitchens",
+      "name": "The Castle Kitchens",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Grant your weakest ally +1|+1 and heal your Nexus 1.",
+      "rarity": "common",
+      "region": "Greywall",
+      "support_of": "expansion1:champ_berengar",
+      "art": {
+        "motif": "banner",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:drawbridge_troll",
+      "name": "Drawbridge Troll",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "challenger"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_block",
+          "effects": [
+            {
+              "op": "nexus_strike",
+              "target": "event_unit"
+            }
+          ]
+        }
+      ],
+      "text": "Block: Your Nexus strikes the unit I block.",
+      "rarity": "rare",
+      "region": "Greywall",
+      "subtypes": [
+        "giant"
+      ],
+      "support_of": "expansion1:champ_berengar",
+      "art": {
+        "motif": "banner",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:every_stone_a_hand",
+      "name": "Every Stone a Hand",
+      "type": "spell",
+      "cost": 5,
+      "speed": "slow",
+      "keywords": [
+        "expansion1:living_keep"
+      ],
+      "effects": [
+        {
+          "op": "repeat",
+          "times": 3,
+          "effects": [
+            {
+              "op": "nexus_strike",
+              "target": "weakest_enemy"
+            }
+          ]
+        }
+      ],
+      "text": "Your Nexus strikes the weakest enemy 3 times.",
+      "rarity": "epic",
+      "region": "Greywall",
+      "support_of": "expansion1:champ_berengar",
+      "art": {
+        "motif": "banner",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:the_inner_keep",
+      "name": "The Inner Keep",
+      "type": "unit",
+      "cost": 7,
+      "power": 6,
+      "health": 11,
+      "keywords": [
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "arm_nexus",
+              "power": 3,
+              "keyword": "overwhelm"
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Your Nexus gets Overwhelm and +3 Power.",
+      "own_big_unit": true,
+      "rarity": "epic",
+      "region": "Greywall",
+      "subtypes": [
+        "construct"
+      ],
+      "support_of": "expansion1:champ_berengar",
+      "art": {
+        "motif": "banner",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:wall_sentry",
+      "name": "Greywall Sentry",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 5,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "arm_nexus",
+              "power": 1
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Your Nexus gets +1 Power.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Greywall",
+      "subtypes": [
+        "soldier"
+      ],
+      "art": {
+        "motif": "banner",
+        "hue": 215
+      }
+    },
+    {
+      "id": "expansion1:stone_answer",
+      "name": "Stone Answer",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "keywords": [
+        "expansion1:living_keep"
+      ],
+      "effects": [
+        {
+          "op": "arm_nexus",
+          "power": 2
+        },
+        {
+          "op": "nexus_strike",
+          "target": "weakest_enemy"
+        }
+      ],
+      "text": "Your Nexus gets +2 Power and strikes the weakest enemy.",
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Greywall",
+      "art": {
+        "motif": "banner",
+        "hue": 215
+      }
+    }
+  ]
+}

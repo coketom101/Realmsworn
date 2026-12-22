@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_dominy_1",
+      "name": "Rows in the Grass",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_dominy",
+      "text": "Game Start: Add 1 fallen Domino toward my level-up. When a Domino falls again: Grant your weakest ally +1|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "tumbles",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_tumbles",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_dominy_2",
+      "name": "Carved Tiles",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_dominy",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Standing Tile.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:standing_tile"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_dominy_3",
+      "name": "Chain of Stones",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_dominy",
+      "text": "When you play your second card in a round: Every Domino in the row falls again.",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "tumble",
+              "count": 5
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": "==",
+              "right": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_dominy_4",
+      "name": "Nothing Left Standing",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_dominy",
+      "text": "Round End: Deal 1 to all enemies for every 2 cards you played this round.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": {
+                "div": [
+                  {
+                    "counter": "cards_played_round"
+                  },
+                  2
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_dominy_5",
+      "name": "Cloak of the March",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_dominy",
+      "text": "Dominy carries Pocket Waystone (+2|+3, SpellShield). When a Domino falls again: Grant your champions +2|+1.",
+      "abilities": [
+        {
+          "trigger": "card_tumbles",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_dominy_6",
+      "name": "The Row That Never Ends",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_dominy",
+      "text": "When you play your fourth card in a round: Every Domino falls again and you Rally.",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "tumble",
+              "count": 10
+            },
+            {
+              "op": "rally"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": "==",
+              "right": 4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

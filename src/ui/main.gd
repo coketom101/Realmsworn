@@ -212,6 +212,7 @@ var intro = {}           # {names, decks}: a "vs" splash shown once when a local
 var history = null       # MatchHistory of the current profile
 var run_history = null   # RunHistory of the current profile (finished and abandoned adventure runs)
 var watching = false     # true while a battle from the match history is being played back
+var bribe_off = false    # the battle bar's BRIBES chip turned off: your Bribe cards are played without paying
 var surge_off = false    # the battle bar's SURGE chip turned off: your Surge cards are played without their extra cost
 var skip_pending = false # Skip: the paced enemy moves run at once until it is your move
 var show_tools = false
@@ -2638,6 +2639,9 @@ func _do(action, held = false):
 	if surge_off and action.get("type", "") == "play" and int(action.get("player", -1)) == ME:
 		action = action.duplicate()
 		action["surge"] = false   # Combat._play skips the extra Surge cost
+	if bribe_off and action.get("type", "") == "play" and int(action.get("player", -1)) == ME:
+		action = action.duplicate()
+		action["bribe"] = false   # and the gold a Bribe costs
 	redo_stack = []
 	undo_mark = UndoGuard.mark(game, ME)
 	play_origin = {}

@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_maddoc_1",
+      "name": "The First Call",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_maddoc",
+      "text": "Game Start: Add 1 climb toward my level-up. When a beast bursts out: Grant your strongest ally +2|+1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "climbs",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "beast_bursts",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_maddoc_2",
+      "name": "Provisions for the Road",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_maddoc",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Fresh Tracks, or your Fresh Tracks in hand costs 1 less.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:fresh_tracks",
+              "improve_cost": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_maddoc_3",
+      "name": "Longer Strides",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_maddoc",
+      "text": "Game Start: Your beasts climb 2 further every time.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "climb_more",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_maddoc_4",
+      "name": "They Do Not Stop",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_maddoc",
+      "text": "When a beast bursts out: Deal 3 to the strongest enemy.",
+      "abilities": [
+        {
+          "trigger": "beast_bursts",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_maddoc_5",
+      "name": "Horn of the Oakhallow",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_maddoc",
+      "text": "Maddoc carries Great Curved Horn (+2|+3, Overwhelm). When a beast bursts out: Grant your champions +2|+2 and heal your Nexus 2.",
+      "abilities": [
+        {
+          "trigger": "beast_bursts",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_maddoc_6",
+      "name": "The Horizon Moves",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_maddoc",
+      "text": "When a beast bursts out: Rally.",
+      "abilities": [
+        {
+          "trigger": "beast_bursts",
+          "effects": [
+            {
+              "op": "rally"
+            }
+          ],
+          "restriction": {
+            "per_game": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "expansion1:power_something_far_away",
+      "name": "Something Far Away",
+      "rarity": "rare",
+      "kind": "level_power",
+      "champion": "expansion1:champ_maddoc",
+      "text": "Game Start: Send Old Thunder to the bottom of your deck.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "herd",
+              "card": "expansion1:old_thunder"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

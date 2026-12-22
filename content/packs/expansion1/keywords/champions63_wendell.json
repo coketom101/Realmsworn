@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "expansion1:gentle_soul",
+      "name": "Gentle Soul",
+      "text": "Gentle Soul: At Round End I calm down to my first form and keep +1|+1 for each level I had climbed.",
+      "ai_value": 0.5,
+      "board_fx": "veins"
+    }
+  ]
+}

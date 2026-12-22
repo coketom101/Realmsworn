@@ -189,6 +189,19 @@ func _card(c, extra):
 	if c.has("target_subtype") and (typeof(c["target_subtype"]) != TYPE_STRING or not _subtype_name(c["target_subtype"])):
 		_err("target_subtype must be a subtype (a lowercase word)")
 	_abilities(c.get("abilities", []), extra)
+	# The eight small lands (src/engine/small_lands.gd).
+	if c.has("tumble"):
+		if typeof(c["tumble"]) != TYPE_ARRAY or c["tumble"].is_empty():
+			_err("tumble must be a list of effects")
+		else:
+			_effects(c["tumble"], extra, 0, "")
+	for key in ["bribe", "climbs", "thrones"]:
+		if c.has(key) and (not _is_int(c[key]) or int(c[key]) < 1 or int(c[key]) > 99):
+			_err("%s must be a whole number from 1 to 99" % key)
+	if c.has("climbs") and t != "unit":
+		_err("only units climb the deck")
+	if c.has("calms") and typeof(c["calms"]) != TYPE_DICTIONARY:
+		_err("calms must be {power, health}")
 	if c.has("level_up") and typeof(c["level_up"]) != TYPE_DICTIONARY:
 		_err("level_up must be {counter, at_least, into}")
 	elif c.has("level_up"):
@@ -467,8 +480,10 @@ func _item(it, extra):
 			_err("subtypes fit unit or champion items only")
 	for key in it:
 		if not key in ["id", "name", "rarity", "text", "applies_to", "champion", "power", "health", "cost", "countdown", "keywords", "abilities", "effects", "cast_again", "archetype", "ladder", "upgrades_to", "image",
-				"subtypes", "fits", "champions", "requires", "synergy", "weight", "min_cost", "max_cost", "adds_subtypes", "half_of"]:
+				"subtypes", "fits", "champions", "requires", "synergy", "weight", "min_cost", "max_cost", "adds_subtypes", "half_of", "rewrite"]:
 			_err("unknown field " + str(key))
+	if it.has("rewrite") and typeof(it["rewrite"]) != TYPE_DICTIONARY:
+		_err("rewrite must be {numbers, targets, again}")
 	if typeof(it.get("adds_subtypes", [])) != TYPE_ARRAY:
 		_err("adds_subtypes must be a list")
 	elif not it.get("adds_subtypes", []).is_empty() and not (slots.has("unit") or slots.has("champion")):

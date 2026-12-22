@@ -44,6 +44,7 @@ static func wear(c, p: int, pips: int, why: String):
 	c._count(1 - p, "guard_breaks", 1)
 	c.fx.append({"t": "guard_break", "p": p})
 	c._log("P%d: guard broken! No plays or attacks until the round ends" % p)
+	c._broadcast(1 - p, "guard_broken", {})
 
 # A hit on side p's Nexus: a big one takes a pip.
 static func on_hit(c, p: int, dealt: int):

@@ -1688,6 +1688,30 @@
       ]
     },
     {
+      "id": "expansion1:item_forge_taper",
+      "name": "Forge Taper",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "When summoned: Charge your Ultimate 10%.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "charge_ultimate",
+              "amount": 10
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_averil"
+      ]
+    },
+    {
       "id": "expansion1:item_raiders_horn",
       "name": "Raider's Horn",
       "rarity": "rare",
@@ -2667,6 +2691,30 @@
       ]
     },
     {
+      "id": "expansion1:item_loose_cobble",
+      "name": "Loose Cobble",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "bulwark",
+      "text": "When summoned: Your Nexus gets +1 Power.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "arm_nexus",
+              "power": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_berengar"
+      ]
+    },
+    {
       "id": "expansion1:item_hidden_thorn",
       "name": "Hidden Thorn",
       "rarity": "rare",
@@ -2713,6 +2761,30 @@
       ],
       "champions": [
         "expansion1:champ_celandine"
+      ]
+    },
+    {
+      "id": "expansion1:item_false_bottom_purse",
+      "name": "False-Bottom Purse",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "thievery",
+      "text": "When summoned: Put 3 gold in your purse.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "fill_purse",
+              "amount": 3
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_cosimo"
       ]
     },
     {
@@ -2763,6 +2835,78 @@
       ],
       "champions": [
         "expansion1:champ_dace"
+      ]
+    },
+    {
+      "id": "expansion1:item_chalk_line",
+      "name": "Chalk Line",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "engine",
+      "text": "When summoned: The last Domino falls again.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "tumble",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_dominy"
+      ]
+    },
+    {
+      "id": "expansion1:item_folding_mirror",
+      "name": "Folding Mirror",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "bulwark",
+      "text": "When summoned: Heal your other throne 3.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "heal_throne",
+              "amount": 3
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_eirlys"
+      ]
+    },
+    {
+      "id": "expansion1:item_ram_head",
+      "name": "Iron Ram Head",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "assault",
+      "text": "Attack: Batter 1.",
+      "abilities": [
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "batter",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_gudrun"
       ]
     },
     {
@@ -2942,6 +3086,30 @@
       ]
     },
     {
+      "id": "expansion1:item_cattle_brand",
+      "name": "Cattle Brand",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "giants",
+      "text": "When summoned: Your beasts climb 1.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "climb",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_maddoc"
+      ]
+    },
+    {
       "id": "expansion1:item_smugglers_hood",
       "name": "Smuggler's Hood",
       "rarity": "rare",
@@ -2992,6 +3160,37 @@
       ],
       "champions": [
         "expansion1:champ_merrit"
+      ]
+    },
+    {
+      "id": "expansion1:item_damp_sock",
+      "name": "Damp Sock",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "swarm",
+      "text": "When summoned: Shuffle a Dollop into your deck.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:dollop",
+              "side": "own",
+              "count": 1
+            },
+            {
+              "op": "add_counter",
+              "counter": "dollops",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_mudge"
       ]
     },
     {
@@ -3071,6 +3270,30 @@
       ],
       "champions": [
         "expansion1:champ_orsolya"
+      ]
+    },
+    {
+      "id": "expansion1:item_stub_of_chalk",
+      "name": "Stub of Red Chalk",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "spells",
+      "text": "When summoned: Rewrite a card at random.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "rewrite",
+              "rewrite": "any"
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_osbert"
       ]
     },
     {
@@ -3184,6 +3407,31 @@
       ],
       "champions": [
         "expansion1:champ_sorrel"
+      ]
+    },
+    {
+      "id": "expansion1:item_wasp_jar",
+      "name": "Jar of Wasps",
+      "rarity": "rare",
+      "applies_to": [
+        "unit"
+      ],
+      "archetype": "empower",
+      "text": "When summoned: Gain 1 Temper.",
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "rage",
+              "amount": 1
+            }
+          ]
+        }
+      ],
+      "champions": [
+        "expansion1:champ_wendell"
       ]
     },
     {

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_cosimo",
+      "name": "The Obliging Magistrate (starter)",
+      "champion": "expansion1:cosimo",
+      "format": "starter",
+      "cards": {
+        "expansion1:cosimo": 2,
+        "expansion1:name_your_price": 2,
+        "expansion1:alley_witness": 2,
+        "expansion1:bought_watchman": 2,
+        "expansion1:court_clerk": 2,
+        "expansion1:sealed_envelope": 1,
+        "expansion1:case_dismissed": 2,
+        "expansion1:hired_blades": 2,
+        "expansion1:purse_carrier": 2,
+        "expansion1:quiet_neighbour": 2,
+        "expansion1:the_grand_jury": 1
+      }
+    }
+  ]
+}

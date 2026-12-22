@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "expansion1:ink_bigger",
+      "name": "Bigger Letters",
+      "rarity": "epic",
+      "archetype": "rewrite",
+      "weight": 0,
+      "applies_to": [
+        "unit",
+        "champion",
+        "spell",
+        "equipment",
+        "landmark"
+      ],
+      "text": "Rewritten: Its numbers are 2 higher.",
+      "rewrite": {
+        "numbers": 2
+      }
+    },
+    {
+      "id": "expansion1:ink_wider",
+      "name": "For Everyone",
+      "rarity": "epic",
+      "archetype": "rewrite",
+      "weight": 0,
+      "applies_to": [
+        "unit",
+        "champion",
+        "spell",
+        "equipment",
+        "landmark"
+      ],
+      "text": "Rewritten: One becomes all.",
+      "rewrite": {
+        "targets": "all"
+      }
+    },
+    {
+      "id": "expansion1:ink_again",
+      "name": "Read It Twice",
+      "rarity": "epic",
+      "archetype": "rewrite",
+      "weight": 0,
+      "applies_to": [
+        "unit",
+        "champion",
+        "spell",
+        "equipment",
+        "landmark"
+      ],
+      "text": "Rewritten: It happens twice.",
+      "rewrite": {
+        "again": true
+      }
+    },
+    {
+      "id": "expansion1:ink_smaller",
+      "name": "Smudged",
+      "rarity": "epic",
+      "archetype": "rewrite",
+      "weight": 0,
+      "applies_to": [
+        "unit",
+        "champion",
+        "spell",
+        "equipment",
+        "landmark"
+      ],
+      "text": "Rewritten: Its numbers are 1 lower.",
+      "rewrite": {
+        "numbers": -1
+      }
+    }
+  ]
+}

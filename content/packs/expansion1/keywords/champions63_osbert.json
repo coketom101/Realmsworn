@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "keywords": [
+    {
+      "id": "expansion1:rewrite",
+      "name": "Rewrite",
+      "text": "Rewrite: Choose one of three repainted cards from your hand: bigger numbers, everyone instead of one, or everything twice.",
+      "ai_value": 0.0,
+      "board_fx": "petals"
+    }
+  ]
+}

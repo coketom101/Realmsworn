@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_wendell_1",
+      "name": "A Bad Morning",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_wendell",
+      "text": "Round Start: Gain 1 Temper. When I level up: I get +2|+2.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "rage",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "champion_levels_up",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_wendell_2",
+      "name": "Basket of Peas",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_wendell",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Trodden Marrow, or your Trodden Marrow in hand costs 1 less.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:trodden_marrow",
+              "improve_cost": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_wendell_3",
+      "name": "Everyone Out of the Garden",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_wendell",
+      "text": "When I level up: Deal 2 to all enemies.",
+      "abilities": [
+        {
+          "trigger": "champion_levels_up",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_wendell_4",
+      "name": "Sorry About the Fence",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_wendell",
+      "text": "Round End: Heal your Nexus 1 for each level-up this battle, up to 5.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": {
+                "min": [
+                  {
+                    "counter": "champion_levelups"
+                  },
+                  5
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_wendell_5",
+      "name": "Straw Hat, Slightly Burnt",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_wendell",
+      "text": "Wendell carries Garden Fork, Bent (+2|+4, Regeneration). When I level up: Grant your weakest ally +3|+3 and refill 1 mana.",
+      "abilities": [
+        {
+          "trigger": "champion_levels_up",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 3,
+              "health": 3,
+              "duration": "permanent"
+            },
+            {
+              "op": "refill_mana",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_wendell_6",
+      "name": "Oh Dear, Oh Dear",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_wendell",
+      "text": "Every second time I level up in a battle: Rally.",
+      "abilities": [
+        {
+          "trigger": "champion_levels_up",
+          "effects": [
+            {
+              "op": "rally",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "mod": [
+                      {
+                        "counter": "champion_levelups"
+                      },
+                      2
+                    ]
+                  },
+                  "op": "==",
+                  "right": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

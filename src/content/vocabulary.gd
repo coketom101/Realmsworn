@@ -50,6 +50,12 @@ const TRIGGERS = {
 	"snare_sprung": "When one of your Snares springs",
 	"on_unveil": "When I'm unveiled (turned face up)",
 	"ally_unveils": "When one of your Veiled allies is unveiled (that unit)",
+	"card_tumbles": "When a card in your line Tumbles again (that card)",
+	"ultimate_used": "When you use your Ultimate", "guard_broken": "When you break the enemy's guard",
+	"throne_changed": "When you change thrones", "throne_falls": "When one of your two thrones falls",
+	"card_rewritten": "When you Rewrite a card (that card)", "beast_bursts": "When a beast bursts out of your deck (that unit)",
+	"card_shuffled_in": "When you shuffle a card into your deck (that card)", "on_calm": "When I calm down at Round End",
+	"nexus_strikes_unit": "When your Nexus strikes an enemy (that unit)",
 }
 
 const TARGETS = {
@@ -78,7 +84,8 @@ const LEVEL_COUNTERS = ["self_kills", "ally_kills", "allies_survived_damage", "a
 	"cards_drawn", "cards_discarded", "cards_created", "cards_tossed", "forges", "foresees", "blocks", "cards_played", "enemy_cards_played",
 	"cards_stolen", "units_stolen", "units_captured", "recruited", "volley_units", "rivals_defeated", "stacks_added", "champion_levelups", "grafts", "attacks", "attacks_round", "spells_cast_round", "gold_gained", "hones", "talismans", "talismans_drawn", "units_joined", "reflections_shattered", "wyrm_feasts", "insight", "units_played", "ruses", "knots_played", "duels_won", "beats", "drumrolls", "seasons_turned",
 	"enemy_discards", "units_borrowed", "nexus_hits", "hexes_burst", "chimes_rung", "chimes_rung_round", "executions", "barriers_broken", "nexus_overhealed", "inverts", "gestated", "nexus_strikes_round", "rampage_damage", "recurs", "equipment_passed",
-	"different_cards", "gems_gained", "rings", "swells", "swelled", "iterations", "washed_up", "countdowns_round", "bombs_planted", "discord_kills", "regalia_claims", "regalia_rounds", "ripens", "fused", "harmonized", "amalgams", "bided", "spillovers", "surges", "terrains", "edge_plays", "moves", "snares_set", "snares_sprung", "unwoven", "veiled", "unveils", "crewed", "terrain_rounds", "coda_cast", "coalesced", "reprises"]
+	"different_cards", "gems_gained", "rings", "swells", "swelled", "iterations", "washed_up", "countdowns_round", "bombs_planted", "discord_kills", "regalia_claims", "regalia_rounds", "ripens", "fused", "harmonized", "amalgams", "bided", "spillovers", "surges", "terrains", "edge_plays", "moves", "snares_set", "snares_sprung", "unwoven", "veiled", "unveils", "crewed", "terrain_rounds", "coda_cast", "coalesced", "reprises",
+	"tumbles", "ultimates", "guard_breaks", "powers_stolen", "bribes", "bribe_gold", "thrones_changed", "thrones_fallen", "rewrites", "climbs", "bursts", "nexus_blows"]
 const PERSONALITIES = ["aggressive", "defensive", "control", "combo", "midrange", "landmark", "equipment", "champion", "boss", "auto"]
 # Optional per-enemy tuning of a personality ("ai_weights": {name: number 0-6}); see src/ai/ai_personality.gd.
 const AI_WEIGHTS = ["aggression", "safety", "board", "cards", "removal", "hold", "landmark", "equipment", "champion", "spells", "chump", "landmark_cap"]
@@ -108,11 +115,30 @@ const KNOT_PICKS = {"cheapest": "your two cheapest cards", "unit_and_spell": "yo
 const PICKS = {"cheapest": "cheapest first", "costliest": "costliest first", "random": "at random"}
 # Which equipment card op equip_from_hand takes from hand (param kind "equip_pick"; Orla's rack takes the newest).
 const EQUIP_PICKS = {"costliest": "costliest first", "cheapest": "cheapest first", "random": "at random", "newest": "the newest"}
+# What a Rewrite may do to a card (param kind "rewrite"; SmallLands.REWRITES).
+const REWRITES = {"any": "bigger numbers, everyone, or twice", "bigger": "bigger numbers", "wider": "one becomes all", "again": "it happens twice",
+	"bigger_or_wider": "bigger numbers or everyone", "smaller": "smaller numbers"}
 # Where a stolen card comes from (param kind "zone").
 const ZONES = {"deck": "the top of the enemy deck", "hand": "the enemy hand (at random)", "loot": "the boss loot in the enemy deck"}
 
 # op -> {params: {name: kind}, required: [names], text: template}
 const OPS = {
+	"tumble": {"params": {"count": "value", "newest": "bool"}, "required": [], "text": "The last {count} cards you played this round Tumble again"},
+	"overcharge": {"params": {"toll": "value"}, "required": [], "text": "Your Ultimate never burns out; every use after the first costs {toll} Nexus health"},
+	"charge_ultimate": {"params": {"amount": "value"}, "required": ["amount"], "text": "Charge your Ultimate {amount}%"},
+	"raise_guard": {"params": {"amount": "value"}, "required": ["amount"], "text": "The enemy Nexus gets a guard bar of {amount}"},
+	"batter": {"params": {"amount": "value"}, "required": ["amount"], "text": "Batter the enemy's guard {amount}"},
+	"steal_power": {"params": {"count": "value", "otherwise": "effects"}, "required": [], "text": "Steal {count} power(s) from the enemy. If it has none: {otherwise}"},
+	"fill_purse": {"params": {"amount": "value"}, "required": ["amount"], "text": "Put {amount} gold in your purse for Bribes"},
+	"second_throne": {"params": {"percent": "value"}, "required": [], "text": "Raise a second throne with {percent}% of your Nexus health"},
+	"change_throne": {"params": {}, "required": [], "text": "Change thrones"},
+	"heal_throne": {"params": {"amount": "value", "raise": "bool"}, "required": ["amount"], "text": "Heal your other throne {amount}"},
+	"rewrite": {"params": {"rewrite": "rewrite", "ask": "bool", "newest": "bool", "side": "side"}, "required": [], "text": "Rewrite a card in {side} hand ({rewrite})"},
+	"climb": {"params": {"amount": "value"}, "required": [], "text": "Your beasts climb {amount} cards now"},
+	"herd": {"params": {"card": "unit_card", "count": "value", "same": "bool"}, "required": [], "text": "Put {count} {card} at the bottom of your deck"},
+	"boil_over": {"params": {"target": "target"}, "required": [], "text": "{target} boils over (it counts as a level-up)"},
+	"arm_nexus": {"params": {"power": "value", "keyword": "keyword"}, "required": [], "text": "Your Nexus gains +{power} Power {keyword}"},
+	"nexus_strike": {"params": {"target": "target"}, "required": [], "text": "Your Nexus strikes {target}"},
 	"damage": {"params": {"target": "target", "max_power": "value", "amount": "value", "with_keyword": "keyword", "with_subtype": "subtype", "without_subtype": "subtype", "without_keyword": "keyword", "count_as": "counter", "spare_allies": "bool"}, "required": ["target", "amount"], "text": "Deal {amount} to {target}"},
 	"heal": {"params": {"target": "target", "max_power": "value", "amount": "value", "with_keyword": "keyword", "with_subtype": "subtype", "without_subtype": "subtype"}, "required": ["target", "amount"], "text": "Heal {target} {amount}"},
 	"drain": {"params": {"target": "target", "amount": "value"}, "required": ["target", "amount"], "text": "Drain {amount} from {target}"},
@@ -244,6 +270,8 @@ const CONDITIONS = {
 	"holds_regalia": {"params": {"side": "side"}, "required": [], "text": "{side} holds the Regalia"},
 	"played_from_edge": {"params": {}, "required": [], "text": "it was played from the edge of your hand"},
 	"surged": {"params": {}, "required": [], "text": "its Surge was paid"},
+	"bribed": {"params": {}, "required": [], "text": "its Bribe was paid"},
+	"on_throne": {"params": {"seat": "int"}, "required": ["seat"], "text": "you sit on throne {seat}"},
 	"took_path": {"params": {"path": "string"}, "required": ["path"], "text": "your champion took the {path} path"},
 	"chance": {"params": {"percent": "percent"}, "required": ["percent"], "text": "{percent}% chance"},
 	"not": {"params": {"condition": "condition"}, "required": ["condition"], "text": "NOT ({condition})"},
@@ -364,6 +392,8 @@ static func default_param(kind) -> Variant:
 			return "cheapest"
 		"equip_pick":
 			return "costliest"
+		"rewrite":
+			return "any"
 		"season":
 			return "spring"
 		"item":

@@ -13,6 +13,11 @@ const FOE = Color("#ff6a5a")
 static func words(u: Dictionary, mine: bool) -> String:
 	var left = int(u["need"]) - int(u["points"])
 	var state = "Used this battle." if u["used"] else ("Ready!" if left <= 0 else "%d%% charged." % int(100.0 * int(u["points"]) / int(u["need"])))
+	if u.has("toll"):   # Everburn (Averil): it never burns out
+		var next = int(u["toll"]) if int(u.get("fired", 0)) > 0 else 0
+		return "%s: %s\n%s\n%s It never burns out: %s." % ["Ultimate" if mine else "Enemy Ultimate", u["name"], u["text"],
+			"Ready!" if left <= 0 else "%d%% charged." % int(100.0 * int(u["points"]) / int(u["need"])),
+			"the next use costs %d Nexus health" % next if next > 0 else "this use is free, each later one costs %d Nexus health" % int(u["toll"])]
 	return "%s: %s\n%s\n%s %s" % ["Ultimate" if mine else "Enemy Ultimate", u["name"], u["text"], state,
 		("%s to charge it. Free, once a battle." % u["how"]) if mine else "Free, once a battle."]
 

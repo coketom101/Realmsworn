@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_maddoc",
+      "name": "The Long Drover (starter)",
+      "champion": "expansion1:maddoc",
+      "format": "starter",
+      "cards": {
+        "expansion1:maddoc": 2,
+        "expansion1:come_by": 2,
+        "expansion1:goad_boy": 2,
+        "expansion1:drove_dog": 2,
+        "expansion1:ridge_boar": 2,
+        "expansion1:horn_at_dawn": 1,
+        "expansion1:fence_mender": 2,
+        "expansion1:hedge_ram": 1,
+        "expansion1:stampede_warning": 1,
+        "expansion1:salt_lick_sister": 2,
+        "expansion1:fresh_tracks": 2,
+        "expansion1:mother_of_herds": 1
+      }
+    }
+  ]
+}

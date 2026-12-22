@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "decks": [
+    {
+      "id": "expansion1:starter_berengar",
+      "name": "Who Speaks for the Walls (starter)",
+      "champion": "expansion1:berengar",
+      "format": "starter",
+      "cards": {
+        "expansion1:berengar": 2,
+        "expansion1:the_wall_remembers": 2,
+        "expansion1:mortar_boy": 2,
+        "expansion1:arrow_slit_archer": 2,
+        "expansion1:murder_holes": 2,
+        "expansion1:wall_warden": 2,
+        "expansion1:raise_the_ramparts": 1,
+        "expansion1:doors_that_bite": 2,
+        "expansion1:night_porter": 2,
+        "expansion1:plank_masons": 2,
+        "expansion1:the_inner_keep": 1
+      }
+    }
+  ]
+}

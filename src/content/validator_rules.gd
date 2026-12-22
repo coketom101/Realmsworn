@@ -384,6 +384,9 @@ func _param(kind, v, extra, depth):
 		"equip_pick":
 			if not Vocab.EQUIP_PICKS.has(v):
 				_err("pick must be one of " + str(Vocab.EQUIP_PICKS.keys()))
+		"rewrite":
+			if not Vocab.REWRITES.has(v):
+				_err("rewrite must be one of " + str(Vocab.REWRITES.keys()))
 		"until":
 			if v != "round_end":
 				_err("until must be round_end")
@@ -406,7 +409,8 @@ func _param(kind, v, extra, depth):
 			if not _is_power(v, extra):
 				_err("unknown power or relic " + str(v))
 
-const VALUE_KEYS = ["counter", "count", "stat", "round", "nexus", "random", "add", "mul", "min", "max", "sub", "div", "stacks", "spent", "event_cost", "nexus_max", "event_amount", "mod", "subtype_count", "region_count", "countdown", "hand_distinct", "counter_steps"]
+const VALUE_KEYS = ["counter", "count", "stat", "round", "nexus", "random", "add", "mul", "min", "max", "sub", "div", "stacks", "spent", "event_cost", "nexus_max", "event_amount", "mod", "subtype_count", "region_count", "countdown", "hand_distinct", "counter_steps",
+	"copies_in_deck", "nexus_power", "purse", "other_throne"]
 
 func _value(v, depth):
 	if _is_int(v):
@@ -444,6 +448,11 @@ func _value(v, depth):
 		"countdown":
 			if str(v["countdown"]) != "self":
 				_err("countdown must be self")
+		"copies_in_deck":
+			_card_ref(v["copies_in_deck"], _extra)
+		"nexus_power", "purse", "other_throne":
+			if typeof(v[key]) != TYPE_BOOL or not v[key]:
+				_err("%s must be true" % key)
 		"hand_distinct":
 			if typeof(v["hand_distinct"]) != TYPE_STRING or not _subtype_name(v["hand_distinct"]):
 				_err("hand_distinct needs a subtype (a lowercase word)")

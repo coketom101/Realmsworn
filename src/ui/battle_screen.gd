@@ -67,6 +67,7 @@ const HERO_PHONE_H = 116.0    # the least your hero's painting takes on a sidewa
 const HeroPanel = preload("res://src/ui/hero_panel.gd")
 const UltimateUI = preload("res://src/ui/ultimate_ui.gd")
 const GuardUI = preload("res://src/ui/guard_ui.gd")
+const SmallLandsUI = preload("res://src/ui/small_lands_ui.gd")
 
 # A side's hero (hero_panel.gd): painting, name plate, Nexus gem.
 func _hero(box, side, height, wide = Main.LEFT_W) -> Control:
@@ -90,6 +91,7 @@ func _hero(box, side, height, wide = Main.LEFT_W) -> Control:
 	_guard(h, side, wide)
 	if side == ui.FOE:
 		_grudge_title(h, wide)
+	SmallLandsUI.badges(ui, h, side)
 	ui.hero_widgets[side] = h
 	return h
 
@@ -970,10 +972,11 @@ func _choice_panel(overlay):
 	shade.position = Vector2(-ui.edge_margins[0], -ui.edge_margins[1])
 	shade.size = Vector2(_content_w() + ui.edge_margins[0] + ui.edge_margins[2], max(800.0, ui.size.y))
 	overlay.add_child(shade)
-	var titles = {"top": "FORESEE", "create": "CONJURE", "path": "LEVEL UP: CHOOSE A PATH", "gambit": "GAMBIT"}
+	var titles = {"top": "FORESEE", "create": "CONJURE", "path": "LEVEL UP: CHOOSE A PATH", "gambit": "GAMBIT", "rewrite": "REWRITE A CARD"}
 	var hints = {"top": "Pick the card to put on top of your deck.", "create": "Pick one to create in your hand.",
 		"gambit": "Secretly call what the enemy does before Round End. If you are right, the Gambit pays.",
-		"path": "Your champion is ready to level up. Pick the form it becomes."}
+		"path": "Your champion is ready to level up. Pick the form it becomes.",
+		"rewrite": "Pick the new wording. The card in your hand changes to it."}
 	var n = ch["options"].size()
 	var lay = choice_layout(n, _content_w())
 	var card_size = lay["card"]
@@ -1681,6 +1684,7 @@ func _top_bar(box):
 	_gambit_chip(rest)
 	_move_chip(rest)
 	_surge_chip(rest)
+	SmallLandsUI.chips(ui, rest)
 	_snare_chip(rest)
 	_season_chip(rest)
 	_song_chip(rest)
@@ -1841,7 +1845,8 @@ func _move_chip(bar) -> Variant:
 	chip.text = "MOVE: %s (%d)" % [str(mv.get("name", "Signature Move")).to_upper(), int(mv.get("cost", 0))]
 	chip.focus_mode = Control.FOCUS_NONE
 	Main.UITheme.chip(chip, ui.game.can_move(ui.ME))
-	chip.add_theme_color_override("font_color", Main.UITheme.GOLD)
+	if not ui.game.can_move(ui.ME):   # (a lit chip is gold: its letters stay dark)
+		chip.add_theme_color_override("font_color", Main.UITheme.GOLD)
 	chip.disabled = not ui.game.can_move(ui.ME)
 	var text = "Signature Move: %s (%d mana, once a round)\n%s" % [mv.get("name", ""), int(mv.get("cost", 0)), str(mv.get("text", ""))]
 	chip.tooltip_text = text
@@ -1867,7 +1872,8 @@ func _surge_chip(bar) -> Variant:
 	chip.text = "SURGE: OFF" if ui.surge_off else "SURGE: ON"
 	chip.focus_mode = Control.FOCUS_NONE
 	Main.UITheme.chip(chip, not ui.surge_off)
-	chip.add_theme_color_override("font_color", Main.UITheme.FAINT if ui.surge_off else Main.UITheme.GOLD)
+	if ui.surge_off:   # (a lit chip is gold: its letters stay dark)
+		chip.add_theme_color_override("font_color", Main.UITheme.FAINT)
 	var text = ("Surge is off: your Surge cards are played without their extra cost, and without their Surge bonus. Press to turn it on."
 		if ui.surge_off else "Surge is on: your Surge cards pay their extra cost for their bonus whenever you have the mana. Press to turn it off.")
 	chip.tooltip_text = text

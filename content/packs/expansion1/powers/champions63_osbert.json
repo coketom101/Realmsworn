@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_osbert_1",
+      "name": "Steady Hand",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_osbert",
+      "text": "Game Start: Add 1 Rewrite toward my level-up. When you Rewrite a card: Grant a random ally +2|+0 and heal your Nexus 1.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "rewrites",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_rewritten",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "random_ally",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_osbert_2",
+      "name": "Spare Brush",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_osbert",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create an One Small Change, or your One Small Change in hand costs 1 less.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:one_small_change",
+              "improve_cost": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_osbert_3",
+      "name": "Everything Is a Sign",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_osbert",
+      "text": "Round Start: Rewrite the newest card in your hand.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "rewrite",
+              "rewrite": "any",
+              "newest": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_osbert_4",
+      "name": "Read Aloud",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_osbert",
+      "text": "When you Rewrite a card: Deal 1 to all enemies.",
+      "abilities": [
+        {
+          "trigger": "card_rewritten",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_osbert_5",
+      "name": "Smock of Many Colours",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_osbert",
+      "text": "Osbert carries The Two-Ended Brush (+2|+2, Elusive). When you Rewrite a card: Grant your champions +1|+2.",
+      "abilities": [
+        {
+          "trigger": "card_rewritten",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_osbert_6",
+      "name": "The Whole Street Reads",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_osbert",
+      "text": "Round Start: Rewrite 2 cards at random and gain 1 mana gem.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "rewrite",
+              "rewrite": "any"
+            },
+            {
+              "op": "rewrite",
+              "rewrite": "any"
+            },
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

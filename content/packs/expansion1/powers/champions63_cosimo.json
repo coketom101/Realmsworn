@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "powers": [
+    {
+      "id": "expansion1:star_cosimo_1",
+      "name": "A Little Something",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_cosimo",
+      "text": "Game Start: Put 10 gold in your purse. When you pay a Bribe: Grant your weakest ally +1|+2.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "fill_purse",
+              "amount": 10
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "bribed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_cosimo_2",
+      "name": "Court Fees",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_cosimo",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Sealed Envelope, or your Sealed Envelope in hand costs 1 less.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "gain_gem",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "expansion1:sealed_envelope",
+              "improve_cost": -1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_cosimo_3",
+      "name": "Everyone Has One",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_cosimo",
+      "text": "When you pay a Bribe: Deal 2 to the strongest enemy.",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "bribed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_cosimo_4",
+      "name": "Interest",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_cosimo",
+      "text": "Round Start: Put 5 gold in your purse. With 30 or more in it, draw 1.",
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "fill_purse",
+              "amount": 5
+            },
+            {
+              "op": "draw",
+              "amount": 1,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "purse": true
+                  },
+                  "op": ">=",
+                  "right": 30
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_cosimo_5",
+      "name": "The Velvet Robe",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_cosimo",
+      "text": "Cosimo carries Signet of Good Conduct (+2|+3, SpellShield). When you pay a Bribe: Grant your champions +1|+2.",
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "bribed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:star_cosimo_6",
+      "name": "The Whole City",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "expansion1:champ_cosimo",
+      "text": "Round End: If you've paid a Bribe this battle, seize the weakest enemy.",
+      "abilities": [
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "steal_unit",
+              "target": "weakest_enemy",
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "bribes",
+                  "value": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expansion1:power_friends_of_the_court",
+      "name": "Friends of the Court",
+      "rarity": "rare",
+      "kind": "level_power",
+      "champion": "expansion1:champ_cosimo",
+      "text": "Game Start: Put 15 gold in your purse.",
+      "abilities": [
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "fill_purse",
+              "amount": 15
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

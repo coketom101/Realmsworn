@@ -35,6 +35,7 @@ extends RefCounted
 # its units home when no attack group is worth it; Normal and Hard respect the other side's open mana (trick_threat:
 # a trade a cheap trick would turn around is worth less, in the attack heuristic, in blocks and, on copies, in
 # _attack_value); blocks weigh the Nexus damage they stop by what the rest of the attack leaves (every level).
+const SmallLands = preload("res://src/engine/small_lands.gd")
 const Effects = preload("res://src/engine/effects.gd")
 const Personality = preload("res://src/ai/ai_personality.gd")
 const CMath = preload("res://src/ai/ai_combat_math.gd")
@@ -272,6 +273,12 @@ func evaluate(c, p):
 	if potential_damage(c, p) >= foe["nexus"]:
 		score += 5.0 * float(w["aggression"])
 	score += _reserve_value(c, p)
+	# A second throne is half a Nexus more to break; a Nexus that fights is a body on the table.
+	for side in [p, 1 - p]:
+		var pl = c.players[side]
+		if pl.has("throne") or pl.has("keep"):
+			var worth = 0.6 * _nexus_value(max(0, int(pl.get("throne", {}).get("nexus", 0)))) + 0.8 * SmallLands.keep_power(c, side)
+			score += worth if side == p else -worth
 	return score
 
 static func _deck_pressure(n):
@@ -524,6 +531,9 @@ func _hard_main(c, p):
 		var sm = _simulate(c, p, {"type": "move", "player": p})
 		if sm != null:
 			options.append({"action": {"type": "move", "player": p}, "score": evaluate(sm, p) - base})
+	var seat = _throne_option(c, p)
+	if seat != null:
+		options.append({"action": seat["action"], "score": seat["score"]})
 	var ult = _ultimate_option(c, p)
 	if ult != null:
 		var su = _simulate(c, p, ult["action"])
@@ -805,6 +815,9 @@ func _best_play(c, p) -> Variant:
 	var ult = _ultimate_option(c, p)
 	if ult != null and (mv == null or ult["score"] >= mv["score"]):
 		mv = ult
+	var seat = _throne_option(c, p)
+	if seat != null and (mv == null or seat["score"] >= mv["score"]):
+		mv = seat
 	if plays.is_empty():
 		return mv
 	var planning = difficulty != "easy" and c.phase == "main" and c.stack.is_empty() and c.priority == p
@@ -829,6 +842,20 @@ func _move_option(c, p) -> Variant:
 	var v = _score_list(c, p, mv.get("effects", []), -1, [], c.move_source(p)["uid"]) - 0.25 * float(mv.get("cost", 0))
 	return {"action": {"type": "move", "player": p}, "score": v, "rank": v}
 
+# Two thrones (src/engine/small_lands.gd): sits on the other one when it is clearly healthier, or when changing sets
+# something off and it is not much weaker: {action, score, rank} or null.
+func _throne_option(c, p) -> Variant:
+	if not SmallLands.can_change_throne(c, p):
+		return null
+	var here = int(c.players[p]["nexus"])
+	var there = int(c.players[p]["throne"]["nexus"])
+	var v = 0.15 * (there - here)
+	if _listens(c, p, "throne_changed") and there * 2 > here:
+		v = max(v, 0.0) + 1.5
+	if v <= 0.6:
+		return null
+	return {"action": {"type": "throne", "player": p}, "score": v, "rank": v}
+
 # The side's Ultimate (Combat.can_ultimate, src/engine/heroics.gd): {action, score, rank}, or null while it should
 # wait. It comes once a battle, so it is kept until it does real work, and a Rally in it is kept until the attack is
 # spent.
@@ -843,6 +870,7 @@ func _ultimate_option(c, p) -> Variant:
 	if effects.any(func(e): return e["op"] == "refill_mana") and c.players[p]["mana"] > 3 and not c.players[p]["hand"].is_empty():
 		return null   # spend the mana first
 	var v = _score_list(c, p, effects, -1, [], -1)
+	v -= 0.4 * SmallLands.ultimate_toll(c, p)
 	if v < ULTIMATE_MIN and c.players[p]["nexus"] > 6:
 		return null
 	return {"action": {"type": "ultimate", "player": p}, "score": v, "rank": v}
@@ -1028,7 +1056,21 @@ func _goal_value(c, p):
 	return v
 
 func _score_play(c, p, info, target, targets = []):
+	# Bribe: the card is scored as if its gold is paid whenever the purse can pay it (that is how it will be played).
+	# (thinking leaves the battle as it was, down to a key it did not have)
+	var paid = c.players[p].get("bribed")
+	c.players[p]["bribed"] = info.has("bribe") and SmallLands.purse(c, p) >= int(info["bribe"])
 	var v = _score_play_raw(c, p, info, target, targets)
+	# Tumble: once now and once more with the next card; the card before it tumbles too when this one lands.
+	if info.has("tumble"):
+		v += (1.5 if c.players[p]["mana"] > int(info["cost"]) else 1.0) * _score_list(c, p, info["tumble"], -1)
+	var line = c.players[p].get("line", [])
+	if not line.is_empty() and c.card(line[-1]).has("tumble"):
+		v += 0.8 * _score_list(c, p, c.card(line[-1])["tumble"], -1)
+	if paid == null:
+		c.players[p].erase("bribed")
+	else:
+		c.players[p]["bribed"] = paid
 	# Din: a card that would wake the Wyrm on you costs Nexus health and your two strongest units' attack.
 	if c.din_wakes(info["id"]):
 		v -= 8.0
@@ -1918,6 +1960,48 @@ func _score_op(c, p, e, target, depth, source):
 			return 1.5
 		"gain_gold":
 			return 0.2
+		# the eight small lands (src/engine/small_lands.gd)
+		"tumble":
+			# (the card being scored has not joined the line yet: its own Tumble comes after)
+			var line = c.players[p].get("line", [])
+			var fell = 0.0
+			for i in range(min(line.size(), max(1, _amount(c, p, e, target, "count")))):
+				fell += _score_list(c, p, c.card(line[-1 - i]).get("tumble", SmallLands.TUMBLE_ELSE), -1) if depth < 3 else 1.0
+			return fell
+		"overcharge":
+			return 4.0 if not c.players[p].get("ult", {}).has("toll") else 0.5
+		"charge_ultimate":
+			return 0.0 if c.players[p].get("ult", {}).get("used", false) else 0.06 * _amount(c, p, e, target)
+		"raise_guard":
+			return 1.0 if not c.players[1 - p].has("guard") else 0.0
+		"batter":
+			var bar = c.players[1 - p].get("guard", {})
+			if bar.is_empty() or int(bar.get("left", 0)) <= 0:
+				return 0.2
+			return 0.9 * _amount(c, p, e, target) + (6.0 if _amount(c, p, e, target) >= int(bar["left"]) else 0.0)
+		"steal_power":
+			return 5.0 if not c.players[1 - p]["powers"].is_empty() else (_score_list(c, p, e.get("otherwise", []), -1) if depth < 3 else 1.0)
+		"fill_purse":
+			return 0.12 * _amount(c, p, e, target)
+		"second_throne":
+			return 5.0 * float(w["safety"]) if not c.players[p].has("throne") else 0.0
+		"change_throne":
+			return 1.0 if c.players[p].has("throne") else 0.0
+		"heal_throne":
+			var other = c.players[p].get("throne", {})
+			return 0.0 if other.is_empty() else 0.4 * min(_amount(c, p, e, target), int(other["max"]) - int(other["nexus"]))
+		"rewrite":
+			return 2.0 if not c.players[1 - p if e.get("side", "own") == "enemy" else p]["hand"].is_empty() else 0.0
+		"climb":
+			return 2.0 if c.players[p]["deck"].any(func(id): return c.card(id).has("climbs")) else 0.0
+		"herd":
+			return 2.5
+		"boil_over":
+			return 2.0
+		"arm_nexus":
+			return 1.2 * _amount(c, p, e, target, "power") + (1.5 if e.has("keyword") else 0.0)
+		"nexus_strike":
+			return 0.8 * SmallLands.keep_power(c, p)
 	return 0.5
 
 # Removal on a small target is worth less to a patient style that saves it for threats.

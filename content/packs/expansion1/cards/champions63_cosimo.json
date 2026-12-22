@@ -1,0 +1,946 @@
+{
+  "schema_version": 1,
+  "cards": [
+    {
+      "id": "expansion1:cosimo",
+      "name": "Cosimo Marl",
+      "type": "unit",
+      "cost": 4,
+      "power": 5,
+      "health": 5,
+      "champion": true,
+      "keywords": [
+        "expansion1:bribe"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "bribed"
+            }
+          ]
+        }
+      ],
+      "text": "Bribe 6: When summoned: Stun the strongest enemy and draw 1. Level up: Pay 3 Bribes.",
+      "level_up": {
+        "counter": "bribes",
+        "at_least": 3,
+        "into": "expansion1:cosimo_2"
+      },
+      "subtypes": [
+        "pirate"
+      ],
+      "region": "Gallowmere",
+      "art": {
+        "motif": "eye",
+        "hue": 320
+      },
+      "bribe": 6
+    },
+    {
+      "id": "expansion1:cosimo_2",
+      "name": "Cosimo, a Friend to Everyone",
+      "type": "unit",
+      "cost": 4,
+      "power": 6,
+      "health": 6,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:bribe"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "bribed"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "bribed"
+            }
+          ]
+        }
+      ],
+      "text": "Bribe 6: When summoned: Stun the strongest enemy. When you pay a Bribe: Grant all allies +1|+1. Level up: Pay 7.",
+      "level_up": {
+        "counter": "bribes",
+        "at_least": 7,
+        "into": "expansion1:cosimo_3"
+      },
+      "subtypes": [
+        "pirate"
+      ],
+      "region": "Gallowmere",
+      "art": {
+        "motif": "eye",
+        "hue": 320
+      },
+      "bribe": 6
+    },
+    {
+      "id": "expansion1:cosimo_3",
+      "name": "Cosimo, Who Owns the City",
+      "type": "unit",
+      "cost": 4,
+      "power": 9,
+      "health": 8,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:bribe",
+        "spellshield"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "bribed"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
+            },
+            {
+              "op": "fill_purse",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "bribed"
+            }
+          ]
+        }
+      ],
+      "text": "When you pay a Bribe: Grant all allies +1|+1, deal 2 to all enemies and put 2 gold back in your purse.",
+      "subtypes": [
+        "pirate"
+      ],
+      "region": "Gallowmere",
+      "art": {
+        "motif": "eye",
+        "hue": 320
+      },
+      "bribe": 6
+    },
+    {
+      "id": "expansion1:alley_witness",
+      "name": "Alley Witness",
+      "type": "unit",
+      "cost": 1,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "expansion1:bribe"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "bribed"
+            }
+          ]
+        }
+      ],
+      "text": "Bribe 2: When summoned: Gain +2|+1.",
+      "bribe": 2,
+      "rarity": "common",
+      "region": "Gallowmere",
+      "subtypes": [
+        "pirate"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 320
+      }
+    },
+    {
+      "id": "expansion1:bought_watchman",
+      "name": "Bought Watchman",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "expansion1:bribe"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "weakest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "bribed"
+            }
+          ]
+        }
+      ],
+      "text": "Bribe 3: When summoned: Stun the weakest enemy.",
+      "bribe": 3,
+      "rarity": "common",
+      "region": "Gallowmere",
+      "subtypes": [
+        "pirate"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 320
+      }
+    },
+    {
+      "id": "expansion1:court_clerk",
+      "name": "Court Clerk",
+      "type": "unit",
+      "cost": 2,
+      "power": 3,
+      "health": 3,
+      "keywords": [
+        "expansion1:bribe"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "bribed"
+            }
+          ]
+        }
+      ],
+      "text": "Bribe 3: When summoned: Draw 1.",
+      "bribe": 3,
+      "rarity": "common",
+      "region": "Gallowmere",
+      "subtypes": [
+        "pirate"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 320
+      }
+    },
+    {
+      "id": "expansion1:sealed_envelope",
+      "name": "Sealed Envelope",
+      "type": "spell",
+      "cost": 1,
+      "speed": "burst",
+      "keywords": [
+        "expansion1:bribe"
+      ],
+      "effects": [
+        {
+          "op": "draw",
+          "amount": 1
+        },
+        {
+          "op": "draw",
+          "amount": 1,
+          "conditions": [
+            {
+              "type": "bribed"
+            }
+          ]
+        }
+      ],
+      "text": "Draw 1. Bribe 3: Draw 1 more.",
+      "bribe": 3,
+      "rarity": "common",
+      "region": "Gallowmere",
+      "art": {
+        "motif": "eye",
+        "hue": 320
+      }
+    },
+    {
+      "id": "expansion1:case_dismissed",
+      "name": "Case Dismissed",
+      "type": "spell",
+      "cost": 3,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "keywords": [
+        "expansion1:bribe"
+      ],
+      "effects": [
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 3,
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "bribed"
+              }
+            }
+          ]
+        },
+        {
+          "op": "kill",
+          "target": "chosen",
+          "conditions": [
+            {
+              "type": "bribed"
+            }
+          ]
+        }
+      ],
+      "text": "Deal 3 to an enemy. Bribe 6: Kill it instead.",
+      "bribe": 6,
+      "rarity": "rare",
+      "region": "Gallowmere",
+      "art": {
+        "motif": "eye",
+        "hue": 320
+      }
+    },
+    {
+      "id": "expansion1:hired_blades",
+      "name": "Hired Blades",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "expansion1:bribe"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "self",
+              "keyword": "quick_attack",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "bribed"
+            }
+          ]
+        }
+      ],
+      "text": "Bribe 5: When summoned: Gain +2|+2 and Quick Attack.",
+      "bribe": 5,
+      "rarity": "common",
+      "region": "Gallowmere",
+      "subtypes": [
+        "pirate"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 320
+      }
+    },
+    {
+      "id": "expansion1:the_back_room",
+      "name": "The Back Room",
+      "type": "landmark",
+      "cost": 2,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "fill_purse",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "bribed"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Put 2 gold in your purse. When you pay a Bribe: Draw 1.",
+      "rarity": "rare",
+      "region": "Gallowmere",
+      "art": {
+        "motif": "eye",
+        "hue": 320
+      }
+    },
+    {
+      "id": "expansion1:turncoat_captain",
+      "name": "Turncoat Captain",
+      "type": "unit",
+      "cost": 4,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "expansion1:bribe"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "steal_unit",
+              "target": "weakest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "bribed"
+            }
+          ]
+        }
+      ],
+      "text": "Bribe 8: When summoned: Seize the weakest enemy.",
+      "bribe": 8,
+      "rarity": "epic",
+      "region": "Gallowmere",
+      "subtypes": [
+        "soldier"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 320
+      }
+    },
+    {
+      "id": "expansion1:name_your_price",
+      "name": "Name Your Price",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "keywords": [
+        "expansion1:bribe"
+      ],
+      "effects": [
+        {
+          "op": "stun",
+          "target": "chosen"
+        },
+        {
+          "op": "damage",
+          "target": "chosen",
+          "amount": 4,
+          "conditions": [
+            {
+              "type": "bribed"
+            }
+          ]
+        }
+      ],
+      "text": "Stun an enemy. Bribe 5: Deal 4 to it.",
+      "champion_spell_of": "expansion1:cosimo",
+      "bribe": 5,
+      "rarity": "epic",
+      "region": "Gallowmere",
+      "art": {
+        "motif": "eye",
+        "hue": 320
+      }
+    },
+    {
+      "id": "expansion1:purse_carrier",
+      "name": "Purse Carrier",
+      "type": "unit",
+      "cost": 1,
+      "power": 3,
+      "health": 2,
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "fill_purse",
+              "amount": 4
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Put 4 gold in your purse.",
+      "rarity": "common",
+      "region": "Gallowmere",
+      "subtypes": [
+        "pirate"
+      ],
+      "support_of": "expansion1:champ_cosimo",
+      "art": {
+        "motif": "eye",
+        "hue": 320
+      }
+    },
+    {
+      "id": "expansion1:quiet_neighbour",
+      "name": "Quiet Neighbour",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 4,
+      "keywords": [
+        "expansion1:bribe"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "bribed"
+            }
+          ]
+        }
+      ],
+      "text": "Bribe 3: When summoned: Grant all allies +0|+1.",
+      "bribe": 3,
+      "rarity": "common",
+      "region": "Gallowmere",
+      "subtypes": [
+        "pirate"
+      ],
+      "support_of": "expansion1:champ_cosimo",
+      "art": {
+        "motif": "eye",
+        "hue": 320
+      }
+    },
+    {
+      "id": "expansion1:lost_evidence",
+      "name": "Lost Evidence",
+      "type": "spell",
+      "cost": 2,
+      "speed": "fast",
+      "target": "enemy_unit",
+      "keywords": [
+        "expansion1:bribe"
+      ],
+      "effects": [
+        {
+          "op": "silence",
+          "target": "chosen"
+        },
+        {
+          "op": "stun",
+          "target": "chosen",
+          "conditions": [
+            {
+              "type": "bribed"
+            }
+          ]
+        }
+      ],
+      "text": "Silence an enemy. Bribe 4: Stun it too.",
+      "bribe": 4,
+      "rarity": "common",
+      "region": "Gallowmere",
+      "support_of": "expansion1:champ_cosimo",
+      "art": {
+        "motif": "eye",
+        "hue": 320
+      }
+    },
+    {
+      "id": "expansion1:the_go_between",
+      "name": "The Go-Between",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "abilities": [
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "bribed"
+            }
+          ]
+        }
+      ],
+      "text": "When you pay a Bribe: I get +2|+1.",
+      "rarity": "rare",
+      "region": "Gallowmere",
+      "subtypes": [
+        "pirate"
+      ],
+      "support_of": "expansion1:champ_cosimo",
+      "art": {
+        "motif": "eye",
+        "hue": 320
+      }
+    },
+    {
+      "id": "expansion1:fines_and_fees",
+      "name": "Fines and Fees",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "effects": [
+        {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 1
+        },
+        {
+          "op": "fill_purse",
+          "amount": 5
+        }
+      ],
+      "text": "Deal 1 to all enemies. Put 5 gold in your purse.",
+      "rarity": "common",
+      "region": "Gallowmere",
+      "support_of": "expansion1:champ_cosimo",
+      "art": {
+        "motif": "eye",
+        "hue": 320
+      }
+    },
+    {
+      "id": "expansion1:chief_gaoler",
+      "name": "Chief Gaoler",
+      "type": "unit",
+      "cost": 5,
+      "power": 4,
+      "health": 5,
+      "keywords": [
+        "expansion1:bribe",
+        "tough"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "capture",
+              "target": "strongest_enemy",
+              "holder": "self"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "bribed"
+            }
+          ]
+        }
+      ],
+      "text": "Bribe 7: When summoned: Capture the strongest enemy.",
+      "bribe": 7,
+      "rarity": "epic",
+      "region": "Gallowmere",
+      "subtypes": [
+        "pirate"
+      ],
+      "support_of": "expansion1:champ_cosimo",
+      "art": {
+        "motif": "eye",
+        "hue": 320
+      }
+    },
+    {
+      "id": "expansion1:the_poor_box",
+      "name": "The Poor Box",
+      "type": "landmark",
+      "cost": 1,
+      "abilities": [
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "fill_purse",
+              "amount": 3
+            },
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        }
+      ],
+      "text": "Round Start: Put 3 gold in your purse and grant your weakest ally +1|+1.",
+      "rarity": "common",
+      "region": "Gallowmere",
+      "support_of": "expansion1:champ_cosimo",
+      "art": {
+        "motif": "eye",
+        "hue": 320
+      }
+    },
+    {
+      "id": "expansion1:honest_mistake",
+      "name": "Honest Sergeant",
+      "type": "unit",
+      "cost": 3,
+      "power": 3,
+      "health": 4,
+      "keywords": [
+        "expansion1:bribe"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "bribed"
+            }
+          ]
+        }
+      ],
+      "text": "Bribe 5: When summoned: Deal 2 to all enemies.",
+      "bribe": 5,
+      "rarity": "rare",
+      "region": "Gallowmere",
+      "subtypes": [
+        "soldier"
+      ],
+      "support_of": "expansion1:champ_cosimo",
+      "art": {
+        "motif": "eye",
+        "hue": 320
+      }
+    },
+    {
+      "id": "expansion1:the_grand_jury",
+      "name": "The Grand Jury",
+      "type": "unit",
+      "cost": 7,
+      "power": 5,
+      "health": 7,
+      "keywords": [
+        "expansion1:bribe"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "kill",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "kill",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "bribed"
+            }
+          ]
+        }
+      ],
+      "text": "Bribe 12: When summoned: Kill the 2 strongest enemies.",
+      "own_big_unit": true,
+      "bribe": 12,
+      "rarity": "epic",
+      "region": "Gallowmere",
+      "subtypes": [
+        "pirate"
+      ],
+      "support_of": "expansion1:champ_cosimo",
+      "art": {
+        "motif": "eye",
+        "hue": 320
+      }
+    },
+    {
+      "id": "expansion1:tavern_informer",
+      "name": "Tavern Informer",
+      "type": "unit",
+      "cost": 2,
+      "power": 2,
+      "health": 2,
+      "keywords": [
+        "expansion1:bribe"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "self",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "bribed"
+            }
+          ]
+        }
+      ],
+      "text": "Bribe 3: When summoned: Gain +1|+1 and draw 1.",
+      "bribe": 3,
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Gallowmere",
+      "subtypes": [
+        "pirate"
+      ],
+      "art": {
+        "motif": "eye",
+        "hue": 320
+      }
+    },
+    {
+      "id": "expansion1:grease_the_wheels",
+      "name": "Grease the Wheels",
+      "type": "spell",
+      "cost": 2,
+      "speed": "slow",
+      "target": "ally_unit",
+      "keywords": [
+        "expansion1:bribe"
+      ],
+      "effects": [
+        {
+          "op": "buff",
+          "target": "chosen",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent"
+        },
+        {
+          "op": "buff",
+          "target": "random_ally",
+          "power": 2,
+          "health": 2,
+          "duration": "permanent",
+          "conditions": [
+            {
+              "type": "bribed"
+            }
+          ]
+        }
+      ],
+      "text": "Grant an ally +2|+2. Bribe 4: And another random ally.",
+      "bribe": 4,
+      "reward_pool": true,
+      "rarity": "common",
+      "region": "Gallowmere",
+      "art": {
+        "motif": "eye",
+        "hue": 320
+      }
+    }
+  ]
+}

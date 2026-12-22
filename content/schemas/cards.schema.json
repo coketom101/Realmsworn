@@ -134,7 +134,9 @@
             "top_card_type",
             "holds_regalia",
             "played_from_edge",
-            "surged"
+            "surged",
+            "bribed",
+            "on_throne"
           ]
         },
         "keyword": {
@@ -232,6 +234,12 @@
             "frostbitten",
             "stunned"
           ]
+        },
+        "seat": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2,
+          "description": "on_throne: 1 is your own Nexus, 2 the second throne"
         }
       },
       "allOf": [
@@ -575,7 +583,23 @@
             "swell",
             "iterate",
             "throw_equipment",
-            "equip_from_hand"
+            "equip_from_hand",
+            "tumble",
+            "overcharge",
+            "charge_ultimate",
+            "raise_guard",
+            "batter",
+            "steal_power",
+            "fill_purse",
+            "second_throne",
+            "change_throne",
+            "heal_throne",
+            "rewrite",
+            "climb",
+            "herd",
+            "boil_over",
+            "arm_nexus",
+            "nexus_strike"
           ]
         },
         "target": {
@@ -1034,6 +1058,48 @@
         },
         "improve_health": {
           "$ref": "#/$defs/value"
+        },
+        "toll": {
+          "$ref": "#/$defs/value",
+          "description": "overcharge: Nexus health every use after the first costs"
+        },
+        "percent": {
+          "$ref": "#/$defs/value",
+          "description": "second_throne: its health, in percent of your Nexus's maximum"
+        },
+        "rewrite": {
+          "enum": [
+            "bigger",
+            "wider",
+            "again",
+            "bigger_or_wider",
+            "any",
+            "smaller"
+          ],
+          "description": "rewrite: what can happen to the card"
+        },
+        "ask": {
+          "type": "boolean",
+          "description": "rewrite: you choose among up to three rewritten cards"
+        },
+        "newest": {
+          "type": "boolean",
+          "description": "rewrite: only the newest card in hand; tumble: starts with the newest card itself"
+        },
+        "raise": {
+          "type": "boolean",
+          "description": "heal_throne: a fallen throne stands again"
+        },
+        "same": {
+          "type": "boolean",
+          "description": "herd: the card of the event (the beast that just died) instead of card"
+        },
+        "otherwise": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/effect"
+          },
+          "description": "steal_power: when the enemy has no power to take"
         }
       },
       "allOf": [
@@ -1103,7 +1169,12 @@
                   "forge",
                   "foresee",
                   "gain_gold",
-                  "execute"
+                  "execute",
+                  "charge_ultimate",
+                  "raise_guard",
+                  "batter",
+                  "fill_purse",
+                  "heal_throne"
                 ]
               }
             }
@@ -1356,7 +1427,17 @@
             "enemy_nexus_damaged",
             "nexus_overheals",
             "you_invert",
-            "ally_throws"
+            "ally_throws",
+            "card_tumbles",
+            "ultimate_used",
+            "guard_broken",
+            "throne_changed",
+            "throne_falls",
+            "card_rewritten",
+            "beast_bursts",
+            "card_shuffled_in",
+            "on_calm",
+            "nexus_strikes_unit"
           ]
         },
         "conditions": {
@@ -1736,6 +1817,60 @@
         "target_subtype": {
           "type": "string",
           "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "tumble": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/effect"
+          },
+          "description": "Tumble: happens when the card is played and once more when the next card is played this round"
+        },
+        "bribe": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 99,
+          "description": "Bribe: adventure gold paid on top when you play it (condition bribed)"
+        },
+        "climbs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20,
+          "description": "Climb: cards it moves up your deck each Round Start"
+        },
+        "thrones": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 99,
+          "description": "Two Thrones: a deck with this card starts the battle with a second Nexus, this many percent of the first"
+        },
+        "climb_growth": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9
+          },
+          "description": "Climb: [Power, Health] it gains each time (default 1, 1)"
+        },
+        "calms": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "power": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9
+            },
+            "health": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9
+            }
+          },
+          "description": "The champion goes back to its first form at Round End and keeps this much for each form it had climbed"
         }
       },
       "allOf": [
@@ -2135,6 +2270,18 @@
             },
             "every": {
               "$ref": "#/$defs/value"
+            },
+            "copies_in_deck": {
+              "$ref": "#/$defs/id"
+            },
+            "nexus_power": {
+              "const": true
+            },
+            "purse": {
+              "const": true
+            },
+            "other_throne": {
+              "const": true
             }
           },
           "additionalProperties": false
@@ -2347,6 +2494,26 @@
         "half_of": {
           "type": "string",
           "description": "Optional. The card half of this relic id: rides on every copy of its champion's card for the run (tools/relic_halves.py)."
+        },
+        "rewrite": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "numbers": {
+              "type": "integer",
+              "minimum": -3,
+              "maximum": 5
+            },
+            "targets": {
+              "enum": [
+                "all"
+              ]
+            },
+            "again": {
+              "type": "boolean"
+            }
+          },
+          "description": "The card's own effects and words change (src/engine/card_rewrite.gd)"
         }
       }
     }

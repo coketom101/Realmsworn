@@ -246,6 +246,9 @@ func test_regions_and_named_ground():
 	var n = _battles(run)[0].duplicate(true)
 	n["enemy"]["battlefield"] = "thin_ice"
 	check(run.battlefield_for(n) == "thin_ice", "a stop can name its own")
+	n["enemy"]["giant"] = "any"
+	check(run.battlefield_for(n) == "", "a giant boss is battlefield enough")
+	n["enemy"].erase("giant")
 	n["enemy"]["battlefield"] = "none"
 	check(run.battlefield_for(n) == "", "or have none")
 	completed = true

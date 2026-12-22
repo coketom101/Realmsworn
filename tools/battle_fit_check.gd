@@ -49,6 +49,9 @@ func _put(i):
 		var Giants = load("res://src/adventure/giants.gd")
 		load("res://src/engine/giant.gd").setup(ui.game.players[ui.FOE], {"giant": Giants.config(Giants.giant("karghul"))})
 		ui.game.players[ui.FOE]["giant"]["aim"] = 2
+	if OS.get_cmdline_user_args().has("ground"):   # a living battlefield: three lanes, its chip on the bar
+		var Battlefield = load("res://src/engine/battlefield.gd")
+		Battlefield.setup(ui.game, Battlefield.config("broken_elements"))
 	if OS.get_cmdline_user_args().has("golden"):   # a golden foe's chip in the bar
 		ui.game.flee_round = 3
 	if OS.get_cmdline_user_args().has("lands"):   # second thrones, Nexuses that fight, a Bribe in hand and a row of Dominoes (src/ui/small_lands_ui.gd)

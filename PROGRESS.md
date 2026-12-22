@@ -5779,7 +5779,7 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
   to regions; the board always shows what each lane becomes next round.
 - You choose the lane: drag an attacker into it, or pick the unit and tap the lane. The AI (yours in sims, the enemy in
   the game) picks lanes and blocks with the ground in its sums.
-- Never together with a Portent, in the guided adventure, in event fights, against the Hunter or at the bosses of
+- Never together with a Portent, in the guided adventure, in event fights, against the Hunter or a giant boss, or at the bosses of
   1- and 2-star roads. Rules src/engine/battlefield.gd, the roll src/adventure/living_ground.gd, the look
   src/ui/battlefield_view.gd.
 - Pictures are crops of paintings the game already had, so no art money was spent. Idle frame time with the ground on

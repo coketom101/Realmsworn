@@ -5,8 +5,8 @@ extends RefCounted
 # one on top (one thing to think about per battle), so turning portents off leaves more living battlefields.
 # A run gets them only when it started with state["living_ground"] (main.start_adventure, setting "living_ground", the
 # real game or main.ground_live), so tests, tools and sims stay as they were unless they ask (simulate_adventure.gd
-# `ground`). Never in guided runs, event fights, at the bosses of 1- and 2-star roads or in adventures with
-# "battlefields": false; a stop can name its own with enemy "battlefield" (a battlefield id, or "none").
+# `ground`). Never in guided runs, event fights, against giant bosses, at the bosses of 1- and 2-star roads or in
+# adventures with "battlefields": false; a stop can name its own with enemy "battlefield" (a battlefield id, or "none").
 const Rng = preload("res://src/engine/rng.gd")
 const Battlefield = preload("res://src/engine/battlefield.gd")
 const Portents = preload("res://src/adventure/portents.gd")
@@ -38,6 +38,8 @@ static func for_stop(run, n) -> String:
 		return ""
 	var adv = run.adventure()
 	if not adv.get("battlefields", true):
+		return ""
+	if str(n.get("enemy", {}).get("giant", NONE)) != NONE:   # a giant boss is the battlefield (src/adventure/giants.gd)
 		return ""
 	if n.get("enemy", {}).has("battlefield"):
 		var named = str(n["enemy"]["battlefield"])

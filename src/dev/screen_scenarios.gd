@@ -1700,6 +1700,8 @@ func screenshot_setup(scenario):
 				ui.start_game("base:enc_hours", 7)
 				ui.game.apply({"type": "mulligan", "player": ui.ME, "indices": []})
 				ui._advance()
+		"run_story", "run_story_lost", "run_story_long", "run_story_history":
+			_story_run(scenario)
 		"run_recap", "run_history":
 			ui.saves.delete_run(ui.PROFILE)
 			ui.start_adventure("base:adv_ashen_road", "base:champ_veyra", 317)
@@ -1889,3 +1891,58 @@ func _ground_table(scenario):
 	elif scenario != "ground_battle":
 		ui._on_select_all()
 	ui._refresh()
+
+# A finished run with a whole road behind it, for the end page's story (src/ui/story_page.gd): the adventure's own
+# stops, foes and cards, with made-up numbers. _long: a late run with a big deck and many battles; _history: the same
+# story opened in Battles > Runs.
+func _story_run(scenario: String):
+	var RunStory = Main.RunStory
+	ui.saves.delete_run(ui.PROFILE)
+	ui.run_history.clear()
+	var champ = "base:champ_veyra"
+	ui.start_adventure("base:adv_frostmere" if scenario == "run_story_long" else "base:adv_ashen_road", champ, 317)
+	var st = ui.run.state
+	var lost = scenario == "run_story_lost"
+	var stops = ui.run.adventure()["nodes"].filter(func(n): return n.get("type", "") in ["encounter", "elite", "boss"] and not n.has("secret"))
+	var finals = stops.filter(func(n): return n["type"] == "boss")
+	stops = stops.slice(0, 26 if scenario == "run_story_long" else 9)
+	stops.erase(finals[-1])
+	stops.append(finals[-1])
+	var mine = st["deck"].map(func(id): return ui.db.base_of(id))
+	var health = [20, 20, 17, 12, 15, 9, 16, 19, 6, 14]
+	for i in range(stops.size()):
+		var n = stops[i]
+		var foe = n.get("enemy", {})
+		var cards = Array(foe["cards"]) if foe.has("cards") else ui.db.deck_list(str(foe.get("deck", ""))) if ui.db.decks.has(str(foe.get("deck", ""))) else []
+		var last = i == stops.size() - 1
+		var units = cards.map(func(id): return ui.db.base_of(id)).filter(func(id): return ui.db.cards.has(id) and ui.db.cards[id].get("type", "") == "unit")
+		units.sort_custom(func(a, b): return [1 if ui.db.cards[a].get("champion", false) else 0, int(ui.db.cards[a]["cost"])] > [1 if ui.db.cards[b].get("champion", false) else 0, int(ui.db.cards[b]["cost"])])
+		var left = 0 if lost and last else health[i % health.size()]
+		var hurt = left < 17
+		Main.RunRecap.add_battle(st, {"name": n["name"], "type": {"encounter": "normal"}.get(n["type"], n["type"]), "won": not (lost and last), "rounds": 4 + (i * 3) % 6,
+			"dealt": 20 + i * 5, "taken": 20 - left if hurt else 0, "best_hit": 6 + i, "cards": 12, "spells": 3, "kills": 5 + i % 4, "levelups": 1 if i % 2 == 0 else 0,
+			"plays": {mine[0]: 1, mine[3]: 2, mine[6]: 1}, "left": left, "max": 24, "low": max(0, left - (i % 3) * 2) if hurt else -1, "foe_left": 5 if lost and last else 0, "foe_max": 40,
+			"foe": units[0] if not units.is_empty() else "", "how": "nexus", "breaks": 2 if last and not lost else 0, "ults": 1 if i == 4 else 0, "ult": "Red Tide", "ult_card": "base:open_vein",
+			"form": str(ui.db.cards[mine[0]].get("level_up", {}).get("into", "")) if i % 2 == 0 else "",
+			"turn": {"round": 4 + i % 3, "dmg": 9 + i * 3, "kills": i % 4, "levels": 0, "ultimates": 0, "breaks": 0, "cards": [mine[3], mine[7], mine[10]], "form": "", "score": 10.0 + i * 3}})
+		if i == 1:
+			ui.run._add_support("base:champ_orla", 2)
+		if i == 2:
+			var great = ui.db.powers.keys().filter(func(id): return ui.db.powers[id].get("rarity", "") == "legendary" and ui.db.powers[id].get("universal", false))
+			ui.run._add_power(great[3])
+		if i == 3:
+			RunStory.note(st, "golden")
+		if i == 5:
+			RunStory.note(st, "trial")
+	for id in ui.db.cards.keys().filter(func(c): return ui.db.cards[c].get("reward_pool", false)).slice(0, 24 if scenario == "run_story_long" else 6):
+		ui.run._add_card(id)
+	st["stats"]["wins"] = stops.size() - (1 if lost else 0)
+	st["play_ms"] = 3100000
+	st["status"] = "lost" if lost else "won"
+	st["xp"] = 340 if lost else 1400
+	ui.show_run()
+	if scenario == "run_story_history":
+		ui.end_run()
+		ui.menus.battles_tab = "runs"
+		ui.menus.show_battles()
+		ui.menus.run_history_screen.toggle(int(ui.run_history.runs[0]["time"]))

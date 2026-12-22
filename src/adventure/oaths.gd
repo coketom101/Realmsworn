@@ -8,6 +8,7 @@ extends RefCounted
 # state["oaths"] = {oath id: {"wins": n, "state": "sworn" | "kept" | "broken"}} (JSON-safe). One Oath is sworn at a
 # time, and an Oath sworn once in a run (kept or broken) is not offered again.
 const IntroFeatures = preload("res://src/progression/intro_features.gd")
+const RunStory = preload("res://src/progression/run_story.gd")   # moments for the run's end page
 const POOL = "oaths"   # reward pool name ({"choose": "power", "pool": "oaths"})
 const OFFER = 2        # Oaths on one offer (you may always skip)
 
@@ -73,6 +74,7 @@ static func on_win(run) -> String:
 	if at >= 0 and run.db.powers.has(vow):
 		run.state["powers"][at] = vow
 		run._power_bonus(run.db.powers[vow].get("on_gain", {}))
+		RunStory.note(run.state, "oath_kept", {"name": str(run.db.powers[id]["name"])}, "power:" + str(id))
 		run._log("Oath kept: %s becomes %s" % [run.db.powers[id]["name"], run.db.powers[vow]["name"]])
 		return vow
 	return ""
@@ -83,6 +85,7 @@ static func on_loss(run):
 	if id == "":
 		return
 	run.state["oaths"][id]["state"] = "broken"
+	RunStory.note(run.state, "oath_broken", {"name": str(run.db.powers[id]["name"])}, "power:" + str(id))
 	run._log("Oath broken: %s stays for the rest of the adventure" % run.db.powers[id]["name"])
 
 # "1 of 3 wins", "broken" or "" (not an Oath of this run), for the run panel and reward cards.

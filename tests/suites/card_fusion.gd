@@ -7,6 +7,7 @@ const AdventureRun = preload("res://src/adventure/adventure_run.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
 const SaveSystem = preload("res://src/save/save_system.gd")
 const BattleFreeze = preload("res://src/save/battle_freeze.gd")
+const RunStory = preload("res://src/progression/run_story.gd")
 const ADV = "base:adv_ashen_road"
 const CHAMP = "base:champ_veyra"
 
@@ -135,6 +136,9 @@ func test_the_camp_pairs_copies():
 	check(deck.count(id) == 2 and deck.count("base:recruit") == 1 and not deck.has("base:bolt") and deck.size() == size - 2, "the deck holds them")
 	check(run.state["completed"].has(run.state["position"]) and run.state["status"] == "map", "the camp's time is spent")
 	check(CampFusion.fuse(run, "base:recruit", "base:brute") == "", "nothing fuses off the camp")
+	var told = RunStory.moments(run.state, db).filter(func(m): return m["k"] == "fusion")
+	check(told.size() == 1 and told[0]["title"] == db.cards[id]["name"] and told[0]["text"].contains(db.cards["base:bolt"]["name"]), "the run's story tells it (%s)" % str(told))
+	check(RunStory.final_deck(run.state, db).any(func(c): return c["id"] == id and c["n"] == 2 and c["new"]), "and shows it as a new card of the final deck")
 	# saved and loaded
 	var loaded = AdventureRun.new(db, _saved(run.state))
 	check(loaded.state["deck"] == deck and db.cards[deck[0]]["type"] == "unit", "a save keeps the fused cards")

@@ -29,6 +29,7 @@ const Stories = preload("res://src/adventure/stories.gd")
 const Fusion = preload("res://src/engine/fusion.gd")   # cards fused at the camp (src/adventure/camp_fusion.gd)
 const Gilded = preload("res://src/adventure/gilded.gd")   # gilded cards and golden foes
 const Grudges = preload("res://src/adventure/grudges.gd")
+const RunStory = preload("res://src/progression/run_story.gd")   # moments for the run's end page: RunStory.note
 const GirlfriendMode = preload("res://src/progression/girlfriend_mode.gd")
 const RelicRanks = preload("res://src/progression/relic_ranks.gd")
 const Portents = preload("res://src/adventure/portents.gd")
@@ -1795,6 +1796,7 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 				state["stats"]["bosses_won"] = int(state["stats"].get("bosses_won", 0)) + 1
 				if won_node.has("secret"):
 					state["secret_bosses"] = state.get("secret_bosses", []) + [won_node["id"]]
+					RunStory.note(state, "secret_boss")
 	state["nexus"] = clamp(nexus_left, 1, state["max_nexus"])
 	state["stats"]["wins"] += 1
 	if purse_left != null:
@@ -1803,6 +1805,7 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 	state.erase("fell_to")   # a loss before a revive no longer counts
 	if Grudges.won(self, won_node):
 		_log("Grudge settled: " + str(won_node.get("name", "")))
+		RunStory.note(state, "grudge")
 	MapHunter.on_win(state, won_node)   # an elite or boss win gains you a stop on the Hunter
 	Oaths.on_win(self)   # a sworn Oath counts the win and turns into its Vow at the last one
 	_quest_relics(was_flawless, won_node.get("type", "") if won_node != null and typeof(state.get("fight")) != TYPE_DICTIONARY else "")
@@ -1823,6 +1826,7 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 		state["stats"]["gold_earned"] += tg
 		state["stats"]["trials_won"] = int(state["stats"].get("trials_won", 0)) + 1
 		_log("Trial won: %d gold" % tg)
+		RunStory.note(state, "trial")
 		state.erase("trial")
 	if int(flawless_gold) > 0:
 		state["gold"] += int(flawless_gold)
@@ -2030,6 +2034,7 @@ func _claim_loot(id):
 	var claimed = state.get("loot_claimed", [])
 	if not claimed.has(id):
 		claimed.append(id)
+		RunStory.note(state, "treasure", {"name": str(db.cards.get(id, {}).get("name", id))}, "card:" + str(id))
 	state["loot_claimed"] = claimed
 
 # Treasury cards (state "treasury", copied from the profile at run start) sometimes take the last slot of a card offer.
@@ -2058,6 +2063,7 @@ func use_revive():
 	state["status"] = "combat"
 	state["combat"] = {"seed": rng.next_int(0x7fffffff), "history": [], "rules": CombatRules.RULES}   # frozen: a resumed battle replays under its own rules
 	_log("Revived: retrying " + current_node().get("name", "the battle"))
+	RunStory.note(state, "revive")
 	_sync_rng()
 	return true
 
@@ -2154,6 +2160,7 @@ func _add_support(champ_id, copies, items = []):
 				break
 		_join_deck(id)
 	state["supports"] = state.get("supports", []) + [champ_id]
+	RunStory.note(state, "support", {"name": str(db.champions[champ_id].get("name", ""))}, "card:" + str(champ_card))
 	_log("Support champion joined: " + db.champions[champ_id]["name"])
 
 # Support champions arrive armed: `per_card` random items (from the item pool, by rarity weight) on each of their
@@ -3015,6 +3022,7 @@ func choose_reward(index):
 		elif offer["kind"] == "relic":
 			state["relics_found"].append(id)
 			_log("Found relic: " + db.relics[id]["name"])
+			RunStory.note(state, "relic", {"name": db.relics[id]["name"], "text": str(db.relics[id].get("text", ""))}, "relic:" + str(id))
 		else:
 			_add_power(id)
 	_after_offer(offer)
@@ -3048,6 +3056,7 @@ func recruit_elite() -> bool:
 	state["stats"]["cards_added"] += 1
 	state["stats"]["recruited"] = int(state["stats"].get("recruited", 0)) + 1
 	state["recruits"] = state.get("recruits", []) + [{"unit": r["unit"], "card": id, "name": r["name"], "power": r["power"]}]
+	RunStory.note(state, "recruit", {"name": db.cards[id]["name"]}, "card:" + str(r["unit"]))
 	_log("Recruited: %s of %s" % [db.cards[id]["name"], r["name"]])
 	_after_offer(offer)
 	return true
@@ -3261,6 +3270,8 @@ func _add_power(power_id):
 	state["stats"]["powers_gained"] += 1
 	var copies = power_copies(power_id)
 	_log("Gained power: " + p.get("name", power_id) + ("" if copies < 2 else " (x%d)" % copies))
+	if str(p.get("rarity", "")) == "legendary" and copies < 2:
+		RunStory.note(state, "power", {"name": str(p.get("name", power_id)), "text": str(p.get("text", ""))}, "power:" + str(power_id))
 	_power_bonus(p.get("on_gain", {}))
 	Oaths.swear(self, power_id)   # only Oaths (src/adventure/oaths.gd)
 

@@ -8,6 +8,7 @@ extends RefCounted
 # which keeps at least AdventureRun.MIN_DECK cards. It takes the camp's time, as resting, training and scouting do.
 # Fused cards, treasures and the cards in Fusion.ODD can't be fused.
 const Fusion = preload("res://src/engine/fusion.gd")
+const RunStory = preload("res://src/progression/run_story.gd")
 
 static func can(run) -> bool:
 	return run.can_train() and not partners_exist(run).is_empty()
@@ -116,5 +117,6 @@ static func fuse(run, a, b) -> String:
 	run.state["deck"] = out
 	run.state["stats"]["fused"] = int(run.state["stats"].get("fused", 0)) + 1
 	run._log("Fused %s and %s into %s" % [run.db.cards[p["lead"]]["name"], run.db.cards[p["part"]]["name"], run.db.cards[p["id"]]["name"]])
+	RunStory.note(run.state, "fusion", {"name": run.db.cards[p["id"]]["name"], "a": run.db.cards[p["lead"]]["name"], "b": run.db.cards[p["part"]]["name"]}, "card:" + p["lead"])
 	run._finish_node()
 	return p["id"]

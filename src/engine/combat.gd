@@ -9,6 +9,7 @@ const BossGuard = preload("res://src/engine/boss_guard.gd")
 const Giant = preload("res://src/engine/giant.gd")
 const Timing = preload("res://src/engine/timing.gd")
 const Battlefield = preload("res://src/engine/battlefield.gd")
+const BattleTale = preload("res://src/engine/battle_tale.gd")
 const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
 const PowerDials = preload("res://src/engine/power_dials.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
@@ -40,6 +41,7 @@ var history = []        # applied actions, for replay
 var log_lines = []
 var first_attacker = 0  # who has the attack token in round 1 (0 you, 1 the enemy); it alternates after
 var fx = []              # what happened, for the UI's animations: {t: play|cast|strike, ...}; not game state
+var tale = null         # what the battle's story needs (battle_tale.gd), for the run's end page; null on look-ahead copies
 var error = ""
 var max_effect_steps = 500
 var _resolving = false
@@ -148,6 +150,7 @@ func clone():
 # config "power_fantasy": a Power Fantasy level id (see power_fantasy.gd); a side's "power" block overrides its numbers.
 func setup(config):
 	players = []
+	tale = BattleTale.new()
 	for side in ["player", "enemy"]:
 		var s = config[side]
 		var deck = s["cards"].duplicate() if s.has("cards") else db.deck_list(s["deck"])
@@ -1163,6 +1166,8 @@ func _recap_play(p, id):
 	if not players[p]["plays"].has(base):
 		_count(p, "different_cards", 1)   # Exhibit (63 new champions batch 3): different cards played this battle
 	players[p]["plays"][base] = int(players[p]["plays"].get(base, 0)) + 1
+	if tale != null:
+		tale.played(self, p, base)
 
 func _cast(item):
 	var c = card(item["card"])
@@ -2902,6 +2907,8 @@ func damage_nexus(p, amount, noncombat = true):
 	if dealt > 0:
 		# the biggest single hit on this Nexus (run recaps, src/progression/run_recap.gd)
 		players[p]["biggest_hit"] = max(int(players[p].get("biggest_hit", 0)), dealt)
+		if tale != null:
+			tale.hit(self, p, dealt)
 		# Spite: each hit is an event for the side that took it (counters nexus_hits, nexus_hits_round).
 		_count(p, "nexus_hits", 1)
 		_count(p, "nexus_hits_round", 1)
@@ -3234,6 +3241,8 @@ func won_duel(p, uid):
 
 func _count(p, key, n):
 	players[p]["counters"][key] = players[p]["counters"].get(key, 0) + n
+	if tale != null and BattleTale.COUNTS.has(key):
+		tale.count(self, p, key, n)
 
 # Trigger counter_added (op add_counter going up; Null's Void Shards): event_counter, amount, event_from, event_to.
 # Value {"counter_steps": name, "every": N} reads how many multiples of N it passed.
@@ -3759,6 +3768,8 @@ func _level_up(u, into, path = ""):
 		if str(one["id"]) == path:
 			path_name = str(one.get("name", path))
 	fx.append({"t": "level_up", "uid": u["uid"], "p": u["owner"], "card": into, "from": from_card, "path": path, "path_name": path_name})
+	if tale != null:
+		tale.levelled(self, u["owner"], into)
 	_count(u["owner"], "champion_levelups", 1)
 	_broadcast(u["owner"], "champion_levels_up", {"event_unit": u["uid"], "path": path})
 

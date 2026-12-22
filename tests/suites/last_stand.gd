@@ -264,3 +264,35 @@ func test_what_the_battle_shows():
 	pass_round(gm)
 	check("last stand fell" in TableMoments.result_of(gm, 0)["line"], "the result says it fell")
 	completed = true
+
+# Through the game itself: the battle freezes it, a fallen stand reaches the defeat page, and the retry has none.
+func test_a_lost_run_battle_from_start_to_defeat_page():
+	var ui = make_ui(3)
+	ui.last_stand_live = true
+	ui.profile["settings"]["enemy_pace"] = "instant"
+	ui.start_adventure("base:adv_ashen_road", "base:champ_veyra", 81)
+	var run = ui.run
+	for n in run.adventure()["nodes"]:
+		if n.get("type", "") == "encounter":
+			run.state["node"] = n["id"]
+			break
+	run.state["status"] = "combat"
+	run.state["revives"] = 1
+	run.state["combat"] = {"seed": 3, "history": [], "rules": Combat.RULES}
+	ui.start_run_battle()
+	check(run.state["combat"]["last_stand"] and LastStand.state(ui.game, ui.ME) == "ready", "the battle keeps a last stand")
+	for p in range(2):
+		ui.game.apply({"type": "mulligan", "player": p, "indices": []})
+	fell(ui.game)
+	check(ui.game.stand_side == ui.ME, "it begins")
+	ui.game.declare_winner(ui.FOE, "the last stand has fallen")
+	ui._on_battle_done()
+	check(run.state["status"] == "defeated", "the battle is lost: %s" % run.state["status"])
+	ui.show_run()
+	var told = ui.screen_root.find_children("*", "Label", true, false).any(func(l): return "last stand fell" in l.text)
+	check(told, "the defeat page says so")
+	run.use_revive()
+	ui.start_run_battle()
+	check(not run.state["combat"]["last_stand"] and LastStand.state(ui.game, ui.ME) == "", "the retry has none")
+	ui.free()
+	completed = true

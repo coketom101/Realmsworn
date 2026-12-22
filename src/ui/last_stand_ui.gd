@@ -66,7 +66,7 @@ static func chip(ui, bar, me: int) -> Variant:
 		return null
 	var c = Button.new()
 	c.name = "LastStandChip"
-	c.text = "LAST STAND: DAMAGE x" + str(snappedf(LastStand.might(ui.game, me), 0.1)).trim_suffix(".0")
+	c.text = ("LAST STAND x" if UITheme.upright else "LAST STAND: DAMAGE x") + str(snappedf(LastStand.might(ui.game, me), 0.1)).trim_suffix(".0")
 	c.focus_mode = Control.FOCUS_NONE
 	UITheme.chip(c, false)
 	c.add_theme_color_override("font_color", GOLD)

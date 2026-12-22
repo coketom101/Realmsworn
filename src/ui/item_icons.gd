@@ -9,6 +9,7 @@ const UITheme = preload("res://src/ui/ui_theme.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 
 const RARITY = {"common": Color("#9fd8c8"), "rare": Color("#6fb0ff"), "epic": Color("#c88cff"), "legendary": Color("#ffd36a")}
+const Fusion = preload("res://src/engine/fusion.gd")
 const DARK = Color(0.02, 0.03, 0.10)
 
 # The items a card wears, one entry per kind of item with how many copies of it the card holds, in the order they
@@ -49,7 +50,8 @@ static func column_plan(n: int, room: float, r: float, r_min: float, gap: float)
 # With `canvas` (the control drawing it) a picture not decoded yet comes from a worker thread and the canvas is
 # redrawn when it arrives, instead of the frame waiting for it.
 static func picture(id, canvas: CanvasItem = null) -> Variant:
-	var path = ArtFolder.find("items", str(id))
+	var part = Fusion.part_of(id)   # a card fused into another shows that card's own picture
+	var path = ArtFolder.find("items", str(id)) if part == "" else ArtFolder.find("cards", part.get_slice("@", 0))
 	if path == "":
 		return null
 	var CardWidget = load("res://src/ui/card_widget.gd")
@@ -84,6 +86,9 @@ static func draw_icon(canvas: CanvasItem, c: Vector2, r: float, entry: Dictionar
 		var uvs = PackedVector2Array()
 		for p in pts:
 			uvs.append(Vector2(0.5, 0.5) + (p - c) / inner * 0.44)   # in from the edge: item pictures have a dark soft border
+		if Fusion.is_item(entry.get("id", "")):   # a card's tall picture: its upper middle, in shape
+			for i in range(uvs.size()):
+				uvs[i].y = 0.32 + (uvs[i].y - 0.5) * tex.get_width() / max(1.0, tex.get_height())
 		canvas.draw_colored_polygon(pts, Color(1.3, 1.3, 1.3, alpha), uvs, tex)   # brighter: the pictures are dark at this size
 	else:
 		var g = inner * 0.62

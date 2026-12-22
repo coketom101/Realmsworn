@@ -6,6 +6,7 @@ const CardRewrite = preload("res://src/engine/card_rewrite.gd")
 const DeckBonds = preload("res://src/content/deck_bonds.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
 const TreasureLevels = preload("res://src/progression/treasure_levels.gd")
+const Fusion = preload("res://src/engine/fusion.gd")   # two cards made one at the camp: item ids "fused:<card>"
 var cards = {}
 var decks = {}
 var powers = {}
@@ -247,8 +248,8 @@ const MAX_ITEMS = 3
 # Items the champion's own progression builds into a card (the 5-star signature item, bonus-star items) do not take
 # one of its MAX_ITEMS places (2026-12-09, Thomas: champion item stops always picked the support champion, because a
 # max-star champion card was already full). A card holds at most MAX_ITEMS + MAX_FREE_ITEMS items in all.
-const FREE_ITEM_ARCHETYPES = ["star_signature", "bonus_star", "gilded", "rewrite", "recruit"]   # gilded: the foil of a Gilded copy (src/adventure/gilded.gd); rewrite: the ink of a rewritten card (card_rewrite.gd); recruit: a recruited elite's power (src/adventure/recruits.gd)
-const MAX_FREE_ITEMS = 4
+const FREE_ITEM_ARCHETYPES = ["star_signature", "bonus_star", "gilded", "rewrite", "recruit", "fused"]   # gilded: the foil of a Gilded copy (src/adventure/gilded.gd); rewrite: the ink of a rewritten card (card_rewrite.gd); recruit: a recruited elite's power (src/adventure/recruits.gd); fused: fusion.gd
+const MAX_FREE_ITEMS = 5
 
 # Content card ids only (no derived cards with items), for pickers and lists.
 # Kept while the card table keeps its size (derived cards join it as they are made, which changes the size).
@@ -286,6 +287,11 @@ func art_file(id):
 		return own
 	return art_files.get(base, "")
 
+# The picture of the card fused into this one ("" when it is not fused): the other half of its split picture.
+func fused_art(id) -> String:
+	var part = Fusion.inner(id)
+	return art_file(part) if part != "" else ""
+
 static func base_of(id):
 	return strip_mods(id).get_slice(ITEM_SEP, 0).get_slice(TreasureLevels.SEP, 0)
 
@@ -303,6 +309,10 @@ static func items_on(id):
 func free_item(item_id) -> bool:
 	var it = items.get(item_id, items.get(Prestige.base_of(item_id), {}))
 	return FREE_ITEM_ARCHETYPES.has(str(it.get("archetype", "")))
+
+# How many items a card wears for the cap of MAX_ITEMS + MAX_FREE_ITEMS (the card fused into it is not one of them).
+static func _worn(list) -> int:
+	return list.filter(func(it): return not Fusion.is_item(it)).size()
 
 # The items on a card that take one of its MAX_ITEMS places.
 func counted_items(card_id) -> Array:
@@ -429,7 +439,9 @@ func item_slot(card_id):
 
 # Why `item_id` cannot be added to `card_id`, or "" if it can.
 func why_no_item(card_id, item_id):
-	if not items.has(item_id) and str(item_id).contains(Prestige.SEP):
+	if not items.has(item_id) and Fusion.is_item(item_id):
+		Fusion.materialize(self, item_id)
+	elif not items.has(item_id) and str(item_id).contains(Prestige.SEP):
 		Prestige.materialize(self, item_id)
 	if not items.has(item_id):
 		return "unknown item"
@@ -447,7 +459,9 @@ func why_no_item(card_id, item_id):
 	var have = items_on(card_id)
 	if have.has(item_id):
 		return "already has " + item["name"]
-	if have.size() >= MAX_ITEMS + MAX_FREE_ITEMS or (not free_item(item_id) and counted_items(card_id).size() >= MAX_ITEMS):
+	if Fusion.is_item(item_id):
+		return "already fused" if Fusion.is_fused(card_id) else ""
+	if _worn(have) >= MAX_ITEMS + MAX_FREE_ITEMS or (not free_item(item_id) and counted_items(card_id).size() >= MAX_ITEMS):
 		return "a card holds at most %d items" % MAX_ITEMS
 	return ""
 
@@ -536,7 +550,7 @@ func materialize(id):
 	if not cards.has(base_id):
 		return false
 	var list = items_on(id)
-	if list.is_empty() or list.size() > MAX_ITEMS + MAX_FREE_ITEMS:
+	if list.is_empty() or _worn(list) > MAX_ITEMS + MAX_FREE_ITEMS:
 		return false
 	var core = core_of(id)
 	if not materialize(core):
@@ -545,6 +559,8 @@ func materialize(id):
 	var slot = item_slot(base_id)
 	for item_id in list:
 		var item = items.get(item_id)
+		if item == null and Fusion.is_item(item_id) and Fusion.materialize(self, item_id):
+			item = items.get(item_id)
 		if item == null and str(item_id).contains(Prestige.SEP) and Prestige.materialize(self, item_id):
 			item = items.get(item_id)   # a prestige tier version of an item ("<item id>^<tier>")
 		if item == null or not item.get("applies_to", []).has(slot):
@@ -552,6 +568,10 @@ func materialize(id):
 		_apply_item(c, item)
 	c["id"] = id
 	c["items"] = list.duplicate()
+	if c.has("fused"):   # the items the fused card brought show on the card too
+		for it in items_on(c["fused"]):
+			if not c["items"].has(it):
+				c["items"].append(it)
 	c.erase("token")
 	# Items stay on a champion when it levels up: the levelled form gets the same items.
 	if c.has("level_paths"):
@@ -709,6 +729,9 @@ static func level_forms(c) -> Array:
 	return out
 
 func _apply_item(c, item):
+	if item.has("part"):   # a card fused into this one (fusion.gd)
+		Fusion.apply(self, c, item)
+		return
 	# What each item adds to Power and Health, kept for the power dials' item stat numbers (Combat.base_stat).
 	if c["type"] == "unit" and (int(item.get("power", 0)) != 0 or int(item.get("health", 0)) != 0):
 		var stats = c.get("item_stats", {}).duplicate()

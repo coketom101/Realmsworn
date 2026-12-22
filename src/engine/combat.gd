@@ -3305,6 +3305,10 @@ func _queue_list(abilities, trigger, info, p, source, key_prefix, adv_id):
 			ctx.merge(info, true)
 			if abilities[i].has("item"):   # an ability a card item gave (power dials: Combat.effect_source)
 				ctx["item"] = abilities[i]["item"]
+			if abilities[i].has("fused"):   # an ability of the card fused into this one (fusion.gd): its own sheet numbers
+				ctx["sheet_card"] = abilities[i]["fused"]
+				if abilities[i].get("spell", false):
+					ctx["spell"] = true
 			events.append({"ability": abilities[i], "ctx": ctx, "key": "%s:%d" % [key_prefix, i], "adv_key": "%s:%d" % [adv_id, i]})
 
 # Side-wide events reach that side's units, landmarks, powers and relics.
@@ -3442,11 +3446,27 @@ func _resolve_events():
 			# a card's own ability (When summoned, When I attack...): the battle screen flares the effect's look on it
 			fx.append({"t": "ability", "uid": ev["ctx"]["source"], "op": str(ability["effects"][0].get("op", "")),
 				"trigger": str(ability.get("trigger", ""))})
+		if ability.has("aim"):
+			var picks = aim_targets(ability, ev["ctx"])
+			ev["ctx"]["target"] = picks[0]
+			if picks.size() > 1:
+				ev["ctx"]["targets"] = picks
 		Effects.run_list(self, ability["effects"], ev["ctx"])
 		if rules_at_least(3):
 			_check_winner()   # Rules 3: a Nexus at 0 ends the game now, before the next trigger in the chain
 	events.clear()
 	_resolving = false
+
+# What a spell fused into a unit, equipment or landmark aims at (ability field "aim", fusion.gd): one unit id per pick,
+# all different, -1 where there is none. Never rolls, so the AI asks it too.
+func aim_targets(ability, ctx) -> Array:
+	var out = []
+	for spec in ability.get("aim", []):
+		var ids = Effects.targets(self, spec, ctx)
+		if not ids.is_empty() and out.has(ids[0]) and str(spec).contains("enemy"):   # a second pick on that side: the next strongest
+			ids = Effects._extreme(self, board_ids(1 - ctx["player"]).filter(func(uid): return not out.has(uid)), true)
+		out.append(ids[0] if not ids.is_empty() and not out.has(ids[0]) else -1)
+	return out
 
 func fail(message):
 	error = message
@@ -3813,6 +3833,9 @@ func sheet_entry(p, card_id) -> Dictionary:
 
 # How much the sheet moves a card's printed Power or Health (sheet_weight of the way from printed to the sheet).
 func sheet_stat(p, card_id, key) -> int:
+	var inner = str(db.cards.get(card_id, {}).get("fused", ""))
+	if inner != "" and db.cards.get(inner, {}).has(key):   # a fused card: each half moves by its own sheet entry
+		return sheet_stat(p, inner, key) + sheet_stat(p, db.core_of(str(card_id)), key)
 	var e = sheet_entry(p, card_id)
 	if not e.has(key):
 		return 0

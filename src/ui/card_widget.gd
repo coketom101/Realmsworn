@@ -35,6 +35,7 @@ const CardShine = preload("res://src/ui/card_shine.gd")
 const Motion = preload("res://src/ui/astral_motion.gd")
 const CardWeight = preload("res://src/ui/card_weight.gd")
 const ItemIcons = preload("res://src/ui/item_icons.gd")
+const FusedLook = preload("res://src/ui/fused_look.gd")
 const RegionIcon = preload("res://src/ui/region_icon.gd")
 const HAND_HOVER_SCALE = 1.45   # astralab's hand card grows to about 1.45x as it lifts (0.24 s)
 const HAND_HOVER_TIME = 0.24
@@ -706,7 +707,12 @@ func _draw_tile_art(art):
 	var path = str(info.get("art_file", ""))
 	var picture = _picture()
 	if picture != null:
-		_draw_cover(picture, art, art_focus(path, picture, art.size.x / max(1.0, art.size.y)))
+		var other = _fused_picture()
+		if other != null:   # a fused card: both faces side by side
+			var shape = FusedLook.LEFT * art.size.x / max(1.0, art.size.y)
+			FusedLook.split(self, art, picture, other, art_focus(path, picture, shape), art_focus(str(info["fused_file"]), other, shape), tile_scale())
+		else:
+			_draw_cover(picture, art, art_focus(path, picture, art.size.x / max(1.0, art.size.y)))
 		for i in range(5):
 			var f = float(i) / 5.0
 			draw_rect(Rect2(art.position.x, art.end.y - 10 + 10 * f, art.size.x, 10.0 / 5.0 + 1), Color(0.02, 0.03, 0.09, f * 0.5))
@@ -864,6 +870,8 @@ func icon_entries() -> Array:
 	var items = {}
 	var order = []
 	for it in info.get("items", []):
+		if _is_fusion(it):
+			continue
 		var key = str(it.get("id", it.get("name", "")))
 		if not items.has(key):
 			items[key] = {"kind": "item", "id": key, "name": str(it.get("name", key)), "count": 0, "rarity": it.get("rarity", "common")}
@@ -1784,7 +1792,11 @@ func _draw_art(art):
 		draw_rect(art, Color(0.07, 0.08, 0.13))
 		return
 	if picture != null:
-		_draw_cover(picture, art, 0.2)
+		var other = _fused_picture()
+		if other != null:
+			FusedLook.split(self, art, picture, other, 0.2, 0.2, k(), art_pan, max(1.0, art_zoom))
+		else:
+			_draw_cover(picture, art, 0.2)
 		for i in range(6):
 			var t = float(i) / 6.0
 			draw_rect(Rect2(art.position.x, art.end.y - 14 + 14 * t, art.size.x, 14.0 / 6.0 + 1), Color(0.02, 0.03, 0.09, t * 0.8))
@@ -2166,7 +2178,11 @@ func item_r_min() -> float:
 	return ITEM_R_MIN_HERO if hero else ITEM_R_MIN
 
 func item_entries() -> Array:
-	return ItemIcons.group(info.get("items", []))
+	return ItemIcons.group(info.get("items", []).filter(func(it): return not _is_fusion(it)))
+
+# The fusion itself is no icon on the card: its split picture shows it (hover panels list it with its words).
+static func _is_fusion(it) -> bool:
+	return str(it.get("id", "") if typeof(it) == TYPE_DICTIONARY else it).begins_with("fused:")
 
 # Where the item column sits: {"x", "top", "room"} in the card's own pixels.
 func item_column() -> Dictionary:
@@ -2394,6 +2410,19 @@ func _draw_round_art(c: Vector2, r: float):
 	for p in circle:
 		uvs.append((src.position + (p - area.position) / area.size * src.size) / ts)
 	draw_colored_polygon(circle, Color.WHITE, uvs, picture)
+	var other = _fused_picture()
+	if other != null:
+		FusedLook.split_round(self, c, r, other, k())
+
+# The other half of a fused card's picture (src/ui/fused_look.gd), null when it has none or it is still loading.
+func _fused_picture() -> Variant:
+	var path = str(info.get("fused_file", ""))
+	if path == "":
+		return null
+	var waiting = pending_art
+	var tex = texture_for(self, path, art_width())
+	pending_art = pending_art or waiting
+	return tex
 
 # The part of a picture that covers `area` (the same cut _draw_cover makes, parallax included).
 func _cover_src(tex, area: Rect2, focus = 0.3) -> Rect2:

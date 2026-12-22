@@ -5673,3 +5673,19 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
   none: The Undercity 83.3 / 84.7%, Nightmare Ashen Road 44.4 / 45.8% (72 champions each): level within noise.
 - Shots: giant, giant_aimed, giant_fight, giant_broken, giant_many, giant_map, giant_preview, giant_vs (`giant=<id>`);
   films: anim_frames.gd giant, giant_fall. Tests: tests/suites/giants.gd, tests/test_giants.py.
+
+## Card fusion at the camp (2026-12-22, Thomas: "give me those features as well")
+- A healer's camp has a fourth choice, Fuse: merge two cards of your deck into one card with both effects. It takes the
+  camp's one action, as resting, training and scouting do.
+- The fused card costs the dearer card plus half the cheaper one (at most 10), adds up both stats and has the keywords,
+  effects and items of both. A spell inside a unit goes off when it is summoned (inside equipment: when equipped) and
+  picks its own target; two spells become one spell that shares its target where it can. A champion stays the champion
+  and keeps the fusion through its level-ups.
+- Copies pair up: 3 + 2 copies make 2 fused cards and leave 1 plain one. A card fuses with its own copy too ("Twin ...").
+  Every copy of a champion becomes the fused one. A card fuses once; the deck keeps at least 10 cards; treasures and
+  cards with a rule of their own (snares, hexes, chimes, talismans...) are left out.
+- The page shows the finished card before you decide. Fused cards show both paintings, split by a glowing gold seam, in
+  the hand, on the board and in lists; no new art was needed.
+- Engine: one derived item `fused:<card>` (src/engine/fusion.gd), so saves, frozen battles and copies carry it. The enemy
+  AI reads the fused effects and their own targets. EFFECT_ENGINE.md "Card fusion".
+- Tests: tests/suites/card_fusion.gd. Shots: fuse_page, fuse_pick, fuse_moment, fused_battle. Sims: `fuse`.

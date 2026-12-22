@@ -2,13 +2,13 @@ extends Control
 # Small icons drawn in code (no picture files), for the Champions page and anywhere a number or a short
 # label reads better with a symbol: StatIcon.make("heart", 18). Every kind has a colour of its own.
 #   heart (Nexus), coin (gold), heal, gem (relic slot), shard (fragments), star, sword (playstyle),
-#   spark (theme), level (level up), skill, relic, card, unit, spell, reroll, revive, power, item, lock, shield
+#   spark (theme), level (level up), skill, relic, card, unit, spell, reroll, revive, power, item, lock, shield, fuse
 const COLOURS = {
 	"heart": Color("#e0605a"), "coin": Color("#e8c060"), "heal": Color("#7fd08a"), "gem": Color("#b48cff"),
 	"shard": Color("#8fc8ff"), "star": Color("#f0d070"), "sword": Color("#e2b85a"), "spark": Color("#9fb8e8"),
 	"level": Color("#f0c860"), "skill": Color("#7fd08a"), "relic": Color("#d8a8ff"), "card": Color("#a8c4ff"),
 	"unit": Color("#e0a070"), "spell": Color("#80c8ff"), "reroll": Color("#c0d0f0"), "revive": Color("#f08ab8"),
-	"power": Color("#d8a8ff"), "item": Color("#e0b070"), "lock": Color("#8890a8"), "shield": Color("#ffc24a"),
+	"power": Color("#d8a8ff"), "item": Color("#e0b070"), "fuse": Color("#ffb054"), "lock": Color("#8890a8"), "shield": Color("#ffc24a"),
 }
 
 var kind = "star"
@@ -95,6 +95,15 @@ func _draw():
 				draw_rect(Rect2(c + Vector2(-r * 0.38, r * 0.15), Vector2(r * 0.76, r * 0.45)), colour.darkened(0.5))
 			elif kind == "item":
 				draw_circle(c, r * 0.3, colour.darkened(0.5))
+		"fuse":   # two cards leaning into one another, a glowing seam between them
+			for side in [-1.0, 1.0]:
+				var card = PackedVector2Array()
+				for p in [Vector2(-0.42, -0.62), Vector2(0.42, -0.62), Vector2(0.42, 0.62), Vector2(-0.42, 0.62)]:
+					card.append(c + (p * r).rotated(side * 0.22) + Vector2(side * r * 0.4, 0))
+				draw_colored_polygon(card, colour.darkened(0.45 if side < 0 else 0.2))
+				card.append(card[0])
+				draw_polyline(card, colour.lightened(0.25), max(1.0, r * 0.1), true)
+			draw_line(c + Vector2(r * 0.12, -r * 0.95), c + Vector2(-r * 0.12, r * 0.95), Color("#fff2c4"), max(2.0, r * 0.18), true)
 		"reroll", "revive":
 			draw_arc(c, r * 0.7, -PI * 0.2, PI * 1.45, 20, colour, max(2.0, r * 0.24))
 			var tip = c + Vector2(cos(-PI * 0.2), sin(-PI * 0.2)) * r * 0.7

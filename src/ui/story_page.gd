@@ -187,8 +187,8 @@ class Scene extends Button:
 			set_meta("zoom_card", card)
 			pressed.connect(func(): ui.open_card_zoom(ui._card_info(card)))
 		else:
-			focus_mode = Control.FOCUS_NONE
-			set_meta("no_key_focus", true)
+			focus_mode = Control.FOCUS_NONE   # nothing to open: only a picture
+			mouse_filter = Control.MOUSE_FILTER_IGNORE
 		for s in ["normal", "hover", "pressed", "focus", "disabled", "hover_pressed"]:
 			add_theme_stylebox_override(s, StyleBoxEmpty.new())
 		mouse_entered.connect(queue_redraw)

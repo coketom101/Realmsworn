@@ -403,7 +403,7 @@ static func epithet(state, db, status := "") -> String:
 	if won and list.any(func(b): return b.get("won", false) and int(b.get("low", -1)) in [1, 2, 3]):
 		return "the Hard to Kill"
 	if wins >= 4 and int(st.get("flawless", 0)) * 2 >= wins:
-		return "the Untouchable"
+		return "the Steadfast"
 	if wins >= 3 and int(t["rounds"]) <= 5 * int(t["battles"]):
 		return "the Swift"
 	if wins >= 3 and int(t["kills"]) >= 10 * int(t["battles"]):

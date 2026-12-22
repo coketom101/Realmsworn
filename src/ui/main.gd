@@ -44,6 +44,7 @@ const HudWidgets = preload("res://src/ui/hud_widgets.gd")
 const BossLines = preload("res://src/content/boss_lines.gd")
 const Grudges = preload("res://src/adventure/grudges.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
+const AdventureFeel = preload("res://src/ui/adventure_feel.gd")
 const SpeechBubble = preload("res://src/ui/speech_bubble.gd")
 const ChampionLines = preload("res://src/content/champion_lines.gd")
 const PackManager = preload("res://src/packs/pack_manager.gd")
@@ -1034,7 +1035,11 @@ func _on_battle_done():
 		node_type = str(run.current_node().get("type", ""))
 	var frozen = run.state.get("combat", {}).get("power_dials", {})
 	var power = str(frozen.get("name", "")) if typeof(frozen) == TYPE_DICTIONARY else ""
-	RunRecap.add_battle(run.state, RunRecap.battle_summary(game, ME, battle_name, node_type, power))
+	var told = RunRecap.battle_summary(game, ME, battle_name, node_type, power)
+	if run.current_node() != null:   # the face the map showed for this stop, so the run's story shows the same foe
+		var face = AdventureFeel.enemy_face(db, run.current_node())
+		told["foe"] = db.base_of(face) if face != "" else told["foe"]
+	RunRecap.add_battle(run.state, told)
 	var flawless = flawless_gold() if game.winner == ME and int(game.players[ME].get("nexus_lost", 0)) == 0 and not game.fled else 0
 	if game.fled and typeof(run.state.get("combat")) == TYPE_DICTIONARY:
 		run.state["combat"]["fled"] = true   # a golden foe that got away pays no golden reward (src/adventure/gilded.gd)

@@ -164,6 +164,7 @@ var replace_for = {}   # full board: {"hand": i, "uid": chosen ally or -1 while 
 var selected_unit = -1
 var mulligan_pick = []
 var attack_group = {}   # attacker uid -> challenged uid or -1
+var attack_lanes = {}   # on living ground (src/engine/battlefield.gd): attacker uid -> the lane you put it in, 0..2
 var blocks = {}         # attacker uid -> blocker uid
 var recorded = false
 var message = "":
@@ -569,6 +570,7 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 	run.set_stories(stories_on() if pending_code.is_empty() else bool(pending_code.get("stories", false)))   # story events (src/adventure/stories.gd); a shared run keeps the sharer's
 	_place_grudge()
 	run.set_portents(portents_on() if pending_code.is_empty() else bool(pending_code.get("portents", false)))   # portents (src/adventure/portents.gd); a shared run keeps the sharer's
+	run.set_living_ground(ground_on() if pending_code.is_empty() else bool(pending_code.get("living_ground", false)))   # lanes that burn, freeze or flood (src/adventure/living_ground.gd)
 	run.set_gilded(gilded_on() and pending_code.is_empty())   # gilded cards and golden foes (src/adventure/gilded.gd)
 	run.set_giants(giants_on() if pending_code.is_empty() else bool(pending_code.get("giants", false)))   # giant bosses (src/adventure/giants.gd)
 	run.set_rival(rival_on() if pending_code.is_empty() else bool(pending_code.get("rival", false)))   # the road rival (src/adventure/road_rival.gd); before the Hunter: a road has one of them
@@ -760,6 +762,7 @@ func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):
 	run.set_stories(stories_on() if pending_code.is_empty() else bool(pending_code.get("stories", false)))   # story events (src/adventure/stories.gd); a shared run keeps the sharer's
 	_place_grudge()
 	run.set_portents(portents_on() if pending_code.is_empty() else bool(pending_code.get("portents", false)))   # portents (src/adventure/portents.gd); a shared run keeps the sharer's
+	run.set_living_ground(ground_on() if pending_code.is_empty() else bool(pending_code.get("living_ground", false)))   # lanes that burn, freeze or flood (src/adventure/living_ground.gd)
 	run.set_gilded(gilded_on() and pending_code.is_empty())   # gilded cards and golden foes (src/adventure/gilded.gd)
 	run.set_giants(giants_on() if pending_code.is_empty() else bool(pending_code.get("giants", false)))   # giant bosses (src/adventure/giants.gd)
 	run.set_rival(rival_on() if pending_code.is_empty() else bool(pending_code.get("rival", false)))   # the road rival (src/adventure/road_rival.gd); before the Hunter: a road has one of them
@@ -1018,6 +1021,8 @@ func _run_intro(cfg: Dictionary) -> Dictionary:
 	var portent = db.ability_source(str(cfg.get("portent", ""))) if str(cfg.get("portent", "")) != "" else null
 	if portent != null:   # a rule both sides play under (src/adventure/portents.gd), named under the VS diamond
 		out["portent"] = {"name": str(portent.get("name", "")), "text": str(portent.get("text", "")).trim_prefix("Portent. ")}
+	if cfg.has("battlefield"):   # living ground (src/engine/battlefield.gd), named in the same place
+		out["battlefield"] = {"name": str(cfg["battlefield"]["name"]), "text": str(cfg["battlefield"]["text"])}
 	return out
 
 func _on_battle_done():
@@ -1327,6 +1332,13 @@ func portents_on() -> bool:
 	if not (owns_window() if portents_live == null else bool(portents_live)):
 		return false
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "portents"))
+
+# Living battlefields (src/adventure/living_ground.gd, setting "living_ground"): the same rule, for new runs.
+var ground_live = null
+func ground_on() -> bool:
+	if not (owns_window() if ground_live == null else bool(ground_live)):
+		return false
+	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "living_ground"))
 
 # Gilded cards and golden foes (setting "gilded", src/adventure/gilded.gd): like story events, only the real game
 # (or a test/tool that sets gilded_live) turns them on, and never a run started from a shared run code.
@@ -1887,6 +1899,7 @@ func _reset_selection():
 	selected_unit = -1
 	mulligan_pick = []
 	attack_group = {}
+	attack_lanes = {}
 	blocks = {}
 
 func _ai_must_act():
@@ -3453,6 +3466,7 @@ func on_tutorial_continue():
 func _tutorial_panel():
 	return _tutorial_part()._tutorial_panel()
 
+var ground_view = null   # living battlefields: the painted ground under the lanes (battlefield_view.gd)
 var pass_ring_widget = null
 
 func coach_target(point) -> Variant:

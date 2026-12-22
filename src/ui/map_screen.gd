@@ -9,6 +9,7 @@ const Grudges = preload("res://src/adventure/grudges.gd")
 const Giants = preload("res://src/adventure/giants.gd")
 const AdventureFeel = preload("res://src/ui/adventure_feel.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
+const Battlefield = preload("res://src/engine/battlefield.gd")
 const CardView = preload("res://src/ui/card_view.gd")
 const HunterUI = preload("res://src/ui/hunter_ui.gd")
 const RivalUI = preload("res://src/ui/rival_ui.gd")
@@ -171,6 +172,8 @@ func show_map():
 			b.trial = "taken" if host.run().trial_taken(n) else "offered"   # an amber trial badge (battle trials)
 		if state != "done" and host.run().portent_for(n) != "":
 			b.portent = true   # a blue badge: a portent, a rule both sides play under (src/adventure/portents.gd)
+		if state != "done" and host.run().battlefield_for(n) != "":
+			b.ground = Battlefield.kinds(host.run().battlefield_for(n))   # its lanes burn, freeze or flood
 		if n["type"] in ["encounter", "elite", "boss"]:   # battles show the face of who you meet there
 			var face = AdventureFeel.enemy_art(host.db(), n)
 			if face != "":

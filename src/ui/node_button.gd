@@ -2,6 +2,7 @@ extends Button
 # A round, drawn map node used by the adventure map and the constellation: an orb with a glyph,
 # a caption underneath, and a state (open = can be chosen, done, locked, current).
 const UITheme = preload("res://src/ui/ui_theme.gd")
+const BattlefieldView = preload("res://src/ui/battlefield_view.gd")
 
 var glyph = "battle"   # battle, elite, boss, shop, healer, card, power, relic, gold, event, star, bonus, fog
 var state = "locked":   # only an open stop pulses, so only it runs _process (phone speed pass)
@@ -17,6 +18,7 @@ const MARK_COLOR = Color(0.82, 0.6, 1.0)
 var picture = null   # a Texture2D drawn inside the orb instead of the glyph (star powers with a picture)
 var trial = ""   # "offered" or "taken": a battle trial badge on the upper left (AdventureRun.trial_for)
 const PORTENT_COLOUR = Color("#7fd6ff")
+var ground = []   # the badge of a living battlefield, in the same place: what its lanes do ("fire", "ice", "flood")
 var portent = false   # a blue badge on the lower right: this battle has a portent, a rule both sides play under
 var tier = ""   # "rare" or "epic": a stop tier gem on the lower left of the orb (src/adventure/wayfarers.gd)
 const TIER_COLORS = {"rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0)}
@@ -171,6 +173,12 @@ func _draw():
 		pb.append(pb[0])
 		draw_polyline(pb, PORTENT_COLOUR, 1.5, true)
 		draw_circle(pat, 2.4, PORTENT_COLOUR)
+	elif not ground.is_empty():   # three upright lanes, in the colours of what they do
+		var gat = c + Vector2(r * 0.72, r * 0.62)
+		draw_circle(gat, 9.0, Color("#0d1020"))
+		draw_arc(gat, 9.0, 0, TAU, 20, Color(BattlefieldView.COLOURS[ground[0]], 0.9), 1.5, true)
+		for i in range(3):
+			draw_rect(Rect2(gat + Vector2(-5.5 + i * 4.0, -4.5), Vector2(3.0, 9.0)), BattlefieldView.COLOURS[ground[i % ground.size()]])
 	var font = UITheme.ui_font(600, 1)
 	if font == null:
 		font = get_theme_default_font()

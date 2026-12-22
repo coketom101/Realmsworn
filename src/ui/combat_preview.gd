@@ -10,7 +10,8 @@ extends RefCounted
 # Returns {} when there is nothing to preview, else {"mode", "units": {uid: {"dmg", "dies", ...}}, "nexus": [loss0, loss1],
 # "lethal"}. predict_play() does the same for one hand card you are about to play (mode "play"); see compare().
 
-static func predict(game, me, attack_group, blocks):
+# entries: the attack as it would be sent, with its lanes on living ground (BattleBoard.attack_entries), else made here.
+static func predict(game, me, attack_group, blocks, entries = null):
 	if game == null or game.phase == "over" or game.phase == "mulligan" or game.priority != me:
 		return {}
 	if not game.choices.is_empty():
@@ -18,9 +19,10 @@ static func predict(game, me, attack_group, blocks):
 	var sim = game.clone()
 	var mode = ""
 	if game.phase == "main" and not attack_group.is_empty() and game.can_attack(me):
-		var list = []
-		for uid in attack_group:
-			list.append({"attacker": uid, "challenge": attack_group[uid]})
+		var list = [] if entries == null else entries
+		if entries == null:
+			for uid in attack_group:
+				list.append({"attacker": uid, "challenge": attack_group[uid]})
 		if not sim.apply({"type": "attack", "player": me, "attackers": list}):
 			return {}
 		mode = "attack"

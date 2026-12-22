@@ -33,6 +33,8 @@ const GirlfriendMode = preload("res://src/progression/girlfriend_mode.gd")
 const RelicRanks = preload("res://src/progression/relic_ranks.gd")
 const Portents = preload("res://src/adventure/portents.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
+const LivingGround = preload("res://src/adventure/living_ground.gd")
+const Battlefield = preload("res://src/engine/battlefield.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
 const Giants = preload("res://src/adventure/giants.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
@@ -388,6 +390,13 @@ func set_portents(on):
 		state["portents"] = true
 	else:
 		state.erase("portents")
+
+# Living battlefields (src/adventure/living_ground.gd): main turns them on from the "living_ground" setting after start().
+func set_living_ground(on):
+	if on:
+		state["living_ground"] = true
+	else:
+		state.erase("living_ground")
 
 # Gilded cards and golden foes (src/adventure/gilded.gd): main turns them on from the "gilded" setting after start().
 func set_gilded(on):
@@ -1200,6 +1209,9 @@ func encounter_config():
 			"persist": state.get("persist", {"counters": {}, "uses": {}}).duplicate(true)},
 		"enemy": enemy}
 	out["player"].merge(player_extra)
+	var ground = battlefield_for(n) if not is_fight else ""   # lanes that burn, freeze or flood (src/engine/battlefield.gd)
+	if ground != "":
+		out["battlefield"] = Battlefield.config(ground)
 	Gilded.golden_config(self, n, out, fight)   # a golden foe flees after Round 3 (src/adventure/gilded.gd)
 	out["player"]["purse"] = max(0, int(state["gold"]))   # what Bribes are paid from (src/engine/small_lands.gd)
 	return out
@@ -1279,6 +1291,10 @@ func stop_enemy_powers(n) -> Array:
 # The portent of a battle stop: a rule both sides play under (src/adventure/portents.gd); "" when none.
 func portent_for(n) -> String:
 	return Portents.for_stop(self, n)
+
+# The living battlefield of a battle stop (src/engine/battlefield.gd "id"); "" when its ground is plain.
+func battlefield_for(n) -> String:
+	return LivingGround.for_stop(self, n)
 
 # ---------- boss phases ----------
 # Every final boss (the boss that ends a map: fixed, generated, secret or an endless floor's) turns into a second

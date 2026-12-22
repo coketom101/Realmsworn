@@ -5,6 +5,9 @@ extends RefCounted
 # constants and preloads are read as Main.<NAME>.
 const Main = preload("res://src/ui/main.gd")
 const RefuseFx = preload("res://src/ui/refuse_fx.gd")
+const Battlefield = preload("res://src/engine/battlefield.gd")
+const BattlefieldView = preload("res://src/ui/battlefield_view.gd")
+const LANE_PAIR_GAP = 8   # between the two fights of one living lane
 
 var ui
 
@@ -99,14 +102,19 @@ func board_card_size(n):
 	return Vector2(w, round(w * ui.BOARD_CARD.y / ui.BOARD_CARD.x))
 
 # Each unit sits in a fixed slot, so animations can move the card without the row re-laying it out.
-func _unit_slot(parent, u, side, card_size, compact, lane = false):
+# ground: the living ground it fights on (src/engine/battlefield.gd), which changes how hard it strikes.
+func _unit_slot(parent, u, side, card_size, compact, lane = false, ground = ""):
 	var slot = Control.new()
 	slot.custom_minimum_size = card_size
 	slot.size = card_size
 	slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(slot)
-	var w = _card_widget(slot, _tile_info(ui._unit_info(u), side, u, lane), _unit_mark(u, side), card_size, compact,
-		_on_unit.bind(u["uid"], side), Main.CardView.unit_details(ui.game, u))
+	var info = _tile_info(ui._unit_info(u), side, u, lane)
+	var detail = Main.CardView.unit_details(ui.game, u)
+	if ground != "":
+		info["power"] = Battlefield.strike(int(info["power"]), ground)
+		detail += "\n\n%s ground: %s" % [Battlefield.NAMES[ground], Battlefield.TEXTS[ground]]
+	var w = _card_widget(slot, info, _unit_mark(u, side), card_size, compact, _on_unit.bind(u["uid"], side), detail)
 	ui.unit_widgets[u["uid"]] = w
 	ui.target_widgets[u["uid"]] = w
 	if side == ui.ME:
@@ -179,6 +187,7 @@ func _on_unit_input(event, uid, side, w):
 			w.scale = Vector2(1.05, 1.05)
 			_show_drop_zone(uid)
 		w.global_position = pos - ui.unit_drag["grab"]
+		_light_lane(pos)
 
 # A press while the battle holds a redraw (main.tap_refresh: after a drop or a picking tap, while the board finishes
 # animating, up to REFRESH_HOLD). A tap still reaches the old widget's button, which flushes the hold and acts (round
@@ -300,7 +309,51 @@ func _show_drop_zone(uid):
 	zone.add_child(label)
 	row.get_parent().add_child(zone)
 	if not ui._defending():
+		_split_zone(zone)
 		_glow_challenge_targets(uid)
+
+# On living ground the lighted lane is three: each says what it is, and the one you are over lights up.
+func _split_zone(zone):
+	if ui.game.field.is_empty():
+		return
+	var row = HBoxContainer.new()
+	row.name = "Lanes"
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	row.add_theme_constant_override("separation", 0)
+	zone.add_child(row)
+	for lane in range(Battlefield.LANES):
+		var kind = ui.game.field["lanes"][lane]
+		var tint = BattlefieldView.COLOURS[kind]
+		var p = Panel.new()
+		p.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		p.size_flags_stretch_ratio = 1.0
+		var box = Main.UITheme.box(Color(tint, 0.2), Color(tint, 0.95), 2, 10)
+		p.add_theme_stylebox_override("panel", box)
+		p.self_modulate.a = 0.25
+		row.add_child(p)
+		var l = Label.new()
+		l.text = Battlefield.NAMES[kind].to_upper()
+		l.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+		l.grow_vertical = Control.GROW_DIRECTION_BEGIN
+		l.offset_bottom = -4
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		Main.UITheme.heading(l, 12, tint.lightened(0.3), 4, 700)
+		p.add_child(l)
+	zone.set_meta("lanes", row)
+
+func _light_lane(at):
+	if ui.game.field.is_empty() or ui.lane_rows.size() <= ui.ME or not is_instance_valid(ui.lane_rows[ui.ME]):
+		return
+	var zone = ui.lane_rows[ui.ME].get_parent().get_node_or_null("DropZone")
+	if zone == null or not zone.has_meta("lanes"):
+		return
+	var over = lane_at(at) if at.y < _back_top() else -1
+	var row = zone.get_meta("lanes")
+	for i in range(row.get_child_count()):
+		row.get_child(i).self_modulate.a = 1.0 if i == over else 0.25
 
 # While you drag a unit that can pull enemies into blocking (Challenger, or Vulnerable enemies), those enemies glow
 # red: drop it on one to challenge it. The glow goes with the next refresh (a drop always refreshes).
@@ -333,16 +386,101 @@ func drop_zone_text(uid):
 
 # What dropping your unit at a point does: works out where it landed, then drop_unit_on decides.
 func _drop_unit(uid, at):
-	var back_top = INF
+	var into_lanes = at.y < _back_top()
+	return drop_unit_on(uid, into_lanes, _unit_at(at, ui.FOE) if into_lanes else -1, _attacker_at(at) if into_lanes else -1, lane_at(at) if into_lanes else -1)
+
+# Above this height a dropped unit goes to the lanes.
+func _back_top() -> float:
 	if is_instance_valid(ui.board_rows[ui.ME]) and is_instance_valid(ui.board_rows[ui.ME].get_parent()):
 		var r = ui.board_rows[ui.ME].get_parent().get_global_rect()
-		back_top = r.position.y + r.size.y * Main.DROP_SLACK
-	var into_lanes = at.y < back_top
-	return drop_unit_on(uid, into_lanes, _unit_at(at, ui.FOE) if into_lanes else -1, _attacker_at(at) if into_lanes else -1)
+		return r.position.y + r.size.y * Main.DROP_SLACK
+	return INF
+
+# The living lane under a point, 0..2 (-1 on ordinary ground).
+func lane_at(at) -> int:
+	if ui.game.field.is_empty() or ui.lane_rows.size() <= ui.ME or not is_instance_valid(ui.lane_rows[ui.ME]):
+		return -1
+	var r = ui.lane_rows[ui.ME].get_parent().get_global_rect()
+	return -1 if r.size.x <= 0 else clampi(int((at.x - r.position.x) / r.size.x * Battlefield.LANES), 0, Battlefield.LANES - 1)
+
+# ---------- your attackers on living ground ----------
+# Your attack as the engine wants it: who goes, whom it challenges and, on living ground, its lane. An attacker you
+# only tapped stands on the first bare lane with room, else on water, fire or ice in that order.
+func attack_entries() -> Array:
+	var out = []
+	for uid in ui.attack_group:
+		out.append({"attacker": uid, "challenge": ui.attack_group[uid]})
+	if ui.game.field.is_empty():
+		return out
+	for uid in ui.attack_lanes.keys():
+		if not ui.attack_group.has(uid):
+			ui.attack_lanes.erase(uid)
+	for e in out:
+		if not ui.attack_lanes.has(e["attacker"]):
+			ui.attack_lanes[e["attacker"]] = _free_lane()
+		e["lane"] = ui.attack_lanes[e["attacker"]]
+	return Battlefield.line_up(out)
+
+const LANE_ORDER = ["", "flood", "fire", "ice"]   # where a tapped attacker goes first
+func _free_lane() -> int:
+	var held = ui.attack_lanes.values()
+	for kind in LANE_ORDER:
+		for lane in range(Battlefield.LANES):
+			if ui.game.field["lanes"][lane] == kind and held.count(lane) < Battlefield.ROOM:
+				return lane
+	return 0
+
+# Puts an attacker in a lane; from a full one the last attacker makes way (to where this one came from).
+func put_in_lane(uid, lane: int) -> bool:
+	if ui.game.field.is_empty() or lane < 0 or not ui.attack_group.has(uid) or ui.attack_lanes.get(uid, -1) == lane:
+		return false
+	var there = ui.attack_lanes.keys().filter(func(k): return k != uid and ui.attack_group.has(k) and ui.attack_lanes[k] == lane)
+	var from = ui.attack_lanes.get(uid, -1)
+	ui.attack_lanes[uid] = lane
+	if there.size() >= Battlefield.ROOM:
+		var moved = there[-1]
+		ui.attack_lanes.erase(moved)
+		ui.attack_lanes[moved] = from if from != -1 else _free_lane()
+		ui.message = "That lane is full: %s moves to the %s lane." % [_unit_name(moved), Battlefield.PLACES[ui.attack_lanes[moved]]]
+	return true
+
+# A living lane's column on one side of the table: it holds that side of the lane's fights, says what the ground does
+# when you point at it, and takes the attacker you have picked when you tap it.
+func _lane_columns(row) -> Array:
+	var out = []
+	for lane in range(Battlefield.LANES):
+		var col = HBoxContainer.new()
+		col.name = "LaneColumn%d" % lane
+		col.alignment = BoxContainer.ALIGNMENT_CENTER
+		col.add_theme_constant_override("separation", LANE_PAIR_GAP)
+		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		col.custom_minimum_size.x = floor(ui._table_w() / Battlefield.LANES) - 2.0
+		col.mouse_filter = Control.MOUSE_FILTER_PASS
+		var detail = BattlefieldView.detail(ui.game, lane)
+		col.mouse_entered.connect(ui._on_inspect.bind(detail))
+		col.tooltip_text = detail
+		col.gui_input.connect(_on_lane_input.bind(lane, detail))
+		row.add_child(col)
+		out.append(col)
+	row.add_theme_constant_override("separation", 0)
+	return out
+
+func _on_lane_input(event, lane, detail):
+	if not (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed) or _drop_click():
+		return
+	if not tap_lane(lane):
+		_on_inspect(detail)
+
+func tap_lane(lane) -> bool:
+	if ui.watching or ui.game.priority != ui.ME or not ui.game.can_attack(ui.ME) or not put_in_lane(ui.selected_unit, lane):
+		return false
+	ui.tap_refresh()
+	return true
 
 # Your unit dropped into the lanes (into_lanes) or back in your back row, over enemy unit foe and in the column of
 # enemy attacker attacker (-1 for none). Returns true when your attack or blocks changed.
-func drop_unit_on(uid, into_lanes, foe, attacker):
+# lane: the living lane it was dropped on (-1 on ordinary ground).
+func drop_unit_on(uid, into_lanes, foe, attacker, lane = -1):
 	var changed = false
 	if ui._defending():
 		var blocking = -1
@@ -368,6 +506,8 @@ func drop_unit_on(uid, into_lanes, foe, attacker):
 			changed = true
 			joined = true
 		ui.selected_unit = -1
+		if into_lanes and (foe == -1 or joined) and put_in_lane(uid, lane):
+			changed = true
 		if into_lanes and foe != -1 and ui.attack_group.has(uid):
 			if _can_challenge(uid, foe):
 				ui.attack_group[uid] = foe
@@ -379,6 +519,7 @@ func drop_unit_on(uid, into_lanes, foe, attacker):
 			_offer_challenge(uid)   # dropped in the lane: pick who it challenges with a tap
 		elif not into_lanes and ui.attack_group.has(uid):
 			ui.attack_group.erase(uid)
+			ui.attack_lanes.erase(uid)
 			changed = true
 	# while the board still animates, the dropped unit waits where it fell and the board fast-forwards first
 	ui.tap_refresh(Callable(), "")
@@ -437,10 +578,10 @@ func _live_pairs():
 			var b = a["blocker"]
 			if b == -1 and ui.blocks.has(a["attacker"]):
 				b = ui.blocks[a["attacker"]]
-			out.append({"a": a["attacker"], "b": b, "side": ui.game.attacking_player})
+			out.append({"a": a["attacker"], "b": b, "side": ui.game.attacking_player, "lane": int(a.get("lane", 0))})
 	elif ui.game.phase == "main" and not ui.attack_group.is_empty():
-		for uid in ui.attack_group:
-			out.append({"a": uid, "b": ui.attack_group[uid], "side": ui.ME})
+		for e in attack_entries():
+			out.append({"a": e["attacker"], "b": e["challenge"], "side": ui.ME, "lane": int(e.get("lane", 0))})
 	return out
 
 # When the declared fight has just been resolved, keep its pairs on screen for this step (dead units leave an
@@ -451,7 +592,7 @@ func _keep_fight_lane():
 			and is_same(ui.fx_game, ui.game) and ui.fight_lane_step != ui.game.history.size():
 		ui.fight_lane = []
 		for p in ui._last_fight:
-			ui.fight_lane.append({"a": p["a"], "b": p["b"], "side": p["side"], "done": true})
+			ui.fight_lane.append({"a": p["a"], "b": p["b"], "side": p["side"], "lane": p["lane"], "done": true})
 		ui.fight_lane_step = ui.game.history.size()
 		_end_fight_lane.call_deferred(ui.game, ui.fight_lane_step)
 	ui._last_fight = declared
@@ -469,9 +610,10 @@ func _end_fight_lane(for_game, step):
 
 # Size of one lane card for n pairs: full width while they fit across the table. With more pairs the cards get
 # narrower but keep their height (the picture is cut narrower, the stats and icons stay as big).
-func lane_card_size(n):
-	var room = ui._table_w() - 24
-	var w = floor(min(ui.LANE_CARD.x, (room - Main.LANE_GAP * max(0, n - 1)) / float(max(1, n))))
+func lane_card_size(n, in_column = false):
+	var room = floor(ui._table_w() / Battlefield.LANES) - 14 if in_column else ui._table_w() - 24
+	var gap = LANE_PAIR_GAP if in_column else Main.LANE_GAP
+	var w = floor(min(ui.LANE_CARD.x, (room - gap * max(0, n - 1)) / float(max(1, n))))
 	if w >= Main.LANE_CARD_MIN_W:
 		return Vector2(w, ui.LANE_CARD.y)
 	return Vector2(w, round(w * ui.LANE_CARD.y / Main.LANE_CARD_MIN_W))
@@ -480,7 +622,10 @@ func lane_card_size(n):
 # An empty lane shows a faint hint while you can attack or must block.
 func _fill_lane(row, side, pairs):
 	ui.lane_rows[side] = row
+	var living = not ui.game.field.is_empty() and not ui.game.phase in ["mulligan", "over"]
 	if pairs.is_empty():
+		if living and side == ui.FOE:
+			_lane_columns(row)
 		var hint = ""
 		if side == ui.ME and not ui.watching and ui.game.priority == ui.ME and ui.game.phase == "main" and ui.game.can_attack(ui.ME) and ui.selected_hand == -1:
 			hint = "DRAG UNITS HERE" if Main.UITheme.upright else "DRAG UNITS HERE TO ATTACK"   # (upright: 600 wide)
@@ -496,11 +641,18 @@ func _fill_lane(row, side, pairs):
 				all.tooltip_text = "Send every unit that can attack into the lane (key A)"
 		return
 	var size = lane_card_size(pairs.size())
+	var columns = _lane_columns(row) if living else []
 	for p in pairs:
+		var into = row
+		var ground = ""
+		if living:   # three lanes side by side, each with its own fights
+			into = columns[p["lane"]]
+			ground = ui.game.field["lanes"][p["lane"]]
+			size = lane_card_size(pairs.filter(func(q): return q["lane"] == p["lane"]).size(), true)
 		var uid = p["a"] if p["side"] == side else p["b"]
 		var u = ui.game.find_unit(uid) if uid != -1 else null
 		if u != null and u["owner"] == side:
-			_unit_slot(row, u, side, size, true, true)
+			_unit_slot(into, u, side, size, true, true, ground)
 		else:
 			var text = ""
 			var challenger = -1
@@ -515,7 +667,7 @@ func _fill_lane(row, side, pairs):
 			var slot = _open_slot(size, text)
 			if challenger != -1:
 				_challenge_slot(slot, challenger)
-			row.add_child(slot)
+			into.add_child(slot)
 
 # The open place across from your Challenger while you line up an attack: tapping it picks that attacker, so the
 # next tap on an enemy challenges it.
@@ -1252,6 +1404,7 @@ func _click_attacking(uid, side):
 				ui.message = Main.CHALLENGE_HINT
 			else:
 				ui.attack_group.erase(uid)
+				ui.attack_lanes.erase(uid)
 				ui.selected_unit = -1
 		elif ui.game.can_be_attacker(ui.game.find_unit(uid)):
 			ui.attack_group[uid] = -1
@@ -1294,6 +1447,9 @@ func _on_select_all():
 	for u in ui.game.players[ui.ME]["board"]:
 		if ui.game.can_be_attacker(u) and not ui.attack_group.has(u["uid"]):
 			ui.attack_group[u["uid"]] = -1
+	if not ui.game.field.is_empty():   # everyone at once: each goes where it does best (the enemy picks its lanes the same way)
+		for e in Main.AIPlayer.new()._on_ground(ui.game, ui.ME, attack_entries()):
+			ui.attack_lanes[e["attacker"]] = e["lane"]
 	ui.message = ""
 	ui.tap_refresh()
 
@@ -1302,12 +1458,10 @@ func _on_clear():
 	ui.picked_targets = []
 	ui.selected_unit = -1
 	ui.attack_group = {}
+	ui.attack_lanes = {}
 	ui.blocks = {}
 	ui.message = ""
 	ui.tap_refresh()
 
 func _on_attack():
-	var list = []
-	for uid in ui.attack_group:
-		list.append({"attacker": uid, "challenge": ui.attack_group[uid]})
-	ui._do({"type": "attack", "player": ui.ME, "attackers": list})
+	ui._do({"type": "attack", "player": ui.ME, "attackers": attack_entries()})

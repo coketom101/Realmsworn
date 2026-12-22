@@ -1,4 +1,5 @@
 extends RefCounted
+const Battlefield = preload("res://src/engine/battlefield.gd")
 # Combat arithmetic for the AI, from public board state only. Predicts what one attacker and one blocker do to
 # each other with the keywords that change a strike (Quick Attack, Double Attack, Tough, Barrier, Overwhelm,
 # Deathless, Thorns, Formidable, Rivalry, Ephemeral), so the AI can judge trades without playing them out.
@@ -77,21 +78,24 @@ static func _dead(body):
 # Returns {att_dies, blk_dies, nexus (damage to the defender's Nexus)}.
 # att_bonus/blk_bonus let callers ask "what if this unit had +X|+Y" (combat tricks).
 # challenged: the attacker pulled this blocker with Challenger (keyword buffs, rules 4: it then strikes first).
-static func duel(c, att, blk, att_bonus = Vector2i.ZERO, blk_bonus = Vector2i.ZERO, challenged = false):
+# ground: the living ground the fight is on (battlefield.gd kinds), null = where the attacker stands now.
+static func duel(c, att, blk, att_bonus = Vector2i.ZERO, blk_bonus = Vector2i.ZERO, challenged = false, ground = null):
+	if ground == null:
+		ground = c.ground_of(att)
 	if blk == null:
-		var dmg = unblocked_damage(c, att)
+		var dmg = unblocked_damage(c, att, ground)
 		if att_bonus.x != 0 and dmg > 0:
 			dmg += att_bonus.x * (2 if c.has_kw(att, "double_attack") else 1)
-		return {"att_dies": c.has_kw(att, "ephemeral") and dmg > 0, "blk_dies": false, "nexus": max(0, dmg)}
-	var ap = 0 if att["frozen"] else max(0, c.strike_power(att) + att_bonus.x)
-	var bp = 0 if blk["frozen"] else max(0, c.strike_power(blk) + blk_bonus.x)
+		return {"att_dies": (c.has_kw(att, "ephemeral") and dmg > 0) or (ground == "fire" and dies_to(c, att, Battlefield.BURN)), "blk_dies": false, "nexus": max(0, dmg)}
+	var ap = 0 if att["frozen"] else Battlefield.strike(max(0, c.base_strike(att) + att_bonus.x), ground)
+	var bp = 0 if blk["frozen"] else Battlefield.strike(max(0, c.base_strike(blk) + blk_bonus.x), ground)
 	if att.get("rival", -1) == blk["uid"] and c.has_kw(att, "rivalry"):
 		ap *= 2
 	if blk.get("rival", -1) == att["uid"] and c.has_kw(blk, "rivalry"):
 		bp *= 2
 	var quick = c.has_kw(att, "quick_attack") or (challenged and c.kw_buffs_on() and c.has_kw(att, "challenger"))
 	var twice = c.has_kw(att, "double_attack")
-	var overwhelm = c.has_kw(att, "overwhelm")
+	var overwhelm = c.has_kw(att, "overwhelm") or ground == "flood"
 	var a = _body(c, att, att_bonus.y)
 	var b = _body(c, blk, blk_bonus.y)
 	var nexus = 0
@@ -112,6 +116,13 @@ static func duel(c, att, blk, att_bonus = Vector2i.ZERO, blk_bonus = Vector2i.ZE
 		_blk_strike(a, b, bp)
 		blk_dead = _dead(b)
 		att_dead = _dead(a)
+	if ground == "fire":   # whoever is still standing burns
+		if not att_dead:
+			_hit(a, Battlefield.BURN)
+			att_dead = _dead(a)
+		if not blk_dead:
+			_hit(b, Battlefield.BURN)
+			blk_dead = _dead(b)
 	if c.has_kw(att, "impact") and ap > 0:
 		nexus += 1
 	return {"att_dies": att_dead or c.has_kw(att, "ephemeral"), "blk_dies": blk_dead, "nexus": nexus}
@@ -140,10 +151,10 @@ static func _blk_strike(a, b, bp):
 		_hit(b, a[4])
 
 # Damage an attack would deal to the Nexus if nothing blocks it.
-static func unblocked_damage(c, att):
+static func unblocked_damage(c, att, ground = null):
 	if att["frozen"]:
 		return 0
-	var ap = c.strike_power(att)
+	var ap = Battlefield.strike(c.base_strike(att), c.ground_of(att) if ground == null else ground)
 	if ap <= 0:
 		return 0
 	var per_hit = ap + (1 if c.has_kw(att, "impact") else 0) + (1 if c.kw_buffs_on() and c.has_kw(att, "overwhelm") else 0) + (c.stacks_of(att, "sunder") if c.has_kw(att, "sunder") else 0)

@@ -5460,3 +5460,17 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
 - Buttons lift a little under the mouse (press_feel.gd); questions darken the whole window (ConfirmPanel.dress).
 - "<name>  -  <part>" page titles are two lines in every layout; a long title ends in "..." instead of widening a page.
 - Tests tests/suites/modern_ui.gd.
+
+## UI overhaul, part 2: the menu pages (2026-12-22, same thread)
+- Hub pages (Collection, Quests, Battles, Settings) and the champion page show their sections as tabs in the title bar
+  (SideNav.bar; in a row of their own when the bar has no room), the open section's parts as pills under it. The
+  second column of rows beside the navigation bar is gone, so pages have the whole width (menus.page_w()). Upright
+  phones keep the strip.
+- Champion page: the champion's painting fills the left side and melts into the page (HomeParts.SidePicture), with the
+  name, level, stars, ADVENTURE and arrows to the next champion (menus.step_champion; order menus.roster_order).
+- Quests (src/ui/quest_parts.gd): the Legend rewards are a track of levels, every quest has a ring that fills, and
+  Claim shows only when there is something to claim (Swap is a small round arrow).
+- What a page has to say about the last press (ui.message) slides in as a notice (toasts.say) instead of pushing the
+  page down. Outside the scene tree (tests) it is still a line on the page.
+- Settings: Restore defaults stands at the end of each section. Puzzles: tiles fill the row.
+- Tests in tests/suites/modern_ui.gd (part 2 section).

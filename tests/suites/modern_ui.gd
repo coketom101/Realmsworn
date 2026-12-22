@@ -4,6 +4,8 @@ extends "res://tests/suite.gd"
 const Shell = preload("res://src/ui/shell.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const HomeParts = preload("res://src/ui/home_parts.gd")
+const SideNav = preload("res://src/ui/side_nav.gd")
+const QuestParts = preload("res://src/ui/quest_parts.gd")
 
 func _last(ui, name) -> Variant:
 	var all = ui.screen_root.find_children(name, "", true, false).filter(func(n): return not n.is_queued_for_deletion())
@@ -97,4 +99,47 @@ func test_notices_only_for_what_is_new():
 	check(t.look() == [], "once")
 	t.free()
 	ui.free()
+	completed = true
+
+# ---------- part 2: the menu pages ----------
+func test_hub_sections_are_tabs():
+	var ui = make_ui(2210)
+	ui.menus.show_quests()
+	var tabs = _last(ui, "HubTabs")
+	check(tabs != null and tabs.find_child("SideNavList", true, false).get_child_count() >= 2, "a hub page shows its sections as tabs")
+	var entries = [{"id": "a", "title": "One"}, {"id": "b", "title": "Another", "badge": 3}]
+	var w = SideNav.tabs_width(entries, "a")
+	check(w > SideNav.tabs_width(entries.slice(0, 1), "a") and w > 60.0, "the room they need grows with every tab (%d px)" % w)
+	ui.free()
+	completed = true
+
+func test_quest_page_parts():
+	check(QuestParts.stops_in(100.0) == 2 and QuestParts.stops_in(5000.0) == QuestParts.MOST_STOPS and QuestParts.stops_in(520.0) == 5, "the reward track shows as many levels as fit")
+	var ui = make_ui(2211)
+	ui.menus.show_quests()
+	var cards = ui.screen_root.find_children("QuestCard", "", true, false) + ui.screen_root.find_children("*QuestCard*", "", true, false)
+	check(not cards.is_empty(), "every quest is a card")
+	check(not ui.screen_root.find_children("QuestRing", "", true, false).is_empty(), "with a ring that fills")
+	ui.free()
+	completed = true
+
+func test_arrows_step_through_champions():
+	var ui = make_ui(2212)
+	var m = ui.menus
+	var mine = m.roster_order(ui.db.champions.keys()).filter(func(c): return ui.progression.is_unlocked(c))
+	check(mine.size() > 1, "a few champions are unlocked")
+	m.show_champions(mine[0])
+	check(_last(ui, "ChampionPicture") != null and _last(ui, "ChampionNext") != null, "the page is built round the painting")
+	m.step_champion(1)
+	check(m.selected_champion == mine[1], "the arrow opens the next champion")
+	m.step_champion(-1)
+	m.step_champion(-1)
+	check(m.selected_champion == mine[-1], "and goes round from the first to the last")
+	ui.free()
+	completed = true
+
+func test_a_message_notice_needs_the_screen():
+	var t = Toasts.new(null)
+	check(not t.say("Saved"), "outside the scene tree the page shows the words itself")
+	t.free()
 	completed = true

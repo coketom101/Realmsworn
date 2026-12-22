@@ -11,7 +11,7 @@ extends RefCounted
 # uses user://art_pack, which then comes first (it holds the newer pictures).
 const Recruits = preload("res://src/adventure/recruits.gd")
 const EXTS = ["png", "jpg", "jpeg", "webp"]
-const KINDS = ["cards", "relics", "powers", "items", "adventures", "keywords", "backgrounds", "scenes", "regions", "region_crests", "maps", "giants", "dark"]
+const KINDS = ["cards", "relics", "powers", "items", "adventures", "keywords", "backgrounds", "scenes", "regions", "region_crests", "maps", "giants", "dark", "keepsakes"]
 
 const PC_ART_FALLBACK = "user://art_pack"   # PcArt.FALLBACK_DIR
 static var _found = {}          # "kind|id" -> path ("" when there is none)

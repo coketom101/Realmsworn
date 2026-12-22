@@ -1293,6 +1293,8 @@ func screenshot_setup(scenario):
 			ui.menus.show_champions(sid)
 		"dark_map", "dark_place", "dark_next", "dark_all", "dark_heart", "dark_freed_place", "dark_story", "dark_dawn", "dark_run", "dark_battle", "dark_end":
 			dark_shot(scenario)   # the Encroaching Dark (src/ui/dark_ui.gd)
+		"trips", "trips_mission", "trips_pick", "trips_story", "trips_stories", "trips_keepsakes", "trips_new":
+			trips_shot(scenario)   # expeditions (src/ui/expeditions_screen.gd)
 		"champion_deck", "champion_looks", "champion_marks":
 			ui.progression.add_xp("base:champ_veyra", 2500)
 			ui.menus.champion_tab = scenario.trim_prefix("champion_")
@@ -2097,3 +2099,48 @@ func dark_shot(scenario):
 			world.open_place({"dark_place": "frostmere", "dark_next": "crimson_reach", "dark_freed_place": "saltspire"}[scenario])
 		"dark_all", "dark_heart":
 			world.open_place("~dark")
+
+# Expeditions: two parties out, one back, stories and keepsakes brought home.
+func trips_shot(scenario):
+	var Trips = Main.Expeditions
+	ui.profile.erase("expeditions")
+	var now = 1766400000
+	ui.clock_override = now
+	var i = 0
+	for id in ui.db.champions:
+		i += 1
+		if ui.progression.is_unlocked(id):
+			ui.progression.add_xp(id, 300 * (i % 17))
+	var page = ui.menus.expeditions()
+	if scenario == "trips_new":
+		page.open()
+		return
+	Trips.board(ui.db, ui.profile, now)
+	var s = Trips.state(ui.profile)
+	s["seed"] = 5
+	for n in range(14):   # stories already told
+		var m = Trips.board(ui.db, ui.profile, now)[n % 5]
+		Trips.send(ui.progression, ui.profile, m["id"], Trips.best_party(ui.progression, ui.profile, m), now - 200000)
+		Trips.collect(ui.progression, ui.profile, s["away"][0], now)
+	var ages = [3, 30, 1]
+	for n in range(3):
+		var m = Trips.board(ui.db, ui.profile, now)[n]
+		m["length"] = "long" if n != 1 else "medium"
+		Trips.send(ui.progression, ui.profile, m["id"], Trips.best_party(ui.progression, ui.profile, m), now - ages[n] * Trips.HOUR)
+	if scenario != "trips_story":
+		s["away"].pop_back()
+	page.open()
+	match scenario:
+		"trips_mission":
+			page.choose_mission(int(s["board"][1]["id"]))
+		"trips_pick":
+			page.choose_mission(int(s["board"][1]["id"]))
+			page.pick_for(0)
+		"trips_story":
+			var a = Trips.waiting(ui.profile, now)[0]
+			a["roll"] = 99
+			page.tell(a)
+		"trips_stories":
+			page.show("stories")
+		"trips_keepsakes":
+			page.show("keepsakes")

@@ -5914,3 +5914,23 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
 - Balance: docs/balance/encroaching_dark_2026-12-22.md. Sims: `dark=0|1|2`, `dawn=1|2`.
 - Shots: dark_map, dark_place, dark_next, dark_freed_place, dark_all, dark_heart, dark_story, dark_dawn, dark_run,
   dark_battle, dark_end. Tests: tests/suites/encroaching_dark.gd, tests/test_encroaching_dark.py.
+
+## Expeditions (2026-12-22, Thomas: "send champions you aren't playing on missions, and they come back later with loot and stories")
+- Play > EXPEDITIONS (also a tile on the world map): a board of five missions, each in a place of its own. Every mission
+  takes 2, 6 or 12 real hours and up to 1, 2 or 3 champions, and looks for something (a playstyle, a theme, someone who
+  knows the place). The right party moves the odds between a hard road, a good one and a great one; BEST PARTY picks one.
+- Every adventure you finish brings everyone who is out 3 hours nearer. The board changes every 12 hours. One expedition at
+  a time at first, two after 3 finished, three after 12.
+- They come back with gemstones, stardust, fragments of their own, XP, now and then a relic or star crystal, and a story
+  put together from the mission, how it went, their playstyle, the place and who they went with. Nobody ever gets hurt and
+  a hard road still pays half. Playing a champion who is out calls them home; the others carry on.
+- 84 keepsakes, three hidden in every place, painted; all three of a place pay a bonus. A bonus too when 5, 10, 25 ...
+  different champions have been out: the point is that everybody gets to do something.
+- Tied to the Encroaching Dark: a place it holds offers "carry a lamp", which counts as one win towards freeing it (never
+  the last one, that has to be yours).
+- Rules src/progression/expeditions.gd (profile["expeditions"], hashed rolls, nothing needs the internet), page
+  src/ui/expeditions_screen.gd, missions, stories, keepsakes and numbers from `python tools/expeditions.py`. The story
+  window is src/ui/story_panel.gd, shared with the Dark.
+- Art: 10 sheets cut into 28 strips (tools/art/keepsake_art.py), $0.45.
+- Shots: trips, trips_mission, trips_pick, trips_story, trips_stories, trips_keepsakes, trips_new. Tests:
+  tests/suites/expeditions.gd, tests/test_expeditions.py.

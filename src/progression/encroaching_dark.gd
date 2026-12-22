@@ -289,6 +289,14 @@ static func after_run(db, profile, run_state, open) -> Dictionary:
 	out["left"] = runs_left(profile)
 	return out
 
+# A lamp an expedition carried into a held place (src/progression/expeditions.gd) counts as one win there, but never as
+# the last: that one is yours. Returns the wins there now (0: nothing changed).
+static func lamp(profile, place) -> int:
+	if not is_held(profile, place) or wins_at(profile, place) >= num("wins_to_free") - 1:
+		return 0
+	state(profile)["held"][place]["wins"] = wins_at(profile, place) + 1
+	return wins_at(profile, place)
+
 # A held place goes free: its perk (a rank higher when it was freed before) and the reward main pays.
 static func release(s, place, by_heart = false) -> Dictionary:
 	s["held"].erase(place)

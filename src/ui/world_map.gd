@@ -18,6 +18,7 @@ const MapPan = preload("res://src/ui/map_pan.gd")
 const AdventurePicker = preload("res://src/ui/adventure_picker.gd")
 const RegionIcon = preload("res://src/ui/region_icon.gd")
 const Seasons = preload("res://src/adventure/seasons.gd")
+const Expeditions = preload("res://src/progression/expeditions.gd")
 const SettingsModel = preload("res://src/ui/settings_model.gd")
 
 var menus
@@ -321,6 +322,7 @@ func _upright_focus(ext) -> Vector2:
 
 # ---------- the left side: Journey, Game modes, adventures with no pin ----------
 const UPRIGHT_TILE_H = 96.0
+const SIDE_ROOM = 312.0   # what a phone held sideways has above the champion's box
 func _side(area, g):
 	var upright = menus.upright_pages()
 	var col = VBoxContainer.new() if not upright else HBoxContainer.new()
@@ -361,6 +363,7 @@ func _side(area, g):
 	modes.setup("GAME MODES", ["Endless, drafts, daily runs"], ArtFolder.find("backgrounds", "rift_below"))
 	modes.pressed.connect(menus.show_modes)
 	col.add_child(modes)
+	_expeditions_tile(col, tile_h)
 	_season_tile(col, tile_h)
 	if g.has(WorldMaps.OTHER):
 		var other = ArtTile.new()
@@ -370,6 +373,31 @@ func _side(area, g):
 		other.setup("MORE ADVENTURES", ["%d more" % g[WorldMaps.OTHER].size()], ArtFolder.find("backgrounds", "menu"))
 		other.pressed.connect(open_place.bind(WorldMaps.OTHER))
 		col.add_child(other)
+	if UITheme.phone_pages and not upright:   # they all stand above the champion's box
+		var sum = 0.0
+		for t in col.get_children():
+			sum += t.custom_minimum_size.y
+		var k = (SIDE_ROOM - 8.0 * (col.get_child_count() - 1)) / max(1.0, sum)
+		if k < 1.0:
+			col.add_theme_constant_override("separation", 8)
+			for t in col.get_children():
+				t.custom_minimum_size.y = floor(t.custom_minimum_size.y * k)
+
+# Champions out on missions (src/ui/expeditions_screen.gd): how many are out, and how many are back with a story.
+func _expeditions_tile(col, tile_h):
+	var t = ArtTile.new()
+	t.name = "ExpeditionsTile"
+	t.custom_minimum_size = Vector2(SIDE_W, tile_h * 0.8)
+	var out = Expeditions.state(ui.profile).get("away", []).size()
+	var back = Expeditions.waiting(ui.profile, ui.local_now()).size()
+	if back > 0:
+		t.tag = "%d BACK" % back
+		t.selected = true
+	var line = "Send champions on missions" if out == 0 else "%d out" % (out - back) if out > back else "Hear their story"
+	t.setup("EXPEDITIONS", [line], ArtFolder.find("backgrounds", "expansion1_uncharted_marches"))
+	t.tooltip_text = "Champions you are not playing go out on missions and come back with loot and stories."
+	t.pressed.connect(func(): menus.show_expeditions(show))
+	col.add_child(t)
 
 # The rule season every adventure started now gets (src/adventure/seasons.gd); a tap opens Settings > Gameplay,
 # where it can be turned off. Not shown when seasons are off or on the sandbox profile.

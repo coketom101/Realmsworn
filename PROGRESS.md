@@ -5636,3 +5636,19 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
   white on an upright phone (champion_tracker.gd holds its picture now).
 - Tests: tests/suites/small_lands_engine.gd, small_lands_champions.gd. Shots: land_thrones, land_bribe, land_domino,
   land_keep, land_rewrite, land_climb, land_siege, land_ultimate; `lands` in tools/battle_fit_check.gd.
+
+## Recruit your enemies (2026-12-22, thread "Let players recruit beaten elites"; Thomas picked it from the feature list)
+- Beating an elite opens "Loot or loyalty" before its reward page: take what it guarded (its usual power or relic choice),
+  or have its captain join your deck. The gold, a trial's pay, a grudge foe's trophy and an Oath offer come either way.
+- The captain is the biggest follower of the deck you just beat, as one card named "Elite <unit>": cheaper, bigger (1 less
+  and +2|+2, from 4 stars 2 less and +3|+3, from 10 stars 2 less and +4|+4) and carrying the elite's own power while it
+  stands on your side ("Round Start: Deal 1 to the weakest enemy" now works for you). A Game Start power happens when it
+  is summoned. A grudge foe's captain brings back the power it took from you.
+- One recruit answers your call: if none has shown up, you draw one at the start of Round 3. It says a line when played.
+- The elite's stop preview names who could join ("or recruit Elite Arena Champion").
+- Rules src/adventure/recruits.gd (no UI), AdventureRun.recruit_elite / leave_recruit, page src/ui/recruit_screen.gd,
+  Combat._call_recruit. No art was bought: the card and the power keep their own pictures.
+- Not on: the guided adventure, the Hunter, event fights, bosses. Setting "Recruit elites" (Gameplay, on).
+- The loot is rolled before the choice, so a seed gives the same loot with the setting on or off.
+- Shots: recruit_choice, recruit_choice_relic, recruit_choice_grudge, recruit_preview, recruit_battle, recruit_deck. Sims:
+  `recruit`. Numbers in docs/balance/recruit_elites_2026-12-22.md. Tests: tests/suites/recruits.gd.

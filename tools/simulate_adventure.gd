@@ -43,6 +43,8 @@ extends SceneTree
 # "hunter" turns the map Hunter on (src/adventure/map_hunter.gd, the game's default setting on 3-star roads and
 # harder); hunter=fight also turns on it at the first chance. Prints "hunter caught C early E escaped S" (runs
 # it caught, runs that fought it early, runs it never caught), the stop count where it caught runs and losses to it.
+# "recruit" takes every beaten elite's captain in place of its loot (src/adventure/recruits.gd); without it the choice is
+# never offered. Prints "recruits N in M runs, on the board in B of C battles that had one".
 # "engage" prints, per stop type, how close battles came (your Nexus low point as a share of the start, battles that
 # took you under half or a quarter, gross Nexus damage taken) and how many real choices you had (priority steps with
 # two or more different cards to play); tools/engagement_check.py reads these lines.
@@ -58,6 +60,7 @@ const RunExtras = preload("res://src/adventure/run_extras.gd")
 const DeckBonds = preload("res://src/content/deck_bonds.gd")
 const Ascent = preload("res://src/adventure/ascent.gd")
 const Grudges = preload("res://src/adventure/grudges.gd")
+const Recruits = preload("res://src/adventure/recruits.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
 
 func _initialize():
@@ -219,6 +222,9 @@ func _initialize():
 		var ends = {}
 		var nexus_total = 0
 		var secret_wins = 0
+		var recruited = 0        # "recruit": elites that joined, battles with one in the deck, and with one played
+		var recruit_battles = 0
+		var recruit_played = 0
 		var hunt = {"caught": 0, "early": 0, "escaped": 0, "caught_at": 0, "lost_to": 0, "none": 0}
 		for seed_value in range(1, runs + 1):
 			var run = AdventureRun.new(db)
@@ -303,6 +309,7 @@ func _initialize():
 			for a in args:
 				if a.begins_with("grudge="):
 					_add_grudge(run, a.substr(7))
+			run.set_recruiting(args.has("recruit"))   # src/adventure/recruits.gd
 			if args.has("hunter") or args.has("hunter=fight"):
 				run.set_hunter(true)   # the map Hunter (src/adventure/map_hunter.gd)
 			if args.has("noloot"):
@@ -493,6 +500,9 @@ func _initialize():
 							run.finish_combat(g.winner, g.base_nexus(0))
 						# "forms": how often your champions level up once and twice (a levelled form levelling again)
 						battles += 1
+						if run.state.has("recruits"):
+							recruit_battles += 1
+							recruit_played += 1 if run.state["recruits"].any(func(x): return g.players[0].get("plays", {}).has(x["unit"])) else 0
 						var firsts = 0
 						var seconds = 0
 						for f in g.fx:
@@ -526,7 +536,10 @@ func _initialize():
 							for o in run.state["offer"].get("options", []):
 								ids.append((str(o.get("item", "")) + ">" + db.base_of(str(o.get("card", "")))) if typeof(o) == TYPE_DICTIONARY else str(o))
 							print("OFFER %s %d %s %s" % [deck, seed_value, str(run.state["offer"].get("kind", "")), ",".join(ids)])
-						run.choose_reward(-1 if oath_offer and not args.has("oaths") else pick_at)
+						if not Recruits.offered(run).is_empty() and run.recruit_elite():
+							recruited += 1
+						else:
+							run.choose_reward(-1 if oath_offer and not args.has("oaths") else pick_at)
 					"defeated":
 						run.use_revive()
 					"draft":
@@ -601,6 +614,8 @@ func _initialize():
 			else:
 				var at = run.state["node"]
 				ends[at] = ends.get(at, 0) + 1
+		if args.has("recruit"):
+			print("  %s recruits %d in %d runs, played in %d of %d battles" % [deck, recruited, runs, recruit_played, recruit_battles])
 		if args.has("hunter") or args.has("hunter=fight"):
 			print("  %s hunter caught %d early %d escaped %d (no hunt %d), caught after %.1f stops, runs lost to it %d" % [deck, hunt["caught"], hunt["early"], hunt["escaped"], hunt["none"], float(hunt["caught_at"]) / max(1, hunt["caught"]), hunt["lost_to"]])
 		if args.has("forms"):

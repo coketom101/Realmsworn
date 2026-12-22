@@ -7,6 +7,8 @@ const Host = preload("res://src/ui/adventure_screens.gd")
 const CardDB = preload("res://src/engine/card_db.gd")
 const ManaCurve = preload("res://src/ui/mana_curve.gd")
 const UltimateUI = preload("res://src/ui/ultimate_ui.gd")
+const Recruits = preload("res://src/adventure/recruits.gd")
+const RECRUIT_SCREEN = "res://src/ui/recruit_screen.gd"
 
 var ui
 var host:
@@ -17,6 +19,9 @@ func _init(screens):
 
 # ---------- reward choice ----------
 func show_reward():
+	if not Recruits.offered(host.run()).is_empty():   # a beaten elite: its loot, or the elite itself
+		load(RECRUIT_SCREEN).new(host).show()
+		return
 	var offer = host.run().state["offer"]
 	host.reward_pick = -1
 	var kinds = {"card": "Choose a card", "power": "Choose a power", "item": "Choose an item", "upgrade": "Choose an upgrade", "relic": "Choose a relic",

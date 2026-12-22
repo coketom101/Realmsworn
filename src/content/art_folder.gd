@@ -9,6 +9,7 @@ extends RefCounted
 #   3. user://art (the game's save-data folder).
 # The PC card art download (src/content/pc_art.gd) installs beside the .exe; when that folder can't be written it
 # uses user://art_pack, which then comes first (it holds the newer pictures).
+const Recruits = preload("res://src/adventure/recruits.gd")
 const EXTS = ["png", "jpg", "jpeg", "webp"]
 const KINDS = ["cards", "relics", "powers", "items", "adventures", "keywords", "backgrounds", "scenes", "regions", "region_crests", "maps"]
 
@@ -80,6 +81,8 @@ static func is_imported(path) -> bool:
 	return name.begins_with("res://") and ResourceLoader.exists(name, "Texture2D") and (FileAccess.file_exists(name + ".import") or not FileAccess.file_exists(name))
 
 static func file_stem(kind, id):
+	if kind == "items" and Recruits.is_recruit(id):   # a recruited elite carries a power: its picture is the power's
+		return file_stem("powers", str(id).get_slice(Recruits.SEP, 0))
 	return "%s/%s" % [kind, str(id).replace(":", "--")]
 
 # The picture for an id, or "" when there is none.

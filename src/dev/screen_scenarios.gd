@@ -7,6 +7,7 @@ const Heroics = preload("res://src/engine/heroics.gd")
 const BossGuard = preload("res://src/engine/boss_guard.gd")
 const GildedBook = preload("res://src/progression/gilded_book.gd")
 const Main = preload("res://src/ui/main.gd")
+const Recruits = preload("res://src/adventure/recruits.gd")
 
 var ui
 
@@ -781,6 +782,55 @@ func screenshot_setup(scenario):
 				var quiet = ui.run.available_nodes().filter(func(id): return not ui.run.node(id)["type"] in ["encounter", "elite", "boss"])
 				if not quiet.is_empty():
 					ui.adventure_ui.open_stop_popup(quiet[0])
+		"recruit_choice", "recruit_choice_relic", "recruit_choice_grudge", "recruit_preview", "recruit_battle", "recruit_deck":
+			# Recruit your enemies (src/adventure/recruits.gd): the choice after a beaten elite (with a relic as its loot; a
+			# grudge foe with a long power), an elite's preview, its captain in battle, and in the run viewer's deck
+			ui.saves.delete_run(ui.PROFILE)
+			ui.run = Main.AdventureRun.new(ui.db)
+			ui.run.start("base:adv_frostmere" if scenario == "recruit_choice_relic" else "base:adv_crown_of_ash", "base:champ_veyra", 42)
+			ui.run.set_recruiting(true)
+			var elites = ui.run.adventure()["nodes"].filter(func(n): return n["type"] == "elite" and not n.has("secret") and n["reward"].has("choose"))
+			var elite = elites[0]
+			for n in elites:
+				if (n["reward"]["choose"] == "relic") == (scenario == "recruit_choice_relic"):
+					elite = n
+					break
+			if scenario == "recruit_choice_grudge":
+				var long = ""
+				for id in ui.db.powers:
+					var p = ui.db.powers[id]
+					if str(id).contains(":foe_") and Recruits.carries(p) and str(p["text"]).length() > str(ui.db.powers.get(long, {}).get("text", "")).length():
+						long = id
+				elite["grudge"] = {"key": "shot", "name": elite["name"], "title": "the Unbeaten", "stolen": [long], "wins": 1}
+			ui.run.state["position"] = ui.run.adventure()["nodes"].filter(func(n): return n.get("next", []).has(elite["id"]))[0]["id"]
+			if scenario == "recruit_preview":
+				ui.show_run()
+				ui.adventure_ui.open_stop_preview(elite["id"])
+				return
+			ui.run.state["node"] = elite["id"]
+			ui.run.state["status"] = "combat"
+			ui.run.state["combat"] = {"seed": 1, "history": []}
+			ui.run.finish_combat(0, 24)
+			if scenario in ["recruit_battle", "recruit_deck"]:
+				var joined = Recruits.offered(ui.run)["card"]
+				ui.run.recruit_elite()
+				ui.run.state["status"] = "map"   # (past the Oath that follows it)
+				ui.run.state["offer"] = {}
+				if scenario == "recruit_deck":
+					ui.show_run()
+					ui.open_run_viewer("deck")
+					return
+				var fight = ui.run.adventure()["nodes"].filter(func(n): return n["type"] == "encounter")[-1]["id"]
+				ui.run.state["position"] = ui.run.adventure()["nodes"].filter(func(n): return n.get("next", []).has(fight))[0]["id"]
+				ui.run.enter(fight)
+				ui.show_run()
+				ui._on_confirm_mulligan()
+				ui.game.apply({"type": "mulligan", "player": ui.FOE, "indices": []})   # (its own pause would come after the play)
+				ui.game.players[ui.ME]["mana"] = 10
+				ui.game.players[ui.ME]["hand"].append(joined)
+				ui._do({"type": "play", "player": ui.ME, "index": ui.game.players[ui.ME]["hand"].size() - 1})
+				return
+			ui.show_run()
 		"map_up":   # the map running from the bottom to the top
 			ui.adventure_ui.map_direction = "up"
 			screenshot_setup("map")

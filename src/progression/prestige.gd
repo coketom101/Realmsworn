@@ -20,6 +20,7 @@ extends RefCounted
 #     champion and makes it cost 1 less; 6-star Diamond starts the game with the champion on the board, levelled once.
 # Numbers that could hurt the player (damage to your own units, costs, counters) are never scaled, so a tier version
 # is never weaker than the star it comes from.
+const Recruits = preload("res://src/adventure/recruits.gd")   # recruited elites' items share the "^" ids
 const SEP = "^"
 const NONE = 0
 const MAX_TIER = 4
@@ -101,6 +102,11 @@ static func materialize(db, id) -> bool:
 	var s = str(id)
 	if db.powers.has(s) or db.items.has(s):
 		return true
+	if Recruits.is_recruit(s):   # the power a recruited elite carries ("<power id>^recruit", src/adventure/recruits.gd)
+		var carried = Recruits.build(db, s)
+		if not carried.is_empty():
+			db.items[s] = carried
+		return not carried.is_empty()
 	var base = base_of(s)
 	var tier = tier_of(s)
 	if tier < 1 or s != tiered_id(base, tier):

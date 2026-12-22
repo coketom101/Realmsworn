@@ -6,6 +6,7 @@ extends RefCounted
 const Gilded = preload("res://src/adventure/gilded.gd")   # golden foes
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const Grudges = preload("res://src/adventure/grudges.gd")
+const Recruits = preload("res://src/adventure/recruits.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const Foes = preload("res://src/adventure/foes.gd")
@@ -654,6 +655,10 @@ static func stakes(run, n, heroic = false) -> Array:
 				pass
 			_:
 				out.append(["spark", what.capitalize() + tag, PAYS])
+		if guard == 1 and run != null:   # its first choice, or the elite itself (src/adventure/recruits.gd)
+			var recruit = Recruits.of_stop(run, n)
+			if not recruit.is_empty():
+				out.append(["unit", "or recruit " + str(run.db.cards[recruit["card"]]["name"]), Recruits.COLOR])
 		step = step.get("then")
 	if heroic and t == "boss" and not n.get("next", []).is_empty():
 		out.append(["star", "Your Ultimate grows", PAYS])

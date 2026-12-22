@@ -13,7 +13,7 @@ const RARITY_COLORS = {"common": Color(0.78, 0.82, 0.9), "rare": Color(0.45, 0.7
 
 # Reward kinds drawn as medallions.
 static func uses_medallion(kind) -> bool:
-	return kind in ["power", "relic"]
+	return kind in ["power", "relic", "ultimate"]
 
 # How much bigger than size 1 `count` choices of `base` size may be drawn in `room` (1.0 to GROW_MAX); only the
 # simple kinds grow (cards, boss loot, powers, relics), the framed kinds keep their size.

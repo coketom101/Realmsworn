@@ -8,7 +8,10 @@ extends RefCounted
 # Combat only knows what a side's config brings (so a saved battle keeps the numbers it started with):
 #   "ultimate": {name, text, how, need, charge {trigger: points}, effects, card}, "chains": [{at, text, effects}]
 # players[p].ult = that dictionary plus {"points", "used"}; players[p].chains the list. Neither is there without them.
+# An Ultimate grows during an adventure: each mid-boss you beat offers two upgrades (upgrade_offer, grown;
+# AdventureRun state "ult_ups"). Bosses have a guard bar (src/engine/boss_guard.gd) that chains and Ultimates wear down.
 const Effects = preload("res://src/engine/effects.gd")
+const BossGuard = preload("res://src/engine/boss_guard.gd")
 const PATH = "res://assets/heroics/heroics.json"
 const SPENT = "mana_spent"   # a charge by the mana a card cost, not one of the engine's triggers
 
@@ -37,6 +40,50 @@ static func ultimate_for(champ: Dictionary) -> Dictionary:
 		"need": int(d.get("need", 100)), "charge": charge, "effects": core["effects"].duplicate(true) + twist["effects"].duplicate(true),
 		"card": str(champ.get("card", ""))}
 
+# ---------- growing it ----------
+const UPGRADE_KEY = "ult:"   # an upgrade's id where offers and pages name it
+
+static func upgrade(id: String) -> Dictionary:
+	var all = data().get("upgrades", {})
+	for style in all:
+		for u in all[style]:
+			if u["id"] == id.trim_prefix(UPGRADE_KEY):
+				return u
+	return {}
+
+static func style_of(champ: Dictionary) -> String:
+	var style = str(champ.get("playstyle", ""))
+	return style if data()["cores"].has(style) else "midrange"
+
+# Two upgrades to choose from: one of the champion's own playstyle and one any Ultimate can have, picked by `salt` (the
+# run's seed), never one it has. Fewer when they run out.
+static func upgrade_offer(champ: Dictionary, held: Array, salt: int) -> Array:
+	var out = []
+	for style in [style_of(champ), "any"]:
+		var left = data().get("upgrades", {}).get(style, []).filter(func(u): return not held.has(UPGRADE_KEY + u["id"]))
+		if not left.is_empty():
+			out.append(UPGRADE_KEY + left[abs(hash("%d:%s:%d" % [salt, style, held.size()])) % left.size()]["id"])
+	return out
+
+# The Ultimate `u` with the upgrades a run has gathered.
+static func grown(u: Dictionary, held: Array) -> Dictionary:
+	if u.is_empty() or held.is_empty():
+		return u
+	var out = u.duplicate(true)
+	out["grown"] = []
+	for id in held:
+		var g = upgrade(str(id))
+		if g.is_empty():
+			continue   # (an upgrade that is no longer in the game)
+		out["grown"].append(g["name"])
+		out["text"] += " " + g["text"]
+		out["effects"].append_array(g.get("effects", []).duplicate(true))
+		out["need"] = int(round(int(out["need"]) * (100 + int(g.get("need_percent", 0))) / 100.0))
+		out["start"] = int(out.get("start", 0)) + int(g.get("start", 0))
+		out["uses"] = int(out.get("uses", 1)) + int(g.get("uses", 0))
+		out["guard"] = int(out.get("guard", 0)) + int(g.get("guard", 0))
+	return out
+
 # How an enemy's fighting style (its AI personality) reads as a champion's playstyle.
 const STYLES = {"aggressive": "aggro", "defensive": "control", "control": "control", "combo": "combo", "midrange": "midrange",
 	"landmark": "ramp", "equipment": "tempo", "champion": "midrange"}
@@ -60,19 +107,23 @@ static func lead_card(db, side: Dictionary) -> String:
 
 # A deck's Ultimate (battles outside adventures): its champion's own, else a plain one led by its first champion.
 static func ultimate_of_deck(db, side: Dictionary) -> Dictionary:
-	var card = lead_card(db, side)
+	return ultimate_for(champion_of(db, lead_card(db, side), str(side.get("deck", "-"))))
+
+# The champion whose starting deck or card this is, as an entry of db.champions (just the card when it is nobody's).
+static func champion_of(db, card: String, deck: String) -> Dictionary:
 	for id in db.champions:
-		if db.champions[id].get("starter_deck", "") == side.get("deck", "-") or (card != "" and db.champions[id].get("card", "") == card):
-			return ultimate_for(db.champions[id])
-	return ultimate_for({"card": card})
+		if db.champions[id].get("starter_deck", "") == deck or (card != "" and db.champions[id].get("card", "") == card):
+			return db.champions[id]
+	return {"card": card}
 
 # ---------- in a battle (called by Combat) ----------
 static func setup(pl: Dictionary, side: Dictionary):
 	var u = side.get("ultimate", {})
 	if typeof(u) == TYPE_DICTIONARY and not u.is_empty():
 		pl["ult"] = u.duplicate(true)
-		pl["ult"]["points"] = 0
+		pl["ult"]["points"] = int(u["need"]) * clampi(int(u.get("start", 0)), 0, 100) / 100
 		pl["ult"]["used"] = false
+	BossGuard.setup(pl, side)
 	if typeof(side.get("chains")) == TYPE_ARRAY and not side["chains"].is_empty():
 		pl["chains"] = side["chains"].duplicate(true)
 
@@ -92,11 +143,15 @@ static func ready(c, p: int) -> bool:
 
 static func unleash(c, p: int):
 	var u = c.players[p]["ult"]
-	u["used"] = true
+	u["uses"] = int(u.get("uses", 1)) - 1
+	u["used"] = u["uses"] <= 0
+	u["points"] = 0
 	c._count(p, "ultimates", 1)
 	c.fx.append({"t": "ultimate", "p": p, "card": str(u.get("card", "")), "name": str(u["name"]), "text": str(u["text"])})
 	c._log("P%d: %s" % [p, u["name"]])
 	Effects.run_list(c, u["effects"], {"player": p, "source": -1})
+	if c.players[1 - p].has("guard"):
+		BossGuard.wear(c, 1 - p, int(c.players[1 - p]["guard"]["ultimate"]) + int(u.get("guard", 0)), "ultimate")
 
 # Side p played a card: its place in this round's chain may pay.
 static func chain(c, p: int):
@@ -106,3 +161,4 @@ static func chain(c, p: int):
 			c.fx.append({"t": "chain", "p": p, "at": n, "text": str(step["text"])})
 			c._log("P%d: chain of %d" % [p, n])
 			Effects.run_list(c, step["effects"], {"player": p, "source": -1})
+			BossGuard.wear(c, 1 - p, int(step.get("guard", 0)), "chain")

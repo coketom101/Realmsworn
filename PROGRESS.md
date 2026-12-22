@@ -5528,3 +5528,19 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
 - No new pictures: all of it is painted elements the game already had. Reduced effects keep the plain landings.
 - Look at it: tools/play_showcase.gd (film; `timing` for frame times). Tests: tests/suites/card_entrance.gd,
   tests/test_champion_fx.py. A new champion needs its emblem (vfx_art.py) and `python tools/champion_fx.py`.
+
+## UI overhaul, part 6: Break the boss and Growing Ultimates (2026-12-22, same thread; Thomas picked both)
+- Break the boss (src/engine/boss_guard.gd; numbers in heroics.json "guard"): every boss stop has a guard bar under its
+  name, 6 pips for a mid-boss and 8 for the last boss. A chain of 3 takes 2, a chain of 5 takes 3, a hit of 8% or more
+  of its Nexus takes 1, your Ultimate takes 3. At 0 it is BROKEN: no cards, moves, Ultimate or attacks until the round
+  ends (it still blocks), and you may attack again. The guard comes back next round, 2 longer.
+- Look (src/ui/guard_ui.gd): slanted pips on the enemy hero, pips flying off, GUARD BROKEN across the table, cracks over
+  the dimmed painting while it lasts. Record it with tools/anim_frames.gd `guard`; shots: guard, guard_last, guard_broken.
+- Growing Ultimates (Heroics.upgrade_offer / grown, heroics.json "upgrades"): after every mid-boss a page offers two
+  upgrades, one of the champion's own playstyle and one any Ultimate can have (less charge, a head start, twice a
+  battle, more off a guard). They last the adventure (AdventureRun state "ult_ups"), show in the run viewer and in the
+  Ultimate's words. The offer comes from the run's seed and can't be rerolled. Shot: ultimate_grows.
+- Both follow the setting "Ultimates and Chains" and are frozen with a battle's set-up. The stop preview says GUARD n and
+  "Your Ultimate grows". Sims: `heroics` plays both, `guardlog` prints how often bosses break.
+- Fixed on the way: an enemy whose only move was its Ultimate passed early instead of using it (main.enemy_can_only_pass).
+- Tests: tests/suites/boss_guard.gd.

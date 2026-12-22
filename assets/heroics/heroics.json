@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "about": "Ultimates and Chains (src/engine/heroics.gd). A champion's Ultimate is the core of its playstyle plus a twist of its region.",
+ "about": "Ultimates and Chains (src/engine/heroics.gd). A champion's Ultimate is the core of its playstyle plus a twist of its region; upgrades: what it can gain after a mid-boss (any champion, or one playstyle). guard: a boss's guard bar (src/engine/boss_guard.gd).",
  "need": 100,
  "always": {"round_start": 8, "champion_levels_up": 20},
  "cores": {
@@ -52,7 +52,39 @@
   "": {"name": "Heroic", "text": "Heal your Nexus 5.", "effects": [{"op": "heal", "target": "own_nexus", "amount": 5}]}
  },
  "chains": [
-  {"at": 3, "text": "Draw 1.", "effects": [{"op": "draw", "amount": 1}]},
-  {"at": 5, "text": "Refill 3 mana. Allies get +1|+1 this round.", "effects": [{"op": "refill_mana", "amount": 3}, {"op": "buff", "target": "all_allies", "power": 1, "health": 1, "duration": "round"}]}
- ]
+  {"at": 3, "guard": 2, "text": "Draw 1.", "effects": [{"op": "draw", "amount": 1}]},
+  {"at": 5, "guard": 3, "text": "Refill 3 mana. Allies get +1|+1 this round.", "effects": [{"op": "refill_mana", "amount": 3}, {"op": "buff", "target": "all_allies", "power": 1, "health": 1, "duration": "round"}]}
+ ],
+ "guard": {"boss": 8, "midboss": 6, "hit_percent": 8, "hit_min": 4, "ultimate": 3, "more": 2},
+ "upgrades": {
+  "any": [
+   {"id": "short_fuse", "art": "base:power_loose_sparks", "name": "Short Fuse", "text": "It needs a quarter less charge.", "need_percent": -25},
+   {"id": "head_start", "art": "base:power_running_start", "name": "Head Start", "text": "It starts every battle 40% charged.", "start": 40},
+   {"id": "encore", "art": "base:star_rosalind_4", "name": "Encore", "text": "You can use it twice a battle.", "uses": 1},
+   {"id": "guard_crusher", "art": "base:power_hammerfall", "name": "Guard Crusher", "text": "It wears down 3 more of a boss's guard.", "guard": 3}],
+  "aggro": [
+   {"id": "first_blood", "art": "base:power_first_blood_drill", "name": "First Blood", "text": "Allies also get Quick Attack this round.", "effects": [{"op": "grant_keyword", "target": "all_allies", "keyword": "quick_attack", "duration": "round"}]},
+   {"id": "war_cry", "art": "base:foe_warren_horns", "name": "War Cry", "text": "Allies get another +2|+0 this round.", "effects": [{"op": "buff", "target": "all_allies", "power": 2, "duration": "round"}]},
+   {"id": "shield_wall", "art": "base:power_aegis_and_anvil", "name": "Iron Charge", "text": "Allies also get Barrier this round.", "effects": [{"op": "grant_keyword", "target": "all_allies", "keyword": "barrier", "duration": "round"}]}],
+  "midrange": [
+   {"id": "banner", "art": "base:power_thousand_banners", "name": "High Banner", "text": "Grant allies another +1|+1.", "effects": [{"op": "buff", "target": "all_allies", "power": 1, "health": 1}]},
+   {"id": "fresh_ranks", "art": "base:power_roll_call_bell", "name": "Fresh Ranks", "text": "Draw 2.", "effects": [{"op": "draw", "amount": 2}]},
+   {"id": "held_line", "art": "base:foe_shield_wall", "name": "Held Line", "text": "Allies also get Barrier this round.", "effects": [{"op": "grant_keyword", "target": "all_allies", "keyword": "barrier", "duration": "round"}]}],
+  "control": [
+   {"id": "clean_sweep", "art": "base:foe_tide_of_knives", "name": "Clean Sweep", "text": "Kill the weakest enemy too.", "effects": [{"op": "kill", "target": "weakest_enemy"}]},
+   {"id": "foresight", "art": "base:power_watchful_eye", "name": "Cold Insight", "text": "Draw 2.", "effects": [{"op": "draw", "amount": 2}]},
+   {"id": "sanctuary", "art": "base:power_warm_springs", "name": "Sanctuary", "text": "Heal your Nexus 8.", "effects": [{"op": "heal", "target": "own_nexus", "amount": 8}]}],
+  "combo": [
+   {"id": "free_flow", "art": "base:power_overflowing_well", "name": "Free Flow", "text": "Cards in your hand cost 1 less.", "effects": [{"op": "reduce_cost", "cards": "hand", "amount": 1}]},
+   {"id": "full_grip", "art": "base:power_mark_idris", "name": "Full Grip", "text": "Draw 2 more.", "effects": [{"op": "draw", "amount": 2}]},
+   {"id": "sharpened", "art": "base:foe_whetstones", "name": "Sharpened", "text": "Grant units in your hand +2|+2.", "effects": [{"op": "buff_hand", "cards": "hand_units", "power": 2, "health": 2}]}],
+  "tempo": [
+   {"id": "undertow", "art": "base:elite_undertow", "name": "Undertow", "text": "A random card in the enemy hand costs 2 more.", "effects": [{"op": "tax", "amount": 2}]},
+   {"id": "momentum", "art": "base:power_overrun_doctrine", "name": "Running Start", "text": "Allies get +2|+1 this round.", "effects": [{"op": "buff", "target": "all_allies", "power": 2, "health": 1, "duration": "round"}]},
+   {"id": "quick_hands", "art": "base:power_spring_wound_hands", "name": "Quick Hands", "text": "Draw 2.", "effects": [{"op": "draw", "amount": 2}]}],
+  "ramp": [
+   {"id": "titan", "art": "base:power_titans_footing", "name": "Titan", "text": "Grant your strongest ally another +4|+4.", "effects": [{"op": "buff", "target": "strongest_ally", "power": 4, "health": 4}]},
+   {"id": "ancient_hide", "art": "base:power_stone_skin", "name": "Ancient Hide", "text": "Your strongest ally also gains Regeneration and SpellShield.", "effects": [{"op": "grant_keyword", "target": "strongest_ally", "keyword": "regeneration"}, {"op": "grant_keyword", "target": "strongest_ally", "keyword": "spellshield"}]},
+   {"id": "deep_roots", "art": "base:star_kettu_1", "name": "Deep Roots", "text": "Heal your Nexus 10.", "effects": [{"op": "heal", "target": "own_nexus", "amount": 10}]}]
+ }
 }

@@ -9,6 +9,7 @@ const RunRecords = preload("res://src/progression/run_records.gd")
 const IntroFeatures = preload("res://src/progression/intro_features.gd")
 const Ascent = preload("res://src/adventure/ascent.gd")
 const Oaths = preload("res://src/adventure/oaths.gd")
+const Heroics = preload("res://src/engine/heroics.gd")
 const CardView = preload("res://src/ui/card_view.gd")
 const MenuFx = preload("res://src/ui/menu_fx.gd")
 const ItemIcons = preload("res://src/ui/item_icons.gd")
@@ -1251,6 +1252,10 @@ func item_icon(parent, item_id, side) -> Variant:
 	return icon
 
 func power_info(id):
+	var grow = Heroics.upgrade(str(id)) if str(id).begins_with(Heroics.UPGRADE_KEY) else {}
+	if not grow.is_empty():   # an upgrade of your Ultimate (after a mid-boss)
+		return {"id": id, "name": grow["name"], "kind": "champion", "type": "power", "text": grow["text"],
+			"subtitle": "Ultimate upgrade", "art_file": ArtFolder.find("powers", str(grow.get("art", "")))}
 	var p = db().ability_source(id)
 	if typeof(p.get("oath")) == TYPE_DICTIONARY:   # an Oath and the Vow it turns into (src/adventure/oaths.gd)
 		var vow = db().powers.get(str(p["oath"].get("becomes", "")), {})
@@ -1286,6 +1291,9 @@ func guest_star_of(id) -> String:
 	return str(db().champions.get(str(p.get("champion", "")), {}).get("name", "another champion")).get_slice(",", 0)
 
 func power_face(id):
+	if str(id).begins_with(Heroics.UPGRADE_KEY):
+		var grow = Heroics.upgrade(str(id))
+		return "%s\nUltimate upgrade\n\n%s" % [grow.get("name", ""), grow.get("text", "")]
 	var p = db().ability_source(id)
 	var sets = RelicSets.describe(db(), id) if db().relics.has(RelicSets.RelicRanks.base_of(id)) else ""
 	return "%s\n%s power\n\n%s%s" % [p["name"], p.get("rarity", "common").capitalize(), p["text"], ("\n\n" + sets) if sets != "" else ""]

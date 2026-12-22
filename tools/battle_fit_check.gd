@@ -39,10 +39,10 @@ func _put(i):
 		ui.message = ui.CHALLENGE_HINT
 	if i == 3:
 		ui.message = "That card needs a target, and there is nothing it can aim at on the board right now. Play it later."
-	if OS.get_cmdline_user_args().has("heroics"):   # both sides with an Ultimate, yours with chain marks
+	if OS.get_cmdline_user_args().has("heroics"):   # both sides with an Ultimate, yours with chain marks, theirs with a boss's guard
 		var Heroics = load("res://src/engine/heroics.gd")
 		for p in range(2):
-			Heroics.setup(ui.game.players[p], {"ultimate": Heroics.ultimate_for({"playstyle": "aggro", "region": "", "card": "base:veyra"}), "chains": Heroics.chains()})
+			Heroics.setup(ui.game.players[p], {"ultimate": Heroics.ultimate_for({"playstyle": "aggro", "region": "", "card": "base:veyra"}), "chains": Heroics.chains(), "guard": {"pips": 8, "more": 2} if p == 1 else {}})
 	ui.ai_enabled = true   # as in an adventure: the AUTO PASS switch is part of the column
 	ui._refresh()
 

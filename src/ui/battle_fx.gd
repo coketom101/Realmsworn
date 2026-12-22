@@ -8,6 +8,7 @@ extends RefCounted
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const Entrance = preload("res://src/ui/card_entrance.gd")
 const UltimateUI = preload("res://src/ui/ultimate_ui.gd")
+const GuardUI = preload("res://src/ui/guard_ui.gd")
 const STRIKE_GAP = 0.28     # seconds between one strike and the next in a combat
 const LUNGE_IN = 0.13       # attacker moving to its target
 const LUNGE_OUT = 0.22      # and back
@@ -438,6 +439,7 @@ static func plan(before, after, events, level):
 			out = reveals + out
 	out = Entrance.steps(events, out, full)
 	out = UltimateUI.steps(events, out, full)
+	out = GuardUI.steps(events, out, full)
 	# a boss crossing into its next phase (its Nexus first at half, with a power waiting for it): painted cracks,
 	# a dark corona and a wall of smoke over its Nexus, once the blow that did it has landed
 	for p in range(2):
@@ -943,6 +945,10 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 				UltimateUI.cut_in(layer, str(more.get("ult_faces", ["", ""])[s["side"]]), s, at, _tween)
 				if s["full"]:
 					_quake(layer.get_parent(), 9.0, at + UltimateUI.LEAD)
+			"guard", "guard_break", "guard_back":
+				GuardUI.play(layer, s, more.get("guards", [null, null])[s["side"]], more.get("heroes", [null, null])[s["side"]], center)
+				if s["anim"] == "guard_break" and s["full"]:
+					_quake(layer.get_parent(), 12.0, at)
 			"ult_ready":
 				var um = more.get("ult", [null, null])[s["side"]]
 				if is_instance_valid(um):

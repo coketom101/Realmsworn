@@ -1876,7 +1876,7 @@ func enemy_can_only_pass() -> bool:
 	for i in range(game.players[FOE]["hand"].size()):
 		if game.can_play(FOE, i) or game.needs_replace(FOE, i):
 			return false
-	return not game.can_attack(FOE) and not game.can_move(FOE)
+	return not game.can_attack(FOE) and not game.can_move(FOE) and not game.can_ultimate(FOE)
 
 func _ai_early_pass(token):
 	if not enemy_can_only_pass():
@@ -2963,6 +2963,8 @@ var seen_units = {}
 var unit_widgets = {}   # uid -> CardWidget on the board now
 var nexus_widgets = [null, null]
 var ult_widgets = [null, null]   # the Ultimate buttons (src/ui/ultimate_ui.gd)
+var hero_widgets = [null, null]   # both heroes' paintings (hero_panel.gd)
+var guard_widgets = [null, null]   # a boss's guard bar (src/ui/guard_ui.gd)
 var board_rows = [null, null]   # each side's back row (units not in the fight)
 var lane_rows = [null, null]    # each side's attack lane, meeting at the centre line
 var unit_drag = {}      # a board unit being dragged into or out of the lane: {uid, side, w, at, grab, dragging}

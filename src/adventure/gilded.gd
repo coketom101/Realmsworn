@@ -14,7 +14,7 @@ extends RefCounted
 # battle still counts as won, without the golden pay.
 #
 # Both are on only when main turns them on (state "gilded", setting "gilded"; the real game, or a test/tool that sets
-# main.gilded_live), never in guided runs or runs started from a shared run code. Every roll is a hash of the run seed,
+# main.gilded_live), never in guided runs or runs started from a shared run code. Every roll is an MD5 of the run seed,
 # the stop and the card, so offers keep the run's own random stream and nothing extra needs saving.
 
 const CardDB = preload("res://src/engine/card_db.gd")
@@ -53,9 +53,12 @@ static func item_for(db, card_id) -> String:
 	return ""
 
 static func _roll(run, salt: String, sides: int) -> bool:
-	var h = hash("%d|%d|%s|%s|gilded" % [int(run.state.get("seed", 0)), int(run.state.get("floor", 1)),
-		str(run.state.get("node", "")), salt])
-	return (h & 0x7fffffff) % max(1, sides) == 0
+	return _one_in("%d|%d|%s|%s|gilded" % [int(run.state.get("seed", 0)), int(run.state.get("floor", 1)),
+		str(run.state.get("node", "")), salt], sides)
+
+# MD5, not hash(): stops named "a1", "b1" ... get neighbouring hashes, which roll alike (src/adventure/portents.gd).
+static func _one_in(key: String, sides: int) -> bool:
+	return key.md5_text().substr(0, 7).hex_to_int() % max(1, sides) == 0
 
 # {card id: gilded item} for the offered cards that came Gilded (empty when gilding is off).
 static func roll_offer(run, card_ids, salt = "") -> Dictionary:
@@ -81,8 +84,7 @@ static func is_golden(run, n) -> bool:
 		return false
 	if str(n.get("type", "")) != "encounter" or n.has("secret") or run.state.has("guided"):
 		return false
-	var h = hash("%d|%d|%s|golden" % [int(run.state.get("seed", 0)), int(run.state.get("floor", 1)), str(n.get("id", ""))])
-	return (h & 0x7fffffff) % GOLDEN_CHANCE == 0
+	return _one_in("%d|%d|%s|golden" % [int(run.state.get("seed", 0)), int(run.state.get("floor", 1)), str(n.get("id", ""))], GOLDEN_CHANCE)
 
 # What a golden foe's stop says (map details, stop preview).
 static func golden_text() -> String:

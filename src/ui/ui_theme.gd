@@ -563,12 +563,23 @@ static func back(b):
 	b.custom_minimum_size = Vector2(110, 48) if touch else Vector2(88, 34)
 	return b
 
-# A chevron pointing left (the drop-down's, turned).
-static func side_chevron(color: Color) -> ImageTexture:
-	var key = "side|" + color.to_html()
+# The same without its word, for a bar that needs the room for tabs.
+static func back_small(b):
+	b.text = ""
+	b.tooltip_text = "Back"
+	b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	for st in ["normal", "hover", "pressed"]:
+		var s = b.get_theme_stylebox(st)
+		s.content_margin_left = 10
+		s.content_margin_right = 10
+	b.custom_minimum_size = Vector2(48, 48) if touch else Vector2(36, 34)
+
+# A chevron pointing left or right (the drop-down's, turned).
+static func side_chevron(color: Color, right = false) -> ImageTexture:
+	var key = ("right|" if right else "side|") + color.to_html()
 	if not _icons.has(key):
 		var img = chevron_icon(color).get_image()
-		img.rotate_90(CLOCKWISE)
+		img.rotate_90(COUNTERCLOCKWISE if right else CLOCKWISE)
 		_icons[key] = ImageTexture.create_from_image(img)
 	return _icons[key]
 

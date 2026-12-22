@@ -94,12 +94,11 @@ func test_upright_pages():
 		check(not rows.is_empty() and rows.all(func(b): return b.text_overrun_behavior == TextServer.OVERRUN_NO_TRIMMING), "strip buttons never trim their words")
 	var champ = ui.db.champions.keys()[0]
 	ui.menus.show_champions(champ)
-	check(_last(ui, "ChampionNav") != null and _last(ui, "ChampionCard") != null, "the champion page: card on top, sections in a strip")
+	check(_last(ui, "ChampionPicture") != null and _last(ui, "ChampionCard") != null, "the champion page: painting on top, sections in a strip")
 	check(_last(ui, "ChampionSection_stars") != null or _last(ui, "ChampionSection_gameplan") != null, "with the same section names")
 	UITheme.upright = false
 	ui.menus.show_quests()
-	nav = _last(ui, "SideNavScroll")
-	check(nav != null and nav.vertical_scroll_mode != ScrollContainer.SCROLL_MODE_DISABLED, "sideways: the section list down the left again")
+	check(_last(ui, "HubTabs") != null, "sideways: the sections are tabs in the title bar")
 	_reset(ui)
 	ui.free()
 	completed = true

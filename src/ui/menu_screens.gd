@@ -81,7 +81,6 @@ func _panel(parent, min_size = Vector2.ZERO):
 
 func _header(title, back = true, back_to = null):
 	ui._clear_screen()
-	hub_room = 0.0
 	ui.set_mood("screen")
 	var page = VBoxContainer.new()
 	page.add_theme_constant_override("separation", 12)
@@ -99,6 +98,7 @@ func _header(title, back = true, back_to = null):
 		UITheme.back(b)
 		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var t = ui._add_label(top, title.to_upper(), 30, UITheme.GOLD)
+	t.name = "PageTitle"
 	UITheme.heading(t, 28, UITheme.GOLD, 5, 700)
 	t.autowrap_mode = TextServer.AUTOWRAP_OFF
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -133,6 +133,8 @@ func _header(title, back = true, back_to = null):
 		if not upright_pages():
 			UITheme.heading(t, 22, UITheme.GOLD, 4, 700)
 		t = titles
+	if ui.message != "" and ui.toasts != null and ui.toasts.say(ui.message):
+		ui.message = ""   # it slides in as a notice, once, and moves nothing on the page
 	if ui.message != "":
 		ui.message_shown_on = ui.screen
 		if UITheme.phone_pages and not UITheme.upright:
@@ -157,32 +159,30 @@ func _header(title, back = true, back_to = null):
 	return page
 
 # ---------- hub pages (PoC look, 2026-12-08) ----------
-# A hub page: the title bar, then the hub's section list down the left (src/ui/side_nav.gd) and the open section's
-# page beside it. Returns the column the section builds into (a VBox like _header's page). Collection, Quests,
-# Battles and Settings are hubs, so none of them needs a strip of tabs (Thomas: "tabs in tabs in tabs").
+# A hub page: the title bar with the hub's sections as tabs in it (src/ui/side_nav.gd bar(); upright phones a strip
+# under it), then the open section's page over the full width. Returns the column the section builds into (a VBox
+# like _header's page). Collection, Quests, Battles and Settings are hubs.
 var quests_section = "quests"   # the open section of Quests: "quests" or "achievements"
-var hub_room = 0.0    # width the open hub's section list takes from the page (0 on other pages); pages size by page_w()
 var hub_foot = null   # the section list's foot (a page puts its own buttons there, e.g. Settings' Restore defaults)
 var hub_key = ""      # "<hub>/<section>/<kid>" of the hub page drawn last (a new section's content fades in)
 
 const HUB_FADE = 0.16
 func hub_page(title, hub, section, kid = "", back_to = null) -> VBoxContainer:
 	var page = _header(title, true, back_to)
-	hub_room = hub_nav_room()
-	# upright (600 wide): the section list is a strip across the top that scrolls sideways, the page under it
-	var cols = HBoxContainer.new() if not upright_pages() else VBoxContainer.new()
-	cols.name = "HubColumns"
-	cols.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	cols.add_theme_constant_override("separation", (14 if UITheme.phone_pages else 18) if not upright_pages() else 8)
-	page.add_child(cols)
-	var nav = SideNav.build(ui, cols, hub_sections(hub), section, kid)
-	hub_foot = nav["foot"]
 	var content = VBoxContainer.new()
 	content.name = "HubContent"
 	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	content.add_theme_constant_override("separation", 12)
-	cols.add_child(content)
+	var nav
+	if upright_pages():
+		# 600 wide: the section list is a strip across the top, the page under it
+		page.add_theme_constant_override("separation", 8)
+		nav = SideNav.build(ui, page, hub_sections(hub), section, kid)
+	else:
+		nav = _tabs_in_title(page, content, hub_sections(hub), section, kid)
+	hub_foot = nav["foot"]
+	page.add_child(content)
 	# game feel round 6: a section that keeps its screen (Settings tabs, Battles sections) swapped in at once while
 	# a move to another screen crossfades; its content now fades in beside the section list, which stays put
 	var key = "%s/%s/%s" % [hub, section, kid]
@@ -236,19 +236,40 @@ func hub_sections(hub) -> Array:
 			return out
 	return []
 
-# The width a page's own content has: the screen's, less a hub's section list.
 # The upright phone layout (UITheme.upright) on a page: 600 wide, so columns stack and strips scroll sideways.
 static func upright_pages() -> bool:
 	return UITheme.upright and UITheme.phone_pages
 
+# The width a page's own content has.
 func page_w() -> float:
-	return ui._content_w() - hub_room
+	return ui._content_w()
 
-# How much width a hub's section list and its gap take from the page.
-func hub_nav_room() -> float:
-	if upright_pages():
-		return 0.0   # (the upright section strip sits above the page)
-	return float(SideNav.PHONE_NAV_W if UITheme.phone_pages else SideNav.NAV_W) + (14.0 if UITheme.phone_pages else 18.0)
+# The page's sections as tabs in the title's place in its bar: the navigation bar already says where you are. The purse
+# goes where they need its room (Settings), and Back is only its chevron. `content` gets the open section's parts.
+func _tabs_in_title(page, content, entries, section, kid = "") -> Dictionary:
+	var top = page.get_child(0).get_child(0)
+	var words = top.find_child("PageTitle", false, false)
+	var at = words.get_index()
+	top.remove_child(words)
+	words.queue_free()
+	UITheme.back_small(top.get_child(0))
+	top.add_theme_constant_override("separation", 12)
+	var need = SideNav.tabs_width(entries, section)
+	var purse = top.find_child("Purse", true, false)
+	if purse != null and _bar_room(top) < need:
+		top.remove_child(purse)
+		purse.queue_free()
+	var nav = SideNav.bar(ui, top, page, content, entries, section, kid, _bar_room(top))
+	if nav["nav"].get_parent() == top:
+		top.move_child(nav["nav"], at)
+	return nav
+
+# The room left in a title bar row beside what stands in it.
+func _bar_room(top) -> float:
+	var room = ui._content_w() - 24.0
+	for c in top.get_children():
+		room -= top.get_theme_constant("separation") + c.get_combined_minimum_size().x
+	return room
 
 func _open_cards(tab):
 	if ui.cards_ui == null:
@@ -963,18 +984,18 @@ class StarRow extends Control:
 				continue
 			if i < filled:
 				draw_colored_polygon(pts, Color("#e2b85a"))
-			draw_polyline(pts, Color("#e2b85a") if i < filled else Color("#4a5280"), 1.2, true)
+			draw_polyline(pts, Color("#e2b85a") if i < filled else Color("#8a93c0"), 1.2, true)
 
 # ---------- champions ----------
 # The champion page (Thomas, 2026-12-08: menus laid out the way Path of Champions lays them out, on PC and phone):
 # CHAMPIONS on the home screen opens the roster, a full-screen grid of portraits. A portrait opens that champion's
-# own page, the one place where everything about it changes: a list on the left (Overview, Constellation, Champion
-# level, Starting deck, Relics, Marks, Looks), the section in the middle, and the champion card on the right with
-# PLAY ADVENTURE under it. SWAP CHAMPION (bottom left) goes back to the roster.
+# own page, the one place where everything about it changes: its sections as tabs in the title bar (Overview,
+# Constellation, Champion level, Starting deck, Relics, Marks, Looks), the open one under them, and on the right the
+# champion's painting with its name, level, PLAY ADVENTURE, SWAP CHAMPION (the roster) and arrows to the next one.
 var champion_tab = "gameplan"
 var champion_back = null   # where the champion page's Back goes (null: the roster)
 
-# The sections of the champion page, in the left list. "constellation" opens the full-screen star map.
+# The sections of the champion page. "constellation" opens the full-screen star map.
 const CHAMPION_SECTIONS = [["gameplan", "Overview"], ["constellation", "Constellation"], ["rewards", "Champion level"],
 	["deck", "Starting deck"], ["relics", "Relics"], ["marks", "Marks"], ["looks", "Looks"]]
 
@@ -993,17 +1014,19 @@ func show_champions(champ_id = ""):
 	var id = selected_champion
 	prog().seen_champion(id)   # its NEW ribbon goes once its page has been opened (UI pass 59)
 	var c = db().champions[id]
-	var page = _header(c["name"], true, champion_back if champion_back != null else show_roster)
+	var page = _header("Champions", true, champion_back if champion_back != null else show_roster)
 	page.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	if upright_pages():
 		_champion_page_upright(page, id, keep_detail)
 		return
+	_champion_picture(page, id)
+	var entries = CHAMPION_SECTIONS.map(func(t): return {"id": t[0], "title": t[1], "name": "ChampionSection_" + t[0], "call": _on_champion_tab.bind(id, t[0])})
+	_tabs_in_title(page, null, entries, "gameplan" if champion_tab in ["journey", "record", "constellation"] else champion_tab)
 	var cols = HBoxContainer.new()
 	cols.name = "ChampionPage"
-	cols.add_theme_constant_override("separation", 18 if not UITheme.phone_pages else 12)
+	cols.add_theme_constant_override("separation", int(CHAMPION_GAP))
 	cols.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	page.add_child(cols)
-	_champion_nav(cols, id)
 	var scroll = ScrollContainer.new()
 	scroll.name = "ChampionTabScroll"
 	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1015,9 +1038,117 @@ func show_champions(champ_id = ""):
 	scroll.add_child(detail)
 	_champion_detail(detail, id)
 	detail_scroll = scroll
-	_champion_card_column(cols, id)
+	_champion_side(cols, id)
 	_restore_scroll(scroll, keep_detail)
 	ui.render_count += 1
+
+const CHAMPION_GAP = 18.0
+
+# The painting behind the page's right side, out to the window's edges.
+func _champion_picture(page, id):
+	var back = Control.new()
+	back.name = "ChampionPicture"
+	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	page.get_parent().add_child(back)
+	page.get_parent().move_child(back, page.get_index())
+	var pic = HomeParts.SidePicture.new()
+	pic.art_file = db().art_file(db().champions[id]["card"])
+	back.add_child(pic)
+	if upright_pages():
+		pic.across = true
+		pic.anchor_right = 1.0
+		pic.offset_left = -(ui.edge_margins[0] + ui.shell_inset[0])
+		pic.offset_right = ui.edge_margins[2] + ui.shell_inset[2]
+		pic.offset_top = 60.0
+		pic.offset_bottom = 60.0 + UPRIGHT_HERO_H + 40.0
+		return
+	pic.anchor_left = 1.0
+	pic.anchor_right = 1.0
+	pic.anchor_bottom = 1.0
+	pic.offset_left = -champion_side_w() * 1.62
+	pic.offset_right = ui.edge_margins[2] + ui.shell_inset[2]
+	pic.offset_top = 66.0 if UITheme.phone_pages else 58.0   # from under the title bar, so the face is clear of it
+	pic.offset_bottom = ui.edge_margins[3] + ui.shell_inset[3]
+
+# Over the painting: the champion's name, level and stars, PLAY ADVENTURE, and the way to the next champion. A press on
+# the painting opens the champion's card with its levels and the items it starts with.
+func _champion_side(cols, id) -> Control:
+	var c = db().champions[id]
+	var phone = UITheme.phone_pages
+	var side = VBoxContainer.new()
+	side.name = "ChampionSide"
+	if not upright_pages():
+		side.custom_minimum_size.x = champion_side_w()
+	side.add_theme_constant_override("separation", 6)
+	cols.add_child(side)
+	var info_card = ui._card_info(_champion_card_with_items(id))
+	var card = ui._add_button(side, "", func(): ui.open_card_zoom(info_card))
+	card.name = "ChampionCard"
+	card.set_meta("zoom_card", c["card"])
+	card.set_meta("no_lift", true)
+	card.tooltip_text = "See the card, its levels and its items"
+	card.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	card.custom_minimum_size.y = 60
+	for st in ["normal", "hover", "pressed", "focus", "hover_pressed"]:
+		card.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+	var region = str(c.get("region", ""))
+	if region != "":
+		UITheme.caption(ui._add_label(side, CardLibrary.clean_region(region).to_upper(), 13))
+	var name = ui._add_label(side, str(c["name"]).to_upper(), 30)
+	name.name = "ChampionName"
+	UITheme.heading(name, 24 if phone else 30, UITheme.GOLD_BRIGHT, 2, 700)
+	name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	name.add_theme_constant_override("line_spacing", -6)
+	var srow = HBoxContainer.new()
+	srow.add_theme_constant_override("separation", 6)
+	side.add_child(srow)
+	var badge = prestige_badge(id, 22.0)
+	if badge != null:
+		srow.add_child(badge)
+	srow.add_child(StarRow.for_champion(prog(), id))
+	var tier = prog().prestige_tier(id)
+	if tier > 0:
+		var pl = ui._add_label(srow, "%s PRESTIGE" % Prestige.tier_name(tier).to_upper(), 12)
+		pl.name = "NavPrestige"
+		pl.autowrap_mode = TextServer.AUTOWRAP_OFF
+		UITheme.heading(pl, 12, PrestigeLook.colour(tier), 1, 700)
+	_level_line(side, id)
+	var why = prog().why_locked(id)
+	var go = UITheme.primary(ui._add_button(side, "Play adventure", play_champion.bind(id)))
+	go.name = "ChampionAdventure"
+	go.custom_minimum_size.y = 56 if phone else 54
+	go.disabled = why != ""
+	go.tooltip_text = why if why != "" else "Set out with this champion"
+	var row = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	side.add_child(row)
+	for step in [-1, 0, 1]:
+		if step == 0:
+			_swap_button(row)
+			row.get_child(-1).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			continue
+		var b = ui._add_button(row, "", step_champion.bind(step))
+		b.name = "ChampionPrev" if step < 0 else "ChampionNext"
+		b.icon = UITheme.side_chevron(UITheme.TEXT, step > 0)
+		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		b.set_meta("chip", true)
+		b.tooltip_text = "The champion before" if step < 0 else "The next champion"
+		b.custom_minimum_size = Vector2(52, 44) if phone else Vector2(44, 40)
+	return side
+
+# The next (or the one before) of your unlocked champions by name, the open section kept.
+func step_champion(step: int):
+	var ids = roster_order(db().champions.keys()).filter(func(c): return prog().is_unlocked(c))
+	if ids.is_empty():
+		return
+	var at = ids.find(selected_champion)
+	show_champions(ids[posmod(at + step, ids.size())] if at >= 0 else ids[0])
+
+# Champions as the roster lists them: unlocked first, then by name.
+func roster_order(ids) -> Array:
+	var all = ids.duplicate()
+	all.sort_custom(func(a, b): return [0 if prog().is_unlocked(a) else 1, str(db().champions[a]["name"])] < [0 if prog().is_unlocked(b) else 1, str(db().champions[b]["name"])])
+	return all
 
 # The roster: every champion as a portrait, with search and filters over it. A tap opens the champion's page,
 # or, when a page asked for a champion (Swap champion on the adventure pages), hands it back (roster_pick).
@@ -1089,9 +1220,7 @@ func _fill_roster(grid):
 	for k in grid.get_children():
 		grid.remove_child(k)
 		k.queue_free()
-	var all = db().champions.keys()
-	all.sort_custom(func(a, b): return [0 if prog().is_unlocked(a) else 1, str(db().champions[a]["name"])] < [0 if prog().is_unlocked(b) else 1, str(db().champions[b]["name"])])
-	var ids = shown_champions(all)
+	var ids = shown_champions(roster_order(db().champions.keys()))
 	_count_line(roster_count, ids.size(), db().champions.size())
 	var tile = roster_tile()
 	for id in ids:
@@ -1116,63 +1245,10 @@ func _roster_card(slot, id, tile = ROSTER_TILE):
 	w.pressed.connect(pick_champion.bind(id))
 	w.custom_minimum_size = tile
 	holder.add_child(w)
-	var lv = ui._add_label(holder, "LV %d%s" % [prog().level(id), "" if why == "" else "  -  LOCKED"], 11)
-	UITheme.heading(lv, 11, UITheme.GOLD_DIM if why == "" else UITheme.FAINT, 2, 700)
-	lv.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-
-# The left column of the champion page: the portrait with level, XP and stars, the list of sections, and SWAP
-# CHAMPION at the foot.
-func _champion_nav(cols, id):
-	var c = db().champions[id]
-	var left = VBoxContainer.new()
-	left.name = "ChampionNav"
-	left.custom_minimum_size.x = champion_nav_w()
-	left.add_theme_constant_override("separation", 2 if UITheme.phone_pages else 4)
-	cols.add_child(left)
-	var top = HBoxContainer.new()
-	top.add_theme_constant_override("separation", 10)
-	left.add_child(top)
-	var w = ChampionPortrait.new().setup("", db().art_file(c["card"]), prog().level(id), prog().stars(id), prog().why_locked(id) != "").with_region(str(c.get("region", "")))
-	prestige_portrait(w, id)
-	w.name = "ChampionPortrait"
-	w.bare = true   # the level, XP bar and stars stand beside it (UI pass 8: its own badges crowded a 64 px phone portrait)
-	w.set_meta("zoom_card", c["card"])
-	w.custom_minimum_size = Vector2(64, 88) if UITheme.phone_pages else Vector2(96, 132)
-	w.pressed.connect(func(): ui.open_card_zoom(ui._card_info(c["card"])))
-	top.add_child(w)
-	var info = VBoxContainer.new()
-	info.add_theme_constant_override("separation", 2)
-	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	top.add_child(info)
-	_level_line(info, id)
-	var srow = HBoxContainer.new()
-	srow.add_theme_constant_override("separation", 6)
-	info.add_child(srow)
-	var badge = prestige_badge(id, 22.0)
-	if badge != null:
-		srow.add_child(badge)
-	srow.add_child(StarRow.for_champion(prog(), id))
-	var tier = prog().prestige_tier(id)
-	if tier > 0:
-		var pl = ui._add_label(info, "%s PRESTIGE" % Prestige.tier_name(tier).to_upper(), 11)
-		pl.name = "NavPrestige"
-		pl.autowrap_mode = TextServer.AUTOWRAP_OFF   # (wrapped a word a line in the phone's narrow column)
-		UITheme.heading(pl, 11, PrestigeLook.colour(tier), 2, 700)
-	var sp = Control.new()
-	sp.custom_minimum_size.y = 6
-	left.add_child(sp)
-	for t in CHAMPION_SECTIONS:
-		var on = champion_tab == t[0] or (t[0] == "gameplan" and champion_tab in ["journey", "record"])
-		var b = SideNav.row(ui, left, t[1], on, _on_champion_tab.bind(id, t[0]))
-		b.name = "ChampionSection_" + t[0]
-		b.custom_minimum_size.y = 38 if UITheme.phone_pages else 40   # (42 left a sideways phone page 20 px too tall)
-	var fill = Control.new()
-	fill.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	left.add_child(fill)
-	if UITheme.phone_pages:
-		return   # (phones: Swap sits under Play adventure in the card column; seven 48 px rows and Swap made the page
-		# 20 px taller than a sideways phone)
-	_swap_button(left)
+	if why != "":   # (the level is on the portrait)
+		var lock = ui._add_label(holder, "LOCKED", 11)
+		UITheme.heading(lock, 11, UITheme.FAINT, 2, 600)
+		lock.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 func _swap_button(parent):
 	var swap = ui._add_button(parent, "Swap champion", show_roster)
@@ -1181,56 +1257,13 @@ func _swap_button(parent):
 	swap.custom_minimum_size.y = 44 if UITheme.phone_pages else 40
 	swap.tooltip_text = "Every champion"
 
-# The upright champion page (600 wide): the champion card with its level, XP and stars beside it and PLAY
-# ADVENTURE / Swap champion under them, the sections as a strip that scrolls sideways, then the open section.
-# Same node names as the sideways page (ChampionCard, ChampionSection_<id>, ChampionAdventure, SwapChampion...).
+# The upright champion page (600 wide): the painting across the top with the same words and buttons over its foot, the
+# sections as a strip, then the open one.
+const UPRIGHT_HERO_H = 400.0
 func _champion_page_upright(page, id, keep_detail):
-	var c = db().champions[id]
-	var head = HBoxContainer.new()
-	head.name = "ChampionPage"
-	head.add_theme_constant_override("separation", 12)
-	page.add_child(head)
-	var size = Vector2(108, 151)
-	var holder = Control.new()
-	holder.custom_minimum_size = size + Vector2(4, 6)
-	head.add_child(holder)
-	var info_card = ui._card_info(_champion_card_with_items(id))
-	var card = ui._card_widget(holder, info_card, "none", size, true, func(): ui.open_card_zoom(info_card), "")
-	card.name = "ChampionCard"
-	card.set_meta("zoom_card", c["card"])
-	var info = VBoxContainer.new()
-	info.add_theme_constant_override("separation", 4)
-	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(info)
-	_level_line(info, id)
-	var srow = HBoxContainer.new()
-	srow.add_theme_constant_override("separation", 6)
-	info.add_child(srow)
-	var badge = prestige_badge(id, 22.0)
-	if badge != null:
-		srow.add_child(badge)
-	srow.add_child(StarRow.for_champion(prog(), id))
-	var tier = prog().prestige_tier(id)
-	if tier > 0:
-		var pl = ui._add_label(info, "%s PRESTIGE" % Prestige.tier_name(tier).to_upper(), 11)
-		pl.name = "NavPrestige"
-		pl.autowrap_mode = TextServer.AUTOWRAP_OFF   # (wrapped a word a line in the phone's narrow column)
-		UITheme.heading(pl, 11, PrestigeLook.colour(tier), 2, 700)
-	var gap = Control.new()
-	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	info.add_child(gap)
-	var buttons = HBoxContainer.new()
-	buttons.add_theme_constant_override("separation", 8)
-	info.add_child(buttons)
-	var why = prog().why_locked(id)
-	var go = UITheme.primary(ui._add_button(buttons, "Play adventure", play_champion.bind(id)))
-	go.name = "ChampionAdventure"
-	go.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	go.disabled = why != ""
-	go.tooltip_text = why if why != "" else "Set out with this champion"
-	var swap = ui._add_button(buttons, "Swap", show_roster)
-	swap.name = "SwapChampion"
-	swap.tooltip_text = "Every champion"
+	_champion_picture(page, id)
+	var side = _champion_side(page, id)
+	side.custom_minimum_size.y = UPRIGHT_HERO_H
 	# the sections, a strip that wraps onto a second line (UI review 2026-12-11: a sideways strip hid "Looks" and
 	# "Marks" past the edge with nothing to say they were there)
 	var strip = ScrollContainer.new()
@@ -1262,35 +1295,6 @@ func _champion_page_upright(page, id, keep_detail):
 	detail_scroll = scroll
 	_restore_scroll(scroll, keep_detail)
 	ui.render_count += 1
-
-# The right column: the champion card (its items show on its edge) and PLAY ADVENTURE under it.
-func _champion_card_column(cols, id):
-	var c = db().champions[id]
-	var right = VBoxContainer.new()
-	right.name = "ChampionCardColumn"
-	right.add_theme_constant_override("separation", 10)
-	cols.add_child(right)
-	var size = champion_card_size()
-	var holder = Control.new()
-	holder.custom_minimum_size = size + Vector2(4, 6)
-	right.add_child(holder)
-	var info = ui._card_info(_champion_card_with_items(id))
-	var card = ui._card_widget(holder, info, "none", size, true, func(): ui.open_card_zoom(info), "")
-	card.name = "ChampionCard"
-	card.set_meta("zoom_card", c["card"])
-	var fill = Control.new()
-	fill.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	right.add_child(fill)
-	var why = prog().why_locked(id)
-	var go = UITheme.primary(ui._add_button(right, "Play adventure", play_champion.bind(id)))
-	go.name = "ChampionAdventure"
-	go.custom_minimum_size = Vector2(size.x, 56 if UITheme.phone_pages else 50)
-	if UITheme.phone_pages:
-		go.text = "Play"   # ("Play adventure" ran 12 px past the column on phone pages; the button is under the champion)
-	go.disabled = why != ""
-	go.tooltip_text = why if why != "" else "Set out with this champion"
-	if UITheme.phone_pages:
-		_swap_button(right)
 
 # The champion card as it starts every adventure: with the items its levels and stars put on it.
 func _champion_card_with_items(id) -> String:
@@ -1517,7 +1521,6 @@ func _overview_section(body, id):
 	hero.name = "OverviewHero"
 	hero.add_theme_constant_override("separation", 4)
 	body.add_child(hero)
-	UITheme.caption(ui._add_label(hero, CardLibrary.clean_region(c.get("region", "")).to_upper(), 12))
 	var d = ui._add_label(hero, c.get("description", ""), 19 if not UITheme.upright else 16, UITheme.TEXT)
 	d.name = "OverviewPitch"
 	d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -1801,22 +1804,16 @@ func _level_section(body, id):
 # A champion's starting deck as cards (the champion page's Starting deck section): a count line,
 # then every card once with how many copies, cheapest first. Cards gained from stars and levels are counted in.
 # Click (or tap) a card to see it full size.
-# The room the champion page leaves its middle section: the page less the left list, the card column and gaps.
-# The champion page's side columns: narrower on a window with little width beside the navigation bar (1280 wide).
-func champion_nav_w() -> float:
-	return 220.0 if UITheme.phone_pages or ui._content_w() < 1220.0 else 250.0
-
-func champion_card_size() -> Vector2:
+# (The room the champion page leaves its section: the page less the name and buttons beside it.)
+func champion_side_w() -> float:
 	if UITheme.phone_pages:
-		return Vector2(176, 246)
-	return Vector2(190, 266) if ui._content_w() < 1220.0 else Vector2(220, 308)
+		return 290.0
+	return clampf(ui._content_w() * 0.27, 300.0, 400.0)
 
 func champion_section_w() -> float:
 	if upright_pages():
 		return ui._content_w() - 24.0
-	var nav = champion_nav_w()
-	var card = champion_card_size().x + 4.0
-	return ui._content_w() - nav - card - 2.0 * (12.0 if UITheme.phone_pages else 18.0) - 28.0
+	return ui._content_w() - champion_side_w() - CHAMPION_GAP - 46.0
 
 # The starting deck's cards as big as the section lets them be, in at most two rows (UI review 2026-12-11: ten
 # 96 px cards in one strip left two thirds of the section empty). Never smaller than the old 96x132.
@@ -2522,7 +2519,6 @@ var relic_bar = null          # the relic picker's FilterBar (kept while the pag
 var relic_grid = []           # [grid box, champion, slot, entries] of the open picker, refilled as you type
 
 # ---------- quests, challenges and achievements ----------
-const PERIOD_TITLES = {"daily": "DAILY QUESTS", "weekly": "WEEKLY QUESTS", "monthly": "MONTHLY CHALLENGES"}
 var quests_scroll = null       # the Quests page's scroll list (tests read it)
 var quest_filter = "open"      # achievements shown: "open" or "all"
 var achievement_group = "account"   # "account" or "champions"

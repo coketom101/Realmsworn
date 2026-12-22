@@ -76,8 +76,10 @@ func show(page):
 	# Picture tiles, as many across as the page holds (UI pass 5, 2026-12-11: one narrow row per puzzle left most of
 	# the page empty): the champion's picture, the puzzle's name, its difficulty and a solved mark; a tap plays it.
 	var cell = TILE_PHONE if UITheme.phone_pages else TILE
-	if ui.menus.upright_pages():   # two tiles fill the 600 wide page
-		cell.x = max(cell.x, floor((ui.menus.page_w() - 12.0 - 18.0) / 2.0))
+	# each row runs to the page's edge (18 px for the scroll bar)
+	var room = ui.menus.page_w() - 18.0
+	var across = max(1, int(floor((room + 12.0) / (cell.x + 12.0))))
+	cell.x = max(cell.x, floor((room - 12.0 * (across - 1)) / across))
 	var builds = []
 	for pz in shown:
 		builds.append(_cell.bind(pz, cell))

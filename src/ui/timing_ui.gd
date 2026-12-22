@@ -28,7 +28,7 @@ const EASY_LATE = 1.3       # and after it (the unit waits at its target for a l
 const EARLY_FROM = -0.32    # a tap from here to the good window is too early and spends the blow (no drumming)
 const HINT_HITS = 4         # the line of help shows until this many taps were in time
 const QUIET_FIGHTS = 5      # after this many fights in a row without one tap, the off switch is pointed out once
-const STEPS = ["lunge", "clash", "hit", "nexus_hit", "kw"]   # of a pair's plan: the rest waits for the end
+const STEPS = ["lunge", "clash", "hit", "nexus_hit", "kw", "part_hit"]   # of a pair's plan: the rest waits for the end
 
 var ui = null
 var action = {}
@@ -87,13 +87,15 @@ static func by_pair(events: Array) -> Dictionary:
 		match e.get("t"):
 			"blow":
 				now = int(e["i"])
-				out[now] = {"strikes": [], "nexus": []}
+				out[now] = {"strikes": [], "fx": [], "nexus": []}
 			"blow_end":
 				out[now]["nexus"] = e["nexus"]
 				now = -1
-			"strike":
+			"strike", "part_hit":   # part_hit: the blow landed on a giant's part (giant_ui.gd puts it there)
 				if now >= 0:
-					out[now]["strikes"].append(e)
+					out[now]["fx"].append(e)
+					if e["t"] == "strike":
+						out[now]["strikes"].append(e)
 	return out
 
 # How many blows follow one another in a pair (a blocker's answer lands with the attacker's strike).
@@ -128,7 +130,7 @@ static func mark_shown(events: Array, seen: Dictionary):
 				now = int(e["i"])
 			"blow_end":
 				now = -1
-			"strike", "timing":
+			"strike", "timing", "part_hit":
 				if seen.has(now):
 					e["shown"] = true
 
@@ -274,6 +276,9 @@ func _charge(b):
 
 func _goal(b) -> Vector2:
 	if b["to"] == -1:
+		var giant = game.players[1 - game.attacking_player].get("giant", {})
+		if not giant.is_empty() and int(giant["aim"]) >= 0 and is_instance_valid(ui.giant_widgets.get("painting")):
+			return BattleFx._center_of(ui.giant_widgets["painting"].spots[int(giant["aim"])])   # the part you aim at
 		var orb = ui.nexus_widgets[1 - game.attacking_player]
 		return BattleFx._center_of(orb) if is_instance_valid(orb) else Vector2.ZERO
 	var w = ui.unit_widgets.get(b["to"])
@@ -283,10 +288,10 @@ func _goal(b) -> Vector2:
 func _land(b):
 	b["done"] = true
 	var all = by_pair(_try().fx)
-	var pair = all.get(b["i"], {"strikes": [], "nexus": []})
+	var pair = all.get(b["i"], {"strikes": [], "fx": [], "nexus": []})
 	pairs[b["i"]] = true
 	var after = after_strikes(shown, pair)
-	var steps = BattleFx.plan(shown, after, pair["strikes"], ui.effects_level()).filter(func(s): return s["anim"] in STEPS)
+	var steps = BattleFx.plan(shown, after, pair["fx"], ui.effects_level()).filter(func(s): return s["anim"] in STEPS)
 	var first = true
 	var kept = []
 	for s in steps:
@@ -304,7 +309,8 @@ func _land(b):
 			b["tween"].kill()
 		there = w.position
 		w.position = b["home"]   # what the hit does to it (a shake) starts from its own place
-	BattleFx.play(kept, layer, ui.unit_widgets, {}, ui.nexus_widgets, Callable(), Vector2.ZERO, {}, {"sfx": ui.sfx, "keyword": ui._fx_keyword})
+	BattleFx.play(kept, layer, ui.unit_widgets, {}, ui.nexus_widgets, Callable(), Vector2.ZERO, {}, {"sfx": ui.sfx, "keyword": ui._fx_keyword,
+		"giants": [{}, ui.giant_widgets.duplicate()] if not ui.giant_widgets.is_empty() else [{}, {}]})
 	if there != null:
 		w.position = there
 		var tw = create_tween()

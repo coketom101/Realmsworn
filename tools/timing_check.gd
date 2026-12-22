@@ -22,6 +22,7 @@ const PLAYS = [
 	["guarding", "timing_guard", "touch", [0.0, null, 0.0], [2, 0, 2], "on"],
 	["drumming", "timing", "drum", [], [], "on"],
 	["skip", "timing_guard", "skip", [], [0, 0, 0], "on"],
+	["a giant's part", "timing_giant", "mouse", [0.0, 0.0, 0.0], [2, 2, 2], "on"],
 	["off", "timing", "none", [], null, "off"],
 ]
 
@@ -98,7 +99,7 @@ func _play(play):
 	var before = g.history.size()
 	for i in range(170):   # the round banner of the set-up goes first
 		await process_frame
-	if play[1] == "timing":
+	if play[1] != "timing_guard":
 		ui._on_pass()
 	else:
 		ui._advance()   # the enemy's turn: its pass starts the fight

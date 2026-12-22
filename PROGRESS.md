@@ -5710,5 +5710,7 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
 - The enemies' answer is AdventureRun.TIMING_ANSWER, Nexus only on Power Fantasy and above, Nexus and strength on
   Balanced (docs/balance/perfect_timing_2026-12-22.md). Sims: `timing`,
   `timing=<perfect>,<good>`.
+- Giant bosses: a timed blow flies at the part you aim at and its damage shows there on the beat; the part's break and
+  the giant's fall come once the fight is over (scenario `timing_giant`).
 - Tests: tests/suites/perfect_timing.gd; real presses in the running game: tools/timing_check.gd (PC, phone sideways and
   upright). Scenarios `timing`, `timing_guard`.

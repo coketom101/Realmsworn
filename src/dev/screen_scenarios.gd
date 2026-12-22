@@ -724,7 +724,7 @@ func screenshot_setup(scenario):
 			ui.game.priority = ui.ME
 			ui.fx_seen = ui.game.fx.size()
 			ui._refresh()
-		"giant", "giant_aimed", "giant_fight", "giant_broken", "giant_many", "giant_breaks", "giant_fall":   # a giant boss (src/ui/giant_ui.gd); `giant=<id>` picks which
+		"giant", "giant_aimed", "giant_fight", "giant_broken", "giant_many", "giant_breaks", "giant_fall", "timing_giant":   # a giant boss (src/ui/giant_ui.gd); `giant=<id>` picks which
 			var which = "karghul"
 			for a in OS.get_cmdline_user_args():
 				if a.begins_with("giant="):
@@ -736,13 +736,16 @@ func screenshot_setup(scenario):
 			for side in ["player", "enemy"]:
 				gc[side]["ultimate"] = Heroics.ultimate_of_deck(ui.db, gc[side])
 				gc[side]["chains"] = Heroics.chains()
+			if scenario == "timing_giant":   # perfect timing (src/ui/timing_ui.gd) on blows at a giant's part
+				ui.timing_live = true
+				gc["player"]["timing"] = Heroics.data()["timing"].duplicate(true)
 			ui.profile["settings"]["enemy_pace"] = "instant"
 			ui.start_config(gc, 21)
 			for p in range(2):
 				ui.game.apply({"type": "mulligan", "player": p, "indices": []})
 			for i in range(6 if scenario == "giant_many" else 3):
 				ui.game.summon(ui.ME, "base:veyra" if i == 0 else "base:recruit")
-				if not scenario in ["giant_breaks", "giant_fall"]:
+				if not scenario in ["giant_breaks", "giant_fall", "timing_giant"]:
 					ui.game.summon(ui.FOE, "base:recruit")
 			ui.game.events.clear()
 			ui.game.priority = ui.ME
@@ -762,6 +765,15 @@ func screenshot_setup(scenario):
 				ui.game.apply({"type": "aim", "player": ui.ME, "part": 0})
 				ui.game.damage_nexus(ui.FOE, 6)
 				ui.game.events.clear()
+			if scenario == "timing_giant":   # three open blows: the part breaks on the second, the third goes to the core
+				ui.game.players[ui.FOE]["giant"]["parts"][2]["hp"] = 5
+				ui.game.players[ui.FOE]["hand"].clear()
+				ui.game.players[ui.ME]["attack_token"] = true
+				ui.game.apply({"type": "attack", "player": ui.ME, "attackers": ui.game.players[ui.ME]["board"].map(func(u): return {"attacker": u["uid"]})})
+				while ui.game.priority == ui.ME and ui.game.phase != "block":
+					ui.game.apply({"type": "pass", "player": ui.ME})
+				ui.game.apply({"type": "block", "player": ui.FOE, "blocks": {}})
+				ui.profile["settings"]["enemy_pace"] = "normal"
 			ui.fx_seen = ui.game.fx.size()
 			ui._refresh()
 			if scenario == "giant_fight":

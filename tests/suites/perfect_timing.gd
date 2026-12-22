@@ -188,3 +188,20 @@ func test_the_off_switch_and_what_a_battle_keeps():
 	var balanced = run.heroics_answer()
 	check(boosted["nexus"] > 0 and boosted["power"] == 0 and balanced["nexus"] > 0 and balanced["power"] > 0, "boosted %s, balanced %s" % [boosted, balanced])
 	completed = true
+
+func test_a_blow_at_a_giants_part_is_seen_there():
+	var ui = make_ui(5)
+	ui.screenshot_setup("timing_giant")
+	var gm = ui.game
+	var before = BattleFx.snapshot(gm)
+	check(gm.apply({"type": "pass", "player": gm.priority, "timing": [2, 2, 2]}), "the fight")
+	var pairs = TimingUI.by_pair(gm.fx.slice(ui.fx_seen))
+	check(pairs.size() == 3 and pairs[0]["fx"].any(func(e): return e["t"] == "part_hit"), "the part's hit belongs to its blow: %s" % [pairs])
+	if pairs.size() == 3:
+		var steps = BattleFx.plan(before, TimingUI.after_strikes(before, pairs[0]), pairs[0]["fx"], "full")
+		check(steps.any(func(s): return s["anim"] == "part_hit") and steps.any(func(s): return s["anim"] == "lunge" and s.has("giant")), "and flies at the part")
+	var fx = gm.fx.slice(ui.fx_seen)
+	TimingUI.mark_shown(fx, {0: true, 1: true, 2: true})
+	var rest = BattleFx.plan(before, BattleFx.snapshot(gm), fx, "full")
+	check(not rest.any(func(s): return s["anim"] == "part_hit") and rest.any(func(s): return s["anim"] == "part_break"), "its break is shown once the fight is over")
+	completed = true

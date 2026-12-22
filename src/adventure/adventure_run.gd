@@ -31,6 +31,7 @@ const Grudges = preload("res://src/adventure/grudges.gd")
 const GirlfriendMode = preload("res://src/progression/girlfriend_mode.gd")
 const RelicRanks = preload("res://src/progression/relic_ranks.gd")
 const Portents = preload("res://src/adventure/portents.gd")
+const Recruits = preload("res://src/adventure/recruits.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
 const VERSION = 1
 const COMBAT_TYPES = ["encounter", "elite", "boss"]
@@ -400,6 +401,13 @@ func set_hunter(on):
 	else:
 		state.erase("hunt")
 		state.erase("hunter")
+
+# Recruit your enemies (src/adventure/recruits.gd): main turns it on from the "recruit_elites" setting after start().
+func set_recruiting(on):
+	if on:
+		state["recruiting"] = true
+	else:
+		state.erase("recruiting")
 
 func set_girlfriend(on):
 	if on:
@@ -1777,7 +1785,9 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 	# Your Ultimate grows after a mid-boss: one of two upgrades (src/engine/heroics.gd).
 	if not event_fight and is_midboss(current_node()) and heroic:
 		reward = _with_tail(reward, {"choose": "ultimate", "count": 2})
+	var recruit = Recruits.of_stop(self, won_node) if not event_fight else {}   # or have the elite join you (recruits.gd)
 	_grant(reward)
+	Recruits.attach(self, recruit, reward)
 	# PoC's reward page says "You also receive +N gold": everything this win paid (stop reward, bounties, trials,
 	# flawless, curses, powers), kept on the first choice it offers
 	var won_gold = int(state["gold"]) - gold_before
@@ -2096,7 +2106,7 @@ func _weighted_item(ids, weights):
 # ---------- item offer rules (items batch 2) ----------
 # Archetypes never offered as random items (rewards, shops, support items): upgrade stops' items, trader burdens,
 # bonus-star items and the 5-star signature items. An item with "weight": 0 is never offered either.
-const ITEM_NOT_OFFERED = ["upgrade", "burden", "bonus_star", "star_signature", "relic_half", "gilded"]
+const ITEM_NOT_OFFERED = ["upgrade", "burden", "bonus_star", "star_signature", "relic_half", "gilded", "recruit"]
 func item_offered(id) -> bool:
 	var it = db.items.get(id, {})
 	return not it.is_empty() and not ITEM_NOT_OFFERED.has(str(it.get("archetype", ""))) and float(it.get("weight", 1.0)) > 0.0
@@ -2891,12 +2901,7 @@ func choose_reward(index):
 	var offer = state["offer"]
 	if index >= offer["options"].size():
 		return false
-	# Power offers met, taken or not (enemy rules 8 grows enemies on these, never on the rewards you took).
-	# An elite's spoils count less (engagement round 11: RunPressure.elite_offer_count).
-	if offer.get("kind", "") == "power" and str(offer.get("pool", "")) != Oaths.POOL:
-		var elite = current_node() != null and str(current_node().get("type", "")) == "elite"
-		var add = RunPressure.elite_offer_count(self) if elite else 1.0
-		state["stats"]["power_offers"] = float(state["stats"].get("power_offers", 0)) + add
+	_count_power_offer(offer)
 	if index >= 0:
 		var id = offer["options"][index]
 		if offer["kind"] == "card":
@@ -2920,12 +2925,43 @@ func choose_reward(index):
 			_log("Found relic: " + db.relics[id]["name"])
 		else:
 			_add_power(id)
-	# A chained reward ("then") opens the next choice of the same stop.
+	_after_offer(offer)
+	return true
+
+# Power offers met, taken or not (enemy rules 8 grows enemies on these, never on the rewards you took).
+# An elite's spoils count less (engagement round 11: RunPressure.elite_offer_count).
+func _count_power_offer(offer):
+	if offer.get("kind", "") == "power" and str(offer.get("pool", "")) != Oaths.POOL:
+		var elite = current_node() != null and str(current_node().get("type", "")) == "elite"
+		var add = RunPressure.elite_offer_count(self) if elite else 1.0
+		state["stats"]["power_offers"] = float(state["stats"].get("power_offers", 0)) + add
+
+# A chained reward ("then") opens the next choice of the same stop; without one the stop is done.
+func _after_offer(offer):
 	if typeof(offer.get("then")) == TYPE_DICTIONARY:
 		_grant(offer["then"])
-		return true
+		return
 	_finish_node()
+
+# ---------- recruit your enemies (src/adventure/recruits.gd) ----------
+# The beaten elite joins your deck in place of the loot on offer.
+func recruit_elite() -> bool:
+	var r = Recruits.offered(self)
+	if r.is_empty() or not db.materialize(r["card"]):
+		return false
+	var offer = state["offer"]
+	_count_power_offer(offer)
+	var id = _join_deck(r["card"])
+	state["stats"]["cards_added"] += 1
+	state["stats"]["recruited"] = int(state["stats"].get("recruited", 0)) + 1
+	state["recruits"] = state.get("recruits", []) + [{"unit": r["unit"], "card": id, "name": r["name"], "power": r["power"]}]
+	_log("Recruited: %s of %s" % [db.cards[id]["name"], r["name"]])
+	_after_offer(offer)
 	return true
+
+# Its loot instead: the reward choice goes on as usual.
+func leave_recruit():
+	state.get("offer", {}).erase("recruit")
 
 # Card rewards and shop cards add this many copies (Thomas, 2026-12-06: the 20-card starting decks ran out of cards in
 # long fights, "try adding more cards ... like 2 copies"). Boss loot stays a single legendary copy.
@@ -2997,7 +3033,9 @@ func deck_items(base_id) -> Array:
 	return best
 
 func _follows_copies(item_id) -> bool:
-	# Trader burdens and the Gilded foil (src/adventure/gilded.gd) stay on their own copy.
+	# Trader burdens, the Gilded foil (src/adventure/gilded.gd) and a recruited elite's power stay on their own copy.
+	if Recruits.is_recruit(item_id):
+		return false
 	return not str(db.items.get(item_id, {}).get("archetype", "")) in ["burden", Gilded.ARCHETYPE]
 
 # Gives every other copy of the card at deck_index the items it wears that they lack (where they fit).

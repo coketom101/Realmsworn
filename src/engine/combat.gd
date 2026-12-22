@@ -8,6 +8,7 @@ const SmallLands = preload("res://src/engine/small_lands.gd")
 const BossGuard = preload("res://src/engine/boss_guard.gd")
 const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
 const PowerDials = preload("res://src/engine/power_dials.gd")
+const Recruits = preload("res://src/adventure/recruits.gd")
 const ItemRarity = preload("res://src/engine/item_rarity.gd")
 const RelicRanks = preload("res://src/progression/relic_ranks.gd")
 const MAX_BOARD = 6
@@ -1870,7 +1871,7 @@ func draw_card(p, quiet = false, wanted = ""):
 	if wanted != "":
 		at = -1
 		for i in range(pl["deck"].size()):
-			if db.base_of(pl["deck"][i]) == wanted:
+			if db.base_of(pl["deck"][i]) == wanted or pl["deck"][i] == wanted:
 				at = i
 				break
 		if at == -1:
@@ -4071,6 +4072,22 @@ func _call_treasure():
 			_log("P%d calls their treasure" % p)
 			draw_card(p, false, base)
 
+# A recruited elite (src/adventure/recruits.gd) answers your call: at the Round Start of RECRUIT_CALL_ROUND one is
+# drawn, once a game, when none has been drawn yet.
+const RECRUIT_CALL_ROUND = 3
+func _call_recruit():
+	if round_num != RECRUIT_CALL_ROUND:
+		return
+	for p in range(2):
+		var pl = players[p]
+		var waiting = pl["deck"].filter(func(id): return Recruits.is_recruit_card(id))
+		if waiting.is_empty() or pl["hand"].any(func(id): return Recruits.is_recruit_card(id)) \
+				or pl["board"].any(func(u): return Recruits.is_recruit_card(u["card"])) \
+				or pl.get("grave", []).any(func(g): return Recruits.is_recruit_card(g.get("card", ""))):
+			continue
+		_log("P%d's recruit answers the call" % p)
+		draw_card(p, false, waiting[0])
+
 func _start_round():
 	round_num += 1
 	var attacker = (round_num - 1 + first_attacker) % 2
@@ -4140,6 +4157,7 @@ func _start_round():
 	_call_treasure()
 	for p in [attacker, 1 - attacker]:
 		SmallLands.climb(self, p)
+	_call_recruit()
 	_round_starting = true
 	for p in [attacker, 1 - attacker]:
 		_broadcast(p, "round_start", {})   # units, landmarks, powers (and op echo "round_start")

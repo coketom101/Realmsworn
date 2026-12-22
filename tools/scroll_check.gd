@@ -23,7 +23,7 @@ const SCENARIOS = ["menu", "home_fresh", "create", "notices", "champions", "cham
 	"codex_boss", "codex_beyond", "settings", "settings_display", "settings_accessibility", "settings_controls",
 	"settings_gameplay", "settings_sound", "settings_saves", "packs", "studio_overview", "studio_overview_pick", "studio", "studio_rules", "studio_stars", "studio_map",
 	"studio_rewards", "studio_items", "studio_champion", "simulation", "simulation_all", "tournament_setup", "tournament_setup8", "map_preview_elite", "portent_map", "portent_preview", "tournament_bracket",
-	"tournament_rr", "sandbox_setup", "relic_builds", "map", "map_hunter", "map_hunter_preview", "map_hunter_stop", "map_crown", "random_map", "reward", "item_reward",
+	"tournament_rr", "sandbox_setup", "relic_builds", "map", "map_hunter", "map_hunter_preview", "map_hunter_stop", "recruit_choice", "recruit_choice_relic", "recruit_choice_grudge", "recruit_preview", "recruit_deck", "map_crown", "random_map", "reward", "item_reward",
 	"support_reward", "midboss_reward", "shop", "event", "support_pick", "revive", "draft", "double_pick",
 	"adventure_end", "guided_map", "guided_offer", "guided_reward", "replay", "mulligan", "combat", "choice",
 	"victory", "gilded", "gilded_empty", "gilded_reward", "gilded_shop", "golden_map", "golden_preview", "golden_combat", "golden_fled",

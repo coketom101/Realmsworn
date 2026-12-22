@@ -6,6 +6,7 @@ extends RefCounted
 # there); main's constants and preloads are read as Main.<NAME>. The board, lanes and hand are src/ui/battle_board.gd.
 const Main = preload("res://src/ui/main.gd")
 const Grudges = preload("res://src/adventure/grudges.gd")
+const Recruits = preload("res://src/adventure/recruits.gd")
 
 var ui
 
@@ -883,6 +884,10 @@ func _hero_speech(now):
 		if t != "play" and t != "level_up":
 			continue
 		var card = str(e.get("card", ""))
+		if t == "play" and Recruits.is_recruit_card(card):   # an elite that joined you (src/adventure/recruits.gd)
+			ui.hero_bubble = {"text": Recruits.line(Recruits.CALLS, card + str(ui.seed_used)), "until": now + Main.BUBBLE_MS, "new": true,
+				"who": str(ui.db.cards.get(Main.CardDB.strip_mods(card), {}).get("name", ""))}
+			continue
 		var info = Main.ChampionLines.entry(ui.db, card)
 		if info.is_empty():
 			continue

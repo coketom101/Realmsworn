@@ -570,6 +570,7 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 	run.set_portents(portents_on() if pending_code.is_empty() else bool(pending_code.get("portents", false)))   # portents (src/adventure/portents.gd); a shared run keeps the sharer's
 	run.set_gilded(gilded_on() and pending_code.is_empty())   # gilded cards and golden foes (src/adventure/gilded.gd)
 	run.set_hunter(hunt_on() if pending_code.is_empty() else bool(pending_code.get("hunter", false)))   # the map Hunter (src/adventure/map_hunter.gd)
+	run.set_recruiting(recruits_on())   # beaten elites may join you (src/adventure/recruits.gd)
 	_pay_curses()
 	_stamp_run_code()
 	profile["adventures"]["started"] += 1
@@ -758,6 +759,7 @@ func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):
 	run.set_portents(portents_on() if pending_code.is_empty() else bool(pending_code.get("portents", false)))   # portents (src/adventure/portents.gd); a shared run keeps the sharer's
 	run.set_gilded(gilded_on() and pending_code.is_empty())   # gilded cards and golden foes (src/adventure/gilded.gd)
 	run.set_hunter(hunt_on() if pending_code.is_empty() else bool(pending_code.get("hunter", false)))   # the map Hunter (src/adventure/map_hunter.gd)
+	run.set_recruiting(recruits_on())   # beaten elites may join you (src/adventure/recruits.gd)
 	_pay_curses()
 	_stamp_run_code()
 	modes.start_attempt(mode_id, local_now(), who)
@@ -1333,6 +1335,15 @@ func hunt_on() -> bool:
 	if not (owns_window() if hunt_live == null else bool(hunt_live)):
 		return false
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "map_hunter"))
+
+# Recruit your enemies (src/adventure/recruits.gd, setting recruit_elites): the same rule, for new runs. Nothing about it
+# is rolled, so a run started from a shared code follows your own setting.
+var recruits_live = null
+
+func recruits_on() -> bool:
+	if not (owns_window() if recruits_live == null else bool(recruits_live)):
+		return false
+	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "recruit_elites"))
 
 # Deck Bonds (setting "deck_bonds", src/content/deck_bonds.gd): frozen per battle in start_run_battle. Like story
 # events, only the real game (or a test/tool that sets bonds_live) turns them on, so tests and tools stay as they were.

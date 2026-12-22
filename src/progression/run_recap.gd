@@ -144,6 +144,9 @@ static func highlights(state, db = null) -> Array:
 		out.append({"title": "STAR CARD", "text": "%s, played %d times" % [cname, t["top_count"]]})
 	if t["levelups"] > 0:
 		out.append({"title": "LEVEL UPS", "text": "Your champions levelled up %d time%s" % [t["levelups"], "" if t["levelups"] == 1 else "s"]})
+	var stand = state.get("last_stand", {})   # src/engine/last_stand.gd
+	if stand.get("won", false):
+		out.insert(1 if out.size() > 0 else 0, {"title": "LAST STAND", "text": "Beaten by %s, and won in the final round" % stand.get("name", "a battle")})
 	var flawless = int(state.get("stats", {}).get("flawless", 0))
 	if flawless > 0:
 		out.append({"title": "FLAWLESS", "text": "%d battle%s won without taking Nexus damage" % [flawless, "" if flawless == 1 else "s"]})

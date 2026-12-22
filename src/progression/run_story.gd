@@ -41,6 +41,7 @@ const KINDS = {
 	"secret_boss": {"tag": "SECRET BOSS", "title": "{foe}", "text": "You found what the road was hiding, and beat it.", "weight": 78, "icon": "star", "tint": "#c79bff"},
 	"grudge": {"tag": "GRUDGE SETTLED", "title": "{foe}", "text": "It ended an earlier run of yours. Not this one.", "weight": 74, "icon": "sword", "tint": "#ff7a5a"},
 	"recruit": {"tag": "AN ENEMY JOINS", "title": "{name}", "text": "Beaten by you, then won over: it left its captain to fight for you.", "weight": 62, "icon": "unit", "tint": "#8fe0a8"},
+	"last_stand": {"tag": "LAST STAND", "title": "{foe}", "text": "It had you beaten. You had one round left, and won it.", "weight": 72, "icon": "heart", "tint": GOLD},
 	"rival": {"tag": "RIVAL BEATEN", "title": "{foe}", "text": "{how}", "weight": 68, "icon": "sword", "tint": "#a9c2ff"},
 	"revive": {"tag": "BACK FROM DEFEAT", "title": "{foe}", "text": "It beat you once. You got up and went again.", "weight": 66, "icon": "revive", "tint": "#f08ab8"},
 	"hunter": {"tag": "THE HUNTER", "title": "{foe}", "text": "{how}", "weight": 64, "icon": "sword", "tint": "#e08a5a"},
@@ -427,6 +428,8 @@ static func epithet(state, db, status := "") -> String:
 		return "the Untouched"
 	if won and int(st.get("revives_used", 0)) > 0:
 		return "the Twice-Risen"
+	if won and had.call("last_stand"):
+		return "the Unbroken"
 	if had.call("secret_boss"):
 		return "the Secret-Finder"
 	if had.call("grudge"):

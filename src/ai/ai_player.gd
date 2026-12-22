@@ -87,6 +87,8 @@ func choose(c, p):
 		return {"type": "choose", "player": p, "index": _pick_option(c, p, c.choices[0])}
 	if c.phase == "mulligan":
 		return {"type": "mulligan", "player": p, "indices": _mulligan(c, p)}
+	if c.stand_side == p and c.phase == "main" and c.stack.is_empty():
+		return _last_stand(c, p)
 	var sight = _aim(c, p)
 	if sight != null:
 		return sight
@@ -101,6 +103,27 @@ func choose(c, p):
 		if deep != null:
 			return deep
 	return _choose_normal(c, p)
+
+# The final round of its own last stand (src/engine/last_stand.gd): it wins now or it falls, so it plays all it can,
+# lets its Ultimate go and sends everyone in; nothing is kept back.
+func _last_stand(c, p):
+	if Giant.can_aim(c, p, Giant.CORE):   # (only a giant's core ends the battle)
+		return {"type": "aim", "player": p, "part": Giant.CORE}
+	var ult = {"type": "ultimate", "player": p}
+	var rallies = c.can_ultimate(p) and c.players[p]["ult"]["effects"].any(func(e): return e["op"] == "rally")
+	if c.can_ultimate(p) and not (rallies and c.players[p]["attack_token"]):
+		return ult
+	var best = _best_play(c, p)
+	if best != null and best["score"] > 0.0:
+		return best["action"]
+	if c.can_attack(p):
+		var group = _attackers(c, p)   # (with the enemies its Challengers pull)
+		for u in c.players[p]["board"]:
+			if c.can_be_attacker(u) and c.strike_power(u) > 0 and not group.any(func(a): return a["attacker"] == u["uid"]):
+				group.append({"attacker": u["uid"]})
+		if not group.is_empty():
+			return {"type": "attack", "player": p, "attackers": group}
+	return {"type": "pass", "player": p}
 
 # Facing a giant (src/engine/giant.gd): which part its hits should land on. The core once this board can bring it
 # down, else the part that falls soonest for what its plating and its power are worth. null = the aim is right.
@@ -489,6 +512,9 @@ func _simulate(c, p, action) -> Variant:
 func _copy(c):
 	var s = c.clone()
 	s.rng.state = (c.rng.state * 48271 + 7) & 0x7fffffff
+	for pl in s.players:   # a side that would lose has lost, for the look-ahead: a last stand to come is not planned for
+		if pl.has("stand") and pl["stand"]["state"] == "ready":
+			pl.erase("stand")
 	lookahead_runs += 1
 	return s
 

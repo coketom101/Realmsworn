@@ -951,6 +951,8 @@ func start_run_battle():
 		run.state["combat"]["bonds"] = bonds_on() and run.state["combat"].get("history", []).is_empty()
 	if not run.state["combat"].has("heroics"):   # Ultimates and chains (src/engine/heroics.gd), frozen the same way
 		run.state["combat"]["heroics"] = heroics_on() and not run.state.has("guided") and run.state["combat"].get("history", []).is_empty()
+	if not run.state["combat"].has("last_stand"):   # a last stand (src/engine/last_stand.gd), once a run, frozen the same way
+		run.state["combat"]["last_stand"] = last_stand_on() and run.can_last_stand() and run.state["combat"].get("history", []).is_empty()
 	if not run.state["combat"].has("timing"):   # perfect timing (src/engine/timing.gd), frozen the same way
 		run.state["combat"]["timing"] = timing_on() and not run.state.has("guided") and run.state["combat"].get("history", []).is_empty()
 	# Rules version (Combat.RULES): a battle saved part-way before versioning was played under rules 1.
@@ -1425,6 +1427,15 @@ func heroics_on() -> bool:
 	if not (owns_window() if heroics_live == null else bool(heroics_live)):
 		return false
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "heroics"))
+
+# The last stand (setting "last_stand", src/engine/last_stand.gd): once a run, the blow that would beat you gives you
+# one final round instead. Like Ultimates, on in the real game or for a test or tool that sets last_stand_live, and
+# frozen per battle.
+var last_stand_live = null
+func last_stand_on() -> bool:
+	if not (owns_window() if last_stand_live == null else bool(last_stand_live)):
+		return false
+	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "last_stand"))
 
 # Perfect timing (setting "perfect_timing", src/engine/timing.gd): the same, frozen per battle. It needs a fight you can
 # watch, so it stays off with battle effects off or an instant enemy.
@@ -2541,6 +2552,8 @@ func _auto_pass_due():
 	# Answer window "always": every enemy spell, attack and block waits for you (answer_window.gd)
 	if answer_window_mode() == "always" and not AnswerWindow.state(game, ME).is_empty():
 		return false
+	if game.stand_side == ME and game.stack.is_empty():   # ending a last stand is losing: never done for you
+		return false
 	if game.can_attack(ME):
 		return false
 	for a in game.legal_actions(ME):
@@ -2936,6 +2949,9 @@ func _music_moment() -> Dictionary:
 			ctx["encounter"] = battle_config
 		if str(adv.get("region", "")) == "":
 			ctx["region"] = _battle_region()   # region music outside adventures (MusicLibrary.track_for)
+		if game.stand_side == ME and ctx["slot"] == "battle":   # a last stand is fought to the boss's music
+			ctx["slot"] = "boss"
+			return {"key": "stand:%d" % battle_serial, "ctx": ctx, "wait": false}
 		return {"key": "battle:%d" % battle_serial, "ctx": ctx, "wait": false}
 	if screen == "adventure" and run != null:
 		var status = run.state.get("status", "map")

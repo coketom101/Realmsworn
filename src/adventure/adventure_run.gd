@@ -1020,6 +1020,9 @@ func restore_checkpoint():
 	var w = state["world"]
 	var log = state["log"]
 	var snap = w["checkpoint"].duplicate(true)
+	if state.has("last_stand"):   # spent for the whole adventure, whichever chapter starts again
+		snap["last_stand"] = state["last_stand"]
+		snap["last_stand"]["told"] = true
 	w["checkpoints"] = int(w["checkpoints"]) - 1
 	w["restored"] = int(w.get("restored", 0)) + 1
 	state = snap
@@ -1215,6 +1218,8 @@ func encounter_config():
 		if str(n.get("type", "")) == "boss" and not is_fight:
 			enemy["ultimate"] = Heroics.ultimate_of_enemy(db, enemy, str(n.get("name", "")), str(adv.get("region", "")))
 			enemy["guard"] = BossGuard.config(Heroics.data().get("guard", {}), not is_midboss(n))   # break the boss
+	if bool(cmb.get("last_stand", false)):   # one final round instead of losing (src/engine/last_stand.gd)
+		player_extra["last_stand"] = Heroics.data().get("last_stand", {}).duplicate()
 	var giant = Giants.of_enemy(foe)
 	if not giant.is_empty():
 		enemy["giant"] = Giants.config(giant)
@@ -1777,6 +1782,11 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 	state["persist"]["counters"].erase("gold_won")
 	var purse_left = state["persist"].get("purse_left", null)   # gold after this battle's Bribes; a lost battle gives it back
 	var stolen = state["persist"].get("powers_stolen", [])
+	var stood = bool(state["persist"].get("last_stand", false))   # it came to a last stand (src/engine/last_stand.gd)
+	state["persist"].erase("last_stand")
+	if stood:
+		state["last_stand"] = {"at": str(state.get("node", "")), "name": current_node().get("name", "a battle") if current_node() != null else "a battle", "won": winner == 0}
+		_log("Last stand at %s: %s" % [state["last_stand"]["name"], "won" if winner == 0 else "fell"])
 	state["persist"].erase("purse_left")
 	state["persist"].erase("powers_stolen")
 	if winner != 0:
@@ -1800,7 +1810,7 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 	var gold_before = int(state["gold"])
 	state["stats"]["damage_taken"] += max(0, state["nexus"] - nexus_left)
 	# Flawless: won without the Nexus ending lower than it started (secret conditions and scores count these).
-	var was_flawless = nexus_left >= int(state["nexus"])
+	var was_flawless = nexus_left >= int(state["nexus"]) and not stood
 	if was_flawless:
 		state["stats"]["flawless"] = int(state["stats"].get("flawless", 0)) + 1
 	var won_node = current_node()
@@ -1819,6 +1829,9 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 					state["secret_bosses"] = state.get("secret_bosses", []) + [won_node["id"]]
 					RunStory.note(state, "secret_boss")
 	state["nexus"] = clamp(nexus_left, 1, state["max_nexus"])
+	if stood:   # the Nexus that held at 1 is mended as a revive would mend it: a last stand is never worse than falling
+		state["nexus"] = max(int(state["nexus"]), int(ceil(float(state["max_nexus"]) * RunPressure.SECOND_WIND_NEXUS)))
+		RunStory.note(state, "last_stand")
 	state["stats"]["wins"] += 1
 	if purse_left != null:
 		state["gold"] = min(int(state["gold"]), int(purse_left))
@@ -2083,6 +2096,8 @@ func use_revive():
 		return false
 	state["revives"] = int(state["revives"]) - 1
 	state["stats"]["revives_used"] = int(state["stats"].get("revives_used", 0)) + 1
+	if state.has("last_stand"):
+		state["last_stand"]["told"] = true   # (the defeat page has said it)
 	state["second_wind"] = str(state.get("node", ""))   # the retry is fought without rules 8's pressure (RunPressure.second_wind)
 	if RunPressure.applies(self):   # ... and from at least half your Nexus
 		state["nexus"] = max(int(state["nexus"]), int(ceil(float(state["max_nexus"]) * RunPressure.SECOND_WIND_NEXUS)))
@@ -2095,6 +2110,10 @@ func use_revive():
 	RunStory.note(state, "revive")
 	_sync_rng()
 	return true
+
+# A last stand (src/engine/last_stand.gd) is left: one an adventure, none in the guided one.
+func can_last_stand() -> bool:
+	return not state.has("last_stand") and not state.has("guided")
 
 func give_up():
 	if state["status"] != "defeated":

@@ -10,6 +10,7 @@ const Entrance = preload("res://src/ui/card_entrance.gd")
 const UltimateUI = preload("res://src/ui/ultimate_ui.gd")
 const GuardUI = preload("res://src/ui/guard_ui.gd")
 const LastStandUI = preload("res://src/ui/last_stand_ui.gd")
+const MissionUI = preload("res://src/ui/mission_ui.gd")
 const SmallLandsUI = preload("res://src/ui/small_lands_ui.gd")
 const GiantUI = preload("res://src/ui/giant_ui.gd")
 const BattlefieldView = preload("res://src/ui/battlefield_view.gd")
@@ -274,6 +275,8 @@ static func plan(before, after, events, level):
 				"side": int(src_u.get("side", 0)), "power": int(src_u.get("power", 0))}
 			if e.has("nexus"):
 				step["nexus"] = e["nexus"]
+				if e.get("caravan", false):
+					step["caravan"] = true   # a mission's caravan takes it (mission_ui.gd)
 			else:
 				step["target"] = e["dst"]
 			out.append(step)
@@ -459,6 +462,7 @@ static func plan(before, after, events, level):
 	out = LastStandUI.steps(events, out, full)
 	out = SmallLandsUI.steps(events, out)
 	out = BattlefieldView.steps(events, out, full)   # living battlefields: lanes that change, burn or crack
+	out = MissionUI.steps(events, out, full)
 	# a boss crossing into its next phase (its Nexus first at half, with a power waiting for it): painted cracks,
 	# a dark corona and a wall of smoke over its Nexus, once the blow that did it has landed
 	for p in range(2):
@@ -839,6 +843,8 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 				if ghost:
 					w = ghosts.get(s["uid"])
 				var to = _target_point(s, widgets, old_rects, orbs)
+				if s.get("caravan", false) and is_instance_valid(more.get("mission")):
+					to = more["mission"].aim()
 				if to == Vector2.ZERO:
 					continue
 				var col = Color(1.0, 0.85, 0.45) if s.get("side", 0) == 0 else Color(1.0, 0.45, 0.4)
@@ -987,6 +993,10 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 				var on = widgets.get(s.get("uid", -1))
 				var spot = _center_of(on) if is_instance_valid(on) else (old_rects[s["uid"]].get_center() if old_rects.has(s.get("uid", -1)) else null)
 				BattlefieldView.play(layer, s, more.get("ground"), spot, _tween)
+			"mission_step", "mission_hit", "mission_won", "mission_lost", "mission_wave", "mission_beast":
+				var mw = more.get("mission_words", {}).duplicate()
+				mw["units"] = widgets
+				MissionUI.play(layer, s, more.get("mission"), center, mw)
 			"ult_ready":
 				var um = more.get("ult", [null, null])[s["side"]]
 				if is_instance_valid(um):

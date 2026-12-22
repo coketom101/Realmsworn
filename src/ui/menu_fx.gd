@@ -109,6 +109,22 @@ static func star_unlocked(ui, node_id, fallback = null):
 	_ring(l, s["pos"], GOLD, 0.05, mul)
 	pop(s["node"], 1.18)
 
+# The moment a star bursts on the star map (star_chart.gd ignite): the painted star, and the power's name across the
+# sky; the last of the six lights the whole map.
+static func star_burst(ui, at: Vector2, node, star: int, last: bool, colour: Color, sky: Rect2):
+	var l = layer(ui)
+	if l == null:
+		return
+	_note("star")
+	_paint(l, "star_unlock", at, 0.0, {"seed": hash(str(node.get("id", ""))) % 97, "scale": 1.0 if star > 0 else 0.7})
+	var words = str(node.get("name", "")).split(": ", true, 1)
+	var mid = Vector2(sky.get_center().x, sky.position.y + sky.size.y * 0.6)
+	if last:
+		_paint(l, "prestige", sky.get_center(), 0.1, {"seed": 7, "scale": 1.2, "tint": [colour.r, colour.g, colour.b]})
+		_ring(l, sky.get_center(), colour, 0.15, 2.4)
+	_callout(l, words[-1].to_upper(), mid, 0.12, GOLD, 40 if last else (32 if star > 0 else 26),
+		"ALL SIX STARS" if last else (words[0].to_upper() if words.size() > 1 else "BONUS STAR"))
+
 # A relic set into a slot (slot -1: the signature slot).
 static func relic_set(ui, slot, fallback = null):
 	if not on(ui):

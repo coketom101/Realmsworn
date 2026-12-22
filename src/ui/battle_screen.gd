@@ -7,6 +7,8 @@ extends RefCounted
 const Main = preload("res://src/ui/main.gd")
 const Grudges = preload("res://src/adventure/grudges.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
+const Battlefield = preload("res://src/engine/battlefield.gd")
+const BattlefieldView = preload("res://src/ui/battlefield_view.gd")
 
 var ui
 
@@ -449,6 +451,7 @@ func _grow_upright_table():
 # ~190 px of nothing while the units stayed small). Lanes, back rows and every card on them grow together; the
 # bars and the right column keep their size. Outside the scene tree (tests) nothing grows.
 const PC_GROW_MAX = 1.35   # the most the table and its cards grow
+const GROUND_COLOUR = Color("#ffb070")    # living battlefields
 const PORTENT_COLOUR = Color("#7fd6ff")   # portents (src/adventure/portents.gd), as on the map badge
 func _grow_pc_table():
 	if not ui.is_inside_tree() or ui.size.y <= 0 or (ui.game != null and ui.game.sandbox and ui.show_tools):
@@ -823,7 +826,7 @@ func _boss_setup():
 	ui.hero_bubble = {}
 	var node = ui.run.current_node() if ui.run != null else null
 	var grudge = node != null and typeof(node.get("grudge")) == TYPE_DICTIONARY   # grudge foes talk too (src/adventure/grudges.gd)
-	if node == null or (str(node.get("type", "")) != "boss" and not grudge) or ui.run.state.has("guided"):
+	if node == null or (str(node.get("type", "")) != "boss" and not grudge and not node.get("rival", false)) or ui.run.state.has("guided"):
 		return
 	ui.battle_boss = ui.battle_name
 	ui.boss_region = str(ui.run.adventure().get("region", ""))
@@ -872,6 +875,8 @@ func _speech_bubble(overlay):
 
 # A grudge foe's line for the moment: it remembers the champion and the power it took ("" at other stops).
 func _grudge_line(moment) -> String:
+	if ui.run != null and str(ui.run.state.get("node", "")) == Main.RoadRival.ID:   # so does the road rival (src/adventure/road_rival.gd)
+		return Main.RoadRival.line(ui.run, moment, ui.seed_used)
 	var held = _grudge()
 	if held.is_empty():
 		return ""
@@ -1428,7 +1433,7 @@ func _refresh():
 	var stale = null
 	if ui.is_inside_tree() and ui.effects_level() != "off" and not ui.fx_before.is_empty() and is_same(ui.fx_game, ui.game):
 		stale = _swap_screen_root()
-	ui.preview = {} if ui.watching else Main.CombatPreview.predict(ui.game, ui.ME, ui.attack_group, ui.blocks)
+	ui.preview = {} if ui.watching else Main.CombatPreview.predict(ui.game, ui.ME, ui.attack_group, ui.blocks, ui._board_part().attack_entries())
 	_record_board()
 	ui._keep_fight_lane()
 	ui._clear_screen()
@@ -1451,6 +1456,7 @@ func _refresh():
 	bt.slot = ui.BOARD_CARD
 	ui.screen_root.add_child(bt)
 	ui.screen_root.move_child(bt, 0)
+	_build_ground()
 	_giant(bt)
 	_build_overlays()
 	if ui.battle_menu_open and is_same(ui.battle_menu_game, ui.game):
@@ -1470,6 +1476,22 @@ func _refresh():
 			_show_intro(ui.intro)
 		ui.intro = {}
 	ui.render_count += 1
+
+# Living battlefields (src/engine/battlefield.gd): the lanes' ground right over the table, their words over the lanes.
+func _build_ground():
+	if ui.game.field.is_empty() or ui.game.phase == "mulligan":
+		return
+	var pairs = ui.combat_pairs()
+	var moving = ui.effects_level() == "full" and not Main.UITheme.reduced_motion
+	for words in ([false] if ui.game.phase == "over" else [false, true]):
+		var v = BattlefieldView.new()
+		ui.screen_root.add_child(v)
+		if not words:
+			ui.screen_root.move_child(v, 1)
+			ui.ground_view = v
+		v.setup(ui.game, ui.table_parts, words, pairs, moving, ui.lanes_folded)
+		for lane in range(Battlefield.LANES):
+			v.card_w[lane] = ui._board_part().lane_card_size(v.fights[lane], true).x
 
 # Game feel (round 22): the paintings the next moves may show start loading on loader threads after each redraw, so
 # a first countdown tick, level-up, keyword moment or region cast doesn't load its painting in the frame it plays
@@ -1715,6 +1737,7 @@ func _top_bar(box):
 	_intent_chip(rest)
 	_trial_chip(rest)
 	_portent_chip(rest)
+	_battlefield_chip(rest)
 	_golden_chip(rest)
 	ui._puzzle_chip(rest)
 	_din_chip(rest)
@@ -1739,7 +1762,7 @@ func _top_bar(box):
 # of "ENEMY EFFECT: ..."). When they don't fit, several fold into "ENEMY INFO (n)", and when that is still too wide
 # the chip says only "INFO"; a tap or hover lists every text. Chips that act (Signature Move, Surge) never fold.
 const FOE_PLATE_LEAST = 190.0
-const INFO_CHIPS = ["EffectChip", "IntentChip", "TrialChip", "PortentChip", "GoldenChip", "DinChip", "SnareChip"]
+const INFO_CHIPS = ["EffectChip", "IntentChip", "TrialChip", "PortentChip", "BattlefieldChip", "GoldenChip", "DinChip", "SnareChip"]
 func _fold_info_chips(bar, rest_box, rest):
 	var info = []
 	var need = 0.0
@@ -2068,6 +2091,27 @@ func _portent_chip(bar) -> Variant:
 	bar.add_child(chip)
 	return chip
 
+# A living battlefield (src/engine/battlefield.gd): its name, how its ground moves and what every ground does.
+func _battlefield_chip(bar) -> Variant:
+	if ui.game == null or ui.game.field.is_empty():
+		return null
+	var chip = Button.new()
+	chip.name = "BattlefieldChip"
+	chip.text = "GROUND: " + str(ui.game.field["name"]).to_upper()
+	chip.focus_mode = Control.FOCUS_NONE
+	Main.UITheme.chip(chip, false)
+	chip.add_theme_color_override("font_color", GROUND_COLOUR)
+	var lines = ["Living battlefield: %s" % ui.game.field["name"], str(ui.game.field["text"])]
+	for kind in Battlefield.kinds_of(ui.game.field["rows"]):
+		lines.append("%s: %s" % [Battlefield.NAMES[kind], Battlefield.TEXTS[kind]])
+	lines.append("Only units in a fight feel it. Drag an attacker to the lane you want, two to a lane.")
+	var text = "\n".join(PackedStringArray(lines))
+	chip.tooltip_text = text
+	chip.mouse_entered.connect(ui._on_inspect.bind(text))
+	chip.pressed.connect(ui._on_inspect.bind(text))
+	bar.add_child(chip)
+	return chip
+
 # A golden foe (src/adventure/gilded.gd, Combat flee_round): a gold chip counting the rounds until it flees.
 func _golden_chip(bar) -> Variant:
 	if ui.game == null or int(ui.game.flee_round) <= 0:
@@ -2237,6 +2281,7 @@ func _build_controls(box):
 
 func _on_clear_and_pass():
 	ui.attack_group = {}
+	ui.attack_lanes = {}
 	ui.selected_unit = -1
 	ui._on_pass()
 
@@ -2248,6 +2293,8 @@ func _show_intro(info):
 	v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	v.play()
 	var kind = str(info.get("sides", [{}, {}])[1].get("kind", "")) if info.get("sides", []).size() > 1 else ""
+	if kind == "rival":   # their duel is an elite's fight (src/adventure/road_rival.gd)
+		kind = "elite"
 	if kind in ["boss", "elite"] and ui.effects_level() == "full":
 		var half = v.get_global_rect()
 		Main.BattleFx.Painted.play(v, kind + "_entrance", half.position + Vector2(half.size.x * 0.75, half.size.y * 0.5), 0.45, {"seed": 9})
@@ -2364,6 +2411,9 @@ func _plan_fx(old_rects, stale = null):
 			Main.BattleFx.Painted.warm()   # the first blows' pictures, off the main thread
 	var events = ui.game.fx.slice(ui.fx_seen)
 	ui.fx_seen = ui.game.fx.size()
+	if not ui.timing_seen.is_empty():   # blows the timing rings already showed one by one
+		load("res://src/ui/timing_ui.gd").mark_shown(events, ui.timing_seen)
+		ui.timing_seen = {}
 	ui.last_fx_plan = Main.BattleFx.plan(ui.fx_before, Main.BattleFx.snapshot(ui.game), events, ui.effects_level())
 	# a redraw with nothing new to animate (a selection, a hover) keeps the wait of the animations before it, so the
 	# enemy's next move never comes early (it did: fx_end_ms went to 0 on every such redraw)
@@ -2397,7 +2447,7 @@ func _plan_fx(old_rects, stale = null):
 	var more = {"hand": ui.hand_widgets.duplicate(), "mana": ui.mana_widgets.duplicate(), "token": ui.token_widgets.duplicate(), "deck_nodes": ui.deck_piles.duplicate(),
 		"sfx": ui.sfx, "keyword": _fx_keyword, "banner": ui.result_banner, "flawless_reward": _flawless_text(),
 		"lands": lands, "land_rects": ui._land_rects.duplicate(), "mulligan_out": ui._mulligan_out.duplicate(), "mulligan_keep": ui._mulligan_keep.duplicate(), "foe_hand_node": ui.enemy_hand_strip,
-		"ult": ui.ult_widgets.duplicate(), "heroes": ui.hero_widgets.duplicate(), "guards": ui.guard_widgets.duplicate(), "giants": [{}, {}] if ui.ME != 0 or ui.giant_widgets.is_empty() else [{}, ui.giant_widgets.duplicate()], "ult_faces": [hero_art(ui.ME), hero_art(ui.FOE)], "leads": [ui.db.champion_root(hero_face(ui.ME)), ui.db.champion_root(hero_face(ui.FOE))], "redraw_sounds": ui.redraw_sounds.duplicate(), "stack": ui.stack_view, "new_lands": new_lands}
+		"ult": ui.ult_widgets.duplicate(), "heroes": ui.hero_widgets.duplicate(), "guards": ui.guard_widgets.duplicate(), "ground": ui.ground_view, "giants": [{}, {}] if ui.ME != 0 or ui.giant_widgets.is_empty() else [{}, ui.giant_widgets.duplicate()], "ult_faces": [hero_art(ui.ME), hero_art(ui.FOE)], "leads": [ui.db.champion_root(hero_face(ui.ME)), ui.db.champion_root(hero_face(ui.FOE))], "redraw_sounds": ui.redraw_sounds.duplicate(), "stack": ui.stack_view, "new_lands": new_lands}
 	if not new_lands.is_empty():
 		var land_end = Main.BattleFx.landmarks_end(ui.last_fx_plan, new_lands)
 		ui.fx_end_ms = max(ui.fx_end_ms, Time.get_ticks_msec() + int(land_end / clamp(Main.BattleFx.speed, 0.25, 8.0) * 1000.0))

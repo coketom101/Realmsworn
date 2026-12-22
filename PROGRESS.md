@@ -5694,6 +5694,115 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
   cheaper card added half its cost, bots fused into dear cards) won 29 and 21: a fused card must stay cheap to play.
 - Tests: tests/suites/card_fusion.gd. Shots: fuse_page, fuse_pick, fuse_moment, fused_battle. Sims: `fuse`.
 
+## Perfect timing (2026-12-22, Thomas: "give me those features as well")
+- When a fight starts, a ring closes over each pair in the lanes, left to right. A tap anywhere (mouse, finger, Space or
+  Enter) as it closes makes your unit hit harder (GOOD +10%, at least 1; PERFECT +25%, at least 2), or takes the same
+  share off an enemy's blow while you defend (GUARD, PERFECT GUARD; it still lands for 1). A missed tap costs nothing. A
+  tap too early spends that blow, so drumming on the screen does not pay.
+- Each blow is shown when it is judged, then the fight goes on with its deaths and effects as before. Three or more, all
+  perfect, is called out. Gold rings are your blows, blue ones the enemy's. Code-drawn, two code-made sounds, no art.
+- Rules src/engine/timing.gd (EFFECT_ENGINE.md "Perfect timing"), the rings src/ui/timing_ui.gd, hooks in main.gd
+  (timed_fight). The taps are saved with the pass that starts the fight, so resume, undo and replays play the same fight.
+- Setting Settings > Gameplay "Perfect timing": On, Easier (wider, no early misses), Off. Adventure battles keep what they
+  started with; also in Play local against the bot. Not in lessons, the guided adventure or puzzles, nor with battle
+  effects off or instant enemy turns. A help line shows until four taps were in time; after five fights without one tap a
+  notice says where to switch it off.
+- The enemies' answer is AdventureRun.TIMING_ANSWER, Nexus only on Power Fantasy and above, Nexus and strength on
+  Balanced (docs/balance/perfect_timing_2026-12-22.md). Sims: `timing`,
+  `timing=<perfect>,<good>`.
+- Giant bosses: a timed blow flies at the part you aim at and its damage shows there on the beat; the part's break and
+  the giant's fall come once the fight is over (scenario `timing_giant`).
+- Tests: tests/suites/perfect_timing.gd; real presses in the running game: tools/timing_check.gd (PC, phone sideways and
+  upright). Scenarios `timing`, `timing_guard`.
+
+## A rival on the road (2026-12-22, thread "Add a rival who races you"; Thomas: "another champion races you along the map, takes the rewards you skip, and fights you before the boss with everything they collected")
+- On half of the 2-star and harder roads (Nightmares too; not guided runs, the ladder, boss rush or maps under 8 stops,
+  nor before two adventures are won) another champion runs the same road. Before each of your moves their portrait
+  stands on one of your next stops. Go elsewhere and they take that stop whole: a power, card, item, relic, support
+  champion or gold, and a little Nexus health. Get there first and you win 10 gold, and they only pick up one thing you
+  turn down there.
+- In front of the boss that ends the road (a secret one too) they bar the way: a duel against their own deck with all
+  of it, two copies of every card they took. Win and one of their powers is yours, with the gold they carried and a
+  quarter of your Nexus back. Losing counts as any lost battle (a revive gives another try).
+- Never on the same road as the Hunter: that one follows and punishes rest, the rival runs ahead and makes you choose
+  what to give away. No portent, trial or guard on the duel, and it leaves no grudge.
+- On the map: their portrait in a blue ring, a chip "RIVAL: KAITO, 7 TAKEN", blue pennants on the stops they took, a
+  line on every next stop's card saying what going there gives away, a notice after each move, a blue flag on the run
+  bar. The chip opens their preview: rules, what they carry, their deck. In battle a RIVAL stamp and their own lines.
+  The end page keeps score per champion (profile "rivals").
+- Rules src/adventure/road_rival.gd, screen src/ui/rival_ui.gd. All drawn in code from pictures the game has: $0.
+- Setting Settings > Gameplay "Road rivals" (on). Run codes carry it (RunCode.FLAGS). An adventure turns it off with
+  `"rival": false`.
+- Shots: map_rival, map_rival_preview, map_rival_stop, map_rival_gate, map_rival_boss, map_rival_battle,
+  map_rival_reward, map_rival_end. Sims `rival`, `rival=all`, `rival=race`: docs/balance/road_rival_2026-12-22.md.
+- Tests: tests/suites/road_rival.gd.
+
+## Champion showroom and the constellation remade (2026-12-22, Thomas: "Make all the changes unless it costs me")
+- The champion page opens on a new first section, "Champion" (src/ui/champion_showroom.gd): the champion's own painting
+  across the whole window in the light of its region (it leans a little with the mouse), its name, line, level and the next
+  chapter of its Journey on the left, its six stars on an arc on the right, relics, treasure and Marks on a shelf at its feet.
+  Every piece opens its own section. Chips I II III change the painting, name and line to that level form in place.
+  The Gameplan section is still there as "Overview". Upright phones: painting and arc on top, the words under them.
+- The constellation (src/ui/star_chart.gd): no oval frame any more; the whole painting stands in the sky, asleep in night
+  blue and brighter with every star lit. Lit stars shine, light runs along the lines between them, all six set a halo turning
+  behind the champion. Stars grow on big windows.
+- Unlocking (star_chart.ignite): light runs to the star from the stars it hangs on, motes fall in, then it bursts with its
+  power's name across the sky, the other lit stars answer and the next stars open. The sixth lights the whole map.
+  Effects off or Reduce motion: the star is simply lit.
+- No paid art or audio: the paintings, the painted effects (star_unlock, prestige) and the sounds were in the game already.
+- Shots: showroom, showroom_new, showroom_max. Frames: tools/menu_fx_frames.gd only=star / only=star_six.
+- Tests: tests/suites/champion_showroom.gd. Not seen on a real phone yet.
+
+## Card frames for every region and rarity (2026-12-22, Thomas: "a fresh frame for each region and rarity, so a legendary looks legendary at a glance")
+- Every region, Worlds Beyond set and pack (33) has a frame of its own material and ornament: Crimson Reach lacquer and
+  thorns, Gearhaven brass and cogs, Thornwild living wood, Frostmere ice, and so on. The three Void War factions have one each,
+  cards of no region wear plain steel ("wayfarer"), Gilded copies a gold one.
+- Over it lies the rarity's trim: a small mount with a gem (common), silver and blue enamel (rare), violet spires (epic),
+  blazing gold wings (legendary), a crown (champion). Board and lane cards show the same trim and the gem between their stats,
+  so rarity can be read in a fight; board units carry their region and rarity now (main._unit_info).
+- No paid art: tools/art/card_frames.py makes the pictures in code (relief engine frame_forge.py, shapes in
+  card_frame_designs.py) into assets/card_frames (43 small pictures, about 90 kB each in the game). `only=<names>`, `sheet=<png>`,
+  `--imports` after Godot has imported new ones, `--check` (in tests, needs no numpy).
+- src/ui/card_frame.gd puts the pieces round a card of any size: one draw call for the frame, one for the trim, in place of the
+  old rims, gem and ornaments drawn as lines. Pictures load on a thread (the old plain rim stands in for a moment); the store keeps
+  24 on PC and 14 on phones.
+- Only the parts of a piece that hold any picture are drawn (assets/card_frames/cuts.json, `--cuts`), and a board card no longer
+  paints a filled box under its picture. Measured against main on the phone's Mobile renderer (lavapipe, 2400x1080,
+  tools/frame_check.gd, median frame): battle 144 / 145 ms and 155 / 158 ms (new / main), card library 113 / 109 ms, 3-12% fewer
+  draw calls, 6-8 MB more picture memory. tools/battle_board_perf.gd (OpenGL): PC 109 / 108 ms, phone 170 / 165 ms.
+- Shots: tools/card_frames_sheet.gd (`only=`, `w=`, `page=`). Tests: tests/suites/card_frame_regions.gd, tests/test_card_frames.py.
+
+## Living battlefields (2026-12-22, thread "Add living battlefields to lanes"; Thomas: "give me those features as well")
+- In about a quarter of adventure battles the table is three lanes and the ground in them is alive: Burning (both sides
+  strike half again as hard, whoever stands after the fight burns for 1), Frozen (strikes halved, the fight breaks the
+  ice and the lane floods next round) or Flooded (leftover damage flows on to the Nexus). Thirteen patterns, most tied
+  to regions; the board always shows what each lane becomes next round.
+- You choose the lane: drag an attacker into it, or pick the unit and tap the lane. The AI (yours in sims, the enemy in
+  the game) picks lanes and blocks with the ground in its sums.
+- Never together with a Portent, in the guided adventure, in event fights, against the Hunter, a rival or a giant boss, or at the bosses of
+  1- and 2-star roads. Rules src/engine/battlefield.gd, the roll src/adventure/living_ground.gd, the look
+  src/ui/battlefield_view.gd.
+- Pictures are crops of paintings the game already had, so no art money was spent. Idle frame time with the ground on
+  screen is the same as without it (tools/battle_board_perf.gd, 1920x1080, about 58 ms on the cloud's CPU renderer).
+- Setting Settings > Gameplay "Living battlefields" (on). Run codes carry it (RunCode.FLAGS). Sims take `ground`.
+- Shots: ground_map, ground_preview, ground_battle, ground_attack, ground_full, ground_block. Tests:
+  tests/suites/living_battlefields.gd, tests/test_battlefields.py; battle_fit_check and drag_check take `ground`.
+
+## The run as a story (2026-12-22, thread "Turn the end-of-run page into a story"; Thomas: "Make all the changes unless it costs me")
+- The end of a run is one comic page: up to seven painted scenes in the order they happened (setting out, the best turn,
+  the toughest foe, how it ended, and the run's biggest other moments), your Nexus along the road with the scenes'
+  numbers under the battles they happened in, and the final deck with a star on every card won on the road. A run earns
+  a name ("Veyra the Hard to Kill"). Experience and rewards stand beside it; an upright phone stacks them.
+- A lost run shows its close call and where it ended ("So close: it had 5 health left in Round 4"), and a run that paid
+  no experience has its story too. Battles > Runs opens finished runs with the same page; older runs keep their recap.
+- Best turn: the round with the most Nexus damage (and its share of the enemy Nexus), kills, level-ups, Ultimates, guard
+  breaks and parts, a little more in elite and boss fights. Toughest foe: a won battle weighed by how low your Nexus
+  got, its length and its rank; a foe that beat you once always wins.
+- Pieces: src/engine/battle_tale.gd (Combat.tale, round by round notes no rule reads; AI copies have none, a resumed
+  battle replays into the same tale), src/progression/run_story.gd (what the story says), src/ui/story_page.gd (how it is
+  drawn), src/ui/xp_results.gd (the page). Pictures the game already has; nothing was bought.
+- Shots: run_story, run_story_lost, run_story_long, run_story_history. Tests: tests/suites/run_story.gd, run_story_page.gd.
+
 ## A last stand before defeat (2026-12-22, thread "Add a last stand before defeat"; Thomas: "go for it as long does not cost")
 - Once in every adventure, a battle you would lose gives you one final round instead: your Nexus holds at 1 and nothing
   breaks it, you attack first with full mana, your Ultimate is ready, your champion is back on the board, you draw a card
@@ -5710,5 +5819,6 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
   All of it is code or art and sound the game had: no cost.
 - Fixed on the way: the red glow of a low Nexus stopped at the page's margins and showed as a box; it reaches the
   window's edges now.
+- A last stand you win is a scene of its own in the end page's story (RunStory.KINDS "last_stand") and earns "the Unbroken".
 - Shots: last_stand, last_stand_falls; film `last_stand` in tools/anim_frames.gd; `laststand` in tools/battle_fit_check.gd,
   simulate_adventure.gd and balance_sweep.py. Numbers in docs/balance/last_stand_2026-12-22.md. Tests: tests/suites/last_stand.gd.

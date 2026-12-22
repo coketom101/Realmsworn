@@ -254,7 +254,9 @@ const ENCOUNTER_HARD_FROM = 2
 static func ai_floor(run, node_type: String) -> String:
 	if node_type == "boss":
 		return "hard" if overflow(run) >= float(table(run)["hard_boss"]) else "normal"
-	if node_type == "elite":
+	# A road rival's duel ("rival") grows with the overflow too, but gets no elite gems or Power bias: with them it was
+	# lost more often than the road's last boss (docs/balance/road_rival_2026-12-22.md).
+	if node_type in ["elite", "rival"]:
 		return "normal"
 	# encounters: Normal once you have won ENCOUNTER_AFTER battles (the road's first fights stay gentle)
 	if first_road(run):

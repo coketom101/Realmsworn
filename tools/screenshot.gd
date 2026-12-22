@@ -30,6 +30,7 @@ func _initialize():
 		if a.begins_with("frames="):
 			shot_at = max(10, int(a.get_slice("=", 1)))
 	load("res://src/ui/card_widget.gd").art_budget_usec = 0   # every picture on the first frame
+	load("res://src/ui/card_frame.gd").threaded = false
 	if args.has("phone") or args.has("pc"):
 		root.size = view
 		ui = load("res://src/ui/main.tscn").instantiate()

@@ -9,8 +9,11 @@ const Grudges = preload("res://src/adventure/grudges.gd")
 const Giants = preload("res://src/adventure/giants.gd")
 const AdventureFeel = preload("res://src/ui/adventure_feel.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
+const Battlefield = preload("res://src/engine/battlefield.gd")
 const CardView = preload("res://src/ui/card_view.gd")
 const HunterUI = preload("res://src/ui/hunter_ui.gd")
+const RivalUI = preload("res://src/ui/rival_ui.gd")
+const RoadRival = preload("res://src/adventure/road_rival.gd")
 const MapFog = preload("res://src/adventure/map_fog.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
 const MapPan = preload("res://src/ui/map_pan.gd")
@@ -45,7 +48,7 @@ func show_map():
 		lines.add_theme_constant_override("separation", 18)
 		main.add_child(lines)
 	var ask_row = lines
-	if lines == main and MapHunter.active(host.run().state):   # upright phones: the Hunter's chip stands beside the question
+	if lines == main and (MapHunter.active(host.run().state) or RoadRival.active(host.run().state)):   # upright phones: the Hunter's or the rival's chip stands beside the question
 		ask_row = HBoxContainer.new()
 		main.add_child(ask_row)
 	var ask = ui._add_label(ask_row, "Choose your next stop." if not open.is_empty() else "", 15, ui.PROMPT_COLOR)
@@ -53,7 +56,7 @@ func show_map():
 		ask.autowrap_mode = TextServer.AUTOWRAP_OFF
 	elif ask_row != main:
 		ask.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		HunterUI.add_chip(host, ask_row)
+		_chaser_chip(ask_row)
 	if host.run().can_claim_comeback():
 		var cb = UITheme.primary(ui._add_button(main, "Claim your comeback boon: a free power", host._on_comeback))
 		cb.name = "ComebackBoon"
@@ -137,6 +140,7 @@ func show_map():
 			var travelled = done.has(n["id"]) and (done.has(nxt) or open.has(nxt))
 			var color = Color(0.89, 0.72, 0.35) if travelled else Color(0.45, 0.52, 0.85, 0.55)
 			view.lines.append([centers[n["id"]], centers[nxt], color, 3.0 if travelled else 1.5, 1 if dir == "up" else 0])
+	var gone = host.run().state.get("rival", {}).get("gone", {})
 	var fog = MapFog.fogged(host.run().adventure(), host.run().state) if ui.has_method("map_fog_on") and ui.map_fog_on() else {}
 	for n in nodes:
 		var state = "open" if open.has(n["id"]) else ("done" if done.has(n["id"]) else "locked")
@@ -168,10 +172,13 @@ func show_map():
 			b.trial = "taken" if host.run().trial_taken(n) else "offered"   # an amber trial badge (battle trials)
 		if state != "done" and host.run().portent_for(n) != "":
 			b.portent = true   # a blue badge: a portent, a rule both sides play under (src/adventure/portents.gd)
+		if state != "done" and host.run().battlefield_for(n) != "":
+			b.ground = Battlefield.kinds(host.run().battlefield_for(n))   # its lanes burn, freeze or flood
 		if n["type"] in ["encounter", "elite", "boss"]:   # battles show the face of who you meet there
 			var face = AdventureFeel.enemy_art(host.db(), n)
 			if face != "":
 				b.picture = ui.CardWidget.card_texture(face, 128, false)
+		b.claimed = gone.has(str(n["id"]))   # the rival took this stop: their pennant (src/adventure/road_rival.gd)
 		b.position = centers[n["id"]] - b.center()
 		if state == "open":
 			b.set_meta("primary", 2)   # the keyboard starts on the next stop to take (KeyNav; over DECK & POWERS)
@@ -189,7 +196,7 @@ func show_map():
 		var row = HBoxContainer.new()
 		row.alignment = BoxContainer.ALIGNMENT_END
 		foot.add_child(row)
-		if lines != main and HunterUI.add_chip(host, row) != null:   # the Hunter's chip, clear of the zoom buttons at its left
+		if lines != main and _chaser_chip(row) != null:   # the Hunter's or the rival's chip, clear of the zoom buttons at its left
 			var before = Control.new()
 			before.custom_minimum_size.x = 124
 			row.add_child(before)
@@ -237,9 +244,15 @@ func show_map():
 		host.map_token = token
 		host.map_centers = centers
 	host.hunter_token = HunterUI.add_token(host, view, centers, dir, Host.NODE_SIZE)   # and the Hunter behind you
+	RivalUI.add_token(host, view, centers, dir)   # ... or the rival at the stop they race you to
 	host._map_hud(pan)
 	view.queue_redraw()
 	ui.render_count += 1
+
+# The chip of whoever is on this road with you: the Hunter behind you or the rival ahead (never both).
+func _chaser_chip(row) -> Variant:
+	var b = HunterUI.add_chip(host, row)
+	return b if b != null else RivalUI.add_chip(host, row)
 
 # Zoom in, zoom out and back to me in the map's bottom corner (the run's numbers are in the run bar). Over the map, not in the page's column, so the road keeps its room.
 func _map_hud(pan):
@@ -282,6 +295,8 @@ func node_label(n):
 		return "On your trail"
 	if not Giants.of_enemy(n.get("enemy")).is_empty():
 		return "Giant"
+	if n.get("rival", false):
+		return "Your rival"
 	if host.run().is_midboss(n):
 		return "Mid-boss"
 	if n["type"] == "item" and n.get("reward", {}).get("target", "") == "champion":
@@ -316,7 +331,7 @@ func node_details(n, drawn = false):
 		if fx != "" and not drawn:
 			lines.append("Enemy effect: %s - %s" % [host.db().ability_source(fx)["name"], host.db().ability_source(fx)["text"].trim_prefix("Enemy effect. ")])
 		for pw in ([] if drawn else foe.get("powers", [])):
-			lines.append("Enemy power: %s - %s" % [host.db().powers[pw]["name"], host.db().powers[pw]["text"]])
+			lines.append("Enemy power: %s - %s" % [host.db().ability_source(pw)["name"], host.db().ability_source(pw)["text"]])
 		# Run pacing (src/adventure/run_pacing.gd): a mid-boss win gives back some of the health lost.
 		var back = RunPacing.recovery_percent(host.run().adventure())
 		if host.run().is_midboss(n) and not n.has("secret") and back > 0:
@@ -324,6 +339,13 @@ func node_details(n, drawn = false):
 	var chase = MapHunter.stop_text(host.run().state, n)   # what resting here means with the Hunter behind you
 	if chase != "" and host.run().available_nodes().has(n["id"]):
 		lines.append(chase)
+	if not drawn:
+		var race = RoadRival.stop_text(host.run(), n)   # who gets what if you go here
+		var took = str(host.run().state.get("rival", {}).get("gone", {}).get(str(n["id"]), ""))
+		if took != "":
+			race = "%s took this stop: %s." % [RoadRival.first_name(host.run().state["rival"]["name"]), took]
+		if race != "":
+			lines.append(race)
 	if n["type"] == "healer":
 		lines.append("Heals %d Nexus health." % int(n.get("heal", host.run().adventure().get("healer_amount", 8))))
 	if n["type"] == "upgrade":
@@ -433,13 +455,14 @@ func open_stop_popup(id):
 	# above or below a stop at the map's closest zoom (tools/stop_popup_check.gd)
 	var pic_h = 110 if UITheme.phone_pages else 120
 	var chase = MapHunter.stop_text(host.run().state, n)
-	if (StopGuide.purpose(host.run(), n) != "" or chase != "") and UITheme.phone_pages and not UITheme.upright:
+	var race = RoadRival.stop_text(host.run(), n)
+	if (StopGuide.purpose(host.run(), n) != "" or chase != "" or race != "") and UITheme.phone_pages and not UITheme.upright:
 		pic_h = 64
 	pic.custom_minimum_size = Vector2(w - 24, pic_h)
 	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_child(pic)
-	if chase != "" and UITheme.phone_pages and not UITheme.upright:
-		pic.visible = false   # the Hunter's line takes the picture's place where there is so little height
+	if (chase != "" or race != "") and UITheme.phone_pages and not UITheme.upright:
+		pic.visible = false   # the Hunter's or the rival's line takes the picture's place where there is so little height
 	var kind = ui._add_label(box, host.node_label(n).to_upper(), 22, UITheme.GOLD)
 	UITheme.heading(kind, 22, UITheme.GOLD, 4, 700)
 	kind.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -468,6 +491,10 @@ func open_stop_popup(id):
 		hl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		hl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		hl.custom_minimum_size.x = w - 24
+	if race != "":
+		var rl = AdventureFeel.tinted_line(box, "StopPopupRival", race, RoadRival.SOFT, 13)
+		rl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		rl.custom_minimum_size.x = w - 24
 	var go = UITheme.primary(ui._add_button(box, "TRAVEL", host.go_from_preview.bind(str(id))))
 	go.name = "StopTravel"
 	go.custom_minimum_size.y = 54 if UITheme.phone_pages else 46

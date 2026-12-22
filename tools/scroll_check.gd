@@ -16,16 +16,16 @@ extends SceneTree
 # screen). "rich" gives the profile every champion at top level, three of every relic and plenty of every currency
 # before each screen. shots=<dir> saves a picture of every screen checked.
 const TouchInput = preload("res://src/ui/touch_input.gd")
-const SCENARIOS = ["menu", "home_fresh", "create", "notices", "champions", "champion_gameplan", "champion_record", "relic_picker", "level_rewards", "ultimate_grows", "roster", "roster2", "roster3",
+const SCENARIOS = ["menu", "home_fresh", "create", "notices", "champions", "champion_gameplan", "showroom", "showroom_max", "champion_record", "relic_picker", "level_rewards", "ultimate_grows", "roster", "roster2", "roster3",
 	"roster_stars", "astra_roster", "astra_stars", "constellation", "constellation_locked", "quests", "cosmetics", "cosmetics_pets", "treasure_vault", "weekly_cache", "adventures", "adventures2",
 	"healer_stop", "fuse_page", "fuse_pick", "modes", "adventure_pick", "adventure_setup", "setup_journey", "setup_champion", "setup_adventure_tab", "setup_options", "setup_adventures", "setup_nightmares", "journey_pick", "setup_champion_first", "cards", "cards2", "cards3", "cards_items", "library", "library_detail", "deckbuilder",
 	"deckbuilder_edit", "tutorials", "history", "run_history", "run_recap", "local", "local_message", "codex", "codex_keyword",
 	"codex_boss", "codex_beyond", "settings", "settings_display", "settings_accessibility", "settings_controls",
 	"settings_gameplay", "settings_sound", "settings_saves", "packs", "studio_overview", "studio_overview_pick", "studio", "studio_rules", "studio_stars", "studio_map",
 	"studio_rewards", "studio_items", "studio_champion", "simulation", "simulation_all", "tournament_setup", "tournament_setup8", "map_preview_elite", "portent_map", "portent_preview", "tournament_bracket",
-	"tournament_rr", "sandbox_setup", "relic_builds", "map", "map_hunter", "map_hunter_preview", "map_hunter_stop", "recruit_choice", "recruit_choice_relic", "recruit_choice_grudge", "recruit_preview", "recruit_deck", "map_crown", "random_map", "reward", "item_reward",
+	"tournament_rr", "sandbox_setup", "relic_builds", "map", "map_hunter", "map_hunter_preview", "map_hunter_stop", "map_rival", "map_rival_preview", "map_rival_stop", "map_rival_boss", "map_rival_reward", "map_rival_end", "recruit_choice", "recruit_choice_relic", "recruit_choice_grudge", "recruit_preview", "recruit_deck", "map_crown", "random_map", "reward", "item_reward",
 	"support_reward", "midboss_reward", "shop", "event", "support_pick", "revive", "draft", "double_pick",
-	"adventure_end", "guided_map", "guided_offer", "guided_reward", "replay", "mulligan", "combat", "choice",
+	"adventure_end", "run_story", "run_story_lost", "run_story_long", "run_story_history", "guided_map", "guided_offer", "guided_reward", "replay", "mulligan", "combat", "choice",
 	"victory", "gilded", "gilded_empty", "gilded_reward", "gilded_shop", "golden_map", "golden_preview", "golden_combat", "golden_fled",
 	"grudge_lost", "grudge_map", "grudge_preview", "grudge_battle", "grudge_boss", "grudge_settled",
 	"giant", "giant_many", "giant_broken", "giant_map", "giant_preview"]

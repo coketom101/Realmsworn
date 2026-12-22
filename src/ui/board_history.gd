@@ -6,6 +6,7 @@ extends RefCounted
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const SmallLandsUI = preload("res://src/ui/small_lands_ui.gd")
+const Battlefield = preload("res://src/engine/battlefield.gd")
 
 const MAX_ENTRIES = 200
 const PANEL_W = 340.0
@@ -66,6 +67,14 @@ static func entries(db, before: Dictionary, after: Dictionary, events: Array) ->
 				out.append({"round": rnd, "side": 1 - int(e["p"]), "card": "", "kind": "ultimate", "text": "%s broken: its power is gone" % str(e.get("name", "A part"))})
 			"giant_topple":
 				out.append({"round": rnd, "side": 1 - int(e["p"]), "card": "", "kind": "ultimate", "text": "The giant is toppled"})
+			"ground":
+				if str(e["kind"]) != "":
+					out.append({"round": rnd, "side": -1, "card": "", "kind": "round", "text": "%s lane: %s" % [Battlefield.PLACES[int(e["lane"])].capitalize(), Battlefield.NAMES[str(e["kind"])].to_lower()]})
+			"ground_burn":
+				var hot = side_of.call(e["uid"])
+				out.append({"round": rnd, "side": hot, "card": card_of.call(e["uid"]), "kind": "strike", "text": "%s burned for %d" % [whose.call(hot, card_of.call(e["uid"])), Battlefield.BURN]})
+			"ground_crack":
+				out.append({"round": rnd, "side": -1, "card": "", "kind": "round", "text": "The ice in the %s lane broke" % Battlefield.PLACES[int(e["lane"])]})
 			"guard_break":
 				out.append({"round": rnd, "side": 1 - int(e["p"]), "card": "", "kind": "ultimate", "text": "%s guard broken" % ("The enemy's" if int(e["p"]) == 1 else "Your")})
 			"champion_call":

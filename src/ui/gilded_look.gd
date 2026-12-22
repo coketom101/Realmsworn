@@ -13,10 +13,12 @@ static func is_on(info: Dictionary) -> bool:
 
 # A full card. `open_top`: medallion cards (spells, equipment, landmarks) have open top corners, so the rim starts
 # below the medallion there.
-static func draw_card(ci: CanvasItem, r: Rect2, s: float, open_top: bool, top_y: float = 0.0):
+static func draw_card(ci: CanvasItem, r: Rect2, s: float, open_top: bool, top_y: float = 0.0, framed = false):
 	var radius = 9.0 * s
 	var inset = r.grow(-2.5 * s)
-	if open_top:
+	if framed:
+		pass   # the card wears the gold frame (card_frame.gd "gilded"): only the glints are added
+	elif open_top:
 		var y0 = max(r.position.y, top_y)
 		var pts = PackedVector2Array([Vector2(inset.position.x, y0), Vector2(inset.position.x, inset.end.y - radius),
 			Vector2(inset.position.x + radius, inset.end.y), Vector2(inset.end.x - radius, inset.end.y),

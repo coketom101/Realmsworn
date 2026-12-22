@@ -16,12 +16,50 @@ static func battle_summary(game, me, name, node_type = "", power = "") -> Dictio
 	var plays = {}
 	for id in mine.get("plays", {}):
 		plays[str(id)] = int(mine["plays"][id])
-	return {"name": str(name), "type": str(node_type), "won": game.winner == me, "rounds": int(game.round_num),
+	var out = {"name": str(name), "type": str(node_type), "won": game.winner == me, "rounds": int(game.round_num),
 		"dealt": int(foe.get("nexus_lost", 0)), "taken": int(mine.get("nexus_lost", 0)),
 		"best_hit": int(foe.get("biggest_hit", 0)), "cards": int(k.get("cards_played", 0)),
 		"spells": int(k.get("spells_cast", 0)), "levelups": int(k.get("champion_levelups", 0)),
 		"kills": int(k.get("enemies_died", 0)), "strikes": int(k.get("nexus_strikes", 0)), "plays": plays,
-		"power": str(power)}
+		"power": str(power), "left": max(0, int(mine["nexus"])), "max": int(mine["max_nexus"]),
+		"foe_left": max(0, int(foe["nexus"])), "foe_max": int(foe["max_nexus"]), "foe": foe_card(game, 1 - me)}
+	if out["won"]:   # how it was won, when not through the Nexus (src/progression/run_story.gd)
+		out["how"] = "fled" if game.fled else ("nexus" if int(foe["nexus"]) <= 0 else ("deck" if foe.get("decked", false) else "rule"))
+	if game.field.has("id"):   # a living battlefield (src/engine/battlefield.gd)
+		out["ground"] = str(game.field["id"])
+	if game.tale != null:   # round by round (src/engine/battle_tale.gd)
+		out["low"] = game.tale.low[me]
+		out["turn"] = game.tale.best_round(game, me)
+		out["breaks"] = game.tale.total(me, "breaks")
+		out["ults"] = game.tale.total(me, "ultimates")
+		out["perfects"] = game.tale.total(me, "perfects")
+		out["form"] = game.tale.last_form(me)
+		if out["ults"] > 0:
+			out["ult"] = str(mine.get("ult", {}).get("name", ""))
+			out["ult_card"] = str(mine.get("ult", {}).get("card", ""))
+	if foe.has("giant"):   # a giant boss (src/engine/giant.gd) stands in the story as its own painting
+		out["pic"] = "giant:" + str(foe["giant"]["id"])
+		out["parts"] = int(foe["giant"].get("broken", 0))
+	return out
+
+# The card that stands for the foe: the champion it played, else the dearest unit it played, else the same from
+# everything it still held.
+static func foe_card(game, side) -> String:
+	var pl = game.players[side]
+	var held = pl["deck"] + pl["hand"] + pl["board"].map(func(u): return str(u["card"]))
+	for ids in [pl.get("plays", {}).keys(), held]:
+		var best = ""
+		for raw in ids:
+			var id = game.db.base_of(str(raw))
+			var c = game.db.cards.get(id, {})
+			if str(c.get("type", "")) != "unit":
+				continue
+			var worth = [1 if c.get("champion", false) else 0, int(c.get("cost", 0)), id]
+			if best == "" or worth > [1 if game.db.cards[best].get("champion", false) else 0, int(game.db.cards[best].get("cost", 0)), best]:
+				best = id
+		if best != "":
+			return best
+	return ""
 
 # Adds a battle summary to the run (oldest first; very long runs such as Endless keep the newest MAX_BATTLES).
 static func add_battle(state, summary) -> void:
@@ -150,7 +188,7 @@ static func history_entry(state, db, time, status = "") -> Dictionary:
 	var compact = []
 	for b in battles(state):
 		compact.append({"name": b.get("name", ""), "type": b.get("type", ""), "won": b.get("won", false), "rounds": int(b.get("rounds", 0)),
-			"dealt": int(b.get("dealt", 0)), "taken": int(b.get("taken", 0))})
+			"dealt": int(b.get("dealt", 0)), "taken": int(b.get("taken", 0)), "left": int(b.get("left", 0)), "max": int(b.get("max", 0)), "low": int(b.get("low", -1))})
 	var relics = []
 	for r in state.get("relics", []) + state.get("relics_found", []):
 		if r != "" and not relics.has(r):

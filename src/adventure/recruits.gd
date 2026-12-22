@@ -145,7 +145,7 @@ static func on(run) -> bool:
 # What beating stop n could bring you: {card, unit, name, power}, or {} (not an elite, the feature is off, or its deck
 # has no follower or its powers cannot be carried).
 static func of_stop(run, n) -> Dictionary:
-	if n == null or not on(run) or str(n.get("type", "")) != "elite" or n.get("hunter", false) or typeof(n.get("enemy")) != TYPE_DICTIONARY:
+	if n == null or not on(run) or str(n.get("type", "")) != "elite" or n.get("hunter", false) or n.get("rival", false) or typeof(n.get("enemy")) != TYPE_DICTIONARY:
 		return {}
 	if str(n.get("reward", {}).get("choose", "")) == "":   # nothing to give up
 		return {}

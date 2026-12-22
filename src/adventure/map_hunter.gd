@@ -16,6 +16,7 @@ extends RefCounted
 # Run state: "hunt" (true: on for this run), "hunter" {lead, start, stop, beaten, then, early}.
 const Foes = preload("res://src/adventure/foes.gd")
 const Rng = preload("res://src/engine/rng.gd")
+const RunStory = preload("res://src/progression/run_story.gd")   # moments for the run's end page
 
 const ID = "~hunter"
 const MIN_STARS = 3          # 3-star roads and harder (Nightmares always)
@@ -147,8 +148,9 @@ static func make_stop(run, adv) -> Dictionary:
 	var foe_id = pick_foe(run, adv)
 	if foe_id != "":
 		enemy = run.foes().enemy_with(enemy, foe_id)
-	enemy["trial"] = run.NO_EFFECT      # the chase is enough: no trial and no portent on top
+	enemy["trial"] = run.NO_EFFECT      # the chase is enough: no trial, portent or living ground on top
 	enemy["portent"] = run.NO_EFFECT
+	enemy["battlefield"] = run.NO_EFFECT
 	return {"id": ID, "type": "elite", "hunter": true, "name": "The Hunter", "description": "It has followed your trail since the road began.",
 		"next": [], "enemy": enemy, "reward": CAUGHT_REWARD.duplicate(true)}
 
@@ -200,6 +202,7 @@ static func reward_for(run, early: bool) -> Dictionary:
 static func finish(state) -> String:
 	var h = state["hunter"]
 	h["beaten"] = true
+	RunStory.note(state, "hunter", {"how": "You turned on it before it could strike." if h.get("early", false) else "It caught up with you on the road, and paid for it."})
 	var then = str(h.get("then", ""))
 	h.erase("then")
 	return then

@@ -13,6 +13,9 @@ extends SceneTree
 # "guardlog": a line per boss battle with how often its guard broke (with heroics).
 # "fuse": the bot fuses two cards at the camp where it would have trained (healer=train: at every camp).
 # "heroics": Ultimates and chains on, as the game plays (heroics_nexus=, heroics_power= try the enemies' answer to them).
+# "timing": perfect timing on (src/engine/timing.gd), your blows timed as a middling player would (35% perfect, 40%
+# good); timing=<perfect>,<good> plays another hand (timing=0,0 never taps). timing_nexus=, timing_power= try the
+# enemies' answer to it (AdventureRun.TIMING_ANSWER).
 # ascent=N plays at that Ascent level (its level curses, src/adventure/ascent.gd), with or without curses=.
 # curses=a,b takes those curses (ids or the part after "curse_", e.g. curses=early_embers,stubborn_foes; "all" = every curse
 # that fits together); duo=<champion> brings that partner (duo=next pairs each champion with the next one in id order).
@@ -29,6 +32,8 @@ extends SceneTree
 # ("bond tier <bond> <tier> <runs>") and battles lost per stop type ("lost kind <type> <n>").
 # "laststand" turns the last stand on (once a run, src/engine/last_stand.gd; the game's default setting): a line per
 # last stand and "last stands N won M in R runs" at the end; might= and draw= try its numbers.
+# "ground" turns living battlefields on (the game's default setting; src/adventure/living_ground.gd). ground_chance=100
+# puts them in every battle, which shows their effect clearly; ground_nexus=, ground_power= try LivingGround.EASE.
 # "portents" turns Portents on (the game's default setting; src/adventure/portents.gd).
 # grudge=elite|boss|home[:wins] puts a grudge foe (src/adventure/grudges.gd) on every map: an elite or the final boss of
 # this road that ended `wins` runs before (default 1), holding an epic universal power for each win (at most two). It
@@ -50,6 +55,9 @@ extends SceneTree
 # it caught, runs that fought it early, runs it never caught), the stop count where it caught runs and losses to it.
 # "recruit" takes every beaten elite's captain in place of its loot (src/adventure/recruits.gd); without it the choice is
 # never offered. Prints "recruits N in M runs, on the board in B of C battles that had one".
+# "rival" turns road rivals on (src/adventure/road_rival.gd, the game's default setting: about half of the roads of 2
+# stars and more; with "hunter" too, a road has one of them). rival=all puts one on every
+# road, rival=race also always goes to the stop the rival wants. The duel counts as stop type "rival".
 # "engage" prints, per stop type, how close battles came (your Nexus low point as a share of the start, battles that
 # took you under half or a quarter, gross Nexus damage taken) and how many real choices you had (priority steps with
 # two or more different cards to play); tools/engagement_check.py reads these lines.
@@ -70,6 +78,20 @@ const Recruits = preload("res://src/adventure/recruits.gd")
 const Heroics = preload("res://src/engine/heroics.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
 const Giants = preload("res://src/adventure/giants.gd")
+const RoadRival = preload("res://src/adventure/road_rival.gd")
+const LivingGround = preload("res://src/adventure/living_ground.gd")
+
+# The taps of a simulated player for the fight about to start: seeded by the battle, so sweeps repeat exactly.
+func _taps(g, args) -> Array:
+	var odds = [35, 40]
+	for a in args:
+		if a.begins_with("timing="):
+			odds = [int(a.substr(7).get_slice(",", 0)), int(a.substr(7).get_slice(",", 1))]
+	var hand = RandomNumberGenerator.new()
+	hand.seed = hash("%d:%d" % [g.rng.state, g.history.size()])
+	return g.attacks.map(func(_a):
+		var roll = hand.randi_range(0, 99)
+		return 2 if roll < odds[0] else 1 if roll < odds[0] + odds[1] else 0)
 
 func _initialize():
 	var args = OS.get_cmdline_user_args()
@@ -316,6 +338,14 @@ func _initialize():
 				run.set_stories(true)   # story events and road moments (src/adventure/stories.gd)
 			if args.has("portents"):
 				run.set_portents(true)   # a rule both sides play under in about a third of battles (src/adventure/portents.gd)
+			if args.has("ground"):
+				run.set_living_ground(true)   # lanes that burn, freeze or flood (src/adventure/living_ground.gd)
+				for a in args:
+					if a.begins_with("ground_chance="):
+						LivingGround.CHANCE = int(a.get_slice("=", 1))
+					for k in LivingGround.EASE:
+						if a.begins_with("ground_%s=" % k):
+							LivingGround.EASE[k] = int(a.get_slice("=", 1))
 			for a in args:
 				if a.begins_with("grudge="):
 					_add_grudge(run, a.substr(7))
@@ -325,6 +355,11 @@ func _initialize():
 				if args.has("giants=sure"):
 					run.state["giants"] = true
 					Giants.place(run, true)
+			if args.has("rival"):
+				run.set_rival(true)   # the road rival (src/adventure/road_rival.gd)
+			elif (args.has("rival=all") or args.has("rival=race")) and RoadRival.fits(run):
+				run.state["race"] = true
+				RoadRival.begin(run)
 			if args.has("hunter") or args.has("hunter=fight"):
 				run.set_hunter(true)   # the map Hunter (src/adventure/map_hunter.gd)
 			if args.has("noloot"):
@@ -343,7 +378,9 @@ func _initialize():
 						var opts = run.available_nodes()
 						var hidden = opts.filter(func(id): return run.node(id).has("secret"))
 						var pick = opts[0] if opts.size() == 1 else ""
-						if args.has("secrets") and not hidden.is_empty():
+						if args.has("rival=race") and opts.has(RoadRival.eye(run.state)):
+							pick = RoadRival.eye(run.state)
+						elif args.has("secrets") and not hidden.is_empty():
 							pick = hidden[0]
 						elif route != "":
 							pick = _route_pick(run, opts, route)
@@ -376,6 +413,14 @@ func _initialize():
 									if a.begins_with(k + "="):
 										Heroics.data()["last_stand"][k] = float(a.get_slice("=", 1))
 							run.state["combat"]["last_stand"] = run.can_last_stand()
+						for a in args:   # perfect timing (src/engine/timing.gd)
+							if a == "timing" or a.begins_with("timing="):
+								run.state["combat"]["timing"] = true
+							for k in ["nexus", "power"]:
+								if a.begins_with("timing_%s=" % k):
+									for side in AdventureRun.TIMING_ANSWER.values():
+										for row in side.values():
+											row[k] = int(a.get_slice("=", 1))
 						var cfg = run.encounter_config()
 						if args.has("variety") and typeof(run.state.get("fight")) != TYPE_DICTIONARY:
 							var who = str(run.current_node().get("enemy", {}).get("foe", cfg["enemy"].get("deck", "list")))
@@ -443,6 +488,8 @@ func _initialize():
 									did_play[g.round_num] = true
 								else:
 									foe_play[g.round_num] = true
+							if g.players[0].has("timing") and g.starts_fight(act):
+								act["timing"] = _taps(g, args)
 							if not g.apply(act):
 								break
 						if args.has("guardlog") and g.players[1].has("guard"):   # GUARD <mid|final> <breaks> <rounds> <won>: how often bosses are broken
@@ -773,7 +820,7 @@ func _passive_action(g, p) -> Dictionary:
 
 # The stop type a battle counts as: grudge stops are elites, counted on their own.
 func _kind_of(n) -> String:
-	return "grudge" if n.has("grudge") else ("giant" if n.get("enemy", {}).has("giant") else str(n.get("type", "?")))
+	return "grudge" if n.has("grudge") else ("rival" if n.get("rival", false) else ("giant" if n.get("enemy", {}).has("giant") else str(n.get("type", "?"))))
 
 # grudge=elite|boss|home[:wins]: one of this road's own elites (or its final boss) comes back as a grudge foe.
 func _add_grudge(run, spec: String):

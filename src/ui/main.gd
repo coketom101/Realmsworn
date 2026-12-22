@@ -43,6 +43,8 @@ const ArtFolder = preload("res://src/content/art_folder.gd")
 const HudWidgets = preload("res://src/ui/hud_widgets.gd")
 const BossLines = preload("res://src/content/boss_lines.gd")
 const Grudges = preload("res://src/adventure/grudges.gd")
+const RoadRival = preload("res://src/adventure/road_rival.gd")
+const AdventureFeel = preload("res://src/ui/adventure_feel.gd")
 const SpeechBubble = preload("res://src/ui/speech_bubble.gd")
 const ChampionLines = preload("res://src/content/champion_lines.gd")
 const PackManager = preload("res://src/packs/pack_manager.gd")
@@ -55,6 +57,7 @@ const PageTour = preload("res://src/ui/page_tour.gd")
 const MatchHistory = preload("res://src/progression/match_history.gd")
 const RunHistory = preload("res://src/progression/run_history.gd")
 const RunRecap = preload("res://src/progression/run_recap.gd")
+const RunStory = preload("res://src/progression/run_story.gd")
 const Cosmetics = preload("res://src/progression/cosmetics.gd")
 const UndoGuard = preload("res://src/ui/undo_guard.gd")
 const PassRing = preload("res://src/ui/pass_ring.gd")
@@ -163,6 +166,7 @@ var replace_for = {}   # full board: {"hand": i, "uid": chosen ally or -1 while 
 var selected_unit = -1
 var mulligan_pick = []
 var attack_group = {}   # attacker uid -> challenged uid or -1
+var attack_lanes = {}   # on living ground (src/engine/battlefield.gd): attacker uid -> the lane you put it in, 0..2
 var blocks = {}         # attacker uid -> blocker uid
 var recorded = false
 var message = "":
@@ -568,8 +572,10 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 	run.set_stories(stories_on() if pending_code.is_empty() else bool(pending_code.get("stories", false)))   # story events (src/adventure/stories.gd); a shared run keeps the sharer's
 	_place_grudge()
 	run.set_portents(portents_on() if pending_code.is_empty() else bool(pending_code.get("portents", false)))   # portents (src/adventure/portents.gd); a shared run keeps the sharer's
+	run.set_living_ground(ground_on() if pending_code.is_empty() else bool(pending_code.get("living_ground", false)))   # lanes that burn, freeze or flood (src/adventure/living_ground.gd)
 	run.set_gilded(gilded_on() and pending_code.is_empty())   # gilded cards and golden foes (src/adventure/gilded.gd)
 	run.set_giants(giants_on() if pending_code.is_empty() else bool(pending_code.get("giants", false)))   # giant bosses (src/adventure/giants.gd)
+	run.set_rival(rival_on() if pending_code.is_empty() else bool(pending_code.get("rival", false)))   # the road rival (src/adventure/road_rival.gd); before the Hunter: a road has one of them
 	run.set_hunter(hunt_on() if pending_code.is_empty() else bool(pending_code.get("hunter", false)))   # the map Hunter (src/adventure/map_hunter.gd)
 	run.set_recruiting(recruits_on())   # beaten elites may join you (src/adventure/recruits.gd)
 	_pay_curses()
@@ -758,8 +764,10 @@ func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):
 	run.set_stories(stories_on() if pending_code.is_empty() else bool(pending_code.get("stories", false)))   # story events (src/adventure/stories.gd); a shared run keeps the sharer's
 	_place_grudge()
 	run.set_portents(portents_on() if pending_code.is_empty() else bool(pending_code.get("portents", false)))   # portents (src/adventure/portents.gd); a shared run keeps the sharer's
+	run.set_living_ground(ground_on() if pending_code.is_empty() else bool(pending_code.get("living_ground", false)))   # lanes that burn, freeze or flood (src/adventure/living_ground.gd)
 	run.set_gilded(gilded_on() and pending_code.is_empty())   # gilded cards and golden foes (src/adventure/gilded.gd)
 	run.set_giants(giants_on() if pending_code.is_empty() else bool(pending_code.get("giants", false)))   # giant bosses (src/adventure/giants.gd)
+	run.set_rival(rival_on() if pending_code.is_empty() else bool(pending_code.get("rival", false)))   # the road rival (src/adventure/road_rival.gd); before the Hunter: a road has one of them
 	run.set_hunter(hunt_on() if pending_code.is_empty() else bool(pending_code.get("hunter", false)))   # the map Hunter (src/adventure/map_hunter.gd)
 	run.set_recruiting(recruits_on())   # beaten elites may join you (src/adventure/recruits.gd)
 	_pay_curses()
@@ -846,8 +854,8 @@ func abandon_run():
 	# an abandoned run still goes in the run history (once it has fought a battle)
 	var saved = saves.load_run(PROFILE)
 	if run_history != null and typeof(saved) == TYPE_DICTIONARY and not RunRecap.battles(saved).is_empty() and not saved.get("applied", false):
-		run_history.add(RunRecap.history_entry(saved, db, int(Time.get_unix_time_from_system()),
-			"" if str(saved.get("status", "")) in ["won", "lost"] else "abandoned"))
+		run_history.add(RunStory.keep(RunRecap.history_entry(saved, db, int(Time.get_unix_time_from_system()),
+			"" if str(saved.get("status", "")) in ["won", "lost"] else "abandoned"), saved, db))
 	saves.delete_run(PROFILE)
 	run = null
 	show_menu()
@@ -941,6 +949,8 @@ func start_run_battle():
 		run.state["combat"]["heroics"] = heroics_on() and not run.state.has("guided") and run.state["combat"].get("history", []).is_empty()
 	if not run.state["combat"].has("last_stand"):   # a last stand (src/engine/last_stand.gd), once a run, frozen the same way
 		run.state["combat"]["last_stand"] = last_stand_on() and run.can_last_stand() and run.state["combat"].get("history", []).is_empty()
+	if not run.state["combat"].has("timing"):   # perfect timing (src/engine/timing.gd), frozen the same way
+		run.state["combat"]["timing"] = timing_on() and not run.state.has("guided") and run.state["combat"].get("history", []).is_empty()
 	# Rules version (Combat.RULES): a battle saved part-way before versioning was played under rules 1.
 	if not run.state["combat"].has("rules"):
 		run.state["combat"]["rules"] = 1 if not run.state["combat"].get("history", []).is_empty() else Combat.RULES
@@ -1005,7 +1015,7 @@ func _run_intro(cfg: Dictionary) -> Dictionary:
 	var foe_cards = cfg["enemy"]["cards"] if cfg["enemy"].has("cards") else db.deck_list(str(cfg["enemy"].get("deck", "")))
 	var theirs = {"name": battle_name, "cards": foe_cards, "label": str(cfg.get("description", ""))}
 	if run.current_node() != null:
-		theirs["kind"] = str(run.current_node().get("type", ""))   # a boss or elite comes in with painted smoke and sigils
+		theirs["kind"] = "rival" if run.current_node().get("rival", false) else str(run.current_node().get("type", ""))   # a boss or elite comes in with painted smoke and sigils
 	if backgrounds != null:
 		theirs["picture"] = str(backgrounds.pick(backdrop_context()).get("path", ""))
 	var giant = str(cfg["enemy"].get("giant", {}).get("id", ""))
@@ -1015,6 +1025,8 @@ func _run_intro(cfg: Dictionary) -> Dictionary:
 	var portent = db.ability_source(str(cfg.get("portent", ""))) if str(cfg.get("portent", "")) != "" else null
 	if portent != null:   # a rule both sides play under (src/adventure/portents.gd), named under the VS diamond
 		out["portent"] = {"name": str(portent.get("name", "")), "text": str(portent.get("text", "")).trim_prefix("Portent. ")}
+	if cfg.has("battlefield"):   # living ground (src/engine/battlefield.gd), named in the same place
+		out["battlefield"] = {"name": str(cfg["battlefield"]["name"]), "text": str(cfg["battlefield"]["text"])}
 	return out
 
 func _on_battle_done():
@@ -1025,7 +1037,11 @@ func _on_battle_done():
 		node_type = str(run.current_node().get("type", ""))
 	var frozen = run.state.get("combat", {}).get("power_dials", {})
 	var power = str(frozen.get("name", "")) if typeof(frozen) == TYPE_DICTIONARY else ""
-	RunRecap.add_battle(run.state, RunRecap.battle_summary(game, ME, battle_name, node_type, power))
+	var told = RunRecap.battle_summary(game, ME, battle_name, node_type, power)
+	if run.current_node() != null:   # the face the map showed for this stop, so the run's story shows the same foe
+		var face = AdventureFeel.enemy_face(db, run.current_node())
+		told["foe"] = db.base_of(face) if face != "" else told["foe"]
+	RunRecap.add_battle(run.state, told)
 	var flawless = flawless_gold() if game.winner == ME and int(game.players[ME].get("nexus_lost", 0)) == 0 and not game.fled else 0
 	if game.fled and typeof(run.state.get("combat")) == TYPE_DICTIONARY:
 		run.state["combat"]["fled"] = true   # a golden foe that got away pays no golden reward (src/adventure/gilded.gd)
@@ -1058,6 +1074,9 @@ func _apply_run_result():
 	var settled = Grudges.settle(profile, run.state, local_now())   # a grudge beaten in this run (src/adventure/grudges.gd)
 	if not settled.is_empty():
 		run.state["result"]["grudge_settled"] = settled
+	var duel = RoadRival.record(profile, run.state)   # who won against the rival on this road (src/adventure/road_rival.gd)
+	if not duel.is_empty():
+		run.state["result"]["rival"] = duel
 	var grudge = Grudges.record(profile, db, run.state, local_now()) if grudges_on() else {}
 	if not grudge.is_empty():
 		run.state["result"]["grudge"] = Grudges.summary(grudge)
@@ -1071,7 +1090,7 @@ func _apply_run_result():
 		run.state["result"]["mode"] = modes.finish(run.state)
 	run.state["applied"] = true
 	if run_history != null:
-		run_history.add(RunRecap.history_entry(run.state, db, int(Time.get_unix_time_from_system())))
+		run_history.add(RunStory.keep(RunRecap.history_entry(run.state, db, int(Time.get_unix_time_from_system())), run.state, db))
 	saves.save(PROFILE, profile)
 	save_run()
 
@@ -1322,6 +1341,13 @@ func portents_on() -> bool:
 		return false
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "portents"))
 
+# Living battlefields (src/adventure/living_ground.gd, setting "living_ground"): the same rule, for new runs.
+var ground_live = null
+func ground_on() -> bool:
+	if not (owns_window() if ground_live == null else bool(ground_live)):
+		return false
+	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "living_ground"))
+
 # Gilded cards and golden foes (setting "gilded", src/adventure/gilded.gd): like story events, only the real game
 # (or a test/tool that sets gilded_live) turns them on, and never a run started from a shared run code.
 var gilded_live = null
@@ -1360,6 +1386,14 @@ func giants_on() -> bool:
 		return false
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "giant_bosses"))
 
+# The road rival (src/adventure/road_rival.gd, setting road_rival): the same rule, for new runs.
+var rival_live = null
+
+func rival_on() -> bool:
+	if not (owns_window() if rival_live == null else bool(rival_live)):
+		return false
+	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "road_rival"))
+
 # Deck Bonds (setting "deck_bonds", src/content/deck_bonds.gd): frozen per battle in start_run_battle. Like story
 # events, only the real game (or a test/tool that sets bonds_live) turns them on, so tests and tools stay as they were.
 var bonds_live = null
@@ -1384,6 +1418,34 @@ func last_stand_on() -> bool:
 	if not (owns_window() if last_stand_live == null else bool(last_stand_live)):
 		return false
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "last_stand"))
+
+# Perfect timing (setting "perfect_timing", src/engine/timing.gd): the same, frozen per battle. It needs a fight you can
+# watch, so it stays off with battle effects off or an instant enemy.
+var timing_live = null
+func timing_on() -> bool:
+	if not (owns_window() if timing_live == null else bool(timing_live)) or profile == null:
+		return false
+	return str(SettingsModel.value(profile.get("settings", {}), "perfect_timing")) != "off" and effects_level() != "off" and playback_delay() > 0.0
+
+# The rings over the fight that is starting (src/ui/timing_ui.gd), null while there are none.
+var timing_rings = null
+var timing_seen = {}   # the pairs whose blows the rings already showed: the next redraw leaves them out
+
+# When `action` starts a fight whose blows can be timed: the rings close first, then `then` gets the action with the
+# taps' results, to apply. False when it should be applied as it is.
+func timed_fight(action, then: Callable) -> bool:
+	if timing_rings != null or not can_time_fight() or not game.starts_fight(action):
+		return false
+	var r = load("res://src/ui/timing_ui.gd").new()
+	if not r.setup(self, action, then):
+		r.free()
+		return false
+	timing_rings = r
+	add_child(r)
+	return true
+
+func can_time_fight() -> bool:
+	return game != null and game.players[ME].has("timing") and _paced() and not watching and tutorial == null and timing_on()
 
 # Grudge foes (src/adventure/grudges.gd, setting "grudge_foes"): the elite or boss that ended a run comes back in a
 # later one. Like story events, only the real game (or a test/tool that sets grudges_live) records and places them.
@@ -1854,6 +1916,7 @@ func _reset_selection():
 	selected_unit = -1
 	mulligan_pick = []
 	attack_group = {}
+	attack_lanes = {}
 	blocks = {}
 
 func _ai_must_act():
@@ -1952,6 +2015,13 @@ func _ai_step(token):
 		return
 	var action = ai.choose(game, FOE)
 	_ai_acted = token
+	if timed_fight(action, _ai_apply):
+		ai_busy = true   # the enemy's pass starts the fight: your taps first (Skip still works)
+		return
+	_ai_apply(action)
+
+func _ai_apply(action):
+	ai_busy = false
 	if not _apply_with_sound(action):
 		message = "AI produced an illegal action: " + str(action)
 	elif not game.log_lines.is_empty():
@@ -2009,6 +2079,8 @@ static func said_line(t: String, foe := 1) -> String:
 		if SAID_VERBS.has(rest.get_slice(" ", 0)):
 			return "%s %s" % [who, rest]
 		return "%s: %s" % [who, rest]
+	if t.begins_with("The ") and " lane" in t:   # living ground (src/engine/battlefield.gd) belongs to neither side
+		return t
 	return "Enemy: " + t
 
 func _advance():
@@ -2016,6 +2088,7 @@ func _advance():
 	var paced = _paced()
 	var ai_due = false      # the enemy moves next: its timer starts once this move's animations are planned (_refresh)
 	var block_due = false   # the same for the pause after the enemy blocks
+	var fight_due = false   # and for the rings of a fight that Auto pass starts (timing_ui.gd)
 	var answer_due = false  # and for the look at an enemy spell you can't answer (answer_window.gd)
 	# The AI acts until it is your move; with Auto pass on, moves where you can do nothing are passed for you.
 	while guard < 120:
@@ -2044,7 +2117,11 @@ func _advance():
 				answer_pause_step = game.history.size()
 				answer_due = true
 				break
-			if not game.apply({"type": "pass", "player": ME}):
+			var pass_move = {"type": "pass", "player": ME}
+			if can_time_fight() and game.starts_fight(pass_move):
+				fight_due = true
+				break
+			if not game.apply(pass_move):
 				break
 			continue
 		break
@@ -2078,6 +2155,8 @@ func _advance():
 		_ai_early_pass(ai_token)
 	if block_due:
 		get_tree().create_timer(max(BLOCK_PAUSE / battle_speed(), fx_left())).timeout.connect(_after_block_pause.bind(game, block_pause_step))
+	if fight_due:
+		get_tree().create_timer(max(0.1, fx_left())).timeout.connect(_auto_fight.bind(game, game.history.size()))
 	if answer_due:
 		get_tree().create_timer(max(AnswerWindow.ANSWER_PAUSE / battle_speed(), fx_left() + READ_BEAT / battle_speed())).timeout.connect(_after_block_pause.bind(game, answer_pause_step))
 	if won_run_battle:
@@ -2110,6 +2189,18 @@ func answer_pause_due():
 	if answer_pause_step == game.history.size():
 		return false
 	return AnswerWindow.state(game, ME).get("kind", "") == "spell"
+
+# Auto pass starts the fight, with your taps when its blows have rings.
+func _auto_fight(for_game, at_step):
+	if not is_same(game, for_game) or screen != "combat" or game.history.size() != at_step or timing_rings != null:
+		return
+	var pass_move = {"type": "pass", "player": ME}
+	if not timed_fight(pass_move, _auto_fight_apply):
+		_auto_fight_apply(pass_move)
+
+func _auto_fight_apply(action):
+	game.apply(action)
+	_advance()
 
 func _after_block_pause(for_game, step):
 	if not is_same(game, for_game) or screen != "combat" or game.history.size() != step:
@@ -2240,7 +2331,7 @@ func can_skip():
 		return false
 	if watching:
 		return not replay_queue.is_empty()
-	return ai_busy or (_ai_must_act() and game.phase != "over")
+	return timing_rings != null or ai_busy or (_ai_must_act() and game.phase != "over")
 
 func skip():
 	if not can_skip():
@@ -2258,6 +2349,9 @@ func skip():
 	ai_busy = false
 	ai_token += 1
 	skip_pending = true
+	if timing_rings != null:
+		timing_rings.finish()   # the fight goes on with the taps so far, then the rest is skipped as well
+		return
 	_advance()
 
 # ---------- match history ----------
@@ -2671,7 +2765,11 @@ func _play_held_move(serial = -1):
 func _do(action, held = false):
 	if watching:
 		return
+	if timing_rings != null:
+		return   # the fight is on
 	if not held and _hold_move(action):
+		return
+	if not action.has("timing") and timed_fight(action, func(a): _do(a, true)):
 		return
 	if surge_off and action.get("type", "") == "play" and int(action.get("player", -1)) == ME:
 		action = action.duplicate()
@@ -3392,6 +3490,7 @@ func on_tutorial_continue():
 func _tutorial_panel():
 	return _tutorial_part()._tutorial_panel()
 
+var ground_view = null   # living battlefields: the painted ground under the lanes (battlefield_view.gd)
 var pass_ring_widget = null
 
 func coach_target(point) -> Variant:
@@ -3552,12 +3651,17 @@ func _unit_info(u):
 		status.append("[" + game.card(u["equip"])["name"] + "]")
 	if u.get("silenced", false):
 		status.append("SILENCED")
-	return {"id": u["card"], "name": data["name"], "kind": "champion" if game.is_champion(u) else "unit", "type": "unit",
+	var out = {"id": u["card"], "name": data["name"], "kind": "champion" if game.is_champion(u) else "unit", "type": "unit",
 		"power": game.power_of(u), "health": game.health_of(u), "base_power": data["power"], "base_health": data["health"],
 		"damaged": u["damage"] > 0, "keywords": _unit_kw_names(u), "keyword_ids": game.keywords_of(u), "status": status, "text": data.get("text", ""),
 		"art": data.get("art", {}), "art_file": db.art_file(u["card"]), "items": _item_marks(data.get("items", [])),
 		"level": champion_level(u["card"]), "gilded": Gilded.is_gilded(u["card"]),
-		"fused": data.get("fused", ""), "fused_file": db.fused_art(u["card"])}
+		"fused": data.get("fused", ""), "fused_file": db.fused_art(u["card"]), "rarity": str(data.get("rarity", "common")),
+		"region": card_region(u["card"])}   # rarity and region choose its frame (card_frame.gd)
+	var accent = FrameAccents.look_of(data)
+	if accent != "":
+		out["frame_accent"] = accent
+	return out
 
 # Which form of its champion a card is: 1 for the card you play, 2 after one level-up, 3 for the final form
 # (also 1 for cards that are no champion form). Board tiles show a pip per level gained.

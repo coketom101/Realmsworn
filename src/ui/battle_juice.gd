@@ -163,7 +163,7 @@ static func bolt_kind(steps, uid) -> String:
 
 static func duration_of(anim) -> float:
 	return {"finisher": 1.7, "flawless": 1.4, "swift": 1.4, "callout": 1.1, "combo": 0.9, "keyword": 1.0, "bolt": 0.5, "zap": 0.5, "tag": 1.1, "pile": 1.4,
-		"lift": 0.95, "great_mark": 0.6, "hand_buff": 1.1, "everywhere": 1.3, "ultimate": 1.3, "ult_ready": 0.6, "chain": 1.0, "part_hit": 0.5, "part_break": 1.2, "giant_topple": 1.0, "guard": 0.4, "guard_break": 1.4, "guard_back": 0.5, "land_note": 1.2,
+		"lift": 0.95, "great_mark": 0.6, "hand_buff": 1.1, "everywhere": 1.3, "ultimate": 1.3, "ult_ready": 0.6, "chain": 1.0, "part_hit": 0.5, "part_break": 1.2, "giant_topple": 1.0, "guard": 0.4, "guard_break": 1.4, "guard_back": 0.5, "land_note": 1.2, "ground": 0.8, "ground_burn": 0.55, "ground_crack": 0.6,
 		"stand_holds": 0.8, "last_stand": 2.0}.get(anim, 0.5)
 
 # ---------- play side ----------
@@ -933,6 +933,11 @@ static func sound_times(steps) -> Array:
 			out.append([at, "land_3"])
 			out.append([at + 0.06, "tear"])
 			out.append([at + 0.1, "vs_impact"])
+			continue
+		if st["anim"] in ["ground", "ground_burn", "ground_crack"]:   # living battlefields (battlefield_view.gd)
+			var ground = load("res://src/ui/battlefield_view.gd").sound_of(st)
+			if not out.any(func(o): return o[1] == ground and abs(o[0] - at) < 0.3):
+				out.append([at, ground])
 			continue
 		if st["anim"] == "phase":
 			# a boss turning: the slam under its painted cracks, the gong as SECOND PHASE lands (game feel round 7)

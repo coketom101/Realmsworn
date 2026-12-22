@@ -12,6 +12,7 @@ const GuardUI = preload("res://src/ui/guard_ui.gd")
 const LastStandUI = preload("res://src/ui/last_stand_ui.gd")
 const SmallLandsUI = preload("res://src/ui/small_lands_ui.gd")
 const GiantUI = preload("res://src/ui/giant_ui.gd")
+const BattlefieldView = preload("res://src/ui/battlefield_view.gd")
 const STRIKE_GAP = 0.28     # seconds between one strike and the next in a combat
 const LUNGE_IN = 0.13       # attacker moving to its target
 const LUNGE_OUT = 0.22      # and back
@@ -177,6 +178,11 @@ static func plan(before, after, events, level):
 	if level == "off" or before.is_empty():
 		return []
 	var full = level == "full"
+	var overkill = {}      # uid -> true when a strike left it OVERKILL_BY or more below 0 Health
+	for e in events:
+		if e.get("shown", false) and e.has("dst") and int(e.get("hp", 0)) <= -OVERKILL_BY:
+			overkill[e["dst"]] = true
+	events = events.filter(func(e): return not e.get("shown", false))   # blows already seen (timing_ui.gd)
 	var out = []
 	var impact = {}        # uid or "nexus0"/"nexus1" -> when it is first struck
 	# a new round: a banner across the table saying whose attack it is
@@ -201,7 +207,7 @@ static func plan(before, after, events, level):
 	var n = 0
 	var prev = {}
 	var landed = {}        # uid or "nexus0"/"nexus1" -> [{at, to}] for each strike, in order (strike by strike)
-	var overkill = {}      # uid -> true when a strike left it OVERKILL_BY or more below 0 Health
+	var timed = {}         # attacker -> the word for a well-timed blow, in a replay (live fights show it at its ring)
 	# damage from abilities and spells (op damage/drain, the Wyrm's bite): a bolt flies from its source to what it
 	# hurts and the hit lands when it arrives (full effects; a spell's own bolt already flies to its chosen target)
 	var zaps = []
@@ -236,6 +242,9 @@ static func plan(before, after, events, level):
 			if not zap_land.has(key):
 				zap_land[key] = launch + zflight
 			continue
+		if e.get("t") == "timing":
+			timed[e["uid"]] = [("PERFECT GUARD" if e["guard"] else "PERFECT") if int(e["result"]) == 2 else ("GUARD" if e["guard"] else "GOOD"),
+				[0.45, 0.77, 1.0] if e["guard"] else [1.0, 0.81, 0.35]]
 		if e.get("t") != "strike":
 			continue
 		# a blocker strikes back at the same moment as the attacker strikes it
@@ -245,6 +254,9 @@ static func plan(before, after, events, level):
 		var at = s0 + n * gap
 		if counter:
 			out.append({"anim": "clash", "at": at + (LUNGE_IN if full else 0.0), "a": e["dst"], "b": e["src"]})
+		if timed.has(e["src"]):
+			out.append({"anim": "tag", "at": at + (LUNGE_IN if full else 0.0), "uid": e["src"], "text": timed[e["src"]][0], "colour": timed[e["src"]][1]})
+			timed.erase(e["src"])
 		prev = {} if counter else e
 		var key = ("nexus%d" % e["nexus"]) if e.has("nexus") else e["dst"]
 		if not impact.has(key):
@@ -446,6 +458,7 @@ static func plan(before, after, events, level):
 	out = GuardUI.steps(events, out, full)
 	out = LastStandUI.steps(events, out, full)
 	out = SmallLandsUI.steps(events, out)
+	out = BattlefieldView.steps(events, out, full)   # living battlefields: lanes that change, burn or crack
 	# a boss crossing into its next phase (its Nexus first at half, with a power waiting for it): painted cracks,
 	# a dark corona and a wall of smoke over its Nexus, once the blow that did it has landed
 	for p in range(2):
@@ -970,6 +983,10 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 				GuardUI.play(layer, s, more.get("guards", [null, null])[s["side"]], more.get("heroes", [null, null])[s["side"]], center)
 				if s["anim"] == "guard_break" and s["full"]:
 					_quake(layer.get_parent(), 12.0, at)
+			"ground", "ground_burn", "ground_crack":
+				var on = widgets.get(s.get("uid", -1))
+				var spot = _center_of(on) if is_instance_valid(on) else (old_rects[s["uid"]].get_center() if old_rects.has(s.get("uid", -1)) else null)
+				BattlefieldView.play(layer, s, more.get("ground"), spot, _tween)
 			"ult_ready":
 				var um = more.get("ult", [null, null])[s["side"]]
 				if is_instance_valid(um):

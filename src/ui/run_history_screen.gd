@@ -5,6 +5,7 @@ extends RefCounted
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const RunRecords = preload("res://src/progression/run_records.gd")
 const RunHistory = preload("res://src/progression/run_history.gd")
+const StoryPage = preload("res://src/ui/story_page.gd")
 const RunCodePanel = preload("res://src/ui/run_code_panel.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 
@@ -176,8 +177,14 @@ func _row(list, r):
 		_recap(v, r)
 
 # The open recap: best plays and every battle on one side, the powers and relics as pictures on the other (UI pass 31:
-# four plain lists of names), stacked on a narrow page.
+# four plain lists of names), stacked on a narrow page. Runs from 2026-12-22 on open with their story (story_page.gd),
+# which takes the place of the best plays.
 func _recap(v, r):
+	var told = typeof(r.get("story")) == TYPE_ARRAY and not r["story"].is_empty()
+	if told:
+		var name = UITheme.heading(ui._add_label(v, "%s %s" % [StoryPage.RunStory.first_name(str(r.get("champion_name", ""))), str(r.get("epithet", ""))], 18), 18, UITheme.GOLD, 1, 700)
+		name.name = "RunEpithet"
+		StoryPage.build(ui, v, r)
 	var wide = not UITheme.phone_pages and ui.menus.page_w() >= RECAP_TWO_COLUMNS
 	var cols = HBoxContainer.new() if wide else VBoxContainer.new()
 	cols.name = "RunRecap"
@@ -195,7 +202,7 @@ func _recap(v, r):
 		right.add_theme_constant_override("separation", 6)
 		cols.add_child(right)
 	var plays = r.get("highlights", [])
-	if not plays.is_empty():
+	if not plays.is_empty() and not told:
 		UITheme.caption(ui._add_label(left, "BEST PLAYS", 12))
 		for h in plays:
 			var line = RichTextLabel.new()

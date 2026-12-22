@@ -18,6 +18,7 @@ extends RefCounted
 # the stop and the card, so offers keep the run's own random stream and nothing extra needs saving.
 
 const CardDB = preload("res://src/engine/card_db.gd")
+const RunStory = preload("res://src/progression/run_story.gd")   # moments for the run's end page
 
 const ITEM_UNIT = "base:item_gilded"        # units: +1|+1
 const ITEM_COST = "base:item_gilded_cost"   # spells, equipment, landmarks: cost 1 less
@@ -112,6 +113,7 @@ static func after_win(run) -> void:
 		return
 	run.state["golden_won"] = int(run.state.get("golden_won", 0)) + 1
 	run.state["stats"]["golden_won"] = int(run.state["stats"].get("golden_won", 0)) + 1
+	RunStory.note(run.state, "golden")
 	run._log("Golden foe beaten: %d gemstones and %d Pet Treats at the end of the run" % [GOLDEN_GEMS, GOLDEN_TREATS])
 
 # The run end page's line for GildedBook.note_run's result ("" when there is nothing to say).

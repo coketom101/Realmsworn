@@ -1,7 +1,7 @@
 extends SceneTree
 # Dev tool: records the moments outside battle (menu_fx.gd) as numbered PNG frames, like tools/anim_frames.gd.
 #   xvfb-run -a godot --path . --audio-driver Dummy -s tools/menu_fx_frames.gd -- <out dir> [only=star,relic,...]
-# Parts, in order: star (light a star on the star map), relic (set a relic), treasure (choose one, then level it),
+# Parts, in order: star (light a star on the star map), star_six (only=star_six: the last of the six), relic (set a relic), treasure (choose one, then level it),
 # prestige (Veyra reaches Bronze), buy (a shop buy), walk (the token walks to the next stop; last, as it enters
 # a battle).
 # Each part opens its page (so the page's arrival shows too), waits, then acts. frames.txt has each frame's time.
@@ -52,6 +52,15 @@ func _build_plan():
 	var f = 4
 	for p in parts:
 		match p:
+			"star_six":   # the sixth star: every other star is lit already
+				plan.append([f, func():
+					ui.screenshot_setup("showroom_max")
+					ui.profile["constellations"][CONST].erase("s6")
+					for c in ["fragments:" + CHAMP, "star_crystals", "nova_crystals"]:
+						ui.progression.add_currency(c, 900)
+					ui.menus.show_constellation(CHAMP)])
+				plan.append([f + 14, func(): ui.menus._unlock_star(CHAMP, CONST, "s6")])
+				f += 170
 			"star":
 				plan.append([f, func(): ui.screenshot_setup("constellation")])
 				plan.append([f + 14, func():
@@ -65,7 +74,7 @@ func _build_plan():
 					print("STAR ", next)
 					if next != "":
 						ui.menus._unlock_star(CHAMP, CONST, next)])
-				f += 70
+				f += 150
 			"relic":
 				plan.append([f, func(): ui.screenshot_setup("relic_picker")])
 				plan.append([f + 14, func(): ui.menus._on_relic_set(CHAMP, 1, "base:relic_whetstone")])

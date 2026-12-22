@@ -28,7 +28,7 @@ const SettingsModel = preload("res://src/ui/settings_model.gd")
 const VERSION = 2
 # Byte 15: run features that are rolled from the run seed and can be turned off in Settings. A new one takes the next
 # free bit and its key goes in for_run, lines and main's start.
-const FLAGS = {"hunter": 1, "portents": 2, "giants": 4}
+const FLAGS = {"hunter": 1, "portents": 2, "giants": 4, "rival": 8, "living_ground": 16}
 const ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
 const OFFERS = ["wild", "mixed", "focused"]
 # Game modes whose run is decided by the run seed alone. Daily, weekly and monthly maps already match for everyone
@@ -71,7 +71,8 @@ static func for_run(db, state, setup) -> String:
 		"curses": Ascent.code_curses(db, state), "prestige": int(state.get("prestige", 0)),
 		"season": season_index(state.get("season", {})), "setup": setup, "content": str(db.content_key),
 		"stories": bool(state.get("stories", false)), "portents": bool(state.get("portents", false)),
-		"hunter": bool(state.get("hunt", false)), "giants": bool(state.get("giants", false))})
+		"hunter": bool(state.get("hunt", false)), "rival": bool(state.get("race", false)), "giants": bool(state.get("giants", false)),
+		"living_ground": bool(state.get("living_ground", false))})
 
 # 0 for no season, else its place in the season list + 1.
 static func season_index(season) -> int:
@@ -285,10 +286,14 @@ static func lines(db, info, mine_setup) -> Array:
 		out.append("Story events: on")
 	if info.get("portents", false):
 		out.append("Portents: on")
+	if info.get("living_ground", false):
+		out.append("Living battlefields: on")
 	if info.get("hunter", false):
 		out.append("The Hunter: on")
 	if info.get("giants", false):
 		out.append("Giant bosses: on")
+	if info.get("rival", false):
+		out.append("Road rivals: on")
 	out.append("Played on: " + setup_name(db, int(info.get("setup_byte", 0))))
 	return out
 

@@ -8,6 +8,9 @@ const SmallLands = preload("res://src/engine/small_lands.gd")
 const LastStand = preload("res://src/engine/last_stand.gd")
 const BossGuard = preload("res://src/engine/boss_guard.gd")
 const Giant = preload("res://src/engine/giant.gd")
+const Timing = preload("res://src/engine/timing.gd")
+const Battlefield = preload("res://src/engine/battlefield.gd")
+const BattleTale = preload("res://src/engine/battle_tale.gd")
 const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
 const PowerDials = preload("res://src/engine/power_dials.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
@@ -39,6 +42,7 @@ var history = []        # applied actions, for replay
 var log_lines = []
 var first_attacker = 0  # who has the attack token in round 1 (0 you, 1 the enemy); it alternates after
 var fx = []              # what happened, for the UI's animations: {t: play|cast|strike, ...}; not game state
+var tale = null         # what the battle's story needs (battle_tale.gd), for the run's end page; null on look-ahead copies
 var error = ""
 var max_effect_steps = 500
 var _resolving = false
@@ -97,7 +101,9 @@ var round_limit = 0
 var flee_round = 0
 var fled = false
 var stand_side = -1   # the side fighting its last stand's final round (src/engine/last_stand.gd), -1 = nobody
+var field = {}   # a living battlefield: lanes that burn, freeze or flood (src/engine/battlefield.gd); {} = plain ground
 var regalia = -1   # the Regalia (Aurenne): the player holding the crown, -1 while nobody has claimed it this battle
+var _timed = {}   # the pair striking now had a well-timed tap (timing.gd); only set inside _resolve_combat
 var _round_starting = false   # true while Round Start runs (a Volley then does not start a free attack)
 
 func _init(card_db, seed_value = 1):
@@ -132,7 +138,7 @@ func kw_buffs_on() -> bool:
 # The copy has no history or log; its random numbers continue from the same state.
 const CLONE_FIELDS = ["players", "round_num", "priority", "phase", "winner", "attacks", "attacking_player", "stack", "passes",
 	"next_uid", "events", "choices", "sandbox", "max_effect_steps", "error", "first_attacker", "din", "season", "rules", "regalia", "round_limit",
-	"flee_round", "fled", "stand_side"]
+	"flee_round", "fled", "field", "stand_side"]
 
 func clone():
 	var c = get_script().new(db, 1)
@@ -146,6 +152,7 @@ func clone():
 # config "power_fantasy": a Power Fantasy level id (see power_fantasy.gd); a side's "power" block overrides its numbers.
 func setup(config):
 	players = []
+	tale = BattleTale.new()
 	for side in ["player", "enemy"]:
 		var s = config[side]
 		var deck = s["cards"].duplicate() if s.has("cards") else db.deck_list(s["deck"])
@@ -181,9 +188,11 @@ func setup(config):
 		if s.has("purse"):   # the run's gold, for Bribes (small_lands.gd)
 			players[-1]["purse"] = max(0, int(s["purse"]))
 		Giant.setup(players[-1], s)
+		Timing.setup(players[-1], s)
 	sandbox = config.get("sandbox", false)
 	round_limit = max(0, int(config.get("round_limit", 0)))
 	flee_round = max(0, int(config.get("flee_round", 0)))
+	Battlefield.setup(self, config.get("battlefield"))
 	for p in range(2):
 		if config["player" if p == 0 else "enemy"].get("draw_safe", false):
 			players[p]["draw_safe"] = true
@@ -570,7 +579,16 @@ func spell_bonus(p) -> int:
 	return n
 
 # Formidable units strike with their Health instead of their Power.
+# In a fight on living ground the lane changes it (battlefield.gd), then a well-timed tap (timing.gd).
 func strike_power(u):
+	var n = base_strike(u) if field.is_empty() else Battlefield.strike(base_strike(u), ground_of(u))
+	return Timing.power(self, _timed, n) if not _timed.is_empty() and _timed["uid"] == u["uid"] else n
+
+# The ground a fighting unit stands on: "", "fire", "ice" or "flood".
+func ground_of(u) -> String:
+	return "" if field.is_empty() or attacks.is_empty() else Battlefield.under(self, u["uid"])
+
+func base_strike(u):
 	if has_kw(u, "formidable"):
 		var n = 0 if u["frozen"] else max(0, health_of(u))
 		return LastStand.raised(self, u["owner"], n) if stand_side == u["owner"] else n
@@ -975,7 +993,7 @@ func apply(action):
 		"block":
 			ok = _block(p, action.get("blocks", {}))
 		"pass":
-			ok = _pass(p)
+			ok = _pass(p, action.get("timing", []))
 		"sandbox":
 			ok = _sandbox(p, action)
 		"choose":
@@ -1157,6 +1175,8 @@ func _recap_play(p, id):
 	if not players[p]["plays"].has(base):
 		_count(p, "different_cards", 1)   # Exhibit (63 new champions batch 3): different cards played this battle
 	players[p]["plays"][base] = int(players[p]["plays"].get(base, 0)) + 1
+	if tale != null:
+		tale.played(self, p, base)
 
 func _cast(item):
 	var c = card(item["card"])
@@ -1270,7 +1290,7 @@ func _attack(p, list):
 				return false
 			pulled.append(forced)
 		built.append({"attacker": u["uid"], "blocker": forced, "was_blocked": forced != -1, "forced": forced != -1,
-			"challenged": forced != -1 and has_kw(u, "challenger")})
+			"challenged": forced != -1 and has_kw(u, "challenger"), "lane": int(entry.get("lane", -1))})
 	# Oathbound: when one of your champions attacks, your Oathbound allies join the attack.
 	var champion_attacks = false
 	for uid in used:
@@ -1282,6 +1302,12 @@ func _attack(p, list):
 				used.append(u["uid"])
 				built.append({"attacker": u["uid"], "blocker": -1, "was_blocked": false, "forced": false})
 				fx.append({"t": "keyword", "uid": u["uid"], "kw": "oathbound"})
+	if field.is_empty():
+		for a in built:
+			a.erase("lane")
+	else:   # living ground: each attacker in its lane, fighting from left to right
+		built = Battlefield.line_up(built)
+		used = built.map(func(a): return a["attacker"])
 	var all_scout = true
 	var names = []
 	for uid in used:
@@ -1366,7 +1392,12 @@ func _block(p, blocks):
 	passes = 1 if rules_at_least(3) else 0
 	return true
 
-func _pass(p):
+# Whether this move is the pass that starts the fight in the lanes (it may carry "timing", src/engine/timing.gd).
+func starts_fight(action) -> bool:
+	return action.get("type", "") == "pass" and phase == "combat_response" and choices.is_empty() and stack.is_empty() \
+		and int(action.get("player", -1)) == priority and (passes >= 1 or not rules_at_least(3)) and _fight_left()
+
+func _pass(p, timing = []):
 	if p != priority or phase == "mulligan":
 		return false
 	# The defender must declare blocks (possibly none) instead of passing.
@@ -1395,7 +1426,7 @@ func _pass(p):
 				_log("P%d: passed" % p)
 				priority = 1 - p
 				return true
-		_resolve_combat()
+		_resolve_combat(timing if typeof(timing) == TYPE_ARRAY else [])
 		return true
 	_log("P%d: passed" % p)
 	passes += 1
@@ -1420,15 +1451,20 @@ func remove_from_combat(uid):
 		kept.append(a)
 	attacks = kept
 
-func _resolve_combat():
+func _resolve_combat(timing = []):
 	var defender = 1 - attacking_player
+	var pair = -1
 	for a in attacks.duplicate():
+		pair += 1
 		if phase == "over":
 			break
 		var att = find_unit(a["attacker"])
 		if att == null:
 			continue
 		_antidote_pair(att, find_unit(a["blocker"]))   # Antidote (The Forgotten One) before any strike
+		if not timing.is_empty():
+			fx.append({"t": "blow", "i": pair})   # which strikes belong to which tap (timing_ui.gd shows them one by one)
+			_timed = Timing.of_pair(self, timing, pair, att)
 		var quick = has_kw(att, "quick_attack") or challenger_first(att, a)
 		var twice = has_kw(att, "double_attack")
 		if quick or twice:
@@ -1446,6 +1482,11 @@ func _resolve_combat():
 			_strike_attacker(a, defender)
 			if blk != null:
 				_strike(blk, att, back)
+		_timed = {}
+		if not timing.is_empty():
+			fx.append({"t": "blow_end", "nexus": [players[0]["nexus"], players[1]["nexus"]]})   # with Overwhelm's spill and Impact
+		if not field.is_empty():
+			Battlefield.fought(self, a)
 		_check_deaths()
 		_resolve_events()
 		_check_winner()
@@ -1472,12 +1513,13 @@ func _strike_attacker(a, defender):
 		shatter_mask(att)   # a Mask never deals damage: it shatters the moment it strikes
 		return
 	var blk = find_unit(a["blocker"])
+	var flows = has_kw(att, "overwhelm") or ground_of(att) == "flood"   # what is left of the strike goes on to the Nexus
 	if blk != null:
 		var lethal = max(0, health_of(blk))
 		var power = strike_power(att)
 		var excess = 0
 		var rampage = has_kw(att, "rampage")
-		if has_kw(att, "overwhelm") or rampage:
+		if flows or rampage:
 			var needed = lethal + ((1 + kw_bonus(blk, "tough.amount")) if has_kw(blk, "tough") else 0)
 			if has_kw(blk, "barrier"):
 				needed = power
@@ -1485,11 +1527,11 @@ func _strike_attacker(a, defender):
 		_strike(att, blk, power - excess)
 		if excess > 0 and rampage:
 			excess = _rampage(att, blk, excess)
-		if excess > 0 and has_kw(att, "overwhelm"):
-			_lifesteal(att, damage_nexus(defender, excess + overwhelm_extra(att), false))
+		if excess > 0 and flows:
+			_lifesteal(att, damage_nexus(defender, excess + (overwhelm_extra(att) if has_kw(att, "overwhelm") else 0), false))
 		if has_kw(att, "impact") and power > 0:
 			damage_nexus(defender, 1 + kw_bonus(att, "impact.damage"), false)
-	elif not a["was_blocked"] or has_kw(att, "overwhelm"):
+	elif not a["was_blocked"] or flows:
 		if strike_power(att) <= 0:
 			return
 		var answers = players[defender].has("keep")   # a Nexus that fights (small_lands.gd)
@@ -2696,10 +2738,14 @@ func volley(p, card_id, count, bonus = 0):
 	if attacking_player == p:
 		for uid in made:
 			attacks.append({"attacker": uid, "blocker": -1, "was_blocked": false, "forced": false})
+		if not field.is_empty():
+			attacks = Battlefield.line_up(attacks)
 	elif attacking_player == -1 and phase == "main" and round_num > 0 and not _round_starting:
 		attacks = []
 		for uid in made:
 			attacks.append({"attacker": uid, "blocker": -1, "was_blocked": false, "forced": false})
+		if not field.is_empty():
+			attacks = Battlefield.line_up(attacks)
 		attacking_player = p
 		phase = "block"
 		passes = 0
@@ -2872,6 +2918,8 @@ func damage_nexus(p, amount, noncombat = true):
 	if dealt > 0:
 		# the biggest single hit on this Nexus (run recaps, src/progression/run_recap.gd)
 		players[p]["biggest_hit"] = max(int(players[p].get("biggest_hit", 0)), dealt)
+		if tale != null:
+			tale.hit(self, p, dealt)
 		# Spite: each hit is an event for the side that took it (counters nexus_hits, nexus_hits_round).
 		_count(p, "nexus_hits", 1)
 		_count(p, "nexus_hits_round", 1)
@@ -3204,6 +3252,8 @@ func won_duel(p, uid):
 
 func _count(p, key, n):
 	players[p]["counters"][key] = players[p]["counters"].get(key, 0) + n
+	if tale != null and BattleTale.COUNTS.has(key):
+		tale.count(self, p, key, n)
 
 # Trigger counter_added (op add_counter going up; Null's Void Shards): event_counter, amount, event_from, event_to.
 # Value {"counter_steps": name, "every": N} reads how many multiples of N it passed.
@@ -3732,6 +3782,8 @@ func _level_up(u, into, path = ""):
 		if str(one["id"]) == path:
 			path_name = str(one.get("name", path))
 	fx.append({"t": "level_up", "uid": u["uid"], "p": u["owner"], "card": into, "from": from_card, "path": path, "path_name": path_name})
+	if tale != null:
+		tale.levelled(self, u["owner"], into)
 	_count(u["owner"], "champion_levelups", 1)
 	_broadcast(u["owner"], "champion_levels_up", {"event_unit": u["uid"], "path": path})
 
@@ -4149,6 +4201,8 @@ func _start_round():
 	phase = "main"
 	priority = attacker
 	_log("--- Round %d ---" % round_num)
+	if not field.is_empty():
+		Battlefield.round_start(self)
 	for p in [attacker, 1 - attacker]:
 		# Power dials (alt_win_round): an alternative win that came too early (Effects "win_game") lands now.
 		if players[p].has("pending_win") and round_num >= int(dial_rule(p, "alt_win_round", 0)):

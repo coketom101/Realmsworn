@@ -204,6 +204,7 @@ func test_a_run_has_one():
 	run.state["nexus"] = 20
 	run.finish_combat(1, 1, {"counters": {}, "uses": {}, "last_stand": true})
 	check(run.state["status"] == "defeated" and not run.state["last_stand"]["won"], "a fallen stand is a lost battle, and a revive still works")
+	check(not run.state.get("story", []).any(func(n): return n["k"] == "last_stand"), "a fallen stand is no scene of its own")
 	check(not run.state["persist"].has("last_stand"), "the mark is read once")
 	check(run.use_revive() and not run.can_last_stand(), "the retry has none")
 	run.finish_combat(0, 9, {"counters": {}, "uses": {}})
@@ -216,6 +217,7 @@ func test_a_won_stand_mends_the_nexus():
 	run.state["nexus"] = 1
 	run.finish_combat(0, 1, {"counters": {}, "uses": {}, "last_stand": true})
 	check(run.state["last_stand"]["won"] and run.state["nexus"] >= 15, "you go on with at least half your Nexus: %d" % run.state["nexus"])
+	check(run.state["story"].any(func(n): return n["k"] == "last_stand"), "the end page's story has the last stand")
 	check(int(run.state["stats"].get("flawless", 0)) == 0, "it is not flawless")
 	run.state["recap"] = {"battles": [{"name": "A", "won": true, "rounds": 4, "dealt": 20, "best_hit": 5}]}
 	check(RunRecap.highlights(run.state).any(func(h): return h["title"] == "LAST STAND"), "the run's story tells it")

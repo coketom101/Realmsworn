@@ -73,3 +73,10 @@ Values are our own placeholders, not official Path of Champions numbers.
 ## Spare deck in adventures (rules 7, 2026-12-10)
 - In every adventure battle, the first time your deck runs dry, 10 cards of the deck you started the battle with are shuffled back in, once a battle. Only the second time does an empty deck lose. The enemy has no spare deck.
 - On the Balanced power setting (Champions dial, Mortal step) the enemy Nexus holds at 1 until Round 4 (Seasoned: Round 3), the same way alternative wins wait for that round.
+
+## Living battlefields (2026-12-22)
+- In about a quarter of adventure battles the table has three lanes (left, middle, right) with room for two attackers each, and a lane can be Burning, Frozen or Flooded. Drag an attacker to the lane it should fight in, or tap the lane; a blocker fights in its attacker's lane.
+- Burning: attacker and blocker strike half again as hard (rounded up); whoever is left standing after the fight burns for 1.
+- Frozen: both strike at half strength (rounded up); the fight breaks the ice and the lane is Flooded next round.
+- Flooded: what is left of the attacker's strike after its blocker flows on to the Nexus.
+- Only units that fight are touched, never the back row. The ground changes at each Round Start in the battlefield's own pattern, and the board shows what each lane turns into next.

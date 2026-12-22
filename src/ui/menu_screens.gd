@@ -998,15 +998,15 @@ class StarRow extends Control:
 # ---------- champions ----------
 # The champion page (Thomas, 2026-12-08: menus laid out the way Path of Champions lays them out, on PC and phone):
 # CHAMPIONS on the home screen opens the roster, a full-screen grid of portraits. A portrait opens that champion's
-# own page, the one place where everything about it changes: its sections as tabs in the title bar (Overview,
-# Constellation, Champion level, Starting deck, Relics, Marks, Looks), the open one under them, and on the right the
-# champion's painting with its name, level, PLAY ADVENTURE, SWAP CHAMPION (the roster) and arrows to the next one.
-var champion_tab = "gameplan"
+# own page, the one place where everything about it changes: its sections as tabs in the title bar (Champion, Overview,
+# Constellation, Level, Deck, Relics, Marks, Looks). It opens on the showroom (src/ui/champion_showroom.gd: the champion
+# fills the window); the other sections stand under the tabs with, on the right, the champion's painting with its name, level, PLAY ADVENTURE, SWAP CHAMPION (the roster) and arrows to the next one.
+var champion_tab = "showroom"
 var champion_back = null   # where the champion page's Back goes (null: the roster)
 
 # The sections of the champion page. "constellation" opens the full-screen star map.
-const CHAMPION_SECTIONS = [["gameplan", "Overview"], ["constellation", "Constellation"], ["rewards", "Champion level"],
-	["deck", "Starting deck"], ["relics", "Relics"], ["marks", "Marks"], ["looks", "Looks"]]
+const CHAMPION_SECTIONS = [["showroom", "Champion"], ["gameplan", "Overview"], ["constellation", "Constellation"], ["rewards", "Level"],
+	["deck", "Deck"], ["relics", "Relics"], ["marks", "Marks"], ["looks", "Looks"]]
 
 # With no champion: the roster. With one: its champion page (the same champion again keeps the section's place).
 func show_champions(champ_id = ""):
@@ -1025,12 +1025,20 @@ func show_champions(champ_id = ""):
 	var c = db().champions[id]
 	var page = _header("Champions", true, champion_back if champion_back != null else show_roster)
 	page.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	if champion_tab == "constellation":   # (a screen of its own)
+		champion_tab = "showroom"
 	if upright_pages():
 		_champion_page_upright(page, id, keep_detail)
 		return
-	_champion_picture(page, id)
+	if champion_tab != "showroom":
+		_champion_picture(page, id)
 	var entries = CHAMPION_SECTIONS.map(func(t): return {"id": t[0], "title": t[1], "name": "ChampionSection_" + t[0], "call": _on_champion_tab.bind(id, t[0])})
-	_tabs_in_title(page, null, entries, "gameplan" if champion_tab in ["journey", "record", "constellation"] else champion_tab)
+	_tabs_in_title(page, null, entries, "gameplan" if champion_tab in ["journey", "record"] else champion_tab)
+	if champion_tab == "showroom":
+		detail_scroll = null
+		showroom().build(page, id)
+		ui.render_count += 1
+		return
 	var cols = HBoxContainer.new()
 	cols.name = "ChampionPage"
 	cols.add_theme_constant_override("separation", int(CHAMPION_GAP))
@@ -1108,6 +1116,13 @@ func _champion_side(cols, id) -> Control:
 	UITheme.heading(name, 24 if phone else 30, UITheme.GOLD_BRIGHT, 2, 700)
 	name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	name.add_theme_constant_override("line_spacing", -6)
+	champion_stars_row(side, id)
+	_level_line(side, id)
+	champion_go(side, id)
+	return side
+
+# The champion's lit stars and its prestige.
+func champion_stars_row(side, id):
 	var srow = HBoxContainer.new()
 	srow.add_theme_constant_override("separation", 6)
 	side.add_child(srow)
@@ -1121,7 +1136,10 @@ func _champion_side(cols, id) -> Control:
 		pl.name = "NavPrestige"
 		pl.autowrap_mode = TextServer.AUTOWRAP_OFF
 		UITheme.heading(pl, 12, PrestigeLook.colour(tier), 1, 700)
-	_level_line(side, id)
+
+# PLAY ADVENTURE, and the way to the next champion.
+func champion_go(side, id):
+	var phone = UITheme.phone_pages
 	var why = prog().why_locked(id)
 	var go = UITheme.primary(ui._add_button(side, "Play adventure", play_champion.bind(id)))
 	go.name = "ChampionAdventure"
@@ -1143,7 +1161,15 @@ func _champion_side(cols, id) -> Control:
 		b.set_meta("chip", true)
 		b.tooltip_text = "The champion before" if step < 0 else "The next champion"
 		b.custom_minimum_size = Vector2(52, 44) if phone else Vector2(44, 40)
-	return side
+
+# The champion page's first section, the champion across the whole window (loaded on first use).
+const SHOWROOM = "res://src/ui/champion_showroom.gd"
+var _showroom = null
+
+func showroom():
+	if _showroom == null:
+		_showroom = load(SHOWROOM).new(self)
+	return _showroom
 
 # The next (or the one before) of your unlocked champions by name, the open section kept.
 func step_champion(step: int):
@@ -1270,9 +1296,11 @@ func _swap_button(parent):
 # sections as a strip, then the open one.
 const UPRIGHT_HERO_H = 400.0
 func _champion_page_upright(page, id, keep_detail):
-	_champion_picture(page, id)
-	var side = _champion_side(page, id)
-	side.custom_minimum_size.y = UPRIGHT_HERO_H
+	var showing = champion_tab == "showroom"
+	if not showing:
+		_champion_picture(page, id)
+		var side = _champion_side(page, id)
+		side.custom_minimum_size.y = UPRIGHT_HERO_H
 	# the sections, a strip that wraps onto a second line (UI review 2026-12-11: a sideways strip hid "Looks" and
 	# "Marks" past the edge with nothing to say they were there)
 	var strip = ScrollContainer.new()
@@ -1282,14 +1310,21 @@ func _champion_page_upright(page, id, keep_detail):
 	page.add_child(strip)
 	var tabs = HFlowContainer.new()
 	tabs.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	tabs.add_theme_constant_override("h_separation", 4)
+	tabs.add_theme_constant_override("h_separation", 0)
 	tabs.add_theme_constant_override("v_separation", 4)
 	strip.add_child(tabs)
 	for t in CHAMPION_SECTIONS:
 		var on = champion_tab == t[0] or (t[0] == "gameplan" and champion_tab in ["journey", "record"])
-		var b = SideNav.row(ui, tabs, t[1], on, _on_champion_tab.bind(id, t[0]), false)
+		var word = "Stars" if t[0] == "constellation" else t[1]   # (a short word: eight tabs on one line)
+		var b = SideNav.row(ui, tabs, word, on, _on_champion_tab.bind(id, t[0]), false)
 		b.name = "ChampionSection_" + t[0]
 		SideNav.strip_tab(b, on)   # an even bar of tabs, the open one underlined (UI pass 69)
+		SideNav.slim(b)
+	if showing:
+		detail_scroll = null
+		showroom().build(page, id)
+		ui.render_count += 1
+		return
 	var scroll = ScrollContainer.new()
 	scroll.name = "ChampionTabScroll"
 	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1492,8 +1527,6 @@ func _tag(row, text, colour, tip):
 
 func _champion_detail(box, id):
 	var c = db().champions[id]
-	if champion_tab == "constellation":
-		champion_tab = "gameplan"
 	var body_panel = PanelContainer.new()
 	body_panel.name = "ChampionTabBody"
 	body_panel.add_theme_stylebox_override("panel", UITheme.glass())
@@ -2206,7 +2239,7 @@ func pick_champion(id):
 		return
 	champion_back = null
 	if id != selected_champion:
-		champion_tab = "gameplan"
+		champion_tab = "showroom"
 	show_champions(id)
 
 # ---------- small icon helpers (src/ui/stat_icon.gd draws the symbols) ----------

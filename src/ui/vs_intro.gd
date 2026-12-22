@@ -14,7 +14,7 @@ const Motion = preload("res://src/ui/astral_motion.gd")
 
 # A ranked foe's half gets a stamp over its name that slams down after the diamond (game feel round 7, from the
 # engagement thread: elites got tougher and their arrival looked like any battle's).
-const RANKS = {"elite": ["ELITE", Color("#ffb85a")], "boss": ["BOSS", Color("#ff6a5a")], "giant": ["GIANT", Color("#ff8a4a")]}
+const RANKS = {"elite": ["ELITE", Color("#ffb85a")], "boss": ["BOSS", Color("#ff6a5a")], "giant": ["GIANT", Color("#ff8a4a")], "rival": ["RIVAL", Color("#a9c2ff")]}
 const STAMP_AT = 1.0      # seconds into the intro the stamp lands (the cards have risen by then)
 const STAMP_FALL = 0.2
 const HOLD = 5.0          # astralab starts leaving after about five seconds
@@ -209,8 +209,12 @@ func setup(ui, info: Dictionary, first_side: int) -> Control:
 	add_child(diamond)
 	# A portent (src/adventure/portents.gd): one rule both sides play under, named under the VS diamond.
 	var portent = info.get("portent", {})
+	var ground = info.get("battlefield", {})   # or a living battlefield (src/engine/battlefield.gd): never both
+	if typeof(ground) == TYPE_DICTIONARY and not ground.is_empty():
+		portent = ground
 	if typeof(portent) == TYPE_DICTIONARY and str(portent.get("name", "")) != "":
-		var pl = ui._add_label(self, "PORTENT: %s\n%s" % [str(portent["name"]).to_upper(), str(portent.get("text", ""))], 18, Color("#7fd6ff"))
+		var pl = ui._add_label(self, "%s: %s\n%s" % ["LIVING BATTLEFIELD" if not ground.is_empty() else "PORTENT", str(portent["name"]).to_upper(), str(portent.get("text", ""))], 18,
+			Color("#ffb070") if not ground.is_empty() else Color("#7fd6ff"))
 		pl.name = "PortentLine"
 		pl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		pl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

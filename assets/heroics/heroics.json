@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "about": "Ultimates and Chains (src/engine/heroics.gd). A champion's Ultimate is the core of its playstyle plus a twist of its region; upgrades: what it can gain after a mid-boss (any champion, or one playstyle). guard: a boss's guard bar (src/engine/boss_guard.gd). last_stand: the final round once an adventure (src/engine/last_stand.gd): might = how many times over your Power and damage count, champion = your champion takes the field, draw = extra cards.",
+ "about": "Ultimates and Chains (src/engine/heroics.gd). A champion's Ultimate is the core of its playstyle plus a twist of its region; upgrades: what it can gain after a mid-boss (any champion, or one playstyle). guard: a boss's guard bar (src/engine/boss_guard.gd). last_stand: the final round once an adventure (src/engine/last_stand.gd): might = how many times over your Power and damage count, champion = your champion takes the field, draw = extra cards. timing: what a well-timed tap is worth on a blow, [percent, at least] (src/engine/timing.gd).",
  "need": 100,
  "always": {"round_start": 8, "champion_levels_up": 20},
  "cores": {
@@ -63,6 +63,7 @@
   {"at": 3, "guard": 2, "text": "Draw 1.", "effects": [{"op": "draw", "amount": 1}]},
   {"at": 5, "guard": 3, "text": "Refill 3 mana. Allies get +1|+1 this round.", "effects": [{"op": "refill_mana", "amount": 3}, {"op": "buff", "target": "all_allies", "power": 1, "health": 1, "duration": "round"}]}
  ],
+ "timing": {"good": [10, 1], "perfect": [25, 2]},
  "guard": {"boss": 8, "midboss": 6, "hit_percent": 8, "hit_min": 4, "ultimate": 3, "more": 2},
  "last_stand": {"might": 1.5, "champion": true, "draw": 1},
  "upgrades": {

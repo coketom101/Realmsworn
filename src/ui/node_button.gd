@@ -2,6 +2,7 @@ extends Button
 # A round, drawn map node used by the adventure map and the constellation: an orb with a glyph,
 # a caption underneath, and a state (open = can be chosen, done, locked, current).
 const UITheme = preload("res://src/ui/ui_theme.gd")
+const BattlefieldView = preload("res://src/ui/battlefield_view.gd")
 
 var glyph = "battle"   # battle, elite, boss, shop, healer, card, power, relic, gold, event, star, bonus, fog
 var state = "locked":   # only an open stop pulses, so only it runs _process (phone speed pass)
@@ -17,6 +18,7 @@ const MARK_COLOR = Color(0.82, 0.6, 1.0)
 var picture = null   # a Texture2D drawn inside the orb instead of the glyph (star powers with a picture)
 var trial = ""   # "offered" or "taken": a battle trial badge on the upper left (AdventureRun.trial_for)
 const PORTENT_COLOUR = Color("#7fd6ff")
+var ground = []   # the badge of a living battlefield, in the same place: what its lanes do ("fire", "ice", "flood")
 var portent = false   # a blue badge on the lower right: this battle has a portent, a rule both sides play under
 var tier = ""   # "rare" or "epic": a stop tier gem on the lower left of the orb (src/adventure/wayfarers.gd)
 const TIER_COLORS = {"rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0)}
@@ -30,7 +32,10 @@ var grudge = false   # a grudge foe waits here (src/adventure/grudges.gd): a red
 const GRUDGE_COLOR = Color("#ff7a6a")
 var giant = false   # a giant boss (src/adventure/giants.gd): a ring of eight stones round the orb
 const GIANT_COLOR = Color("#ff9a5a")
+var claimed = false   # the road rival took this stop (src/adventure/road_rival.gd): a blue pennant on the orb
+const CLAIMED_COLOR = Color("#4f7dff")
 var caption_above = false   # the caption goes over the orb (stars in the upper half of the constellation)
+var asleep = Color(0.6, 0.6, 0.68)   # the light on the picture while locked (the constellation's stars are darker)
 var selected = false        # a white ring: the star whose details are showing
 
 func setup(glyph_name, node_state, caption_text, sub_text = "", r = 24.0):
@@ -47,6 +52,15 @@ func setup(glyph_name, node_state, caption_text, sub_text = "", r = 24.0):
 	mouse_entered.connect(queue_redraw)
 	mouse_exited.connect(queue_redraw)
 	return self
+
+# Another size for the orb (the constellation's stars grow with the window).
+func set_radius(r):
+	if is_equal_approx(r, radius):
+		return
+	radius = r
+	custom_minimum_size = Vector2(max(r * 2 + 70, 120), r * 2 + 44)
+	size = custom_minimum_size
+	queue_redraw()
 
 func center():
 	if caption_above:
@@ -131,6 +145,11 @@ func _draw():
 			draw_line(cat + Vector2(x - 2.0, -5.0), cat + Vector2(x + 2.0, 5.0), Color(GRUDGE_COLOR, a), 1.6, true)
 	if picture == null:
 		_glyph(c, r * 0.5, ink)
+	if claimed:
+		var foot = c + Vector2(r * 0.25, -r * 0.35)
+		var top = foot - Vector2(0, r * 0.95)
+		draw_line(foot, top, Color("#dfe6ff"), 2.0, true)
+		draw_colored_polygon(PackedVector2Array([top, top + Vector2(r * 0.85, r * 0.26), top + Vector2(0, r * 0.52)]), CLAIMED_COLOR)
 	if TIER_COLORS.has(tier):
 		var gat = c + Vector2(-r * 0.72, r * 0.62)
 		var g = 6.5 if tier == "epic" else 5.5
@@ -154,6 +173,12 @@ func _draw():
 		pb.append(pb[0])
 		draw_polyline(pb, PORTENT_COLOUR, 1.5, true)
 		draw_circle(pat, 2.4, PORTENT_COLOUR)
+	elif not ground.is_empty():   # three upright lanes, in the colours of what they do
+		var gat = c + Vector2(r * 0.72, r * 0.62)
+		draw_circle(gat, 9.0, Color("#0d1020"))
+		draw_arc(gat, 9.0, 0, TAU, 20, Color(BattlefieldView.COLOURS[ground[0]], 0.9), 1.5, true)
+		for i in range(3):
+			draw_rect(Rect2(gat + Vector2(-5.5 + i * 4.0, -4.5), Vector2(3.0, 9.0)), BattlefieldView.COLOURS[ground[i % ground.size()]])
 	var font = UITheme.ui_font(600, 1)
 	if font == null:
 		font = get_theme_default_font()
@@ -188,7 +213,7 @@ func _picture_disc(c, r):
 		var d = Vector2(cos(ang), sin(ang))
 		pts.append(c + d * r)
 		uvs.append(Vector2(0.5, 0.5) + d * 0.5)
-	var tint = Color.WHITE if state == "done" else (Color(0.85, 0.85, 0.9) if state == "open" else Color(0.6, 0.6, 0.68))
+	var tint = Color.WHITE if state == "done" else (Color(0.85, 0.85, 0.9) if state == "open" else asleep)
 	var cols = PackedColorArray()
 	cols.resize(pts.size())
 	cols.fill(tint)

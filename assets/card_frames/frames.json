@@ -1,0 +1,374 @@
+{
+ "schema_version": 1,
+ "card": [
+  512,
+  736
+ ],
+ "band": 22,
+ "ring": 209,
+ "ring_scale": 0.75,
+ "cells": {
+  "tl": [
+   -24,
+   -24,
+   128,
+   176
+  ],
+  "bl": [
+   -24,
+   560,
+   128,
+   760
+  ],
+  "tm": [
+   128,
+   -24,
+   256,
+   60
+  ],
+  "bm": [
+   128,
+   664,
+   256,
+   760
+  ],
+  "ts": [
+   128,
+   -24,
+   256,
+   36
+  ],
+  "bs": [
+   128,
+   700,
+   256,
+   760
+  ],
+  "ss": [
+   -24,
+   176,
+   40,
+   304
+  ],
+  "sm": [
+   -24,
+   304,
+   40,
+   432
+  ],
+  "ring": [
+   -232,
+   -232,
+   0,
+   232
+  ]
+ },
+ "spots": {
+  "tl": [
+   6,
+   6
+  ],
+  "bl": [
+   6,
+   218
+  ],
+  "ring": [
+   170,
+   6
+  ],
+  "tm": [
+   170,
+   366
+  ],
+  "bm": [
+   356,
+   6
+  ],
+  "ts": [
+   356,
+   114
+  ],
+  "bs": [
+   356,
+   186
+  ],
+  "ss": [
+   356,
+   258
+  ],
+  "sm": [
+   426,
+   258
+  ]
+ },
+ "regions": {
+  "crimson reach": "crimson_reach",
+  "iron dominion": "iron_dominion",
+  "frostmere": "frostmere",
+  "gearhaven": "gearhaven",
+  "cinderholt": "cinderholt",
+  "hollowfen": "hollowfen",
+  "saltspire": "saltspire",
+  "starweald": "starweald",
+  "thornwild": "thornwild",
+  "gallowmere": "gallowmere",
+  "veilspire": "veilspire",
+  "cinderforge": "cinderforge",
+  "thornhollow": "thornhollow",
+  "varrow marches": "varrow_marches",
+  "mirelight fens": "mirelight_fens",
+  "oakhallow": "oakhallow",
+  "greywall": "greywall",
+  "the starfall": "starfall",
+  "the moonward isles": "moonward_isles",
+  "hikari academy": "hikari_academy",
+  "the ashfall frontier": "ashfall_frontier",
+  "the gaslit veil": "gaslit_veil",
+  "the gilded necropolis": "gilded_necropolis",
+  "the drake clans": "drake_clans",
+  "the hollow carnival": "hollow_carnival",
+  "the hellbreak": "hellbreak",
+  "the void war": "void_war",
+  "the forgotten one": "forgotten_one",
+  "neon verge": "neon_verge",
+  "the worldspine": "worldspine",
+  "reign of torment": "reign_of_torment",
+  "order of the eternal light": "eternal_light",
+  "the final revelation": "final_revelation"
+ },
+ "accents": {
+  "industrial": "void_covenant",
+  "crystal": "void_ascendant",
+  "organic": "void_brood"
+ },
+ "frames": {
+  "ashfall_frontier": {
+   "body": [
+    "#5e4026",
+    "#1e130a"
+   ]
+  },
+  "cinderforge": {
+   "body": [
+    "#54433a",
+    "#1c1410"
+   ]
+  },
+  "cinderholt": {
+   "body": [
+    "#4a2a1c",
+    "#160c09"
+   ]
+  },
+  "crimson_reach": {
+   "body": [
+    "#4a1418",
+    "#1a070c"
+   ]
+  },
+  "drake_clans": {
+   "body": [
+    "#7a2616",
+    "#220806"
+   ]
+  },
+  "eternal_light": {
+   "body": [
+    "#b0a284",
+    "#4a4030"
+   ]
+  },
+  "final_revelation": {
+   "body": [
+    "#3c2a64",
+    "#100a1e"
+   ]
+  },
+  "forgotten_one": {
+   "body": [
+    "#6e4430",
+    "#221410"
+   ]
+  },
+  "frostmere": {
+   "body": [
+    "#2f6e9c",
+    "#0d2744"
+   ]
+  },
+  "gallowmere": {
+   "body": [
+    "#4a3c44",
+    "#181218"
+   ]
+  },
+  "gaslit_veil": {
+   "body": [
+    "#364540",
+    "#0e1514"
+   ]
+  },
+  "gearhaven": {
+   "body": [
+    "#6d4a22",
+    "#2a1a0e"
+   ]
+  },
+  "gilded": {
+   "body": [
+    "#b8861e",
+    "#4a2c08"
+   ]
+  },
+  "gilded_necropolis": {
+   "body": [
+    "#8a6420",
+    "#1a1c40"
+   ]
+  },
+  "greywall": {
+   "body": [
+    "#686d75",
+    "#24272c"
+   ]
+  },
+  "hellbreak": {
+   "body": [
+    "#3e2c50",
+    "#110b18"
+   ]
+  },
+  "hikari_academy": {
+   "body": [
+    "#c06a96",
+    "#4a2440"
+   ]
+  },
+  "hollow_carnival": {
+   "body": [
+    "#5c2a70",
+    "#1c0c26"
+   ]
+  },
+  "hollowfen": {
+   "body": [
+    "#2f4a35",
+    "#0d1810"
+   ]
+  },
+  "iron_dominion": {
+   "body": [
+    "#5d6a82",
+    "#262e3f"
+   ]
+  },
+  "mirelight_fens": {
+   "body": [
+    "#6a6428",
+    "#22200c"
+   ]
+  },
+  "moonward_isles": {
+   "body": [
+    "#6a2530",
+    "#1c0c12"
+   ]
+  },
+  "neon_verge": {
+   "body": [
+    "#1f2740",
+    "#080a14"
+   ]
+  },
+  "oakhallow": {
+   "body": [
+    "#6a4826",
+    "#22150a"
+   ]
+  },
+  "reign_of_torment": {
+   "body": [
+    "#4a141c",
+    "#14060a"
+   ]
+  },
+  "saltspire": {
+   "body": [
+    "#1d5f66",
+    "#0a2329"
+   ]
+  },
+  "starfall": {
+   "body": [
+    "#1c5552",
+    "#061a1a"
+   ]
+  },
+  "starweald": {
+   "body": [
+    "#2b3074",
+    "#0c0f2c"
+   ]
+  },
+  "thornhollow": {
+   "body": [
+    "#5a6a48",
+    "#1c2416"
+   ]
+  },
+  "thornwild": {
+   "body": [
+    "#3c5428",
+    "#141d0c"
+   ]
+  },
+  "varrow_marches": {
+   "body": [
+    "#6a4e30",
+    "#24180c"
+   ]
+  },
+  "veilspire": {
+   "body": [
+    "#466680",
+    "#152334"
+   ]
+  },
+  "void_ascendant": {
+   "body": [
+    "#7c94c4",
+    "#28385c"
+   ]
+  },
+  "void_brood": {
+   "body": [
+    "#5a1c3c",
+    "#180814"
+   ]
+  },
+  "void_covenant": {
+   "body": [
+    "#565c64",
+    "#1c1f24"
+   ]
+  },
+  "void_war": {
+   "body": [
+    "#364070",
+    "#0e1226"
+   ]
+  },
+  "wayfarer": {
+   "body": [
+    "#535b6e",
+    "#1f2330"
+   ]
+  },
+  "worldspine": {
+   "body": [
+    "#6a624c",
+    "#221f16"
+   ]
+  }
+ }
+}

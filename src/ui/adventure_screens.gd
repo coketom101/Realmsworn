@@ -4,6 +4,7 @@ extends RefCounted
 const RunBar = preload("res://src/ui/run_bar.gd")
 const RunCodePanel = preload("res://src/ui/run_code_panel.gd")
 const Grudges = preload("res://src/adventure/grudges.gd")
+const RoadRival = preload("res://src/adventure/road_rival.gd")
 const MapFog = preload("res://src/adventure/map_fog.gd")
 const RunPacing = preload("res://src/adventure/run_pacing.gd")
 const RunRecords = preload("res://src/progression/run_records.gd")
@@ -1754,6 +1755,9 @@ func result_lines(result, state, won) -> Array:
 	if typeof(result.get("grudge_settled")) == TYPE_DICTIONARY:
 		var gs = result["grudge_settled"]
 		out.append(["GRUDGE SETTLED", "You beat %s. Its trophy is yours: %s." % [gs.get("title", ""), db().relics.get(str(gs.get("trophy", "")), {}).get("name", "a trophy relic")], Grudges.COLOR])
+	if typeof(result.get("rival")) == TYPE_DICTIONARY:   # the duel with the road rival (src/adventure/road_rival.gd)
+		var rv = result["rival"]
+		out.append(["RIVAL BEATEN" if rv["won"] else "RIVAL WON", "%s. Your duels so far: %d won, %d lost." % [str(rv.get("name", "")), int(rv["beat"]), int(rv["lost"])], RoadRival.SOFT])
 	if typeof(result.get("grudge")) == TYPE_DICTIONARY:
 		var gr = result["grudge"]
 		var took = gr.get("stolen", [])

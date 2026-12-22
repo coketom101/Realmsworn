@@ -31,7 +31,7 @@ const RARITIES = ["common", "rare", "epic", "legendary"]
 # Cards that work through a rule of their own (they are set, planted, drawn or come in face down) do not fuse.
 const ODD = ["snare", "hex", "chime", "talisman", "balloon", "veil", "coalesce_into", "loot"]
 # Card fields the other card brings along when the leading card has none of its own.
-const CARRIED = ["move", "talisman_magnet", "talisman_bonus", "fickle_anchor", "clamour"]
+const CARRIED = ["move", "talisman_magnet", "talisman_bonus", "fickle_anchor", "clamour", "climb_growth"]
 # What a spell does to the ally it picks that no unit wants done to itself: such a spell picks your weakest other ally.
 const HARM = ["kill", "damage", "obliterate", "recall", "graft", "discard"]
 
@@ -144,9 +144,16 @@ static func apply(db, c, item):
 	for k in CARRIED:
 		if o.has(k) and not c.has(k):
 			c[k] = o[k]
-	for k in ["surge", "shoulder"]:
+	for k in ["surge", "shoulder", "climbs"]:
 		if o.has(k):
 			c[k] = max(int(c.get(k, 0)), int(o[k]))
+	if o.has("bribe"):   # one Bribe, the bigger, pays for both
+		var gold = max(int(c.get("bribe", 0)), int(o["bribe"]))
+		for was in [int(c.get("bribe", gold)), int(o["bribe"])]:
+			c["text"] = str(c.get("text", "")).replace("Bribe %d:" % was, "Bribe %d:" % gold)
+		c["bribe"] = gold
+	if o.has("tumble"):   # both dominoes fall
+		c["tumble"] = c.get("tumble", []) + o["tumble"].duplicate(true)
 	if o["type"] == "spell":
 		_add_spell(c, o, part_id)
 	else:

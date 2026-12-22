@@ -215,15 +215,12 @@ func test_a_saved_battle_survives_an_update():
 	ui.free()
 	completed = true
 
-func test_bots_play_fused_cards():
-	var mine = []
-	for pair in [["base:recruit", "base:bolt"], ["base:brute", "base:recruit"], ["base:bolt", "base:spark"], ["base:iron_edge", "base:spark"], ["base:brute", "base:siphon"]]:
-		for i in range(4):
-			mine.append(_fuse(pair[0], pair[1]))
+# Three whole battles between bots with this deck; how many cards they played.
+func _bots(d, cards) -> int:
 	var played = 0
 	for s in range(3):
-		var g = Combat.new(db, 40 + s)
-		g.setup({"player": {"cards": mine}, "enemy": {"cards": mine}, "rules": Combat.RULES})
+		var g = Combat.new(d, 40 + s)
+		g.setup({"player": {"cards": cards}, "enemy": {"cards": cards}, "rules": Combat.RULES})
 		var bots = [AIPlayer.new("midrange"), AIPlayer.new("aggressive")]
 		var steps = 0
 		while g.phase != "over" and g.error == "" and steps < 600:
@@ -238,6 +235,14 @@ func test_bots_play_fused_cards():
 				check(false, "an illegal move with fused cards: %s" % str(act))
 				break
 		check(g.phase == "over" and g.error == "", "the battle ends (%s)" % g.error)
+	return played
+
+func test_bots_play_fused_cards():
+	var mine = []
+	for pair in [["base:recruit", "base:bolt"], ["base:brute", "base:recruit"], ["base:bolt", "base:spark"], ["base:iron_edge", "base:spark"], ["base:brute", "base:siphon"]]:
+		for i in range(4):
+			mine.append(_fuse(pair[0], pair[1]))
+	var played = _bots(db, mine)
 	check(played > 15, "both sides play their fused cards (%d)" % played)
 	completed = true
 
@@ -247,6 +252,20 @@ func test_the_ai_values_the_spell_inside():
 	var ai = AIPlayer.new("midrange")
 	var with = ai._ability_effects_score(g, 0, db.cards[_fuse("base:recruit", "base:bolt")], ["on_summon"])
 	check(with > 0.0, "a bolt that hits an enemy counts for the unit that carries it (%.2f)" % with)
+	completed = true
+
+# The small lands' own card fields (dominoes, Bribes, climbing beasts) stay with the card they end up in.
+func test_small_land_cards_fuse():
+	var d = runner.bundled_db()
+	var tiles = Fusion.fuse(d, "expansion1:tile_carrier", "expansion1:standing_tile")
+	check(tiles != "" and d.cards[tiles]["tumble"].size() == 2, "both dominoes fall")
+	var bribe = Fusion.fuse(d, "expansion1:hired_blades", "expansion1:court_clerk")
+	check(bribe != "" and d.cards[bribe]["bribe"] == 5 and not str(d.cards[bribe]["text"]).contains("Bribe 3:"), "one Bribe pays for both (%s)" % d.cards[bribe]["text"])
+	var beast = Fusion.fuse(d, "expansion1:ridge_boar", "expansion1:mother_of_herds")
+	check(beast != "" and d.cards[beast]["climbs"] == 2, "a fused beast climbs like the quicker one")
+	var deck = [tiles, bribe, beast, Fusion.fuse(d, "expansion1:sealed_envelope", "base:recruit"), Fusion.fuse(d, "expansion1:leaning_giant", "base:bolt")]
+	check(not deck.has(""), "dominoes and Bribes fuse with other cards")
+	check(_bots(d, deck + deck + deck + deck) > 15, "bots play them")
 	completed = true
 
 # ---------- the page ----------

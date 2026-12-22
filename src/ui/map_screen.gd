@@ -6,6 +6,7 @@ extends RefCounted
 # token_walking, last_walk ...), `ui` the running main.gd; AdventureScreens' constants are read as Host.<NAME>.
 const Host = preload("res://src/ui/adventure_screens.gd")
 const Grudges = preload("res://src/adventure/grudges.gd")
+const Giants = preload("res://src/adventure/giants.gd")
 const AdventureFeel = preload("res://src/ui/adventure_feel.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const CardView = preload("res://src/ui/card_view.gd")
@@ -152,9 +153,11 @@ func show_map():
 			state = "current"
 		var b = NodeButton.new()
 		b.name = "Stop_" + str(n["id"]).validate_node_name()
+		var giant = not Giants.of_enemy(n.get("enemy")).is_empty()   # a giant boss: a bigger stop in a ring of stones
 		var label = ("SECRET " + host.node_label(n).to_upper()) if n.has("secret") else host.node_label(n)
 		b.setup(Host.NODE_GLYPHS.get(n["type"], "battle"), state, label, n.get("name", ""),
-			30.0 if n["type"] == "boss" or n.has("secret") else 24.0)
+			36.0 if giant else 30.0 if n["type"] == "boss" or n.has("secret") else 24.0)
+		b.giant = giant
 		var fx = host.run().node_effect(n)
 		if fx != "" and state != "done":
 			b.mark = host.db().ability_source(fx)["name"]
@@ -277,6 +280,8 @@ func node_label(n):
 		return "Grudge boss" if n["type"] == "boss" else "Grudge"
 	if n.get("hunter", false):
 		return "On your trail"
+	if not Giants.of_enemy(n.get("enemy")).is_empty():
+		return "Giant"
 	if host.run().is_midboss(n):
 		return "Mid-boss"
 	if n["type"] == "item" and n.get("reward", {}).get("target", "") == "champion":

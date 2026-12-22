@@ -19,7 +19,7 @@ void fragment() {
 }
 """
 # How dark each screen is (0 = as painted, 1 = black): menus show more of the picture than battles.
-const DIM = {"menu": 0.32, "screen": 0.58, "map": 0.5, "battle": 0.48}
+const DIM = {"menu": 0.32, "screen": 0.58, "map": 0.5, "battle": 0.48, "giant": 0.3}
 const FADE_TIME = 0.6
 
 var current_path = ""
@@ -84,6 +84,7 @@ func show_picture(path, max_width = 0) -> bool:
 	var fresh = layers[1]
 	layers = [fresh, old]
 	move_child(fresh, get_child_count() - 1)
+	fresh.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)   # frame() moves it for a giant boss
 	fresh.texture = tex
 	fresh.visible = tex != null
 	fresh.material.set_shader_parameter("dim", DIM.get(mood, 0.5))
@@ -109,6 +110,13 @@ func show_picture(path, max_width = 0) -> bool:
 		if tex != null:
 			_cover(fresh)
 	return true
+
+# A picture of this shape (width over height) shown from its top edge, `down` pixels further down, instead of its
+# middle (a giant boss and the part you aim at, src/ui/giant_ui.gd). The next picture stands as usual again.
+func frame(aspect: float, down: float):
+	var h = max(size.y, size.x / aspect)
+	layers[0].offset_top = -down
+	layers[0].offset_bottom = h - size.y - down
 
 # An opaque picture fully faded in covers every pixel of the starfield behind it, which then needs no drawing.
 func _cover(layer):

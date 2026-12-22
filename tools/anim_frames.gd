@@ -96,8 +96,13 @@ func _initialize():
 	if args.size() > 2 and args[2] == "last_stand":
 		# the blow that would lose the battle, the final round it starts instead, and the attack that wins it
 		scenario = "last_stand_falls"
-		triggers = {12: 52, 170: 53}
+		triggers = {12: 62, 170: 63}
 		last = 290
+	if args.size() > 2 and args[2] in ["giant", "giant_fall"]:
+		# a giant boss: you take aim at a part and your attack breaks it off (giant_fall: its last one, and it topples)
+		scenario = "giant_breaks" if args[2] == "giant" else "giant_fall"
+		triggers = {12: 52, 40: 53, 62: 54}
+		last = 165
 	if args.size() > 2 and args[2] == "enemy_play":
 		# the enemy plays a unit: shown big in the middle, then it lands in its row
 		triggers = {12: 18}

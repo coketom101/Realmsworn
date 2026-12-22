@@ -113,12 +113,15 @@ static func steps(events: Array, out: Array, full: bool) -> Array:
 			"guard":
 				var at = 0.55
 				for st in out:
+					if e["why"] == "part" and st["anim"] == "part_break":   # a giant's part breaking off (giant_ui.gd)
+						at = max(at, float(st["at"]) + 0.25)
 					if (e["why"] == "hit" and st["anim"] == "nexus_hit" and int(st.get("side", -1)) == int(e["p"])) or st["anim"] == e["why"]:
 						at = max(at, float(st["at"]) + (0.05 if e["why"] == "hit" else (0.95 if e["why"] == "ultimate" else 0.25)))
 				last = max(last, at)
 				more.append({"anim": "guard", "at": at, "side": int(e["p"]), "left": int(e["left"]), "off": int(e["off"]), "full": full})
 			"guard_break":
-				more.append({"anim": "guard_break", "at": last + STEP, "side": int(e["p"]), "full": full})
+				var fall = events.any(func(x): return str(x.get("t", "")) == "giant_topple" and int(x["p"]) == int(e["p"]))   # a giant with no part left
+				more.append({"anim": "guard_break", "at": last + (STEP if not fall else 0.8), "side": int(e["p"]), "full": full, "fall": fall})
 			"guard_back":
 				more.append({"anim": "guard_back", "at": 0.5, "side": int(e["p"])})
 	return out + more
@@ -145,7 +148,7 @@ static func play(layer: Control, s: Dictionary, bar, hero, center: Vector2):
 				Painted.play(layer, "impact_huge", spot, at, {"scale": 1.2, "seed": 9})
 				Juice.shatter(layer, Rect2(spot - Vector2(90, 80), Vector2(180, 160)), STEEL, at, 3, 1.6)
 				Juice.screen_flash(layer, Color(1.0, 0.75, 0.4), at, 0.3)
-			Juice.callout(layer, "GUARD BROKEN", center, at + 0.08, BREAK, 58 if not UITheme.upright else 44, s["full"], "The boss loses its turn. Attack again!", 1.15)
+			Juice.callout(layer, "GUARD BROKEN" if not s.get("fall", false) else "TOPPLED", center, at + 0.08, BREAK, 58 if not UITheme.upright else 44, s["full"], "The boss loses its turn. Attack again!" if not s.get("fall", false) else "Every part is broken. Attack again!", 1.15)
 			# the redraw already shows it broken: the painting stays whole and the pips stay up until the blow lands
 			var cr = hero.get_node_or_null("GuardCracks") if is_instance_valid(hero) else null
 			if cr != null:

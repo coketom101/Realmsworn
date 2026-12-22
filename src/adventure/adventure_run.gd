@@ -33,6 +33,7 @@ const RelicRanks = preload("res://src/progression/relic_ranks.gd")
 const Portents = preload("res://src/adventure/portents.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
+const Giants = preload("res://src/adventure/giants.gd")
 const VERSION = 1
 const COMBAT_TYPES = ["encounter", "elite", "boss"]
 const NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion",
@@ -392,6 +393,15 @@ func set_gilded(on):
 		state["gilded"] = true
 	else:
 		state.erase("gilded")
+
+# Giant bosses (src/adventure/giants.gd): main turns them on from the "giant_bosses" setting right after start(), once
+# a grudge foe has taken its place.
+func set_giants(on):
+	if on:
+		state["giants"] = true
+		Giants.place(self)
+	else:
+		state.erase("giants")
 
 # The Hunter (src/adventure/map_hunter.gd): main turns it on from the "map_hunter" setting right after start().
 func set_hunter(on):
@@ -883,6 +893,7 @@ func _next_floor():
 	state["generated"] = MapGenerator.new(db).generate(rng.next_int(0x7fffffff), opts)
 	cast_foes()
 	Stories.place(self)
+	Giants.place(self)
 	if state.get("hunt", false):
 		MapHunter.cast(self)   # a new floor starts a new hunt
 	state["xp"] += int(adventure().get("xp", {}).get("completion", 0))
@@ -917,6 +928,7 @@ func next_chapter():
 	cast_foes()
 	Stories.place(self)
 	state["floor"] = int(w["chapter"]) + 1
+	Giants.place(self)
 	if state.get("hunt", false):
 		MapHunter.cast(self)   # a new chapter starts a new hunt
 	state["position"] = ""
@@ -1136,6 +1148,9 @@ func encounter_config():
 			enemy["guard"] = BossGuard.config(Heroics.data().get("guard", {}), not is_midboss(n))   # break the boss
 	if bool(cmb.get("last_stand", false)):   # one final round instead of losing (src/engine/last_stand.gd)
 		player_extra["last_stand"] = Heroics.data().get("last_stand", {}).duplicate()
+	var giant = Giants.of_enemy(foe)
+	if not giant.is_empty():
+		enemy["giant"] = Giants.config(giant)
 	var out = {"rules": rules_now, "enemy_strength": strength, "power_dials": dials if typeof(dials) == TYPE_DICTIONARY else {}, "name": fight.get("name", n.get("name", "Battle")) if typeof(fight) == TYPE_DICTIONARY else n.get("name", "Battle"), "description": n.get("description", ""), "power_fantasy": level,
 		"node_effect": effect, "trial": trial, "portent": portent, "enemy_nexus_bonus": grown, "enemy_power_growth": growth,
 		"player": {"cards": state["deck"].duplicate(), "nexus": state["nexus"], "lead": lead_cards(),
@@ -1204,7 +1219,8 @@ func stop_enemy_powers(n) -> Array:
 	var stolen = n.get("grudge", {}).get("stolen", []) if typeof(n.get("grudge")) == TYPE_DICTIONARY else []
 	for pw in foe.get("powers", []) + adventure().get("enemy_powers", []) + mut.get("enemy_powers", []) + season_powers("enemy_powers"):
 		if db.ability_source(pw) != null and not out.any(func(e): return e[0] == pw):
-			out.append([str(pw), "stolen" if stolen.has(pw) else "power"])   # "stolen": a grudge foe took it from you
+			var kind = "stolen" if stolen.has(pw) else ("part" if db.powers.get(pw, {}).has("giant_part") else "power")
+			out.append([str(pw), kind])   # "stolen": a grudge foe took it from you; "part": gone once that part of the giant breaks
 	var effect = node_effect(n)
 	for pw in ([effect] if effect != "" else []) + extra_enemy_effects(n):
 		if not out.any(func(e): return e[0] == pw):
@@ -1435,6 +1451,10 @@ const NIGHTMARE_RAMP = {"ramp_start": 50, "ramp_per_win": 50}
 # Nightmares apart. Tuned with tools/balance_loop.py `heroics`. The Nightmare row went up with Break the boss. A static var so the sims can try numbers.
 static var HEROICS_ANSWER = {"normal": {"nexus": 20, "power": 10}, "nightmare": {"nexus": 20, "power": 18}}
 
+# What they get on top while your last stand is unspent (src/engine/last_stand.gd), on Balanced only: Power Fantasy's
+# Nightmares have room for it. docs/balance/last_stand_2026-12-22.md
+static var LAST_STAND_ANSWER = {"nexus": 6, "power": 4}
+
 # The answer grows with the powers that count (RunPressure.counted_powers): a champion with all its stars has nearly
 # all of it from the first battle, a brand-new one (no powers yet) meets the same enemies as before and the tougher
 # ones only later in the run.
@@ -1445,7 +1465,8 @@ func heroics_answer() -> Dictionary:
 		return {"nexus": 0, "power": 0}
 	var full = HEROICS_ANSWER["nightmare" if adventure().get("nightmare", false) else "normal"]
 	var share = clampf(RunPressure.counted_powers(self) / HEROICS_FULL_AT, 0.0, 1.0)
-	return {"nexus": int(round(full["nexus"] * share)), "power": int(round(full["power"] * share))}
+	var spare = LAST_STAND_ANSWER if bool(state["combat"].get("last_stand", false)) and not RunPressure.boosted(self) else {"nexus": 0, "power": 0}
+	return {"nexus": int(round((full["nexus"] + spare["nexus"]) * share)), "power": int(round((full["power"] + spare["power"]) * share))}
 
 func enemy_scaling():
 	var tuning = enemy_tuning()

@@ -79,6 +79,7 @@ MOBILE_WIDTH = {"cards": 184, "relics": 240, "powers": 160, "items": 224, "adven
 # Story event scenes (2026-12-11, tools/art/event_scenes.py: 95 paintings, 960 wide in git) are page backdrops on
 # phones; 768 wide keeps them at about 3.6 MB in the pack (960 would be 5.5 MB).
 MOBILE_WIDTH["scenes"] = 768
+MOBILE_WIDTH["giants"] = 960   # twelve paintings behind a giant boss's units (tools/art/giant_art.py)
 WEBP_QUALITY = 50          # Godot's lossy import quality is WEBP_QUALITY / 100; Pillow's quality for the plain pack files
 WEBP_METHOD = 6            # libwebp's effort for the plain pack files (6 = smallest file at the same quality)
 PACK_IMAGE_LIMIT = 640

@@ -11,6 +11,7 @@ extends RefCounted
 
 const CardLibrary = preload("res://src/content/card_library.gd")
 const CardDB = preload("res://src/engine/card_db.gd")
+const Giants = preload("res://src/adventure/giants.gd")
 const LORE_PATH = "res://content/base/codex/lore.json"
 const KINDS = ["cards", "champions", "keywords", "relics", "powers", "bosses", "regions"]
 const KIND_NAMES = {"cards": "Cards", "champions": "Champions", "keywords": "Keywords", "relics": "Relics",
@@ -271,6 +272,8 @@ func _power_caption(p) -> String:
 		return "Enemy effect"
 	if p.has("portent"):
 		return "Portent"
+	if p.has("giant_part"):
+		return "Giant part"
 	if p.has("set_bonus"):
 		return "Relic set bonus"
 	if ["Enemy power", "Miniboss power", "Boss power", "Second phase", "Elite power", "Nightmare elite", "Nightmare."].any(func(w): return str(p.get("text", "")).begins_with(w)):
@@ -624,11 +627,13 @@ func _power_detail(id) -> Dictionary:
 	var lore_line = _pick(lore.get("power", {}).get(str(p.get("rarity", "common")), []), id)
 	if p.get("kind", "") == "star_power":
 		lore_line = _pick(lore.get("star", []), id)
-	elif _power_caption(p) in ["Enemy power", "Enemy effect"]:
+	elif _power_caption(p) in ["Enemy power", "Enemy effect", "Giant part"]:
 		lore_line = _pick(lore.get("enemy_power", []), id)
 	if p.has("node_effect"):
 		out.append("Enemy effect: can be rolled on %s stops %s." % [", ".join(PackedStringArray(p["node_effect"].get("nodes", ["battle"]))),
 			"in Nightmare adventures only" if str(p["node_effect"].get("only", "")) == "nightmare" else "in any adventure"])
+	if p.has("giant_part"):
+		out.append("Part of a giant boss: %s. Break the part and this power is gone." % Giants.giant(p["giant_part"].get("giant", "")).get("name", "a giant"))
 	if p.has("portent"):
 		var regions = p["portent"].get("regions", [])
 		out.append("Portent: both sides play under it. Rolled on battle stops %s." % ("on any road" if regions.is_empty() else "of " + ", ".join(PackedStringArray(regions))))

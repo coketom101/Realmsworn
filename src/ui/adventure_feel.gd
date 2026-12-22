@@ -7,6 +7,7 @@ const Gilded = preload("res://src/adventure/gilded.gd")   # golden foes
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const Grudges = preload("res://src/adventure/grudges.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
+const Giants = preload("res://src/adventure/giants.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const Foes = preload("res://src/adventure/foes.gd")
@@ -36,7 +37,7 @@ static func go_text(n) -> String:
 		return "TURN AND FIGHT"
 	match str(n.get("type", "")):
 		"boss":
-			return "FACE THE BOSS"
+			return "FACE THE BOSS" if Giants.of_enemy(n.get("enemy")).is_empty() else "FACE THE GIANT"
 		"elite":
 			return "FIGHT THE ELITE"
 	return "FIGHT"
@@ -322,12 +323,15 @@ static func stop_preview(screens, n, can_go) -> Control:
 		style.add_theme_color_override("font_color", UITheme.TEXT)
 		inside.add_child(style)
 	var listed = brief["powers"].filter(func(p): return p["kind"] != "trial" and p["kind"] != "portent")
-	if not listed.is_empty():
+	for group in [["ITS PARTS: BREAK ONE TO END ITS POWER", listed.filter(func(p): return p["kind"] == "part")],   # giant bosses
+			["ENEMY POWERS", listed.filter(func(p): return p["kind"] != "part")]]:
+		if group[1].is_empty():
+			continue
 		var cap = Label.new()
-		cap.text = "ENEMY POWERS"
+		cap.text = group[0]
 		UITheme.caption(cap)
 		inside.add_child(cap)
-		for p in listed:
+		for p in group[1]:
 			inside.add_child(power_row(p))
 	# Portents (src/adventure/portents.gd): one rule both sides play under in this battle.
 	for p in brief["powers"].filter(func(p): return p["kind"] == "portent"):
@@ -420,6 +424,9 @@ static func enemy_face(db, n) -> String:
 	return ""
 
 static func enemy_art(db, n) -> String:
+	var giant = Giants.of_enemy(n.get("enemy"))   # a giant shows itself, not its deck's champion
+	if not giant.is_empty() and ArtFolder.find("giants", giant["id"]) != "":
+		return ArtFolder.find("giants", giant["id"])
 	var id = enemy_face(db, n)
 	if id == "" or not db.has_method("art_file"):
 		return ""
@@ -625,7 +632,8 @@ static func stakes(run, n, heroic = false) -> Array:
 		var hard = run != null and RunPressure.applies(run) and RunPressure.hard_elite(run)
 		out.append(["sword", ("TOUGHER: +%d MANA" % RunPressure.ELITE_GEMS) if hard else "TOUGHER FIGHT", RISK])
 	elif t == "boss":
-		out.append(["sword", "BOSS FIGHT", RISK])
+		var parts = Giants.of_enemy(n.get("enemy")).get("parts", []).size()
+		out.append(["sword", "BOSS FIGHT" if parts == 0 else "GIANT: %d PARTS TO BREAK" % parts, RISK])
 		if heroic:   # its guard bar (src/engine/boss_guard.gd)
 			out.append(["shield", "GUARD %d: BREAK IT" % int(Heroics.data()["guard"]["boss" if n.get("next", []).is_empty() else "midboss"]), RISK])
 		if run != null and run.is_scouted(n):
@@ -633,6 +641,8 @@ static func stakes(run, n, heroic = false) -> Array:
 	var r = n.get("reward", {})
 	if typeof(r) == TYPE_DICTIONARY and r.has("gold"):
 		out.append(["coin", "%d gold" % int(r["gold"]), PAYS])
+	if not Giants.of_enemy(n.get("enemy")).is_empty():
+		out.append(["coin", "+%d gold per part" % int(Giants.numbers().get("gold", 0)), PAYS])
 	var step = r
 	var guard = 0
 	while typeof(step) == TYPE_DICTIONARY and guard < 12:
@@ -713,7 +723,7 @@ static func power_row(p) -> Control:
 	col.add_child(title)
 	var words = Label.new()
 	words.name = "PowerText"
-	words.text = p["text"]
+	words.text = p["text"].trim_prefix("Giant part. ") if p["kind"] == "part" else p["text"]
 	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	words.add_theme_font_size_override("font_size", UITheme.fs(14))
 	words.add_theme_color_override("font_color", UITheme.TEXT)

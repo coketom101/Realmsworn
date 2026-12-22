@@ -11,6 +11,7 @@ const UltimateUI = preload("res://src/ui/ultimate_ui.gd")
 const GuardUI = preload("res://src/ui/guard_ui.gd")
 const LastStandUI = preload("res://src/ui/last_stand_ui.gd")
 const SmallLandsUI = preload("res://src/ui/small_lands_ui.gd")
+const GiantUI = preload("res://src/ui/giant_ui.gd")
 const STRIKE_GAP = 0.28     # seconds between one strike and the next in a combat
 const LUNGE_IN = 0.13       # attacker moving to its target
 const LUNGE_OUT = 0.22      # and back
@@ -441,6 +442,7 @@ static func plan(before, after, events, level):
 			out = reveals + out
 	out = Entrance.steps(events, out, full)
 	out = UltimateUI.steps(events, out, full)
+	out = GiantUI.steps(events, out, full)   # before the guard: what a part breaking off does to it comes after
 	out = GuardUI.steps(events, out, full)
 	out = LastStandUI.steps(events, out, full)
 	out = SmallLandsUI.steps(events, out)
@@ -583,6 +585,7 @@ static func _collapses(s) -> bool:
 # Health and Nexus numbers keep their old values until each hit lands, so nothing is spoiled in advance.
 # Called on the new widgets straight away, before the first frame is drawn; play() lands the new values.
 static func hold(steps, widgets, orbs, more = {}):
+	GiantUI.hold(steps, more.get("giants", [{}, {}]))
 	var held = {}
 	var nl = more.get("new_lands", {})
 	for uid in nl:
@@ -703,6 +706,10 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 	Juice.speed = speed
 	Juice.shake = shake
 	Juice.flashes = flashes
+	for s in steps:
+		var spot = GiantUI.aim_point(s, more.get("giants", []))
+		if spot != null:
+			s["spot"] = spot   # a blow at a giant's part flies there, not at the Nexus gem
 	if center == Vector2.ZERO:
 		center = layer.get_viewport_rect().size / 2
 	Juice.schedule_sounds(steps, layer, more.get("sfx", Callable()))
@@ -955,6 +962,10 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 				LastStandUI.play(layer, s, orbs[s["side"]] if orbs.size() > s["side"] else null, center)
 				if s["full"]:
 					_quake(layer.get_parent(), 8.0 if s["anim"] == "last_stand" else 5.0, at)
+			"part_hit", "part_break", "giant_topple":
+				GiantUI.play(layer, s, more.get("giants", [{}, {}])[s["side"]])
+				if s["full"] and s["anim"] != "part_hit":
+					_quake(layer.get_parent(), 11.0 if a == "part_break" else 16.0, at if a == "part_break" else at + 0.45)
 			"guard", "guard_break", "guard_back":
 				GuardUI.play(layer, s, more.get("guards", [null, null])[s["side"]], more.get("heroes", [null, null])[s["side"]], center)
 				if s["anim"] == "guard_break" and s["full"]:
@@ -1635,6 +1646,8 @@ static func _launch_fade(w, at):
 
 # Where a strike or a bolt lands: a unit (on the board now, or where it stood), or a Nexus orb.
 static func _target_point(s, widgets, old_rects, orbs) -> Vector2:
+	if is_instance_valid(s.get("spot")):
+		return _center_of(s["spot"])
 	if s.has("nexus"):
 		var i = int(s["nexus"])
 		return _center_of(orbs[i]) if i < orbs.size() and is_instance_valid(orbs[i]) else Vector2.ZERO

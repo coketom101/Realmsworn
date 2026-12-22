@@ -5,6 +5,8 @@ extends RefCounted
 # and forward here. `ui` is the running main.gd; main's constants and preloads are read as Main.<NAME>.
 const Heroics = preload("res://src/engine/heroics.gd")
 const BossGuard = preload("res://src/engine/boss_guard.gd")
+const Giants = preload("res://src/adventure/giants.gd")
+const GiantUI = preload("res://src/ui/giant_ui.gd")
 const GildedBook = preload("res://src/progression/gilded_book.gd")
 const Main = preload("res://src/ui/main.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
@@ -27,16 +29,23 @@ func fx_demo_step(n):
 					ui.game.players[ui.ME]["counters"]["cards_played_round"] = 2
 					ui._do(a)
 					break
-		52:   # the blow that starts a last stand ("last_stand_falls")
+		62:   # the blow that starts a last stand ("last_stand_falls")
 			land_fatal_blow()
 			ui._refresh()
-		53:   # ... and the attack that wins it
+		63:   # ... and the attack that wins it
 			ui._do({"type": "attack", "player": ui.ME, "attackers": ui.game.board_ids(ui.ME).map(func(uid): return {"attacker": uid})})
 			for i in range(4):
 				if ui.game.phase == "block":
 					ui._do({"type": "block", "player": ui.game.priority, "blocks": []})
 				elif ui.game.phase == "combat_response":
 					ui._do({"type": "pass", "player": ui.game.priority})
+		52:   # taking aim at a giant's last part (giant_breaks and giant_fall scenarios)
+			GiantUI.press(ui, 2)
+		53:   # your whole table swings at it
+			ui._on_select_all()
+			ui._on_attack()
+		54:   # and the fight begins
+			ui._do({"type": "pass", "player": ui.ME})
 		30:   # the boss crosses into its second phase (boss_phase scenarios, tools/anim_frames.gd boss/boss_late)
 			ui.game.players[ui.FOE]["nexus"] = ui.game.players[ui.FOE]["max_nexus"] / 2 + 1
 			ui.game.damage_nexus(ui.FOE, 2)
@@ -321,6 +330,34 @@ func _guided_codex_shot(scenario):
 				"codex_beyond":
 					cs.toggle("sets", "beyond")
 
+# Giant bosses on the road (src/adventure/giants.gd): giant_map, giant_preview (its stop's panel) and giant_vs (the
+# versus page before the fight). `giant=<id>` picks which.
+func _giant_road_shot(scenario):
+	var which = "karghul"
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("giant="):
+			which = a.substr(6)
+	ui.heroics_live = true
+	ui.saves.delete_run(ui.PROFILE)
+	ui.start_adventure("base:adv_ashen_road", "base:champ_veyra", 81)
+	var nodes = ui.run.adventure()["nodes"].duplicate(true)
+	var stop = Giants.spots(ui.run.adventure())[0]["id"]
+	for n in nodes:
+		if n["id"] == stop:
+			Giants.become(n, Giants.giant(which))
+	ui.run.state["map_nodes"] = nodes
+	for n in nodes:   # one stop before it, so it is in view
+		if (n.get("next", []) as Array).has(stop):
+			ui.run.state["position"] = n["id"]
+	ui.run.state["status"] = "map"
+	if scenario == "giant_vs":
+		ui.run.enter(stop)
+		ui.start_run_battle()
+		return
+	ui.show_run()
+	if scenario == "giant_preview":   # once the map has settled in its window
+		ui.get_tree().create_timer(0.3).timeout.connect(func(): ui.adventure_ui.open_stop_preview(stop))
+
 # Grudge foes (src/adventure/grudges.gd): grudge_lost (the end page of the run an elite ended), then the run it comes
 # back in: grudge_map, grudge_preview, grudge_battle (its first line), grudge_boss (a boss on its own road) and grudge_settled (the end page after beating it).
 func _grudge_shot(scenario):
@@ -430,6 +467,9 @@ func screenshot_setup(scenario):
 							ui.game.fx.append({"t": "play", "p": ui.ME, "card": str(ui.db.champions["base:champ_veyra"]["card"]), "type": "unit"})
 							ui._refresh()
 						return
+		return
+	if scenario in ["giant_map", "giant_preview", "giant_vs"]:
+		_giant_road_shot(scenario)
 		return
 	if scenario.begins_with("grudge_"):
 		_grudge_shot(scenario)
@@ -721,6 +761,50 @@ func screenshot_setup(scenario):
 			ui.game.priority = ui.ME
 			ui.fx_seen = ui.game.fx.size()
 			ui._refresh()
+		"giant", "giant_aimed", "giant_fight", "giant_broken", "giant_many", "giant_breaks", "giant_fall":   # a giant boss (src/ui/giant_ui.gd); `giant=<id>` picks which
+			var which = "karghul"
+			for a in OS.get_cmdline_user_args():
+				if a.begins_with("giant="):
+					which = a.substr(6)
+			ui.heroics_live = true
+			var g = Giants.giant(which)
+			var gc = {"name": g["name"], "player": {"deck": "base:starter_veyra"}, "enemy": {"deck": "base:starter_orla", "personality": "control", "nexus": 60,
+				"powers": Giants.powers_of(g), "giant": Giants.config(g), "guard": BossGuard.config(Heroics.data()["guard"], false)}}
+			for side in ["player", "enemy"]:
+				gc[side]["ultimate"] = Heroics.ultimate_of_deck(ui.db, gc[side])
+				gc[side]["chains"] = Heroics.chains()
+			ui.profile["settings"]["enemy_pace"] = "instant"
+			ui.start_config(gc, 21)
+			for p in range(2):
+				ui.game.apply({"type": "mulligan", "player": p, "indices": []})
+			for i in range(6 if scenario == "giant_many" else 3):
+				ui.game.summon(ui.ME, "base:veyra" if i == 0 else "base:recruit")
+				if not scenario in ["giant_breaks", "giant_fall"]:
+					ui.game.summon(ui.FOE, "base:recruit")
+			ui.game.events.clear()
+			ui.game.priority = ui.ME
+			if scenario in ["giant_breaks", "giant_fall"]:   # one good swing from losing a part, or its last one (fx_demo_step 52 to 54)
+				for i in range(2 if scenario == "giant_fall" else 0):
+					ui.game.apply({"type": "aim", "player": ui.ME, "part": i})
+					ui.game.damage_nexus(ui.FOE, int(ui.game.players[ui.FOE]["giant"]["parts"][i]["hp"]))
+				ui.game.players[ui.FOE]["nexus"] = 41
+				ui.game.players[ui.FOE]["guard"].merge({"left": 4, "broken_round": -1}, true)
+				ui.game.players[ui.FOE]["giant"]["parts"][2]["hp"] = 5
+				ui.game.events.clear()
+			elif scenario != "giant":
+				ui.game.apply({"type": "aim", "player": ui.ME, "part": 2})
+			if scenario == "giant_broken":
+				ui.game.damage_nexus(ui.FOE, 99)
+				ui.game.players[ui.FOE]["nexus"] = 38
+				ui.game.apply({"type": "aim", "player": ui.ME, "part": 0})
+				ui.game.damage_nexus(ui.FOE, 6)
+				ui.game.events.clear()
+			ui.fx_seen = ui.game.fx.size()
+			ui._refresh()
+			if scenario == "giant_fight":
+				ui.ai_enabled = false
+				ui._on_select_all()
+				ui._on_attack()
 		"stack":
 			# spells waiting on the stack: the enemy's bolt at one of your units, your answer on top of it
 			ui.start_game("base:enc_hours", 21)

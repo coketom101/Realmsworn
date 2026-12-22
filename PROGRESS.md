@@ -5683,7 +5683,7 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
   revive is spent, and your Nexus is mended to at least half, as a revive would do.
 - Not in the guided adventure or in battles outside adventures. Setting "Last stand" (Gameplay, on).
 - Rules src/engine/last_stand.gd (EFFECT_ENGINE.md "Last stand"), run side AdventureRun.can_last_stand and
-  finish_combat. The enemy AI is unchanged; the bots' own final round is AIPlayer._last_stand (everything, then attack).
+  finish_combat. No enemy number was changed for it. The bots' own final round is AIPlayer._last_stand (everything, then attack).
 - On screen (src/ui/last_stand_ui.gd): the blow rings off the Nexus, LAST STAND slams in where the round's banner would
   be, the edges burn gold, FINAL ROUND on the table's middle line, a chip with the rules, the boss's music, a feat on the
   result screen, a line in History, the run's story and the defeat page. Auto pass never ends the round for you.

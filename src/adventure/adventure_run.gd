@@ -1451,10 +1451,6 @@ const NIGHTMARE_RAMP = {"ramp_start": 50, "ramp_per_win": 50}
 # Nightmares apart. Tuned with tools/balance_loop.py `heroics`. The Nightmare row went up with Break the boss. A static var so the sims can try numbers.
 static var HEROICS_ANSWER = {"normal": {"nexus": 20, "power": 10}, "nightmare": {"nexus": 20, "power": 18}}
 
-# What they get on top while your last stand is unspent (src/engine/last_stand.gd), on Balanced only: Power Fantasy's
-# Nightmares have room for it. docs/balance/last_stand_2026-12-22.md
-static var LAST_STAND_ANSWER = {"nexus": 6, "power": 4}
-
 # The answer grows with the powers that count (RunPressure.counted_powers): a champion with all its stars has nearly
 # all of it from the first battle, a brand-new one (no powers yet) meets the same enemies as before and the tougher
 # ones only later in the run.
@@ -1465,8 +1461,7 @@ func heroics_answer() -> Dictionary:
 		return {"nexus": 0, "power": 0}
 	var full = HEROICS_ANSWER["nightmare" if adventure().get("nightmare", false) else "normal"]
 	var share = clampf(RunPressure.counted_powers(self) / HEROICS_FULL_AT, 0.0, 1.0)
-	var spare = LAST_STAND_ANSWER if bool(state["combat"].get("last_stand", false)) and not RunPressure.boosted(self) else {"nexus": 0, "power": 0}
-	return {"nexus": int(round((full["nexus"] + spare["nexus"]) * share)), "power": int(round((full["power"] + spare["power"]) * share))}
+	return {"nexus": int(round(full["nexus"] * share)), "power": int(round(full["power"] * share))}
 
 func enemy_scaling():
 	var tuning = enemy_tuning()

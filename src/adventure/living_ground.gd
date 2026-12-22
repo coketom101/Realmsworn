@@ -2,7 +2,8 @@ extends RefCounted
 # Which battle stops are fought on living ground (src/engine/battlefield.gd: lanes that burn, freeze or flood).
 # About a quarter of battle stops roll one, from the run seed, the floor and the stop id, so it never changes during a
 # run and needs nothing saved; the map and the stop's preview show it. A stop that already has a portent never gets
-# one on top (one thing to think about per battle), so turning portents off leaves more living battlefields.
+# one on top (one thing to think about per battle), so turning portents off leaves more living battlefields. Nor does a
+# stop with a mission (src/adventure/missions.gd).
 # A run gets them only when it started with state["living_ground"] (main.start_adventure, setting "living_ground", the
 # real game or main.ground_live), so tests, tools and sims stay as they were unless they ask (simulate_adventure.gd
 # `ground`). Never in guided runs, event fights, against giant bosses, at the bosses of 1- and 2-star roads or in
@@ -44,7 +45,7 @@ static func for_stop(run, n) -> String:
 	if n.get("enemy", {}).has("battlefield"):
 		var named = str(n["enemy"]["battlefield"])
 		return named if not Battlefield.find(named).is_empty() else ""
-	if Portents.for_stop(run, n) != "" or (n["type"] == "boss" and int(adv.get("difficulty", BOSSES_FROM)) < BOSSES_FROM):
+	if Portents.for_stop(run, n) != "" or not run.mission_for(n).is_empty() or (n["type"] == "boss" and int(adv.get("difficulty", BOSSES_FROM)) < BOSSES_FROM):
 		return ""
 	# MD5, not hash(): neighbouring stop names get neighbouring hashes, which roll alike (portents.gd)
 	var key = "ground|%d|%d|%s|%s" % [int(state.get("seed", 0)), int(state.get("floor", 1)), str(state.get("adventure", "")), str(n.get("id", ""))]

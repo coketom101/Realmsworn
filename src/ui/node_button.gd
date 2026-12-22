@@ -20,6 +20,7 @@ var trial = ""   # "offered" or "taken": a battle trial badge on the upper left 
 const PORTENT_COLOUR = Color("#7fd6ff")
 var ground = []   # the badge of a living battlefield, in the same place: what its lanes do ("fire", "ice", "flood")
 var portent = false   # a blue badge on the lower right: this battle has a portent, a rule both sides play under
+var mission = null   # a Color: a flag in it on the lower right: this battle has a mission (src/adventure/missions.gd), never a portent
 var tier = ""   # "rare" or "epic": a stop tier gem on the lower left of the orb (src/adventure/wayfarers.gd)
 const TIER_COLORS = {"rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0)}
 # What kind of stop it is at a glance (UI overhaul part 3): the ring and the sign of a stop you can't enter yet carry
@@ -179,6 +180,12 @@ func _draw():
 		draw_arc(gat, 9.0, 0, TAU, 20, Color(BattlefieldView.COLOURS[ground[0]], 0.9), 1.5, true)
 		for i in range(3):
 			draw_rect(Rect2(gat + Vector2(-5.5 + i * 4.0, -4.5), Vector2(3.0, 9.0)), BattlefieldView.COLOURS[ground[i % ground.size()]])
+	if mission != null:
+		var mat = c + Vector2(r * 0.76, r * 0.62)
+		draw_circle(mat, 9.5, Color("#10122a"))
+		draw_arc(mat, 9.5, 0, TAU, 28, mission, 1.5, true)
+		draw_line(mat + Vector2(-3.5, 6), mat + Vector2(-3.5, -6), Color(0.95, 0.93, 0.86), 1.5, true)
+		draw_colored_polygon(PackedVector2Array([mat + Vector2(-3, -6), mat + Vector2(6, -3), mat + Vector2(-3, 1)]), mission)
 	var font = UITheme.ui_font(600, 1)
 	if font == null:
 		font = get_theme_default_font()

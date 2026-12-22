@@ -32,7 +32,9 @@ func fx_demo_step(n):
 		62:   # the blow that starts a last stand ("last_stand_falls")
 			land_fatal_blow()
 			ui._refresh()
-		63:   # ... and the attack that wins it
+		63:   # ... and the attack that wins it: nobody blocks, and it is just enough
+			ui.ai_enabled = false
+			ui.game.players[ui.FOE]["nexus"] = 12
 			ui._do({"type": "attack", "player": ui.ME, "attackers": ui.game.board_ids(ui.ME).map(func(uid): return {"attacker": uid})})
 			for i in range(4):
 				if ui.game.phase == "block":

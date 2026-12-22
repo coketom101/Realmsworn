@@ -386,8 +386,9 @@ func _initialize():
 								run.state["combat"]["timing"] = true
 							for k in ["nexus", "power"]:
 								if a.begins_with("timing_%s=" % k):
-									for row in AdventureRun.TIMING_ANSWER.values():
-										row[k] = int(a.get_slice("=", 1))
+									for side in AdventureRun.TIMING_ANSWER.values():
+										for row in side.values():
+											row[k] = int(a.get_slice("=", 1))
 						var cfg = run.encounter_config()
 						if args.has("variety") and typeof(run.state.get("fight")) != TYPE_DICTIONARY:
 							var who = str(run.current_node().get("enemy", {}).get("foe", cfg["enemy"].get("deck", "list")))

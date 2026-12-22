@@ -168,7 +168,8 @@ func test_the_off_switch_and_what_a_battle_keeps():
 	check(run.encounter_config()["player"]["timing"] == Heroics.data()["timing"], "the numbers of heroics.json")
 	# the enemies' answer only where it is on, and never against a champion with no powers yet
 	var kept = AdventureRun.TIMING_ANSWER
-	AdventureRun.TIMING_ANSWER = {"normal": {"nexus": 50, "power": 20}, "nightmare": {"nexus": 0, "power": 0}}
+	var row = {"normal": {"nexus": 50, "power": 20}, "nightmare": {"nexus": 0, "power": 0}}
+	AdventureRun.TIMING_ANSWER = {"boosted": row, "balanced": row}
 	run.state["powers"] = []
 	check(run.heroics_answer() == {"nexus": 0, "power": 0}, "a new champion meets the same enemies as before")
 	for id in ui.db.powers:
@@ -178,4 +179,12 @@ func test_the_off_switch_and_what_a_battle_keeps():
 	run.state["combat"]["timing"] = false
 	check(with_it["nexus"] > 0 and run.heroics_answer() == {"nexus": 0, "power": 0}, "tougher later in the run, only where it is on: %s" % [with_it])
 	AdventureRun.TIMING_ANSWER = kept
+	# on boosted power (Power Fantasy, the default) the answer is Nexus only; on Balanced their strength grows too
+	run.state["combat"]["timing"] = true
+	run.state["start_powers"] = 12   # boosted power counts what the run was offered
+	run.state["combat"]["power_fantasy"] = "base:power_story"
+	var boosted = run.heroics_answer()
+	run.state["combat"]["power_fantasy"] = "base:power_normal"
+	var balanced = run.heroics_answer()
+	check(boosted["nexus"] > 0 and boosted["power"] == 0 and balanced["nexus"] > 0 and balanced["power"] > 0, "boosted %s, balanced %s" % [boosted, balanced])
 	completed = true

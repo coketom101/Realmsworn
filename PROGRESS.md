@@ -5707,7 +5707,8 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
   started with; also in Play local against the bot. Not in lessons, the guided adventure or puzzles, nor with battle
   effects off or instant enemy turns. A help line shows until four taps were in time; after five fights without one tap a
   notice says where to switch it off.
-- The enemies' answer is AdventureRun.TIMING_ANSWER (docs/balance/perfect_timing_2026-12-22.md). Sims: `timing`,
+- The enemies' answer is AdventureRun.TIMING_ANSWER, Nexus only on Power Fantasy and above, Nexus and strength on
+  Balanced (docs/balance/perfect_timing_2026-12-22.md). Sims: `timing`,
   `timing=<perfect>,<good>`.
 - Tests: tests/suites/perfect_timing.gd; real presses in the running game: tools/timing_check.gd (PC, phone sideways and
   upright). Scenarios `timing`, `timing_guard`.

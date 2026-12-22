@@ -14,10 +14,20 @@ also carry a fitting treasure (`tools/balance_loop.py`).
 | Ashen Road, level 1, no stars (96 runs) | 82.3% | | 90.6% | 82.3% |
 | Ashen Road, max stars (144 runs) | 95.8% | | 97.9% | |
 
+The table is for Balanced. On Power Fantasy (the default, `power=story enemy=weaker`) the answer is Nexus only, as the
+balance pass after the overhaul found that enemy strength is what costs wins there and Nexus hardly any. 100 champions, one
+Nightmare 8 run each with max stars, `bonds treasure=fit spread heroics`:
+
+| Power Fantasy, Nightmare 8, max stars | won |
+|---|---|
+| off | 43% |
+| taps, enemies Nexus +4% (used) | 51% |
+| on, never taps, enemies Nexus +4% | 42% |
+
 - The answer (`AdventureRun.TIMING_ANSWER`) is only in battles that started with timing on, and grows with the powers that
   count for the run like the one for Ultimates: a brand-new champion meets the same enemies as before.
 - It takes back about half of what middling taps gain on the Nightmare. Someone who leaves it on and never taps has harder
-  Nightmares; the game points out the off switch after five fights without a tap.
+  Nightmares on Balanced, and about the same ones on Power Fantasy; the game points out the off switch after five fights without a tap.
 - 96 runs are good to about 8 points either way; the runs share their seeds, so the columns compare better than that.
-- Most of these numbers are above their target ranges with timing off as well. That is the wider balance work after the
+- Most of the Balanced numbers are above their target ranges with timing off as well, and Power Fantasy's Nightmare is low. That is the wider balance work after the
   overhaul, not changed here.

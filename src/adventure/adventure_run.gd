@@ -1455,14 +1455,16 @@ static var HEROICS_ANSWER = {"normal": {"nexus": 20, "power": 10}, "nightmare": 
 const HEROICS_FULL_AT = 6.0
 
 # Perfect timing (src/engine/timing.gd) has an answer of its own in battles that have it on, added to the one above. It
-# is about half of what a middling player's taps are worth, so tapping always pays.
-static var TIMING_ANSWER = {"normal": {"nexus": 4, "power": 2}, "nightmare": {"nexus": 4, "power": 2}}
+# is about half of what a middling player's taps are worth, so tapping always pays. On boosted power (RunPressure.boosted:
+# Power Fantasy, the default, and above) it is Nexus only: enemy strength costs far more wins there than Nexus does.
+static var TIMING_ANSWER = {"boosted": {"normal": {"nexus": 4, "power": 0}, "nightmare": {"nexus": 4, "power": 0}},
+	"balanced": {"normal": {"nexus": 4, "power": 2}, "nightmare": {"nexus": 4, "power": 2}}}
 
 func heroics_answer() -> Dictionary:
 	var out = {"nexus": 0, "power": 0}
 	var row = "nightmare" if adventure().get("nightmare", false) else "normal"
 	var share = clampf(RunPressure.counted_powers(self) / HEROICS_FULL_AT, 0.0, 1.0)
-	for part in [["heroics", HEROICS_ANSWER], ["timing", TIMING_ANSWER]]:
+	for part in [["heroics", HEROICS_ANSWER], ["timing", TIMING_ANSWER["boosted" if RunPressure.boosted(self) else "balanced"]]]:
 		if bool(state.get("combat", {}).get(part[0], false)):
 			for k in out:
 				out[k] += int(round(part[1][row][k] * share))

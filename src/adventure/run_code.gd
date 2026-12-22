@@ -27,7 +27,7 @@ const SettingsModel = preload("res://src/ui/settings_model.gd")
 
 const VERSION = 2
 # Byte 15: run features that are rolled from the run seed and can be turned off in Settings. A new one takes the next
-# free bit and its key goes in for_run, lines and main's start (bit 1 is kept for the map Hunter).
+# free bit and its key goes in for_run, lines and main's start (the value 1 is kept for the map Hunter).
 const FLAGS = {"portents": 2}
 const ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
 const OFFERS = ["wild", "mixed", "focused"]

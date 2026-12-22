@@ -5579,3 +5579,20 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
   pictures come from tools/art/gilded_icons.py.
 - Shots: gilded, gilded_empty, gilded_reward, gilded_shop, golden_map, golden_preview, golden_combat, golden_fled (all in
   scroll_check). tools/battle_fit_check.gd takes `golden`. Tests: tests/suites/gilded.gd.
+
+## Grudge foes (2026-12-22, Thomas picked "Build the top four" of the spice ideas)
+- The elite or boss that ends a run keeps a grudge (at most three kept) and comes back in a later run of any champion:
+  about half of the fitting runs, surely after two without it, never on a road far easier than its own and never before
+  a new player's second win. Rules in src/adventure/grudges.gd; no UI there.
+- On another road it takes the place of a normal battle as an elite. On its own road its own stop carries the grudge, so
+  you never meet it twice; a boss stays a boss there, with its guard, Ultimate and second phase.
+- It earns a title ("Bane of Veyra", "Twice Victorious", "the Unbeaten"), takes the rarest power you gained in the run it
+  beat (two at most), has 15% more Nexus per win after the first, and speaks lines that name you and the power.
+- Beating it pays one of eight trophy relics (content/base/relics/grudge_trophies.json, relic field `trophy`; nothing else
+  offers them) and settles the grudge; the champion's Record tab counts them. Their pictures are copies of existing boss
+  phase paintings, so this cost no art money.
+- Where you see it: red double ring and claw mark on the map (always through fog), stop preview (what it took: TAKEN FROM
+  YOU), its title on its painting in battle, the GRUDGE line first on the end page of a lost run.
+- Setting "Grudge foes" (Gameplay, on). Runs from a run code, the guided adventure and chained worlds have none.
+- Shots: grudge_lost, grudge_map, grudge_preview, grudge_battle, grudge_boss, grudge_settled. Tests:
+  tests/suites/grudge_foes.gd. Sims: `grudge=elite|boss|home[:wins]`, docs/balance/grudge_foes_2026-12-22.md.

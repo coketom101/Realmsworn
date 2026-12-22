@@ -26,6 +26,8 @@ const KIND_COLORS = {"battle": Color("#d98a86"), "elite": Color("#f0985a"), "bos
 	"healer": Color("#74d69c"), "event": Color("#c39bf0"), "relic": Color("#6fd0d8"), "item": Color("#6fd0d8"), "gold": Color("#e6c36a")}
 var golden = false   # a golden foe waits here (src/adventure/gilded.gd): gold rings and glints round the orb
 const GOLDEN = Color("#ffd264")
+var grudge = false   # a grudge foe waits here (src/adventure/grudges.gd): a red double ring and three claw marks
+const GRUDGE_COLOR = Color("#ff7a6a")
 var caption_above = false   # the caption goes over the orb (stars in the upper half of the constellation)
 var selected = false        # a white ring: the star whose details are showing
 
@@ -110,6 +112,15 @@ func _draw():
 				p + Vector2(-g * 0.3, -g * 0.3)]), Color(1.0, 0.96, 0.8, 0.95))
 	if selected:
 		draw_arc(c, r + 5, 0, TAU, 48, Color(1, 1, 1, 0.9), 2.0, true)
+	if grudge:
+		var a = 0.95 if state != "locked" else 0.6
+		draw_arc(c, r + 3, 0, TAU, 48, Color(GRUDGE_COLOR, a), 2.0, true)
+		draw_arc(c, r + 7, 0, TAU, 48, Color(GRUDGE_COLOR, a * 0.5), 1.0, true)
+		var cat = c + Vector2(0, (r + 4) * (1.0 if caption_above else -1.0))   # the free side: the corners hold other badges
+		draw_circle(cat, 8.0, Color("#2a0a08"))
+		for k in range(3):
+			var x = (k - 1) * 3.6
+			draw_line(cat + Vector2(x - 2.0, -5.0), cat + Vector2(x + 2.0, 5.0), Color(GRUDGE_COLOR, a), 1.6, true)
 	if picture == null:
 		_glyph(c, r * 0.5, ink)
 	if TIER_COLORS.has(tier):

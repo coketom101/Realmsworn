@@ -42,6 +42,7 @@ const KeyBindings = preload("res://src/ui/key_bindings.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const HudWidgets = preload("res://src/ui/hud_widgets.gd")
 const BossLines = preload("res://src/content/boss_lines.gd")
+const Grudges = preload("res://src/adventure/grudges.gd")
 const SpeechBubble = preload("res://src/ui/speech_bubble.gd")
 const ChampionLines = preload("res://src/content/champion_lines.gd")
 const PackManager = preload("res://src/packs/pack_manager.gd")
@@ -564,6 +565,7 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 	else:
 		run.start(adventure_id, who, seed_value)
 	run.set_stories(stories_on() if pending_code.is_empty() else bool(pending_code.get("stories", false)))   # story events (src/adventure/stories.gd); a shared run keeps the sharer's
+	_place_grudge()
 	run.set_portents(portents_on() if pending_code.is_empty() else bool(pending_code.get("portents", false)))   # portents (src/adventure/portents.gd); a shared run keeps the sharer's
 	run.set_gilded(gilded_on() and pending_code.is_empty())   # gilded cards and golden foes (src/adventure/gilded.gd)
 	_pay_curses()
@@ -750,6 +752,7 @@ func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):
 		run.start(built["adventure"], who, built["seed"], {}, [], kind, built["opts"])
 	run.state["mode_id"] = mode_id
 	run.set_stories(stories_on() if pending_code.is_empty() else bool(pending_code.get("stories", false)))   # story events (src/adventure/stories.gd); a shared run keeps the sharer's
+	_place_grudge()
 	run.set_portents(portents_on() if pending_code.is_empty() else bool(pending_code.get("portents", false)))   # portents (src/adventure/portents.gd); a shared run keeps the sharer's
 	run.set_gilded(gilded_on() and pending_code.is_empty())   # gilded cards and golden foes (src/adventure/gilded.gd)
 	_pay_curses()
@@ -1040,6 +1043,12 @@ func _apply_run_result():
 		save_run()
 		return
 	run.state["result"] = progression.apply_run(run.state)
+	var settled = Grudges.settle(profile, run.state, local_now())   # a grudge beaten in this run (src/adventure/grudges.gd)
+	if not settled.is_empty():
+		run.state["result"]["grudge_settled"] = settled
+	var grudge = Grudges.record(profile, db, run.state, local_now()) if grudges_on() else {}
+	if not grudge.is_empty():
+		run.state["result"]["grudge"] = Grudges.summary(grudge)
 	var g = goals.record_run(run.state, run.state["result"].get("levels", []).size(), local_now())
 	run.state["result"]["quests_done"] = g["quests_done"]
 	run.state["result"]["quests_near"] = g["quests_near"]
@@ -1329,6 +1338,18 @@ func heroics_on() -> bool:
 	if not (owns_window() if heroics_live == null else bool(heroics_live)):
 		return false
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "heroics"))
+
+# Grudge foes (src/adventure/grudges.gd, setting "grudge_foes"): the elite or boss that ended a run comes back in a
+# later one. Like story events, only the real game (or a test/tool that sets grudges_live) records and places them.
+var grudges_live = null
+func grudges_on() -> bool:
+	if not (owns_window() if grudges_live == null else bool(grudges_live)):
+		return false
+	return profile != null and not profile.get("sandbox", false) and bool(SettingsModel.value(profile.get("settings", {}), "grudge_foes"))
+
+func _place_grudge():
+	if run != null and pending_code.is_empty() and grudges_on():   # a shared run code never meets your grudges
+		Grudges.at_start(profile, run, func(id): return progression.owned(id) > 0)
 
 func girlfriend_on() -> bool:
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "girlfriend_mode"))

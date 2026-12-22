@@ -27,6 +27,10 @@ extends SceneTree
 # "bonds" turns Deck Bonds on (the game's default setting); with "rounds" it prints the bond tiers runs ended with
 # ("bond tier <bond> <tier> <runs>") and battles lost per stop type ("lost kind <type> <n>").
 # "portents" turns Portents on (the game's default setting; src/adventure/portents.gd).
+# grudge=elite|boss|home[:wins] puts a grudge foe (src/adventure/grudges.gd) on every map: an elite or the final boss of
+# this road that ended `wins` runs before (default 1), holding an epic universal power for each win (at most two). It
+# stands in for a normal battle, as on another road; home = the final boss itself carries the grudge. Its battles count
+# as stop type "grudge" in the "rounds" and "lost kind" lines, so they compare with the normal elites and bosses.
 # "spread" gives every champion its own run seeds (maps, foes and rolls differ per champion; see run_seed).
 # route=safe|greedy|smart walks the map by stop type instead of at random (does the route matter?).
 # "variety" prints per stop type how many battles were against an enemy (foe or enemy deck) already met earlier in the
@@ -50,6 +54,7 @@ const TreasureLevels = preload("res://src/progression/treasure_levels.gd")
 const RunExtras = preload("res://src/adventure/run_extras.gd")
 const DeckBonds = preload("res://src/content/deck_bonds.gd")
 const Ascent = preload("res://src/adventure/ascent.gd")
+const Grudges = preload("res://src/adventure/grudges.gd")
 
 func _initialize():
 	var args = OS.get_cmdline_user_args()
@@ -290,6 +295,9 @@ func _initialize():
 				run.set_stories(true)   # story events and road moments (src/adventure/stories.gd)
 			if args.has("portents"):
 				run.set_portents(true)   # a rule both sides play under in about a third of battles (src/adventure/portents.gd)
+			for a in args:
+				if a.begins_with("grudge="):
+					_add_grudge(run, a.substr(7))
 			if args.has("noloot"):
 				run.state["boss_loot"] = false
 			if seed_value == 1 and run.heat() > 0 and deck == champs[0]:
@@ -431,7 +439,7 @@ func _initialize():
 						else:
 							if g.winner != 0:
 								lost_battles += 1
-								var lk = str(run.current_node().get("type", "?"))
+								var lk = _kind_of(run.current_node())
 								lost_kinds[lk] = int(lost_kinds.get(lk, 0)) + 1
 								var ls = "%s/%s" % [lk, str(run.state["node"])]
 								lost_stops[ls] = int(lost_stops.get(ls, 0)) + 1
@@ -444,7 +452,7 @@ func _initialize():
 									for line in g.log_lines:
 										print("    | " + str(line))
 							if g.winner == 0:
-								var kind_key = str(run.current_node().get("type", "?"))
+								var kind_key = _kind_of(run.current_node())
 								var rs = round_stats.get(kind_key, {"n": 0, "rounds": 0, "nexus": 0, "max": 0, "short": 0, "long": 0, "lost": 0, "drag": 0})
 								rs["n"] += 1
 								rs["drag"] = int(rs.get("drag", 0)) + (1 if g.round_num >= 11 else 0)
@@ -659,3 +667,34 @@ func _passive_action(g, p) -> Dictionary:
 			if a.get("type", "") == kind:
 				return a
 	return acts[0] if not acts.is_empty() else {"type": "pass", "player": p}
+
+# The stop type a battle counts as: grudge stops are elites, counted on their own.
+func _kind_of(n) -> String:
+	return "grudge" if n.has("grudge") else str(n.get("type", "?"))
+
+# grudge=elite|boss|home[:wins]: one of this road's own elites (or its final boss) comes back as a grudge foe.
+func _add_grudge(run, spec: String):
+	var home = spec.begins_with("home")
+	var kind = "boss" if home else spec.get_slice(":", 0)
+	var wins = max(1, int(spec.get_slice(":", 1))) if spec.contains(":") else 1
+	var salt = int(run.state.get("seed", 0))
+	var stops = run.adventure()["nodes"].filter(func(n): return str(n.get("type", "")) == kind and not n.has("secret"))
+	if kind == "boss":
+		stops = stops.filter(func(n): return run.is_final_boss(n))
+	if stops.is_empty():
+		return
+	var stop = stops[-1] if kind == "boss" else stops[abs(hash("%d|sim_grudge" % salt)) % stops.size()]
+	var g = Grudges.candidate(run, stop)
+	if g.is_empty():
+		return
+	var pool = run.db.powers.keys().filter(func(id): return run.db.powers[id].get("universal", false) and str(run.db.powers[id].get("rarity", "")) == "epic" \
+		and Grudges.stolen_power(run.db, {"powers": [id]}, []) == id)
+	pool.sort()
+	if not home:
+		g["name"] += " Abroad"   # no stop of this road is its own, so it takes a normal one
+	g["wins"] = wins
+	g["beat"] = []
+	g["stolen"] = []
+	for i in range(min(wins, Grudges.MAX_STOLEN)):
+		g["stolen"].append(pool[abs(hash("%d|sim_stolen|%d" % [salt, i])) % pool.size()])
+	Grudges.place(run, g, "")

@@ -1,5 +1,6 @@
 extends RefCounted
 const WinMarks = preload("res://src/progression/win_marks.gd")
+const Grudges = preload("res://src/adventure/grudges.gd")
 const KeyBindings = preload("res://src/ui/key_bindings.gd")
 const CardLibrary = preload("res://src/content/card_library.gd")
 # Main menu, adventure selection, champion collection (levels, rewards, relic loadouts) and single battles.
@@ -1907,6 +1908,9 @@ func _record_tab(body, id):
 	_record_tile(tiles, "%d%%" % st["win_rate"], "WIN RATE", UITheme.GOLD_BRIGHT)
 	_record_tile(tiles, str(st["cleared"]), "ADVENTURES CLEARED", UITheme.GOLD_BRIGHT)
 	_record_tile(tiles, str(st["nightmare_clears"]), "NIGHTMARE CLEARS", Color("#e07a7a"))
+	var settled = Grudges.settled_by(ui.profile, id)   # grudge foes this champion beat (src/adventure/grudges.gd)
+	if settled > 0:
+		_record_tile(tiles, str(settled), "GRUDGES SETTLED", Grudges.COLOR)
 	UITheme.caption(ui._add_label(body, "BEST ADVENTURE", 13))
 	if st["best"].is_empty():
 		ui._add_label(body, "No adventure won yet.", 14, UITheme.DIM).name = "RecordBest"

@@ -310,6 +310,69 @@ func _guided_codex_shot(scenario):
 				"codex_beyond":
 					cs.toggle("sets", "beyond")
 
+# Grudge foes (src/adventure/grudges.gd): grudge_lost (the end page of the run an elite ended), then the run it comes
+# back in: grudge_map, grudge_preview, grudge_battle (its first line), grudge_boss (a boss on its own road) and grudge_settled (the end page after beating it).
+func _grudge_shot(scenario):
+	ui.grudges_live = true
+	ui.profile["grudges"] = []
+	ui.saves.delete_run(ui.PROFILE)
+	ui.start_adventure("base:adv_ashen_road", "base:champ_veyra", 81)
+	var elite = ui.run.adventure()["nodes"].filter(func(n): return n["type"] == "elite" and not n.has("secret"))[0]
+	for id in ui.db.powers:   # a power gained on the way, for the foe to take
+		if str(ui.db.powers[id].get("rarity", "")) == "epic" and Main.Grudges.stolen_power(ui.db, {"powers": [id]}, []) == id:
+			ui.run.state["powers"].append(id)
+			break
+	_grudge_fight(elite["id"], 1)
+	ui.run.state["xp_seen"] = true
+	ui.show_run()
+	if scenario == "grudge_lost":
+		return
+	ui.saves.delete_run(ui.PROFILE)
+	ui.run = null
+	ui.profile["grudges"][0]["waited"] = 9   # surely comes back
+	if scenario == "grudge_boss":   # on its own road: the final boss carries the grudge
+		ui.heroics_live = true   # with its guard and Ultimate
+		ui.profile["grudges"][0]["name"] = str(ui.db.adventures["base:adv_ashen_road"]["nodes"].filter(func(n): return n["type"] == "boss" and n.get("next", []).is_empty() and not n.has("secret"))[0]["name"]).get_slice(",", 0)
+	else:
+		ui.profile["grudges"][0]["name"] = "Old Clockkeeper"   # from another road
+	ui.start_adventure("base:adv_ashen_road", "base:champ_veyra", 91)
+	var stop = ui.run.state["grudge"]["stop"]
+	if scenario == "grudge_map" or scenario == "grudge_preview":
+		for n in ui.run.adventure()["nodes"]:   # one stop before it, so it is in view
+			if (n.get("next", []) as Array).has(stop):
+				ui.run.state["position"] = n["id"]
+		ui.run.state["status"] = "map"
+		ui.show_run()
+		if scenario == "grudge_preview":
+			ui.adventure_ui.open_stop_preview(stop)
+	elif scenario == "grudge_battle" or scenario == "grudge_boss":
+		for n in ui.run.adventure()["nodes"]:
+			if (n.get("next", []) as Array).has(stop):
+				ui.run.state["position"] = n["id"]
+		ui.run.state["status"] = "map"
+		ui.run.enter(stop)
+		ui.start_run_battle()
+		if ui.intro_node != null and is_instance_valid(ui.intro_node):   # (the shot skips the VS intro)
+			ui.intro_node.queue_free()
+			ui.intro_node = null
+		for p in [ui.ME, ui.FOE]:
+			if ui.game.phase == "mulligan":
+				ui.game.apply({"type": "mulligan", "player": p, "indices": []})
+		ui._refresh()
+	else:
+		_grudge_fight(stop, 0)
+		ui.run.state["status"] = "won"
+		ui.run.state["xp_seen"] = true
+		ui.show_run()
+
+# The battle at a stop ends at once: winner 0 = you, 1 = the foe.
+func _grudge_fight(stop, winner):
+	ui.run.state["node"] = stop
+	ui.run.state["status"] = "combat"
+	ui.run.state["combat"] = {"seed": 1, "history": []}
+	ui.run.state["revives"] = 0
+	ui.run.finish_combat(winner, 12 if winner == 0 else 0)
+
 func screenshot_setup(scenario):
 	if scenario.begins_with("settings_"):   # settings_display, settings_accessibility, ...: one Settings tab
 		ui.menus.show_settings()
@@ -356,6 +419,9 @@ func screenshot_setup(scenario):
 							ui.game.fx.append({"t": "play", "p": ui.ME, "card": str(ui.db.champions["base:champ_veyra"]["card"]), "type": "unit"})
 							ui._refresh()
 						return
+		return
+	if scenario.begins_with("grudge_"):
+		_grudge_shot(scenario)
 		return
 	if scenario == "ultimate_grows":   # after a mid-boss: what your Ultimate gains (src/engine/heroics.gd upgrades)
 		ui.saves.delete_run(ui.PROFILE)

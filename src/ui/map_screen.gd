@@ -5,6 +5,7 @@ extends RefCounted
 # use and forwards its calls here. `host` is the AdventureScreens (its vars stay there: map_token, map_centers,
 # token_walking, last_walk ...), `ui` the running main.gd; AdventureScreens' constants are read as Host.<NAME>.
 const Host = preload("res://src/ui/adventure_screens.gd")
+const Grudges = preload("res://src/adventure/grudges.gd")
 const AdventureFeel = preload("res://src/ui/adventure_feel.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const CardView = preload("res://src/ui/card_view.gd")
@@ -150,6 +151,7 @@ func show_map():
 			b.mark = host.db().ability_source(fx)["name"]
 		b.tier = host.run().stop_tier(n)
 		b.golden = state != "done" and Host.Gilded.is_golden(host.run(), n)   # a golden foe (src/adventure/gilded.gd)
+		b.grudge = typeof(n.get("grudge")) == TYPE_DICTIONARY and state != "done"   # a red claw mark (grudge foes)
 		if state == "open" and host.run().trial_for(n) != "":
 			b.trial = "taken" if host.run().trial_taken(n) else "offered"   # an amber trial badge (battle trials)
 		if state != "done" and host.run().portent_for(n) != "":
@@ -253,6 +255,8 @@ func _map_hud(pan):
 
 # Map caption of a stop: a boss with more stops after it is a mid-boss; item stops for champions say so.
 func node_label(n):
+	if typeof(n.get("grudge")) == TYPE_DICTIONARY:   # src/adventure/grudges.gd
+		return "Grudge boss" if n["type"] == "boss" else "Grudge"
 	if host.run().is_midboss(n):
 		return "Mid-boss"
 	if n["type"] == "item" and n.get("reward", {}).get("target", "") == "champion":
@@ -264,6 +268,8 @@ func node_details(n, drawn = false):
 	var lines = ["%s: %s" % [host.node_label(n), n.get("name", "")]]
 	if n.get("description", "") != "":
 		lines.append(n["description"])
+	if typeof(n.get("grudge")) == TYPE_DICTIONARY and not drawn:
+		lines.append(Grudges.brief(host.db(), n["grudge"]))
 	if n["type"] in ["encounter", "elite", "boss"]:
 		var foe = host.run().foes().playable(n["enemy"])
 		var deck_name = host.db().decks[foe["deck"]]["name"] if foe.has("deck") and host.db().decks.has(foe["deck"]) else "custom deck"

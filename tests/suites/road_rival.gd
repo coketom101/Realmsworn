@@ -266,6 +266,7 @@ func test_the_duel_before_the_boss():
 	check(run.state["status"] == "map" and run.state["position"] == stood and rv["beaten"], "you stand before the boss again")
 	check(run.state["nexus"] > 5, "with some Nexus health back")
 	check(not RoadRival.active(run.state) and RoadRival.stop_text(run, run.node(boss)) == "", "nobody bars the way now")
+	check(run.state["story"].any(func(n): return n["k"] == "rival" and n["w"]["foe"] == rv["name"] and n["w"]["how"] != ""), "the run's story keeps the duel")
 	check(run.enter(boss) and run.state["node"] == boss, "the boss is next")
 	completed = true
 

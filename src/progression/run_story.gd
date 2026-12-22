@@ -21,6 +21,7 @@ extends RefCounted
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const RegionArt = preload("res://src/content/region_art.gd")
 const RunRecap = preload("res://src/progression/run_recap.gd")
+const Battlefield = preload("res://src/engine/battlefield.gd")
 
 const MAX_SCENES = 7
 const MAX_NOTES = 60
@@ -40,6 +41,7 @@ const KINDS = {
 	"secret_boss": {"tag": "SECRET BOSS", "title": "{foe}", "text": "You found what the road was hiding, and beat it.", "weight": 78, "icon": "star", "tint": "#c79bff"},
 	"grudge": {"tag": "GRUDGE SETTLED", "title": "{foe}", "text": "It ended an earlier run of yours. Not this one.", "weight": 74, "icon": "sword", "tint": "#ff7a5a"},
 	"recruit": {"tag": "AN ENEMY JOINS", "title": "{name}", "text": "Beaten by you, then won over: it left its captain to fight for you.", "weight": 62, "icon": "unit", "tint": "#8fe0a8"},
+	"rival": {"tag": "RIVAL BEATEN", "title": "{foe}", "text": "{how}", "weight": 68, "icon": "sword", "tint": "#a9c2ff"},
 	"revive": {"tag": "BACK FROM DEFEAT", "title": "{foe}", "text": "It beat you once. You got up and went again.", "weight": 66, "icon": "revive", "tint": "#f08ab8"},
 	"hunter": {"tag": "THE HUNTER", "title": "{foe}", "text": "{how}", "weight": 64, "icon": "sword", "tint": "#e08a5a"},
 	"treasure": {"tag": "TREASURE WON", "title": "{name}", "text": "Yours for good, in the Treasure Vault.", "weight": 58, "icon": "gem", "tint": GOLD},
@@ -56,6 +58,7 @@ const KINDS = {
 	"other_win": {"tag": "ANOTHER WAY TO WIN", "title": "{foe}", "text": "{how}", "weight": 48, "icon": "spark", "tint": "#9fb8e8"},
 	"guard": {"tag": "GUARD BROKEN", "title": "{foe}", "text": "You broke its guard {times} and left it wide open.", "weight": 42, "icon": "shield", "tint": "#ffb85a"},
 	"ultimate": {"tag": "ULTIMATE", "title": "{name}", "text": "Unleashed {times} on this road.", "weight": 31, "icon": "spark", "tint": "#80c8ff"},
+	"ground": {"tag": "LIVING GROUND", "title": "{name}", "text": "{foe} fell where the lanes {did}.", "weight": 33, "icon": "spark", "tint": "#7fd8c8"},
 	"timing": {"tag": "PERFECT TIMING", "title": "{foe}", "text": "{times} in this fight your tap landed at the perfect moment.", "weight": 30, "icon": "spark", "tint": GOLD},
 	"levels": {"tag": "LEVEL UP", "title": "{name}", "text": "Your champions levelled up {times} along the way.", "weight": 28, "icon": "level", "tint": GOLD},
 	"star_card": {"tag": "STAR CARD", "title": "{name}", "text": "Played {times}, more than any other card.", "weight": 26, "icon": "card", "tint": "#a8c4ff"},
@@ -305,6 +308,7 @@ static func _from_battles(state, list: Array, db) -> Array:
 	var clean = -1
 	var fast = -1
 	var timed = -1
+	var ground = -1
 	for i in range(list.size()):
 		var b = list[i]
 		var won = b.get("won", false)
@@ -315,6 +319,8 @@ static func _from_battles(state, list: Array, db) -> Array:
 			out.append(_scene("giant", {"foe": b["name"], "parts": _times(int(b.get("parts", 0)), "part", "parts")}, _foe_pic(b), i + 1))
 		elif won and int(b.get("breaks", 0)) > 0:
 			out.append(_scene("guard", {"foe": b["name"], "times": _count_word(int(b["breaks"]))}, _foe_pic(b), i + 1))
+		if won and str(b.get("ground", "")) != "" and (ground < 0 or hardship(list, i) > hardship(list, ground)):
+			ground = i
 		if int(b.get("perfects", 0)) >= PERFECT_FIGHT and (timed < 0 or int(b["perfects"]) > int(list[timed]["perfects"])):
 			timed = i
 		if int(b.get("ults", 0)) > 0:
@@ -335,6 +341,12 @@ static func _from_battles(state, list: Array, db) -> Array:
 	if ults > 0:
 		var card = str(ult.get("ult_card", ""))
 		out.append(_scene("ultimate", {"name": str(ult.get("ult", "Ultimate")), "times": _count_word(ults)}, "card:" + card if db.cards.has(card) else "", ult_at))
+	if ground >= 0:   # the hardest battle won on a living battlefield (src/engine/battlefield.gd)
+		var place = Battlefield.find(str(list[ground]["ground"]))
+		var did = Battlefield.kinds_of(place.get("rows", [])).map(func(kind): return {"fire": "burned", "ice": "froze", "flood": "flooded"}[kind])
+		if not did.is_empty():
+			out.append(_scene("ground", {"name": place["name"], "foe": list[ground]["name"], "did": did[0] if did.size() == 1 else ", ".join(PackedStringArray(did.slice(0, -1))) + " and " + did[-1]},
+				_foe_pic(list[ground]), ground + 1))
 	if timed >= 0:   # the fight with the most perfect taps (src/engine/timing.gd)
 		out.append(_scene("timing", {"foe": list[timed]["name"], "times": _count_word(int(list[timed]["perfects"]))}, _foe_pic(list[timed]), timed + 1))
 	if form != "":

@@ -98,6 +98,22 @@ func test_perfect_timing_and_ultimates_have_scenes():
 	check(_one(RunStory._from_battles({}, [_battle("A", {"perfects": 2})], db), "timing").is_empty(), "a tap or two is no scene")
 	completed = true
 
+func test_living_ground_and_the_rival_have_scenes():
+	var g = make_game()
+	check(not RunRecap.battle_summary(g, 0, "A", "normal").has("ground"), "plain ground is not noted")
+	g.field = {"id": "wildfire"}
+	check(RunRecap.battle_summary(g, 0, "A", "normal")["ground"] == "wildfire", "a battle keeps its living ground")
+	var list = [_battle("A", {"ground": "wildfire"}), _battle("B", {"ground": "broken_elements", "taken": 15, "low": 3, "left": 5}), _battle("C", {"ground": "thin_ice", "won": false})]
+	var s = _one(RunStory._from_battles({}, list, db), "ground")
+	check(s.get("title", "") == "Broken Elements" and s["text"] == "B fell where the lanes burned, froze and flooded." and s["at"] == 2, "the hardest one won: " + str(s))
+	s = _one(RunStory._from_battles({}, [_battle("A", {"ground": "wildfire"})], db), "ground")
+	check(s["text"] == "A fell where the lanes burned.", "one kind of ground: " + str(s))
+	check(_one(RunStory._from_battles({}, [_battle("A", {"ground": "gone"})], db), "ground").is_empty(), "a battlefield that no longer exists tells nothing")
+	var st = _state([_battle("Hounds"), _battle("Kaito, the Iron Fist", {"type": "elite"}), _battle("Boss", {"type": "boss", "low": 2, "taken": 18, "left": 2})])
+	RunStory.note(st, "rival", {"foe": "Kaito, the Iron Fist", "how": "Took 4 things."})
+	check(_one(RunStory.moments(st, db), "rival").get("title", "") == "Kaito, the Iron Fist", "a rival beaten")
+	completed = true
+
 func test_giants_and_recruits_have_scenes():
 	var giant = _battle("Hrimnar", {"type": "miniboss", "pic": "giant:hrimnar", "parts": 2})
 	var st = _state([giant, _battle("Boss", {"type": "boss", "low": 2, "taken": 18, "left": 2})])

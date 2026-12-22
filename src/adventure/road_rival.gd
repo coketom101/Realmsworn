@@ -23,6 +23,7 @@ const Foes = preload("res://src/adventure/foes.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
 const Oaths = preload("res://src/adventure/oaths.gd")
 const Rng = preload("res://src/engine/rng.gd")
+const RunStory = preload("res://src/progression/run_story.gd")   # moments for the run's end page
 
 const ID = "~rival"
 const POOL = "rival_haul"      # named reward pool: the powers they carry (AdventureRun._pool)
@@ -429,6 +430,9 @@ static func begin_fight(run):
 # The duel and its reward are done: back on the map, with the last boss next.
 static func finish(run):
 	var state = run.state
+	var carried = state["rival"]["haul"].size()
+	RunStory.note(state, "rival", {"foe": str(state["rival"]["name"]), "how": "Raced you down the whole road and lost the duel at its end." if carried < 2 else
+		"Took %d things from this road, brought them all to the duel, and lost." % carried})
 	state["rival"]["beaten"] = true
 	state["rivals_beaten"] = state.get("rivals_beaten", []) + [str(state["rival"]["champion"])]
 	var got = run.heal_nexus(int(ceil(float(state["max_nexus"]) * HEAL_PERCENT / 100.0)))

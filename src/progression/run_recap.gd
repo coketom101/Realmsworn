@@ -25,6 +25,8 @@ static func battle_summary(game, me, name, node_type = "", power = "") -> Dictio
 		"foe_left": max(0, int(foe["nexus"])), "foe_max": int(foe["max_nexus"]), "foe": foe_card(game, 1 - me)}
 	if out["won"]:   # how it was won, when not through the Nexus (src/progression/run_story.gd)
 		out["how"] = "fled" if game.fled else ("nexus" if int(foe["nexus"]) <= 0 else ("deck" if foe.get("decked", false) else "rule"))
+	if game.field.has("id"):   # a living battlefield (src/engine/battlefield.gd)
+		out["ground"] = str(game.field["id"])
 	if game.tale != null:   # round by round (src/engine/battle_tale.gd)
 		out["low"] = game.tale.low[me]
 		out["turn"] = game.tale.best_round(game, me)

@@ -275,6 +275,7 @@ func test_the_board_page():
 	ui.menus.adventure_setup().set_out("", Bounties.mode_id(), "base:champ_veyra")
 	check(ui.run != null and Bounties.is_hunt(ui.run) and Bounties.hunt(ui.run)["tool"] == left[1], "and the hunt is on with the chosen tool")
 	check(button(ui, "BountyLine") != null, "the map says what you hunt (%s, %s)" % [ui.screen, ui.run.state["status"]])
+	ui.saves.delete_run(ui.PROFILE)   # no adventure left over for the next suite
 	ui.free()
 	completed = true
 
@@ -307,6 +308,7 @@ func test_a_clue_on_the_map():
 	ui.run = null
 	ui.start_adventure("base:adv_undercity", "base:champ_veyra", 7)
 	check(not ui.run.state.has("tracks"), "no tracks with the setting off")
+	ui.saves.delete_run(ui.PROFILE)   # no adventure left over for the next suite
 	ui.free()
 	completed = true
 
@@ -342,5 +344,6 @@ func test_the_hunt_on_the_screen():
 	var story = RunStory.moments(ui.run.state, db)
 	check(story.any(func(s): return s["k"] == "bounty" and s["title"] == "Redmaw" and RunStory.picture(db, s["pic"]) != ""), "and the run's story has a scene of it: %s" % str(story.map(func(s): return s["k"])))
 	check(not Bounties.board(ui.profile).has("redmaw") and Bounties.board(ui.profile).size() == 3, "another poster hangs in its place")
+	ui.saves.delete_run(ui.PROFILE)   # no adventure left over for the next suite
 	ui.free()
 	completed = true

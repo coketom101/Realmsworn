@@ -1456,7 +1456,7 @@ const HEROICS_FULL_AT = 6.0
 
 # Perfect timing (src/engine/timing.gd) has an answer of its own in battles that have it on, added to the one above. It
 # is about half of what a middling player's taps are worth, so tapping always pays.
-static var TIMING_ANSWER = {"normal": {"nexus": 0, "power": 0}, "nightmare": {"nexus": 0, "power": 0}}
+static var TIMING_ANSWER = {"normal": {"nexus": 4, "power": 2}, "nightmare": {"nexus": 4, "power": 2}}
 
 func heroics_answer() -> Dictionary:
 	var out = {"nexus": 0, "power": 0}

@@ -1147,6 +1147,8 @@ func encounter_config():
 	var giant = Giants.of_enemy(foe)
 	if not giant.is_empty():
 		enemy["giant"] = Giants.config(giant)
+	if bool(cmb.get("timing", false)):   # perfect timing (src/engine/timing.gd), frozen the same way
+		player_extra["timing"] = Heroics.data()["timing"].duplicate(true)
 	var out = {"rules": rules_now, "enemy_strength": strength, "power_dials": dials if typeof(dials) == TYPE_DICTIONARY else {}, "name": fight.get("name", n.get("name", "Battle")) if typeof(fight) == TYPE_DICTIONARY else n.get("name", "Battle"), "description": n.get("description", ""), "power_fantasy": level,
 		"node_effect": effect, "trial": trial, "portent": portent, "enemy_nexus_bonus": grown, "enemy_power_growth": growth,
 		"player": {"cards": state["deck"].duplicate(), "nexus": state["nexus"], "lead": lead_cards(),
@@ -1452,12 +1454,19 @@ static var HEROICS_ANSWER = {"normal": {"nexus": 20, "power": 10}, "nightmare": 
 # ones only later in the run.
 const HEROICS_FULL_AT = 6.0
 
+# Perfect timing (src/engine/timing.gd) has an answer of its own in battles that have it on, added to the one above. It
+# is about half of what a middling player's taps are worth, so tapping always pays.
+static var TIMING_ANSWER = {"normal": {"nexus": 0, "power": 0}, "nightmare": {"nexus": 0, "power": 0}}
+
 func heroics_answer() -> Dictionary:
-	if not bool(state.get("combat", {}).get("heroics", false)):
-		return {"nexus": 0, "power": 0}
-	var full = HEROICS_ANSWER["nightmare" if adventure().get("nightmare", false) else "normal"]
+	var out = {"nexus": 0, "power": 0}
+	var row = "nightmare" if adventure().get("nightmare", false) else "normal"
 	var share = clampf(RunPressure.counted_powers(self) / HEROICS_FULL_AT, 0.0, 1.0)
-	return {"nexus": int(round(full["nexus"] * share)), "power": int(round(full["power"] * share))}
+	for part in [["heroics", HEROICS_ANSWER], ["timing", TIMING_ANSWER]]:
+		if bool(state.get("combat", {}).get(part[0], false)):
+			for k in out:
+				out[k] += int(round(part[1][row][k] * share))
+	return out
 
 func enemy_scaling():
 	var tuning = enemy_tuning()

@@ -176,6 +176,11 @@ static func plan(before, after, events, level):
 	if level == "off" or before.is_empty():
 		return []
 	var full = level == "full"
+	var overkill = {}      # uid -> true when a strike left it OVERKILL_BY or more below 0 Health
+	for e in events:
+		if e.get("shown", false) and e.has("dst") and int(e.get("hp", 0)) <= -OVERKILL_BY:
+			overkill[e["dst"]] = true
+	events = events.filter(func(e): return not e.get("shown", false))   # blows already seen (timing_ui.gd)
 	var out = []
 	var impact = {}        # uid or "nexus0"/"nexus1" -> when it is first struck
 	# a new round: a banner across the table saying whose attack it is
@@ -200,7 +205,7 @@ static func plan(before, after, events, level):
 	var n = 0
 	var prev = {}
 	var landed = {}        # uid or "nexus0"/"nexus1" -> [{at, to}] for each strike, in order (strike by strike)
-	var overkill = {}      # uid -> true when a strike left it OVERKILL_BY or more below 0 Health
+	var timed = {}         # attacker -> the word for a well-timed blow, in a replay (live fights show it at its ring)
 	# damage from abilities and spells (op damage/drain, the Wyrm's bite): a bolt flies from its source to what it
 	# hurts and the hit lands when it arrives (full effects; a spell's own bolt already flies to its chosen target)
 	var zaps = []
@@ -235,6 +240,9 @@ static func plan(before, after, events, level):
 			if not zap_land.has(key):
 				zap_land[key] = launch + zflight
 			continue
+		if e.get("t") == "timing":
+			timed[e["uid"]] = [("PERFECT GUARD" if e["guard"] else "PERFECT") if int(e["result"]) == 2 else ("GUARD" if e["guard"] else "GOOD"),
+				[0.45, 0.77, 1.0] if e["guard"] else [1.0, 0.81, 0.35]]
 		if e.get("t") != "strike":
 			continue
 		# a blocker strikes back at the same moment as the attacker strikes it
@@ -244,6 +252,9 @@ static func plan(before, after, events, level):
 		var at = s0 + n * gap
 		if counter:
 			out.append({"anim": "clash", "at": at + (LUNGE_IN if full else 0.0), "a": e["dst"], "b": e["src"]})
+		if timed.has(e["src"]):
+			out.append({"anim": "tag", "at": at + (LUNGE_IN if full else 0.0), "uid": e["src"], "text": timed[e["src"]][0], "colour": timed[e["src"]][1]})
+			timed.erase(e["src"])
 		prev = {} if counter else e
 		var key = ("nexus%d" % e["nexus"]) if e.has("nexus") else e["dst"]
 		if not impact.has(key):

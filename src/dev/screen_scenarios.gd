@@ -768,6 +768,35 @@ func screenshot_setup(scenario):
 				ui.ai_enabled = false
 				ui._on_select_all()
 				ui._on_attack()
+		"timing", "timing_guard":
+			# a fight about to start with perfect timing on: your three attackers with two blockers across from them, or
+			# (timing_guard) the enemy's with two of your blockers. Your pass, or the enemy's, starts the rings.
+			ui.timing_live = true
+			var tc = {"name": "The Ashen Judge", "player": {"deck": "base:starter_veyra", "timing": Heroics.data()["timing"].duplicate(true)},
+				"enemy": {"deck": "base:starter_orla", "personality": "control"}}
+			ui.profile["settings"]["enemy_pace"] = "instant"
+			ui.start_config(tc, 21)
+			for p in range(2):
+				ui.game.apply({"type": "mulligan", "player": p, "indices": []})
+			var who = ui.ME if scenario == "timing" else ui.FOE
+			var line = [[], []]
+			for p in range(2):
+				for id in ["base:veyra", "base:recruit", "base:recruit"]:
+					var u = ui.game.summon(p, id)
+					u["power"] += 4 if p == who else 0
+					line[p].append(u["uid"])
+			ui.game.events.clear()
+			ui.game.players[ui.FOE]["hand"].clear()   # no tricks: its pass is next
+			ui.game.priority = who
+			for p in range(2):
+				ui.game.players[p]["attack_token"] = p == who
+			ui.game.apply({"type": "attack", "player": who, "attackers": line[who].map(func(uid): return {"attacker": uid})})
+			while ui.game.priority == who and ui.game.phase != "block":
+				ui.game.apply({"type": "pass", "player": who})
+			ui.game.apply({"type": "block", "player": 1 - who, "blocks": {line[who][0]: line[1 - who][0], line[who][1]: line[1 - who][1]}})
+			ui.fx_seen = ui.game.fx.size()
+			ui.profile["settings"]["enemy_pace"] = "normal"
+			ui._refresh()
 		"stack":
 			# spells waiting on the stack: the enemy's bolt at one of your units, your answer on top of it
 			ui.start_game("base:enc_hours", 21)

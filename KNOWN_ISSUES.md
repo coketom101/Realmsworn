@@ -702,3 +702,8 @@ check the code before relying on one.
 ## Giant bosses (2026-12-22)
 - Balance comes from bots (Easy AI playing your side), which aim by a simple rule: people who break the right part first will find giants easier than the sims say. On the Nightmare road the bots beat 57% of giants, about as often as its other bosses.
 - Not seen on a real phone yet. A giant's battle costs 2 to 4% more time per frame than another boss's on the test machine.
+
+## Perfect timing (2026-12-22)
+- Tried with sent taps under a software renderer only, never on a real phone. The windows are a little kinder after the blow for slow screens; if taps feel late on Thomas's phone, widen or shift TimingUI.PERFECT_IN and GOOD_IN (the "Easier" setting is there meanwhile).
+- The rings are a visual cue only: there is no sound that leads up to the beat.
+- Bots "tap" at fixed odds (35% perfect, 40% good). A player who lands nearly every blow gets more than the enemies' answer takes back.

@@ -7,6 +7,7 @@ const Heroics = preload("res://src/engine/heroics.gd")
 const SmallLands = preload("res://src/engine/small_lands.gd")
 const BossGuard = preload("res://src/engine/boss_guard.gd")
 const Giant = preload("res://src/engine/giant.gd")
+const Timing = preload("res://src/engine/timing.gd")
 const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
 const PowerDials = preload("res://src/engine/power_dials.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
@@ -96,6 +97,7 @@ var round_limit = 0
 var flee_round = 0
 var fled = false
 var regalia = -1   # the Regalia (Aurenne): the player holding the crown, -1 while nobody has claimed it this battle
+var _timed = {}   # the pair striking now had a well-timed tap (timing.gd); only set inside _resolve_combat
 var _round_starting = false   # true while Round Start runs (a Volley then does not start a free attack)
 
 func _init(card_db, seed_value = 1):
@@ -178,6 +180,7 @@ func setup(config):
 		if s.has("purse"):   # the run's gold, for Bribes (small_lands.gd)
 			players[-1]["purse"] = max(0, int(s["purse"]))
 		Giant.setup(players[-1], s)
+		Timing.setup(players[-1], s)
 	sandbox = config.get("sandbox", false)
 	round_limit = max(0, int(config.get("round_limit", 0)))
 	flee_round = max(0, int(config.get("flee_round", 0)))
@@ -563,9 +566,10 @@ func spell_bonus(p) -> int:
 
 # Formidable units strike with their Health instead of their Power.
 func strike_power(u):
+	var n = power_of(u)
 	if has_kw(u, "formidable"):
-		return 0 if u["frozen"] else max(0, health_of(u))
-	return power_of(u)
+		n = 0 if u["frozen"] else max(0, health_of(u))
+	return Timing.power(self, _timed, n) if not _timed.is_empty() and _timed["uid"] == u["uid"] else n
 
 # Gloom: +2|+0 while its owner's Nexus has 10 or less health (rules 4: or half its maximum, gloom_line).
 func _gloom_bonus(u):
@@ -966,7 +970,7 @@ func apply(action):
 		"block":
 			ok = _block(p, action.get("blocks", {}))
 		"pass":
-			ok = _pass(p)
+			ok = _pass(p, action.get("timing", []))
 		"sandbox":
 			ok = _sandbox(p, action)
 		"choose":
@@ -1357,7 +1361,12 @@ func _block(p, blocks):
 	passes = 1 if rules_at_least(3) else 0
 	return true
 
-func _pass(p):
+# Whether this move is the pass that starts the fight in the lanes (it may carry "timing", src/engine/timing.gd).
+func starts_fight(action) -> bool:
+	return action.get("type", "") == "pass" and phase == "combat_response" and choices.is_empty() and stack.is_empty() \
+		and int(action.get("player", -1)) == priority and (passes >= 1 or not rules_at_least(3)) and _fight_left()
+
+func _pass(p, timing = []):
 	if p != priority or phase == "mulligan":
 		return false
 	# The defender must declare blocks (possibly none) instead of passing.
@@ -1386,7 +1395,7 @@ func _pass(p):
 				_log("P%d: passed" % p)
 				priority = 1 - p
 				return true
-		_resolve_combat()
+		_resolve_combat(timing if typeof(timing) == TYPE_ARRAY else [])
 		return true
 	_log("P%d: passed" % p)
 	passes += 1
@@ -1411,15 +1420,20 @@ func remove_from_combat(uid):
 		kept.append(a)
 	attacks = kept
 
-func _resolve_combat():
+func _resolve_combat(timing = []):
 	var defender = 1 - attacking_player
+	var pair = -1
 	for a in attacks.duplicate():
+		pair += 1
 		if phase == "over":
 			break
 		var att = find_unit(a["attacker"])
 		if att == null:
 			continue
 		_antidote_pair(att, find_unit(a["blocker"]))   # Antidote (The Forgotten One) before any strike
+		if not timing.is_empty():
+			fx.append({"t": "blow", "i": pair})   # which strikes belong to which tap (timing_ui.gd shows them one by one)
+			_timed = Timing.of_pair(self, timing, pair, att)
 		var quick = has_kw(att, "quick_attack") or challenger_first(att, a)
 		var twice = has_kw(att, "double_attack")
 		if quick or twice:
@@ -1437,6 +1451,9 @@ func _resolve_combat():
 			_strike_attacker(a, defender)
 			if blk != null:
 				_strike(blk, att, back)
+		_timed = {}
+		if not timing.is_empty():
+			fx.append({"t": "blow_end", "nexus": [players[0]["nexus"], players[1]["nexus"]]})   # with Overwhelm's spill and Impact
 		_check_deaths()
 		_resolve_events()
 		_check_winner()

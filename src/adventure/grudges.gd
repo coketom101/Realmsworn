@@ -42,7 +42,7 @@ const STOP_KEYS = ["nexus", "effect", "loot", "fallback", "phase", "trial", "fix
 static func candidate(run, n) -> Dictionary:
 	if n == null or run.state.has("guided") or typeof(run.state.get("fight")) == TYPE_DICTIONARY:
 		return {}
-	if n.get("hunter", false):   # the map Hunter comes back on every hard road anyway (src/adventure/map_hunter.gd)
+	if n.get("hunter", false) or n.get("rival", false):   # the map Hunter and the road rival (map_hunter.gd, road_rival.gd) keep their own stories
 		return {}
 	if n.get("enemy", {}).has("giant"):   # a giant (src/adventure/giants.gd) stays on its road: it is too big to follow you home
 		return {}

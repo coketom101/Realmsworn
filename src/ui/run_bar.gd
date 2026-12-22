@@ -8,6 +8,8 @@ const StatIcon = preload("res://src/ui/stat_icon.gd")
 const AdventureFeel = preload("res://src/ui/adventure_feel.gd")
 const HunterUI = preload("res://src/ui/hunter_ui.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
+const RoadRival = preload("res://src/adventure/road_rival.gd")
+const RivalUI = preload("res://src/ui/rival_ui.gd")
 
 static var last = {}   # {"run": key, "nexus", "gold"} as the last page showed them, for the count up or down
 
@@ -74,7 +76,7 @@ static func champion_of(host, s) -> String:
 			return c
 	return ""
 
-# The road as one step per column of the map: [{kind: "stop"|"boss"|"final", done, here, hunter (it stands there)}] (hidden stops left out).
+# The road as one step per column of the map: [{kind: "stop"|"boss"|"final", done, here, hunter (it stands there), rival (they do)}] (hidden stops left out).
 static func steps_of(host) -> Array:
 	var run = host.run()
 	var s = run.state
@@ -82,7 +84,10 @@ static func steps_of(host) -> Array:
 	if at == MapHunter.ID:   # its fight is not a stop of the map: at the stop it caught you at, else where you stood
 		at = str(s["hunter"].get("then", ""))
 		at = at if at != "" else str(s.get("position", ""))
+	if at == RoadRival.ID:   # nor is the rival's duel: you stand before the last boss
+		at = str(s.get("position", ""))
 	var hunted = HunterUI.road_column(run)
+	var ahead = run.node(RivalUI.stands_at(run))
 	var cols = {}
 	for n in run.adventure().get("nodes", []):
 		if n.has("secret") or run.node(n["id"]) == null:
@@ -100,6 +105,8 @@ static func steps_of(host) -> Array:
 	xs.sort()
 	if cols.has(hunted):
 		cols[hunted]["hunter"] = true
+	if ahead != null and cols.has(int(ahead.get("x", 0))):
+		cols[int(ahead.get("x", 0))]["rival"] = true
 	return xs.map(func(x): return cols[x])
 
 # A number that counts from what the last page showed to what it is now.
@@ -234,6 +241,9 @@ class Road extends Control:
 			if st.get("hunter", false):   # the Hunter on your trail: a crimson claw mark over the step
 				draw_colored_polygon(PackedVector2Array([c + Vector2(-5, -8), c + Vector2(5, -8), c + Vector2(0, 1)]), HunterUI.RED)
 				draw_arc(c, 7.0, 0, TAU, 20, HunterUI.RED, 1.5, true)
+			if st.get("rival", false):   # your rival ahead: a blue pennant over the step
+				draw_line(c, c + Vector2(0, -12), RivalUI.BLUE_SOFT, 1.5, true)
+				draw_colored_polygon(PackedVector2Array([c + Vector2(0, -12), c + Vector2(8, -9), c + Vector2(0, -6)]), RivalUI.BLUE)
 			if st["here"]:
 				draw_circle(c, 6.0, UITheme.GOLD_BRIGHT)
 				draw_arc(c, 9.0, 0, TAU, 24, Color(UITheme.GOLD, 0.6), 1.5, true)

@@ -44,6 +44,8 @@ func show_reward():
 		prompts["item"] = "Choose an item for one of your champions. It stays on that card for the rest of this adventure."
 	if offer["kind"] == "champion" and not offer.get("support_items", {}).is_empty():
 		prompts["champion"] = "Choose a support champion. Their card and signature cards join your deck, armed with items."
+	if offer.get("pool", "") == Host.RoadRival.POOL:
+		prompts["power"] = "Take one of your rival's powers for the rest of this adventure."
 	# Full-screen rewards (PoC feel, part 6): the choices have the whole page, big and centred, under a large title,
 	# with Reroll and Skip under them; the run panel waits behind the DECK button.
 	var above = Control.new()

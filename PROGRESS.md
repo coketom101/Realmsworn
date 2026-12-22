@@ -5714,3 +5714,25 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
   the giant's fall come once the fight is over (scenario `timing_giant`).
 - Tests: tests/suites/perfect_timing.gd; real presses in the running game: tools/timing_check.gd (PC, phone sideways and
   upright). Scenarios `timing`, `timing_guard`.
+
+## A rival on the road (2026-12-22, thread "Add a rival who races you"; Thomas: "another champion races you along the map, takes the rewards you skip, and fights you before the boss with everything they collected")
+- On half of the 2-star and harder roads (Nightmares too; not guided runs, the ladder, boss rush or maps under 8 stops,
+  nor before two adventures are won) another champion runs the same road. Before each of your moves their portrait
+  stands on one of your next stops. Go elsewhere and they take that stop whole: a power, card, item, relic, support
+  champion or gold, and a little Nexus health. Get there first and you win 10 gold, and they only pick up one thing you
+  turn down there.
+- In front of the boss that ends the road (a secret one too) they bar the way: a duel against their own deck with all
+  of it, two copies of every card they took. Win and one of their powers is yours, with the gold they carried and a
+  quarter of your Nexus back. Losing counts as any lost battle (a revive gives another try).
+- Never on the same road as the Hunter: that one follows and punishes rest, the rival runs ahead and makes you choose
+  what to give away. No portent, trial or guard on the duel, and it leaves no grudge.
+- On the map: their portrait in a blue ring, a chip "RIVAL: KAITO, 7 TAKEN", blue pennants on the stops they took, a
+  line on every next stop's card saying what going there gives away, a notice after each move, a blue flag on the run
+  bar. The chip opens their preview: rules, what they carry, their deck. In battle a RIVAL stamp and their own lines.
+  The end page keeps score per champion (profile "rivals").
+- Rules src/adventure/road_rival.gd, screen src/ui/rival_ui.gd. All drawn in code from pictures the game has: $0.
+- Setting Settings > Gameplay "Road rivals" (on). Run codes carry it (RunCode.FLAGS). An adventure turns it off with
+  `"rival": false`.
+- Shots: map_rival, map_rival_preview, map_rival_stop, map_rival_gate, map_rival_boss, map_rival_battle,
+  map_rival_reward, map_rival_end. Sims `rival`, `rival=all`, `rival=race`: docs/balance/road_rival_2026-12-22.md.
+- Tests: tests/suites/road_rival.gd.

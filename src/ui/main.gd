@@ -43,6 +43,7 @@ const ArtFolder = preload("res://src/content/art_folder.gd")
 const HudWidgets = preload("res://src/ui/hud_widgets.gd")
 const BossLines = preload("res://src/content/boss_lines.gd")
 const Grudges = preload("res://src/adventure/grudges.gd")
+const RoadRival = preload("res://src/adventure/road_rival.gd")
 const SpeechBubble = preload("res://src/ui/speech_bubble.gd")
 const ChampionLines = preload("res://src/content/champion_lines.gd")
 const PackManager = preload("res://src/packs/pack_manager.gd")
@@ -570,6 +571,7 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 	run.set_portents(portents_on() if pending_code.is_empty() else bool(pending_code.get("portents", false)))   # portents (src/adventure/portents.gd); a shared run keeps the sharer's
 	run.set_gilded(gilded_on() and pending_code.is_empty())   # gilded cards and golden foes (src/adventure/gilded.gd)
 	run.set_giants(giants_on() if pending_code.is_empty() else bool(pending_code.get("giants", false)))   # giant bosses (src/adventure/giants.gd)
+	run.set_rival(rival_on() if pending_code.is_empty() else bool(pending_code.get("rival", false)))   # the road rival (src/adventure/road_rival.gd); before the Hunter: a road has one of them
 	run.set_hunter(hunt_on() if pending_code.is_empty() else bool(pending_code.get("hunter", false)))   # the map Hunter (src/adventure/map_hunter.gd)
 	run.set_recruiting(recruits_on())   # beaten elites may join you (src/adventure/recruits.gd)
 	_pay_curses()
@@ -760,6 +762,7 @@ func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):
 	run.set_portents(portents_on() if pending_code.is_empty() else bool(pending_code.get("portents", false)))   # portents (src/adventure/portents.gd); a shared run keeps the sharer's
 	run.set_gilded(gilded_on() and pending_code.is_empty())   # gilded cards and golden foes (src/adventure/gilded.gd)
 	run.set_giants(giants_on() if pending_code.is_empty() else bool(pending_code.get("giants", false)))   # giant bosses (src/adventure/giants.gd)
+	run.set_rival(rival_on() if pending_code.is_empty() else bool(pending_code.get("rival", false)))   # the road rival (src/adventure/road_rival.gd); before the Hunter: a road has one of them
 	run.set_hunter(hunt_on() if pending_code.is_empty() else bool(pending_code.get("hunter", false)))   # the map Hunter (src/adventure/map_hunter.gd)
 	run.set_recruiting(recruits_on())   # beaten elites may join you (src/adventure/recruits.gd)
 	_pay_curses()
@@ -1005,7 +1008,7 @@ func _run_intro(cfg: Dictionary) -> Dictionary:
 	var foe_cards = cfg["enemy"]["cards"] if cfg["enemy"].has("cards") else db.deck_list(str(cfg["enemy"].get("deck", "")))
 	var theirs = {"name": battle_name, "cards": foe_cards, "label": str(cfg.get("description", ""))}
 	if run.current_node() != null:
-		theirs["kind"] = str(run.current_node().get("type", ""))   # a boss or elite comes in with painted smoke and sigils
+		theirs["kind"] = "rival" if run.current_node().get("rival", false) else str(run.current_node().get("type", ""))   # a boss or elite comes in with painted smoke and sigils
 	if backgrounds != null:
 		theirs["picture"] = str(backgrounds.pick(backdrop_context()).get("path", ""))
 	var giant = str(cfg["enemy"].get("giant", {}).get("id", ""))
@@ -1058,6 +1061,9 @@ func _apply_run_result():
 	var settled = Grudges.settle(profile, run.state, local_now())   # a grudge beaten in this run (src/adventure/grudges.gd)
 	if not settled.is_empty():
 		run.state["result"]["grudge_settled"] = settled
+	var duel = RoadRival.record(profile, run.state)   # who won against the rival on this road (src/adventure/road_rival.gd)
+	if not duel.is_empty():
+		run.state["result"]["rival"] = duel
 	var grudge = Grudges.record(profile, db, run.state, local_now()) if grudges_on() else {}
 	if not grudge.is_empty():
 		run.state["result"]["grudge"] = Grudges.summary(grudge)
@@ -1359,6 +1365,14 @@ func giants_on() -> bool:
 	if not (owns_window() if giants_live == null else bool(giants_live)):
 		return false
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "giant_bosses"))
+
+# The road rival (src/adventure/road_rival.gd, setting road_rival): the same rule, for new runs.
+var rival_live = null
+
+func rival_on() -> bool:
+	if not (owns_window() if rival_live == null else bool(rival_live)):
+		return false
+	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "road_rival"))
 
 # Deck Bonds (setting "deck_bonds", src/content/deck_bonds.gd): frozen per battle in start_run_battle. Like story
 # events, only the real game (or a test/tool that sets bonds_live) turns them on, so tests and tools stay as they were.

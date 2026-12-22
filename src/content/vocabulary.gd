@@ -134,7 +134,7 @@ const OPS = {
 	"change_throne": {"params": {}, "required": [], "text": "Change thrones"},
 	"heal_throne": {"params": {"amount": "value", "raise": "bool"}, "required": ["amount"], "text": "Heal your other throne {amount}"},
 	"rewrite": {"params": {"rewrite": "rewrite", "ask": "bool", "newest": "bool", "side": "side"}, "required": [], "text": "Rewrite a card in {side} hand ({rewrite})"},
-	"climb": {"params": {"amount": "value"}, "required": [], "text": "Your beasts climb now, {amount} cards further"},
+	"climb": {"params": {"amount": "value"}, "required": [], "text": "Your beasts climb {amount} cards now"},
 	"herd": {"params": {"card": "unit_card", "count": "value", "same": "bool"}, "required": [], "text": "Put {count} {card} at the bottom of your deck"},
 	"boil_over": {"params": {"target": "target"}, "required": [], "text": "{target} boils over (it counts as a level-up)"},
 	"arm_nexus": {"params": {"power": "value", "keyword": "keyword"}, "required": [], "text": "Your Nexus gains +{power} Power {keyword}"},

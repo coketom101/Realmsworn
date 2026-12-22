@@ -195,7 +195,7 @@ func _card(c, extra):
 			_err("tumble must be a list of effects")
 		else:
 			_effects(c["tumble"], extra, 0, "")
-	for key in ["bribe", "climbs"]:
+	for key in ["bribe", "climbs", "thrones"]:
 		if c.has(key) and (not _is_int(c[key]) or int(c[key]) < 1 or int(c[key]) > 99):
 			_err("%s must be a whole number from 1 to 99" % key)
 	if c.has("climbs") and t != "unit":

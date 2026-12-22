@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wendell",
-      "text": "Round Start: Gain 1 Temper. When I level up: I get +1|+1.",
+      "text": "Round Start: Gain 1 Temper. When I level up: I get +2|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -25,8 +25,8 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -68,7 +68,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wendell",
-      "text": "When I level up: Deal 1 to all enemies.",
+      "text": "When I level up: Deal 2 to all enemies.",
       "abilities": [
         {
           "trigger": "champion_levels_up",
@@ -76,7 +76,7 @@
             {
               "op": "damage",
               "target": "all_enemies",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -115,7 +115,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wendell",
-      "text": "Wendell carries Garden Fork, Bent (+2|+4, Regeneration). When I level up: Grant your weakest ally +2|+2 and refill 1 mana.",
+      "text": "Wendell carries Garden Fork, Bent (+2|+4, Regeneration). When I level up: Grant your weakest ally +3|+3 and refill 1 mana.",
       "abilities": [
         {
           "trigger": "champion_levels_up",
@@ -123,8 +123,8 @@
             {
               "op": "buff",
               "target": "weakest_ally",
-              "power": 2,
-              "health": 2,
+              "power": 3,
+              "health": 3,
               "duration": "permanent"
             },
             {
@@ -141,7 +141,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wendell",
-      "text": "Every third time I level up in a battle: Rally.",
+      "text": "Every second time I level up in a battle: Rally.",
       "abilities": [
         {
           "trigger": "champion_levels_up",
@@ -156,7 +156,7 @@
                       {
                         "counter": "champion_levelups"
                       },
-                      3
+                      2
                     ]
                   },
                   "op": "==",

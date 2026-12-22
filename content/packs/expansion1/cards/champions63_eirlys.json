@@ -6,8 +6,8 @@
       "name": "Eirlys Highmere",
       "type": "unit",
       "cost": 4,
-      "power": 6,
-      "health": 8,
+      "power": 5,
+      "health": 6,
       "champion": true,
       "keywords": [
         "expansion1:two_thrones"
@@ -58,15 +58,16 @@
       "art": {
         "motif": "mirror",
         "hue": 205
-      }
+      },
+      "thrones": 50
     },
     {
       "id": "expansion1:eirlys_2",
       "name": "Eirlys, Through the Ice",
       "type": "unit",
       "cost": 4,
-      "power": 8,
-      "health": 10,
+      "power": 6,
+      "health": 7,
       "champion": true,
       "token": true,
       "keywords": [
@@ -110,8 +111,8 @@
       "name": "Eirlys, Queen on Both Sides",
       "type": "unit",
       "cost": 4,
-      "power": 10,
-      "health": 13,
+      "power": 8,
+      "health": 10,
       "champion": true,
       "token": true,
       "keywords": [
@@ -155,8 +156,8 @@
       "name": "Mirror Page",
       "type": "unit",
       "cost": 1,
-      "power": 4,
-      "health": 5,
+      "power": 3,
+      "health": 3,
       "abilities": [
         {
           "trigger": "throne_changed",
@@ -187,8 +188,8 @@
       "name": "Guard of the Stone Throne",
       "type": "unit",
       "cost": 2,
-      "power": 4,
-      "health": 7,
+      "power": 3,
+      "health": 4,
       "abilities": [
         {
           "trigger": "round_start",
@@ -225,8 +226,8 @@
       "name": "Guard of the Glass Throne",
       "type": "unit",
       "cost": 2,
-      "power": 6,
-      "health": 4,
+      "power": 4,
+      "health": 2,
       "abilities": [
         {
           "trigger": "round_start",
@@ -310,8 +311,8 @@
       "name": "Twice-Sworn Knight",
       "type": "unit",
       "cost": 3,
-      "power": 6,
-      "health": 7,
+      "power": 4,
+      "health": 4,
       "abilities": [
         {
           "trigger": "throne_changed",
@@ -371,8 +372,8 @@
       "name": "Ice Chamberlain",
       "type": "unit",
       "cost": 4,
-      "power": 6,
-      "health": 8,
+      "power": 4,
+      "health": 6,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -433,8 +434,8 @@
       "name": "Doorkeeper of the Deep Hall",
       "type": "unit",
       "cost": 1,
-      "power": 3,
-      "health": 6,
+      "power": 2,
+      "health": 4,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -463,8 +464,8 @@
       "name": "Shard Courtier",
       "type": "unit",
       "cost": 2,
-      "power": 5,
-      "health": 5,
+      "power": 3,
+      "health": 3,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -500,8 +501,8 @@
       "name": "Granite Courtier",
       "type": "unit",
       "cost": 2,
-      "power": 4,
-      "health": 6,
+      "power": 2,
+      "health": 4,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -645,8 +646,8 @@
       "name": "The Reflection's Understudy",
       "type": "unit",
       "cost": 3,
-      "power": 6,
-      "health": 6,
+      "power": 3,
+      "health": 4,
       "abilities": [
         {
           "trigger": "throne_falls",
@@ -707,8 +708,8 @@
       "name": "The Tower Below",
       "type": "unit",
       "cost": 7,
-      "power": 8,
-      "health": 13,
+      "power": 5,
+      "health": 8,
       "keywords": [
         "tough"
       ],
@@ -779,7 +780,7 @@
       "name": "Reflected Squire",
       "type": "unit",
       "cost": 3,
-      "power": 4,
+      "power": 3,
       "health": 4,
       "abilities": [
         {

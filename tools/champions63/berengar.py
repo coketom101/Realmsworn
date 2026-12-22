@@ -29,34 +29,34 @@ ch = B.champion("berengar", "Berengar Keystone", "Who Speaks for the Walls", "Gr
                 "During the last siege the north wall was one stone short. Berengar was the mason. He stood in the gap for nine "
                 "days, and on the tenth nobody could find the join. He is in there still, and he has opinions.",
                 "control", ["defence", "removal"], "beginner", ["bulwark", "removal"], "construct", "banner")
-B.form("berengar", "Berengar Keystone", 4, 5, 9, [KEEP],
-       "When summoned: Your Nexus gets +3 Power. Level up: Your Nexus strikes 3 times.", [ab("on_summon", arm(3))],
+B.form("berengar", "Berengar Keystone", 4, 4, 7, [KEEP],
+       "When summoned: Your Nexus gets +2 Power. Level up: Your Nexus strikes 3 times.", [ab("on_summon", arm(2))],
        "a bearded stonemason half emerged from a castle wall, his body made of the same grey blocks, one fist raised, moss in "
        "his beard", level_up=lu("nexus_blows", 3, "berengar_2"))
-B.form("berengar_2", "Berengar, the Wall Leans In", 4, 7, 12, [KEEP],
+B.form("berengar_2", "Berengar, the Wall Leans In", 4, 5, 9, [KEEP],
        "Round Start: Your Nexus gets +1 Power. When it strikes a unit: Grant all allies +1|+1. Level up: 8 strikes.",
        [ab("on_summon", arm(3)), rs(arm(1)), blow(perm("all_allies", 1, 1))],
        "the stone mason towering out of a battlement, whole towers for arms, soldiers cheering between his fingers",
        level_up=lu("nexus_blows", 8, "berengar_3"))
-B.form("berengar_3", "Berengar, the Castle Stands Up", 4, 10, 16, [KEEP, "tough"],
+B.form("berengar_3", "Berengar, the Castle Stands Up", 4, 8, 13, [KEEP, "tough"],
        "Round Start: Your Nexus gets +2 Power, Overwhelm and Double Attack. When it strikes a unit: Allies get +1|+1.",
        [ab("champion_levels_up", arm(2, "overwhelm"), arm(0, "double_attack")), rs(arm(2, "overwhelm"), arm(0, "double_attack")),
         blow(perm("all_allies", 1, 1))],
        "an entire castle standing up on legs of masonry, banners flying, a kind stern face in the gatehouse")
 
-B.unit("mortar_boy", "Mortar Boy", 1, 4, 5, [], "When summoned: Your Nexus gets +1 Power.", [ab("on_summon", arm(1))], "common",
+B.unit("mortar_boy", "Mortar Boy", 1, 3, 3, [], "When summoned: Your Nexus gets +1 Power.", [ab("on_summon", arm(1))], "common",
        "a boy covered in white mortar dust carrying two buckets")
-B.unit("arrow_slit_archer", "Arrow-Slit Archer", 2, 5, 5, [], "When your Nexus strikes a unit: I get +1|+1.",
+B.unit("arrow_slit_archer", "Arrow-Slit Archer", 2, 3, 3, [], "When your Nexus strikes a unit: I get +1|+1.",
        [blow(perm("self", 1, 1))], "common", "an archer peering through a narrow window in a thick wall")
 B.spell("murder_holes", "Murder Holes", 2, "fast", "Your Nexus strikes an enemy.", [hit("chosen")], "common",
         "boiling oil and stones pouring from openings above a castle gate", target="enemy_unit", kw=[KEEP])
-B.unit("wall_warden", "Warden of the North Wall", 3, 5, 8, ["tough"], "When summoned: Your Nexus gets +1 Power.",
+B.unit("wall_warden", "Warden of the North Wall", 3, 3, 5, ["tough"], "When summoned: Your Nexus gets +1 Power.",
        [ab("on_summon", arm(1))], "common", "a stout guard with a shield shaped like a battlement")
 B.spell("raise_the_ramparts", "Raise the Ramparts", 3, "slow", "Your Nexus gets +2 Power. Heal it 4.", [arm(2), heal("own_nexus", 4)],
         "common", "stone blocks rising out of the ground by themselves to form a wall", kw=[KEEP])
 B.landmark("the_north_tower", "The North Tower", 3, "Round Start: Your Nexus strikes the weakest enemy.", [rs(hit())], "rare",
            "a lone round tower with one lit window and a cannon-sized crossbow on its roof", kw=[KEEP])
-B.unit("gargoyle_lookout", "Gargoyle Lookout", 4, 6, 7, ["elusive"], "When summoned: Your Nexus gets Quick Attack and +1 Power.",
+B.unit("gargoyle_lookout", "Gargoyle Lookout", 4, 4, 5, ["elusive"], "When summoned: Your Nexus gets Quick Attack and +1 Power.",
        [ab("on_summon", arm(1, "quick_attack"))], "rare", "a stone gargoyle leaning from a gutter, one claw shading its eyes")
 B.spell("doors_that_bite", "Doors That Bite", 1, "burst", "Your Nexus gets +1 Power. Draw 1.", [arm(1), draw(1)], "common",
         "a castle door with iron teeth slamming shut", kw=[KEEP])
@@ -64,14 +64,14 @@ B.champion_spell("the_wall_remembers", "The Wall Remembers", 3, "fast", "Your Ne
                  [arm(1), hit("chosen")], "a fist of grey stone blocks punching out of a castle wall", target="enemy_unit",
                  kw=[KEEP])
 
-B.unit("night_porter", "Night Porter", 1, 3, 6, [], "When your Nexus strikes a unit: Heal it 1.", [blow(heal("own_nexus", 1))],
+B.unit("night_porter", "Night Porter", 1, 2, 4, [], "When your Nexus strikes a unit: Heal it 1.", [blow(heal("own_nexus", 1))],
        "common", "an old porter with a candle and a huge ring of keys at a postern gate", support=True)
-B.unit("plank_masons", "Masons at Lunch", 2, 4, 6, [], "When your Nexus strikes a unit: I get +1|+1.", [ab("nexus_strikes_unit", perm("self", 1, 1))], "common",
+B.unit("plank_masons", "Masons at Lunch", 2, 2, 4, [], "When your Nexus strikes a unit: I get +1|+1.", [ab("nexus_strikes_unit", perm("self", 1, 1))], "common",
        "three masons eating lunch on a plank high on a wall", support=True)
 B.spell("hold_the_gate", "Hold the Gate", 2, "fast", "Grant an ally +0|+4. Your Nexus strikes the weakest enemy.",
         [perm("chosen", 0, 4), hit()], "common", "a line of defenders bracing a gate with their shoulders", target="ally_unit",
         support=True, kw=[KEEP])
-B.unit("chimney_ghost", "Chimney Ghost", 3, 5, 6, [], "When summoned: Your Nexus gets Lifesteal.",
+B.unit("chimney_ghost", "Chimney Ghost", 3, 4, 5, [], "When summoned: Your Nexus gets Lifesteal.",
        [ab("on_summon", arm(0, "lifesteal"))], "rare", "a sooty friendly ghost rising from a castle chimney", support=True,
        subtypes=["wraith"])
 B.spell("falling_masonry", "Falling Masonry", 3, "fast", "Deal 2 to all enemies. Your Nexus gets +1 Power.",
@@ -79,12 +79,12 @@ B.spell("falling_masonry", "Falling Masonry", 3, "fast", "Deal 2 to all enemies.
 B.landmark("the_kitchens", "The Castle Kitchens", 2, "Round Start: Grant your weakest ally +1|+1 and heal your Nexus 1.",
            [rs(perm("weakest_ally", 1, 1), heal("own_nexus", 1))], "common",
            "a huge vaulted castle kitchen with roaring ovens and hanging copper pots", support=True)
-B.unit("drawbridge_troll", "Drawbridge Troll", 4, 6, 9, ["challenger"], "Block: Your Nexus strikes the unit I block.",
+B.unit("drawbridge_troll", "Drawbridge Troll", 4, 4, 5, ["challenger"], "Block: Your Nexus strikes the unit I block.",
        [ab("on_block", hit("event_unit"))], "rare", "a mossy troll holding up a drawbridge with one hand", support=True,
        subtypes=["giant"])
 B.spell("every_stone_a_hand", "Every Stone a Hand", 5, "slow", "Your Nexus strikes the weakest enemy 3 times.",
         [op("repeat", times=3, effects=[hit()])], "epic", "a hundred stone hands reaching out of a long grey wall", support=True, kw=[KEEP])
-big(B, "the_inner_keep", "The Inner Keep", 7, 8, 14, ["tough"], "When summoned: Your Nexus gets Overwhelm and +3 Power.",
+big(B, "the_inner_keep", "The Inner Keep", 7, 6, 11, ["tough"], "When summoned: Your Nexus gets Overwhelm and +3 Power.",
     [ab("on_summon", arm(3, "overwhelm"))], "epic",
     "a walking square keep with a portcullis for a mouth and four corner turrets")
 

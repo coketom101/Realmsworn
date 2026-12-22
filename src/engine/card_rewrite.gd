@@ -1,5 +1,5 @@
 extends RefCounted
-# Rewriting a card (Fennick Daub, 2026-12-22): an item with a "rewrite" rule changes the card's own effects and the words
+# Rewriting a card (Osbert Daub, 2026-12-22): an item with a "rewrite" rule changes the card's own effects and the words
 # that name them, so a rewritten card reads and plays as what it now says. CardDB._apply_item calls apply().
 #   {"numbers": 2}      every amount, Power and Health of its effects goes up by 2 (counts and draws by 1); -1 makes
 #                       them smaller, never below 0

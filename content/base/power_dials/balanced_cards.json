@@ -6630,8 +6630,8 @@
      "effects": 0.9
     },
     "expansion1:alley_witness": {
-     "power": 3,
-     "health": 4,
+     "power": 2,
+     "health": 3,
      "effects": 0.7
     },
     "expansion1:anchor_of_the_line": {
@@ -6653,9 +6653,8 @@
      "health": 4
     },
     "expansion1:antler_king": {
-     "power": 6,
-     "health": 6,
-     "effects": 0.87
+     "power": 5,
+     "health": 5
     },
     "expansion1:antler_matriarch": {
      "power": 4,
@@ -6684,9 +6683,8 @@
      "health": 5
     },
     "expansion1:arrow_slit_archer": {
-     "power": 3,
-     "health": 4,
-     "effects": 0.79
+     "power": 2,
+     "health": 3
     },
     "expansion1:ash_storm": {
      "effects": 0.84
@@ -6696,7 +6694,7 @@
     },
     "expansion1:avalanche_goat": {
      "power": 3,
-     "health": 4
+     "health": 3
     },
     "expansion1:avalanche_hymn": {
      "effects": 0.92
@@ -6742,9 +6740,9 @@
      "effects": 0.74
     },
     "expansion1:bean_pole": {
-     "power": 3,
-     "health": 4,
-     "effects": 0.7
+     "power": 2,
+     "health": 3,
+     "effects": 0.83
     },
     "expansion1:bell_buoy": {
      "effects": 0.8
@@ -6763,9 +6761,8 @@
      "health": 5
     },
     "expansion1:bill_poster": {
-     "power": 3,
-     "health": 4,
-     "effects": 0.79
+     "power": 2,
+     "health": 3
     },
     "expansion1:bitter_feud": {
      "effects": 0.6
@@ -6851,8 +6848,8 @@
      "effects": 0.7
     },
     "expansion1:bogfather": {
-     "power": 4,
-     "health": 4,
+     "power": 2,
+     "health": 3,
      "effects": 0.7
     },
     "expansion1:boiler_brute": {
@@ -6892,9 +6889,9 @@
      "effects": 0.8
     },
     "expansion1:bought_watchman": {
-     "power": 3,
-     "health": 4,
-     "effects": 0.7
+     "power": 2,
+     "health": 3,
+     "effects": 0.87
     },
     "expansion1:bounty_collector": {
      "power": 4,
@@ -6939,7 +6936,7 @@
     },
     "expansion1:cairn_nudger": {
      "power": 3,
-     "health": 4
+     "health": 3
     },
     "expansion1:calderas_eruption": {
      "effects": 0.67
@@ -6970,8 +6967,7 @@
     },
     "expansion1:candle_golem": {
      "power": 4,
-     "health": 5,
-     "effects": 0.89
+     "health": 4
     },
     "expansion1:carved_ward": {
      "effects": 0.77
@@ -7004,9 +7000,8 @@
      "effects": 0.63
     },
     "expansion1:chalk_urchin": {
-     "power": 2,
-     "health": 3,
-     "effects": 0.7
+     "power": 1,
+     "health": 2
     },
     "expansion1:chamomile": {
      "effects": 0.6
@@ -7016,9 +7011,8 @@
      "health": 4
     },
     "expansion1:chief_gaoler": {
-     "power": 5,
-     "health": 6,
-     "effects": 0.76
+     "power": 3,
+     "health": 4
     },
     "expansion1:choir_of_gulls": {
      "power": 3,
@@ -7033,9 +7027,9 @@
      "effects": 0.6
     },
     "expansion1:cinder_matron": {
-     "power": 7,
-     "health": 7,
-     "effects": 0.7
+     "power": 4,
+     "health": 5,
+     "effects": 0.75
     },
     "expansion1:cinder_phoenix": {
      "power": 5,
@@ -7108,9 +7102,8 @@
      "effects": 0.7
     },
     "expansion1:compost_heap": {
-     "power": 4,
-     "health": 6,
-     "effects": 0.85
+     "power": 3,
+     "health": 5
     },
     "expansion1:confetti_charge": {
      "effects": 0.6
@@ -7133,9 +7126,8 @@
      "health": 2
     },
     "expansion1:court_clerk": {
-     "power": 3,
-     "health": 4,
-     "effects": 0.75
+     "power": 2,
+     "health": 3
     },
     "expansion1:court_spy": {
      "power": 2,
@@ -7279,9 +7271,9 @@
      "effects": 0.89
     },
     "expansion1:doorkeeper_twins": {
-     "power": 3,
-     "health": 4,
-     "effects": 0.7
+     "power": 2,
+     "health": 3,
+     "effects": 0.83
     },
     "expansion1:double_time_runner": {
      "power": 2,
@@ -7291,9 +7283,8 @@
      "effects": 0.8
     },
     "expansion1:drawbridge_troll": {
-     "power": 5,
-     "health": 6,
-     "effects": 0.72
+     "power": 3,
+     "health": 4
     },
     "expansion1:drill_cadet": {
      "power": 2,
@@ -7309,9 +7300,9 @@
      "effects": 0.8
     },
     "expansion1:drove_dog": {
-     "power": 3,
-     "health": 4,
-     "effects": 0.7
+     "power": 2,
+     "health": 3,
+     "effects": 0.79
     },
     "expansion1:drowned_deckhand": {
      "power": 2,
@@ -7361,9 +7352,8 @@
      "health": 2
     },
     "expansion1:eel_basket": {
-     "power": 3,
-     "health": 3,
-     "effects": 0.71
+     "power": 2,
+     "health": 2
     },
     "expansion1:elk_calf": {
      "power": 1,
@@ -7424,9 +7414,8 @@
      "health": 3
     },
     "expansion1:fence_mender": {
-     "power": 5,
-     "health": 5,
-     "effects": 0.73
+     "power": 3,
+     "health": 4
     },
     "expansion1:fens_satchel": {
      "effects": 0.6
@@ -7497,9 +7486,8 @@
      "effects": 0.9
     },
     "expansion1:forge_midwife": {
-     "power": 5,
-     "health": 5,
-     "effects": 0.85
+     "power": 4,
+     "health": 4
     },
     "expansion1:form_practice": {
      "effects": 0.6
@@ -7561,9 +7549,9 @@
      "health": 4
     },
     "expansion1:gate_goat": {
-     "power": 3,
-     "health": 4,
-     "effects": 0.7
+     "power": 2,
+     "health": 3,
+     "effects": 0.74
     },
     "expansion1:gate_warden": {
      "power": 3,
@@ -7616,8 +7604,8 @@
     },
     "expansion1:glass_guard": {
      "power": 3,
-     "health": 4,
-     "effects": 0.74
+     "health": 2,
+     "effects": 0.93
     },
     "expansion1:glass_shatterer": {
      "power": 4,
@@ -7647,9 +7635,9 @@
      "effects": 0.7
     },
     "expansion1:goad_boy": {
-     "power": 3,
-     "health": 4,
-     "effects": 0.7
+     "power": 2,
+     "health": 3,
+     "effects": 0.74
     },
     "expansion1:good_boy": {
      "effects": 0.6
@@ -7692,9 +7680,8 @@
      "effects": 0.66
     },
     "expansion1:granite_courtier": {
-     "power": 3,
-     "health": 4,
-     "effects": 0.8
+     "power": 2,
+     "health": 3
     },
     "expansion1:grease_the_wheels": {
      "effects": 0.6
@@ -7712,9 +7699,9 @@
      "effects": 0.6
     },
     "expansion1:grey_at_thirty": {
-     "power": 5,
-     "health": 5,
-     "effects": 0.7
+     "power": 3,
+     "health": 3,
+     "effects": 0.91
     },
     "expansion1:grey_cabin_boy": {
      "power": 2,
@@ -7781,9 +7768,8 @@
      "effects": 0.7
     },
     "expansion1:hedge_ram": {
-     "power": 3,
-     "health": 4,
-     "effects": 0.76
+     "power": 2,
+     "health": 3
     },
     "expansion1:hedge_warden": {
      "power": 2,
@@ -7818,14 +7804,14 @@
      "health": 4
     },
     "expansion1:hinge_thief": {
-     "power": 3,
-     "health": 4,
-     "effects": 0.7
+     "power": 2,
+     "health": 3,
+     "effects": 0.79
     },
     "expansion1:hired_blades": {
-     "power": 4,
-     "health": 5,
-     "effects": 0.7
+     "power": 2,
+     "health": 3,
+     "effects": 0.85
     },
     "expansion1:hired_hands": {
      "power": 1,
@@ -7859,9 +7845,9 @@
      "effects": 0.6
     },
     "expansion1:honest_mistake": {
-     "power": 4,
-     "health": 5,
-     "effects": 0.7
+     "power": 2,
+     "health": 3,
+     "effects": 0.87
     },
     "expansion1:honeycomb": {
      "effects": 0.6
@@ -7906,9 +7892,8 @@
      "effects": 0.74
     },
     "expansion1:ice_chamberlain": {
-     "power": 5,
-     "health": 5,
-     "effects": 0.86
+     "power": 4,
+     "health": 4
     },
     "expansion1:ice_fisher": {
      "power": 2,
@@ -7939,9 +7924,8 @@
      "health": 4
     },
     "expansion1:ink_cat": {
-     "power": 3,
-     "health": 4,
-     "effects": 0.75
+     "power": 2,
+     "health": 3
     },
     "expansion1:ink_seer": {
      "power": 3,
@@ -8002,9 +7986,8 @@
      "health": 3
     },
     "expansion1:keys_of_the_house": {
-     "power": 5,
-     "health": 5,
-     "effects": 0.82
+     "power": 4,
+     "health": 4
     },
     "expansion1:kiln_golem": {
      "power": 3,
@@ -8046,14 +8029,14 @@
      "health": 3
     },
     "expansion1:ladder_holder": {
-     "power": 3,
-     "health": 4,
-     "effects": 0.7
+     "power": 2,
+     "health": 3,
+     "effects": 0.86
     },
     "expansion1:ladder_runner": {
-     "power": 3,
-     "health": 4,
-     "effects": 0.7
+     "power": 2,
+     "health": 3,
+     "effects": 0.86
     },
     "expansion1:ladle_it_out": {
      "effects": 0.6
@@ -8077,13 +8060,13 @@
     },
     "expansion1:lantern_wisp": {
      "power": 2,
-     "health": 3
+     "health": 2
     },
     "expansion1:lava_wall": {
      "effects": 0.8
     },
     "expansion1:leaning_giant": {
-     "power": 5,
+     "power": 4,
      "health": 5
     },
     "expansion1:ledger_clerk": {
@@ -8114,9 +8097,9 @@
      "health": 3
     },
     "expansion1:letter_boy": {
-     "power": 3,
-     "health": 4,
-     "effects": 0.7
+     "power": 2,
+     "health": 3,
+     "effects": 0.83
     },
     "expansion1:library_warden": {
      "power": 2,
@@ -8141,8 +8124,7 @@
     },
     "expansion1:log_team": {
      "power": 3,
-     "health": 4,
-     "effects": 0.85
+     "health": 3
     },
     "expansion1:long_sleep": {
      "effects": 0.6
@@ -8178,9 +8160,9 @@
      "health": 5
     },
     "expansion1:march_wrecker": {
-     "power": 3,
-     "health": 3,
-     "effects": 0.77
+     "power": 2,
+     "health": 2,
+     "effects": 0.93
     },
     "expansion1:marches_giant": {
      "power": 7,
@@ -8218,9 +8200,8 @@
      "effects": 0.6
     },
     "expansion1:master_gilder": {
-     "power": 5,
-     "health": 5,
-     "effects": 0.77
+     "power": 3,
+     "health": 4
     },
     "expansion1:melt_down": {
      "effects": 0.89
@@ -8280,9 +8261,9 @@
      "health": 2
     },
     "expansion1:mirror_page": {
-     "power": 3,
-     "health": 4,
-     "effects": 0.7
+     "power": 2,
+     "health": 3,
+     "effects": 0.74
     },
     "expansion1:mirror_rite": {
      "effects": 0.77
@@ -8298,9 +8279,9 @@
      "effects": 0.75
     },
     "expansion1:mole_catcher": {
-     "power": 3,
-     "health": 4,
-     "effects": 0.7
+     "power": 2,
+     "health": 3,
+     "effects": 0.74
     },
     "expansion1:molten_tide": {
      "effects": 0.88
@@ -8322,22 +8303,20 @@
      "effects": 0.68
     },
     "expansion1:moss_hound": {
-     "power": 3,
-     "health": 3
+     "power": 2,
+     "health": 2
     },
     "expansion1:moss_shelled_toad": {
      "power": 2,
      "health": 3
     },
     "expansion1:mother_marrow": {
-     "power": 7,
-     "health": 7,
-     "effects": 0.78
+     "power": 4,
+     "health": 6
     },
     "expansion1:mother_of_herds": {
-     "power": 8,
-     "health": 9,
-     "effects": 0.8
+     "power": 6,
+     "health": 6
     },
     "expansion1:mountain_hermit": {
      "power": 3,
@@ -8349,8 +8328,7 @@
     },
     "expansion1:mudlark": {
      "power": 3,
-     "health": 4,
-     "effects": 0.92
+     "health": 3
     },
     "expansion1:murky_reflection": {
      "effects": 0.69
@@ -8383,18 +8361,15 @@
     },
     "expansion1:nettle_hedger": {
      "power": 3,
-     "health": 4,
-     "effects": 0.89
+     "health": 3
     },
     "expansion1:night_bellows": {
      "power": 3,
-     "health": 4,
-     "effects": 0.87
+     "health": 3
     },
     "expansion1:night_porter": {
-     "power": 3,
-     "health": 4,
-     "effects": 0.7
+     "power": 2,
+     "health": 3
     },
     "expansion1:night_watchman": {
      "power": 1,
@@ -8517,9 +8492,8 @@
      "health": 5
     },
     "expansion1:plank_masons": {
-     "power": 3,
-     "health": 4,
-     "effects": 0.79
+     "power": 2,
+     "health": 3
     },
     "expansion1:plunder_the_coast": {
      "effects": 0.66
@@ -8575,23 +8549,16 @@
      "effects": 0.7
     },
     "expansion1:puddle_jumper": {
-     "power": 3,
-     "health": 3,
-     "effects": 0.7
+     "power": 2,
+     "health": 2
     },
     "expansion1:puffball": {
      "power": 2,
      "health": 2
     },
     "expansion1:pumpkin_hurler": {
-     "power": 5,
-     "health": 5,
-     "effects": 0.9
-    },
-    "expansion1:purse_carrier": {
-     "power": 3,
-     "health": 3,
-     "effects": 0.78
+     "power": 4,
+     "health": 5
     },
     "expansion1:pyre_scribes_quill": {
      "effects": 0.75
@@ -8603,8 +8570,8 @@
      "effects": 0.88
     },
     "expansion1:quarry_ox": {
-     "power": 5,
-     "health": 5
+     "power": 4,
+     "health": 4
     },
     "expansion1:quench_the_blade": {
      "effects": 0.77
@@ -8613,9 +8580,9 @@
      "effects": 0.84
     },
     "expansion1:quiet_neighbour": {
-     "power": 3,
-     "health": 4,
-     "effects": 0.72
+     "power": 2,
+     "health": 3,
+     "effects": 0.91
     },
     "expansion1:quiet_steps": {
      "effects": 0.6
@@ -8627,9 +8594,8 @@
      "effects": 0.69
     },
     "expansion1:rain_caller": {
-     "power": 3,
-     "health": 4,
-     "effects": 0.76
+     "power": 2,
+     "health": 3
     },
     "expansion1:raise_the_engines": {
      "effects": 0.61
@@ -8677,8 +8643,7 @@
     },
     "expansion1:reed_wader": {
      "power": 3,
-     "health": 4,
-     "effects": 0.83
+     "health": 3
     },
     "expansion1:reef_colossus": {
      "power": 5,
@@ -8699,11 +8664,6 @@
     },
     "expansion1:rich_compost": {
      "effects": 0.82
-    },
-    "expansion1:ridge_boar": {
-     "power": 4,
-     "health": 5,
-     "effects": 0.9
     },
     "expansion1:rime_prowler": {
      "power": 3,
@@ -8777,9 +8737,9 @@
      "health": 5
     },
     "expansion1:row_setter": {
-     "power": 3,
-     "health": 4,
-     "effects": 0.71
+     "power": 2,
+     "health": 3,
+     "effects": 0.89
     },
     "expansion1:royal_charge": {
      "effects": 0.74
@@ -8797,8 +8757,8 @@
      "health": 5
     },
     "expansion1:rubble_picker": {
-     "power": 3,
-     "health": 4,
+     "power": 2,
+     "health": 3,
      "effects": 0.7
     },
     "expansion1:ruined_shrine": {
@@ -8873,8 +8833,7 @@
     },
     "expansion1:salt_lick_sister": {
      "power": 3,
-     "health": 4,
-     "effects": 0.87
+     "health": 3
     },
     "expansion1:salt_spray": {
      "effects": 0.6
@@ -8887,8 +8846,8 @@
      "health": 4
     },
     "expansion1:scarecrow_brother": {
-     "power": 5,
-     "health": 6
+     "power": 4,
+     "health": 7
     },
     "expansion1:scorch_note": {
      "effects": 0.76
@@ -8958,9 +8917,8 @@
      "effects": 0.73
     },
     "expansion1:shard_courtier": {
-     "power": 3,
-     "health": 4,
-     "effects": 0.81
+     "power": 2,
+     "health": 3
     },
     "expansion1:shard_of_gales": {
      "effects": 0.67
@@ -9050,8 +9008,8 @@
      "effects": 0.73
     },
     "expansion1:slate_runner": {
-     "power": 3,
-     "health": 4
+     "power": 2,
+     "health": 3
     },
     "expansion1:sleepers_shrine": {
      "effects": 0.75
@@ -9098,9 +9056,8 @@
      "health": 3
     },
     "expansion1:soot_runner": {
-     "power": 3,
-     "health": 4,
-     "effects": 0.7
+     "power": 2,
+     "health": 3
     },
     "expansion1:spare_parts_golem": {
      "power": 3,
@@ -9116,9 +9073,8 @@
      "effects": 0.75
     },
     "expansion1:spelling_mistress": {
-     "power": 4,
-     "health": 5,
-     "effects": 0.76
+     "power": 3,
+     "health": 3
     },
     "expansion1:spend_it_all": {
      "effects": 0.84
@@ -9235,14 +9191,13 @@
      "effects": 0.7
     },
     "expansion1:stone_guard": {
-     "power": 4,
-     "health": 4,
-     "effects": 0.7
+     "power": 2,
+     "health": 3,
+     "effects": 0.93
     },
     "expansion1:stone_reader": {
-     "power": 4,
-     "health": 5,
-     "effects": 0.83
+     "power": 3,
+     "health": 4
     },
     "expansion1:stoneback_giant": {
      "power": 6,
@@ -9272,9 +9227,8 @@
      "effects": 0.6
     },
     "expansion1:tavern_informer": {
-     "power": 2,
-     "health": 3,
-     "effects": 0.79
+     "power": 1,
+     "health": 2
     },
     "expansion1:tavern_tenor": {
      "power": 3,
@@ -9292,8 +9246,7 @@
     },
     "expansion1:temper_sister": {
      "power": 3,
-     "health": 4,
-     "effects": 0.83
+     "health": 3
     },
     "expansion1:temple_bell_ringer": {
      "power": 3,
@@ -9322,9 +9275,8 @@
      "effects": 0.69
     },
     "expansion1:the_beast_midwife": {
-     "power": 5,
-     "health": 5,
-     "effects": 0.89
+     "power": 4,
+     "health": 5
     },
     "expansion1:the_big_log": {
      "effects": 0.6
@@ -9333,19 +9285,18 @@
      "effects": 0.73
     },
     "expansion1:the_deep_end": {
-     "power": 5,
-     "health": 5,
-     "effects": 0.83
+     "power": 3,
+     "health": 4,
+     "effects": 0.97
     },
     "expansion1:the_go_between": {
-     "power": 4,
-     "health": 5,
-     "effects": 0.74
+     "power": 3,
+     "health": 3
     },
     "expansion1:the_grand_jury": {
-     "power": 7,
-     "health": 7,
-     "effects": 0.71
+     "power": 4,
+     "health": 5,
+     "effects": 0.9
     },
     "expansion1:the_great_saga": {
      "effects": 0.6
@@ -9354,22 +9305,19 @@
      "effects": 0.66
     },
     "expansion1:the_last_stone": {
-     "power": 8,
-     "health": 8,
-     "effects": 0.86
+     "power": 6,
+     "health": 7
     },
     "expansion1:the_last_straw": {
      "effects": 0.64
     },
     "expansion1:the_night_shift": {
-     "power": 5,
-     "health": 5,
-     "effects": 0.8
+     "power": 3,
+     "health": 4
     },
     "expansion1:the_other_gardener": {
-     "power": 4,
-     "health": 5,
-     "effects": 0.83
+     "power": 3,
+     "health": 4
     },
     "expansion1:the_other_side": {
      "effects": 0.6
@@ -9381,24 +9329,23 @@
      "effects": 0.6
     },
     "expansion1:the_tower_below": {
-     "power": 7,
-     "health": 8,
-     "effects": 0.73
+     "power": 5,
+     "health": 5,
+     "effects": 0.93
     },
     "expansion1:the_understudy": {
-     "power": 4,
-     "health": 5,
+     "power": 2,
+     "health": 3,
      "effects": 0.7
     },
     "expansion1:the_walking_ram": {
-     "power": 7,
-     "health": 7,
-     "effects": 0.74
+     "power": 4,
+     "health": 5,
+     "effects": 0.95
     },
     "expansion1:the_word_giant": {
-     "power": 7,
-     "health": 7,
-     "effects": 0.9
+     "power": 6,
+     "health": 6
     },
     "expansion1:thistle_kit": {
      "effects": 0.7
@@ -9447,8 +9394,8 @@
      "health": 6
     },
     "expansion1:tile_carrier": {
-     "power": 3,
-     "health": 4
+     "power": 2,
+     "health": 3
     },
     "expansion1:tinkers_gambit": {
      "effects": 0.78
@@ -9463,9 +9410,9 @@
      "health": 3
     },
     "expansion1:toll_refuser": {
-     "power": 5,
-     "health": 5,
-     "effects": 0.7
+     "power": 3,
+     "health": 3,
+     "effects": 0.91
     },
     "expansion1:tomb_ice_matron": {
      "power": 3,
@@ -9483,9 +9430,8 @@
      "effects": 0.7
     },
     "expansion1:town_crier": {
-     "power": 4,
-     "health": 4,
-     "effects": 0.79
+     "power": 3,
+     "health": 3
     },
     "expansion1:toxic_spores": {
      "effects": 0.6
@@ -9524,9 +9470,9 @@
      "effects": 0.6
     },
     "expansion1:turncoat_captain": {
-     "power": 5,
-     "health": 5,
-     "effects": 0.7
+     "power": 3,
+     "health": 4,
+     "effects": 0.8
     },
     "expansion1:turncoat_warden": {
      "power": 3,
@@ -9538,9 +9484,8 @@
      "effects": 0.9
     },
     "expansion1:twice_sworn": {
-     "power": 5,
-     "health": 5,
-     "effects": 0.76
+     "power": 3,
+     "health": 4
     },
     "expansion1:twin_chimneys": {
      "effects": 0.6
@@ -9563,9 +9508,8 @@
      "effects": 0.6
     },
     "expansion1:two_headed_guard": {
-     "power": 5,
-     "health": 5,
-     "effects": 0.77
+     "power": 3,
+     "health": 4
     },
     "expansion1:two_of_a_kind": {
      "effects": 0.69
@@ -9574,9 +9518,8 @@
      "effects": 0.9
     },
     "expansion1:under_the_wall": {
-     "power": 4,
-     "health": 5,
-     "effects": 0.71
+     "power": 2,
+     "health": 3
     },
     "expansion1:unfired_golem": {
      "power": 3,
@@ -9644,9 +9587,8 @@
      "health": 6
     },
     "expansion1:wall_walker": {
-     "power": 5,
-     "health": 5,
-     "effects": 0.88
+     "power": 4,
+     "health": 4
     },
     "expansion1:wandering_cantor": {
      "power": 2,
@@ -9682,9 +9624,8 @@
      "effects": 0.6
     },
     "expansion1:wasp_keeper": {
-     "power": 3,
-     "health": 4,
-     "effects": 0.78
+     "power": 2,
+     "health": 3
     },
     "expansion1:wasteland_raider": {
      "power": 3,
@@ -9725,9 +9666,9 @@
      "effects": 0.74
     },
     "expansion1:wick_apprentice": {
-     "power": 3,
-     "health": 4,
-     "effects": 0.7
+     "power": 2,
+     "health": 3,
+     "effects": 0.89
     },
     "expansion1:wild_sow": {
      "power": 3,

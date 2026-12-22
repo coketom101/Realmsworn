@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_averil",
-      "text": "Game Start: Charge your Ultimate 40%. When you use your Ultimate: Grant your strongest ally +2|+2.",
+      "text": "Game Start: Charge your Ultimate 50%. When you use your Ultimate: Grant your strongest ally +3|+3.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -18,7 +18,7 @@
             },
             {
               "op": "charge_ultimate",
-              "amount": 40
+              "amount": 50
             }
           ]
         },
@@ -28,8 +28,8 @@
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 2,
-              "health": 2,
+              "power": 3,
+              "health": 3,
               "duration": "permanent"
             }
           ]
@@ -108,7 +108,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_averil",
-      "text": "Averil carries Hammer of Spent Years (+3|+2, Lifesteal). When you use your Ultimate: Grant your champions +2|+2 and heal your Nexus 2.",
+      "text": "Averil carries Hammer of Spent Years (+3|+2, Lifesteal). When you use your Ultimate: Grant your champions +3|+3 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ultimate_used",
@@ -116,14 +116,14 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 2,
-              "health": 2,
+              "power": 3,
+              "health": 3,
               "duration": "permanent"
             },
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 2
+              "amount": 4
             }
           ]
         }
@@ -135,7 +135,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_averil",
-      "text": "Your Ultimate costs no Nexus health. Round Start: Charge it 40%.",
+      "text": "Your Ultimate costs no Nexus health. Round Start: Charge it 60%.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -155,7 +155,7 @@
             },
             {
               "op": "charge_ultimate",
-              "amount": 40
+              "amount": 60
             }
           ]
         }

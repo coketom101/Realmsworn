@@ -6,8 +6,8 @@
       "name": "Cosimo Marl",
       "type": "unit",
       "cost": 4,
-      "power": 6,
-      "health": 7,
+      "power": 5,
+      "health": 5,
       "champion": true,
       "keywords": [
         "expansion1:bribe"
@@ -53,8 +53,8 @@
       "name": "Cosimo, a Friend to Everyone",
       "type": "unit",
       "cost": 4,
-      "power": 8,
-      "health": 9,
+      "power": 6,
+      "health": 6,
       "champion": true,
       "token": true,
       "keywords": [
@@ -114,8 +114,8 @@
       "name": "Cosimo, Who Owns the City",
       "type": "unit",
       "cost": 4,
-      "power": 11,
-      "health": 11,
+      "power": 9,
+      "health": 8,
       "champion": true,
       "token": true,
       "keywords": [
@@ -180,8 +180,8 @@
       "name": "Alley Witness",
       "type": "unit",
       "cost": 1,
-      "power": 4,
-      "health": 5,
+      "power": 3,
+      "health": 3,
       "keywords": [
         "expansion1:bribe"
       ],
@@ -221,8 +221,8 @@
       "name": "Bought Watchman",
       "type": "unit",
       "cost": 2,
-      "power": 5,
-      "health": 5,
+      "power": 3,
+      "health": 3,
       "keywords": [
         "expansion1:bribe"
       ],
@@ -259,8 +259,8 @@
       "name": "Court Clerk",
       "type": "unit",
       "cost": 2,
-      "power": 4,
-      "health": 5,
+      "power": 3,
+      "health": 3,
       "keywords": [
         "expansion1:bribe"
       ],
@@ -373,8 +373,8 @@
       "name": "Hired Blades",
       "type": "unit",
       "cost": 3,
-      "power": 6,
-      "health": 6,
+      "power": 3,
+      "health": 4,
       "keywords": [
         "expansion1:bribe"
       ],
@@ -458,8 +458,8 @@
       "name": "Turncoat Captain",
       "type": "unit",
       "cost": 4,
-      "power": 6,
-      "health": 8,
+      "power": 4,
+      "health": 5,
       "keywords": [
         "expansion1:bribe"
       ],
@@ -532,8 +532,8 @@
       "name": "Purse Carrier",
       "type": "unit",
       "cost": 1,
-      "power": 4,
-      "health": 4,
+      "power": 3,
+      "health": 2,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -562,8 +562,8 @@
       "name": "Quiet Neighbour",
       "type": "unit",
       "cost": 2,
-      "power": 4,
-      "health": 6,
+      "power": 2,
+      "health": 4,
       "keywords": [
         "expansion1:bribe"
       ],
@@ -639,8 +639,8 @@
       "name": "The Go-Between",
       "type": "unit",
       "cost": 3,
-      "power": 5,
-      "health": 7,
+      "power": 3,
+      "health": 4,
       "abilities": [
         {
           "trigger": "card_played",
@@ -703,8 +703,8 @@
       "name": "Chief Gaoler",
       "type": "unit",
       "cost": 5,
-      "power": 7,
-      "health": 8,
+      "power": 4,
+      "health": 5,
       "keywords": [
         "expansion1:bribe",
         "tough"
@@ -776,8 +776,8 @@
       "name": "Honest Sergeant",
       "type": "unit",
       "cost": 3,
-      "power": 6,
-      "health": 6,
+      "power": 3,
+      "health": 4,
       "keywords": [
         "expansion1:bribe"
       ],
@@ -816,8 +816,8 @@
       "name": "The Grand Jury",
       "type": "unit",
       "cost": 7,
-      "power": 9,
-      "health": 11,
+      "power": 5,
+      "health": 7,
       "keywords": [
         "expansion1:bribe"
       ],
@@ -860,8 +860,8 @@
       "name": "Tavern Informer",
       "type": "unit",
       "cost": 2,
-      "power": 3,
-      "health": 3,
+      "power": 2,
+      "health": 2,
       "keywords": [
         "expansion1:bribe"
       ],

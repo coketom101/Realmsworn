@@ -1838,6 +1838,12 @@
           "maximum": 20,
           "description": "Climb: cards it moves up your deck each Round Start"
         },
+        "thrones": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 99,
+          "description": "Two Thrones: a deck with this card starts the battle with a second Nexus, this many percent of the first"
+        },
         "climb_growth": {
           "type": "array",
           "minItems": 2,

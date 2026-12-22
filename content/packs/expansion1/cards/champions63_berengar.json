@@ -6,8 +6,8 @@
       "name": "Berengar Keystone",
       "type": "unit",
       "cost": 4,
-      "power": 5,
-      "health": 9,
+      "power": 4,
+      "health": 7,
       "champion": true,
       "keywords": [
         "expansion1:living_keep"
@@ -18,12 +18,12 @@
           "effects": [
             {
               "op": "arm_nexus",
-              "power": 3
+              "power": 2
             }
           ]
         }
       ],
-      "text": "When summoned: Your Nexus gets +3 Power. Level up: Your Nexus strikes 3 times.",
+      "text": "When summoned: Your Nexus gets +2 Power. Level up: Your Nexus strikes 3 times.",
       "level_up": {
         "counter": "nexus_blows",
         "at_least": 3,
@@ -43,8 +43,8 @@
       "name": "Berengar, the Wall Leans In",
       "type": "unit",
       "cost": 4,
-      "power": 7,
-      "health": 12,
+      "power": 5,
+      "health": 9,
       "champion": true,
       "token": true,
       "keywords": [
@@ -102,8 +102,8 @@
       "name": "Berengar, the Castle Stands Up",
       "type": "unit",
       "cost": 4,
-      "power": 10,
-      "health": 16,
+      "power": 8,
+      "health": 13,
       "champion": true,
       "token": true,
       "keywords": [
@@ -169,8 +169,8 @@
       "name": "Mortar Boy",
       "type": "unit",
       "cost": 1,
-      "power": 4,
-      "health": 5,
+      "power": 3,
+      "health": 3,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -198,8 +198,8 @@
       "name": "Arrow-Slit Archer",
       "type": "unit",
       "cost": 2,
-      "power": 5,
-      "health": 5,
+      "power": 3,
+      "health": 3,
       "abilities": [
         {
           "trigger": "nexus_strikes_unit",
@@ -254,8 +254,8 @@
       "name": "Warden of the North Wall",
       "type": "unit",
       "cost": 3,
-      "power": 5,
-      "health": 8,
+      "power": 3,
+      "health": 5,
       "keywords": [
         "tough"
       ],
@@ -341,8 +341,8 @@
       "name": "Gargoyle Lookout",
       "type": "unit",
       "cost": 4,
-      "power": 6,
-      "health": 7,
+      "power": 4,
+      "health": 5,
       "keywords": [
         "elusive"
       ],
@@ -430,8 +430,8 @@
       "name": "Night Porter",
       "type": "unit",
       "cost": 1,
-      "power": 3,
-      "health": 6,
+      "power": 2,
+      "health": 4,
       "abilities": [
         {
           "trigger": "nexus_strikes_unit",
@@ -461,8 +461,8 @@
       "name": "Masons at Lunch",
       "type": "unit",
       "cost": 2,
-      "power": 4,
-      "health": 6,
+      "power": 2,
+      "health": 4,
       "abilities": [
         {
           "trigger": "nexus_strikes_unit",
@@ -526,8 +526,8 @@
       "name": "Chimney Ghost",
       "type": "unit",
       "cost": 3,
-      "power": 5,
-      "health": 6,
+      "power": 4,
+      "health": 5,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -619,8 +619,8 @@
       "name": "Drawbridge Troll",
       "type": "unit",
       "cost": 4,
-      "power": 6,
-      "health": 9,
+      "power": 4,
+      "health": 5,
       "keywords": [
         "challenger"
       ],
@@ -682,8 +682,8 @@
       "name": "The Inner Keep",
       "type": "unit",
       "cost": 7,
-      "power": 8,
-      "health": 14,
+      "power": 6,
+      "health": 11,
       "keywords": [
         "tough"
       ],

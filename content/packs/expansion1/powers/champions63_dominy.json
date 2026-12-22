@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dominy",
-      "text": "Game Start: Add 1 fallen Domino toward my level-up. When a Domino falls again: Grant your weakest ally +1|+0.",
+      "text": "Game Start: Add 1 fallen Domino toward my level-up. When a Domino falls again: Grant your weakest ally +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -26,7 +26,7 @@
               "op": "buff",
               "target": "weakest_ally",
               "power": 1,
-              "health": 0,
+              "health": 1,
               "duration": "permanent"
             }
           ]
@@ -96,7 +96,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dominy",
-      "text": "Round End: Deal 1 to all enemies for every 3 cards you played this round.",
+      "text": "Round End: Deal 1 to all enemies for every 2 cards you played this round.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -109,7 +109,7 @@
                   {
                     "counter": "cards_played_round"
                   },
-                  3
+                  2
                 ]
               }
             }
@@ -123,7 +123,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dominy",
-      "text": "Dominy carries Pocket Waystone (+2|+3, SpellShield). When a Domino falls again: Grant your champions +1|+1.",
+      "text": "Dominy carries Pocket Waystone (+2|+3, SpellShield). When a Domino falls again: Grant your champions +2|+1.",
       "abilities": [
         {
           "trigger": "card_tumbles",
@@ -131,7 +131,7 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
+              "power": 2,
               "health": 1,
               "duration": "permanent"
             }
@@ -145,7 +145,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dominy",
-      "text": "When you play your fifth card in a round: Every Domino falls again and you Rally.",
+      "text": "When you play your fourth card in a round: Every Domino falls again and you Rally.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -165,7 +165,7 @@
                 "counter": "cards_played_round"
               },
               "op": "==",
-              "right": 5
+              "right": 4
             }
           ]
         }

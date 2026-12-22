@@ -1,5 +1,5 @@
 """Eirlys Highmere (Veilspire, Expansion 1, 2026-12-22): she sits on the Stone Throne in the frozen tower and on the Glass
-Throne in its reflection. You defend two Nexuses (op second_throne), sit on one at a time, may change once a round (action
+Throne in its reflection. You defend two Nexuses (card field thrones: a deck with her starts with both), sit on one at a time, may change once a round (action
 throne), and lose only when both have fallen. Condition on_throne {seat 1 stone, 2 glass}; triggers throne_changed,
 throne_falls; counter thrones_changed."""
 from champions63.small_extras import *
@@ -26,47 +26,49 @@ ch = B.champion("eirlys", "Eirlys Highmere", "Who Sits Twice", "Veilspire", "the
                 "The tower of Veilspire has a twin in the ice below it, and the twin has a throne too. When assassins came for "
                 "the queen, Eirlys stood up, sat down on the other side of the ice, and watched them stab an empty chair.",
                 "control", ["defence", "growth"], "intermediate", ["bulwark", "healing"], "knight", "mirror")
-B.form("eirlys", "Eirlys Highmere", 4, 6, 8, [THR],
+B.form("eirlys", "Eirlys Highmere", 4, 5, 6, [THR],
        "Round Start: Grant all allies +0|+2 on the Stone Throne, or +2|+0 on Glass. Level up: Change thrones 2 times.",
        [rs(when(perm("all_allies", 0, 2), STONE), when(perm("all_allies", 2, 0), GLASS))],
        "a pale composed queen with black hair and a silver circlet on a stone throne, her reflection in the ice floor sitting "
        "on a throne of glass", level_up=lu("thrones_changed", 2, "eirlys_2"))
-B.form("eirlys_2", "Eirlys, Through the Ice", 4, 8, 10, [THR],
+B.form("eirlys_2", "Eirlys, Through the Ice", 4, 6, 7, [THR],
        "When you change thrones: Grant all allies +1|+1 and heal your other throne 3. Level up: Change 5 times.",
        [moved(perm("all_allies", 1, 1), mend(3))],
        "the black-haired queen stepping calmly through a sheet of ice, half of her stone grey and half of her clear glass",
        level_up=lu("thrones_changed", 5, "eirlys_3"))
-B.form("eirlys_3", "Eirlys, Queen on Both Sides", 4, 10, 13, [THR, "spellshield"],
+B.form("eirlys_3", "Eirlys, Queen on Both Sides", 4, 8, 10, [THR, "spellshield"],
        "When you change thrones: Grant all allies +2|+2, heal your other throne 4 and stun the strongest enemy.",
        [moved(perm("all_allies", 2, 2), mend(4), stun("strongest_enemy"))],
        "two identical queens back to back on one great throne, one of dark stone and one of bright glass, a tower above and "
        "a tower below")
 
-B.unit("mirror_page", "Mirror Page", 1, 4, 5, [], "When you change thrones: I get +1|+1.", [moved(perm("self", 1, 1))],
+on_forms(B, "eirlys", thrones=50)
+
+B.unit("mirror_page", "Mirror Page", 1, 3, 3, [], "When you change thrones: I get +1|+1.", [moved(perm("self", 1, 1))],
        "common", "a young page bowing to his own reflection in a polished ice floor")
-B.unit("stone_guard", "Guard of the Stone Throne", 2, 4, 7, [], "Round Start: On the Stone Throne, I get +0|+2.",
+B.unit("stone_guard", "Guard of the Stone Throne", 2, 3, 4, [], "Round Start: On the Stone Throne, I get +0|+2.",
        [rs(when(perm("self", 0, 2), STONE))], "common", "an armoured guard of grey granite holding a tower shield")
-B.unit("glass_guard", "Guard of the Glass Throne", 2, 6, 4, [], "Round Start: On the Glass Throne, I get +2|+0.",
+B.unit("glass_guard", "Guard of the Glass Throne", 2, 4, 2, [], "Round Start: On the Glass Throne, I get +2|+0.",
        [rs(when(perm("self", 2, 0), GLASS))], "common", "a slender guard in transparent glass armour with a long glass spear")
 B.spell("step_through", "Step Through", 1, "burst", "Change thrones. Draw 1.", [MOVE, draw(1)], "common",
         "a boot stepping down through ice as if it were water, ripples spreading")
 B.spell("stabbed_chair", "Daggers for Nobody", 2, "fast", "Change thrones. Stun an enemy.", [MOVE, stun("chosen")], "rare",
         "daggers stuck in the back of an empty throne", target="enemy_unit")
-B.unit("twice_sworn", "Twice-Sworn Knight", 3, 6, 7, [], "When you change thrones: Grant a random ally +1|+1.",
+B.unit("twice_sworn", "Twice-Sworn Knight", 3, 4, 4, [], "When you change thrones: Grant a random ally +1|+1.",
        [moved(perm("random_ally", 1, 1))], "common", "a knight kneeling between two mirrored thrones, sword on the floor")
 B.landmark("hall_of_two_chairs", "Hall of Two Chairs", 3, "Round Start: Heal your Nexus 1 and your other throne 2.",
            [rs(heal("own_nexus", 1), mend(2))], "rare", "a long frozen hall with a throne at each end, one stone and one glass")
-B.unit("ice_chamberlain", "Ice Chamberlain", 4, 6, 8, [], "When summoned: Change thrones. Heal your other throne 5.",
+B.unit("ice_chamberlain", "Ice Chamberlain", 4, 4, 6, [], "When summoned: Change thrones. Heal your other throne 5.",
        [ab("on_summon", MOVE, mend(5))], "rare", "a tall chamberlain with a frosted staff opening a door in a frozen lake")
 B.champion_spell("the_other_side", "On the Other Side", 3, "fast", "Change thrones. Grant all allies +1|+2.",
                  [MOVE, perm("all_allies", 1, 2)], "a queen's hand meeting its reflection on a sheet of ice", kw=[THR])
 
-B.unit("doorkeeper_twins", "Doorkeeper of the Deep Hall", 1, 3, 6, [], "When summoned: Heal your other throne 3.",
+B.unit("doorkeeper_twins", "Doorkeeper of the Deep Hall", 1, 2, 4, [], "When summoned: Heal your other throne 3.",
        [ab("on_summon", mend(3))], "common", "a small stern doorkeeper with a lantern standing on a frozen pond", support=True)
-B.unit("shard_courtier", "Shard Courtier", 2, 5, 5, [], "On the Glass Throne: When summoned, deal 2 to an enemy at random.",
+B.unit("shard_courtier", "Shard Courtier", 2, 3, 3, [], "On the Glass Throne: When summoned, deal 2 to an enemy at random.",
        [ab("on_summon", dmg("random_enemy", 2), cond=GLASS)], "common", "an elegant courtier with a coat of glass splinters",
        support=True)
-B.unit("granite_courtier", "Granite Courtier", 2, 4, 6, [], "On the Stone Throne: When summoned, grant all allies +0|+1.",
+B.unit("granite_courtier", "Granite Courtier", 2, 2, 4, [], "On the Stone Throne: When summoned, grant all allies +0|+1.",
        [ab("on_summon", perm("all_allies", 0, 1), cond=STONE)], "common", "a heavy courtier with a cloak carved from granite",
        support=True)
 B.spell("shared_wound", "Shared Wound", 2, "burst", "Heal your Nexus 4 and your other throne 4.", [heal("own_nexus", 4), mend(4)],
@@ -77,17 +79,14 @@ B.spell("glass_verdict", "Glass Verdict", 3, "fast", "Deal 3 to an enemy, or 5 o
 B.landmark("moon_under_ice", "The Moon Under the Ice", 2, "When you change thrones: Draw 1. Round Start: Grant your weakest ally +1|+1.",
            [moved(draw(1)), rs(perm("weakest_ally", 1, 1))],
            "rare", "a full moon shining up from beneath a frozen lake", support=True)
-B.unit("the_understudy", "The Reflection's Understudy", 3, 6, 6, [], "When a throne falls: Grant all allies +3|+3.",
+B.unit("the_understudy", "The Reflection's Understudy", 3, 3, 4, [], "When a throne falls: Grant all allies +3|+3.",
        [ab("throne_falls", perm("all_allies", 3, 3))], "epic", "a mirror image climbing out of a cracked wall mirror", support=True)
 B.spell("raise_the_fallen", "Raise the Fallen Chair", 4, "slow", "Your other throne stands again and heals 10. Grant all allies +1|+2.",
         [op("heal_throne", amount=10, raise_=True), perm("all_allies", 1, 2)], "epic", "broken pieces of a throne floating back together", support=True)
-big(B, "the_tower_below", "The Tower Below", 7, 8, 13, ["tough"], "When you change thrones: I get +2|+2 and stun the weakest enemy.",
+big(B, "the_tower_below", "The Tower Below", 7, 5, 8, ["tough"], "When you change thrones: I get +2|+2 and stun the weakest enemy.",
     [moved(perm("self", 2, 2), stun("weakest_enemy"))], "epic",
     "a colossal golem shaped like an upside-down ice tower rising through the floor of a hall", subtypes=["construct"])
 
-ch.innate = [innate("the_second_chair", "The Second Chair", "eirlys",
-                    "Game Start: Raise the Glass Throne, a second Nexus with 50% of your health.",
-                    gs(op("second_throne", percent=50)))]
 ch.deck = {X + "eirlys": 2, X + "the_other_side": 2, X + "mirror_page": 2, X + "stone_guard": 2, X + "glass_guard": 2,
            X + "step_through": 2, X + "twice_sworn": 2, X + "stabbed_chair": 1, X + "shard_courtier": 2,
            X + "granite_courtier": 2, X + "the_tower_below": 1}
@@ -140,5 +139,5 @@ ch.relic_look = "a long splinter of clear glass shaped like the arm of a throne,
 
 B.unit("glazier_of_the_spire", "Spire Glazier", 2, 3, 4, [], "When summoned: Heal your Nexus 3.", [ab("on_summon", heal("own_nexus", 3))],
        "common", "a woman carrying a tall pane of glass across a snowy bridge", general=True)
-B.unit("reflected_squire", "Reflected Squire", 3, 4, 4, [], "When summoned: Stun the weakest enemy.",
+B.unit("reflected_squire", "Reflected Squire", 3, 3, 4, [], "When summoned: Stun the weakest enemy.",
        [ab("on_summon", stun("weakest_enemy"))], "common", "a squire saluting while his reflection draws a sword", general=True)

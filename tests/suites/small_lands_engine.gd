@@ -191,7 +191,7 @@ func test_a_beast_climbs_and_bursts_out():
 	check(gm.power_of(gm.players[0]["board"][0]) == 4, "two climbs: +2|+2 (%d)" % gm.power_of(gm.players[0]["board"][0]))
 	gm.players[0]["deck"].push_front(a)
 	gm.draw_card(0)
-	check(gm.players[0]["board"].size() == 2 and gm.players[0]["hand"].size() == 1, "drawn: it bursts out and you draw on")
+	check(gm.players[0]["board"].size() == 2 and gm.players[0]["hand"].is_empty(), "drawn: it bursts out, and it was your draw")
 	check(int(gm.players[0]["counters"].get("bursts", 0)) == 2, "bursts counts")
 	drop()
 	completed = true

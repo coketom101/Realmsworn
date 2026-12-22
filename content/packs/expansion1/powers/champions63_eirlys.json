@@ -172,25 +172,6 @@
           }
         }
       ]
-    },
-    {
-      "id": "expansion1:power_the_second_chair",
-      "name": "The Second Chair",
-      "rarity": "rare",
-      "kind": "level_power",
-      "champion": "expansion1:champ_eirlys",
-      "text": "Game Start: Raise the Glass Throne, a second Nexus with 50% of your health.",
-      "abilities": [
-        {
-          "trigger": "game_start",
-          "effects": [
-            {
-              "op": "second_throne",
-              "percent": 50
-            }
-          ]
-        }
-      ]
     }
   ]
 }

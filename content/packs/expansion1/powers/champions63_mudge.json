@@ -116,7 +116,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_mudge",
-      "text": "Round Start: If 6 or more Dollops are in your deck, give all enemies -1|-0 and stun the weakest.",
+      "text": "Round Start: If 5 or more Dollops are in your deck, give all enemies -2|-0 and stun the weakest.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -124,7 +124,7 @@
             {
               "op": "buff",
               "target": "all_enemies",
-              "power": -1,
+              "power": -2,
               "health": 0,
               "duration": "permanent",
               "conditions": [
@@ -134,7 +134,7 @@
                     "copies_in_deck": "expansion1:dollop"
                   },
                   "op": ">=",
-                  "right": 6
+                  "right": 5
                 }
               ]
             },
@@ -148,7 +148,7 @@
                     "copies_in_deck": "expansion1:dollop"
                   },
                   "op": ">=",
-                  "right": 6
+                  "right": 5
                 }
               ]
             }
@@ -162,7 +162,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_mudge",
-      "text": "Mudge carries A Boot, Slightly Digested (+1|+3, Regeneration). When a Dollop goes into your deck: Grant your champions +1|+1.",
+      "text": "Mudge carries A Boot, Slightly Digested (+1|+3, Regeneration). When a Dollop goes into your deck: Grant your champions +2|+1.",
       "abilities": [
         {
           "trigger": "card_shuffled_in",
@@ -170,7 +170,7 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
+              "power": 2,
               "health": 1,
               "duration": "permanent"
             }
@@ -190,7 +190,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_mudge",
-      "text": "Round End: Deal damage to all enemies equal to a third of the Dollops in your deck.",
+      "text": "Round End: Deal damage to all enemies equal to half the Dollops in your deck.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -203,7 +203,7 @@
                   {
                     "copies_in_deck": "expansion1:dollop"
                   },
-                  3
+                  2
                 ]
               }
             }

@@ -26,15 +26,6 @@
       ],
       "level_rewards": [
         {
-          "level": 1,
-          "reward": {
-            "powers": [
-              "expansion1:power_the_second_chair"
-            ]
-          },
-          "text": "Game Start: Raise the Glass Throne, a second Nexus with 50% of your health."
-        },
-        {
           "level": 3,
           "reward": {
             "items": [

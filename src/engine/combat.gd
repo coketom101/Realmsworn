@@ -148,6 +148,7 @@ func setup(config):
 		deck = _with_items(db.materialize_all(deck), s.get("items", []))
 		if not s.get("no_shuffle", false):
 			rng.shuffle(deck)
+			deck = SmallLands.herd_below(self, deck)
 		# "bottom": cards placed under the shuffled deck (a boss guards its loot there; steal_card "loot" finds it).
 		deck.append_array(db.materialize_all(s.get("bottom", [])))
 		var mult = s.get("power_mult", {})
@@ -180,6 +181,7 @@ func setup(config):
 	for p in range(2):
 		if config["player" if p == 0 else "enemy"].get("draw_safe", false):
 			players[p]["draw_safe"] = true
+		SmallLands.throne_deck(self, p)
 		_dial_relics(p)
 		# Power dials deck_refill and (rules 7) the adventure's spare deck: the starting deck, for one refill (draw_card).
 		var refill = int(dial_rule(p, "deck_refill", 0))
@@ -1943,10 +1945,8 @@ func draw_card(p, quiet = false, wanted = ""):
 			next_uid += 1
 			_broadcast(p, "ally_countdown_completes", {"event_card": id})
 			return
-	# Climb (Rowena): a war beast that is drawn bursts out at once, and the drawer draws again.
+	# Climb (Maddoc): a war beast that is drawn bursts out at once (it is the card you drew).
 	if not quiet and card(id).has("climbs") and has_room(p) and SmallLands.burst(self, p, id):
-		if not pl["deck"].is_empty():
-			draw_card(p, quiet, wanted)
 		return
 	# Recur: a follower that went back to the top of the deck on death comes straight back into play when drawn.
 	if not quiet and pl.get("recurring", []).has(id) and has_room(p):

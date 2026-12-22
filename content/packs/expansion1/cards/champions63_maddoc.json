@@ -6,8 +6,8 @@
       "name": "Maddoc Oxcall",
       "type": "unit",
       "cost": 3,
-      "power": 5,
-      "health": 7,
+      "power": 4,
+      "health": 5,
       "champion": true,
       "keywords": [
         "expansion1:climb"
@@ -27,10 +27,10 @@
           ]
         }
       ],
-      "text": "When summoned: Send Old Thunder to the bottom of your deck. Your beasts climb 2 now. Level up: Climb 4 times.",
+      "text": "When summoned: Send Old Thunder to the bottom of your deck. Your beasts climb 2. Level up: Climb 12 times.",
       "level_up": {
         "counter": "climbs",
-        "at_least": 4,
+        "at_least": 12,
         "into": "expansion1:maddoc_2"
       },
       "subtypes": [
@@ -47,8 +47,8 @@
       "name": "Maddoc, Dust on the Road",
       "type": "unit",
       "cost": 3,
-      "power": 7,
-      "health": 9,
+      "power": 5,
+      "health": 6,
       "champion": true,
       "token": true,
       "keywords": [
@@ -72,10 +72,10 @@
           ]
         }
       ],
-      "text": "When a beast bursts out: Grant all allies +1|+1 and send a Moss Calf after it. Level up: 3 beasts burst out.",
+      "text": "When a beast bursts out: Grant all allies +1|+1 and send a Moss Calf after it. Level up: 4 beasts burst out.",
       "level_up": {
         "counter": "bursts",
-        "at_least": 3,
+        "at_least": 4,
         "into": "expansion1:maddoc_3"
       },
       "subtypes": [
@@ -92,8 +92,8 @@
       "name": "Maddoc, the Herd Arrives",
       "type": "unit",
       "cost": 3,
-      "power": 10,
-      "health": 12,
+      "power": 8,
+      "health": 9,
       "champion": true,
       "token": true,
       "keywords": [
@@ -129,7 +129,7 @@
           ]
         }
       ],
-      "text": "Round Start: Your beasts climb 3 more. When a beast bursts out: Grant all allies +2|+2 and Overwhelm.",
+      "text": "Round Start: Your beasts climb 3. When a beast bursts out: Grant all allies +2|+2 and Overwhelm.",
       "subtypes": [
         "hunter"
       ],
@@ -161,8 +161,8 @@
           ]
         }
       ],
-      "text": "Climb 5. Last Breath: I go back to the bottom of your deck.",
-      "climbs": 5,
+      "text": "Climb 3. Last Breath: I go back to the bottom of your deck.",
+      "climbs": 3,
       "region": "Oakhallow",
       "subtypes": [
         "beast"
@@ -183,8 +183,8 @@
       "keywords": [
         "expansion1:climb"
       ],
-      "text": "Climb 6.",
-      "climbs": 6,
+      "text": "Climb 4.",
+      "climbs": 4,
       "region": "Oakhallow",
       "subtypes": [
         "beast"
@@ -200,8 +200,8 @@
       "name": "Goad Boy",
       "type": "unit",
       "cost": 1,
-      "power": 4,
-      "health": 5,
+      "power": 3,
+      "health": 3,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -229,8 +229,8 @@
       "name": "Drove Dog",
       "type": "unit",
       "cost": 2,
-      "power": 5,
-      "health": 5,
+      "power": 3,
+      "health": 3,
       "abilities": [
         {
           "trigger": "beast_bursts",
@@ -261,8 +261,8 @@
       "name": "Ridge Boar",
       "type": "unit",
       "cost": 4,
-      "power": 6,
-      "health": 6,
+      "power": 4,
+      "health": 4,
       "keywords": [
         "expansion1:climb"
       ],
@@ -278,8 +278,8 @@
           ]
         }
       ],
-      "text": "Climb 5. When summoned: Deal 2 to the weakest enemy.",
-      "climbs": 5,
+      "text": "Climb 2. When summoned: Deal 2 to the weakest enemy.",
+      "climbs": 2,
       "rarity": "common",
       "region": "Oakhallow",
       "subtypes": [
@@ -319,8 +319,8 @@
       "name": "Fence Mender",
       "type": "unit",
       "cost": 3,
-      "power": 5,
-      "health": 8,
+      "power": 3,
+      "health": 5,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -348,8 +348,8 @@
       "name": "Antler King",
       "type": "unit",
       "cost": 6,
-      "power": 8,
-      "health": 8,
+      "power": 6,
+      "health": 6,
       "keywords": [
         "expansion1:climb",
         "tough"
@@ -368,8 +368,8 @@
           ]
         }
       ],
-      "text": "Climb 4. Attack: Grant other allies +1|+0.",
-      "climbs": 4,
+      "text": "Climb 2. Attack: Grant other allies +1|+0.",
+      "climbs": 2,
       "rarity": "rare",
       "region": "Oakhallow",
       "subtypes": [
@@ -437,8 +437,8 @@
       "name": "Hedge Ram",
       "type": "unit",
       "cost": 2,
-      "power": 4,
-      "health": 5,
+      "power": 3,
+      "health": 3,
       "keywords": [
         "expansion1:climb"
       ],
@@ -456,8 +456,8 @@
           ]
         }
       ],
-      "text": "Climb 6. Attack: I get +1|+0.",
-      "climbs": 6,
+      "text": "Climb 2. Attack: I get +1|+0.",
+      "climbs": 2,
       "rarity": "common",
       "region": "Oakhallow",
       "subtypes": [
@@ -474,8 +474,8 @@
       "name": "Salt-Lick Sister",
       "type": "unit",
       "cost": 2,
-      "power": 4,
-      "health": 6,
+      "power": 3,
+      "health": 4,
       "abilities": [
         {
           "trigger": "beast_bursts",
@@ -530,14 +530,14 @@
       "name": "Bramble Bear",
       "type": "unit",
       "cost": 5,
-      "power": 7,
-      "health": 7,
+      "power": 6,
+      "health": 6,
       "keywords": [
         "expansion1:climb",
         "regeneration"
       ],
-      "text": "Climb 4.",
-      "climbs": 4,
+      "text": "Climb 2.",
+      "climbs": 2,
       "rarity": "common",
       "region": "Oakhallow",
       "subtypes": [
@@ -630,8 +630,8 @@
       "name": "Calving Midwife",
       "type": "unit",
       "cost": 4,
-      "power": 6,
-      "health": 7,
+      "power": 5,
+      "health": 5,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -689,8 +689,8 @@
       "name": "Mother of Herds",
       "type": "unit",
       "cost": 8,
-      "power": 11,
-      "health": 13,
+      "power": 7,
+      "health": 8,
       "keywords": [
         "expansion1:climb",
         "tough"
@@ -714,9 +714,9 @@
           ]
         }
       ],
-      "text": "Climb 3. When another beast bursts out: I get +3|+3.",
+      "text": "Climb 1. When another beast bursts out: I get +3|+3.",
       "own_big_unit": true,
-      "climbs": 3,
+      "climbs": 1,
       "rarity": "epic",
       "region": "Oakhallow",
       "subtypes": [
@@ -738,8 +738,8 @@
       "keywords": [
         "expansion1:climb"
       ],
-      "text": "Climb 5.",
-      "climbs": 5,
+      "text": "Climb 2.",
+      "climbs": 2,
       "reward_pool": true,
       "rarity": "common",
       "region": "Oakhallow",

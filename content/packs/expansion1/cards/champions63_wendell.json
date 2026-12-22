@@ -7,7 +7,7 @@
       "type": "unit",
       "cost": 4,
       "power": 5,
-      "health": 9,
+      "health": 8,
       "champion": true,
       "keywords": [
         "expansion1:gentle_soul"
@@ -68,8 +68,8 @@
       "name": "Wendell, Who Trod on That",
       "type": "unit",
       "cost": 4,
-      "power": 8,
-      "health": 12,
+      "power": 7,
+      "health": 11,
       "champion": true,
       "token": true,
       "keywords": [
@@ -144,8 +144,8 @@
       "name": "Wendell, Oh No",
       "type": "unit",
       "cost": 4,
-      "power": 12,
-      "health": 16,
+      "power": 11,
+      "health": 14,
       "champion": true,
       "token": true,
       "keywords": [
@@ -205,8 +205,8 @@
       "name": "Bean Pole",
       "type": "unit",
       "cost": 1,
-      "power": 4,
-      "health": 5,
+      "power": 3,
+      "health": 3,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -235,8 +235,8 @@
       "name": "Nettle Hedger",
       "type": "unit",
       "cost": 2,
-      "power": 4,
-      "health": 6,
+      "power": 3,
+      "health": 4,
       "abilities": [
         {
           "trigger": "on_survive_damage",
@@ -327,8 +327,8 @@
       "name": "The Other Gardener",
       "type": "unit",
       "cost": 3,
-      "power": 5,
-      "health": 7,
+      "power": 3,
+      "health": 5,
       "abilities": [
         {
           "trigger": "champion_levels_up",
@@ -416,8 +416,8 @@
       "name": "Scarecrow Brother",
       "type": "unit",
       "cost": 4,
-      "power": 5,
-      "health": 9,
+      "power": 4,
+      "health": 8,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -484,8 +484,8 @@
       "name": "Wasp Keeper",
       "type": "unit",
       "cost": 2,
-      "power": 5,
-      "health": 4,
+      "power": 3,
+      "health": 3,
       "abilities": [
         {
           "trigger": "round_start",
@@ -515,8 +515,8 @@
       "name": "Mole Catcher",
       "type": "unit",
       "cost": 1,
-      "power": 5,
-      "health": 4,
+      "power": 3,
+      "health": 3,
       "abilities": [
         {
           "trigger": "on_death",
@@ -574,8 +574,8 @@
       "name": "Living Compost",
       "type": "unit",
       "cost": 3,
-      "power": 4,
-      "health": 9,
+      "power": 3,
+      "health": 7,
       "abilities": [
         {
           "trigger": "champion_levels_up",
@@ -674,8 +674,8 @@
       "name": "Pumpkin Hurler",
       "type": "unit",
       "cost": 4,
-      "power": 6,
-      "health": 8,
+      "power": 4,
+      "health": 6,
       "abilities": [
         {
           "trigger": "champion_levels_up",
@@ -734,8 +734,8 @@
       "name": "The Prize Marrow",
       "type": "unit",
       "cost": 6,
-      "power": 7,
-      "health": 13,
+      "power": 4,
+      "health": 8,
       "keywords": [
         "tough"
       ],
@@ -772,7 +772,7 @@
       "type": "unit",
       "cost": 4,
       "power": 5,
-      "health": 6,
+      "health": 5,
       "abilities": [
         {
           "trigger": "champion_levels_up",

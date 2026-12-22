@@ -4,7 +4,7 @@
     {
       "id": "expansion1:climb",
       "name": "Climb",
-      "text": "Climb N: At Round Start I move N cards up your deck and grow +1|+1. At the top, or when drawn, I burst out for free.",
+      "text": "Climb N: I start at the bottom of your deck. Round Start: I move N cards up and get +1|+1. At the top I burst out for free.",
       "ai_value": 0.3,
       "board_fx": "impact"
     }

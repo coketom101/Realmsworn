@@ -2,16 +2,16 @@ extends RefCounted
 # The eight small lands (2026-12-22, ten champions for Gallowmere, Veilspire, Cinderforge, Thornhollow, Varrow Marches,
 # Mirelight Fens, Oakhallow and Greywall). One rule each, called from small hooks in Combat, Effects, Heroics and
 # BossGuard; everything is off until a card or power of theirs turns it on, so older battles replay the same.
-#  - Tumble (Perrin): a card field "tumble": effects that happen when it is played and once more when the next card is.
-#  - Overcharge (Isaura): an Ultimate that never burns out; every use after the first costs Nexus health.
-#  - Siege (Ulla): puts a guard bar in front of any Nexus, batters it, and steals a power when it breaks.
+#  - Tumble (Dominy): a card field "tumble": effects that happen when it is played and once more when the next card is.
+#  - Overcharge (Averil): an Ultimate that never burns out; every use after the first costs Nexus health.
+#  - Siege (Gudrun): puts a guard bar in front of any Nexus, batters it, and steals a power when it breaks.
 #  - Bribe (Cosimo): a card field "bribe": N adventure gold more for its bribed effects (condition bribed).
 #  - Two thrones (Eirlys): a second Nexus; you sit on one, and lose only when both have fallen.
-#  - Rewrite (Fennick): a card in hand gets new words (an item with a "rewrite" rule; the card's text changes too).
-#  - Climb (Rowena): a unit with the card field "climbs" moves up the deck each Round Start, growing, and bursts out.
+#  - Rewrite (Osbert): a card in hand gets new words (an item with a "rewrite" rule; the card's text changes too).
+#  - Climb (Maddoc): a unit with the card field "climbs" moves up the deck each Round Start, growing, and bursts out.
 #  - Copies (Mudge): the value {"copies_in_deck": card id} and the trigger card_shuffled_in.
-#  - Calms (Barnaby): a champion with "calms" goes back to its first form at Round End; op boil_over levels it again.
-#  - The Nexus fights (Griselda): it has Power and keywords, strikes back at attackers and joins your attacks.
+#  - Calms (Wendell): a champion with "calms" goes back to its first form at Round End; op boil_over levels it again.
+#  - The Nexus fights (Berengar): it has Power and keywords, strikes back at attackers and joins your attacks.
 const Effects = preload("res://src/engine/effects.gd")
 const Heroics = preload("res://src/engine/heroics.gd")
 const BossGuard = preload("res://src/engine/boss_guard.gd")
@@ -139,7 +139,7 @@ static func steal_powers(c, p: int, count: int) -> int:
 # ---------- Bribes ----------
 # players[p].purse: the coins this side can spend in the battle (config "purse": the run's gold), POCKET elsewhere.
 # What is spent leaves the run's gold when the battle is won (AdventureRun.finish_combat, persist "purse_left").
-const POCKET = 25
+const POCKET = 15
 
 static func purse(c, p: int) -> int:
 	return int(c.players[p].get("purse", POCKET))
@@ -162,6 +162,14 @@ static func pay_bribe(c, p: int, cost: int) -> bool:
 # ---------- Two thrones ----------
 # players[p].nexus / max_nexus are always the throne you sit on; players[p].throne = {"nexus", "max", "seat"} is the
 # other one, and "seat" the number (1 or 2) of the one you sit on. Condition on_throne {seat}.
+# A deck that holds a card with "thrones" N starts the battle with the second one, at N percent of the Nexus.
+static func throne_deck(c, p: int):
+	var percent = 0
+	for id in c.players[p]["deck"]:
+		percent = max(percent, int(c.card(id).get("thrones", 0)))
+	if percent > 0:
+		second_throne(c, p, percent)
+
 static func second_throne(c, p: int, percent: int):
 	var pl = c.players[p]
 	if pl.has("throne"):
@@ -283,7 +291,13 @@ static func put_rewritten(c, who: int, from: String, into: String, by: int):
 # Each Round Start every unit with "climbs" N in your deck moves N cards up (counter climb_more adds to N) and grows by
 # "climb_growth" [Power, Health] (default 1, 1). At the top, or when drawn, it bursts out: it is summoned for free.
 # Counters climbs, bursts; trigger beast_bursts (that unit).
-static func climb(c, p: int, more := 0):
+# A battle starts with every such beast at the bottom of the shuffled deck, so none is dealt or bursts out in Round 1.
+static func herd_below(c, deck: Array) -> Array:
+	var beasts = deck.filter(func(id): return c.card(id).has("climbs"))
+	return deck if beasts.is_empty() else deck.filter(func(id): return not c.card(id).has("climbs")) + beasts
+
+# steps: op climb with a number moves every beast that far instead of its own Climb.
+static func climb(c, p: int, steps := -1):
 	var pl = c.players[p]
 	if not pl["deck"].any(func(id): return c.card(id).has("climbs")):
 		return
@@ -292,16 +306,16 @@ static func climb(c, p: int, more := 0):
 		var info = c.card(deck[i])
 		if not info.has("climbs"):
 			continue
-		var up = max(0, int(info["climbs"]) + int(pl["counters"].get("climb_more", 0)) + more)
+		var up = max(0, (steps if steps >= 0 else int(info["climbs"])) + int(pl["counters"].get("climb_more", 0)))
 		var by = info.get("climb_growth", [1, 1])
 		var grown = c.db.with_mods(deck[i], 0, int(by[0]), int(by[1]))   # (the board scales them with the card)
 		deck.remove_at(i)
 		deck.insert(max(0, i - up), grown)
 		c._count(p, "climbs", 1)
 		c.fx.append({"t": "climb", "p": p, "card": c.db.strip_mods(grown), "left": max(0, i - up)})
-	while not deck.is_empty() and c.card(deck[0]).has("climbs") and c.has_room(p):
-		if not burst(c, p, deck.pop_front()):
-			break
+	# The road is narrow: one beast comes out each time the herd moves (the next one is on top, and comes when drawn).
+	if not deck.is_empty() and c.card(deck[0]).has("climbs") and c.has_room(p):
+		burst(c, p, deck.pop_front())
 
 # The beast leaves the deck for the board. False when it can't come in (then it is gone).
 static func burst(c, p: int, id: String) -> bool:

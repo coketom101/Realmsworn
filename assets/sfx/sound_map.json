@@ -2839,8 +2839,8 @@
    "gain": 0.4
   },
   "expansion1:climb": {
-   "v": "pluck",
-   "root": 69,
+   "v": "chime",
+   "root": 82,
    "notes": [
     0,
     0

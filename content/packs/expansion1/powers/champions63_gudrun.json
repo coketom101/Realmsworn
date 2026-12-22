@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_gudrun",
-      "text": "Game Start: Guard the enemy Nexus with 5. When an ally strikes the enemy Nexus: Batter 1.",
+      "text": "Game Start: Guard the enemy Nexus with 5. When an ally strikes the enemy Nexus: Batter 2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -23,7 +23,7 @@
           "effects": [
             {
               "op": "batter",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -64,7 +64,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_gudrun",
-      "text": "Guard broken: Grant your champions +2|+2 and your strongest ally +3|+0.",
+      "text": "Guard broken: Grant your champions +3|+3 and your strongest ally +4|+0.",
       "abilities": [
         {
           "trigger": "guard_broken",
@@ -72,14 +72,14 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 2,
-              "health": 2,
+              "power": 3,
+              "health": 3,
               "duration": "permanent"
             },
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 3,
+              "power": 4,
               "health": 0,
               "duration": "permanent"
             }
@@ -93,7 +93,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_gudrun",
-      "text": "Round Start: If you've broken a guard, grant all allies +1|+1.",
+      "text": "Round Start: If you've broken a guard, grant all allies +2|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -101,8 +101,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent",
               "conditions": [
                 {
@@ -125,20 +125,20 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_gudrun",
-      "text": "Gudrun carries Gate-Iron Pauldrons (+3|+3, Tough). When your champion attacks: Batter 1 and grant it +1|+1.",
+      "text": "Gudrun carries Gate-Iron Pauldrons (+3|+3, Tough). When your champion attacks: Batter 2 and grant it +2|+2.",
       "abilities": [
         {
           "trigger": "ally_attacks",
           "effects": [
             {
               "op": "batter",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],

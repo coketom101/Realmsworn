@@ -6,73 +6,9 @@
       "name": "Gudrun Gatefall",
       "type": "unit",
       "cost": 4,
-      "power": 6,
+      "power": 5,
       "health": 7,
       "champion": true,
-      "keywords": [
-        "expansion1:batter"
-      ],
-      "abilities": [
-        {
-          "trigger": "on_summon",
-          "effects": [
-            {
-              "op": "raise_guard",
-              "amount": 5
-            }
-          ]
-        },
-        {
-          "trigger": "on_attack",
-          "effects": [
-            {
-              "op": "batter",
-              "amount": 2
-            }
-          ]
-        },
-        {
-          "trigger": "guard_broken",
-          "effects": [
-            {
-              "op": "steal_power",
-              "otherwise": [
-                {
-                  "op": "buff",
-                  "target": "self",
-                  "power": 3,
-                  "health": 3,
-                  "duration": "permanent"
-                }
-              ]
-            }
-          ]
-        }
-      ],
-      "text": "When summoned: Guard the enemy Nexus with 5. Attack: Batter 2. Guard broken: Steal a power. Level up: Break 1.",
-      "level_up": {
-        "counter": "guard_breaks",
-        "at_least": 1,
-        "into": "expansion1:gudrun_2"
-      },
-      "subtypes": [
-        "soldier"
-      ],
-      "region": "Varrow Marches",
-      "art": {
-        "motif": "anvil",
-        "hue": 60
-      }
-    },
-    {
-      "id": "expansion1:gudrun_2",
-      "name": "Gudrun, Through the Gate",
-      "type": "unit",
-      "cost": 4,
-      "power": 9,
-      "health": 9,
-      "champion": true,
-      "token": true,
       "keywords": [
         "expansion1:batter"
       ],
@@ -109,6 +45,70 @@
                   "duration": "permanent"
                 }
               ]
+            }
+          ]
+        }
+      ],
+      "text": "When summoned: Guard the enemy Nexus with 5. Attack: Batter 3. Guard broken: Steal a power. Level up: Break 1.",
+      "level_up": {
+        "counter": "guard_breaks",
+        "at_least": 1,
+        "into": "expansion1:gudrun_2"
+      },
+      "subtypes": [
+        "soldier"
+      ],
+      "region": "Varrow Marches",
+      "art": {
+        "motif": "anvil",
+        "hue": 60
+      }
+    },
+    {
+      "id": "expansion1:gudrun_2",
+      "name": "Gudrun, Through the Gate",
+      "type": "unit",
+      "cost": 4,
+      "power": 7,
+      "health": 9,
+      "champion": true,
+      "token": true,
+      "keywords": [
+        "expansion1:batter"
+      ],
+      "abilities": [
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "raise_guard",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "trigger": "on_attack",
+          "effects": [
+            {
+              "op": "batter",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "trigger": "guard_broken",
+          "effects": [
+            {
+              "op": "steal_power",
+              "otherwise": [
+                {
+                  "op": "buff",
+                  "target": "self",
+                  "power": 3,
+                  "health": 3,
+                  "duration": "permanent"
+                }
+              ]
             },
             {
               "op": "buff",
@@ -120,7 +120,7 @@
           ]
         }
       ],
-      "text": "Attack: Batter 3. Guard broken: Steal a power and grant all allies +2|+1. Level up: Break 2.",
+      "text": "Attack: Batter 4. Guard broken: Steal a power and grant all allies +2|+1. Level up: Break 2.",
       "level_up": {
         "counter": "guard_breaks",
         "at_least": 2,
@@ -140,8 +140,8 @@
       "name": "Gudrun, No Door Too Great",
       "type": "unit",
       "cost": 4,
-      "power": 12,
-      "health": 11,
+      "power": 10,
+      "health": 12,
       "champion": true,
       "token": true,
       "keywords": [
@@ -210,8 +210,8 @@
       "name": "Ladder Runner",
       "type": "unit",
       "cost": 1,
-      "power": 5,
-      "health": 4,
+      "power": 3,
+      "health": 3,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -239,8 +239,8 @@
       "name": "Log Team",
       "type": "unit",
       "cost": 2,
-      "power": 5,
-      "health": 5,
+      "power": 4,
+      "health": 3,
       "abilities": [
         {
           "trigger": "on_attack",
@@ -268,8 +268,8 @@
       "name": "Hinge Thief",
       "type": "unit",
       "cost": 2,
-      "power": 5,
-      "health": 4,
+      "power": 3,
+      "health": 3,
       "abilities": [
         {
           "trigger": "guard_broken",
@@ -326,8 +326,8 @@
       "name": "Toll Refuser",
       "type": "unit",
       "cost": 3,
-      "power": 6,
-      "health": 7,
+      "power": 4,
+      "health": 4,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -422,8 +422,8 @@
       "name": "Wall Walker",
       "type": "unit",
       "cost": 4,
-      "power": 7,
-      "health": 7,
+      "power": 5,
+      "health": 5,
       "keywords": [
         "challenger"
       ],
@@ -486,8 +486,8 @@
       "name": "Gate Goat",
       "type": "unit",
       "cost": 1,
-      "power": 4,
-      "health": 5,
+      "power": 3,
+      "health": 3,
       "abilities": [
         {
           "trigger": "on_nexus_strike",
@@ -516,8 +516,8 @@
       "name": "Rubble Picker",
       "type": "unit",
       "cost": 2,
-      "power": 4,
-      "health": 6,
+      "power": 2,
+      "health": 4,
       "abilities": [
         {
           "trigger": "guard_broken",
@@ -577,8 +577,8 @@
       "name": "Tunnel Moles",
       "type": "unit",
       "cost": 3,
-      "power": 6,
-      "health": 6,
+      "power": 3,
+      "health": 4,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -685,8 +685,8 @@
       "name": "Keeper of Taken Keys",
       "type": "unit",
       "cost": 4,
-      "power": 6,
-      "health": 8,
+      "power": 4,
+      "health": 5,
       "abilities": [
         {
           "trigger": "guard_broken",
@@ -746,8 +746,8 @@
       "name": "Grandfather Ram",
       "type": "unit",
       "cost": 7,
-      "power": 10,
-      "health": 10,
+      "power": 6,
+      "health": 6,
       "keywords": [
         "overwhelm"
       ],
@@ -791,8 +791,8 @@
       "name": "March Wrecker",
       "type": "unit",
       "cost": 3,
-      "power": 4,
-      "health": 4,
+      "power": 3,
+      "health": 2,
       "abilities": [
         {
           "trigger": "on_summon",

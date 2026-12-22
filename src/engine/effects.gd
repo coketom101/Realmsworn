@@ -1298,7 +1298,7 @@ static func _run(c, effect, ctx, depth = 0):
 			lands().rewrite(c, p, str(effect.get("rewrite", "any")), effect.get("ask", false),
 				effect.get("side", "own") == "enemy", effect.get("newest", false))
 		"climb":
-			lands().climb(c, p, amount)
+			lands().climb(c, p, amount if effect.has("amount") else -1)
 		"herd":
 			var beast = str(effect.get("card", ""))
 			if effect.get("same", false) and str(_event_card(c, ctx)) != "":

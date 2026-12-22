@@ -6,8 +6,8 @@
       "name": "Osbert Daub",
       "type": "unit",
       "cost": 3,
-      "power": 5,
-      "health": 6,
+      "power": 4,
+      "health": 4,
       "champion": true,
       "keywords": [
         "expansion1:rewrite"
@@ -44,8 +44,8 @@
       "name": "Osbert, Fresh Paint",
       "type": "unit",
       "cost": 3,
-      "power": 7,
-      "health": 8,
+      "power": 5,
+      "health": 5,
       "champion": true,
       "token": true,
       "keywords": [
@@ -88,8 +88,8 @@
       "name": "Osbert, Author of the Street",
       "type": "unit",
       "cost": 3,
-      "power": 10,
-      "health": 10,
+      "power": 8,
+      "health": 7,
       "champion": true,
       "token": true,
       "keywords": [
@@ -139,8 +139,8 @@
       "name": "Letter Boy",
       "type": "unit",
       "cost": 1,
-      "power": 4,
-      "health": 5,
+      "power": 3,
+      "health": 3,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -169,8 +169,8 @@
       "name": "Bill Poster",
       "type": "unit",
       "cost": 2,
-      "power": 4,
-      "health": 5,
+      "power": 3,
+      "health": 3,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -251,8 +251,8 @@
       "name": "Spelling Mistress",
       "type": "unit",
       "cost": 3,
-      "power": 5,
-      "health": 7,
+      "power": 3,
+      "health": 4,
       "abilities": [
         {
           "trigger": "card_rewritten",
@@ -310,8 +310,8 @@
       "name": "The Dogs",
       "type": "unit",
       "cost": 4,
-      "power": 7,
-      "health": 7,
+      "power": 4,
+      "health": 5,
       "keywords": [
         "challenger"
       ],
@@ -403,8 +403,8 @@
       "name": "Ladder Holder",
       "type": "unit",
       "cost": 1,
-      "power": 3,
-      "health": 6,
+      "power": 2,
+      "health": 4,
       "abilities": [
         {
           "trigger": "card_rewritten",
@@ -464,8 +464,8 @@
       "name": "Ink Cat",
       "type": "unit",
       "cost": 2,
-      "power": 5,
-      "health": 4,
+      "power": 3,
+      "health": 3,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -522,8 +522,8 @@
       "name": "Hoarse Town Crier",
       "type": "unit",
       "cost": 3,
-      "power": 5,
-      "health": 6,
+      "power": 3,
+      "health": 4,
       "abilities": [
         {
           "trigger": "round_start",
@@ -584,8 +584,8 @@
       "name": "Master Letterer",
       "type": "unit",
       "cost": 4,
-      "power": 6,
-      "health": 7,
+      "power": 4,
+      "health": 4,
       "abilities": [
         {
           "trigger": "on_summon",
@@ -646,8 +646,8 @@
       "name": "The Word GIANT",
       "type": "unit",
       "cost": 7,
-      "power": 10,
-      "health": 10,
+      "power": 7,
+      "health": 8,
       "keywords": [
         "overwhelm"
       ],
@@ -683,8 +683,8 @@
       "name": "Chalk Urchin",
       "type": "unit",
       "cost": 1,
-      "power": 3,
-      "health": 3,
+      "power": 2,
+      "health": 2,
       "abilities": [
         {
           "trigger": "on_summon",

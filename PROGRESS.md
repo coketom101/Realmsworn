@@ -5688,4 +5688,8 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
   the hand, on the board and in lists; no new art was needed.
 - Engine: one derived item `fused:<card>` (src/engine/fusion.gd), so saves, frozen battles and copies carry it. The enemy
   AI reads the fused effects and their own targets. EFFECT_ENGINE.md "Card fusion".
+- Balance (96 champions, one run each, same seeds, `heroics healer=train spread power=story enemy=weaker`, bots fuse at
+  every camp or train at every camp): Crown of Ash level 10 46 wins fusing, 41 training; Nightmare Ashen Road level 30 with
+  all stars 31 and 26. About as good as training, a little better, so the enemies did not change. A first version (the
+  cheaper card added half its cost, bots fused into dear cards) won 29 and 21: a fused card must stay cheap to play.
 - Tests: tests/suites/card_fusion.gd. Shots: fuse_page, fuse_pick, fuse_moment, fused_battle. Sims: `fuse`.

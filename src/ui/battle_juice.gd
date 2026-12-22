@@ -133,7 +133,7 @@ static func extra(before, after, events, full, out, timing):
 				at = max(at, float(st["at"]))
 		if at < 0.0:
 			at = land
-		var flawless = winner == 0 and int(after.get("lost", [0, 0])[0]) == 0
+		var flawless = winner == 0 and int(after.get("lost", [0, 0])[0]) == 0 and int(after["nexus"][0]) > 1   # (a last stand holds at 1)
 		out.append({"anim": "finisher", "at": at, "loser": loser, "win": winner == 0, "slow": full, "flawless": flawless})
 		if flawless:
 			out.append({"anim": "flawless", "at": at + 0.9, "punch": full})
@@ -163,7 +163,8 @@ static func bolt_kind(steps, uid) -> String:
 
 static func duration_of(anim) -> float:
 	return {"finisher": 1.7, "flawless": 1.4, "swift": 1.4, "callout": 1.1, "combo": 0.9, "keyword": 1.0, "bolt": 0.5, "zap": 0.5, "tag": 1.1, "pile": 1.4,
-		"lift": 0.95, "great_mark": 0.6, "hand_buff": 1.1, "everywhere": 1.3, "ultimate": 1.3, "ult_ready": 0.6, "chain": 1.0, "part_hit": 0.5, "part_break": 1.2, "giant_topple": 1.0, "guard": 0.4, "guard_break": 1.4, "guard_back": 0.5, "land_note": 1.2, "ground": 0.8, "ground_burn": 0.55, "ground_crack": 0.6}.get(anim, 0.5)
+		"lift": 0.95, "great_mark": 0.6, "hand_buff": 1.1, "everywhere": 1.3, "ultimate": 1.3, "ult_ready": 0.6, "chain": 1.0, "part_hit": 0.5, "part_break": 1.2, "giant_topple": 1.0, "guard": 0.4, "guard_break": 1.4, "guard_back": 0.5, "land_note": 1.2, "ground": 0.8, "ground_burn": 0.55, "ground_crack": 0.6,
+		"stand_holds": 0.8, "last_stand": 2.0}.get(anim, 0.5)
 
 # ---------- play side ----------
 
@@ -865,7 +866,9 @@ static func hold_banner(banner, delay, punch):
 # The red heartbeat at the screen edges while your Nexus is low. strength from danger(); beat: pulse (full effects).
 class Danger extends Control:
 	var strength = 0.5
+	var tint = Color(0.75, 0.02, 0.05)   # a last stand burns gold instead (last_stand_ui.gd)
 	var beat = true
+	var bleed = [0, 0, 0, 0]   # the screen's margins (left, top, right, bottom): the page is a container that keeps this inside them
 
 	func start():
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -881,12 +884,13 @@ class Danger extends Control:
 			t.tween_interval(gap)
 
 	func _draw():
-		var w = size.x
-		var h = size.y
+		draw_set_transform(-Vector2(bleed[0], bleed[1]))
+		var w = size.x + bleed[0] + bleed[2]
+		var h = size.y + bleed[1] + bleed[3]
 		var d = lerp(50.0, 120.0, strength)
 		var a = lerp(0.16, 0.38, strength)
-		var red = Color(0.75, 0.02, 0.05, a)
-		var clear = Color(0.75, 0.02, 0.05, 0.0)
+		var red = Color(tint, a)
+		var clear = Color(tint, 0.0)
 		# four edge bands that fade towards the middle (vertex colours: one draw call each, cheap on phones)
 		draw_polygon(PackedVector2Array([Vector2(0, 0), Vector2(w, 0), Vector2(w - d, d), Vector2(d, d)]), PackedColorArray([red, red, clear, clear]))
 		draw_polygon(PackedVector2Array([Vector2(0, h), Vector2(d, h - d), Vector2(w - d, h - d), Vector2(w, h)]), PackedColorArray([red, clear, clear, red]))
@@ -905,6 +909,14 @@ static func sound_times(steps) -> Array:
 		if st["anim"] == "summon" and st.get("fly", false):
 			# a played unit's thud when it hits the table: deeper the dearer the card (card_weight.gd)
 			out.append([at + Weight.impact_time(st.get("weight", 0), st.get("slam", false)), Weight.sound_of(st.get("weight", 0))])
+			continue
+		if st["anim"] == "stand_holds":   # a last stand (last_stand_ui.gd): the blow rings off the Nexus...
+			out.append([at, "kw_clang"])
+			continue
+		if st["anim"] == "last_stand":   # ... and the final round slams in
+			out.append([at + 0.12, "land_3"])
+			out.append([at + 0.17, "vs_impact"])
+			out.append([at + 0.55, "kw_roar"])
 			continue
 		if st["anim"] == "part_hit":   # a giant's parts (giant_ui.gd)
 			out.append([at, "nexus"])

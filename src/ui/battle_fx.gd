@@ -9,6 +9,7 @@ const UITheme = preload("res://src/ui/ui_theme.gd")
 const Entrance = preload("res://src/ui/card_entrance.gd")
 const UltimateUI = preload("res://src/ui/ultimate_ui.gd")
 const GuardUI = preload("res://src/ui/guard_ui.gd")
+const LastStandUI = preload("res://src/ui/last_stand_ui.gd")
 const SmallLandsUI = preload("res://src/ui/small_lands_ui.gd")
 const GiantUI = preload("res://src/ui/giant_ui.gd")
 const BattlefieldView = preload("res://src/ui/battlefield_view.gd")
@@ -455,6 +456,7 @@ static func plan(before, after, events, level):
 	out = UltimateUI.steps(events, out, full)
 	out = GiantUI.steps(events, out, full)   # before the guard: what a part breaking off does to it comes after
 	out = GuardUI.steps(events, out, full)
+	out = LastStandUI.steps(events, out, full)
 	out = SmallLandsUI.steps(events, out)
 	out = BattlefieldView.steps(events, out, full)   # living battlefields: lanes that change, burn or crack
 	# a boss crossing into its next phase (its Nexus first at half, with a power waiting for it): painted cracks,
@@ -969,6 +971,10 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 					_quake(layer.get_parent(), 9.0, at + UltimateUI.LEAD)
 			"land_note":
 				SmallLandsUI.play(layer, s, more.get("heroes", [null, null])[s["side"]], center)
+			"stand_holds", "last_stand":
+				LastStandUI.play(layer, s, orbs[s["side"]] if orbs.size() > s["side"] else null, center)
+				if s["full"]:
+					_quake(layer.get_parent(), 8.0 if s["anim"] == "last_stand" else 5.0, at)
 			"part_hit", "part_break", "giant_topple":
 				GiantUI.play(layer, s, more.get("giants", [{}, {}])[s["side"]])
 				if s["full"] and s["anim"] != "part_hit":

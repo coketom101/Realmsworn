@@ -4,6 +4,7 @@ extends Control
 const UITheme = preload("res://src/ui/ui_theme.gd")
 
 var round_num = 1
+var final = false    # a last stand: "FINAL ROUND" (src/engine/last_stand.gd)
 var last_round = 0   # a golden foe's last round (Combat flee_round, 0 = none): "ROUND 2 OF 3" in gold
 var lit = false   # brighter while a fight is lined up in the lanes
 var tint = Color("#c8d6ff")   # the board theme's line colour (Cosmetics)
@@ -64,6 +65,8 @@ func setup(round_value, fight_on):
 	return self
 
 func round_text() -> String:
+	if final:
+		return "FINAL ROUND"
 	return "ROUND %d" % round_num if last_round <= 0 else "ROUND %d OF %d" % [round_num, last_round]
 
 # UI overhaul part 4: a thin line of light that fades out at both ends, and the round in a small pill at its left.
@@ -83,5 +86,5 @@ func _draw():
 		font = get_theme_default_font()
 	var t = round_text()
 	var tw = font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
-	draw_style_box(UITheme.box(Color(0.014, 0.02, 0.05, 0.92), Color("#ffd264") if last_round > 0 else Color(col, 0.4), 1, 12), Rect2(14, y - 12, tw + 22, 24))
-	draw_string(font, Vector2(25, y + 5), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color("#ffd264") if last_round > 0 else Color("#ffe9bf"))
+	draw_style_box(UITheme.box(Color(0.014, 0.02, 0.05, 0.92), Color("#ffd264") if last_round > 0 or final else Color(col, 0.4), 1, 12), Rect2(14, y - 12, tw + 22, 24))
+	draw_string(font, Vector2(25, y + 5), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color("#ffd264") if last_round > 0 or final else Color("#ffe9bf"))

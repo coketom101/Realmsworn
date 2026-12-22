@@ -4,6 +4,7 @@ extends RefCounted
 # Numbers in effects may be plain integers or value expressions (see value()).
 const ItemRarity = preload("res://src/engine/item_rarity.gd")
 const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
+const LastStand = preload("res://src/engine/last_stand.gd")
 static var _lands = null
 
 # (small_lands.gd preloads this file, so it is loaded on first use)
@@ -843,7 +844,7 @@ static func _run(c, effect, ctx, depth = 0):
 						best = o
 				if best == null:
 					continue
-				u["power"] += max(0, c.power_of(best) - c.power_of(u))
+				u["power"] += max(0, c.plain_power(best) - c.plain_power(u))
 				u["health"] += max(0, c.health_of(best) - c.health_of(u))
 				for k in best["keywords"]:
 					var kd2 = c.db.keywords.get(k, {})
@@ -1460,6 +1461,10 @@ static func _on_target(c, effect, t, ctx, amount):
 		if mu != null and mu.has("mask_of") and mu["owner"] != p:
 			c.shatter_mask(mu)
 			return
+	if c.stand_side == p and effect["op"] in ["damage", "drain"]:   # a last stand's final round (what hurts your own side stays as it is)
+		var hurt = c.find_unit(t) if typeof(t) == TYPE_INT else null
+		if hurt["owner"] != p if hurt != null else str(t) == "nexus%d" % (1 - p):
+			amount = LastStand.raised(c, p, amount)
 	if typeof(t) == TYPE_STRING:
 		var side = 0 if t == "nexus0" else 1
 		if effect["op"] in ["damage", "drain"] and amount > 0:

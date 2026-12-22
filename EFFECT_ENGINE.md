@@ -567,6 +567,16 @@ A side's battle set-up may carry `ultimate` {name, text, how, need, charge {trig
   Damage to that side's Nexus (Combat.damage_nexus) goes to the aimed part first. State `players[p].giant`; fx `part_hit`,
   `part_break`, `giant_topple`; counter `parts_broken` (of the side that broke them).
 
+## Last stand (2026-12-22, src/engine/last_stand.gd, assets/heroics/heroics.json "last_stand")
+
+A side's battle config may carry `last_stand` {might, champion, draw}; absent = none, so saved battles replay as they were.
+- Every defeat goes through `Combat.declare_winner` or `Combat._check_winner`, and both ask `LastStand.saves`: a new way
+  to lose a battle must too. Combat.stand_side is the side in its final round, -1 otherwise.
+- The fatal blow makes the stand "due": the Nexus holds at 1 and what is going on (a fight, the stack, a choice) plays
+  out; then `_settle` ends the round and the next one is the final round. Round End effects of that round still happen.
+- In the final round `power_of` and the damage and drain of effects that hit the other side are multiplied by `might`.
+- `_end_round` gives the battle to the other side when the final round ends without a winner.
+
 ## The eight small lands (2026-12-22, src/engine/small_lands.gd, src/engine/card_rewrite.gd)
 Ten champions, one rule each. All of it is off until a card or power of theirs turns it on, so older battles replay the same.
 - Domino (Dominy): card field `tumble` (effects): they happen when the card is played and once more when the next card is.

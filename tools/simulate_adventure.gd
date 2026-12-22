@@ -30,6 +30,8 @@ extends SceneTree
 # Godot processes can split one sweep (tools/balance_sweep.py does that and adds the results up).
 # "bonds" turns Deck Bonds on (the game's default setting); with "rounds" it prints the bond tiers runs ended with
 # ("bond tier <bond> <tier> <runs>") and battles lost per stop type ("lost kind <type> <n>").
+# "laststand" turns the last stand on (once a run, src/engine/last_stand.gd; the game's default setting): a line per
+# last stand and "last stands N won M in R runs" at the end; might= and draw= try its numbers.
 # "ground" turns living battlefields on (the game's default setting; src/adventure/living_ground.gd). ground_chance=100
 # puts them in every battle, which shows their effect clearly; ground_nexus=, ground_power= try LivingGround.EASE.
 # "portents" turns Portents on (the game's default setting; src/adventure/portents.gd).
@@ -73,6 +75,7 @@ const DeckBonds = preload("res://src/content/deck_bonds.gd")
 const Ascent = preload("res://src/adventure/ascent.gd")
 const Grudges = preload("res://src/adventure/grudges.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
+const Heroics = preload("res://src/engine/heroics.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
 const Giants = preload("res://src/adventure/giants.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
@@ -250,6 +253,7 @@ func _initialize():
 		var ends = {}
 		var nexus_total = 0
 		var secret_wins = 0
+		var stands = [0, 0]      # "laststand": last stands fought and won
 		var recruited = 0        # "recruit": elites that joined, battles with one in the deck, and with one played
 		var recruit_battles = 0
 		var recruit_played = 0
@@ -403,6 +407,12 @@ func _initialize():
 									if a.begins_with("heroics_%s=" % k):
 										for row in AdventureRun.HEROICS_ANSWER.values():
 											row[k] = int(a.get_slice("=", 1))
+						if args.has("laststand"):
+							for a in args:
+								for k in ["might", "draw"]:
+									if a.begins_with(k + "="):
+										Heroics.data()["last_stand"][k] = float(a.get_slice("=", 1))
+							run.state["combat"]["last_stand"] = run.can_last_stand()
 						for a in args:   # perfect timing (src/engine/timing.gd)
 							if a == "timing" or a.begins_with("timing="):
 								run.state["combat"]["timing"] = true
@@ -558,7 +568,16 @@ func _initialize():
 										if args.has("fastlog"):
 											for ln in g.log_lines:
 												print("    | " + str(ln))
-							run.finish_combat(g.winner, g.base_nexus(0))
+							if g.players[0]["persist"].has("last_stand"):
+								if typeof(run.state.get("persist")) != TYPE_DICTIONARY:
+									run.state["persist"] = {"counters": {}, "uses": {}}
+								run.state["persist"]["last_stand"] = true
+								var ls_nexus = int(g.players[0]["stand"].get("foe_nexus", 0))
+								stands[0] += 1
+								stands[1] += 1 if g.winner == 0 else 0
+								# LASTSTAND <stop type> <round> <won> <enemy Nexus when it began> <at the end> <of> <champion>
+								print("LASTSTAND %s %d %d %d %d %d %s" % [_kind_of(run.current_node()), g.round_num, 1 if g.winner == 0 else 0, ls_nexus, int(g.players[1]["nexus"]), int(g.players[1]["max_nexus"]), deck])
+							run.finish_combat(g.winner, g.base_nexus(0), null)
 						# "forms": how often your champions level up once and twice (a levelled form levelling again)
 						battles += 1
 						if run.state.has("recruits"):
@@ -681,6 +700,8 @@ func _initialize():
 			else:
 				var at = run.state["node"]
 				ends[at] = ends.get(at, 0) + 1
+		if args.has("laststand"):
+			print("  %s last stands %d won %d in %d runs" % [deck, stands[0], stands[1], runs])
 		if args.has("recruit"):
 			print("  %s recruits %d in %d runs, played in %d of %d battles" % [deck, recruited, runs, recruit_played, recruit_battles])
 		if args.has("hunter") or args.has("hunter=fight"):

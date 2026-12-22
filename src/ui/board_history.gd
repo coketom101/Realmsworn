@@ -57,6 +57,9 @@ static func entries(db, before: Dictionary, after: Dictionary, events: Array) ->
 					"text": "%s levelled up" % whose.call(int(e.get("p", 0)), e["card"])})
 			"ultimate":
 				out.append({"round": rnd, "side": int(e["p"]), "card": str(e["card"]), "kind": "ultimate", "text": "Ultimate: %s" % e["name"]})
+			"last_stand":
+				if e["how"] == "on":
+					out.append({"round": rnd, "side": int(e["p"]), "card": "", "kind": "ultimate", "text": "%s last stand: one final round" % ("Your" if int(e["p"]) == 0 else "The enemy's")})
 			"part_hit":
 				struck_nexus[int(e["p"])] -= int(e["amount"])
 				out.append({"round": rnd, "side": 1 - int(e["p"]), "card": "", "kind": "nexus", "text": "%s took %d (%d left)" % [str(e.get("name", "A part")), int(e["amount"]), int(e["left"])]})

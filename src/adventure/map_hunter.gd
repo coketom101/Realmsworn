@@ -16,6 +16,7 @@ extends RefCounted
 # Run state: "hunt" (true: on for this run), "hunter" {lead, start, stop, beaten, then, early}.
 const Foes = preload("res://src/adventure/foes.gd")
 const Rng = preload("res://src/engine/rng.gd")
+const RunStory = preload("res://src/progression/run_story.gd")   # moments for the run's end page
 
 const ID = "~hunter"
 const MIN_STARS = 3          # 3-star roads and harder (Nightmares always)
@@ -201,6 +202,7 @@ static func reward_for(run, early: bool) -> Dictionary:
 static func finish(state) -> String:
 	var h = state["hunter"]
 	h["beaten"] = true
+	RunStory.note(state, "hunter", {"how": "You turned on it before it could strike." if h.get("early", false) else "It caught up with you on the road, and paid for it."})
 	var then = str(h.get("then", ""))
 	h.erase("then")
 	return then

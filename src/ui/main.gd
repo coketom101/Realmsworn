@@ -56,6 +56,7 @@ const PageTour = preload("res://src/ui/page_tour.gd")
 const MatchHistory = preload("res://src/progression/match_history.gd")
 const RunHistory = preload("res://src/progression/run_history.gd")
 const RunRecap = preload("res://src/progression/run_recap.gd")
+const RunStory = preload("res://src/progression/run_story.gd")
 const Cosmetics = preload("res://src/progression/cosmetics.gd")
 const UndoGuard = preload("res://src/ui/undo_guard.gd")
 const PassRing = preload("res://src/ui/pass_ring.gd")
@@ -852,8 +853,8 @@ func abandon_run():
 	# an abandoned run still goes in the run history (once it has fought a battle)
 	var saved = saves.load_run(PROFILE)
 	if run_history != null and typeof(saved) == TYPE_DICTIONARY and not RunRecap.battles(saved).is_empty() and not saved.get("applied", false):
-		run_history.add(RunRecap.history_entry(saved, db, int(Time.get_unix_time_from_system()),
-			"" if str(saved.get("status", "")) in ["won", "lost"] else "abandoned"))
+		run_history.add(RunStory.keep(RunRecap.history_entry(saved, db, int(Time.get_unix_time_from_system()),
+			"" if str(saved.get("status", "")) in ["won", "lost"] else "abandoned"), saved, db))
 	saves.delete_run(PROFILE)
 	run = null
 	show_menu()
@@ -1082,7 +1083,7 @@ func _apply_run_result():
 		run.state["result"]["mode"] = modes.finish(run.state)
 	run.state["applied"] = true
 	if run_history != null:
-		run_history.add(RunRecap.history_entry(run.state, db, int(Time.get_unix_time_from_system())))
+		run_history.add(RunStory.keep(RunRecap.history_entry(run.state, db, int(Time.get_unix_time_from_system())), run.state, db))
 	saves.save(PROFILE, profile)
 	save_run()
 

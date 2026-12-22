@@ -10,6 +10,7 @@ extends RefCounted
 #   play_step(layer, step, widgets, orbs, more)       draws one step (only inside the scene tree)
 const Juice = preload("res://src/ui/battle_juice.gd")
 const Sigils = preload("res://src/ui/keyword_sigils.gd")
+const Mark = preload("res://src/ui/champion_mark.gd")
 
 const MAX_LIFTS = 10       # units lit one after another in one move (the rest light with the last)
 const LIFT_GAP = 0.13      # between one unit's light and the next
@@ -52,6 +53,26 @@ static func extra(before, after, events, full, out, timing):
 			bolted[st["uid"]] = float(st["at"]) + Juice.BOLT_TIME
 	var when = {}
 	var k = 0
+	# a buff that reaches many units at once: one great emblem first, then its lights (champion_mark.gd)
+	var many = {}
+	for uid in order:
+		if Mark.BUFF_OPS.has(str(first[uid].get("op", "buff"))) and not bolted.has(uid):
+			var key = [int(first[uid].get("p", 0)), str(first[uid].get("card", ""))]
+			if not many.has(key):
+				many[key] = []
+			many[key].append(uid)
+	var great = {}
+	for key in many:
+		if full and many[key].size() >= Mark.MANY:
+			var e = first[many[key][0]]
+			var st = {"anim": "great_mark", "at": land, "side": key[0], "card": key[1], "uids": many[key], "uid": many[key][0]}
+			if typeof(e.get("src", -1)) == TYPE_INT and int(e.get("src", -1)) >= 0:
+				st["src"] = int(e["src"])
+			out.append(st)
+			for uid in many[key]:
+				great[uid] = true
+	if not great.is_empty():
+		land += Mark.GREAT_TIME
 	for uid in order:
 		var e = first[uid]
 		var st = {"anim": "lift", "uid": uid, "op": str(e.get("op", "buff")), "side": int(e.get("p", 0)),
@@ -63,6 +84,8 @@ static func extra(before, after, events, full, out, timing):
 			st["at"] = land + min(k, MAX_LIFTS - 1) * LIFT_GAP
 			when[uid] = st["at"] + (LIFT_FLIGHT if full else 0.0)
 			k += 1
+		if great.has(uid):
+			st["great"] = true
 		var src = e.get("src", -1)
 		if typeof(src) == TYPE_INT and src >= 0 and src != uid and (after["units"].has(src) or before["units"].has(src)):
 			st["src"] = src
@@ -75,6 +98,7 @@ static func extra(before, after, events, full, out, timing):
 		if st.get("anim") in ["buff", "debuff"] and first.has(st.get("uid", -1)):
 			var e = first[st["uid"]]
 			st["from_card"] = str(e.get("card", ""))
+			st["lit"] = full   # its light already draws the buff: this step only brings the new numbers
 			if typeof(e.get("src", -1)) == TYPE_INT and int(e.get("src", -1)) >= 0:
 				st["from_uid"] = int(e["src"])
 	# cards in hand that changed (yours only: the enemy's hand stays hidden), one chip per card
@@ -110,6 +134,14 @@ static func extra(before, after, events, full, out, timing):
 static func play_step(layer, s, widgets, orbs, more):
 	var at = float(s["at"])
 	match str(s["anim"]):
+		"great_mark":
+			var root = Mark.root_for(s, widgets, more)
+			var boxes = []
+			for uid in s["uids"]:
+				if is_instance_valid(widgets.get(uid)):
+					boxes.append(widgets[uid].get_global_rect())
+			if root != "" and not boxes.is_empty() and Mark.Painted.quality != "off":
+				more["great_at"] = Mark.great(layer, boxes, root, at, int(s["side"]))
 		"lift":
 			var w = widgets.get(s["uid"])
 			if not is_instance_valid(w):
@@ -117,11 +149,16 @@ static func play_step(layer, s, widgets, orbs, more):
 			var to = w.get_global_rect().get_center()
 			var col = Juice.BOLT_COLOURS.get(str(s.get("kind", "buff")), Color(1.0, 0.85, 0.35))
 			var flight = LIFT_FLIGHT if s.get("fly", false) else 0.0
+			var root = Mark.root_for(s, widgets, more) if Mark.BUFF_OPS.has(str(s.get("op", "buff"))) else ""
+			if root != "":
+				col = Mark.colour(root)
 			if flight > 0.0:
 				var from = Vector2.ZERO
 				var sw = widgets.get(s.get("src", -1))
 				var side = int(s.get("side", 0))
-				if is_instance_valid(sw):
+				if s.get("great", false) and more.has("great_at"):
+					from = more["great_at"]
+				elif is_instance_valid(sw):
 					from = sw.get_global_rect().get_center()
 				elif s.get("card", "") != "":
 					var decks = more.get("deck", [])
@@ -131,7 +168,8 @@ static func play_step(layer, s, widgets, orbs, more):
 					from = orbs[side].get_global_rect().get_center()
 				if from != Vector2.ZERO and from.distance_to(to) > 8.0:
 					Juice.bolt(layer, from, to, at, col, flight)
-			Sigils.play(layer, w.get_global_rect(), Sigils.effect_recipe(s.get("op", "buff")), at + flight * 0.7, 0.9, false, w)
+			if root == "" or not Mark.play(layer, w.get_global_rect(), root, at + flight * 0.7):
+				Sigils.play(layer, w.get_global_rect(), Sigils.effect_recipe(s.get("op", "buff")), at + flight * 0.7, 0.9, false, w)
 		"hand_buff":
 			var hand = more.get("hand", [])
 			var i = int(s["index"])

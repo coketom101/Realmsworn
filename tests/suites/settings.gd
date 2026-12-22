@@ -142,7 +142,10 @@ func test_flashes_off_skips_bursts_and_speed_scales_tweens():
 	BattleFx._burst(layer, Vector2(50, 50), Color.WHITE, 0.0)
 	check(layer.get_child_count() == 0, "no burst with flashes off")
 	BattleFx.flashes = true
+	var painted = BattleFx.Painted.quality
+	BattleFx.Painted.quality = "off"   # (the drawn ring; a painted one waits for its picture)
 	BattleFx._burst(layer, Vector2(50, 50), Color.WHITE, 0.0)
+	BattleFx.Painted.quality = painted
 	check(layer.get_child_count() == 1, "a burst with flashes on")
 	BattleFx.speed = 2.0
 	var t = BattleFx._tween(layer)

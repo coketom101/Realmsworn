@@ -5507,3 +5507,24 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
   scaled by the powers that count for the run (full from HEROICS_FULL_AT), so a brand-new champion starts against the
   same enemies as before. Sims: `heroics` (+ `heroics_nexus=`, `heroics_power=`); docs/balance/heroics_2026-12-22.md.
 - Tests: tests/suites/heroics.gd, poc_battle_layout.gd; tools/battle_fit_check.gd takes `heroics`.
+
+## UI overhaul, part 5: card play (2026-12-22, same thread; Thomas: playing a card "has to feel grand and amazing every time", buffs "unique ones for each champion")
+- src/ui/card_entrance.gd (`BattleFx.Entrance`): every played card arrives in its region's element. A ring of it opens on
+  the table while the card is in the air, the element bursts from under the card as it hits, its mark glows there for a
+  moment and the blow runs through the table (every other unit hops a little, near ones first). FAMILY has sixteen
+  elements (keyed by the region's spell sheet in vfx.json). All of it lies in the unit's own slot, behind the card.
+- Showcase: your champions and your 7+ mana cards first stand big in the middle of the table in their element's light
+  (0.2 s in, up to 0.46 s there), then slam down (CardWeight.SLAM). The enemy's keep their reveal, now in their element.
+- What a played unit does (its "When summoned", buffs, bolts) waits until it has landed; it used to go off while the
+  card was still in the air. Damage flies as the card's own element (missile, burst there); three or more targets in a
+  row also get a sweep of it. Spells are cast in their element.
+- src/ui/champion_mark.gd + assets/champion_fx.json (tools/champion_fx.py): every champion's buffs wear its own painted
+  emblem, colour and motion (12 motions x aura x pieces, no two champions alike). Whose: the champion that gives it, or
+  whose card does, or else the champion that side plays. Three or more units at once: one great emblem over the row
+  first, then a light to each. The stat plate shows the emblem.
+- Keywords of a new unit show as crests side by side over the card's edge instead of piled on it; the drawn rings and
+  rays became painted ones (drawn ones stay for effects without paintings); the speech bubble finds a height where it
+  covers no unit and no card in your hand (SpeechBubble.clear_y).
+- No new pictures: all of it is painted elements the game already had. Reduced effects keep the plain landings.
+- Look at it: tools/play_showcase.gd (film; `timing` for frame times). Tests: tests/suites/card_entrance.gd,
+  tests/test_champion_fx.py. A new champion needs its emblem (vfx_art.py) and `python tools/champion_fx.py`.

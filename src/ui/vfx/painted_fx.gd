@@ -68,6 +68,22 @@ static func sheet_of(id) -> Array:
 	var fr = e.get("frames", [1, 1])
 	return [int(fr[0]), int(fr[1]), int(e.get("frame_count", int(fr[0]) * int(fr[1])))]
 
+# One painted layer made in code (card_entrance.gd, champion_mark.gd): the same words as a vfx.json layer, plus
+# "flat" (it lies on the table: squashed to this part of its height, spinning in the plane of the table), "orbit" (it circles at this
+# distance: "turn0", "turn" in degrees), "behind"
+# (drawn before the host's other children: under a unit's card when the host is its slot), "z" (its z_index),
+# "ease_in" (a drift that speeds up: a missile) and "hold" (it keeps its full light to the end of its life).
+static func put(host, global_pos, spec, at = 0.0) -> Variant:
+	if quality == "off" or host == null or not is_instance_valid(host) or not host.is_inside_tree():
+		return null
+	var l = {"blend": "add", "tint": [1.0, 1.0, 1.0], "size": 100.0, "rot": 0.0, "delay": 0.0, "life": 0.4, "offset": [0.0, 0.0],
+		"sheet": sheet_of(str(spec.get("el", "soft"))), "seed": 3.0}
+	l.merge(spec, true)
+	if quality == "light" and l.has("particles"):
+		l["particles"] = max(1, int(l["particles"]) / 2)
+	var origin = global_pos - (host.get_global_rect().position if host is Control else Vector2.ZERO)
+	return _place(host, origin, l, at, 1.0)
+
 # The effect's layers with every random part settled (rot "rand", scatter offsets), one entry per drawn copy.
 # Same name + seed + quality gives the same list. Plain data: the tests can read it.
 static func layers(name, seed_value = 0, q = "") -> Array:
@@ -414,6 +430,8 @@ static func _animate(node, m, l, at, base_scale, base_pos, move):
 	t.tween_property(m, "shader_parameter/flow", 1.0, life)
 	if float(er[1]) > float(er[0]):
 		t.tween_property(m, "shader_parameter/erode", float(er[1]), life - fin).set_delay(fin).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	elif l.get("hold", false):
+		t.tween_property(m, "shader_parameter/fade", 0.0, life * 0.1).set_delay(life * 0.9)
 	else:
 		t.tween_property(m, "shader_parameter/fade", 0.0, life * 0.4).set_delay(life * 0.6)
 	if int(sh[2]) > 1:
@@ -546,11 +564,32 @@ static func _spawn(layer, origin, l, at, mul, extra_rot = 0.0) -> Sprite2D:
 	s.material = m
 	s.centered = true
 	s.visible = false
-	s.z_index = 5
+	s.z_index = int(l.get("z", 5))
 	var off = Vector2(l["offset"][0], l["offset"][1]) * mul
 	s.position = origin + off
 	s.rotation_degrees = float(l["rot"]) + extra_rot
-	layer.add_child(s)
+	var top = s
+	if l.has("flat") or l.has("orbit"):
+		# lying on the table: turned first, then squashed, so it needs a parent that does the squashing
+		top = Node2D.new()
+		top.position = s.position
+		top.scale = Vector2(1.0, float(l.get("flat", 1.0)))
+		s.position = Vector2.ZERO
+		top.add_child(s)
+		s.tree_exited.connect(top.queue_free)
+		if l.has("orbit"):
+			# circling at this distance, upright all the way round, from turn0 through turn degrees
+			var reach = float(l["orbit"]) * mul
+			var squash = top.scale.y
+			top.scale = Vector2.ONE
+			var go = _tween(s)
+			go.tween_interval(at + float(l["delay"]))
+			go.tween_method(func(k):
+				var a = deg_to_rad(float(l.get("turn0", 0.0)) + float(l.get("turn", 180.0)) * k)
+				s.position = Vector2(cos(a), sin(a) * squash) * reach, 0.0, 1.0, float(l["life"]))
+	layer.add_child(top)
+	if l.get("behind", false):
+		layer.move_child(top, 0)
 	# a sheet's texture holds every frame and the shader shows one cell over the whole sprite, so the sprite is
 	# sized to one cell: `size` pixels wide, as tall as the cell's shape
 	var tw = float(max(1, s.texture.get_width()))
@@ -564,7 +603,7 @@ static func _spawn(layer, origin, l, at, mul, extra_rot = 0.0) -> Sprite2D:
 		if what == "spin":
 			t.tween_property(s, "rotation_degrees", start_rot + v, life)
 		else:
-			t.tween_property(s, "position", start_pos + v * mul, life).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+			t.tween_property(s, "position", start_pos + v * mul, life).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN if l.get("ease_in", false) else Tween.EASE_OUT)
 	_animate(s, m, l, at, base, start_pos, move)
 	return s
 
@@ -705,30 +744,6 @@ static func keyword_underlay(layer, global_pos, recipe, at, card_w = 120.0, reve
 # A region's signature (vfx.json "regions": element + colour): a card of that region showing off. "" if none.
 static func region_signature(region) -> Dictionary:
 	return library().get("regions", {}).get(str(region), {})
-
-static func signature(layer, region, global_pos, at, size = 260.0) -> Variant:
-	var sig = region_signature(region)
-	if sig.is_empty() or quality == "off" or layer == null or not is_instance_valid(layer) or not layer.is_inside_tree():
-		return null
-	var c = Color(str(sig.get("colour", "#ffffff")))
-	var l = {"el": str(sig["element"]), "blend": "add", "tint": [c.r, c.g, c.b], "size": size, "s0": 0.55, "s1": 1.1,
-		"spin": float(sig.get("spin", 25)), "life": 0.95, "in": 0.15, "erode": [0.0, 1.0], "glow": 1.2, "warp": 0.05,
-		"radial": 1, "rot": 0.0, "offset": [0.0, 0.0], "delay": 0.0, "sheet": sheet_of(str(sig["element"])), "seed": 3.0}
-	var origin = global_pos - (layer.get_global_rect().position if layer is Control else Vector2.ZERO)
-	return _place(layer, origin, l, at, 1.0)
-
-# A dear spell of a region: its own moving sheet (vfx.json regions[...].spell), lightly tinted by the region's colour.
-static func region_spell(layer, region, global_pos, at, size = 360.0) -> Variant:
-	var sig = region_signature(region)
-	var el = str(sig.get("spell", ""))
-	if el == "" or quality == "off" or layer == null or not is_instance_valid(layer) or not layer.is_inside_tree():
-		return null
-	var c = Color(str(sig.get("colour", "#ffffff")))
-	var l = {"el": el, "blend": "add", "tint": [lerp(1.0, c.r, 0.3), lerp(1.0, c.g, 0.3), lerp(1.0, c.b, 0.3)], "size": size,
-		"s0": 0.85, "s1": 1.1, "life": 0.95, "in": 0.04, "glow": 1.2, "radial": 1, "rot": 0.0, "offset": [0.0, 0.0],
-		"delay": 0.0, "sheet": sheet_of(el), "seed": 5.0}
-	var origin = global_pos - (layer.get_global_rect().position if layer is Control else Vector2.ZERO)
-	return _place(layer, origin, l, at, 1.0)
 
 # A ring of bent air spreading from global_pos (full quality and flashes on only).
 static func shock(layer, global_pos, at, size = 400.0, strength = 0.02, life = 0.5, light = Color(1.0, 0.85, 0.6)) -> Variant:

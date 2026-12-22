@@ -6,6 +6,7 @@ extends RefCounted
 #   full: everything (lunges, fly-ins, shakes, the cast card); reduced: flashes and fades only; off: nothing.
 
 const UITheme = preload("res://src/ui/ui_theme.gd")
+const Entrance = preload("res://src/ui/card_entrance.gd")
 const UltimateUI = preload("res://src/ui/ultimate_ui.gd")
 const STRIKE_GAP = 0.28     # seconds between one strike and the next in a combat
 const LUNGE_IN = 0.13       # attacker moving to its target
@@ -435,6 +436,7 @@ static func plan(before, after, events, level):
 			for st in out:
 				st["at"] = float(st["at"]) + lead
 			out = reveals + out
+	out = Entrance.steps(events, out, full)
 	out = UltimateUI.steps(events, out, full)
 	# a boss crossing into its next phase (its Nexus first at half, with a power waiting for it): painted cracks,
 	# a dark corona and a wall of smoke over its Nexus, once the blow that did it has landed
@@ -554,13 +556,15 @@ static func core_duration(steps):
 static func duration(steps):
 	var end = 0.0
 	for s in steps:
-		end = max(end, float(s["at"]) + ((0.22 + cast_hold() + RELEASE if s.get("full", false) else cast_hold() + 0.5) if s["anim"] == "cast" else (float(s.get("hold", 0.9)) + 0.2 if s["anim"] == "focus" else (1.2 if s["anim"] == "level_up" else (ROUND_BANNER if s["anim"] == "round" else (reveal_lead(s.get("weight", 0)) + REVEAL_FLY if s["anim"] == "reveal" else (Weight.land_time(s.get("weight", 0)) if s["anim"] == "summon" and s.get("fly", false) else Juice.duration_of(s["anim"]))))))))
+		end = max(end, float(s["at"]) + ((0.22 + cast_hold() + RELEASE if s.get("full", false) else cast_hold() + 0.5) if s["anim"] == "cast" else (float(s.get("hold", 0.9)) + 0.2 if s["anim"] == "focus" else (1.2 if s["anim"] == "level_up" else (ROUND_BANNER if s["anim"] == "round" else (reveal_lead(s.get("weight", 0)) + REVEAL_FLY if s["anim"] == "reveal" else (Weight.land_time(s.get("weight", 0), s.get("slam", false)) if s["anim"] == "summon" and s.get("fly", false) else Juice.duration_of(s["anim"]))))))))
 		if s["anim"] in ["buff", "debuff"]:
 			end = max(end, float(s["at"]) + Juice.STAT_SHOWN)   # the plate's new numbers (Juice.stat_burst)
 		elif s["anim"] in ["nexus_hit", "nexus_heal"]:
 			end = max(end, float(s["at"]) + NEXUS_READ)
 		if s["anim"] == "death" and _collapses(s):
 			end = max(end, float(s["at"]) + Weight.collapse_time(s.get("weight", 0)) + 0.3)   # the dust settling
+		if s["anim"] == "showcase":
+			end = max(end, float(s["at"]) + Entrance.show_time(s["weight"]))
 		if FlowFx.DURATION.has(s["anim"]):
 			end = max(end, float(s["at"]) + FlowFx.duration_of(s["anim"]))
 	return end
@@ -707,6 +711,9 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 	FlowFx.flashes = flashes
 	Painted.speed = speed
 	Painted.flashes = flashes
+	Entrance.speed = speed
+	Entrance.flashes = flashes
+	Entrance.shake = shake
 	Moments.schedule_sounds(steps, layer, more.get("sfx", Callable()))
 	# first put every survivor back where it was drawn before, so nothing jumps while the dead fade out
 	var settle_at = 0.0
@@ -720,7 +727,7 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 	for s in steps:
 		if s["anim"] == "level_up" and is_instance_valid(widgets.get(s["uid"])):
 			_old_face(widgets[s["uid"]], s, make_card)
-	_land_new_landmarks(steps, layer, more, origin)
+	var from_hand_card = origin
 	# the dead first: their ghosts stand where they were until they fall, so a unit that dies in this move (an
 	# Ephemeral attacker, a Volley blade, an attacker killed by its blocker) can still be seen charging in
 	var ghosts = {}
@@ -764,6 +771,13 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 				Painted.play(layer, "death" if s["side"] == 0 else "death_shadow", r.get_center(), float(s["at"]) + crack, {"seed": int(s["uid"]), "scale": clamp(r.size.x / 220.0, 0.5, 1.2),
 					"tint": [1.0, 0.6, 0.35] if s["side"] == 1 else [0.6, 0.8, 1.0]})
 	var origin_used = false
+	for sw in Entrance.sweeps(steps):
+		var box = Rect2()
+		for uid in sw["uids"]:
+			var r = widgets[uid].get_global_rect() if is_instance_valid(widgets.get(uid)) else old_rects.get(uid, Rect2())
+			if r.size.x > 0:
+				box = r if box.size.x <= 0 else box.merge(r)
+		Entrance.sweep(layer, _zap_region(sw, steps, widgets, more), box, float(sw["at"]))
 	# a Nexus being hit or healed is lifted over the painted bursts for as long as they last, so its count and change
 	# tag stay readable (Juice.STAT_Z, as buffed stats are); every blow after the first is drawn smaller
 	var nexus_span = {}
@@ -775,13 +789,15 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 		if side < orbs.size() and is_instance_valid(orbs[side]):
 			_lift_nexus(layer, orbs[side], nexus_span[side][0], nexus_span[side][1] + NEXUS_LIFT_AFTER)
 	var nexus_blows = {}
-	for s in steps:
+	# landings last: they lift the new card off its place at once, and what the card does (its bolts, its keyword and
+	# effect looks) must start from its place on the table, not from your hand
+	for s in steps.filter(func(x): return x["anim"] != "summon") + steps.filter(func(x): return x["anim"] == "summon"):
 		var a = s["anim"]
 		var at = float(s["at"])
 		match a:
 			"kw":
 				Moments.play_step(layer, s, widgets, old_rects, orbs, more)
-			"lift", "hand_buff", "everywhere":
+			"lift", "great_mark", "hand_buff", "everywhere":
 				BuffFx.play_step(layer, s, widgets, orbs, more)
 			"tick", "tick_done", "equip", "forge", "transform", "draw_foe", "token_pass", "mulligan", "gem":
 				FlowFx.play_step(layer, s, widgets, orbs, more, make_card)
@@ -838,7 +854,15 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 					var off = {0: 40, 1: -40}.get(int(s.get("side", 0)), 0)
 					from = center + Vector2(0, off)
 				if to != Vector2.ZERO and from.distance_to(to) > 8.0:
-					Juice.bolt(layer, from, to, at, Juice.BOLT_COLOURS.get(s.get("kind", "hurt"), Color.WHITE), float(s.get("flight", ZAP_FLIGHT)), s.get("kind", "hurt") == "hurt")
+					var fl = float(s.get("flight", ZAP_FLIGHT))
+					if s.get("kind", "hurt") == "hurt":
+						# it throws its own element (card_entrance.gd)
+						var zr = _zap_region(s, steps, widgets, more)
+						Juice.bolt(layer, from, to, at, Entrance.theme(zr)["col"].lightened(0.2), fl, true)
+						Entrance.missile(layer, zr, from, to, at, fl)
+						Entrance.strike(layer, zr, to, at + fl)
+						continue
+					Juice.bolt(layer, from, to, at, Juice.BOLT_COLOURS.get(s.get("kind", "hurt"), Color.WHITE), fl, false)
 					var arrive = "bolt_" + str(s.get("kind", "hurt"))
 					if Painted.has_effect(arrive):
 						Painted.play(layer, arrive, to, at + float(s.get("flight", ZAP_FLIGHT)), {"seed": int(s.get("src", 0)) + int(to.x)})
@@ -865,17 +889,15 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 			"summon":
 				var w = widgets.get(s["uid"])
 				if is_instance_valid(w):
-					var from_hand = not origin_used and s.get("fly", false) and s["side"] == 0 and origin.get("card", "") == s.get("card", "~") and origin.has("rect")
+					var from_hand = not origin_used and s.get("fly", false) and s["side"] == 0 and (origin.get("card", "") == s.get("card", "~") or origin.get("uid", -1) == s["uid"]) and origin.has("rect")
 					if from_hand:
 						origin_used = true
 					if s.get("fly", false):
 						# it lands as heavily as it costs: a light drop for cheap cards, a slam for the dear ones
 						Weight.land(load("res://src/ui/battle_fx.gd"), layer, w, s["side"], int(s.get("weight", 0)), at,
-							origin["rect"] if from_hand else Rect2(), _row_of(w, widgets), s.get("champ", false))
-						if s.get("champ", false) and "info" in w and typeof(w.info) == TYPE_DICTIONARY:
-							Painted.signature(layer, w.info.get("region", ""), _center_of(w), at + Weight.impact_time(int(s.get("weight", 0))), 300.0)
-						if int(s.get("weight", 0)) >= 3:
-							Painted.play(layer, "summon_heavy", _center_of(w), at + Weight.impact_time(int(s.get("weight", 0))) - 0.05, {"seed": int(s.get("uid", 0))})
+							origin["rect"] if from_hand else Rect2(), _row_of(w, widgets), s.get("champ", false), s.get("slam", false))
+						Entrance.land(layer, w, _card_region(s.get("card", ""), more), int(s.get("weight", 0)), at, Weight.impact_time(int(s.get("weight", 0)), s.get("slam", false)),
+							int(s["side"]), widgets.values(), s.get("champ", false))
 					else:
 						_arrive(w, s["side"], false, at, layer)
 			"nexus_hit", "nexus_heal":
@@ -978,15 +1000,18 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 					var col = Color(1.0, 0.84, 0.3) if a == "buff" else Color(0.8, 0.5, 1.0)
 					# the new numbers come after the light and sit above it (Juice.stat_burst), not under it
 					var region = _stat_region(s, w, widgets, more)
-					Juice.stat_burst(layer, w, int(s.get("power", 0)), int(s.get("health", 0)), at + Juice.STAT_LEAD, a == "buff", region)
+					var root = BuffFx.Mark.root_for(s, widgets, more) if a == "buff" else ""
+					Juice.stat_burst(layer, w, int(s.get("power", 0)), int(s.get("health", 0)), at + Juice.STAT_LEAD, a == "buff", region,
+						Painted.champion_element(root), BuffFx.Mark.colour(root))
 					if s.get("rise", false):
 						Juice.rise(w, col, at, a == "buff")
-						if a == "buff":
+						if a == "buff" and not s.get("lit", false):
 							# the buff's light takes the colours of the region that gave it, like its plate
 							var look = {"seed": int(s["uid"]), "scale": 0.75}
 							if region != "":
 								look["tint"] = Juice.RegionIcon.colour(region).lightened(0.35)
-							Painted.play(layer, "buff", _center_of(w), at, look)
+							if root == "" or not BuffFx.Mark.play(layer, w.get_global_rect(), root, at):
+								Painted.play(layer, "buff", _center_of(w), at, look)
 					else:
 						_flash(w, Color(1.5, 1.35, 0.8) if a == "buff" else Color(1.2, 0.9, 1.5), at)
 			"keyword":
@@ -1062,6 +1087,14 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 					rs.add_feat("SWIFT VICTORY", sub)
 				else:
 					Juice.callout(layer, "SWIFT VICTORY", center + Vector2(0, 170), at, Color(1.0, 0.85, 0.45), 36, s.get("punch", false), sub, 1.4)
+			"showcase":
+				if make_card.is_valid():
+					var c = make_card.call(s["card"], Entrance.SHOW_SIZE)
+					if c != null:
+						var start = origin["rect"] if origin.get("card", "") == s["card"] and origin.has("rect") else Rect2()
+						var root = more["root_of"].call(s["card"]) if more.has("root_of") else ""
+						# the unit then drops from the middle of the table instead of from your hand
+						origin = {"card": s["card"], "uid": s["uid"], "rect": Entrance.showcase(layer, c, _card_region(s["card"], more), s, center, start, Painted.champion_element(root))}
 			"reveal":
 				if make_card.is_valid():
 					var c = make_card.call(s["card"], Vector2(168, 236))
@@ -1079,6 +1112,7 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 									break
 						if goal == null and is_instance_valid(more.get("stack")):
 							goal = more["stack"].card_for(s["card"])   # a spell: the reveal lands on its stack card
+						Entrance.cast(layer, _card_region(s["card"], more), center - Vector2(0, 40), at, int(s.get("weight", 0)), 0.3)
 						_show_reveal(layer, c, at, center, goal, int(s.get("weight", 0)), more.get("sfx", Callable()))
 			"cast":
 				if make_card.is_valid():
@@ -1094,14 +1128,10 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 								"tint": [1.0, 0.6, 0.45] if int(s["side"]) == 1 else [0.75, 0.85, 1.0]})
 						# card weight: a dear spell is shown bigger, the table darkens under it and the big ones shake it
 						var wt = Weight.tier(int(c.info.get("cost", 0)) if "info" in c and typeof(c.info) == TYPE_DICTIONARY else 0)
-						if "info" in c and typeof(c.info) == TYPE_DICTIONARY:
-							Painted.signature(layer, c.info.get("region", ""), center, at + 0.1, 260.0 + 50.0 * wt)
+						Entrance.cast(layer, _card_region(s["card"], more), center, at + 0.06, wt, cast_hold())
 						if wt >= 2:
 							Weight.heavy_cast(load("res://src/ui/battle_fx.gd"), layer, c, wt, at, more.get("sfx", Callable()))
-							if "info" in c and typeof(c.info) == TYPE_DICTIONARY:
-								Painted.region_spell(layer, c.info.get("region", ""), center, at + 0.2, 300.0 + 60.0 * wt)
-							Painted.play(layer, "big_spell", center, at + 0.15, {"seed": int(s["side"]) + wt, "scale": 0.8 + 0.2 * wt,
-								"tint": [1.0, 0.6, 0.4] if s["side"] == 1 else [0.6, 0.75, 1.0]})
+	_land_new_landmarks(steps, layer, more, from_hand_card)
 
 # A damage or healing number rising from a widget, when the hit lands.
 # The region whose colours a stat change wears: the unit that gave it, else the card that did (more.region_of),
@@ -1120,6 +1150,22 @@ static func _stat_region(s, w, widgets, more) -> String:
 			if r != "":
 				return r
 	return ""
+
+# The region of a card (its champion's, for a champion's own cards without one), for its element.
+static func _card_region(id, more) -> String:
+	var lookup = more.get("region_of", Callable())
+	return str(lookup.call(id)) if lookup.is_valid() and str(id) != "" else ""
+
+# Whose element a bolt throws: the unit that sent it, else the spell being cast or the card just played.
+static func _zap_region(s, steps, widgets, more) -> String:
+	var sw = widgets.get(s.get("src", -1))
+	if is_instance_valid(sw) and "info" in sw:
+		return _card_region(sw.info.get("id", ""), more)
+	var id = ""
+	for st in steps:
+		if st["anim"] in ["cast", "reveal", "summon"] and int(st.get("side", 0)) == int(s.get("side", 0)) and float(st["at"]) <= float(s["at"]) + 0.01:
+			id = str(st.get("card", ""))
+	return _card_region(id, more)
 
 # layer: when given, the number rises on the effects layer above every painted burst (Juice.STAT_Z) instead of
 # inside the widget, where a hit's own painted impact covered it.
@@ -1365,13 +1411,17 @@ static func _flip_lift(layer, w, at, lift, settle):
 
 # Slowly turning golden light rays behind a levelling card.
 static func _rays(layer, at_pos, reach, at, length, w_parent = null):
+	# behind the card: first child of the card's slot when there is one, else on the effects layer
+	var holder = layer if w_parent == null else w_parent
+	if Painted.quality != "off":   # the painted rays; the drawn ones below are for effects without paintings
+		Painted.put(holder, at_pos, {"el": "victory_rays", "tint": [1.0, 0.86, 0.5], "size": reach * 1.35, "s0": 0.55, "s1": 1.08, "spin": 34.0,
+			"life": length + 0.55, "in": 0.22, "erode": [0.0, 1.0], "glow": 0.85, "radial": 1, "behind": holder != layer}, at)
+		return
 	var r = Rays.new()
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	r.size = Vector2(reach, reach) * 1.2
 	r.pivot_offset = r.size / 2
 	r.modulate.a = 0.0
-	# behind the card: first child of the card's slot when there is one, else on the effects layer
-	var holder = layer if w_parent == null else w_parent
 	holder.add_child(r)
 	if holder != layer:
 		holder.move_child(r, 0)
@@ -1810,6 +1860,10 @@ static func _show_reveal(layer, card, at, center, goal = null, weight = 0, sfx =
 
 static func _burst(layer, at_pos, color, delay, size_mul = 1.0, dur = 0.35):
 	if not flashes:
+		return
+	if Painted.quality != "off":   # a painted flash of light instead of the drawn ring
+		Painted.put(layer, at_pos, {"el": "impact_burst", "tint": [color.r, color.g, color.b], "size": 150.0 * size_mul, "s0": 0.45, "s1": 1.1,
+			"life": dur + 0.08, "in": 0.08, "glow": 1.1, "radial": 1}, delay)
 		return
 	var b = Burst.new()
 	b.color = color

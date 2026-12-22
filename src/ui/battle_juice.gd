@@ -27,6 +27,7 @@ const FOCUS_COLOURS = {"hurt": Color(1.0, 0.42, 0.3), "heal": Color(0.45, 1.0, 0
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const Weight = preload("res://src/ui/card_weight.gd")
 const RegionIcon = preload("res://src/ui/region_icon.gd")
+const Painted = preload("res://src/ui/vfx/painted_fx.gd")
 
 static var speed = 1.0
 static var shake = true
@@ -162,7 +163,7 @@ static func bolt_kind(steps, uid) -> String:
 
 static func duration_of(anim) -> float:
 	return {"finisher": 1.7, "flawless": 1.4, "swift": 1.4, "callout": 1.1, "combo": 0.9, "keyword": 1.0, "bolt": 0.5, "zap": 0.5, "tag": 1.1, "pile": 1.4,
-		"lift": 0.95, "hand_buff": 1.1, "everywhere": 1.3, "ultimate": 1.3, "ult_ready": 0.6, "chain": 1.0}.get(anim, 0.5)
+		"lift": 0.95, "great_mark": 0.6, "hand_buff": 1.1, "everywhere": 1.3, "ultimate": 1.3, "ult_ready": 0.6, "chain": 1.0}.get(anim, 0.5)
 
 # ---------- play side ----------
 
@@ -580,12 +581,26 @@ const STAT_HOLD = 0.6
 const STAT_LEAD = 0.18
 const STAT_SHOWN = STAT_LEAD + 0.6 + STAT_HOLD
 const STAT_DOWN = Color(0.85, 0.55, 1.0)
-static func stat_burst(layer, w, dp, dh, at, up, region = ""):
+# emblem: the painting of the champion the buff comes from, on the plate in place of the region's crest.
+static func stat_burst(layer, w, dp, dh, at, up, region = "", emblem = "", mark_col = Color.WHITE):
 	var accent = RegionIcon.colour(region) if region != "" else UITheme.GOLD
 	if not up:
 		accent = STAT_DOWN
+	elif emblem != "":
+		accent = mark_col
 	var box = w.get_global_rect()
-	var plate = stat_plate(dp, dh, region, accent)
+	var plate = stat_plate(dp, dh, region if region != "" or emblem == "" else "Neutral", accent)
+	if emblem != "":
+		plate.emblem = true
+		var pic = TextureRect.new()
+		pic.texture = Painted.texture(emblem)
+		pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		pic.material = _light()   # painted on black: only its light shows
+		var side = StatPlate.H * 1.35
+		pic.size = Vector2(side, side)
+		pic.position = Vector2(10.0 + StatPlate.H * 0.31, StatPlate.H / 2.0) - pic.size / 2.0
+		plate.add_child(pic)
 	plate.position = _local(layer, box.get_center()) - plate.size / 2
 	plate.pivot_offset = plate.size / 2
 	plate.modulate.a = 0.0
@@ -621,6 +636,13 @@ static func stat_burst(layer, w, dp, dh, at, up, region = ""):
 		tw.tween_interval(STAT_HOLD)
 		tw.tween_property(w, "buff_pop", Vector2.ZERO, 0.4)
 
+static var _light_mat = null
+static func _light() -> CanvasItemMaterial:
+	if _light_mat == null:
+		_light_mat = CanvasItemMaterial.new()
+		_light_mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	return _light_mat
+
 # The plate itself, sized to what it shows (tested without a layer).
 static func stat_plate(dp, dh, region, accent) -> Control:
 	var p = StatPlate.new()
@@ -642,6 +664,7 @@ class StatPlate extends Control:
 	const DOWN = Color(0.85, 0.55, 1.0)
 	var parts = []         # [["power", 2], ["health", 1]]: only the stats that changed
 	var region = ""
+	var emblem = false     # a champion's emblem stands where the crest would
 	var accent = Color.WHITE
 	var shine = 0.0:       # 0..1 a light passing over the plate once it has landed
 		set(v):
@@ -683,7 +706,8 @@ class StatPlate extends Control:
 		var x = 10.0
 		var cy = size.y / 2
 		if region != "":
-			RegionIcon.draw_crest(self, Vector2(x + H * 0.31, cy), H * 0.31, region)
+			if not emblem:
+				RegionIcon.draw_crest(self, Vector2(x + H * 0.31, cy), H * 0.31, region)
 			x += H * 0.62 + 6.0
 		var font = _font()
 		for part in parts:
@@ -880,7 +904,7 @@ static func sound_times(steps) -> Array:
 		var at = float(st.get("at", 0.0))
 		if st["anim"] == "summon" and st.get("fly", false):
 			# a played unit's thud when it hits the table: deeper the dearer the card (card_weight.gd)
-			out.append([at + Weight.impact_time(st.get("weight", 0)), Weight.sound_of(st.get("weight", 0))])
+			out.append([at + Weight.impact_time(st.get("weight", 0), st.get("slam", false)), Weight.sound_of(st.get("weight", 0))])
 			continue
 		if st["anim"] == "phase":
 			# a boss turning: the slam under its painted cracks, the gong as SECOND PHASE lands (game feel round 7)

@@ -45,7 +45,7 @@ func test_a_layer_that_starts_at_once_waits_for_its_picture():
 
 func test_every_painted_layer_goes_through_the_wait():
 	var src = FileAccess.get_file_as_string("res://src/ui/vfx/painted_fx.gd")
-	for fn in ["static func champion_burst", "static func keyword_underlay", "static func signature", "static func region_spell"]:
+	for fn in ["static func champion_burst", "static func keyword_underlay", "static func put"]:
 		var at = src.find(fn)
 		var end = src.find("\nstatic func ", at + 1)
 		var body = src.substr(at, (end if end != -1 else src.length()) - at)
@@ -86,15 +86,14 @@ func test_prefetch_counts_loads_against_the_budget():
 func test_battle_redraw_fetches_what_the_board_may_show():
 	var before = PaintedFx.quality
 	var mb = PaintedFx.cache_mb
+	var ui = make_ui(3)
 	PaintedFx.quality = "full"
 	PaintedFx.cache_mb = 4096.0
-	var ui = make_ui(3)
 	var g = ui.game
 	var want = []
 	for id in g.players[ui.ME]["hand"]:
-		var sig = PaintedFx.region_signature(g.db.cards.get(g.db.base_of(id), {}).get("region", ""))
-		if str(sig.get("element", "")) != "":
-			want.append(str(sig["element"]))
+		for el in ui.BattleFx.Entrance.elements(ui._screen_part()._region_of_card(id)):   # how it arrives (card_entrance.gd)
+			want.append(el)
 		for kw in g.db.cards.get(g.db.base_of(id), {}).get("keywords", []):
 			var own = PaintedFx.own_painting({"id": kw})
 			if own != "":
@@ -102,9 +101,15 @@ func test_battle_redraw_fetches_what_the_board_may_show():
 	check(not want.is_empty(), "the starter hand has cards with paintings to fetch")
 	for el in want:
 		_forget(el)
-	ui._screen_part()._prefetch_fx(g)
+	# a few pictures at a time: every redraw asks for the next ones once the last have come in
+	for i in range(want.size() + 4):
+		ui._screen_part()._prefetch_fx(g)
+		check(PaintedFx._loading.size() <= 3, "never more than three on their way")
+		var t0 = Time.get_ticks_msec()
+		while Time.get_ticks_msec() - t0 < 3000 and PaintedFx._loading.keys().any(func(path): return ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS):
+			OS.delay_msec(5)
 	var missing = want.filter(func(el): return not PaintedFx._loading.has(PaintedFx.element_path(el)) and not PaintedFx._tex.has(el))
-	check(missing.is_empty(), "the hand's region signatures and keyword pieces start loading: missing %s" % [missing])
+	check(missing.is_empty(), "the hand's entrances and keyword pieces start loading: missing %s" % [missing])
 	for el in want:
 		PaintedFx.texture(el)   # pick up every load before the test ends
 	ui._screen_part()._prefetch_fx(null)

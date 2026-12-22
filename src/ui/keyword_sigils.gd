@@ -76,14 +76,16 @@ static func _local(layer, global_pos) -> Vector2:
 	return global_pos - layer.get_global_rect().position
 
 # Draws a recipe over a card (rect is the card's global rect). mul scales it (a small back-row card, a big lane card).
+# shift: off the card's middle, for several at once (side by side instead of on top of each other).
 # follow: the card's widget, when it may still be moving into place (a unit landing): the sigil keeps to it.
-static func play(layer, rect, r, at, mul = 1.0, reverse = false, follow = null) -> Variant:
+static func play(layer, rect, r, at, mul = 1.0, reverse = false, follow = null, shift = Vector2.ZERO) -> Variant:
 	if not is_instance_valid(layer) or rect.size == Vector2.ZERO or r.is_empty():
 		return null
-	Painted.keyword_underlay(layer, rect.get_center(), r, max(0.0, at), rect.size.x * clamp(mul, 0.5, 2.0), reverse)
+	Painted.keyword_underlay(layer, rect.get_center() + shift, r, max(0.0, at), rect.size.x * clamp(mul, 0.5, 2.0), reverse)
 	var s = make(r, rect.size * clamp(mul, 0.5, 2.0), reverse)
-	s.position = _local(layer, rect.get_center()) - s.size / 2
+	s.position = _local(layer, rect.get_center() + shift) - s.size / 2
 	s.follow = follow
+	s.shift = shift
 	s.modulate.a = 0.0
 	layer.add_child(s)
 	var t = s.create_tween()
@@ -122,11 +124,12 @@ class Sigil extends Control:
 	var glow = true
 	var card = Vector2(100, 100)
 	var follow = null
+	var shift = Vector2.ZERO
 	var t = 0.0:
 		set(v):
 			t = v
 			if follow != null and is_instance_valid(follow) and follow.is_inside_tree() and get_parent() is Control:
-				position = follow.get_global_rect().get_center() - get_parent().get_global_rect().position - size / 2
+				position = follow.get_global_rect().get_center() + shift - get_parent().get_global_rect().position - size / 2
 			queue_redraw()
 
 	func _draw():

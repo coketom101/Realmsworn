@@ -66,12 +66,35 @@ func follow(c: Control):
 	custom_minimum_size = size
 	return self
 
+var avoid = []         # controls it must not cover (the units and cards beside the speaker)
+var tail_at = 0.5      # how far down the bubble its tail leaves (it moves when the bubble steps aside)
+
 func _process(_d):
 	if target == null or not is_instance_valid(target) or not target.is_inside_tree() or get_parent() == null:
 		return
 	var r = target.get_global_rect()
 	var origin = (get_parent() as Control).get_global_rect().position if get_parent() is Control else Vector2.ZERO
-	position = Vector2(r.end.x + 6.0, r.get_center().y - (size.y - TAIL) * 0.5) - origin
+	var h = size.y - TAIL
+	var solids = avoid.filter(func(c): return is_instance_valid(c) and c.is_inside_tree()).map(func(c): return c.get_global_rect())
+	var room = get_viewport_rect().size.y
+	var y = clear_y(r.end.x + 6.0, r.get_center().y - h * 0.5, Vector2(size.x, h), solids, room)
+	position = Vector2(r.end.x + 6.0, y) - origin
+	var k = clampf((r.get_center().y - y) / h, 0.2, 0.8)
+	if not is_equal_approx(k, tail_at):
+		tail_at = k
+		queue_redraw()
+
+# The height nearest to `y` where a bubble of `box` covers none of `solids`; `y` itself when there is no such place.
+static func clear_y(x: float, y: float, box: Vector2, solids: Array, room: float) -> float:
+	for i in range(0, 60):
+		for way in ([1.0] if i == 0 else [-1.0, 1.0]):
+			var at = y + way * i * 6.0
+			if at < 4.0 or at + box.y > room - 4.0:
+				continue
+			var r = Rect2(Vector2(x, at), box)
+			if not solids.any(func(s): return s.intersects(r)):
+				return at
+	return y
 
 func _ready():
 	set_process(target != null)
@@ -91,7 +114,7 @@ func _draw():
 		sbl.set_border_width_all(2)
 		sbl.set_corner_radius_all(10)
 		draw_style_box(sbl, bl)
-		var y = bl.size.y * 0.5
+		var y = bl.size.y * tail_at
 		var tl = PackedVector2Array([Vector2(TAIL + 1, y - 9), Vector2(TAIL + 1, y + 9), Vector2(0, y + 2)])
 		draw_colored_polygon(tl, FILL)
 		draw_polyline(PackedVector2Array([tl[0], tl[2], tl[1]]), RIM, 2.0, true)

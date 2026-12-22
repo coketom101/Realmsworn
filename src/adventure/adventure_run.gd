@@ -2079,6 +2079,7 @@ func use_revive():
 	state["stats"]["revives_used"] = int(state["stats"].get("revives_used", 0)) + 1
 	if state.has("last_stand"):
 		state["last_stand"]["told"] = true   # (the defeat page has said it)
+	Heist.on_revive(self)   # a heist: you get away, but drop the best piece in your bag
 	state["second_wind"] = str(state.get("node", ""))   # the retry is fought without rules 8's pressure (RunPressure.second_wind)
 	if RunPressure.applies(self):   # ... and from at least half your Nexus
 		state["nexus"] = max(int(state["nexus"]), int(ceil(float(state["max_nexus"]) * RunPressure.SECOND_WIND_NEXUS)))

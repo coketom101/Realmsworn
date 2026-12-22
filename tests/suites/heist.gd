@@ -7,6 +7,7 @@ const Progression = preload("res://src/progression/progression.gd")
 const RunCode = preload("res://src/adventure/run_code.gd")
 const SaveSystem = preload("res://src/save/save_system.gd")
 const Validator = preload("res://src/content/validator.gd")
+const HeistUI = preload("res://src/ui/heist_ui.gd")
 const T0 = 1796342400   # 2026-12-04 00:00 UTC
 const ID = "base:mode_heist"
 
@@ -91,12 +92,12 @@ func test_the_alarm_rises_and_strengthens_enemies():
 	var calm = run.encounter_config()
 	run.state["heist"]["alarm"] = 4
 	var tense = run.encounter_config()
-	check(int(tense["enemy"]["nexus"]) == int(round(int(calm["enemy"]["nexus"]) * 1.14)), "alarm 4: 14%% more Nexus, %d of %d" % [tense["enemy"]["nexus"], calm["enemy"]["nexus"]])
+	check(int(tense["enemy"]["nexus"]) == int(round(int(calm["enemy"]["nexus"]) * 1.18)), "alarm 4: 18%% more Nexus, %d of %d" % [tense["enemy"]["nexus"], calm["enemy"]["nexus"]])
 	check(tense["enemy"].get("board", []).size() == calm["enemy"].get("board", []).size(), "no guard yet")
 	run.state["heist"]["alarm"] = 10
 	var shut = run.encounter_config()
-	check(shut["enemy"].get("board", []).size() == calm["enemy"].get("board", []).size() + 1, "a guard on the board")
-	check(int(shut["enemy"].get("gems", 1)) == int(calm["enemy"].get("gems", 1)) + 1, "and one more mana gem")
+	check(shut["enemy"].get("board", []).size() == calm["enemy"].get("board", []).size() + 2, "two guards on the board")
+	check(int(shut["enemy"].get("gems", 1)) == int(calm["enemy"].get("gems", 1)) + 2, "and two more mana gems")
 	check(not db.cards[shut["enemy"]["board"].back()].get("champion", false), "the guard is a follower")
 	var g = runner.Combat.new(db, 3)
 	g.setup(shut)
@@ -201,4 +202,121 @@ func test_other_modes_have_no_alarm():
 	run.set_hunter(true)
 	run.set_rival(true)
 	check(not run.state.has("hunter") and not run.state.has("rival"), "nobody chases or races you in a heist")
+	completed = true
+
+func test_a_revive_drops_the_dearest_piece():
+	var run = _run()
+	_to_battle(run)
+	_win(run, 2)
+	_to_battle(run)
+	_win(run, 0)
+	var dear = Heist.dearest(run.state)["id"]
+	check(run.state["heist"]["bag"].size() == 2 and int(Heist.piece(dear)["noise"]) == 2, "two pieces, the loud one is worth more")
+	_to_battle(run)
+	run.state["revives"] = 1
+	run.finish_combat(1, 0)
+	check(run.state["status"] == "defeated" and run.state["heist"]["bag"].size() == 2, "beaten: nothing is lost before you choose")
+	check(HeistUI.defeat_text(run.state).contains(str(Heist.piece(dear)["name"])), "the page names what you would drop")
+	run.use_revive()
+	check(run.state["status"] == "combat" and run.state["heist"]["bag"].size() == 1 and run.state["heist"]["bag"][0]["id"] != dear, "up again without it")
+	check(run.state["story"].any(func(n): return n["k"] == "heist_drop"), "the run's story tells it")
+	completed = true
+
+# ---------- the screens ----------
+func _heist_ui():
+	var ui = make_ui(5)
+	ui.profile["adventures"]["won"] = 3
+	ui.clock_override = T0
+	ui.saves.delete_run(ui.PROFILE)
+	ui.start_mode(ID, "base:champ_veyra", 5)
+	return ui
+
+func _find(ui, name) -> Variant:
+	var found = ui.screen_root.find_children(name, "", true, false)   # a redraw keeps the old page for a moment: the newest is last
+	return null if found.is_empty() else found.back()
+
+func test_the_map_shows_the_alarm_and_the_way_out():
+	var ui = _heist_ui()
+	check(Heist.on(ui.run.state) and _find(ui, "AlarmMeter") != null, "the meter is on the map")
+	check(_find(ui, "HeistLeave").disabled, "no running before two wins")
+	check(_find(ui, "RunStat_Alarm") != null, "and the alarm on the run bar")
+	for i in range(2):
+		_to_battle(ui.run)
+		_win(ui.run, 1)
+	ui.run.state["status"] = "map"
+	ui.show_run()
+	var b = _find(ui, "HeistLeave")
+	check(not b.disabled and b.text == "RUN FOR IT", "two wins and an alarm: run for it")
+	b.pressed.emit()
+	var sheet = _find(ui, "HeistSheet")
+	check(sheet != null and sheet.find_child("HeistSheetText", true, false).text.contains("captain of the guard"), "the sheet says who waits")
+	sheet.find_child("HeistSheetYes", true, false).pressed.emit()
+	check(ui.run.state["status"] == "combat" and ui.run.state["node"] == Heist.EXIT, "and the way out is fought")
+	ui.free()
+	completed = true
+
+func test_slipping_out_ends_the_run_with_the_bag_paid():
+	var ui = _heist_ui()
+	for i in range(2):
+		_to_battle(ui.run)
+		_win(ui.run, 0)
+	ui.run.state["status"] = "map"
+	ui.run.state["heist"]["alarm"] = 1
+	ui.show_run()
+	check(_find(ui, "HeistLeave").text == "SLIP OUT", "quiet: slip out")
+	var before = ui.progression.record("base:champ_veyra").duplicate(true)
+	HeistUI.open_sheet(ui.adventure_ui, true).find_child("HeistSheetYes", true, false).pressed.emit()
+	check(ui.run.state["status"] == "won" and ui.run.state["heist"]["settled"] == "out", "the run is won without a fight")
+	check(not before.is_empty() and ui.run.state["result"]["mode"]["heist"]["value"] == Heist.bag_value(ui.run.state), "the record keeps the haul")
+	var lines = ui.adventure_ui.result_lines(ui.run.state["result"], ui.run.state, true)
+	check(lines.any(func(l): return l[0] == "HAUL" and l[1].contains("slipped out unseen")), "the end page says how you left")
+	ui.free()
+	completed = true
+
+func test_the_loot_page():
+	var ui = _heist_ui()
+	_to_battle(ui.run)
+	ui.run.state["combat"]["rounds"] = 9
+	ui.run.finish_combat(0, 20)
+	while ui.run.state["offer"].get("kind", "") != Heist.OFFER:
+		ui.run.choose_reward(-1)
+	ui.show_run()
+	check(_find(ui, "HaulRise").text.contains("9 rounds"), "it says why the alarm rose")
+	var page = ui.adventure_ui._rewards_part().haul_page
+	check(page.pieces.size() == 3 and page.take.disabled, "three pieces, none chosen")
+	var level = Heist.alarm(ui.run.state)
+	page.pieces[2].pressed.emit()
+	check(page.meter.preview == 2 and not page.take.disabled and ui.run.state["heist"]["bag"].is_empty(), "a tap shows what it would do")
+	page.take.pressed.emit()
+	check(ui.run.state["heist"]["bag"].size() == 1 and Heist.alarm(ui.run.state) == level + 2, "TAKE IT puts it in the bag")
+	check(ui.run.state["status"] == "map" and _find(ui, "AlarmMeter") != null, "and the road goes on")
+	ui.free()
+	completed = true
+
+func test_the_camp_the_shop_and_the_battle():
+	var ui = _heist_ui()
+	ui.run.state["heist"]["alarm"] = 7
+	for kind in ["healer", "shop"]:
+		var id = ui.run.adventure()["nodes"].filter(func(n): return n["type"] == kind)[0]["id"]
+		ui.run.state["status"] = "map"
+		ui.run._open_stop(id)
+		ui.run.state["gold"] = 200
+		ui.show_run()
+		if kind == "healer":
+			check(_find(ui, "HealBlessing") == null, "no blessing in the attic")
+			_find(ui, "HealLieLow").pressed.emit()
+			check(Heist.alarm(ui.run.state) == 5 and ui.run.state["status"] == "map", "lying low takes the stop and 2 off the alarm")
+		else:
+			_find(ui, "HeistBribe").pressed.emit()
+			check(Heist.alarm(ui.run.state) == 4 and ui.run.state["status"] == "shop" and _find(ui, "HeistBribe").disabled, "one bribe a shop")
+	ui.run.leave()
+	ui.run.state["status"] = "map"
+	ui.run._open_stop(Heist.VAULT)
+	ui.show_run()
+	var chip = _find(ui, "AlarmChip")
+	check(chip != null and chip.text.contains("SUSPICIOUS"), "the battle bar shows the alarm")
+	ui.game.round_num = 7
+	ui._refresh()
+	check(_find(ui, "AlarmChip").text.contains("LOUD"), "and warns when the fight gets loud")
+	ui.free()
 	completed = true

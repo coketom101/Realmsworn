@@ -28,10 +28,11 @@
       "name": "Grand Heist",
       "kind": "heist",
       "order": 2,
-      "description": "The same job behind better locks: tougher guards, and loot worth almost twice as much. Get caught and the bag is gone.",
+      "description": "The same job behind better locks: tougher guards, an alarm that bites harder, and loot worth almost twice as much. Get caught and the bag is gone.",
       "difficulty": 4,
       "columns": 9,
       "loot": 1.8,
+      "nexus_per": 14,
       "art": "heist_grand",
       "unlock": {
         "adventures_won": 3

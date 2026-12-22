@@ -22,15 +22,15 @@ static func art(id: String) -> String:
 	return ArtFolder.find("heists", id)
 
 # What an alarm level does to the enemies ahead, in one line.
-static func effect_text(level: int) -> String:
-	var what = extras_text(level)
+static func effect_text(state, level: int) -> String:
+	var what = extras_text(state, level)
 	return "Enemies ahead are as usual." if what == "" else "Enemies ahead start with %s." % what
 
 # "30% more Nexus and a guard on the board" ("" while quiet).
-static func extras_text(level: int) -> String:
+static func extras_text(state, level: int) -> String:
 	var bits = []
-	if Heist.percent_at(level) > 0:
-		bits.append("%d%% more Nexus" % Heist.percent_at(level))
+	if Heist.percent_at(state, level) > 0:
+		bits.append("%d%% more Nexus" % Heist.percent_at(state, level))
 	var s = Heist.stage_at(level)
 	if int(s["guard"]) > 0:
 		bits.append("a guard on the board" if int(s["guard"]) == 1 else "%d guards on the board" % int(s["guard"]))
@@ -54,7 +54,7 @@ static func add_meter(host, row) -> Variant:
 		return null
 	var level = Heist.alarm(s)
 	var m = Meter.new().setup(level, int(s["heist"].get("rise", {}).get("from", level)) if _fresh(s) else level)
-	m.tooltip_text = "Alarm %d of %d: %s\n%s\n%s" % [level, Heist.alarm_max(), Heist.stage(s)["name"], effect_text(level), rises_text()]
+	m.tooltip_text = "Alarm %d of %d: %s\n%s\n%s" % [level, Heist.alarm_max(), Heist.stage(s)["name"], effect_text(s, level), rises_text()]
 	m.pressed.connect(open_sheet.bind(host, false))
 	row.add_child(m)
 	return m
@@ -192,7 +192,8 @@ static func leave_text(run) -> String:
 	var carried = carry_text(run.state)
 	if Heist.quiet(run.state):
 		return "%s Nobody is looking for you: you walk out without a fight, and the job is done." % carried
-	return "%s The captain of the guard waits at the way out with %s. Win and it is all yours. Lose and the bag is gone." % [carried, extras_text(Heist.alarm(run.state))]
+	return "%s The captain of the guard waits at the way out with %s. Win and it is all yours. %s" % [carried, extras_text(run.state, Heist.alarm(run.state)),
+		"Lose and the best piece is gone, even if you get up again." if int(run.state.get("revives", 0)) > 0 else "Lose and the bag is gone."]
 
 static func carry_text(state) -> String:
 	var bag = state["heist"].get("bag", [])
@@ -302,7 +303,7 @@ static func stop_text(run, n) -> String:
 	var level = Heist.alarm(run.state)
 	if str(n["id"]) == Heist.EXIT and Heist.quiet(run.state):
 		return "Alarm %d, Quiet: nobody stands here now. You would walk straight out." % level
-	return "Alarm %d, %s. %s" % [level, Heist.stage(run.state)["name"], effect_text(level)]
+	return "Alarm %d, %s. %s" % [level, Heist.stage(run.state)["name"], effect_text(run.state, level)]
 
 static func label(run, n) -> String:
 	if not Heist.on(run.state):
@@ -345,6 +346,11 @@ static func add_bribe(host, row) -> Variant:
 	b.tooltip_text = why if why != "" else "Alarm %d now: %s" % [Heist.alarm(run.state), Heist.stage(run.state)["name"]]
 	return b
 
+# What a lost fight costs the bag, for the page that offers a revive.
+static func defeat_text(state) -> String:
+	var b = Heist.dearest(state) if Heist.on(state) else {}
+	return "" if b.is_empty() else " If you get up again you drop the best piece in your bag, %s. If you give up they take it all." % str(Heist.piece(b["id"])["name"])
+
 # ---------- battles ----------
 # The battle bar's chip: the alarm this fight was started under; from the loud round on it says so.
 static func battle_chip(ui, bar) -> Variant:
@@ -360,7 +366,7 @@ static func battle_chip(ui, bar) -> Variant:
 	b.focus_mode = Control.FOCUS_NONE
 	UITheme.chip(b, false)
 	b.add_theme_color_override("font_color", c)
-	var text = "Alarm %d of %d, %s.\n%s\n%s" % [level, Heist.alarm_max(), Heist.stage(ui.run.state)["name"], effect_text(level).replace("Enemies ahead start", "This enemy started").replace("Enemies ahead are", "This enemy is"),
+	var text = "Alarm %d of %d, %s.\n%s\n%s" % [level, Heist.alarm_max(), Heist.stage(ui.run.state)["name"], effect_text(ui.run.state, level).replace("Enemies ahead start", "This enemy started").replace("Enemies ahead are", "This enemy is"),
 		"This fight is loud: the alarm rises by %d more." % int(a["loud"]) if loud else "A fight that reaches Round %d is loud: the alarm rises by %d more." % [int(a["loud_from"]), int(a["loud"])]]
 	b.tooltip_text = text
 	b.mouse_entered.connect(ui._on_inspect.bind(text))

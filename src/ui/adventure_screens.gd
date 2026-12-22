@@ -989,6 +989,7 @@ func show_defeated():
 	var left = int(run().state.get("revives", 0))
 	var text = "Your Nexus fell. Spend a revive to fight this battle again from the start (your Nexus health is as it was before the battle), or end the adventure."
 	var stand = run().state.get("last_stand", {})
+	text += HeistUI.defeat_text(run().state)   # a heist: what you would drop
 	var cps = run().checkpoints_left()
 	if run().state.has("world"):
 		text = "Your Nexus fell. Spend a revive to fight this battle again, go back to the checkpoint at the start of this chapter (with the deck, Nexus and gold you had then), or end the world adventure. Chapter rewards you banked are kept either way."

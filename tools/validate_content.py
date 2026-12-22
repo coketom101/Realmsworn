@@ -1181,6 +1181,8 @@ def validate_heist(m):
         errs.append(f"{mid}: a heist rolls a new job every run (no seed)")
     if not isinstance(m.get("loot", 1.0), (int, float)) or not 0.5 <= m.get("loot", 1.0) <= 5:
         errs.append(f"{mid}: loot must be 0.5 to 5")
+    if not isinstance(m.get("nexus_per", 9), int) or not 0 <= m.get("nexus_per", 9) <= 30:
+        errs.append(f"{mid}: nexus_per must be a whole number of 0 to 30")
     for k in ("win", "loss"):
         errs += _bundle_errs(f"{mid} rewards {k}", m.get("rewards", {}).get(k, {}))
     return errs

@@ -36,6 +36,9 @@ need no credit and carry no third-party licence. Full-size originals: /mnt/proje
 The ten pack adventure pictures (2026-12-06, prompts tools/art/art_list/pack_adventures.csv, placed by
 `python tools/pack_adventures.py --art`) are also cut down to the map tiles in art/adventures/.
 
+heist.jpg and heist_grand.jpg (Midnight Heist and Grand Heist, 2026-12-22) are OpenAI pictures too (prompts
+tools/art/heist_art.py), as are the pieces of loot in art/heists/.
+
 Found art may be added later (CC0, public domain or the Pixabay Content Licence only; CC-BY only with a
 Credits line). Give such an entry "license", "artist" and "source_url" in backgrounds.json: the Credits screen
 and tests/suites/backgrounds.gd use them.

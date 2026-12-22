@@ -3,14 +3,15 @@ extends RefCounted
 # you may lift one piece of loot into your bag, and every fight, every loud piece and every long battle raises the
 # ALARM, which makes the enemies still ahead stronger. From the second win on you may leave at any stop: while the
 # place is quiet you slip out without a fight, later the captain of the guard waits at the way out. Get out and the
-# whole bag is paid; lose and it is gone (XP and the relics found on the way stay yours, as in any run).
+# whole bag is paid; a lost fight costs the dearest piece (when a revive gets you up again) or, without one, the whole
+# bag (XP and the relics found on the way stay yours, as in any run).
 # Rules only, no UI (that is src/ui/heist_ui.gd). Numbers, loot and jobs: assets/heists/heists.json; the modes that use
 # them: content/base/modes/heists.json (kind "heist"). Everything rolled comes from the run's seed, so a run code
 # replays the same job and the same loot. Everything of a run lives in state["heist"] = {"alarm", "bag": [{"id", "depth",
-# "pays", ("relic")}], "loot" (the mode's worth multiplier), "job", ("rise": what the last win added, with the reasons)}.
+# "pays", ("relic")}], "loot" (the mode's worth multiplier), ("nexus_per": its own % of Nexus per alarm point), "job", ("rise": what the last win added, with the reasons)}.
 # AdventureRun asks: cast (a run starts), on_win, percent/dress_enemy (encounter_config), offer/take (its "haul" reward),
 # leave (enter the way out), xp_share. Progression.apply_run asks settle, which pays the bag or empties it.
-const Rng = preload("res://src/engine/rng.gd")
+const RunStory = preload("res://src/progression/run_story.gd")
 const FILE = "res://assets/heists/heists.json"
 const KIND = "heist"     # the mode kind and the state's key
 const OFFER = "haul"     # the reward kind of a loot page
@@ -85,6 +86,8 @@ static func cast(run) -> void:
 	var g = run.state.get("generated", {})
 	if str(run.state.get("mode", "")) == KIND and typeof(g) == TYPE_DICTIONARY and typeof(g.get("heist")) == TYPE_DICTIONARY:
 		run.state["heist"] = {"alarm": 0, "bag": [], "job": str(g["heist"].get("job", "")), "loot": float(g["heist"].get("loot", 1.0))}
+		if g["heist"].has("nexus_per"):   # a mode whose alarm bites harder
+			run.state["heist"]["nexus_per"] = int(g["heist"]["nexus_per"])
 
 static func alarm(state) -> int:
 	return int(state.get("heist", {}).get("alarm", 0))
@@ -106,11 +109,11 @@ static func quiet(state) -> bool:
 	return alarm(state) <= int(data()["alarm"]["quiet_to"])
 
 # Percent more Nexus every enemy still ahead starts with.
-static func percent_at(level) -> int:
-	return max(0, int(level) - int(data()["alarm"]["quiet_to"])) * int(data()["alarm"]["nexus_per"])
+static func percent_at(state, level) -> int:
+	return max(0, int(level) - int(data()["alarm"]["quiet_to"])) * int(state["heist"].get("nexus_per", data()["alarm"]["nexus_per"]))
 
 static func percent(state) -> int:
-	return percent_at(alarm(state)) if on(state) else 0
+	return percent_at(state, alarm(state)) if on(state) else 0
 
 static func _raise(state, by) -> void:
 	state["heist"]["alarm"] = clamp(alarm(state) + int(by), 0, alarm_max())
@@ -217,11 +220,33 @@ static func bag_relics(state) -> Array:
 # One number for "best haul": stardust counts 1, the scarcer things more.
 const VALUE = {"stardust": 1.0, "gemstones": 2.0, "fragments": 2.5, "star_crystals": 40.0}
 static func bag_value(state) -> int:
-	var v = 40.0 * bag_relics(state).size()
-	var total = bag_total(state)
-	for k in total:
-		v += float(VALUE.get(k, 1.0)) * int(total[k])
+	var v = 0.0
+	for b in state.get("heist", {}).get("bag", []):
+		v += piece_value(b)
 	return int(round(v))
+
+static func piece_value(b: Dictionary) -> float:
+	var v = 40.0 if str(b.get("relic", "")) != "" else 0.0
+	for k in b.get("pays", {}):
+		v += float(VALUE.get(k, 1.0)) * int(b["pays"][k])
+	return v
+
+# The dearest piece in the bag: what a lost fight would cost you ({} with an empty bag).
+static func dearest(state) -> Dictionary:
+	var best = {}
+	for b in state.get("heist", {}).get("bag", []):
+		if best.is_empty() or piece_value(b) > piece_value(best):
+			best = b
+	return best
+
+# Beaten, but up again (a revive): you got away, and the dearest piece did not.
+static func on_revive(run) -> void:
+	var b = dearest(run.state)
+	if b.is_empty():
+		return
+	run.state["heist"]["bag"].erase(b)
+	run._log("Dropped: " + str(piece(b["id"]).get("name", "")))
+	RunStory.note(run.state, "heist_drop", {"name": str(piece(b["id"]).get("name", ""))}, "heist:" + str(b["id"]))
 
 # ---------- calming them down ----------
 # The attic (a healer stop): lie low in place of the rest. The fence (a shop): pay once per stop.
@@ -301,6 +326,11 @@ static func settle(state) -> void:
 		pay[k] = int(pay.get(k, 0)) + int(total[k])
 	pay["relics"] = pay.get("relics", []) + bag_relics(state)
 	state["generated"]["rewards"]["win"] = pay
+	var best = dearest(state)
+	if not best.is_empty():
+		var n = state["heist"]["bag"].size()
+		RunStory.note(state, "heist_out", {"name": str(piece(best["id"]).get("name", "")), "how": "You slipped out" if state["heist"].get("clean", false) else "You fought your way out",
+			"n": "%d piece%s" % [n, "" if n == 1 else "s"], "value": bag_value(state)}, "heist:" + str(best["id"]))
 
 # What the mode's record keeps of a finished run (Modes.finish).
 static func record(r, state) -> Dictionary:

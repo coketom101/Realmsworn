@@ -183,12 +183,12 @@ func _pick(i: int):
 	_after.add_theme_color_override("font_color", HeistUI.tone(level + noise))
 	ui.sfx("click")
 
-static func after_text(level: int, noise: int) -> String:
+func after_text(level: int, noise: int) -> String:
 	var to = min(level + noise, Heist.alarm_max())
 	var st = Heist.stage_at(to)
 	if noise <= 0:
 		return "Silent: the alarm stays at %d." % level
-	return "Alarm %d%s. %s" % [to, ": they go to %s" % st["name"] if st["id"] != Heist.stage_at(level)["id"] else "", HeistUI.effect_text(to)]
+	return "Alarm %d%s. %s" % [to, ": they go to %s" % st["name"] if st["id"] != Heist.stage_at(level)["id"] else "", HeistUI.effect_text(host.run().state, to)]
 
 func _take():
 	if picked < 0:

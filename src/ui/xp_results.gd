@@ -469,6 +469,11 @@ static func reward_lines(ui, run, won) -> Array:
 		out.append(["POWER", " / ".join(PackedStringArray(powers)), UITheme.TEXT])
 	if ui.get("adventure_ui") != null:
 		out += ui.adventure_ui.result_lines(result, run.state, won).filter(func(l): return l[0] != "DUO")   # the page names the partner already
+	for l in out:
+		if l[0] in ["HAUL", "CAUGHT"]:   # what a heist was about comes first
+			out.erase(l)
+			out.push_front(l)
+			break
 	return out
 
 # A dark veil over the painting, thinner at the top, warm after a win and cold after a loss.

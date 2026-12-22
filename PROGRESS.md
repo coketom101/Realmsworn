@@ -5822,3 +5822,20 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
 - A last stand you win is a scene of its own in the end page's story (RunStory.KINDS "last_stand") and earns "the Unbroken".
 - Shots: last_stand, last_stand_falls; film `last_stand` in tools/anim_frames.gd; `laststand` in tools/battle_fit_check.gd,
   simulate_adventure.gd and balance_sweep.py. Numbers in docs/balance/last_stand_2026-12-22.md. Tests: tests/suites/last_stand.gd.
+## Heist runs (2026-12-22, thread "Add a heist mode with alarms"; Thomas: "ok do all of them then")
+- Two new modes under Play > Modes: Midnight Heist (after 1 adventure won) and Grand Heist (after 3; loot worth 1.8x, an
+  alarm that bites harder). A job is a short map (about nine stops) in one of nine places, with a vault near its end.
+- After every fight you win you may lift one of three pieces of loot: a silent one, one that adds 1 to the alarm and one
+  that adds 2 and pays most. Deeper pieces pay more; the vault pays best. Fights add 1, elites and the vault 2, a fight of seven
+  rounds or more 1 on top.
+- The alarm makes the enemies ahead stronger: quiet (0-2), suspicious (3-5), searching (6-9: a guard on the board) and
+  lockdown (10-15: two guards, two more mana gems), and every point past 2 adds 9% to their Nexus (14% in the Grand Heist).
+- From the second win on RUN FOR IT is on the map. While it is quiet you slip out without a fight; later the captain of
+  the guard waits at the way out. Out with the bag: all of it is paid. Beaten for good: the bag is gone (experience and
+  relics found on the way stay). Using a revive drops the dearest piece.
+- Calming them down: Lie low at a camp (alarm -2, takes the stop) and one bribe a shop (40 gold, alarm -1).
+- The bell and the sack are on the run bar, the meter on the map and the loot page shows what a piece would do before you
+  take it. The mode's card keeps your best haul, and the end-of-run story has scenes for getting out and for what you dropped.
+- Balance: docs/balance/heist_2026-12-22.md. Pictures: 14 OpenAI pictures, $0.60 (tools/art/heist_art.py).
+- Shots: heist_start, heist_map, heist_map_quiet, heist_map_out, heist_sheet, heist_leave, heist_loot, heist_vault, heist_preview,
+  heist_camp, heist_shop, heist_battle (frames=150), heist_out, heist_caught. Tests: tests/suites/heist.gd, tests/test_heists.py.

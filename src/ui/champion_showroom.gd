@@ -621,17 +621,15 @@ class Back extends Control:
 			draw_texture_rect_region(tex, Rect2(Vector2.ZERO, size), src, Color(0.34, 0.35, 0.46))
 		# the region's light from behind the champion
 		var c = size * Vector2(0.5, 0.42)
-		for i in range(3):
-			var pts = PackedVector2Array([c])
-			var cols = PackedColorArray([Color(colour, 0.10)])
-			for k in range(25):
-				var a = TAU * k / 24.0
-				pts.append(c + Vector2(cos(a), sin(a)) * size.y * (0.45 + i * 0.22))
-				cols.append(Color(colour, 0.0))
-			var tris = PackedInt32Array()
-			for k in range(24):
+		var pts = PackedVector2Array([c])
+		var cols = PackedColorArray([Color(colour, 0.26)])
+		var tris = PackedInt32Array()
+		for k in range(25):
+			pts.append(c + Vector2.from_angle(TAU * k / 24.0) * size.y * 0.8)
+			cols.append(Color(colour, 0.0))
+			if k < 24:
 				tris.append_array([0, k + 1, k + 2])
-			RenderingServer.canvas_item_add_triangle_array(get_canvas_item(), tris, pts, cols)
+		RenderingServer.canvas_item_add_triangle_array(get_canvas_item(), tris, pts, cols)
 
 # The painting, solid in its middle and clear at its edges.
 class Figure extends Control:

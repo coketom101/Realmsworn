@@ -220,7 +220,7 @@ func test_book_pages_and_run_pay():
 func test_card_look_and_page():
 	var ui = make_ui(3)
 	var unit = _plain_unit()
-	var gu = db.with_item(unit, Gilded.ITEM_UNIT)
+	var gu = ui.db.with_item(unit, Gilded.ITEM_UNIT)
 	var info = ui._card_info(gu)
 	check(info.get("gilded", false), "a Gilded copy's card info says so")
 	check(not info.get("items", []).any(func(it): return Gilded.ITEMS.has(str(it["id"]))), "and the foil is not shown as an item icon")

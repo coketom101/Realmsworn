@@ -73,6 +73,7 @@ const GuardUI = preload("res://src/ui/guard_ui.gd")
 const SmallLandsUI = preload("res://src/ui/small_lands_ui.gd")
 const LastStandUI = preload("res://src/ui/last_stand_ui.gd")
 const GiantUI = preload("res://src/ui/giant_ui.gd")
+const HeistUI = preload("res://src/ui/heist_ui.gd")
 
 # A side's hero (hero_panel.gd): painting, name plate, Nexus gem.
 func _hero(box, side, height, wide = Main.LEFT_W) -> Control:
@@ -1737,6 +1738,7 @@ func _top_bar(box):
 	_intent_chip(rest)
 	_trial_chip(rest)
 	_portent_chip(rest)
+	HeistUI.battle_chip(ui, rest)
 	_battlefield_chip(rest)
 	_golden_chip(rest)
 	ui._puzzle_chip(rest)
@@ -1762,7 +1764,7 @@ func _top_bar(box):
 # of "ENEMY EFFECT: ..."). When they don't fit, several fold into "ENEMY INFO (n)", and when that is still too wide
 # the chip says only "INFO"; a tap or hover lists every text. Chips that act (Signature Move, Surge) never fold.
 const FOE_PLATE_LEAST = 190.0
-const INFO_CHIPS = ["EffectChip", "IntentChip", "TrialChip", "PortentChip", "BattlefieldChip", "GoldenChip", "DinChip", "SnareChip"]
+const INFO_CHIPS = ["EffectChip", "IntentChip", "TrialChip", "PortentChip", "BattlefieldChip", "GoldenChip", "DinChip", "SnareChip", "AlarmChip"]
 func _fold_info_chips(bar, rest_box, rest):
 	var info = []
 	var need = 0.0

@@ -9,8 +9,10 @@ const ManaCurve = preload("res://src/ui/mana_curve.gd")
 const UltimateUI = preload("res://src/ui/ultimate_ui.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
 const RECRUIT_SCREEN = "res://src/ui/recruit_screen.gd"
+const HAUL_SCREEN = "res://src/ui/haul_screen.gd"
 
 var ui
+var haul_page = null   # a heist's loot page (it answers its own buttons, so it is kept while it shows)
 var host:
 	get: return ui.adventure_ui
 
@@ -23,6 +25,10 @@ func show_reward():
 		load(RECRUIT_SCREEN).new(host).show()
 		return
 	var offer = host.run().state["offer"]
+	if offer["kind"] == "haul":   # a heist's loot (src/adventure/heist.gd)
+		haul_page = load(HAUL_SCREEN).new(host)
+		haul_page.show()
+		return
 	host.reward_pick = -1
 	var kinds = {"card": "Choose a card", "power": "Choose a power", "item": "Choose an item", "upgrade": "Choose an upgrade", "relic": "Choose a relic",
 		"champion": "Choose a support champion", "loot": "Boss loot", "ultimate": "Your Ultimate grows"}

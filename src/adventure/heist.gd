@@ -115,15 +115,15 @@ static func percent(state) -> int:
 static func _raise(state, by) -> void:
 	state["heist"]["alarm"] = clamp(alarm(state) + int(by), 0, alarm_max())
 
-# A stage's guard on the enemy's board and its extra mana gem.
+# A stage's guards on the enemy's board and its extra mana gems.
 static func dress_enemy(run, enemy) -> void:
 	if not on(run.state):
 		return
 	var s = stage(run.state)
 	if int(s["gems"]) > 0:
 		enemy["gems"] = min(10, int(enemy.get("gems", 1)) + int(s["gems"]))
-	if int(s["guard"]) > 0:
-		var g = guard_card(run.db, enemy, "%d|%s" % [int(run.state.get("seed", 0)), run.state.get("node", "")])
+	for i in range(int(s["guard"])):
+		var g = guard_card(run.db, enemy, "%d|%s|%d" % [int(run.state.get("seed", 0)), run.state.get("node", ""), i])
 		if g != "":
 			enemy["board"] = enemy.get("board", []) + [g]
 

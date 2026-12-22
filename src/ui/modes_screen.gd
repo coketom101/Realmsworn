@@ -100,6 +100,8 @@ func show_modes():
 			var lb = host.ui.modes.record(id).get("ladder_best", {})
 			if not lb.is_empty():
 				host.ui._add_label(col, "Best month: rung %d with %d loss%s (%s)" % [int(lb.get("rung", 0)), int(lb.get("losses", 0)), "" if int(lb.get("losses", 0)) == 1 else "es", str(lb.get("key", ""))], 12, Host.UITheme.DIM)
+		if m.get("kind", "") == "heist" and int(host.ui.modes.record(id).get("best_haul", 0)) > 0:
+			host.ui._add_label(col, "Best haul: %d" % int(host.ui.modes.record(id)["best_haul"]), 13, Host.UITheme.GOLD_DIM).name = "HeistLine"
 		# What this period's seed picked: the Nightmare, the enemy twist and the rule twists.
 		if why == "" and m.get("seed", "") != "":
 			var built = host.ui.modes.build(id, now, 1)

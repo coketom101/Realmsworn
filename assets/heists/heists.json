@@ -6,8 +6,8 @@
   "boss": 2,
   "loud_from": 7,
   "loud": 1,
-  "max": 10,
-  "nexus_per": 7,
+  "max": 15,
+  "nexus_per": 9,
   "quiet_to": 2
  },
  "stages": [
@@ -30,18 +30,18 @@
   {
    "id": "searching",
    "name": "Searching",
-   "from": 5,
+   "from": 6,
    "guard": 1,
    "gems": 0,
-   "text": "They are looking for you. Every enemy starts with a guard on the board."
+   "text": "They want your head. Enemies start with a guard on the board."
   },
   {
    "id": "lockdown",
    "name": "Lockdown",
-   "from": 8,
-   "guard": 1,
-   "gems": 1,
-   "text": "Every gate is shut. Every enemy starts with a guard and 1 more mana gem."
+   "from": 10,
+   "guard": 2,
+   "gems": 2,
+   "text": "Every gate is shut. Enemies start with two guards and 2 more mana gems."
   }
  ],
  "min_wins": 2,

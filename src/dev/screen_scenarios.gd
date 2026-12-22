@@ -361,6 +361,56 @@ func _giant_road_shot(scenario):
 	if scenario == "giant_preview":   # once the map has settled in its window
 		ui.get_tree().create_timer(0.3).timeout.connect(func(): ui.adventure_ui.open_stop_preview(stop))
 
+# A heist run (src/adventure/heist.gd): the map with its alarm, the sheet over it, the loot pages, the camp, the shop,
+# a loud battle and both ends.
+func _heist_shot(scenario):
+	ui.profile["adventures"]["won"] = 3
+	ui.profile["settings"]["enemy_pace"] = "instant"
+	ui.clock_override = 1796342400
+	ui.saves.delete_run(ui.PROFILE)
+	ui.start_mode("base:mode_grand_heist" if scenario == "heist_vault" else "base:mode_heist", "base:champ_veyra", 5)
+	var goal = {"heist_start": 0, "heist_loot": 1, "heist_map_quiet": 1, "heist_vault": 4, "heist_map_out": 4, "heist_leave": 4}.get(scenario, 3)
+	var kind = {"heist_camp": "healer", "heist_shop": "shop"}.get(scenario, "")
+	for i in range(80):
+		var s = ui.run.state
+		var wins = int(s["stats"]["wins"])
+		match str(s["status"]):
+			"map":
+				if (kind == "" and wins >= goal and scenario != "heist_battle") or s["completed"].has("vault"):
+					break
+				var open = ui.run.available_nodes()
+				var want = open.filter(func(id): return kind != "" and (ui.run.node(id)["type"] == kind or ui.run.node(id)["next"].any(func(x): return ui.run.node(x)["type"] == kind)))
+				ui.run.enter(want[0] if not want.is_empty() else open[0])
+			"combat":
+				if scenario == "heist_battle" and wins >= 2:
+					break
+				s["combat"]["rounds"] = 8 if wins == 1 else 4
+				ui.run.finish_combat(0, 24)
+			"reward":
+				var haul = str(s["offer"]["kind"]) == "haul"
+				if haul and scenario in ["heist_loot", "heist_vault"] and wins >= goal:
+					break
+				ui.run.choose_reward(2 if haul and wins > 1 and scenario != "heist_map_quiet" else (1 if haul else 0))
+			"shop", "healer":
+				if str(s["status"]) == kind:
+					break
+				ui.run.leave()
+	if scenario in ["heist_out", "heist_caught"]:
+		ui.adventure_ui.HeistUI.Heist.leave(ui.run)
+		ui.run.finish_combat(0 if scenario == "heist_out" else 1, 20 if scenario == "heist_out" else 0)
+	ui.show_run()
+	match scenario:
+		"heist_sheet", "heist_leave":
+			ui.adventure_ui.HeistUI.open_sheet(ui.adventure_ui, scenario == "heist_leave")
+		"heist_loot", "heist_vault":
+			ui.adventure_ui._rewards_part().haul_page._pick(2 if scenario == "heist_vault" else 1)
+		"heist_preview":
+			ui.adventure_ui.open_stop_preview("vault")
+		"heist_battle":
+			ui._on_confirm_mulligan()
+			ui.game.round_num = 7
+			ui._refresh()
+
 func _rival_shot(scenario):
 	ui.saves.delete_run(ui.PROFILE)
 	ui.profile["settings"]["enemy_pace"] = "instant"
@@ -1069,6 +1119,8 @@ func screenshot_setup(scenario):
 				ui._do({"type": "play", "player": ui.ME, "index": ui.game.players[ui.ME]["hand"].size() - 1})
 				return
 			ui.show_run()
+		"heist_start", "heist_map", "heist_map_quiet", "heist_map_out", "heist_sheet", "heist_leave", "heist_loot", "heist_vault", "heist_preview", "heist_camp", "heist_shop", "heist_battle", "heist_out", "heist_caught":
+			_heist_shot(scenario)
 		"map_rival", "map_rival_preview", "map_rival_stop", "map_rival_gate", "map_rival_boss", "map_rival_reward", "map_rival_battle", "map_rival_end":
 			# the road rival (src/adventure/road_rival.gd): racing you along the map, their preview, a stop's card that says
 			# what they take, waiting before the last boss, the boss's preview, the prize for beating them, the duel, the end page

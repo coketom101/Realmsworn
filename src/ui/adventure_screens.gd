@@ -5,6 +5,7 @@ const RunBar = preload("res://src/ui/run_bar.gd")
 const RunCodePanel = preload("res://src/ui/run_code_panel.gd")
 const Grudges = preload("res://src/adventure/grudges.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
+const HeistUI = preload("res://src/ui/heist_ui.gd")
 const MapFog = preload("res://src/adventure/map_fog.gd")
 const RunPacing = preload("res://src/adventure/run_pacing.gd")
 const RunRecords = preload("res://src/progression/run_records.gd")
@@ -1838,6 +1839,8 @@ func result_lines(result, state, won) -> Array:
 				vline += ", %d more to tier %d" % [v.to_next(), v.tier() + 1]
 		out.append(["WEEKLY CACHE", vline, UITheme.GOLD])
 	var mode = result.get("mode", {})
+	for l in HeistUI.result_lines(state, mode.get("heist", {})):   # a heist: what you got away with, or lost
+		out.push_front(l)
 	if not mode.is_empty():
 		var mline = "Floor reached: %d" % int(mode.get("floor", 1)) if state.get("mode", "") == "endless" else "Battles won: %d" % int(mode.get("battles", 0))
 		if mode.get("new_best", false):

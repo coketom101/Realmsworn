@@ -28,7 +28,8 @@ const SCENARIOS = ["menu", "home_fresh", "create", "notices", "champions", "cham
 	"adventure_end", "run_story", "run_story_lost", "run_story_long", "run_story_history", "guided_map", "guided_offer", "guided_reward", "replay", "mulligan", "combat", "choice",
 	"victory", "gilded", "gilded_empty", "gilded_reward", "gilded_shop", "golden_map", "golden_preview", "golden_combat", "golden_fled",
 	"grudge_lost", "grudge_map", "grudge_preview", "grudge_battle", "grudge_boss", "grudge_settled",
-	"giant", "giant_many", "giant_broken", "giant_map", "giant_preview"]
+	"giant", "giant_many", "giant_broken", "giant_map", "giant_preview",
+	"heist_start", "heist_map", "heist_map_out", "heist_sheet", "heist_leave", "heist_loot", "heist_vault", "heist_preview", "heist_camp", "heist_shop", "heist_out", "heist_caught"]
 
 
 # Late-run adventure screens ("heavy"): each starts from the map scenario's run, made heavy by _heavy().

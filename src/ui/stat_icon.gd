@@ -2,13 +2,15 @@ extends Control
 # Small icons drawn in code (no picture files), for the Champions page and anywhere a number or a short
 # label reads better with a symbol: StatIcon.make("heart", 18). Every kind has a colour of its own.
 #   heart (Nexus), coin (gold), heal, gem (relic slot), shard (fragments), star, sword (playstyle),
-#   spark (theme), level (level up), skill, relic, card, unit, spell, reroll, revive, power, item, lock, shield, fuse
+#   spark (theme), level (level up), skill, relic, card, unit, spell, reroll, revive, power, item, lock, shield, fuse,
+#   bell (alarm), sack (a heist's bag)
 const COLOURS = {
 	"heart": Color("#e0605a"), "coin": Color("#e8c060"), "heal": Color("#7fd08a"), "gem": Color("#b48cff"),
 	"shard": Color("#8fc8ff"), "star": Color("#f0d070"), "sword": Color("#e2b85a"), "spark": Color("#9fb8e8"),
 	"level": Color("#f0c860"), "skill": Color("#7fd08a"), "relic": Color("#d8a8ff"), "card": Color("#a8c4ff"),
 	"unit": Color("#e0a070"), "spell": Color("#80c8ff"), "reroll": Color("#c0d0f0"), "revive": Color("#f08ab8"),
 	"power": Color("#d8a8ff"), "item": Color("#e0b070"), "fuse": Color("#ffb054"), "lock": Color("#8890a8"), "shield": Color("#ffc24a"),
+	"bell": Color("#f0913c"), "sack": Color("#d9b36a"),
 }
 
 var kind = "star"
@@ -118,8 +120,39 @@ func _draw():
 				var a = -PI / 2 + PI * i / 4.0
 				pts.append(c + Vector2(cos(a), sin(a)) * (r * 0.8 if i % 2 == 0 else r * 0.3))
 			draw_colored_polygon(pts, colour)
+		"bell":
+			draw_bell(self, c, r, colour)
+		"sack":
+			draw_sack(self, c, r, colour)
 		"lock":
 			draw_arc(c + Vector2(0, -r * 0.15), r * 0.42, PI, TAU, 12, colour, max(2.0, r * 0.2))
 			draw_rect(Rect2(c + Vector2(-r * 0.65, -r * 0.15), Vector2(r * 1.3, r * 1.0)), colour)
 		_:
 			draw_circle(c, r * 0.6, colour)
+
+# A bell hanging from `c` + (0, -r): dome, rim and clapper. Drawn on any control (the alarm meter swings it).
+static func draw_bell(on: CanvasItem, c: Vector2, r: float, tint: Color):
+	on.draw_circle(c + Vector2(0, r * 0.72), r * 0.2, tint.darkened(0.25))
+	var pts = PackedVector2Array()
+	for i in range(13):
+		var a = PI + PI * i / 12.0
+		pts.append(c + Vector2(cos(a) * r * 0.52, -r * 0.2 + sin(a) * r * 0.55))
+	pts.append(c + Vector2(r * 0.6, r * 0.3))
+	pts.append(c + Vector2(r * 0.85, r * 0.58))
+	pts.append(c + Vector2(-r * 0.85, r * 0.58))
+	pts.append(c + Vector2(-r * 0.6, r * 0.3))
+	on.draw_colored_polygon(pts, tint)
+	on.draw_circle(c + Vector2(0, -r * 0.82), r * 0.15, tint)
+	on.draw_line(c + Vector2(-r * 0.28, -r * 0.35), c + Vector2(-r * 0.36, r * 0.25), tint.lightened(0.5), max(1.0, r * 0.14), true)
+
+# A tied sack.
+static func draw_sack(on: CanvasItem, c: Vector2, r: float, tint: Color):
+	var pts = PackedVector2Array()
+	for i in range(21):
+		var a = -PI * 0.36 + (PI * 1.72) * i / 20.0
+		pts.append(c + Vector2(cos(a) * r * 0.82, r * 0.24 + sin(a) * r * 0.68))
+	on.draw_colored_polygon(pts, tint)
+	on.draw_colored_polygon(PackedVector2Array([c + Vector2(-r * 0.2, -r * 0.4), c + Vector2(-r * 0.46, -r * 0.95), c + Vector2(0, -r * 0.76),
+		c + Vector2(r * 0.46, -r * 0.95), c + Vector2(r * 0.2, -r * 0.4)]), tint.lightened(0.15))
+	on.draw_line(c + Vector2(-r * 0.3, -r * 0.38), c + Vector2(r * 0.3, -r * 0.38), tint.darkened(0.5), max(1.5, r * 0.18), true)
+	on.draw_line(c + Vector2(-r * 0.42, r * 0.02), c + Vector2(-r * 0.5, r * 0.45), tint.lightened(0.45), max(1.0, r * 0.12), true)

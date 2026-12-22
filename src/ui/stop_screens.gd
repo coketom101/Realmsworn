@@ -7,6 +7,8 @@ const CardWidget = preload("res://src/ui/card_widget.gd")
 const Host = preload("res://src/ui/adventure_screens.gd")
 const OptionIcons = preload("res://src/ui/option_icons.gd")
 const CampFusion = preload("res://src/adventure/camp_fusion.gd")
+const Heist = preload("res://src/adventure/heist.gd")
+const HeistUI = preload("res://src/ui/heist_ui.gd")
 
 var ui
 var fuse_page = null   # the Fuse page, made on first use
@@ -35,7 +37,9 @@ func show_shop():
 	var leave_row = HBoxContainer.new()
 	leave_row.name = "ShopLeaveRow"
 	leave_row.alignment = BoxContainer.ALIGNMENT_END
+	leave_row.add_theme_constant_override("separation", 12)
 	host.page_footer().add_child(leave_row)
+	HeistUI.add_bribe(host, leave_row)   # a heist: the fence calms the watch for gold
 	var leave = Host.UITheme.primary(ui._add_button(leave_row, "Leave shop", _on_leave))
 	leave.name = "LeaveShop"
 	leave.custom_minimum_size.x = 180
@@ -446,6 +450,8 @@ func show_healer():
 	else:
 		# the camp (2026-12-22, Thomas): rest, train a card or scout the boss, one of the three
 		_camp_choice(box, "HealButton", "heal", "Rest" if full else "Rest and heal %d" % (after - now_hp), rest_line, _on_heal)
+		if Heist.on(run.state):   # hide until they stop looking
+			_camp_choice(box, "HealLieLow", "bell", "Lie low", HeistUI.lie_low_line(run), HeistUI.lie_low.bind(host)).disabled = not Heist.can_lie_low(run)
 		var train = _camp_choice(box, "HealTrain", "card", "Train", "Upgrade a card: choose one of %d" % run.TRAIN_OPTIONS, _on_train)
 		train.disabled = not run.can_train()
 		if CampFusion.can(run):
@@ -457,7 +463,7 @@ func show_healer():
 				"Already scouted: it starts with %d%% less health" % run.SCOUT_PERCENT if known else "It starts with %d%% less health. See the road there" % run.SCOUT_PERCENT, _on_scout)
 			sc.disabled = not run.can_scout()
 	# the healer's blessing: more max Nexus for gold, once per healer (AdventureRun.buy_blessing)
-	if not guided:
+	if not guided and not Heist.on(run.state):   # (nobody in a heist's attic to bless you)
 		var used = str(run.state.get("blessed", "")) == str(run.state.get("node", ""))
 		var price = run.blessing_price()
 		var label = "Blessed: +%d max Nexus" % run.BLESSING_MAX if used else "Also buy a blessing: +%d max Nexus, %d gold" % [run.BLESSING_MAX, price]

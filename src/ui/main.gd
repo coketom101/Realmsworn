@@ -1045,6 +1045,8 @@ func _on_battle_done():
 	var flawless = flawless_gold() if game.winner == ME and int(game.players[ME].get("nexus_lost", 0)) == 0 and not game.fled else 0
 	if game.fled and typeof(run.state.get("combat")) == TYPE_DICTIONARY:
 		run.state["combat"]["fled"] = true   # a golden foe that got away pays no golden reward (src/adventure/gilded.gd)
+	if typeof(run.state.get("combat")) == TYPE_DICTIONARY:
+		run.state["combat"]["rounds"] = game.round_num   # a long battle is a loud one on a heist (src/adventure/heist.gd)
 	run.finish_combat(game.winner, game.base_nexus(ME), game.players[ME]["persist"], flawless)
 	save_run()
 	show_run()

@@ -4,6 +4,7 @@ extends RefCounted
 # is stored inside the run save (state["generated"]), so a random run resumes exactly.
 # Nothing here is hardcoded content: enemies and events come from content/base/adventures.json or packs.
 const Rng = preload("res://src/engine/rng.gd")
+const Heist = preload("res://src/adventure/heist.gd")
 
 var db
 var rng
@@ -23,6 +24,7 @@ func _init(card_db):
 #   secret_path: false leaves out the hidden trail and secret boss (on by default when the loaded adventures have
 #            secret bosses to borrow; never in boss rush)
 #   quick: a six-stop map (_quick_layout), columns are ignored and there is no hidden trail
+#   heist: a job (src/adventure/heist.gd): its own layout and stop names, no hidden trail
 #   ladder: one rung of the Champion Ladder (_ladder_layout): a starting power and a boss, no hidden trail
 #   opening: false leaves out the standard opening (power, one battle, support champion); endless floors after
 #            the first do. Maps always get a mid-boss and a champion item stop (src/adventure/adventure_structure.gd).
@@ -41,6 +43,9 @@ func generate(seed_value, opts = {}):
 		layout = _boss_rush_layout(columns)
 	elif opts.get("ladder", false):
 		layout = _ladder_layout()
+	elif opts.get("heist", false):   # a job in one region: its own guards, a vault and a way out (heist.gd)
+		Heist.locals(src, str(opts.get("region", "")))
+		layout = Heist.layout()
 	elif opts.get("quick", false):
 		layout = _quick_layout()
 	else:
@@ -61,6 +66,8 @@ func generate(seed_value, opts = {}):
 		if n["type"] == "boss" and not n["next"].is_empty():
 			n["reward"] = {"gold": int(n.get("reward", {}).get("gold", 25)), "choose": "item", "target": "champion", "then": {"choose": "power"}}
 			n["description"] = "Mid-boss: beat it for a champion item and a power."
+	if opts.get("heist", false):
+		Heist.dress_map(nodes)
 	var adv = {
 		"id": opts.get("id", "gen:random"), "name": opts.get("name", "Uncharted Road"),
 		"description": opts.get("description", "A road no map has drawn. Every step is new."),
@@ -73,7 +80,8 @@ func generate(seed_value, opts = {}):
 		"healer_amount": int(base.get("healer_amount", 8)),
 		"xp": {"per_win": int(base.get("xp", {}).get("per_win", 10)), "completion": int(base.get("xp", {}).get("completion", 50))},
 		"nodes": nodes}
-	if opts.get("secret_path", true) and not opts.get("boss_rush", false) and not opts.get("quick", false) and not opts.get("ladder", false):
+	if opts.get("secret_path", true) and not opts.get("boss_rush", false) and not opts.get("quick", false) and not opts.get("ladder", false) \
+			and not opts.get("heist", false):
 		_add_secret_path(nodes, src)
 	var enemy_powers = opts.get("enemy_powers", [])
 	if not enemy_powers.is_empty():

@@ -39,6 +39,7 @@ const Battlefield = preload("res://src/engine/battlefield.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
 const Giants = preload("res://src/adventure/giants.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
+const Heist = preload("res://src/adventure/heist.gd")
 const VERSION = 1
 const COMBAT_TYPES = ["encounter", "elite", "boss"]
 const NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion",
@@ -203,6 +204,7 @@ func start(adventure_id, who, seed_value, bonuses = {}, relics = [], mode = "", 
 		state["mode"] = mode
 		state["mode_opts"] = mode_opts.duplicate(true)
 		state["floor"] = 1
+	Heist.cast(self)   # a heist run's alarm and bag
 	if mode == "world" and typeof(mode_opts.get("world")) == TYPE_DICTIONARY:
 		state["world"] = mode_opts["world"].duplicate(true)
 		state["mode_opts"].erase("world")
@@ -748,6 +750,8 @@ func enter(node_id):
 		RoadRival.begin_fight(self)
 		_fight_off_map(RoadRival.ID)
 		return true
+	if Heist.on(state) and str(node_id) == Heist.EXIT:   # the way out of a heist: slip through while it is quiet
+		return Heist.go_out(self)
 	RoadRival.on_move(self, str(node_id))
 	# The Hunter follows you; at a rest stop it may catch you, and you fight it before the stop opens.
 	if MapHunter.on_move(state, n):
@@ -924,7 +928,7 @@ func _finish_node():
 		_chapter_done()
 	elif node(id)["next"].is_empty():
 		state["status"] = "won"
-		state["xp"] += int(adventure().get("xp", {}).get("completion", 0))
+		state["xp"] += int(round(int(adventure().get("xp", {}).get("completion", 0)) * Heist.xp_share(state)))
 		_log("Adventure complete!")
 	else:
 		state["status"] = "map"
@@ -1107,6 +1111,8 @@ func encounter_config():
 		nexus_pct = int(round((1.0 + nexus_pct / 100.0) * (1.0 + answer["nexus"] / 100.0) * 100.0)) - 100
 	if nexus_pct != 0:
 		grown = max(1, int(round(float(nexus + grown) * (1.0 + nexus_pct / 100.0)))) - nexus
+	if Heist.percent(state) > 0:   # a heist's alarm (src/adventure/heist.gd)
+		grown = max(1, int(round(float(nexus + grown) * (1.0 + Heist.percent(state) / 100.0)))) - nexus
 	if is_scouted(n) and not (typeof(fight) == TYPE_DICTIONARY and fight.has("enemy")):   # you know its weak spots (the camp)
 		grown = max(1, int(round(float(nexus + grown) * (1.0 - SCOUT_PERCENT / 100.0)))) - nexus
 	var enemy = {"nexus": nexus + grown, "powers": enemy_powers,
@@ -1162,6 +1168,7 @@ func encounter_config():
 		enemy["power_mult"] = pm2
 	# Enemy pressure (src/adventure/run_pressure.gd, enemy rules 8): smarter elites/bosses, growth past the threat top.
 	RunPressure.apply(self, enemy, "encounter" if is_fight else ("rival" if n.get("rival", false) else str(n.get("type", "encounter"))))
+	Heist.dress_enemy(self, enemy)   # and what its stages bring: a guard, a gem
 	if n.get("hunter", false) and not bool(state["hunter"].get("early", false)):   # it caught you: it strikes first
 		enemy["gems"] = min(10, int(enemy.get("gems", 1)) + MapHunter.CAUGHT_GEMS)
 	var player_powers = state["powers"] + state.get("relics", [])
@@ -1820,6 +1827,7 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 		_log("Grudge settled: " + str(won_node.get("name", "")))
 		RunStory.note(state, "grudge")
 	MapHunter.on_win(state, won_node)   # an elite or boss win gains you a stop on the Hunter
+	Heist.on_win(self, won_node)   # a heist's alarm goes up
 	Oaths.on_win(self)   # a sworn Oath counts the win and turns into its Vow at the last one
 	_quest_relics(was_flawless, won_node.get("type", "") if won_node != null and typeof(state.get("fight")) != TYPE_DICTIONARY else "")
 	# Curses pay extra gold for every battle won (economy "curses" gold_per_win_per_heat; main sets it).
@@ -1891,6 +1899,8 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 	# Your Ultimate grows after a mid-boss: one of two upgrades (src/engine/heroics.gd).
 	if not event_fight and is_midboss(current_node()) and heroic:
 		reward = _with_tail(reward, {"choose": "ultimate", "count": 2})
+	if not event_fight and Heist.offers_at(self, current_node()):   # what a heist is for: one piece of loot, or none
+		reward = _with_tail(reward, {"choose": Heist.OFFER})
 	var recruit = Recruits.of_stop(self, won_node) if not event_fight else {}   # or have the elite join you (recruits.gd)
 	_grant(reward)
 	Recruits.attach(self, recruit, reward)
@@ -2099,6 +2109,8 @@ func why_cannot_reroll():
 		return "There is nothing to reroll."
 	if int(state.get("rerolls", 0)) <= 0:
 		return "No rerolls left."
+	if state["offer"].get("kind", "") == Heist.OFFER:
+		return "This is all there is to lift here."
 	if state["offer"].get("kind", "") == "ultimate":
 		return "These two are all there is this time."
 	return ""
@@ -2709,6 +2721,8 @@ func _roll_choices(kind, count, pool_name, exclude = [], min_rarity = "", target
 		return fresh.slice(0, count)
 	if kind == "loot":
 		return _roll_loot(count, exclude)
+	if kind == Heist.OFFER:
+		return Heist.offer(self)
 	if kind == "ultimate":
 		return Heroics.upgrade_offer(champion_entry(), state.get("ult_ups", []), int(state.get("seed", 0)))
 	if kind == "item":
@@ -3031,6 +3045,8 @@ func choose_reward(index):
 		elif offer["kind"] == "loot":
 			_claim_loot(id)   # into the Treasure Vault for good (Progression.apply_run), not into this run's deck
 			_log("Treasure won: " + db.cards[id]["name"])
+		elif offer["kind"] == Heist.OFFER:
+			Heist.take(self, id)
 		elif offer["kind"] == "ultimate":
 			state["ult_ups"] = state.get("ult_ups", []) + [id]
 			_log("Ultimate grown: " + str(Heroics.upgrade(id).get("name", id)))

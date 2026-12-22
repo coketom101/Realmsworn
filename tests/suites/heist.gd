@@ -1,0 +1,204 @@
+extends "res://tests/suite.gd"
+# Heist runs (2026-12-22, src/adventure/heist.gd): the alarm, the bag, leaving early, getting caught, and the screens.
+const Modes = preload("res://src/adventure/modes.gd")
+const Heist = preload("res://src/adventure/heist.gd")
+const AdventureRun = preload("res://src/adventure/adventure_run.gd")
+const Progression = preload("res://src/progression/progression.gd")
+const RunCode = preload("res://src/adventure/run_code.gd")
+const SaveSystem = preload("res://src/save/save_system.gd")
+const Validator = preload("res://src/content/validator.gd")
+const T0 = 1796342400   # 2026-12-04 00:00 UTC
+const ID = "base:mode_heist"
+
+func _modes(name):
+	var m = Modes.new(db, SaveSystem.new().new_profile(name))
+	m.profile["adventures"]["won"] = 3
+	return m
+
+func _run(seed_value := 5, mode := ID, m = null):
+	if m == null:
+		m = _modes("theist")
+	var built = m.build(mode, T0, seed_value)
+	var run = AdventureRun.new(db)
+	run.start(built["adventure"], "base:champ_veyra", built["seed"], {}, [], "heist", built["opts"])
+	run.state["mode_id"] = mode
+	return run
+
+# Walks the map until the next battle, takes nothing on the way.
+func _to_battle(run):
+	var guard = 0
+	while run.state["status"] != "combat" and guard < 40:
+		guard += 1
+		match run.state["status"]:
+			"map":
+				run.enter(run.available_nodes()[0])
+			"reward":
+				run.choose_reward(-1)
+			"shop", "healer":
+				run.leave()
+
+# Wins the battle and lifts the piece of `noise` (-1: nothing).
+func _win(run, noise := 0, rounds := 4):
+	run.state["combat"]["rounds"] = rounds
+	run.finish_combat(0, run.state["nexus"])
+	while run.state["status"] == "reward":
+		var haul = run.state["offer"]["kind"] == Heist.OFFER
+		run.choose_reward(noise if haul else -1)
+		if haul:
+			return
+
+func test_heist_map_is_a_job_in_one_region():
+	var m = _modes("theist_map")
+	check(Modes.KINDS.has("heist") and db.modes.has(ID) and db.modes.has("base:mode_grand_heist"), "both heist modes are loaded")
+	m.profile["adventures"]["won"] = 0
+	check(m.why_locked(ID, T0) != "", "a new player wins an adventure first")
+	m.profile["adventures"]["won"] = 1
+	check(m.why_locked(ID, T0) == "" and m.why_locked("base:mode_grand_heist", T0) != "", "the Grand Heist opens later")
+	var jobs = {}
+	for s in range(1, 40):
+		var adv = m.build(ID, T0, s)["adventure"]
+		jobs[adv["heist"]["job"]] = true
+		if s > 3:
+			continue
+		var errs = Validator.new(db).validate("adventures", adv)
+		check(errs.is_empty(), "the map validates: " + str(errs))
+		var types = adv["nodes"].map(func(n): return n["type"])
+		check(types == ["power", "encounter", "champion", "elite", "encounter", "shop", "healer", "encounter", "elite", "power", "item", "boss", "elite"], "the job's stops: " + str(types))
+		check(adv["region"] == Heist.job_of(s)["region"] and adv["name"].ends_with(Heist.job_of(s)["name"]), "named after its job: " + adv["name"])
+		check(adv["nodes"].filter(func(n): return n["next"].is_empty()).map(func(n): return n["id"]) == [Heist.EXIT], "one way out")
+		check(JSON.stringify(adv) == JSON.stringify(m.build(ID, T0 + 999999, s)["adventure"]), "the same seed is the same job")
+	check(jobs.size() == Heist.data()["jobs"].size(), "every job turns up: %d" % jobs.size())
+	for j in Heist.data()["jobs"]:
+		check(load("res://src/content/region_art.gd").has_all(j["region"]), "a region of the game: " + j["region"])
+	check(RunCode.mode_ok(db, ID), "a heist can be shared as a run code")
+	completed = true
+
+func test_the_alarm_rises_and_strengthens_enemies():
+	var run = _run()
+	check(Heist.on(run.state) and Heist.alarm(run.state) == 0 and Heist.stage(run.state)["id"] == "quiet", "it starts quiet")
+	_to_battle(run)
+	var plain = run.encounter_config()
+	_win(run, 0)
+	check(Heist.alarm(run.state) == 1, "a fight and a quiet piece: 1, got %d" % Heist.alarm(run.state))
+	_to_battle(run)
+	var type = run.current_node()["type"]
+	_win(run, 2, 9)
+	var expect = 1 + (2 if type == "elite" else 1) + 1 + 2
+	check(Heist.alarm(run.state) == expect, "fight, nine rounds and a loud piece: %d of %d" % [Heist.alarm(run.state), expect])
+	check(run.state["heist"]["rise"]["why"].size() == 2, "it says why: " + str(run.state["heist"]["rise"]))
+	_to_battle(run)
+	run.state["heist"]["alarm"] = 0
+	var calm = run.encounter_config()
+	run.state["heist"]["alarm"] = 4
+	var tense = run.encounter_config()
+	check(int(tense["enemy"]["nexus"]) == int(round(int(calm["enemy"]["nexus"]) * 1.14)), "alarm 4: 14%% more Nexus, %d of %d" % [tense["enemy"]["nexus"], calm["enemy"]["nexus"]])
+	check(tense["enemy"].get("board", []).size() == calm["enemy"].get("board", []).size(), "no guard yet")
+	run.state["heist"]["alarm"] = 10
+	var shut = run.encounter_config()
+	check(shut["enemy"].get("board", []).size() == calm["enemy"].get("board", []).size() + 1, "a guard on the board")
+	check(int(shut["enemy"].get("gems", 1)) == int(calm["enemy"].get("gems", 1)) + 1, "and one more mana gem")
+	check(not db.cards[shut["enemy"]["board"].back()].get("champion", false), "the guard is a follower")
+	var g = runner.Combat.new(db, 3)
+	g.setup(shut)
+	check(g.error == "" and not g.players[1]["board"].is_empty(), "the battle opens with it")
+	check(plain["enemy"]["nexus"] > 0, "a first fight")
+	completed = true
+
+func test_leaving_quietly_and_leaving_with_a_fight():
+	var run = _run()
+	check(Heist.why_not_leave(run) != "" and not Heist.leave(run), "not before the second win")
+	_to_battle(run)
+	_win(run, 0)
+	check(Heist.why_not_leave(run).contains("1 more fight"), "one more: " + Heist.why_not_leave(run))
+	_to_battle(run)
+	_win(run, 0)
+	run.state["heist"]["alarm"] = 2
+	check(Heist.why_not_leave(run) == "" and Heist.leave(run), "out it is")
+	check(run.state["status"] == "won" and run.state["heist"]["clean"] and run.state["stats"]["wins"] == 2, "slipped out without a fight")
+	# too loud: the captain waits
+	run = _run()
+	for i in range(2):
+		_to_battle(run)
+		_win(run, 2)
+	check(not Heist.quiet(run.state) and Heist.leave(run), "running for it")
+	check(run.state["status"] == "combat" and run.state["node"] == Heist.EXIT, "a fight at the way out")
+	run.finish_combat(0, run.state["nexus"])
+	check(run.state["status"] == "won" and not run.state["heist"].get("clean", false), "beaten: out with the bag, no loot page")
+	completed = true
+
+func test_the_whole_job_and_what_it_pays():
+	var run = _run()
+	var guard = 0
+	while run.state["status"] == "map" and guard < 60 or run.state["status"] == "combat":
+		guard += 1
+		if run.state["status"] == "map" and run.available_nodes() == [Heist.EXIT]:
+			break
+		_to_battle(run)
+		_win(run, 1)
+	check(run.state["completed"].has(Heist.VAULT) and run.state["stats"]["wins"] == 4, "the vault is open after four wins")
+	var bag = run.state["heist"]["bag"]
+	check(bag.size() == 4 and bag[3]["id"] == "sealed_reliquary" and db.relics.has(bag[3]["relic"]), "its reliquary holds a relic: " + str(bag))
+	check(int(bag[2]["pays"].values()[0]) > int(Heist.piece(bag[2]["id"])["pays"].values()[0]), "deeper loot is worth more")
+	run.enter(Heist.EXIT)
+	check(run.state["status"] == "combat", "the captain waits at the way out")
+	run.finish_combat(0, run.state["nexus"])
+	var total = Heist.bag_total(run.state)
+	var prog = Progression.new(db, SaveSystem.new().new_profile("theist_pay"))
+	var before = prog.currency("stardust")
+	var result = prog.apply_run(run.state)
+	check(prog.currency("stardust") - before >= int(total.get("stardust", 0)) and int(total["stardust"]) > 0, "the bag is paid: %d stardust" % int(total["stardust"]))
+	check(result.get("relics", []).has(bag[3]["relic"]), "the relic too: " + str(result.get("relics", [])))
+	var paid = run.state["generated"]["rewards"]["win"].duplicate()
+	Heist.settle(run.state)
+	check(run.state["generated"]["rewards"]["win"] == paid, "and only once")
+	var m = _modes("theist_rec")
+	var rec = m.finish(run.state)
+	check(rec["heist"]["value"] == Heist.bag_value(run.state) and rec["heist"]["best"] and rec["heist"]["vault"], "the mode keeps the best haul: " + str(rec))
+	check(int(m.record(ID)["best_haul"]) == Heist.bag_value(run.state), "on its record")
+	completed = true
+
+func test_caught_loses_the_bag():
+	var run = _run()
+	_to_battle(run)
+	_win(run, 2)
+	run.state["loot_claimed"] = ["base:any_treasure"]
+	run.state["revives"] = 0
+	_to_battle(run)
+	run.finish_combat(1, 0)
+	check(run.state["status"] == "lost", "caught")
+	var prog = Progression.new(db, SaveSystem.new().new_profile("theist_caught"))
+	var result = prog.apply_run(run.state)
+	check(int(result["currencies"].get("stardust", 0)) == 0 and int(result["currencies"].get("gemstones", 0)) == 0, "nothing of the bag is paid: " + str(result["currencies"]))
+	check(run.state["loot_claimed"].is_empty() and result["xp"] > 0, "treasures stay behind, the XP is yours")
+	completed = true
+
+func test_calming_them_down():
+	var run = _run()
+	run.state["heist"]["alarm"] = 5
+	run.state["status"] = "healer"
+	run.state["node"] = "n4_1"
+	check(Heist.lie_low(run) and Heist.alarm(run.state) == 3 and run.state["status"] == "map", "lying low: 5 to 3, and on")
+	run.state["status"] = "shop"
+	run.state["node"] = "n4_0"
+	run.state["gold"] = 10
+	check(not Heist.bribe(run) and Heist.why_no_bribe(run).contains("gold"), "a bribe costs gold")
+	run.state["gold"] = 100
+	check(Heist.bribe(run) and Heist.alarm(run.state) == 2 and run.state["gold"] == 100 - Heist.bribe_price(), "paid: 3 to 2")
+	check(not Heist.bribe(run), "once per stop")
+	run.state["status"] = "reward"
+	run.state["offer"] = {"kind": Heist.OFFER, "options": Heist.offer(run), "count": 3}
+	run.state["rerolls"] = 3
+	check(run.why_cannot_reroll() != "", "loot can't be rerolled")
+	completed = true
+
+func test_other_modes_have_no_alarm():
+	var m = _modes("theist_other")
+	var built = m.build("base:mode_quick", T0, 7)
+	var run = AdventureRun.new(db)
+	run.start(built["adventure"], "base:champ_veyra", built["seed"], {}, [], "random", built["opts"])
+	check(not Heist.on(run.state) and Heist.percent(run.state) == 0 and Heist.xp_share(run.state) == 1.0, "a Quick Road has none")
+	run = _run()
+	run.set_hunter(true)
+	run.set_rival(true)
+	check(not run.state.has("hunter") and not run.state.has("rival"), "nobody chases or races you in a heist")
+	completed = true

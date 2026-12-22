@@ -21,7 +21,7 @@ const RunStory = preload("res://src/progression/run_story.gd")   # moments for t
 const ID = "~hunter"
 const MIN_STARS = 3          # 3-star roads and harder (Nightmares always)
 const MIN_ROAD = 8           # stops on the shortest walk to the end: shorter maps (quick roads, ladder rungs) never hunt
-const NO_MODES = ["ladder", "boss_rush"]
+const NO_MODES = ["ladder", "boss_rush", "heist"]
 const REACH = 2              # how close it must be before you can turn on it
 # Your lead at the start is worked out per map: the smallest one (from MIN_LEAD) at which a walk that picks its stops
 # at random is caught at most CATCH_SHARE of the time. A walk that likes battles gets away, one that rests does not.

@@ -93,7 +93,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_gudrun",
-      "text": "Round Start: If you've broken a guard, heal your Nexus 4 and grant all allies +2|+2.",
+      "text": "Round Start: If you've broken a guard, heal your Nexus 6 and grant all allies +2|+3.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -101,7 +101,7 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 4,
+              "amount": 6,
               "conditions": [
                 {
                   "type": "compare",
@@ -117,7 +117,7 @@
               "op": "buff",
               "target": "all_allies",
               "power": 2,
-              "health": 2,
+              "health": 3,
               "duration": "permanent",
               "conditions": [
                 {

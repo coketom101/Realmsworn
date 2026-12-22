@@ -41,7 +41,7 @@ const DEFAULTS = {
 	"auto_pass": true, "auto_continue": true, "lane_text": false, "card_motion": "special", "painted_fx": "auto",
 	"update_check": true, "hand_tap": "details", "stop_preview": true,
 	"sound_style": "new", "power_offers": "mixed", "ui_layout": "auto", "screen_turn": "sideways", "girlfriend_mode": false, "pet_sounds": true, "painted_pets": true,
-	"speech_bubbles": true, "rule_seasons": true, "story_events": true, "grudge_foes": true, "recruit_elites": true, "portents": true, "gilded": true, "map_fog": true, "map_hunter": true, "deck_bonds": true, "heroics": true, "answer_window": "auto",
+	"speech_bubbles": true, "rule_seasons": true, "story_events": true, "grudge_foes": true, "recruit_elites": true, "portents": true, "gilded": true, "map_fog": true, "map_hunter": true, "deck_bonds": true, "heroics": true, "last_stand": true, "answer_window": "auto",
 }
 
 # The PC game starts full screen since 0.36 (Thomas asked, 2026-12-05): "borderless" is the default window mode.
@@ -75,7 +75,7 @@ const TAB_KEYS = {
 	"accessibility": ["text_size", "ui_text_size", "colour_mode", "colour_safe", "reduced_motion", "screen_shake", "flashes", "anim_speed"],
 	"controls": ["keys", "touch_layout", "long_press", "vibrate", "hand_tap"],
 	"updates": ["update_check"],
-	"gameplay": ["speed", "ai_difficulty", "enemy_pace", "effects", "auto_pass", "answer_window", "auto_continue", "undo_in_runs", "take_back", "battle_speed", "lane_text", "stop_preview", "map_fog", "map_hunter", "speech_bubbles", "rule_seasons", "story_events", "grudge_foes", "recruit_elites", "portents", "gilded", "deck_bonds", "heroics", "girlfriend_mode"],
+	"gameplay": ["speed", "ai_difficulty", "enemy_pace", "effects", "auto_pass", "answer_window", "auto_continue", "undo_in_runs", "take_back", "battle_speed", "lane_text", "stop_preview", "map_fog", "map_hunter", "speech_bubbles", "rule_seasons", "story_events", "grudge_foes", "recruit_elites", "portents", "gilded", "deck_bonds", "heroics", "last_stand", "girlfriend_mode"],
 	# the Power tab (split from Gameplay, UI review 2026-12-11): the dials' choice and the offers' lean
 	"power": ["power_preset", "power_dials", "power_overrides", "power_tiers", "power_fantasy", "enemy_strength", "power_offers"],
 }

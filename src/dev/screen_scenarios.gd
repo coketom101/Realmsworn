@@ -658,6 +658,33 @@ func screenshot_setup(scenario):
 				ui.ai_enabled = false
 				ui.game.priority = ui.FOE
 				ui._do({"type": "ultimate", "player": ui.FOE})
+		"last_stand", "last_stand_falls":   # the final round of a last stand; "_falls" stops before the blow (tools/anim_frames.gd lands it)
+			ui.heroics_live = true
+			var sc = {"rules": Main.Combat.RULES, "name": "The Ashen Judge", "player": {"deck": "base:starter_veyra", "last_stand": Heroics.data()["last_stand"].duplicate(), "lead": ["base:veyra"]},
+				"enemy": {"deck": "base:starter_orla"}}
+			sc["player"]["ultimate"] = Heroics.ultimate_of_deck(ui.db, sc["player"])
+			sc["player"]["chains"] = Heroics.chains()
+			ui.profile["settings"]["enemy_pace"] = "instant"
+			ui.start_config(sc, 21)
+			for p in range(2):
+				ui.game.apply({"type": "mulligan", "player": p, "indices": []})
+				ui.game.players[p]["gems"] = 6
+				ui.game.players[p]["mana"] = 6
+			for i in range(2):
+				ui.game.summon(ui.ME, "base:recruit")
+			for i in range(3):
+				ui.game.summon(ui.FOE, "base:recruit")
+			ui.game._resolve_events()
+			ui.game.players[ui.ME]["nexus"] = 3
+			ui.game.players[ui.FOE]["nexus"] = 14
+			ui.game.priority = ui.ME
+			ui.fx_seen = ui.game.fx.size()
+			ui._refresh()
+			if scenario == "last_stand":
+				land_fatal_blow()
+				ui.fx_seen = ui.game.fx.size()
+				ui.fx_before = {}
+				ui._refresh()
 		"land_thrones", "land_bribe", "land_domino", "land_keep", "land_rewrite", "land_climb", "land_siege", "land_ultimate":
 			# the ten champions of the small lands: what each one's rule adds to the table (src/ui/small_lands_ui.gd)
 			var land_of = {"land_thrones": "eirlys", "land_bribe": "cosimo", "land_domino": "dominy", "land_keep": "berengar", "land_rewrite": "osbert",
@@ -1593,3 +1620,9 @@ func screenshot_setup(scenario):
 				ui.run.state["completed"] = ["a1", "b1", "c1"]
 				ui.run.enter("d1")
 			ui.show_run()
+
+# The blow that would end the battle for you ("last_stand" scenarios): the enemy's hit, then the engine settles.
+func land_fatal_blow():
+	ui.game.damage_nexus(ui.ME, 9)
+	ui.game._check_winner()
+	ui.game._settle()

@@ -9,6 +9,7 @@ const UITheme = preload("res://src/ui/ui_theme.gd")
 const Entrance = preload("res://src/ui/card_entrance.gd")
 const UltimateUI = preload("res://src/ui/ultimate_ui.gd")
 const GuardUI = preload("res://src/ui/guard_ui.gd")
+const LastStandUI = preload("res://src/ui/last_stand_ui.gd")
 const SmallLandsUI = preload("res://src/ui/small_lands_ui.gd")
 const STRIKE_GAP = 0.28     # seconds between one strike and the next in a combat
 const LUNGE_IN = 0.13       # attacker moving to its target
@@ -441,6 +442,7 @@ static func plan(before, after, events, level):
 	out = Entrance.steps(events, out, full)
 	out = UltimateUI.steps(events, out, full)
 	out = GuardUI.steps(events, out, full)
+	out = LastStandUI.steps(events, out, full)
 	out = SmallLandsUI.steps(events, out)
 	# a boss crossing into its next phase (its Nexus first at half, with a power waiting for it): painted cracks,
 	# a dark corona and a wall of smoke over its Nexus, once the blow that did it has landed
@@ -949,6 +951,10 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 					_quake(layer.get_parent(), 9.0, at + UltimateUI.LEAD)
 			"land_note":
 				SmallLandsUI.play(layer, s, more.get("heroes", [null, null])[s["side"]], center)
+			"stand_holds", "last_stand":
+				LastStandUI.play(layer, s, orbs[s["side"]] if orbs.size() > s["side"] else null, center)
+				if s["full"]:
+					_quake(layer.get_parent(), 8.0 if s["anim"] == "last_stand" else 5.0, at)
 			"guard", "guard_break", "guard_back":
 				GuardUI.play(layer, s, more.get("guards", [null, null])[s["side"]], more.get("heroes", [null, null])[s["side"]], center)
 				if s["anim"] == "guard_break" and s["full"]:

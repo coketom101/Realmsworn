@@ -4,6 +4,7 @@ extends RefCounted
 # Numbers in effects may be plain integers or value expressions (see value()).
 const ItemRarity = preload("res://src/engine/item_rarity.gd")
 const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
+const LastStand = preload("res://src/engine/last_stand.gd")
 static var _lands = null
 
 # (small_lands.gd preloads this file, so it is loaded on first use)
@@ -630,6 +631,8 @@ static func _run(c, effect, ctx, depth = 0):
 		# spells.double: your spells' damage and drain count twice (once however many copies of the rule).
 		if int(c.players[p].get("kw_rules", c.NO_RULES)["allies"].get("spells.double", 0)) > 0:
 			amount *= 2
+	if c.stand_side == p and effect["op"] in ["damage", "drain"]:   # a last stand's final round: all your damage
+		amount *= LastStand.might(c, p)
 	match effect["op"]:
 		"draw":
 			# side "enemy": the opponent draws. card: draw that card from the deck (if there is one).
@@ -833,7 +836,7 @@ static func _run(c, effect, ctx, depth = 0):
 						best = o
 				if best == null:
 					continue
-				u["power"] += max(0, c.power_of(best) - c.power_of(u))
+				u["power"] += max(0, c.plain_power(best) - c.plain_power(u))
 				u["health"] += max(0, c.health_of(best) - c.health_of(u))
 				for k in best["keywords"]:
 					var kd2 = c.db.keywords.get(k, {})

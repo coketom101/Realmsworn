@@ -69,6 +69,7 @@ const HeroPanel = preload("res://src/ui/hero_panel.gd")
 const UltimateUI = preload("res://src/ui/ultimate_ui.gd")
 const GuardUI = preload("res://src/ui/guard_ui.gd")
 const SmallLandsUI = preload("res://src/ui/small_lands_ui.gd")
+const LastStandUI = preload("res://src/ui/last_stand_ui.gd")
 
 # A side's hero (hero_panel.gd): painting, name plate, Nexus gem.
 func _hero(box, side, height, wide = Main.LEFT_W) -> Control:
@@ -919,11 +920,14 @@ func _danger_edges():
 	if ui.game == null or ui.game.phase == "over" or ui.effects_level() == "off":
 		return
 	var me = ui.game.players[ui.ME]
-	var d = Main.BattleJuice.danger(int(me["nexus"]), int(me.get("max_nexus", me["nexus"])))
+	var stand = LastStandUI.fighting(ui.game, ui.ME)
+	var d = LastStandUI.EDGE_STRENGTH if stand else Main.BattleJuice.danger(int(me["nexus"]), int(me.get("max_nexus", me["nexus"])))
 	if d <= 0.0:
 		return
 	var v = Main.BattleJuice.Danger.new()
 	v.name = "DangerEdges"
+	if stand:
+		v.tint = LastStandUI.EMBER
 	v.strength = d
 	v.beat = ui.effects_level() == "full" and ui.is_inside_tree()
 	v.z_index = 12
@@ -1679,6 +1683,7 @@ func _top_bar(box):
 	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	title.tooltip_text = title.text   # a squeezed title ends in "...": the whole name shows on hover or a held finger
 	title.mouse_filter = Control.MOUSE_FILTER_PASS
+	LastStandUI.chip(ui, rest, ui.ME)
 	_effect_chip(rest)
 	_intent_chip(rest)
 	_trial_chip(rest)
@@ -2103,6 +2108,9 @@ func _prompt():
 		if ui.game.attacking_player != ui.ME:
 			return "The fight is about to start. Answer with a combat spell, or let it begin."
 		return "Blocks are set. Play a combat spell, or start the fight."
+	var stand = LastStandUI.prompt(ui.game, ui.ME)
+	if stand != "":
+		return stand
 	if ui.game.can_attack(ui.ME):
 		return "Your turn: drag units up to attack, play a green card, or pass."
 	return "Your turn: play a green card, or pass."
@@ -2369,12 +2377,12 @@ func _plan_fx(old_rects, stale = null):
 	_run_fx.call_deferred(ui.last_fx_plan, layer, ui.unit_widgets.duplicate(), old_rects, ui.nexus_widgets.duplicate(), ui.play_origin, stale, more)
 	ui.play_origin = {}
 
-# A boss crossing into its next phase: the music dips under the slam and swells back (MusicPlayer.duck).
+# A boss crossing into its next phase, or a last stand: the music dips under the slam and swells back (MusicPlayer.duck).
 func _duck_for_phase(plan):
 	if ui.music == null:
 		return
 	for st in plan:
-		if str(st.get("anim", "")) == "phase":
+		if str(st.get("anim", "")) in ["phase", "last_stand"]:
 			var at = float(st.get("at", 0.0)) / clamp(Main.BattleFx.speed, 0.25, 8.0)
 			if at <= 0.0:
 				ui.music.duck()

@@ -550,6 +550,11 @@ A side's battle set-up may carry `ultimate` {name, text, how, need, charge {trig
   side's Ultimate take pips off. At 0 it is broken until the round ends (no plays, moves, Ultimate or attacks; it still
   blocks), the other side gets the attack token, and next round the guard is back with `more` pips more. State
   `players[p].guard`; fx `guard`, `guard_break`, `guard_back`; counter `guard_breaks` (of the side that broke it).
+- Giant bosses (src/engine/giant.gd): an enemy side may carry `giant` {id, name, tear, wear, gold, parts: [{id, name, power,
+  share, plating}]}; the parts' powers must also be in the side's `powers`. Action `{"type": "aim", "player": p, "part": i}`
+  (-1 = the core) is free, keeps priority and is in `legal_actions`: tools and AIs that walk the list must accept it.
+  Damage to that side's Nexus (Combat.damage_nexus) goes to the aimed part first. State `players[p].giant`; fx `part_hit`,
+  `part_break`, `giant_topple`; counter `parts_broken` (of the side that broke them).
 
 ## The eight small lands (2026-12-22, src/engine/small_lands.gd, src/engine/card_rewrite.gd)
 Ten champions, one rule each. All of it is off until a card or power of theirs turns it on, so older battles replay the same.

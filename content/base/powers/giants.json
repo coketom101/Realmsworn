@@ -1,0 +1,911 @@
+{
+ "schema_version": 1,
+ "powers": [
+  {
+   "id": "base:giant_karghul_ram",
+   "name": "The Ram Horn",
+   "rarity": "epic",
+   "text": "Giant part. Round End: Deal 2 to the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "giant_part": {
+    "giant": "karghul",
+    "part": "ram"
+   }
+  },
+  {
+   "id": "base:giant_karghul_tower",
+   "name": "The Chained Tower",
+   "rarity": "epic",
+   "text": "Giant part. Round Start from Round 2: Summon a Shieldwall Recruit.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:shieldwall_recruit"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "giant_part": {
+    "giant": "karghul",
+    "part": "tower"
+   }
+  },
+  {
+   "id": "base:giant_karghul_drums",
+   "name": "The Thunder Drums",
+   "rarity": "epic",
+   "text": "Giant part. When an ally attacks, grant it +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "giant_part": {
+    "giant": "karghul",
+    "part": "drums"
+   }
+  },
+  {
+   "id": "base:giant_ninth_wall_gate",
+   "name": "The Iron Gate",
+   "rarity": "epic",
+   "text": "Giant part. Round Start: Grant your weakest ally +0|+2.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 0,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "giant_part": {
+    "giant": "ninth_wall",
+    "part": "gate"
+   }
+  },
+  {
+   "id": "base:giant_ninth_wall_ballista",
+   "name": "The Great Ballista",
+   "rarity": "epic",
+   "text": "Giant part. Round Start: Deal 2 to the strongest enemy.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "giant_part": {
+    "giant": "ninth_wall",
+    "part": "ballista"
+   }
+  },
+  {
+   "id": "base:giant_ninth_wall_barracks",
+   "name": "The Barracks",
+   "rarity": "epic",
+   "text": "Giant part. Round Start from Round 2: Summon a Shieldwall Recruit.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:shieldwall_recruit"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "giant_part": {
+    "giant": "ninth_wall",
+    "part": "barracks"
+   }
+  },
+  {
+   "id": "base:giant_hrimnar_mantle",
+   "name": "The Ice Mantle",
+   "rarity": "epic",
+   "text": "Giant part. Round Start: Give your strongest ally Barrier this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_ally",
+       "keyword": "barrier",
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "giant_part": {
+    "giant": "hrimnar",
+    "part": "mantle"
+   }
+  },
+  {
+   "id": "base:giant_hrimnar_fist",
+   "name": "The Frozen Fist",
+   "rarity": "epic",
+   "text": "Giant part. Round Start: Frostbite the strongest enemy.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "frostbite",
+       "target": "strongest_enemy"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "giant_part": {
+    "giant": "hrimnar",
+    "part": "fist"
+   }
+  },
+  {
+   "id": "base:giant_hrimnar_crown",
+   "name": "The Blizzard Crown",
+   "rarity": "epic",
+   "text": "Giant part. Round End from Round 3: Deal 1 to all enemies.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 3
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "giant_part": {
+    "giant": "hrimnar",
+    "part": "crown"
+   }
+  },
+  {
+   "id": "base:giant_thunderworks_piston",
+   "name": "The Piston Arm",
+   "rarity": "epic",
+   "text": "Giant part. Round End: Deal 2 to the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "giant_part": {
+    "giant": "thunderworks",
+    "part": "piston"
+   }
+  },
+  {
+   "id": "base:giant_thunderworks_boiler",
+   "name": "The Boiler",
+   "rarity": "epic",
+   "text": "Giant part. Round Start: Give all allies +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "giant_part": {
+    "giant": "thunderworks",
+    "part": "boiler"
+   }
+  },
+  {
+   "id": "base:giant_thunderworks_line",
+   "name": "The Endless Belt",
+   "rarity": "epic",
+   "text": "Giant part. Round Start from Round 2: Summon a Gear Sprite.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:gear_sprite"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "giant_part": {
+    "giant": "thunderworks",
+    "part": "line"
+   }
+  },
+  {
+   "id": "base:giant_cindermaw_jaw",
+   "name": "The Molten Jaw",
+   "rarity": "epic",
+   "text": "Giant part. Round End from Round 2: Deal 3 to the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 3
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "giant_part": {
+    "giant": "cindermaw",
+    "part": "jaw"
+   }
+  },
+  {
+   "id": "base:giant_cindermaw_hide",
+   "name": "The Obsidian Hide",
+   "rarity": "epic",
+   "text": "Giant part. When an ally survives damage, grant it +1|+0.",
+   "abilities": [
+    {
+     "trigger": "ally_survives_damage",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "giant_part": {
+    "giant": "cindermaw",
+    "part": "hide"
+   }
+  },
+  {
+   "id": "base:giant_cindermaw_embers",
+   "name": "The Ember Vents",
+   "rarity": "epic",
+   "text": "Giant part. Round Start: Deal 1 to a random enemy, twice.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "random_enemy",
+       "amount": 1
+      },
+      {
+       "op": "damage",
+       "target": "random_enemy",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "giant_part": {
+    "giant": "cindermaw",
+    "part": "embers"
+   }
+  },
+  {
+   "id": "base:giant_mirefather_hand",
+   "name": "The Root Hand",
+   "rarity": "epic",
+   "text": "Giant part. Round Start: Stun the weakest enemy.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "stun",
+       "target": "weakest_enemy"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "giant_part": {
+    "giant": "mirefather",
+    "part": "hand"
+   }
+  },
+  {
+   "id": "base:giant_mirefather_lantern",
+   "name": "The Lantern Eye",
+   "rarity": "epic",
+   "text": "Giant part. Round End: Drain 2 from the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "drain",
+       "target": "enemy_nexus",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "giant_part": {
+    "giant": "mirefather",
+    "part": "lantern"
+   }
+  },
+  {
+   "id": "base:giant_mirefather_belly",
+   "name": "The Bog Belly",
+   "rarity": "epic",
+   "text": "Giant part. Round Start from Round 3: Revive your last dead ally.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "revive",
+       "count": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 3
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "giant_part": {
+    "giant": "mirefather",
+    "part": "belly"
+   }
+  },
+  {
+   "id": "base:giant_reef_claw",
+   "name": "The Crusher Claw",
+   "rarity": "epic",
+   "text": "Giant part. Round Start from Round 2: Deal 3 to the weakest enemy.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 3
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "giant_part": {
+    "giant": "reef",
+    "part": "claw"
+   }
+  },
+  {
+   "id": "base:giant_reef_shell",
+   "name": "The Coral Shell",
+   "rarity": "epic",
+   "text": "Giant part. Round End: Heal all allies 2.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "all_allies",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "giant_part": {
+    "giant": "reef",
+    "part": "shell"
+   }
+  },
+  {
+   "id": "base:giant_reef_siphon",
+   "name": "The Tide Siphon",
+   "rarity": "epic",
+   "text": "Giant part. Round End from Round 3: Recall the weakest enemy.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "recall",
+       "target": "weakest_enemy"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 3
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "giant_part": {
+    "giant": "reef",
+    "part": "siphon"
+   }
+  },
+  {
+   "id": "base:giant_oromel_hand",
+   "name": "The Raised Hand",
+   "rarity": "epic",
+   "text": "Giant part. Round Start: Grant your strongest ally +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "giant_part": {
+    "giant": "oromel",
+    "part": "hand"
+   }
+  },
+  {
+   "id": "base:giant_oromel_mantle",
+   "name": "The Star Mantle",
+   "rarity": "epic",
+   "text": "Giant part. When you summon an ally, grant it SpellShield.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "spellshield",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "giant_part": {
+    "giant": "oromel",
+    "part": "mantle"
+   }
+  },
+  {
+   "id": "base:giant_oromel_sky",
+   "name": "The Falling Sky",
+   "rarity": "epic",
+   "text": "Giant part. Round End from Round 3: Deal 4 to the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 4
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 3
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "giant_part": {
+    "giant": "oromel",
+    "part": "sky"
+   }
+  },
+  {
+   "id": "base:giant_briar_arms",
+   "name": "The Thorn Arms",
+   "rarity": "epic",
+   "text": "Giant part. When you summon an ally, deal 1 to the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "giant_part": {
+    "giant": "briar",
+    "part": "arms"
+   }
+  },
+  {
+   "id": "base:giant_briar_bark",
+   "name": "The Old Bark",
+   "rarity": "epic",
+   "text": "Giant part. Round End: Heal your Nexus 2.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "giant_part": {
+    "giant": "briar",
+    "part": "bark"
+   }
+  },
+  {
+   "id": "base:giant_briar_seeds",
+   "name": "The Seed Crown",
+   "rarity": "epic",
+   "text": "Giant part. Round Start: Summon a Bramble Shrew.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:bramble_shrew"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "giant_part": {
+    "giant": "briar",
+    "part": "seeds"
+   }
+  },
+  {
+   "id": "base:giant_colossus_fist",
+   "name": "The Stone Fist",
+   "rarity": "epic",
+   "text": "Giant part. Round End from Round 2: Deal 3 to the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 3
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "giant_part": {
+    "giant": "colossus",
+    "part": "fist"
+   }
+  },
+  {
+   "id": "base:giant_colossus_shield",
+   "name": "The Sunken Shield",
+   "rarity": "epic",
+   "text": "Giant part. When you summon an ally, grant it Tough.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "tough",
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "giant_part": {
+    "giant": "colossus",
+    "part": "shield"
+   }
+  },
+  {
+   "id": "base:giant_colossus_eye",
+   "name": "The Burning Eye",
+   "rarity": "epic",
+   "text": "Giant part. Round Start: Deal 2 to the weakest enemy.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "giant_part": {
+    "giant": "colossus",
+    "part": "eye"
+   }
+  },
+  {
+   "id": "base:giant_marrowgant_hand",
+   "name": "The Grave Hand",
+   "rarity": "epic",
+   "text": "Giant part. When an ally dies, deal 1 to the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "giant_part": {
+    "giant": "marrowgant",
+    "part": "hand"
+   }
+  },
+  {
+   "id": "base:giant_marrowgant_cage",
+   "name": "The Rib Cage",
+   "rarity": "epic",
+   "text": "Giant part. Round Start from Round 2: Summon a Spectral Hound.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:spectral_hound"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "giant_part": {
+    "giant": "marrowgant",
+    "part": "cage"
+   }
+  },
+  {
+   "id": "base:giant_marrowgant_skull",
+   "name": "The Crowned Skull",
+   "rarity": "epic",
+   "text": "Giant part. Round Start: Give the strongest enemy -2|-0 this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_enemy",
+       "power": -2,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "giant_part": {
+    "giant": "marrowgant",
+    "part": "skull"
+   }
+  },
+  {
+   "id": "base:giant_vorthun_hand",
+   "name": "The Thunder Hand",
+   "rarity": "epic",
+   "text": "Giant part. Round Start: Deal 2 to a random enemy.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "random_enemy",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "giant_part": {
+    "giant": "vorthun",
+    "part": "hand"
+   }
+  },
+  {
+   "id": "base:giant_vorthun_cloak",
+   "name": "The Cloud Cloak",
+   "rarity": "epic",
+   "text": "Giant part. Round Start: Give your strongest ally Elusive this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "strongest_ally",
+       "keyword": "elusive",
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "giant_part": {
+    "giant": "vorthun",
+    "part": "cloak"
+   }
+  },
+  {
+   "id": "base:giant_vorthun_eye",
+   "name": "The Storm Eye",
+   "rarity": "epic",
+   "text": "Giant part. Round End: Deal 2 to the enemy Nexus.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "enemy_nexus",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "giant_part": {
+    "giant": "vorthun",
+    "part": "eye"
+   }
+  }
+ ]
+}

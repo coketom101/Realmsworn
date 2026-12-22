@@ -569,6 +569,7 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 	_place_grudge()
 	run.set_portents(portents_on() if pending_code.is_empty() else bool(pending_code.get("portents", false)))   # portents (src/adventure/portents.gd); a shared run keeps the sharer's
 	run.set_gilded(gilded_on() and pending_code.is_empty())   # gilded cards and golden foes (src/adventure/gilded.gd)
+	run.set_giants(giants_on() if pending_code.is_empty() else bool(pending_code.get("giants", false)))   # giant bosses (src/adventure/giants.gd)
 	run.set_hunter(hunt_on() if pending_code.is_empty() else bool(pending_code.get("hunter", false)))   # the map Hunter (src/adventure/map_hunter.gd)
 	run.set_recruiting(recruits_on())   # beaten elites may join you (src/adventure/recruits.gd)
 	_pay_curses()
@@ -758,6 +759,7 @@ func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):
 	_place_grudge()
 	run.set_portents(portents_on() if pending_code.is_empty() else bool(pending_code.get("portents", false)))   # portents (src/adventure/portents.gd); a shared run keeps the sharer's
 	run.set_gilded(gilded_on() and pending_code.is_empty())   # gilded cards and golden foes (src/adventure/gilded.gd)
+	run.set_giants(giants_on() if pending_code.is_empty() else bool(pending_code.get("giants", false)))   # giant bosses (src/adventure/giants.gd)
 	run.set_hunter(hunt_on() if pending_code.is_empty() else bool(pending_code.get("hunter", false)))   # the map Hunter (src/adventure/map_hunter.gd)
 	run.set_recruiting(recruits_on())   # beaten elites may join you (src/adventure/recruits.gd)
 	_pay_curses()
@@ -1004,6 +1006,9 @@ func _run_intro(cfg: Dictionary) -> Dictionary:
 		theirs["kind"] = str(run.current_node().get("type", ""))   # a boss or elite comes in with painted smoke and sigils
 	if backgrounds != null:
 		theirs["picture"] = str(backgrounds.pick(backdrop_context()).get("path", ""))
+	var giant = str(cfg["enemy"].get("giant", {}).get("id", ""))
+	if ArtFolder.find("giants", giant) != "":   # a giant fills its half by itself (src/adventure/giants.gd)
+		theirs.merge({"picture": ArtFolder.find("giants", giant), "kind": "giant", "alone": true}, true)
 	var out = {"sides": [mine, theirs]}
 	var portent = db.ability_source(str(cfg.get("portent", ""))) if str(cfg.get("portent", "")) != "" else null
 	if portent != null:   # a rule both sides play under (src/adventure/portents.gd), named under the VS diamond
@@ -1344,6 +1349,14 @@ func recruits_on() -> bool:
 	if not (owns_window() if recruits_live == null else bool(recruits_live)):
 		return false
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "recruit_elites"))
+
+# Giant bosses (src/adventure/giants.gd, setting giant_bosses): the same rule, for new runs.
+var giants_live = null
+
+func giants_on() -> bool:
+	if not (owns_window() if giants_live == null else bool(giants_live)):
+		return false
+	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "giant_bosses"))
 
 # Deck Bonds (setting "deck_bonds", src/content/deck_bonds.gd): frozen per battle in start_run_battle. Like story
 # events, only the real game (or a test/tool that sets bonds_live) turns them on, so tests and tools stay as they were.
@@ -2715,6 +2728,12 @@ func update_backdrop():
 		# battle's region or adventure); with paintings off it stands in the night sky as before
 		if background != null:
 			background.set_mood("nebula")
+		var giant = game.players[FOE].get("giant", {})   # a giant boss stands there itself (src/ui/giant_ui.gd)
+		var its_art = ArtFolder.find("giants", giant["id"]) if not giant.is_empty() and not UITheme.upright else ""
+		backdrop.set_mood("giant" if its_art != "" else "battle")
+		if its_art != "":
+			backdrop.show_picture(its_art)
+			return
 		backdrop.show_picture(backgrounds.pick(backdrop_context()).get("path", "") if on else "", BATTLE_PAINTING_W)
 		return
 	if screen == "constellation":
@@ -3041,6 +3060,7 @@ var nexus_widgets = [null, null]
 var ult_widgets = [null, null]   # the Ultimate buttons (src/ui/ultimate_ui.gd)
 var hero_widgets = [null, null]   # both heroes' paintings (hero_panel.gd)
 var guard_widgets = [null, null]   # a boss's guard bar (src/ui/guard_ui.gd)
+var giant_widgets = {}   # a giant boss's painting and plates (src/ui/giant_ui.gd)
 var board_rows = [null, null]   # each side's back row (units not in the fight)
 var lane_rows = [null, null]    # each side's attack lane, meeting at the centre line
 var unit_drag = {}      # a board unit being dragged into or out of the lane: {uid, side, w, at, grab, dragging}

@@ -28,6 +28,8 @@ var golden = false   # a golden foe waits here (src/adventure/gilded.gd): gold r
 const GOLDEN = Color("#ffd264")
 var grudge = false   # a grudge foe waits here (src/adventure/grudges.gd): a red double ring and three claw marks
 const GRUDGE_COLOR = Color("#ff7a6a")
+var giant = false   # a giant boss (src/adventure/giants.gd): a ring of eight stones round the orb
+const GIANT_COLOR = Color("#ff9a5a")
 var caption_above = false   # the caption goes over the orb (stars in the upper half of the constellation)
 var selected = false        # a white ring: the star whose details are showing
 
@@ -98,6 +100,12 @@ func _draw():
 	draw_arc(c, r, 0, TAU, 48, ring, 2.0 if state != "locked" else 1.6, true)
 	if glyph == "boss":
 		draw_arc(c, r + 4, 0, TAU, 48, Color(ring, 0.6), 1.0, true)
+	if giant:
+		var col_g = Color(GIANT_COLOR, 0.95 if state != "locked" else 0.7)
+		for k in range(8):
+			var mid = TAU * (k + 0.5) / 8.0
+			draw_arc(c, r + 6, mid - 0.29, mid + 0.29, 8, Color(0, 0, 0, 0.6), 6.5, true)
+			draw_arc(c, r + 6, mid - 0.27, mid + 0.27, 8, col_g, 4.0, true)
 	if golden:
 		for i in range(4):
 			draw_circle(c, r + 10 - i * 2, Color(GOLDEN, 0.05 + i * 0.03))
@@ -153,8 +161,8 @@ func _draw():
 	var col = UITheme.TEXT if state != "locked" else UITheme.DIM
 	if state == "open":
 		col = UITheme.GOLD_BRIGHT
-	var cap_y = c.y + r + 16
-	var sub_y = c.y + r + 30
+	var cap_y = c.y + r + (20 if giant else 16)
+	var sub_y = c.y + r + (34 if giant else 30)
 	if caption_above:
 		cap_y = c.y - r - (22 if sub != "" else 9)
 		sub_y = c.y - r - 9
@@ -168,7 +176,7 @@ func _draw():
 		draw_colored_polygon(rune, Color("#2a1440"))
 		rune.append(rune[0])
 		draw_polyline(rune, MARK_COLOR, 1.5, true)
-		_text_center(get_theme_default_font(), mark, Vector2(c.x, c.y + r + (43 if sub != "" else 30)), 10,
+		_text_center(get_theme_default_font(), mark, Vector2(c.x, c.y + r + (43 if sub != "" else 30) + (4 if giant else 0)), 10,
 			Color(MARK_COLOR, 0.95 if state != "locked" else 0.65))
 
 # The picture cut to a disc (a polygon with UVs, so no shader or clipping node), dimmed while locked.

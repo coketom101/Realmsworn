@@ -33,6 +33,7 @@ const RelicRanks = preload("res://src/progression/relic_ranks.gd")
 const Portents = preload("res://src/adventure/portents.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
+const Giants = preload("res://src/adventure/giants.gd")
 const VERSION = 1
 const COMBAT_TYPES = ["encounter", "elite", "boss"]
 const NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion",
@@ -392,6 +393,15 @@ func set_gilded(on):
 		state["gilded"] = true
 	else:
 		state.erase("gilded")
+
+# Giant bosses (src/adventure/giants.gd): main turns them on from the "giant_bosses" setting right after start(), once
+# a grudge foe has taken its place.
+func set_giants(on):
+	if on:
+		state["giants"] = true
+		Giants.place(self)
+	else:
+		state.erase("giants")
 
 # The Hunter (src/adventure/map_hunter.gd): main turns it on from the "map_hunter" setting right after start().
 func set_hunter(on):
@@ -883,6 +893,7 @@ func _next_floor():
 	state["generated"] = MapGenerator.new(db).generate(rng.next_int(0x7fffffff), opts)
 	cast_foes()
 	Stories.place(self)
+	Giants.place(self)
 	if state.get("hunt", false):
 		MapHunter.cast(self)   # a new floor starts a new hunt
 	state["xp"] += int(adventure().get("xp", {}).get("completion", 0))
@@ -917,6 +928,7 @@ func next_chapter():
 	cast_foes()
 	Stories.place(self)
 	state["floor"] = int(w["chapter"]) + 1
+	Giants.place(self)
 	if state.get("hunt", false):
 		MapHunter.cast(self)   # a new chapter starts a new hunt
 	state["position"] = ""
@@ -1131,6 +1143,9 @@ func encounter_config():
 		if str(n.get("type", "")) == "boss" and not is_fight:
 			enemy["ultimate"] = Heroics.ultimate_of_enemy(db, enemy, str(n.get("name", "")), str(adv.get("region", "")))
 			enemy["guard"] = BossGuard.config(Heroics.data().get("guard", {}), not is_midboss(n))   # break the boss
+	var giant = Giants.of_enemy(foe)
+	if not giant.is_empty():
+		enemy["giant"] = Giants.config(giant)
 	var out = {"rules": rules_now, "enemy_strength": strength, "power_dials": dials if typeof(dials) == TYPE_DICTIONARY else {}, "name": fight.get("name", n.get("name", "Battle")) if typeof(fight) == TYPE_DICTIONARY else n.get("name", "Battle"), "description": n.get("description", ""), "power_fantasy": level,
 		"node_effect": effect, "trial": trial, "portent": portent, "enemy_nexus_bonus": grown, "enemy_power_growth": growth,
 		"player": {"cards": state["deck"].duplicate(), "nexus": state["nexus"], "lead": lead_cards(),
@@ -1199,7 +1214,8 @@ func stop_enemy_powers(n) -> Array:
 	var stolen = n.get("grudge", {}).get("stolen", []) if typeof(n.get("grudge")) == TYPE_DICTIONARY else []
 	for pw in foe.get("powers", []) + adventure().get("enemy_powers", []) + mut.get("enemy_powers", []) + season_powers("enemy_powers"):
 		if db.ability_source(pw) != null and not out.any(func(e): return e[0] == pw):
-			out.append([str(pw), "stolen" if stolen.has(pw) else "power"])   # "stolen": a grudge foe took it from you
+			var kind = "stolen" if stolen.has(pw) else ("part" if db.powers.get(pw, {}).has("giant_part") else "power")
+			out.append([str(pw), kind])   # "stolen": a grudge foe took it from you; "part": gone once that part of the giant breaks
 	var effect = node_effect(n)
 	for pw in ([effect] if effect != "" else []) + extra_enemy_effects(n):
 		if not out.any(func(e): return e[0] == pw):

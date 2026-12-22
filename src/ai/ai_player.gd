@@ -39,6 +39,7 @@ const SmallLands = preload("res://src/engine/small_lands.gd")
 const Effects = preload("res://src/engine/effects.gd")
 const Personality = preload("res://src/ai/ai_personality.gd")
 const CMath = preload("res://src/ai/ai_combat_math.gd")
+const Giant = preload("res://src/engine/giant.gd")
 const Goals = preload("res://src/ai/ai_goals.gd")
 const DIFFICULTIES = ["easy", "normal", "hard"]
 const LOOKAHEAD_CANDIDATES = 6
@@ -85,6 +86,9 @@ func choose(c, p):
 		return {"type": "choose", "player": p, "index": _pick_option(c, p, c.choices[0])}
 	if c.phase == "mulligan":
 		return {"type": "mulligan", "player": p, "indices": _mulligan(c, p)}
+	var sight = _aim(c, p)
+	if sight != null:
+		return sight
 	if difficulty == "easy" and _slip(c, 3):
 		# A slip on defence is a sloppy block (only blocks its blocker survives), never a free hit for the player:
 		# an AI that lets every attack through feels broken (Thomas, 0.35 playtest).
@@ -96,6 +100,34 @@ func choose(c, p):
 		if deep != null:
 			return deep
 	return _choose_normal(c, p)
+
+# Facing a giant (src/engine/giant.gd): which part its hits should land on. The core once this board can bring it
+# down, else the part that falls soonest for what its plating and its power are worth. null = the aim is right.
+const AIM_REACH = 1.5     # the core is worth going for when this many boards' worth of damage would finish it
+const AIM_CORE_LOW = 6    # ...or when it is this low anyway
+func _aim(c, p) -> Variant:
+	var g = Giant.faced_by(c, p)
+	if g.is_empty() or _defending(c, p):
+		return null
+	var want = Giant.CORE
+	var nexus = int(c.players[1 - p]["nexus"])
+	var reach = potential_damage(c, p) - Giant.plating(c, 1 - p) * c.players[p]["board"].size()
+	if nexus > max(AIM_CORE_LOW, reach * AIM_REACH):
+		var best = 0.0
+		for i in Giant.standing(g):
+			var part = g["parts"][i]
+			var worth = (4.0 + 1.5 * int(part.get("plating", 0))) / max(1.0, float(part["hp"]))
+			if worth > best:
+				best = worth
+				want = i
+	return {"type": "aim", "player": p, "part": want} if Giant.can_aim(c, p, want) else null
+
+# A giant's standing parts, as Nexus points still to be won from it (evaluate).
+static func _parts_value(g) -> float:
+	var out = 0.0
+	for i in Giant.standing(g):
+		out += 1.5 + 0.35 * int(g["parts"][i]["hp"])
+	return out
 
 static func _defending(c, p):
 	return c.phase == "block" and c.stack.is_empty() and p != c.attacking_player
@@ -258,6 +290,8 @@ func evaluate(c, p):
 	for l in foe["landmarks"]:
 		score -= _landmark_value(c, l)
 	score += float(w["safety"]) * _nexus_value(me["nexus"]) - float(w["aggression"]) * _nexus_value(foe["nexus"])
+	if foe.has("giant"):
+		score -= float(w["aggression"]) * _parts_value(foe["giant"])
 	score += 0.7 * float(w["cards"]) * me["hand"].size() - 0.7 * foe["hand"].size()
 	score += 0.3 * float(w["spells"]) * me["spell_mana"]
 	# Alternative wins: progress toward its own win_game effects (the enemy's are judged without its hand).

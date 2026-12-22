@@ -54,6 +54,11 @@ func _put(i):
 	if OS.get_cmdline_user_args().has("ground"):   # a living battlefield: three lanes, its chip on the bar
 		var Battlefield = load("res://src/engine/battlefield.gd")
 		Battlefield.setup(ui.game, Battlefield.config("broken_elements"))
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("mission="):   # with a mission's strip (src/ui/mission_ui.gd): mission=hold|escort|ritual|gate
+			var Mission = load("res://src/engine/mission.gd")
+			var road = {"difficulty": 9, "nightmare": true}
+			Mission.setup(ui.game, load("res://src/adventure/missions.gd").config(ui.db, road, {"cards": ui.db.decks.values()[0]["cards"]}, a.substr(8)))
 	if OS.get_cmdline_user_args().has("golden"):   # a golden foe's chip in the bar
 		ui.game.flee_round = 3
 	if OS.get_cmdline_user_args().has("lands"):   # second thrones, Nexuses that fight, a Bribe in hand and a row of Dominoes (src/ui/small_lands_ui.gd)

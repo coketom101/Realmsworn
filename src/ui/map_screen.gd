@@ -195,6 +195,9 @@ func show_map():
 			b.portent = true   # a blue badge: a portent, a rule both sides play under (src/adventure/portents.gd)
 		if state != "done" and host.run().battlefield_for(n) != "":
 			b.ground = Battlefield.kinds(host.run().battlefield_for(n))   # its lanes burn, freeze or flood
+		var mission = host.run().mission_for(n) if state != "done" else {}
+		if not mission.is_empty():
+			b.mission = AdventureFeel.MissionUI.colour(mission["kind"])   # a flag: a battle with a mission (src/adventure/missions.gd)
 		if n["type"] in ["encounter", "elite", "boss"]:   # battles show the face of who you meet there
 			var face = AdventureFeel.enemy_art(host.db(), n)
 			if face != "":
@@ -336,7 +339,11 @@ func node_details(n, drawn = false):
 		var deck_name = host.db().decks[foe["deck"]]["name"] if foe.has("deck") and host.db().decks.has(foe["deck"]) else "custom deck"
 		var nexus = host.run().enemy_base_nexus(n)
 		var grown = host.run().enemy_nexus_bonus(nexus)
-		lines.append("Enemy: %s, Nexus %d%s" % [deck_name, nexus + grown, (" (+%d for your strength)" % grown) if grown > 0 else ""])
+		var mission = host.run().mission_for(n)
+		var more = int(round(float(nexus + grown) * float(mission.get("nexus_percent", 0)) / 100.0))
+		lines.append("Enemy: %s, Nexus %d%s%s" % [deck_name, nexus + grown + more, (" (+%d for your strength)" % grown) if grown > 0 else "", (" (+%d for the mission)" % more) if more > 0 else ""])
+		if not mission.is_empty() and not drawn:
+			lines.append("Mission: %s. %s and you win." % [mission["name"], mission["short"]])
 		if Host.Gilded.is_golden(host.run(), n) and not drawn:
 			lines.append(Host.Gilded.golden_text())
 		var style = host.run().foes().archetype_text(foe)

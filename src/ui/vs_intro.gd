@@ -20,6 +20,7 @@ const STAMP_AT = 1.0      # seconds into the intro the stamp lands (the cards ha
 const STAMP_FALL = 0.2
 const HOLD = 5.0          # astralab starts leaving after about five seconds
 const LEAVE = 0.75
+const MISSION = Color("#ffcf7a")
 
 var sides = []            # plan() output
 var first = 0
@@ -216,28 +217,18 @@ func setup(ui, info: Dictionary, first_side: int) -> Control:
 	if typeof(ground) == TYPE_DICTIONARY and not ground.is_empty():
 		portent = ground
 	if typeof(portent) == TYPE_DICTIONARY and str(portent.get("name", "")) != "":
-		var pl = ui._add_label(self, "%s: %s\n%s" % ["LIVING BATTLEFIELD" if not ground.is_empty() else "PORTENT", str(portent["name"]).to_upper(), str(portent.get("text", ""))], 18,
-			Color("#ffb070") if not ground.is_empty() else Color("#7fd6ff"))
-		pl.name = "PortentLine"
-		pl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		pl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		pl.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
-		pl.add_theme_constant_override("outline_size", 6)
-		pl.size = Vector2(min(w - 40.0, 720.0), 70)
-		pl.position = Vector2((w - pl.size.x) / 2.0, h * 0.5 + 70)
-		pl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var night = info.get("night", {})   # a battle at night (src/adventure/day_night.gd), over the VS diamond
+		_rule_line("PortentLine", "%s: %s\n%s" % ["LIVING BATTLEFIELD" if not ground.is_empty() else "PORTENT", str(portent["name"]).to_upper(), str(portent.get("text", ""))],
+			Color("#ffb070") if not ground.is_empty() else Color("#7fd6ff"), w, h)
+	# A battle with a mission (src/adventure/missions.gd): what wins it besides the enemy Nexus. (Never with a portent.)
+	var mission = info.get("mission", {})
+	if typeof(mission) == TYPE_DICTIONARY and str(mission.get("name", "")) != "":
+		_rule_line("MissionLine", "MISSION: %s\n%s and you win" % [str(mission["name"]).to_upper(), str(mission.get("short", ""))], MISSION, w, h)
+	# A battle at night (src/adventure/day_night.gd), above the VS diamond: it can come with any of the others.
+	var night = info.get("night", {})
 	if typeof(night) == TYPE_DICTIONARY and str(night.get("name", "")) != "":
-		var nl = ui._add_label(self, "NIGHT: %s\n%s" % [str(night["name"]).to_upper(), str(night.get("text", ""))], 18, Color("#b9c6ff"))
-		nl.name = "NightLine"
-		nl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		var nl = _rule_line("NightLine", "NIGHT: %s\n%s" % [str(night["name"]).to_upper(), str(night.get("text", ""))], Color("#b9c6ff"), w, h)
 		nl.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
-		nl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		nl.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
-		nl.add_theme_constant_override("outline_size", 6)
-		nl.size = Vector2(min(w - 40.0, 720.0), 70)
-		nl.position = Vector2((w - nl.size.x) / 2.0, h * 0.5 - 140)
-		nl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		nl.position.y = h * 0.5 - 140
 	gui_input.connect(func(e): if (e is InputEventMouseButton or e is InputEventScreenTouch) and e.pressed: leave(true))
 	return self
 
@@ -284,6 +275,19 @@ func _giant_title(half: Control, full: String, hw: float, hh: float):
 	cards.append([])
 	if first == 1:
 		_goes_first(half, hw / 2.0, y - 96)
+
+# A rule of this battle, under the VS diamond.
+func _rule_line(id: String, text: String, colour: Color, w: float, h: float) -> Label:
+	var pl = _ui._add_label(self, text, 18, colour)
+	pl.name = id
+	pl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	pl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	pl.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
+	pl.add_theme_constant_override("outline_size", 6)
+	pl.size = Vector2(min(w - 40.0, 720.0), 70)
+	pl.position = Vector2((w - pl.size.x) / 2.0, h * 0.5 + 70)
+	pl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return pl
 
 # Where a side's half stands, and where it waits off the screen.
 func home_of(s: int) -> Vector2:

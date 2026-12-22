@@ -575,6 +575,7 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 	_place_grudge()
 	run.set_portents(portents_on() if pending_code.is_empty() else bool(pending_code.get("portents", false)))   # portents (src/adventure/portents.gd); a shared run keeps the sharer's
 	run.set_living_ground(ground_on() if pending_code.is_empty() else bool(pending_code.get("living_ground", false)))   # lanes that burn, freeze or flood (src/adventure/living_ground.gd)
+	run.set_missions(missions_on() if pending_code.is_empty() else bool(pending_code.get("missions", false)))   # battles with a mission (src/adventure/missions.gd)
 	run.set_gilded(gilded_on() and pending_code.is_empty())   # gilded cards and golden foes (src/adventure/gilded.gd)
 	run.set_giants(giants_on() if pending_code.is_empty() else bool(pending_code.get("giants", false)))   # giant bosses (src/adventure/giants.gd)
 	run.set_day_night(night_on() if pending_code.is_empty() else bool(pending_code.get("day_night", false)))   # day and night (src/adventure/day_night.gd), once grudge foes and giants stand
@@ -768,6 +769,7 @@ func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):
 	_place_grudge()
 	run.set_portents(portents_on() if pending_code.is_empty() else bool(pending_code.get("portents", false)))   # portents (src/adventure/portents.gd); a shared run keeps the sharer's
 	run.set_living_ground(ground_on() if pending_code.is_empty() else bool(pending_code.get("living_ground", false)))   # lanes that burn, freeze or flood (src/adventure/living_ground.gd)
+	run.set_missions(missions_on() if pending_code.is_empty() else bool(pending_code.get("missions", false)))   # battles with a mission (src/adventure/missions.gd)
 	run.set_gilded(gilded_on() and pending_code.is_empty())   # gilded cards and golden foes (src/adventure/gilded.gd)
 	run.set_giants(giants_on() if pending_code.is_empty() else bool(pending_code.get("giants", false)))   # giant bosses (src/adventure/giants.gd)
 	run.set_day_night(night_on() if pending_code.is_empty() else bool(pending_code.get("day_night", false)))   # day and night (src/adventure/day_night.gd), once grudge foes and giants stand
@@ -1035,6 +1037,8 @@ func _run_intro(cfg: Dictionary) -> Dictionary:
 		out["night"] = {"name": str(dark["name"]), "text": str(dark["text"]).trim_prefix("Enemy effect. ")}
 	if cfg.has("battlefield"):   # living ground (src/engine/battlefield.gd), named in the same place
 		out["battlefield"] = {"name": str(cfg["battlefield"]["name"]), "text": str(cfg["battlefield"]["text"])}
+	if cfg.has("mission"):   # another way to win it (src/adventure/missions.gd)
+		out["mission"] = {"name": str(cfg["mission"].get("name", "")), "short": str(cfg["mission"].get("short", ""))}
 	return out
 
 func _on_battle_done():
@@ -1055,6 +1059,9 @@ func _on_battle_done():
 	var flawless = flawless_gold() if game.winner == ME and int(game.players[ME].get("nexus_lost", 0)) == 0 and not game.fled else 0
 	if game.fled and typeof(run.state.get("combat")) == TYPE_DICTIONARY:
 		run.state["combat"]["fled"] = true   # a golden foe that got away pays no golden reward (src/adventure/gilded.gd)
+	if game.mission.get("state", "") == "won" and typeof(run.state.get("combat")) == TYPE_DICTIONARY:
+		run.state["combat"]["mission_gold"] = int(game.mission.get("gold", 0))   # src/adventure/missions.gd
+		run.state["combat"]["mission_kind"] = str(game.mission["kind"])
 	run.finish_combat(game.winner, game.base_nexus(ME), game.players[ME]["persist"], flawless)
 	save_run()
 	show_run()
@@ -1343,6 +1350,13 @@ func map_fog_on() -> bool:
 	if not (owns_window() if fog_live == null else bool(fog_live)):
 		return false
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "map_fog"))
+
+# Battles with a mission (src/adventure/missions.gd, setting "missions"), on for new runs the way Portents are.
+var missions_live = null
+func missions_on() -> bool:
+	if not (owns_window() if missions_live == null else bool(missions_live)):
+		return false
+	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "missions"))
 
 # Portents (src/adventure/portents.gd, setting "portents"): like story events, only the real game (or a test/tool that
 # sets portents_live) turns them on for a new run, so runs that tests, tools and sims start stay as they were.
@@ -3192,6 +3206,7 @@ var unit_widgets = {}   # uid -> CardWidget on the board now
 var nexus_widgets = [null, null]
 var ult_widgets = [null, null]   # the Ultimate buttons (src/ui/ultimate_ui.gd)
 var hero_widgets = [null, null]   # both heroes' paintings (hero_panel.gd)
+var mission_widget = null          # the mission's strip (src/ui/mission_ui.gd), null in a battle without one
 var guard_widgets = [null, null]   # a boss's guard bar (src/ui/guard_ui.gd)
 var giant_widgets = {}   # a giant boss's painting and plates (src/ui/giant_ui.gd)
 var board_rows = [null, null]   # each side's back row (units not in the fight)

@@ -164,6 +164,7 @@ static func bolt_kind(steps, uid) -> String:
 static func duration_of(anim) -> float:
 	return {"finisher": 1.7, "flawless": 1.4, "swift": 1.4, "callout": 1.1, "combo": 0.9, "keyword": 1.0, "bolt": 0.5, "zap": 0.5, "tag": 1.1, "pile": 1.4,
 		"lift": 0.95, "great_mark": 0.6, "hand_buff": 1.1, "everywhere": 1.3, "ultimate": 1.3, "ult_ready": 0.6, "chain": 1.0, "part_hit": 0.5, "part_break": 1.2, "giant_topple": 1.0, "guard": 0.4, "guard_break": 1.4, "guard_back": 0.5, "land_note": 1.2, "ground": 0.8, "ground_burn": 0.55, "ground_crack": 0.6,
+		"mission_step": 0.4, "mission_hit": 0.5, "mission_won": 1.5, "mission_lost": 1.6, "mission_wave": 1.1, "mission_beast": 1.2,
 		"stand_holds": 0.8, "last_stand": 2.0}.get(anim, 0.5)
 
 # ---------- play side ----------
@@ -899,6 +900,7 @@ class Danger extends Control:
 
 # Sounds for blows after the first: the first hit, death and Nexus boom play straight away (main._sounds_from_changes),
 # later ones play when they land. Returns [[at, name], ...] (at most 8, the same sound never twice within 0.08 s).
+const MISSION_SOUNDS = {"mission_step": "kw_pop", "mission_hit": "hit", "mission_won": "reward", "mission_lost": "tear", "mission_wave": "rise", "mission_beast": "land_3"}
 static func sound_times(steps) -> Array:
 	var out = []
 	var names = {"hit": "hit", "nexus_hit": "nexus", "death": "death", "clash": "block", "finisher": "nexus", "flawless": "reward", "swift": "kw_pop",
@@ -938,6 +940,9 @@ static func sound_times(steps) -> Array:
 			var ground = load("res://src/ui/battlefield_view.gd").sound_of(st)
 			if not out.any(func(o): return o[1] == ground and abs(o[0] - at) < 0.3):
 				out.append([at, ground])
+		if MISSION_SOUNDS.has(st["anim"]):   # a battle's mission moving (mission_ui.gd)
+			var how = "block" if st["anim"] == "mission_step" and st.get("kind", "") == "gate" else MISSION_SOUNDS[st["anim"]]
+			out.append([at, how])
 			continue
 		if st["anim"] == "phase":
 			# a boss turning: the slam under its painted cracks, the gong as SECOND PHASE lands (game feel round 7)

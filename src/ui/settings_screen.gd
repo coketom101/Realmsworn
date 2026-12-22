@@ -49,9 +49,8 @@ func val(key) -> Variant:
 func show():
 	ui.screen = "settings"
 	var page = menus.hub_page("Settings", "settings", tab)
-	# sideways phones (UI pass 9): Restore defaults goes at the end of the section's settings, so the ten section
-	# rows fit the 600 px page (under the list it covered the last rows, and a tap on Tutorial restored defaults)
-	var reset_at_end = UITheme.phone_pages and not UITheme.upright
+	# Restore defaults goes at the end of the section's settings (upright phones: under the section strip)
+	var reset_at_end = not menus.upright_pages()
 	if tab != "saves" and not reset_at_end:
 		_reset_button(menus.hub_foot)
 	scroll = ScrollContainer.new()

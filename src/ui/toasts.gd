@@ -2,6 +2,7 @@ extends Control
 # Pop-up notices (2026-12-22, UI overhaul): what you just finished slides in at the top right (upright phones: across
 # the top) and leaves by itself, on any page but a battle. Before, a finished quest only showed as a number on Home.
 #  - quests and achievements ready to claim, and champions unlocked, since the last look (news(), pure);
+#  - what a menu page has to say about the last press (say(): MenuScreens._header; it used to push the page down);
 #  - a press opens the page it is about; in an adventure it only closes the notice (the run stays on screen);
 #  - at most MOST at a time; the rest wait, and a long list ends in one "and n more". In an adventure one at a time, over
 #    the middle of the title bar, so no reward or stop is covered; a finished run's own pages list what it earned, so
@@ -17,6 +18,7 @@ const HOLD = 4.2
 const SLIDE = 0.30
 const WIDTH = 330.0
 const GAP = 8.0
+const MESSAGE_LINES = 6
 
 var ui
 var known = {}         # {"quests": {id: true}, "champions": {id: true}} at the last look
@@ -85,6 +87,18 @@ func look() -> Array:
 	_next()
 	return out
 
+# A page's own message ("Claimed Skirmisher.", "Not enough stardust.") as a notice; false outside the running game,
+# where the page writes it under its title. It wraps, and a long one stays longer.
+func say(text: String) -> bool:
+	if not is_inside_tree() or text == "":
+		return false
+	for t in shown.duplicate():
+		if t.kind == "message":   # the newest message takes the place of the last one
+			shown.erase(t)
+			t.queue_free()
+	_show({"kind": "message", "title": "", "line": text, "icon": "", "hold": HOLD + text.length() * 0.03})
+	return true
+
 static func _set_of(list) -> Dictionary:
 	var d = {}
 	for x in list:
@@ -112,7 +126,7 @@ func _show(n):
 	shown.append(t)
 	t.pressed.connect(_pressed.bind(t, n))
 	var w = min(WIDTH, size.x - 24.0)
-	t.size = Vector2(w, t.custom_minimum_size.y)
+	t.size = Vector2(w, t.height_for(w))
 	var to = _spot(shown.size() - 1)
 	t.position = to
 	ui.sfx("rise")
@@ -122,7 +136,7 @@ func _show(n):
 		var tw = t.create_tween().set_parallel(true)
 		tw.tween_property(t, "position", to, SLIDE).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT)
 		tw.tween_property(t, "modulate:a", 1.0, SLIDE * 0.7)
-	t.left = HOLD
+	t.left = float(n.get("hold", HOLD))
 
 func _spot(i) -> Vector2:
 	var m = ui.edge_margins
@@ -194,22 +208,29 @@ class Notice extends Button:
 			s.shadow_color = Color(0, 0, 0, 0.5)
 			s.shadow_size = 14
 			add_theme_stylebox_override(st, s)
-		var icon = StatIcon.make(str(n.get("icon", "star")), 26)
-		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		add_child(icon)
-		icon.position = Vector2(20, 18)
-		icon.size = Vector2(26, 26)
+		var pictured = str(n.get("icon", "star")) != ""
+		if pictured:
+			var icon = StatIcon.make(str(n.get("icon", "star")), 26)
+			icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			add_child(icon)
+			icon.position = Vector2(20, 18)
+			icon.size = Vector2(26, 26)
 		var v = VBoxContainer.new()
 		v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		v.alignment = BoxContainer.ALIGNMENT_CENTER
 		v.add_theme_constant_override("separation", 0)
 		add_child(v)
 		v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		v.offset_left = 60
+		v.offset_left = 60 if pictured else 20
 		v.offset_right = -14
 		for part in [[title, 13, UITheme.GOLD, true], [line, 15, UITheme.TEXT, false]]:
+			if part[0] == "":
+				continue
 			var l = Label.new()
 			l.text = part[0]
+			if kind == "message":
+				l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+				l.max_lines_visible = MESSAGE_LINES
 			l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			l.clip_text = true
 			l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -219,6 +240,13 @@ class Notice extends Button:
 			if f != null:
 				l.add_theme_font_override("font", f)
 			v.add_child(l)
+	# A message is as tall as its words need at this width; the others keep one height.
+	func height_for(w: float) -> float:
+		if kind != "message":
+			return custom_minimum_size.y
+		var f = get_theme_font("font", "Label")
+		var h = f.get_multiline_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, w - 40.0, 15, MESSAGE_LINES).y
+		return max(48.0, h + 26.0)
 	func _process(delta):
 		if left <= 0.0 or is_hovered():
 			return

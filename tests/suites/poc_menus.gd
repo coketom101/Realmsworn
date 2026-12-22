@@ -110,9 +110,9 @@ func test_champion_page_sections():
 	ui.menus.show_champions(CHAMP)
 	check(ui.screen == "champion", "a champion opens its own page")
 	for key in ["gameplan", "constellation", "rewards", "deck", "relics", "marks", "looks"]:
-		check(_named(ui.screen_root, "ChampionSection_" + key) != null, "the left list has %s" % key)
+		check(_named(ui.screen_root, "ChampionSection_" + key) != null, "the tabs have %s" % key)
 	check(_named(ui.screen_root, "ChampionCard") != null and _named(ui.screen_root, "ChampionAdventure") != null, "the card with Play adventure on the right")
-	check(_named(ui.screen_root, "SwapChampion") != null, "Swap champion under the list")
+	check(_named(ui.screen_root, "SwapChampion") != null, "Swap champion under it")
 	for key in ["rewards", "deck", "relics", "marks", "looks"]:
 		ui.menus._on_champion_tab(CHAMP, key)
 		check(ui.menus.champion_tab == key and _named(ui.screen_root, "ChampionTabBody") != null, "%s opens in place" % key)

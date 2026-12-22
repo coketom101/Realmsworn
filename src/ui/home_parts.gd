@@ -129,6 +129,50 @@ class Picture extends Control:
 			return
 		draw_texture_rect_region(tex, Rect2(Vector2.ZERO, size), cover(tex.get_size(), size, 0.35))
 
+# A champion's painting down the right side of its page (2026-12-22, UI overhaul): it runs to the window's edge, melts
+# into the page on its left, and darkens at the foot under the name and the buttons.
+class SidePicture extends Control:
+	const MELT = 0.42   # the share of its width that fades in from the left
+	var art_file = ""
+	var across = false   # upright phones: over the page's top, melting downward instead
+	var middle = 0.69   # where across it the painting's own middle (the face) stands: over the column of words
+	func _init():
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		resized.connect(queue_redraw)
+	func _draw():
+		var tex = CardWidget.texture_for(self, art_file, size.x) if art_file != "" else null
+		if across:
+			if tex != null:
+				var ts = tex.get_size()
+				var src = Picture.cover(ts, size, 0.06)
+				var a = src.position / ts
+				var b = src.end / ts
+				var my = size.y * (1.0 - MELT)
+				var mv = lerpf(a.y, b.y, 1.0 - MELT)
+				draw_texture_rect_region(tex, Rect2(0, 0, size.x, my), Rect2(src.position, Vector2(src.size.x, src.size.y * (1.0 - MELT))))
+				draw_polygon(PackedVector2Array([Vector2(0, my), Vector2(size.x, my), size, Vector2(0, size.y)]),
+					PackedColorArray([Color.WHITE, Color.WHITE, Color(1, 1, 1, 0), Color(1, 1, 1, 0)]),
+					PackedVector2Array([Vector2(a.x, mv), Vector2(b.x, mv), Vector2(b.x, b.y), Vector2(a.x, b.y)]), tex)
+			return
+		if tex != null:
+			var ts = tex.get_size()
+			var src = Picture.cover(ts, size, 0.0)
+			src.position.x = clampf(ts.x * 0.5 - src.size.x * middle, 0.0, ts.x - src.size.x)
+			var a = src.position / ts
+			var b = src.end / ts
+			var mx = size.x * MELT
+			var mu = lerpf(a.x, b.x, MELT)
+			_piece(tex, 0.0, mx, a.x, mu, a.y, b.y, 0.0, 1.0)
+			_piece(tex, mx, size.x, mu, b.x, a.y, b.y, 1.0, 1.0)
+		var d = Color(0.012, 0.018, 0.06)
+		var y = size.y * 0.45
+		draw_polygon(PackedVector2Array([Vector2(0, y), Vector2(size.x, y), size, Vector2(0, size.y)]),
+			PackedColorArray([Color(d, 0.0), Color(d, 0.0), Color(d, 0.96), Color(d, 0.0)]))
+	func _piece(tex, x0, x1, u0, u1, v0, v1, a0, a1):
+		draw_polygon(PackedVector2Array([Vector2(x0, 0), Vector2(x1, 0), Vector2(x1, size.y), Vector2(x0, size.y)]),
+			PackedColorArray([Color(1, 1, 1, a0), Color(1, 1, 1, a1), Color(1, 1, 1, a1), Color(1, 1, 1, a0)]),
+			PackedVector2Array([Vector2(u0, v0), Vector2(u1, v0), Vector2(u1, v1), Vector2(u0, v1)]), tex)
+
 class Veil extends Control:
 	func _init():
 		mouse_filter = Control.MOUSE_FILTER_IGNORE

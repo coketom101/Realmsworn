@@ -11,6 +11,7 @@ extends RefCounted
 const UITheme = preload("res://src/ui/ui_theme.gd")
 
 const NAV_W = 210
+const BAR_TAB_PAD = 15.0   # room on each side of a tab's words in the title bar
 const PHONE_NAV_W = 184
 
 # Builds the list in `parent` and returns {"nav": the panel, "list": the rows' column, "foot": a column under the
@@ -64,6 +65,96 @@ static func build(ui, parent, entries, active, active_kid = "") -> Dictionary:
 	foot.add_theme_constant_override("separation", 6)
 	col.add_child(foot)
 	return {"nav": panel, "list": list, "foot": foot}
+
+# A hub's sections as tabs (2026-12-22, UI overhaul: beside the navigation bar a second column of rows took a fifth of
+# every page). They stand in the title bar `top` after the title when `room` holds them all, else in a row of their
+# own under it (`page`); the open section's parts are pills over its content (`parent`). Same names and words as the
+# column. "foot" is the end of the tab row, for a page's own button.
+static func bar(ui, top, page, parent, entries, active, active_kid, room: float) -> Dictionary:
+	var inline = tabs_width(entries, active) <= room
+	var line = HBoxContainer.new()
+	line.name = "HubTabs"
+	line.add_theme_constant_override("separation", 0)
+	line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	(top if inline else page).add_child(line)
+	var list = HBoxContainer.new() if inline or not UITheme.phone_pages else HFlowContainer.new()
+	list.name = "SideNavList"
+	for k in ["separation", "h_separation", "v_separation"]:
+		list.add_theme_constant_override(k, 2)
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line.add_child(list)
+	var kids = []
+	for e in entries:
+		var on = str(e["id"]) == str(active)
+		var b = ui._add_button(list, str(e["title"]), e["call"])
+		b.name = str(e.get("name", "Section_" + str(e["id"])))
+		b.tooltip_text = str(e.get("tip", ""))
+		bar_tab(b, on)
+		if int(e.get("badge", 0)) > 0:
+			b.add_child(Badge.new().setup(int(e["badge"])))
+			for st in ["normal", "hover", "pressed", "focus", "hover_pressed"]:
+				b.get_theme_stylebox(st).content_margin_right = Badge.ROOM
+		if on:
+			kids = e.get("kids", [])
+	if not kids.is_empty() and parent != null:
+		var pills = HFlowContainer.new()
+		pills.name = "SideNavKids"
+		pills.add_theme_constant_override("h_separation", 6)
+		pills.add_theme_constant_override("v_separation", 6)
+		parent.add_child(pills)
+		for k in kids:
+			var kb = ui._add_button(pills, str(k["title"]), k["call"])
+			kb.name = str(k.get("name", "SectionKid_" + str(k["id"])))
+			kb.tooltip_text = str(k.get("tip", ""))
+			kb.set_meta("chip", true)
+			UITheme.chip(kb, str(k["id"]) == str(active_kid))
+	var foot = HBoxContainer.new()
+	foot.name = "SideNavFoot"
+	foot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	line.add_child(foot)
+	return {"nav": line, "list": list, "foot": foot}
+
+static func _bar_font(on) -> Font:
+	return UITheme.ui_font(600 if on else 500, 1)
+
+# How wide the tabs are together (their words, the room round them and the badges).
+static func tabs_width(entries, active) -> float:
+	var w = 0.0
+	for e in entries:
+		var f = _bar_font(str(e["id"]) == str(active))
+		if f == null:
+			f = ThemeDB.fallback_font
+		w += ceil(f.get_string_size(str(e["title"]).to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, UITheme.fs(15)).x) + BAR_TAB_PAD * 2.0 + 2.0
+		if int(e.get("badge", 0)) > 0:
+			w += Badge.ROOM - BAR_TAB_PAD
+	return w
+
+# One tab: its words in caps, the open one bright over a gold line, the others quiet until the pointer is on them.
+static func bar_tab(b, on):
+	b.text = b.text.to_upper()
+	b.set_meta("chip", true)
+	b.set_meta("sfx", "tab")
+	b.set_meta("no_lift", true)
+	b.custom_minimum_size = Vector2(0, 46 if UITheme.phone_pages else 40)
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var f = _bar_font(on)
+	if f != null:
+		b.add_theme_font_override("font", f)
+	b.add_theme_font_size_override("font_size", UITheme.fs(15))
+	for c in ["font_color", "font_pressed_color", "font_focus_color"]:
+		b.add_theme_color_override(c, Color.WHITE if on else UITheme.DIM)
+	for c in ["font_hover_color", "font_hover_pressed_color"]:
+		b.add_theme_color_override(c, Color.WHITE)
+	for st in ["normal", "pressed", "focus", "disabled", "hover", "hover_pressed"]:
+		var s = StyleBoxFlat.new()
+		s.bg_color = Color(1, 1, 1, 0.06) if st.begins_with("hover") and not on else Color(0, 0, 0, 0)
+		s.border_color = UITheme.GOLD
+		s.border_width_bottom = 3 if on else 0
+		s.corner_radius_top_left = 6
+		s.corner_radius_top_right = 6
+		s.content_margin_left = BAR_TAB_PAD
+		s.content_margin_right = BAR_TAB_PAD
+		b.add_theme_stylebox_override(st, s)
 
 # The upright phone layout (600 wide): the same rows in a strip across the top of the page that scrolls sideways
 # (a finger drag), the open section's parts in a second strip under it, and the foot (a page's own buttons) after

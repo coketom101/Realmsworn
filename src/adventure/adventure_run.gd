@@ -26,6 +26,7 @@ const StarEffects = preload("res://src/progression/star_effects.gd")
 const Oaths = preload("res://src/adventure/oaths.gd")
 const GuestStars = preload("res://src/adventure/guest_stars.gd")
 const Stories = preload("res://src/adventure/stories.gd")
+const Gilded = preload("res://src/adventure/gilded.gd")   # gilded cards and golden foes
 const GirlfriendMode = preload("res://src/progression/girlfriend_mode.gd")
 const RelicRanks = preload("res://src/progression/relic_ranks.gd")
 const Portents = preload("res://src/adventure/portents.gd")
@@ -381,6 +382,13 @@ func set_portents(on):
 		state["portents"] = true
 	else:
 		state.erase("portents")
+
+# Gilded cards and golden foes (src/adventure/gilded.gd): main turns them on from the "gilded" setting after start().
+func set_gilded(on):
+	if on and not state.has("guided"):
+		state["gilded"] = true
+	else:
+		state.erase("gilded")
 
 func set_girlfriend(on):
 	if on:
@@ -757,6 +765,8 @@ func _grant(reward):
 				state["offer"]["versions"] = _versions
 			if choose in ["card", "loot"]:
 				state["offer"]["unit_items"] = _roll_unit_items(options, "reward")
+			if choose == "card":
+				state["offer"]["gilded"] = Gilded.roll_offer(self, options, "reward")
 			if choose == "champion":
 				state["offer"]["items_per_card"] = int(reward.get("support_items", SUPPORT_ITEMS)) + perk("support_item_bonus")
 				state["offer"]["support_items"] = _roll_support_items(options, state["offer"]["items_per_card"])
@@ -1070,6 +1080,7 @@ func encounter_config():
 			"persist": state.get("persist", {"counters": {}, "uses": {}}).duplicate(true)},
 		"enemy": enemy}
 	out["player"].merge(player_extra)
+	Gilded.golden_config(self, n, out, fight)   # a golden foe flees after Round 3 (src/adventure/gilded.gd)
 	return out
 
 # ---------- enemy effects on battle stops ----------
@@ -1619,6 +1630,7 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 					state["secret_bosses"] = state.get("secret_bosses", []) + [won_node["id"]]
 	state["nexus"] = clamp(nexus_left, 1, state["max_nexus"])
 	state["stats"]["wins"] += 1
+	Gilded.after_win(self)   # a golden foe beaten before it fled (src/adventure/gilded.gd)
 	Oaths.on_win(self)   # a sworn Oath counts the win and turns into its Vow at the last one
 	_quest_relics(was_flawless, won_node.get("type", "") if won_node != null and typeof(state.get("fight")) != TYPE_DICTIONARY else "")
 	# Curses pay extra gold for every battle won (economy "curses" gold_per_win_per_heat; main sets it).
@@ -1907,6 +1919,8 @@ func reroll():
 	offer["options"] = fresh
 	if offer["kind"] in ["card", "loot"]:
 		offer["unit_items"] = _roll_unit_items(fresh, "reroll%d" % int(state["stats"].get("rerolls_used", 0)))
+	if offer["kind"] == "card":
+		offer["gilded"] = Gilded.roll_offer(self, fresh, "reroll%d" % int(state["stats"].get("rerolls_used", 0)))
 	if offer["kind"] == "champion":
 		offer["support_items"] = _roll_support_items(fresh, int(offer.get("items_per_card", 0)))
 	state["rerolls"] = int(state["rerolls"]) - 1
@@ -2006,7 +2020,7 @@ func _weighted_item(ids, weights):
 # ---------- item offer rules (items batch 2) ----------
 # Archetypes never offered as random items (rewards, shops, support items): upgrade stops' items, trader burdens,
 # bonus-star items and the 5-star signature items. An item with "weight": 0 is never offered either.
-const ITEM_NOT_OFFERED = ["upgrade", "burden", "bonus_star", "star_signature", "relic_half"]
+const ITEM_NOT_OFFERED = ["upgrade", "burden", "bonus_star", "star_signature", "relic_half", "gilded"]
 func item_offered(id) -> bool:
 	var it = db.items.get(id, {})
 	return not it.is_empty() and not ITEM_NOT_OFFERED.has(str(it.get("archetype", ""))) and float(it.get("weight", 1.0)) > 0.0
@@ -2810,8 +2824,9 @@ func choose_reward(index):
 	if index >= 0:
 		var id = offer["options"][index]
 		if offer["kind"] == "card":
-			for _copy in range(card_copies(id)):
-				_add_card(id, [offer_unit_item(id)])
+			for copy in range(card_copies(id)):
+				# a Gilded offer (src/adventure/gilded.gd) makes the first copy the gold one
+				_add_card(id, [offer_unit_item(id)] + ([Gilded.offer_item(self, id)] if copy == 0 else []))
 			if db.cards[id].get("loot", false):
 				_claim_loot(id)
 		elif offer["kind"] == "loot":
@@ -2906,7 +2921,8 @@ func deck_items(base_id) -> Array:
 	return best
 
 func _follows_copies(item_id) -> bool:
-	return str(db.items.get(item_id, {}).get("archetype", "")) != "burden"
+	# Trader burdens and the Gilded foil (src/adventure/gilded.gd) stay on their own copy.
+	return not str(db.items.get(item_id, {}).get("archetype", "")) in ["burden", Gilded.ARCHETYPE]
 
 # Gives every other copy of the card at deck_index the items it wears that they lack (where they fit).
 func _spread_items(deck_index):
@@ -3051,6 +3067,9 @@ func _make_shop(cfg, mult = 1.0):
 		var unit_item = roll_unit_item(id, "shop")
 		if unit_item != "":
 			ware["unit_item"] = unit_item   # units come with an item of their rarity
+		var gild = Gilded.roll_offer(self, [id], "shop%d" % items.size())
+		if gild.has(id):
+			ware["gilded"] = gild[id]   # its first copy comes Gilded (src/adventure/gilded.gd)
 		items.append(ware)
 	for id in _roll_choices("power", int(cfg.get("powers", 1)), cfg.get("power_pool", "")):
 		var rarity = power_rarity(id)
@@ -3098,8 +3117,8 @@ func buy(index, version = 0):
 	state["gold"] -= item["price"]
 	item["sold"] = true
 	if item["kind"] == "card":
-		for _copy in range(card_copies(item["id"])):
-			_add_card(item["id"], [str(item.get("unit_item", ""))])
+		for copy in range(card_copies(item["id"])):
+			_add_card(item["id"], [str(item.get("unit_item", ""))] + ([str(item.get("gilded", ""))] if copy == 0 else []))
 	elif item["kind"] == "item":
 		_apply_item(int(item["index"]), item["id"], item["card"])
 	elif item["kind"] == "upgrade":

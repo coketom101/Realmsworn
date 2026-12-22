@@ -29,6 +29,7 @@ const Motifs = preload("res://src/ui/art_motifs.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const ArtPack = preload("res://src/content/art_pack.gd")
 const FrameAccents = preload("res://src/ui/frame_accents.gd")
+const GildedLook = preload("res://src/ui/gilded_look.gd")   # Gilded copies (src/adventure/gilded.gd)
 const KeywordFx = preload("res://src/ui/keyword_fx.gd")
 const CardShine = preload("res://src/ui/card_shine.gd")
 const Motion = preload("res://src/ui/astral_motion.gd")
@@ -318,6 +319,8 @@ func speed() -> String:
 	return "slow"
 
 func frame_color() -> Color:
+	if GildedLook.is_on(info):
+		return GildedLook.FRAME
 	if _type() == "spell":
 		return SPEED_COLORS.get(speed(), FRAME_COLORS["spell"])
 	return FRAME_COLORS.get(_kind(), FRAME_COLORS["unit"])
@@ -559,6 +562,8 @@ func _draw_tile():
 		draw_arc(cc, cr, 0, TAU, 32, UITheme.GOLD, 2, true)
 		_center_text(str(info["countdown"]), cc, int(round(r * 1.1)), UITheme.GOLD_BRIGHT, true)
 	KeywordFx.draw(self, frame_r, fx_styles, "top", t, _fx_seed)
+	if GildedLook.is_on(info):
+		GildedLook.draw_tile(self, frame_r, s, radius)
 	if dim:
 		draw_style_box(_rounded(Color(0, 0, 0, 0.38), Color(0, 0, 0, 0), 0, radius), frame_r)
 
@@ -2088,6 +2093,8 @@ func _draw_astral(rect: Rect2):
 		_draw_full_art_body(rect, champ, s, radius)
 	if str(info.get("frame_accent", "")) != "":   # faction borders (src/ui/frame_accents.gd)
 		FrameAccents.draw(self, str(info["frame_accent"]), rect, s)
+	if GildedLook.is_on(info):   # a Gilded copy's gold rim
+		GildedLook.draw_card(self, rect, s, windowed(), medallion()[0].y + medallion()[1] * 0.42 if windowed() else 0.0)
 	# the name in big capitals, one line or two
 	var name_col = Color("#fbf3df") if not champ else Color("#fff1c8")
 	var name = str(info.get("name", "")).to_upper()

@@ -1622,6 +1622,7 @@ func _top_bar(box):
 	_intent_chip(rest)
 	_trial_chip(rest)
 	_portent_chip(rest)
+	_golden_chip(rest)
 	ui._puzzle_chip(rest)
 	_din_chip(rest)
 	_gambit_chip(rest)
@@ -1644,7 +1645,7 @@ func _top_bar(box):
 # of "ENEMY EFFECT: ..."). When they don't fit, several fold into "ENEMY INFO (n)", and when that is still too wide
 # the chip says only "INFO"; a tap or hover lists every text. Chips that act (Signature Move, Surge) never fold.
 const FOE_PLATE_LEAST = 190.0
-const INFO_CHIPS = ["EffectChip", "IntentChip", "TrialChip", "PortentChip", "DinChip", "SnareChip"]
+const INFO_CHIPS = ["EffectChip", "IntentChip", "TrialChip", "PortentChip", "GoldenChip", "DinChip", "SnareChip"]
 func _fold_info_chips(bar, rest_box, rest):
 	var info = []
 	var need = 0.0
@@ -1961,6 +1962,23 @@ func _portent_chip(bar) -> Variant:
 	chip.mouse_entered.connect(ui._on_inspect.bind(text))
 	chip.pressed.connect(ui._on_inspect.bind(text))
 	chip.set_meta("ref_source", ui.battle_portent)
+	bar.add_child(chip)
+	return chip
+
+# A golden foe (src/adventure/gilded.gd, Combat flee_round): a gold chip counting the rounds until it flees.
+func _golden_chip(bar) -> Variant:
+	if ui.game == null or int(ui.game.flee_round) <= 0:
+		return null
+	var chip = Button.new()
+	chip.name = "GoldenChip"
+	chip.text = "GOLDEN FOE: FLEES THIS ROUND" if int(ui.game.round_num) >= int(ui.game.flee_round) else "GOLDEN FOE: FLEES AFTER ROUND %d" % int(ui.game.flee_round)
+	chip.focus_mode = Control.FOCUS_NONE
+	Main.UITheme.chip(chip, false)
+	chip.add_theme_color_override("font_color", Color("#ffd264"))
+	var text = "Golden foe\nIt flees at the end of Round %d. Destroy its Nexus first for %d gemstones and %d Pet Treats; if it gets away, the battle still counts as won." % [int(ui.game.flee_round), Main.Gilded.GOLDEN_GEMS, Main.Gilded.GOLDEN_TREATS]
+	chip.tooltip_text = text
+	chip.mouse_entered.connect(ui._on_inspect.bind(text))
+	chip.pressed.connect(ui._on_inspect.bind(text))
 	bar.add_child(chip)
 	return chip
 

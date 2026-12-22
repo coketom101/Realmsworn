@@ -309,7 +309,8 @@ func _build_reward_row(parent, offer, scale, wrap):
 			faces.append(_support_offer(row, id, int(offer.get("copies", 2)), host._press_reward.bind(i), offer.get("support_items", {}).get(id, []), scale, true))
 			continue
 		var unit_item = host.run().offer_unit_item(id) if is_card and host.run() != null else ""
-		var info = ui._card_info(arrival(id, unit_item)) if is_card else host.power_info(id)
+		var gild = Host.Gilded.offer_item(host.run(), id) if is_card and host.run() != null else ""
+		var info = ui._card_info(arrival(id, unit_item, gild)) if is_card else host.power_info(id)
 		var detail = Host.CardView.card_info(host.db(), id) if is_card else host.power_face(id)
 		var fits = synergy_names(id) if is_card else ""
 		if fits != "":
@@ -318,7 +319,7 @@ func _build_reward_row(parent, offer, scale, wrap):
 		var bonds = host.bond_note(id, copies_now) if is_card else ""
 		if bonds != "":
 			detail = "%s\n\n%s" % [bonds, detail]
-		var note = arrival_note(id, unit_item) if is_card else ""
+		var note = arrival_note(id, unit_item, gild) if is_card else ""
 		if note != "":
 			detail = "%s\n\n%s" % [note, detail]
 		var holder = row
@@ -412,18 +413,23 @@ func _item_line(parent, item_id, width, scale):
 
 # An offered card as it will join the deck: a unit's own reward item (`extra`), the items its copies in the deck
 # already wear (items go on every copy) and bonus-star items (Discovery Star) on gained cards.
-func arrival(card_id, extra = "") -> String:
+# `gild`: the Gilded item of a Gilded offer (src/adventure/gilded.gd), shown on the card as its first copy comes.
+func arrival(card_id, extra = "", gild = "") -> String:
 	if host.run() == null:
 		return card_id
-	return host.run().arriving_card(card_id, [extra])
+	return host.run().arriving_card(card_id, [extra, gild])
 
 # "Arrives with X (text)" for each item an offered card arrives with ("" when none).
-func arrival_note(card_id, extra = "") -> String:
-	var with = arrival(card_id, extra)
+func arrival_note(card_id, extra = "", gild = "") -> String:
+	var with = arrival(card_id, extra, gild)
 	if with == card_id:
 		return ""
 	var lines = []
+	if gild != "" and host.db().items.has(gild):
+		lines.append("GILDED: one copy comes in gold foil (%s) and joins your Gilded Collection when the run ends." % str(host.db().items[gild].get("text", "")).trim_prefix("A gold-foil copy: ").trim_suffix("."))
 	for it in host.db().items_on(with):
+		if it == gild:
+			continue
 		if not host.db().items_on(card_id).has(it) and host.db().items.has(it):
 			lines.append("Arrives with %s: %s" % [host.db().items[it]["name"], host.db().items[it].get("text", "")])
 	return "\n".join(PackedStringArray(lines))

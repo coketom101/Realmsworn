@@ -83,6 +83,15 @@ func apply_run(run_state):
 			result["currencies"][shown] = int(result["currencies"].get(shown, 0)) + amount
 	# Pet Treats for adopting pets (src/progression/pets.gd), win or lose.
 	var treats = Pets.treats_for(run_state, won, db.adventures.get(run_state.get("adventure", ""), {}))
+	# The Gilded Collection book and golden foes (src/progression/gilded_book.gd), win or lose.
+	var gilded = GildedBook.note_run(db, profile, run_state)
+	treats += int(gilded["golden"]) * GildedBook.Gilded.GOLDEN_TREATS
+	var gilded_gems = int(gilded["gems"]) + int(gilded["golden"]) * GildedBook.Gilded.GOLDEN_GEMS
+	if gilded_gems > 0:
+		add_currency("gemstones", gilded_gems)
+		result["currencies"]["gemstones"] = int(result["currencies"].get("gemstones", 0)) + gilded_gems
+	if not gilded["new"].is_empty() or gilded_gems > 0:
+		result["gilded"] = gilded
 	if treats > 0:
 		add_currency(Pets.TREATS, treats)
 		result["currencies"][Pets.TREATS] = int(result["currencies"].get(Pets.TREATS, 0)) + treats

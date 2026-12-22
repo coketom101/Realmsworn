@@ -25,6 +25,7 @@ const RUN_HISTORY_SCREEN = "res://src/ui/run_history_screen.gd"
 const COSMETICS_SCREEN = "res://src/ui/cosmetics_screen.gd"
 const PETS_SCREEN = "res://src/ui/pets_screen.gd"
 const CACHE_SCREEN = "res://src/ui/cache_screen.gd"
+const GILDED_SCREEN = "res://src/ui/gilded_screen.gd"   # the Gilded Collection book (src/progression/gilded_book.gd)
 const TREASURE_UI = "res://src/ui/treasure_ui.gd"
 const SETTINGS_SCREEN = "res://src/ui/settings_screen.gd"
 const CardView = preload("res://src/ui/card_view.gd")
@@ -212,6 +213,7 @@ func hub_sections(hub) -> Array:
 					"tip": "Card backs, board themes and Nexus styles your achievements unlock"},
 				{"id": "pets", "title": "Pets", "call": func(): show_pets(), "name": "PetsButton", "tip": "Wear a pet, pet it, and adopt new ones with Pet Treats"},
 				{"id": "treasures", "title": "Treasures", "call": show_treasures, "tip": "Every treasure you won from bosses, and where they level up"},
+				{"id": "gilded", "title": "Gilded", "call": show_gilded, "name": "GildedButton", "tip": "Your gold-foil Gilded cards by region, the pages they fill and the golden foes you beat"},
 				{"id": "codex", "title": "Codex", "call": show_codex, "kids": codex_kids, "tip": "Every card, keyword, relic, power, boss and region"},
 				{"id": "cache", "title": "Weekly Cache", "call": show_cache, "tip": "It fills as you play this week and opens when the week turns over"}]
 		"quests":
@@ -857,6 +859,12 @@ func _warm_codex_now():
 
 # ---------- weekly cache ----------
 var cache_screen = null
+var gilded_screen = null
+
+func show_gilded():
+	if gilded_screen == null:
+		gilded_screen = load(GILDED_SCREEN).new(ui, self)
+	gilded_screen.show()
 
 var treasure_ui = null
 func treasures():

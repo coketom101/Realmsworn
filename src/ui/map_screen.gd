@@ -149,6 +149,7 @@ func show_map():
 		if fx != "" and state != "done":
 			b.mark = host.db().ability_source(fx)["name"]
 		b.tier = host.run().stop_tier(n)
+		b.golden = state != "done" and Host.Gilded.is_golden(host.run(), n)   # a golden foe (src/adventure/gilded.gd)
 		if state == "open" and host.run().trial_for(n) != "":
 			b.trial = "taken" if host.run().trial_taken(n) else "offered"   # an amber trial badge (battle trials)
 		if state != "done" and host.run().portent_for(n) != "":
@@ -269,6 +270,8 @@ func node_details(n, drawn = false):
 		var nexus = host.run().enemy_base_nexus(n)
 		var grown = host.run().enemy_nexus_bonus(nexus)
 		lines.append("Enemy: %s, Nexus %d%s" % [deck_name, nexus + grown, (" (+%d for your strength)" % grown) if grown > 0 else ""])
+		if Host.Gilded.is_golden(host.run(), n):
+			lines.append(Host.Gilded.golden_text())
 		var style = host.run().foes().archetype_text(foe)
 		if style != "" and not drawn:
 			lines.append(style)

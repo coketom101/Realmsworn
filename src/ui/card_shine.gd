@@ -12,6 +12,7 @@ extends ColorRect
 const TINTS = {"champion": Color("#ffd36a"), "legendary": Color("#ffc95a"), "epic": Color("#c88cff"),
 	"rare": Color("#7cc0ff"), "common": Color("#dfe8ff")}
 
+const GILDED_TINT = Color("#ffd264")
 static var level = "special"   # settings "card_motion" (main.apply_settings)
 static var still = false       # Reduce motion: glow only, nothing moves
 
@@ -101,6 +102,12 @@ static func style_for(info: Dictionary, hero = false, motion = "") -> Dictionary
 	var lvl = level if motion == "" else motion
 	if lvl == "off" or info.is_empty() or info.get("back", false) or info.get("art_only", false) or info.get("tile", false):
 		return {}
+	if bool(info.get("gilded", false)):
+		# a Gilded copy (src/adventure/gilded.gd): a strong gold foil band and a glowing rim, whatever its rarity
+		var g = {"shimmer": 0.95, "holo": 0.0, "glow": 0.75, "motes": 0.5, "tint": GILDED_TINT}
+		if hero:
+			g["motes"] = 0.7
+		return g
 	var tier = "champion" if str(info.get("kind", "")) == "champion" else str(info.get("rarity", "common"))
 	if not TINTS.has(tier):
 		tier = "common"

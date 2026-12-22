@@ -10,6 +10,7 @@ const IntroFeatures = preload("res://src/progression/intro_features.gd")
 const Ascent = preload("res://src/adventure/ascent.gd")
 const Oaths = preload("res://src/adventure/oaths.gd")
 const Heroics = preload("res://src/engine/heroics.gd")
+const Gilded = preload("res://src/adventure/gilded.gd")   # gilded cards and golden foes
 const CardView = preload("res://src/ui/card_view.gd")
 const MenuFx = preload("res://src/ui/menu_fx.gd")
 const ItemIcons = preload("res://src/ui/item_icons.gd")
@@ -913,11 +914,11 @@ func reward_room() -> Vector2:
 func _build_reward_row(parent, offer, scale, wrap):
 	return _rewards_part()._build_reward_row(parent, offer, scale, wrap)
 
-func arrival(card_id, extra = "") -> String:
-	return _rewards_part().arrival(card_id, extra)
+func arrival(card_id, extra = "", gild = "") -> String:
+	return _rewards_part().arrival(card_id, extra, gild)
 
-func arrival_note(card_id, extra = "") -> String:
-	return _rewards_part().arrival_note(card_id, extra)
+func arrival_note(card_id, extra = "", gild = "") -> String:
+	return _rewards_part().arrival_note(card_id, extra, gild)
 
 func synergy_names(card_id) -> String:
 	return _rewards_part().synergy_names(card_id)
@@ -1768,6 +1769,10 @@ func result_lines(result, state, won) -> Array:
 			parts.append(adventure_group(next_advs))
 		if not parts.is_empty():
 			out.append(["NEXT", "Win %d more adventure%s to unlock %s." % [int(next["wins"]), "" if int(next["wins"]) == 1 else "s", " and ".join(PackedStringArray(parts))], UITheme.GOLD])
+	if typeof(result.get("gilded")) == TYPE_DICTIONARY:   # the Gilded Collection (src/progression/gilded_book.gd)
+		var gl = Gilded.result_text(db(), result["gilded"])
+		if gl != "":
+			out.append(["GILDED", gl, Color("#ffd264")])
 	if not result.get("first_win", {}).is_empty():
 		out.append(["FIRST VICTORY", "First victory here with this champion: " + _bundle_text(result["first_win"]), UITheme.GOLD_BRIGHT])
 	if not result.get("ascent", {}).is_empty():   # the Ascent (src/adventure/ascent.gd)

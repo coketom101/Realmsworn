@@ -2,6 +2,7 @@ extends Control
 # Placeholder-art UI. It reads engine state and sends actions; it never changes state itself.
 const CardDB = preload("res://src/engine/card_db.gd")
 const RunRecords = preload("res://src/progression/run_records.gd")
+const Gilded = preload("res://src/adventure/gilded.gd")   # gilded cards and golden foes
 const Combat = preload("res://src/engine/combat.gd")
 const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
 const PowerDials = preload("res://src/engine/power_dials.gd")
@@ -564,6 +565,7 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 		run.start(adventure_id, who, seed_value)
 	run.set_stories(stories_on() if pending_code.is_empty() else bool(pending_code.get("stories", false)))   # story events (src/adventure/stories.gd); a shared run keeps the sharer's
 	run.set_portents(portents_on() if pending_code.is_empty() else bool(pending_code.get("portents", false)))   # portents (src/adventure/portents.gd); a shared run keeps the sharer's
+	run.set_gilded(gilded_on() and pending_code.is_empty())   # gilded cards and golden foes (src/adventure/gilded.gd)
 	_pay_curses()
 	_stamp_run_code()
 	profile["adventures"]["started"] += 1
@@ -749,6 +751,7 @@ func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):
 	run.state["mode_id"] = mode_id
 	run.set_stories(stories_on() if pending_code.is_empty() else bool(pending_code.get("stories", false)))   # story events (src/adventure/stories.gd); a shared run keeps the sharer's
 	run.set_portents(portents_on() if pending_code.is_empty() else bool(pending_code.get("portents", false)))   # portents (src/adventure/portents.gd); a shared run keeps the sharer's
+	run.set_gilded(gilded_on() and pending_code.is_empty())   # gilded cards and golden foes (src/adventure/gilded.gd)
 	_pay_curses()
 	_stamp_run_code()
 	modes.start_attempt(mode_id, local_now(), who)
@@ -1008,7 +1011,9 @@ func _on_battle_done():
 	var frozen = run.state.get("combat", {}).get("power_dials", {})
 	var power = str(frozen.get("name", "")) if typeof(frozen) == TYPE_DICTIONARY else ""
 	RunRecap.add_battle(run.state, RunRecap.battle_summary(game, ME, battle_name, node_type, power))
-	var flawless = flawless_gold() if game.winner == ME and int(game.players[ME].get("nexus_lost", 0)) == 0 else 0
+	var flawless = flawless_gold() if game.winner == ME and int(game.players[ME].get("nexus_lost", 0)) == 0 and not game.fled else 0
+	if game.fled and typeof(run.state.get("combat")) == TYPE_DICTIONARY:
+		run.state["combat"]["fled"] = true   # a golden foe that got away pays no golden reward (src/adventure/gilded.gd)
 	run.finish_combat(game.winner, game.base_nexus(ME), game.players[ME]["persist"], flawless)
 	save_run()
 	show_run()
@@ -1295,6 +1300,14 @@ func portents_on() -> bool:
 	if not (owns_window() if portents_live == null else bool(portents_live)):
 		return false
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "portents"))
+
+# Gilded cards and golden foes (setting "gilded", src/adventure/gilded.gd): like story events, only the real game
+# (or a test/tool that sets gilded_live) turns them on, and never a run started from a shared run code.
+var gilded_live = null
+func gilded_on() -> bool:
+	if not (owns_window() if gilded_live == null else bool(gilded_live)):
+		return false
+	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "gilded"))
 
 func stories_on() -> bool:
 	if not (owns_window() if stories_live == null else bool(stories_live)):
@@ -3362,6 +3375,8 @@ func _card_info(id):
 		out["art_file"] = db.art_file(id)
 	if data.has("items"):
 		out["items"] = _item_marks(data["items"])
+	if Gilded.is_gilded(id):
+		out["gilded"] = true   # a gold-foil copy: drawn by src/ui/gilded_look.gd, not as an item icon
 	if data.has("rarity"):
 		out["rarity"] = data["rarity"]
 	var region = card_region(id)
@@ -3421,6 +3436,8 @@ func _with_power_fantasy(info, p):
 func _item_marks(list):
 	var out = []
 	for iid in list:
+		if Gilded.ITEMS.has(str(iid)):
+			continue   # the Gilded foil shows as the card's gold frame (info "gilded"), not as an item icon
 		var it = db.items.get(iid, {})
 		out.append({"id": iid, "name": it.get("name", iid), "rarity": it.get("rarity", "common")})
 	return out
@@ -3454,7 +3471,7 @@ func _unit_info(u):
 		"power": game.power_of(u), "health": game.health_of(u), "base_power": data["power"], "base_health": data["health"],
 		"damaged": u["damage"] > 0, "keywords": _unit_kw_names(u), "keyword_ids": game.keywords_of(u), "status": status, "text": data.get("text", ""),
 		"art": data.get("art", {}), "art_file": db.art_file(u["card"]), "items": _item_marks(data.get("items", [])),
-		"level": champion_level(u["card"])}
+		"level": champion_level(u["card"]), "gilded": Gilded.is_gilded(u["card"])}
 
 # Which form of its champion a card is: 1 for the card you play, 2 after one level-up, 3 for the final form
 # (also 1 for cards that are no champion form). Board tiles show a pip per level gained.

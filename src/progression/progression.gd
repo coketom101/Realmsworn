@@ -103,6 +103,10 @@ func apply_run(run_state):
 	if treats > 0:
 		add_currency(Pets.TREATS, treats)
 		result["currencies"][Pets.TREATS] = int(result["currencies"].get(Pets.TREATS, 0)) + treats
+	# Boss materials for the Relic Forge (src/progression/relic_forge.gd), win or lose.
+	var mats = RelicForge.pay_run(self, run_state)
+	for key in mats:
+		result["currencies"][key] = int(result["currencies"].get(key, 0)) + mats[key]
 	if champ != "" and db.champions.has(champ):
 		var wild_before = currency("wild_fragments")
 		var mastery_before = mastery(champ)

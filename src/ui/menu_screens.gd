@@ -28,6 +28,7 @@ const PETS_SCREEN = "res://src/ui/pets_screen.gd"
 const CACHE_SCREEN = "res://src/ui/cache_screen.gd"
 const STRONGHOLD_SCREEN = "res://src/ui/stronghold_screen.gd"   # your keep (src/progression/stronghold.gd)
 const EXPEDITIONS_SCREEN = "res://src/ui/expeditions_screen.gd"   # champions out on missions (src/progression/expeditions.gd)
+const FORGE_SCREEN = "res://src/ui/forge_screen.gd"   # the Relic Forge (src/progression/relic_forge.gd)
 const GILDED_SCREEN = "res://src/ui/gilded_screen.gd"   # the Gilded Collection book (src/progression/gilded_book.gd)
 const TREASURE_UI = "res://src/ui/treasure_ui.gd"
 const SETTINGS_SCREEN = "res://src/ui/settings_screen.gd"
@@ -218,6 +219,7 @@ func hub_sections(hub) -> Array:
 					"tip": "Card backs, board themes and Nexus styles your achievements unlock"},
 				{"id": "pets", "title": "Pets", "call": func(): show_pets(), "name": "PetsButton", "tip": "Wear a pet, pet it, and adopt new ones with Pet Treats"},
 				{"id": "treasures", "title": "Treasures", "call": show_treasures, "tip": "Every treasure you won from bosses, and where they level up"},
+				{"id": "forge", "title": "Relic Forge", "call": show_forge, "name": "ForgeButton", "tip": "Design your own relics from the materials bosses drop"},
 				{"id": "gilded", "title": "Gilded", "call": show_gilded, "name": "GildedButton", "tip": "Your gold-foil Gilded cards by region, the pages they fill and the golden foes you beat"},
 				{"id": "codex", "title": "Codex", "call": show_codex, "kids": codex_kids, "tip": "Every card, keyword, relic, power, boss and region"},
 				{"id": "cache", "title": "Weekly Cache", "call": show_cache, "tip": "It fills as you play this week and opens when the week turns over"}]
@@ -885,6 +887,13 @@ func stronghold():
 
 func show_stronghold(back = null):
 	stronghold().open(back)
+
+var forge_screen = null
+
+func show_forge():
+	if forge_screen == null:
+		forge_screen = load(FORGE_SCREEN).new(ui, self)
+	forge_screen.show()
 
 var gilded_screen = null
 

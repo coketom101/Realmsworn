@@ -171,6 +171,21 @@ static func treasure(ui, names: Array, level = 0, fallback = null):
 		_paint(l, "relic_set", s["pos"], 0.0, {"seed": 31, "tint": [1.0, 0.85, 0.45]})
 	pop(s["node"], 1.08)
 
+# A relic a player designed comes off the anvil (forge_screen.gd): sparks on its picture and its name over it.
+static func forged(ui, words: String, colour: Color, fallback = null):
+	if not on(ui):
+		return
+	_note("forged")
+	var s = await _spot(ui, ["ForgePicture"], fallback)
+	var l = layer(ui)
+	if s.is_empty() or l == null:
+		return
+	_paint(l, "relic_set", s["pos"], 0.0, {"seed": hash(words) % 97, "scale": 1.3})
+	_paint(l, "star_unlock", s["pos"], 0.18, {"seed": 7, "scale": 1.2})
+	_ring(l, s["pos"], colour, 0.2, 1.6)
+	_callout(l, "FORGED", s["pos"] + Vector2(0, -s["size"].y * 0.5 - 14), 0.25, GOLD, 26)
+	pop(s["node"], 1.12)
+
 # A champion reaches a new prestige tier: the whole page lights in the tier's colour.
 static func prestige(ui, tier_name: String, colour: Color, names = ["PrestigeButton"]):
 	if not on(ui):

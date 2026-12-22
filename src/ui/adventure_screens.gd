@@ -12,6 +12,7 @@ const IntroFeatures = preload("res://src/progression/intro_features.gd")
 const Ascent = preload("res://src/adventure/ascent.gd")
 const Oaths = preload("res://src/adventure/oaths.gd")
 const Heroics = preload("res://src/engine/heroics.gd")
+const RelicForge = preload("res://src/progression/relic_forge.gd")
 const Gilded = preload("res://src/adventure/gilded.gd")   # gilded cards and golden foes
 const CardView = preload("res://src/ui/card_view.gd")
 const MenuFx = preload("res://src/ui/menu_fx.gd")
@@ -1071,6 +1072,8 @@ func _bundle_text(bundle):
 	for k in bundle:
 		if k == "relics":
 			parts.append("%d relic%s" % [bundle[k].size(), "" if bundle[k].size() == 1 else "s"])
+		elif RelicForge.MATERIALS.has(k):
+			parts.append(RelicForge.words({k: bundle[k]}))
 		else:
 			var word = str(k).replace("_", " ") + ("s" if k == "free_level" else "")
 			parts.append(UITheme.counted(int(bundle[k]), word))

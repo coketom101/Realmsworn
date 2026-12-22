@@ -8,6 +8,7 @@ func _init(card_db, profile_data):
 	profile = profile_data
 	sync_relic_rules()
 	sync_prestige_rules()
+	RelicForge.sync(db, profile)
 
 # ---------- champion XP (champion records that need Mastery and level rewards) ----------
 # Adds XP, applies any one-time rewards for new levels, and returns the levels reached.

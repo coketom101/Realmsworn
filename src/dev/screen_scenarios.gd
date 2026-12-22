@@ -558,7 +558,7 @@ func screenshot_setup(scenario):
 			break
 		ui.portents_live = live
 		return
-	if scenario in ["day_map", "night_map", "night_preview", "night_battle", "night_camp", "night_intro"]:   # day and night
+	if scenario in ["day_map", "night_map", "night_preview", "night_battle", "night_camp", "night_rules"]:   # day and night
 		var live = ui.night_live
 		ui.night_live = true
 		for s in range(300, 460):
@@ -570,8 +570,10 @@ func screenshot_setup(scenario):
 			var stop = _walk_to_night("healer" if scenario == "night_camp" else "encounter")
 			if stop == "":
 				continue
-			if scenario in ["night_map", "night_preview"]:
+			if scenario in ["night_map", "night_preview", "night_rules"]:
 				ui.show_run()
+				if scenario == "night_rules":   # what the map's chip says when it is tapped
+					ui.screen_root.find_child("NightChip", true, false).pressed.emit()
 				if scenario == "night_preview":
 					ui.adventure_ui.open_stop_preview(stop)
 			else:

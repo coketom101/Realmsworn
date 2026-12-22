@@ -232,7 +232,7 @@ class Notice extends Button:
 				l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 				l.max_lines_visible = MESSAGE_LINES
 			l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			l.clip_text = true
+			l.clip_text = kind != "message"   # (a wrapping label that clips asks for no height: its words never showed)
 			l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 			l.add_theme_font_size_override("font_size", part[1])
 			l.add_theme_color_override("font_color", part[2])

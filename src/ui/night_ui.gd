@@ -141,7 +141,7 @@ class NightSky extends Control:
 			StatIcon.crescent(self, moon, 13.0, Color("#eef1ff"))
 
 static func rules_text() -> String:
-	return "Day and night\nNight battles are harder: the enemy has more Nexus health and one more effect, and night foes come out. They pay %d to %d more gold and one more reward to choose from. Rest at a camp at night to sleep until dawn. The last boss is always met by day." % [
+	return "At night enemies have more Nexus health and one more effect, and night foes come out. A win pays %d to %d more gold and one more reward to choose from. Rest at a camp to sleep until dawn." % [
 		DayNight.GOLD["encounter"], DayNight.GOLD["boss"]]
 
 # "NIGHT IN 3 STOPS" with a sun, or "DAWN IN 2 STOPS" with a moon; a tap says what nights do. Null when the light

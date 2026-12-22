@@ -6,6 +6,7 @@ const Effects = preload("res://src/engine/effects.gd")
 const Heroics = preload("res://src/engine/heroics.gd")
 const SmallLands = preload("res://src/engine/small_lands.gd")
 const BossGuard = preload("res://src/engine/boss_guard.gd")
+const Giant = preload("res://src/engine/giant.gd")
 const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
 const PowerDials = preload("res://src/engine/power_dials.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
@@ -176,6 +177,7 @@ func setup(config):
 		Heroics.setup(players[-1], s)
 		if s.has("purse"):   # the run's gold, for Bribes (small_lands.gd)
 			players[-1]["purse"] = max(0, int(s["purse"]))
+		Giant.setup(players[-1], s)
 	sandbox = config.get("sandbox", false)
 	round_limit = max(0, int(config.get("round_limit", 0)))
 	flee_round = max(0, int(config.get("flee_round", 0)))
@@ -976,6 +978,8 @@ func apply(action):
 		"throne":
 			ok = SmallLands.can_change_throne(self, p) and SmallLands.change_throne(self, p, "chosen", false)
 			_resolve_events()
+		"aim":   # giant bosses: which part of the giant your hits land on
+			ok = Giant.aim(self, p, int(action.get("part", Giant.CORE)))
 	if ok:
 		history.append(action.duplicate(true))
 		_settle()
@@ -2823,6 +2827,11 @@ func damage_nexus(p, amount, noncombat = true):
 	var guard = int(players[p].get("kw_rules", NO_RULES)["allies"].get("nexus.tough", 0))
 	if guard > 0 and amount > 0:
 		amount = max(0, amount - guard)
+	# Giant bosses (src/engine/giant.gd): the aimed part takes the hit first, the core what is left over.
+	var split = {"part": 0, "core": amount, "tear": 0, "broke": false}
+	if players[p].has("giant"):
+		split = Giant.take(self, p, amount)
+		amount = split["core"] + split["tear"]
 	var dealt = min(max(0, amount), players[p]["nexus"])
 	# Girlfriend mode's Heart Shield (config side "heart_shield", src/progression/girlfriend_mode.gd): the first
 	# blow that would take this Nexus to 0 leaves it at 1 instead, once per shield.
@@ -2845,6 +2854,11 @@ func damage_nexus(p, amount, noncombat = true):
 	if dealt > 0:
 		_log("P%d: Nexus took %d damage" % [p, dealt])
 		players[p]["nexus_lost"] = int(players[p].get("nexus_lost", 0)) + dealt   # a flawless win has none (UI only)
+	if split["part"] > 0:
+		if split["broke"]:
+			Giant.after_break(self, p)
+		dealt = split["part"] + max(0, dealt - split["tear"])   # what the hit itself did, wherever it landed
+	if dealt > 0:
 		# the biggest single hit on this Nexus (run recaps, src/progression/run_recap.gd)
 		players[p]["biggest_hit"] = max(int(players[p].get("biggest_hit", 0)), dealt)
 		# Spite: each hit is an event for the side that took it (counters nexus_hits, nexus_hits_round).

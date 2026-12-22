@@ -1,0 +1,369 @@
+{
+ "schema_version": 1,
+ "about": "Giant bosses, written by tools/giants_batch1.py (src/engine/giant.gd, src/adventure/giants.gd).",
+ "numbers": {
+  "tear": 50,
+  "wear": 2,
+  "gold": 15,
+  "chance": 70,
+  "difficulty": 2,
+  "wins": 2
+ },
+ "giants": [
+  {
+   "id": "karghul",
+   "name": "Karghul, the Walking Siege",
+   "regions": [
+    "Crimson Reach",
+    "The Hellbreak",
+    "Reign of Torment"
+   ],
+   "about": "A war beast as tall as a keep, with a siege tower chained to its back.",
+   "parts": [
+    {
+     "id": "ram",
+     "name": "The Ram Horn",
+     "power": "base:giant_karghul_ram",
+     "share": 22
+    },
+    {
+     "id": "tower",
+     "name": "The Chained Tower",
+     "power": "base:giant_karghul_tower",
+     "share": 26,
+     "plating": 2
+    },
+    {
+     "id": "drums",
+     "name": "The Thunder Drums",
+     "power": "base:giant_karghul_drums",
+     "share": 20
+    }
+   ]
+  },
+  {
+   "id": "ninth_wall",
+   "name": "The Ninth Wall",
+   "regions": [
+    "Iron Dominion",
+    "The Void War",
+    "Order of the Eternal Light"
+   ],
+   "about": "A fortress that got up and marched. Its garrison never climbed down.",
+   "parts": [
+    {
+     "id": "gate",
+     "name": "The Iron Gate",
+     "power": "base:giant_ninth_wall_gate",
+     "share": 28,
+     "plating": 3
+    },
+    {
+     "id": "ballista",
+     "name": "The Great Ballista",
+     "power": "base:giant_ninth_wall_ballista",
+     "share": 20
+    },
+    {
+     "id": "barracks",
+     "name": "The Barracks",
+     "power": "base:giant_ninth_wall_barracks",
+     "share": 22
+    }
+   ]
+  },
+  {
+   "id": "hrimnar",
+   "name": "Hrimnar, the Walking Glacier",
+   "regions": [
+    "Frostmere"
+   ],
+   "about": "A mountain of old ice that has started to move south.",
+   "parts": [
+    {
+     "id": "mantle",
+     "name": "The Ice Mantle",
+     "power": "base:giant_hrimnar_mantle",
+     "share": 28,
+     "plating": 3
+    },
+    {
+     "id": "fist",
+     "name": "The Frozen Fist",
+     "power": "base:giant_hrimnar_fist",
+     "share": 22
+    },
+    {
+     "id": "crown",
+     "name": "The Blizzard Crown",
+     "power": "base:giant_hrimnar_crown",
+     "share": 20
+    }
+   ]
+  },
+  {
+   "id": "thunderworks",
+   "name": "Old Thunderworks",
+   "regions": [
+    "Gearhaven",
+    "Neon Verge",
+    "The Ashfall Frontier"
+   ],
+   "about": "The first engine ever built in Gearhaven. Nobody remembers how to turn it off.",
+   "parts": [
+    {
+     "id": "piston",
+     "name": "The Piston Arm",
+     "power": "base:giant_thunderworks_piston",
+     "share": 24
+    },
+    {
+     "id": "boiler",
+     "name": "The Boiler",
+     "power": "base:giant_thunderworks_boiler",
+     "share": 20
+    },
+    {
+     "id": "line",
+     "name": "The Endless Belt",
+     "power": "base:giant_thunderworks_line",
+     "share": 24
+    }
+   ]
+  },
+  {
+   "id": "cindermaw",
+   "name": "Cindermaw, the Hungry Peak",
+   "regions": [
+    "Cinderholt",
+    "The Drake Clans"
+   ],
+   "about": "A volcano with arms, and it is hungry.",
+   "parts": [
+    {
+     "id": "jaw",
+     "name": "The Molten Jaw",
+     "power": "base:giant_cindermaw_jaw",
+     "share": 24
+    },
+    {
+     "id": "hide",
+     "name": "The Obsidian Hide",
+     "power": "base:giant_cindermaw_hide",
+     "share": 28,
+     "plating": 3
+    },
+    {
+     "id": "embers",
+     "name": "The Ember Vents",
+     "power": "base:giant_cindermaw_embers",
+     "share": 18
+    }
+   ]
+  },
+  {
+   "id": "mirefather",
+   "name": "Old Mirefather",
+   "regions": [
+    "Hollowfen",
+    "The Gaslit Veil",
+    "The Hollow Carnival"
+   ],
+   "about": "The bog stood up. Everything it ever swallowed is still inside.",
+   "parts": [
+    {
+     "id": "hand",
+     "name": "The Root Hand",
+     "power": "base:giant_mirefather_hand",
+     "share": 22
+    },
+    {
+     "id": "lantern",
+     "name": "The Lantern Eye",
+     "power": "base:giant_mirefather_lantern",
+     "share": 20
+    },
+    {
+     "id": "belly",
+     "name": "The Bog Belly",
+     "power": "base:giant_mirefather_belly",
+     "share": 26,
+     "plating": 2
+    }
+   ]
+  },
+  {
+   "id": "reef",
+   "name": "The Reef That Walks",
+   "regions": [
+    "Saltspire",
+    "The Moonward Isles"
+   ],
+   "about": "Sailors charted it as an island for three hundred years.",
+   "parts": [
+    {
+     "id": "claw",
+     "name": "The Crusher Claw",
+     "power": "base:giant_reef_claw",
+     "share": 22
+    },
+    {
+     "id": "shell",
+     "name": "The Coral Shell",
+     "power": "base:giant_reef_shell",
+     "share": 30,
+     "plating": 4
+    },
+    {
+     "id": "siphon",
+     "name": "The Tide Siphon",
+     "power": "base:giant_reef_siphon",
+     "share": 20
+    }
+   ]
+  },
+  {
+   "id": "oromel",
+   "name": "Oromel, Who Holds the Sky",
+   "regions": [
+    "Starweald",
+    "The Starfall"
+   ],
+   "about": "He has held the sky up since the first night. Today he lets go with one hand.",
+   "parts": [
+    {
+     "id": "hand",
+     "name": "The Raised Hand",
+     "power": "base:giant_oromel_hand",
+     "share": 24
+    },
+    {
+     "id": "mantle",
+     "name": "The Star Mantle",
+     "power": "base:giant_oromel_mantle",
+     "share": 26,
+     "plating": 2
+    },
+    {
+     "id": "sky",
+     "name": "The Falling Sky",
+     "power": "base:giant_oromel_sky",
+     "share": 20
+    }
+   ]
+  },
+  {
+   "id": "briar",
+   "name": "Grandfather Briar",
+   "regions": [
+    "Thornwild",
+    "The Worldspine"
+   ],
+   "about": "The oldest tree in the Thornwild. It has never lost an argument with an axe.",
+   "parts": [
+    {
+     "id": "arms",
+     "name": "The Thorn Arms",
+     "power": "base:giant_briar_arms",
+     "share": 22
+    },
+    {
+     "id": "bark",
+     "name": "The Old Bark",
+     "power": "base:giant_briar_bark",
+     "share": 28,
+     "plating": 3
+    },
+    {
+     "id": "seeds",
+     "name": "The Seed Crown",
+     "power": "base:giant_briar_seeds",
+     "share": 20
+    }
+   ]
+  },
+  {
+   "id": "colossus",
+   "name": "The Buried Colossus",
+   "regions": [
+    "The Gilded Necropolis"
+   ],
+   "about": "Half of it is still under the ground. The other half is looking at you.",
+   "parts": [
+    {
+     "id": "fist",
+     "name": "The Stone Fist",
+     "power": "base:giant_colossus_fist",
+     "share": 24
+    },
+    {
+     "id": "shield",
+     "name": "The Sunken Shield",
+     "power": "base:giant_colossus_shield",
+     "share": 28,
+     "plating": 3
+    },
+    {
+     "id": "eye",
+     "name": "The Burning Eye",
+     "power": "base:giant_colossus_eye",
+     "share": 18
+    }
+   ]
+  },
+  {
+   "id": "marrowgant",
+   "name": "Marrowgant, Heap of Kings",
+   "regions": [],
+   "about": "Nine buried kings, one body, and no agreement about who rules it.",
+   "parts": [
+    {
+     "id": "hand",
+     "name": "The Grave Hand",
+     "power": "base:giant_marrowgant_hand",
+     "share": 22
+    },
+    {
+     "id": "cage",
+     "name": "The Rib Cage",
+     "power": "base:giant_marrowgant_cage",
+     "share": 24,
+     "plating": 2
+    },
+    {
+     "id": "skull",
+     "name": "The Crowned Skull",
+     "power": "base:giant_marrowgant_skull",
+     "share": 20
+    }
+   ]
+  },
+  {
+   "id": "vorthun",
+   "name": "Vorthun, the Standing Storm",
+   "regions": [],
+   "about": "A storm that liked the look of legs.",
+   "parts": [
+    {
+     "id": "hand",
+     "name": "The Thunder Hand",
+     "power": "base:giant_vorthun_hand",
+     "share": 22
+    },
+    {
+     "id": "cloak",
+     "name": "The Cloud Cloak",
+     "power": "base:giant_vorthun_cloak",
+     "share": 24,
+     "plating": 2
+    },
+    {
+     "id": "eye",
+     "name": "The Storm Eye",
+     "power": "base:giant_vorthun_eye",
+     "share": 20
+    }
+   ]
+  }
+ ]
+}

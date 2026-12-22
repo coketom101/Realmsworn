@@ -40,6 +40,8 @@ extends SceneTree
 # player_ai=passive: your side never plays, attacks or blocks (enemies must still win; tools/balance_loop.py).
 # player_ai=<res:// script> / enemy_script=<res:// script>: that side's AI script (measure an AI change against a frozen
 # copy of src/ai with the other side held still).
+# "giants" turns giant bosses on (src/adventure/giants.gd, the game's default setting); giants=sure puts one on every
+# fitting road. Their battles count as stop type "giant"; "giant <id> met N won W parts P" says how far each was broken.
 # "hunter" turns the map Hunter on (src/adventure/map_hunter.gd, the game's default setting on 3-star roads and
 # harder); hunter=fight also turns on it at the first chance. Prints "hunter caught C early E escaped S" (runs
 # it caught, runs that fought it early, runs it never caught), the stop count where it caught runs and losses to it.
@@ -62,6 +64,7 @@ const Ascent = preload("res://src/adventure/ascent.gd")
 const Grudges = preload("res://src/adventure/grudges.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
+const Giants = preload("res://src/adventure/giants.gd")
 
 func _initialize():
 	var args = OS.get_cmdline_user_args()
@@ -208,6 +211,7 @@ func _initialize():
 	var fast_wins = {}
 	var lost_battles = 0
 	var trials_taken = 0
+	var giant_stats = {}   # giant id -> [met, won, parts broken]
 	var lost_kinds = {}   # stop type -> battles lost there
 	var lost_stops = {}   # "<type>/<stop id>" -> battles lost there
 	var bond_tiers = {}   # "<bond id> <tier>" -> runs that ended with that Deck Bond tier on ("bonds")
@@ -310,6 +314,11 @@ func _initialize():
 				if a.begins_with("grudge="):
 					_add_grudge(run, a.substr(7))
 			run.set_recruiting(args.has("recruit"))   # src/adventure/recruits.gd
+			if args.has("giants") or args.has("giants=sure"):
+				run.set_giants(args.has("giants"))   # giant bosses (src/adventure/giants.gd)
+				if args.has("giants=sure"):
+					run.state["giants"] = true
+					Giants.place(run, true)
 			if args.has("hunter") or args.has("hunter=fight"):
 				run.set_hunter(true)   # the map Hunter (src/adventure/map_hunter.gd)
 			if args.has("noloot"):
@@ -452,6 +461,9 @@ func _initialize():
 							es["powers"] = int(es.get("powers", 0)) + run.state["powers"].size()
 							es["entry"] = float(es.get("entry", 0.0)) + entry_share
 							engage[ek] = es
+						if g.players[1].has("giant"):
+							var gs = giant_stats.get(g.players[1]["giant"]["id"], [0, 0, 0])
+							giant_stats[g.players[1]["giant"]["id"]] = [gs[0] + 1, gs[1] + (1 if g.winner == 0 else 0), gs[2] + int(g.players[1]["giant"]["broken"])]
 						if g.phase != "over":
 							printerr("Battle stalled: seed %d %s" % [seed_value, g.error])
 							run.finish_combat(1, 0)
@@ -623,6 +635,8 @@ func _initialize():
 		print("%s%s%s: won %d/%d%s, average Nexus left on wins %.1f, losses at %s" % [deck, ("" if power == "" else " [%s]" % db.power_levels[power]["name"]), ("" if level <= 1 else " (level %d)" % level) + (" (all stars)" if args.has("stars") else "") + ("" if star_cap < 0 else " (%d stars)" % star_cap), won, runs, (" (secret bosses beaten %d)" % secret_wins) if secret_wins > 0 else "", float(nexus_total) / max(1, won), str(ends)] + ("" if mode_id != "base:mode_endless" else "  average floor %.1f" % (float(floors) / runs)))
 	for vk in variety:
 		print("%s battles %d repeats %d personalities %s" % [vk, variety[vk][0], variety[vk][1], JSON.stringify(variety[vk][2])])
+	for gk in giant_stats:
+		print("giant %s met %d won %d parts %d" % [gk, giant_stats[gk][0], giant_stats[gk][1], giant_stats[gk][2]])
 	if args.has("trials"):
 		print("trials taken %d" % trials_taken)
 	if args.has("rounds"):
@@ -707,7 +721,7 @@ func _passive_action(g, p) -> Dictionary:
 
 # The stop type a battle counts as: grudge stops are elites, counted on their own.
 func _kind_of(n) -> String:
-	return "grudge" if n.has("grudge") else str(n.get("type", "?"))
+	return "grudge" if n.has("grudge") else ("giant" if n.get("enemy", {}).has("giant") else str(n.get("type", "?")))
 
 # grudge=elite|boss|home[:wins]: one of this road's own elites (or its final boss) comes back as a grudge foe.
 func _add_grudge(run, spec: String):

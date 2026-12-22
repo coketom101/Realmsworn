@@ -44,6 +44,8 @@ static func candidate(run, n) -> Dictionary:
 		return {}
 	if n.get("hunter", false):   # the map Hunter comes back on every hard road anyway (src/adventure/map_hunter.gd)
 		return {}
+	if n.get("enemy", {}).has("giant"):   # a giant (src/adventure/giants.gd) stays on its road: it is too big to follow you home
+		return {}
 	var g = n.get("grudge", {})
 	if typeof(g) == TYPE_DICTIONARY and not g.is_empty():   # the grudge stop itself beat you again: it grows
 		return {"key": str(g["key"]), "power": stolen_power(run.db, run.state, g.get("stolen", []))}

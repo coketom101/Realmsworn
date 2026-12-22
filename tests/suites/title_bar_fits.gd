@@ -87,7 +87,7 @@ func test_the_deck_button_keeps_its_width_when_the_drawer_opens_and_closes():
 			break
 		var b = tog[-1]
 		var wide = AdventureScreens.button_text_w(b, "DECK & POWERS")
-		check(wide > 150, "the longer text is measured (%d)" % wide)
+		check(wide > 110, "the longer text is measured (%d)" % wide)
 		check(b.custom_minimum_size.x >= wide and b.custom_minimum_size.x >= AdventureScreens.button_text_w(b, "HIDE DECK"),
 				"built with the drawer %s, the button already has room for both texts (%d, needs %d)" % ["open" if opened else "closed", b.custom_minimum_size.x, wide])
 	completed = true

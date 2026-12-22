@@ -29,8 +29,10 @@ static func effect_text(state, level: int) -> String:
 # "30% more Nexus and a guard on the board" ("" while quiet).
 static func extras_text(state, level: int) -> String:
 	var bits = []
-	if Heist.percent_at(state, level) > 0:
-		bits.append("%d%% more Nexus" % Heist.percent_at(state, level))
+	if Heist.percent_at(level) > 0:
+		bits.append("%d%% more Nexus" % Heist.percent_at(level))
+	if Heist.power_at(state, level) > 0:
+		bits.append("%d%% stronger units" % Heist.power_at(state, level))
 	var s = Heist.stage_at(level)
 	if int(s["guard"]) > 0:
 		bits.append("a guard on the board" if int(s["guard"]) == 1 else "%d guards on the board" % int(s["guard"]))

@@ -8,7 +8,7 @@ extends RefCounted
 # Rules only, no UI (that is src/ui/heist_ui.gd). Numbers, loot and jobs: assets/heists/heists.json; the modes that use
 # them: content/base/modes/heists.json (kind "heist"). Everything rolled comes from the run's seed, so a run code
 # replays the same job and the same loot. Everything of a run lives in state["heist"] = {"alarm", "bag": [{"id", "depth",
-# "pays", ("relic")}], "loot" (the mode's worth multiplier), ("nexus_per": its own % of Nexus per alarm point), "job", ("rise": what the last win added, with the reasons)}.
+# "pays", ("relic")}], "loot" (the mode's worth multiplier), ("power_per": stronger enemies too, % per alarm point), "job", ("rise": what the last win added, with the reasons)}.
 # AdventureRun asks: cast (a run starts), on_win, percent/dress_enemy (encounter_config), offer/take (its "haul" reward),
 # leave (enter the way out), xp_share. Progression.apply_run asks settle, which pays the bag or empties it.
 const RunStory = preload("res://src/progression/run_story.gd")
@@ -86,8 +86,8 @@ static func cast(run) -> void:
 	var g = run.state.get("generated", {})
 	if str(run.state.get("mode", "")) == KIND and typeof(g) == TYPE_DICTIONARY and typeof(g.get("heist")) == TYPE_DICTIONARY:
 		run.state["heist"] = {"alarm": 0, "bag": [], "job": str(g["heist"].get("job", "")), "loot": float(g["heist"].get("loot", 1.0))}
-		if g["heist"].has("nexus_per"):   # a mode whose alarm bites harder
-			run.state["heist"]["nexus_per"] = int(g["heist"]["nexus_per"])
+		if g["heist"].has("power_per"):
+			run.state["heist"]["power_per"] = int(g["heist"]["power_per"])
 
 static func alarm(state) -> int:
 	return int(state.get("heist", {}).get("alarm", 0))
@@ -109,11 +109,15 @@ static func quiet(state) -> bool:
 	return alarm(state) <= int(data()["alarm"]["quiet_to"])
 
 # Percent more Nexus every enemy still ahead starts with.
-static func percent_at(state, level) -> int:
-	return max(0, int(level) - int(data()["alarm"]["quiet_to"])) * int(state["heist"].get("nexus_per", data()["alarm"]["nexus_per"]))
+static func percent_at(level) -> int:
+	return max(0, int(level) - int(data()["alarm"]["quiet_to"])) * int(data()["alarm"]["nexus_per"])
+
+# How much stronger their units and effects are, in a mode whose alarm bites harder (its "power_per").
+static func power_at(state, level) -> int:
+	return max(0, int(level) - int(data()["alarm"]["quiet_to"])) * int(state["heist"].get("power_per", 0))
 
 static func percent(state) -> int:
-	return percent_at(state, alarm(state)) if on(state) else 0
+	return percent_at(alarm(state)) if on(state) else 0
 
 static func _raise(state, by) -> void:
 	state["heist"]["alarm"] = clamp(alarm(state) + int(by), 0, alarm_max())
@@ -125,6 +129,12 @@ static func dress_enemy(run, enemy) -> void:
 	var s = stage(run.state)
 	if int(s["gems"]) > 0:
 		enemy["gems"] = min(10, int(enemy.get("gems", 1)) + int(s["gems"]))
+	var pct = power_at(run.state, alarm(run.state))
+	if pct > 0:
+		var pm = enemy.get("power_mult", {"unit_stats": 1.0, "champion_stats": 1.0, "effects": 1.0}).duplicate()
+		for k in ["unit_stats", "champion_stats", "effects"]:
+			pm[k] = float(pm.get(k, 1.0)) * (1.0 + pct / 100.0)
+		enemy["power_mult"] = pm
 	for i in range(int(s["guard"])):
 		var g = guard_card(run.db, enemy, "%d|%s|%d" % [int(run.state.get("seed", 0)), run.state.get("node", ""), i])
 		if g != "":

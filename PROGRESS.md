@@ -5822,6 +5822,7 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
 - A last stand you win is a scene of its own in the end page's story (RunStory.KINDS "last_stand") and earns "the Unbroken".
 - Shots: last_stand, last_stand_falls; film `last_stand` in tools/anim_frames.gd; `laststand` in tools/battle_fit_check.gd,
   simulate_adventure.gd and balance_sweep.py. Numbers in docs/balance/last_stand_2026-12-22.md. Tests: tests/suites/last_stand.gd.
+
 ## Heist runs (2026-12-22, thread "Add a heist mode with alarms"; Thomas: "ok do all of them then")
 - Two new modes under Play > Modes: Midnight Heist (after 1 adventure won) and Grand Heist (after 3; loot worth 1.8x, an
   alarm that bites harder). A job is a short map (about nine stops) in one of nine places, with a vault near its end.
@@ -5829,7 +5830,8 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
   that adds 2 and pays most. Deeper pieces pay more; the vault pays best. Fights add 1, elites and the vault 2, a fight of seven
   rounds or more 1 on top.
 - The alarm makes the enemies ahead stronger: quiet (0-2), suspicious (3-5), searching (6-9: a guard on the board) and
-  lockdown (10-15: two guards, two more mana gems), and every point past 2 adds 9% to their Nexus (14% in the Grand Heist).
+  lockdown (10-15: two guards, two more mana gems), and every point past 2 adds 9% to their Nexus (in the Grand Heist
+  their units and effects also get 3% stronger per point).
 - From the second win on RUN FOR IT is on the map. While it is quiet you slip out without a fight; later the captain of
   the guard waits at the way out. Out with the bag: all of it is paid. Beaten for good: the bag is gone (experience and
   relics found on the way stay). Using a revive drops the dearest piece.

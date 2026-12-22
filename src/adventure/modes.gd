@@ -129,8 +129,8 @@ func build(mode_id, now, random_seed):
 		adv["ladder"] = {"key": key, "rung": rung}
 	if kind == Heist.KIND:
 		adv["heist"] = {"job": Heist.job_of(seed_value)["id"], "loot": float(m.get("loot", 1.0))}
-		if m.has("nexus_per"):
-			adv["heist"]["nexus_per"] = int(m["nexus_per"])
+		if m.has("power_per"):
+			adv["heist"]["power_per"] = int(m["power_per"])
 	# Rules that every run of this mode has, then the twists the seed picked.
 	_apply_rules(adv, m)
 	if kind == "ladder":

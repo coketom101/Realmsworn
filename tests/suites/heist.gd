@@ -320,3 +320,18 @@ func test_the_camp_the_shop_and_the_battle():
 	check(_find(ui, "AlarmChip").text.contains("LOUD"), "and warns when the fight gets loud")
 	ui.free()
 	completed = true
+
+func test_the_grand_heist_bites_harder():
+	var run = _run(5, "base:mode_grand_heist")
+	_to_battle(run)
+	var calm = run.encounter_config()["enemy"]
+	run.state["heist"]["alarm"] = 12
+	var loud = run.encounter_config()["enemy"]
+	var per = int(db.modes["base:mode_grand_heist"]["power_per"])
+	check(is_equal_approx(float(loud["power_mult"]["unit_stats"]), float(calm.get("power_mult", {}).get("unit_stats", 1.0)) * (1.0 + per / 10.0)), "ten points past quiet: stronger units")
+	check(HeistUI.effect_text(run.state, 12).contains("%d%% stronger units" % (per * 10)), "and the meter says so: " + HeistUI.effect_text(run.state, 12))
+	run = _run()
+	_to_battle(run)
+	run.state["heist"]["alarm"] = 12
+	check(not HeistUI.effect_text(run.state, 12).contains("stronger"), "not in the Midnight Heist")
+	completed = true

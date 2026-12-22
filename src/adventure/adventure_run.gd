@@ -1095,6 +1095,10 @@ func encounter_config():
 	# Percent mutators (Ascent levels): the enemy's whole Nexus, then its unit/champion stats and effect numbers.
 	var nexus_pct = int(mut.get("enemy_nexus_percent", 0))
 	var answer = heroics_answer()   # tougher enemies where you have an Ultimate and chains
+	if not (typeof(fight) == TYPE_DICTIONARY and fight.has("enemy")):   # softer ones on living ground for a new champion
+		var ease = LivingGround.ease(self, n)
+		for k in answer:
+			answer[k] = int(round((100.0 + answer[k]) * (100.0 - ease[k]) / 100.0)) - 100
 	if answer["nexus"] != 0:
 		nexus_pct = int(round((1.0 + nexus_pct / 100.0) * (1.0 + answer["nexus"] / 100.0) * 100.0)) - 100
 	if nexus_pct != 0:

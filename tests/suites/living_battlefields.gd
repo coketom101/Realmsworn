@@ -211,8 +211,14 @@ func test_about_a_quarter_of_battle_stops():
 				rolled += 1
 				check(id == run.battlefield_for(n), "the same stop always rolls the same")
 				check(run.portent_for(n) == "", "never together with a portent")
+				check(n["type"] != "boss", "the bosses of a 1-star road keep plain ground")
 	var share = float(rolled) / max(1, battles)
 	check(share > 0.15 and share < 0.38, "about a quarter (%d of %d)" % [rolled, battles])
+	var bosses = 0
+	for s in range(1, 13):
+		var hard = _run(s, true, "base:adv_crown_of_ash")
+		bosses += _battles(hard).filter(func(n): return n["type"] == "boss" and hard.battlefield_for(n) != "").size()
+	check(bosses > 0, "harder roads have bosses on living ground (%d)" % bosses)
 	var guided = _run(3)
 	guided.state["guided"] = {}
 	check(_battles(guided).all(func(n): return guided.battlefield_for(n) == ""), "guided runs have none")
@@ -263,6 +269,28 @@ func test_battle_config_and_save():
 		completed = true
 		return
 	check(false, "some first battle has living ground")
+	completed = true
+
+# Bigger units gain most from living ground, so a new champion's enemies there are softer until its powers count.
+func test_new_champions_meet_softer_enemies():
+	var run = _run(4)
+	var n = _battles(run)[0]
+	n["enemy"]["battlefield"] = "wildfire"
+	run.state["powers"] = []
+	run.state.erase("start_powers")
+	check(LivingGround.ease(run, n) == LivingGround.EASE, "all of it with no powers yet")
+	run.state["node"] = n["id"]
+	run.state["status"] = "combat"
+	var soft = run.encounter_config()["enemy"]
+	n["enemy"]["battlefield"] = "none"
+	check(LivingGround.ease(run, n) == {"nexus": 0, "power": 0}, "nothing on plain ground")
+	var plain = run.encounter_config()["enemy"]
+	check(soft["nexus"] < plain["nexus"], "a smaller Nexus (%d, plain %d)" % [soft["nexus"], plain["nexus"]])
+	check(float(soft.get("power_mult", {}).get("unit_stats", 1.0)) < float(plain.get("power_mult", {}).get("unit_stats", 1.0)), "and smaller units")
+	n["enemy"]["battlefield"] = "wildfire"
+	run.state["start_powers"] = 12
+	run.state["powers"] = range(12).map(func(i): return "x%d" % i)
+	check(LivingGround.ease(run, n) == {"nexus": 0, "power": 0}, "none left for a strong champion")
 	completed = true
 
 func test_run_codes_carry_it():

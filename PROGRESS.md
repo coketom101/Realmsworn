@@ -5771,3 +5771,19 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
   tools/frame_check.gd, median frame): battle 144 / 145 ms and 155 / 158 ms (new / main), card library 113 / 109 ms, 3-12% fewer
   draw calls, 6-8 MB more picture memory. tools/battle_board_perf.gd (OpenGL): PC 109 / 108 ms, phone 170 / 165 ms.
 - Shots: tools/card_frames_sheet.gd (`only=`, `w=`, `page=`). Tests: tests/suites/card_frame_regions.gd, tests/test_card_frames.py.
+
+## Living battlefields (2026-12-22, thread "Add living battlefields to lanes"; Thomas: "give me those features as well")
+- In about a quarter of adventure battles the table is three lanes and the ground in them is alive: Burning (both sides
+  strike half again as hard, whoever stands after the fight burns for 1), Frozen (strikes halved, the fight breaks the
+  ice and the lane floods next round) or Flooded (leftover damage flows on to the Nexus). Thirteen patterns, most tied
+  to regions; the board always shows what each lane becomes next round.
+- You choose the lane: drag an attacker into it, or pick the unit and tap the lane. The AI (yours in sims, the enemy in
+  the game) picks lanes and blocks with the ground in its sums.
+- Never together with a Portent, in the guided adventure, in event fights, against the Hunter or at the bosses of
+  1- and 2-star roads. Rules src/engine/battlefield.gd, the roll src/adventure/living_ground.gd, the look
+  src/ui/battlefield_view.gd.
+- Pictures are crops of paintings the game already had, so no art money was spent. Idle frame time with the ground on
+  screen is the same as without it (tools/battle_board_perf.gd, 1920x1080, about 58 ms on the cloud's CPU renderer).
+- Setting Settings > Gameplay "Living battlefields" (on). Run codes carry it (RunCode.FLAGS). Sims take `ground`.
+- Shots: ground_map, ground_preview, ground_battle, ground_attack, ground_full, ground_block. Tests:
+  tests/suites/living_battlefields.gd, tests/test_battlefields.py; battle_fit_check and drag_check take `ground`.

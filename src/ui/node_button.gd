@@ -33,6 +33,7 @@ const GIANT_COLOR = Color("#ff9a5a")
 var claimed = false   # the road rival took this stop (src/adventure/road_rival.gd): a blue pennant on the orb
 const CLAIMED_COLOR = Color("#4f7dff")
 var caption_above = false   # the caption goes over the orb (stars in the upper half of the constellation)
+var asleep = Color(0.6, 0.6, 0.68)   # the light on the picture while locked (the constellation's stars are darker)
 var selected = false        # a white ring: the star whose details are showing
 
 func setup(glyph_name, node_state, caption_text, sub_text = "", r = 24.0):
@@ -49,6 +50,15 @@ func setup(glyph_name, node_state, caption_text, sub_text = "", r = 24.0):
 	mouse_entered.connect(queue_redraw)
 	mouse_exited.connect(queue_redraw)
 	return self
+
+# Another size for the orb (the constellation's stars grow with the window).
+func set_radius(r):
+	if is_equal_approx(r, radius):
+		return
+	radius = r
+	custom_minimum_size = Vector2(max(r * 2 + 70, 120), r * 2 + 44)
+	size = custom_minimum_size
+	queue_redraw()
 
 func center():
 	if caption_above:
@@ -195,7 +205,7 @@ func _picture_disc(c, r):
 		var d = Vector2(cos(ang), sin(ang))
 		pts.append(c + d * r)
 		uvs.append(Vector2(0.5, 0.5) + d * 0.5)
-	var tint = Color.WHITE if state == "done" else (Color(0.85, 0.85, 0.9) if state == "open" else Color(0.6, 0.6, 0.68))
+	var tint = Color.WHITE if state == "done" else (Color(0.85, 0.85, 0.9) if state == "open" else asleep)
 	var cols = PackedColorArray()
 	cols.resize(pts.size())
 	cols.fill(tint)

@@ -117,6 +117,7 @@ func test_champion_page_hero_banner():
 		"the sections are tabs and the champion's painting stands beside them")
 	var card = ui.screen_root.find_child("ChampionCard", true, false)
 	check(card != null, "a press on the painting opens the champion card")
+	ui.menus._on_champion_tab("base:champ_veyra", "gameplan")   # (it opens on the showroom, which has no panel)
 	check(ui.screen_root.find_child("ChampionTabBody", true, false) != null, "the section body sits on a glass panel")
 	ui.menus.show_champions()
 	check(ui.screen_root.find_child("RosterPanel", true, false) != null, "the roster is its own full page")

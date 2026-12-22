@@ -401,7 +401,7 @@ func _champion_chip(area):
 
 func open_champion_page():
 	menus.champion_back = show
-	menus.champion_tab = "gameplan"
+	menus.champion_tab = "showroom"
 	menus.show_champions(champ)
 
 func swap_champion():

@@ -3,6 +3,7 @@ extends RefCounted
 # prestige (badges, portraits, the prestige confirm). Split out of src/ui/menu_screens.gd (refactor, 2026-12-11);
 # MenuScreens loads it on first use and forwards its public calls here. `host` is the MenuScreens, `ui` the running
 # main.gd; MenuScreens' constants and inner classes are read as Host.<NAME>.
+const ChampionMark = preload("res://src/ui/champion_mark.gd")
 const Host = preload("res://src/ui/menu_screens.gd")
 const CardRefs = preload("res://src/ui/card_refs.gd")
 const StatIcon = preload("res://src/ui/stat_icon.gd")
@@ -11,8 +12,15 @@ var ui
 var host:
 	get: return ui.menus
 
+var sky = null   # the star chart on the page now
+
+func _moves() -> bool:
+	return ui.is_inside_tree() and ui.effects_level() != "off" and not Host.UITheme.reduced_motion
+
 func _init(screens):
 	ui = screens.ui
+
+const STAR_ASLEEP = Color(0.36, 0.4, 0.58)   # a star's picture before it is lit
 
 func show_constellation(champ_id, back_to = null):
 	if back_to != null or ui.screen != "constellation":
@@ -83,7 +91,9 @@ func show_constellation(champ_id, back_to = null):
 		for n in nodes:
 			node_tiers[n["id"]] = host.prog().node_tier(champ_id, const_id, n["id"])
 		chart.set_prestige(node_tiers, ptier)
+	chart.set_mood(ChampionMark.colour(c["card"]), _moves())
 	cols.add_child(chart)
+	sky = chart
 	# the star details: picture, words, cost and the unlock button
 	var detail_panel = PanelContainer.new()
 	detail_panel.name = "StarDetails"
@@ -122,6 +132,7 @@ func show_constellation(champ_id, back_to = null):
 		b.name = "Star_" + str(n["id"])
 		b.set_meta("ref_source", n)   # its power's (or bonus star's) cards and keywords beside it (ref_peek.gd)
 		b.picture = star_picture(n)
+		b.asleep = STAR_ASLEEP
 		b.selected = n["id"] == chosen
 		b.pressed.connect(_on_star.bind(champ_id, const_id, n["id"]))
 		b.mouse_entered.connect(_fill_star_details.bind(box, champ_id, const_id, n, false))
@@ -519,11 +530,31 @@ func _unlock_star(champ_id, const_id, node_id):
 	if why == "":
 		host.prog().unlock_node(const_id, node_id)
 		ui.saves.save(ui.PROFILE, ui.profile)
-		ui.sfx("star")
-		ui.message = "Unlocked " + host.prog().const_node(const_id, node_id)["name"] + "."
+		if not _moves():   # (with effects on, its name crosses the sky as it bursts)
+			ui.message = "Unlocked " + host.prog().const_node(const_id, node_id)["name"] + "."
 		host.star_selected.erase(champ_id)   # move on to the next star you can take
-		Host.MenuFx.star_unlocked(ui, node_id)
 	show_constellation(champ_id)
+	if why == "":
+		_light_up(const_id, node_id)
+
+# The star lights on the page that now shows it lit: its light gathers, then it bursts with its name over the sky.
+func _light_up(const_id, node_id):
+	var chart = sky if is_instance_valid(sky) else null
+	var n = host.prog().const_node(const_id, node_id)
+	var star = int(n.get("star", 0)) if str(n.get("kind", "")) == "star" else 0
+	var last = star > 0 and chart != null and chart.lit_stars >= chart.star_max
+	if chart == null or not chart.live:
+		ui.sfx("star")
+		Host.MenuFx.star_unlocked(ui, node_id)
+		return
+	await ui.get_tree().process_frame   # (the page lays itself out first)
+	if not is_instance_valid(chart) or not chart.is_inside_tree():
+		return
+	ui.sfx("select")
+	chart.ignite(node_id, func():
+		ui.sfx("fanfare" if last else "star")
+		var at = chart.get_global_transform() * chart.orb_point(node_id)
+		Host.MenuFx.star_burst(ui, at, n, star, last, chart.tone, chart.get_global_rect()))
 
 func _on_variant(index, champ_id, pick):
 	host.prog().set_active_constellation(champ_id, pick.get_item_metadata(index))

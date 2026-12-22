@@ -237,6 +237,14 @@ static func strip_tab(b, on, kid = false):
 			st.content_margin_right = 8
 			b.add_theme_stylebox_override(name, st)
 
+# Less air beside the words, for a strip with many tabs (the champion page's eight on an upright phone).
+static func slim(b):
+	for name in ["normal", "pressed", "focus", "disabled", "hover", "hover_pressed"]:
+		var st = b.get_theme_stylebox(name)
+		if st is StyleBoxFlat:
+			st.content_margin_left = 3
+			st.content_margin_right = 3
+
 # A strip's buttons are as wide as their words (a row in a sideways strip never trims them).
 static func strip_button(b):
 	b.clip_text = false

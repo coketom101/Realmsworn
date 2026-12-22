@@ -1057,7 +1057,8 @@ func _goal_value(c, p):
 
 func _score_play(c, p, info, target, targets = []):
 	# Bribe: the card is scored as if its gold is paid whenever the purse can pay it (that is how it will be played).
-	var paid = c.players[p].get("bribed", false)
+	# (thinking leaves the battle as it was, down to a key it did not have)
+	var paid = c.players[p].get("bribed")
 	c.players[p]["bribed"] = info.has("bribe") and SmallLands.purse(c, p) >= int(info["bribe"])
 	var v = _score_play_raw(c, p, info, target, targets)
 	# Tumble: once now and once more with the next card; the card before it tumbles too when this one lands.
@@ -1066,7 +1067,10 @@ func _score_play(c, p, info, target, targets = []):
 	var line = c.players[p].get("line", [])
 	if not line.is_empty() and c.card(line[-1]).has("tumble"):
 		v += 0.8 * _score_list(c, p, c.card(line[-1])["tumble"], -1)
-	c.players[p]["bribed"] = paid
+	if paid == null:
+		c.players[p].erase("bribed")
+	else:
+		c.players[p]["bribed"] = paid
 	# Din: a card that would wake the Wyrm on you costs Nexus health and your two strongest units' attack.
 	if c.din_wakes(info["id"]):
 		v -= 8.0

@@ -4416,30 +4416,33 @@
 			"id": "puzzle_base_champ_liesl",
 			"champion": "base:champ_liesl",
 			"name": "Liesl Vantorre: Open the Gate",
-			"seed": 1005,
+			"seed": 1008,
 			"rules": 7,
 			"player": {
-				"gems": 9,
+				"gems": 8,
 				"spell_mana": 1,
 				"nexus": 10,
 				"board": [
+					"base:liesl",
 					"base:pattern_apprentice",
-					"base:chief_artificer"
+					"base:echo_novice",
+					"base:tinker_apprentice"
 				],
 				"hand": [
-					"base:liesl",
 					"base:unravel_and_reweave",
+					"base:dream_weft",
+					"base:chain_spark",
 					"base:loose_thread",
-					"base:echo_novice"
+					"base:vermin_swarm_engine"
 				],
 				"cards": []
 			},
 			"enemy": {
 				"gems": 1,
-				"nexus": 13,
+				"nexus": 24,
 				"board": [
-					"base:tavern_brawler",
-					"base:undying_watchman"
+					"base:smoke_reader",
+					"base:rimeborn_shieldwall"
 				],
 				"cards": [
 					"base:blood_arena_titan",
@@ -4455,17 +4458,8 @@
 				{
 					"type": "play",
 					"player": 0,
-					"index": 1
-				},
-				{
-					"type": "choose",
-					"player": 0,
-					"index": 2
-				},
-				{
-					"type": "play",
-					"player": 0,
-					"index": 2
+					"index": 2,
+					"target": 1
 				},
 				{
 					"type": "play",
@@ -4476,6 +4470,38 @@
 					"type": "choose",
 					"player": 0,
 					"index": 2
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 3,
+					"target": 2
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 4
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 3,
+					"target": 5
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 0
+				},
+				{
+					"type": "choose",
+					"player": 0,
+					"index": 1
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 0
 				},
 				{
 					"type": "attack",
@@ -4488,40 +4514,12 @@
 							"attacker": 2
 						},
 						{
-							"attacker": 5
+							"attacker": 3
 						},
 						{
-							"attacker": 6
+							"attacker": 4
 						}
 					]
-				},
-				{
-					"type": "play",
-					"player": 0,
-					"index": 4,
-					"target": 2
-				},
-				{
-					"type": "play",
-					"player": 0,
-					"index": 1,
-					"target": 5
-				},
-				{
-					"type": "play",
-					"player": 0,
-					"index": 2,
-					"target": 6
-				},
-				{
-					"type": "play",
-					"player": 0,
-					"index": 0
-				},
-				{
-					"type": "play",
-					"player": 0,
-					"index": 0
 				},
 				{
 					"type": "pass",
@@ -4529,17 +4527,16 @@
 				}
 			],
 			"steps": [
+				"Play Chain Spark on your Liesl Vantorre",
 				"Play Unravel and Reweave",
-				"Choose Adaptive Instinct",
-				"Play Echo Novice",
-				"Play Liesl Vantorre",
-				"Choose Wound for Wound",
-				"Attack with Pattern Apprentice, Chief Artificer, Echo Novice, Liesl Vantorre",
-				"Play Wound for Wound on your Chief Artificer",
-				"Play Adaptive Instinct on your Echo Novice",
-				"Play Spark on your Liesl Vantorre",
+				"Choose Hidden Blades",
+				"Play Spark on your Pattern Apprentice",
 				"Play Loose Thread",
+				"Play Hidden Blades on the enemy's Smoke Reader",
+				"Play Dream Weft",
+				"Choose Mirrorblade Initiate",
 				"Play Loose Thread",
+				"Attack with Liesl Vantorre, Pattern Apprentice, Echo Novice, Tinker Apprentice",
 				"Pass to let it resolve"
 			]
 		},
@@ -16202,27 +16199,30 @@
 			"id": "puzzle_expansion1_champ_ambrel",
 			"champion": "expansion1:champ_ambrel",
 			"name": "Curator Ambrel Quist: One Clean Swing",
-			"seed": 1004,
+			"seed": 1003,
 			"rules": 7,
 			"player": {
 				"gems": 8,
 				"spell_mana": 2,
 				"nexus": 10,
 				"board": [
-					"expansion1:ambrel"
+					"expansion1:clockwork_docent",
+					"base:grand_inventor_hall"
 				],
 				"hand": [
+					"expansion1:ambrel",
 					"expansion1:acquisition",
-					"expansion1:appraisal",
-					"expansion1:catalogue"
+					"expansion1:travelling_exhibit",
+					"expansion1:gallery_guard",
+					"expansion1:museum_automaton"
 				],
 				"cards": []
 			},
 			"enemy": {
 				"gems": 1,
-				"nexus": 7,
+				"nexus": 10,
 				"board": [
-					"base:star_chart_sibyl"
+					"base:novice_stargazer"
 				],
 				"cards": [
 					"base:blood_arena_titan",
@@ -16236,14 +16236,14 @@
 			"difficulty": 3,
 			"solution": [
 				{
-					"type": "choose",
+					"type": "play",
 					"player": 0,
-					"index": 1
+					"index": 0
 				},
 				{
 					"type": "play",
 					"player": 0,
-					"index": 0
+					"index": 1
 				},
 				{
 					"type": "choose",
@@ -16253,56 +16253,30 @@
 				{
 					"type": "choose",
 					"player": 0,
-					"index": 1
+					"index": 2
 				},
 				{
 					"type": "play",
 					"player": 0,
-					"index": 1
-				},
-				{
-					"type": "choose",
-					"player": 0,
-					"index": 0
-				},
-				{
-					"type": "play",
-					"player": 0,
-					"index": 4,
-					"target": 2
-				},
-				{
-					"type": "play",
-					"player": 0,
-					"index": 1
+					"index": 4
 				},
 				{
 					"type": "attack",
 					"player": 0,
 					"attackers": [
 						{
-							"attacker": 3
+							"attacker": 5
 						},
 						{
 							"attacker": 1
+						},
+						{
+							"attacker": 2
+						},
+						{
+							"attacker": 4
 						}
 					]
-				},
-				{
-					"type": "play",
-					"player": 0,
-					"index": 0
-				},
-				{
-					"type": "choose",
-					"player": 0,
-					"index": 0
-				},
-				{
-					"type": "play",
-					"player": 0,
-					"index": 2,
-					"target": 1
 				},
 				{
 					"type": "pass",
@@ -16310,18 +16284,12 @@
 				}
 			],
 			"steps": [
-				"Choose Tax Collector",
-				"Play Acquisition",
-				"Choose Dew Sprite",
-				"Choose Key-Turner",
-				"Play Catalogue",
-				"Choose Quarantine",
-				"Play Quarantine on the enemy's Star-Chart Sibyl",
-				"Play Tax Collector",
-				"Attack with Tax Collector, Curator Ambrel Quist",
-				"Play Appraisal",
-				"Choose Stir the Vat",
-				"Play Stir the Vat on your Curator Ambrel Quist",
+				"Play Curator Ambrel Quist",
+				"Play Travelling Exhibit",
+				"Choose Drum Skald",
+				"Choose Dust Rider",
+				"Play Dust Rider",
+				"Attack with Dust Rider, Clockwork Docent, Master of the Grand Hall, Curator Ambrel Quist",
 				"Pass to let it resolve"
 			]
 		},

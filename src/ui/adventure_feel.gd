@@ -3,6 +3,7 @@ extends RefCounted
 # screen with your champion's portrait standing on the road, tapping a battle shows who waits there before you go,
 # and the run panel (details, powers, deck) waits behind a DECK button instead of always taking a third of the
 # screen. All drawn in code, our own design. The pure parts are tested (tests/suites/poc_adventure_feel.gd).
+const Gilded = preload("res://src/adventure/gilded.gd")   # golden foes
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
@@ -264,6 +265,14 @@ static func stop_preview(screens, n, can_go) -> Control:
 	UITheme.heading(title, 26, UITheme.GOLD_BRIGHT, 2, 800)
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	inside.add_child(title)
+	if Gilded.is_golden(screens.run(), n):   # a golden foe (src/adventure/gilded.gd)
+		var gold = Label.new()
+		gold.name = "StopGolden"
+		gold.text = Gilded.golden_text()
+		gold.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		gold.add_theme_font_size_override("font_size", UITheme.fs(15))
+		gold.add_theme_color_override("font_color", Color("#ffd264"))
+		inside.add_child(gold)
 	# the stakes at a glance (UI pass 55, from the engagement thread: a route choice must read before you pick it):
 	# how hard this fight is against a plain one, and what a win pays
 	var st = stakes(screens.run(), n, screens.ui.heroics_on())

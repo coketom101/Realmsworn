@@ -21,6 +21,12 @@
      "look": {"body": "#14161c", "glow": "#3c4660", "frame": "#cfd8e8", "sigil": "sun", "lattice": "grid"}},
     {"id": "back_summit", "slot": "card_back", "name": "Summit Crown", "text": "Black and white gold under a crown: you won at Ascent 20, the top of the climb.", "unlock": {"achievement": "base:q_a_ascent20"},
      "look": {"body": "#08080c", "glow": "#2c2c3c", "frame": "#fff2c0", "sigil": "crown", "lattice": "rings"}},
+    {"id": "back_gilded_leaf", "slot": "card_back", "name": "Gold Leaf", "text": "Warm gold leaf over dark umber: you filled a page of the Gilded Collection.", "unlock": {"gilded_pages": 1},
+     "look": {"body": "#1a1006", "glow": "#6a4614", "frame": "#ffd66a", "sigil": "leaf", "lattice": "dots"}},
+    {"id": "back_gilded_star", "slot": "card_back", "name": "Foil Star", "text": "A bright foil star on black: three pages of the Gilded Collection filled.", "unlock": {"gilded_pages": 3},
+     "look": {"body": "#0a0804", "glow": "#7a5a18", "frame": "#fff0a8", "sigil": "star", "lattice": "rings"}},
+    {"id": "back_gilded_folio", "slot": "card_back", "name": "Gilded Folio", "text": "Burnished gold edged like a treasured book: six pages of the Gilded Collection filled.", "unlock": {"gilded_pages": 6},
+     "look": {"body": "#241606", "glow": "#9a6a1c", "frame": "#ffe08a", "sigil": "rune", "lattice": "grid"}},
 
     {"id": "board_night", "slot": "board", "name": "Night Table", "text": "The classic table under a midnight sky.", "unlock": {"default": true},
      "look": {"back_bg": "#080d24", "lane_bg": "#05081a", "mine": "#7387f2", "foe": "#b3668c", "line": "#c8d6ff"}},

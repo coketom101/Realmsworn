@@ -26,7 +26,7 @@ const SCENARIOS = ["menu", "home_fresh", "create", "notices", "champions", "cham
 	"tournament_rr", "sandbox_setup", "relic_builds", "map", "map_crown", "random_map", "reward", "item_reward",
 	"support_reward", "midboss_reward", "shop", "event", "support_pick", "revive", "draft", "double_pick",
 	"adventure_end", "guided_map", "guided_offer", "guided_reward", "replay", "mulligan", "combat", "choice",
-	"victory"]
+	"victory", "gilded", "gilded_empty", "gilded_reward", "gilded_shop", "golden_map", "golden_preview", "golden_combat", "golden_fled"]
 
 # Late-run adventure screens ("heavy"): each starts from the map scenario's run, made heavy by _heavy().
 const HEAVY = ["heavy_map", "heavy_card", "heavy_power", "heavy_relic", "heavy_item", "heavy_upgrade", "heavy_champion",

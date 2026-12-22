@@ -9,11 +9,13 @@ extends RefCounted
 #   {"achievement": "<quest id>"}         owned once that achievement is done (claimed or not)
 #   {"legend_level": n}                  owned from that Legend level
 #   {"treats": n}                        adopted on the Pets page for n Pet Treats (pets only; adopt())
+#   {"gilded_pages": n}                  owned once n pages of the Gilded Collection are filled (gilded_book.gd)
 # What you wear lives in profile["cosmetics"] = {"equipped": {slot: id}, "seen": [ids shown as owned],
 # "adopted": [pets adopted with treats], "champions": {champion id: {slot: id}}}.
 # Looks per champion (Thomas, 2026-12-08): a champion may wear its own card back, board, Nexus style and pet (the
 # champion page's Looks section). `champion` names the champion the game is showing now (main sets it from the adventure
 # run); equipped()/look() use that champion's own choice when it has one and it is still owned, else your usual one.
+const GildedBook = preload("res://src/progression/gilded_book.gd")
 const TREATS = "pet_treats"
 const FILE = "res://assets/cosmetics/cosmetics.json"
 const SLOTS = ["card_back", "board", "nexus", "pet"]
@@ -72,8 +74,8 @@ static func check(list, all_quests = null) -> Array:
 		if typeof(e.get("look")) != TYPE_DICTIONARY or e["look"].is_empty():
 			out.append("%s: no look" % id)
 		var u = e.get("unlock", {})
-		if typeof(u) != TYPE_DICTIONARY or not (u.has("default") or u.has("achievement") or u.has("legend_level") or u.has("treats")):
-			out.append("%s: unlock must be default, achievement, legend_level or treats" % id)
+		if typeof(u) != TYPE_DICTIONARY or not (u.has("default") or u.has("achievement") or u.has("legend_level") or u.has("treats") or u.has("gilded_pages")):
+			out.append("%s: unlock must be default, achievement, legend_level, treats or gilded_pages" % id)
 		elif u.has("treats") and (str(e.get("slot", "")) != "pet" or int(u["treats"]) <= 0):
 			out.append("%s: only pets are adopted with treats, for a price above 0" % id)
 		elif u.get("default", false):
@@ -117,6 +119,8 @@ func is_owned(id) -> bool:
 		return true
 	if u.has("treats"):
 		return profile["cosmetics"]["adopted"].has(id)
+	if u.has("gilded_pages"):
+		return GildedBook.pages_done(profile) >= int(u["gilded_pages"])
 	if goals == null:
 		return false
 	if u.has("achievement"):
@@ -141,6 +145,9 @@ func unlock_text(id) -> String:
 		return "Reach Legend %d" % int(u["legend_level"])
 	if u.has("treats"):
 		return "Adopt for %d Pet Treats" % int(u["treats"])
+	if u.has("gilded_pages"):
+		var n = int(u["gilded_pages"])
+		return "Fill %d Gilded Collection page%s (%d/%d)" % [n, "" if n == 1 else "s", min(n, GildedBook.pages_done(profile)), n]
 	return ""
 
 # ---------- adopting pets (Pet Treats) ----------

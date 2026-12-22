@@ -10,6 +10,7 @@ const IntroFeatures = preload("res://src/progression/intro_features.gd")
 const Ascent = preload("res://src/adventure/ascent.gd")
 const Oaths = preload("res://src/adventure/oaths.gd")
 const Heroics = preload("res://src/engine/heroics.gd")
+const Gilded = preload("res://src/adventure/gilded.gd")   # gilded cards and golden foes
 const CardView = preload("res://src/ui/card_view.gd")
 const MenuFx = preload("res://src/ui/menu_fx.gd")
 const ItemIcons = preload("res://src/ui/item_icons.gd")
@@ -649,23 +650,31 @@ func bond_tier_up(card_id, copies := 1) -> bool:
 	return DeckBonds.feeds(db(), run().state["deck"], card_id, copies).any(func(f): return f["tier_text"] != "")
 
 # A small "BOND" ribbon across the bottom of an offered card that turns a bond tier on.
-func _bond_badge(widget, scale = 1.0):
+func _bond_badge(widget, scale = 1.0, row = 0):
+	_foot_tag(widget, "BondBadge", "BOND UP", Color("#bfe8ff"), Color("#5aa0d0"), scale, row)
+
+# A Gilded offer says so on its card (src/adventure/gilded.gd).
+func _gilded_badge(widget, scale = 1.0):
+	_foot_tag(widget, "GildedBadge", "GILDED", Color("#ffe9a0"), Color("#ffd264"), scale)
+
+# A small tag on a card's lower edge; `row` 1 stands above one that is already there.
+func _foot_tag(widget, node_name, text, letters, rim, scale, row = 0):
 	var tag = Label.new()
-	tag.name = "BondBadge"
-	tag.text = "BOND UP"
+	tag.name = node_name
+	tag.text = text
 	tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	UITheme.heading(tag, max(9, int(round(11 * scale))), Color("#bfe8ff"), 2, 800)
+	UITheme.heading(tag, max(9, int(round(11 * scale))), letters, 2, 800)
 	var st = StyleBoxFlat.new()
 	st.bg_color = Color(0.02, 0.05, 0.09, 0.88)
-	st.border_color = Color("#5aa0d0")
+	st.border_color = rim
 	st.set_border_width_all(1)
 	st.set_corner_radius_all(4)
 	st.content_margin_left = 6
 	st.content_margin_right = 6
 	tag.add_theme_stylebox_override("normal", st)
 	tag.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
-	tag.position.y += 8
+	tag.position.y += 8 - row * round(22 * max(0.8, scale))
 	widget.add_child(tag)
 
 # The deck as rows for the run panel: [{id, name, cost, copies, items}] by cost, then name.
@@ -913,11 +922,11 @@ func reward_room() -> Vector2:
 func _build_reward_row(parent, offer, scale, wrap):
 	return _rewards_part()._build_reward_row(parent, offer, scale, wrap)
 
-func arrival(card_id, extra = "") -> String:
-	return _rewards_part().arrival(card_id, extra)
+func arrival(card_id, extra = "", gild = "") -> String:
+	return _rewards_part().arrival(card_id, extra, gild)
 
-func arrival_note(card_id, extra = "") -> String:
-	return _rewards_part().arrival_note(card_id, extra)
+func arrival_note(card_id, extra = "", gild = "") -> String:
+	return _rewards_part().arrival_note(card_id, extra, gild)
 
 func synergy_names(card_id) -> String:
 	return _rewards_part().synergy_names(card_id)
@@ -1768,6 +1777,10 @@ func result_lines(result, state, won) -> Array:
 			parts.append(adventure_group(next_advs))
 		if not parts.is_empty():
 			out.append(["NEXT", "Win %d more adventure%s to unlock %s." % [int(next["wins"]), "" if int(next["wins"]) == 1 else "s", " and ".join(PackedStringArray(parts))], UITheme.GOLD])
+	if typeof(result.get("gilded")) == TYPE_DICTIONARY:   # the Gilded Collection (src/progression/gilded_book.gd)
+		var gl = Gilded.result_text(db(), result["gilded"])
+		if gl != "":
+			out.append(["GILDED", gl, Color("#ffd264")])
 	if not result.get("first_win", {}).is_empty():
 		out.append(["FIRST VICTORY", "First victory here with this champion: " + _bundle_text(result["first_win"]), UITheme.GOLD_BRIGHT])
 	if not result.get("ascent", {}).is_empty():   # the Ascent (src/adventure/ascent.gd)

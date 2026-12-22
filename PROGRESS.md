@@ -5560,3 +5560,22 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
   ran before the MD5 roll and the new names). 70 wins of 144 both ways. No enemy numbers were changed.
 - 30 painted icons (OpenAI, low quality, $0.76). Tests: tests/suites/portents.gd, run_codes.gd, tests/test_portents.py.
   Shots: portent_map, portent_preview, portent_battle; battle_fit_check takes `portent`; sims take `portents`.
+
+## Gilded cards and golden foes (2026-12-22, spice idea 4; Thomas: "Build the top four")
+- Gilded cards (src/adventure/gilded.gd): 1 in 40 cards offered as a card reward or a shop ware comes Gilded. Its first
+  copy joins the deck in gold foil: a unit with +1|+1, a spell, equipment or landmark for 1 mana less. A Gilded copy is
+  the card with item base:item_gilded / base:item_gilded_cost (archetype `gilded`: never offered, takes no item place,
+  stays on its one copy), so battles, saves and derived ids needed nothing new.
+- The Gilded Collection (src/progression/gilded_book.gd, page src/ui/gilded_screen.gd, Collection > Gilded): every Gilded
+  copy you finish a run with, won or lost, is kept under its region, once per card. Eight cards fill a page: 50
+  gemstones, and 1, 3 and 6 pages unlock the card backs Gold Leaf, Foil Star and Gilded Folio.
+- Golden foes: 1 in 50 normal battle stops, ringed in gold on the map and named in the stop panel. The foe flees at the
+  end of Round 3 (Combat config `flee_round`): beat it first for 30 gemstones and 15 Pet Treats, paid at the end of the
+  run. If it gets away the battle still counts as won. The round pill counts "ROUND 2 OF 3", its hero panel is gold.
+- Every roll is a hash of the run's seed, the stop and the card, so the run's own random stream is untouched. Setting
+  "Gilded cards and golden foes" (`gilded`, on; real game only, main.gilded_live for tests and tools); off in guided runs
+  and runs from a shared run code.
+- No new paid art: the look is drawn in code (src/ui/gilded_look.gd, the card shine shader in gold) and the two item
+  pictures come from tools/art/gilded_icons.py.
+- Shots: gilded, gilded_empty, gilded_reward, gilded_shop, golden_map, golden_preview, golden_combat, golden_fled (all in
+  scroll_check). tools/battle_fit_check.gd takes `golden`. Tests: tests/suites/gilded.gd.

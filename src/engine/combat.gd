@@ -88,6 +88,10 @@ const SEASONS = ["Spring", "Summer", "Autumn", "Winter"]
 # enemy wins (0 = no limit). A side with "draw_safe" draws nothing from an empty deck instead of losing, and a side
 # with "hand_exact" starts with exactly its "hand" (no opening draw up to 4).
 var round_limit = 0
+# Golden foes (src/adventure/gilded.gd, config "flee_round"): when Round End of this round passes with no winner, the
+# enemy flees. The battle ends with you as the winner (the run goes on) and `fled` true (no golden reward). 0 = never.
+var flee_round = 0
+var fled = false
 var regalia = -1   # the Regalia (Aurenne): the player holding the crown, -1 while nobody has claimed it this battle
 var _round_starting = false   # true while Round Start runs (a Volley then does not start a free attack)
 
@@ -122,7 +126,8 @@ func kw_buffs_on() -> bool:
 # A copy of the whole battle for AI look-ahead. Changes to the copy never touch this battle.
 # The copy has no history or log; its random numbers continue from the same state.
 const CLONE_FIELDS = ["players", "round_num", "priority", "phase", "winner", "attacks", "attacking_player", "stack", "passes",
-	"next_uid", "events", "choices", "sandbox", "max_effect_steps", "error", "first_attacker", "din", "season", "rules", "regalia", "round_limit"]
+	"next_uid", "events", "choices", "sandbox", "max_effect_steps", "error", "first_attacker", "din", "season", "rules", "regalia", "round_limit",
+	"flee_round", "fled"]
 
 func clone():
 	var c = get_script().new(db, 1)
@@ -168,6 +173,7 @@ func setup(config):
 		Heroics.setup(players[-1], s)
 	sandbox = config.get("sandbox", false)
 	round_limit = max(0, int(config.get("round_limit", 0)))
+	flee_round = max(0, int(config.get("flee_round", 0)))
 	for p in range(2):
 		if config["player" if p == 0 else "enemy"].get("draw_safe", false):
 			players[p]["draw_safe"] = true
@@ -4147,6 +4153,9 @@ func _end_round():
 	_check_winner()
 	if phase != "over" and round_limit > 0 and round_num >= round_limit:
 		declare_winner(1, "the puzzle's last round ended")
+	if phase != "over" and flee_round > 0 and round_num >= flee_round:
+		fled = true
+		declare_winner(0, "the golden foe fled")
 	if phase != "over":
 		_start_round()
 

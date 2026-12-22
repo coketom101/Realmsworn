@@ -245,7 +245,7 @@ const MAX_ITEMS = 3
 # Items the champion's own progression builds into a card (the 5-star signature item, bonus-star items) do not take
 # one of its MAX_ITEMS places (2026-12-09, Thomas: champion item stops always picked the support champion, because a
 # max-star champion card was already full). A card holds at most MAX_ITEMS + MAX_FREE_ITEMS items in all.
-const FREE_ITEM_ARCHETYPES = ["star_signature", "bonus_star"]
+const FREE_ITEM_ARCHETYPES = ["star_signature", "bonus_star", "gilded"]   # gilded: the foil of a Gilded copy (src/adventure/gilded.gd)
 const MAX_FREE_ITEMS = 3
 
 # Content card ids only (no derived cards with items), for pickers and lists.

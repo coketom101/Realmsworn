@@ -136,6 +136,8 @@ static func result_of(game, me) -> Dictionary:
 	var feats = []
 	if win and int(mine.get("nexus_lost", 0)) == 0:
 		feats.append({"text": "FLAWLESS", "sub": ""})
+	if bool(game.get("fled")):   # a golden foe that got away (src/adventure/gilded.gd): no win, no loss
+		return {"title": "IT GOT AWAY", "line": "The golden foe fled at the end of round %d." % int(game.round_num), "win": true, "draw": false, "feats": [], "fled": true}
 	return {"title": "DRAW" if draw else ("VICTORY" if win else "DEFEAT"), "line": line, "win": win, "draw": draw, "feats": feats}
 
 # The result over the whole screen (Thomas, 0.40 phone playtest: the old one covered only the table, so it did not

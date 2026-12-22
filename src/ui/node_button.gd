@@ -24,6 +24,8 @@ const TIER_COLORS = {"rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1
 # its kind's colour. Open stops stay gold.
 const KIND_COLORS = {"battle": Color("#d98a86"), "elite": Color("#f0985a"), "boss": Color("#f0645c"), "shop": Color("#e6c36a"),
 	"healer": Color("#74d69c"), "event": Color("#c39bf0"), "relic": Color("#6fd0d8"), "item": Color("#6fd0d8"), "gold": Color("#e6c36a")}
+var golden = false   # a golden foe waits here (src/adventure/gilded.gd): gold rings and glints round the orb
+const GOLDEN = Color("#ffd264")
 var caption_above = false   # the caption goes over the orb (stars in the upper half of the constellation)
 var selected = false        # a white ring: the star whose details are showing
 
@@ -94,6 +96,18 @@ func _draw():
 	draw_arc(c, r, 0, TAU, 48, ring, 2.0 if state != "locked" else 1.6, true)
 	if glyph == "boss":
 		draw_arc(c, r + 4, 0, TAU, 48, Color(ring, 0.6), 1.0, true)
+	if golden:
+		for i in range(4):
+			draw_circle(c, r + 10 - i * 2, Color(GOLDEN, 0.05 + i * 0.03))
+		draw_arc(c, r, 0, TAU, 48, GOLDEN, 2.6, true)
+		draw_arc(c, r + 4, 0, TAU, 48, Color(GOLDEN, 0.7), 1.2, true)
+		for k in range(3):
+			var ang = -PI * 0.5 + TAU * k / 3.0 + pulse * PI * 0.25
+			var p = c + Vector2(cos(ang), sin(ang)) * (r + 4)
+			var g = 4.5
+			draw_colored_polygon(PackedVector2Array([p + Vector2(0, -g), p + Vector2(g * 0.3, -g * 0.3), p + Vector2(g, 0),
+				p + Vector2(g * 0.3, g * 0.3), p + Vector2(0, g), p + Vector2(-g * 0.3, g * 0.3), p + Vector2(-g, 0),
+				p + Vector2(-g * 0.3, -g * 0.3)]), Color(1.0, 0.96, 0.8, 0.95))
 	if selected:
 		draw_arc(c, r + 5, 0, TAU, 48, Color(1, 1, 1, 0.9), 2.0, true)
 	if picture == null:

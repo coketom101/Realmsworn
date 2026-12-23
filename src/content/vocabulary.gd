@@ -313,7 +313,7 @@ const GOAL_STATS = ["adventures_played", "adventures_won", "nightmares_won", "ba
 	# the newer features (src/progression/feature_stats.gd)
 	"rivals_beaten", "hunters_beaten", "enemies_recruited", "cards_fused", "last_stands_won", "missions_done", "golden_foes", "oaths_kept", "trials_won", "giants_felled", "giant_parts", "night_wins",
 	"ground_wins", "portent_wins", "bond_wins", "guards_broken", "ultimates", "perfect_taps", "grudges_settled", "places_freed", "hearts_broken", "season_wins", "relics_forged", "expeditions_home",
-	"bounty_clues", "bounties_slain", "monsters_slain",
+	"bounty_clues", "bounties_slain", "monsters_slain", "heists_won",
 	# read from the profile when shown, achievements only (Goals.STATE_STATS)
 	"champion_level", "stars_unlocked", "champions_unlocked", "legend_level", "endless_floor", "regions_won", "ascent_level",
 	"stronghold_levels", "keepsakes_found", "gilded_cards", "features_met"]

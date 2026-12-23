@@ -92,6 +92,7 @@ func test_what_the_profile_holds():
 
 func test_the_features_page():
 	var ui = make_ui(5)
+	ui.profile["intro"] = {}
 	ui.profile["unlock_ladder"] = "on"
 	ui.profile["adventures"]["won"] = 3
 	ui.menus._on_achievement_group("features")

@@ -80,6 +80,21 @@
    "tint": "#e8b66a"
   },
   {
+   "id": "heists",
+   "name": "Heists",
+   "wins": 1,
+   "group": "road",
+   "setting": "",
+   "text": "a short game mode: break in, fill your bag and get out before the alarm gets you",
+   "how": [
+    "A heist is a short job behind enemy walls. After every fight you win you may lift one piece of loot, but every fight and every loud piece raises the alarm.",
+    "From your second win on you can leave at any stop. Get out and the whole bag is paid; get caught and it is gone."
+   ],
+   "pic": "background:heist",
+   "icon": "sack",
+   "tint": "#f2c14e"
+  },
+  {
    "id": "trials",
    "name": "Battle trials",
    "wins": 2,
@@ -316,7 +331,7 @@
     "Tap it to hunt it, and your hits on the enemy Nexus land on it first. Whoever lands the last hit takes its power for the rest of the battle."
    ],
    "pic": "scenes:base--story_thorn_wolf_mother",
-   "icon": "skill",
+   "icon": "sword",
    "tint": "#9be86a"
   },
   {

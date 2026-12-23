@@ -100,6 +100,8 @@ func show_modes():
 			var lb = host.ui.modes.record(id).get("ladder_best", {})
 			if not lb.is_empty():
 				host.ui._add_label(col, "Best month: rung %d with %d loss%s (%s)" % [int(lb.get("rung", 0)), int(lb.get("losses", 0)), "" if int(lb.get("losses", 0)) == 1 else "es", str(lb.get("key", ""))], 12, Host.UITheme.DIM)
+		if m.get("kind", "") == "heist" and int(host.ui.modes.record(id).get("best_haul", 0)) > 0:
+			host.ui._add_label(col, "Best haul: %d" % int(host.ui.modes.record(id)["best_haul"]), 13, Host.UITheme.GOLD_DIM).name = "HeistLine"
 		# What this period's seed picked: the Nightmare, the enemy twist and the rule twists.
 		if why == "" and m.get("seed", "") != "":
 			var built = host.ui.modes.build(id, now, 1)
@@ -148,6 +150,7 @@ func show_modes():
 		else:
 			Host.UITheme.heading(host.ui._add_label(col, "LOCKED  -  " + why, 13), 13, Host.UITheme.FAINT, 2, 700)
 	host.ui.render_count += 1
+	host.ui.feature_look("heists")   # the first time they are on the list (src/ui/feature_cards.gd)
 
 # A run in progress blocks a new one: say so above the modes with a way back into it, before a champion is picked.
 func _run_notice(page):

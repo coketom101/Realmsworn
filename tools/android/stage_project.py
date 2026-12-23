@@ -80,6 +80,7 @@ MOBILE_WIDTH = {"cards": 184, "relics": 240, "powers": 160, "items": 224, "adven
 # phones; 768 wide keeps them at about 3.6 MB in the pack (960 would be 5.5 MB).
 MOBILE_WIDTH["scenes"] = 768
 MOBILE_WIDTH["giants"] = 960   # twelve paintings behind a giant boss's units (tools/art/giant_art.py)
+MOBILE_WIDTH["heists"] = 320   # twelve pieces of loot (tools/art/heist_art.py)
 MOBILE_WIDTH["dark"] = 768     # the world map's places in the Dark, dimmed behind a page or a battle (tools/art/dark_art.py)
 MOBILE_WIDTH["keepsakes"] = 672 # strips of three small things, as big as in git (tools/art/keepsake_art.py)
 MOBILE_WIDTH["stronghold"] = 1152 # the keep and its three rooms (tools/art/stronghold_art.py)

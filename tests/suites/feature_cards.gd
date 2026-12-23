@@ -111,3 +111,16 @@ func test_a_wild_monster_near_you_is_explained():
 	ui.saves.delete_run(ui.PROFILE)
 	ui.free()
 	completed = true
+
+func test_the_modes_page_explains_heists():
+	var ui = _ui()
+	ui.feature_cards_live = true
+	ui.profile["settings"]["feature_cards"] = true
+	ui.menus.show_modes()
+	var card = _find(ui, "FeatureCard")
+	check(card != null, "the first look at the game modes tells about heists")
+	_find(card, "FeatureGotIt").pressed.emit()
+	check(IntroFeatures.met(ui.profile).has("heists"), "and they are met")
+	check(ui.feature_cards().pick("heists") == "", "once")
+	ui.free()
+	completed = true

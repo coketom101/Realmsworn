@@ -13,6 +13,8 @@ const AdventureFeel = preload("res://src/ui/adventure_feel.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const Battlefield = preload("res://src/engine/battlefield.gd")
 const CardView = preload("res://src/ui/card_view.gd")
+const Heist = preload("res://src/adventure/heist.gd")
+const HeistUI = preload("res://src/ui/heist_ui.gd")
 const DayNight = preload("res://src/adventure/day_night.gd")
 const HunterUI = preload("res://src/ui/hunter_ui.gd")
 const RivalUI = preload("res://src/ui/rival_ui.gd")
@@ -53,7 +55,7 @@ func show_map():
 		lines.add_theme_constant_override("separation", 18)
 		main.add_child(lines)
 	var ask_row = lines
-	if lines == main and (MapHunter.active(host.run().state) or RoadRival.active(host.run().state)):   # upright phones: the Hunter's or the rival's chip stands beside the question
+	if lines == main and (MapHunter.active(host.run().state) or RoadRival.active(host.run().state) or Heist.on(host.run().state)):   # upright phones: the Hunter's or the rival's chip (or a heist's alarm) stands beside the question
 		ask_row = HBoxContainer.new()
 		main.add_child(ask_row)
 	var ask = ui._add_label(ask_row, "Choose your next stop." if not open.is_empty() else "", 15, ui.PROMPT_COLOR)
@@ -84,7 +86,10 @@ func show_map():
 		ui.toasts.say(turned)
 	var bounty = Bounties.map_text(host.run())   # fresh tracks on this road, or how the hunt stands
 	if bounty != "":
-		ui._add_label(lines, bounty, 14, BountyUI.GREEN).name = "BountyLine"
+		var tracks = ui._add_label(lines, bounty, 14, BountyUI.GREEN)
+		tracks.name = "BountyLine"
+		if lines != main:   # beside the question: a wrapping label would be squeezed to a letter a line
+			tracks.autowrap_mode = TextServer.AUTOWRAP_OFF
 	if host.run().can_claim_comeback():
 		var cb = UITheme.primary(ui._add_button(main, "Claim your comeback boon: a free power", host._on_comeback))
 		cb.name = "ComebackBoon"
@@ -243,6 +248,7 @@ func show_map():
 			var gap = Control.new()
 			gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			row.add_child(gap)
+		HeistUI.add_exit(host, row)   # a heist: leave now with what you have
 		# the quick power switch (power dials, Thomas 2026-12-09: Balanced any time, from the next battle on)
 		var pw = ui._add_button(row, "POWER: " + ui.power_preset_name().to_upper(), func():
 			ui.toggle_balanced()
@@ -288,8 +294,11 @@ func show_map():
 	view.queue_redraw()
 	ui.render_count += 1
 
-# The chip of whoever is on this road with you: the Hunter behind you or the rival ahead (never both).
+# The chip of whoever is on this road with you: the Hunter behind you or the rival ahead (never both). A heist has
+# neither: there it is the alarm.
 func _chaser_chip(row) -> Variant:
+	if Heist.on(host.run().state):
+		return HeistUI.add_meter(host, row)
 	var b = HunterUI.add_chip(host, row)
 	return b if b != null else RivalUI.add_chip(host, row)
 
@@ -328,6 +337,8 @@ func _map_hud(pan):
 
 # Map caption of a stop: a boss with more stops after it is a mid-boss; item stops for champions say so.
 func node_label(n):
+	if HeistUI.label(host.run(), n) != "":
+		return HeistUI.label(host.run(), n)
 	if typeof(n.get("grudge")) == TYPE_DICTIONARY:   # src/adventure/grudges.gd
 		return "Grudge boss" if n["type"] == "boss" else "Grudge"
 	if n.get("hunter", false):
@@ -400,6 +411,9 @@ func node_details(n, drawn = false):
 			race = "%s took this stop: %s." % [RoadRival.first_name(host.run().state["rival"]["name"]), took]
 		if race != "":
 			lines.append(race)
+	var watch = HeistUI.stop_text(host.run(), n)   # a heist's alarm: what waits there because of it
+	if watch != "":
+		lines.append(watch)
 	if n["type"] == "healer":
 		lines.append("Heals %d Nexus health." % int(n.get("heal", host.run().adventure().get("healer_amount", 8))))
 	if n["type"] == "upgrade":
@@ -465,6 +479,9 @@ func _on_comeback():
 # long-press on a phone, still shows its details.
 func _on_stop(id):
 	var n = host.run().node(id)
+	if Heist.on(host.run().state) and str(id) == Heist.EXIT and Heist.why_not_leave(host.run()) == "":
+		HeistUI.open_sheet(host, true)   # the way out: what you carry and what waits there
+		return
 	if n != null and AdventureFeel.previews(n) and (not host.run().available_nodes().has(id) or host.preview_battles()):
 		host.open_stop_preview(id)
 	elif n != null and host.run().available_nodes().has(id) and not host.run().state.has("guided") and host.preview_battles() and not host.token_walking:

@@ -106,6 +106,12 @@ static func keep_open(profile: Dictionary, wins: int, id: String) -> void:
 static func open_all(profile: Dictionary) -> void:
 	_own(profile)["all"] = true
 
+# Adventures still to win before a feature that lives outside runs opens (a page, a game mode); 0 = open.
+static func wins_missing(profile: Dictionary, id: String) -> int:
+	if profile.get("sandbox", false) or str(profile.get("unlock_ladder", "on")) == "old" or profile.get("intro", {}).get("all", false) or met(profile).has(id):
+		return 0
+	return max(0, wins_for(id) - wins_of(profile.get("adventures", {})))
+
 # When a held-back feature opens, in words ("" when it is open).
 static func opens_text(profile: Dictionary, wins: int, id: String) -> String:
 	if is_open(profile, wins, id):

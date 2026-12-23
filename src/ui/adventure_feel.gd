@@ -10,6 +10,7 @@ const RelicForge = preload("res://src/progression/relic_forge.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
 const Bounties = preload("res://src/progression/bounties.gd")
 const Giants = preload("res://src/adventure/giants.gd")
+const HeistUI = preload("res://src/ui/heist_ui.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const NightUI = preload("res://src/ui/night_ui.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
@@ -712,6 +713,8 @@ const PAYS = Color("#9fd89a")
 static func stakes(run, n, heroic = false) -> Array:
 	var out = NightUI.stakes(run, n)
 	var t = str(n.get("type", ""))
+	for h in HeistUI.stakes(run, n):   # a heist: what it does to the alarm, and what you may lift there
+		out.append([h[0], h[1], PAYS if h[2] else RISK])
 	if t == "elite":
 		# 3-star roads and harder (RunPressure.hard_elite, boosted power settings): the elite opens with extra gems
 		var hard = run != null and not n.get("rival", false) and RunPressure.applies(run) and RunPressure.hard_elite(run)

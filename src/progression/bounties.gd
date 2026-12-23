@@ -88,9 +88,7 @@ static func book(profile: Dictionary) -> Dictionary:
 
 # Adventures a new player has to win before the board opens (0 = it is open).
 static func wins_missing(profile: Dictionary) -> int:
-	if profile.get("sandbox", false) or str(profile.get("unlock_ladder", "on")) == "old" or profile.get("intro", {}).get("all", false) or IntroFeatures.met(profile).has("bounties"):
-		return 0
-	return max(0, IntroFeatures.wins_for("bounties") - IntroFeatures.wins_of(profile.get("adventures", {})))
+	return IntroFeatures.wins_missing(profile, "bounties")
 
 # The posters on the board, filled up to `posters`: the monsters you have slain least come first, the easier ones
 # before you have slain any. The first poster is tracked until you choose another.

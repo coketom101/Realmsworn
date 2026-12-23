@@ -5823,6 +5823,28 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
 - Shots: last_stand, last_stand_falls; film `last_stand` in tools/anim_frames.gd; `laststand` in tools/battle_fit_check.gd,
   simulate_adventure.gd and balance_sweep.py. Numbers in docs/balance/last_stand_2026-12-22.md. Tests: tests/suites/last_stand.gd.
 
+## Heist runs (2026-12-22, thread "Add a heist mode with alarms"; Thomas: "ok do all of them then")
+- Two new modes under Play > Modes: Midnight Heist (after 1 adventure won) and Grand Heist (after 3; loot worth 1.8x, an
+  alarm that bites harder). A job is a short map (about nine stops) in one of nine places, with a vault near its end.
+- After every fight you win you may lift one of three pieces of loot: a silent one, one that adds 1 to the alarm and one
+  that adds 2 and pays most. Deeper pieces pay more; the vault pays best. Fights add 1, elites and the vault 2, a fight of seven
+  rounds or more 1 on top.
+- The alarm makes the enemies ahead stronger: quiet (0-2), suspicious (3-5), searching (6-9: a guard on the board) and
+  lockdown (10-15: two guards, two more mana gems), and every point past 2 adds 9% to their Nexus (in the Grand Heist
+  their units and effects also get 3% stronger per point).
+- From the second win on RUN FOR IT is on the map. While it is quiet you slip out without a fight; later the captain of
+  the guard waits at the way out. Out with the bag: all of it is paid. Beaten for good: the bag is gone (experience and
+  relics found on the way stay). Using a revive drops the dearest piece.
+- Calming them down: Lie low at a camp (alarm -2, takes the stop) and one bribe a shop (40 gold, alarm -1).
+- The bell and the sack are on the run bar, the meter on the map and the loot page shows what a piece would do before you
+  take it. The mode's card keeps your best haul, and the end-of-run story has scenes for getting out and for what you dropped.
+- With the other new features: a fight inside may have a mission or a wild monster and the vault's boss carries materials
+  for the Relic Forge (yours even when you are caught, like the experience); a bounty's fresh tracks can lie on the way in. The way
+  out is always a straight fight, there is no day and night, and a quick getaway brings the stronghold a share of its stone.
+- Balance: docs/balance/heist_2026-12-22.md. Pictures: 14 OpenAI pictures, $0.60 (tools/art/heist_art.py).
+- Shots: heist_start, heist_map, heist_map_quiet, heist_map_out, heist_sheet, heist_leave, heist_loot, heist_vault, heist_preview,
+  heist_camp, heist_shop, heist_battle (frames=150), heist_out, heist_caught. Tests: tests/suites/heist.gd, tests/test_heists.py.
+
 ## Battles with a mission (2026-12-22, thread "Add battles with a mission"; Thomas: "go for it as long does not cost")
 - About one battle or elite stop in five has another way to win than the enemy Nexus: Hold the line (last until Round n
   ends), Escort the caravan (it rolls a step each round, two when you hold more units; enemy strikes hit it instead of your
@@ -6040,5 +6062,5 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
 ## Newer features one at a time, and goals for them (2026-12-23)
 - Every feature of 22-23 December opens at its own moment on the new-player ladder: Ultimates and perfect timing inside the first adventure, the rest over the first eight wins, never more than four at once (assets/intro/features.json). Two defeats count as one win. "Open everything now" (Settings > Guide) skips the wait. Saves from before the ladder, the sandbox and shared run codes keep everything.
 - The first time a feature is in front of you a card explains it: picture, name, two sentences. One per visit; on the map the nearest one first, and what can wait leaves two stops after the last card. Old saves see the cards too. Settings > Gameplay "Explain new features" or NO MORE TIPS turns them off; Settings > Guide keeps them all.
-- Some 80 quests and achievements (daily, weekly, monthly and one-time) for every one of them, in their own Features list on the Quests page, and ten looks to earn (six card backs, two tables, two Nexus gems). Hidden until their feature is open.
+- Some 80 quests and achievements (daily, weekly, monthly and one-time) for every one of them, in their own Features list on the Quests page, and a dozen looks to earn (seven card backs, two tables, three Nexus gems). Hidden until their feature is open.
 - Tests: tests/suites/intro_features.gd, feature_cards.gd, feature_goals.gd, tests/test_feature_goals.py. Scenarios: field_guide, field_guide_new, feature_card, feature_card_battle, feature_card_camp, feature_card_forge, quests_features.

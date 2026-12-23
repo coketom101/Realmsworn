@@ -16,7 +16,7 @@ extends SceneTree
 # screen). "rich" gives the profile every champion at top level, three of every relic and plenty of every currency
 # before each screen. shots=<dir> saves a picture of every screen checked.
 const TouchInput = preload("res://src/ui/touch_input.gd")
-const SCENARIOS = ["menu", "field_guide", "field_guide_new", "feature_card", "feature_card_battle", "feature_card_camp", "home_fresh", "create", "notices", "champions", "champion_gameplan", "showroom", "showroom_max", "champion_record", "relic_picker", "level_rewards", "ultimate_grows", "roster", "roster2", "roster3",
+const SCENARIOS = ["menu", "field_guide", "field_guide_new", "feature_card", "feature_card_battle", "feature_card_camp", "feature_card_modes", "home_fresh", "create", "notices", "champions", "champion_gameplan", "showroom", "showroom_max", "champion_record", "relic_picker", "level_rewards", "ultimate_grows", "roster", "roster2", "roster3",
 	"roster_stars", "astra_roster", "astra_stars", "constellation", "constellation_locked", "quests", "quests_features", "cosmetics", "cosmetics_pets", "treasure_vault", "weekly_cache", "adventures", "adventures2",
 	"healer_stop", "fuse_page", "fuse_pick", "modes", "adventure_pick", "adventure_setup", "setup_journey", "setup_champion", "setup_adventure_tab", "setup_options", "setup_adventures", "setup_nightmares", "journey_pick", "setup_champion_first", "cards", "cards2", "cards3", "cards_items", "library", "library_detail", "deckbuilder",
 	"deckbuilder_edit", "tutorials", "history", "run_history", "run_recap", "local", "local_message", "codex", "codex_keyword",
@@ -30,6 +30,7 @@ const SCENARIOS = ["menu", "field_guide", "field_guide_new", "feature_card", "fe
 	"bounty", "bounty_gate", "bounty_new", "bounty_ready", "bounty_champion", "bounty_tracks", "bounty_travel", "bounty_clue", "bounty_hunt", "bounty_tool", "bounty_preview", "bounty_battle", "bounty_lair", "bounty_end",
 	"grudge_lost", "grudge_map", "grudge_preview", "grudge_battle", "grudge_boss", "grudge_settled",
 	"giant", "giant_many", "giant_broken", "giant_map", "giant_preview",
+	"heist_start", "heist_map", "heist_map_out", "heist_sheet", "heist_leave", "heist_loot", "heist_vault", "heist_preview", "heist_camp", "heist_shop", "heist_out", "heist_caught",
 	"dark_map", "dark_place", "dark_next", "dark_freed_place", "dark_all", "dark_heart", "dark_story", "dark_dawn", "dark_run", "dark_end",
 	"trips", "trips_mission", "trips_pick", "trips_story", "trips_stories", "trips_keepsakes", "trips_new",
 	"keep", "keep_new", "keep_built", "keep_grand", "keep_story"]

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "modes": [
+    {
+      "id": "base:mode_heist",
+      "name": "Midnight Heist",
+      "kind": "heist",
+      "order": 2,
+      "description": "Break in, fill your bag and get out. Every fight raises the alarm and every loud piece raises it more, so choose when to run. Get caught and the bag is gone.",
+      "difficulty": 2,
+      "columns": 9,
+      "loot": 1.0,
+      "art": "heist",
+      "unlock": {
+        "adventures_won": 1
+      },
+      "rewards": {
+        "win": {
+          "fragments": 3
+        },
+        "loss": {
+          "fragments": 2
+        }
+      }
+    },
+    {
+      "id": "base:mode_grand_heist",
+      "name": "Grand Heist",
+      "kind": "heist",
+      "order": 3,
+      "description": "The same job behind better locks: tougher guards, an alarm that bites harder, and loot worth almost twice as much. Get caught and the bag is gone.",
+      "difficulty": 4,
+      "columns": 9,
+      "loot": 1.8,
+      "power_per": 3,
+      "art": "heist_grand",
+      "unlock": {
+        "adventures_won": 3
+      },
+      "rewards": {
+        "win": {
+          "fragments": 5
+        },
+        "loss": {
+          "fragments": 2
+        }
+      }
+    }
+  ]
+}

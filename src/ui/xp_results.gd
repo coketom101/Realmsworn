@@ -449,7 +449,7 @@ const TAG_ICONS = [["WEEKLY CACHE", "spark"], ["LEVEL", "level"], ["MASTERY", "s
 	["LEGEND", "star"], ["UNLOCKED", "lock"], ["NEXT", "level"], ["JOURNEY", "card"], ["WORLD", "gem"],
 	["POWER", "power"], ["TREASURE", "item"], ["FIRST", "coin"], ["ASCENT", "level"], ["CURSES", "skill"],
 	["DUO", "unit"], ["SECRET", "star"], ["MODE", "card"], ["ALMOST", "card"], ["GILDED", "star"],
-	["BOUNTY", "star"], ["THE HUNT", "sword"], ["CLUES", "card"]]
+	["BOUNTY", "star"], ["THE HUNT", "sword"], ["CLUES", "card"], ["HAUL", "sack"], ["CAUGHT", "bell"]]
 static func tag_icon(tag: String) -> String:
 	for t in TAG_ICONS:
 		if tag.begins_with(t[0]):
@@ -482,6 +482,11 @@ static func reward_lines(ui, run, won) -> Array:
 		out.append(["POWER", " / ".join(PackedStringArray(powers)), UITheme.TEXT])
 	if ui.get("adventure_ui") != null:
 		out += ui.adventure_ui.result_lines(result, run.state, won).filter(func(l): return l[0] != "DUO")   # the page names the partner already
+	for l in out:
+		if l[0] in ["HAUL", "CAUGHT"]:   # what a heist was about comes first
+			out.erase(l)
+			out.push_front(l)
+			break
 	return out
 
 # A dark veil over the painting, thinner at the top, warm after a win and cold after a loss.

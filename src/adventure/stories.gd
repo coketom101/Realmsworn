@@ -150,7 +150,7 @@ static func arrive(run, n):
 
 # After a stop is finished: a road moment may follow a normal battle win. Returns true when one opened.
 static func after_stop(run, n) -> bool:
-	if not on(run) or typeof(n) != TYPE_DICTIONARY or str(n.get("type", "")) != "encounter" or run.state["status"] != "map":
+	if not on(run) or typeof(n) != TYPE_DICTIONARY or str(n.get("type", "")) != "encounter" or run.state["status"] != "map" or run.state.has("heist"):
 		return false
 	if typeof(run.state.get("fight")) == TYPE_DICTIONARY:
 		return false

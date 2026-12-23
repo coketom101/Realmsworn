@@ -75,6 +75,7 @@ const SmallLandsUI = preload("res://src/ui/small_lands_ui.gd")
 const LastStandUI = preload("res://src/ui/last_stand_ui.gd")
 const BountyUI = preload("res://src/ui/bounty_ui.gd")
 const GiantUI = preload("res://src/ui/giant_ui.gd")
+const HeistUI = preload("res://src/ui/heist_ui.gd")
 const MonsterUI = preload("res://src/ui/monster_ui.gd")
 const Monster = preload("res://src/engine/monster.gd")
 
@@ -1782,6 +1783,7 @@ func _top_bar(box):
 	_night_chip(rest)
 	_trial_chip(rest)
 	_portent_chip(rest)
+	HeistUI.battle_chip(ui, rest)
 	_battlefield_chip(rest)
 	_monster_chip(rest)
 	_golden_chip(rest)
@@ -1837,7 +1839,7 @@ func _mission_strip(parent, place: int):
 # of "ENEMY EFFECT: ..."). When they don't fit, several fold into "ENEMY INFO (n)", and when that is still too wide
 # the chip says only "INFO"; a tap or hover lists every text. Chips that act (Signature Move, Surge) never fold.
 const FOE_PLATE_LEAST = 190.0
-const INFO_CHIPS = ["EffectChip", "IntentChip", "NightChip", "TrialChip", "PortentChip", "BattlefieldChip", "MonsterChip", "GoldenChip", "DinChip", "SnareChip"]
+const INFO_CHIPS = ["EffectChip", "IntentChip", "NightChip", "TrialChip", "PortentChip", "BattlefieldChip", "MonsterChip", "GoldenChip", "DinChip", "SnareChip", "AlarmChip"]
 func _fold_info_chips(bar, rest_box, rest):
 	var info = []
 	var need = 0.0

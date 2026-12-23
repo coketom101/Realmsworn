@@ -1,7 +1,8 @@
 extends SceneTree
 # Bug hunter: runs the real game and presses random buttons (and, in battles, mostly plays sensible moves through
 # the AI) for a number of steps, and reports every engine or script error with the steps that led to it.
-#   godot --headless --path . --audio-driver Dummy -s tools/monkey.gd -- [steps=3000] [seed=1] [phone] [upright] [-v]
+#   godot --headless --path . --audio-driver Dummy -s tools/monkey.gd -- [steps=3000] [seed=1] [phone] [upright] [live|live=new] [-v]
+# "live" turns on everything that only the real game has (live_features.gd); "live=new" the same as a new player.
 # "phone" lays the game out at 1778x800 with touch input, as on a 20:9 phone; "upright" the same phone held upright
 # (800x1778). Saves and packs go to user://monkey_profiles/s<seed>
 # (wiped first, so different seeds can run side by side). Prints "MONKEY ERROR ..." blocks and ends with "monkey: N errors (M distinct) in S steps";
@@ -10,6 +11,7 @@ extends SceneTree
 const AIPlayer = preload("res://src/ai/ai_player.gd")
 const TouchInput = preload("res://src/ui/touch_input.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
+const Live = preload("res://tools/live_features.gd")
 
 # Buttons the monkey never presses: they leave the game, open the OS file manager or a file picker.
 const SKIP = ["quit", "exit", "open art folder", "open folder", "browse", "open save folder", "open user folder"]
@@ -44,6 +46,7 @@ func _initialize():
 	var seed_value = 1
 	var phone = false
 	var upright = false
+	var live = ""
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("steps="):
 			steps = int(a.substr(6))
@@ -54,6 +57,8 @@ func _initialize():
 		elif a == "upright":
 			phone = true
 			upright = true
+		elif a.begins_with("live"):
+			live = a
 		elif a == "-v":
 			verbose = true
 	rng.seed = seed_value
@@ -74,6 +79,8 @@ func _initialize():
 	ui.save_root = "user://monkey_profiles/s%d" % seed_value
 	ui.packs_root = "user://monkey_profiles/s%d_packs" % seed_value   # never the real user://packs
 	ui.size = Vector2(view)
+	if live != "":
+		Live.turn_on(ui, live == "live=new")
 	root.add_child(ui)
 
 func _process(_delta):
@@ -98,7 +105,10 @@ func _check_page():
 	if page == null or not is_instance_valid(page) or not page.is_inside_tree():
 		return
 	var r = page.get_global_rect()
+	r.size = page.size   # (its own size: the battle camera may be zooming it)
 	var window = ui.get_global_rect()
+	if page.scale != Vector2.ONE:
+		r.position = window.position
 	# a shake moves the page a few pixels for a moment and puts it back: that is not a tall page
 	if r.size.y <= window.size.y + 1 and abs(r.position.y - window.position.y) <= 24:
 		return

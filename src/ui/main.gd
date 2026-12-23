@@ -1412,7 +1412,10 @@ func feature_cards():
 
 func feature_look(page):
 	if profile != null and (owns_window() if feature_cards_live == null else bool(feature_cards_live)) and bool(SettingsModel.value(profile.get("settings", {}), "feature_cards")):
-		feature_cards().look.call_deferred(page) if is_inside_tree() else feature_cards().look(page)
+		if is_inside_tree():
+			feature_cards().look.call_deferred(page)
+		else:
+			feature_cards().look(page)
 
 var seasons_live = null
 func season_on() -> bool:
@@ -2404,6 +2407,8 @@ func _queue_auto_continue():
 func _auto_continue(serial):
 	if serial != battle_serial or screen != "combat" or run == null or game == null or game.phase != "over" or game.winner != ME:
 		return
+	if instant_replay != null:
+		return   # you asked to watch the moment again: it comes back to the victory screen, whose CONTINUE goes on
 	if InstantReplay.wanted(self) and InstantReplay.start(self, _on_battle_done):
 		return   # the best moment once more, then on (any tap skips it)
 	_on_battle_done()

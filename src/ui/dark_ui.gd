@@ -425,9 +425,12 @@ func story_soon(world):
 	if not ui.is_inside_tree():
 		story(world)
 		return
+	var map = weakref(world) if world is Object else null   # (left and opened again within that time: another page, whose own story comes)
 	ui.get_tree().create_timer(0.7).timeout.connect(func():
+		if map != null and map.get_ref() == null:
+			return
 		if ui.screen == "world_map" and ui.screen_root.find_child("DarkStory", true, false) == null:
-			story(world))
+			story(map.get_ref() if map != null else null))
 
 # Tells the next moment over the map. CONTINUE goes to the next one (or closes), LOOK opens the place.
 func story(world):

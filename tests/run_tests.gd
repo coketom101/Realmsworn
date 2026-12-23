@@ -11,10 +11,6 @@ var checks = 0
 var current = ""
 
 func _initialize():
-	# A run left in the shared test profile by an earlier run of the tests (a filtered run ends wherever its last
-	# test stopped) would make "start an adventure" refuse in this one. GitHub starts on an empty disk; so do we.
-	for f in ["default_run.json", "default_run.json.bak"]:
-		DirAccess.remove_absolute("user://test_profiles/" + f)
 	db = CardDB.new()
 	check(db.load_pack("res://content/base"), "content loads: " + str(db.errors))
 	# Every test lives in tests/suites/*.gd. The runner's older tests moved there as classic_*.gd (refactor,
@@ -46,6 +42,15 @@ func shard_has(index, part, parts) -> bool:
 		return true
 	return index % parts == clamp(part, 1, parts) - 1
 
+# The saves of the helpers' games (make_ui, make_adventure_ui, make_studio_ui). They go before every test, so none
+# starts with the settings, wins or half-played run of another one: which tests passed used to depend on their order
+# and on what an earlier run of the tests had left on the disk (2026-12-23).
+const SHARED_SAVES = ["user://test_profiles", "user://test_adv_profiles", "user://test_studio_profiles"]
+
+func clear_shared_saves():
+	for root in SHARED_SAVES:
+		rm_tree(root)
+
 # Every tests/suites/*.gd file (extends res://tests/suite.gd) is found and run in name order, so a new
 # batch of tests goes in its own file and branches never edit the same lines. Returns how many ran.
 const SUITES_DIR = "res://tests/suites"
@@ -75,6 +80,7 @@ func _run_suites() -> int:
 			suite.runner = self
 			suite.db = db
 			current = f.get_basename() + "." + n
+			clear_shared_saves()
 			suite.call(n)
 			check(suite.completed, "test reached its end")
 			ran += 1

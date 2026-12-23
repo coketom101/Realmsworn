@@ -84,6 +84,14 @@ func weights():
 	return _w
 
 func choose(c, p):
+	# Thinking never moves the battle's own dice: a roll taken here is not in the saved moves, so the battle would come
+	# out differently when it is resumed or taken back (23 Dec sweep: "Add 1 to 6 Fortune" was rolled while scoring it).
+	var dice = c.rng.state
+	var action = _decide(c, p)
+	c.rng.state = dice
+	return action
+
+func _decide(c, p):
 	_prepare(c, p)
 	if not c.choices.is_empty():
 		return {"type": "choose", "player": p, "index": _pick_option(c, p, c.choices[0])}
@@ -1256,7 +1264,7 @@ func _score_list(c, p, effects, target, targets = [], source = -1):
 		match e.get("op", ""):
 			"add_counter":
 				if e.get("scope", "game") != "adventure" and e.get("side", "own") == "own" and typeof(e.get("counter", "")) == TYPE_STRING:
-					var n = Effects.value(c, e.get("amount", 1), {"player": p, "source": source, "target": target})
+					var n = 1 if _is_roll(e.get("amount", 1)) else Effects.value(c, e.get("amount", 1), {"player": p, "source": source, "target": target})
 					counters[e["counter"]] = int(counters.get(e["counter"], 0)) + int(n)
 			"grant_keyword":
 				var spec = e.get("target", "chosen")
@@ -1344,10 +1352,14 @@ func _score_landmark_effect(c, p, e, target):
 			total += 2.5 if mine else -2.5
 	return total * (float(_w["landmark"]) if total > 0 else 1.0) if total != 0.0 else -1.0
 
+# An amount decided by the battle's dice: reading it would roll them (and tell the AI the result).
+static func _is_roll(v) -> bool:
+	return typeof(v) == TYPE_DICTIONARY and JSON.stringify(v).contains("random")
+
 # Amounts may be expressions; they are evaluated read-only (random values are ignored).
 func _amount(c, p, e, target, key = "amount"):
 	var v = e.get(key, 0)
-	if typeof(v) == TYPE_DICTIONARY and JSON.stringify(v).contains("random"):
+	if _is_roll(v):
 		return 1
 	var n = Effects.value(c, v, {"player": p, "source": -1, "target": target})
 	# Power Fantasy scales damage and healing sizes (public information)
@@ -2286,7 +2298,7 @@ func _attack_buff(c, u) -> Vector2i:
 		if Goals.conditions_progress(c, u["owner"], ab.get("conditions", []), u["uid"]) < 1.0:
 			continue
 		for e in ab.get("effects", []):
-			if typeof(e) != TYPE_DICTIONARY or e.get("op", "") != "buff" or e.get("target", "") != "self":
+			if typeof(e) != TYPE_DICTIONARY or e.get("op", "") != "buff" or e.get("target", "") != "self" or _is_roll(e.get("power", 0)) or _is_roll(e.get("health", 0)):
 				continue
 			if Goals.conditions_progress(c, u["owner"], e.get("conditions", []), u["uid"]) < 1.0:
 				continue

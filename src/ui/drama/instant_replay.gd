@@ -150,7 +150,7 @@ func _run():
 	await _bars_to(1.0)
 	if done:
 		return
-	if not await _build():
+	if ui.screen != "combat" or not await _build():   # (the battle was left while the bars closed)
 		_finish()
 		return
 	_swap_in()
@@ -185,6 +185,8 @@ func _bars_to(k: float):
 # The battle again from its seed, up to the move. False: it did not come out the same (then nothing is shown).
 func _build() -> bool:
 	real = ui.game
+	if real == null or (ui.run != null and not ui.run.state.get("combat", {}).has("seed")):
+		return false
 	var cfg = ui.run.encounter_config() if ui.run != null else ui.battle_config
 	copy = Combat.new(ui.db, int(ui.run.state["combat"]["seed"]) if ui.run != null else ui.seed_used)
 	copy.setup(cfg)
@@ -195,7 +197,7 @@ func _build() -> bool:
 		if is_inside_tree() and Time.get_ticks_msec() - since > SLICE_MS:
 			await get_tree().process_frame
 			since = Time.get_ticks_msec()
-	return not done and copy.phase != "over"
+	return not done and copy.phase != "over" and ui.screen == "combat" and is_same(ui.game, real)
 
 func _swap_in():
 	for k in KEPT:

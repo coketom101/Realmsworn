@@ -290,8 +290,7 @@ static func play(layer, card, region, s, center: Vector2, title: String, sfx: Ca
 	var dark = ColorRect.new()   # the table dims behind it
 	dark.color = Color(0.0, 0.0, 0.02, 1.0)
 	dark.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	dark.set_anchors_preset(Control.PRESET_FULL_RECT)
-	dark.modulate.a = 0.0
+	dark.modulate.a = 0.0   # (its size is set by hand below, so it keeps the plain top left anchors)
 	layer.add_child(dark)
 	dark.global_position = Vector2.ZERO
 	dark.size = layer.get_viewport_rect().size

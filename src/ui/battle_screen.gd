@@ -55,7 +55,7 @@ func _build_left(box):
 	_spacer(box, foot)
 	_deck_pile(box, ui.ME)   # your deck by your back row (the enemy's is top right, by theirs)
 	_spacer(box, foot)
-	box.add_child(Main.ChampionTracker.new().setup(ui.game, ui.ME))   # your champions' level-up progress
+	box.add_child(Main.ChampionTracker.new().setup(ui.game, ui.ME, Main.LEFT_W))   # your champions' level-up progress
 	if not phone and ui.is_inside_tree() and ui.size.y > 0:   # on a low window your hero gives way, never the page
 		var rest = -mine.custom_minimum_size.y
 		for c in box.get_children():
@@ -63,6 +63,8 @@ func _build_left(box):
 		var room_mine = ui.size.y - ui.edge_margins[1] - ui.edge_margins[3] - BAR_H - rest
 		mine.custom_minimum_size.y = clampf(room_mine, HERO_PHONE_H, foe_h)
 
+const PHONE_BAR_H = 44.0       # the same on a sideways phone
+const ULT_LEAST = 60.0         # the least your Ultimate's button shrinks to there
 const HERO_MAX_H = 300.0
 const GUARD_Y = 33.0           # the guard bar, just under the name plate
 const BAR_H = 48.0             # the top bar and the gap under it
@@ -588,7 +590,7 @@ func _build_right(box):
 	fit_prompt(prompt, Main.RIGHT_W, Main.PHONE_PROMPT_H if Main.UITheme.phone_battle else Main.PROMPT_H)
 	ui.prompt_label = prompt
 	var stack_text = _stack_line()
-	if stack_text.strip_edges() != "":
+	if stack_text.strip_edges() != "" and not Main.UITheme.phone_battle:   # (no room on a sideways phone, where the stack's cards say it)
 		var st = ui._add_label(box, stack_text, 11, Color(0.75, 0.65, 1.0))
 		st.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		st.custom_minimum_size.x = Main.RIGHT_W
@@ -614,6 +616,13 @@ func _build_right(box):
 		ult.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		box.add_child(ult)
 	_spacer(box, 6)
+	if ult != null and Main.UITheme.phone_battle and ui.is_inside_tree() and ui.size.y > 0:
+		# three prompt lines and a button beside it left too little: the Ultimate gives way, never the page
+		var over = -ui.size.y + ui.edge_margins[1] + ui.edge_margins[3] + PHONE_BAR_H
+		for c in box.get_children():
+			over += prompt_height(prompt, Main.RIGHT_W) if c == prompt else c.get_combined_minimum_size().y
+		if over > 0.0:
+			ult.custom_minimum_size = Vector2.ONE * maxf(ULT_LEAST, 90.0 - over)
 
 func _auto_pass_toggle():
 	var ap = CheckButton.new()
@@ -631,17 +640,20 @@ func _auto_pass_toggle():
 	return ap
 
 static func fit_prompt(label, width, max_h = Main.PROMPT_H) -> int:
-	var font = label.get_theme_font("font")
-	var gap = label.get_theme_constant("line_spacing")
 	var size = label.get_theme_font_size("font_size")
-	while size > 9:
-		var line = font.get_height(size)
-		var lines = round(font.get_multiline_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, width, size).y / line)
-		if lines * line + (lines - 1) * gap <= max_h:
-			break
+	while size > 9 and prompt_height(label, width, size) > max_h:
 		size -= 1
 	label.add_theme_font_size_override("font_size", size)
 	return size
+
+# How tall a label that wraps at `width` will be, before the page has laid it out.
+static func prompt_height(label, width, size = -1) -> float:
+	var font = label.get_theme_font("font")
+	if size < 0:
+		size = label.get_theme_font_size("font_size")
+	var line = font.get_height(size)
+	var lines = round(font.get_multiline_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, width, size).y / line)
+	return lines * line + (lines - 1) * label.get_theme_constant("line_spacing")
 
 # One side's attack-token moon and its mana (count, gem pips, spell-mana orbs).
 func _mana_row(side):

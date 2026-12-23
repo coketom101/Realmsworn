@@ -13,9 +13,13 @@ class Cover extends Control:
 		name = "Cover"
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 		show_behind_parent = true
+		set_notify_transform(true)
+	func _notification(what):
+		if what == NOTIFICATION_TRANSFORM_CHANGED:   # it opened with a page that is still sliding in
+			queue_redraw()
 	func _draw():
 		var full = get_viewport_rect().size if is_inside_tree() else Vector2(1280, 800)
-		draw_rect(Rect2(-global_position, full), dark)
+		draw_rect(Rect2(-global_position, full).grow(max(full.x, 400.0) * 0.2), dark)   # (a page that is still sliding in too)
 
 const RISE = 0.18
 static func dress(shade: ColorRect, box: Control):

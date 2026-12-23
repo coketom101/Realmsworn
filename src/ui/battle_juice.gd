@@ -28,6 +28,7 @@ const UITheme = preload("res://src/ui/ui_theme.gd")
 const Weight = preload("res://src/ui/card_weight.gd")
 const RegionIcon = preload("res://src/ui/region_icon.gd")
 const Painted = preload("res://src/ui/vfx/painted_fx.gd")
+const Drama = preload("res://src/ui/drama/drama.gd")
 
 static var speed = 1.0
 static var shake = true
@@ -162,8 +163,8 @@ static func bolt_kind(steps, uid) -> String:
 	return kind
 
 static func duration_of(anim) -> float:
-	return {"finisher": 1.7, "flawless": 1.4, "swift": 1.4, "callout": 1.1, "combo": 0.9, "keyword": 1.0, "bolt": 0.5, "zap": 0.5, "tag": 1.1, "pile": 1.4,
-		"lift": 0.95, "great_mark": 0.6, "hand_buff": 1.1, "everywhere": 1.3, "ultimate": 1.3, "ult_ready": 0.6, "chain": 1.0, "part_hit": 0.5, "part_break": 1.2, "giant_topple": 1.0, "guard": 0.4, "guard_break": 1.4, "guard_back": 0.5, "land_note": 1.2, "ground": 0.8, "ground_burn": 0.55, "ground_crack": 0.6,
+	return {"finisher": 1.7 + (Drama.BLOW_LANDS if Drama.on() else 0.0), "flawless": 1.4, "swift": 1.4, "callout": 1.1, "combo": 0.9, "keyword": 1.0, "bolt": 0.5, "zap": 0.5, "tag": 1.1, "pile": 1.4,
+		"lift": 0.95, "great_mark": 0.6, "hand_buff": 1.1, "everywhere": 1.3, "ultimate": 1.3, "ult_ready": 0.6, "chain": 1.0, "part_hit": 0.5, "part_break": 1.2, "giant_topple": 1.0, "monster_come": 1.2, "monster_act": 0.9, "monster_hit": 0.5, "monster_slain": 1.7, "guard": 0.4, "guard_break": 1.4, "guard_back": 0.5, "land_note": 1.2, "ground": 0.8, "ground_burn": 0.55, "ground_crack": 0.6,
 		"mission_step": 0.4, "mission_hit": 0.5, "mission_won": 1.5, "mission_lost": 1.6, "mission_wave": 1.1, "mission_beast": 1.2,
 		"stand_holds": 0.8, "last_stand": 2.0}.get(anim, 0.5)
 
@@ -931,6 +932,18 @@ static func sound_times(steps) -> Array:
 			out.append([at + 0.42, "land_3"])
 			out.append([at + 0.5, "vs_impact"])
 			continue
+		if st["anim"] == "monster_hit":   # wild monsters (monster_ui.gd)
+			out.append([at, "nexus"])
+			continue
+		if st["anim"] in ["monster_come", "monster_act"]:
+			out.append([at, "vs_impact" if st["anim"] == "monster_come" else "land_2"])
+			out.append([at + 0.1, "land_3"])
+			continue
+		if st["anim"] == "monster_slain":
+			out.append([at, "land_3"])
+			out.append([at + 0.05, "tear"])
+			out.append([at + 0.6, "reward" if st["side"] == 0 else "kw_pop"])
+			continue
 		if st["anim"] == "guard_break":   # a boss's guard going to pieces (guard_ui.gd)
 			out.append([at, "land_3"])
 			out.append([at + 0.06, "tear"])
@@ -944,6 +957,11 @@ static func sound_times(steps) -> Array:
 			var how = "block" if st["anim"] == "mission_step" and st.get("kind", "") == "gate" else MISSION_SOUNDS[st["anim"]]
 			out.append([at, how])
 			continue
+		if st["anim"] == "finisher" and st.get("own", false):   # the champion's blow winds up, then the Nexus goes
+			out.append([at, "vs_whoosh"])
+			at += Drama.BLOW_LANDS
+			out.append([at, "vs_impact"])
+			out.append([at + 0.05, "explode"])
 		if st["anim"] == "phase":
 			# a boss turning: the slam under its painted cracks, the gong as SECOND PHASE lands (game feel round 7)
 			out.append([at + 0.1, "land_3"])

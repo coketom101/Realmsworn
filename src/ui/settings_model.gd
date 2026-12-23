@@ -24,11 +24,13 @@ const CHOICES = {
 	"enemy_strength": [["much_weaker", "Much weaker (70%)"], ["weaker", "Weaker (85%)"], ["printed", "As printed"]],
 	"battle_speed": [["1x", "1x"], ["2x", "2x"], ["3x", "3x"]],
 	"card_motion": [["all", "Every card"], ["special", "Champions and rare cards"], ["off", "Off"]],
+	"battle_drama": [["auto", "Automatic"], ["full", "Full"], ["light", "Light"], ["off", "Off"]],
 	"painted_fx": [["auto", "Automatic"], ["full", "Full"], ["light", "Light"], ["off", "Off"]],
 	"hand_tap": [["details", "Show the full card"], ["play", "Play the card"]],
 	"sound_style": [["new", "New"], ["classic", "Classic"]],
 	"power_offers": [["wild", "More random"], ["mixed", "Balanced"], ["focused", "More focused"]],
 	"perfect_timing": [["on", "On"], ["easy", "Easier"], ["off", "Off"]],
+	"instant_replay": [["auto", "Great moments"], ["button", "Only when I ask"], ["off", "Off"]],
 	"answer_window": [["auto", "When I can answer"], ["always", "Always wait for me"], ["off", "Don't wait"]],
 }
 
@@ -39,10 +41,10 @@ const DEFAULTS = {
 	"window_mode": "borderless", "window_size": "1920x1080", "vsync": true, "max_fps": "auto",
 	"touch_layout": "auto", "long_press": "normal", "vibrate": true, "backgrounds": true,
 	"edge_margin": "auto", "enemy_strength": "weaker", "battle_speed": "1x", "take_back": true,
-	"auto_pass": true, "auto_continue": true, "lane_text": false, "card_motion": "special", "painted_fx": "auto",
+	"auto_pass": true, "auto_continue": true, "lane_text": false, "card_motion": "special", "painted_fx": "auto", "battle_drama": "auto",
 	"update_check": true, "hand_tap": "details", "stop_preview": true,
 	"sound_style": "new", "power_offers": "mixed", "ui_layout": "auto", "screen_turn": "sideways", "girlfriend_mode": false, "pet_sounds": true, "painted_pets": true,
-	"speech_bubbles": true, "rule_seasons": true, "story_events": true, "grudge_foes": true, "recruit_elites": true, "portents": true, "living_ground": true, "missions": true, "gilded": true, "map_fog": true, "map_hunter": true, "road_rival": true, "giant_bosses": true, "deck_bonds": true, "heroics": true, "last_stand": true, "answer_window": "auto", "perfect_timing": "on",
+	"speech_bubbles": true, "rule_seasons": true, "story_events": true, "grudge_foes": true, "recruit_elites": true, "portents": true, "living_ground": true, "missions": true, "day_night": true, "wild_monsters": true, "gilded": true, "map_fog": true, "map_hunter": true, "monster_bounties": true, "road_rival": true, "giant_bosses": true, "encroaching_dark": true, "deck_bonds": true, "heroics": true, "last_stand": true, "answer_window": "auto", "perfect_timing": "on", "instant_replay": "auto",
 }
 
 # The PC game starts full screen since 0.36 (Thomas asked, 2026-12-05): "borderless" is the default window mode.
@@ -72,11 +74,11 @@ const LONG_PRESS_SECONDS = {"short": 0.3, "normal": 0.45, "long": 0.75}
 # Which settings each tab of the Settings screen resets with "Restore defaults".
 const TAB_KEYS = {
 	"sound": ["master_volume", "sfx_volume", "music_volume", "muted", "sound_style", "pet_sounds"],
-	"display": ["ui_layout", "screen_turn", "window_mode", "window_size", "vsync", "max_fps", "fullscreen", "backgrounds", "edge_margin", "card_motion", "painted_fx", "painted_pets"],
+	"display": ["ui_layout", "screen_turn", "window_mode", "window_size", "vsync", "max_fps", "fullscreen", "backgrounds", "edge_margin", "card_motion", "painted_fx", "battle_drama", "painted_pets"],
 	"accessibility": ["text_size", "ui_text_size", "colour_mode", "colour_safe", "reduced_motion", "screen_shake", "flashes", "anim_speed"],
 	"controls": ["keys", "touch_layout", "long_press", "vibrate", "hand_tap"],
 	"updates": ["update_check"],
-	"gameplay": ["speed", "ai_difficulty", "enemy_pace", "effects", "auto_pass", "answer_window", "auto_continue", "undo_in_runs", "take_back", "battle_speed", "lane_text", "stop_preview", "map_fog", "map_hunter", "road_rival", "giant_bosses", "speech_bubbles", "rule_seasons", "story_events", "grudge_foes", "recruit_elites", "portents", "living_ground", "missions", "gilded", "deck_bonds", "heroics", "last_stand", "perfect_timing", "girlfriend_mode"],
+	"gameplay": ["speed", "ai_difficulty", "enemy_pace", "effects", "auto_pass", "answer_window", "auto_continue", "instant_replay", "undo_in_runs", "take_back", "battle_speed", "lane_text", "stop_preview", "map_fog", "map_hunter", "monster_bounties", "road_rival", "giant_bosses", "encroaching_dark", "speech_bubbles", "rule_seasons", "story_events", "grudge_foes", "recruit_elites", "portents", "living_ground", "missions", "day_night", "wild_monsters", "gilded", "deck_bonds", "heroics", "last_stand", "perfect_timing", "girlfriend_mode"],
 	# the Power tab (split from Gameplay, UI review 2026-12-11): the dials' choice and the offers' lean
 	"power": ["power_preset", "power_dials", "power_overrides", "power_tiers", "power_fantasy", "enemy_strength", "power_offers"],
 }

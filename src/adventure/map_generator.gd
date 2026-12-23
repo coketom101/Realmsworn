@@ -25,6 +25,7 @@ func _init(card_db):
 #            secret bosses to borrow; never in boss rush)
 #   quick: a six-stop map (_quick_layout), columns are ignored and there is no hidden trail
 #   heist: a job (src/adventure/heist.gd): its own layout and stop names, no hidden trail
+#   hunt: a monster hunt (_hunt_layout; src/progression/bounties.gd puts the monster on its two bosses), no hidden trail
 #   ladder: one rung of the Champion Ladder (_ladder_layout): a starting power and a boss, no hidden trail
 #   opening: false leaves out the standard opening (power, one battle, support champion); endless floors after
 #            the first do. Maps always get a mid-boss and a champion item stop (src/adventure/adventure_structure.gd).
@@ -46,6 +47,8 @@ func generate(seed_value, opts = {}):
 	elif opts.get("heist", false):   # a job in one region: its own guards, a vault and a way out (heist.gd)
 		Heist.locals(src, str(opts.get("region", "")))
 		layout = Heist.layout()
+	elif opts.get("hunt", false):
+		layout = _hunt_layout()
 	elif opts.get("quick", false):
 		layout = _quick_layout()
 	else:
@@ -80,7 +83,7 @@ func generate(seed_value, opts = {}):
 		"healer_amount": int(base.get("healer_amount", 8)),
 		"xp": {"per_win": int(base.get("xp", {}).get("per_win", 10)), "completion": int(base.get("xp", {}).get("completion", 50))},
 		"nodes": nodes}
-	if opts.get("secret_path", true) and not opts.get("boss_rush", false) and not opts.get("quick", false) and not opts.get("ladder", false) \
+	if opts.get("secret_path", true) and not opts.get("boss_rush", false) and not opts.get("quick", false) and not opts.get("ladder", false) and not opts.get("hunt", false) \
 			and not opts.get("heist", false):
 		_add_secret_path(nodes, src)
 	var enemy_powers = opts.get("enemy_powers", [])
@@ -150,6 +153,11 @@ func _quick_layout():
 # Champion Ladder rungs (2026-12-10, src/adventure/ladder.gd): a starting power, then the rung's boss. One fight a sitting.
 func _ladder_layout():
 	return [["power"], ["boss"]]
+
+# Monster hunts (2026-12-22, src/progression/bounties.gd): the standard opening, one more stop to get ready, the first
+# meeting (a mid-boss), a stop to spend what it paid, the camp, and the monster's lair.
+func _hunt_layout():
+	return [["power"], ["encounter"], ["champion"], ["elite", "champion_item"], ["boss"], ["shop", "encounter"], ["healer"], ["boss"]]
 
 func _layout(columns, opening = true):
 	var out = [["power"], ["encounter"], ["champion"]] if opening else [["encounter"]]

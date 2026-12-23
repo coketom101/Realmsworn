@@ -3,6 +3,8 @@ extends RefCounted
 # Like the combat screen, these only read the run state and call AdventureRun methods.
 const RunBar = preload("res://src/ui/run_bar.gd")
 const RunCodePanel = preload("res://src/ui/run_code_panel.gd")
+const Bounties = preload("res://src/progression/bounties.gd")
+const BOUNTY_GREEN = Color("#a9e27c")
 const Grudges = preload("res://src/adventure/grudges.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
 const HeistUI = preload("res://src/ui/heist_ui.gd")
@@ -13,6 +15,7 @@ const IntroFeatures = preload("res://src/progression/intro_features.gd")
 const Ascent = preload("res://src/adventure/ascent.gd")
 const Oaths = preload("res://src/adventure/oaths.gd")
 const Heroics = preload("res://src/engine/heroics.gd")
+const RelicForge = preload("res://src/progression/relic_forge.gd")
 const Gilded = preload("res://src/adventure/gilded.gd")   # gilded cards and golden foes
 const CardView = preload("res://src/ui/card_view.gd")
 const MenuFx = preload("res://src/ui/menu_fx.gd")
@@ -51,6 +54,7 @@ const ROW_GAP = 124
 const MapLayout = preload("res://src/adventure/map_layout.gd")
 const PrestigeBadge = preload("res://src/ui/prestige_badge.gd")
 const Prestige = preload("res://src/progression/prestige.gd")
+const Stronghold = preload("res://src/progression/stronghold.gd")
 const StopGuide = preload("res://src/progression/stop_guide.gd")
 const MAP_PAD = Vector2(24, 34)
 var map_direction = "across"   # "across" (left to right) or "up" (bottom to top)
@@ -1072,6 +1076,8 @@ func _bundle_text(bundle):
 	for k in bundle:
 		if k == "relics":
 			parts.append("%d relic%s" % [bundle[k].size(), "" if bundle[k].size() == 1 else "s"])
+		elif RelicForge.MATERIALS.has(k):
+			parts.append(RelicForge.words({k: bundle[k]}))
 		else:
 			var word = str(k).replace("_", " ") + ("s" if k == "free_level" else "")
 			parts.append(UITheme.counted(int(bundle[k]), word))
@@ -1765,6 +1771,14 @@ func result_lines(result, state, won) -> Array:
 		var took = gr.get("stolen", [])
 		out.push_front(["GRUDGE", "%s holds a grudge%s. It will come back in a later run." % [Grudges.title(db(), gr),
 			(" and took your " + str(db().powers.get(str(took[-1]), {}).get("name", "power"))) if not took.is_empty() else ""], Grudges.COLOR])
+	if typeof(result.get("dark")) == TYPE_DICTIONARY:   # the Encroaching Dark (src/ui/dark_ui.gd)
+		out.append_array(ui.dark_ui().result_lines(result["dark"]))
+	if int(result.get("dark_bonus", 0)) > 0:
+		out.append(["DARK ROAD", "+%d%% XP and rewards" % int(result["dark_bonus"]), ui.dark_ui().VIOLET])
+	if int(result.get("stone", 0)) > 0:   # your keep (src/ui/stronghold_screen.gd)
+		out.append(["STONE", "+%d for your stronghold%s" % [int(result["stone"]), ". There is enough to build!" if not Stronghold.ready(ui.profile).is_empty() else ""], Color("#c9d0e0")])
+	for l in Bounties.result_lines(db(), state):   # a monster slain or lost, clues found (src/progression/bounties.gd)
+		out.push_front([l[0], l[1], BOUNTY_GREEN])
 	var opened = result.get("unlocked", {})   # champions and adventures this run opened (Progression.apply_run)
 	if typeof(opened) == TYPE_DICTIONARY and not opened.is_empty():
 		var names = []

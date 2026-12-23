@@ -53,9 +53,9 @@ static func for_stop(run, n) -> Dictionary:
 		return config(run.db, adv, enemy, str(named.get("kind", "")), named)
 	if named != null:
 		return config(run.db, adv, enemy, str(named))
-	if ["secret", "grudge", "hunter", "rival", "way_out"].any(func(k): return n.has(k)) or Gilded.is_golden(run, n):
+	if ["secret", "grudge", "hunter", "rival"].any(func(k): return n.has(k)) or Gilded.is_golden(run, n):
 		return {}
-	if ["portent", "battlefield", "giant"].any(func(k): return str(n["enemy"].get(k, NONE)) != NONE):   # it names a twist of its own
+	if ["portent", "battlefield", "giant", "monster"].any(func(k): return str(n["enemy"].get(k, NONE)) != NONE):   # it names a twist of its own
 		return {}
 	var key = "mission|%d|%d|%s|%s" % [int(run.state.get("seed", 0)), int(run.state.get("floor", 1)), str(run.state.get("adventure", "")), str(n.get("id", ""))]
 	var roll = Rng.new(key.md5_text().substr(0, 7).hex_to_int() | 1)   # MD5, not hash(), as in portents.gd

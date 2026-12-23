@@ -141,5 +141,10 @@ func test_arrows_step_through_champions():
 func test_a_message_notice_needs_the_screen():
 	var t = Toasts.new(null)
 	check(not t.say("Saved"), "outside the scene tree the page shows the words itself")
+	var said = Toasts.Notice.new()
+	said.setup({"kind": "message", "title": "", "line": "Not enough gold.", "icon": ""})
+	var words = said.find_children("*", "Label", true, false)
+	check(words.size() == 1 and words[0].get_minimum_size().y > 10.0, "a message's words have room to show")
+	said.free()
 	t.free()
 	completed = true

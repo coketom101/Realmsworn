@@ -7,6 +7,11 @@ const Progression = preload("res://src/progression/progression.gd")
 const RunCode = preload("res://src/adventure/run_code.gd")
 const SaveSystem = preload("res://src/save/save_system.gd")
 const Validator = preload("res://src/content/validator.gd")
+const Monsters = preload("res://src/adventure/monsters.gd")
+const DayNight = preload("res://src/adventure/day_night.gd")
+const Bounties = preload("res://src/progression/bounties.gd")
+const RelicForge = preload("res://src/progression/relic_forge.gd")
+const Stronghold = preload("res://src/progression/stronghold.gd")
 const Missions = preload("res://src/adventure/missions.gd")
 const HeistUI = preload("res://src/ui/heist_ui.gd")
 const T0 = 1796342400   # 2026-12-04 00:00 UTC
@@ -337,13 +342,49 @@ func test_the_grand_heist_bites_harder():
 	check(not HeistUI.effect_text(run.state, 12).contains("stronger"), "not in the Midnight Heist")
 	completed = true
 
-func test_no_mission_at_the_way_out():
-	var fights = 0
+func test_one_twist_inside_and_none_at_the_way_out():
+	var missions = 0
+	var monsters = 0
 	for s in range(1, 40):
 		var run = _run(s)
-		run.state["missions"] = true
-		check(Missions.for_stop(run, run.node(Heist.EXIT)).is_empty(), "job %d: the captain is a straight fight" % s)
+		run.set_missions(true)
+		run.set_wild_monsters(true)
+		var out = run.node(Heist.EXIT)
+		check(Missions.for_stop(run, out).is_empty() and Monsters.for_stop(run, out) == "", "job %d: the captain is a straight fight" % s)
+		check(Monsters.for_stop(run, run.node(Heist.VAULT)) == "", "and nothing wild gets into the vault")
 		for n in run.adventure()["nodes"]:
-			fights += 0 if Missions.for_stop(run, n).is_empty() else 1
-	check(fights > 0, "but fights inside have them")
+			missions += 0 if Missions.for_stop(run, n).is_empty() else 1
+			monsters += 0 if Monsters.for_stop(run, n) == "" else 1
+	check(missions > 0 and monsters > 0, "but fights inside have them (%d missions, %d monsters)" % [missions, monsters])
+	completed = true
+
+func test_a_job_is_done_in_one_night():
+	var run = _run()
+	run.set_day_night(true)
+	check(not DayNight.on(run.state), "no day and night in a heist, so nobody sleeps until dawn in the attic")
+	completed = true
+
+func test_fresh_tracks_in_a_heist():
+	var profile = {"adventures": {"won": 50}}
+	for s in range(1, 20):
+		var run = _run(s)
+		var stops = Bounties.mark(profile, run)
+		check(not stops.is_empty() and not stops.has(Heist.EXIT) and not stops.has(Heist.VAULT), "tracks lie on the way in, never at the vault or the way out")
+	completed = true
+
+func test_the_vault_boss_leaves_materials():
+	var run = _run()
+	check(not RelicForge.drop_of(run, run.node(Heist.VAULT)).is_empty(), "the vault's boss carries materials for the forge")
+	check(RelicForge.drop_of(run, run.node(Heist.EXIT)).is_empty(), "the captain does not")
+	completed = true
+
+func test_a_quick_getaway_brings_a_share_of_the_stone():
+	var got = {}
+	for wins in [2, 5]:
+		var run = _run()
+		run.state["status"] = "won"
+		run.state["stats"]["wins"] = wins
+		got[wins] = Stronghold.after_run({}, run.state)
+	check(got[5] == int(Stronghold.data()["stone"]["won"]), "the whole job pays the whole stone: %d" % got[5])
+	check(got[2] < got[5] and got[2] >= int(Stronghold.data()["stone"]["lost"]), "two fights pay a share: %d" % got[2])
 	completed = true

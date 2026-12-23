@@ -10,8 +10,10 @@ extends Control
 const BattleFx = preload("res://src/ui/battle_fx.gd")
 const Juice = preload("res://src/ui/battle_juice.gd")
 const Haptics = preload("res://src/ui/haptics.gd")
+const InstantReplay = preload("res://src/ui/drama/instant_replay.gd")
 const KeyBindings = preload("res://src/ui/key_bindings.gd")
 const Timing = preload("res://src/engine/timing.gd")
+const Monster = preload("res://src/engine/monster.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 
 const HIT_COL = Color("#ffcf5a")     # your blow
@@ -28,7 +30,7 @@ const EASY_LATE = 1.3       # and after it (the unit waits at its target for a l
 const EARLY_FROM = -0.32    # a tap from here to the good window is too early and spends the blow (no drumming)
 const HINT_HITS = 4         # the line of help shows until this many taps were in time
 const QUIET_FIGHTS = 5      # after this many fights in a row without one tap, the off switch is pointed out once
-const STEPS = ["lunge", "clash", "hit", "nexus_hit", "kw", "part_hit"]   # of a pair's plan: the rest waits for the end
+const STEPS = ["lunge", "clash", "hit", "nexus_hit", "kw", "part_hit", "monster_hit", "react"]   # of a pair's plan: the rest waits for the end
 
 var ui = null
 var action = {}
@@ -91,7 +93,7 @@ static func by_pair(events: Array) -> Dictionary:
 			"blow_end":
 				out[now]["nexus"] = e["nexus"]
 				now = -1
-			"strike", "part_hit":   # part_hit: the blow landed on a giant's part (giant_ui.gd puts it there)
+			"strike", "part_hit", "monster_hit":   # part_hit: the blow landed on a giant's part (giant_ui.gd puts it there)
 				if now >= 0:
 					out[now]["fx"].append(e)
 					if e["t"] == "strike":
@@ -130,7 +132,7 @@ static func mark_shown(events: Array, seen: Dictionary):
 				now = int(e["i"])
 			"blow_end":
 				now = -1
-			"strike", "timing", "part_hit":
+			"strike", "timing", "part_hit", "monster_hit":
 				if seen.has(now):
 					e["shown"] = true
 
@@ -265,6 +267,8 @@ func _charge(b):
 	if not is_instance_valid(w) or ui.effects_level() != "full":
 		return   # reduced motion: no charges
 	b["home"] = w.position
+	if BattleFx.Drama.on() and int(b["to"]) != -1:   # its target sets itself for the blow (drama/unit_reactions.gd)
+		BattleFx.Reactions.play(ui.unit_widgets.get(b["to"]), {"how": "brace", "uid": b["to"], "at": 0.0, "dir": 1, "side": 1 - game.attacking_player})
 	var to = _goal(b)
 	if to == Vector2.ZERO:
 		return
@@ -279,6 +283,8 @@ func _goal(b) -> Vector2:
 		var giant = game.players[1 - game.attacking_player].get("giant", {})
 		if not giant.is_empty() and int(giant["aim"]) >= 0 and is_instance_valid(ui.giant_widgets.get("painting")):
 			return BattleFx._center_of(ui.giant_widgets["painting"].spots[int(giant["aim"])])   # the part you aim at
+		if is_instance_valid(ui.monster_widget) and Monster.hunting(game, game.attacking_player):
+			return BattleFx._center_of(ui.monster_widget)   # the wild monster you hunt
 		var orb = ui.nexus_widgets[1 - game.attacking_player]
 		return BattleFx._center_of(orb) if is_instance_valid(orb) else Vector2.ZERO
 	var w = ui.unit_widgets.get(b["to"])
@@ -295,6 +301,8 @@ func _land(b):
 	var first = true
 	var kept = []
 	for s in steps:
+		if s.get("how", "") == "brace" and s["anim"] == "react":
+			continue        # (it did, as the blow came: _charge)
 		if s["anim"] == "lunge" and first:
 			first = false   # its charge is already over (_charge)
 			continue
@@ -309,7 +317,14 @@ func _land(b):
 			b["tween"].kill()
 		there = w.position
 		w.position = b["home"]   # what the hit does to it (a shake) starts from its own place
+	var worn = []           # the heroes wince as their Nexus is struck, and look it (drama/portraits.gd)
+	for side in range(2):
+		var full_nexus = game.players[side].get("max_nexus", 1)
+		worn.append(BattleFx.Portraits.wear_of(shown["nexus"][side], full_nexus))
+		if is_instance_valid(ui.hero_widgets[side]):
+			ui.hero_widgets[side].wear = BattleFx.Portraits.wear_of(after["nexus"][side], full_nexus)
 	BattleFx.play(kept, layer, ui.unit_widgets, {}, ui.nexus_widgets, Callable(), Vector2.ZERO, {}, {"sfx": ui.sfx, "keyword": ui._fx_keyword,
+		"heroes": ui.hero_widgets.duplicate(), "worn": worn, "table": ui.table_node, "monster": ui.monster_widget,
 		"giants": [{}, ui.giant_widgets.duplicate()] if not ui.giant_widgets.is_empty() else [{}, {}]})
 	if there != null:
 		w.position = there
@@ -372,6 +387,7 @@ func finish():
 				ui.fx_before["units"][uid]["health"] = shown["units"][uid]["health"]
 		ui.last_nexus = shown["nexus"].duplicate()
 		if ui.fx_before.has("nexus"):
+			InstantReplay.ringed = {"was": int(ui.fx_before["nexus"][1 - ui.ME]), "now": int(shown["nexus"][1 - ui.ME])}
 			ui.fx_before["nexus"] = shown["nexus"].duplicate()
 	then.call(a)
 	queue_free()

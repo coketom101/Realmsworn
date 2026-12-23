@@ -35,7 +35,7 @@ const LOG_MAX = 30             # trophy log entries kept (profile["grudge_trophi
 const COLOR = Color("#ff7a6a")   # the grudge red on the map, the stop preview and the end page
 const RARITY_RANK = {"common": 0, "rare": 1, "epic": 2, "legendary": 3}
 # Keys of a stop's enemy block that stay with the stop, not the grudge.
-const STOP_KEYS = ["nexus", "effect", "loot", "fallback", "phase", "trial", "fixed", "foe_rolled", "grudge", "portent", "battlefield", "mission"]
+const STOP_KEYS = ["nexus", "effect", "loot", "fallback", "phase", "trial", "fixed", "foe_rolled", "grudge", "portent", "battlefield", "mission", "monster"]
 
 # ---------- at a loss ----------
 # The grudge a loss at stop n would make, or {} (normal battles, event fights and the guided adventure keep none).
@@ -43,6 +43,8 @@ static func candidate(run, n) -> Dictionary:
 	if n == null or run.state.has("guided") or typeof(run.state.get("fight")) == TYPE_DICTIONARY:
 		return {}
 	if n.get("hunter", false) or n.get("rival", false):   # the map Hunter and the road rival (map_hunter.gd, road_rival.gd) keep their own stories
+		return {}
+	if n.get("enemy", {}).has("bounty"):   # a bounty monster (src/progression/bounties.gd) waits on its own poster
 		return {}
 	if n.get("enemy", {}).has("giant"):   # a giant (src/adventure/giants.gd) stays on its road: it is too big to follow you home
 		return {}
@@ -139,7 +141,7 @@ static func fits(g, adv) -> bool:
 # At a new run's start (main, setting grudge_foes): the grudge that comes back, placed on the map with the trophy it
 # pays (`owned` tells which relics the profile has). Returns the stop id, "" when none came back.
 static func at_start(profile, run, owned: Callable) -> String:
-	if run.state.has("guided") or run.state.has("world") or not run.db.champions.has(str(run.state.get("champion_id", ""))):
+	if run.state.has("guided") or run.state.has("world") or run.adventure().has("hunt") or not run.db.champions.has(str(run.state.get("champion_id", ""))):
 		return ""
 	if int(run.state.get("intro_wins", NEW_PLAYER_WINS)) < NEW_PLAYER_WINS:   # the first hours stay gentle (src/progression/intro_features.gd)
 		return ""
@@ -209,7 +211,7 @@ static func place(run, g, trophy) -> String:
 		if run.db.powers.has(pw) and not powers.has(pw):
 			powers.append(pw)
 	enemy["powers"] = powers
-	for k in ["effect", "portent", "battlefield"]:   # what belongs to the place stays with it
+	for k in ["effect", "portent", "battlefield", "monster"]:   # what belongs to the place stays with it
 		if n["enemy"].has(k):
 			enemy[k] = n["enemy"][k]
 	enemy["fixed"] = true
@@ -254,7 +256,7 @@ static func trophy_for(db, g, owned: Callable) -> String:
 	return pool[abs(hash(str(g.get("key", "")))) % pool.size()]
 
 static func trophies(db) -> Array:
-	var out = db.relics.keys().filter(func(id): return db.relics[id].get("trophy", false) and not str(id).contains("+"))
+	var out = db.relics.keys().filter(func(id): return db.relics[id].get("trophy", false) and not db.relics[id].has("bounty") and not str(id).contains("+"))
 	out.sort()
 	return out
 

@@ -10,6 +10,8 @@ const Painted = preload("res://src/ui/vfx/painted_fx.gd")
 const Juice = preload("res://src/ui/battle_juice.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 
+const Weight = preload("res://src/ui/drama/menu_weight.gd")
+
 const LAYER_NAME = "MenuFxLayer"
 const DUST_GAP = 0.11          # seconds between dust puffs while the token walks
 const GOLD = Color(1.0, 0.82, 0.42)
@@ -100,6 +102,7 @@ static func star_unlocked(ui, node_id, fallback = null):
 	if not on(ui):
 		return
 	_note("star")
+	Weight.ring(ui, Weight.star_of(str(node_id)))
 	var s = await _spot(ui, ["Star_" + str(node_id)], fallback)
 	var l = layer(ui)
 	if s.is_empty() or l == null:
@@ -116,6 +119,7 @@ static func star_burst(ui, at: Vector2, node, star: int, last: bool, colour: Col
 	if l == null:
 		return
 	_note("star")
+	Weight.ring(ui, star)
 	_paint(l, "star_unlock", at, 0.0, {"seed": hash(str(node.get("id", ""))) % 97, "scale": 1.0 if star > 0 else 0.7})
 	var words = str(node.get("name", "")).split(": ", true, 1)
 	var mid = Vector2(sky.get_center().x, sky.position.y + sky.size.y * 0.6)
@@ -134,7 +138,17 @@ static func relic_set(ui, slot, fallback = null):
 	var l = layer(ui)
 	if s.is_empty() or l == null:
 		return
-	_paint(l, "relic_set", s["pos"], 0.0, {"seed": int(slot) + 5, "scale": clamp(float(s["size"].y) / 150.0, 0.6, 1.3)})
+	if s["node"] != null and s["size"].x > s["size"].y * 1.5:   # a wide slot: the light goes on the relic's picture at its left
+		var r = s["node"].get_global_rect()
+		s["pos"] = Vector2(r.position.x + min(r.size.y, 120.0) * 0.5, r.get_center().y)
+	var light = func(): _paint(l, "relic_set", s["pos"], 0.0, {"seed": int(slot) + 5, "scale": clamp(float(s["size"].y) / 150.0, 0.6, 1.3)})
+	if s["node"] != null and Weight.Drama.on():
+		Weight.settle(ui, s["node"], func():   # it drops in and locks (src/ui/drama/menu_weight.gd)
+			if is_instance_valid(l):
+				light.call()
+				_ring(l, s["pos"], GOLD, 0.0, clamp(float(s["size"].y) / 130.0, 0.6, 1.3)))
+		return
+	light.call()
 	pop(s["node"], 1.06)
 
 # A treasure picked for the next adventure, or raised a level (level > 0).
@@ -156,6 +170,21 @@ static func treasure(ui, names: Array, level = 0, fallback = null):
 	else:
 		_paint(l, "relic_set", s["pos"], 0.0, {"seed": 31, "tint": [1.0, 0.85, 0.45]})
 	pop(s["node"], 1.08)
+
+# A relic a player designed comes off the anvil (forge_screen.gd): sparks on its picture and its name over it.
+static func forged(ui, words: String, colour: Color, fallback = null):
+	if not on(ui):
+		return
+	_note("forged")
+	var s = await _spot(ui, ["ForgePicture"], fallback)
+	var l = layer(ui)
+	if s.is_empty() or l == null:
+		return
+	_paint(l, "relic_set", s["pos"], 0.0, {"seed": hash(words) % 97, "scale": 1.3})
+	_paint(l, "star_unlock", s["pos"], 0.18, {"seed": 7, "scale": 1.2})
+	_ring(l, s["pos"], colour, 0.2, 1.6)
+	_callout(l, "FORGED", s["pos"] + Vector2(0, -s["size"].y * 0.5 - 14), 0.25, GOLD, 26)
+	pop(s["node"], 1.12)
 
 # A champion reaches a new prestige tier: the whole page lights in the tier's colour.
 static func prestige(ui, tier_name: String, colour: Color, names = ["PrestigeButton"]):
@@ -208,14 +237,15 @@ static func bought(ui, from: Rect2, label = ""):
 
 # The champion token walks the road: dust kicks up behind it and a ring of light settles where it stops.
 # `token` is the token Control, `time` the walk's length.
-static func walk(ui, token, time: float):
+# how: {steps, tint (of the dust), step: called with each footfall's number} (src/ui/drama/journey.gd).
+static func walk(ui, token, time: float, how = {}):
 	if not on(ui) or not is_instance_valid(token):
 		return
 	_note("walk")
 	var l = layer(ui)
 	if l == null:
 		return
-	var steps = int(max(2, floor(time / DUST_GAP)))
+	var steps = int(how.get("steps", max(2, floor(time / DUST_GAP))))
 	var t = token.create_tween()
 	for i in range(steps):
 		t.tween_interval(time / steps)
@@ -223,15 +253,36 @@ static func walk(ui, token, time: float):
 		t.tween_callback(func():
 			if is_instance_valid(token) and is_instance_valid(l):
 				var r = token.get_global_rect()
-				_paint(l, "travel_dust", Vector2(r.get_center().x, r.end.y - 4), 0.0, {"seed": k, "scale": clamp(r.size.x / 40.0, 0.8, 1.8)}))
+				var look = {"seed": k, "scale": clamp(r.size.x / 40.0, 0.8, 1.8)}
+				if how.has("tint"):
+					look["tint"] = how["tint"]
+					look["scale"] *= 0.7
+				_paint(l, "travel_dust", Vector2(r.get_center().x, r.end.y - 4), 0.0, look)
+				if how.has("step"):
+					how["step"].call(k))
 	# the arrival lights just before the token lands (the stop opens straight after the walk)
 	var arrive = token.create_tween()
-	arrive.tween_interval(max(0.0, time - 0.12))
+	arrive.tween_interval(max(0.0, time - (0.03 if how.has("steps") else 0.12)))
 	arrive.tween_callback(func():
 		if is_instance_valid(token) and is_instance_valid(l):
 			var r = token.get_global_rect()
 			_paint(l, "travel_arrive", Vector2(r.get_center().x, r.end.y + 8), 0.0, {"seed": 1, "scale": clamp(r.size.x / 50.0, 0.9, 1.8)})
 			_ring(l, Vector2(r.get_center().x, r.end.y + 8), GOLD, 0.0, 0.8))
+
+# Another section of the same page: a leaf turns over the part that changes (menu_weight.gd). `order`: the sections as
+# listed, so going back to an earlier one turns the leaf the other way. `room`: where on the screen the part is, when the
+# caller knows it (else the leaf waits two frames for the new part to lay itself out).
+static func page_turns(ui, content, order: Array, was: String, now: String, room := Rect2()):
+	if not on(ui) or not is_instance_valid(content) or not Weight.Drama.on():
+		return
+	_note("leaf")
+	if room.size == Vector2.ZERO:
+		for i in range(2):
+			await ui.get_tree().process_frame
+		if not is_instance_valid(ui) or not is_instance_valid(content) or not content.is_inside_tree():
+			return
+		room = content.get_global_rect()
+	Weight.turn(ui, layer(ui), room.intersection(ui.get_viewport_rect()), order.find(now) < order.find(was))
 
 # A new page arrives: a soft band of light sweeps across it as it slides in (with the page's own fade).
 static func page_arrives(ui, slide_time: float):

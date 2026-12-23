@@ -19,7 +19,7 @@ func test_features_open_with_wins():
 	check(IntroFeatures.open_in({}, "trials"), "runs without intro_wins have every feature")
 	check(not IntroFeatures.open_in({"intro_wins": 0}, "trials"), "a brand-new player meets no trials")
 	check(IntroFeatures.open_in({"intro_wins": 2}, "trials") and not IntroFeatures.open_in({"intro_wins": 2}, "oaths"), "2 wins open trials, not Oaths")
-	check(IntroFeatures.opened(1, 2) == ["trials"] and IntroFeatures.opened(2, 3) == ["oaths"] and IntroFeatures.opened(3, 4).is_empty(), "each feature opens once")
+	check(IntroFeatures.opened(1, 2) == ["trials"] and IntroFeatures.opened(2, 3) == ["oaths"] and IntroFeatures.opened(3, 4) == ["bounties"] and IntroFeatures.opened(4, 5).is_empty(), "each feature opens once")
 	var run = AdventureRun.new(db)
 	run.start("base:adv_undercity", "base:champ_veyra", 4)
 	var all = _trials(run)
@@ -41,7 +41,8 @@ func test_the_results_name_a_feature_once():
 	var res = prog.apply_run(st)
 	check(res.get("features", []) == ["trials"], "the second win opens battle trials (%s)" % str(res.get("features", [])))
 	check(prog.apply_run(st.duplicate(true)).get("features", []) == ["oaths"], "the third win names Oaths only")
-	check(not prog.apply_run(st.duplicate(true)).has("features"), "the fourth win names nothing")
+	check(prog.apply_run(st.duplicate(true)).get("features", []) == ["bounties"], "the fourth win opens the bounty board")
+	check(not prog.apply_run(st.duplicate(true)).has("features"), "the fifth win names nothing")
 	prog.profile["unlock_ladder"] = "old"
 	check(prog.intro_wins() == -1, "older profiles have every feature")
 	completed = true

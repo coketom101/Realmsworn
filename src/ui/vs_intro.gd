@@ -6,6 +6,7 @@ extends Control
 #
 #   plan(db, info, first) -> pure data for each side {name, deck, champions, regions, picture} (tested)
 #   setup(ui, info, first) builds it; play() runs the animation (only inside the scene tree).
+const SceneBackdrop = preload("res://src/ui/scene_backdrop.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const DeckBanner = preload("res://src/ui/deck_banner.gd")
@@ -14,7 +15,7 @@ const Motion = preload("res://src/ui/astral_motion.gd")
 
 # A ranked foe's half gets a stamp over its name that slams down after the diamond (game feel round 7, from the
 # engagement thread: elites got tougher and their arrival looked like any battle's).
-const RANKS = {"elite": ["ELITE", Color("#ffb85a")], "boss": ["BOSS", Color("#ff6a5a")], "giant": ["GIANT", Color("#ff8a4a")], "rival": ["RIVAL", Color("#a9c2ff")]}
+const RANKS = {"elite": ["ELITE", Color("#ffb85a")], "boss": ["BOSS", Color("#ff6a5a")], "giant": ["GIANT", Color("#ff8a4a")], "monster": ["BOUNTY", Color("#a9e27c")], "rival": ["RIVAL", Color("#a9c2ff")]}
 const STAMP_AT = 1.0      # seconds into the intro the stamp lands (the cards have risen by then)
 const STAMP_FALL = 0.2
 const HOLD = 5.0          # astralab starts leaving after about five seconds
@@ -125,11 +126,13 @@ func setup(ui, info: Dictionary, first_side: int) -> Control:
 		pic.size = half.size
 		pic.pivot_offset = half.size / 2.0
 		pic.toward_seam = 0.0 if tall else (1.0 if s == 0 else -1.0)
+		if s == 1 and typeof(info.get("night")) == TYPE_DICTIONARY:   # their ground by moonlight (src/adventure/day_night.gd)
+			pic.modulate = SceneBackdrop.NIGHT_TINT
 		half.add_child(pic)
 		pictures.append(pic)
 		var cx = hw / 2.0
 		if sides[s]["alone"]:   # a giant: its name at the foot of its painting, and nothing in front of it
-			_giant_title(half, str(sides[s]["name"]), hw, hh)
+			_giant_title(half, str(sides[s]["name"]), hw, hh, str(sides[s]["rank"]))
 			continue
 		var name_size = fit_size(str(sides[s]["name"]).to_upper(), 46, hw - 40.0)
 		var nm = ui._add_label(half, sides[s]["name"].to_upper(), name_size)
@@ -210,16 +213,25 @@ func setup(ui, info: Dictionary, first_side: int) -> Control:
 	add_child(diamond)
 	# A portent (src/adventure/portents.gd): one rule both sides play under, named under the VS diamond.
 	var portent = info.get("portent", {})
-	var ground = info.get("battlefield", {})   # or a living battlefield (src/engine/battlefield.gd): never both
-	if typeof(ground) == TYPE_DICTIONARY and not ground.is_empty():
-		portent = ground
+	var kind = ["PORTENT", Color("#7fd6ff")]
+	# or a living battlefield (src/engine/battlefield.gd) or a wild monster (src/engine/monster.gd): only ever one
+	for other in [["battlefield", "LIVING BATTLEFIELD", Color("#ffb070")], ["monster", "WILD MONSTER", Color("#9be86a")]]:
+		var line = info.get(other[0], {})
+		if typeof(line) == TYPE_DICTIONARY and not line.is_empty():
+			portent = line
+			kind = [other[1], other[2]]
 	if typeof(portent) == TYPE_DICTIONARY and str(portent.get("name", "")) != "":
-		_rule_line("PortentLine", "%s: %s\n%s" % ["LIVING BATTLEFIELD" if not ground.is_empty() else "PORTENT", str(portent["name"]).to_upper(), str(portent.get("text", ""))],
-			Color("#ffb070") if not ground.is_empty() else Color("#7fd6ff"), w, h)
+		_rule_line("PortentLine", "%s: %s\n%s" % [kind[0], str(portent["name"]).to_upper(), str(portent.get("text", ""))], kind[1], w, h)
 	# A battle with a mission (src/adventure/missions.gd): what wins it besides the enemy Nexus. (Never with a portent.)
 	var mission = info.get("mission", {})
 	if typeof(mission) == TYPE_DICTIONARY and str(mission.get("name", "")) != "":
 		_rule_line("MissionLine", "MISSION: %s\n%s and you win" % [str(mission["name"]).to_upper(), str(mission.get("short", ""))], MISSION, w, h)
+	# A battle at night (src/adventure/day_night.gd), above the VS diamond: it can come with any of the others.
+	var night = info.get("night", {})
+	if typeof(night) == TYPE_DICTIONARY and str(night.get("name", "")) != "":
+		var nl = _rule_line("NightLine", "NIGHT: %s\n%s" % [str(night["name"]).to_upper(), str(night.get("text", ""))], Color("#b9c6ff"), w, h)
+		nl.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+		nl.position.y = h * 0.5 - 140
 	gui_input.connect(func(e): if (e is InputEventMouseButton or e is InputEventScreenTouch) and e.pressed: leave(true))
 	return self
 
@@ -246,9 +258,9 @@ func _stamp(half: Control, rank: String, cx: float, y: float):
 	half.add_child(stamp)
 
 # A giant's title: the stamp, its name in big letters and what it is called under it ("Karghul, the Walking Siege").
-func _giant_title(half: Control, full: String, hw: float, hh: float):
+func _giant_title(half: Control, full: String, hw: float, hh: float, rank := "giant"):
 	var y = hh * (0.5 if tall else 0.68)
-	_stamp(half, "giant", hw / 2.0, y - 58)
+	_stamp(half, rank, hw / 2.0, y - 58)
 	var said = full.split(", ", true, 1)
 	for i in range(said.size()):
 		var words = said[i].to_upper()
@@ -268,7 +280,7 @@ func _giant_title(half: Control, full: String, hw: float, hh: float):
 		_goes_first(half, hw / 2.0, y - 96)
 
 # A rule of this battle, under the VS diamond.
-func _rule_line(id: String, text: String, colour: Color, w: float, h: float):
+func _rule_line(id: String, text: String, colour: Color, w: float, h: float) -> Label:
 	var pl = _ui._add_label(self, text, 18, colour)
 	pl.name = id
 	pl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -278,6 +290,7 @@ func _rule_line(id: String, text: String, colour: Color, w: float, h: float):
 	pl.size = Vector2(min(w - 40.0, 720.0), 70)
 	pl.position = Vector2((w - pl.size.x) / 2.0, h * 0.5 + 70)
 	pl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return pl
 
 # Where a side's half stands, and where it waits off the screen.
 func home_of(s: int) -> Vector2:

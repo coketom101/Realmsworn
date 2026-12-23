@@ -1,0 +1,15 @@
+{
+ "schema_version": 1,
+ "modes": [
+  {
+   "id": "base:mode_hunt",
+   "name": "Monster Hunt",
+   "kind": "hunt",
+   "order": 90,
+   "difficulty": 3,
+   "columns": 8,
+   "art": "thornwild",
+   "description": "The hunt for a monster from your bounty board: eight stops, a first meeting on the way and its lair at the end."
+  }
+ ]
+}

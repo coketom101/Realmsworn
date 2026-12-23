@@ -33,6 +33,8 @@ STAND = re.compile(r"^LASTSTAND (\S+) \d+ ([01]) (\d+) \d+ (\d+)")
 STANDS = re.compile(r"^\s+\S+ last stands (\d+) won (\d+) in (\d+) runs")
 RECRUITS = re.compile(r"^\s+\S+ recruits (\d+) in (\d+) runs, played in (\d+) of (\d+) battles")
 GIANT = re.compile(r"^giant (\S+) met (\d+) won (\d+) parts (\d+)")
+BOUNTY = re.compile(r"^bounty (\S+) met (\d+) won (\d+) lair (\d+)")
+MONSTER = re.compile(r"^monster (\S+) met (\d+) won (\d+) player (\d+) enemy (\d+)")
 ROUNDS = re.compile(r"^rounds (\S+)\s+won\s+(\d+) battles: average round ([\d.]+) \(longest (\d+)\), enemy Nexus at start ([\d.]+), by round 3 (\d+), round 8\+ (\d+), Nexus lost (\d+)")
 
 
@@ -87,6 +89,8 @@ def add_up(outs):
     lost_stops = {}
     bonds = {}
     giants = {}   # giant id -> [met, won, parts broken]
+    bounties = {}   # monster id -> [hunts, slain, lairs reached]
+    monsters = {}   # monster id -> [met, battles won, slain by you, slain by the enemy]
     hunts = [0, 0, 0, 0, 0]   # caught, early, escaped, no hunt, runs lost to the Hunter
     stands = [0, 0, 0]   # last stands fought, won, runs
     stand_left = [[], []]   # the enemy Nexus (percent) as each lost / won final round began
@@ -109,6 +113,11 @@ def add_up(outs):
             if m:
                 for i, g in enumerate([1, 2, 3, 4, 6]):
                     hunts[i] += int(m.group(g))
+            m = BOUNTY.match(line)
+            if m:
+                g = bounties.setdefault(m.group(1), [0, 0, 0])
+                for i in range(3):
+                    g[i] += int(m.group(i + 2))
             m = GIANT.match(line)
             if m:
                 g = giants.setdefault(m.group(1), [0, 0, 0])
@@ -123,6 +132,11 @@ def add_up(outs):
                 k["done"] += m.group(5) == "won"
                 k["failed"] += m.group(5) == "lost"
                 k["failed_won"] += m.group(5) == "lost" and m.group(4) == "1"
+            m = MONSTER.match(line)
+            if m:
+                g = monsters.setdefault(m.group(1), [0, 0, 0, 0])
+                for i in range(4):
+                    g[i] += int(m.group(i + 2))
             m = LOST_STOP.match(line)
             if m:
                 lost_stops[m.group(1)] = lost_stops.get(m.group(1), 0) + int(m.group(2))
@@ -165,7 +179,7 @@ def add_up(outs):
                 r["lost"] += int(m.group(8))
     return {"missions": missions, "won": won, "played": played, "champs": champs, "forms": forms, "rounds": rounds, "lost": lost,
             "decked": decked, "fast": fast, "decked_at": decked_at,
-            "lost_kinds": lost_kinds, "lost_stops": lost_stops, "bonds": bonds, "hunts": hunts, "recruits": recruits, "giants": giants,
+            "lost_kinds": lost_kinds, "lost_stops": lost_stops, "bonds": bonds, "hunts": hunts, "recruits": recruits, "giants": giants, "monsters": monsters, "bounties": bounties,
             "stands": stands, "stand_left": stand_left}
 
 
@@ -192,6 +206,16 @@ def report(adv, extra, res, dump=None):
     recruits = res.get("recruits", [])
     if sum(recruits):   # "recruit" argument (src/adventure/recruits.gd)
         print("  %d elites recruited in %d runs, played in %d of %d battles" % tuple(recruits))
+    bounties = res.get("bounties", {})
+    if bounties:   # base:mode_hunt (src/progression/bounties.gd)
+        met = sum(g[0] for g in bounties.values())
+        print("  bounty hunts %d, slain %.1f%%, lair reached %.1f%%: " % (met, 100.0 * sum(g[1] for g in bounties.values()) / met, 100.0 * sum(g[2] for g in bounties.values()) / met)
+              + ", ".join("%s %d/%d (lair %d)" % (k, g[1], g[0], g[2]) for k, g in sorted(bounties.items(), key=lambda kv: kv[1][1] / kv[1][0])))
+    monsters = res.get("monsters", {})
+    if monsters:   # "monsters" argument (src/adventure/monsters.gd)
+        t = [sum(g[i] for g in monsters.values()) for i in range(4)]
+        print("  wild monsters met %d (%.1f a run), battles won %.1f%%, slain by you %.1f%%, by the enemy %.1f%%: " % (t[0], t[0] / max(1, played), 100.0 * t[1] / t[0], 100.0 * t[2] / t[0], 100.0 * t[3] / t[0])
+              + ", ".join("%s %d/%d (%d-%d)" % (k, g[1], g[0], g[2], g[3]) for k, g in sorted(monsters.items(), key=lambda kv: kv[1][1] / kv[1][0])))
     giants = res.get("giants", {})
     if giants:   # "giants" argument (src/adventure/giants.gd)
         met = sum(g[0] for g in giants.values())

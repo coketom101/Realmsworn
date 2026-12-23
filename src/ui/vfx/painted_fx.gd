@@ -72,7 +72,8 @@ static func sheet_of(id) -> Array:
 # "flat" (it lies on the table: squashed to this part of its height, spinning in the plane of the table), "orbit" (it circles at this
 # distance: "turn0", "turn" in degrees), "behind"
 # (drawn before the host's other children: under a unit's card when the host is its slot), "z" (its z_index),
-# "ease_in" (a drift that speeds up: a missile) and "hold" (it keeps its full light to the end of its life).
+# "ease_in" (a drift that speeds up: a missile), "slam" (its size speeds up instead of settling: a seal coming down)
+# and "hold" (it keeps its full light to the end of its life).
 static func put(host, global_pos, spec, at = 0.0) -> Variant:
 	if quality == "off" or host == null or not is_instance_valid(host) or not host.is_inside_tree():
 		return null
@@ -425,7 +426,7 @@ static func _animate(node, m, l, at, base_scale, base_pos, move):
 	t.tween_interval(at + float(l["delay"]))
 	t.tween_callback(func(): node.visible = true)
 	t.set_parallel(true)
-	t.tween_method(func(v): node.scale = base_scale * v, s0, s1, life).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	t.tween_method(func(v): node.scale = base_scale * v, s0, s1, life).set_trans(Tween.TRANS_CUBIC if l.get("slam", false) else Tween.TRANS_QUAD).set_ease(Tween.EASE_IN if l.get("slam", false) else Tween.EASE_OUT)
 	t.tween_property(m, "shader_parameter/fade", 1.0, fin)
 	t.tween_property(m, "shader_parameter/flow", 1.0, life)
 	if float(er[1]) > float(er[0]):
@@ -446,7 +447,7 @@ static func _animate(node, m, l, at, base_scale, base_pos, move):
 	return t
 
 # Plays an effect centred on global_pos (a point on the 2D board) after `at` seconds. opts: scale (size multiplier),
-# tint ([r,g,b] mixed into every layer), seed, rotation (degrees added to every layer). Returns the nodes made.
+# tint ([r,g,b] mixed into every layer; a fourth number: how opaque), seed, rotation (degrees added to every layer). Returns the nodes made.
 static func play(layer, name, global_pos, at = 0.0, opts = {}) -> Array:
 	if layer == null or not is_instance_valid(layer) or not layer.is_inside_tree():
 		return []
@@ -457,8 +458,10 @@ static func play(layer, name, global_pos, at = 0.0, opts = {}) -> Array:
 	for l in layers(name, int(opts.get("seed", 0))):
 		if opts.has("tint"):
 			var tt = opts["tint"]
+			if tt is Color:
+				tt = [tt.r, tt.g, tt.b]
 			var c = l.get("tint", [1, 1, 1])
-			l["tint"] = [lerp(float(c[0]), float(tt[0]), 0.6), lerp(float(c[1]), float(tt[1]), 0.6), lerp(float(c[2]), float(tt[2]), 0.6)] + ([c[3]] if c.size() > 3 else [])
+			l["tint"] = [lerp(float(c[0]), float(tt[0]), 0.6), lerp(float(c[1]), float(tt[1]), 0.6), lerp(float(c[2]), float(tt[2]), 0.6)] + ([tt[3]] if tt.size() > 3 else [c[3]] if c.size() > 3 else [])
 		var n = _place(layer, origin, l, at, mul, rot)
 		if n != null:
 			made.append(n)

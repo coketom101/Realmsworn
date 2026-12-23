@@ -72,6 +72,49 @@ func duck(depth = -14.0, down = 0.08, hold = 0.5, up = 1.6):
 	_duck_tween.tween_interval(hold)
 	_duck_tween.tween_method(set_db, depth, 0.0, up).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
+# A road the Dark holds (src/progression/encroaching_dark.gd): the same tune, lower, slower and as if from far away.
+# A low-pass filter and a long echo on the music's own bus, so no second set of files.
+const SHADE_PITCH = 0.89
+const SHADE_CUTOFF = 1500.0
+const CLEAR_CUTOFF = 18000.0
+var shaded = false
+var _shade_tween = null
+var _shade_fx = []
+
+func set_shade(on: bool):
+	if on == shaded:
+		return
+	shaded = on
+	var bus = AudioServer.get_bus_index(DUCK_BUS)
+	if not enabled or bus < 0 or not is_inside_tree():
+		return
+	if _shade_fx.is_empty():
+		var low = AudioEffectLowPassFilter.new()
+		low.cutoff_hz = CLEAR_CUTOFF
+		var echo = AudioEffectReverb.new()
+		echo.room_size = 0.85
+		echo.damping = 0.6
+		echo.wet = 0.0
+		_shade_fx = [low, echo]
+		for fx in _shade_fx:
+			AudioServer.add_bus_effect(bus, fx)
+	_switch_shade(bus, true)
+	if _shade_tween != null and _shade_tween.is_valid():
+		_shade_tween.kill()
+	_shade_tween = create_tween().set_parallel(true)
+	_shade_tween.tween_property(_shade_fx[0], "cutoff_hz", SHADE_CUTOFF if on else CLEAR_CUTOFF, 1.4).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT if on else Tween.EASE_IN)
+	_shade_tween.tween_property(_shade_fx[1], "wet", 0.28 if on else 0.0, 1.4)
+	for p in _players:
+		_shade_tween.tween_property(p, "pitch_scale", SHADE_PITCH if on else 1.0, 1.4)
+	if not on:
+		_shade_tween.chain().tween_callback(func(): _switch_shade(bus, false))
+
+# The bus carries the battle's own effects too (src/ui/drama/battle_music.gd), so ours are found by what they are.
+func _switch_shade(bus, on: bool):
+	for i in range(AudioServer.get_bus_effect_count(bus)):
+		if _shade_fx.has(AudioServer.get_bus_effect(bus, i)):
+			AudioServer.set_bus_effect_enabled(bus, i, on)
+
 static func _db(v):
 	return -80.0 if v <= 0 else linear_to_db(float(v) / 100.0)
 

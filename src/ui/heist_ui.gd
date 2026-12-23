@@ -99,7 +99,7 @@ static func add_exit(host, row) -> Variant:
 		return null
 	var why = Heist.why_not_leave(run)
 	var left = int(Heist.data()["min_wins"]) - int(run.state["stats"]["wins"])
-	var words = "RUN AFTER %d MORE WIN%s" % [left, "" if left == 1 else "S"] if why != "" else ("SLIP OUT" if Heist.quiet(run.state) else "RUN FOR IT")
+	var words = "RUN AFTER %d WIN%s" % [left, "" if left == 1 else "S"] if why != "" else ("SLIP OUT" if Heist.quiet(run.state) else "RUN FOR IT")
 	var b = UITheme.pick(host.ui._add_button(row, words, open_sheet.bind(host, true)))
 	b.name = "HeistLeave"
 	b.disabled = why != ""

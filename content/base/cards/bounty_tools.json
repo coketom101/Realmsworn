@@ -1,0 +1,339 @@
+{
+ "schema_version": 1,
+ "cards": [
+  {
+   "id": "base:bounty_flame",
+   "name": "Flame Pot",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "rarity": "rare",
+   "token": true,
+   "text": "Deal 2 to all enemies. Weak spot: a deep wound to Nexus and guard.",
+   "effects": [
+    {
+     "op": "damage",
+     "target": "all_enemies",
+     "amount": 2
+    },
+    {
+     "op": "damage",
+     "target": "enemy_nexus",
+     "amount": {
+      "max": [
+       2,
+       {
+        "div": [
+         {
+          "nexus_max": "enemy"
+         },
+         9
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "op": "batter",
+     "amount": 3
+    }
+   ]
+  },
+  {
+   "id": "base:bounty_flame_dud",
+   "name": "Flame Pot",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "rarity": "rare",
+   "token": true,
+   "text": "Deal 2 to all enemies. The beast shrugs it off.",
+   "effects": [
+    {
+     "op": "damage",
+     "target": "all_enemies",
+     "amount": 2
+    }
+   ]
+  },
+  {
+   "id": "base:bounty_frost",
+   "name": "Frost Snare",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "rarity": "rare",
+   "token": true,
+   "text": "Stun the strongest enemy. Weak spot: a deep wound to Nexus and guard.",
+   "effects": [
+    {
+     "op": "stun",
+     "target": "strongest_enemy"
+    },
+    {
+     "op": "damage",
+     "target": "enemy_nexus",
+     "amount": {
+      "max": [
+       2,
+       {
+        "div": [
+         {
+          "nexus_max": "enemy"
+         },
+         9
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "op": "batter",
+     "amount": 3
+    }
+   ]
+  },
+  {
+   "id": "base:bounty_frost_dud",
+   "name": "Frost Snare",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "rarity": "rare",
+   "token": true,
+   "text": "Stun the strongest enemy. The beast shrugs it off.",
+   "effects": [
+    {
+     "op": "stun",
+     "target": "strongest_enemy"
+    }
+   ]
+  },
+  {
+   "id": "base:bounty_iron",
+   "name": "Barbed Harpoon",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "rarity": "rare",
+   "token": true,
+   "text": "Deal 4 to the strongest enemy. Weak spot: a deep wound to Nexus and guard.",
+   "effects": [
+    {
+     "op": "damage",
+     "target": "strongest_enemy",
+     "amount": 4
+    },
+    {
+     "op": "damage",
+     "target": "enemy_nexus",
+     "amount": {
+      "max": [
+       2,
+       {
+        "div": [
+         {
+          "nexus_max": "enemy"
+         },
+         9
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "op": "batter",
+     "amount": 3
+    }
+   ]
+  },
+  {
+   "id": "base:bounty_iron_dud",
+   "name": "Barbed Harpoon",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "rarity": "rare",
+   "token": true,
+   "text": "Deal 4 to the strongest enemy. The beast shrugs it off.",
+   "effects": [
+    {
+     "op": "damage",
+     "target": "strongest_enemy",
+     "amount": 4
+    }
+   ]
+  },
+  {
+   "id": "base:bounty_sound",
+   "name": "Silver Bell",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "rarity": "rare",
+   "token": true,
+   "text": "Silence the strongest enemy follower. Weak spot: a deep wound to Nexus and guard.",
+   "effects": [
+    {
+     "op": "silence",
+     "target": "strongest_enemy_follower"
+    },
+    {
+     "op": "damage",
+     "target": "enemy_nexus",
+     "amount": {
+      "max": [
+       2,
+       {
+        "div": [
+         {
+          "nexus_max": "enemy"
+         },
+         9
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "op": "batter",
+     "amount": 3
+    }
+   ]
+  },
+  {
+   "id": "base:bounty_sound_dud",
+   "name": "Silver Bell",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "rarity": "rare",
+   "token": true,
+   "text": "Silence the strongest enemy follower. The beast shrugs it off.",
+   "effects": [
+    {
+     "op": "silence",
+     "target": "strongest_enemy_follower"
+    }
+   ]
+  },
+  {
+   "id": "base:bounty_venom",
+   "name": "Bitter Bait",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "rarity": "rare",
+   "token": true,
+   "text": "Give the strongest enemy -3|-3. Weak spot: a deep wound to Nexus and guard.",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "strongest_enemy",
+     "power": -3,
+     "health": -3,
+     "duration": "permanent"
+    },
+    {
+     "op": "damage",
+     "target": "enemy_nexus",
+     "amount": {
+      "max": [
+       2,
+       {
+        "div": [
+         {
+          "nexus_max": "enemy"
+         },
+         9
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "op": "batter",
+     "amount": 3
+    }
+   ]
+  },
+  {
+   "id": "base:bounty_venom_dud",
+   "name": "Bitter Bait",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "rarity": "rare",
+   "token": true,
+   "text": "Give the strongest enemy -3|-3. The beast shrugs it off.",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "strongest_enemy",
+     "power": -3,
+     "health": -3,
+     "duration": "permanent"
+    }
+   ]
+  },
+  {
+   "id": "base:bounty_light",
+   "name": "Sun Lantern",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "rarity": "rare",
+   "token": true,
+   "text": "Give all allies +2|+1 this round. Weak spot: a deep wound to Nexus and guard.",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "all_allies",
+     "power": 2,
+     "health": 1,
+     "duration": "round"
+    },
+    {
+     "op": "damage",
+     "target": "enemy_nexus",
+     "amount": {
+      "max": [
+       2,
+       {
+        "div": [
+         {
+          "nexus_max": "enemy"
+         },
+         9
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "op": "batter",
+     "amount": 3
+    }
+   ]
+  },
+  {
+   "id": "base:bounty_light_dud",
+   "name": "Sun Lantern",
+   "type": "spell",
+   "cost": 1,
+   "speed": "burst",
+   "rarity": "rare",
+   "token": true,
+   "text": "Give all allies +2|+1 this round. The beast shrugs it off.",
+   "effects": [
+    {
+     "op": "buff",
+     "target": "all_allies",
+     "power": 2,
+     "health": 1,
+     "duration": "round"
+    }
+   ]
+  }
+ ]
+}

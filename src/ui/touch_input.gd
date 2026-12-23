@@ -502,6 +502,10 @@ func _notification(what):
 
 # Closes a tooltip or popup, else presses the screen's Back button. Returns what it did ("" when nothing).
 func go_back() -> String:
+	var replay = get_parent().get("instant_replay") if get_parent() != null else null
+	if replay != null:
+		replay.skip()
+		return "replay"
 	if tip != null:
 		hide_tip()
 		return "tip"

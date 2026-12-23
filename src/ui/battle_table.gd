@@ -9,6 +9,7 @@ const UITheme = preload("res://src/ui/ui_theme.gd")
 var parts = {}      # "foe_back", "foe_lane", "my_lane", "my_back", "line": the table's controls (main._build_table)
 var phone = false
 var clear = false     # a giant boss stands behind the enemy's half (src/ui/giant_ui.gd): the glass there lets it show
+var mood = 0.0        # -1 losing .. 1 winning: how the fight lights the glass (drama/mood_light.gd)
 var turn_glow = 0.0   # 0..1: your back row glows while it is your move
 var slot = Vector2.ZERO   # a back-row tile's size (main.BOARD_CARD), for the empty rows' card places
 
@@ -66,6 +67,12 @@ func _draw():
 	# two sides, and on your move light rises from your edge
 	var foe = EMBER.lerp(_tint_of("foe_back", EMBER), 0.35)
 	var mine = BLUE.lerp(_tint_of("my_back", BLUE), 0.8 if UITheme.sweetheart else 0.35)
+	if mood > 0.0:     # you have the upper hand: your half turns to gold, theirs dims
+		mine = mine.lerp(Color("#ff9d1c"), 0.85 * mood)
+		foe = foe.lerp(Color("#2a1512"), 0.5 * mood)
+	elif mood < 0.0:   # it slips away: the enemy's red comes over the line
+		mine = mine.lerp(Color("#8c1420"), -0.8 * mood)
+		foe = foe.lerp(Color("#ff2a14"), -0.6 * mood)
 	_pane(r, cy, foe, mine)
 	# where the lanes begin: a hairline that fades out at both ends
 	for key in ["foe_lane", "my_lane"]:
@@ -103,7 +110,7 @@ func _pane(r: Rect2, cy: float, foe: Color, mine: Color):
 		for low in ([false, true] if is_equal_approx(y, cy) else [y > cy]):   # the colours change over at the line
 			var c = Color(glass, 0.2) if clear and not low else glass
 			var near = clampf(1.0 - absf(y - cy) / max(1.0, reach), 0.0, 1.0)
-			c = c.blend(Color(mine, 0.26 * near) if low else Color(foe, 0.24 * near))
+			c = c.blend(Color(mine, (0.26 + 0.14 * absf(mood)) * near) if low else Color(foe, (0.24 + 0.14 * maxf(0.0, -mood)) * near))
 			c = c.blend(Color(LIGHT, 0.13 * clampf(1.0 - absf(y - cy) / SEAM, 0.0, 1.0)))
 			if rise > 0.0:
 				c = c.blend(Color(0.35, 0.62, 1.0, 0.22 * turn_glow * clampf((y - edge + rise) / rise, 0.0, 1.0)))

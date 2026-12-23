@@ -10,6 +10,8 @@ const RunCodePanel = preload("res://src/ui/run_code_panel.gd")
 const RunStory = preload("res://src/progression/run_story.gd")
 const StoryPage = preload("res://src/ui/story_page.gd")
 const StatIcon = preload("res://src/ui/stat_icon.gd")
+const RelicForge = preload("res://src/progression/relic_forge.gd")
+const ForgeArt = preload("res://src/ui/forge_art.gd")
 
 # True when a finished run ends on this page: it paid champion XP or fought a battle worth telling.
 static func wanted(run) -> bool:
@@ -111,7 +113,7 @@ static func show(ui):
 	var lines = reward_lines(ui, run, won)
 	var tiles = currency_tiles(result.get("currencies", {}))
 	if not tiles.is_empty():   # what the run paid as tiles, not a line of words
-		_tile_row(ui, side, tiles, true, not upright)
+		_tile_row(ui, side, tiles, true, not upright or tiles.size() > 5)   # more than five in one upright row would break their names
 		lines = lines.filter(func(l): return l[0] != "REWARDS")
 	if not lines.is_empty() and not upright:
 		var rewards = ScrollContainer.new()
@@ -386,6 +388,9 @@ static func currency_tiles(bundle: Dictionary) -> Array:
 	for k in keys:
 		if int(bundle[k]) <= 0:
 			continue
+		if RelicForge.MATERIALS.has(k):   # boss materials show their own picture (src/progression/relic_forge.gd)
+			out.append(["relic", int(bundle[k]), RelicForge.MATERIALS[k]["name"], ForgeArt.piece(RelicForge.MATERIALS[k]["art"])])
+			continue
 		var kind = TILE_KINDS.get(k, ["coin", str(k).replace("_", " ").capitalize()])
 		out.append([kind[0], int(bundle[k]), kind[1]])
 	return out
@@ -423,7 +428,14 @@ static func _tile_row(ui, parent, tiles, small := false, flow := false):
 		top.alignment = BoxContainer.ALIGNMENT_CENTER
 		top.add_theme_constant_override("separation", 6)
 		col.add_child(top)
-		top.add_child(StatIcon.make(t[0], big))
+		if t.size() > 3:
+			var pic = TextureRect.new()
+			pic.texture = load(t[3])
+			pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			pic.custom_minimum_size = Vector2.ONE * UITheme.fs(big + 6)
+			top.add_child(pic)
+		else:
+			top.add_child(StatIcon.make(t[0], big))
 		var n = ui._add_label(top, "+" + UITheme.amount(t[1]), big)
 		UITheme.heading(n, big, UITheme.GOLD_BRIGHT, 1, 800)
 		var cap = ui._add_label(col, t[2].to_upper(), 10 if not small else 9)
@@ -436,7 +448,8 @@ const TAG_ICONS = [["WEEKLY CACHE", "spark"], ["LEVEL", "level"], ["MASTERY", "s
 	["REWARD SLOT", "relic"], ["REWARDS", "coin"], ["CONVERTED", "shard"], ["RECORDS", "sword"], ["SCORE", "sword"],
 	["LEGEND", "star"], ["UNLOCKED", "lock"], ["NEXT", "level"], ["JOURNEY", "card"], ["WORLD", "gem"],
 	["POWER", "power"], ["TREASURE", "item"], ["FIRST", "coin"], ["ASCENT", "level"], ["CURSES", "skill"],
-	["DUO", "unit"], ["SECRET", "star"], ["MODE", "card"], ["ALMOST", "card"], ["GILDED", "star"], ["HAUL", "sack"], ["CAUGHT", "bell"]]
+	["DUO", "unit"], ["SECRET", "star"], ["MODE", "card"], ["ALMOST", "card"], ["GILDED", "star"],
+	["BOUNTY", "star"], ["THE HUNT", "sword"], ["CLUES", "card"], ["HAUL", "sack"], ["CAUGHT", "bell"]]
 static func tag_icon(tag: String) -> String:
 	for t in TAG_ICONS:
 		if tag.begins_with(t[0]):

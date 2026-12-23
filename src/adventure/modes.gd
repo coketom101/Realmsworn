@@ -11,7 +11,9 @@ const World = preload("res://src/adventure/world.gd")
 const RunExtras = preload("res://src/adventure/run_extras.gd")
 const Ladder = preload("res://src/adventure/ladder.gd")
 const Heist = preload("res://src/adventure/heist.gd")
-const KINDS = ["random", "daily", "weekly", "monthly", "boss_rush", "endless", "draft", "double", "nightmare_week", "trial", "world", "ladder", "heist"]
+const Bounties = preload("res://src/progression/bounties.gd")
+const EncroachingDark = preload("res://src/progression/encroaching_dark.gd")
+const KINDS = ["random", "daily", "weekly", "monthly", "boss_rush", "endless", "draft", "double", "nightmare_week", "trial", "world", "ladder", "dark_heart", "hunt", "heist"]
 
 var db
 var profile
@@ -23,7 +25,7 @@ func _init(card_db, profile_data):
 		profile["modes"] = {}
 
 func order():
-	var ids = db.modes.keys()
+	var ids = db.modes.keys().filter(func(id): return db.modes[id].get("kind", "") != "hunt")   # a hunt starts from its poster (Quests > Bounties)
 	ids.sort_custom(func(a, b): return [int(db.modes[a].get("order", 99)), a] < [int(db.modes[b].get("order", 99)), b])
 	return ids
 
@@ -68,6 +70,10 @@ func why_locked(mode_id, now):
 		return "Its chapters are not loaded."
 	if m.get("kind", "") == "ladder" and Ladder.done(m, Ladder.state(record(mode_id), period_key(mode_id, now))):
 		return "You reached the top of this month's ladder. A new one comes in %d day(s)." % max(1, int(ceil(seconds_left(mode_id, now) / 86400.0)))
+	if m.get("kind", "") == "dark_heart" and EncroachingDark.why_no_heart(profile) != "":
+		return EncroachingDark.why_no_heart(profile)
+	if m.get("kind", "") == "hunt":
+		return Bounties.why_not_hunt(profile)
 	var limit = int(m.get("attempts", 0))
 	if limit > 0:
 		var r = record(mode_id)
@@ -92,7 +98,7 @@ func build(mode_id, now, random_seed):
 	var rng = Rng.new(seed_value)
 	var opts = {"id": "mode:" + mode_id.get_slice(":", 1), "name": m["name"] + ("  " + key if m.get("seed", "") == "day" else ""),
 		"description": m.get("description", ""), "difficulty": int(m.get("difficulty", 2)), "columns": int(m.get("columns", 7)),
-		"boss_rush": kind == "boss_rush", "region": "Uncharted", "enemy_nexus": int(m.get("enemy_nexus", 0))}
+		"boss_rush": kind in ["boss_rush", "dark_heart"], "region": "Uncharted", "enemy_nexus": int(m.get("enemy_nexus", 0))}
 	if kind == "endless":
 		opts["name"] = m["name"]
 	if m.get("quick", false):   # quick runs: six stops (MapGenerator._quick_layout)
@@ -116,6 +122,8 @@ func build(mode_id, now, random_seed):
 	if kind == "world":
 		opts["world"] = World.make(mode_id, m)
 		adv = World.chapter_adventure(db, opts["world"], 0)
+	if kind == "hunt":   # the monster and the tool chosen on the bounty board
+		adv = Bounties.build_hunt(db, profile, opts, seed_value)
 	if adv == null:
 		adv = MapGenerator.new(db).generate(seed_value, opts)
 	var player = _pick(rng, m.get("player_power_pool", []), int(m.get("player_powers", 0)))
@@ -124,10 +132,13 @@ func build(mode_id, now, random_seed):
 	# A mode can pay its own rewards ({"win": {...}, "loss": {...}}, read by Progression.apply_run).
 	if typeof(m.get("rewards")) == TYPE_DICTIONARY:
 		adv["rewards"] = m["rewards"].duplicate(true)
+	if kind == "dark_heart":   # bosses of the freed lands, then the Unlit King
+		EncroachingDark.build_heart(db, profile, adv, seed_value)
 	if kind == "ladder":   # the rung's reward (a milestone pays more) and its ramp; finish() reads adv["ladder"]
 		adv["rewards"] = Ladder.rewards(m, rung)
 		adv["ladder"] = {"key": key, "rung": rung}
 	if kind == Heist.KIND:
+		adv["night"] = false   # a job is done in one night: no dawn, and no sleeping until it (src/adventure/day_night.gd)
 		adv["heist"] = {"job": Heist.job_of(seed_value)["id"], "loot": float(m.get("loot", 1.0))}
 		if m.has("power_per"):
 			adv["heist"]["power_per"] = int(m["power_per"])

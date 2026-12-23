@@ -5,6 +5,7 @@ extends RefCounted
 # constants and preloads are read as Main.<NAME>.
 const Main = preload("res://src/ui/main.gd")
 const RefuseFx = preload("res://src/ui/refuse_fx.gd")
+const MonsterUI = preload("res://src/ui/monster_ui.gd")
 const Battlefield = preload("res://src/engine/battlefield.gd")
 const BattlefieldView = preload("res://src/ui/battlefield_view.gd")
 const LANE_PAIR_GAP = 8   # between the two fights of one living lane
@@ -125,6 +126,9 @@ func _unit_slot(parent, u, side, card_size, compact, lane = false, ground = ""):
 	if not lane and ui.effects_level() == "full" and not Main.UITheme.reduced_motion and ui.is_inside_tree():
 		var data = ui.db.cards.get(ui.db.base_of(u["card"]), {})
 		Main.CardWeight.breathe(slot, int(u["uid"]), Main.CardWeight.tier(int(data.get("cost", 0)), bool(data.get("champion", false))))
+	if ui.effects_level() == "full" and not Main.UITheme.reduced_motion:
+		var left = int(ui.game.health_of(u))   # hurt badly, it sags and pants
+		Main.BattleFx.Reactions.rest(slot, u["uid"], left, left + int(u.get("damage", 0)))
 	return slot
 
 # Board cards are drawn as tiles (CardWidget): stats on the edge facing the centre line, and the looks of the
@@ -610,7 +614,7 @@ func _end_fight_lane(for_game, step):
 # Size of one lane card for n pairs: full width while they fit across the table. With more pairs the cards get
 # narrower but keep their height (the picture is cut narrower, the stats and icons stay as big).
 func lane_card_size(n, in_column = false):
-	var room = floor(ui._table_w() / Battlefield.LANES) - 14 if in_column else ui._table_w() - 24
+	var room = floor(ui._table_w() / Battlefield.LANES) - 14 if in_column else ui._table_w() - 24 - MonsterUI.lane_room(ui)
 	var gap = LANE_PAIR_GAP if in_column else Main.LANE_GAP
 	var w = floor(min(ui.LANE_CARD.x, (room - gap * max(0, n - 1)) / float(max(1, n))))
 	if w >= Main.LANE_CARD_MIN_W:
@@ -627,7 +631,8 @@ func _fill_lane(row, side, pairs):
 			_lane_columns(row)
 		var hint = ""
 		if side == ui.ME and not ui.watching and ui.game.priority == ui.ME and ui.game.phase == "main" and ui.game.can_attack(ui.ME) and ui.selected_hand == -1:
-			hint = "DRAG UNITS HERE" if Main.UITheme.upright else "DRAG UNITS HERE TO ATTACK"   # (upright: 600 wide)
+			# (short words upright, 600 wide, and where the sandbox's tools and a wild monster leave little room)
+			hint = "DRAG UNITS HERE" if Main.UITheme.upright or ui._table_w() - MonsterUI.lane_room(ui) < 450.0 else "DRAG UNITS HERE TO ATTACK"
 		if hint != "":
 			var l = ui._add_label(row, hint, 12)
 			Main.UITheme.heading(l, 12, Color(Main.UITheme.GOLD_BRIGHT, 0.8), 4, 700)   # readable over the painting (UI review 2026-12-11: it was grey on grey)
@@ -638,6 +643,7 @@ func _fill_lane(row, side, pairs):
 				all.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 				Main.UITheme.primary(all)
 				all.tooltip_text = "Send every unit that can attack into the lane (key A)"
+			_monster_room(row)
 		return
 	var size = lane_card_size(pairs.size())
 	var columns = _lane_columns(row) if living else []
@@ -667,6 +673,18 @@ func _fill_lane(row, side, pairs):
 			if challenger != -1:
 				_challenge_slot(slot, challenger)
 			into.add_child(slot)
+	_monster_room(row)
+
+# A wild monster's plate stands at the end of both lanes (monster_ui.gd): the fights keep clear of it.
+func _monster_room(row):
+	var beside = MonsterUI.lane_room(ui)
+	if beside <= 0.0:
+		return
+	var gap = Control.new()
+	gap.name = "MonsterRoom"
+	gap.custom_minimum_size.x = beside - Main.LANE_GAP
+	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(gap)
 
 # The open place across from your Challenger while you line up an attack: tapping it picks that attacker, so the
 # next tap on an enemy challenges it.
@@ -924,7 +942,7 @@ func _fill_hand(box):
 		# Realmsworn 2.0: astralab holds the hand as a flat, overlapping row (no fan)
 		var arc_drop = 0.0
 		var arc_turn = 0.0
-		w.position = Vector2(left + step * i, rest_y + t * t * arc_drop - (18 if mark == "selected" else 0))
+		w.position = Vector2(left + step * i, rest_y + t * t * arc_drop - (18 if mark == "selected" else 0) - Main.BattleFx.LivingHand.rise(mark))
 		if grid:
 			w.position = gplan["cards"][i]
 		w.rotation_degrees = t * arc_turn
@@ -932,7 +950,7 @@ func _fill_hand(box):
 		w.lift_home = w.position
 		w.lift_rot = w.rotation_degrees
 		# (a lifted card ends in the same place wherever the hand rests, so it always shows whole)
-		w.lift_by = _hand_lift() + turn_shift - ui.hand_peek_px if ui.game.phase != "mulligan" else 16.0
+		w.lift_by = _hand_lift() + turn_shift - ui.hand_peek_px - Main.BattleFx.LivingHand.rise(mark) if ui.game.phase != "mulligan" else 16.0
 		w.small_lift = ui.game.phase == "mulligan"
 		w.gui_input.connect(_on_hand_input.bind(i, w))
 		w.mouse_entered.connect(ui.sfx.bind("hover"))
@@ -1139,6 +1157,7 @@ func _on_hand_input(event, i, w):
 		elif ui.aim.dragging:
 			w.accept_event()   # a drop is not also a click
 			_note_drop()
+			Main.BattleFx.LivingHand.dim()
 			var act = ui.aim.release(event.global_position)
 			if not act.is_empty() and act.has("target") and ui.game.target_specs(ui.game.card(ui.game.players[ui.ME]["hand"][i])).size() > 1:
 				# a card with more picks: the drop makes the first one, the rest are clicked
@@ -1151,7 +1170,10 @@ func _on_hand_input(event, i, w):
 		else:
 			ui.aim.pressing = false
 	elif event is InputEventMouseMotion and ui.aim.pressing:
+		var held = ui.aim.dragging
 		ui.aim.motion(event.global_position)
+		if ui.aim.dragging and not held:
+			Main.BattleFx.LivingHand.glow(ui, i)   # the cards that work with it light up
 
 # What a dragged hand card does: {} when it can't be played now.
 func drag_plan(i):
@@ -1297,6 +1319,7 @@ func _echo_pick(i):
 	if i < ui.hand_widgets.size() and is_instance_valid(ui.hand_widgets[i]):
 		ui.hand_widgets[i].mark = "selected"
 		ui.hand_widgets[i].queue_redraw()
+		Main.BattleFx.LivingHand.glow(ui, i)
 
 # A hand card you can't play now says no at once: a low buzz, the card shakes its head, the reason rises over it and
 # a mana shortfall flashes your mana (src/ui/refuse_fx.gd; 2026-12-12, game feel: a drag did nothing at all).

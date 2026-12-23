@@ -7,6 +7,7 @@ extends RefCounted
 # defaults below apply where it says nothing. Works on the profile Dictionary only (no UI), like Progression.
 const Goals = preload("res://src/progression/goals.gd")
 const Rng = preload("res://src/engine/rng.gd")
+const RelicForge = preload("res://src/progression/relic_forge.gd")
 
 const RARITY_RANK = {"common": 0, "rare": 1, "epic": 2, "legendary": 3}
 const KEEP_SEALED = 4   # sealed caches kept waiting at most (older ones are opened for you)
@@ -168,7 +169,7 @@ func open_sealed(index, auto = false):
 func relic_options(rng, count, min_rarity):
 	var fresh = []
 	var owned = []
-	var ids = db.relics.keys().filter(func(id): return not str(id).contains("+"))
+	var ids = db.relics.keys().filter(func(id): return not str(id).contains("+") and not RelicForge.is_forged(id))
 	ids.sort()
 	for id in ids:
 		var r = db.relics[id]

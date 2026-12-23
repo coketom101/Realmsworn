@@ -2,7 +2,7 @@ extends Control
 # Small icons drawn in code (no picture files), for the Champions page and anywhere a number or a short
 # label reads better with a symbol: StatIcon.make("heart", 18). Every kind has a colour of its own.
 #   heart (Nexus), coin (gold), heal, gem (relic slot), shard (fragments), star, sword (playstyle),
-#   spark (theme), level (level up), skill, relic, card, unit, spell, reroll, revive, power, item, lock, shield, fuse,
+#   spark (theme), level (level up), skill, relic, card, unit, spell, reroll, revive, power, item, lock, shield, fuse, stone, moon, sun,
 #   bell (alarm), sack (a heist's bag)
 const COLOURS = {
 	"heart": Color("#e0605a"), "coin": Color("#e8c060"), "heal": Color("#7fd08a"), "gem": Color("#b48cff"),
@@ -11,6 +11,8 @@ const COLOURS = {
 	"unit": Color("#e0a070"), "spell": Color("#80c8ff"), "reroll": Color("#c0d0f0"), "revive": Color("#f08ab8"),
 	"power": Color("#d8a8ff"), "item": Color("#e0b070"), "fuse": Color("#ffb054"), "lock": Color("#8890a8"), "shield": Color("#ffc24a"),
 	"bell": Color("#f0913c"), "sack": Color("#d9b36a"),
+	"stone": Color("#b9c0d0"),
+	"moon": Color("#c9d3ff"), "sun": Color("#ffcf7a"),
 }
 
 var kind = "star"
@@ -27,6 +29,20 @@ static func make(k, side = 18, tint = null) -> Control:
 
 static func kinds() -> Array:
 	return COLOURS.keys()
+
+# A crescent moon round `c` (also the night sky's, src/ui/night_ui.gd), open to the upper right.
+static func crescent(on: CanvasItem, c: Vector2, r: float, tone: Color):
+	var pts = PackedVector2Array()
+	for i in range(25):   # the full edge, from the upper tip round the left side to the lower one
+		pts.append(c + Vector2.from_angle(lerpf(-1.75, -1.75 - 4.05, i / 24.0)) * r)
+	var inner = c + Vector2.from_angle(-0.63) * r * 0.55   # the bite: a circle through both tips
+	var a = (pts[24] - inner).angle()
+	var b = (pts[0] - inner).angle()
+	var span = fposmod(b - a, TAU)
+	var ir = (pts[0] - inner).length()
+	for i in range(1, 24):
+		pts.append(inner + Vector2.from_angle(a + span * i / 24.0) * ir)
+	on.draw_colored_polygon(pts, tone)
 
 func _draw():
 	var r = min(size.x, size.y) / 2.0
@@ -49,6 +65,18 @@ func _draw():
 				c + Vector2(0, r * 0.95), c + Vector2(-r * 0.8, r * 0.05)])
 			draw_colored_polygon(pts, colour)
 			draw_colored_polygon(PackedVector2Array([pts[0], c + Vector2(0, -r * 0.8), c + Vector2(0, r * 0.95), pts[4]]), colour.lightened(0.3))
+		"stone":   # two cut blocks, one on the other
+			for b in [Rect2(-0.92, -0.02, 1.84, 0.82), Rect2(-0.6, -0.8, 1.2, 0.7)]:
+				var q = Rect2(c + b.position * r, b.size * r)
+				draw_rect(q, colour.darkened(0.35))
+				draw_rect(Rect2(q.position, Vector2(q.size.x, q.size.y * 0.34)), colour.lightened(0.15))
+		"moon":
+			crescent(self, c, r * 0.92, colour)
+		"sun":
+			draw_circle(c, r * 0.5, colour)
+			for i in range(8):
+				var way = Vector2.from_angle(TAU * i / 8.0)
+				draw_line(c + way * r * 0.66, c + way * r * 0.96, colour, max(1.4, r * 0.17), true)
 		"heal":
 			var w = r * 0.5
 			draw_rect(Rect2(c + Vector2(-w / 2, -r * 0.85), Vector2(w, r * 1.7)), colour)

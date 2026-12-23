@@ -237,6 +237,9 @@ func test_modes_screen_shows_every_mode():
 	ui.menus.show_modes()
 	check(ui.screen == "modes" and ui.render_count == before + 1, "modes screen draws")
 	for id in ui.modes.order():
+		if ui.db.modes[id].get("kind", "") == "dark_heart":   # opens by freeing places from the Dark, not by wins
+			check(ui.modes.why_locked(id, T0) != "", "the way to the Heart has to be found")
+			continue
 		check(ui.modes.why_locked(id, T0) == "", "open with 5 wins: " + id)
 		check(Modes.KINDS.has(db.modes[id].get("kind", "")), "known kind: " + id)
 		var built = ui.modes.build(id, T0, 7)

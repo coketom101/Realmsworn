@@ -161,7 +161,9 @@ static func star_slot(db, power_id) -> int:
 static func build_power(power, tier, rules, slot = 0, champ_card = "", level_form = "") -> Dictionary:
 	var p = power.duplicate(true)
 	var changes = []
+	_all_helps = power.get("dawn", false)   # a dawn perk only ever names your own units, so all its numbers grow
 	var abilities = _tier_abilities(p.get("abilities", []), tier, rules, changes)
+	_all_helps = false
 	var extras = slot_extras(slot, tier, champ_card, level_form)
 	abilities.append_array(extras["abilities"])
 	p["abilities"] = abilities
@@ -177,6 +179,12 @@ static func build_power(power, tier, rules, slot = 0, champ_card = "", level_for
 	if power.get("universal", false) and tier == 1:
 		p["name"] = "%s II" % power.get("name", power["id"])
 		p["power_ii"] = true
+	# A dawn perk's second rank (src/progression/encroaching_dark.gd) is this version too.
+	if power.get("dawn", false) and tier == 1:
+		p["name"] = "%s II" % power.get("name", power["id"])
+		if str(p.get("text", "")).contains("Forge your strongest ally."):   # (its number is not in the words)
+			p["text"] = str(p["text"]).replace("Forge your strongest ally.", "Forge your strongest ally twice.")
+			return p
 	p["text"] = _tier_text(power.get("text", ""), changes, _fires_for(power.get("abilities", []), tier, rules), tier, _repeats_self_harm(power.get("abilities", []))) + extras["text"]
 	return p
 
@@ -286,8 +294,11 @@ static func _aims_at_both(effect) -> bool:
 		"event_neighbours", "chosen_neighbours"]
 
 # Whether scaling this number helps the player (only those numbers grow).
+static var _all_helps = false
 static func _helps(effect, field, v) -> bool:
 	var op = str(effect.get("op", ""))
+	if _all_helps:
+		return true
 	if _aims_at_both(effect):
 		return false
 	match op:

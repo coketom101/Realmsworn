@@ -21,7 +21,7 @@ static func amplitude(strength: float) -> float:
 
 # Whether a shake at `now_ms` buzzes (pure: tests call it with their own clock).
 static func due(strength: float, now_ms: int, last_ms: int, hurry: float) -> bool:
-	return strength >= MIN_STRENGTH and hurry <= 1.0 and now_ms - last_ms >= GAP_MS
+	return now_ms >= _busy_until and strength >= MIN_STRENGTH and hurry <= 1.0 and now_ms - last_ms >= GAP_MS
 
 static func thump(strength: float, hurry := 1.0):
 	if not on:
@@ -31,3 +31,75 @@ static func thump(strength: float, hurry := 1.0):
 		return
 	_last_ms = now
 	Input.vibrate_handheld(length_ms(strength), amplitude(strength))
+
+# ---------- patterns (Thomas, 2026-12-22: a block, a crit, a level-up and a win each feel different) ----------
+# [[ms from the start, ms of buzz, how hard 0-1], ...]. While one runs the plain thumps stay out of its way.
+const PATTERNS = {
+	"block": [[0, 14, 0.9], [44, 10, 0.45]],                                           # tk-tk: metal on metal
+	"crit": [[0, 60, 1.0], [95, 22, 0.55]],                                            # THUD and its echo
+	"chain": [[0, 12, 0.4], [70, 12, 0.6], [140, 16, 0.85]],                           # three quick steps up
+	"level_up": [[0, 18, 0.3], [90, 24, 0.5], [180, 32, 0.75], [290, 90, 1.0]],        # a swell that breaks
+	"blow": [[0, 20, 0.35], [130, 20, 0.45], [260, 24, 0.6], [390, 28, 0.75]],         # the final blow winding up
+	"win": [[0, 120, 1.0], [220, 40, 0.7], [320, 40, 0.7], [420, 140, 0.9]],           # the Nexus goes, then ta-ta-taa
+	"lose": [[0, 140, 0.8], [260, 110, 0.5], [500, 80, 0.3]],                          # three beats, each weaker
+	"chest": [[0, 40, 0.9], [60, 60, 1.0], [200, 24, 0.4], [270, 24, 0.3]],            # the lid breaks, things spill
+	"legendary": [[0, 30, 0.3], [160, 30, 0.45], [320, 30, 0.6], [480, 30, 0.8], [700, 130, 1.0]],
+}
+const RANK = {"chain": 1, "block": 1, "crit": 2, "level_up": 3, "blow": 4, "win": 5, "lose": 5, "chest": 5, "legendary": 5}
+static var _busy_until = -100000
+static var _busy_rank = 0
+static var played = []   # names of the last patterns (tests)
+
+static func pattern_ms(name) -> int:
+	var last = PATTERNS[name][-1]
+	return int(last[0]) + int(last[1])
+
+# The patterns a battle plan calls for: [[seconds, name], ...] (pure). finisher_lands: how long a final blow winds up.
+static func of_plan(steps, finisher_lands := 0.0) -> Array:
+	var out = []
+	for s in steps:
+		var at = float(s.get("at", 0.0))
+		match str(s["anim"]):
+			"clash": out.append([at, "block"])
+			"hit":
+				if s.get("size", "") == "huge":
+					out.append([at, "crit"])
+			"chain": out.append([at, "chain"])
+			"level_up": out.append([at, "level_up"])
+			"finisher":
+				var lands = finisher_lands if s.get("own", false) else 0.0
+				if lands > 0.0:
+					out.append([at, "blow"])
+				out.append([at + lands, "win" if s.get("win", false) else "lose"])
+	out.sort_custom(func(a, b): return a[0] < b[0])
+	return out
+
+# Plays a pattern on `host`'s clock. One that is running gives way only to a stronger or equal one.
+static func pattern(name: String, host):
+	if not PATTERNS.has(name):
+		return
+	var now = Time.get_ticks_msec()
+	if now < _busy_until and int(RANK[name]) < _busy_rank:
+		return
+	played.append(name)
+	if played.size() > 20:
+		played.pop_front()
+	_busy_until = now + pattern_ms(name) + 30
+	_busy_rank = int(RANK[name])
+	if not on or not is_instance_valid(host) or not host.is_inside_tree():
+		return
+	var mine = _busy_until
+	for beat in PATTERNS[name]:
+		host.get_tree().create_timer(beat[0] / 1000.0, true, false, true).timeout.connect(func():
+			if _busy_until == mine:   # a stronger one has not taken over
+				Input.vibrate_handheld(int(beat[1]), float(beat[2])))
+
+# A plan's patterns, each when its moment comes (they go with the effects layer when the board moves on).
+static func schedule(steps, layer, speed: float, finisher_lands := 0.0):
+	if not on or not is_instance_valid(layer) or not layer.is_inside_tree():
+		return
+	for b in of_plan(steps, finisher_lands):
+		var t = layer.create_tween()
+		t.set_speed_scale(clamp(speed, 0.25, 8.0))
+		t.tween_interval(max(0.001, b[0]))
+		t.tween_callback(pattern.bind(b[1], layer))

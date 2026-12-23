@@ -3,6 +3,7 @@ extends RefCounted
 # src/ui/adventure_screens.gd (refactor, 2026-12-11); AdventureScreens loads it on first use and forwards its calls
 # here. `host` is the AdventureScreens, `ui` the running main.gd; AdventureScreens' constants and inner classes are
 # read as Host.<NAME>.
+const DayNight = preload("res://src/adventure/day_night.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const Host = preload("res://src/ui/adventure_screens.gd")
 const OptionIcons = preload("res://src/ui/option_icons.gd")
@@ -48,7 +49,7 @@ func show_shop():
 	main.add_theme_constant_override("separation", 10)
 	shelf_scroll.add_child(main)
 	# the market's painting fills the page (UI overhaul part 3; it was a stall drawn in code), the wares stand on glass
-	Host.SceneBackdrop.add(ui.screen_root, scene_file(SHOP_SCENE), ui.edge_margins, ui.effects_level() if ui.is_inside_tree() else "off")
+	Host.SceneBackdrop.add(ui.screen_root, scene_file(SHOP_SCENE), ui.edge_margins, ui.effects_level() if ui.is_inside_tree() else "off", DayNight.now(host.run()))
 	var counter = PanelContainer.new()
 	counter.name = "ShopCounter"
 	var glass = Host.UITheme.glass()
@@ -449,7 +450,9 @@ func show_healer():
 		go.custom_minimum_size = Vector2(260, 52 if Host.UITheme.phone_pages else 46)
 	else:
 		# the camp (2026-12-22, Thomas): rest, train a card or scout the boss, one of the three
-		_camp_choice(box, "HealButton", "heal", "Rest" if full else "Rest and heal %d" % (after - now_hp), rest_line, _on_heal)
+		var sleeps = DayNight.can_sleep(run)   # at night resting brings the dawn (src/adventure/day_night.gd)
+		var rest_title = ("Sleep until dawn" if sleeps else "Rest") + ("" if full else (", heal %d" if sleeps else " and heal %d") % (after - now_hp))
+		_camp_choice(box, "HealButton", "heal", rest_title, rest_line + (". You wake at dawn" if sleeps else ""), _on_heal)
 		if Heist.on(run.state):   # hide until they stop looking
 			_camp_choice(box, "HealLieLow", "bell", "Lie low", HeistUI.lie_low_line(run), HeistUI.lie_low.bind(host)).disabled = not Heist.can_lie_low(run)
 		var train = _camp_choice(box, "HealTrain", "card", "Train", "Upgrade a card: choose one of %d" % run.TRAIN_OPTIONS, _on_train)
@@ -634,7 +637,7 @@ func _scene(main, title, text, kind, scene = "", backdrop = false):
 	return col
 
 func _scene_side_panel(main, title, text, kind, picture):
-	Host.SceneBackdrop.add(ui.screen_root, picture, ui.edge_margins, ui.effects_level())
+	Host.SceneBackdrop.add(ui.screen_root, picture, ui.edge_margins, ui.effects_level(), DayNight.now(host.run()))
 	# Upright phones (600 wide): the scene shows above and the story panel sits at the bottom, sized to its words,
 	# where a thumb reaches the choices (a full-width side panel hid the whole picture, UI pass 4).
 	var upright = Host.UITheme.upright and Host.UITheme.phone_pages

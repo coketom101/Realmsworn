@@ -6017,3 +6017,22 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
 - Shots: bounty, bounty_gate, bounty_new, bounty_ready, bounty_champion, bounty_tracks, bounty_travel, bounty_clue, bounty_hunt,
   bounty_tool, bounty_preview, bounty_vs, bounty_battle, bounty_lair, bounty_end (`monster=<id>`). Tests:
   tests/suites/bounties.gd, tests/test_bounties.py.
+
+## Wild monsters: three-way battles (2026-12-22, thread "Add three-way battles with monsters"; Thomas: "If you think of anything else to add in all areas please make the change")
+- About one in ten battle stops has a third fighter: one of sixteen monsters that belongs to nobody, arrives in Round 2,
+  attacks both sides at every Round Start and pays its own power (and 15 gold) to whoever lands the last hit. A tap on it
+  sends your Nexus hits at it instead; the enemy hunts it too. It is angriest at whoever hurt it most.
+- Only on battle and elite stops with no other special rule: never with a Portent, living ground, a giant, a grudge, golden
+  or road rival's foe, the Hunter, in event fights, guided runs, a road's opening battles, at bosses, or before the third win.
+- Rules src/engine/monster.gd (combat.monster, {} = none; free action `hunt`), the AI's hunt src/ai/ai_monster.gd, the roll
+  src/adventure/monsters.gd, the data and the sixteen powers tools/monsters_batch1.py, the look src/ui/monster_ui.gd: a plate
+  at the end of the centre line (upright: a strip over the table) with its painting, health, next attack and who hunts it;
+  the lanes keep clear of it.
+- The monsters wear paintings the game already had, and their power icons are cut from the same paintings: nothing was bought.
+- Setting Settings > Gameplay "Wild monsters" (on). Run codes carry it (the last bit of the switches byte: the next switch
+  needs a second byte). Sims take `monsters` and `monsters_chance=<percent>`. Balance: docs/balance/wild_monsters_2026-12-22.md.
+- Fixed on the way: a unit hit at a Round Start while it still glided back from the lane stayed standing in the lane until
+  the next redraw (BattleFx._home_of); a giant's plates could follow the last redraw's controls for a moment.
+- Shots: monster_map, monster_preview, monster_coming, monster_battle, monster_hunt, monster_attack, monster_six,
+  monster_taken, monster_vs (`monster=<id>`); film: tools/anim_frames.gd `monster`. Tests: tests/suites/wild_monsters.gd,
+  tests/test_monsters.py; battle_fit_check takes `monster`.

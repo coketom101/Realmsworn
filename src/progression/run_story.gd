@@ -50,6 +50,7 @@ const KINDS = {
 	"revive": {"tag": "BACK FROM DEFEAT", "title": "{foe}", "text": "It beat you once. You got up and went again.", "weight": 66, "icon": "revive", "tint": "#f08ab8"},
 	"hunter": {"tag": "THE HUNTER", "title": "{foe}", "text": "{how}", "weight": 64, "icon": "sword", "tint": "#e08a5a"},
 	"treasure": {"tag": "TREASURE WON", "title": "{name}", "text": "Yours for good, in the Treasure Vault.", "weight": 58, "icon": "gem", "tint": GOLD},
+	"monster": {"tag": "MONSTER SLAIN", "title": "{name}", "text": "It came for both sides. You landed the last hit and took {power}.", "weight": 54, "icon": "sword", "tint": "#9be86a"},
 	"golden": {"tag": "GOLDEN FOE", "title": "{foe}", "text": "Caught before it could run off with its gold.", "weight": 56, "icon": "coin", "tint": "#ffd264"},
 	"oath_kept": {"tag": "OATH KEPT", "title": "{name}", "text": "Sworn on the road, and kept to the end.", "weight": 52, "icon": "power", "tint": "#d8a8ff"},
 	"oath_broken": {"tag": "OATH BROKEN", "title": "{name}", "text": "Sworn on the road, and lost to {foe}.", "weight": 36, "icon": "power", "tint": "#e07a7a"},

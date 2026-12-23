@@ -37,6 +37,7 @@ const Missions = preload("res://src/adventure/missions.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
 const RelicForge = preload("res://src/progression/relic_forge.gd")
 const LivingGround = preload("res://src/adventure/living_ground.gd")
+const Monsters = preload("res://src/adventure/monsters.gd")
 const Battlefield = preload("res://src/engine/battlefield.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
 const Giants = preload("res://src/adventure/giants.gd")
@@ -419,6 +420,13 @@ func set_missions(on):
 		state["missions"] = true
 	else:
 		state.erase("missions")
+
+# Wild monsters (src/adventure/monsters.gd): main turns them on from the "wild_monsters" setting after start().
+func set_wild_monsters(on):
+	if on:
+		state["wild_monsters"] = true
+	else:
+		state.erase("wild_monsters")
 
 # Gilded cards and golden foes (src/adventure/gilded.gd): main turns them on from the "gilded" setting after start().
 func set_gilded(on):
@@ -1266,6 +1274,9 @@ func encounter_config():
 		out["night"] = night_effect if night_effect != "" else "night"
 	if not mission.is_empty():
 		out["mission"] = mission
+	var beast = monster_for(n) if not is_fight else ""   # a wild monster attacks both sides (src/engine/monster.gd)
+	if beast != "":
+		out["monster"] = Monsters.config(beast)
 	Gilded.golden_config(self, n, out, fight)   # a golden foe flees after Round 3 (src/adventure/gilded.gd)
 	if not is_fight:
 		Bounties.arm(self, n, out)   # a bounty hunt: your tool, and the hide it takes away
@@ -1362,6 +1373,10 @@ func battlefield_for(n) -> String:
 # The mission of a battle stop as its battle config (src/adventure/missions.gd); {} when it has none.
 func mission_for(n) -> Dictionary:
 	return Missions.for_stop(self, n)
+
+# The wild monster that joins a battle stop (src/adventure/monsters.gd "id"); "" when none does.
+func monster_for(n) -> String:
+	return Monsters.for_stop(self, n)
 
 # ---------- boss phases ----------
 # Every final boss (the boss that ends a map: fixed, generated, secret or an endless floor's) turns into a second

@@ -87,3 +87,10 @@ Values are our own placeholders, not official Path of Champions numbers.
 - It pays more: 15 gold for a battle, 25 for an elite, 40 for a boss, and one more option when it lets you choose a reward.
 - Resting at a camp at night is sleeping until dawn: the next stop is morning and a whole day lies ahead. Training, fusing and scouting let the night go on.
 - The Hunter, a rival's duel and an event's fight have no time of day. Not on roads under 8 stops, in the guided adventure, in a new player's first run or in the Champion Ladder.
+
+## Wild monsters: three-way battles (2026-12-22)
+- Some battles on the road have a third fighter that belongs to nobody. The map marks them with a green claw, the stop's preview says who it is. It arrives in Round 2 and attacks both sides at every Round Start after that; what it does next is always on show.
+- Its attacks: Maul (the strongest unit of each side), Sweep (every unit, half as hard), Slam (each Nexus), Cold breath (Frostbite and half as hard on the strongest unit), Roar (Stuns the strongest unit), Gulp (twice as hard on the weakest unit, and it heals by that). A side without units takes the hit on its Nexus. It never lands the last blow on a Nexus.
+- Tap it to hunt it, tap again to stop: free, at any time. While you hunt, every hit of yours on the enemy Nexus lands on the monster first and only the rest goes on to the Nexus. The enemy can hunt it too.
+- It turns on whoever hurt it most since its last attack: that side takes half as much again.
+- Whoever lands the last hit takes its power for the rest of the battle, at once. If that is you, it also pays 15 gold when you win.

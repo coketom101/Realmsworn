@@ -320,7 +320,7 @@ static func hunt_road(db, hunt: Dictionary, opts: Dictionary, seed_value: int, r
 	o.merge({"hunt": true, "name": "The hunt for " + str(m["name"]), "region": str(m["regions"][0]), "description": str(m["about"]),
 		"difficulty": clampi(int(m["danger"]), 1, 5)}, true)
 	var adv = MapGenerator.new(db).generate(seed_value, o)
-	for k in ["giants", "hunter", "rival", "night"]:   # one monster on this road is enough, and a hunt is over before dark
+	for k in ["giants", "hunter", "rival", "night", "monsters"]:   # one monster on this road is enough, and a hunt is over before dark
 		adv[k] = false
 	adv["foes"] = "region"
 	adv["hunt"] = hunt.duplicate(true)

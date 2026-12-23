@@ -561,6 +561,12 @@ A side's battle set-up may carry `ultimate` {name, text, how, need, charge {trig
   side's Ultimate take pips off. At 0 it is broken until the round ends (no plays, moves, Ultimate or attacks; it still
   blocks), the other side gets the attack token, and next round the guard is back with `more` pips more. State
   `players[p].guard`; fx `guard`, `guard_break`, `guard_back`; counter `guard_breaks` (of the side that broke it).
+- Wild monsters (src/engine/monster.gd): a battle's config may carry `monster` {id, name, short, card, power, moves, share, min,
+  bite, arrives, gold}; Combat.monster adds state ("coming", "here", "slain"), hp, max, hit, rage, turn, hunters, hurt, by.
+  Action `{"type": "hunt", "player": p, "on": bool}` is free and not in legal_actions (the AI asks AIMonster). Damage dealt by a
+  hunting side to the other Nexus (Combat.damage_nexus with `by`) goes to the monster first. Its own hits are plain damage with
+  no source. fx `monster_come`, `monster_act`, `monster_bite`, `monster_hit`, `monster_slain`; counter `monsters_slain` (of the
+  side that slew it). Its power joins that side's powers and its round_start and game_start abilities go off at once.
 - Giant bosses (src/engine/giant.gd): an enemy side may carry `giant` {id, name, tear, wear, gold, parts: [{id, name, power,
   share, plating}]}; the parts' powers must also be in the side's `powers`. Action `{"type": "aim", "player": p, "part": i}`
   (-1 = the core) is free, keeps priority and is in `legal_actions`: tools and AIs that walk the list must accept it.

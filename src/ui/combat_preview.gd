@@ -104,7 +104,10 @@ static func compare(game, sim, mode, me):
 			if o["dmg"] > 0 or o.size() > 2:
 				units[u["uid"]] = o
 	var nexus = [max(0, game.players[0]["nexus"] - sim.players[0]["nexus"]), max(0, game.players[1]["nexus"] - sim.players[1]["nexus"])]
-	return {"mode": mode, "units": units, "nexus": nexus, "lethal": sim.phase == "over" and sim.winner == me}
+	var out = {"mode": mode, "units": units, "nexus": nexus, "lethal": sim.phase == "over" and sim.winner == me}
+	if game.monster.get("state", "") == "here":   # what a wild monster loses to you (src/ui/monster_ui.gd)
+		out["monster"] = max(0, int(game.monster["hp"]) - int(sim.monster["hp"])) if sim.monster["by"] in [-1, me] else 0
+	return out
 
 # Plays the clone until the current combat is over: blocks (or none) for whoever must block, then passes.
 static func _run_to_end(sim, me, blocks):

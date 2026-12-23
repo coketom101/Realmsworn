@@ -36,6 +36,9 @@ extends SceneTree
 # puts them in every battle, which shows their effect clearly; ground_nexus=, ground_power= try LivingGround.EASE.
 # "night" turns day and night on (the game's default setting; src/adventure/day_night.gd). night_nexus= and
 # night_power= try what a night battle adds to the enemy, night_foes= the percent of its stops with a night foe.
+# "monsters" turns wild monsters on (the game's default setting; src/adventure/monsters.gd). monsters_chance=100 puts one in
+# every battle and elite that has no other special rule. Prints "monster <id> met N won W player P
+# enemy E": battles, battles won, slain by you, slain by the enemy.
 # "portents" turns Portents on (the game's default setting; src/adventure/portents.gd).
 # "missions" turns battles with a mission on (the game's default setting; src/adventure/missions.gd); missions=hold|
 # escort|ritual|gate|mix gives every normal and elite battle one (mix = by stop). With either, each of those battles
@@ -45,7 +48,7 @@ extends SceneTree
 # stands in for a normal battle, as on another road; home = the final boss itself carries the grudge. Its battles count
 # as stop type "grudge" in the "rounds" and "lost kind" lines, so they compare with the normal elites and bosses.
 # "live" plays with everything the real game has on by default (LIVE: add a new feature there): Ultimates, Chains, Portents,
-# the Hunter, giant bosses, recruited elites, card fusion, perfect timing, day and night, stories, gilded cards and golden foes ("gilded"
+# the Hunter, giant bosses, recruited elites, card fusion, perfect timing, day and night, wild monsters, stories, gilded cards and golden foes ("gilded"
 # alone turns just those on), Deck Bonds, and a grudge foe (an elite that won once) in half of the runs. Use it for every
 # "how hard is the game now" question (tools/balance_recheck.py); leave it out to compare one feature with none.
 # "spread" gives every champion its own run seeds (maps, foes and rolls differ per champion; see run_seed).
@@ -97,6 +100,7 @@ const MapHunter = preload("res://src/adventure/map_hunter.gd")
 const Giants = preload("res://src/adventure/giants.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
 const LivingGround = preload("res://src/adventure/living_ground.gd")
+const Monsters = preload("res://src/adventure/monsters.gd")
 const DayNight = preload("res://src/adventure/day_night.gd")
 
 func _go_dark(run, level, run_seed):
@@ -125,7 +129,7 @@ func _taps(g, args) -> Array:
 		return 2 if roll < odds[0] else 1 if roll < odds[0] + odds[1] else 0)
 
 # What "live" stands for (the grudge foe is added per run, _add_grudge).
-const LIVE = ["heroics", "portents", "rival", "hunter", "stories", "gilded", "ground", "bonds", "giants", "recruit", "fuse", "timing", "laststand", "missions", "night"]
+const LIVE = ["heroics", "portents", "rival", "hunter", "stories", "gilded", "ground", "bonds", "giants", "recruit", "fuse", "timing", "laststand", "missions", "night", "monsters"]
 
 func _initialize():
 	var args = OS.get_cmdline_user_args()
@@ -278,6 +282,7 @@ func _initialize():
 	var trials_taken = 0
 	var bounty_stats = {}  # monster id -> [hunts, slain, lairs reached]
 	var giant_stats = {}   # giant id -> [met, won, parts broken]
+	var monster_stats = {}   # monster id -> [met, battles won, slain by you, slain by the enemy]
 	var lost_kinds = {}   # stop type -> battles lost there
 	var lost_stops = {}   # "<type>/<stop id>" -> battles lost there
 	var bond_tiers = {}   # "<bond id> <tier>" -> runs that ended with that Deck Bond tier on ("bonds")
@@ -401,6 +406,11 @@ func _initialize():
 				run.set_gilded(true)   # gilded cards and golden foes (src/adventure/gilded.gd)
 			if args.has("live") and ("%d|sim_live" % int(run.state.get("seed", 0))).md5_text().substr(0, 7).hex_to_int() % 2 == 0:
 				_add_grudge(run, "elite")   # a grudge foe comes back in about half of the runs that can meet one
+			if args.has("monsters"):
+				run.set_wild_monsters(true)   # a monster that attacks both sides (src/adventure/monsters.gd)
+				for a in args:
+					if a.begins_with("monsters_chance="):
+						Monsters.chance = int(a.get_slice("=", 1))
 			for a in args:
 				if a.begins_with("grudge="):
 					_add_grudge(run, a.substr(7))
@@ -605,6 +615,13 @@ func _initialize():
 						if g.players[1].has("giant"):
 							var gs = giant_stats.get(g.players[1]["giant"]["id"], [0, 0, 0])
 							giant_stats[g.players[1]["giant"]["id"]] = [gs[0] + 1, gs[1] + (1 if g.winner == 0 else 0), gs[2] + int(g.players[1]["giant"]["broken"])]
+						if not g.monster.is_empty():
+							var ms = monster_stats.get(g.monster["id"], [0, 0, 0, 0])
+							ms[0] += 1
+							ms[1] += 1 if g.winner == 0 else 0
+							if g.monster["state"] == "slain":
+								ms[2 + int(g.monster["by"])] += 1
+							monster_stats[g.monster["id"]] = ms
 						if g.phase != "over":
 							printerr("Battle stalled: seed %d %s" % [seed_value, g.error])
 							run.finish_combat(1, 0)
@@ -801,6 +818,8 @@ func _initialize():
 		print("bounty %s met %d won %d lair %d" % [bk, bounty_stats[bk][0], bounty_stats[bk][1], bounty_stats[bk][2]])
 	for gk in giant_stats:
 		print("giant %s met %d won %d parts %d" % [gk, giant_stats[gk][0], giant_stats[gk][1], giant_stats[gk][2]])
+	for mk in monster_stats:
+		print("monster %s met %d won %d player %d enemy %d" % ([mk] + monster_stats[mk]))
 	if args.has("trials"):
 		print("trials taken %d" % trials_taken)
 	if args.has("rounds"):

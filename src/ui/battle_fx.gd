@@ -13,6 +13,8 @@ const LastStandUI = preload("res://src/ui/last_stand_ui.gd")
 const MissionUI = preload("res://src/ui/mission_ui.gd")
 const SmallLandsUI = preload("res://src/ui/small_lands_ui.gd")
 const GiantUI = preload("res://src/ui/giant_ui.gd")
+const MonsterUI = preload("res://src/ui/monster_ui.gd")
+const MONSTER_LEAD = 0.5     # from a wild monster's rush to its first bolt (monster_ui.gd)
 const BattlefieldView = preload("res://src/ui/battlefield_view.gd")
 const Reactions = preload("res://src/ui/drama/unit_reactions.gd")   # units flinch, brace, cheer and slump
 const Finishers = preload("res://src/ui/drama/finishers.gd")        # each champion's own final blow
@@ -225,6 +227,7 @@ static func plan(before, after, events, level):
 	# damage from abilities and spells (op damage/drain, the Wyrm's bite): a bolt flies from its source to what it
 	# hurts and the hit lands when it arrives (full effects; a spell's own bolt already flies to its chosen target)
 	var zaps = []
+	var rush = 0.0         # when a wild monster's next bolt leaves
 	var zap_land = {}      # uid or "nexus0"/"nexus1" -> when the first bolt reaches it
 	var zflight = zap_flight()
 	var zstagger = READ_ZAP_STAGGER if readable else ZAP_STAGGER
@@ -255,6 +258,23 @@ static func plan(before, after, events, level):
 			zaps.append(z)
 			if not zap_land.has(key):
 				zap_land[key] = launch + zflight
+			continue
+		if e.get("t") == "monster_act":   # a wild monster attacks both sides: it rears up, then a bolt flies to each it bites
+			rush = (s0 + (n - 1) * gap + LUNGE_IN + 0.3 if n > 0 else after_cast) + zaps.size() * zstagger
+			if full and int(after.get("round", 0)) > int(before.get("round", 0)):
+				rush = max(rush, MonsterUI.ROUND_WAIT)   # once the round has been called
+			out.append({"anim": "monster_act", "at": rush, "move": str(e["move"]), "angry": int(e["angry"]), "bites": e["bites"], "full": full})
+			rush += MONSTER_LEAD if full else 0.0
+			continue
+		if e.get("t") == "monster_bite":
+			var bitten = ("nexus%d" % int(e["nexus"])) if e.has("nexus") else e["uid"]
+			if full:
+				var b = {"anim": "zap", "at": rush, "flight": zflight, "src": -1, "side": -1, "kind": "hurt", "monster": true}
+				b["nexus" if e.has("nexus") else "uid"] = e.get("nexus", e.get("uid"))
+				zaps.append(b)
+			if not zap_land.has(bitten):
+				zap_land[bitten] = rush + (zflight if full else 0.0)
+			rush += 0.07 if full else 0.0
 			continue
 		if e.get("t") == "timing":
 			timed[e["uid"]] = [("PERFECT GUARD" if e["guard"] else "PERFECT") if int(e["result"]) == 2 else ("GUARD" if e["guard"] else "GOOD"),
@@ -474,6 +494,7 @@ static func plan(before, after, events, level):
 	out = Signature.steps(events, out, full, reveal_lead)
 	out = UltimateUI.steps(events, out, full)
 	out = GiantUI.steps(events, out, full)   # before the guard: what a part breaking off does to it comes after
+	out = MonsterUI.steps(events, out, full)
 	out = GuardUI.steps(events, out, full)
 	out = LastStandUI.steps(events, out, full)
 	out = SmallLandsUI.steps(events, out)
@@ -626,6 +647,7 @@ static func _collapses(s) -> bool:
 # Called on the new widgets straight away, before the first frame is drawn; play() lands the new values.
 static func hold(steps, widgets, orbs, more = {}):
 	GiantUI.hold(steps, more.get("giants", [{}, {}]))
+	MonsterUI.hold(steps, more.get("monster"))
 	var held = {}
 	var nl = more.get("new_lands", {})
 	for uid in nl:
@@ -712,7 +734,9 @@ static func _slide_home(w, old_rect: Rect2, settle_at: float):
 	if shift.length() > 2.0 or abs(grow - 1.0) > 0.05:
 		var home = w.position
 		w.position = home + shift
+		w.set_meta("gliding_to", home)   # a hit on its way there shakes it round its own place (_home_of)
 		var t = _tween(w).set_parallel(true)
+		t.finished.connect(func(): w.remove_meta("gliding_to"))
 		t.tween_property(w, "position", home, 0.28).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT).set_delay(settle_at)
 		if abs(grow - 1.0) > 0.05:
 			# no hover while it grows or shrinks: the hover tween would fight over the scale
@@ -750,6 +774,7 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 		var spot = GiantUI.aim_point(s, more.get("giants", []))
 		if spot != null:
 			s["spot"] = spot   # a blow at a giant's part flies there, not at the Nexus gem
+	MonsterUI.aim(steps, more.get("monster"))
 	if center == Vector2.ZERO:
 		center = layer.get_viewport_rect().size / 2
 	Juice.schedule_sounds(steps, layer, more.get("sfx", Callable()))
@@ -919,7 +944,7 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 			"zap":
 				var to = _target_point(s, widgets, old_rects, orbs)
 				var src = s.get("src", -1)
-				var sw = widgets.get(src)
+				var sw = s.get("from", widgets.get(src))
 				if not is_instance_valid(sw):
 					sw = ghosts.get(src)
 				var from = _center_of(sw) if is_instance_valid(sw) else old_rects.get(src, Rect2()).get_center()
@@ -931,7 +956,7 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 					var fl = float(s.get("flight", ZAP_FLIGHT))
 					if s.get("kind", "hurt") == "hurt":
 						# it throws its own element (card_entrance.gd)
-						var zr = _zap_region(s, steps, widgets, more)
+						var zr = _zap_region(s, steps, widgets, more) if not s.has("monster") else str(more.get("monster_region", ""))
 						Juice.bolt(layer, from, to, at, Entrance.theme(zr)["col"].lightened(0.2), fl, true)
 						Entrance.missile(layer, zr, from, to, at, fl)
 						Entrance.strike(layer, zr, to, at + fl)
@@ -1027,6 +1052,10 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 				GiantUI.play(layer, s, more.get("giants", [{}, {}])[s["side"]])
 				if s["full"] and s["anim"] != "part_hit":
 					_quake(layer.get_parent(), 11.0 if a == "part_break" else 16.0, at if a == "part_break" else at + 0.45)
+			"monster_come", "monster_act", "monster_hit", "monster_slain":
+				MonsterUI.play(layer, s, more.get("monster"), more.get("heroes", [null, null]), center)
+				if s["full"] and s["anim"] != "monster_hit":
+					_quake(layer.get_parent(), 7.0 if a == "monster_act" else 12.0, at + 0.1)
 			"guard", "guard_break", "guard_back":
 				GuardUI.play(layer, s, more.get("guards", [null, null])[s["side"]], more.get("heroes", [null, null])[s["side"]], center)
 				if s["anim"] == "guard_break" and s["full"]:
@@ -1765,10 +1794,15 @@ static func _flash(w, color, at):
 	t.tween_property(w, "modulate", color, 0.06)
 	t.tween_property(w, "modulate", base, 0.3)
 
+# Where a card belongs on the page, also while it still glides there (2026-12-22: a unit hit at a Round Start on its way
+# back from the lane took the lane for its home and stayed there until the next redraw).
+static func _home_of(w) -> Vector2:
+	return w.get_meta("gliding_to", w.position)
+
 static func _shake(w, at, strength = 1.0):
 	if not shake:
 		return
-	var home = w.position
+	var home = _home_of(w)
 	var t = _tween(w)
 	t.tween_interval(at + 0.02)
 	for dx in [7, -6, 4, -2]:

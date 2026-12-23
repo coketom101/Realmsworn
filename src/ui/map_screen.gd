@@ -211,6 +211,7 @@ func show_map():
 		var mission = host.run().mission_for(n) if state != "done" else {}
 		if not mission.is_empty():
 			b.mission = AdventureFeel.MissionUI.colour(mission["kind"])   # a flag: a battle with a mission (src/adventure/missions.gd)
+		b.monster = state != "done" and host.run().monster_for(n) != ""   # a green claw: a wild monster joins (src/adventure/monsters.gd)
 		if n["type"] in ["encounter", "elite", "boss"]:   # battles show the face of who you meet there
 			var face = AdventureFeel.enemy_art(host.db(), n)
 			if face != "":

@@ -146,6 +146,7 @@ func test_every_hunt_can_be_built():
 			check(db.powers.has(pw), "%s exists" % pw)
 		run.set_day_night(true)
 		check(not run.state.has("night"), "%s: no night on a hunt" % m["id"])
+		check(run.adventure().get("monsters") == false, "%s: no wild monster on a hunt" % m["id"])
 	completed = true
 
 func test_the_right_tool():

@@ -181,6 +181,12 @@ func test_older_codes_still_read():
 	fields["living_ground"] = true
 	var both = RunCode.read(db, RunCode.make(db, fields))
 	check(both["living_ground"] and both["portents"], "living battlefields travel beside the Portents")
+	check(not both["wild_monsters"], "and no wild monsters")
+	var beasts = fields.duplicate()
+	beasts["wild_monsters"] = true
+	var wild = RunCode.read(db, RunCode.make(db, beasts))
+	check(wild["wild_monsters"] and wild["living_ground"], "the last switch of the byte works too")
+	check(RunCode.lines(db, wild, setup).has("Wild monsters: on"), "and the preview names it")
 	fields["portents"] = false
 	check(not RunCode.read(db, RunCode.make(db, fields))["portents"], "or that they are off")
 	# The same run as a version 1 code: no switch byte.

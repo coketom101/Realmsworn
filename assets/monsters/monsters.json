@@ -1,0 +1,323 @@
+{
+ "schema_version": 1,
+ "about": "Wild monsters, written by tools/monsters_batch1.py (src/engine/monster.gd, src/adventure/monsters.gd).",
+ "numbers": {
+  "share": 35,
+  "min": 8,
+  "bite": 8,
+  "arrives": 2,
+  "gold": 15,
+  "chance": 60,
+  "wins": 3
+ },
+ "monsters": [
+  {
+   "id": "tyrant",
+   "name": "Redjaw, the Gorge Tyrant",
+   "short": "Redjaw",
+   "regions": [
+    "Crimson Reach",
+    "The Hellbreak",
+    "Reign of Torment"
+   ],
+   "card": "expansion1:gorge_tyrant",
+   "face": [
+    0.74,
+    0.2
+   ],
+   "about": "It hunts by sound, and a battle is very loud.",
+   "moves": [
+    "maul",
+    "slam"
+   ],
+   "power": "base:monster_tyrant"
+  },
+  {
+   "id": "yeti",
+   "name": "Grumm, the White Fury",
+   "short": "Grumm",
+   "regions": [
+    "Frostmere"
+   ],
+   "card": "base:tundra_yeti_brute",
+   "face": [
+    0.52,
+    0.17
+   ],
+   "about": "You are standing on its roof.",
+   "moves": [
+    "chill",
+    "maul"
+   ],
+   "power": "base:monster_yeti"
+  },
+  {
+   "id": "wyrm",
+   "name": "Isgrael, the First Winter",
+   "short": "Isgrael",
+   "regions": [
+    "Frostmere"
+   ],
+   "card": "base:hoarfrost_wyrm",
+   "face": [
+    0.66,
+    0.16
+   ],
+   "about": "It sleeps under the snow until somebody shouts.",
+   "moves": [
+    "sweep",
+    "chill"
+   ],
+   "power": "base:monster_wyrm"
+  },
+  {
+   "id": "golem",
+   "name": "Number Nine",
+   "short": "Number Nine",
+   "regions": [
+    "Gearhaven",
+    "Neon Verge",
+    "Iron Dominion",
+    "The Ashfall Frontier"
+   ],
+   "card": "base:furnace_golem",
+   "face": [
+    0.56,
+    0.2
+   ],
+   "about": "The other eight listened to orders.",
+   "moves": [
+    "slam",
+    "maul"
+   ],
+   "power": "base:monster_golem"
+  },
+  {
+   "id": "magma",
+   "name": "Burrok, the Walking Fire",
+   "short": "Burrok",
+   "regions": [
+    "Cinderholt",
+    "The Drake Clans"
+   ],
+   "card": "base:magma_colossus",
+   "face": [
+    0.5,
+    0.17
+   ],
+   "about": "It wants the whole valley warm.",
+   "moves": [
+    "sweep",
+    "slam"
+   ],
+   "power": "base:monster_magma"
+  },
+  {
+   "id": "hydra",
+   "name": "Many-Throated Ossa",
+   "short": "Ossa",
+   "regions": [
+    "Hollowfen",
+    "The Forgotten One"
+   ],
+   "card": "base:swamp_hydra",
+   "face": [
+    0.52,
+    0.24
+   ],
+   "about": "Every head is hungry and none of them share.",
+   "moves": [
+    "gulp",
+    "maul"
+   ],
+   "power": "base:monster_hydra"
+  },
+  {
+   "id": "matron",
+   "name": "Mother Skitter",
+   "short": "Mother Skitter",
+   "regions": [
+    "Hollowfen",
+    "The Hollow Carnival"
+   ],
+   "card": "base:broodheart_matron",
+   "face": [
+    0.5,
+    0.15
+   ],
+   "about": "She brought the children.",
+   "moves": [
+    "gulp",
+    "sweep"
+   ],
+   "power": "base:monster_matron"
+  },
+  {
+   "id": "kraken",
+   "name": "Old Barnacle",
+   "short": "Old Barnacle",
+   "regions": [
+    "Saltspire",
+    "The Moonward Isles"
+   ],
+   "card": "base:reefback_kraken",
+   "face": [
+    0.46,
+    0.22
+   ],
+   "about": "The tide came in, and it had arms.",
+   "moves": [
+    "daze",
+    "slam"
+   ],
+   "power": "base:monster_kraken"
+  },
+  {
+   "id": "stag",
+   "name": "The Stag That Fell",
+   "short": "The Stag",
+   "regions": [
+    "Starweald",
+    "The Starfall",
+    "Hikari Academy"
+   ],
+   "card": "base:comet_stag",
+   "face": [
+    0.66,
+    0.2
+   ],
+   "about": "It lights the field for both armies, then runs them down.",
+   "moves": [
+    "slam",
+    "daze"
+   ],
+   "power": "base:monster_stag"
+  },
+  {
+   "id": "behemoth",
+   "name": "Grandmother Moss",
+   "short": "Grandmother Moss",
+   "regions": [
+    "Thornwild",
+    "The Worldspine"
+   ],
+   "card": "base:thornback_behemoth",
+   "face": [
+    0.76,
+    0.32
+   ],
+   "about": "The forest has asked for quiet.",
+   "moves": [
+    "maul",
+    "sweep"
+   ],
+   "power": "base:monster_behemoth"
+  },
+  {
+   "id": "hound",
+   "name": "The Hound of Harrow Moor",
+   "short": "The Hound",
+   "regions": [
+    "The Gaslit Veil"
+   ],
+   "card": "beyond:moor_hound_alpha",
+   "face": [
+    0.5,
+    0.22
+   ],
+   "about": "It was here before the moor had a name.",
+   "moves": [
+    "daze",
+    "maul"
+   ],
+   "power": "base:monster_hound"
+  },
+  {
+   "id": "crocodile",
+   "name": "Old Patience",
+   "short": "Old Patience",
+   "regions": [
+    "The Gilded Necropolis"
+   ],
+   "card": "beyond:dune_crocodile",
+   "face": [
+    0.76,
+    0.38
+   ],
+   "about": "It has waited four dynasties for lunch.",
+   "moves": [
+    "gulp",
+    "maul"
+   ],
+   "power": "base:monster_crocodile"
+  },
+  {
+   "id": "wurm",
+   "name": "The Swallower Below",
+   "short": "The Swallower",
+   "regions": [],
+   "card": "base:dune_wurm",
+   "face": [
+    0.66,
+    0.2
+   ],
+   "about": "The ground was only its ceiling.",
+   "moves": [
+    "gulp",
+    "slam"
+   ],
+   "power": "base:monster_wurm"
+  },
+  {
+   "id": "roc",
+   "name": "Wide Shadow",
+   "short": "Wide Shadow",
+   "regions": [],
+   "card": "base:roc_of_the_peaks",
+   "face": [
+    0.68,
+    0.24
+   ],
+   "about": "When it got dark, nobody looked up in time.",
+   "moves": [
+    "slam",
+    "maul"
+   ],
+   "power": "base:monster_roc"
+  },
+  {
+   "id": "wyvern",
+   "name": "Queen Sarrith",
+   "short": "Queen Sarrith",
+   "regions": [],
+   "card": "base:wyvern_matriarch",
+   "face": [
+    0.5,
+    0.17
+   ],
+   "about": "You are both too close to the nest.",
+   "moves": [
+    "sweep",
+    "slam"
+   ],
+   "power": "base:monster_wyvern"
+  },
+  {
+   "id": "eagle",
+   "name": "Skytalon",
+   "short": "Skytalon",
+   "regions": [],
+   "card": "base:storm_eagle_lord",
+   "face": [
+    0.6,
+    0.28
+   ],
+   "about": "The storm has claws.",
+   "moves": [
+    "maul",
+    "slam"
+   ],
+   "power": "base:monster_eagle"
+  }
+ ]
+}

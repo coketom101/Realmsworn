@@ -1471,14 +1471,14 @@ static func _on_target(c, effect, t, ctx, amount):
 			c.fx.append({"t": "zap", "p": p, "src": ctx.get("source", -1), "nexus": side, "amount": amount})   # UI only (battle_fx.gd)
 		match effect["op"]:
 			"damage":
-				c.damage_nexus(side, amount)
+				c.damage_nexus(side, amount, true, p)
 			"heal":
 				var before = c.players[side]["nexus"]
 				c.heal_nexus(side, amount)
 				if c.players[side]["nexus"] > before and side == p:
 					c.healed(p, -1, c.players[side]["nexus"] - before)
 			"drain":
-				c.heal_nexus(p, c.damage_nexus(side, amount))
+				c.heal_nexus(p, c.damage_nexus(side, amount, true, p))
 		return
 	if effect["op"] == "advance_countdown":
 		c.advance_countdown(c.find_landmark(t), amount)

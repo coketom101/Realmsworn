@@ -87,6 +87,19 @@ func test_a_tap_on_a_unit_that_just_left_does_nothing():
 	check(ui.attack_group.is_empty(), "nobody joined the attack")
 	completed = true
 
+# The same for a card that has just left the hand (3.0 release check: a script error while an old save was played on).
+func test_a_tap_on_a_card_that_just_left_does_nothing():
+	var ui = make_ui(80)
+	ui.game.apply({"type": "mulligan", "player": 0, "indices": []})
+	ui.game.apply({"type": "mulligan", "player": 1, "indices": []})
+	ui.game.priority = ui.ME
+	var n = ui.game.players[ui.ME]["hand"].size()
+	var moves = ui.game.history.size()
+	ui.use_hand_card(n)
+	ui.use_hand_card(-1)
+	check(ui.game.history.size() == moves and ui.selected_hand == -1 and ui.message == "", "nothing was played or picked")
+	completed = true
+
 func test_an_upright_phones_tracker_fits_beside_the_deck():
 	var room = BattleScreen.upright_tracker_room(552.0, 158.0)
 	for n in [2, 3, 4]:

@@ -9,30 +9,31 @@ The game was called "Path of Champions - Offline Edition" until 0.35 and was ren
 names. Every champion, card, power, relic, picture and line of text is our own or freely licensed; no Riot assets or
 card data are included.
 
-**Current version: 2.6.7 (2026-12-13).** Release notes for every version are in [docs/releases/](docs/releases/).
+**Current version: 3.0 (2026-12-23).** Release notes for every version are in [docs/releases/](docs/releases/).
 Tested on every change by GitHub Actions in Godot 4.7.2 (Linux headless, plus a Windows smoke test and an Android
 build). System requirements: [SYSTEM_REQUIREMENTS.md](SYSTEM_REQUIREMENTS.md).
 
 ## What is in the game (base content plus the bundled packs)
 | | Count |
 |---|---|
-| Champions | 287 (40 base, 83 Expansion 1, 101 Worlds Beyond, 30 Astralab, 15 Void War, 10 Hellbreak, 8 Forgotten One) |
-| Cards | 6,336 |
+| Champions | 297 (40 base, 93 Expansion 1, 101 Worlds Beyond, 30 Astralab, 15 Void War, 10 Hellbreak, 8 Forgotten One) |
+| Cards | 6,580 |
 | Adventures | 41 (16 base, plus one or more per pack, from a 1-star road to Nightmare 10) |
-| Adventure powers and star powers | 3,541 |
-| Relics | 759 |
-| Card items | 1,035 |
-| Keywords | 321 (70 base, the rest from packs) |
-| Champion Marks | 586 |
-| Archetype foes | 187 |
+| Adventure powers and star powers | 3,816 |
+| Relics | 787 |
+| Card items | 1,061 |
+| Keywords | 331 (70 base, the rest from packs) |
+| Champion Marks | 606 |
+| Archetype foes | 207 |
 | Music tracks | 173 |
 
 Counts are entries in content/ (base and content/packs), so they include tokens, level forms and enemy-only cards.
 
 Game modes: adventures and Champion Journeys, Quick Road, daily, weekly and monthly maps, boss rush, endless floors,
-draft and two-champion runs, the Champion Ladder, the 20-level Ascent, champion puzzles, Play local (bot or hotseat),
+draft and two-champion runs, heists, bounty hunts, the Champion Ladder, the 20-level Ascent, champion puzzles, Play local (bot or hotseat),
 tournaments, simulation and replays. Progression: champion levels 1-50 and Mastery, six-star constellations with
-bonus stars and prestige tiers, relics and treasures up to level 10, quests, achievements, legend levels, pets and
+bonus stars and prestige tiers, relics and treasures up to level 10, the Relic Forge, the Encroaching Dark campaign on
+the world map, a stronghold and expeditions, quests, achievements, legend levels, pets and
 cosmetics. Create: the studio (cards, champions, powers, relics, items, keywords, decks, battles, constellations and
 maps with a visual rule builder), the pack manager and the sandbox.
 

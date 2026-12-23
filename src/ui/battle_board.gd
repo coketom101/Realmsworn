@@ -1284,6 +1284,8 @@ func hand_action(i) -> Dictionary:
 func use_hand_card(i):
 	ui.flush_held_refresh()   # a tap while the last one's redraw waits acts now (main.flush_held_refresh)
 	ui.message = ""
+	if i < 0 or i >= ui.game.players[ui.ME]["hand"].size():
+		return   # the page still showed a card that has left the hand (3.0 release check)
 	if ui.game.phase == "mulligan":
 		if ui.mulligan_pick.has(i):
 			ui.mulligan_pick.erase(i)

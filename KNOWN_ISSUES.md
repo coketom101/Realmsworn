@@ -1,9 +1,9 @@
 # Known issues and limits
 
-## Open now (checked 2026-12-18 evening against main after PR 472)
+## Open now (checked 2026-12-23 for version 3.0)
 - Not yet confirmed on real hardware: the Light (OpenGL) graphics engine and haptics on a phone, the upright phone
-  layout, Save to file through Android's file picker, the PC in-game update with its art and music, and the 2.6.7
-  changes. Every one of these passes its automated check in the cloud (tools/ named in CLAUDE.md).
+  layout, Save to file through Android's file picker, the PC in-game update with its art and music, and
+  everything new in 3.0 (all of 22-23 December: see docs/releases/3.0.md). Every one of these passes its automated check in the cloud (tools/ named in CLAUDE.md).
 - A battle left half way keeps the cards, powers and set-up it started with (since 2026-12-18), so an update no
   longer restarts it. Battles saved by 2.6.7 or older still replay on the new content the first time, and an engine
   change that is not gated by the rules version can still restart one ("Half-played battles after updates" below).

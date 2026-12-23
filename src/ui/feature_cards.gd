@@ -22,6 +22,7 @@ const Gilded = preload("res://src/adventure/gilded.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
 const CampFusion = preload("res://src/adventure/camp_fusion.gd")
 const DeckBonds = preload("res://src/content/deck_bonds.gd")
+const Bounties = preload("res://src/progression/bounties.gd")
 const Giants = preload("res://src/adventure/giants.gd")
 const Oaths = preload("res://src/adventure/oaths.gd")
 
@@ -31,7 +32,7 @@ const PACE = 2            # stops between a card and one about something that ca
 const AWAY = -1           # not here
 # What each page of a run may explain; every other page explains the feature it is named after.
 const PAGES = {
-	"map": ["heroics", "timing", "last_stand", "day_night", "trials", "grudges", "bonds", "portents", "giants", "gilded", "missions", "rival", "ground", "hunter", "seasons"],
+	"map": ["heroics", "timing", "last_stand", "day_night", "trials", "grudges", "bonds", "portents", "bounties", "giants", "gilded", "missions", "rival", "ground", "hunter", "seasons"],
 	"healer": ["fusion"],
 	"reward": ["oaths", "recruits", "gilded"],
 }
@@ -113,6 +114,7 @@ func distance(page, id, stops := {}) -> int:
 		"grudges": return _nearest(stops, func(n): return n.has("grudge"))
 		"bonds": return 0 if ui.bonds_on() and not DeckBonds.bonus_powers(run.db, run.state["deck"]).is_empty() else AWAY
 		"portents": return _nearest(stops, func(n): return run.portent_for(n) != "")
+		"bounties": return _nearest(stops, func(n): return Bounties.tracks_at(run.state, n["id"]) != "")
 		"giants": return _nearest(stops, func(n): return not Giants.of_enemy(n.get("enemy", {})).is_empty())
 		"missions": return _nearest(stops, func(n): return not run.mission_for(n).is_empty())
 		"ground": return _nearest(stops, func(n): return run.battlefield_for(n) != "")

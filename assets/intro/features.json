@@ -185,6 +185,21 @@
    "tint": "#80c8ff"
   },
   {
+   "id": "bounties",
+   "name": "Monster bounties",
+   "wins": 4,
+   "group": "road",
+   "setting": "monster_bounties",
+   "text": "the board under Quests > Bounties shows monsters to track, and new adventures have their tracks",
+   "how": [
+    "Three monsters hang on the bounty board, under Quests. Track one, and every adventure you start has its fresh tracks at some stops.",
+    "Each track is a clue to the one tool it fears. With enough clues you set out on its hunt, and slaying it pays the poster and a trophy relic."
+   ],
+   "pic": "scenes:beyond--story_wanted_poster",
+   "icon": "star",
+   "tint": "#a9e27c"
+  },
+  {
    "id": "giants",
    "name": "Giant bosses",
    "wins": 5,

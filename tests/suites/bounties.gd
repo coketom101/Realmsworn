@@ -245,6 +245,7 @@ func hunter_ui(won = 5):
 	ui.saves.delete_run(ui.PROFILE)
 	ui.run = null
 	ui.profile["adventures"]["won"] = won
+	ui.profile["unlock_ladder"] = "on"
 	ui.profile["bounties"] = {"seed": 11, "board": ["redmaw", "rimeantler", "fogspinner"], "tracking": "redmaw"}
 	return ui
 

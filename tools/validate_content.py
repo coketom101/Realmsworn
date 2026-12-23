@@ -867,7 +867,8 @@ GOAL_STATS = {"adventures_played", "adventures_won", "nightmares_won", "battles_
 STATE_GOAL_STATS = {"champion_level", "stars_unlocked", "champions_unlocked", "legend_level", "endless_floor", "regions_won", "ascent_level",
                     "stronghold_levels", "keepsakes_found", "gilded_cards", "features_met"}
 # the newer features (src/progression/feature_stats.gd)
-GOAL_STATS |= STATE_GOAL_STATS | {"rivals_beaten", "hunters_beaten", "enemies_recruited", "cards_fused", "last_stands_won", "missions_done", "golden_foes", "oaths_kept", "trials_won", "giants_felled", "giant_parts", "night_wins",
+GOAL_STATS |= STATE_GOAL_STATS | {"bounty_clues", "bounties_slain",
+                                  "rivals_beaten", "hunters_beaten", "enemies_recruited", "cards_fused", "last_stands_won", "missions_done", "golden_foes", "oaths_kept", "trials_won", "giants_felled", "giant_parts", "night_wins",
                                   "ground_wins", "portent_wins", "bond_wins", "guards_broken", "ultimates", "perfect_taps", "grudges_settled", "places_freed", "hearts_broken", "season_wins", "relics_forged", "expeditions_home"}
 FEATURE_IDS = {f["id"] for f in json.loads((ROOT / "assets/intro/features.json").read_text(encoding="utf-8"))["features"]}
 QUEST_PICKS = {"champion", "region", "adventure"}

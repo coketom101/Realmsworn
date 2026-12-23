@@ -404,14 +404,14 @@ static func nexus_strikes(c, p: int, u):
 	c._count(p, "nexus_blows", 1)
 	if u == null:
 		c.fx.append({"t": "zap", "p": p, "src": -1, "nexus": 1 - p, "amount": power})
-		_keep_heals(c, p, c.damage_nexus(1 - p, power, false))
+		_keep_heals(c, p, c.damage_nexus(1 - p, power, false, p))
 		return
 	var over = max(0, power - max(0, c.health_of(u))) if keep_has(c, p, "overwhelm") and not c.has_kw(u, "barrier") else 0
 	c.fx.append({"t": "zap", "p": p, "src": -1, "dst": u["uid"], "amount": power, "kind": "hurt"})
 	_keep_heals(c, p, c.damage_unit(u, power, false))
 	c._broadcast(p, "nexus_strikes_unit", {"event_unit": u["uid"], "event_card": u["card"]})
 	if over > 0:
-		_keep_heals(c, p, c.damage_nexus(1 - p, over, false))
+		_keep_heals(c, p, c.damage_nexus(1 - p, over, false, p))
 
 static func _keep_heals(c, p: int, dealt: int):
 	if dealt > 0 and keep_has(c, p, "lifesteal"):

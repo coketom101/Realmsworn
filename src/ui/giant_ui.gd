@@ -391,21 +391,42 @@ static func row_width(parts: int) -> float:
 # ---------- the moments ----------
 # What the parts took, put where the blows land: a strike or bolt that hit a part flies at it, not at the Nexus.
 static func steps(events: Array, out: Array, full: bool) -> Array:
-	var lunges = out.filter(func(st): return st["anim"] == "lunge" and st.has("nexus"))
-	var bolts = out.filter(func(st): return st["anim"] == "zap" and st.has("nexus"))
 	var more = []
-	var li = 0      # Nexus strikes seen so far
-	var zi = -1     # the last bolt at a Nexus
+	var blows = landings(events, out, "part_hit")
 	var last = 0.3
 	for i in range(events.size()):
 		var e = events[i]
 		var t = str(e.get("t", ""))
-		if t == "strike" and e.has("nexus"):
+		if t == "part_hit":
+			var by = blows[i]["by"]
+			if by != null:
+				by["part"] = int(e["part"])
+				by["giant"] = int(e["p"])
+			var at = float(blows[i]["at"]) if by != null else last
+			last = max(last, at)
+			more.append({"anim": "part_hit", "at": at, "side": int(e["p"]), "part": int(e["part"]), "amount": int(e["amount"]), "left": int(e["left"]), "full": full})
+		elif t == "part_break":
+			more.append({"anim": "part_break", "at": last + 0.08, "side": int(e["p"]), "part": int(e["part"]), "full": full})
+		elif t == "giant_topple":
+			more.append({"anim": "giant_topple", "at": last + 0.75, "side": int(e["p"]), "full": full})
+	return out + more
+
+# The strike or bolt in the plan behind each event of `kind`, a blow meant for a Nexus that something else took (a giant's
+# part, a wild monster): {event index: {"by": its step or null, "at": when it lands (0 when no step shows it)}}.
+static func landings(events: Array, out: Array, kind: String) -> Dictionary:
+	var lunges = out.filter(func(st): return st["anim"] == "lunge" and st.has("nexus"))
+	var bolts = out.filter(func(st): return st["anim"] == "zap" and st.has("nexus") and not st.has("monster"))
+	var found = {}
+	var li = 0      # Nexus strikes seen so far
+	var zi = -1     # the last bolt at a Nexus
+	for i in range(events.size()):
+		var t = str(events[i].get("t", ""))
+		if t == "strike" and events[i].has("nexus"):
 			li += 1
-		elif t == "zap" and e.has("nexus"):
+		elif t == "zap" and events[i].has("nexus"):
 			zi += 1
-		elif t == "part_hit":
-			var at = last
+		elif t == kind:
+			var at = 0.0
 			var by = null
 			if i > 0 and str(events[i - 1].get("t", "")) == "zap" and events[i - 1].has("nexus"):
 				by = bolts[zi] if zi >= 0 and zi < bolts.size() else null
@@ -418,16 +439,8 @@ static func steps(events: Array, out: Array, full: bool) -> Array:
 						if by != null:
 							at = float(by["at"]) + LAND
 						break
-			if by != null:
-				by["part"] = int(e["part"])
-				by["giant"] = int(e["p"])
-			last = max(last, at)
-			more.append({"anim": "part_hit", "at": at, "side": int(e["p"]), "part": int(e["part"]), "amount": int(e["amount"]), "left": int(e["left"]), "full": full})
-		elif t == "part_break":
-			more.append({"anim": "part_break", "at": last + 0.08, "side": int(e["p"]), "part": int(e["part"]), "full": full})
-		elif t == "giant_topple":
-			more.append({"anim": "giant_topple", "at": last + 0.75, "side": int(e["p"]), "full": full})
-	return out + more
+			found[i] = {"by": by, "at": at}
+	return found
 
 const LAND = 0.13   # BattleFx.LUNGE_IN: from a strike's start to its landing
 

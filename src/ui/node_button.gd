@@ -4,6 +4,7 @@ extends Button
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const BountyUI = preload("res://src/ui/bounty_ui.gd")
 const BattlefieldView = preload("res://src/ui/battlefield_view.gd")
+const MonsterUI = preload("res://src/ui/monster_ui.gd")
 
 var glyph = "battle"   # battle, elite, boss, shop, healer, card, power, relic, gold, event, star, bonus, fog
 var state = "locked":   # only an open stop pulses, so only it runs _process (phone speed pass)
@@ -32,6 +33,7 @@ var golden = false   # a golden foe waits here (src/adventure/gilded.gd): gold r
 const GOLDEN = Color("#ffd264")
 var grudge = false   # a grudge foe waits here (src/adventure/grudges.gd): a red double ring and three claw marks
 const GRUDGE_COLOR = Color("#ff7a6a")
+var monster = false   # a wild monster joins this battle (src/ui/monster_ui.gd)
 var giant = false   # a giant boss (src/adventure/giants.gd): a ring of eight stones round the orb
 const GIANT_COLOR = Color("#ff9a5a")
 var tracks = false   # fresh tracks of the monster you are after (src/progression/bounties.gd): a green paw at its left
@@ -187,6 +189,11 @@ func _draw():
 		draw_arc(gat, 9.0, 0, TAU, 20, Color(BattlefieldView.COLOURS[ground[0]], 0.9), 1.5, true)
 		for i in range(3):
 			draw_rect(Rect2(gat + Vector2(-5.5 + i * 4.0, -4.5), Vector2(3.0, 9.0)), BattlefieldView.COLOURS[ground[i % ground.size()]])
+	elif monster:   # a wild monster joins this fight: three green slashes
+		var mat = c + Vector2(r * 0.72, r * 0.62)
+		draw_circle(mat, 9.0, Color("#0b1a10"))
+		draw_arc(mat, 9.0, 0, TAU, 20, Color(MonsterUI.COLOUR, 0.9), 1.5, true)
+		MonsterUI.Kit.claw(self, mat, 6.5, MonsterUI.COLOUR)
 	if mission != null:
 		var mat = c + Vector2(r * 0.76, r * 0.62)
 		draw_circle(mat, 9.5, Color("#10122a"))

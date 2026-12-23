@@ -213,12 +213,15 @@ func setup(ui, info: Dictionary, first_side: int) -> Control:
 	add_child(diamond)
 	# A portent (src/adventure/portents.gd): one rule both sides play under, named under the VS diamond.
 	var portent = info.get("portent", {})
-	var ground = info.get("battlefield", {})   # or a living battlefield (src/engine/battlefield.gd): never both
-	if typeof(ground) == TYPE_DICTIONARY and not ground.is_empty():
-		portent = ground
+	var kind = ["PORTENT", Color("#7fd6ff")]
+	# or a living battlefield (src/engine/battlefield.gd) or a wild monster (src/engine/monster.gd): only ever one
+	for other in [["battlefield", "LIVING BATTLEFIELD", Color("#ffb070")], ["monster", "WILD MONSTER", Color("#9be86a")]]:
+		var line = info.get(other[0], {})
+		if typeof(line) == TYPE_DICTIONARY and not line.is_empty():
+			portent = line
+			kind = [other[1], other[2]]
 	if typeof(portent) == TYPE_DICTIONARY and str(portent.get("name", "")) != "":
-		_rule_line("PortentLine", "%s: %s\n%s" % ["LIVING BATTLEFIELD" if not ground.is_empty() else "PORTENT", str(portent["name"]).to_upper(), str(portent.get("text", ""))],
-			Color("#ffb070") if not ground.is_empty() else Color("#7fd6ff"), w, h)
+		_rule_line("PortentLine", "%s: %s\n%s" % [kind[0], str(portent["name"]).to_upper(), str(portent.get("text", ""))], kind[1], w, h)
 	# A battle with a mission (src/adventure/missions.gd): what wins it besides the enemy Nexus. (Never with a portent.)
 	var mission = info.get("mission", {})
 	if typeof(mission) == TYPE_DICTIONARY and str(mission.get("name", "")) != "":

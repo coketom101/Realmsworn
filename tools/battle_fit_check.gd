@@ -2,7 +2,7 @@ extends SceneTree
 # Dev tool: the battle page must fit the window with every prompt and button set of the right column (0.40: on
 # the phone layout, choosing attackers put Select all, Pass instead and Clear on three rows and the page grew
 # 21 px taller than the screen; 46 px while picking a Challenger target).
-#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/battle_fit_check.gd -- <width> <height> [touch] [phone] [sandbox] [plain] [heroics] [portent] [ground] [golden] [lands] [giant] [laststand] [edge=<space>] [shots=<dir>]
+#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/battle_fit_check.gd -- <width> <height> [touch] [phone] [sandbox] [plain] [heroics] [portent] [ground] [golden] [lands] [giant] [monster] [laststand] [edge=<space>] [shots=<dir>]
 # With "phone" the set-up battle is shown as a normal battle (the phone board, 600 canvas); add "sandbox" to keep
 # the sandbox's own battle (PC canvas and its tools drawer).
 # Ends with "battle fit check: N failures".
@@ -47,6 +47,9 @@ func _put(i):
 		ui.battle_portent = "base:portent_duelists_moon"
 	if OS.get_cmdline_user_args().has("night"):   # a battle at night: its chip on the bar (src/adventure/day_night.gd)
 		ui.battle_night = "base:fx_night_moonlit_blades"
+	if OS.get_cmdline_user_args().has("monster"):   # a wild monster between the two sides, hunted by both
+		load("res://src/engine/monster.gd").setup(ui.game, load("res://src/adventure/monsters.gd").config("behemoth"))
+		ui.game.monster.merge({"state": "here", "hunters": [true, true], "hurt": [2, 0]}, true)
 	if OS.get_cmdline_user_args().has("giant"):   # a giant boss: its painting, its part plates, one of them aimed at
 		var Giants = load("res://src/adventure/giants.gd")
 		load("res://src/engine/giant.gd").setup(ui.game.players[ui.FOE], {"giant": Giants.config(Giants.giant("karghul"))})

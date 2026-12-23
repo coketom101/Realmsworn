@@ -40,6 +40,7 @@ const Effects = preload("res://src/engine/effects.gd")
 const Personality = preload("res://src/ai/ai_personality.gd")
 const CMath = preload("res://src/ai/ai_combat_math.gd")
 const Giant = preload("res://src/engine/giant.gd")
+const AIMonster = preload("res://src/ai/ai_monster.gd")
 const Battlefield = preload("res://src/engine/battlefield.gd")
 const Goals = preload("res://src/ai/ai_goals.gd")
 const Missions = preload("res://src/ai/ai_mission.gd")
@@ -93,6 +94,10 @@ func choose(c, p):
 	var sight = _aim(c, p)
 	if sight != null:
 		return sight
+	if not c.monster.is_empty():   # a wild monster: whether its hits go for it (free, like aiming)
+		var chase = AIMonster.hunt(get_script(), c, p)
+		if chase != null:
+			return chase
 	if difficulty == "easy" and _slip(c, 3):
 		# A slip on defence is a sloppy block (only blocks its blocker survives), never a free hit for the player:
 		# an AI that lets every attack through feels broken (Thomas, 0.35 playtest).
@@ -317,6 +322,8 @@ func evaluate(c, p):
 	score += float(w["safety"]) * _nexus_value(me["nexus"]) - float(w["aggression"]) * _nexus_value(foe["nexus"])
 	if foe.has("giant"):
 		score -= float(w["aggression"]) * _parts_value(foe["giant"])
+	if not c.monster.is_empty():
+		score += AIMonster.value(get_script(), c, p)
 	score += 0.7 * float(w["cards"]) * me["hand"].size() - 0.7 * foe["hand"].size()
 	score += 0.3 * float(w["spells"]) * me["spell_mana"]
 	# Alternative wins: progress toward its own win_game effects (the enemy's are judged without its hand).

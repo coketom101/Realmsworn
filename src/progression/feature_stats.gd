@@ -15,7 +15,7 @@ const GildedBook = preload("res://src/progression/gilded_book.gd")
 # stat -> the story moment (RunStory.KINDS) it counts
 const STORY = {"rivals_beaten": "rival", "hunters_beaten": "hunter", "enemies_recruited": "recruit", "cards_fused": "fusion",
 	"last_stands_won": "last_stand", "missions_done": "mission", "golden_foes": "golden", "oaths_kept": "oath_kept", "trials_won": "trial",
-	"bounty_clues": "tracks", "bounties_slain": "bounty"}
+	"bounty_clues": "tracks", "bounties_slain": "bounty", "monsters_slain": "monster"}
 const STATE = ["stronghold_levels", "keepsakes_found", "gilded_cards", "features_met"]
 
 static func of_run(state: Dictionary) -> Dictionary:

@@ -471,6 +471,8 @@ func _draw_preview(pv):
 		if pv.get("lethal", false) and side == 1:
 			text = "LETHAL" + (" if unblocked" if pv["mode"] == "attack" else "")
 		var y = orb.end.y + 12 if side == 1 else orb.position.y - 12
+		if side == 1 and is_instance_valid(host.monster_widget) and orb.grow(24).intersects(host.monster_widget.get_global_rect()):
+			y = orb.position.y   # upright a wild monster's plate lies right under the enemy's panel
 		_pill(Vector2(orb.position.x + 44, y) - global_position, text, COL_DIE, font, true)
 
 # The icons for one unit's outcome, top to bottom: ["skull"] or [kind, text, colour].

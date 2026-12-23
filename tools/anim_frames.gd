@@ -1,6 +1,6 @@
 extends SceneTree
 # Dev tool: records the battle animations as numbered PNG frames.
-#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/anim_frames.gd -- <out dir> [effects] [level_up|juice|volley|effects|ability|boss|boss_late|last_stand|enemy_play|overkill|weight|reward_take|heavy_death|flow|mulligan]
+#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/anim_frames.gd -- <out dir> [effects] [level_up|juice|volley|effects|ability|boss|boss_late|last_stand|enemy_play|overkill|weight|reward_take|heavy_death|flow|mulligan|giant|monster]
 # Sets up the "fx_combat" scenario, then plays a combat, a spell and a summon (main.fx_demo_step), capturing
 # frames in slowed time. frames.txt lists each frame's game-time in ms, for building a GIF at true speed.
 # Extra words after the scenario: speed=2x|3x (battle speed), phone (the phone layout on a 2400x1080 touch screen),
@@ -98,6 +98,11 @@ func _initialize():
 		scenario = "last_stand_falls"
 		triggers = {12: 62, 110: 63}
 		last = 230
+	if args.size() > 2 and args[2] == "monster":
+		# a wild monster arrives, attacks both sides, is hunted by you and falls to your attack
+		scenario = "monster_coming"
+		triggers = {12: 56, 60: 56, 115: 56, 175: 55, 180: 57, 186: 53, 204: 54}
+		last = 270
 	if args.size() > 2 and args[2] in ["giant", "giant_fall"]:
 		# a giant boss: you take aim at a part and your attack breaks it off (giant_fall: its last one, and it topples)
 		scenario = "giant_breaks" if args[2] == "giant" else "giant_fall"

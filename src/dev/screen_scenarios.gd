@@ -9,6 +9,8 @@ const Battlefield = preload("res://src/engine/battlefield.gd")
 const BossGuard = preload("res://src/engine/boss_guard.gd")
 const Giants = preload("res://src/adventure/giants.gd")
 const GiantUI = preload("res://src/ui/giant_ui.gd")
+const MonsterUI = preload("res://src/ui/monster_ui.gd")
+const Monster = preload("res://src/engine/monster.gd")
 const GildedBook = preload("res://src/progression/gilded_book.gd")
 const Main = preload("res://src/ui/main.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
@@ -71,6 +73,17 @@ func fx_demo_step(n):
 			ui._on_attack()
 		54:   # and the fight begins
 			ui._do({"type": "pass", "player": ui.ME})
+		55:   # your next fight is with the wild monster (monster_* scenarios)
+			MonsterUI.Kit.press(ui)
+		56:   # a Round Start: it arrives, or attacks both sides
+			ui.game.round_num += 1
+			Monster.round_start(ui.game)
+			ui.game._check_deaths()
+			ui.game._resolve_events()
+			ui._refresh()
+		57:   # its last health
+			ui.game.monster["hp"] = 2
+			ui._refresh()
 		30:   # the boss crosses into its second phase (boss_phase scenarios, tools/anim_frames.gd boss/boss_late)
 			ui.game.players[ui.FOE]["nexus"] = ui.game.players[ui.FOE]["max_nexus"] / 2 + 1
 			ui.game.damage_nexus(ui.FOE, 2)
@@ -671,6 +684,8 @@ func screenshot_setup(scenario):
 			break
 		ui.portents_live = live
 		return
+	if scenario in ["monster_map", "monster_preview", "monster_coming", "monster_battle", "monster_hunt", "monster_attack", "monster_six", "monster_taken", "monster_vs"]:
+		_monster_shot(scenario)
 	if scenario in ["day_map", "night_map", "night_preview", "night_battle", "night_camp", "night_rules"]:   # day and night
 		var live = ui.night_live
 		ui.night_live = true
@@ -977,6 +992,10 @@ func screenshot_setup(scenario):
 			ui.game.priority = ui.ME
 			ui.fx_seen = ui.game.fx.size()
 			ui._refresh()
+			if OS.get_cmdline_user_args().has("monster"):   # with a wild monster looking on
+				Monster.setup(ui.game, preload("res://src/adventure/monsters.gd").config("yeti"))
+				ui.game.monster["state"] = "here"
+				ui._refresh()
 			if scenario == "last_stand":
 				land_fatal_blow()
 				ui.fx_seen = ui.game.fx.size()
@@ -2085,6 +2104,69 @@ func land_fatal_blow():
 	ui.game.damage_nexus(ui.ME, 9)
 	ui.game._check_winner()
 	ui.game._settle()
+
+# Wild monsters (src/engine/monster.gd): on the map, in a stop's preview, on the versus page and on the table: on its
+# way, here with both sides hunting it, beside your attack (three or six fights), and fallen to you. `monster=<id>`
+# picks which.
+func _monster_shot(scenario):
+	var which = "yeti"
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("monster="):
+			which = a.substr(8)
+	var live = ui.monsters_live
+	ui.monsters_live = true
+	ui.saves.delete_run(ui.PROFILE)
+	ui.start_adventure("base:adv_frostmere", "base:starter_veyra", 300)
+	ui.monsters_live = live
+	ui.run.enter("boon0")
+	ui.run.choose_reward(0)
+	var open = ui.run.available_nodes().filter(func(o): return ui.run.node(o)["type"] in ["encounter", "elite"])
+	ui.run.node(open[0])["enemy"]["monster"] = which
+	if scenario in ["monster_map", "monster_preview"]:
+		ui.show_run()
+		if scenario == "monster_preview":
+			ui.adventure_ui.open_stop_preview(open[0])
+		return
+	ui.run.enter(open[0])
+	if scenario == "monster_vs":
+		ui.start_run_battle()
+		return
+	ui.show_run()
+	ui._on_confirm_mulligan()
+	var g = ui.game
+	if is_instance_valid(ui.intro_node):
+		ui.intro_node.queue_free()
+	if scenario != "monster_coming":
+		g.round_num = 3
+		g.monster["state"] = "here"
+	var mine = ["base:recruit", "base:veyra", "base:recruit", "base:recruit", "base:recruit", "base:recruit"]
+	for p in [ui.ME, ui.FOE]:
+		while g.players[p]["board"].size() < (6 if scenario == "monster_six" else 3):
+			var u = g.summon(p, "base:recruit" if p == ui.FOE else mine[g.players[p]["board"].size()])
+			if u == null:
+				break
+		for u in g.players[p]["board"]:
+			u["ready"] = true
+	g.fx.clear()
+	g.events.clear()
+	g.phase = "main"
+	g.priority = ui.ME
+	g.stack = []
+	g.players[ui.ME]["attack_token"] = true
+	g.players[ui.FOE]["attack_token"] = false
+	if scenario in ["monster_hunt", "monster_attack", "monster_six"]:
+		g.monster["hunters"] = [true, scenario == "monster_hunt"]
+		g.monster["hp"] = max(2, int(g.monster["max"]) - 3)
+		g.monster["hurt"] = [3, 0]
+	ui.fx_before = {}
+	if scenario == "monster_taken":
+		g.monster["hunters"] = [true, false]
+		g.damage_nexus(ui.FOE, int(g.monster["hp"]), true, ui.ME)
+		g.fx.clear()
+		g.events.clear()
+	elif scenario in ["monster_attack", "monster_six"]:
+		ui._on_select_all()
+	ui._refresh()
 
 # A living battlefield with fire, ice and flood on the table: open lanes, an attack being lined up, a full one, or
 # your blocks.

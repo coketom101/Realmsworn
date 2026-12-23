@@ -10,6 +10,7 @@ const BossGuard = preload("res://src/engine/boss_guard.gd")
 const Giant = preload("res://src/engine/giant.gd")
 const Timing = preload("res://src/engine/timing.gd")
 const Battlefield = preload("res://src/engine/battlefield.gd")
+const Monster = preload("res://src/engine/monster.gd")
 const BattleTale = preload("res://src/engine/battle_tale.gd")
 const Mission = preload("res://src/engine/mission.gd")
 const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
@@ -104,6 +105,7 @@ var fled = false
 var stand_side = -1   # the side fighting its last stand's final round (src/engine/last_stand.gd), -1 = nobody
 var field = {}   # a living battlefield: lanes that burn, freeze or flood (src/engine/battlefield.gd); {} = plain ground
 var mission = {}   # a battle with a mission (src/engine/mission.gd, config "mission"); {} = none
+var monster = {}   # a wild monster that attacks both sides (src/engine/monster.gd); {} = none
 var regalia = -1   # the Regalia (Aurenne): the player holding the crown, -1 while nobody has claimed it this battle
 var _timed = {}   # the pair striking now had a well-timed tap (timing.gd); only set inside _resolve_combat
 var _round_starting = false   # true while Round Start runs (a Volley then does not start a free attack)
@@ -140,7 +142,7 @@ func kw_buffs_on() -> bool:
 # The copy has no history or log; its random numbers continue from the same state.
 const CLONE_FIELDS = ["players", "round_num", "priority", "phase", "winner", "attacks", "attacking_player", "stack", "passes",
 	"next_uid", "events", "choices", "sandbox", "max_effect_steps", "error", "first_attacker", "din", "season", "rules", "regalia", "round_limit",
-	"flee_round", "fled", "field", "stand_side", "mission"]
+	"flee_round", "fled", "field", "stand_side", "mission", "monster"]
 
 func clone():
 	var c = get_script().new(db, 1)
@@ -195,6 +197,7 @@ func setup(config):
 	round_limit = max(0, int(config.get("round_limit", 0)))
 	flee_round = max(0, int(config.get("flee_round", 0)))
 	Battlefield.setup(self, config.get("battlefield"))
+	Monster.setup(self, config.get("monster"))
 	for p in range(2):
 		if config["player" if p == 0 else "enemy"].get("draw_safe", false):
 			players[p]["draw_safe"] = true
@@ -1010,6 +1013,8 @@ func apply(action):
 			_resolve_events()
 		"aim":   # giant bosses: which part of the giant your hits land on
 			ok = Giant.aim(self, p, int(action.get("part", Giant.CORE)))
+		"hunt":   # wild monsters: whether your hits on the enemy Nexus go for the monster first
+			ok = Monster.hunt(self, p, bool(action.get("on", true)))
 	if ok:
 		history.append(action.duplicate(true))
 		_settle()
@@ -1531,9 +1536,9 @@ func _strike_attacker(a, defender):
 		if excess > 0 and rampage:
 			excess = _rampage(att, blk, excess)
 		if excess > 0 and flows:
-			_lifesteal(att, damage_nexus(defender, excess + (overwhelm_extra(att) if has_kw(att, "overwhelm") else 0), false))
+			_lifesteal(att, damage_nexus(defender, excess + (overwhelm_extra(att) if has_kw(att, "overwhelm") else 0), false, att["owner"]))
 		if has_kw(att, "impact") and power > 0:
-			damage_nexus(defender, 1 + kw_bonus(att, "impact.damage"), false)
+			damage_nexus(defender, 1 + kw_bonus(att, "impact.damage"), false, att["owner"])
 	elif not a["was_blocked"] or flows:
 		if strike_power(att) <= 0:
 			return
@@ -1544,7 +1549,7 @@ func _strike_attacker(a, defender):
 			if health_of(att) <= 0:
 				return
 		var caravan = Mission.shields(self, defender)
-		var dealt = damage_nexus(defender, strike_power(att) + (overwhelm_extra(att) if rules >= KW_RULES and has_kw(att, "overwhelm") else 0), false)
+		var dealt = damage_nexus(defender, strike_power(att) + (overwhelm_extra(att) if rules >= KW_RULES and has_kw(att, "overwhelm") else 0), false, att["owner"])
 		fx.append({"t": "strike", "src": att["uid"], "nexus": defender, "amount": dealt, "nx": players[defender]["nexus"],
 			"card": att["card"], "blade": att.get("volley", false)})
 		if caravan:
@@ -1552,7 +1557,7 @@ func _strike_attacker(a, defender):
 		_lifesteal(att, dealt)
 		_formidable_grows(att)
 		if has_kw(att, "impact"):
-			damage_nexus(defender, 1 + kw_bonus(att, "impact.damage"), false)
+			damage_nexus(defender, 1 + kw_bonus(att, "impact.damage"), false, att["owner"])
 		_queue_unit(att, "on_nexus_strike", {})
 		if regalia == defender:
 			claim_regalia(att["owner"])   # striking the holder's Nexus takes the crown
@@ -2883,7 +2888,12 @@ func spared_hit(u):
 	_broadcast(p, "ally_survives_damage", info)
 
 # noncombat: false for strikes in combat (and Impact), true for every other hit (spells, abilities, Wyrm bites).
-func damage_nexus(p, amount, noncombat = true):
+# by: the side whose hit it is (-1: nobody's, such as the Wyrm's bite). While that side hunts a wild monster
+# (src/engine/monster.gd) the monster takes the hit first and only what is left over reaches the Nexus.
+func damage_nexus(p, amount, noncombat = true, by = -1):
+	if by == 1 - p and amount > 0 and Monster.hunting(self, by):
+		var took = Monster.take(self, by, amount)
+		return took + (damage_nexus(p, amount - took, noncombat) if amount > took else 0)
 	# Keyword rule nexus.tough (standing-rule powers): every hit on this Nexus is that much smaller.
 	var guard = int(players[p].get("kw_rules", NO_RULES)["allies"].get("nexus.tough", 0))
 	if guard > 0 and amount > 0:
@@ -4279,6 +4289,8 @@ func _start_round():
 	_fickle_drift()
 	if season >= 0:
 		turn_season(1)
+	if not monster.is_empty():
+		Monster.round_start(self)
 	_check_deaths()
 	_call_treasure()
 	for p in [attacker, 1 - attacker]:

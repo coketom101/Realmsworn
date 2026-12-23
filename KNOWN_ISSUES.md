@@ -739,3 +739,8 @@ check the code before relying on one.
 ## Monster bounties (2026-12-22)
 - Not seen on a real phone yet; the pages were checked at phone sizes on a PC.
 - The bots' hunts are small samples (30 to 50 a row), and bots pick the right or wrong tool by order, not by weighing clues.
+
+## Wild monsters (2026-12-22)
+- Not seen on a real phone yet; the battle was checked at phone sizes, sideways and upright, on a PC.
+- Balance comes from bots, which decide each turn whether to hunt from the same sums as the enemy AI. People who time the last hit will take more of the powers than the sims say.
+- The enemy AI weighs the hunt only for the attack or spell it is about to make; it does not hold back a turn to leave you short of the last hit.

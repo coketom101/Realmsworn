@@ -32,7 +32,7 @@ const PACE = 2            # stops between a card and one about something that ca
 const AWAY = -1           # not here
 # What each page of a run may explain; every other page explains the feature it is named after.
 const PAGES = {
-	"map": ["heroics", "timing", "last_stand", "day_night", "trials", "grudges", "bonds", "portents", "bounties", "giants", "gilded", "missions", "rival", "ground", "hunter", "seasons"],
+	"map": ["heroics", "timing", "last_stand", "day_night", "trials", "grudges", "bonds", "portents", "bounties", "giants", "gilded", "missions", "rival", "ground", "monsters", "hunter", "seasons"],
 	"healer": ["fusion"],
 	"reward": ["oaths", "recruits", "gilded"],
 }
@@ -118,6 +118,7 @@ func distance(page, id, stops := {}) -> int:
 		"giants": return _nearest(stops, func(n): return not Giants.of_enemy(n.get("enemy", {})).is_empty())
 		"missions": return _nearest(stops, func(n): return not run.mission_for(n).is_empty())
 		"ground": return _nearest(stops, func(n): return run.battlefield_for(n) != "")
+		"monsters": return _nearest(stops, func(n): return run.monster_for(n) != "")
 		"rival": return 0 if RoadRival.active(run.state) else AWAY
 		"hunter": return 0 if MapHunter.active(run.state) else AWAY
 		"seasons": return 0 if not run.state.get("season", {}).is_empty() else AWAY

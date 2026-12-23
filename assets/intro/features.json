@@ -305,6 +305,21 @@
    "tint": "#ff9a5a"
   },
   {
+   "id": "monsters",
+   "name": "Wild monsters",
+   "wins": 7,
+   "group": "battle",
+   "setting": "wild_monsters",
+   "text": "a wild monster can join a battle and attack both sides",
+   "how": [
+    "A stop on this road has a green claw: a wild monster joins that battle in Round 2 and attacks both sides every round.",
+    "Tap it to hunt it, and your hits on the enemy Nexus land on it first. Whoever lands the last hit takes its power for the rest of the battle."
+   ],
+   "pic": "scenes:base--story_thorn_wolf_mother",
+   "icon": "skill",
+   "tint": "#9be86a"
+  },
+  {
    "id": "hunter",
    "name": "The Hunter",
    "wins": 7,

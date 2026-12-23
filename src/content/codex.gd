@@ -14,6 +14,7 @@ const CardDB = preload("res://src/engine/card_db.gd")
 const Bounties = preload("res://src/progression/bounties.gd")
 const Giants = preload("res://src/adventure/giants.gd")
 const RelicForge = preload("res://src/progression/relic_forge.gd")
+const Monsters = preload("res://src/adventure/monsters.gd")
 const LORE_PATH = "res://content/base/codex/lore.json"
 const KINDS = ["cards", "champions", "keywords", "relics", "powers", "bosses", "regions"]
 const KIND_NAMES = {"cards": "Cards", "champions": "Champions", "keywords": "Keywords", "relics": "Relics",
@@ -282,6 +283,8 @@ func _power_caption(p) -> String:
 		return "Dawn perk"
 	if p.has("bounty"):
 		return "Monster power" if p["bounty"].has("monster") else "Hunting kit"
+	if p.has("monster_power"):
+		return "Monster power"
 	if p.has("set_bonus"):
 		return "Relic set bonus"
 	if ["Enemy power", "Miniboss power", "Boss power", "Second phase", "Elite power", "Nightmare elite", "Nightmare."].any(func(w): return str(p.get("text", "")).begins_with(w)):
@@ -651,6 +654,8 @@ func _power_detail(id) -> Dictionary:
 	if p.has("bounty"):
 		var hunted = str(Bounties.monster(p["bounty"].get("monster", "")).get("name", ""))
 		out.append("Belongs to %s, a monster of the bounty board (Quests)." % hunted if hunted != "" else "Yours while you hunt a monster of the bounty board with this tool.")
+	if p.has("monster_power"):
+		out.append("Left behind by a wild monster: %s. Whoever lands the last hit on it has this power for the rest of the battle." % Monsters.find(p["monster_power"]).get("name", "a wild monster"))
 	if p.has("portent"):
 		var regions = p["portent"].get("regions", [])
 		out.append("Portent: both sides play under it. Rolled on battle stops %s." % ("on any road" if regions.is_empty() else "of " + ", ".join(PackedStringArray(regions))))

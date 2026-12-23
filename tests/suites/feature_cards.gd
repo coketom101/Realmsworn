@@ -3,9 +3,12 @@ extends "res://tests/suite.gd"
 # The explanation cards of the newer features and the Guide (src/ui/feature_cards.gd, src/ui/feature_guide.gd).
 
 const IntroFeatures = preload("res://src/progression/intro_features.gd")
+const Monsters = preload("res://src/adventure/monsters.gd")
+const FeatureCards = preload("res://src/ui/feature_cards.gd")
 
 func _ui():
 	var ui = make_ui(5)
+	ui.saves.delete_run(ui.PROFILE)   # an adventure another suite left open
 	ui.profile.erase("intro")
 	ui.profile["unlock_ladder"] = "old"
 	ui.profile["adventures"]["won"] = 9
@@ -47,6 +50,7 @@ func test_cards_wait_their_turn():
 	check(cards.pick("map") == "seasons", "then it comes")
 	ui.run.state["guided"] = "g"
 	check(cards.pick("map") == "", "never in the guided adventure")
+	ui.saves.delete_run(ui.PROFILE)
 	completed = true
 
 func test_a_page_explains_only_what_is_open():
@@ -81,4 +85,29 @@ func test_the_guide():
 	check(open.has("trials") and not open.has("giants"), "2 wins: trials are open, giants are not")
 	ui.profile["settings"]["portents"] = false
 	check(not IntroFeatures.switched_on(ui.profile, "portents") and IntroFeatures.switched_on(ui.profile, "trials"), "the Guide knows what is turned off")
+	completed = true
+
+# Wild monsters (2026-12-23): held back like every other feature, and explained when one is near on the map.
+func test_a_wild_monster_near_you_is_explained():
+	var ui = _ui()
+	ui.monsters_live = true
+	ui.profile["unlock_ladder"] = "on"
+	ui.profile["intro"] = {}
+	ui.profile["adventures"]["won"] = 6
+	check(not ui.monsters_on(), "no monsters before the seventh win")
+	ui.profile["adventures"]["won"] = 7
+	check(ui.monsters_on(), "the seventh win brings them")
+	ui.profile["unlock_ladder"] = "old"   # every road is open
+	ui.profile["adventures"]["won"] = 9
+	ui.start_adventure("base:adv_undercity", "base:champ_veyra", 7)
+	var cards = FeatureCards.new(ui)
+	var stops = FeatureCards.ahead(ui.run)
+	check(cards.distance("map", "monsters", stops) == FeatureCards.AWAY, "the road's first battle has none")
+	var next = ui.run.node(stops.keys()[0])
+	next["type"] = "encounter"
+	next["enemy"] = next.get("enemy", {}).duplicate(true)
+	next["enemy"]["monster"] = Monsters.all()[0]["id"]
+	check(cards.distance("map", "monsters", stops) == 1, "one at the next stop is in sight")
+	ui.saves.delete_run(ui.PROFILE)
+	ui.free()
 	completed = true

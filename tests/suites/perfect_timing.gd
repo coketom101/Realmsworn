@@ -143,6 +143,8 @@ func test_the_blows_shown_match_the_fight_and_come_once():
 func test_the_off_switch_and_what_a_battle_keeps():
 	var ui = make_ui(5)
 	check(not ui.timing_on(), "tests and tools play without it")
+	for key in ["perfect_timing", "effects", "enemy_pace"]:
+		ui.profile["settings"].erase(key)   # the test profile keeps what an earlier suite set
 	ui.timing_live = true
 	check(ui.timing_on(), "on in the real game")
 	for off in [["perfect_timing", "off"], ["effects", "off"], ["enemy_pace", "instant"]]:

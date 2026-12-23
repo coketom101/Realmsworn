@@ -8,6 +8,7 @@ const MapMovers = preload("res://src/ui/map_movers.gd")
 const MapView = preload("res://src/ui/map_view.gd")
 const HunterUI = preload("res://src/ui/hunter_ui.gd")
 const RivalUI = preload("res://src/ui/rival_ui.gd")
+const Monsters = preload("res://src/adventure/monsters.gd")
 const SettingsModel = preload("res://src/ui/settings_model.gd")
 const EXTENT = Vector2(1000, 420)
 
@@ -115,6 +116,10 @@ func test_who_walks_on_the_map():
 	check(MapMovers.haunts(run, nodes, _spots()).size() == 1, "a beaten foe is gone")
 	nodes[4]["enemy"] = {"bounty": Bounties.data()["monsters"][0]["id"]}
 	check(MapMovers.haunts(run, nodes, _spots()).any(func(w): return w["stop"] == "e" and w["kind"] == "beast"), "a hunted monster prowls at its lair")
+	run.state["wild_monsters"] = true
+	nodes[4]["type"] = "elite"   # they never join a boss
+	nodes[4]["enemy"] = {"monster": Monsters.all()[0]["id"]}
+	check(MapMovers.haunts(run, nodes, _spots()).any(func(w): return w["stop"] == "e" and w["kind"] == "beast"), "a wild monster prowls where it joins the battle")
 	var span = 0.0
 	for i in range(101):
 		var w = MapMovers.waiting(i / 100.0)

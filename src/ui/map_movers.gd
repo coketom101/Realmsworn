@@ -1,8 +1,8 @@
 extends RefCounted
 # Who walks on the living map (2026-12-23; the land itself is map_land.gd): small figures drawn in code that stride along
 # the roads and pace about where they wait. The Hunter with its hound, the road rival with their pennant and sack, foes with
-# a grudge, golden foes with their loot, a hunted monster at its lair and what only comes out at night. The rules are not here: who is where comes
-# from hunter_ui.gd, rival_ui.gd and the stops themselves.
+# a grudge, golden foes with their loot, a hunted monster at its lair, a wild one where it joins a battle and what only comes
+# out at night. The rules are not here: who is where comes from hunter_ui.gd, rival_ui.gd and the stops themselves.
 #   haunts(run, nodes, centers, hidden)   which stops have someone pacing behind them (pure)
 #   Figure                                 one walker; its feet stand at its own (0, 0)
 const Bounties = preload("res://src/progression/bounties.gd")
@@ -33,6 +33,8 @@ static func haunts(run, nodes: Array, centers: Dictionary, hidden := {}) -> Arra
 			out.append({"stop": id, "kind": "beast", "colour": GREEN})
 		elif Gilded.is_golden(run, n):
 			out.append({"stop": id, "kind": "hoarder", "colour": GOLD})
+		elif run.monster_for(n) != "":   # a wild monster joins the battle (src/adventure/monsters.gd)
+			out.append({"stop": id, "kind": "beast", "colour": GREEN})
 		elif n.has("by_day"):   # night has fallen there: another foe holds the stop (src/adventure/day_night.gd)
 			out.append({"stop": id, "kind": "shade", "colour": PALE})
 	out.sort_custom(func(a, b): return centers[a["stop"]].distance_to(here) < centers[b["stop"]].distance_to(here))

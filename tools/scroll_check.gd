@@ -30,7 +30,8 @@ const SCENARIOS = ["menu", "home_fresh", "create", "notices", "champions", "cham
 	"grudge_lost", "grudge_map", "grudge_preview", "grudge_battle", "grudge_boss", "grudge_settled",
 	"giant", "giant_many", "giant_broken", "giant_map", "giant_preview",
 	"dark_map", "dark_place", "dark_next", "dark_freed_place", "dark_all", "dark_heart", "dark_story", "dark_dawn", "dark_run", "dark_end",
-	"trips", "trips_mission", "trips_pick", "trips_story", "trips_stories", "trips_keepsakes", "trips_new"]
+	"trips", "trips_mission", "trips_pick", "trips_story", "trips_stories", "trips_keepsakes", "trips_new",
+	"keep", "keep_new", "keep_built", "keep_grand", "keep_story"]
 
 
 # Late-run adventure screens ("heavy"): each starts from the map scenario's run, made heavy by _heavy().

@@ -19,6 +19,7 @@ const AdventurePicker = preload("res://src/ui/adventure_picker.gd")
 const RegionIcon = preload("res://src/ui/region_icon.gd")
 const Seasons = preload("res://src/adventure/seasons.gd")
 const Expeditions = preload("res://src/progression/expeditions.gd")
+const Stronghold = preload("res://src/progression/stronghold.gd")
 const SettingsModel = preload("res://src/ui/settings_model.gd")
 
 var menus
@@ -363,7 +364,7 @@ func _side(area, g):
 	modes.setup("GAME MODES", ["Endless, drafts, daily runs"], ArtFolder.find("backgrounds", "rift_below"))
 	modes.pressed.connect(menus.show_modes)
 	col.add_child(modes)
-	_expeditions_tile(col, tile_h)
+	_stronghold_tile(col, tile_h)
 	_season_tile(col, tile_h)
 	if g.has(WorldMaps.OTHER):
 		var other = ArtTile.new()
@@ -383,20 +384,25 @@ func _side(area, g):
 			for t in col.get_children():
 				t.custom_minimum_size.y = floor(t.custom_minimum_size.y * k)
 
-# Champions out on missions (src/ui/expeditions_screen.gd): how many are out, and how many are back with a story.
-func _expeditions_tile(col, tile_h):
+# Your keep and the champions out on missions from it (src/ui/stronghold_screen.gd, expeditions_screen.gd): who is out or
+# back with a story, and whether a room can be built on.
+func _stronghold_tile(col, tile_h):
 	var t = ArtTile.new()
-	t.name = "ExpeditionsTile"
+	t.name = "StrongholdTile"
 	t.custom_minimum_size = Vector2(SIDE_W, tile_h * 0.8)
 	var out = Expeditions.state(ui.profile).get("away", []).size()
 	var back = Expeditions.waiting(ui.profile, ui.local_now()).size()
-	if back > 0:
-		t.tag = "%d BACK" % back
-		t.selected = true
-	var line = "Send champions on missions" if out == 0 else "%d out" % (out - back) if out > back else "Hear their story"
-	t.setup("EXPEDITIONS", [line], ArtFolder.find("backgrounds", "expansion1_uncharted_marches"))
-	t.tooltip_text = "Champions you are not playing go out on missions and come back with loot and stories."
-	t.pressed.connect(func(): menus.show_expeditions(show))
+	var build = not Stronghold.ready(ui.profile).is_empty()
+	t.tag = "%d BACK" % back if back > 0 else "BUILD" if build else ""
+	t.selected = t.tag != ""
+	var line = "Hear their story" if back > 0 else "Expeditions: %d out" % out if out > 0 else "Rooms and expeditions"
+	t.setup("STRONGHOLD", [line], ArtFolder.find("stronghold", Stronghold.look(Stronghold.levels(ui.profile) / 3)))
+	t.tooltip_text = "Your home between adventures. Build its rooms with stone for lasting perks, and send champions you are not playing on missions."
+	t.pressed.connect(func():
+		if back > 0:
+			menus.show_expeditions(show)
+		else:
+			menus.show_stronghold(show))
 	col.add_child(t)
 
 # The rule season every adventure started now gets (src/adventure/seasons.gd); a tap opens Settings > Gameplay,

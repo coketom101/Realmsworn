@@ -18,10 +18,11 @@ const StatIcon = preload("res://src/ui/stat_icon.gd")
 const StoryPanel = preload("res://src/ui/story_panel.gd")
 const Dark = preload("res://src/progression/encroaching_dark.gd")
 const Trips = preload("res://src/progression/expeditions.gd")
+const Stronghold = preload("res://src/progression/stronghold.gd")
 
 const GREEN = Color("#8fd6a0")
 const OUTCOME_LOOK = {"hard": ["A HARD ROAD", Color("#d08a6a")], "good": ["WELL DONE", Color("#8fd6a0")], "great": ["ONE FOR THE SONGS", Color("#ffd98a")]}
-const LOOT_ICONS = {"fragments": "shard", "wild_fragments": "shard", "star_crystals": "star", "nova_crystals": "spark", "gemstones": "gem", "stardust": "spark"}
+const LOOT_ICONS = {"fragments": "shard", "wild_fragments": "shard", "star_crystals": "star", "nova_crystals": "spark", "gemstones": "gem", "stardust": "spark", "stone": "stone"}
 const SECTIONS = [["missions", "Missions"], ["stories", "Stories"], ["keepsakes", "Keepsakes"]]
 
 var ui
@@ -55,9 +56,11 @@ func busy() -> String:
 	return str(s.get("champion_id", "")) if not ["won", "lost"].has(str(s.get("status", ""))) else ""
 
 func hub_sections() -> Array:
+	var keep = {"id": "stronghold", "title": "Stronghold", "call": func(): menus.show_stronghold(back_to), "name": "StrongholdSection",
+		"tip": "Your keep: build its rooms with stone for lasting perks", "badge": Stronghold.ready(ui.profile).size()}
 	var tips = {"missions": "Who is out, and the missions on the board", "stories": "Every tale your champions brought home", "keepsakes": "Three small things to find in every place"}
 	var ready = Trips.waiting(ui.profile, ui.local_now()).size()
-	return SECTIONS.map(func(e): return {"id": e[0], "title": e[1], "tip": tips[e[0]], "badge": ready if e[0] == "missions" else 0, "call": func(): show(e[0])})
+	return [keep] + SECTIONS.map(func(e): return {"id": e[0], "title": e[1], "tip": tips[e[0]], "badge": ready if e[0] == "missions" else 0, "call": func(): show(e[0])})
 
 func show(which = ""):
 	if which != "":
@@ -216,7 +219,8 @@ func _out_row(page, now):
 	page.add_child(row)
 	var away = Trips.state(ui.profile)["away"]
 	var h = 92 if UITheme.phone_pages else 104
-	var many = Trips.data()["numbers"]["slots"].size()
+	var steps = Trips.data()["numbers"]["slots"]
+	var many = steps.size() + Stronghold.extra(ui.profile, "expedition_slots")
 	for i in range(max(many, away.size())):
 		var c = OutCard.new()
 		c.name = "Out_%d" % i
@@ -230,7 +234,7 @@ func _out_row(page, now):
 			c.words("FREE", "Send someone out")
 			c.disabled = true
 		else:
-			var more = int(Trips.data()["numbers"]["slots"][i]) - int(Trips.state(ui.profile)["done"])
+			var more = int(steps[i - (many - steps.size())]) - int(Trips.state(ui.profile)["done"])
 			c.words("LOCKED", "%d more expedition%s" % [more, "" if more == 1 else "s"])
 			c.disabled = true
 
@@ -253,7 +257,7 @@ func _board(parent, board, now):
 		t.pressed.connect(choose_mission.bind(int(m["id"])))
 		v.add_child(t)
 	var hours = Trips.num("board_hours") * Trips.HOUR
-	_text(v, "New missions in %s. Every adventure you finish brings everyone %d hours nearer home." % [Trips.time_text(hours - int(now) % hours), Trips.num("hurry_hours")], 13, UITheme.DIM)
+	_text(v, "New missions in %s. Every adventure you finish brings everyone %d hours nearer home." % [Trips.time_text(hours - int(now) % hours), Trips.hurry(ui.profile)], 13, UITheme.DIM)
 
 func _detail(parent):
 	var m = Trips.mission(ui.profile, chosen)

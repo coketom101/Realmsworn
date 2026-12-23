@@ -5934,3 +5934,22 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
 - Art: 10 sheets cut into 28 strips (tools/art/keepsake_art.py), $0.45.
 - Shots: trips, trips_mission, trips_pick, trips_story, trips_stories, trips_keepsakes, trips_new. Tests:
   tests/suites/expeditions.gd, tests/test_expeditions.py.
+
+## Your stronghold (2026-12-22, Thomas: "a home base you build up between runs, with a forge, a library and a war room that each unlock perks")
+- Play > STRONGHOLD (a tile on the world map; the Stronghold, Missions, Stories and Keepsakes are one hub). A ruined keep
+  above the clouds with three rooms of five levels. Every level unlocks a lasting perk for all champions:
+  - Forge: 1 more item to choose from, shops 10% cheaper, relic levels 20% cheaper, supports bring 1 more item, and the
+    champion starts every adventure with a random rare item;
+  - Library: 1 more reroll, 10% and then 25% more champion XP, 1 more card and 1 more power to choose from;
+  - War Room: see 2 more steps of the map, expeditions 2 hours nearer with every adventure, one more expedition, heal 2
+    after every battle won with the Dark one adventure slower, and 1 more revive.
+- Stone builds it (10, 20, 35, 55, 80 a level, 600 for everything): a won adventure brings 10, a lost one 4, a Nightmare 5
+  more, a place freed from the Dark 25, an expedition 1 to 4. It has no other use. The end page says what a run brought.
+- The painting shows what is built: three paintings of the same keep (ruin, rebuilt, grand) lie on each other and every
+  room shows the one of its own level; building fades the room over in warm light. By the fire two champions who are at
+  home are up to something, another line after every adventure.
+- Never in trials with fixed progress (their start bonuses leave it out).
+- Rules src/progression/stronghold.gd (profile["stronghold"]), page src/ui/stronghold_screen.gd, numbers, perks and words
+  from `python tools/stronghold.py`. Art: 6 paintings (tools/art/stronghold_art.py), $0.27.
+- Balance: docs/balance/stronghold_2026-12-22.md. Sims: `keep=1..5`.
+- Shots: keep, keep_new, keep_built, keep_grand, keep_story. Tests: tests/suites/stronghold.gd, tests/test_stronghold.py.

@@ -193,6 +193,8 @@ func start(adventure_id, who, seed_value, bonuses = {}, relics = [], mode = "", 
 	_cast_boss_pool()
 	GuestStars.place(self)   # one event stop may become the Wandering Star (guest stars)
 	_relic_start_bonuses()
+	if bonuses.get("champion_item", "") != "":
+		_champion_gift(str(bonuses["champion_item"]))
 	# Bonus-star run effects (src/progression/star_effects.gd): items on gained cards and support champions, perks.
 	if not bonuses.get("acquire_items", []).is_empty():
 		state["acquire_items"] = bonuses["acquire_items"].duplicate(true)
@@ -2707,6 +2709,21 @@ func item_targets(item_id, target = ""):
 	return out
 
 # Puts an item on the card at deck_index. `expected` guards against the deck having changed since the offer.
+# The smith of your stronghold (start bonus "champion_item" = a rarity): the champion sets out with a random item of that
+# rarity, the same for the same run seed.
+func _champion_gift(rarity):
+	var at = deck_index_of(state["champion"])
+	if at < 0:
+		return
+	var fits = _pool("item", "").filter(func(i): return db.items.has(i) and str(db.items[i].get("rarity", "")) == rarity and item_offered(i) \
+		and why_no_item_offer(i) == "" and db.why_no_item(state["deck"][at], i) == "")
+	if fits.is_empty():
+		return
+	fits.sort()
+	var item = fits[Rng.new(hash("%d|smith" % int(state["seed"])) & 0x7fffffff | 1).next_int(fits.size())]
+	if _apply_item(at, item):
+		state["smith_item"] = item
+
 func _apply_item(deck_index, item_id, expected = ""):
 	if expected != "" and (deck_index >= state["deck"].size() or state["deck"][deck_index] != expected):
 		deck_index = deck_index_of(expected)

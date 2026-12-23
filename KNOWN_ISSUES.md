@@ -725,3 +725,8 @@ check the code before relying on one.
 - They run on the device's clock: moving it forward brings everyone home at once. That is left alone in an offline game.
 - Stories are put together from parts; after a few dozen some sentences come back.
 - No notification on the phone when someone is back: the badge on Play and a note at the next start say it.
+
+## Stronghold (2026-12-22)
+- Shared run codes give the same map and rewards, but the person playing them brings their own stronghold (as with levels
+  and stars), so rolled choices can be one longer.
+- The keep has three looks, so levels 2, 4 and 5 of a room only glow when built and look like the level before.

@@ -176,7 +176,7 @@ func banner(world) -> Button:
 	b.asleep = asleep
 	b.title = "THE ENCROACHING DARK"
 	b.line = status_line()
-	b.pips = [Dark.num("spread_every") - Dark.runs_left(ui.profile), Dark.num("spread_every")] if not asleep and Dark.threatened(ui.profile) != "" else []
+	b.pips = [Dark.spread_every(ui.profile) - Dark.runs_left(ui.profile), Dark.spread_every(ui.profile)] if not asleep and Dark.threatened(ui.profile) != "" else []
 	b.count = Dark.held(ui.profile).size()
 	b.chosen = world.place_id == OVERVIEW
 	b.moving = ui.effects_level() == "full" and not UITheme.reduced_motion
@@ -299,7 +299,7 @@ func overview(world, body):
 	if not Dark.awake(ui.profile):
 		_para(body, "You broke its Heart. It wakes again in %d runs, a little stronger." % max(1, int(s.get("rest", 0)) - int(s.get("runs", 0))), 14)
 	else:
-		_para(body, "Every %d adventures the Dark takes one more place. Its roads are harder and pay more. Win %d there to free a place: its champions keep a perk for good." % [Dark.num("spread_every"), Dark.num("wins_to_free")], 13, UITheme.DIM)
+		_para(body, "Every %d adventures the Dark takes one more place. Its roads are harder and pay more. Win %d there to free a place: its champions keep a perk for good." % [Dark.spread_every(ui.profile), Dark.num("wins_to_free")], 13, UITheme.DIM)
 		_heart_box(world, body)
 		_section(body, "THE DARK HOLDS")
 		for p in Dark.held(ui.profile):

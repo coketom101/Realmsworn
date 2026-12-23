@@ -82,6 +82,7 @@ MOBILE_WIDTH["scenes"] = 768
 MOBILE_WIDTH["giants"] = 960   # twelve paintings behind a giant boss's units (tools/art/giant_art.py)
 MOBILE_WIDTH["dark"] = 768     # the world map's places in the Dark, dimmed behind a page or a battle (tools/art/dark_art.py)
 MOBILE_WIDTH["keepsakes"] = 672 # strips of three small things, as big as in git (tools/art/keepsake_art.py)
+MOBILE_WIDTH["stronghold"] = 1152 # the keep and its three rooms (tools/art/stronghold_art.py)
 WEBP_QUALITY = 50          # Godot's lossy import quality is WEBP_QUALITY / 100; Pillow's quality for the plain pack files
 WEBP_METHOD = 6            # libwebp's effort for the plain pack files (6 = smallest file at the same quality)
 PACK_IMAGE_LIMIT = 640

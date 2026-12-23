@@ -1,0 +1,227 @@
+{
+ "_about": "Written by tools/stronghold.py: change it there.",
+ "costs": [
+  10,
+  20,
+  35,
+  55,
+  80
+ ],
+ "stone": {
+  "won": 10,
+  "lost": 4,
+  "nightmare": 5,
+  "freed": 25,
+  "expedition": {
+   "short": 1,
+   "medium": 2,
+   "long": 4
+  }
+ },
+ "rooms": {
+  "forge": {
+   "name": "The Forge",
+   "line": "Better gear on every road.",
+   "x": 0.235,
+   "y": 0.535,
+   "box": [
+    0.0,
+    0.0,
+    0.4,
+    0.53
+   ],
+   "levels": [
+    {
+     "name": "A lit furnace",
+     "text": "Item rewards show 1 more item.",
+     "story": "The first fire in forty years. It took three tries and one eyebrow.",
+     "bonus": {
+      "perks": {
+       "item_options": 1
+      }
+     }
+    },
+    {
+     "name": "Honest scales",
+     "text": "Shop prices are 10% lower.",
+     "story": "Merchants bargain differently with people who own an anvil.",
+     "bonus": {
+      "perks": {
+       "shop_discount": 10
+      }
+     }
+    },
+    {
+     "name": "The deep anvil",
+     "text": "Levelling up relics costs 20% less.",
+     "story": "Under the rubble stood a second anvil, older than the walls.",
+     "extra": {
+      "relic_cost_percent": 20
+     }
+    },
+    {
+     "name": "Gifts for guests",
+     "text": "Support champions arrive with 1 more item.",
+     "story": "Nobody leaves the forge with empty hands any more.",
+     "bonus": {
+      "perks": {
+       "support_item_bonus": 1
+      }
+     }
+    },
+    {
+     "name": "The master's hand",
+     "text": "Your champion starts every adventure with a random rare item.",
+     "story": "Two chimneys, three anvils, and a smith who hums.",
+     "extra": {
+      "champion_item": 1
+     }
+    }
+   ]
+  },
+  "library": {
+   "name": "The Library",
+   "line": "More to choose from, and more learned.",
+   "x": 0.487,
+   "y": 0.415,
+   "box": [
+    0.33,
+    0.0,
+    0.62,
+    0.42
+   ],
+   "levels": [
+    {
+     "name": "Dry shelves",
+     "text": "Start every adventure with 1 more reroll.",
+     "story": "The roof holds. Half the books forgave the rain.",
+     "bonus": {
+      "rerolls": 1
+     }
+    },
+    {
+     "name": "The reading table",
+     "text": "Champions earn 10% more XP.",
+     "story": "Somebody carved a rude word in it a century ago. It stays.",
+     "extra": {
+      "champion_xp_percent": 10
+     }
+    },
+    {
+     "name": "The card index",
+     "text": "Card rewards show 1 more card.",
+     "story": "Nine thousand small drawers, and somebody has read them all.",
+     "bonus": {
+      "perks": {
+       "card_options": 1
+      }
+     }
+    },
+    {
+     "name": "Night classes",
+     "text": "Champions earn 15% more XP on top.",
+     "story": "The candles burn until morning. So do the arguments.",
+     "extra": {
+      "champion_xp_percent": 15
+     }
+    },
+    {
+     "name": "The star globe",
+     "text": "Power rewards show 1 more power.",
+     "story": "It turned by itself on the first night, and has not been wrong yet.",
+     "bonus": {
+      "perks": {
+       "power_options": 1
+      }
+     }
+    }
+   ]
+  },
+  "war_room": {
+   "name": "The War Room",
+   "line": "See further, send more, come back.",
+   "x": 0.765,
+   "y": 0.555,
+   "box": [
+    0.56,
+    0.08,
+    1.0,
+    0.56
+   ],
+   "levels": [
+    {
+     "name": "The watchtower",
+     "text": "You see 2 more steps ahead on adventure maps.",
+     "story": "On a clear night you can count the campfires of three lands.",
+     "bonus": {
+      "vision": 2
+     }
+    },
+    {
+     "name": "Fresh horses",
+     "text": "A finished adventure brings expeditions 2 hours nearer on top.",
+     "story": "Riders change here now, and complain about the soup.",
+     "extra": {
+      "expedition_hours": 2
+     }
+    },
+    {
+     "name": "The map table",
+     "text": "One more expedition can be out.",
+     "story": "Little painted figures, one for everybody who is away.",
+     "extra": {
+      "expedition_slots": 1
+     }
+    },
+    {
+     "name": "Beacon fires",
+     "text": "Heal 2 after every battle won, and the Dark needs one more adventure to spread.",
+     "story": "It can see the light from very far away. Good.",
+     "bonus": {
+      "regen": 2
+     },
+     "extra": {
+      "dark_runs": 1
+     }
+    },
+    {
+     "name": "The last reserve",
+     "text": "Start every adventure with 1 more revive.",
+     "story": "A door at the back, a boat, and someone who always comes.",
+     "bonus": {
+      "revives": 1
+     }
+    }
+   ]
+  }
+ },
+ "order": [
+  "forge",
+  "library",
+  "war_room"
+ ],
+ "intro": {
+  "title": "It was yours all along",
+  "text": "A letter, a rusty key and a bill for forty years of unpaid roof tax. The old keep above the clouds is a ruin, but it is your ruin. Every adventure you finish brings stone home. The rest is up to you.",
+  "button": "OPEN THE GATE"
+ },
+ "grand": "Every window is lit. People far below point up and say: somebody lives there again.",
+ "hearth": [
+  "{a} and {b} are playing cards by the fire. Both are cheating.",
+  "{a} fell asleep in the good chair. {b} is waiting for it.",
+  "{a} is teaching {b} to whistle. The dogs have left.",
+  "{b} asked {a} for one story. That was three hours ago.",
+  "{a} cooked. {b} is being polite about it.",
+  "{a} and {b} have not spoken since the chess game.",
+  "{a} is counting the stars from the wall. {b} brought a blanket.",
+  "{b} found a hidden door. {a} found that it is a cupboard.",
+  "{a} is sharpening everything. {b} has hidden the spoons.",
+  "{a} and {b} are arguing about which road is the prettiest.",
+  "{a} hung up a lantern for everyone who is still out. {b} keeps it lit.",
+  "{b} is winning at arm wrestling. {a} says the table is crooked.",
+  "{a} wrote a song about the soup. {b} wrote a second verse.",
+  "{a} is mending {b}'s cloak, badly and with great care.",
+  "{b} keeps the gate tonight. {a} keeps {b} company.",
+  "{a} brought home a cat. {b} says it was the cat's idea."
+ ]
+}

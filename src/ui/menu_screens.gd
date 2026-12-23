@@ -26,6 +26,7 @@ const RUN_HISTORY_SCREEN = "res://src/ui/run_history_screen.gd"
 const COSMETICS_SCREEN = "res://src/ui/cosmetics_screen.gd"
 const PETS_SCREEN = "res://src/ui/pets_screen.gd"
 const CACHE_SCREEN = "res://src/ui/cache_screen.gd"
+const STRONGHOLD_SCREEN = "res://src/ui/stronghold_screen.gd"   # your keep (src/progression/stronghold.gd)
 const EXPEDITIONS_SCREEN = "res://src/ui/expeditions_screen.gd"   # champions out on missions (src/progression/expeditions.gd)
 const GILDED_SCREEN = "res://src/ui/gilded_screen.gd"   # the Gilded Collection book (src/progression/gilded_book.gd)
 const TREASURE_UI = "res://src/ui/treasure_ui.gd"
@@ -874,6 +875,16 @@ func expeditions():
 
 func show_expeditions(back = null):
 	expeditions().open(back)
+
+var stronghold_screen = null
+
+func stronghold():
+	if stronghold_screen == null:
+		stronghold_screen = load(STRONGHOLD_SCREEN).new(ui, self)
+	return stronghold_screen
+
+func show_stronghold(back = null):
+	stronghold().open(back)
 
 var gilded_screen = null
 

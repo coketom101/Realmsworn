@@ -18,6 +18,7 @@ const ChampionFilters = preload("res://src/content/champion_filters.gd")
 const WorldMaps = preload("res://src/content/world_maps.gd")
 const EncroachingDark = preload("res://src/progression/encroaching_dark.gd")
 const Rng = preload("res://src/engine/rng.gd")
+const Stronghold = preload("res://src/progression/stronghold.gd")
 const PATH = "res://assets/expeditions/expeditions.json"
 const HOUR = 3600
 
@@ -186,7 +187,7 @@ static func best_party(prog, profile, m, busy = "") -> Array:
 # ---------- out and back ----------
 static func slots(profile) -> int:
 	var done = int(state(profile).get("done", 0))
-	return data()["numbers"]["slots"].filter(func(n): return done >= int(n)).size()
+	return data()["numbers"]["slots"].filter(func(n): return done >= int(n)).size() + Stronghold.extra(profile, "expedition_slots")
 
 static func why_not(prog, profile, id, party, busy = "") -> String:
 	var m = mission(profile, id)
@@ -224,10 +225,14 @@ static func recall(profile, champ) -> bool:
 		state(profile)["away"].erase(a)
 	return true
 
+# The hours a finished adventure takes off everyone's way.
+static func hurry(profile) -> int:
+	return num("hurry_hours") + Stronghold.extra(profile, "expedition_hours")
+
 # A finished adventure brings everyone nearer.
 static func after_run(profile):
 	for a in state(profile).get("away", []):
-		a["back"] = int(a["back"]) - num("hurry_hours") * HOUR
+		a["back"] = int(a["back"]) - hurry(profile) * HOUR
 
 static func seconds_left(a, now) -> int:
 	# a clock set back must not strand anyone: nobody is ever further away than their mission is long
@@ -275,7 +280,7 @@ static func collect(prog, profile, a, now) -> Dictionary:
 	var how = outcome(a)
 	var salt = "c%d" % int(m["id"])
 	var r = {"title": m["title"], "kind": m["kind"], "place": m["place"], "party": a["party"].duplicate(), "outcome": how, "at": int(now), "keepsake": "", "loot": {}}
-	var extra = {"xp": xp(m), "levels": {}, "relic": "", "first": [], "set": false, "light": 0, "milestones": []}
+	var extra = {"xp": int(round(xp(m) * (100 + Stronghold.extra(profile, "champion_xp_percent")) / 100.0)), "levels": {}, "relic": "", "first": [], "set": false, "light": 0, "milestones": []}
 	r["text"] = _story(prog.db, s, a, how, salt)
 	var pays = loot(m, int(data()["numbers"]["loot_percent"][how]))
 	if how == "great" and kind(m["kind"])["loot"].has("star") and m["length"] != "short":
@@ -305,6 +310,9 @@ static func collect(prog, profile, a, now) -> Dictionary:
 		else:
 			prog.add_currency(k, int(pays[k]))
 			_add(r["loot"], {k: int(pays[k])})
+	var stone = Stronghold.trip_stone(m["length"])   # for the walls at home
+	Stronghold.add_stone(profile, stone)
+	_add(r["loot"], {"stone": stone})
 	s["done"] = int(s["done"]) + 1
 	s["journal"].push_front(r)
 	while s["journal"].size() > num("journal_max"):

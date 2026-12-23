@@ -1295,6 +1295,8 @@ func screenshot_setup(scenario):
 			dark_shot(scenario)   # the Encroaching Dark (src/ui/dark_ui.gd)
 		"trips", "trips_mission", "trips_pick", "trips_story", "trips_stories", "trips_keepsakes", "trips_new":
 			trips_shot(scenario)   # expeditions (src/ui/expeditions_screen.gd)
+		"keep", "keep_new", "keep_built", "keep_grand", "keep_story":
+			keep_shot(scenario)   # your stronghold (src/ui/stronghold_screen.gd)
 		"champion_deck", "champion_looks", "champion_marks":
 			ui.progression.add_xp("base:champ_veyra", 2500)
 			ui.menus.champion_tab = scenario.trim_prefix("champion_")
@@ -2144,3 +2146,20 @@ func trips_shot(scenario):
 			page.show("stories")
 		"trips_keepsakes":
 			page.show("keepsakes")
+
+# The stronghold: half built, never seen, a room just built, everything built.
+func keep_shot(scenario):
+	ui.clock_override = 1766400000
+	ui.profile.erase("stronghold")
+	var page = ui.menus.stronghold()
+	if scenario == "keep_story":
+		page.open()
+		return
+	var s = Main.Stronghold.open_state(ui.profile)
+	s["seen"] = true
+	s["stone"] = 0 if scenario == "keep_new" else 64
+	s["rooms"] = {} if scenario == "keep_new" else {"forge": 3, "library": 1, "war_room": 0} if scenario != "keep_grand" else {"forge": 5, "library": 5, "war_room": 5}
+	page.open()
+	if scenario == "keep_built":
+		page.show("war_room")
+		page.build()

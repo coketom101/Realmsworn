@@ -3,6 +3,7 @@ extends Control
 const CardDB = preload("res://src/engine/card_db.gd")
 const RunRecords = preload("res://src/progression/run_records.gd")
 const Expeditions = preload("res://src/progression/expeditions.gd")   # champions out on missions
+const Stronghold = preload("res://src/progression/stronghold.gd")   # your keep
 const Gilded = preload("res://src/adventure/gilded.gd")   # gilded cards and golden foes
 const Combat = preload("res://src/engine/combat.gd")
 const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
@@ -1099,6 +1100,8 @@ func _apply_run_result():
 	if profile.has("dark"):
 		dark_ui().after_run()   # the Encroaching Dark: this road's place, then the world map
 	Expeditions.after_run(profile)   # everyone who is out comes nearer
+	run.state["result"]["stone"] = Stronghold.after_run(profile, run.state, bool(db.adventures.get(run.state.get("adventure", ""), {}).get("nightmare", false)),
+		bool(run.state["result"].get("dark", {}).get("freed", false)))
 	var g = goals.record_run(run.state, run.state["result"].get("levels", []).size(), local_now())
 	run.state["result"]["quests_done"] = g["quests_done"]
 	run.state["result"]["quests_near"] = g["quests_near"]

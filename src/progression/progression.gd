@@ -36,6 +36,9 @@ func apply_run(run_state):
 	if dial_bonus > 0.0 and dial_wins > 0:
 		result["xp"] = int(round(float(result["xp"]) * (1.0 + dial_bonus / dial_wins)))
 		result["dial_bonus"] = dial_bonus / dial_wins
+	var taught = Stronghold.extra(profile, "champion_xp_percent")   # your library (src/progression/stronghold.gd)
+	if taught > 0:
+		result["xp"] = int(round(result["xp"] * (100 + taught) / 100.0))
 	if run_state.get("girlfriend", false):   # Girlfriend mode doubles champion XP (src/progression/girlfriend_mode.gd)
 		result["xp"] *= GirlfriendMode.XP_MULT
 	if bonus > dark_pay:

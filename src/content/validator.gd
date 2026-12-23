@@ -7,6 +7,7 @@ extends "res://src/content/validator_adventure.gd"
 const ChampionFilters = preload("res://src/content/champion_filters.gd")
 const Synergies = preload("res://src/content/synergies.gd")
 const StarEffects = preload("res://src/progression/star_effects.gd")
+const IntroFeatures = preload("res://src/progression/intro_features.gd")
 const LEVEL_CURRENCIES = ["fragments", "wild_fragments", "star_crystals", "nova_crystals", "gemstones", "stardust", "pet_treats"]
 
 # `extra` holds entries from the pack being checked, so new entries can refer to each other.
@@ -409,6 +410,10 @@ func _quest(q, extra):
 			_err("pick %s and a fixed %s can't be used together" % [q["pick"], q["pick"]])
 		elif q["pick"] == "region" and _text_of(q, "mode") != "" or q["pick"] != "region" and (_text_of(q, "region") != "" or _text_of(q, "mode") != ""):
 			_err("pick can't be combined with a region or mode")
+	if q.has("feature") and IntroFeatures.entry(str(q["feature"])).is_empty():
+		_err("unknown feature " + str(q["feature"]))
+	if q.has("group") and (str(q["group"]) != "features" or period != "achievement" or _text_of(q, "champion") != ""):
+		_err("group is \"features\", for achievements without a champion")
 	if q.has("weight") and not _int_range(q["weight"], 1, 100):
 		_err("weight must be 1 to 100")
 	if q.has("weekdays"):
@@ -424,7 +429,7 @@ func _quest(q, extra):
 		rest.erase("legend_xp")
 		_bundle(rest, "reward", extra, true)
 	for key in q:
-		if not key in ["id", "name", "text", "period", "stat", "target", "champion", "adventure", "region", "mode", "each_champion", "pick", "weight", "weekdays", "reward", "order"]:
+		if not key in ["id", "name", "text", "period", "stat", "target", "champion", "adventure", "region", "mode", "each_champion", "pick", "weight", "weekdays", "reward", "order", "feature", "group"]:
 			_err("unknown field " + str(key))
 
 const ITEM_FITS = ["enemy_target", "ally_target", "damage"]

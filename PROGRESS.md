@@ -6068,3 +6068,9 @@ Thomas: make the UI changes as long as they cost nothing. The adventure map is a
 - Settings > Display > "Living map" turns it off (the plain map). Phones without the art pack keep the plain map. Reduce motion and effects off stop everything that moves.
 - Speed, phone renderer at 2400x1080 on the cloud's CPU (tools/frame_check.gd, render time): map 44 ms (plain map 27), with the Hunter 50 (31), at night 52 (35); a battle takes 50-52, the shop 53. The painting behind the page is not drawn while the land covers it.
 - Tests: tests/suites/living_map.gd, tests/test_map_land.py. Pictures of any land: tools/map_shot.gd.
+
+## Newer features one at a time, and goals for them (2026-12-23)
+- Every feature of 22-23 December opens at its own moment on the new-player ladder: Ultimates and perfect timing inside the first adventure, the rest over the first eight wins, never more than four at once (assets/intro/features.json). Two defeats count as one win. "Open everything now" (Settings > Guide) skips the wait. Saves from before the ladder, the sandbox and shared run codes keep everything.
+- The first time a feature is in front of you a card explains it: picture, name, two sentences. One per visit; on the map the nearest one first, and what can wait leaves two stops after the last card. Old saves see the cards too. Settings > Gameplay "Explain new features" or NO MORE TIPS turns them off; Settings > Guide keeps them all.
+- Some 80 quests and achievements (daily, weekly, monthly and one-time) for every one of them, in their own Features list on the Quests page, and a dozen looks to earn (seven card backs, two tables, three Nexus gems). Hidden until their feature is open.
+- Tests: tests/suites/intro_features.gd, feature_cards.gd, feature_goals.gd, tests/test_feature_goals.py. Scenarios: field_guide, field_guide_new, feature_card, feature_card_battle, feature_card_camp, feature_card_forge, quests_features.

@@ -16,6 +16,7 @@ const Portents = preload("res://src/adventure/portents.gd")
 const LivingGround = preload("res://src/adventure/living_ground.gd")
 const Gilded = preload("res://src/adventure/gilded.gd")
 const Foes = preload("res://src/adventure/foes.gd")
+const IntroFeatures = preload("res://src/progression/intro_features.gd")
 const TYPES = ["encounter", "elite"]
 const NONE = "none"
 const REGION_SHARE = 70   # percent of the monsters that are one of the road's own, when its region has any
@@ -66,7 +67,7 @@ static func for_stop(run, n) -> String:
 		return "" if named.is_empty() else str(named["id"])
 	if n.has("secret") or n.has("grudge") or n.has("hunter") or n.has("rival") or str(enemy.get("giant", NONE)) != NONE:
 		return ""
-	if int(state.get("intro_wins", 99)) < int(numbers().get("wins", 0)):   # a new player's first roads stay simple
+	if not IntroFeatures.open_in(state, "monsters"):   # a new player's first roads stay simple
 		return ""
 	if not run.mission_for(n).is_empty() or Portents.for_stop(run, n) != "" or LivingGround.for_stop(run, n) != "" or Gilded.is_golden(run, n):
 		return ""

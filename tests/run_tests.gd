@@ -164,6 +164,7 @@ func make_ui(seed_value):
 	var ui = ui_script.new()
 	ui.save_root = "user://test_profiles"
 	ui._ready()
+	ui.profile["intro"] = {"all": true}   # every newer feature open, whatever earlier tests won (src/progression/intro_features.gd)
 	check(ui.screen == "menu" and ui.render_count >= 1, "menu draws")
 	var drawn = ui.render_count
 	ui.start_game("base:enc_hours", seed_value)

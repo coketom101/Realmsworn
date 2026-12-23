@@ -150,6 +150,7 @@ func show_modes():
 		else:
 			Host.UITheme.heading(host.ui._add_label(col, "LOCKED  -  " + why, 13), 13, Host.UITheme.FAINT, 2, 700)
 	host.ui.render_count += 1
+	host.ui.feature_look("heists")   # the first time they are on the list (src/ui/feature_cards.gd)
 
 # A run in progress blocks a new one: say so above the modes with a way back into it, before a champion is picked.
 func _run_notice(page):

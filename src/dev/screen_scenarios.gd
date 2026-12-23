@@ -1517,6 +1517,8 @@ func screenshot_setup(scenario):
 			dark_shot(scenario)   # the Encroaching Dark (src/ui/dark_ui.gd)
 		"trips", "trips_mission", "trips_pick", "trips_story", "trips_stories", "trips_keepsakes", "trips_new":
 			trips_shot(scenario)   # expeditions (src/ui/expeditions_screen.gd)
+		"field_guide", "field_guide_new", "feature_card", "feature_card_battle", "feature_card_camp", "feature_card_monster", "feature_card_forge", "feature_card_modes":
+			intro_shot(scenario)   # the newer features one at a time (src/ui/feature_cards.gd, feature_guide.gd)
 		"keep", "keep_new", "keep_built", "keep_grand", "keep_story":
 			keep_shot(scenario)   # your stronghold (src/ui/stronghold_screen.gd)
 		"champion_deck", "champion_looks", "champion_marks":
@@ -2019,6 +2021,13 @@ func screenshot_setup(scenario):
 				ui.goals.record_run(fake, 3, ui.local_now())
 			ui.goals.claim(ui.goals.active("daily")[0]) if ui.goals.can_claim(ui.goals.active("daily")[0]) else null
 			ui.menus.show_quests()
+		"quests_features":   # the Features achievements of a player with some of everything done
+			ui.profile["goals"] = {}
+			ui.profile["unlock_ladder"] = "on"
+			ui.profile["adventures"]["won"] = 6
+			ui.goals = Main.Goals.new(ui.db, ui.profile, ui.progression)
+			ui.goals.record_event({"giants_felled": 1, "ultimates": 34, "perfect_taps": 61, "night_wins": 5, "rivals_beaten": 1, "cards_fused": 3, "trials_won": 2, "last_stands_won": 1}, ui.local_now())
+			ui.menus._on_achievement_group("features")
 		"relic_builds":
 			for rid in ["base:relic_whetstone", "base:relic_ember_coal", "base:relic_sturdy_boots"]:
 				ui.progression.grant_relic(rid)
@@ -2479,3 +2488,23 @@ func keep_shot(scenario):
 	if scenario == "keep_built":
 		page.show("war_room")
 		page.build()
+
+# The Field Guide (all open, a new player's) and the explanation cards over the page they are about.
+func intro_shot(scenario):
+	ui.profile.erase("intro")
+	ui.profile["unlock_ladder"] = "on" if scenario == "field_guide_new" else "old"
+	ui.profile["adventures"]["won"] = 9
+	match scenario:
+		"field_guide", "field_guide_new":
+			ui.profile["adventures"]["won"] = 3
+			ui.profile["adventures"]["lost"] = 1
+			ui.menus.show_field_guide()
+		"feature_card_forge":
+			ui.menus.show_forge()
+			ui.feature_cards().open("forge")
+		"feature_card_modes":
+			ui.menus.show_modes()
+			ui.feature_cards().open("heists")
+		_:
+			ui.start_adventure("base:adv_undercity", "base:champ_veyra", 4)
+			ui.feature_cards().open({"feature_card": "day_night", "feature_card_battle": "heroics", "feature_card_camp": "ground", "feature_card_monster": "monsters"}[scenario])

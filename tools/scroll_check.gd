@@ -16,8 +16,8 @@ extends SceneTree
 # screen). "rich" gives the profile every champion at top level, three of every relic and plenty of every currency
 # before each screen. shots=<dir> saves a picture of every screen checked.
 const TouchInput = preload("res://src/ui/touch_input.gd")
-const SCENARIOS = ["menu", "home_fresh", "create", "notices", "champions", "champion_gameplan", "showroom", "showroom_max", "champion_record", "relic_picker", "level_rewards", "ultimate_grows", "roster", "roster2", "roster3",
-	"roster_stars", "astra_roster", "astra_stars", "constellation", "constellation_locked", "quests", "cosmetics", "cosmetics_pets", "treasure_vault", "weekly_cache", "adventures", "adventures2",
+const SCENARIOS = ["menu", "field_guide", "field_guide_new", "feature_card", "feature_card_battle", "feature_card_camp", "feature_card_modes", "home_fresh", "create", "notices", "champions", "champion_gameplan", "showroom", "showroom_max", "champion_record", "relic_picker", "level_rewards", "ultimate_grows", "roster", "roster2", "roster3",
+	"roster_stars", "astra_roster", "astra_stars", "constellation", "constellation_locked", "quests", "quests_features", "cosmetics", "cosmetics_pets", "treasure_vault", "weekly_cache", "adventures", "adventures2",
 	"healer_stop", "fuse_page", "fuse_pick", "modes", "adventure_pick", "adventure_setup", "setup_journey", "setup_champion", "setup_adventure_tab", "setup_options", "setup_adventures", "setup_nightmares", "journey_pick", "setup_champion_first", "cards", "cards2", "cards3", "cards_items", "library", "library_detail", "deckbuilder",
 	"deckbuilder_edit", "tutorials", "history", "run_history", "run_recap", "local", "local_message", "codex", "codex_keyword",
 	"codex_boss", "codex_beyond", "settings", "settings_display", "settings_accessibility", "settings_controls",

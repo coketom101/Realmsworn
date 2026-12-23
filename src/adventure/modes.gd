@@ -13,6 +13,7 @@ const Ladder = preload("res://src/adventure/ladder.gd")
 const Heist = preload("res://src/adventure/heist.gd")
 const Bounties = preload("res://src/progression/bounties.gd")
 const EncroachingDark = preload("res://src/progression/encroaching_dark.gd")
+const IntroFeatures = preload("res://src/progression/intro_features.gd")
 const KINDS = ["random", "daily", "weekly", "monthly", "boss_rush", "endless", "draft", "double", "nightmare_week", "trial", "world", "ladder", "dark_heart", "hunt", "heist"]
 
 var db
@@ -64,6 +65,10 @@ func why_locked(mode_id, now):
 		return ""
 	var need = int(m.get("unlock", {}).get("adventures_won", 0))
 	var won = int(profile.get("adventures", {}).get("won", 0))
+	if m.get("kind", "") == Heist.KIND:   # opened like the other newer features: two defeats count as one win
+		won = IntroFeatures.wins_of(profile.get("adventures", {}))
+		if need <= IntroFeatures.wins_for("heists") and IntroFeatures.wins_missing(profile, "heists") == 0:
+			need = 0
 	if won < need:
 		return "Win %d adventure%s to unlock (%d so far)." % [need, "" if need == 1 else "s", won]
 	if m.get("kind", "") == "world" and World.chapter_adventure(db, World.make(mode_id, m), 0) == null:

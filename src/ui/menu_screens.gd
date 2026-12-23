@@ -29,6 +29,7 @@ const CACHE_SCREEN = "res://src/ui/cache_screen.gd"
 const STRONGHOLD_SCREEN = "res://src/ui/stronghold_screen.gd"   # your keep (src/progression/stronghold.gd)
 const EXPEDITIONS_SCREEN = "res://src/ui/expeditions_screen.gd"   # champions out on missions (src/progression/expeditions.gd)
 const FORGE_SCREEN = "res://src/ui/forge_screen.gd"   # the Relic Forge (src/progression/relic_forge.gd)
+const FIELD_GUIDE = "res://src/ui/feature_guide.gd"   # every newer feature and when it opens (src/progression/intro_features.gd)
 const BOUNTY_BOARD = "res://src/ui/bounty_board.gd"   # monster bounties (src/progression/bounties.gd)
 const GILDED_SCREEN = "res://src/ui/gilded_screen.gd"   # the Gilded Collection book (src/progression/gilded_book.gd)
 const TREASURE_UI = "res://src/ui/treasure_ui.gd"
@@ -220,10 +221,10 @@ func hub_sections(hub) -> Array:
 					"tip": "Card backs, board themes and Nexus styles your achievements unlock"},
 				{"id": "pets", "title": "Pets", "call": func(): show_pets(), "name": "PetsButton", "tip": "Wear a pet, pet it, and adopt new ones with Pet Treats"},
 				{"id": "treasures", "title": "Treasures", "call": show_treasures, "tip": "Every treasure you won from bosses, and where they level up"},
-				{"id": "forge", "title": "Relic Forge", "call": show_forge, "name": "ForgeButton", "tip": "Design your own relics from the materials bosses drop"},
-				{"id": "gilded", "title": "Gilded", "call": show_gilded, "name": "GildedButton", "tip": "Your gold-foil Gilded cards by region, the pages they fill and the golden foes you beat"},
+				{"id": "forge", "feature": "forge", "title": "Relic Forge", "call": show_forge, "name": "ForgeButton", "tip": "Design your own relics from the materials bosses drop"},
+				{"id": "gilded", "feature": "gilded", "title": "Gilded", "call": show_gilded, "name": "GildedButton", "tip": "Your gold-foil Gilded cards by region, the pages they fill and the golden foes you beat"},
 				{"id": "codex", "title": "Codex", "call": show_codex, "kids": codex_kids, "tip": "Every card, keyword, relic, power, boss and region"},
-				{"id": "cache", "title": "Weekly Cache", "call": show_cache, "tip": "It fills as you play this week and opens when the week turns over"}]
+				{"id": "cache", "title": "Weekly Cache", "call": show_cache, "tip": "It fills as you play this week and opens when the week turns over"}].filter(func(e): return ui.feature_open(e.get("feature", "")))   # (src/progression/intro_features.gd)
 		"expeditions":
 			return expeditions().hub_sections()
 		"quests":
@@ -231,6 +232,7 @@ func hub_sections(hub) -> Array:
 				{"id": "quests", "title": "Quests", "call": func(): quests_section = "quests"; show_quests(), "tip": "Legend level, daily, weekly and monthly quests"},
 				{"id": "achievements", "title": "Achievements", "call": func(): quests_section = "achievements"; show_quests(),
 					"kids": [{"id": "account", "title": "Account", "call": func(): _on_achievement_group("account")},
+						{"id": "features", "title": "Features", "call": func(): _on_achievement_group("features"), "tip": "Goals for giants, rivals, fusions, your stronghold and the other newer features"},
 						{"id": "champions", "title": "Champions", "call": func(): _on_achievement_group("champions")}]}]
 			if ui.bounties_on():
 				out.append({"id": "bounties", "title": "Bounties", "call": show_bounties, "badge": 0 if ui.Bounties.news(ui.profile).is_empty() else 1,
@@ -248,6 +250,7 @@ func hub_sections(hub) -> Array:
 			for t in settings_screen.TABS:
 				out.append({"id": t[0], "title": t[1], "call": settings_screen.set_tab.bind(t[0])})
 			out.append({"id": "tutorial", "title": "Tutorial", "call": show_tutorials, "tip": "The guided first adventure, lessons and page tours"})
+			out.append({"id": "field_guide", "title": "Guide", "call": show_field_guide, "name": "FieldGuideSection", "tip": "What every newer feature does, and when the next ones open"})
 			out.append({"id": "credits", "title": "Credits", "call": show_credits, "tip": "Who made the art, music and sounds"})
 			return out
 	return []
@@ -899,12 +902,20 @@ func show_forge():
 	if forge_screen == null:
 		forge_screen = load(FORGE_SCREEN).new(ui, self)
 	forge_screen.show()
+
 var bounty_board = null
 
 func show_bounties():
 	if bounty_board == null:
 		bounty_board = load(BOUNTY_BOARD).new(ui, self)
 	bounty_board.show()
+
+var feature_guide = null
+
+func show_field_guide():
+	if feature_guide == null:
+		feature_guide = load(FIELD_GUIDE).new(ui, self)
+	feature_guide.show()
 
 var gilded_screen = null
 
@@ -2618,7 +2629,7 @@ var relic_grid = []           # [grid box, champion, slot, entries] of the open 
 # ---------- quests, challenges and achievements ----------
 var quests_scroll = null       # the Quests page's scroll list (tests read it)
 var quest_filter = "open"      # achievements shown: "open" or "all"
-var achievement_group = "account"   # "account" or "champions"
+var achievement_group = "account"   # "account", "features" or "champions"
 var achievement_champion = ""  # the champion shown on the Champions tab
 
 # The Quests page and achievements live in res://src/ui/quests_screen.gd (loaded on first use); these forward to it.
@@ -3031,6 +3042,10 @@ func show_tutorials():
 				UITheme.pick(tb)
 			tb.custom_minimum_size = Vector2(110, 40)
 			tb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var guide = UITheme.pick(ui._add_button(lcol, "Guide: what every feature does", show_field_guide))
+	guide.name = "OpenFieldGuide"
+	guide.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	guide.custom_minimum_size = Vector2(320, 48 if UITheme.touch else 40)
 	var again = HBoxContainer.new()
 	again.name = "TutorialButtons"
 	again.add_theme_constant_override("separation", 12)

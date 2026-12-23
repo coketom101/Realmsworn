@@ -246,6 +246,8 @@ func hunter_ui(won = 5):
 	ui.saves.delete_run(ui.PROFILE)
 	ui.run = null
 	ui.profile["adventures"]["won"] = won
+	ui.profile["unlock_ladder"] = "on"
+	ui.profile["intro"] = {}   # features open by wins here (make_ui opens them all)
 	ui.profile["bounties"] = {"seed": 11, "board": ["redmaw", "rimeantler", "fogspinner"], "tracking": "redmaw"}
 	return ui
 
@@ -349,5 +351,23 @@ func test_the_hunt_on_the_screen():
 	check(story.any(func(s): return s["k"] == "bounty" and s["title"] == "Redmaw" and RunStory.picture(db, s["pic"]) != ""), "and the run's story has a scene of it: %s" % str(story.map(func(s): return s["k"])))
 	check(not Bounties.board(ui.profile).has("redmaw") and Bounties.board(ui.profile).size() == 3, "another poster hangs in its place")
 	ui.saves.delete_run(ui.PROFILE)   # no adventure left over for the next suite
+	ui.free()
+	completed = true
+
+func test_the_runs_story_shows_the_monster():
+	var ui = hunter_ui()
+	Bounties.case_of(ui.profile, "redmaw")["clues"] = 2
+	Bounties.prepare(ui.profile, "redmaw", Bounties.weakness(ui.profile, "redmaw"))
+	ui.start_mode(Bounties.mode_id(), "base:champ_veyra", 7)
+	var stop = boss_stops(ui.run)[0]
+	ui.run.state["position"] = stop["id"]
+	ui.run.state["node"] = stop["id"]
+	ui.run.state["status"] = "combat"
+	ui.run.state["combat"] = {"seed": 5, "history": []}
+	ui.start_run_battle()
+	ui.game.winner = 0
+	ui._on_battle_done()
+	check(ui.run.state["recap"]["battles"][-1].get("pic", "") == "bounty:redmaw", "a hunted monster has its painting in the story, by day too")
+	ui.saves.delete_run(ui.PROFILE)
 	ui.free()
 	completed = true

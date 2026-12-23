@@ -27,7 +27,7 @@ ICON = 512
 # bite = its hits as a percent of the smaller Nexus, arrives = the round it joins, gold = paid for the last hit after a
 # win. chance = percent of the battle stops with no other special rule that have one, wins = the battles a new player
 # has won first.
-NUMBERS = {"share": 35, "min": 8, "bite": 8, "arrives": 2, "gold": 15, "chance": 60, "wins": 3}
+NUMBERS = {"share": 35, "min": 8, "bite": 8, "arrives": 2, "gold": 15, "chance": 60}
 
 # key, name, short name, regions ([] = any road), card whose picture it wears, face (x, y and half its width, all as
 # shares of the picture's width and height), what is said about it, attacks (Monster.MOVES, in turn), power:

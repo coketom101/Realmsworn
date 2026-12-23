@@ -7,8 +7,7 @@
   "bite": 8,
   "arrives": 2,
   "gold": 15,
-  "chance": 60,
-  "wins": 3
+  "chance": 60
  },
  "monsters": [
   {

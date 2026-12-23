@@ -62,6 +62,7 @@ func show():
 	_powers(_column(two), id)
 	_foot(right, id, upright)
 	ui.render_count += 1
+	ui.feature_look("bounties")   # the board explains itself the first time (src/ui/feature_cards.gd)
 
 func _column(parent) -> VBoxContainer:
 	var v = VBoxContainer.new()

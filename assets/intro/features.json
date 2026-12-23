@@ -1,0 +1,383 @@
+{
+ "_about": "What a new player meets one at a time, in this order (src/progression/intro_features.gd). wins: adventures won before it opens (two defeats count as one win); battles: or this many battles won in the run being played. text: the line on the results page. how: the explanation card. pic: a RunStory picture, or champion (the champion being played). setting: its switch in Settings.",
+ "losses_per_win": 2,
+ "features": [
+  {
+   "id": "heroics",
+   "name": "Ultimates and Chains",
+   "wins": 1,
+   "battles": 2,
+   "group": "battle",
+   "setting": "heroics",
+   "text": "your champion charges one huge move, and playing several cards in a round pays a bonus",
+   "how": [
+    "Your champion now fills an Ultimate by playing its own way. When the bar is full, press it once a battle for a huge move.",
+    "The 3rd and the 5th card you play in one round are a Chain and pay a bonus. Enemies chain cards too, and bosses hide behind a guard that Chains and hits break."
+   ],
+   "pic": "champion",
+   "icon": "power",
+   "tint": "#f2c14e"
+  },
+  {
+   "id": "timing",
+   "name": "Perfect timing",
+   "wins": 1,
+   "battles": 4,
+   "group": "battle",
+   "setting": "perfect_timing",
+   "text": "tap as a blow lands to hit harder, or to soften the enemy's",
+   "how": [
+    "When a fight starts, a ring closes over each blow. Tap anywhere (or press Space) just as it closes.",
+    "Your own blow hits harder, and an enemy's is softened. A missed tap costs nothing."
+   ],
+   "pic": "scenes:base--story_reach_pit_fighter",
+   "icon": "sword",
+   "tint": "#ffd98a"
+  },
+  {
+   "id": "last_stand",
+   "name": "Last stand",
+   "wins": 0,
+   "group": "battle",
+   "setting": "last_stand",
+   "text": "once an adventure, the blow that would beat you gives you one final round instead",
+   "how": [
+    "A hard fight is ahead, so remember: once in every adventure, the blow that would beat you gives you one final round instead.",
+    "You get full mana, your champion back at your side and everything you have hits harder. Win in that round or fall."
+   ],
+   "pic": "scenes:defeat",
+   "icon": "revive",
+   "tint": "#ff8f6b"
+  },
+  {
+   "id": "day_night",
+   "name": "Day and night",
+   "wins": 1,
+   "group": "road",
+   "setting": "day_night",
+   "text": "night falls on longer roads: harder battles, other foes and better pay",
+   "how": [
+    "On longer roads night falls after a few stops, and the map shows where it is dark.",
+    "Night battles are harder and bring out other foes, but they pay more gold and one more reward to pick from. Rest at a camp at night to sleep until dawn."
+   ],
+   "pic": "scenes:base--story_road_camp",
+   "icon": "moon",
+   "tint": "#c9d3ff"
+  },
+  {
+   "id": "stronghold",
+   "name": "Your stronghold",
+   "wins": 1,
+   "group": "home",
+   "setting": "",
+   "text": "your runs pay stone, and stone rebuilds an old keep with lasting bonuses",
+   "how": [
+    "Every adventure pays a little stone. Spend it on the rooms of your keep, on the world map beside the season.",
+    "Each level gives every champion a lasting bonus."
+   ],
+   "pic": "stronghold:ruin",
+   "icon": "stone",
+   "tint": "#e8b66a"
+  },
+  {
+   "id": "heists",
+   "name": "Heists",
+   "wins": 1,
+   "group": "road",
+   "setting": "",
+   "text": "a short game mode: break in, fill your bag and get out before the alarm gets you",
+   "how": [
+    "A heist is a short job behind enemy walls. After every fight you win you may lift one piece of loot, but every fight and every loud piece raises the alarm.",
+    "From your second win on you can leave at any stop. Get out and the whole bag is paid; get caught and it is gone."
+   ],
+   "pic": "background:heist",
+   "icon": "sack",
+   "tint": "#f2c14e"
+  },
+  {
+   "id": "trials",
+   "name": "Battle trials",
+   "wins": 2,
+   "group": "road",
+   "setting": "",
+   "text": "some battle stops offer a harder fight for extra gold",
+   "how": [
+    "A stop on this road has a trial badge. Open the stop to read what the enemy would gain.",
+    "Switch the trial on for a harder fight that pays extra gold, or leave it off: it is always your choice."
+   ],
+   "pic": "scenes:base--story_masked_duellist",
+   "icon": "coin",
+   "tint": "#e8c060"
+  },
+  {
+   "id": "grudges",
+   "name": "Grudge foes",
+   "wins": 2,
+   "group": "road",
+   "setting": "grudge_foes",
+   "text": "an elite or boss that ends one of your runs can come back for more",
+   "how": [
+    "A foe that beat you is back on this road. It carries a power it took from you, and the map marks its stop in red.",
+    "Beat it to settle the score: it pays a trophy relic."
+   ],
+   "pic": "scenes:base--story_rival_2",
+   "icon": "sword",
+   "tint": "#ff7a6a"
+  },
+  {
+   "id": "oaths",
+   "name": "Oaths",
+   "wins": 3,
+   "group": "road",
+   "setting": "",
+   "text": "after an elite or mid-boss you can swear a vow that grows into a bigger power",
+   "how": [
+    "One of these rewards is an Oath: a burden you carry for your next battles.",
+    "Win the number of battles it asks for and it turns into a much bigger power. Lose one and the Oath is broken."
+   ],
+   "pic": "scenes:base--story_reach_blood_oath",
+   "icon": "fuse",
+   "tint": "#ff8a7a"
+  },
+  {
+   "id": "bonds",
+   "name": "Deck Bonds",
+   "wins": 3,
+   "group": "road",
+   "setting": "deck_bonds",
+   "text": "a deck built around one keyword or one kind of unit earns small bonuses",
+   "how": [
+    "Collect cards that share a keyword, or units of one kind, and your deck earns a Bond.",
+    "The bonus grows with the count. Your run panel lists your Bonds, and reward cards say which Bond they add to."
+   ],
+   "pic": "scenes:beyond--story_clan_feast",
+   "icon": "card",
+   "tint": "#9fd0ff"
+  },
+  {
+   "id": "forge",
+   "name": "Relic Forge",
+   "wins": 3,
+   "group": "home",
+   "setting": "",
+   "text": "bosses drop materials, and the forge turns them into relics of your own design",
+   "how": [
+    "Bosses drop materials. Here you turn them into a relic of your own: choose a moment, a rune and a binding, and give it a name.",
+    "You see the exact words and the price before you forge, and a forged relic is yours for good."
+   ],
+   "pic": "stronghold:forge",
+   "icon": "relic",
+   "tint": "#ffb054"
+  },
+  {
+   "id": "fusion",
+   "name": "Card fusion",
+   "wins": 4,
+   "group": "road",
+   "setting": "",
+   "text": "a camp can melt two cards of your deck into one",
+   "how": [
+    "This camp can do one more thing: fuse two cards of your deck into one.",
+    "The new card costs what the dearer one costs and does what both did. Pick two and look at the result before you decide."
+   ],
+   "pic": "scenes:healer",
+   "icon": "card",
+   "tint": "#c79bff"
+  },
+  {
+   "id": "portents",
+   "name": "Portents",
+   "wins": 4,
+   "group": "road",
+   "setting": "portents",
+   "text": "some battles have a rule that you and the enemy both play under",
+   "how": [
+    "A stop on this road has a blue badge: a Portent hangs over that battle.",
+    "It is one rule for both sides. Open the stop to read it, and see whether it helps your deck more than theirs."
+   ],
+   "pic": "scenes:base--story_weald_falling_star",
+   "icon": "spell",
+   "tint": "#80c8ff"
+  },
+  {
+   "id": "bounties",
+   "name": "Monster bounties",
+   "wins": 4,
+   "group": "road",
+   "setting": "monster_bounties",
+   "text": "the board under Quests > Bounties shows monsters to track, and new adventures have their tracks",
+   "how": [
+    "Three monsters hang on the bounty board, under Quests. Track one, and every adventure you start has its fresh tracks at some stops.",
+    "Each track is a clue to the one tool it fears. With enough clues you set out on its hunt, and slaying it pays the poster and a trophy relic."
+   ],
+   "pic": "scenes:beyond--story_wanted_poster",
+   "icon": "star",
+   "tint": "#a9e27c"
+  },
+  {
+   "id": "giants",
+   "name": "Giant bosses",
+   "wins": 5,
+   "group": "battle",
+   "setting": "giant_bosses",
+   "text": "a mid-boss can be a giant made of parts you can break",
+   "how": [
+    "A giant waits on this road: one huge boss made of parts, such as a horn, a tower or a stone hide.",
+    "Tap a part to aim your hits at it. A broken part takes its power away, tears at the giant's Nexus and pays gold."
+   ],
+   "pic": "giant:karghul",
+   "icon": "stone",
+   "tint": "#d9b48a"
+  },
+  {
+   "id": "expeditions",
+   "name": "Expeditions",
+   "wins": 5,
+   "group": "home",
+   "setting": "",
+   "text": "champions you aren't playing can go out on missions and bring things home",
+   "how": [
+    "Send champions you aren't playing out on missions. They come home after some hours, also while the game is closed.",
+    "A team that fits the mission brings back more, and sometimes a keepsake for your collection."
+   ],
+   "pic": "scenes:base--story_pilgrims",
+   "icon": "unit",
+   "tint": "#e0b070"
+  },
+  {
+   "id": "gilded",
+   "name": "Gilded cards and golden foes",
+   "wins": 5,
+   "group": "road",
+   "setting": "gilded",
+   "text": "now and then a card comes in gold foil, and rarely a golden foe crosses your road",
+   "how": [
+    "Rarely, a reward or shop card is Gilded: a stronger copy in gold foil that goes into this book when your run ends.",
+    "A golden foe can also stand at a battle stop. Beat it before it flees at the end of Round 3."
+   ],
+   "pic": "scenes:base--story_road_lucky_coin",
+   "icon": "star",
+   "tint": "#ffd264"
+  },
+  {
+   "id": "missions",
+   "name": "Battles with a mission",
+   "wins": 6,
+   "group": "battle",
+   "setting": "missions",
+   "text": "some battles can be won another way than breaking their Nexus",
+   "how": [
+    "A stop on this road has a flag: that battle has a mission, such as holding out for some rounds or guarding a caravan.",
+    "Do it and you win at once, with a little extra gold. Miss it and the battle simply goes on."
+   ],
+   "pic": "scenes:base--story_dominion_war_college",
+   "icon": "level",
+   "tint": "#ffd98a"
+  },
+  {
+   "id": "recruits",
+   "name": "Recruit elites",
+   "wins": 6,
+   "group": "road",
+   "setting": "recruit_elites",
+   "text": "a beaten elite's captain can join your deck instead of paying loot",
+   "how": [
+    "You beat an elite, so now you choose: take its loot, or have its captain join your deck for the rest of this adventure.",
+    "The captain is stronger than the card it was, and brings the elite's own power along."
+   ],
+   "pic": "scenes:base--story_deserter",
+   "icon": "unit",
+   "tint": "#a9e2b0"
+  },
+  {
+   "id": "rival",
+   "name": "Road rivals",
+   "wins": 6,
+   "group": "road",
+   "setting": "road_rival",
+   "text": "another champion may race you for the stops along the way",
+   "how": [
+    "Another champion is on this road. They take the stops you pass by and pick up what you leave behind.",
+    "Near the end they wait to duel you with all of it. Beat them to win one of their powers and their gold."
+   ],
+   "pic": "scenes:base--story_rival_1",
+   "icon": "sword",
+   "tint": "#a9c2ff"
+  },
+  {
+   "id": "ground",
+   "name": "Living battlefields",
+   "wins": 7,
+   "group": "battle",
+   "setting": "living_ground",
+   "text": "some battles are fought on lanes that burn, freeze or flood",
+   "how": [
+    "A stop on this road is fought on living ground: the table has three lanes, and each can burn, freeze or flood.",
+    "You choose the lane for each attacker. Fire makes both sides strike harder and then burns them, ice halves strikes, and a flood carries extra damage to the Nexus."
+   ],
+   "pic": "scenes:base--story_cinder_lava_crossing",
+   "icon": "fuse",
+   "tint": "#ff9a5a"
+  },
+  {
+   "id": "monsters",
+   "name": "Wild monsters",
+   "wins": 7,
+   "group": "battle",
+   "setting": "wild_monsters",
+   "text": "a wild monster can join a battle and attack both sides",
+   "how": [
+    "A stop on this road has a green claw: a wild monster joins that battle in Round 2 and attacks both sides every round.",
+    "Tap it to hunt it, and your hits on the enemy Nexus land on it first. Whoever lands the last hit takes its power for the rest of the battle."
+   ],
+   "pic": "scenes:base--story_thorn_wolf_mother",
+   "icon": "sword",
+   "tint": "#9be86a"
+  },
+  {
+   "id": "hunter",
+   "name": "The Hunter",
+   "wins": 7,
+   "group": "road",
+   "setting": "map_hunter",
+   "text": "on harder roads something may follow your trail",
+   "how": [
+    "Something follows your trail. Shops, camps and other quiet stops let it gain on you, and the map shows how close it is.",
+    "If it catches you, you fight it first. Turn on it before that and win for a legendary power."
+   ],
+   "pic": "scenes:base--story_fen_will_o_wisps",
+   "icon": "skill",
+   "tint": "#9be3a0"
+  },
+  {
+   "id": "seasons",
+   "name": "Rule seasons",
+   "wins": 8,
+   "group": "road",
+   "setting": "rule_seasons",
+   "text": "every two weeks a new rule joins the adventures you start",
+   "how": [
+    "Every two weeks a new season begins: one power for you and one for the enemies, in every adventure you start.",
+    "The world map shows this season. A run keeps the season it started in."
+   ],
+   "pic": "scenes:base--story_weald_star_cartographer",
+   "icon": "sun",
+   "tint": "#ffcf7a"
+  },
+  {
+   "id": "dark",
+   "name": "The Encroaching Dark",
+   "wins": 8,
+   "group": "home",
+   "setting": "encroaching_dark",
+   "text": "a slow campaign on the world map: the Dark takes places, and you win them back",
+   "how": [
+    "Every few adventures the Dark takes one more place on the world map. Its roads are harder and pay more.",
+    "Win there three times to free the place and give its champions a lasting perk. When enough is free, the way to its heart opens."
+   ],
+   "pic": "dark:heart",
+   "icon": "moon",
+   "tint": "#b48cff"
+  }
+ ]
+}

@@ -20,6 +20,7 @@ extends RefCounted
 # Run state: "race" (true: on for this run), "rival" {champion, name, stop, base, eye, haul [find], gone {stop id: words},
 # gold, nexus, left {stop, options}, met, beaten}. A find: {kind, id, on (an item's card), from (stop id), words}.
 const Foes = preload("res://src/adventure/foes.gd")
+const IntroFeatures = preload("res://src/progression/intro_features.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
 const Oaths = preload("res://src/adventure/oaths.gd")
 const Rng = preload("res://src/engine/rng.gd")
@@ -30,7 +31,6 @@ const POOL = "rival_haul"      # named reward pool: the powers they carry (Adven
 const MIN_STARS = 2            # 2-star roads and harder (Nightmares always)
 const MIN_ROAD = 8             # stops on the shortest walk to the end, as for the Hunter
 const NO_MODES = ["ladder", "boss_rush", "heist"]
-const NEW_PLAYER_WINS = 2      # a new player (run state "intro_wins") meets none before this many adventures won
 const CHANCE = 50              # percent of fitting roads
 const MAX_COST = 10            # their champion card must be playable in a normal battle
 const REGION_WEIGHT = 3        # champions of the road's own region come up this many times as often
@@ -61,7 +61,7 @@ const RARITY_WEIGHT = {"common": 3, "rare": 5, "epic": 3, "legendary": 0}
 # ---------- does a rival race on this road? ----------
 static func fits(run) -> bool:
 	var s = run.state
-	if s.has("guided") or NO_MODES.has(str(s.get("mode", ""))) or int(s.get("intro_wins", NEW_PLAYER_WINS)) < NEW_PLAYER_WINS:
+	if s.has("guided") or NO_MODES.has(str(s.get("mode", ""))) or not IntroFeatures.open_in(s, "rival"):
 		return false
 	var adv = run.adventure()
 	if not adv.get("nightmare", false) and int(adv.get("difficulty", 1)) < MIN_STARS:

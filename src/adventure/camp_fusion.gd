@@ -8,10 +8,11 @@ extends RefCounted
 # which keeps at least AdventureRun.MIN_DECK cards. It takes the camp's time, as resting, training and scouting do.
 # Fused cards, treasures and the cards in Fusion.ODD can't be fused.
 const Fusion = preload("res://src/engine/fusion.gd")
+const IntroFeatures = preload("res://src/progression/intro_features.gd")
 const RunStory = preload("res://src/progression/run_story.gd")
 
 static func can(run) -> bool:
-	return run.can_train() and not partners_exist(run).is_empty()
+	return IntroFeatures.open_in(run.state, "fusion") and run.can_train() and not partners_exist(run).is_empty()
 
 # The first pair of deck cards that fuse ([] when none do): whether the camp offers it at all.
 static func partners_exist(run) -> Array:

@@ -864,11 +864,17 @@ GOAL_STATS = {"adventures_played", "adventures_won", "nightmares_won", "battles_
               "cards_added", "items_added", "powers_gained", "supports_recruited", "relics_found", "champion_levels", "modes_won",
               "cards_played", "spells_cast", "champion_levelups", "nexus_strikes", "units_destroyed", "blocks", "single_battles_won",
               "tournaments_won", "gf_adventures_won", "gf_hearts", "gf_saves", "gf_auto_picks", "gf_hints_taken", "pet_pats", "pets_adopted", "champion_level", "stars_unlocked", "champions_unlocked", "legend_level", "endless_floor", "regions_won", "ascent_level"}
-STATE_GOAL_STATS = {"champion_level", "stars_unlocked", "champions_unlocked", "legend_level", "endless_floor", "regions_won", "ascent_level"}
+STATE_GOAL_STATS = {"champion_level", "stars_unlocked", "champions_unlocked", "legend_level", "endless_floor", "regions_won", "ascent_level",
+                    "stronghold_levels", "keepsakes_found", "gilded_cards", "features_met"}
+# the newer features (src/progression/feature_stats.gd)
+GOAL_STATS |= STATE_GOAL_STATS | {"bounty_clues", "bounties_slain", "monsters_slain", "heists_won",
+                                  "rivals_beaten", "hunters_beaten", "enemies_recruited", "cards_fused", "last_stands_won", "missions_done", "golden_foes", "oaths_kept", "trials_won", "giants_felled", "giant_parts", "night_wins",
+                                  "ground_wins", "portent_wins", "bond_wins", "guards_broken", "ultimates", "perfect_taps", "grudges_settled", "places_freed", "hearts_broken", "season_wins", "relics_forged", "expeditions_home"}
+FEATURE_IDS = {f["id"] for f in json.loads((ROOT / "assets/intro/features.json").read_text(encoding="utf-8"))["features"]}
 QUEST_PICKS = {"champion", "region", "adventure"}
 WEEKDAYS = {"mon", "tue", "wed", "thu", "fri", "sat", "sun"}
 QUEST_FIELDS = {"id", "name", "text", "period", "stat", "target", "champion", "adventure", "region", "mode", "each_champion", "pick",
-                "weight", "weekdays", "reward", "order"}
+                "weight", "weekdays", "reward", "order", "feature", "group"}
 
 def validate_quests(quests, champ_ids, adv_ids, relic_ids, mode_ids=None):
     errs, seen = [], set()
@@ -886,6 +892,10 @@ def validate_quests(quests, champ_ids, adv_ids, relic_ids, mode_ids=None):
             errs.append(f"{qid}: each_champion is for achievements without a champion")
         if "pick" in q and (q["pick"] not in QUEST_PICKS or period == "achievement" or q.get(q["pick"])):
             errs.append(f"{qid}: bad pick {q['pick']}")
+        if q.get("feature") and q["feature"] not in FEATURE_IDS:
+            errs.append(f"{qid}: unknown feature {q['feature']} (assets/intro/features.json)")
+        if q.get("group", "features") != "features" or ("group" in q and (period != "achievement" or q.get("champion"))):
+            errs.append(f"{qid}: group is \"features\", for achievements without a champion")
         if "weight" in q and not (isinstance(q["weight"], int) and 1 <= q["weight"] <= 100):
             errs.append(f"{qid}: weight must be 1 to 100")
         if "weekdays" in q and (period != "daily" or not q["weekdays"] or any(d not in WEEKDAYS for d in q["weekdays"])):

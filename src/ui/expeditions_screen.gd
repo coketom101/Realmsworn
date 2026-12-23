@@ -60,6 +60,8 @@ func hub_sections() -> Array:
 		"tip": "Your keep: build its rooms with stone for lasting perks", "badge": Stronghold.ready(ui.profile).size()}
 	var tips = {"missions": "Who is out, and the missions on the board", "stories": "Every tale your champions brought home", "keepsakes": "Three small things to find in every place"}
 	var ready = Trips.waiting(ui.profile, ui.local_now()).size()
+	if not ui.feature_open("expeditions"):   # a new player has only the keep at first (src/progression/intro_features.gd)
+		return [keep]
 	return [keep] + SECTIONS.map(func(e): return {"id": e[0], "title": e[1], "tip": tips[e[0]], "badge": ready if e[0] == "missions" else 0, "call": func(): show(e[0])})
 
 func show(which = ""):
@@ -68,6 +70,7 @@ func show(which = ""):
 			picking = -1
 		section = which
 	ui.screen = "expeditions"
+	ui.feature_look("expeditions")
 	var page = menus.hub_page("Expeditions", "expeditions", section, "", back_to if back_to != null else menus.go_play)
 	page.add_theme_constant_override("separation", 10)
 	match section:
@@ -501,6 +504,7 @@ func tell(a):
 	var r = Trips.collect(prog(), ui.profile, a, now)
 	if r.is_empty():
 		return
+	ui.goals.record_event({"expeditions_home": 1}, ui.local_now())
 	_save()
 	show()
 	_report(r)

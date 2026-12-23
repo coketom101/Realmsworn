@@ -3,7 +3,6 @@
  "about": "Monster bounties, written by tools/bounties_batch1.py (src/progression/bounties.gd).",
  "mode": "base:mode_hunt",
  "numbers": {
-  "wins": 4,
   "posters": 3,
   "tracks": 2,
   "home_tracks": 3,

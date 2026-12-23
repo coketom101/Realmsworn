@@ -364,7 +364,8 @@ func _side(area, g):
 	modes.setup("GAME MODES", ["Endless, drafts, daily runs"], ArtFolder.find("backgrounds", "rift_below"))
 	modes.pressed.connect(menus.show_modes)
 	col.add_child(modes)
-	_stronghold_tile(col, tile_h)
+	if ui.feature_open("stronghold"):   # (a new player meets these later: src/progression/intro_features.gd)
+		_stronghold_tile(col, tile_h)
 	_season_tile(col, tile_h)
 	if g.has(WorldMaps.OTHER):
 		var other = ArtTile.new()
@@ -409,7 +410,7 @@ func _stronghold_tile(col, tile_h):
 # where it can be turned off. Not shown when seasons are off or on the sandbox profile.
 func _season_tile(col, tile_h):
 	var st = ui.profile.get("settings", {}) if ui.profile != null else {}
-	if ui.profile == null or ui.profile.get("sandbox", false) or not bool(SettingsModel.value(st, "rule_seasons")):
+	if ui.profile == null or ui.profile.get("sandbox", false) or not bool(SettingsModel.value(st, "rule_seasons")) or not ui.feature_open("seasons"):
 		return
 	var now = ui.local_now()
 	var s = Seasons.current(db(), now)

@@ -13,6 +13,7 @@ const Bounties = preload("res://src/progression/bounties.gd")
 const RelicForge = preload("res://src/progression/relic_forge.gd")
 const Stronghold = preload("res://src/progression/stronghold.gd")
 const Missions = preload("res://src/adventure/missions.gd")
+const FeatureStats = preload("res://src/progression/feature_stats.gd")
 const HeistUI = preload("res://src/ui/heist_ui.gd")
 const T0 = 1796342400   # 2026-12-04 00:00 UTC
 const ID = "base:mode_heist"
@@ -59,6 +60,12 @@ func test_heist_map_is_a_job_in_one_region():
 	check(Modes.KINDS.has("heist") and db.modes.has(ID) and db.modes.has("base:mode_grand_heist"), "both heist modes are loaded")
 	m.profile["adventures"]["won"] = 0
 	check(m.why_locked(ID, T0) != "", "a new player wins an adventure first")
+	m.profile["adventures"]["lost"] = 2
+	check(m.why_locked(ID, T0) == "" and m.why_locked("base:mode_grand_heist", T0) != "", "two defeats count as that win")
+	m.profile["adventures"]["lost"] = 0
+	m.profile["intro"] = {"all": true}
+	check(m.why_locked(ID, T0) == "", "or everything was opened in the Guide")
+	m.profile.erase("intro")
 	m.profile["adventures"]["won"] = 1
 	check(m.why_locked(ID, T0) == "" and m.why_locked("base:mode_grand_heist", T0) != "", "the Grand Heist opens later")
 	var jobs = {}
@@ -155,6 +162,7 @@ func test_the_whole_job_and_what_it_pays():
 	var result = prog.apply_run(run.state)
 	check(prog.currency("stardust") - before >= int(total.get("stardust", 0)) and int(total["stardust"]) > 0, "the bag is paid: %d stardust" % int(total["stardust"]))
 	check(result.get("relics", []).has(bag[3]["relic"]), "the relic too: " + str(result.get("relics", [])))
+	check(FeatureStats.of_run(run.state)["heists_won"] == 1, "and it counts for the heist goals")
 	var paid = run.state["generated"]["rewards"]["win"].duplicate()
 	Heist.settle(run.state)
 	check(run.state["generated"]["rewards"]["win"] == paid, "and only once")

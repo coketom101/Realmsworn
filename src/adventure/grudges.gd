@@ -21,13 +21,13 @@ extends RefCounted
 # Rolls are hashes of the run seed, never the run's random stream, so seeds and run codes stay as they were (code
 # runs never meet a grudge: main skips them).
 const Foes = preload("res://src/adventure/foes.gd")
+const IntroFeatures = preload("res://src/progression/intro_features.gd")
 const Prestige = preload("res://src/progression/prestige.gd")
 
 const MAX = 3                  # grudges kept; a new one pushes out the one with the fewest wins (then the oldest)
 const MAX_STOLEN = 2           # powers a grudge can hold, one taken per run it ends
 const SHOW_CHANCE = 50         # percent of fitting runs it comes back in...
 const SURE_AFTER = 2           # ...and surely after this many fitting runs without it
-const NEW_PLAYER_WINS = 2      # a new player (run state "intro_wins") meets none before this many adventures won
 const TIER_ABOVE = 1           # it comes back on roads at most this many tiers easier than the one it won on
 const NEXUS_PER_WIN = 15       # percent more Nexus for every run it ended after the first
 const STOP_TYPES = ["elite", "boss"]
@@ -143,7 +143,7 @@ static func fits(g, adv) -> bool:
 static func at_start(profile, run, owned: Callable) -> String:
 	if run.state.has("guided") or run.state.has("world") or run.adventure().has("hunt") or not run.db.champions.has(str(run.state.get("champion_id", ""))):
 		return ""
-	if int(run.state.get("intro_wins", NEW_PLAYER_WINS)) < NEW_PLAYER_WINS:   # the first hours stay gentle (src/progression/intro_features.gd)
+	if not IntroFeatures.open_in(run.state, "grudges"):   # the first hours stay gentle (src/progression/intro_features.gd)
 		return ""
 	var g = pick(profile, run.db, run.adventure())
 	if g.is_empty():

@@ -129,7 +129,7 @@ static func near_count(columns: int, page_h: float, phone: bool) -> int:
 	return cols * rows
 
 func _near_achievements(page, g, now):
-	var list = g.achievements("account").filter(func(id): return not g.is_claimed(id))
+	var list = (g.achievements("account") + g.visible_achievements("features")).filter(func(id): return not g.is_claimed(id))
 	if list.is_empty():
 		return
 	var keys = g.batch(func():
@@ -146,6 +146,8 @@ func _near_achievements(page, g, now):
 	var t = host.ui._add_label(head, "CLOSE TO DONE", 14)
 	Host.UITheme.caption(t)
 	var a = g.achievement_count("account")
+	var f = g.achievement_count("features")
+	a = [a[0] + f[0], a[1] + f[1]]
 	var count = ("achievements  %d / %d" if not host.upright_pages() else "%d / %d") % [a[0], a[1]]   # (600 wide: the number only)
 	host.ui._add_label(head, count, 12, Host.UITheme.DIM).size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var gap = Control.new()
@@ -176,13 +178,24 @@ func _achievements_section(page, g, now):
 		var n = g.achievement_count(c)
 		cdone += n[0]
 		ctotal += n[1]
-	host.ui._add_label(ach_head, ("Account  %d / %d" % acc) if host.achievement_group != "champions" else ("Champions  %d / %d" % [cdone, ctotal]), 13, Host.UITheme.DIM).size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var count = "Account  %d / %d" % acc
+	match host.achievement_group:
+		"champions":
+			count = "Champions  %d / %d" % [cdone, ctotal]
+		"features":
+			count = "Features  %d / %d" % g.achievement_count("features")
+	host.ui._add_label(ach_head, count, 13, Host.UITheme.DIM).size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var spacer = Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ach_head.add_child(spacer)
 	for f in [["open", "Not claimed"], ["all", "All"]]:
 		Host.UITheme.tab(host.ui._add_button(ach_head, f[1], _on_quest_filter.bind(f[0])), host.quest_filter == f[0])
 	var group = "account"
+	if host.achievement_group == "features":
+		group = "features"
+		var hidden = g.achievements("features").size() - g.visible_achievements("features").size()
+		if hidden > 0:   # goals of features that are not open yet, or switched off
+			host.ui._add_label(page, "%d more show up as new features open. The Guide in Settings lists what comes next." % hidden, 13, Host.UITheme.DIM).name = "HiddenGoals"
 	if host.achievement_group == "champions":
 		if not champs.has(host.achievement_champion):
 			host.achievement_champion = _first_ready_champion(champs)
@@ -205,11 +218,12 @@ func _achievements_section(page, g, now):
 			host.ui._add_label(page, "Unlock a champion to see their achievements.", 13, Host.UITheme.DIM)
 	var grid = GridContainer.new()
 	grid.columns = max(1, int((host.page_w() + 14.0) / (390.0 + 14.0)))
+	var card_w = min(390.0, floor((host.page_w() - 16.0 - 14.0 * (grid.columns - 1)) / grid.columns))   # the scroll bar keeps its room
 	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	grid.add_theme_constant_override("h_separation", 14)
 	grid.add_theme_constant_override("v_separation", 10)
 	page.add_child(grid)
-	var list = g.achievements(group) if group != "" else []
+	var list = g.visible_achievements(group) if group != "" else []
 	if host.quest_filter == "open":
 		list = list.filter(func(id): return not g.is_claimed(id))
 	# Ready to claim first, then the closest to done.
@@ -221,7 +235,7 @@ func _achievements_section(page, g, now):
 	list.sort_custom(func(a, b): return keys[a] < keys[b])
 	for id in list:
 		# Cells build as they scroll into view (LazyList); a built cell grows to fit its text.
-		Host.LazyList.slot(grid, Vector2(390, 96), func(slot): _quest_card(slot, id, now, 390), true)
+		Host.LazyList.slot(grid, Vector2(card_w, 96), func(slot): _quest_card(slot, id, now, card_w), true)
 	if list.is_empty() and group != "":
 		host.ui._add_label(grid, "Every achievement here is claimed." if host.quest_filter == "open" else "No achievements.", 13, Host.UITheme.DIM)
 

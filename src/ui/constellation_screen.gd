@@ -44,6 +44,9 @@ func show_constellation(champ_id, back_to = null):
 	if not upright:   # a long variant name ends in "..." instead of pushing the currency chips past the edge (2.6.7 check)
 		pick.fit_to_longest_item = false
 		pick.clip_text = true
+	else:   # a line of its own, and the six currencies side by side under it (they stood in two uneven rows)
+		pick.custom_minimum_size.x = ui._content_w() * 0.8
+		pick.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var ids = host.prog().constellations_for(champ_id)
 	for i in range(ids.size()):
 		pick.add_item(host.db().constellations[ids[i]]["name"])
@@ -67,7 +70,9 @@ func show_constellation(champ_id, back_to = null):
 		var label = "%s %s" % [Host.CURRENCY_NAMES[chip[1]], Host.UITheme.amount(amount)]
 		if Host.UITheme.phone:
 			label = Host.UITheme.amount(amount)   # phones: the icon and the number (the name is the chip's hint): six chips ran off the edge
-		host._stat_chip(row, chip[0], label, Host.CURRENCY_NAMES[chip[1]]).name = "Currency_" + chip[1]
+		var purse = host._stat_chip(row, chip[0], label, Host.CURRENCY_NAMES[chip[1]])
+		purse.name = "Currency_" + chip[1]
+		purse.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	if const_id == "":
 		ui._add_label(page, "This champion has no constellation yet.")
 		ui.render_count += 1

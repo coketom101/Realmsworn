@@ -116,7 +116,7 @@ static func cast(run):
 	var lead = start_lead(run.adventure())
 	run.state["hunter"] = {"lead": lead, "start": lead, "stop": stop, "beaten": false}
 	if str(run.state.get("notice", "")) == "":
-		run.state["notice"] = "A Hunter is on your trail, %d stops behind. Tap its mark to see how the chase works." % lead
+		run.state["notice"] = "A Hunter is on your trail. Tap its mark to see how the chase works."   # (how far behind is on the mark)
 
 # The hunters foe for this road's elites (the run seed picks among them), else any foe an elite stop here could meet.
 static func pick_foe(run, adv) -> String:

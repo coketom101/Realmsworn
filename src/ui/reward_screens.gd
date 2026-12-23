@@ -41,18 +41,18 @@ func show_reward():
 	var parts = host._layout(kinds.get(offer["kind"], "Reward") if side_phone else "Reward", true)
 	var main = parts[0]
 	var is_card = offer["kind"] in ["card", "loot"]
-	var prompts = {"card": "Choose a card: %d copies join your deck. Units come with an item." % Host.AdventureRunScript.CARD_COPIES, "power": "Choose a power for the rest of this adventure.",
-		"item": "Choose an item. It stays on that card for the rest of this adventure.",
-		"upgrade": "Choose a card to upgrade. The upgrade stays on it for the rest of this adventure.",
-		"relic": "Choose a relic. It goes to your inventory when the adventure ends.",
-		"champion": "Choose a support champion. Their card and signature cards join your deck.",
+	var prompts = {"card": "%d copies join your deck. Units come with an item." % Host.AdventureRunScript.CARD_COPIES, "power": "It lasts for the rest of this adventure.",
+		"item": "It stays on that card for the rest of this adventure.",
+		"upgrade": "It stays on that card for the rest of this adventure.",
+		"relic": "It goes to your inventory when the adventure ends.",
+		"champion": "Their card and signature cards join your deck.",
 		"loot": "Boss treasure! Pick one to keep in your Treasure Vault for good. Carry one treasure into each adventure from a champion's Relics tab; one you own already gains a free level."}
 	if offer["kind"] == "ultimate":
 		prompts["ultimate"] = "Choose what it gains for the rest of this adventure."
 	if offer["kind"] == "item" and offer.get("target", "") == "champion":
-		prompts["item"] = "Choose an item for one of your champions. It stays on that card for the rest of this adventure."
+		prompts["item"] = "For one of your champions. It stays on that card for the rest of this adventure."
 	if offer["kind"] == "champion" and not offer.get("support_items", {}).is_empty():
-		prompts["champion"] = "Choose a support champion. Their card and signature cards join your deck, armed with items."
+		prompts["champion"] = "Their card and signature cards join your deck, armed with items."
 	if offer.get("pool", "") == Host.RoadRival.POOL:
 		prompts["power"] = "Take one of your rival's powers for the rest of this adventure."
 	# Full-screen rewards (PoC feel, part 6): the choices have the whole page, big and centred, under a large title,
@@ -356,7 +356,7 @@ func _build_reward_row(parent, offer, scale, wrap):
 		if fits != "":
 			_synergy_badge(b, scale)
 		if is_card and host.bond_tier_up(id, copies_now):
-			host._bond_badge(b, scale, 1 if gild != "" else 0)
+			host._bond_badge(b, scale, (1 if gild != "" else 0) + (1 if fits != "" and card.x >= 130.0 else 0))   # one above the other
 		if gild != "":
 			host._gilded_badge(b, scale)
 		faces.append(b)
@@ -463,7 +463,8 @@ func synergy_names(card_id) -> String:
 			names.append(Host.Synergies.name_of(host.db(), sid))
 	return ", ".join(PackedStringArray(names))
 
-# A small gold "SYNERGY" ribbon across the top of an offered card that fits the run's synergy buckets.
+# A small gold "SYNERGY" ribbon on the lower rim of an offered card that fits the run's synergy buckets, between its
+# Power and Health (clean-up 2026-12-23: at the top it covered the subtype).
 func _synergy_badge(widget, scale = 1.0):
 	var tag = Label.new()
 	tag.name = "SynergyBadge"
@@ -479,9 +480,14 @@ func _synergy_badge(widget, scale = 1.0):
 	st.content_margin_left = 6
 	st.content_margin_right = 6
 	tag.add_theme_stylebox_override("normal", st)
-	tag.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
-	tag.position.y = -10
 	widget.add_child(tag)
+	var small = widget.custom_minimum_size.x < 130.0   # a little card has no room between its two numbers
+	tag.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP if small else Control.PRESET_CENTER_BOTTOM)
+	tag.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	tag.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	if small:
+		tag.offset_top = 8.0
+		tag.offset_bottom = 8.0
 
 # The offered cards flip over the first time this offer is shown (again after a reroll, which makes a new offer).
 func _reveal_rewards(offer, faces):

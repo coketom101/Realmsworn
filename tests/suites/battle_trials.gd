@@ -129,7 +129,7 @@ func test_map_badge_and_preview_toggle():
 		a._on_stop(id)
 		check(ui.run.state["status"] == "combat", "with battle details off, a tap on the stop goes straight in")
 		ui._refresh()
-		check(ui.screen_root.find_child("TrialChip", true, false) != null, "the battle bar shows the trial")
+		check(runner.battle_rule(ui, "TrialChip", "rial"), "the battle bar shows the trial")
 	ui.saves.delete_run(ui.PROFILE)
 	ui.free()
 	completed = true

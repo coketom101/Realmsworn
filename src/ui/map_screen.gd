@@ -23,6 +23,7 @@ const MapFog = preload("res://src/adventure/map_fog.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
 const MapLand = preload("res://src/ui/map_land.gd")
 const MapMovers = preload("res://src/ui/map_movers.gd")
+const MapNotes = preload("res://src/ui/map_notes.gd")
 const MapPan = preload("res://src/ui/map_pan.gd")
 const MapView = preload("res://src/ui/map_view.gd")
 const Journey = preload("res://src/ui/drama/journey.gd")
@@ -49,70 +50,31 @@ func show_map():
 	host.map_token = null
 	host.token_walking = false
 	var open = host.run().available_nodes()
-	# what to do and the hint for hidden stops share one line where the page is wide (the road gets the height)
-	var lines = main
-	if not (UITheme.upright and UITheme.phone_pages):
-		lines = HBoxContainer.new()
-		lines.name = "MapLines"
-		lines.add_theme_constant_override("separation", 18)
-		main.add_child(lines)
-	var ask_row = lines
-	if lines == main and (MapHunter.active(host.run().state) or RoadRival.active(host.run().state) or Heist.on(host.run().state)):   # upright phones: the Hunter's or the rival's chip (or a heist's alarm) stands beside the question
-		ask_row = HBoxContainer.new()
-		main.add_child(ask_row)
-	var ask = ui._add_label(ask_row, "Choose your next stop." if not open.is_empty() else "", 15, ui.PROMPT_COLOR)
-	if lines != main:
-		ask.autowrap_mode = TextServer.AUTOWRAP_OFF
-	elif ask_row != main:
-		ask.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		_chaser_chip(ask_row)
-	if ui.run != null and ui.run.state.has("dark"):
-		ui.dark_ui().add_chip(ask_row)
-	var light = ask_row   # when night falls or dawn comes (src/ui/night_ui.gd)
-	if lines == main and ask_row != main:
-		light = HBoxContainer.new()   # upright phones: the chaser's chip has the question's row
-		main.add_child(light)
-	elif lines == main:
-		light = null
-	if light != null:
-		NightUI.add_chip(host, light)
-	elif DayNight.forecast(host.run()) != "":
-		ask_row = HBoxContainer.new()
-		main.add_child(ask_row)
-		main.move_child(ask_row, ask.get_index())
-		ask.reparent(ask_row)
-		ask.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		NightUI.add_chip(host, ask_row)
+	# what to do and the notes about this road (src/ui/map_notes.gd) share one row; an upright phone keeps the notes only
+	var upright = UITheme.upright and UITheme.phone_pages
+	var lines = HBoxContainer.new()
+	lines.name = "MapLines"
+	lines.add_theme_constant_override("separation", 18)
+	main.add_child(lines)
+	var ask = ui._add_label(lines, "Choose your next stop." if not open.is_empty() else "", 15, ui.PROMPT_COLOR)
+	ask.autowrap_mode = TextServer.AUTOWRAP_OFF
+	var notes = HFlowContainer.new()
+	notes.name = "MapNotes"
+	notes.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	notes.add_theme_constant_override("h_separation", 8)
+	notes.add_theme_constant_override("v_separation", 6)
+	lines.add_child(notes)
+	if MapNotes.fill(host, notes) > 0 and upright:
+		ask.visible = false
 	var turned = NightUI.change(host.run())
 	if turned != "" and ui.toasts != null:
 		ui.toasts.say(turned)
-	var bounty = Bounties.map_text(host.run())   # fresh tracks on this road, or how the hunt stands
-	if bounty != "":
-		var tracks = ui._add_label(lines, bounty, 14, BountyUI.GREEN)
-		tracks.name = "BountyLine"
-		if lines != main:   # beside the question: a wrapping label would be squeezed to a letter a line
-			tracks.autowrap_mode = TextServer.AUTOWRAP_OFF
 	if host.run().can_claim_comeback():
 		var cb = UITheme.primary(ui._add_button(main, "Claim your comeback boon: a free power", host._on_comeback))
 		cb.name = "ComebackBoon"
 		cb.tooltip_text = "Your last adventure with this champion ended early. Choose a power for this one."
 	if str(host.run().state.get("notice", "")) != "":
 		ui._add_label(main, str(host.run().state["notice"]), 14, UITheme.GOLD_BRIGHT).name = "RunNotice"
-	# Hints for hidden stops (at most two; stops hidden behind another hidden stop give none).
-	var hints = []
-	for n in host.run().adventure()["nodes"]:
-		if host.run().is_hidden(n) and hints.size() < 2:
-			var behind = n.get("secret", {}).get("visited", []).any(func(v): return host.run().node(v) != null and host.run().node(v).has("secret"))
-			var h = host.run().secret_hint(n)
-			if not behind and h != "" and not hints.has(h):
-				hints.append(h)
-	# one line for both (2.6 playtest, Thomas: the map's text repeated itself, two lines saying the same first half)
-	if not hints.is_empty():
-		var hint = ui._add_label(lines, host.secret_hint_line(hints), 13, Color(0.78, 0.6, 1.0))
-		hint.name = "SecretHint"
-		hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-		hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	# the map sits on a glass panel under a section title, like the run panel beside it
 	# PoC's map (2026-12-08): the road fills the page on the painted backdrop, no box around it
 	var panel = PanelContainer.new()
@@ -150,6 +112,8 @@ func show_map():
 			here.append(centers[id])
 	if centers.has(host.run().state.get("position", "")):
 		here.append(centers[host.run().state["position"]])
+		if dir != "up":   # ...and your champion's token over it (a low page cut its head off)
+			here.append(centers[host.run().state["position"]] - Vector2(0, 80))
 	if not here.is_empty():
 		var lo = here[0]
 		var hi = here[0]
@@ -204,6 +168,7 @@ func show_map():
 		b.setup(Host.NODE_GLYPHS.get(n["type"], "battle"), state, label, n.get("name", ""),
 			36.0 if giant else 30.0 if n["type"] == "boss" or n.has("secret") else 24.0)
 		b.giant = giant
+		b.map_stop = true
 		var fx = host.run().node_effect(n)
 		if fx != "" and state != "done":
 			b.mark = host.db().ability_source(fx)["name"]
@@ -243,14 +208,6 @@ func show_map():
 		var row = HBoxContainer.new()
 		row.alignment = BoxContainer.ALIGNMENT_END
 		foot.add_child(row)
-		if lines != main and _chaser_chip(row) != null:   # the Hunter's or the rival's chip, clear of the zoom buttons at its left
-			var before = Control.new()
-			before.custom_minimum_size.x = 124
-			row.add_child(before)
-			row.move_child(before, 0)
-			var gap = Control.new()
-			gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			row.add_child(gap)
 		HeistUI.add_exit(host, row)   # a heist: leave now with what you have
 		# the quick power switch (power dials, Thomas 2026-12-09: Balanced any time, from the next battle on)
 		var pw = ui._add_button(row, "POWER: " + ui.power_preset_name().to_upper(), func():
@@ -312,14 +269,6 @@ func _lay_land(pan, view, nodes, centers, extent, dir, fog, night_sky):
 	land.sky = night_sky
 	if land.built() and night_sky != null:
 		land.take_sky()
-
-# The chip of whoever is on this road with you: the Hunter behind you or the rival ahead (never both). A heist has
-# neither: there it is the alarm.
-func _chaser_chip(row) -> Variant:
-	if Heist.on(host.run().state):
-		return HeistUI.add_meter(host, row)
-	var b = HunterUI.add_chip(host, row)
-	return b if b != null else RivalUI.add_chip(host, row)
 
 # Zoom in, zoom out and back to me in the map's bottom corner (the run's numbers are in the run bar). Over the map, not in the page's column, so the road keeps its room.
 func _map_hud(pan):
@@ -614,7 +563,9 @@ func open_stop_popup(id):
 		if is_instance_valid(stop) and stop.is_inside_tree():
 			at = stop.get_global_rect()
 		panel.reset_size()   # a wrapped name first asks for a tall card; the card shrinks back once it has its width
-		panel.global_position = host.popup_spot(at, panel.size, screen)
+		# (its place in the veil, not global_position: that counts the opening pop's scale in, and a card placed again
+		# in the middle of the pop ended 17 px too high)
+		panel.position = veil.get_global_transform().affine_inverse() * host.popup_spot(at, panel.size, screen)
 	panel.resized.connect(place)
 	# The page is a MarginContainer: it fits the veil inside the screen's edge margins only at its next sort, after
 	# this first placement, and that moved the card down and right past the screen's edge on a sideways phone.

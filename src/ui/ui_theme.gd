@@ -532,7 +532,8 @@ static func chip(b, active):
 	b.add_theme_stylebox_override("pressed", s)
 	b.add_theme_stylebox_override("hover", h)
 	b.add_theme_stylebox_override("hover_pressed", h)
-	b.add_theme_font_override("font", ThemeDB.fallback_font)
+	var f = ui_font(600, 0)   # (the same letters as every other button; it was the engine's own font)
+	b.add_theme_font_override("font", f if f != null else ThemeDB.fallback_font)
 	b.add_theme_font_size_override("font_size", fs(13))
 	for c in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color", "font_focus_color"]:
 		b.add_theme_color_override(c, INK if active else Color("#dfe3f4"))

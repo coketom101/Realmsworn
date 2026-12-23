@@ -140,10 +140,33 @@ func _place():
 		# a bonus star outside the orbit is kept inside a short chart (phones, and 800 px windows)
 		var room = area() - b.get_combined_minimum_size().max(b.size)
 		b.position = b.position.clamp(Vector2.ZERO, room.max(Vector2.ZERO))
+	for id in buttons:
+		if points.has(id):
+			buttons[id].caption_shift = _clear_of(id)
 	queue_redraw()
 	flow.trace()
 	for c in [halo, figure, flow]:
 		c.queue_redraw()
+
+# How far a star's words under its orb must move aside so that no other orb covers them (on a short chart the Legend star
+# stood on "The Drowned Court", 2026-12-23).
+func _clear_of(id) -> float:
+	var b = buttons[id]
+	if b.caption_above:
+		return 0.0
+	var at = orb_point(id)
+	var half = b.words_width() / 2.0
+	var top = at.y + b.radius + 6.0
+	for other in buttons:
+		if other == id or not points.has(other):
+			continue
+		var o = orb_point(other)
+		var reach = buttons[other].radius + 4.0
+		if o.y + reach < top or o.y - reach > top + (28.0 if b.sub != "" else 14.0) or abs(o.x - at.x) >= half + reach:
+			continue
+		var side = 1.0 if o.x < at.x else -1.0
+		return side * min(half + reach - abs(o.x - at.x), half)
+	return 0.0
 
 # How much bigger than STAR_R and BONUS_R the stars are in a chart of this size.
 static func grow_for(room: Vector2) -> float:

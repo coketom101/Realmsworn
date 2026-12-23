@@ -149,13 +149,19 @@ func _draw_purse():
 		b.tooltip_text = "%s: %s" % [m["name"], _where(key)]
 		b.pressed.connect(_on_material.bind(key))
 		var line = b.get_node("Line")
-		_icon(line, ForgeArt.piece(m["art"]), 34)
+		var tight = menus.upright_pages()   # seven side by side: a smaller picture, so three numbers fit beside it
+		_icon(line, ForgeArt.piece(m["art"]), 26 if tight else 34)
+		if tight:
+			line.add_theme_constant_override("separation", 3)
+			line.offset_left = 5
+			line.offset_right = -3
+		var have = int(_prog().currency(key))
 		var col = VBoxContainer.new()
 		col.add_theme_constant_override("separation", -3)
 		col.alignment = BoxContainer.ALIGNMENT_CENTER
 		col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		line.add_child(col)
-		UITheme.heading(_words(col, UITheme.amount(_prog().currency(key)), 17, UITheme.TEXT, false), 17, Color(m["colour"]), 1, 700)
+		UITheme.heading(_words(col, "%dk" % (have / 1000) if tight and have >= 1000 else UITheme.amount(have), 17, UITheme.TEXT, false), 17, Color(m["colour"]), 1, 700)
 		if not menus.upright_pages():
 			_words(col, m["name"], 12, UITheme.DIM, false)
 	if trade_from == "":
@@ -343,6 +349,7 @@ func _part_tile(id, w):
 	var tile = _tile(_list, Vector2(w, (82.0 if not menus.upright_pages() else 100.0) * tall), parts[tab] == id)
 	tile.name = "ForgePart_" + (id if id != "" else "none")
 	tile.disabled = no != ""
+	tile.tooltip_text = no if no != "" else _hint(id)
 	tile.pressed.connect(choose.bind(id))
 	var line = tile.get_node("Line")
 	var art = {"moment": ForgeArt.vessel(id), "binding": ForgeArt.chain(id)}.get(tab, ForgeArt.gem(id))
@@ -355,9 +362,13 @@ func _part_tile(id, w):
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	line.add_child(col)
 	var entry = {"moment": RelicForge.MOMENTS, "binding": RelicForge.BINDINGS}.get(tab, RelicForge.RUNES).get(id, {"label": "No crown", "mat": ""})
-	_words(col, entry["label"], 14, UITheme.TEXT)
+	var label = _words(col, entry["label"], 14, UITheme.TEXT)
 	var hint = _words(col, no if no != "" else _hint(id), 12, UITheme.DIM if no == "" else SHORT)
-	hint.max_lines_visible = 2
+	# a name that takes two lines leaves room for one line under it (the tile's own size is fixed)
+	var icon_w = 0.0 if id == "" else (54 * tall if not menus.upright_pages() else 44.0) + 8.0
+	var words_w = w - 16.0 - icon_w - (32.0 if entry["mat"] != "" else 0.0)
+	var name_w = label.get_theme_font("font").get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, label.get_theme_font_size("font_size")).x
+	hint.max_lines_visible = 1 if name_w > words_w and tall == 1.0 else 2
 	hint.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	if no != "":
 		tile.modulate = Color(1, 1, 1, 0.5)

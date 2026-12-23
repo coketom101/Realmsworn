@@ -735,3 +735,7 @@ check the code before relying on one.
 - Not seen on a real phone yet; the pages were checked at phone sizes on a PC.
 - Crowned (two-rune) relics are checked for their rules and texts but only sampled in sims. A few designs only help the decks they are made for (the Gauntlet needs equipment, the Tome needs spells).
 - Materials of an abandoned run are lost with its other rewards.
+
+## Monster bounties (2026-12-22)
+- Not seen on a real phone yet; the pages were checked at phone sizes on a PC.
+- The bots' hunts are small samples (30 to 50 a row), and bots pick the right or wrong tool by order, not by weighing clues.

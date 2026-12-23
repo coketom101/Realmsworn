@@ -9,7 +9,7 @@ extends RefCounted
 const CardView = preload("res://src/ui/card_view.gd")
 const MAX_ITEMS = 3
 # counters the engine keeps for its own book-keeping: never worth a place on the screen
-const SKIP_PREFIX = ["chord", "gf_", "key_change", "_"]
+const SKIP_PREFIX = ["chord", "gf_", "key_change", "din_restart", "_"]
 
 static func champions_of(game, p) -> Array:
 	var db = game.db

@@ -96,6 +96,7 @@ static func bar(ui, top, page, parent, entries, active, active_kid, room: float)
 				b.get_theme_stylebox(st).content_margin_right = Badge.ROOM
 		if on:
 			kids = e.get("kids", [])
+	even_rows(list, ui._content_w() - 8.0)
 	if not kids.is_empty() and parent != null:
 		var pills = HFlowContainer.new()
 		pills.name = "SideNavKids"
@@ -185,6 +186,7 @@ static func _strip(ui, parent, entries, active, active_kid) -> Dictionary:
 			b.tooltip_text = str(e["tip"])
 		if on:
 			kids = e.get("kids", [])
+	even_rows(list, ui._content_w() - 8.0)
 	if not kids.is_empty():
 		var kid_list = _strip_row(col, "SideNavKidScroll", "SideNavKids")
 		for k in kids:
@@ -216,6 +218,20 @@ static func _strip_row(col, scroll_name, list_name) -> Container:
 	scroll.add_child(list)
 	return list
 
+# A strip that needs a second line shares its tabs evenly (clean-up 2026-12-23: "Weekly Cache" stood alone under seven
+# others). A tab asks for just enough width that no line takes more than its share.
+static func even_rows(list, room: float):
+	var tabs = list.get_children()
+	var total = -2.0
+	for b in tabs:
+		total += b.get_combined_minimum_size().x + 2.0
+	if total <= room or tabs.is_empty():
+		return
+	var lines = ceil(total / room)
+	var share = ceil(tabs.size() / lines)
+	for b in tabs:
+		b.custom_minimum_size.x = max(b.custom_minimum_size.x, floor(room / (share + 1.0)) + 1.0)
+
 # UI pass 69: a row of an upright strip is a tab: its words centred, letters closed up a step (a fifth tab of the
 # adventure options fitted the first line), the open one marked by a gold line under it instead of the column's
 # bar on its left, and the tabs of each line share its width, so a wrapped strip reads as an even bar of tabs
@@ -239,6 +255,7 @@ static func strip_tab(b, on, kid = false):
 
 # Less air beside the words, for a strip with many tabs (the champion page's eight on an upright phone).
 static func slim(b):
+	b.custom_minimum_size.x = 0
 	for name in ["normal", "pressed", "focus", "disabled", "hover", "hover_pressed"]:
 		var st = b.get_theme_stylebox(name)
 		if st is StyleBoxFlat:

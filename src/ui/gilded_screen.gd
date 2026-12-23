@@ -32,8 +32,15 @@ func show():
 	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	box.add_theme_constant_override("separation", 10)
 	scroll.add_child(box)
-	ui._add_label(box, "Now and then a reward or shop card comes Gilded: a gold-foil copy with +1|+1 (spells and other cards cost 1 less). Every Gilded card you finish an adventure with is kept here under its region. Each page of %d pays %d gemstones, and filled pages unlock gold card backs. Golden foes flee at the end of Round %d: beat one first for %d gemstones and %d Pet Treats." % [GildedBook.PAGE_SIZE, GildedBook.PAGE_GEMS, Gilded.FLEE_ROUND, Gilded.GOLDEN_GEMS, Gilded.GOLDEN_TREATS], 15, UITheme.DIM)
 	var p = ui.profile
+	# the whole story while the book is empty; later only what the pages pay (the rest is a hover or a long press away)
+	var story = "Now and then a reward or shop card comes Gilded: a gold-foil copy with +1|+1 (spells and other cards cost 1 less). Every Gilded card you finish an adventure with is kept here under its region."
+	var pays = "Each page of %d pays %d gemstones, and filled pages unlock gold card backs. Golden foes flee at the end of Round %d: beat one first for %d gemstones and %d Pet Treats." % [GildedBook.PAGE_SIZE, GildedBook.PAGE_GEMS, Gilded.FLEE_ROUND, Gilded.GOLDEN_GEMS, Gilded.GOLDEN_TREATS]
+	var begun = GildedBook.count(p) > 0
+	var intro = ui._add_label(box, "Each page of %d pays %d gemstones." % [GildedBook.PAGE_SIZE, GildedBook.PAGE_GEMS] if begun else story + " " + pays, 15, UITheme.DIM)
+	intro.name = "GildedIntro"
+	intro.tooltip_text = story + "\n\n" + pays if begun else ""
+	intro.mouse_filter = Control.MOUSE_FILTER_PASS
 	var b = GildedBook.book(p)
 	var sum = ui._add_label(box, "   ".join(PackedStringArray([_count(GildedBook.count(p), "GILDED CARD"), _count(GildedBook.pages_done(p), "PAGE") + " FILLED",
 		_count(int(b.get("golden_won", 0)), "GOLDEN FOE") + " BEATEN"])), 13)

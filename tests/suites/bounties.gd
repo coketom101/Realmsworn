@@ -289,8 +289,8 @@ func test_a_clue_on_the_map():
 	ui.hunt_live = true   # the map's Hunter keeps notes of its own in the run
 	ui.start_adventure("base:adv_undercity", "base:champ_veyra", 7)
 	var stops = ui.run.state["tracks"]["stops"]
-	check(stops.size() == 2 and "2 stops" in button(ui, "BountyLine").text, "fresh tracks on the road")
-	check(button(ui, "BountyLine").autowrap_mode == TextServer.AUTOWRAP_OFF, "on one line: beside the question a wrapping label stands on end")
+	check(stops.size() == 2 and button(ui, "BountyLine").text == "TRACKS: 2 STOPS", "fresh tracks on the road, as one of the notes over the map")
+	check("Redmaw" in button(ui, "BountyLine").tooltip_text, "whose they are is a hover or a tap away")
 	ui.fog_live = true
 	ui.show_run()
 	for id in stops:

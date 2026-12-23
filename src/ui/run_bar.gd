@@ -15,6 +15,9 @@ const DayNight = preload("res://src/adventure/day_night.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
 const RivalUI = preload("res://src/ui/rival_ui.gd")
 
+# 600 wide: these two are behind the DECK button right beside them (with them a late run's bar needed 650)
+const UPRIGHT_LEFT_OUT = ["Powers", "Deck"]
+
 static var last = {}   # {"run": key, "nexus", "gold"} as the last page showed them, for the count up or down
 
 # Fills the bar's row `top` (upright phones: `under` is a second row for the road). Returns the road.
@@ -35,13 +38,13 @@ static func build(host, top, under, title: String) -> Control:
 	por.pressed.connect(ui.open_run_viewer.bind("champion"))
 	top.add_child(por)
 	var hp = NexusBar.new().setup(int(s["nexus"]), int(s["max_nexus"]), int(from.get("nexus", s["nexus"])))
-	hp.custom_minimum_size = Vector2(104 if under != null else 170, 30 if phone else 26)
+	hp.custom_minimum_size = Vector2(98 if under != null else 170, 30 if phone else 26)
 	var regen = int(s.get("regen", 0))
 	hp.tooltip_text = "Nexus health" + ("\nRegen %d: heals %d after every battle won" % [regen, regen] if regen > 0 else "")
 	top.add_child(hp)
 	var stats = HBoxContainer.new()
 	stats.name = "RunStats"
-	stats.add_theme_constant_override("separation", 9 if under != null else 16)
+	stats.add_theme_constant_override("separation", 8 if under != null else 16)
 	stats.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	top.add_child(stats)
 	for st in [["coin", int(s["gold"]), "Gold"], ["card", s["deck"].size(), "Deck", "Cards in your deck"],
@@ -49,8 +52,8 @@ static func build(host, top, under, title: String) -> Control:
 			["reroll", int(s.get("rerolls", 0)), "Rerolls"], ["revive", int(s.get("revives", 0)), "Revives"]]:
 		if int(st[1]) == 0 and st[2] in ["Rerolls", "Revives", "Powers"]:
 			continue   # nothing to count yet
-		if under != null and st[2] == "Powers":
-			continue   # 600 wide: the powers are behind the DECK button
+		if under != null and st[2] in UPRIGHT_LEFT_OUT:
+			continue
 		var pair = HBoxContainer.new()
 		pair.name = "RunStat_" + st[2]
 		pair.add_theme_constant_override("separation", 5)
@@ -72,6 +75,7 @@ static func build(host, top, under, title: String) -> Control:
 	var road = Road.new().setup(steps_of(host), "%s  \u00b7  %s" % [host.run_name(), title.to_upper()])
 	road.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	(under if under != null else top).add_child(road)
+	ui.run_road = road
 	last = {"run": key, "nexus": int(s["nexus"]), "gold": int(s["gold"])}
 	return road
 

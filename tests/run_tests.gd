@@ -219,6 +219,13 @@ func play_run_battle(run, player_bot = null) -> Variant:
 	check(g.error == "" and g.phase == "over", "run battle finishes: " + g.error)
 	return g
 
+# The battle bar tells a rule of the battle: by its own chip, or in the pill that joins two or more of them.
+func battle_rule(ui, chip: String, words: String) -> bool:
+	if ui.screen_root.find_child(chip, true, false) != null:
+		return true
+	var pill = ui.screen_root.find_child("RulesPill", true, false)
+	return pill != null and pill.tooltip_text.to_lower().contains(words.to_lower())
+
 func make_adventure_ui():
 	var ui = load("res://src/ui/main.gd").new()
 	ui.save_root = "user://test_adv_profiles"

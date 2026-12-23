@@ -681,7 +681,7 @@ func _foot_tag(widget, node_name, text, letters, rim, scale, row = 0):
 	st.content_margin_right = 6
 	tag.add_theme_stylebox_override("normal", st)
 	tag.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
-	tag.position.y += 8 - row * round(22 * max(0.8, scale))
+	tag.position.y += 2 - row * round(22 * max(0.8, scale))
 	widget.add_child(tag)
 
 # The deck as rows for the run panel: [{id, name, cost, copies, items}] by cost, then name.
@@ -1099,6 +1099,12 @@ func _on_give_up():
 # above it, so the three cards keep the page's height and line up at the top whatever the words' length.
 const SHOP_ITEM_LINES = 3   # phones: lines of an item's words above its card (wider on the sideways shop shelf)
 
+func _widest_word(label, fs) -> float:
+	var w = 0.0
+	for word in label.text.split(" "):
+		w = max(w, label.get_theme_font("font").get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x)
+	return w
+
 func _item_offer(parent, item_id, card_id, on_press, card_size, mark = "playable", icon_side = 72, beside = false, words_room = 0.0):
 	var it = db().items[item_id]
 	if beside and words_room > 0.0:
@@ -1124,7 +1130,11 @@ func _item_offer(parent, item_id, card_id, on_press, card_size, mark = "playable
 	if beside:
 		var words_w = round(clamp(card_size.x * 0.95, 130.0, ITEM_WORDS_W if UITheme.phone_pages else ITEM_WORDS_W * 1.25))
 		if not UITheme.phone_pages:   # PC: the words read at the size of the card's own
-			UITheme.heading(title, 21, RARITY_COLORS.get(it.get("rarity", "common"), UITheme.TEXT), 2, 800)
+			var fs = 19   # smaller when a word is wider than the column (four choices broke "SUNDERER'S" in two)
+			UITheme.heading(title, fs, RARITY_COLORS.get(it.get("rarity", "common"), UITheme.TEXT), 1, 800)
+			while fs > 13 and _widest_word(title, fs) > words_w:
+				fs -= 1
+				UITheme.heading(title, fs, RARITY_COLORS.get(it.get("rarity", "common"), UITheme.TEXT), 1, 800)
 			sub.add_theme_font_size_override("font_size", UITheme.fs(18))
 			sub.add_theme_color_override("font_color", UITheme.TEXT)
 		for l in [title, sub]:
@@ -1578,7 +1588,7 @@ func show_end():
 		var lrow = HBoxContainer.new()
 		lrow.add_theme_constant_override("separation", 14)
 		info.add_child(lrow)
-		var lname = UITheme.heading(ui._add_label(lrow, "%s  -  LEVEL %d" % [db().champions[champ]["name"].to_upper(), xp["level"]], 20), 20, Color.WHITE, 2, 800)
+		var lname = UITheme.heading(ui._add_label(lrow, ("%s\nLEVEL %d" if UITheme.upright and phone else "%s  -  LEVEL %d") % [db().champions[champ]["name"].to_upper(), xp["level"]], 20), 20, Color.WHITE, 2, 800)
 		if UITheme.upright and phone:   # 600 wide: the name takes two lines beside the card
 			lname.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			lname.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1794,10 +1804,13 @@ func result_lines(result, state, won) -> Array:
 		elif advs.size() > 1:
 			names.append(adventure_group(advs))
 		out.append(["UNLOCKED", "New: %s." % ", ".join(PackedStringArray(names)), UITheme.GOLD_BRIGHT])
-	for f in result.get("features", []):   # a road feature this win opened for a new player (src/progression/intro_features.gd)
+	var fresh = []   # road features this win opened for a new player (src/progression/intro_features.gd), under one heading
+	for f in result.get("features", []):
 		var info = IntroFeatures.entry(str(f))
 		if not info.is_empty():
-			out.append(["NEW ON THE ROAD", "%s: %s." % [info["name"], info["text"]], UITheme.GOLD_BRIGHT])
+			fresh.append("%s: %s." % [info["name"], info["text"]])
+	if not fresh.is_empty():
+		out.append(["NEW ON THE ROAD", "\n".join(PackedStringArray(fresh)), UITheme.GOLD_BRIGHT])
 	var next = result.get("next_unlock", {})
 	if typeof(next) == TYPE_DICTIONARY and not next.is_empty():
 		var parts = []

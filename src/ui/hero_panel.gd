@@ -157,6 +157,7 @@ func _worn(room: Rect2):
 		var x1 = x0 + (w if left else -w)
 		var y1 = room.end.y - ROUND
 		draw_polygon(PackedVector2Array([Vector2(x0, room.position.y), Vector2(x1, room.position.y), Vector2(x1, y1), Vector2(x0, y1)]), PackedColorArray([red, none, none, red]))
+	room.size.y = max(20.0, room.size.y - FOOT * 0.75)   # the glass over the number stays whole: cracks there read as a scribble
 	var rng = RandomNumberGenerator.new()
 	rng.seed = hash(art_file)
 	for i in range(CRACKS):
@@ -165,7 +166,7 @@ func _worn(room: Rect2):
 		var side = i % 2 == 0
 		var at = Vector2(room.position.x if side else room.end.x, room.position.y + room.size.y * rng.randf_range(0.08, 0.72))
 		var dir = Vector2(1.0 if side else -1.0, rng.randf_range(-0.7, 0.9)).normalized()
-		_crack(at, dir, room.size.x * 0.62 * grown, rng, 2.2, room)
+		_crack(at, dir, room.size.x * 0.4 * grown, rng, 2.0, room)
 
 const CRACKS = 6
 func _crack(at: Vector2, dir: Vector2, length: float, rng, wide: float, room: Rect2):
@@ -181,7 +182,7 @@ func _crack(at: Vector2, dir: Vector2, length: float, rng, wide: float, room: Re
 			forks.append([at, dir.rotated(0.9 if rng.randf() < 0.5 else -0.9)])
 	if length < 4.0:
 		return
-	draw_polyline(line, Color(0, 0, 0, 0.75), wide + 1.6)
-	draw_polyline(line, Color(1.0, 0.92, 0.86, 0.85), max(1.0, wide * 0.5))
+	draw_polyline(line, Color(0, 0, 0, 0.45), wide + 1.2)
+	draw_polyline(line, Color(1.0, 0.92, 0.86, 0.45), max(1.0, wide * 0.4))
 	for f in forks:
 		_crack(f[0], f[1], length * 0.45, rng, wide * 0.55, room)

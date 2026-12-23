@@ -892,6 +892,8 @@ func _speech_bubble(overlay):
 		if line != "":
 			ui.boss_bubble = {"text": line, "until": now + Main.BUBBLE_MS, "new": true, "who": ui.battle_boss}
 	_hero_speech(now)
+	if _my_choice():
+		return   # you are picking a card: nobody talks over it
 	_show_bubble(overlay, ui.boss_bubble, ui.FOE, now)
 	if ui.game == null or ui.game.winner == -1:   # the result panel is up: your champion's play line would sit under it (UX round 1)
 		_show_bubble(overlay, ui.hero_bubble, ui.ME, now)
@@ -954,6 +956,21 @@ func _show_bubble(overlay, bubble: Dictionary, side: int, now):
 		for w in ui.unit_widgets.values():   # the slot a unit stands in, which stays put while the unit lands or lunges
 			b.avoid.append(w.get_parent() if w.get_parent() is Control else w)
 		b.avoid.append_array(ui.hand_widgets)
+		for row in ui.lane_rows:   # the lane's hint and its Attack with all button
+			b.avoid.append_array(row.get_children().filter(func(c): return c is Label or c is Button))
+		if ui.table_parts.has("line"):
+			b.avoid.append(ui.table_parts["line"].round_rect)
+		b.avoid.append_array([ui.monster_widget, ui.mission_widget, ui.pass_ring_widget, ui.prompt_label])
+		b.avoid.append_array(ui.ult_widgets)
+		if ui.giant_widgets.has("row"):   # the row itself is as big as the screen
+			b.avoid.append_array(ui.giant_widgets["row"].plates)
+		var bar = ui.battle_bar
+		if bar != null and is_instance_valid(bar):
+			b.avoid.append_array(bar.find_children("*", "Button", true, false))
+		for pile in ui.deck_piles:
+			if pile != null and is_instance_valid(pile):
+				b.avoid.append(pile.get_parent())
+		b.panel = ui.hero_widgets[side] if ui.hero_widgets.size() > side else null
 	overlay.add_child(b)
 
 # Your Nexus is low: the screen edges glow red, beating like a heart (still with reduced effects; none when off).
@@ -1767,6 +1784,7 @@ func battle_speed_label():
 func _top_bar(box):
 	var bar = HBoxContainer.new()
 	bar.name = "BattleBar"
+	ui.battle_bar = bar
 	bar.add_theme_constant_override("separation", 8)
 	box.add_child(bar)
 	var menu_row = HBoxContainer.new()
@@ -1823,9 +1841,80 @@ func _top_bar(box):
 	if Main.UITheme.phone_battle and ui.ai_enabled and ui.game.phase != "over":
 		bar.add_child(_auto_pass_toggle())   # the phone board: the right column has no room left for it
 	Main.BattleMenu.bar_right(ui, bar)
+	_merge_rules(rest)
 	if not ui.game.mission.is_empty() and not Main.UITheme.upright:
 		_mission_strip(bar, menu_row.get_index() + 1)
 	_fold_info_chips(bar, rest_box, rest)
+
+# Rules that hold for this whole battle (clean-up 2026-12-23): two or more of them stand in one pill, "BATTLE RULES 3",
+# with a small gem in each one's colour; a hover or tap lists them all. Up to five wordy chips stood side by side, and
+# they never change during the battle. What does change (the enemy's next move, a golden foe's last round) keeps its own.
+const RULE_CHIPS = ["EffectChip", "NightChip", "TrialChip", "PortentChip", "BattlefieldChip", "AlarmChip"]
+func _merge_rules(rest) -> Variant:
+	var rules = rest.get_children().filter(func(c): return RULE_CHIPS.has(str(c.name)) and not c.get_meta("urgent", false))
+	if rules.size() < 2:
+		_one_warning(rest)
+		return null
+	var at = rules[0].get_index()
+	var pill = _joined_chip(rest, rules, "RulesPill", "BATTLE RULES")
+	rest.move_child(pill, at)
+	return pill
+
+# "ENEMY EFFECT: BANDAGES" beside "ROUND END: BANDAGES" said one thing twice: the warning stays.
+func _one_warning(rest):
+	var effect = rest.get_node_or_null("EffectChip")
+	var intent = rest.get_node_or_null("IntentChip")
+	if effect == null or intent == null:
+		return
+	var src = ui.db.ability_source(ui.battle_effect)
+	if src != null and intent.text.ends_with(": " + str(src["name"]).to_upper()):
+		rest.remove_child(effect)
+		effect.queue_free()
+
+# One chip in place of `chips`: `words`, a gem in the colour of each, and every text on hover or tap.
+func _joined_chip(rest, chips: Array, id: String, words: String) -> Button:
+	var texts = []
+	var inks = []
+	for c in chips:
+		texts.append(c.tooltip_text)
+		if c.has_meta("inks"):
+			inks.append_array(c.get_meta("inks"))
+		else:
+			inks.append(c.get_theme_color("font_color"))
+		rest.remove_child(c)
+		c.queue_free()
+	var chip = Button.new()
+	chip.name = id
+	chip.text = words
+	chip.focus_mode = Control.FOCUS_NONE
+	Main.UITheme.chip(chip, false)
+	var gems = Gems.new()
+	gems.inks = inks
+	chip.set_meta("inks", inks)
+	for st in ["normal", "pressed", "hover", "hover_pressed"]:
+		var sb = chip.get_theme_stylebox(st).duplicate()
+		sb.content_margin_left = 14.0 + inks.size() * Gems.STEP
+		chip.add_theme_stylebox_override(st, sb)
+	chip.add_child(gems)
+	gems.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var text = "\n\n".join(PackedStringArray(texts))
+	chip.tooltip_text = text
+	chip.mouse_entered.connect(ui._on_inspect.bind(text))
+	chip.pressed.connect(ui._on_inspect.bind(text))
+	rest.add_child(chip)
+	return chip
+
+# The gems at the left of a joined chip, one per text behind it.
+class Gems extends Control:
+	const STEP = 13.0
+	var inks = []
+	func _init():
+		name = "Gems"
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+	func _draw():
+		for i in range(inks.size()):
+			var c = Vector2(15.0 + i * STEP, size.y / 2.0)
+			draw_colored_polygon(PackedVector2Array([c + Vector2(0, -5), c + Vector2(5, 0), c + Vector2(0, 5), c + Vector2(-5, 0)]), inks[i])
 
 # The battle's mission (src/ui/mission_ui.gd): in the top bar beside the menu buttons, as wide as the chips leave it, or
 # upright across the free band over the enemy's hand.
@@ -1855,10 +1944,10 @@ func _mission_strip(parent, place: int):
 	ui.mission_widget = strip
 
 # UI pass 19: on a narrow bar (an upright phone) the info chips ran past the clipped box and showed cut off ("ENEMY"
-# of "ENEMY EFFECT: ..."). When they don't fit, several fold into "ENEMY INFO (n)", and when that is still too wide
-# the chip says only "INFO"; a tap or hover lists every text. Chips that act (Signature Move, Surge) never fold.
+# of "ENEMY EFFECT: ..."). When they don't fit, several fold into "BATTLE INFO", and when that is still too wide the
+# chip says only "INFO"; a tap or hover lists every text. Chips that act (Signature Move, Surge) never fold.
 const FOE_PLATE_LEAST = 190.0
-const INFO_CHIPS = ["EffectChip", "IntentChip", "NightChip", "TrialChip", "PortentChip", "BattlefieldChip", "MonsterChip", "GoldenChip", "DinChip", "SnareChip", "AlarmChip"]
+const INFO_CHIPS = ["RulesPill", "EffectChip", "IntentChip", "NightChip", "TrialChip", "PortentChip", "BattlefieldChip", "MonsterChip", "GoldenChip", "DinChip", "SnareChip", "AlarmChip"]
 func _fold_info_chips(bar, rest_box, rest):
 	var info = []
 	var need = 0.0
@@ -1895,30 +1984,11 @@ func _fold_info_chips(bar, rest_box, rest):
 	if info.size() == 1:
 		chip = info[0]
 	else:
-		var texts = []
-		for c in info:
-			texts.append(c.tooltip_text)
-			rest.remove_child(c)
-			c.queue_free()
-		chip = Button.new()
-		chip.name = "InfoChips"
-		chip.text = "\u26a0 ENEMY INFO (%d)" % info.size()
-		chip.focus_mode = Control.FOCUS_NONE
-		Main.UITheme.chip(chip, false)
-		chip.add_theme_color_override("font_color", Color(1.0, 0.72, 0.35))
-		var f = Main.UITheme.symbols()
-		if f != null:
-			chip.add_theme_font_override("font", f)
-		var text = "\n\n".join(PackedStringArray(texts))
-		chip.tooltip_text = text
-		chip.mouse_entered.connect(ui._on_inspect.bind(text))
-		chip.pressed.connect(ui._on_inspect.bind(text))
-		rest.add_child(chip)
+		chip = _joined_chip(rest, info, "InfoChips", "BATTLE INFO")
 	var natural = chip.get_combined_minimum_size().x
 	if natural <= room - keep - 8.0:
 		return   # the folded chip fits as it is
-	chip.text = "\u26a0 INFO" if info.size() == 1 else "\u26a0 INFO %d" % info.size()   # too narrow for words: a short tap target
-	chip.add_theme_color_override("font_color", Color(1.0, 0.72, 0.35))
+	chip.text = "RULES" if str(chip.name) == "RulesPill" else "INFO"   # too narrow for more words: a short tap target
 
 # Din (Wenna): once the Wyrm has stirred, the shared meter shows in the top bar; red when one more card could wake it.
 func _din_chip(bar) -> Variant:
@@ -2134,9 +2204,6 @@ func _intent_chip(bar) -> Variant:
 	chip.focus_mode = Control.FOCUS_NONE
 	Main.UITheme.chip(chip, false)
 	chip.add_theme_color_override("font_color", Color(1.0, 0.72, 0.35))
-	var f = Main.UITheme.symbols()
-	if f != null:
-		chip.add_theme_font_override("font", f)
 	var text = "Enemy intent\n" + Main.EnemyIntent.describe(s)
 	chip.tooltip_text = text
 	chip.mouse_entered.connect(ui._on_inspect.bind(text))
@@ -2231,17 +2298,15 @@ func _battlefield_chip(bar) -> Variant:
 
 # A wild monster (src/engine/monster.gd): when it comes, how it stands, and in the end who has its power.
 func _monster_chip(bar) -> Variant:
-	if ui.game == null or ui.game.monster.is_empty():
-		return null
+	if ui.game == null or ui.game.monster.is_empty() or (MonsterUI.shows(ui) and str(ui.game.monster["state"]) != "slain"):
+		return null   # (its own plate on the table says when it comes and how it stands)
 	var m = ui.game.monster
 	var chip = Button.new()
 	chip.name = "MonsterChip"
 	var power = str(ui.db.powers.get(m["power"], {}).get("name", "")).to_upper()
 	match str(m["state"]):
-		"coming":
-			chip.text = "MONSTER: ROUND %d" % int(m["arrives"])
-		"here":
-			chip.text = "MONSTER: %d HEALTH" % int(m["hp"])
+		"coming", "here":
+			chip.text = "MONSTER"
 		_:
 			chip.text = "%s: %s" % ["YOU TOOK" if m["by"] == ui.ME else "ENEMY TOOK", power]
 	chip.focus_mode = Control.FOCUS_NONE
@@ -2261,7 +2326,7 @@ func _golden_chip(bar) -> Variant:
 		return null
 	var chip = Button.new()
 	chip.name = "GoldenChip"
-	chip.text = "GOLDEN FOE: FLEES THIS ROUND" if int(ui.game.round_num) >= int(ui.game.flee_round) else "GOLDEN FOE: FLEES AFTER ROUND %d" % int(ui.game.flee_round)
+	chip.text = "GOLDEN FOE: LAST ROUND" if int(ui.game.round_num) >= int(ui.game.flee_round) else "GOLDEN FOE"   # (the round's own label counts: "ROUND 2 OF 3")
 	chip.focus_mode = Control.FOCUS_NONE
 	Main.UITheme.chip(chip, false)
 	chip.add_theme_color_override("font_color", Color("#ffd264"))
@@ -2415,7 +2480,8 @@ func _build_controls(box):
 		return   # (UX round 3: the result screen's own buttons; under the ring they said the same thing again)
 	if ui.game.phase == "mulligan" or ui.game.priority != ui.ME or ui.selected_hand != -1 or _my_choice():
 		return
-	if not _defending() and ui.game.can_attack(ui.ME):
+	# (with nobody chosen yet the lane's own "Attack with all" button does the same)
+	if not _defending() and not ui.attack_group.is_empty() and ui.game.can_attack(ui.ME) and _more_attackers():
 		var all = _bar_button(box, "Select all", ui._on_select_all)
 		all.tooltip_text = "Choose every unit that can attack"
 	# Clear goes beside Select all: with Pass instead between them each button took a row of its own on phones
@@ -2423,6 +2489,10 @@ func _build_controls(box):
 		_bar_button(box, "Clear", ui._on_clear)
 	if not _defending() and ui.game.can_attack(ui.ME) and not ui.attack_group.is_empty():
 		_bar_button(box, "Pass instead", _on_clear_and_pass)
+
+# A unit that could still join the attack.
+func _more_attackers() -> bool:
+	return ui.game.players[ui.ME]["board"].any(func(u): return ui.game.can_be_attacker(u) and not ui.attack_group.has(u["uid"]))
 
 func _on_clear_and_pass():
 	ui.attack_group = {}

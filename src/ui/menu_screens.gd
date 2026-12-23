@@ -2791,8 +2791,7 @@ func show_battles():
 		ui.render_count += 1
 		return
 	if battles_tab == "tournament":
-		var tt = tournament()   # (the set-up's entrant tiles use the whole width, UI pass 53; the bracket stays centred)
-		tt.show(page if tt.t == null else centred_column(page))
+		tournament().show(page)   # the whole width: in a centred column the bracket and the pairings ran off to the side
 		ui.render_count += 1
 		return
 	if battles_tab == "sim":

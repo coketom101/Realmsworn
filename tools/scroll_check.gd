@@ -1,6 +1,6 @@
 extends SceneTree
 # Dev tool: opens screens and checks that nothing is cut off and that every list that is longer than its box can be scrolled.
-#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/scroll_check.gd -- [width height [touch]] [phone] [heavy] [rich] [shots=<dir>] [scenario ...]
+#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/scroll_check.gd -- [width height [touch]] [phone] [heavy] [busy] [rich] [look] [shots=<dir>] [scenario ...]
 # For each screen it reports:
 #  - CUT: a control that runs past the bottom or right edge of the window outside any scroll list (unreachable);
 #  - SHORT: a scroll list squeezed below 80 pixels tall while its content is longer;
@@ -14,7 +14,8 @@ extends SceneTree
 # four-choice rewards, a full shop, trader, healer, removal, events, the end of the run): the run a player has
 # after an hour, which the plain scenarios never showed (0.37: such a run pushed the shop's Leave button off the
 # screen). "rich" gives the profile every champion at top level, three of every relic and plenty of every currency
-# before each screen. shots=<dir> saves a picture of every screen checked.
+# before each screen. shots=<dir> saves a picture of every screen checked. "look" leaves out the drags and wheel turns
+# (a look at many screens in a minute or two), "busy" adds the pages with everything switched on (src/dev/busy_scenarios.gd).
 const TouchInput = preload("res://src/ui/touch_input.gd")
 const SCENARIOS = ["menu", "field_guide", "field_guide_new", "feature_card", "feature_card_battle", "feature_card_camp", "feature_card_modes", "home_fresh", "create", "notices", "champions", "champion_gameplan", "showroom", "showroom_max", "champion_record", "relic_picker", "level_rewards", "ultimate_grows", "roster", "roster2", "roster3",
 	"roster_stars", "astra_roster", "astra_stars", "constellation", "constellation_locked", "quests", "quests_features", "cosmetics", "cosmetics_pets", "treasure_vault", "weekly_cache", "adventures", "adventures2",
@@ -45,6 +46,7 @@ const HEAVY = ["heavy_map", "heavy_card", "heavy_power", "heavy_relic", "heavy_i
 var ui
 var shots = ""
 var rich = false
+var look = false
 var frames = 0
 var view = Vector2i(1280, 800)
 var touch = false
@@ -67,8 +69,12 @@ func _initialize():
 			touch = true
 		elif a == "heavy":
 			rest.append_array(HEAVY)
+		elif a == "busy":
+			rest.append_array(load("res://src/dev/busy_scenarios.gd").SCENARIOS)
 		elif a == "rich":
 			rich = true
+		elif a == "look":
+			look = true
 		elif a == "phone":   # the phone layout (Settings > Display "Layout": Phone)
 			TouchInput.force_phone = true
 			TouchInput.base_height = load("res://src/ui/settings_model.gd").PHONE_HEIGHT
@@ -473,13 +479,15 @@ func _process(_d):
 		else:
 			ui.screenshot_setup(list[at])
 		job = -2
-		wait = frames + 6
+		wait = frames + (24 if look else 6)   # a look waits for the page to settle
 		return false
 	if job == -2:
 		if shots != "":
 			root.get_texture().get_image().save_png(shots.path_join("%s.png" % list[at]))
 		settled = -1
 		analyse()
+		if look:
+			wheel_jobs = []
 		job = 0
 		return false
 	if job >= wheel_jobs.size():

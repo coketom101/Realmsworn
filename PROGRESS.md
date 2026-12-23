@@ -6083,3 +6083,13 @@ Every feature of 22-23 December was on at once, and bots played whole adventures
 - Saves of 2.6.7 load and play on, runs in progress too. A battle left half way in 2.6.7 can go on a little differently: that version kept no copy of the card numbers with the battle, and it had the dice fault above.
 - Speed on the cloud's phone renderer against 2.6.7: battles the same (67 and 64 ms; on the PC layout 52 and 53), pages open as fast (49 pages in 8.4 and 8.3 s), the living map about 10 ms slower than the plain one was, still cheaper than a battle.
 - Tests start from clean shared saves now (run_tests.gd SHARED_SAVES), so none depends on what an earlier one left. Tests: tests/suites/sweep_fixes.gd, memory_caps.gd.
+
+## Clean-up pass over every screen (2026-12-23)
+Every screen (238 set-ups) was photographed on PC, phone sideways and phone upright with everything switched on, and what crowded was joined, moved or left out. No feature was removed: what left a bar is in a hover, a tap or a long press.
+- Battle: rules that hold for the whole battle (enemy effect, night, trial, Portent, ground, a quiet alarm) share one BATTLE RULES pill with a gem each; upright it folds further into INFO. Warnings (the enemy's next move, a golden foe's last round, a loud heist) keep their own chip. The round pill hides where the table already says the round; bubbles, pets and guard bars keep clear of each other.
+- Map: one row of notes (Hunter, night, tracks, secret stops), a stop shows its most important badge and the rest in its card, notices sit over the run bar's road, the upright run bar fits its numbers. The TRAVEL card is placed from its real size (tools/stop_popup_check.gd 0 failures at 1920x1080).
+- Stop preview: name on the picture, stakes in one row of chips, night gold added into the gold chip, one line for the deck.
+- Rewards: SYNERGY, BOND UP and GILDED stand between a card's Power and Health, one above the other; item names never break inside a word.
+- World map: curses fold behind one button (the ones you chose stay visible); STRONGHOLD says what is ready in its own line.
+- Hubs: tabs that wrap share the lines evenly upright; Relic Forge materials, Gilded page, constellation currencies and the tournament table fit upright; at most two notices at a time.
+- Tests: tests/suites/clutter_cleanup.gd. Pictures with everything on: scenarios busy_* (src/dev/busy_scenarios.gd), `tools/scroll_check.gd -- <w> <h> [touch phone] look shots=<dir> busy_map busy_battle ...`.

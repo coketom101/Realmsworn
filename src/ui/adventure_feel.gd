@@ -278,19 +278,29 @@ static func stop_preview(screens, n, can_go) -> Control:
 	var banner = EnemyBanner.new()
 	banner.name = "StopEnemyArt"
 	banner.art_file = art
-	banner.custom_minimum_size = Vector2(w - 28, 190 if UITheme.phone_pages else 230)
+	# low enough that what the enemy can do shows without scrolling (clean-up 2026-12-23)
+	banner.custom_minimum_size = Vector2(w - 28, (170 if UITheme.upright else 150) if UITheme.phone_pages else 230)
 	banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	inside.add_child(banner)
 	var kind = Label.new()
 	kind.text = screens.node_label(n).to_upper()
 	UITheme.heading(kind, 13, Color("#e07a7a") if n["type"] == "boss" else UITheme.GOLD, 4, 700)
-	inside.add_child(kind)
+	var names = VBoxContainer.new()   # over the foot of the painting, which melts into the panel there
+	names.name = "StopNames"
+	names.add_theme_constant_override("separation", -2)
+	names.alignment = BoxContainer.ALIGNMENT_END
+	names.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	banner.add_child(names)
+	names.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	names.offset_left = 10
+	names.offset_right = -10
+	names.add_child(kind)
 	var title = Label.new()
 	title.name = "StopName"
 	title.text = str(n.get("name", ""))
 	UITheme.heading(title, 26, UITheme.GOLD_BRIGHT, 2, 800)
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	inside.add_child(title)
+	names.add_child(title)
 	if Gilded.is_golden(screens.run(), n):   # a golden foe (src/adventure/gilded.gd)
 		var gold = Label.new()
 		gold.name = "StopGolden"
@@ -308,18 +318,12 @@ static func stop_preview(screens, n, can_go) -> Control:
 		grudge.add_theme_font_size_override("font_size", UITheme.fs(15))
 		grudge.add_theme_color_override("font_color", Grudges.COLOR)
 		inside.add_child(grudge)
-	var spoils = RelicForge.words(RelicForge.drop_of(screens.run(), n))   # what a boss leaves for the Relic Forge
-	if spoils != "":
-		var mats = Label.new()
-		mats.name = "StopMaterials"
-		mats.text = "Drops %s for the Relic Forge." % spoils
-		mats.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		mats.add_theme_font_size_override("font_size", UITheme.fs(15))
-		mats.add_theme_color_override("font_color", UITheme.GOLD_BRIGHT)
-		inside.add_child(mats)
 	# the stakes at a glance (UI pass 55, from the engagement thread: a route choice must read before you pick it):
 	# how hard this fight is against a plain one, and what a win pays
-	var st = stakes(screens.run(), n, screens.ui.heroics_on())
+	var st = stakes(screens.run(), n, screens.ui.heroics_on()).filter(func(x): return x[1] != "BOSS FIGHT")   # (its name says so)
+	var spoils = RelicForge.words(RelicForge.drop_of(screens.run(), n))   # what a boss leaves for the Relic Forge
+	if spoils != "":
+		st.append(["stone", spoils, PAYS])
 	if not st.is_empty():
 		var srow = HFlowContainer.new()
 		srow.name = "StopStakes"
@@ -339,7 +343,7 @@ static func stop_preview(screens, n, can_go) -> Control:
 	# what the enemy plays: its style and deck at a glance (gap list #6, 2026-12-06), its style line as a quote
 	var brief = enemy_brief(screens.run(), screens.db(), n)
 	if brief["style_name"] != "" or brief["deck"]["total"] > 0:
-		inside.add_child(style_chips(brief))
+		tinted_line(inside, "StopStyleLine", deck_line(brief), UITheme.DIM, 14)
 	if brief["style_text"] != "":
 		var style = Label.new()
 		style.name = "StopStyle"
@@ -664,46 +668,19 @@ static func deck_summary(db, ids) -> Dictionary:
 		out["keywords"].append(str(db.keywords[k].get("name", k)))
 	return out
 
-# The chips under a stop's name: its style, then its deck (units, spells, average cost, main keywords).
-static func style_chips(brief) -> Control:
-	var row = HFlowContainer.new()
-	row.name = "StopStyleChips"
-	row.add_theme_constant_override("h_separation", 8)
-	row.add_theme_constant_override("v_separation", 6)
-	if brief["style_name"] != "":
-		_chip(row, brief["style_name"].to_upper(), ENEMY_RING, "StyleChip")
+# How the enemy plays, in one quiet line (clean-up 2026-12-23: it was a second row of chips under the stakes):
+# "Control deck: 11 units, 6 spells, 3 other, average cost 2.2. Attune, Fated."
+static func deck_line(brief) -> String:
 	var d = brief["deck"]
+	var out = (str(brief["style_name"]) + " deck") if brief["style_name"] != "" else "Their deck"
 	if d["total"] > 0:
 		var bits = ["%d units" % d["units"], "%d spells" % d["spells"]]
 		if d["other"] > 0:
 			bits.append("%d other" % d["other"])
-		_chip(row, ", ".join(PackedStringArray(bits)), UITheme.GOLD, "DeckChip")
-		_chip(row, "Avg cost %s" % str(d["avg_cost"]), UITheme.GOLD, "CostChip")
-		for k in d["keywords"]:
-			_chip(row, k, UITheme.DIM, "KeywordChip")
-	return row
-
-static func _chip(row, text, colour, chip_name):
-	var p = PanelContainer.new()
-	p.name = chip_name
-	var sb = StyleBoxFlat.new()
-	sb.bg_color = Color(0.02, 0.04, 0.12, 0.75)
-	sb.border_color = Color(colour, 0.75)
-	sb.set_border_width_all(1)
-	sb.set_corner_radius_all(10)
-	sb.content_margin_left = 9
-	sb.content_margin_right = 9
-	sb.content_margin_top = 2
-	sb.content_margin_bottom = 2
-	p.add_theme_stylebox_override("panel", sb)
-	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_child(p)
-	var l = Label.new()
-	l.text = text
-	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	l.add_theme_font_size_override("font_size", UITheme.fs(13))
-	l.add_theme_color_override("font_color", colour.lerp(Color.WHITE, 0.25))
-	p.add_child(l)
+		out += ": %s, average cost %s" % [", ".join(PackedStringArray(bits)), str(d["avg_cost"])]
+	if not d["keywords"].is_empty():
+		out += ". " + ", ".join(PackedStringArray(d["keywords"]))
+	return out + "."
 
 # What a battle stop puts at stake, as [icon kind, words, colour]: first the risk (elites and bosses fight harder
 # than a plain battle), then each thing a win pays from the stop's reward chain (gold, powers, relics, cards...),
@@ -727,9 +704,11 @@ static func stakes(run, n, heroic = false) -> Array:
 		if run != null and run.is_scouted(n):
 			out.append(["heart", "SCOUTED: %d%% LESS HEALTH" % run.SCOUT_PERCENT, PAYS])
 	var r = n.get("reward", {})
-	if typeof(r) == TYPE_DICTIONARY and r.has("gold"):
-		out.append(["coin", "%d gold" % int(r["gold"]), PAYS])
-	out.append_array(NightUI.pay_stakes(run, n, PAYS))
+	var gold = int(r["gold"]) if typeof(r) == TYPE_DICTIONARY and r.has("gold") else 0
+	var at_night = NightUI.pay_stakes(run, n, PAYS, gold)
+	if gold > 0 and at_night.is_empty():
+		out.append(["coin", "%d gold" % gold, PAYS])
+	out.append_array(at_night)
 	if not Giants.of_enemy(n.get("enemy")).is_empty():
 		out.append(["coin", "+%d gold per part" % int(Giants.numbers().get("gold", 0)), PAYS])
 	var step = r

@@ -118,10 +118,14 @@ func _place():
 
 # The spot for a pet among `solid` rectangles: the first side in `sides` that fits the bottom-right corner.
 static func pick_spot(solid: Array, view: Vector2, sides: Array) -> Variant:
-	for s in sides:
-		var r = FreeSpot.find(solid, FreeSpot.bottom_right(view), s, 6.0, 6.0, true)
-		if r != null:
-			return r
+	var places = [FreeSpot.bottom_right(view)]
+	if view.y > view.x:   # upright that corner holds the dial and your Ultimate: anywhere free on the right (it stood on the enemy's deck)
+		places.append(Rect2(view.x * 0.34, view.y * 0.03, view.x * 0.66 - 4.0, view.y * 0.97 - 4.0))
+	for place in places:
+		for s in sides:
+			var r = FreeSpot.find(solid, place, s, 6.0, 6.0, true)
+			if r != null:
+				return r
 	return null
 
 # Under the Auto pass switch in the right column (before 2026-12-08), kept on the screen.

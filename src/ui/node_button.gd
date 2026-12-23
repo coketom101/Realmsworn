@@ -23,7 +23,11 @@ const PORTENT_COLOUR = Color("#7fd6ff")
 var ground = []   # the badge of a living battlefield, in the same place: what its lanes do ("fire", "ice", "flood")
 var portent = false   # a blue badge on the lower right: this battle has a portent, a rule both sides play under
 var mission = null   # a Color: a flag in it on the lower right: this battle has a mission (src/adventure/missions.gd), never a portent
-var tier = ""   # "rare" or "epic": a stop tier gem on the lower left of the orb (src/adventure/wayfarers.gd)
+# An adventure stop (clean-up 2026-12-23): up to five badges and three lines of words crowded round one orb. A stop you
+# can enter, or are pointing at, shows them all; one further on keeps its name and the one badge that matters most,
+# and a finished one only its name. (Its details list the rest on hover, a hold or a press.)
+var map_stop = false
+var tier = ""   # "rare" or "epic": a stop tier star on the lower left of the orb (src/adventure/wayfarers.gd)
 const TIER_COLORS = {"rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0)}
 # What kind of stop it is at a glance (UI overhaul part 3): the ring and the sign of a stop you can't enter yet carry
 # its kind's colour. Open stops stay gold.
@@ -39,6 +43,7 @@ const GIANT_COLOR = Color("#ff9a5a")
 var tracks = false   # fresh tracks of the monster you are after (src/progression/bounties.gd): a green paw at its left
 var claimed = false   # the road rival took this stop (src/adventure/road_rival.gd): a blue pennant on the orb
 const CLAIMED_COLOR = Color("#4f7dff")
+var caption_shift = 0.0     # how far the words move sideways from under the orb (another orb stands in their way)
 var caption_above = false   # the caption goes over the orb (stars in the upper half of the constellation)
 var asleep = Color(0.6, 0.6, 0.68)   # the light on the picture while locked (the constellation's stars are darker)
 var selected = false        # a white ring: the star whose details are showing
@@ -72,6 +77,16 @@ func center():
 		return Vector2(size.x / 2, size.y - radius - 6)
 	return Vector2(size.x / 2, radius + 6)
 
+# Which of its badges and words it shows now: {"tracks", "twist", "mark", "tier", "sub": bool}.
+func shows(hot: bool) -> Dictionary:
+	if not map_stop or hot or state in ["open", "current"]:
+		return {"tracks": tracks, "twist": true, "mark": mark != "", "tier": tier != "", "sub": sub != ""}
+	if state == "done":
+		return {"tracks": false, "twist": false, "mark": false, "tier": false, "sub": false}
+	var twist = portent or monster or mission != null or not ground.is_empty()
+	return {"tracks": tracks, "twist": twist and not tracks, "mark": mark != "" and not tracks and not twist,
+		"tier": tier != "" and not tracks and not twist and mark == "", "sub": sub != "" and picture != null}
+
 func _ready():
 	set_process(state == "open")
 
@@ -84,6 +99,7 @@ func _draw():
 	var c = center()
 	var r = radius
 	var hot = is_hovered()
+	var show = shows(hot)
 	var gold = UITheme.GOLD
 	var wave = 0.5 + 0.5 * sin(pulse * PI)
 	var ring = Color("#3a4677")
@@ -150,7 +166,7 @@ func _draw():
 			draw_line(cat + Vector2(x - 2.0, -5.0), cat + Vector2(x + 2.0, 5.0), Color(GRUDGE_COLOR, a), 1.6, true)
 	if picture == null:
 		_glyph(c, r * 0.5, ink)
-	if tracks:
+	if show["tracks"]:
 		var paw = c - Vector2(r + 3.0, 0)
 		draw_circle(paw, 11.0, Color("#0c1a0c"), true, -1.0, true)
 		draw_arc(paw, 11.0, 0, TAU, 24, Color(BountyUI.GREEN, 0.9), 1.5, true)
@@ -160,13 +176,14 @@ func _draw():
 		var top = foot - Vector2(0, r * 0.95)
 		draw_line(foot, top, Color("#dfe6ff"), 2.0, true)
 		draw_colored_polygon(PackedVector2Array([top, top + Vector2(r * 0.85, r * 0.26), top + Vector2(0, r * 0.52)]), CLAIMED_COLOR)
-	if TIER_COLORS.has(tier):
+	if show["tier"] and TIER_COLORS.has(tier):   # a four-pointed star (its gem looked like the enemy effect's rune)
 		var gat = c + Vector2(-r * 0.72, r * 0.62)
-		var g = 6.5 if tier == "epic" else 5.5
-		var gem = PackedVector2Array([gat + Vector2(0, -g), gat + Vector2(g * 0.8, 0), gat + Vector2(0, g), gat + Vector2(-g * 0.8, 0)])
-		draw_colored_polygon(gem, Color(TIER_COLORS[tier], 0.95 if state != "locked" else 0.6))
-		gem.append(gem[0])
-		draw_polyline(gem, Color(1, 1, 1, 0.8), 1.0, true)
+		var g = 8.0 if tier == "epic" else 7.0
+		var star = PackedVector2Array()
+		for k in range(8):
+			star.append(gat + Vector2.from_angle(-PI * 0.5 + TAU * k / 8.0) * (g if k % 2 == 0 else g * 0.42))
+		draw_circle(gat, g + 1.5, Color(0.03, 0.04, 0.1, 0.85), true, -1.0, true)
+		draw_colored_polygon(star, Color(TIER_COLORS[tier].lightened(0.2), 0.95 if state != "locked" else 0.75))
 	if trial != "":
 		var tat = c + Vector2(-r * 0.72, -r * 0.72)
 		var td = 7.0
@@ -175,7 +192,7 @@ func _draw():
 		badge.append(badge[0])
 		draw_polyline(badge, Color("#ffb85a"), 1.5, true)
 		_text_center(get_theme_default_font(), "!", tat + Vector2(0, 4), 10, Color("#1a0e04") if trial == "taken" else Color("#ffb85a"), false)
-	if portent:
+	if portent and show["twist"]:
 		var pat = c + Vector2(r * 0.72, r * 0.62)   # lower right (upper right is the stop effect rune)
 		var pd = 7.0
 		var pb = PackedVector2Array([pat + Vector2(0, -pd), pat + Vector2(pd, 0), pat + Vector2(0, pd), pat + Vector2(-pd, 0)])
@@ -183,18 +200,18 @@ func _draw():
 		pb.append(pb[0])
 		draw_polyline(pb, PORTENT_COLOUR, 1.5, true)
 		draw_circle(pat, 2.4, PORTENT_COLOUR)
-	elif not ground.is_empty():   # three upright lanes, in the colours of what they do
+	elif not ground.is_empty() and show["twist"]:   # three upright lanes, in the colours of what they do
 		var gat = c + Vector2(r * 0.72, r * 0.62)
 		draw_circle(gat, 9.0, Color("#0d1020"))
 		draw_arc(gat, 9.0, 0, TAU, 20, Color(BattlefieldView.COLOURS[ground[0]], 0.9), 1.5, true)
 		for i in range(3):
 			draw_rect(Rect2(gat + Vector2(-5.5 + i * 4.0, -4.5), Vector2(3.0, 9.0)), BattlefieldView.COLOURS[ground[i % ground.size()]])
-	elif monster:   # a wild monster joins this fight: three green slashes
+	elif monster and show["twist"]:   # a wild monster joins this fight: three green slashes
 		var mat = c + Vector2(r * 0.72, r * 0.62)
 		draw_circle(mat, 9.0, Color("#0b1a10"))
 		draw_arc(mat, 9.0, 0, TAU, 20, Color(MonsterUI.COLOUR, 0.9), 1.5, true)
 		MonsterUI.Kit.claw(self, mat, 6.5, MonsterUI.COLOUR)
-	if mission != null:
+	if mission != null and show["twist"]:
 		var mat = c + Vector2(r * 0.76, r * 0.62)
 		draw_circle(mat, 9.5, Color("#10122a"))
 		draw_arc(mat, 9.5, 0, TAU, 28, mission, 1.5, true)
@@ -212,18 +229,25 @@ func _draw():
 	if caption_above:
 		cap_y = c.y - r - (22 if sub != "" else 9)
 		sub_y = c.y - r - 9
-	_text_center(font, caption.to_upper(), Vector2(c.x, cap_y), fs, col)
-	if sub != "":
-		_text_center(get_theme_default_font(), sub, Vector2(c.x, sub_y), 11, Color(UITheme.DIM, 0.9 if state != "locked" else 0.75))
-	if mark != "":
+	_text_center(font, caption.to_upper(), Vector2(c.x + caption_shift, cap_y), fs, col)
+	if show["sub"]:
+		_text_center(get_theme_default_font(), sub, Vector2(c.x + caption_shift, sub_y), 11, Color(UITheme.DIM, 0.9 if state != "locked" else 0.75))
+	if show["mark"]:
 		var at = c + Vector2(r * 0.72, -r * 0.72)
 		var d = 6.0
 		var rune = PackedVector2Array([at + Vector2(0, -d), at + Vector2(d, 0), at + Vector2(0, d), at + Vector2(-d, 0)])
 		draw_colored_polygon(rune, Color("#2a1440"))
 		rune.append(rune[0])
 		draw_polyline(rune, MARK_COLOR, 1.5, true)
+		if map_stop and state == "locked" and not hot:
+			return   # the rune says there is one; its name waits until you point at it
 		_text_center(get_theme_default_font(), mark, Vector2(c.x, c.y + r + (43 if sub != "" else 30) + (4 if giant else 0)), 10,
 			Color(MARK_COLOR, 0.95 if state != "locked" else 0.65))
+
+# How wide the words under (or over) the orb are, with their plate.
+func words_width() -> float:
+	var w = UITheme.ui_font(600, 1).get_string_size(caption.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x
+	return max(w, get_theme_default_font().get_string_size(sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x) + 10.0
 
 # The picture cut to a disc (a polygon with UVs, so no shader or clipping node), dimmed while locked.
 func _picture_disc(c, r):

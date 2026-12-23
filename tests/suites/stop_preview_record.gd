@@ -66,7 +66,8 @@ func test_preview_draws_enemy_powers_and_style():
 		check(str(r.find_child("PowerText", true, false).text) != "", "and its full words")
 	if not want.is_empty():
 		check(brief["powers"].any(func(p): return p["art_file"] != ""), "painted enemy power icons are found")
-	check(pv.find_child("DeckChip", true, false) != null, "the deck's units and spells show as a chip")
+	var deck_words = pv.find_child("StopStyleLine", true, false)   # one quiet line since the clean-up pass (2026-12-23)
+	check(deck_words != null and "%d units, %d spells" % [brief["deck"]["units"], brief["deck"]["spells"]] in deck_words.text, "the deck's units and spells show in one line")
 	var details = str(pv.find_child("StopDetails", true, false).text)
 	check(not details.contains("Enemy power:") and not details.contains("Enemy effect:"), "the words list no longer repeats the powers")
 	check(details.contains("Nexus"), "but still says the Nexus")

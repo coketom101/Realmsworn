@@ -32,7 +32,7 @@ func test_battle_top_bar_fits_a_1280_screen():
 	ui.battle_name = "A battle with a very long name that goes on and on"
 	ui._refresh()
 	var rest = _named(ui, "BarRest")
-	check(rest != null and _named(rest, "EffectChip") != null, "the enemy effect chip sits in the clipped part of the bar")
+	check(rest != null and (_named(rest, "EffectChip") != null or _named(rest, "RulesPill") != null), "the enemy effect chip sits in the clipped part of the bar")
 	if rest != null:
 		var bar = rest.get_parent()
 		check(bar.get_combined_minimum_size().x <= ui._content_w(), "the bar fits the screen: %d" % bar.get_combined_minimum_size().x)

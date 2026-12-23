@@ -949,7 +949,9 @@ func _show_bubble(overlay, bubble: Dictionary, side: int, now):
 		if ui.table_parts.has("line"):
 			b.avoid.append(ui.table_parts["line"].round_rect)
 		b.avoid.append_array([ui.monster_widget, ui.mission_widget, ui.pass_ring_widget, ui.prompt_label])
-		b.avoid.append_array(ui.ult_widgets + [ui.giant_widgets.get("row")])
+		b.avoid.append_array(ui.ult_widgets)
+		if ui.giant_widgets.has("row"):   # the row itself is as big as the screen
+			b.avoid.append_array(ui.giant_widgets["row"].plates)
 		var bar = ui.battle_bar
 		if bar != null and is_instance_valid(bar):
 			b.avoid.append_array(bar.find_children("*", "Button", true, false))

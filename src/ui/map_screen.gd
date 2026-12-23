@@ -21,6 +21,8 @@ const RivalUI = preload("res://src/ui/rival_ui.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
 const MapFog = preload("res://src/adventure/map_fog.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
+const MapLand = preload("res://src/ui/map_land.gd")
+const MapMovers = preload("res://src/ui/map_movers.gd")
 const MapPan = preload("res://src/ui/map_pan.gd")
 const MapView = preload("res://src/ui/map_view.gd")
 const Journey = preload("res://src/ui/drama/journey.gd")
@@ -138,7 +140,7 @@ func show_map():
 		pan.foot_cover = 130.0   # ...and "you are here" opens in the middle of the part above it
 	pan.zoom = clamp(ui.map_zoom if ui.map_zoom > 0.0 else host.auto_map_zoom(extent, dir), MapPan.ZOOM_MIN, MapPan.ZOOM_MAX)
 	pan.set_content(view, extent)
-	NightUI.add_sky(host.run(), pan, nodes, centers, dir)
+	var night_sky = NightUI.add_sky(host.run(), pan, nodes, centers, dir)
 	pan.zoom_changed = func(z): ui.map_zoom = z
 	# "You are here": the middle of where you stand and the stops you can go to next. The map opens there; after a
 	# stop it starts where the last map was and glides over, and Back to me returns there after looking around.
@@ -181,6 +183,7 @@ func show_map():
 	Journey.weather(pan, hash(host.run().state.get("seed", 0)), _land(), Journey.far(nodes, str(host.run().state.get("position", ""))))
 	var gone = host.run().state.get("rival", {}).get("gone", {})
 	var fog = MapFog.fogged(host.run().adventure(), host.run().state) if ui.has_method("map_fog_on") and ui.map_fog_on() else {}
+	_lay_land(pan, view, nodes, centers, extent, dir, fog, night_sky)
 	for n in nodes:
 		var state = "open" if open.has(n["id"]) else ("done" if done.has(n["id"]) else "locked")
 		if fog.has(str(n["id"])) and state == "locked":   # map fog: too far ahead to see
@@ -293,6 +296,22 @@ func show_map():
 	host._map_hud(pan)
 	view.queue_redraw()
 	ui.render_count += 1
+
+# The painted land under the roads (src/ui/map_land.gd). The map keeps its plain look without it.
+func _lay_land(pan, view, nodes, centers, extent, dir, fog, night_sky):
+	if not SettingsModel.value(ui.profile.get("settings", {}), "living_map"):
+		return
+	var state = host.run().state
+	var key = absi(hash(state.get("seed", 0))) % 99991 + int(state.get("floor", 1)) * 101
+	var land = MapLand.add(ui, pan, {"slug": MapLand.land_of(_land(), key), "nodes": nodes, "centers": centers, "extent": extent, "dir": dir, "key": key,
+		"roads": view.lines.map(func(l): return [l[0], l[1]]), "hidden": fog, "haunts": MapMovers.haunts(host.run(), nodes, centers, fog),
+		"night": DayNight.now(host.run()), "dark": state.has("dark"), "margins": ui.edge_margins})
+	if land == null:
+		return
+	view.on_land = true
+	land.sky = night_sky
+	if land.built() and night_sky != null:
+		land.take_sky()
 
 # The chip of whoever is on this road with you: the Hunter behind you or the rival ahead (never both). A heist has
 # neither: there it is the alarm.

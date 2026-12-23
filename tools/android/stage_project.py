@@ -84,6 +84,7 @@ MOBILE_WIDTH["heists"] = 320   # twelve pieces of loot (tools/art/heist_art.py)
 MOBILE_WIDTH["dark"] = 768     # the world map's places in the Dark, dimmed behind a page or a battle (tools/art/dark_art.py)
 MOBILE_WIDTH["keepsakes"] = 672 # strips of three small things, as big as in git (tools/art/keepsake_art.py)
 MOBILE_WIDTH["stronghold"] = 1152 # the keep and its three rooms (tools/art/stronghold_art.py)
+MOBILE_WIDTH["map_land"] = 2048 # the adventure map's horizons (2910 wide in git); its grounds and sheets of things are smaller and stay as they are (tools/art/map_land.py)
 WEBP_QUALITY = 50          # Godot's lossy import quality is WEBP_QUALITY / 100; Pillow's quality for the plain pack files
 WEBP_METHOD = 6            # libwebp's effort for the plain pack files (6 = smallest file at the same quality)
 PACK_IMAGE_LIMIT = 640

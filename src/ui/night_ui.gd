@@ -82,22 +82,24 @@ class NightSky extends Control:
 	var bands = []
 	var up = false
 	var pan = null
+	var origin = Vector2.ZERO   # where the map's window begins in this control (the living map lays the night over the whole page)
+	var edge = EDGE
 
 	# along: distance along the road, across: the other way (both in the window)
 	func _p(along: float, across: float) -> Vector2:
 		return Vector2(across, along) if up else Vector2(along, across)
 
 	# How much of the night shows `at` pixels into a window `wide` pixels wide.
-	static func _edge(at: float, wide: float) -> float:
-		return clampf(min(at, wide - at) / minf(EDGE, wide / 3.0), 0.0, 1.0)
+	static func _edge(at: float, wide: float, thin: float) -> float:
+		return clampf(min(at, wide - at) / minf(thin, wide / 3.0), 0.0, 1.0) if thin > 0.0 else 1.0
 
 	# One strip of sky from `a` to `b` along the road, cut where the window's edges begin to thin it.
 	func _strip(a: float, b: float, ca: Color, cb: Color):
 		var long = size.y if up else size.x
 		var wide = size.x if up else size.y
-		var rows = [0.0, minf(EDGE, wide / 3.0), wide - minf(EDGE, wide / 3.0), wide]
+		var rows = [0.0, minf(edge, wide / 3.0), wide - minf(edge, wide / 3.0), wide]
 		var cuts = [a, b]
-		for c in [0.0, minf(EDGE, long / 3.0), long - minf(EDGE, long / 3.0), long]:
+		for c in [0.0, minf(edge, long / 3.0), long - minf(edge, long / 3.0), long]:
 			if (c - a) * (c - b) < 0.0:
 				cuts.append(c)
 		cuts.sort()
@@ -106,21 +108,21 @@ class NightSky extends Control:
 				continue
 			var c0 = ca.lerp(cb, (cuts[k] - a) / (b - a))
 			var c1 = ca.lerp(cb, (cuts[k + 1] - a) / (b - a))
-			c0.a *= _edge(cuts[k], long)
-			c1.a *= _edge(cuts[k + 1], long)
+			c0.a *= _edge(cuts[k], long, edge)
+			c1.a *= _edge(cuts[k + 1], long, edge)
 			for i in range(3):
-				var e0 = _edge(rows[i], wide)
-				var e1 = _edge(rows[i + 1], wide)
+				var e0 = _edge(rows[i], wide, edge)
+				var e1 = _edge(rows[i + 1], wide, edge)
 				draw_polygon(PackedVector2Array([_p(cuts[k], rows[i]), _p(cuts[k + 1], rows[i]), _p(cuts[k + 1], rows[i + 1]), _p(cuts[k], rows[i + 1])]),
 					PackedColorArray([Color(c0, c0.a * e0), Color(c1, c1.a * e0), Color(c1, c1.a * e1), Color(c0, c0.a * e1)]))
 
 	func _draw():
 		var night = Color(DEEP, 0.6)
-		var from = pan.offset + pan.lead()
-		var origin = from.y if up else from.x
+		var from = origin + pan.offset + pan.lead()
+		var start = from.y if up else from.x
 		for band in bands:
-			var a = origin + band["from"] * pan.zoom
-			var b = origin + band["to"] * pan.zoom
+			var a = start + band["from"] * pan.zoom
+			var b = start + band["to"] * pan.zoom
 			var soft = band["step"] * SOFT * pan.zoom
 			_strip(a - soft, a, Color(DUSK, 0.0), Color(DUSK, 0.34))
 			_strip(a, a + soft, Color(DUSK, 0.34), night)

@@ -1,0 +1,1034 @@
+{
+ "about": "Expeditions, written by tools/expeditions.py; do not edit by hand.",
+ "numbers": {
+  "offers": 5,
+  "board_hours": 12,
+  "hurry_hours": 3,
+  "slots": [
+   0,
+   3,
+   12
+  ],
+  "min_champions": 3,
+  "journal_max": 40,
+  "first_trip": {
+   "gemstones": 10
+  },
+  "relic_percent": {
+   "hard": 0,
+   "good": 12,
+   "great": 40
+  },
+  "keepsake_percent": {
+   "hard": 10,
+   "good": 40,
+   "great": 100
+  },
+  "set_reward": {
+   "gemstones": 60,
+   "stardust": 90,
+   "wild_fragments": 8
+  },
+  "loot_percent": {
+   "hard": 50,
+   "good": 100,
+   "great": 150
+  }
+ },
+ "lengths": {
+  "short": {
+   "name": "Short",
+   "hours": 2,
+   "units": 6,
+   "xp": 120,
+   "level": 4,
+   "size": 1
+  },
+  "medium": {
+   "name": "Long",
+   "hours": 6,
+   "units": 14,
+   "xp": 300,
+   "level": 12,
+   "size": 2
+  },
+  "long": {
+   "name": "Far",
+   "hours": 12,
+   "units": 24,
+   "xp": 550,
+   "level": 20,
+   "size": 3
+  }
+ },
+ "milestones": [
+  [
+   5,
+   {
+    "gemstones": 30
+   }
+  ],
+  [
+   10,
+   {
+    "gemstones": 40,
+    "stardust": 60
+   }
+  ],
+  [
+   25,
+   {
+    "wild_fragments": 15,
+    "gemstones": 60
+   }
+  ],
+  [
+   50,
+   {
+    "star_crystals": 2,
+    "gemstones": 80
+   }
+  ],
+  [
+   100,
+   {
+    "nova_crystals": 1,
+    "gemstones": 120
+   }
+  ],
+  [
+   150,
+   {
+    "nova_crystals": 1,
+    "wild_fragments": 30
+   }
+  ],
+  [
+   200,
+   {
+    "nova_crystals": 2,
+    "stardust": 200
+   }
+  ],
+  [
+   287,
+   {
+    "nova_crystals": 3,
+    "gemstones": 300
+   }
+  ]
+ ],
+ "kinds": {
+  "scout": {
+   "names": [
+    "Scout the passes",
+    "Draw a better map"
+   ],
+   "wants": [
+    "theme:evasion",
+    "style:tempo",
+    "style:aggro",
+    "theme:swarm"
+   ],
+   "loot": {
+    "gemstones": 0.7,
+    "stardust": 0.7,
+    "fragments": 0.3
+   },
+   "hook": "The old map of {place} ends in a blank corner. Someone has to go and look.",
+   "hard": [
+    "{a} found the blank corner and spent a cold night in it. Half a map is still more than none.",
+    "Fog sat on {place} the whole way. {a} drew what could be seen, which was mostly fog."
+   ],
+   "good": [
+    "{a} walked every path twice and drew them once. The blank corner has a river in it.",
+    "{a} came back with mud to the knee and a map good enough to frame.",
+    "There was a pass nobody had written down. {a} has named it already and will not say what."
+   ],
+   "great": [
+    "{a} followed a goat over a ridge and found a valley no map has ever shown.",
+    "{a} drew the whole of {place} in three days. The mapmakers have asked for lessons."
+   ]
+  },
+  "hunt": {
+   "names": [
+    "Hunt the night beast",
+    "Follow the big tracks"
+   ],
+   "wants": [
+    "theme:removal",
+    "style:aggro",
+    "style:control",
+    "theme:growth"
+   ],
+   "loot": {
+    "gemstones": 1.0,
+    "stardust": 0.5,
+    "fragments": 0.2
+   },
+   "hook": "Something large walks around {place} at night, and it has stopped being shy.",
+   "hard": [
+    "{a} met the beast. The beast won on points, but it has moved to another valley.",
+    "It was larger than the tracks. {a} is fine. The cloak is not."
+   ],
+   "good": [
+    "Two nights of waiting, one short fight. {a} says the waiting was worse.",
+    "{a} drove it off before breakfast, and the farmers of {place} insisted on the breakfast.",
+    "The beast turned out to be guarding a hoard. {a} left it a little."
+   ],
+   "great": [
+    "{a} did not fight it at all. They share a fire now, and it carried the loot home.",
+    "One blow. {a} is trying not to talk about it, and failing."
+   ]
+  },
+  "ruin": {
+   "names": [
+    "Search a fallen hall",
+    "Open the lower doors"
+   ],
+   "wants": [
+    "theme:engine",
+    "style:combo",
+    "theme:evasion",
+    "style:ramp"
+   ],
+   "loot": {
+    "stardust": 0.9,
+    "gemstones": 0.5,
+    "fragments": 0.2
+   },
+   "relic": true,
+   "hook": "A wall came down near {place} and there are stairs behind it.",
+   "hard": [
+    "The third door closed again behind {a}. Getting out took longer than getting in.",
+    "Somebody had been there first. {a} brought back what they had dropped."
+   ],
+   "good": [
+    "{a} read the warnings, stepped over the wires, and filled a sack.",
+    "Four rooms of dust, one room of gold. {a} remembers only the last.",
+    "{a} says the statues moved. {a} also says they were very polite."
+   ],
+   "great": [
+    "{a} opened the last door, the one with no handle. Nobody has asked how.",
+    "Under the hall lay another hall. {a} was the first to stand in it for a thousand years."
+   ]
+  },
+  "guard": {
+   "names": [
+    "Guard the caravan",
+    "See the wagons through"
+   ],
+   "wants": [
+    "theme:defence",
+    "style:midrange",
+    "style:control",
+    "theme:growth"
+   ],
+   "loot": {
+    "stardust": 1.4,
+    "gemstones": 0.3,
+    "fragments": 0.2
+   },
+   "hook": "Nine wagons must cross {place}, and the last nine did not.",
+   "hard": [
+    "Seven of the nine arrived. {a} counts the two every night.",
+    "Bandits came twice. {a} stood both times, and is still finding splinters."
+   ],
+   "good": [
+    "All nine wagons, all nine drivers. {a} slept for a day.",
+    "The bandits saw who was walking at the front, and went home.",
+    "{a} guarded the wagons and won most of the drivers' coin at dice."
+   ],
+   "great": [
+    "The bandits asked {a} for work. There are eleven wagons now.",
+    "Not one scratch on one wheel. The merchants of {place} sing about {a}, badly."
+   ]
+  },
+  "rescue": {
+   "names": [
+    "Find the lost",
+    "Bring them home"
+   ],
+   "wants": [
+    "theme:growth",
+    "theme:defence",
+    "style:midrange",
+    "style:tempo"
+   ],
+   "loot": {
+    "wild_fragments": 0.4,
+    "gemstones": 0.4,
+    "stardust": 0.4
+   },
+   "hook": "Three pilgrims went into {place} and only their dog came out.",
+   "hard": [
+    "{a} found two of the three. The third had found an inn.",
+    "They were hard to find and harder to move. {a} carried one of them most of the way."
+   ],
+   "good": [
+    "The dog led, {a} followed. All three are home and arguing about whose fault it was.",
+    "{a} heard them singing to keep warm, and joined in before knocking.",
+    "Everyone home by dusk. The dog has decided to stay with {a}."
+   ],
+   "great": [
+    "{a} brought back three pilgrims, and four more nobody had known were missing.",
+    "The lost had founded a small village. {a} is an honorary citizen."
+   ]
+  },
+  "trade": {
+   "names": [
+    "Barter at the far market",
+    "Sell the old silver"
+   ],
+   "wants": [
+    "style:combo",
+    "style:tempo",
+    "theme:engine",
+    "style:midrange"
+   ],
+   "loot": {
+    "gemstones": 1.4,
+    "stardust": 0.2,
+    "fragments": 0.2
+   },
+   "hook": "The market at {place} opens for one night, and it buys things no one else will.",
+   "hard": [
+    "{a} was sold a map to the market while standing in it.",
+    "Prices were bad and the soup was worse. {a} came home with a little and a cough."
+   ],
+   "good": [
+    "{a} sold a cracked helmet as a rare bowl. The buyer has eaten from it since.",
+    "{a} walked away three times. The third time they ran after.",
+    "One night, forty stalls, no sleep. {a} made a fair profit."
+   ],
+   "great": [
+    "{a} traded a button up to a ruby in eleven steps, and has written them all down.",
+    "The market of {place} closed early. {a} had bought it."
+   ]
+  },
+  "study": {
+   "names": [
+    "Read the sealed library",
+    "Copy the old songs"
+   ],
+   "wants": [
+    "theme:spells",
+    "style:control",
+    "theme:engine",
+    "style:combo"
+   ],
+   "loot": {
+    "stardust": 0.6,
+    "fragments": 0.6
+   },
+   "xp_percent": 170,
+   "hook": "There is a library in {place} that lends its books only to people it likes.",
+   "hard": [
+    "The library did not like {a}. It allowed one shelf, and watched.",
+    "{a} read for three days in a language that turned out to be a list of fines."
+   ],
+   "good": [
+    "{a} finished eleven books and is quoting all of them.",
+    "Somewhere in the ninth volume {a} stopped, went quiet, and began to take notes.",
+    "The librarian let {a} stay past closing. That has happened twice in history."
+   ],
+   "great": [
+    "The library has given {a} a key. It has never done that.",
+    "{a} found the missing last page folded inside another book, and read it aloud. Things changed."
+   ]
+  },
+  "tomb": {
+   "names": [
+    "Settle a restless tomb",
+    "Sit with the dead"
+   ],
+   "wants": [
+    "theme:death",
+    "theme:sacrifice",
+    "style:control",
+    "theme:removal"
+   ],
+   "loot": {
+    "stardust": 0.8,
+    "gemstones": 0.6,
+    "star": 1
+   },
+   "hook": "The dead of {place} have started knocking from the inside.",
+   "hard": [
+    "{a} asked them to stop. They asked {a} to leave. Both sides gave a little.",
+    "One of them followed {a} halfway home before it lost interest."
+   ],
+   "good": [
+    "They only wanted the door oiled. {a} did it, and was paid in old silver.",
+    "{a} listened to all of them, one after another, until the knocking stopped.",
+    "{a} read the names aloud. It had been a long time since anyone had."
+   ],
+   "great": [
+    "The dead of {place} got up, bowed to {a}, and lay down again for good.",
+    "{a} played cards with a king four centuries dead, and won his ring."
+   ]
+  },
+  "festival": {
+   "names": [
+    "Open the harvest feast",
+    "Win the village games"
+   ],
+   "wants": [
+    "theme:swarm",
+    "theme:growth",
+    "style:aggro",
+    "style:midrange"
+   ],
+   "loot": {
+    "gemstones": 0.6,
+    "stardust": 0.6,
+    "fragments": 0.4
+   },
+   "hook": "{place} holds its games this week, and the home side has asked for help.",
+   "hard": [
+    "{a} came ninth. There were nine.",
+    "{a} was beaten in the final by somebody's grandmother."
+   ],
+   "good": [
+    "{a} took the log race, the pie race and very nearly the horse race.",
+    "{a} danced until the band gave up, and was given the band's hat.",
+    "The feast lasted two days longer than planned. {a} is why."
+   ],
+   "great": [
+    "{a} won everything, then gave the prizes to the children of {place}.",
+    "They have named next year's games after {a}."
+   ]
+  },
+  "forge": {
+   "names": [
+    "Carry ore to the master",
+    "Work a week at the forge"
+   ],
+   "wants": [
+    "theme:equipment",
+    "style:ramp",
+    "theme:defence",
+    "style:midrange"
+   ],
+   "loot": {
+    "stardust": 1.0,
+    "wild_fragments": 0.2,
+    "gemstones": 0.3
+   },
+   "hook": "A master smith near {place} needs strong arms, and does not say please.",
+   "hard": [
+    "{a} was told, at length, how not to hold a hammer.",
+    "The ore was heavier than promised and the pay was lighter."
+   ],
+   "good": [
+    "{a} worked the bellows for a week and can still hear them.",
+    "The smith said \"not bad\". Those who know the smith fell silent.",
+    "{a} carried twelve loads up the mountain, and was paid for thirteen."
+   ],
+   "great": [
+    "The smith put {a}'s mark beside the master's own. That blade will outlive us all.",
+    "{a} fixed the great bellows with a boot and a spoon. The smith wept."
+   ]
+  },
+  "storm": {
+   "names": [
+    "Chase the wild storm",
+    "Catch falling stars"
+   ],
+   "wants": [
+    "style:ramp",
+    "theme:spells",
+    "theme:growth",
+    "style:combo"
+   ],
+   "loot": {
+    "stardust": 1.6,
+    "fragments": 0.2
+   },
+   "hook": "A storm has hung over {place} for nine days, and it is raining stardust.",
+   "hard": [
+    "The storm moved whenever {a} did. It may have been doing it on purpose.",
+    "{a} was struck twice, and swears the second one apologised."
+   ],
+   "good": [
+    "{a} held out every pot in the village and filled most of them.",
+    "{a} climbed until the thunder was below, and swept the stars up with a broom.",
+    "At dawn the storm came down, drank from a puddle, and left. {a} had been patient."
+   ],
+   "great": [
+    "{a} rode it. There are witnesses.",
+    "The storm follows {a} about now, at a distance, like a cat."
+   ]
+  },
+  "lamp": {
+   "names": [
+    "Carry a lamp into the dark"
+   ],
+   "wants": [
+    "theme:defence",
+    "theme:spells",
+    "style:control",
+    "theme:evasion"
+   ],
+   "loot": {
+    "gemstones": 0.7,
+    "stardust": 0.9
+   },
+   "dark": true,
+   "hook": "The Dark holds {place}. One lamp, carried far enough in, would give the people there something to walk toward.",
+   "hard": [
+    "The Dark blew the lamp out four times. {a} lit it five. It was not enough, but someone saw it.",
+    "{a} got as far as the bridge, and stood there with the lamp until morning."
+   ],
+   "good": [
+    "{a} hung the lamp in the middle of {place}. It is still burning.",
+    "It leaned in close to look at the flame. {a} did not blink first.",
+    "One window lit up, then another. {a} walked home by them."
+   ],
+   "great": [
+    "By the third street people had come out with lamps of their own. {a} walked at the front.",
+    "{a} told the Dark a joke. It is hard to be afraid of something that has laughed."
+   ]
+  }
+ },
+ "say": {
+  "iron_dominion": "the Iron Dominion",
+  "crimson_reach": "the Crimson Reach",
+  "varrow_marches": "the Varrow Marches",
+  "neon_verge": "the Neon Verge",
+  "forgotten_one": "the Forgotten One's land",
+  "void_war": "the Void War's front",
+  "eternal_light": "the lands of the Order",
+  "reign_of_torment": "the lands of Torment",
+  "final_revelation": "the last lands"
+ },
+ "styles": {
+  "aggro": [
+   "{a} would like it known that it could have been done faster.",
+   "There was a quiet way in. {a} did not take it.",
+   "{a} has already asked what is next."
+  ],
+  "midrange": [
+   "{a} packed for every weather, and met all of them.",
+   "Nothing about it was easy, says {a}, and nothing about it was hard.",
+   "{a} left {place} a little better than it was."
+  ],
+  "control": [
+   "{a} had a plan. Then {a} had the other plan.",
+   "{a} waited for the right moment. It took two days to come.",
+   "Nobody at {place} saw {a} arrive, and everybody noticed after."
+  ],
+  "combo": [
+   "It only worked because of the rope, the bell and the goose. {a} will explain.",
+   "{a} drew a diagram of it on the table, in gravy.",
+   "Luck, say some. {a} says arithmetic."
+  ],
+  "tempo": [
+   "{a} was gone before anyone could offer thanks.",
+   "Half of it was timing. {a} says all of it was.",
+   "{a} never stopped walking, not even to eat."
+  ],
+  "ramp": [
+   "It started slowly. With {a} it always does.",
+   "By the last day nobody could have stopped {a}.",
+   "{a} came back with twice the baggage and no complaints."
+  ]
+ },
+ "duos": [
+  "{a} and {b} did not speak for the first day, and have not stopped since.",
+  "{b} snores. {a} mentions it often, and fondly.",
+  "{a} and {b} have agreed on one version of the story. It has a dragon in it.",
+  "{b} saved {a} once and {a} saved {b} twice. They are still counting.",
+  "{a} lost a bet to {b} on the road, and has to wear the hat until spring.",
+  "{b} cooked. {a} has asked to go alone next time, but was smiling.",
+  "{a} taught {b} a song. {b} taught {a} when to stop singing it.",
+  "They carried the same pack in turns, {a} by day and {b} by night."
+ ],
+ "home": [
+  "It was good to be home, says {a}, and good to leave again.",
+  "{a} knew every door in {place}, and which ones to knock on.",
+  "An old neighbour at {place} still calls {a} by a name we have promised not to repeat."
+ ],
+ "first": [
+  "It was the first time {a} had gone out for us. It will not be the last.",
+  "Nobody had asked {a} before. {a} had been waiting."
+ ],
+ "keepsakes": {
+  "frostmere": [
+   {
+    "key": "bell",
+    "name": "Ice Bell",
+    "text": "It rings only when it snows."
+   },
+   {
+    "key": "skate",
+    "name": "Lone Skate",
+    "text": "Bone, very old. The other one is still out there."
+   },
+   {
+    "key": "lantern",
+    "name": "Frozen Lantern",
+    "text": "The flame inside is ice, and warm."
+   }
+  ],
+  "starweald": [
+   {
+    "key": "lens",
+    "name": "Cracked Star Lens",
+    "text": "Through the crack you can see one star more."
+   },
+   {
+    "key": "chart",
+    "name": "Folded Sky",
+    "text": "A star chart that is never the same twice."
+   },
+   {
+    "key": "inkwell",
+    "name": "Night Inkwell",
+    "text": "The ink is the colour of eleven o'clock."
+   }
+  ],
+  "cinderholt": [
+   {
+    "key": "hammer",
+    "name": "Thumb Hammer",
+    "text": "Made for very small swords."
+   },
+   {
+    "key": "ember",
+    "name": "Sleeping Ember",
+    "text": "It has been asleep since the first forge."
+   },
+   {
+    "key": "tongs",
+    "name": "Grandmother's Tongs",
+    "text": "She held a dragon's nose with them once."
+   }
+  ],
+  "ashfall_keep": [
+   {
+    "key": "key",
+    "name": "Warden's Key",
+    "text": "It opens a door in the keep. Nobody has found the door."
+   },
+   {
+    "key": "crown",
+    "name": "Burnt Paper Crown",
+    "text": "Someone here once played at kings."
+   },
+   {
+    "key": "raven",
+    "name": "Ash Raven",
+    "text": "Carved from a burnt beam. It faces the keep."
+   }
+  ],
+  "thornwild": [
+   {
+    "key": "acorn",
+    "name": "Stubborn Acorn",
+    "text": "It has refused to grow for forty years."
+   },
+   {
+    "key": "mask",
+    "name": "Bark Mask",
+    "text": "The woods don't recognise you in it."
+   },
+   {
+    "key": "flute",
+    "name": "Thorn Flute",
+    "text": "Birds correct your playing."
+   }
+  ],
+  "iron_dominion": [
+   {
+    "key": "medal",
+    "name": "Medal for Nothing",
+    "text": "Awarded for standing very still."
+   },
+   {
+    "key": "whistle",
+    "name": "Parade Whistle",
+    "text": "Everyone within a mile stands up straight."
+   },
+   {
+    "key": "soldier",
+    "name": "Tin Sergeant",
+    "text": "He has never lost a battle on any table."
+   }
+  ],
+  "gearhaven": [
+   {
+    "key": "mouse",
+    "name": "Clockwork Mouse",
+    "text": "Wind it up and it does your sums."
+   },
+   {
+    "key": "goggles",
+    "name": "Fogged Goggles",
+    "text": "They show yesterday."
+   },
+   {
+    "key": "teapot",
+    "name": "Steam Teapot",
+    "text": "It whistles when someone lies."
+   }
+  ],
+  "the_rift": [
+   {
+    "key": "shard",
+    "name": "Shard of Elsewhere",
+    "text": "It reflects a room you have never been in."
+   },
+   {
+    "key": "shoe",
+    "name": "Falling Shoe",
+    "text": "Let go of it and it falls up."
+   },
+   {
+    "key": "compass",
+    "name": "Doubtful Compass",
+    "text": "It points at you."
+   }
+  ],
+  "hollowfen": [
+   {
+    "key": "candle",
+    "name": "Bog Candle",
+    "text": "It burns under water."
+   },
+   {
+    "key": "spoon",
+    "name": "Witch's Spoon",
+    "text": "Everything tastes of Tuesday."
+   },
+   {
+    "key": "toad",
+    "name": "Polite Toad",
+    "text": "Stuffed, we think."
+   }
+  ],
+  "crimson_reach": [
+   {
+    "key": "rose",
+    "name": "Glass Rose",
+    "text": "The thorns are real."
+   },
+   {
+    "key": "goblet",
+    "name": "Chipped Goblet",
+    "text": "It fills itself, a little, at midnight."
+   },
+   {
+    "key": "fan",
+    "name": "Duellist's Fan",
+    "text": "Three small cuts in the silk, all from one evening."
+   }
+  ],
+  "saltspire": [
+   {
+    "key": "shell",
+    "name": "Gossiping Shell",
+    "text": "Hold it to your ear for news of other people."
+   },
+   {
+    "key": "bottle",
+    "name": "Ship in a Bottle",
+    "text": "The crew waves at noon."
+   },
+   {
+    "key": "coin",
+    "name": "Drowned Coin",
+    "text": "Both sides are tails."
+   }
+  ],
+  "starfall": [
+   {
+    "key": "seed",
+    "name": "Meteor Seed",
+    "text": "It hums when the moon is up."
+   },
+   {
+    "key": "goo",
+    "name": "Friendly Slime",
+    "text": "It has learned to wave."
+   },
+   {
+    "key": "antenna",
+    "name": "Bent Antenna",
+    "text": "It still picks up someone's birthday party."
+   }
+  ],
+  "moonward_isles": [
+   {
+    "key": "tea",
+    "name": "Moon Tea Bowl",
+    "text": "Mended with gold, twice."
+   },
+   {
+    "key": "lamp",
+    "name": "Paper Lantern",
+    "text": "It finds its own way home."
+   },
+   {
+    "key": "fox",
+    "name": "Fox Charm",
+    "text": "It was facing the other way yesterday."
+   }
+  ],
+  "hikari_academy": [
+   {
+    "key": "badge",
+    "name": "Class Badge",
+    "text": "Class 2-B, best at being late."
+   },
+   {
+    "key": "lunch",
+    "name": "Perfect Lunch Box",
+    "text": "It is always almost noon inside."
+   },
+   {
+    "key": "ribbon",
+    "name": "Lucky Ribbon",
+    "text": "Worn at every exam, washed after none."
+   }
+  ],
+  "ashfall_frontier": [
+   {
+    "key": "star",
+    "name": "Bent Tin Star",
+    "text": "It stopped one bullet."
+   },
+   {
+    "key": "harmonica",
+    "name": "Dust Harmonica",
+    "text": "It knows only sad songs."
+   },
+   {
+    "key": "boot",
+    "name": "Boot With a Snake",
+    "text": "The snake has moved out. Probably."
+   }
+  ],
+  "gaslit_veil": [
+   {
+    "key": "doll",
+    "name": "Doll With One Eye",
+    "text": "It winks, or it doesn't."
+   },
+   {
+    "key": "watch",
+    "name": "Midnight Watch",
+    "text": "It has no other hours."
+   },
+   {
+    "key": "glove",
+    "name": "Left Glove",
+    "text": "It taps the table when it is bored."
+   }
+  ],
+  "gilded_necropolis": [
+   {
+    "key": "scarab",
+    "name": "Gold Scarab",
+    "text": "It rolls the smallest sun."
+   },
+   {
+    "key": "cat",
+    "name": "Temple Cat",
+    "text": "It accepts your apology."
+   },
+   {
+    "key": "jar",
+    "name": "Jar of Old Air",
+    "text": "Do not open. It is the last of its kind."
+   }
+  ],
+  "drake_clans": [
+   {
+    "key": "scale",
+    "name": "Shed Scale",
+    "text": "Warm as a hand."
+   },
+   {
+    "key": "horn",
+    "name": "Clan Horn",
+    "text": "Blow it once for help, twice for dinner."
+   },
+   {
+    "key": "egg",
+    "name": "Empty Egg",
+    "text": "It rocks a little at night."
+   }
+  ],
+  "hollow_carnival": [
+   {
+    "key": "ticket",
+    "name": "Ticket for Yesterday",
+    "text": "Admits one, already."
+   },
+   {
+    "key": "nose",
+    "name": "Red Nose",
+    "text": "It squeaks at funerals."
+   },
+   {
+    "key": "balloon",
+    "name": "Last Balloon",
+    "text": "It never comes down, and never leaves."
+   }
+  ],
+  "neon_verge": [
+   {
+    "key": "chip",
+    "name": "Singing Chip",
+    "text": "One pop song, forever."
+   },
+   {
+    "key": "cup",
+    "name": "Noodle Cup",
+    "text": "Still hot. Nobody knows why."
+   },
+   {
+    "key": "shades",
+    "name": "Mirror Shades",
+    "text": "They show who is behind you."
+   }
+  ],
+  "worldspine": [
+   {
+    "key": "pebble",
+    "name": "Titan's Pebble",
+    "text": "It took four to carry it."
+   },
+   {
+    "key": "tooth",
+    "name": "Milk Tooth",
+    "text": "A titan's, from before the mountains."
+   },
+   {
+    "key": "moss",
+    "name": "Walking Moss",
+    "text": "It moves an inch a year, toward you."
+   }
+  ],
+  "hellbreak": [
+   {
+    "key": "dice",
+    "name": "Devil's Dice",
+    "text": "They roll what you deserve."
+   },
+   {
+    "key": "record",
+    "name": "Scorched Record",
+    "text": "Side B is just laughing."
+   },
+   {
+    "key": "horn",
+    "name": "Broken Horn",
+    "text": "Its owner would like it back."
+   }
+  ],
+  "varrow_marches": [
+   {
+    "key": "banner",
+    "name": "Torn Banner",
+    "text": "Both sides claim it."
+   },
+   {
+    "key": "biscuit",
+    "name": "March Biscuit",
+    "text": "It has survived three wars."
+   },
+   {
+    "key": "spur",
+    "name": "Border Spur",
+    "text": "It jingles near lies."
+   }
+  ],
+  "forgotten_one": [
+   {
+    "key": "photo",
+    "name": "Faded Picture",
+    "text": "Everyone in it is smiling. Nobody knows them."
+   },
+   {
+    "key": "sock",
+    "name": "Other Sock",
+    "text": "This is where they go."
+   },
+   {
+    "key": "note",
+    "name": "Note to Self",
+    "text": "\"Remember the...\""
+   }
+  ],
+  "void_war": [
+   {
+    "key": "helmet",
+    "name": "Dented Helmet",
+    "text": "The dent is from inside."
+   },
+   {
+    "key": "tag",
+    "name": "Name Tag",
+    "text": "The name has been scratched out, then in again."
+   },
+   {
+    "key": "cube",
+    "name": "Humming Cube",
+    "text": "It is counting down very slowly."
+   }
+  ],
+  "eternal_light": [
+   {
+    "key": "feather",
+    "name": "Bright Feather",
+    "text": "You can read by it."
+   },
+   {
+    "key": "halo",
+    "name": "Spare Halo",
+    "text": "Slightly bent."
+   },
+   {
+    "key": "psalter",
+    "name": "Pocket Psalter",
+    "text": "Every page is blank, and still you know the words."
+   }
+  ],
+  "reign_of_torment": [
+   {
+    "key": "chain",
+    "name": "Last Link",
+    "text": "Of a chain that did not hold."
+   },
+   {
+    "key": "nail",
+    "name": "Cold Nail",
+    "text": "It hurts to look at for long."
+   },
+   {
+    "key": "mirror",
+    "name": "Kind Mirror",
+    "text": "The only one in the whole keep."
+   }
+  ],
+  "final_revelation": [
+   {
+    "key": "trumpet",
+    "name": "Muted Trumpet",
+    "text": "It is not time yet."
+   },
+   {
+    "key": "hourglass",
+    "name": "Last Hourglass",
+    "text": "The sand waits."
+   },
+   {
+    "key": "seal",
+    "name": "Eighth Seal",
+    "text": "Nobody ever talks about this one."
+   }
+  ]
+ }
+}

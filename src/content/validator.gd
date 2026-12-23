@@ -517,8 +517,10 @@ func _power(p, extra):
 					_err("node_effect nodes must be encounter, elite or boss")
 			if ne.has("weight") and not _int_range(ne["weight"], 0, 100):
 				_err("node_effect weight must be 0 to 100")
-			if ne.has("only") and str(ne["only"]) != "nightmare":
-				_err("node_effect only must be \"nightmare\"")
+			if ne.has("only") and not ["nightmare", "night"].has(str(ne["only"])):
+				_err("node_effect only must be \"nightmare\" or \"night\"")
+			if ne.has("tiers") and not (typeof(ne["tiers"]) == TYPE_ARRAY and ne["tiers"].size() == 2 and _int_range(ne["tiers"][0], 0, 20) and _int_range(ne["tiers"][1], 0, 20)):
+				_err("node_effect tiers must be [lowest, highest] adventure difficulty")
 			if ne.has("since") and not _int_range(ne["since"], 1, 99):
 				_err("node_effect since must be 1 to 99")
 

@@ -3,6 +3,7 @@ extends RefCounted
 # forge on the other. Tap two cards and the forge shows the card they become, with how many copies it makes; a card that
 # does not go with the first one is dimmed and says why. `host` is the AdventureScreens, `ui` the running main.gd.
 # Nothing changes until FUSE is pressed; "Back to camp" leaves the camp's time unspent.
+const DayNight = preload("res://src/adventure/day_night.gd")
 const Host = preload("res://src/ui/adventure_screens.gd")
 const CampFusion = preload("res://src/adventure/camp_fusion.gd")
 const Fusion = preload("res://src/engine/fusion.gd")
@@ -33,7 +34,7 @@ func show():
 	tiles = {}
 	entries = CampFusion.choices(host.run())
 	var main = host._layout("Fuse", true)[0]
-	Host.SceneBackdrop.add(ui.screen_root, host.scene_file(host.scene_id(host.run().current_node()), "healer"), ui.edge_margins, ui.effects_level() if ui.is_inside_tree() else "off")
+	Host.SceneBackdrop.add(ui.screen_root, host.scene_file(host.scene_id(host.run().current_node()), "healer"), ui.edge_margins, ui.effects_level() if ui.is_inside_tree() else "off", DayNight.now(host.run()))
 	var upright = Host.UITheme.upright and Host.UITheme.phone_pages
 	var row = HBoxContainer.new() if not upright else VBoxContainer.new()
 	row.name = "FuseRow"

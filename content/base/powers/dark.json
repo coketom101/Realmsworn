@@ -1,0 +1,972 @@
+{
+ "schema_version": 1,
+ "powers": [
+  {
+   "id": "base:dark_lanterns",
+   "name": "Snuffed Lanterns",
+   "rarity": "rare",
+   "text": "Dark curse. Round Start on Round 4: Frostbite all your units.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "frostbite",
+       "target": "all_enemies"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 4
+      }
+     ],
+     "restriction": {
+      "per_game": 1
+     }
+    }
+   ],
+   "weight": 0,
+   "dark_curse": true
+  },
+  {
+   "id": "base:dark_drinks",
+   "name": "The Dark Drinks",
+   "rarity": "rare",
+   "text": "Dark curse. Round End: Drain 1 from your Nexus.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "drain",
+       "target": "enemy_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "dark_curse": true
+  },
+  {
+   "id": "base:dark_shadows",
+   "name": "Walking Shadows",
+   "rarity": "rare",
+   "text": "Dark curse. From Round 3, the first follower the enemy plays each round brings an Ephemeral copy.",
+   "abilities": [
+    {
+     "trigger": "card_played",
+     "effects": [
+      {
+       "op": "summon_copy",
+       "ephemeral": true
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_type",
+       "card_type": "unit"
+      },
+      {
+       "type": "not",
+       "condition": {
+        "type": "event_card_is_champion"
+       }
+      },
+      {
+       "type": "round_at_least",
+       "value": 3
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ],
+   "weight": 0,
+   "dark_curse": true
+  },
+  {
+   "id": "base:dark_graves",
+   "name": "No Grave Holds",
+   "rarity": "rare",
+   "text": "Dark curse. Round Start from Round 4: The enemy revives its last dead ally as Ephemeral.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "revive",
+       "count": 1,
+       "ephemeral": true
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 4
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "dark_curse": true
+  },
+  {
+   "id": "base:dark_creeping",
+   "name": "Creeping Night",
+   "rarity": "rare",
+   "text": "Dark curse. Round Start from Round 5: Enemy units get +1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "round"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 5
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "dark_curse": true
+  },
+  {
+   "id": "base:dark_fog",
+   "name": "Black Fog",
+   "rarity": "rare",
+   "text": "Dark curse. Round Start: The weakest enemy unit gets Elusive this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "weakest_ally",
+       "keyword": "elusive",
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "dark_curse": true
+  },
+  {
+   "id": "base:dark_starless",
+   "name": "Starless Hour",
+   "rarity": "rare",
+   "text": "Dark curse. Round Start on Round 3: Cards in your hand cost 1 more.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "tax",
+       "cards": "hand",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 3
+      }
+     ],
+     "restriction": {
+      "per_game": 1
+     }
+    }
+   ],
+   "weight": 0,
+   "dark_curse": true
+  },
+  {
+   "id": "base:dark_hunger",
+   "name": "The Hungry Dark",
+   "rarity": "rare",
+   "text": "Dark curse. When one of your units dies, the enemy Nexus heals 2.",
+   "abilities": [
+    {
+     "trigger": "enemy_dies",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "dark_curse": true
+  },
+  {
+   "id": "base:dawn_frostmere",
+   "name": "The Ice Remembers",
+   "rarity": "epic",
+   "text": "Round Start: Frostbite the strongest enemy and grant your weakest ally +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "frostbite",
+       "target": "strongest_enemy"
+      },
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "dawn": true
+  },
+  {
+   "id": "base:dawn_starweald",
+   "name": "Stars Come Back",
+   "rarity": "epic",
+   "text": "When you cast a spell, grant your strongest ally +1|+1.",
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "dawn": true
+  },
+  {
+   "id": "base:dawn_cinderholt",
+   "name": "Relit Forges",
+   "rarity": "epic",
+   "text": "Round Start: Forge your strongest ally.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "forge",
+       "target": "strongest_ally",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "dawn": true
+  },
+  {
+   "id": "base:dawn_ashfall_keep",
+   "name": "The Keep Stands",
+   "rarity": "epic",
+   "text": "When your Nexus first falls to half, heal it 6 and grant all allies +1|+1.",
+   "abilities": [
+    {
+     "trigger": "nexus_half",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 6
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "dawn": true
+  },
+  {
+   "id": "base:dawn_thornwild",
+   "name": "Green Again",
+   "rarity": "epic",
+   "text": "Round End: Grant your weakest ally +1|+2.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 1,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "dawn": true
+  },
+  {
+   "id": "base:dawn_iron_dominion",
+   "name": "Banners Raised",
+   "rarity": "epic",
+   "text": "When an ally attacks, grant it +1|+0.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "dawn": true
+  },
+  {
+   "id": "base:dawn_gearhaven",
+   "name": "Engines Running",
+   "rarity": "epic",
+   "text": "When you summon an ally, grant it +1|+0. Round Start: Gain 1 spell mana.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "gain_spell_mana",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "dawn": true
+  },
+  {
+   "id": "base:dawn_the_rift",
+   "name": "The Rift Mended",
+   "rarity": "epic",
+   "text": "The first ally you summon each round gets +2|+2.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ],
+     "restriction": {
+      "per_round": 1
+     }
+    }
+   ],
+   "weight": 0,
+   "dawn": true
+  },
+  {
+   "id": "base:dawn_hollowfen",
+   "name": "Quiet Graves",
+   "rarity": "epic",
+   "text": "When an ally dies, grant your strongest ally +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "dawn": true
+  },
+  {
+   "id": "base:dawn_crimson_reach",
+   "name": "Blood Repaid",
+   "rarity": "epic",
+   "text": "When an ally survives damage, grant it +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_survives_damage",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "dawn": true
+  },
+  {
+   "id": "base:dawn_saltspire",
+   "name": "Lighthouses Lit",
+   "rarity": "epic",
+   "text": "When an ally strikes the enemy Nexus, grant it +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_strikes_nexus",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "dawn": true
+  },
+  {
+   "id": "base:dawn_starfall",
+   "name": "Beacons Answered",
+   "rarity": "epic",
+   "text": "When you summon an ally with 3 or less Power, grant it +1|+2.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 2,
+       "duration": "permanent",
+       "max_power": 3
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "dawn": true
+  },
+  {
+   "id": "base:dawn_moonward_isles",
+   "name": "Lanterns on the Water",
+   "rarity": "epic",
+   "text": "Round Start: Grant your strongest ally +1|+1 and Barrier this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "strongest_ally",
+       "keyword": "barrier",
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "dawn": true
+  },
+  {
+   "id": "base:dawn_hikari_academy",
+   "name": "First Bell of Morning",
+   "rarity": "epic",
+   "text": "Round Start: Grant your champions Everywhere +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "ally_champions",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent",
+       "everywhere": true
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "dawn": true
+  },
+  {
+   "id": "base:dawn_ashfall_frontier",
+   "name": "The Noon Train",
+   "rarity": "epic",
+   "text": "Round Start: Deal 2 to the strongest enemy.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "dawn": true
+  },
+  {
+   "id": "base:dawn_gaslit_veil",
+   "name": "Lamps in Every Window",
+   "rarity": "epic",
+   "text": "When an enemy dies, grant your weakest ally +1|+1.",
+   "abilities": [
+    {
+     "trigger": "enemy_dies",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "dawn": true
+  },
+  {
+   "id": "base:dawn_gilded_necropolis",
+   "name": "The Sun Returns",
+   "rarity": "epic",
+   "text": "Round End: Grant all allies +0|+1 and heal your Nexus 1.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "dawn": true
+  },
+  {
+   "id": "base:dawn_drake_clans",
+   "name": "Sky Reclaimed",
+   "rarity": "epic",
+   "text": "Round Start: Grant your strongest ally +2|+0 and Overwhelm this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 2,
+       "health": 0,
+       "duration": "round"
+      },
+      {
+       "op": "grant_keyword",
+       "target": "strongest_ally",
+       "keyword": "overwhelm",
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "dawn": true
+  },
+  {
+   "id": "base:dawn_hollow_carnival",
+   "name": "One More Show",
+   "rarity": "epic",
+   "text": "Round Start: At random, all allies get +1|+0, or +0|+1, or your Nexus heals 3.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "choose_random",
+       "options": [
+        [
+         {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 1,
+          "health": 0,
+          "duration": "permanent"
+         }
+        ],
+        [
+         {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 0,
+          "health": 1,
+          "duration": "permanent"
+         }
+        ],
+        [
+         {
+          "op": "heal",
+          "target": "own_nexus",
+          "amount": 3
+         }
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "dawn": true
+  },
+  {
+   "id": "base:dawn_neon_verge",
+   "name": "Grid Restored",
+   "rarity": "epic",
+   "text": "When you cast a spell, deal 2 to a random enemy.",
+   "abilities": [
+    {
+     "trigger": "spell_cast",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "random_enemy",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "dawn": true
+  },
+  {
+   "id": "base:dawn_worldspine",
+   "name": "The Mountain Stirs",
+   "rarity": "epic",
+   "text": "Round Start from Round 4: Grant your strongest ally +2|+2.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 4
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "dawn": true
+  },
+  {
+   "id": "base:dawn_hellbreak",
+   "name": "Hellfire Turned",
+   "rarity": "epic",
+   "text": "When an ally kills a unit, deal 1 to all enemies.",
+   "abilities": [
+    {
+     "trigger": "ally_kills",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "dawn": true
+  },
+  {
+   "id": "base:dawn_varrow_marches",
+   "name": "Roads Reopened",
+   "rarity": "epic",
+   "text": "When you summon an ally, grant your weakest ally +1|+0.",
+   "abilities": [
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "dawn": true
+  },
+  {
+   "id": "base:dawn_forgotten_one",
+   "name": "The Porch Light",
+   "rarity": "epic",
+   "text": "Round Start: Heal your Nexus 1, heal all allies 1 and grant your weakest ally +1|+1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 1
+      },
+      {
+       "op": "heal",
+       "target": "all_allies",
+       "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "dawn": true
+  },
+  {
+   "id": "base:dawn_void_war",
+   "name": "The Fleet Returns",
+   "rarity": "epic",
+   "text": "Round Start from Round 3: Deal 1 to all enemies.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 3
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "dawn": true
+  },
+  {
+   "id": "base:dawn_eternal_light",
+   "name": "The Choir Answers",
+   "rarity": "epic",
+   "text": "Game Start: Raise your Nexus and its maximum by 8.",
+   "abilities": [
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "swell",
+       "amount": 8
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "dawn": true
+  },
+  {
+   "id": "base:dawn_reign_of_torment",
+   "name": "The Chains Fall",
+   "rarity": "epic",
+   "text": "Round Start: Give the strongest enemy -1|-1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_enemy",
+       "power": -1,
+       "health": -1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "dawn": true
+  },
+  {
+   "id": "base:dawn_final_revelation",
+   "name": "The Page Turned",
+   "rarity": "epic",
+   "text": "Round Start on Round 5: Grant all allies +3|+3.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 3,
+       "health": 3,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "round_at_least",
+       "value": 5
+      }
+     ],
+     "restriction": {
+      "per_game": 1
+     }
+    }
+   ],
+   "weight": 0,
+   "dawn": true
+  },
+  {
+   "id": "base:dark_king",
+   "name": "Crown Without Candles",
+   "rarity": "legendary",
+   "text": "Boss power. Round Start: Give the strongest enemy -1|-0 and your strongest ally +1|+0.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_enemy",
+       "power": -1,
+       "health": 0,
+       "duration": "permanent"
+      },
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0
+  },
+  {
+   "id": "base:phase_unlit_king",
+   "name": "The Last Candle",
+   "rarity": "legendary",
+   "text": "Second phase. Now: Frostbite all enemies. Round Start: Revive your last dead ally as Ephemeral.",
+   "abilities": [
+    {
+     "trigger": "nexus_half",
+     "effects": [
+      {
+       "op": "frostbite",
+       "target": "all_enemies"
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "revive",
+       "count": 1,
+       "ephemeral": true
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "phase": 2,
+   "phase_bosses": [
+    "The Unlit King"
+   ]
+  }
+ ]
+}

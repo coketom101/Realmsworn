@@ -87,6 +87,20 @@ func _fly_in():
 	var sp = clamp(float(host.BattleFx.speed), 0.25, 8.0)
 	w.pivot_offset = Vector2.ZERO
 	var from = arrive.get("from", Rect2())
+	var after = host.BattleFx.Signature.ends(host.last_fx_plan, arrive.get("card", ""))
+	if after > 0.0:   # a legendary spell is shown in the middle first (drama/signature.gd), then comes to the stack
+		w.modulate.a = 0.0
+		var mid = host.table_node.get_global_rect().get_center() if is_instance_valid(host.table_node) else w.global_position
+		var big = host.BattleFx.Entrance.SHOW_SIZE.x / max(1.0, w.size.x)
+		var s = w.create_tween().set_speed_scale(sp)
+		s.tween_interval(after)
+		s.tween_callback(func():
+			w.global_position = mid - w.size * big / 2.0
+			w.scale = Vector2.ONE * big)
+		s.tween_property(w, "modulate:a", 1.0, 0.05)
+		s.parallel().tween_property(w, "position", home, FLY).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+		s.parallel().tween_property(w, "scale", Vector2.ONE, FLY).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+		return
 	if arrive.get("mine", false) and from is Rect2 and from.size.x > 0:
 		# from where your card left the hand, shrinking to its stack size
 		w.global_position = from.position

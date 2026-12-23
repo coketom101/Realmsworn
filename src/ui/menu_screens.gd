@@ -26,6 +26,9 @@ const RUN_HISTORY_SCREEN = "res://src/ui/run_history_screen.gd"
 const COSMETICS_SCREEN = "res://src/ui/cosmetics_screen.gd"
 const PETS_SCREEN = "res://src/ui/pets_screen.gd"
 const CACHE_SCREEN = "res://src/ui/cache_screen.gd"
+const STRONGHOLD_SCREEN = "res://src/ui/stronghold_screen.gd"   # your keep (src/progression/stronghold.gd)
+const EXPEDITIONS_SCREEN = "res://src/ui/expeditions_screen.gd"   # champions out on missions (src/progression/expeditions.gd)
+const FORGE_SCREEN = "res://src/ui/forge_screen.gd"   # the Relic Forge (src/progression/relic_forge.gd)
 const BOUNTY_BOARD = "res://src/ui/bounty_board.gd"   # monster bounties (src/progression/bounties.gd)
 const GILDED_SCREEN = "res://src/ui/gilded_screen.gd"   # the Gilded Collection book (src/progression/gilded_book.gd)
 const TREASURE_UI = "res://src/ui/treasure_ui.gd"
@@ -192,6 +195,8 @@ func hub_page(title, hub, section, kid = "", back_to = null) -> VBoxContainer:
 	if key != hub_key and hub_key.get_slice("/", 0) == str(hub) and ui.screen == ui._faded_screen and ui._crossfades() and content.is_inside_tree():
 		content.modulate.a = 0.0
 		content.create_tween().tween_property(content, "modulate:a", 1.0, HUB_FADE).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		var order = hub_sections(hub).map(func(s): return str(s.get("id", "")))
+		MenuFx.page_turns(ui, content, order, hub_key.get_slice("/", 1), str(section))
 	hub_key = key
 	return content
 
@@ -215,9 +220,12 @@ func hub_sections(hub) -> Array:
 					"tip": "Card backs, board themes and Nexus styles your achievements unlock"},
 				{"id": "pets", "title": "Pets", "call": func(): show_pets(), "name": "PetsButton", "tip": "Wear a pet, pet it, and adopt new ones with Pet Treats"},
 				{"id": "treasures", "title": "Treasures", "call": show_treasures, "tip": "Every treasure you won from bosses, and where they level up"},
+				{"id": "forge", "title": "Relic Forge", "call": show_forge, "name": "ForgeButton", "tip": "Design your own relics from the materials bosses drop"},
 				{"id": "gilded", "title": "Gilded", "call": show_gilded, "name": "GildedButton", "tip": "Your gold-foil Gilded cards by region, the pages they fill and the golden foes you beat"},
 				{"id": "codex", "title": "Codex", "call": show_codex, "kids": codex_kids, "tip": "Every card, keyword, relic, power, boss and region"},
 				{"id": "cache", "title": "Weekly Cache", "call": show_cache, "tip": "It fills as you play this week and opens when the week turns over"}]
+		"expeditions":
+			return expeditions().hub_sections()
 		"quests":
 			var out = [
 				{"id": "quests", "title": "Quests", "call": func(): quests_section = "quests"; show_quests(), "tip": "Legend level, daily, weekly and monthly quests"},
@@ -865,6 +873,32 @@ func _warm_codex_now():
 
 # ---------- weekly cache ----------
 var cache_screen = null
+var expeditions_screen = null
+
+func expeditions():
+	if expeditions_screen == null:
+		expeditions_screen = load(EXPEDITIONS_SCREEN).new(ui, self)
+	return expeditions_screen
+
+func show_expeditions(back = null):
+	expeditions().open(back)
+
+var stronghold_screen = null
+
+func stronghold():
+	if stronghold_screen == null:
+		stronghold_screen = load(STRONGHOLD_SCREEN).new(ui, self)
+	return stronghold_screen
+
+func show_stronghold(back = null):
+	stronghold().open(back)
+
+var forge_screen = null
+
+func show_forge():
+	if forge_screen == null:
+		forge_screen = load(FORGE_SCREEN).new(ui, self)
+	forge_screen.show()
 var bounty_board = null
 
 func show_bounties():
@@ -920,7 +954,7 @@ func show_champion_first():
 
 # ---------- game modes ----------
 const MODE_ART = {"random": "spell", "daily": "unit", "weekly": "champion", "monthly": "relic", "boss_rush": "landmark", "endless": "equipment",
-	"draft": "spell", "double": "champion", "nightmare_week": "landmark", "trial": "relic", "world": "landmark", "ladder": "champion"}
+	"draft": "spell", "double": "champion", "nightmare_week": "landmark", "trial": "relic", "world": "landmark", "ladder": "champion", "dark_heart": "landmark"}
 
 # A painted picture per mode kind, reused from the screen backgrounds (art/backgrounds/<id>.jpg); a mode can name its own with "art".
 const MODE_PICTURE = {"random": "thornwild", "daily": "starweald", "weekly": "iron_dominion", "monthly": "saltspire",
@@ -928,6 +962,8 @@ const MODE_PICTURE = {"random": "thornwild", "daily": "starweald", "weekly": "ir
 	"nightmare_week": "nightmare", "trial": "frostmere", "ladder": "beyond_spine_climb"}
 
 static func mode_picture(m) -> String:
+	if m.get("kind", "") == "dark_heart":
+		return ArtFolder.find("dark", "heart")
 	var id = str(m.get("art", MODE_PICTURE.get(m.get("kind", ""), "menu")))
 	return ArtFolder.find("backgrounds", id)
 
@@ -2239,8 +2275,12 @@ func _on_champion_tab(id, tab):
 		relic_pick_slot = -1
 		if is_instance_valid(detail_scroll):
 			detail_scroll.scroll_vertical = 0
+	var was = champion_tab
+	var room = detail_scroll.get_global_rect() if is_instance_valid(detail_scroll) else Rect2()
 	champion_tab = tab
 	show_champions(id)
+	if tab != was and is_instance_valid(detail_scroll):
+		MenuFx.page_turns(ui, detail_scroll, CHAMPION_SECTIONS.map(func(t): return str(t[0])), was, str(tab), room)
 
 # A roster tap: the champion's page, or (while another page asked for a champion) back to that page with it.
 func pick_champion(id):

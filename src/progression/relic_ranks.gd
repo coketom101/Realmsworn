@@ -179,7 +179,8 @@ static func _scale(x, mult, changes, seq = null):
 	if typeof(x) != TYPE_DICTIONARY:
 		return x
 	var d = {}
-	var fields = SCALED_FIELDS.get(x.get("op", ""), []) if x.has("op") else []
+	# `price`: what a forged relic costs you (relic_forge.gd), which a level never raises.
+	var fields = SCALED_FIELDS.get(x.get("op", ""), []) if x.has("op") and not x.get("price", false) else []
 	for k in x:
 		if fields.has(k) and typeof(x[k]) in [TYPE_INT, TYPE_FLOAT]:
 			var n = scaled_number(x[k], mult)

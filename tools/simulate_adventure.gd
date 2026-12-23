@@ -34,6 +34,8 @@ extends SceneTree
 # last stand and "last stands N won M in R runs" at the end; might= and draw= try its numbers.
 # "ground" turns living battlefields on (the game's default setting; src/adventure/living_ground.gd). ground_chance=100
 # puts them in every battle, which shows their effect clearly; ground_nexus=, ground_power= try LivingGround.EASE.
+# "night" turns day and night on (the game's default setting; src/adventure/day_night.gd). night_nexus= and
+# night_power= try what a night battle adds to the enemy, night_foes= the percent of its stops with a night foe.
 # "portents" turns Portents on (the game's default setting; src/adventure/portents.gd).
 # "missions" turns battles with a mission on (the game's default setting; src/adventure/missions.gd); missions=hold|
 # escort|ritual|gate|mix gives every normal and elite battle one (mix = by stop). With either, each of those battles
@@ -42,6 +44,10 @@ extends SceneTree
 # this road that ended `wins` runs before (default 1), holding an epic universal power for each win (at most two). It
 # stands in for a normal battle, as on another road; home = the final boss itself carries the grudge. Its battles count
 # as stop type "grudge" in the "rounds" and "lost kind" lines, so they compare with the normal elites and bosses.
+# "live" plays with everything the real game has on by default (LIVE: add a new feature there): Ultimates, Chains, Portents,
+# the Hunter, giant bosses, recruited elites, card fusion, perfect timing, day and night, stories, gilded cards and golden foes ("gilded"
+# alone turns just those on), Deck Bonds, and a grudge foe (an elite that won once) in half of the runs. Use it for every
+# "how hard is the game now" question (tools/balance_recheck.py); leave it out to compare one feature with none.
 # "spread" gives every champion its own run seeds (maps, foes and rolls differ per champion; see run_seed).
 # route=safe|greedy|smart walks the map by stop type instead of at random (does the route matter?).
 # "variety" prints per stop type how many battles were against an enemy (foe or enemy deck) already met earlier in the
@@ -67,6 +73,10 @@ extends SceneTree
 # "engage" prints, per stop type, how close battles came (your Nexus low point as a share of the start, battles that
 # took you under half or a quarter, gross Nexus damage taken) and how many real choices you had (priority steps with
 # two or more different cards to play); tools/engagement_check.py reads these lines.
+# "dark=0|1|2" plays the road as the Encroaching Dark holds it at Dusk, Night or Midnight (src/progression/encroaching_dark.gd;
+# its curses change with the seed, or dark_curse=<power id> after it for just that one). "dawn=1|2" gives each champion the perk of its own land at that rank.
+# "keep=1..5" plays with every room of the stronghold (src/progression/stronghold.gd) at that level.
+const EncroachingDark = preload("res://src/progression/encroaching_dark.gd")
 const CampFusion = preload("res://src/adventure/camp_fusion.gd")
 const CardDB = preload("res://src/engine/card_db.gd")
 const Combat = preload("res://src/engine/combat.gd")
@@ -87,6 +97,20 @@ const MapHunter = preload("res://src/adventure/map_hunter.gd")
 const Giants = preload("res://src/adventure/giants.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
 const LivingGround = preload("res://src/adventure/living_ground.gd")
+const DayNight = preload("res://src/adventure/day_night.gd")
+
+func _go_dark(run, level, run_seed):
+	var pool = EncroachingDark.data()["curses"]
+	var at = int(run_seed) % pool.size()
+	var age = level * EncroachingDark.num("deepen_every")
+	var profile = {"dark": {"chapter": 1, "runs": 1, "rest": 0, "held": {"frostmere": {"wins": 0, "age": age, "curses": [pool[at], pool[(at + 3) % pool.size()]]}}}}
+	run.state["dark"] = EncroachingDark.terms(run.db, profile, "frostmere")
+
+func _add_dawn(run, rank):
+	var freed = {}
+	for p in EncroachingDark.all_places():
+		freed[p["id"]] = {"times": rank, "rank": rank, "until": 0}
+	run.state["lasting"] = EncroachingDark.perks_of(run.db, {"dark": {"freed": freed}}, [str(run.state.get("champion_id", ""))])
 
 # The taps of a simulated player for the fight about to start: seeded by the battle, so sweeps repeat exactly.
 func _taps(g, args) -> Array:
@@ -100,8 +124,15 @@ func _taps(g, args) -> Array:
 		var roll = hand.randi_range(0, 99)
 		return 2 if roll < odds[0] else 1 if roll < odds[0] + odds[1] else 0)
 
+# What "live" stands for (the grudge foe is added per run, _add_grudge).
+const LIVE = ["heroics", "portents", "rival", "hunter", "stories", "gilded", "ground", "bonds", "giants", "recruit", "fuse", "timing", "laststand", "missions", "night"]
+
 func _initialize():
 	var args = OS.get_cmdline_user_args()
+	if args.has("live"):
+		for f in LIVE:
+			if not args.has(f):
+				args.append(f)
 	var runs = int(args[0]) if args.size() > 0 else 20
 	var db = CardDB.new()
 	db.load_pack("res://content/base")
@@ -300,6 +331,10 @@ func _initialize():
 			if db.champions.has(deck) and (level > 1 or args.has("level=1") or args.has("stars") or star_cap >= 0):
 				prog.record(deck)["xp"] = prog.total_xp_for_level(deck, level)
 				bonuses = prog.start_bonuses(deck)
+			for a in args:
+				if a.begins_with("keep=") and db.champions.has(deck):   # a stronghold with every room at this level
+					profile["stronghold"] = {"rooms": {"forge": int(a.substr(5)), "library": int(a.substr(5)), "war_room": int(a.substr(5))}}
+					bonuses = prog.start_bonuses(deck)
 			if mode_id != "" and db.champions.has(deck) and not modes.fixed_progress(mode_id).is_empty():
 				bonuses = prog.start_bonuses(deck, modes.fixed_progress(mode_id))
 			for a in args:
@@ -362,6 +397,10 @@ func _initialize():
 				if a.begins_with("missions="):
 					run.set_missions(true)
 					_give_missions(run, a.substr(9))
+			if args.has("gilded"):
+				run.set_gilded(true)   # gilded cards and golden foes (src/adventure/gilded.gd)
+			if args.has("live") and ("%d|sim_live" % int(run.state.get("seed", 0))).md5_text().substr(0, 7).hex_to_int() % 2 == 0:
+				_add_grudge(run, "elite")   # a grudge foe comes back in about half of the runs that can meet one
 			for a in args:
 				if a.begins_with("grudge="):
 					_add_grudge(run, a.substr(7))
@@ -371,6 +410,16 @@ func _initialize():
 				if args.has("giants=sure"):
 					run.state["giants"] = true
 					Giants.place(run, true)
+			if args.has("night"):
+				for a in args:
+					for k in ["nexus", "power"]:
+						if a.begins_with("night_%s=" % k):
+							for row in DayNight.HARDER:
+								DayNight.HARDER[row][k] = int(a.get_slice("=", 1))
+					if a.begins_with("night_foes="):
+						for t in DayNight.FOE_CHANCE:
+							DayNight.FOE_CHANCE[t] = int(a.get_slice("=", 1))
+				run.set_day_night(true)   # day and night (src/adventure/day_night.gd)
 			if args.has("rival"):
 				run.set_rival(true)   # the road rival (src/adventure/road_rival.gd)
 			elif (args.has("rival=all") or args.has("rival=race")) and RoadRival.fits(run):
@@ -386,6 +435,13 @@ func _initialize():
 			run.state["enemy_strength"] = enemy_strength
 			if not dials.is_empty():
 				run.state["power_dials"] = dials
+			for a in args:
+				if a.begins_with("dark="):   # a road the Encroaching Dark holds
+					_go_dark(run, int(a.substr(5)), run_seed)
+				elif a.begins_with("dark_curse=") and run.state.has("dark"):   # after dark=: just this curse
+					run.state["dark"]["curses"] = [a.substr(11)]
+				elif a.begins_with("dawn="):   # with the dawn perk of the champion's own land, at this rank
+					_add_dawn(run, int(a.substr(5)))
 			var guard = 0
 			while not run.is_over() and guard < (400 if kind == "endless" else 200):
 				guard += 1
@@ -425,8 +481,9 @@ func _initialize():
 							for a in args:   # try numbers: heroics_nexus=<percent>, heroics_power=<percent> (AdventureRun.HEROICS_ANSWER)
 								for k in ["nexus", "power"]:
 									if a.begins_with("heroics_%s=" % k):
-										for row in AdventureRun.HEROICS_ANSWER.values():
-											row[k] = int(a.get_slice("=", 1))
+										for setting in AdventureRun.HEROICS_ANSWER.values():
+											for row in setting.values():
+												row[k] = int(a.get_slice("=", 1))
 						if args.has("laststand"):
 							for a in args:
 								for k in ["might", "draw"]:

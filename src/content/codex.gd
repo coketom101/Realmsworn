@@ -13,6 +13,7 @@ const CardLibrary = preload("res://src/content/card_library.gd")
 const CardDB = preload("res://src/engine/card_db.gd")
 const Bounties = preload("res://src/progression/bounties.gd")
 const Giants = preload("res://src/adventure/giants.gd")
+const RelicForge = preload("res://src/progression/relic_forge.gd")
 const LORE_PATH = "res://content/base/codex/lore.json"
 const KINDS = ["cards", "champions", "keywords", "relics", "powers", "bosses", "regions"]
 const KIND_NAMES = {"cards": "Cards", "champions": "Champions", "keywords": "Keywords", "relics": "Relics",
@@ -86,7 +87,7 @@ func count(kind) -> int:
 		"keywords":
 			return db.keywords.size()
 		"relics":
-			return db.relics.keys().filter(func(id): return not str(id).contains("+")).size()
+			return db.relics.keys().filter(func(id): return not str(id).contains("+") and not RelicForge.is_forged(id)).size()
 		"powers":
 			return db.powers.keys().filter(func(id): return not db.powers[id].get("token", false) and not str(id).contains("^")).size()
 	return entries(kind).size()
@@ -217,7 +218,7 @@ func _build(kind) -> Array:
 				out.append(_entry(kind, id, k.get("name", id), "On %d card%s" % [n, "" if n == 1 else "s"], k.get("text", "")))
 		"relics":
 			for id in db.relics:
-				if str(id).contains("+"):   # upgraded relics are built on demand, not separate entries
+				if str(id).contains("+") or RelicForge.is_forged(id):   # upgraded and forged relics are built on demand, not separate entries
 					continue
 				var r = db.relics[id]
 				out.append(_entry(kind, id, r.get("name", id), "%s relic" % str(r.get("rarity", "common")).capitalize(), r.get("text", ""), "", str(r.get("rarity", ""))))
@@ -275,6 +276,10 @@ func _power_caption(p) -> String:
 		return "Portent"
 	if p.has("giant_part"):
 		return "Giant part"
+	if p.get("dark_curse", false):
+		return "Dark curse"
+	if p.get("dawn", false):
+		return "Dawn perk"
 	if p.has("bounty"):
 		return "Monster power" if p["bounty"].has("monster") else "Hunting kit"
 	if p.has("set_bonus"):
@@ -367,6 +372,8 @@ func _index():
 		_scan(db.decks[id].get("cards", {}), {"kind": "deck", "id": id, "field": "cards"}, ids)
 	for d in [["card", db.cards], ["power", db.powers], ["relic", db.relics], ["item", db.items]]:
 		for id in d[1]:
+			if RelicForge.is_forged(id):   # a player's own relics are not content
+				continue
 			var src = d[1][id]
 			for field in src:
 				if field in ["id", "name", "text"]:
@@ -630,13 +637,17 @@ func _power_detail(id) -> Dictionary:
 	var lore_line = _pick(lore.get("power", {}).get(str(p.get("rarity", "common")), []), id)
 	if p.get("kind", "") == "star_power":
 		lore_line = _pick(lore.get("star", []), id)
-	elif _power_caption(p) in ["Enemy power", "Enemy effect", "Giant part", "Monster power"]:
+	elif _power_caption(p) in ["Enemy power", "Enemy effect", "Giant part", "Dark curse", "Monster power"]:
 		lore_line = _pick(lore.get("enemy_power", []), id)
 	if p.has("node_effect"):
 		out.append("Enemy effect: can be rolled on %s stops %s." % [", ".join(PackedStringArray(p["node_effect"].get("nodes", ["battle"]))),
-			"in Nightmare adventures only" if str(p["node_effect"].get("only", "")) == "nightmare" else "in any adventure"])
+			{"nightmare": "in Nightmare adventures only", "night": "at night, on roads with day and night"}.get(str(p["node_effect"].get("only", "")), "in any adventure")])
 	if p.has("giant_part"):
 		out.append("Part of a giant boss: %s. Break the part and this power is gone." % Giants.giant(p["giant_part"].get("giant", "")).get("name", "a giant"))
+	if p.get("dark_curse", false):
+		out.append("The Encroaching Dark: enemies have it on the roads of a place the Dark holds.")
+	if p.get("dawn", false):
+		out.append("The Encroaching Dark: yours for good once you free its place on the world map.")
 	if p.has("bounty"):
 		var hunted = str(Bounties.monster(p["bounty"].get("monster", "")).get("name", ""))
 		out.append("Belongs to %s, a monster of the bounty board (Quests)." % hunted if hunted != "" else "Yours while you hunt a monster of the bounty board with this tool.")

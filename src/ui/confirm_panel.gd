@@ -19,7 +19,7 @@ class Cover extends Control:
 			queue_redraw()
 	func _draw():
 		var full = get_viewport_rect().size if is_inside_tree() else Vector2(1280, 800)
-		draw_rect(Rect2(-global_position, full), dark)
+		draw_rect(Rect2(-global_position, full).grow(max(full.x, 400.0) * 0.2), dark)   # (a page that is still sliding in too)
 
 const RISE = 0.18
 static func dress(shade: ColorRect, box: Control):

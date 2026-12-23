@@ -39,6 +39,7 @@ const KINDS = {
 	"end_left": {"tag": "THE ROAD NOT TAKEN", "title": "{road}", "text": "You turned back after {sum}.", "icon": "reroll", "tint": "#8890a8"},
 	# noted by the features themselves
 	"secret_boss": {"tag": "SECRET BOSS", "title": "{foe}", "text": "You found what the road was hiding, and beat it.", "weight": 78, "icon": "star", "tint": "#c79bff"},
+	"dawn": {"tag": "DAWN", "title": "{place}", "text": "{how}", "weight": 76, "icon": "star", "tint": "#ffd98a"},
 	"grudge": {"tag": "GRUDGE SETTLED", "title": "{foe}", "text": "It ended an earlier run of yours. Not this one.", "weight": 74, "icon": "sword", "tint": "#ff7a5a"},
 	"bounty": {"tag": "BOUNTY HUNTED DOWN", "title": "{name}", "text": "{how}", "weight": 80, "icon": "sword", "tint": "#a9e27c"},
 	"tracks": {"tag": "FRESH TRACKS", "title": "{name}", "text": "You found a clue about it on this road.", "weight": 40, "icon": "spark", "tint": "#a9e27c"},
@@ -63,6 +64,7 @@ const KINDS = {
 	"guard": {"tag": "GUARD BROKEN", "title": "{foe}", "text": "You broke its guard {times} and left it wide open.", "weight": 42, "icon": "shield", "tint": "#ffb85a"},
 	"ultimate": {"tag": "ULTIMATE", "title": "{name}", "text": "Unleashed {times} on this road.", "weight": 31, "icon": "spark", "tint": "#80c8ff"},
 	"ground": {"tag": "LIVING GROUND", "title": "{name}", "text": "{foe} fell where the lanes {did}.", "weight": 33, "icon": "spark", "tint": "#7fd8c8"},
+	"night": {"tag": "WON IN THE DARK", "title": "{foe}", "text": "{times} on this road you fought by night and won.", "weight": 29, "icon": "moon", "tint": "#a9b8ff"},
 	"timing": {"tag": "PERFECT TIMING", "title": "{foe}", "text": "{times} in this fight your tap landed at the perfect moment.", "weight": 30, "icon": "spark", "tint": GOLD},
 	"levels": {"tag": "LEVEL UP", "title": "{name}", "text": "Your champions levelled up {times} along the way.", "weight": 28, "icon": "level", "tint": GOLD},
 	"star_card": {"tag": "STAR CARD", "title": "{name}", "text": "Played {times}, more than any other card.", "weight": 26, "icon": "card", "tint": "#a8c4ff"},
@@ -316,6 +318,8 @@ static func _from_battles(state, list: Array, db) -> Array:
 	var fast = -1
 	var timed = -1
 	var ground = -1
+	var night = -1
+	var nights = 0
 	for i in range(list.size()):
 		var b = list[i]
 		var won = b.get("won", false)
@@ -328,6 +332,10 @@ static func _from_battles(state, list: Array, db) -> Array:
 			out.append(_scene("guard", {"foe": b["name"], "times": _count_word(int(b["breaks"]))}, _foe_pic(b), i + 1))
 		if won and str(b.get("ground", "")) != "" and (ground < 0 or hardship(list, i) > hardship(list, ground)):
 			ground = i
+		if won and b.get("night", false):
+			nights += 1
+			if night < 0 or hardship(list, i) > hardship(list, night):
+				night = i
 		if int(b.get("perfects", 0)) >= PERFECT_FIGHT and (timed < 0 or int(b["perfects"]) > int(list[timed]["perfects"])):
 			timed = i
 		if int(b.get("ults", 0)) > 0:
@@ -354,6 +362,8 @@ static func _from_battles(state, list: Array, db) -> Array:
 		if not did.is_empty():
 			out.append(_scene("ground", {"name": place["name"], "foe": list[ground]["name"], "did": did[0] if did.size() == 1 else ", ".join(PackedStringArray(did.slice(0, -1))) + " and " + did[-1]},
 				_foe_pic(list[ground]), ground + 1))
+	if night >= 0:   # the hardest battle won at night (src/adventure/day_night.gd)
+		out.append(_scene("night", {"foe": list[night]["name"], "times": _count_word(nights)}, _foe_pic(list[night]), night + 1))
 	if timed >= 0:   # the fight with the most perfect taps (src/engine/timing.gd)
 		out.append(_scene("timing", {"foe": list[timed]["name"], "times": _count_word(int(list[timed]["perfects"]))}, _foe_pic(list[timed]), timed + 1))
 	if form != "":

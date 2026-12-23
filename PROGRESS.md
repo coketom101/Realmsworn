@@ -5848,6 +5848,157 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
   tools/battle_fit_check.gd `mission=<kind>`. Sims: `missions` (as in the game) or `missions=mix` / `missions=<kind>` (every
   battle has one). Balance: docs/balance/battle_missions_2026-12-22.md.
 
+## Battle drama: eight game feel effects (2026-12-22, thread "Add eight new game feel effects"; Thomas: "Yep please go head")
+- Everything new is in src/ui/drama/, on or off with Settings > Display "Battle drama" (battle_drama: auto = full on a PC,
+  light on phones; off with Reduce motion). None of it changes the rules, a save or how long the enemy waits.
+- Weight by size: small units land lightly, from cost 5 up the neighbours are thrown up and rock, and the heaviest shake
+  the table harder (card_weight.gd and card_entrance.gd had most of this; the wave and the shake grew).
+- Units that react (unit_reactions.gd): they brace as a blow comes, flinch when a neighbour dies, the killer roars and its
+  allies cheer; a unit at a third of its Health or less slumps and breathes fast.
+- Deaths by cause (death_looks.gd): ash, ice, shadow, rot, shock, light or stone, from the region of what killed it, from
+  Frostbite, or from a curse. A plain blow in a fight falls as before.
+- Marks on the table (board_scars.gd): a big blow, an elemental death or a colossal landing leaves a painted mark in the
+  table until the battle ends (14 at most, 7 in light; plain pictures under the cards, nothing redrawn each frame).
+- Final blows (finishers.gd): the champion that struck last (else the one that leads the side) ends the battle with a
+  blow of its own, built from its emblem, colours, movement (assets/champion_fx.json) and its region's element.
+- Music that follows the fight (battle_music.gd): the battle track opens up with your Chain, goes thin and dull when your
+  Nexus is nearly gone, and swells when your attack could win. Filters and volume on the music's own bus; no new tracks.
+- Vibration patterns (haptics.gd): block, crit, chain, level-up, final blow, win, loss, chest and legendary.
+- Rewards: a treasure stop, a boss's treasure and the Weekly Cache come in a chest you hold to crack open (reward_chest.gd,
+  main.chest_on(), real game or main.chest_live); won gold pours into the purse (gold_pour.gd); the first legendary of a
+  page holds its breath before it turns (reward_reveal.gd HOLD).
+- Art: ten small OpenAI pictures ($0.44): eight table marks and the chest, assets/vfx/drama, from tools/art/drama_art.py
+  (`--check` in tests/test_vfx_art.py).
+- Film any of it with tools/drama_showcase.gd (`acts=die:<region>,fight,low,nexus,chest,finish:<champion>`, `drama=light`).
+  Tests: tests/suites/game_drama.gd. Vibration and the music's filters have not been tried on a real phone.
+
+## Battle drama, second set: nine more game feel effects (2026-12-22, same thread; Thomas: "Is more game feels yoy can add", then "Have all those excepted voices")
+- All in src/ui/drama/ and all follow Settings > Display "Battle drama" (full on a PC, light on phones, off = as before). Nothing painted, $0: code, existing paintings and sounds made in code. No voices (Thomas).
+- Camera (camera.gd): the page grows about the Nexus as the last blow falls, about the hero at an Ultimate, a nudge when a champion or a heavy unit dies, a slow push while a legendary stands. Off with "Screen shake". It only ever zooms in from the whole picture, so no edge shows; a redraw hands the zoom to the new page (on_page).
+- Living hand (living_hand.gd, src/content/partners.gd): cards you can play stand a little higher and hop up when they become playable; picking one up lights the cards in hand and on the table that work with it (read from triggers, counters and what cards make; fit() is symmetric).
+- Portraits (portraits.gd, drawn by hero_panel.gd): wince, gloat, relief, fall, triumph, and the picture cracks and darkens as its Nexus falls.
+- Weather (weather.gd): sixteen kinds, one per element family, so a new region has one through its vfx.json "regions" row. It rises when a Nexus is under 60% and storms under 30%, a heavy blow blows it about, and it lies along the table's edges. On the adventure map too (full only), rising towards the boss.
+- Mood light (mood_light.gd): warm gold when you lead, dark red when you trail, from Nexus and board; a band of light crosses when the lead changes hands.
+- Journey (journey.gd, ground_sounds.gd): the token walks the road's own curve in steps, with the ground's sound (eight grounds) sinking in pitch towards the boss, dust in the land's colour, and footprints left on every road walked.
+- Menus with weight (menu_weight.gd): a relic drops and locks into its slot, champion tabs and hub sections turn like a page (forwards or back), the six stars ring up a scale.
+- Signature entrances (signature.gd): every legendary card (167 today) arrives in its own way the first time it is played in a battle. Sixteen ways in the region's element; choose() deals them out so that no two legendaries of a region share one (tested over every pack). A new legendary needs nothing. Yours replaces the showcase, the enemy's shortens its reveal: about half a second more.
+- Instant replay (instant_replay.gd): after a win the battle's best move plays again at half speed between black bars; any tap, click, key or the back gesture skips it. By itself only for a great moment (score of 10, never two battles in a row unless a boss) and before the rewards; WATCH AGAIN on the victory screen for any good one; Settings > Gameplay "Instant replay" (great moments / only when I ask / off). It shows a copy rebuilt from the seed and moves; the real battle, its History, saves and records are never touched (KEPT). Real game only (main.replay_live for tools).
+- With perfect timing on, its rings show a fight's blows one by one (timing_ui.gd _land): those blows now make units brace, flinch and slump, heroes wince and the table crack too, and the redraw after the fight still knows who struck whom (BattleFx.plan passes the whole fight to Deaths, Finishers and Reactions). InstantReplay.ringed carries what the rings took off the Nexus.
+- Fixed on the way: the names on the VS picture could turn into white boxes, when a new battle emptied the letter sheets after the picture was drawn (main._clear_screen now redraws what stays on the screen).
+- Films: tools/drama_showcase.gd acts land:<region>, turn, ult, partners, hurt, any legendary card id, foe:<card id> (the enemy plays it). Tests: tests/suites/game_drama2.gd.
+- Not tried on a real phone: how strong the weather and the camera feel there, and the sounds on phone speakers.
+
+## The Encroaching Dark (2026-12-22, Thomas: "ya i go with encroaching dark as well")
+- A slow campaign on the painted world map. After 5 adventures won the Dark wakes and takes two places; every third run it
+  takes one more (at most 6), creeping to a place near those it holds. The first two lands (Iron Dominion, Thornwild) are
+  never taken. A win at the place it reaches for turns it away for 9 runs.
+- A place it holds gets darker every second spread: Dusk, Night, Midnight. Its roads give every enemy a Dark curse (two at
+  Midnight; eight in all) and more Nexus, and pay more: +25/40/60% XP and rewards, +20/30/40% gold and one more choice in
+  every reward. Three wins there (a Nightmare counts as two) free it. A win on a dark road also holds the spread back.
+- A freed place gives gemstones, stardust and wild fragments, a story line, 24 runs of safety, and a dawn perk: a power
+  its champions have in every adventure from then on (28 of them, one per place; the three places without champions of
+  their own serve everyone or their neighbours). Freed again later, the perk goes to rank II.
+- Five places freed open the road to the Heart of the Dark (mode kind `dark_heart`): lost bosses of the lands you freed,
+  then the Unlit King. Breaking the Heart frees every place at once; the Dark sleeps for 8 runs and wakes a little
+  stronger (+5% enemy Nexus a chapter, at most +20%).
+- What it looks like: drifting smoke over held places, a trail of violet lights to the place it reaches for, sunlight on
+  freed ones, wins as small suns under the crest; a banner with the lamps left; a panel with all of it; story moments over
+  the map (a freed land's painting goes from night to day). On a dark road the map and battles stand in the land's own dark
+  painting, battles play its boss music, and all music sounds lower and far away (filter, echo and pitch, no new files).
+- Rules src/progression/encroaching_dark.gd (profile["dark"], hashed rolls), look and hooks src/ui/dark_ui.gd, numbers,
+  curses, perks and stories from `python tools/encroaching_dark.py`. Runs carry state["dark"] and state["lasting"]; both
+  work like the season's powers (never held). Shared run codes never carry either.
+- Setting Settings > Gameplay "The Encroaching Dark" (on; not on the testing profile). Perks stay when it is off.
+- Art: 28 dark paintings and the Heart (art/dark), 10 power icons ($1.27, OpenAI); the 28 perk icons are made from the
+  region crests (tools/art/dark_art.py --perks), no cost.
+- Balance: docs/balance/encroaching_dark_2026-12-22.md. Sims: `dark=0|1|2`, `dawn=1|2`.
+- Shots: dark_map, dark_place, dark_next, dark_freed_place, dark_all, dark_heart, dark_story, dark_dawn, dark_run,
+  dark_battle, dark_end. Tests: tests/suites/encroaching_dark.gd, tests/test_encroaching_dark.py.
+
+## Expeditions (2026-12-22, Thomas: "send champions you aren't playing on missions, and they come back later with loot and stories")
+- Play > EXPEDITIONS (also a tile on the world map): a board of five missions, each in a place of its own. Every mission
+  takes 2, 6 or 12 real hours and up to 1, 2 or 3 champions, and looks for something (a playstyle, a theme, someone who
+  knows the place). The right party moves the odds between a hard road, a good one and a great one; BEST PARTY picks one.
+- Every adventure you finish brings everyone who is out 3 hours nearer. The board changes every 12 hours. One expedition at
+  a time at first, two after 3 finished, three after 12.
+- They come back with gemstones, stardust, fragments of their own, XP, now and then a relic or star crystal, and a story
+  put together from the mission, how it went, their playstyle, the place and who they went with. Nobody ever gets hurt and
+  a hard road still pays half. Playing a champion who is out calls them home; the others carry on.
+- 84 keepsakes, three hidden in every place, painted; all three of a place pay a bonus. A bonus too when 5, 10, 25 ...
+  different champions have been out: the point is that everybody gets to do something.
+- Tied to the Encroaching Dark: a place it holds offers "carry a lamp", which counts as one win towards freeing it (never
+  the last one, that has to be yours).
+- Rules src/progression/expeditions.gd (profile["expeditions"], hashed rolls, nothing needs the internet), page
+  src/ui/expeditions_screen.gd, missions, stories, keepsakes and numbers from `python tools/expeditions.py`. The story
+  window is src/ui/story_panel.gd, shared with the Dark.
+- Art: 10 sheets cut into 28 strips (tools/art/keepsake_art.py), $0.45.
+- Shots: trips, trips_mission, trips_pick, trips_story, trips_stories, trips_keepsakes, trips_new. Tests:
+  tests/suites/expeditions.gd, tests/test_expeditions.py.
+
+## Your stronghold (2026-12-22, Thomas: "a home base you build up between runs, with a forge, a library and a war room that each unlock perks")
+- Play > STRONGHOLD (a tile on the world map; the Stronghold, Missions, Stories and Keepsakes are one hub). A ruined keep
+  above the clouds with three rooms of five levels. Every level unlocks a lasting perk for all champions:
+  - Forge: 1 more item to choose from, shops 10% cheaper, relic levels 20% cheaper, supports bring 1 more item, and the
+    champion starts every adventure with a random rare item;
+  - Library: 1 more reroll, 10% and then 25% more champion XP, 1 more card and 1 more power to choose from;
+  - War Room: see 2 more steps of the map, expeditions 2 hours nearer with every adventure, one more expedition, heal 2
+    after every battle won with the Dark one adventure slower, and 1 more revive.
+- Stone builds it (10, 20, 35, 55, 80 a level, 600 for everything): a won adventure brings 10, a lost one 4, a Nightmare 5
+  more, a place freed from the Dark 25, an expedition 1 to 4. It has no other use. The end page says what a run brought.
+- The painting shows what is built: three paintings of the same keep (ruin, rebuilt, grand) lie on each other and every
+  room shows the one of its own level; building fades the room over in warm light. By the fire two champions who are at
+  home are up to something, another line after every adventure.
+- Never in trials with fixed progress (their start bonuses leave it out).
+- Rules src/progression/stronghold.gd (profile["stronghold"]), page src/ui/stronghold_screen.gd, numbers, perks and words
+  from `python tools/stronghold.py`. Art: 6 paintings (tools/art/stronghold_art.py), $0.27.
+- Balance: docs/balance/stronghold_2026-12-22.md. Sims: `keep=1..5`.
+- Shots: keep, keep_new, keep_built, keep_grand, keep_story. Tests: tests/suites/stronghold.gd, tests/test_stronghold.py.
+
+## Enemies after the overhaul (2026-12-22, thread "Balance enemies after the overhaul")
+- The enemy increase for Ultimates and Chains (AdventureRun.HEROICS_ANSWER) was tuned on Balanced only. On Power Fantasy,
+  the default, max-star Nightmare runs fell from 76% to 51% won. It now has a row of its own there: 35% more enemy
+  Nexus, no extra strength, on every road. Balanced went the other way: with
+  giants, recruits, fusion, perfect timing and the last stand its Nightmare 8 (89%) and 5-star road (94%) were too easy, so
+  enemies there get more strength (+48% and +24%). The player's side is untouched.
+- `python tools/balance_recheck.py` measures both settings with every live feature on (simulate_adventure.gd `live`; a
+  new feature adds its flag to LIVE there). Numbers and how to repeat: docs/balance/after_overhaul_2026-12-22.md.
+
+## Day and night on the road (2026-12-22, thread "Add day and night to adventures"; Thomas: "ok do all of them then" to "the road moves from day to night. Nights are harder, pay better and bring out different foes")
+- Every road of 8 or more stops goes from day to night and back: night falls after 4 to 6 stops, lasts 3, and dawn always
+  breaks before the last boss. At night the enemy has a bigger Nexus and one more effect, night foes come out (20 of them
+  with 12 powers of their own, 9 night effects), and a win pays 15 to 40 more gold and one more reward to choose from.
+- A camp at night offers sleep until dawn, which moves every later night too; training, fusing or scouting there means
+  walking on in the dark for the better pay. That is the choice the feature adds.
+- On screen: nights lie over the map as a starry sky with a dusk and a dawn edge (src/ui/night_ui.gd), a chip counts down
+  to the next change, the run bar's road has its nights in blue, paintings turn moonlit at night (Backdrop.set_night,
+  a shader grade; scenes and the VS entrance are tinted), and the preview, battle bar and VS entrance name the effect.
+  The run's story can have a scene "Won in the dark". The Encroaching Dark is another thing: lands on the world map.
+- Rules src/adventure/day_night.gd; content tools/night_batch1.py (`--check` in tests/test_night_batch1.py), looks
+  tools/art/night_looks.json (21 pictures, $0.53). Setting Settings > Gameplay "Day and night" (on), run codes flag 64
+  (all eight of that byte are taken now), sims `night`. New players get it after their first win.
+- Balance (bot runs, all features on): Power Fantasy loses 1 to 4 points of wins on normal roads and about 7 in Nightmares,
+  Balanced nothing; all inside their targets but the hardest Balanced Nightmare, which was under it before
+  (docs/balance/day_and_night_2026-12-22.md).
+- Shots: day_map, night_map, night_preview, night_battle, night_camp; with the Encroaching Dark dark_night_map, dark_night_battle. Tests: tests/suites/day_night.gd; battle_fit_check
+  takes `night`.
+
+## The Relic Forge (2026-12-22, thread "Add relic crafting from boss materials"; Thomas: "ok do all of them then")
+- Bosses drop materials and you design your own relic. Collection > Relic Forge: choose when it works (14 moments), what
+  it does (15 runes) and how it is bound (9 bindings, stronger at a cost); a Crown Shard adds a second rune and makes it
+  Legendary. More than 900 single designs, many thousands crowned. You name it, wear it like any relic, level it like
+  any relic, and can melt it for half its materials.
+- Six materials, one per group of regions, plus the Crown Shard (giants, secret bosses, the last boss of a Nightmare).
+  The stop preview says what a boss drops, a notice says it after the win, and the end page pays it, also when the run
+  is lost later. Two of one material trade for one of another.
+- Rules src/progression/relic_forge.gd: a relic is only its id (`forge:<moment>.<rune>.<binding>[.<second>]`), built from
+  tables, so nothing new is saved but the names (profile["forged"]). Page src/ui/forge_screen.gd, pictures
+  src/ui/forge_art.gd: 45 painted pieces (tools/art/forge_art.py, 17 pictures, $0.74) put together for every design.
+- Strength (tools/forge_sim.gd, bots at 1.3 enemy strength, 120 battles without a relic: 30% won, about 80 battles per
+  relic): ordinary epics 35% on average, the best 46%; forged ones by moment 45% (35 to 52), by rune 38%,
+  by binding 49%. So a forged relic is about as good as the best epics.
+- Shots: forge, forge_crown, forge_yours, forge_yours_edit, forge_poor, forge_boss, forge_end; the forging moment:
+  tools/menu_fx_frames.gd only=forge. Tests: tests/suites/relic_forge.gd, tests/test_relic_forge.py.
+
 ## Monster bounties (2026-12-22, thread "Add monster bounties across runs"; Thomas: "ok do all of them then")
 - Quests > Bounties is a board with three posters. You track one monster, and every new adventure, with any champion, has its
   fresh tracks at two stops (three in its own land; a paw on the map, seen through the fog). Finish such a stop and you find

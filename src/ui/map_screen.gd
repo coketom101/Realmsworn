@@ -13,6 +13,7 @@ const AdventureFeel = preload("res://src/ui/adventure_feel.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const Battlefield = preload("res://src/engine/battlefield.gd")
 const CardView = preload("res://src/ui/card_view.gd")
+const DayNight = preload("res://src/adventure/day_night.gd")
 const HunterUI = preload("res://src/ui/hunter_ui.gd")
 const RivalUI = preload("res://src/ui/rival_ui.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
@@ -20,7 +21,9 @@ const MapFog = preload("res://src/adventure/map_fog.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
 const MapPan = preload("res://src/ui/map_pan.gd")
 const MapView = preload("res://src/ui/map_view.gd")
+const Journey = preload("res://src/ui/drama/journey.gd")
 const MenuFx = preload("res://src/ui/menu_fx.gd")
+const NightUI = preload("res://src/ui/night_ui.gd")
 const NodeButton = preload("res://src/ui/node_button.gd")
 const PetScript = preload("res://src/ui/pet.gd")
 const RunPacing = preload("res://src/adventure/run_pacing.gd")
@@ -59,6 +62,26 @@ func show_map():
 	elif ask_row != main:
 		ask.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		_chaser_chip(ask_row)
+	if ui.run != null and ui.run.state.has("dark"):
+		ui.dark_ui().add_chip(ask_row)
+	var light = ask_row   # when night falls or dawn comes (src/ui/night_ui.gd)
+	if lines == main and ask_row != main:
+		light = HBoxContainer.new()   # upright phones: the chaser's chip has the question's row
+		main.add_child(light)
+	elif lines == main:
+		light = null
+	if light != null:
+		NightUI.add_chip(host, light)
+	elif DayNight.forecast(host.run()) != "":
+		ask_row = HBoxContainer.new()
+		main.add_child(ask_row)
+		main.move_child(ask_row, ask.get_index())
+		ask.reparent(ask_row)
+		ask.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		NightUI.add_chip(host, ask_row)
+	var turned = NightUI.change(host.run())
+	if turned != "" and ui.toasts != null:
+		ui.toasts.say(turned)
 	var bounty = Bounties.map_text(host.run())   # fresh tracks on this road, or how the hunt stands
 	if bounty != "":
 		ui._add_label(lines, bounty, 14, BountyUI.GREEN).name = "BountyLine"
@@ -110,6 +133,7 @@ func show_map():
 		pan.foot_cover = 130.0   # ...and "you are here" opens in the middle of the part above it
 	pan.zoom = clamp(ui.map_zoom if ui.map_zoom > 0.0 else host.auto_map_zoom(extent, dir), MapPan.ZOOM_MIN, MapPan.ZOOM_MAX)
 	pan.set_content(view, extent)
+	NightUI.add_sky(host.run(), pan, nodes, centers, dir)
 	pan.zoom_changed = func(z): ui.map_zoom = z
 	# "You are here": the middle of where you stand and the stops you can go to next. The map opens there; after a
 	# stop it starts where the last map was and glides over, and Back to me returns there after looking around.
@@ -138,6 +162,7 @@ func show_map():
 		pan.open_on((lo + hi) / 2, ui.map_last.get("offset") if ui.map_last.get("key", "") == key else null)
 		pan.moved = func(o): ui.map_last = {"key": key, "offset": o}
 	var done = host.run().state["completed"]
+	var walked = []   # the roads you came along (they keep your footprints)
 	for n in nodes:
 		for nxt in n["next"]:
 			if not centers.has(nxt):
@@ -145,6 +170,10 @@ func show_map():
 			var travelled = done.has(n["id"]) and (done.has(nxt) or open.has(nxt))
 			var color = Color(0.89, 0.72, 0.35) if travelled else Color(0.45, 0.52, 0.85, 0.55)
 			view.lines.append([centers[n["id"]], centers[nxt], color, 3.0 if travelled else 1.5, 1 if dir == "up" else 0])
+			if done.has(n["id"]) and done.has(nxt):
+				walked.append([centers[n["id"]], centers[nxt]])
+	Journey.prints(ui, view, walked, 1 if dir == "up" else 0, _land())
+	Journey.weather(pan, hash(host.run().state.get("seed", 0)), _land(), Journey.far(nodes, str(host.run().state.get("position", ""))))
 	var gone = host.run().state.get("rival", {}).get("gone", {})
 	var fog = MapFog.fogged(host.run().adventure(), host.run().state) if ui.has_method("map_fog_on") and ui.map_fog_on() else {}
 	for n in nodes:
@@ -351,6 +380,12 @@ func node_details(n, drawn = false):
 		var back = RunPacing.recovery_percent(host.run().adventure())
 		if host.run().is_midboss(n) and not n.has("secret") and back > 0:
 			lines.append("Win: recover %s of the Nexus health you have lost." % ("all" if back >= 100 else "%d%%" % back))
+	var night = NightUI.stop_text(host.run(), n)
+	if night != "" and not (drawn and n.has("enemy")):   # (the stop preview draws it as chips)
+		lines.append(night)
+		var dark = DayNight.effect(host.run(), n)
+		if dark != "" and not drawn:
+			lines.append("Night effect: %s - %s" % [host.db().ability_source(dark)["name"], host.db().ability_source(dark)["text"].trim_prefix("Enemy effect. ")])
 	var chase = MapHunter.stop_text(host.run().state, n)   # what resting here means with the Hunter behind you
 	if chase != "" and host.run().available_nodes().has(n["id"]):
 		lines.append(chase)
@@ -474,13 +509,14 @@ func open_stop_popup(id):
 	var pic_h = 110 if UITheme.phone_pages else 120
 	var chase = MapHunter.stop_text(host.run().state, n)
 	var race = RoadRival.stop_text(host.run(), n)
+	var night = NightUI.stop_text(host.run(), n)
 	var trail = Bounties.stop_text(host.run(), n)
-	if (StopGuide.purpose(host.run(), n) != "" or trail != "" or chase != "" or race != "") and UITheme.phone_pages and not UITheme.upright:
+	if (StopGuide.purpose(host.run(), n) != "" or chase != "" or race != "" or night != "" or trail != "") and UITheme.phone_pages and not UITheme.upright:
 		pic_h = 64
 	pic.custom_minimum_size = Vector2(w - 24, pic_h)
 	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_child(pic)
-	if (chase != "" or race != "" or trail != "") and UITheme.phone_pages and not UITheme.upright:
+	if (chase != "" or race != "" or night != "" or trail != "") and UITheme.phone_pages and not UITheme.upright:
 		pic.visible = false   # the Hunter's or the rival's line takes the picture's place where there is so little height
 	var kind = ui._add_label(box, host.node_label(n).to_upper(), 22, UITheme.GOLD)
 	UITheme.heading(kind, 22, UITheme.GOLD, 4, 700)
@@ -510,6 +546,10 @@ func open_stop_popup(id):
 		hl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		hl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		hl.custom_minimum_size.x = w - 24
+	if night != "":
+		var dl = AdventureFeel.tinted_line(box, "StopPopupNight", night, NightUI.MOON, 13)
+		dl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		dl.custom_minimum_size.x = w - 24
 	if race != "":
 		var rl = AdventureFeel.tinted_line(box, "StopPopupRival", race, RoadRival.SOFT, 13)
 		rl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -660,6 +700,14 @@ func _enter_node(id, sound = true):
 	ui.save_run()
 	ui.show_run()
 
+func _map_nodes() -> Array:
+	return host.run().adventure().get("nodes", [])
+
+# The land this road runs through (what is underfoot and in the air).
+func _land() -> String:
+	var r = str(host.run().adventure().get("region", ""))
+	return ui.backgrounds.region_key(r) if ui.backgrounds != null else r
+
 func _walk_token_to(id) -> bool:
 	if not is_instance_valid(host.map_token) or not host.map_token.is_inside_tree() or host.map_token.is_queued_for_deletion():
 		return false
@@ -667,7 +715,7 @@ func _walk_token_to(id) -> bool:
 		return false
 	var from = host.map_token.position
 	var to = AdventureFeel.token_spot(host.map_centers[id], host.map_token.size, Host.NODE_SIZE, host.map_dir())
-	var time = AdventureFeel.walk_time(from, to)
+	var time = Journey.walk_time(AdventureFeel.walk_time(from, to))
 	if time <= 0.0:
 		return false
 	host.token_walking = true
@@ -675,10 +723,16 @@ func _walk_token_to(id) -> bool:
 	host.close_stop_preview()
 	ui.sfx("map_move")
 	var token = host.map_token
-	MenuFx.walk(ui, token, time)
 	HunterUI.follow(host, host.hunter_token, str(id), host.map_centers, host.map_dir(), Host.NODE_SIZE, time)
-	var t = token.create_tween()
-	t.tween_method(func(f): token.position = AdventureFeel.walk_point(from, to, f), 0.0, 1.0, time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	t.tween_interval(0.08)
+	var t
+	if Journey.Drama.on():   # step by step along the road
+		var at = AdventureFeel.token_stop(host.run().state, _map_nodes())
+		t = Journey.walk(ui, token.get_parent(), token, from, to, host.map_centers.get(at, host.map_centers[id]), host.map_centers[id],
+			1 if host.map_dir() == "up" else 0, time, _land(), Journey.far(_map_nodes(), str(id)))
+	else:
+		MenuFx.walk(ui, token, time)
+		t = token.create_tween()
+		t.tween_method(func(f): token.position = AdventureFeel.walk_point(from, to, f), 0.0, 1.0, time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		t.tween_interval(0.08)
 	t.tween_callback(host._enter_node.bind(id, false))
 	return true

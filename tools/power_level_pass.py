@@ -209,7 +209,7 @@ def pass_powers_and_relics():
             for e in es:
                 if e.get("kind") == "star_power" or e["id"] in enemy:
                     continue
-                if any(t in e["id"] for t in (":boss_", ":nightmare_", ":mutator_", ":fx_", ":portent_", ":giant_", ":bounty_")) or e["id"].endswith("_e"):
+                if any(t in e["id"] for t in (":boss_", ":nightmare_", ":mutator_", ":fx_", ":portent_", ":giant_", ":dark_", ":dawn_", ":bounty_")) or e["id"].endswith("_e"):
                     continue
                 if "node_effect" in e:  # enemy node effects (adventure flow thread)
                     continue

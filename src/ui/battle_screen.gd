@@ -83,6 +83,9 @@ func _hero(box, side, height, wide = Main.LEFT_W) -> Control:
 		tint = Color("#ffd264")   # a golden foe (src/adventure/gilded.gd)
 	var h = HeroPanel.new().setup(hero_art(side), tint, plate_acting(side), side == ui.FOE)
 	h.name = "Hero%d" % side
+	var pl = ui.game.players[side]
+	h.wear = Main.BattleFx.Portraits.wear_of(pl["nexus"], pl.get("max_nexus", pl["nexus"]))
+	Main.BattleFx.Portraits.rest(h, ui.game.phase == "over" and ui.game.winner >= 0, ui.game.winner == side)
 	h.custom_minimum_size = Vector2(wide, height)
 	box.add_child(h)
 	_side_plate(h, side)
@@ -456,6 +459,7 @@ func _grow_upright_table():
 # bars and the right column keep their size. Outside the scene tree (tests) nothing grows.
 const PC_GROW_MAX = 1.35   # the most the table and its cards grow
 const GROUND_COLOUR = Color("#ffb070")    # living battlefields
+const NIGHT_COLOUR = Color("#a9b8ff")     # day and night
 const PORTENT_COLOUR = Color("#7fd6ff")   # portents (src/adventure/portents.gd), as on the map badge
 func _grow_pc_table():
 	if not ui.is_inside_tree() or ui.size.y <= 0 or (ui.game != null and ui.game.sandbox and ui.show_tools):
@@ -1465,6 +1469,8 @@ func _refresh():
 	ui.screen_root.move_child(bt, 0)
 	_build_ground()
 	_giant(bt)
+	ui.table_node = bt
+	Main.BattleFx.Scars.lay(bt, ui.battle_serial)   # the cracks and scorches of this fight
 	_build_overlays()
 	if ui.battle_menu_open and is_same(ui.battle_menu_game, ui.game):
 		_add_battle_menu()   # over everything else on the table
@@ -1473,7 +1479,16 @@ func _refresh():
 	if ui.tutorial != null:
 		ui._tutorial_panel()
 	ui._sounds_from_changes()
+	Main.BattleFx.LivingHand.wake(ui, ui.is_inside_tree() and ui.effects_level() == "full")
+	if ui.selected_hand != -1:
+		Main.BattleFx.LivingHand.glow(ui, ui.selected_hand)
+	Main.BattleFx.Camera.on_page(ui.screen_root, ui.backdrop)
 	_plan_fx(old_rects, stale)
+	var over = ui.game.phase == "over"
+	Main.BattleFx.MoodLight.play(bt, ui.backdrop, ui.battle_serial, (1.0 if ui.game.winner == ui.ME else -1.0) if over and ui.game.winner >= 0 else Main.BattleFx.MoodLight.balance(ui.game, ui.ME),
+		Main.BattleFx.core_duration(ui.last_fx_plan) * 0.7)
+	if stale == null:
+		_weather()
 	_start_choice_rise()
 	_remember_state()
 	if ui.is_inside_tree() and ui.effects_level() != "off":
@@ -1530,9 +1545,17 @@ func _prefetch_fx(g):
 			els.append(Painted.champion_element(root))
 	for id in g.players[ui.ME]["hand"] + cards:
 		els.append_array(Main.BattleFx.Entrance.elements(_region_of_card(id)))   # its entrance (card_entrance.gd)
+		var sig = Main.BattleFx.Signature.way_of(ui.db, Main.CardDB.base_of(id)) if Main.BattleFx.Drama.on() else {}
+		if not sig.is_empty():
+			els.append_array(Main.BattleFx.Signature.elements(sig["way"], _region_of_card(id)))   # and a legendary's own (drama/signature.gd)
 		kws.append_array(g.db.cards.get(g.db.base_of(id), {}).get("keywords", []))
 	for kw in kws:
 		els.append(Painted.own_painting({"id": kw}))
+	for p in [0, 1]:   # a Nexus nearly gone: the other side's final blow (drama/finishers.gd) may be next, so it goes first
+		if g.players[p]["nexus"] <= 10 and Main.BattleFx.Drama.on():
+			var last = g.db.champion_root(hero_face(1 - p))
+			if last != "":
+				els = Main.BattleFx.Finishers.elements(last, _region_of_card(last)) + els
 	Painted.prefetch(els, 0.75, 3)
 
 # A giant boss (src/ui/giant_ui.gd): its painting under the table's glass, its parts' plates along the top.
@@ -1750,6 +1773,7 @@ func _top_bar(box):
 	LastStandUI.chip(ui, rest, ui.ME)
 	_effect_chip(rest)
 	_intent_chip(rest)
+	_night_chip(rest)
 	_trial_chip(rest)
 	_portent_chip(rest)
 	_battlefield_chip(rest)
@@ -1806,7 +1830,7 @@ func _mission_strip(parent, place: int):
 # of "ENEMY EFFECT: ..."). When they don't fit, several fold into "ENEMY INFO (n)", and when that is still too wide
 # the chip says only "INFO"; a tap or hover lists every text. Chips that act (Signature Move, Surge) never fold.
 const FOE_PLATE_LEAST = 190.0
-const INFO_CHIPS = ["EffectChip", "IntentChip", "TrialChip", "PortentChip", "BattlefieldChip", "GoldenChip", "DinChip", "SnareChip"]
+const INFO_CHIPS = ["EffectChip", "IntentChip", "NightChip", "TrialChip", "PortentChip", "BattlefieldChip", "GoldenChip", "DinChip", "SnareChip"]
 func _fold_info_chips(bar, rest_box, rest):
 	var info = []
 	var need = 0.0
@@ -2116,6 +2140,27 @@ func _trial_chip(bar) -> Variant:
 	bar.add_child(chip)
 	return chip
 
+# A battle at night (src/adventure/day_night.gd): the effect the dark gives the enemy.
+func _night_chip(bar) -> Variant:
+	if ui.battle_night == "":
+		return null
+	var src = ui.db.ability_source(ui.battle_night)
+	var chip = Button.new()
+	chip.name = "NightChip"
+	chip.text = "NIGHT" + (": " + str(src["name"]).to_upper() if src != null else "")
+	chip.focus_mode = Control.FOCUS_NONE
+	Main.UITheme.chip(chip, false)
+	chip.add_theme_color_override("font_color", NIGHT_COLOUR)
+	var text = "Night battle%s\nThe enemy has more Nexus health in the dark. Win for more gold and one more reward to choose from." % (
+		": %s\n%s" % [src["name"], str(src["text"]).trim_prefix("Enemy effect. ")] if src != null else "")
+	chip.tooltip_text = text
+	chip.mouse_entered.connect(ui._on_inspect.bind(text))
+	chip.pressed.connect(ui._on_inspect.bind(text))
+	if src != null:
+		chip.set_meta("ref_source", ui.battle_night)
+	bar.add_child(chip)
+	return chip
+
 # This battle's portent (src/adventure/portents.gd): a blue chip; both sides play under it.
 func _portent_chip(bar) -> Variant:
 	var src = ui.db.ability_source(ui.battle_portent) if ui.battle_portent != "" else null
@@ -2295,6 +2340,8 @@ func result_actions() -> Array:
 	var main_action = _primary()
 	if main_action[1] != null:
 		out.append([main_action[0], main_action[1], true])
+	if Main.InstantReplay.offered(ui):
+		out.append(["WATCH AGAIN", ui.watch_moment, false])
 	if ui.watching or ui.run == null:
 		if not ui.watching and ui.studio != null and (ui.battle_name.begins_with("Playtest") or ui.encounter_id.begins_with("custom:")):
 			out.append(["BACK TO STUDIO", ui.show_studio, false])
@@ -2458,7 +2505,10 @@ func _plan_fx(old_rects, stale = null):
 	if not ui.timing_seen.is_empty():   # blows the timing rings already showed one by one
 		load("res://src/ui/timing_ui.gd").mark_shown(events, ui.timing_seen)
 		ui.timing_seen = {}
+	events = Main.BattleFx.Signature.mark(events, func(id): return Main.BattleFx.Signature.way_of(ui.db, Main.CardDB.base_of(id)), ui.battle_serial)
 	ui.last_fx_plan = Main.BattleFx.plan(ui.fx_before, Main.BattleFx.snapshot(ui.game), events, ui.effects_level())
+	if not ui.watching:
+		Main.InstantReplay.note(ui, ui.last_fx_plan)
 	# a redraw with nothing new to animate (a selection, a hover) keeps the wait of the animations before it, so the
 	# enemy's next move never comes early (it did: fx_end_ms went to 0 on every such redraw)
 	if not ui.last_fx_plan.is_empty():
@@ -2491,7 +2541,7 @@ func _plan_fx(old_rects, stale = null):
 	var more = {"hand": ui.hand_widgets.duplicate(), "mana": ui.mana_widgets.duplicate(), "token": ui.token_widgets.duplicate(), "deck_nodes": ui.deck_piles.duplicate(),
 		"sfx": ui.sfx, "keyword": _fx_keyword, "banner": ui.result_banner, "flawless_reward": _flawless_text(),
 		"lands": lands, "land_rects": ui._land_rects.duplicate(), "mulligan_out": ui._mulligan_out.duplicate(), "mulligan_keep": ui._mulligan_keep.duplicate(), "foe_hand_node": ui.enemy_hand_strip,
-		"ult": ui.ult_widgets.duplicate(), "heroes": ui.hero_widgets.duplicate(), "guards": ui.guard_widgets.duplicate(), "ground": ui.ground_view, "giants": [{}, {}] if ui.ME != 0 or ui.giant_widgets.is_empty() else [{}, ui.giant_widgets.duplicate()], "mission": ui.mission_widget, "mission_words": ui.game.mission, "ult_faces": [hero_art(ui.ME), hero_art(ui.FOE)], "leads": [ui.db.champion_root(hero_face(ui.ME)), ui.db.champion_root(hero_face(ui.FOE))], "redraw_sounds": ui.redraw_sounds.duplicate(), "stack": ui.stack_view, "new_lands": new_lands}
+		"ult": ui.ult_widgets.duplicate(), "heroes": ui.hero_widgets.duplicate(), "worn": range(2).map(func(s): return Main.BattleFx.Portraits.wear_of(ui.fx_before.get("nexus", [0, 0])[s], ui.game.players[s].get("max_nexus", 1))), "guards": ui.guard_widgets.duplicate(), "ground": ui.ground_view, "giants": [{}, {}] if ui.ME != 0 or ui.giant_widgets.is_empty() else [{}, ui.giant_widgets.duplicate()], "mission": ui.mission_widget, "mission_words": ui.game.mission, "ult_faces": [hero_art(ui.ME), hero_art(ui.FOE)], "leads": [ui.db.champion_root(hero_face(ui.ME)), ui.db.champion_root(hero_face(ui.FOE))], "table": ui.table_node, "redraw_sounds": ui.redraw_sounds.duplicate(), "stack": ui.stack_view, "new_lands": new_lands}
 	if not new_lands.is_empty():
 		var land_end = Main.BattleFx.landmarks_end(ui.last_fx_plan, new_lands)
 		ui.fx_end_ms = max(ui.fx_end_ms, Time.get_ticks_msec() + int(land_end / clamp(Main.BattleFx.speed, 0.25, 8.0) * 1000.0))
@@ -2541,7 +2591,13 @@ func _region_of_card(id) -> String:
 # banner) used to vanish with it at full strength; they now fade out over the new page instead, where they were.
 const FX_FADE = 0.15
 
+# The weather goes over to the page that shows (drama/weather.gd).
+func _weather():
+	if ui.is_inside_tree() and ui.game != null and ui.effects_level() != "off":
+		Main.BattleFx.Weather.follow(ui.table_node, ui.battle_serial, ui.battle_land(), Main.BattleFx.Weather.stage(ui.game))
+
 func _drop_stale(stale):
+	_weather()
 	if not is_instance_valid(stale):
 		return
 	if ui.is_inside_tree() and ui.effects_level() != "off":

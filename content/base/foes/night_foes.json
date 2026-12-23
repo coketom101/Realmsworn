@@ -1,0 +1,978 @@
+{
+ "schema_version": 1,
+ "foes": [
+  {
+   "id": "base:foe_night_moonstruck_pack",
+   "name": "Moonstruck Pack",
+   "archetype": "wild",
+   "night": true,
+   "description": "Tame by day. Not tonight.",
+   "style": "Night pack: beasts that grow stronger under the moon",
+   "tiers": [
+    1,
+    4
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "midrange",
+   "regions": [
+    "Thornwild"
+   ],
+   "powers": [
+    "base:foe_night_moonrise_howl"
+   ],
+   "cards": [
+    "base:bramble_hog",
+    "base:bramble_hog",
+    "base:bramble_hog",
+    "base:mask_whittler",
+    "base:mask_whittler",
+    "base:mask_whittler",
+    "base:spectral_hound",
+    "base:spectral_hound",
+    "base:spectral_hound",
+    "base:war_howl",
+    "base:war_howl",
+    "base:war_howl",
+    "base:charging_boar",
+    "base:charging_boar",
+    "base:charging_boar",
+    "base:fog_lamb",
+    "base:fog_lamb",
+    "base:fog_lamb",
+    "base:briar_stag",
+    "base:briar_stag",
+    "base:briar_stag",
+    "base:howling_vanguard",
+    "base:molten_charger",
+    "base:hundred_palms"
+   ]
+  },
+  {
+   "id": "base:foe_night_howling_ridge",
+   "name": "The Howling Ridge",
+   "archetype": "wild",
+   "night": true,
+   "description": "One howl starts it, and the whole ridge answers.",
+   "style": "Night pack: beasts that grow stronger under the moon",
+   "tiers": [
+    3,
+    7
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "midrange",
+   "regions": [
+    "Thornwild"
+   ],
+   "powers": [
+    "base:foe_night_silver_coats"
+   ],
+   "cards": [
+    "base:guiding_star",
+    "base:guiding_star",
+    "base:guiding_star",
+    "base:mask_whittler",
+    "base:mask_whittler",
+    "base:mask_whittler",
+    "base:rot_hound",
+    "base:rot_hound",
+    "base:rot_hound",
+    "base:steppe_hound",
+    "base:steppe_hound",
+    "base:steppe_hound",
+    "base:ram_charger",
+    "base:ram_charger",
+    "base:ram_charger",
+    "base:serpent_dancer",
+    "base:serpent_dancer",
+    "base:serpent_dancer",
+    "base:thornback_boar",
+    "base:thornback_boar",
+    "base:thornback_boar",
+    "base:trial_by_scars",
+    "base:gorebull",
+    "base:shardhide_mammoth"
+   ]
+  },
+  {
+   "id": "base:foe_night_silver_hunt",
+   "name": "The Silver Hunt",
+   "archetype": "wild",
+   "night": true,
+   "description": "Silver backs, running low and silent through the dark.",
+   "style": "Night pack: beasts that grow stronger under the moon",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "midrange",
+   "regions": [
+    "Thornwild"
+   ],
+   "powers": [
+    "base:foe_night_high_moon"
+   ],
+   "cards": [
+    "base:charging_boar",
+    "base:charging_boar",
+    "base:charging_boar",
+    "base:crescendo",
+    "base:crescendo",
+    "base:crescendo",
+    "base:inner_summit",
+    "base:inner_summit",
+    "base:inner_summit",
+    "base:cinder_hound",
+    "base:cinder_hound",
+    "base:cinder_hound",
+    "base:feud_hound",
+    "base:feud_hound",
+    "base:feud_hound",
+    "base:ram_charger",
+    "base:ram_charger",
+    "base:ram_charger",
+    "base:serpent_dancer",
+    "base:serpent_dancer",
+    "base:serpent_dancer",
+    "base:cinder_ram",
+    "base:shardhide_mammoth",
+    "base:hydra_of_the_mire"
+   ]
+  },
+  {
+   "id": "base:foe_night_packmother",
+   "name": "Packmother",
+   "archetype": "wild",
+   "night": true,
+   "description": "Elite. She counts her young, then she counts you.",
+   "style": "Night pack: beasts that grow stronger under the moon",
+   "tiers": [
+    2,
+    7
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "midrange",
+   "regions": [
+    "Thornwild"
+   ],
+   "powers": [
+    "base:foe_night_silver_coats",
+    "base:foe_night_moonrise_howl"
+   ],
+   "cards": [
+    "base:mask_whittler",
+    "base:mask_whittler",
+    "base:mask_whittler",
+    "base:war_howl",
+    "base:war_howl",
+    "base:war_howl",
+    "base:charging_boar",
+    "base:charging_boar",
+    "base:charging_boar",
+    "base:night_owl",
+    "base:night_owl",
+    "base:night_owl",
+    "base:rot_hound",
+    "base:rot_hound",
+    "base:rot_hound",
+    "base:village_shield",
+    "base:village_shield",
+    "base:village_shield",
+    "base:ram_charger",
+    "base:ram_charger",
+    "base:ram_charger",
+    "base:avalanche_ram",
+    "base:gorebull",
+    "base:shardhide_mammoth"
+   ]
+  },
+  {
+   "id": "base:foe_night_white_alpha",
+   "name": "The White Alpha",
+   "archetype": "wild",
+   "night": true,
+   "description": "Elite. It only comes down when the moon is high.",
+   "style": "Night pack: beasts that grow stronger under the moon",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "midrange",
+   "regions": [
+    "Thornwild"
+   ],
+   "powers": [
+    "base:foe_night_high_moon",
+    "base:foe_night_silver_coats"
+   ],
+   "cards": [
+    "base:crescendo",
+    "base:crescendo",
+    "base:crescendo",
+    "base:night_owl",
+    "base:night_owl",
+    "base:night_owl",
+    "base:cinder_hound",
+    "base:cinder_hound",
+    "base:cinder_hound",
+    "base:fading_double",
+    "base:fading_double",
+    "base:fading_double",
+    "base:ram_charger",
+    "base:ram_charger",
+    "base:ram_charger",
+    "base:thornback_boar",
+    "base:thornback_boar",
+    "base:thornback_boar",
+    "base:bear_mask_guardian",
+    "base:bear_mask_guardian",
+    "base:gorebull",
+    "base:gorebull",
+    "base:crimson_war_rhino",
+    "base:thornback_behemoth"
+   ]
+  },
+  {
+   "id": "base:foe_night_lantern_thieves",
+   "name": "Lantern Thieves",
+   "archetype": "raiders",
+   "night": true,
+   "description": "They blow out your light first.",
+   "style": "Night thieves: quick hands that profit from every hit on your Nexus",
+   "tiers": [
+    1,
+    4
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Saltspire"
+   ],
+   "powers": [
+    "base:foe_night_soft_shoes"
+   ],
+   "cards": [
+    "base:rainy_day",
+    "base:rainy_day",
+    "base:rainy_day",
+    "base:harbor_bruiser",
+    "base:harbor_bruiser",
+    "base:harbor_bruiser",
+    "base:ranger",
+    "base:ranger",
+    "base:ranger",
+    "base:feud_hound",
+    "base:feud_hound",
+    "base:feud_hound",
+    "base:magma_hound",
+    "base:magma_hound",
+    "base:magma_hound",
+    "base:rime_stalker",
+    "base:rime_stalker",
+    "base:rime_stalker",
+    "base:serpent_dancer",
+    "base:serpent_dancer",
+    "base:serpent_dancer",
+    "base:line_captain",
+    "base:thunderhead",
+    "base:wavebreaker_corsair"
+   ]
+  },
+  {
+   "id": "base:foe_night_rooftop_gang",
+   "name": "The Rooftop Gang",
+   "archetype": "raiders",
+   "night": true,
+   "description": "Watch the roofs, not the road.",
+   "style": "Night thieves: quick hands that profit from every hit on your Nexus",
+   "tiers": [
+    3,
+    7
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Saltspire"
+   ],
+   "powers": [
+    "base:foe_night_lights_out"
+   ],
+   "cards": [
+    "base:spectral_hound",
+    "base:spectral_hound",
+    "base:spectral_hound",
+    "base:gyro_scout",
+    "base:gyro_scout",
+    "base:gyro_scout",
+    "base:hammerhand_courier",
+    "base:hammerhand_courier",
+    "base:hammerhand_courier",
+    "base:raid_the_hold",
+    "base:raid_the_hold",
+    "base:raid_the_hold",
+    "base:skirmisher",
+    "base:skirmisher",
+    "base:skirmisher",
+    "base:sticky_fingers",
+    "base:sticky_fingers",
+    "base:sticky_fingers",
+    "base:phantom_lancer",
+    "base:phantom_lancer",
+    "base:wavebreaker_corsair",
+    "base:wavebreaker_corsair",
+    "base:comet_monk",
+    "base:grey_lancer_veteran"
+   ]
+  },
+  {
+   "id": "base:foe_night_midnight_guild",
+   "name": "The Midnight Guild",
+   "archetype": "raiders",
+   "night": true,
+   "description": "A guild with rules, dues and very sharp knives.",
+   "style": "Night thieves: quick hands that profit from every hit on your Nexus",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Saltspire"
+   ],
+   "powers": [
+    "base:foe_night_midnight_share"
+   ],
+   "cards": [
+    "base:bilge_rat",
+    "base:bilge_rat",
+    "base:bilge_rat",
+    "base:cannon_volley",
+    "base:cannon_volley",
+    "base:cannon_volley",
+    "base:high_tide_raid",
+    "base:high_tide_raid",
+    "base:high_tide_raid",
+    "base:pikeline_lancer",
+    "base:pikeline_lancer",
+    "base:pikeline_lancer",
+    "base:skirmisher",
+    "base:skirmisher",
+    "base:skirmisher",
+    "base:fang",
+    "base:fang",
+    "base:fang",
+    "base:howling_vanguard",
+    "base:howling_vanguard",
+    "base:howling_vanguard",
+    "base:grey_lancer_veteran",
+    "base:powder_keg_captain",
+    "base:silverleaf_monk"
+   ]
+  },
+  {
+   "id": "base:foe_night_turncoat_watchman",
+   "name": "The Turncoat Watchman",
+   "archetype": "raiders",
+   "night": true,
+   "description": "Elite. He kept the night watch, until it paid better not to.",
+   "style": "Night thieves: quick hands that profit from every hit on your Nexus",
+   "tiers": [
+    2,
+    7
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Saltspire"
+   ],
+   "powers": [
+    "base:foe_night_lights_out",
+    "base:foe_night_soft_shoes"
+   ],
+   "cards": [
+    "base:static_jar",
+    "base:static_jar",
+    "base:static_jar",
+    "base:hammerhand_courier",
+    "base:hammerhand_courier",
+    "base:hammerhand_courier",
+    "base:fang",
+    "base:fang",
+    "base:fang",
+    "base:howling_vanguard",
+    "base:howling_vanguard",
+    "base:howling_vanguard",
+    "base:rime_stalker",
+    "base:rime_stalker",
+    "base:rime_stalker",
+    "base:wash_overboard",
+    "base:wash_overboard",
+    "base:wash_overboard",
+    "base:line_captain",
+    "base:line_captain",
+    "base:comet_monk",
+    "base:comet_monk",
+    "base:plague_toll_ringer",
+    "base:powder_keg_captain"
+   ]
+  },
+  {
+   "id": "base:foe_night_candle_snuffer",
+   "name": "The Candle Snuffer",
+   "archetype": "raiders",
+   "night": true,
+   "description": "Elite. The last thing you hear is a small breath.",
+   "style": "Night thieves: quick hands that profit from every hit on your Nexus",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Saltspire"
+   ],
+   "powers": [
+    "base:foe_night_midnight_share",
+    "base:foe_night_lights_out"
+   ],
+   "cards": [
+    "base:contraband_grotto",
+    "base:contraband_grotto",
+    "base:contraband_grotto",
+    "base:smugglers_cove",
+    "base:smugglers_cove",
+    "base:smugglers_cove",
+    "base:static_jar",
+    "base:static_jar",
+    "base:static_jar",
+    "base:nightmare_foal",
+    "base:nightmare_foal",
+    "base:nightmare_foal",
+    "base:fang",
+    "base:fang",
+    "base:fang",
+    "base:wash_overboard",
+    "base:wash_overboard",
+    "base:wash_overboard",
+    "base:comet_monk",
+    "base:comet_monk",
+    "base:powder_keg_captain",
+    "base:silverleaf_monk",
+    "base:silverleaf_monk",
+    "base:wildwood_huntmaster"
+   ]
+  },
+  {
+   "id": "base:foe_night_open_graves",
+   "name": "The Open Graves",
+   "archetype": "grave",
+   "night": true,
+   "description": "The earth is loose, and something is already up.",
+   "style": "Night dead: wisps and risen things that feed on every fall",
+   "tiers": [
+    1,
+    4
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "midrange",
+   "regions": [
+    "Hollowfen"
+   ],
+   "powers": [
+    "base:foe_night_corpse_candles"
+   ],
+   "cards": [
+    "base:duet_singer",
+    "base:duet_singer",
+    "base:duet_singer",
+    "base:gravelight_wisp",
+    "base:gravelight_wisp",
+    "base:gravelight_wisp",
+    "base:witherroot_crawler",
+    "base:witherroot_crawler",
+    "base:witherroot_crawler",
+    "base:everflame_shrine",
+    "base:everflame_shrine",
+    "base:everflame_shrine",
+    "base:gibbet_lantern",
+    "base:gibbet_lantern",
+    "base:gibbet_lantern",
+    "base:night_terrors",
+    "base:night_terrors",
+    "base:night_terrors",
+    "base:rot_hound",
+    "base:rot_hound",
+    "base:rot_hound",
+    "base:the_mourning_bell",
+    "base:undying_watchman",
+    "base:withering_hex"
+   ]
+  },
+  {
+   "id": "base:foe_night_lychgate_procession",
+   "name": "Lychgate Procession",
+   "archetype": "grave",
+   "night": true,
+   "description": "A funeral that forgot to stop walking.",
+   "style": "Night dead: wisps and risen things that feed on every fall",
+   "tiers": [
+    3,
+    7
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "midrange",
+   "regions": [
+    "Hollowfen"
+   ],
+   "powers": [
+    "base:foe_night_cold_hands"
+   ],
+   "cards": [
+    "base:nightmare_lamb",
+    "base:nightmare_lamb",
+    "base:nightmare_lamb",
+    "base:spark_whelp",
+    "base:spark_whelp",
+    "base:spark_whelp",
+    "base:sworn_second",
+    "base:sworn_second",
+    "base:sworn_second",
+    "base:blood_pledge_squire",
+    "base:blood_pledge_squire",
+    "base:blood_pledge_squire",
+    "base:charnel_pit",
+    "base:charnel_pit",
+    "base:charnel_pit",
+    "base:fen_bargain",
+    "base:fen_bargain",
+    "base:fen_bargain",
+    "base:wisp_caller",
+    "base:withering_hex",
+    "base:withering_hex",
+    "base:withering_hex",
+    "base:mire_gaoler",
+    "base:lantern_revenant"
+   ]
+  },
+  {
+   "id": "base:foe_night_sleepless_host",
+   "name": "The Sleepless Host",
+   "archetype": "grave",
+   "night": true,
+   "description": "An army that was never told it lost.",
+   "style": "Night dead: wisps and risen things that feed on every fall",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "midrange",
+   "regions": [
+    "Hollowfen"
+   ],
+   "powers": [
+    "base:foe_night_the_dead_hour"
+   ],
+   "cards": [
+    "base:cinder_spirit",
+    "base:cinder_spirit",
+    "base:cinder_spirit",
+    "base:sustain_the_note",
+    "base:sustain_the_note",
+    "base:sustain_the_note",
+    "base:everflame_shrine",
+    "base:everflame_shrine",
+    "base:everflame_shrine",
+    "base:unravel",
+    "base:unravel",
+    "base:unravel",
+    "base:mourner",
+    "base:mourner",
+    "base:mourner",
+    "base:wisp_caller",
+    "base:wisp_caller",
+    "base:wisp_caller",
+    "base:patchwork_golem",
+    "base:patchwork_golem",
+    "base:fen_matriarch",
+    "base:fen_matriarch",
+    "base:last_stand_berserker",
+    "base:plague_toll_ringer"
+   ]
+  },
+  {
+   "id": "base:foe_night_night_digger",
+   "name": "The Night Digger",
+   "archetype": "grave",
+   "night": true,
+   "description": "Elite. He digs them up faster than you can put them down.",
+   "style": "Night dead: wisps and risen things that feed on every fall",
+   "tiers": [
+    2,
+    7
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "midrange",
+   "regions": [
+    "Hollowfen"
+   ],
+   "powers": [
+    "base:foe_night_cold_hands",
+    "base:foe_night_corpse_candles"
+   ],
+   "cards": [
+    "base:sustain_the_note",
+    "base:sustain_the_note",
+    "base:sustain_the_note",
+    "base:blizzard_phantom",
+    "base:blizzard_phantom",
+    "base:blizzard_phantom",
+    "base:dread_shepherd",
+    "base:dread_shepherd",
+    "base:dread_shepherd",
+    "base:ferrymans_toll",
+    "base:ferrymans_toll",
+    "base:ferrymans_toll",
+    "base:lantern_warden",
+    "base:lantern_warden",
+    "base:lantern_warden",
+    "base:mourner",
+    "base:mourner",
+    "base:mourner",
+    "base:undying_squire",
+    "base:undying_squire",
+    "base:undying_squire",
+    "base:bogwitch_crone",
+    "base:plague_toll_ringer",
+    "base:starfall_herald"
+   ]
+  },
+  {
+   "id": "base:foe_night_bell_of_dead_hour",
+   "name": "Bell of the Dead Hour",
+   "archetype": "grave",
+   "night": true,
+   "description": "Elite. It rings once for each of them. They all get up.",
+   "style": "Night dead: wisps and risen things that feed on every fall",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "midrange",
+   "regions": [
+    "Hollowfen"
+   ],
+   "powers": [
+    "base:foe_night_the_dead_hour",
+    "base:foe_night_cold_hands"
+   ],
+   "cards": [
+    "base:nightmare_lamb",
+    "base:nightmare_lamb",
+    "base:nightmare_lamb",
+    "base:spark_whelp",
+    "base:spark_whelp",
+    "base:spark_whelp",
+    "base:sustain_the_note",
+    "base:sustain_the_note",
+    "base:sustain_the_note",
+    "base:ember_returner",
+    "base:ember_returner",
+    "base:ember_returner",
+    "base:rotfly_swarm",
+    "base:rotfly_swarm",
+    "base:rotfly_swarm",
+    "base:withering_hex",
+    "base:withering_hex",
+    "base:withering_hex",
+    "base:coven_mother",
+    "base:coven_mother",
+    "base:high_tribune",
+    "base:high_tribune",
+    "base:fen_drowned_giant",
+    "base:volcano_heart"
+   ]
+  },
+  {
+   "id": "base:foe_night_hushwing_roost",
+   "name": "Hushwing Roost",
+   "archetype": "hunters",
+   "night": true,
+   "description": "Forty round eyes, and not one sound.",
+   "style": "Night terrors: Fearsome wings and bad dreams that sap your units",
+   "tiers": [
+    1,
+    4
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Starweald",
+    "Hollowfen"
+   ],
+   "powers": [
+    "base:foe_night_silent_wings"
+   ],
+   "cards": [
+    "base:nightmare_lamb",
+    "base:nightmare_lamb",
+    "base:nightmare_lamb",
+    "base:nightmare_foal",
+    "base:nightmare_foal",
+    "base:nightmare_foal",
+    "base:rot_whisper",
+    "base:rot_whisper",
+    "base:rot_whisper",
+    "base:blight_tender",
+    "base:dread_shepherd",
+    "base:dread_shepherd",
+    "base:dread_shepherd",
+    "base:hexbound_crone",
+    "base:hexbound_crone",
+    "base:hexbound_crone",
+    "base:horror",
+    "base:horror",
+    "base:horror",
+    "base:marrow_witch",
+    "base:mire_lurker",
+    "base:mire_lurker",
+    "base:mire_lurker",
+    "base:withering_hex"
+   ]
+  },
+  {
+   "id": "base:foe_night_sleepwalkers",
+   "name": "The Sleepwalkers",
+   "archetype": "hunters",
+   "night": true,
+   "description": "Do not wake them. Do not let them reach you either.",
+   "style": "Night terrors: Fearsome wings and bad dreams that sap your units",
+   "tiers": [
+    3,
+    7
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Starweald",
+    "Hollowfen"
+   ],
+   "powers": [
+    "base:foe_night_moth_dust"
+   ],
+   "cards": [
+    "base:spectral_hound",
+    "base:spectral_hound",
+    "base:spectral_hound",
+    "base:black_bile",
+    "base:black_bile",
+    "base:black_bile",
+    "base:fog_lamb",
+    "base:fog_lamb",
+    "base:fog_lamb",
+    "base:rot_hound",
+    "base:rot_hound",
+    "base:rot_hound",
+    "base:rot_whisper",
+    "base:rot_whisper",
+    "base:rot_whisper",
+    "base:horror",
+    "base:horror",
+    "base:horror",
+    "base:mire_lurker",
+    "base:mire_lurker",
+    "base:mire_lurker",
+    "base:tide_warden",
+    "base:mire_hulk",
+    "base:plague_toll_ringer"
+   ]
+  },
+  {
+   "id": "base:foe_night_nightmare_stable",
+   "name": "The Nightmare Stable",
+   "archetype": "hunters",
+   "night": true,
+   "description": "Black horses that only run through sleeping heads.",
+   "style": "Night terrors: Fearsome wings and bad dreams that sap your units",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "encounter"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Starweald",
+    "Hollowfen"
+   ],
+   "powers": [
+    "base:foe_night_bad_dreams"
+   ],
+   "cards": [
+    "base:gravebinders_chain",
+    "base:gravebinders_chain",
+    "base:gravebinders_chain",
+    "base:rot_hound",
+    "base:rot_hound",
+    "base:rot_hound",
+    "base:rot_whisper",
+    "base:rot_whisper",
+    "base:rot_whisper",
+    "base:blight_tender",
+    "base:blight_tender",
+    "base:blight_tender",
+    "base:marrow_witch",
+    "base:marrow_witch",
+    "base:marrow_witch",
+    "base:mire_lurker",
+    "base:mire_lurker",
+    "base:withering_hex",
+    "base:withering_hex",
+    "base:withering_hex",
+    "base:orbit_keeper",
+    "base:orbit_keeper",
+    "base:pit_colossus",
+    "base:reefback_kraken"
+   ]
+  },
+  {
+   "id": "base:foe_night_sandmans_clerk",
+   "name": "The Sandman's Clerk",
+   "archetype": "hunters",
+   "night": true,
+   "description": "Elite. Every dream is written down, and every debt.",
+   "style": "Night terrors: Fearsome wings and bad dreams that sap your units",
+   "tiers": [
+    2,
+    7
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Starweald",
+    "Hollowfen"
+   ],
+   "powers": [
+    "base:foe_night_moth_dust",
+    "base:foe_night_silent_wings"
+   ],
+   "cards": [
+    "base:nightmare_lamb",
+    "base:nightmare_lamb",
+    "base:nightmare_lamb",
+    "base:witherroot_crawler",
+    "base:witherroot_crawler",
+    "base:witherroot_crawler",
+    "base:rot_hound",
+    "base:rot_hound",
+    "base:rot_hound",
+    "base:rot_whisper",
+    "base:rot_whisper",
+    "base:rot_whisper",
+    "base:hexbound_crone",
+    "base:hexbound_crone",
+    "base:hexbound_crone",
+    "base:withering_hex",
+    "base:withering_hex",
+    "base:shroud_reaper",
+    "base:shroud_reaper",
+    "base:mourning_bride",
+    "base:mourning_bride",
+    "base:plague_toll_ringer",
+    "base:plague_toll_ringer",
+    "base:starfall_abbot"
+   ]
+  },
+  {
+   "id": "base:foe_night_mother_of_moths",
+   "name": "Mother of Moths",
+   "archetype": "hunters",
+   "night": true,
+   "description": "Elite. Where her wings brush, courage goes out.",
+   "style": "Night terrors: Fearsome wings and bad dreams that sap your units",
+   "tiers": [
+    6,
+    13
+   ],
+   "stops": [
+    "elite"
+   ],
+   "personality": "aggressive",
+   "regions": [
+    "Starweald",
+    "Hollowfen"
+   ],
+   "powers": [
+    "base:foe_night_bad_dreams",
+    "base:foe_night_moth_dust"
+   ],
+   "cards": [
+    "base:spectral_hound",
+    "base:spectral_hound",
+    "base:spectral_hound",
+    "base:black_bile",
+    "base:black_bile",
+    "base:black_bile",
+    "base:rot_hound",
+    "base:rot_hound",
+    "base:rot_hound",
+    "base:deep_freeze",
+    "base:deep_freeze",
+    "base:deep_freeze",
+    "base:horror",
+    "base:horror",
+    "base:horror",
+    "base:marrow_witch",
+    "base:marrow_witch",
+    "base:marrow_witch",
+    "base:orbit_keeper",
+    "base:orbit_keeper",
+    "base:fen_drowned_giant",
+    "base:pit_colossus",
+    "base:reefback_kraken",
+    "base:reefback_kraken"
+   ]
+  }
+ ]
+}

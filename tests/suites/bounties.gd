@@ -144,6 +144,8 @@ func test_every_hunt_can_be_built():
 		check(run.adventure()["region"] == m["regions"][0] and int(run.adventure()["difficulty"]) == int(m["danger"]), "at home")
 		for pw in Bounties.powers_of(m):
 			check(db.powers.has(pw), "%s exists" % pw)
+		run.set_day_night(true)
+		check(not run.state.has("night"), "%s: no night on a hunt" % m["id"])
 	completed = true
 
 func test_the_right_tool():

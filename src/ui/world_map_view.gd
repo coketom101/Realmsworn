@@ -6,6 +6,7 @@ extends Control
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const RegionIcon = preload("res://src/ui/region_icon.gd")
+const DarkUI = preload("res://src/ui/dark_ui.gd")
 
 var art_file = ""
 var inset_left = 0.0
@@ -19,6 +20,12 @@ func setup(picture: String) -> Control:
 	mouse_filter = Control.MOUSE_FILTER_PASS
 	resized.connect(_place_pins)
 	return self
+
+# A layer between the painting and the pins (the Encroaching Dark's smoke).
+func add_veil(veil: Control):
+	add_child(veil)
+	veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	veil.place()
 
 func add_pin(pin: Control, at: Vector2):
 	add_child(pin)
@@ -73,6 +80,7 @@ class Pin extends Button:
 	var chosen = false
 	var locked = false
 	var glow = false   # the champion's next Journey leg is here
+	var dark = {}      # what the Encroaching Dark does here (DarkUI.pin_state)
 
 	func setup_pin(name_text, region_name, progress_line, is_locked) -> Button:
 		label = str(name_text)
@@ -97,12 +105,25 @@ class Pin extends Button:
 			for i in range(5):
 				draw_circle(c, r + 14 - i * 2.5, Color(1.0, 0.82, 0.4, 0.07 + 0.03 * i))
 		draw_circle(c + Vector2(0, 3), r + 4, Color(0, 0, 0, 0.55))
-		draw_circle(c, r + 3, UITheme.GOLD_BRIGHT if hot else UITheme.GOLD_DIM)
+		if dark.has("level") or dark.has("next"):
+			for i in range(4):
+				draw_circle(c, r + 12 - i * 2.5, Color(DarkUI.VIOLET, 0.08 + (0.05 * i if dark.has("level") else 0.02 * i)))
+		draw_circle(c, r + 3, UITheme.GOLD_BRIGHT if hot else UITheme.GOLD_DIM if not dark.has("level") else DarkUI.VIOLET)
 		draw_circle(c, r, Color("#0b1030"))
 		if locked:
 			_lock(c, r * 0.55)
 		else:
 			RegionIcon.draw_crest(self, c, r * 0.72, region)
+		if dark.has("level"):   # its crest lies in shadow; the suns are the wins that will free it
+			draw_circle(c, r, Color(0.05, 0.0, 0.12, 0.45))
+			for i in range(int(dark["need"])):
+				var ang = PI / 2.0 + (i - (int(dark["need"]) - 1) / 2.0) * -0.62
+				DarkUI.Pips.sun(self, c + Vector2.from_angle(ang) * (r + 3), 3.6, i < int(dark["wins"]), DarkUI.DAWN)
+		elif dark.has("next"):   # the Dark closes round it, a third with every run
+			draw_arc(c, r + 6, -PI / 2.0, -PI / 2.0 + TAU * clamp(1.0 - 0.3 * int(dark["next"]), 0.12, 0.95), 40, DarkUI.VIOLET, 3.0, true)
+		elif dark.has("dawn"):
+			for i in range(int(dark["dawn"])):
+				DarkUI.Pips.sun(self, c + Vector2(r * 0.8 + i * 13, -r * 0.8), 5.0, true, DarkUI.DAWN)
 		var font = UITheme.display(700, 1)
 		if font == null:
 			font = get_theme_default_font()

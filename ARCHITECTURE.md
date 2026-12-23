@@ -5,7 +5,7 @@ content/<pack>/*.json -> CardDB -> Combat <- actions <- UI / AIPlayer / tests
                                      |-> Rng (seeded)
 SaveSystem (user://profiles)
 ```
-## Folders (2.6.7)
+## Folders (3.0)
 | Folder | Holds | Main files |
 |---|---|---|
 | src/engine | The battle rules: one Combat object per battle, changed only through `Combat.apply(action)` | combat.gd, effects.gd (data-driven ops), card_db.gd (all loaded content), rng.gd, power_fantasy.gd, power_dials.gd, item_rarity.gd |
@@ -19,7 +19,7 @@ SaveSystem (user://profiles)
 | src/sim | Bot-vs-bot simulation and tournaments | batch_sim.gd, tournament.gd |
 | src/update | The in-game updater | updater.gd, update_service.gd |
 | src/tutorial, src/build, src/dev | Tutorial lessons, the build smoke test, screenshot scenarios for tools | tutorial.gd, smoke_test.gd, screen_scenarios.gd |
-| src/ui | Every screen, widget, animation and sound (139 scripts); main.gd is the game's root Node | main.gd, battle_screen.gd, battle_board.gd, battle_fx.gd, menu_screens.gd, adventure_screens.gd, card_widget.gd, studio_screen.gd, settings_screen.gd, ui_theme.gd |
+| src/ui | Every screen, widget, animation and sound (205 scripts); main.gd is the game's root Node | main.gd, battle_screen.gd, battle_board.gd, battle_fx.gd, menu_screens.gd, adventure_screens.gd, card_widget.gd, studio_screen.gd, settings_screen.gd, ui_theme.gd |
 | content/, assets/, art/ | Game data (JSON, base and packs), sounds, music, fonts, pictures | content/base, content/packs/<id> |
 | tests/, tools/ | Godot suites (tests/suites/*.gd, found by tests/run_tests.gd) and pytest; tools, sims and content batch scripts | |
 

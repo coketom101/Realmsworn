@@ -63,7 +63,7 @@ def test_stage_shrinks_pictures_for_phones(tmp_path):
     small = stage / "art" / "cards" / "base--a.png"
     assert small.exists() and not (stage / "art" / "cards" / "base--a.jpg").exists()
     width = stage_project.MOBILE_WIDTH["cards"]
-    assert width <= 240, "phone card pictures are no wider than a full-art lane card"
+    assert 300 <= width <= 400, "phone card pictures are about as wide as a phone draws a card (3.0 stretched 184 px ones)"
     assert Image.open(str(small)).size == (width, round(905 * width / 704))
     assert (stage / "art" / "cards" / "base--a.png.import").exists()
     assert (stage / "art" / "keywords" / "base--k.png").exists(), "keyword icons are already small"
@@ -85,7 +85,7 @@ def test_stage_writes_the_art_pack_as_plain_webp(tmp_path):
     for kind in ["cards", "keywords", "scenes"]:
         os.makedirs(str(proj / "art" / kind))
     Image.new("RGB", (704, 905), (120, 40, 30)).save(str(proj / "art" / "cards" / "base--a.jpg"), quality=95)
-    Image.new("RGB", (900, 500), (20, 40, 130)).save(str(proj / "art" / "scenes" / "s.jpg"), quality=95)
+    Image.new("RGB", (1600, 900), (20, 40, 130)).save(str(proj / "art" / "scenes" / "s.jpg"), quality=95)
     Image.new("RGBA", (128, 128), (0, 0, 0, 0)).save(str(proj / "art" / "keywords" / "base--k.png"))
     stage = tmp_path / "stage"
     n = stage_project.stage(str(stage), str(proj), shrink=True, plain_art=True)
@@ -102,6 +102,28 @@ def test_stage_writes_the_art_pack_as_plain_webp(tmp_path):
     assert not (stage / "art" / "keywords" / ".gdignore").exists()
     assert not (stage / "art" / ".gdignore").exists(), "the art folder itself is still imported (keyword icons)"
     assert (proj / "art" / "cards" / "base--a.jpg").exists(), "the real project is never changed"
+
+
+def test_champion_pictures_stay_big_on_phones(tmp_path):
+    """3.0.1 (Thomas: "why is the art quality bad"): the champion page draws a champion across the screen, so every
+    form keeps its full width in the phone art pack."""
+    from PIL import Image
+    proj = tmp_path / "proj"
+    _write(str(proj / "project.godot"), "config_version=5\n")
+    _write(str(proj / "content" / "base" / "cards.json"),
+           '{"cards": [{"id": "base:hero", "type": "unit", "champion": true}, {"id": "base:grunt", "type": "unit"}]}')
+    _write(str(proj / "content" / "packs" / "p" / "cards" / "forms.json"), '{"cards": [{"id": "p:hero_2", "type": "unit", "champion": true}]}')
+    os.makedirs(str(proj / "art" / "cards"))
+    for stem in ["base--hero", "p--hero_2", "base--grunt"]:
+        Image.new("RGB", (704, 905), (120, 40, 30)).save(str(proj / "art" / "cards" / (stem + ".jpg")))
+    stage = tmp_path / "stage"
+    stage_project.stage(str(stage), str(proj), shrink=True, plain_art=True)
+    widths = {s: Image.open(str(stage / "art" / "cards" / (s + ".webp"))).width for s in ["base--hero", "p--hero_2", "base--grunt"]}
+    assert widths == {"base--hero": stage_project.CHAMPION_WIDTH, "p--hero_2": stage_project.CHAMPION_WIDTH,
+                      "base--grunt": stage_project.MOBILE_WIDTH["cards"]}
+    real = stage_project.champion_pictures(ROOT)
+    assert "base--veyra" in real and len(real) > 800
+    assert all(os.path.exists(os.path.join(ROOT, "art", "cards", s + ".jpg")) for s in real), "every form has a picture"
 
 
 def test_make_art_pack_packs_plain_pictures():

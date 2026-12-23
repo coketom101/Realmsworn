@@ -68,9 +68,13 @@ renderer's times, and each one says so. The table at the end separates the two.
   Light engine peaked at 0.90 GB over the walk with battles. About 0.3 GB of the Mobile figures is the software
   Vulkan driver, and the runs used the full-size PC pictures, so expect roughly 0.9-1.1 GB on a real phone
   (estimate). Android closes big apps in the background on 2 GB phones, hence 3 GB minimum.
-- **Storage.** APK 78 MB + card art download 91 MB + music download 41 MB (3.0 sizes) = about 210 MB,
-  plus saves and the picture cache. An update downloads a new APK (about 78 MB) and, when they changed, new packs
-  before the old ones are removed, so keep about 450 MB free; 1 GB leaves room for the cache to grow.
+- **Storage.** APK 78 MB + card art download 291 MB + music download 41 MB (3.0.1 sizes; the art was 91 MB until 3.0,
+  with blurry champions) = about 410 MB, plus saves and the picture cache (up to 200 MB). An update downloads a new APK
+  (about 78 MB) and, when they changed, new packs before the old ones are removed, so keep about 800 MB free; 1 GB or
+  more leaves room for the cache to grow.
+- **The sharper pictures of 3.0.1 and memory.** The same walk over menus, lists, one battle and a map (Mobile renderer
+  in software, 2400x1080) with 3.0 and its art, then 3.0.1 and its art: 700 and 711 MB at the start, 1,175 and 1,301 MB
+  at the highest, so about 11% more.
 - **Without the downloads** the game still plays: cards show without their pictures and only the core music plays.
 
 ## How fast it draws (software renderer, for comparison only)

@@ -6110,3 +6110,11 @@ Every screen (238 set-ups) was photographed on PC, phone sideways and phone upri
 - Sizes of the trial build: APK 78 MB (2.6.7: 67), phone art pack 91 MB (81; new pictures, so phones download it once more), phone music pack 41 MB (the same music id as in 2.6.7, so nobody downloads it again).
 - Checked: four battles left half way in 2.6.7 (rounds 3 to 7) resumed in 3.0 with the same boards, hands and dice, and their runs were played to the end by tools/adventure_bot.gd; so was a run saved on the map. 2.6.7's own menu offers 3.0 with its buttons on the screen, on PC and phone.
 - Fixed on the way: a tap on a card that had just left the hand raised a script error (battle_board.use_hand_card; tests/suites/sweep_fixes.gd).
+
+## Sharp pictures on phones, 3.0.1 (2026-12-23)
+- Thomas, on his phone: "Why is the art quality bad". The paintings are fine (704 px and more in git); the phone download held cards 184 px wide at quality 50, and the champion page of 3.0 draws one across the whole screen, seven times bigger than its file.
+- He chose "Sharpen everything": champions 704 px, other cards 352, relics 320, powers and items 256, whole-screen paintings 960-2048 (tools/android/stage_project.py). The phone art download grows from 91 to about 291 MB; the APK stays at 78 MB. No new paintings, no art cost.
+- Phones now pick their card copies by real screen pixels (WindowFit.phone_art_scale), as PCs do.
+- The big download comes in 16 MB pieces: it heals a broken connection by itself and goes on where it was after a stop or after closing the game.
+- Memory of the phone walk (tools/memory_walk.gd, before and after): 1,175 to 1,301 MB at the highest. Not seen on a real phone yet.
+- PC pictures are unchanged (cards 528 px in the zip); its champion page stretches them about 2.4 times at 1080p.

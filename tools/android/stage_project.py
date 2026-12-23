@@ -73,23 +73,56 @@ LOSSLESS_KINDS = {"keywords"}
 # Plain WebP pack (2026-12-11): the same widths and quality written as plain WebP files by Pillow with method 6 (see the
 # top of this file) measured 77.2 MB for 11,926 pictures (cards 42.5, powers 11.2, regions 5.4, items 4.9, relics 4.4),
 # against the 97.7 MB pack of Godot imports. Estimate a change with that: Pillow WebP, method 6, + 0.1 kB a picture.
-MOBILE_WIDTH = {"cards": 184, "relics": 240, "powers": 160, "items": 224, "adventures": 960, "backgrounds": 1280,
-                "regions": 960, "region_crests": 256, "pets": 768,
-                "maps": 1280}
-# Story event scenes (2026-12-11, tools/art/event_scenes.py: 95 paintings, 960 wide in git) are page backdrops on
-# phones; 768 wide keeps them at about 3.6 MB in the pack (960 would be 5.5 MB).
-MOBILE_WIDTH["scenes"] = 768
-MOBILE_WIDTH["giants"] = 960   # twelve paintings behind a giant boss's units (tools/art/giant_art.py)
-MOBILE_WIDTH["heists"] = 320   # twelve pieces of loot (tools/art/heist_art.py)
-MOBILE_WIDTH["dark"] = 768     # the world map's places in the Dark, dimmed behind a page or a battle (tools/art/dark_art.py)
+# 3.0.1 (2026-12-23, Thomas: "why is the art quality bad", then "Sharpen everything", about 290 MB): the pictures had
+# been cut to fit one more batch under 100 MB so often that 3.0's champion page drew a 184 px picture 1,322 px wide on
+# his phone. The widths are now what a 2400x1080 phone draws (tools/phone_art_sizes.gd measures it): champion forms
+# fill a page (CHAMPION_WIDTH), other cards are up to about 400 px wide, power medals about 450, relics about 300.
+# Screen pictures are as big as in git. The 100 MB line is gone for this pack (the APK keeps it).
+MOBILE_WIDTH = {"cards": 352, "relics": 320, "powers": 256, "items": 256, "adventures": 1152, "backgrounds": 1536,
+                "regions": 1152, "region_crests": 256, "pets": 1024,
+                "maps": 1536}
+CHAMPION_WIDTH = 704           # champion cards, every form: the champion page and level-ups show them across the screen
+MOBILE_WIDTH["scenes"] = 960   # story event paintings, page backdrops on phones (tools/art/event_scenes.py)
+MOBILE_WIDTH["giants"] = 1280  # twelve paintings behind a giant boss's units (tools/art/giant_art.py)
+MOBILE_WIDTH["heists"] = 512   # twelve pieces of loot (tools/art/heist_art.py)
+MOBILE_WIDTH["dark"] = 1152    # the world map's places in the Dark, dimmed behind a page or a battle (tools/art/dark_art.py)
 MOBILE_WIDTH["keepsakes"] = 672 # strips of three small things, as big as in git (tools/art/keepsake_art.py)
 MOBILE_WIDTH["stronghold"] = 1152 # the keep and its three rooms (tools/art/stronghold_art.py)
 MOBILE_WIDTH["map_land"] = 2048 # the adventure map's horizons (2910 wide in git); its grounds and sheets of things are smaller and stay as they are (tools/art/map_land.py)
-WEBP_QUALITY = 50          # Godot's lossy import quality is WEBP_QUALITY / 100; Pillow's quality for the plain pack files
+WEBP_QUALITY = 55          # Godot's lossy import quality is WEBP_QUALITY / 100; Pillow's quality for the plain pack files
+CHAMPION_QUALITY = 60
+# The big screen pictures: few of them, and drawn larger than their own size, so they keep more.
+SCREEN_QUALITY = 65
+SCREEN_KINDS = {"adventures", "backgrounds", "bounties", "dark", "giants", "map_land", "maps", "regions", "scenes", "stronghold"}
 WEBP_METHOD = 6            # libwebp's effort for the plain pack files (6 = smallest file at the same quality)
 PACK_IMAGE_LIMIT = 640
 # Art kinds that stay inside the APK when the art is split out (small, and the keyword boxes need them).
 KEEP_IN_APK = {"keywords"}
+
+
+def champion_pictures(project_dir):
+    """The file stems ("base--veyra") of every champion card, all forms (card field "champion"), from the content files."""
+    out = set()
+    for folder, _dirs, files in os.walk(os.path.join(project_dir, "content")):
+        for f in files:
+            if not f.endswith(".json") or (f != "cards.json" and os.path.basename(folder) != "cards"):
+                continue
+            with open(os.path.join(folder, f), encoding="utf-8") as fh:
+                try:
+                    data = json.load(fh)
+                except ValueError:
+                    continue
+            for card in data.get("cards", []) if isinstance(data, dict) else []:
+                if card.get("champion"):
+                    out.add(str(card.get("id", "")).replace(":", "--"))
+    return out
+
+
+def picture_plan(kind, stem, champions):
+    """(widest, quality) of one picture in the phone art pack."""
+    if kind == "cards" and stem in champions:
+        return CHAMPION_WIDTH, CHAMPION_QUALITY
+    return MOBILE_WIDTH.get(kind), SCREEN_QUALITY if kind in SCREEN_KINDS else WEBP_QUALITY
 
 
 def import_text(kind):
@@ -117,8 +150,8 @@ def shrink_picture(path, width):
     return out
 
 
-def webp_picture(path, width=None):
-    """Rewrites a picture as a plain lossy WebP file (WEBP_QUALITY, WEBP_METHOD), no wider than `width` when one is
+def webp_picture(path, width=None, quality=WEBP_QUALITY):
+    """Rewrites a picture as a plain lossy WebP file (`quality`, WEBP_METHOD), no wider than `width` when one is
     given; returns the new path (the old file is removed), or the old path when it cannot be read. For the art pack,
     which holds the files as they are (see the top of this file)."""
     from PIL import Image
@@ -133,7 +166,7 @@ def webp_picture(path, width=None):
         img = img.resize((width, max(1, round(img.height * width / img.width))), Image.LANCZOS)
     out = os.path.splitext(path)[0] + ".webp"
     tmp = out + ".tmp"
-    img.save(tmp, "WEBP", quality=WEBP_QUALITY, method=WEBP_METHOD)
+    img.save(tmp, "WEBP", quality=quality, method=WEBP_METHOD)
     if os.path.exists(path):
         os.remove(path)
     os.replace(tmp, out)
@@ -269,6 +302,8 @@ def art_id(project_dir):
     (the same art built twice gets the same id, so phones don't download it again after an update)."""
     import hashlib
     h = hashlib.sha256()
+    champions = sorted(champion_pictures(os.path.abspath(project_dir)))
+    h.update(repr((champions, CHAMPION_WIDTH, CHAMPION_QUALITY, SCREEN_QUALITY, sorted(SCREEN_KINDS))).encode())
     h.update(repr((sorted(MOBILE_WIDTH.items()), WEBP_QUALITY, TEXTURE_IMPORT, sorted(LOSSLESS_KINDS),
                    sorted(KEEP_IN_APK), "plain webp", WEBP_METHOD)).encode())
     art = os.path.join(os.path.abspath(project_dir), "art")
@@ -385,19 +420,21 @@ def stage(stage_dir, project_dir, shrink=False, plain_art=False):
         gdignore = os.path.join(art, ".gdignore")
         if os.path.exists(gdignore):
             os.remove(gdignore)
-        plain = []   # (path, width) of pictures that become plain WebP files
+        champions = champion_pictures(stage_dir)
+        plain = []   # (path, width, quality) of pictures that become plain WebP files
         for folder, _dirs, files in os.walk(art):
             kind = os.path.basename(folder)
             if plain_art and folder != art and kind not in KEEP_IN_APK:
                 for f in sorted(files):
                     if os.path.splitext(f)[1].lower() in PICTURE_EXTS:
-                        plain.append((os.path.join(folder, f), MOBILE_WIDTH.get(kind) if shrink else None))
+                        width, quality = picture_plan(kind, os.path.splitext(f)[0], champions)
+                        plain.append((os.path.join(folder, f), width if shrink else None, quality))
                 with open(os.path.join(folder, ".gdignore"), "w") as out:
                     out.write("")
                 continue
             for f in sorted(files):
                 if shrink and kind in MOBILE_WIDTH and os.path.splitext(f)[1].lower() in PICTURE_EXTS:
-                    f = os.path.basename(shrink_picture(os.path.join(folder, f), MOBILE_WIDTH[kind]))
+                    f = os.path.basename(shrink_picture(os.path.join(folder, f), picture_plan(kind, os.path.splitext(f)[0], champions)[0]))
                 if os.path.splitext(f)[1].lower() in PICTURE_EXTS:
                     with open(os.path.join(folder, f + ".import"), "w", newline="\n") as out:
                         out.write(import_text(kind))

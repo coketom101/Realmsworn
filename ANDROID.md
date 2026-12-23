@@ -52,10 +52,12 @@ in Godot's editor settings: Export > Android). The script stages a copy of the p
 the art folder is imported as textures; see tools/android/stage_project.py), imports it and exports the
 "Android" preset from export_presets.cfg.
 
-The staging step shrinks pictures for phones (cards 208 px wide, relics 256, items 240, powers 176; Pillow writes
-PNGs and Godot imports them as lossy textures at quality 0.50, keyword icons lossless; pack images become lossy with
-a 640 px limit), which needs Pillow (`pip install pillow`). These numbers keep the phone art pack under 100 MB
-(2.1: 8,301 pictures); the build prints a warning when the pack passes ART_PACK_WARN_MB (100). The game finds imported pictures with ResourceLoader
+The staging step shrinks pictures for phones (since 3.0.1: champions 704 px wide at quality 60, other cards 352,
+relics 320, items and powers 256 at quality 55, whole-screen paintings 960-2048 at quality 65; keyword icons lossless;
+pack images become lossy with a 640 px limit), which needs Pillow (`pip install pillow`). The widths follow how big the
+game draws each kind on a 1080p phone (`tools/phone_art_sizes.gd` lists pictures drawn bigger than their file). They make
+a phone art pack of about 291 MB (Thomas chose sharp pictures over a small download, 2026-12-23; it was 91 MB in 3.0);
+the build prints a warning when the pack passes ART_PACK_WARN_MB (330). The game finds imported pictures with ResourceLoader
 (ArtFolder.is_imported). 0.31 packed them as plain "keep" files instead and a real phone showed no art at all. Pass `--full-art` to
 stage_project.py to keep the full pictures.
 
@@ -80,7 +82,8 @@ The APK had reached about 96 MB with the art inside, and the gameplay overhaul a
   the same widths and quality. Keyword icons, which stay in the APK, and `ART=inside` builds still use imports.
 
 In the game (src/content/art_pack.gd, src/ui/art_download.gd): the main menu's CARD ART panel downloads the pack
-with an HTTPRequest (progress, Cancel) or installs a picked file; either way the file must match the APK's SHA-256
+in pieces of 16 MB (progress, Cancel; a piece that breaks off is tried again, and finished pieces are kept, so a stopped
+download goes on where it was, even after closing the game) or installs a picked file; either way the file must match the APK's SHA-256
 exactly (nothing else is ever mounted), then it is copied to `user://realmsworn-art-<art id>.pck`, recorded in
 `user://art_pack.json` and mounted with `ProjectSettings.load_resource_pack`. Every start mounts it again before
 anything loads art. After an update with new art the old pack keeps working and the panel offers the new one

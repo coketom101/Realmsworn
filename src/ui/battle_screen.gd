@@ -1674,7 +1674,9 @@ func _build_upright(layout):
 	low.add_theme_constant_override("separation", 8)
 	b.add_child(low)
 	_deck_pile(low, ui.ME)
-	low.add_child(Main.ChampionTracker.new().setup(ui.game, ui.ME))   # your champions' level-up progress
+	# your champions' level-up progress, in the width the deck leaves: three or four portraits stand closer together
+	# (they pushed the round button and the whole page 48 px past the edge)
+	low.add_child(Main.ChampionTracker.new().setup(ui.game, ui.ME, upright_tracker_room(_content_w(), low.get_combined_minimum_size().x)))
 	var c = VBoxContainer.new()
 	c.add_theme_constant_override("separation", 4)
 	mine.add_child(c)
@@ -1685,6 +1687,11 @@ func _build_upright(layout):
 	if ult != null:
 		ult.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		c.add_child(ult)
+
+# What an upright phone's lower row has for the champion tracker: the page less the Nexus panel, the round button, the
+# three gaps and the deck.
+static func upright_tracker_room(content_w: float, deck_w: float) -> float:
+	return maxf(Main.ChampionTracker.BADGE_W, content_w - Main.UPRIGHT_ORB_W - Main.UPRIGHT_RING - 24.0 - deck_w)
 
 # The round button (the dial): its words and what pressing it does come from _primary().
 func _pass_ring(ring_d) -> Control:

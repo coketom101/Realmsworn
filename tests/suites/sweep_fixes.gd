@@ -86,3 +86,32 @@ func test_a_tap_on_a_unit_that_just_left_does_nothing():
 	ui.drop_unit_on(9999, true, -1, -1)
 	check(ui.attack_group.is_empty(), "nobody joined the attack")
 	completed = true
+
+func test_an_upright_phones_tracker_fits_beside_the_deck():
+	var room = BattleScreen.upright_tracker_room(552.0, 158.0)
+	for n in [2, 3, 4]:
+		var wide = n * ChampionTracker.BADGE_W + (n - 1) * ChampionTracker.spacing(n, room)
+		check(wide <= room, "%d portraits are %d wide with %d to stand in" % [n, wide, room])
+	completed = true
+
+func test_the_coach_box_stays_above_the_lower_edge():
+	const Flow = preload("res://src/ui/tutorial_flow.gd")
+	check(Flow.coach_top(390.0, 194.0, 562.0) == 362.0, "three lines of words move it up")
+	check(Flow.coach_top(390.0, 120.0, 562.0) == 390.0, "a short one stays where it was")
+	completed = true
+
+# The page settles to its real size while the map is still on its way to you: it has to end in the middle of the new
+# view (on an upright phone the tutorial's next stop stayed above the map's upper edge).
+func test_a_map_that_is_resized_on_its_way_still_ends_on_you():
+	const MapPan = preload("res://src/ui/map_pan.gd")
+	var pan = MapPan.new()
+	pan.view_override = Vector2(500, 900)
+	pan.set_content(Control.new(), Vector2(500, 3000))
+	pan.open_on(Vector2(250, 1500), Vector2(0, -2000))
+	pan.offset = Vector2(0, -1800)   # half way there...
+	pan._glide = Tween.new()
+	pan.view_override = Vector2(500, 600)   # ...when the page takes its real size
+	pan.notification(Control.NOTIFICATION_RESIZED)
+	check(pan.offset == pan.home_offset(), "the map sits on you: %s, home is %s" % [pan.offset, pan.home_offset()])
+	pan.free()
+	completed = true

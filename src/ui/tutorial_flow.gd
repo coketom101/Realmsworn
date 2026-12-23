@@ -172,6 +172,15 @@ func _tutorial_panel():
 	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ui.screen_root.add_child(overlay)
 	overlay.add_child(panel)
+	# words of three lines or more would push its buttons over the lower edge of a low screen (a sideways phone)
+	var wanted = panel.position.y
+	var keep = func():
+		if overlay.size.y > 0:
+			# (its offsets, never `position`: that would keep the height it has at this moment)
+			panel.offset_top = coach_top(wanted, panel.get_combined_minimum_size().y, overlay.size.y)
+			panel.offset_bottom = panel.offset_top
+	panel.resized.connect(keep)
+	overlay.resized.connect(keep)
 	var v = VBoxContainer.new()
 	v.add_theme_constant_override("separation", 6)
 	panel.add_child(v)
@@ -235,6 +244,9 @@ func _tutorial_panel():
 		sk.tooltip_text = "End the guided adventure. You can play it again from Tutorial on the main menu."
 
 # The table part a tutorial step points at (Tutorial.point_of), or null.
+static func coach_top(wanted: float, tall: float, room: float) -> float:
+	return maxf(0.0, minf(wanted, room - tall - 6.0))
+
 func coach_target(point) -> Variant:
 	var t = null
 	match point:

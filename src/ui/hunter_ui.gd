@@ -4,6 +4,7 @@ extends RefCounted
 # open the Hunter's own stop preview (MapHunter.ID), where TURN AND FIGHT is once it is close enough.
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
 const AdventureFeel = preload("res://src/ui/adventure_feel.gd")
+const Movers = preload("res://src/ui/map_movers.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 
 const RED = Color("#e2483d")
@@ -48,6 +49,9 @@ static func add_token(host, view, centers, dir, node_size) -> Variant:
 	var at = trail_stop(s, MapHunter.lead(s))
 	var to = spot(at, s, centers, token.size, node_size, dir)
 	token.position = to
+	token.axis = 1 if dir == "up" else 0
+	if view.on_land:   # on the living map it is a walker with its hound, not a badge
+		token.embody()
 	view.add_child(token)
 	var key = "%s|%s|%s" % [s.get("adventure", ""), s.get("seed", 0), s.get("floor", 1)]
 	if token.moving and last.get("run", "") == key and str(last["at"]) != at:
@@ -59,6 +63,9 @@ static func walk(token, from: Vector2, to: Vector2, wait := 0.0, time := 0.0):
 	if time <= 0.0:
 		time = AdventureFeel.walk_time(from, to)
 	if time <= 0.0 or not token.is_inside_tree():
+		return
+	if token.get("figure") != null:
+		Movers.stride(token, token.figure, from, to, token.axis, wait, time * (1.8 if wait > 0.0 else 1.0))
 		return
 	token.position = from
 	var t = token.create_tween()
@@ -117,6 +124,8 @@ class Token extends Button:
 	var near = false
 	var moving = true
 	var beat = 0.0
+	var axis = 0
+	var figure = null   # Movers.Figure on the living map
 
 	func setup(close):
 		name = "HunterToken"
@@ -130,6 +139,11 @@ class Token extends Button:
 		mouse_exited.connect(queue_redraw)
 		return self
 
+	func embody():
+		figure = Movers.Figure.new().setup("hunter", RED, 58.0, Vector2(size.x / 2.0, size.y - 6.0), 16.0)
+		figure.moving = moving
+		add_child(figure)
+
 	func _process(delta):
 		if moving:
 			beat = fmod(beat + delta * (3.4 if near else 1.7), TAU)
@@ -137,6 +151,12 @@ class Token extends Button:
 
 	func _draw():
 		var pulse = 0.5 + 0.5 * sin(beat)
+		if figure != null:
+			if near or is_hovered():   # the ring on the ground says that you can turn on it
+				draw_set_transform(figure.home, 0.0, Vector2(1.0, 0.34))
+				draw_arc(Vector2.ZERO, 27.0, 0, TAU, 40, Color(UITheme.GOLD_BRIGHT if near else RED_SOFT, 0.45 + 0.5 * pulse), 3.0, true)
+				draw_set_transform(Vector2.ZERO)
+			return
 		var lift = sin(beat * 0.5) * 2.0
 		var c = Vector2(size.x / 2.0, 29 + lift)
 		var r = 20.0

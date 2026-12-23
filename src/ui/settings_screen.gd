@@ -645,6 +645,7 @@ func _display(v):
 	_hint(v, "Painted fire, light, slashes and shards on hits, deaths, level-ups and big spells, with rings of bent air on the biggest blows. Light drops the bent air and burning cards and draws fewer pieces (Automatic picks it on phones).")
 	_choices(v, "Battle drama", "battle_drama", SettingsModel.CHOICES["battle_drama"])
 	_hint(v, "Champions end battles with their own final blow, units brace, flinch and cheer, deaths differ by what killed them, big blows scar the table, the music follows the fight and treasure chests crack open under your hand. Light shows fewer and smaller moments (Automatic picks it on phones). Off plays battles and rewards plainly.")
+	_toggle(v, "living_map", "Living map", "Adventure roads run through a painted land of their region, with the places you stop at and what walks there. Off draws the plain map.")
 	_toggle(v, "painted_pets", "Painted pets", "Hand-painted animated frames for Epic and Legendary pets and for Posy. Off draws them in the simpler code style.")
 
 func _sound(v):

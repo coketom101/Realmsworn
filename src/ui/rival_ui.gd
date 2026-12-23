@@ -5,6 +5,7 @@ extends RefCounted
 const RoadRival = preload("res://src/adventure/road_rival.gd")
 const AdventureFeel = preload("res://src/ui/adventure_feel.gd")
 const HunterUI = preload("res://src/ui/hunter_ui.gd")
+const Movers = preload("res://src/ui/map_movers.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 
 const BLUE = RoadRival.COLOR
@@ -40,6 +41,9 @@ static func add_token(host, view, centers, dir) -> Variant:
 	token.portrait.beside = side
 	var to = spot(centers[at], side)
 	token.position = to
+	token.axis = 1 if dir == "up" else 0
+	if view.on_land:   # on the living map they walk under their portrait
+		token.embody(side)
 	view.add_child(token)
 	var key = "%s|%s|%s" % [run.state.get("adventure", ""), run.state.get("seed", 0), run.state.get("floor", 1)]
 	if token.portrait.moving and last.get("run", "") == key and str(last["at"]) != at and centers.has(str(last["at"])):
@@ -77,6 +81,8 @@ static func add_chip(host, row) -> Variant:
 # Their portrait in a blue ring, pressed to open the preview.
 class Token extends Button:
 	var portrait
+	var axis = 0
+	var figure = null   # Movers.Figure on the living map
 	func setup(file):
 		name = "RivalToken"
 		flat = true
@@ -91,3 +97,13 @@ class Token extends Button:
 		portrait.bob = PI   # out of step with yours
 		add_child(portrait)
 		return self
+
+	func embody(side: int):
+		figure = Movers.Figure.new().setup("cloak", BLUE, 44.0, Vector2(32 + side * 4, 56), 7.0)
+		figure.moving = portrait.moving
+		figure.look = -side   # towards the stop
+		portrait.beside = 0
+		portrait.scale = Vector2(0.72, 0.72)
+		portrait.position = Vector2(9 + side * 4, -50)
+		add_child(figure)
+		move_child(figure, 0)

@@ -6059,6 +6059,16 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
   monster_taken, monster_vs (`monster=<id>`); film: tools/anim_frames.gd `monster`. Tests: tests/suites/wild_monsters.gd,
   tests/test_monsters.py; battle_fit_check takes `monster`.
 
+## Living adventure map (2026-12-23)
+Thomas: make the UI changes as long as they cost nothing. The adventure map is a landscape now instead of icons on a road; no art was bought.
+- The land (src/ui/map_land.gd): each of the 25 painted regions has a horizon that moves slower than the road, its own ground and about ten things cut out of its own paintings (towers, ruins, trees, tents, lanterns, dragons), all made by tools/art/map_land.py from art/regions. Regions without paintings borrow the land with the same weather; generated roads pick one each run.
+- Stops are places: you set out from a house, shops stand by a building, healers have a camp fire, treasure a chest, elites a ruin, the last boss the region's fortress. Roads are worn into the ground; the ones you walked and can take shine gold, so the route reads as before. Names, stops, taps and keyboard are unchanged.
+- Who walks on it (src/ui/map_movers.gd, drawn in code): the Hunter with its hound comes along your road, the rival walks under their portrait with a pennant and a sack, foes with a grudge, hunted and wild monsters, golden foes and night foes pace behind their stops. Rules and taps are the old ones.
+- Night, weather, footprints, fog and the Encroaching Dark lie over the land: the night covers the whole page, fires and lamps shine through it, fogged stops hide their place too.
+- Settings > Display > "Living map" turns it off (the plain map). Phones without the art pack keep the plain map. Reduce motion and effects off stop everything that moves.
+- Speed, phone renderer at 2400x1080 on the cloud's CPU (tools/frame_check.gd, render time): map 44 ms (plain map 27), with the Hunter 50 (31), at night 52 (35); a battle takes 50-52, the shop 53. The painting behind the page is not drawn while the land covers it.
+- Tests: tests/suites/living_map.gd, tests/test_map_land.py. Pictures of any land: tools/map_shot.gd.
+
 ## Newer features one at a time, and goals for them (2026-12-23)
 - Every feature of 22-23 December opens at its own moment on the new-player ladder: Ultimates and perfect timing inside the first adventure, the rest over the first eight wins, never more than four at once (assets/intro/features.json). Two defeats count as one win. "Open everything now" (Settings > Guide) skips the wait. Saves from before the ladder, the sandbox and shared run codes keep everything.
 - The first time a feature is in front of you a card explains it: picture, name, two sentences. One per visit; on the map the nearest one first, and what can wait leaves two stops after the last card. Old saves see the cards too. Settings > Gameplay "Explain new features" or NO MORE TIPS turns them off; Settings > Guide keeps them all.

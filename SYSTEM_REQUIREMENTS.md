@@ -32,9 +32,9 @@ renderer's times, and each one says so. The table at the end separates the two.
   0.3 GB is the software Vulkan driver itself, which a real driver mostly does not need. Windows 10 uses about
   2 GB of its own, hence 4 GB minimum.
 - **Disk.** The 3.0 Windows zip is about 890 MB (pictures, music and sounds are inside it since PR 285) and takes
-  about 0.8 GB unpacked (estimate: its pictures and music are already compressed). The in-game updater downloads the
+  about 0.9 GB unpacked (estimate: its pictures and music are already compressed). The in-game updater downloads the
   new zip into the game folder and unpacks it beside the old copy before swapping, so an update briefly needs about
-  1.6 GB more. Saves and caches (`%APPDATA%\Realmsworn`) start at about 40 MB and grow with the pictures you look at,
+  1.8 GB more. Saves and caches (`%APPDATA%\Realmsworn`) start at about 40 MB and grow with the pictures you look at,
   up to the picture thumbnail cache's cap: 400 MB on a PC, 200 MB on a phone (trimmed at start, oldest first).
 - **Processor.** On one 2.3 GHz server core the game starts (content loaded, main menu built) in about 2 seconds,
   a battle move including the redraw takes 11-14 ms (90th percentile 25 ms), and a new battle opens in about 0.15 s.

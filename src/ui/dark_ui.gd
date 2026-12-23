@@ -10,7 +10,7 @@ const UITheme = preload("res://src/ui/ui_theme.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const RegionArt = preload("res://src/content/region_art.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
-const ConfirmPanel = preload("res://src/ui/confirm_panel.gd")
+const StoryPanel = preload("res://src/ui/story_panel.gd")
 const WorldMaps = preload("res://src/content/world_maps.gd")
 const Dark = preload("res://src/progression/encroaching_dark.gd")
 const RunStory = preload("res://src/progression/run_story.gd")
@@ -176,7 +176,7 @@ func banner(world) -> Button:
 	b.asleep = asleep
 	b.title = "THE ENCROACHING DARK"
 	b.line = status_line()
-	b.pips = [Dark.num("spread_every") - Dark.runs_left(ui.profile), Dark.num("spread_every")] if not asleep and Dark.threatened(ui.profile) != "" else []
+	b.pips = [Dark.spread_every(ui.profile) - Dark.runs_left(ui.profile), Dark.spread_every(ui.profile)] if not asleep and Dark.threatened(ui.profile) != "" else []
 	b.count = Dark.held(ui.profile).size()
 	b.chosen = world.place_id == OVERVIEW
 	b.moving = ui.effects_level() == "full" and not UITheme.reduced_motion
@@ -299,7 +299,7 @@ func overview(world, body):
 	if not Dark.awake(ui.profile):
 		_para(body, "You broke its Heart. It wakes again in %d runs, a little stronger." % max(1, int(s.get("rest", 0)) - int(s.get("runs", 0))), 14)
 	else:
-		_para(body, "Every %d adventures the Dark takes one more place. Its roads are harder and pay more. Win %d there to free a place: its champions keep a perk for good." % [Dark.num("spread_every"), Dark.num("wins_to_free")], 13, UITheme.DIM)
+		_para(body, "Every %d adventures the Dark takes one more place. Its roads are harder and pay more. Win %d there to free a place: its champions keep a perk for good." % [Dark.spread_every(ui.profile), Dark.num("wins_to_free")], 13, UITheme.DIM)
 		_heart_box(world, body)
 		_section(body, "THE DARK HOLDS")
 		for p in Dark.held(ui.profile):
@@ -399,7 +399,10 @@ func moment(n) -> Dictionary:
 	return out
 
 static func names_of(places) -> String:
-	var names = places.map(func(p): return Dark.place_name(p))
+	return list_text(places.map(func(p): return Dark.place_name(p)))
+
+# "Wynn", "Wynn and Nim", "Wynn, Nim and Sola".
+static func list_text(names) -> String:
 	if names.size() < 2:
 		return "".join(PackedStringArray(names))
 	return ", ".join(PackedStringArray(names.slice(0, -1))) + " and " + str(names[-1])
@@ -431,67 +434,18 @@ func story(world):
 	if moments.is_empty():
 		return
 	var m = moment(moments.pop_front())
-	var old = ui.screen_root.find_child("DarkStory", true, false)
-	if old != null:
-		old.name = "DarkStoryOld"
-		old.queue_free()
-	var shade = ColorRect.new()
-	shade.name = "DarkStory"
-	shade.color = Color(0, 0, 0.02, 0.86)
-	shade.mouse_filter = Control.MOUSE_FILTER_STOP
-	shade.z_index = 60
-	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	for side in [SIDE_LEFT, SIDE_TOP]:   # over the screen's edge margins too, as ConfirmPanel
-		shade.set_offset(side, -60.0)
-	for side in [SIDE_RIGHT, SIDE_BOTTOM]:
-		shade.set_offset(side, 60.0)
-	ui.screen_root.add_child(shade)
-	var centre = CenterContainer.new()
-	centre.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	shade.add_child(centre)
-	var box = PanelContainer.new()
-	centre.add_child(box)
-	ConfirmPanel.dress(shade, box)
-	var sb = ConfirmPanel.modal_box()
-	sb.set_content_margin_all(0)
-	sb.content_margin_bottom = 20
-	sb.border_color = Color(m["color"], 0.6)
-	box.add_theme_stylebox_override("panel", sb)
-	var up = UITheme.upright and UITheme.phone_pages
-	var w = min(760.0, ui._content_w() - 40.0) if not up else 548.0
-	var col = VBoxContainer.new()
-	col.custom_minimum_size.x = w
-	col.add_theme_constant_override("separation", 12)
-	box.add_child(col)
 	var pic = Painting.new()
 	pic.name = "StoryPicture"
 	pic.art_file = m["picture"]
 	pic.light_file = m["light"]
 	pic.title = m["title"]
 	pic.color = m["color"]
-	pic.custom_minimum_size = Vector2(w, w * (0.40 if not UITheme.phone_pages else 0.34 if not up else 0.62))
 	pic.moving = ui.effects_level() != "off" and not UITheme.reduced_motion
-	col.add_child(pic)
-	var words = MarginContainer.new()
-	for side in ["left", "right"]:
-		words.add_theme_constant_override("margin_" + side, 26)
-	col.add_child(words)
-	var v = VBoxContainer.new()
-	v.add_theme_constant_override("separation", 10)
-	words.add_child(v)
-	var story_text = _para(v, m["text"], 17, Color("#e8e4f4"))
-	story_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	story_text.name = "StoryText"
-	var line = _para(v, m["line"], 14, m["color"])
-	line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	line.name = "StoryLine"
-	var row = HBoxContainer.new()
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 14)
-	v.add_child(row)
-	var close = func():
-		shade.visible = false
-		shade.queue_free()
+	var panel = StoryPanel.open(ui, "DarkStory", m["color"], pic)
+	StoryPanel.line(ui, panel["body"], m["text"], 17, Color("#e8e4f4")).name = "StoryText"
+	StoryPanel.line(ui, panel["body"], m["line"], 14, m["color"]).name = "StoryLine"
+	var row = panel["row"]
+	var close = panel["close"]
 	if moments.is_empty():
 		var look_b = ui._add_button(row, "SHOW ME", func():
 			close.call()

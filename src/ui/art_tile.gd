@@ -60,11 +60,12 @@ func _draw():
 	var dark = Color(0.02, 0.03, 0.09, 0.92)
 	draw_polygon(PackedVector2Array([Vector2(art.position.x, veil_top), Vector2(art.end.x, veil_top), art.end, Vector2(art.position.x, art.end.y)]),
 		PackedColorArray([Color(dark, 0.0), Color(dark, 0.0), dark, dark]))
-	var font = UITheme.display(700, 2)
+	var narrow = art.size.x < 150.0   # a strip of tiles across an upright phone: closer letters, less edge
+	var font = UITheme.display(700, 0 if narrow else 2)
 	if font == null:
 		font = get_theme_default_font()
 	var body_font = get_theme_default_font()
-	var pad = 14.0
+	var pad = 8.0 if narrow else 14.0
 	var y = art.end.y - pad
 	var small = UITheme.fs(12)
 	# lines bottom-up, then the title above them
@@ -87,7 +88,7 @@ func _draw():
 		y -= h + 1
 	var tfs = UITheme.fs(20)
 	var tw = font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, tfs).x
-	while tw > art.size.x - pad * 2 and tfs > 12:
+	while tw > art.size.x - pad * 2 and tfs > (10 if narrow else 12):
 		tfs -= 1
 		tw = font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, tfs).x
 	y -= 4

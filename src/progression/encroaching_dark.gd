@@ -30,6 +30,7 @@ extends RefCounted
 # counted for the enemy's growth.
 const WorldMaps = preload("res://src/content/world_maps.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
+const Stronghold = preload("res://src/progression/stronghold.gd")
 const PATH = "res://assets/dark/dark.json"
 const NEWS_MAX = 12
 
@@ -52,6 +53,10 @@ static func state(profile) -> Dictionary:
 	var s = profile.get("dark", {}) if typeof(profile) == TYPE_DICTIONARY else {}
 	return s if typeof(s) == TYPE_DICTIONARY else {}
 
+# Finished runs between two spreads: the beacon fires of your stronghold hold it back.
+static func spread_every(profile) -> int:
+	return num("spread_every") + Stronghold.extra(profile, "dark_runs")
+
 static func awake(profile) -> bool:
 	return int(state(profile).get("chapter", 0)) > 0 and int(state(profile).get("rest", 0)) == 0
 
@@ -70,7 +75,7 @@ static func threatened(profile) -> String:
 
 # Finished runs until the next spread (0 when nothing is coming: it rests, or it holds all it can and is at its darkest).
 static func runs_left(profile) -> int:
-	return max(1, num("spread_every") - int(state(profile).get("tick", 0))) if awake(profile) else 0
+	return max(1, spread_every(profile) - int(state(profile).get("tick", 0))) if awake(profile) else 0
 
 # How dark a held place is: 0 Dusk, 1 Night, 2 Midnight (-1 = not held).
 static func level_of(profile, place) -> int:
@@ -284,10 +289,18 @@ static func after_run(db, profile, run_state, open) -> Dictionary:
 		out["left"] = runs_left(profile)
 		return out
 	s["tick"] = int(s["tick"]) + 1
-	if s["tick"] >= num("spread_every"):
+	if s["tick"] >= spread_every(profile):
 		out.merge(_spread(db, s, open), true)
 	out["left"] = runs_left(profile)
 	return out
+
+# A lamp an expedition carried into a held place (src/progression/expeditions.gd) counts as one win there, but never as
+# the last: that one is yours. Returns the wins there now (0: nothing changed).
+static func lamp(profile, place) -> int:
+	if not is_held(profile, place) or wins_at(profile, place) >= num("wins_to_free") - 1:
+		return 0
+	state(profile)["held"][place]["wins"] = wins_at(profile, place) + 1
+	return wins_at(profile, place)
 
 # A held place goes free: its perk (a rank higher when it was freed before) and the reward main pays.
 static func release(s, place, by_heart = false) -> Dictionary:

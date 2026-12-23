@@ -2,6 +2,8 @@ extends Control
 # Placeholder-art UI. It reads engine state and sends actions; it never changes state itself.
 const CardDB = preload("res://src/engine/card_db.gd")
 const RunRecords = preload("res://src/progression/run_records.gd")
+const Expeditions = preload("res://src/progression/expeditions.gd")   # champions out on missions
+const Stronghold = preload("res://src/progression/stronghold.gd")   # your keep
 const Gilded = preload("res://src/adventure/gilded.gd")   # gilded cards and golden foes
 const Combat = preload("res://src/engine/combat.gd")
 const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
@@ -583,6 +585,7 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 	run.set_recruiting(recruits_on())   # beaten elites may join you (src/adventure/recruits.gd)
 	if profile.has("dark"):
 		dark_ui().at_start()   # the Encroaching Dark on this road, and the perks of the places you freed
+	Expeditions.recall(profile, str(run.state.get("champion_id", "")))   # out on an expedition: they come home to play
 	_pay_curses()
 	_stamp_run_code()
 	profile["adventures"]["started"] += 1
@@ -778,6 +781,7 @@ func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):
 	run.set_recruiting(recruits_on())   # beaten elites may join you (src/adventure/recruits.gd)
 	if profile.has("dark"):
 		dark_ui().at_start()   # the Encroaching Dark on this road, and the perks of the places you freed
+	Expeditions.recall(profile, str(run.state.get("champion_id", "")))   # out on an expedition: they come home to play
 	_pay_curses()
 	_stamp_run_code()
 	modes.start_attempt(mode_id, local_now(), who)
@@ -1095,6 +1099,9 @@ func _apply_run_result():
 		run.state["result"]["grudge"] = Grudges.summary(grudge)
 	if profile.has("dark"):
 		dark_ui().after_run()   # the Encroaching Dark: this road's place, then the world map
+	Expeditions.after_run(profile)   # everyone who is out comes nearer
+	run.state["result"]["stone"] = Stronghold.after_run(profile, run.state, bool(db.adventures.get(run.state.get("adventure", ""), {}).get("nightmare", false)),
+		bool(run.state["result"].get("dark", {}).get("freed", false)))
 	var g = goals.record_run(run.state, run.state["result"].get("levels", []).size(), local_now())
 	run.state["result"]["quests_done"] = g["quests_done"]
 	run.state["result"]["quests_near"] = g["quests_near"]

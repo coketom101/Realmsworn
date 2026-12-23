@@ -18,6 +18,8 @@ const MapPan = preload("res://src/ui/map_pan.gd")
 const AdventurePicker = preload("res://src/ui/adventure_picker.gd")
 const RegionIcon = preload("res://src/ui/region_icon.gd")
 const Seasons = preload("res://src/adventure/seasons.gd")
+const Expeditions = preload("res://src/progression/expeditions.gd")
+const Stronghold = preload("res://src/progression/stronghold.gd")
 const SettingsModel = preload("res://src/ui/settings_model.gd")
 
 var menus
@@ -321,6 +323,7 @@ func _upright_focus(ext) -> Vector2:
 
 # ---------- the left side: Journey, Game modes, adventures with no pin ----------
 const UPRIGHT_TILE_H = 96.0
+const SIDE_ROOM = 312.0   # what a phone held sideways has above the champion's box
 func _side(area, g):
 	var upright = menus.upright_pages()
 	var col = VBoxContainer.new() if not upright else HBoxContainer.new()
@@ -361,6 +364,7 @@ func _side(area, g):
 	modes.setup("GAME MODES", ["Endless, drafts, daily runs"], ArtFolder.find("backgrounds", "rift_below"))
 	modes.pressed.connect(menus.show_modes)
 	col.add_child(modes)
+	_stronghold_tile(col, tile_h)
 	_season_tile(col, tile_h)
 	if g.has(WorldMaps.OTHER):
 		var other = ArtTile.new()
@@ -370,6 +374,36 @@ func _side(area, g):
 		other.setup("MORE ADVENTURES", ["%d more" % g[WorldMaps.OTHER].size()], ArtFolder.find("backgrounds", "menu"))
 		other.pressed.connect(open_place.bind(WorldMaps.OTHER))
 		col.add_child(other)
+	if UITheme.phone_pages and not upright:   # they all stand above the champion's box
+		var sum = 0.0
+		for t in col.get_children():
+			sum += t.custom_minimum_size.y
+		var k = (SIDE_ROOM - 8.0 * (col.get_child_count() - 1)) / max(1.0, sum)
+		if k < 1.0:
+			col.add_theme_constant_override("separation", 8)
+			for t in col.get_children():
+				t.custom_minimum_size.y = floor(t.custom_minimum_size.y * k)
+
+# Your keep and the champions out on missions from it (src/ui/stronghold_screen.gd, expeditions_screen.gd): who is out or
+# back with a story, and whether a room can be built on.
+func _stronghold_tile(col, tile_h):
+	var t = ArtTile.new()
+	t.name = "StrongholdTile"
+	t.custom_minimum_size = Vector2(SIDE_W, tile_h * 0.8)
+	var out = Expeditions.state(ui.profile).get("away", []).size()
+	var back = Expeditions.waiting(ui.profile, ui.local_now()).size()
+	var build = not Stronghold.ready(ui.profile).is_empty()
+	t.tag = "%d BACK" % back if back > 0 else "BUILD" if build else ""
+	t.selected = t.tag != ""
+	var line = "Hear their story" if back > 0 else "Expeditions: %d out" % out if out > 0 else "Rooms and expeditions"
+	t.setup("STRONGHOLD", [line], ArtFolder.find("stronghold", Stronghold.look(Stronghold.levels(ui.profile) / 3)))
+	t.tooltip_text = "Your home between adventures. Build its rooms with stone for lasting perks, and send champions you are not playing on missions."
+	t.pressed.connect(func():
+		if back > 0:
+			menus.show_expeditions(show)
+		else:
+			menus.show_stronghold(show))
+	col.add_child(t)
 
 # The rule season every adventure started now gets (src/adventure/seasons.gd); a tap opens Settings > Gameplay,
 # where it can be turned off. Not shown when seasons are off or on the sandbox profile.

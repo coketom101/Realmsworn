@@ -26,6 +26,8 @@ const RUN_HISTORY_SCREEN = "res://src/ui/run_history_screen.gd"
 const COSMETICS_SCREEN = "res://src/ui/cosmetics_screen.gd"
 const PETS_SCREEN = "res://src/ui/pets_screen.gd"
 const CACHE_SCREEN = "res://src/ui/cache_screen.gd"
+const STRONGHOLD_SCREEN = "res://src/ui/stronghold_screen.gd"   # your keep (src/progression/stronghold.gd)
+const EXPEDITIONS_SCREEN = "res://src/ui/expeditions_screen.gd"   # champions out on missions (src/progression/expeditions.gd)
 const GILDED_SCREEN = "res://src/ui/gilded_screen.gd"   # the Gilded Collection book (src/progression/gilded_book.gd)
 const TREASURE_UI = "res://src/ui/treasure_ui.gd"
 const SETTINGS_SCREEN = "res://src/ui/settings_screen.gd"
@@ -219,6 +221,8 @@ func hub_sections(hub) -> Array:
 				{"id": "gilded", "title": "Gilded", "call": show_gilded, "name": "GildedButton", "tip": "Your gold-foil Gilded cards by region, the pages they fill and the golden foes you beat"},
 				{"id": "codex", "title": "Codex", "call": show_codex, "kids": codex_kids, "tip": "Every card, keyword, relic, power, boss and region"},
 				{"id": "cache", "title": "Weekly Cache", "call": show_cache, "tip": "It fills as you play this week and opens when the week turns over"}]
+		"expeditions":
+			return expeditions().hub_sections()
 		"quests":
 			return [
 				{"id": "quests", "title": "Quests", "call": func(): quests_section = "quests"; show_quests(), "tip": "Legend level, daily, weekly and monthly quests"},
@@ -862,6 +866,26 @@ func _warm_codex_now():
 
 # ---------- weekly cache ----------
 var cache_screen = null
+var expeditions_screen = null
+
+func expeditions():
+	if expeditions_screen == null:
+		expeditions_screen = load(EXPEDITIONS_SCREEN).new(ui, self)
+	return expeditions_screen
+
+func show_expeditions(back = null):
+	expeditions().open(back)
+
+var stronghold_screen = null
+
+func stronghold():
+	if stronghold_screen == null:
+		stronghold_screen = load(STRONGHOLD_SCREEN).new(ui, self)
+	return stronghold_screen
+
+func show_stronghold(back = null):
+	stronghold().open(back)
+
 var gilded_screen = null
 
 func show_gilded():

@@ -35,6 +35,7 @@ const RelicRanks = preload("res://src/progression/relic_ranks.gd")
 const Portents = preload("res://src/adventure/portents.gd")
 const Missions = preload("res://src/adventure/missions.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
+const RelicForge = preload("res://src/progression/relic_forge.gd")
 const LivingGround = preload("res://src/adventure/living_ground.gd")
 const Battlefield = preload("res://src/engine/battlefield.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
@@ -1875,6 +1876,8 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 	if Grudges.won(self, won_node):
 		_log("Grudge settled: " + str(won_node.get("name", "")))
 		RunStory.note(state, "grudge")
+	if typeof(state.get("fight")) != TYPE_DICTIONARY:
+		RelicForge.after_win(self, won_node)   # bosses carry materials for the Relic Forge
 	MapHunter.on_win(state, won_node)   # an elite or boss win gains you a stop on the Hunter
 	Oaths.on_win(self)   # a sworn Oath counts the win and turns into its Vow at the last one
 	_quest_relics(was_flawless, won_node.get("type", "") if won_node != null and typeof(state.get("fight")) != TYPE_DICTIONARY else "")
@@ -1997,7 +2000,7 @@ func is_legendary_relic(id) -> bool:
 
 # Every universal legendary relic (sorted ids; upgraded copies left out).
 func legendary_relics() -> Array:
-	var out = db.relics.keys().filter(func(id): return not str(id).contains("+") and is_legendary_relic(id))
+	var out = db.relics.keys().filter(func(id): return not str(id).contains("+") and not RelicForge.is_forged(id) and is_legendary_relic(id))
 	out.sort()
 	return out
 

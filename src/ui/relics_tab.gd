@@ -4,6 +4,7 @@ extends RefCounted
 # and forwards its public calls here. `host` is the MenuScreens, `ui` the running main.gd; MenuScreens' constants and
 # inner classes are read as Host.<NAME>.
 const Host = preload("res://src/ui/menu_screens.gd")
+const RelicForge = preload("res://src/progression/relic_forge.gd")
 
 var ui
 var host:
@@ -497,7 +498,7 @@ func _relic_ids():
 	for rid in host.db().relics:
 		if str(rid).contains(Host.RelicRanks.SEP):   # upgraded relics are built from these, not listed
 			continue
-		if int(ui.profile["relics"].get(rid, 0)) > 0 or ui.profile.get("sandbox", false):
+		if int(ui.profile["relics"].get(rid, 0)) > 0 or (ui.profile.get("sandbox", false) and not RelicForge.is_forged(rid)):
 			out.append(rid)
 	return out
 

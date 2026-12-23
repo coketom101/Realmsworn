@@ -4,6 +4,7 @@ extends RefCounted
 # the game itself never parses them: main.screenshot_setup() and main.fx_demo_step() load this file on first use
 # and forward here. `ui` is the running main.gd; main's constants and preloads are read as Main.<NAME>.
 const Heroics = preload("res://src/engine/heroics.gd")
+const RelicForge = preload("res://src/progression/relic_forge.gd")
 const Battlefield = preload("res://src/engine/battlefield.gd")
 const BossGuard = preload("res://src/engine/boss_guard.gd")
 const Giants = preload("res://src/adventure/giants.gd")
@@ -731,6 +732,46 @@ func screenshot_setup(scenario):
 				ui.game.players[ui.ME]["board"][1]["kills"] = 2
 				ui.game._settle()
 			ui._refresh()
+		"forge_boss", "forge_end":   # what a boss drops: said before the fight, paid at the end of the run
+			ui.saves.delete_run(ui.PROFILE)
+			ui.start_adventure("base:adv_ashen_road", "base:champ_veyra", 5)
+			var last = ui.run.adventure()["nodes"].filter(func(n): return n["type"] == "boss" and n.get("next", []).is_empty())[0]
+			if scenario == "forge_end":
+				RelicForge.after_win(ui.run, last)
+				ui.run.state["forge_mats"][RelicForge.CROWN] = 1
+				ui.run.state["xp"] = 1400
+				ui.run.state["status"] = "won"
+				ui.show_run()
+				return
+			for n in ui.run.adventure()["nodes"]:
+				if n.get("next", []).has(last["id"]):
+					ui.run.state["position"] = n["id"]
+			ui.run.state["status"] = "map"
+			ui.show_run()
+			ui.adventure_ui.open_stop_preview(last["id"])
+		"forge", "forge_crown", "forge_yours", "forge_yours_edit", "forge_poor":   # the Relic Forge (src/ui/forge_screen.gd)
+			for key in RelicForge.MATERIALS:
+				ui.progression.add_currency(key, (2 if scenario == "forge_poor" else 23) - ui.progression.currency(key))
+			ui.menus.show_forge()
+			var fs = ui.menus.forge_screen
+			fs.parts = {"moment": "shield", "rune": "storm", "binding": "blood", "second": ""}
+			fs.own_name = ""
+			if scenario == "forge_crown":
+				fs.parts = {"moment": "crown", "rune": "flame", "binding": "crowd", "second": "spark"}
+			fs.set_tab({"forge": "rune", "forge_crown": "second", "forge_poor": "binding"}.get(scenario, "yours"))
+			if scenario == "forge_poor":
+				fs.trade_from = "forge_rime"
+			if scenario.begins_with("forge_yours"):
+				for d in [["standard.might.lone", "Grandmother's Horn"], ["hourglass.siege.blood", ""], ["crown.flame.crowd.spark", "The Last Bonfire"], ["urn.return.first", ""], ["key.brood.plain", ""], ["lantern.wither.lone", ""]]:
+					var id = RelicForge.PREFIX + d[0]
+					if not RelicForge.parts_of(id).is_empty():
+						ui.profile["relics"][id] = 1
+						RelicForge.rename(ui.db, ui.profile, id, d[1])
+				ui.profile["relic_ranks"] = {RelicForge.PREFIX + "standard.might.lone": 3}
+				if scenario == "forge_yours_edit":
+					fs.renaming = RelicForge.PREFIX + "crown.flame.crowd.spark"
+					fs.melting = RelicForge.PREFIX + "hourglass.siege.blood"
+			fs.refresh()
 		"gilded", "gilded_empty", "gilded_reward", "gilded_shop", "golden_map", "golden_preview", "golden_combat", "golden_fled":   # src/adventure/gilded.gd
 			ui.gilded_live = true
 			ui.profile.erase("gilded")

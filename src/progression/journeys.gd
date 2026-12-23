@@ -6,6 +6,8 @@ extends RefCounted
 # is preferred. Story lines fill in {name}, {region}, {homeland} and {adventure}.
 # Progress lives in profile["journeys"][champion] = {"done": [leg indexes]} (JSON-safe).
 
+const RelicForge = preload("res://src/progression/relic_forge.gd")
+
 var db
 var prog   # Progression
 
@@ -167,7 +169,7 @@ func complete(run_state) -> Dictionary:
 
 func _new_relic(rarity, champ, index) -> String:
 	var ids = db.relics.keys().filter(func(id): return db.relics[id].get("rarity", "common") == rarity and not db.relics[id].get("champion", "") \
-		and not prog.owned(id) and not db.relics[id].get("signature", false) and not db.relics[id].get("trophy", false))
+		and not RelicForge.is_forged(id) and not prog.owned(id) and not db.relics[id].get("signature", false) and not db.relics[id].get("trophy", false))
 	ids.sort()
 	if ids.is_empty():
 		return ""

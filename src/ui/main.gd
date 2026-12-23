@@ -5,6 +5,7 @@ const CardDB = preload("res://src/engine/card_db.gd")
 const RunRecords = preload("res://src/progression/run_records.gd")
 const Expeditions = preload("res://src/progression/expeditions.gd")   # champions out on missions
 const Stronghold = preload("res://src/progression/stronghold.gd")   # your keep
+const RelicForge = preload("res://src/progression/relic_forge.gd")
 const Gilded = preload("res://src/adventure/gilded.gd")   # gilded cards and golden foes
 const Combat = preload("res://src/engine/combat.gd")
 const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
@@ -1073,8 +1074,12 @@ func _on_battle_done():
 		run.state["combat"]["mission_gold"] = int(game.mission.get("gold", 0))   # src/adventure/missions.gd
 		run.state["combat"]["mission_kind"] = str(game.mission["kind"])
 	run.finish_combat(game.winner, game.base_nexus(ME), game.players[ME]["persist"], flawless)
+	var spoils = RelicForge.words(run.state.get("forge_drop", {}))   # a boss's materials (src/progression/relic_forge.gd)
+	run.state.erase("forge_drop")
 	save_run()
 	show_run()
+	if spoils != "" and toasts != null:
+		toasts.say("The boss drops %s." % spoils)
 
 # Applies XP, relics and records once per finished run. The flag is saved with the run,
 # so quitting on the results screen and coming back does not apply them twice.

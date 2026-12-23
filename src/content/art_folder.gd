@@ -10,6 +10,7 @@ extends RefCounted
 # The PC card art download (src/content/pc_art.gd) installs beside the .exe; when that folder can't be written it
 # uses user://art_pack, which then comes first (it holds the newer pictures).
 const Recruits = preload("res://src/adventure/recruits.gd")
+const RelicForge = preload("res://src/progression/relic_forge.gd")
 const EXTS = ["png", "jpg", "jpeg", "webp"]
 const KINDS = ["cards", "relics", "powers", "items", "adventures", "keywords", "backgrounds", "scenes", "regions", "region_crests", "maps", "giants", "dark", "keepsakes", "stronghold"]
 
@@ -89,6 +90,10 @@ static func file_stem(kind, id):
 static func find(kind, id) -> String:
 	var key = "%s|%s" % [kind, id]
 	if _found.has(key):
+		return _found[key]
+	if kind == "relics" and RelicForge.is_forged(id):   # a relic a player designed: put together from its parts' pictures
+		var parts = RelicForge.parts_of(id)
+		_found[key] = load("res://src/ui/forge_art.gd").file(id, parts) if not parts.is_empty() else ""
 		return _found[key]
 	var hit = ""
 	var stem = file_stem(kind, id)

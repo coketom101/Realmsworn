@@ -730,3 +730,8 @@ check the code before relying on one.
 - Shared run codes give the same map and rewards, but the person playing them brings their own stronghold (as with levels
   and stars), so rolled choices can be one longer.
 - The keep has three looks, so levels 2, 4 and 5 of a room only glow when built and look like the level before.
+
+## Relic Forge (2026-12-22)
+- Not seen on a real phone yet; the pages were checked at phone sizes on a PC.
+- Crowned (two-rune) relics are checked for their rules and texts but only sampled in sims. A few designs only help the decks they are made for (the Gauntlet needs equipment, the Tome needs spells).
+- Materials of an abandoned run are lost with its other rewards.

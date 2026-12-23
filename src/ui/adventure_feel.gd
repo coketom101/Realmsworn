@@ -6,6 +6,7 @@ extends RefCounted
 const Gilded = preload("res://src/adventure/gilded.gd")   # golden foes
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const Grudges = preload("res://src/adventure/grudges.gd")
+const RelicForge = preload("res://src/progression/relic_forge.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
 const Giants = preload("res://src/adventure/giants.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
@@ -302,6 +303,15 @@ static func stop_preview(screens, n, can_go) -> Control:
 		grudge.add_theme_font_size_override("font_size", UITheme.fs(15))
 		grudge.add_theme_color_override("font_color", Grudges.COLOR)
 		inside.add_child(grudge)
+	var spoils = RelicForge.words(RelicForge.drop_of(screens.run(), n))   # what a boss leaves for the Relic Forge
+	if spoils != "":
+		var mats = Label.new()
+		mats.name = "StopMaterials"
+		mats.text = "Drops %s for the Relic Forge." % spoils
+		mats.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		mats.add_theme_font_size_override("font_size", UITheme.fs(15))
+		mats.add_theme_color_override("font_color", UITheme.GOLD_BRIGHT)
+		inside.add_child(mats)
 	# the stakes at a glance (UI pass 55, from the engagement thread: a route choice must read before you pick it):
 	# how hard this fight is against a plain one, and what a win pays
 	var st = stakes(screens.run(), n, screens.ui.heroics_on())

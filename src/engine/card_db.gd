@@ -1,6 +1,7 @@
 extends RefCounted
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const RelicRanks = preload("res://src/progression/relic_ranks.gd")
+const RelicForge = preload("res://src/progression/relic_forge.gd")
 const Prestige = preload("res://src/progression/prestige.gd")
 const CardRewrite = preload("res://src/engine/card_rewrite.gd")
 const DeckBonds = preload("res://src/content/deck_bonds.gd")
@@ -172,6 +173,9 @@ func ability_source(id) -> Variant:
 	if powers.has(id):
 		return powers[id]
 	if relics.has(id):
+		return relics[id]
+	# Relics a player designed ("forge:<moment>.<rune>.<binding>", src/progression/relic_forge.gd), before their levels.
+	if RelicForge.is_forged(id) and RelicForge.materialize(self, RelicRanks.base_of(id)) and relics.has(id):
 		return relics[id]
 	# Upgraded relics ("<relic id>+<rank>", src/progression/relic_ranks.gd) are built on first use.
 	if str(id).contains(RelicRanks.SEP) and RelicRanks.materialize(self, id):

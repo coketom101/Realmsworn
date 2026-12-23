@@ -5981,3 +5981,20 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
   (docs/balance/day_and_night_2026-12-22.md).
 - Shots: day_map, night_map, night_preview, night_battle, night_camp; with the Encroaching Dark dark_night_map, dark_night_battle. Tests: tests/suites/day_night.gd; battle_fit_check
   takes `night`.
+
+## The Relic Forge (2026-12-22, thread "Add relic crafting from boss materials"; Thomas: "ok do all of them then")
+- Bosses drop materials and you design your own relic. Collection > Relic Forge: choose when it works (14 moments), what
+  it does (15 runes) and how it is bound (9 bindings, stronger at a cost); a Crown Shard adds a second rune and makes it
+  Legendary. More than 900 single designs, many thousands crowned. You name it, wear it like any relic, level it like
+  any relic, and can melt it for half its materials.
+- Six materials, one per group of regions, plus the Crown Shard (giants, secret bosses, the last boss of a Nightmare).
+  The stop preview says what a boss drops, a notice says it after the win, and the end page pays it, also when the run
+  is lost later. Two of one material trade for one of another.
+- Rules src/progression/relic_forge.gd: a relic is only its id (`forge:<moment>.<rune>.<binding>[.<second>]`), built from
+  tables, so nothing new is saved but the names (profile["forged"]). Page src/ui/forge_screen.gd, pictures
+  src/ui/forge_art.gd: 45 painted pieces (tools/art/forge_art.py, 17 pictures, $0.74) put together for every design.
+- Strength (tools/forge_sim.gd, bots at 1.3 enemy strength, 120 battles without a relic: 30% won, about 80 battles per
+  relic): ordinary epics 35% on average, the best 46%; forged ones by moment 45% (35 to 52), by rune 38%,
+  by binding 49%. So a forged relic is about as good as the best epics.
+- Shots: forge, forge_crown, forge_yours, forge_yours_edit, forge_poor, forge_boss, forge_end; the forging moment:
+  tools/menu_fx_frames.gd only=forge. Tests: tests/suites/relic_forge.gd, tests/test_relic_forge.py.

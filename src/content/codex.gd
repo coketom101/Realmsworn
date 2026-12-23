@@ -12,6 +12,7 @@ extends RefCounted
 const CardLibrary = preload("res://src/content/card_library.gd")
 const CardDB = preload("res://src/engine/card_db.gd")
 const Giants = preload("res://src/adventure/giants.gd")
+const RelicForge = preload("res://src/progression/relic_forge.gd")
 const LORE_PATH = "res://content/base/codex/lore.json"
 const KINDS = ["cards", "champions", "keywords", "relics", "powers", "bosses", "regions"]
 const KIND_NAMES = {"cards": "Cards", "champions": "Champions", "keywords": "Keywords", "relics": "Relics",
@@ -85,7 +86,7 @@ func count(kind) -> int:
 		"keywords":
 			return db.keywords.size()
 		"relics":
-			return db.relics.keys().filter(func(id): return not str(id).contains("+")).size()
+			return db.relics.keys().filter(func(id): return not str(id).contains("+") and not RelicForge.is_forged(id)).size()
 		"powers":
 			return db.powers.keys().filter(func(id): return not db.powers[id].get("token", false) and not str(id).contains("^")).size()
 	return entries(kind).size()
@@ -216,7 +217,7 @@ func _build(kind) -> Array:
 				out.append(_entry(kind, id, k.get("name", id), "On %d card%s" % [n, "" if n == 1 else "s"], k.get("text", "")))
 		"relics":
 			for id in db.relics:
-				if str(id).contains("+"):   # upgraded relics are built on demand, not separate entries
+				if str(id).contains("+") or RelicForge.is_forged(id):   # upgraded and forged relics are built on demand, not separate entries
 					continue
 				var r = db.relics[id]
 				out.append(_entry(kind, id, r.get("name", id), "%s relic" % str(r.get("rarity", "common")).capitalize(), r.get("text", ""), "", str(r.get("rarity", ""))))
@@ -368,6 +369,8 @@ func _index():
 		_scan(db.decks[id].get("cards", {}), {"kind": "deck", "id": id, "field": "cards"}, ids)
 	for d in [["card", db.cards], ["power", db.powers], ["relic", db.relics], ["item", db.items]]:
 		for id in d[1]:
+			if RelicForge.is_forged(id):   # a player's own relics are not content
+				continue
 			var src = d[1][id]
 			for field in src:
 				if field in ["id", "name", "text"]:

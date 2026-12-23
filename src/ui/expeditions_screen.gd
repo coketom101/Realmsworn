@@ -504,6 +504,7 @@ func tell(a):
 	var r = Trips.collect(prog(), ui.profile, a, now)
 	if r.is_empty():
 		return
+	ui.goals.record_event({"expeditions_home": 1}, ui.local_now())
 	_save()
 	show()
 	_report(r)

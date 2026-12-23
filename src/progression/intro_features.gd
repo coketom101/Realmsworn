@@ -61,6 +61,11 @@ static func open_in(state: Dictionary, id: String) -> bool:
 static func opened(before: int, after: int, profile := {}) -> Array:
 	return ids().filter(func(id): return before < wins_for(id) and after >= wins_for(id) and not entry(id).has("battles") and is_open(profile, after, id) and not is_open(profile, before, id))
 
+# Not turned off in Settings (features without a switch are always on).
+static func switched_on(profile: Dictionary, id: String) -> bool:
+	var v = profile.get("settings", {}).get(str(entry(id).get("setting", "")), true)
+	return v != "off" if typeof(v) == TYPE_STRING else bool(v)
+
 # ---------- the profile ----------
 static func met(profile: Dictionary) -> Array:
 	return profile.get("intro", {}).get("met", [])

@@ -61,6 +61,8 @@ const PageTour = preload("res://src/ui/page_tour.gd")
 const MatchHistory = preload("res://src/progression/match_history.gd")
 const RunHistory = preload("res://src/progression/run_history.gd")
 const RunRecap = preload("res://src/progression/run_recap.gd")
+const FeatureStats = preload("res://src/progression/feature_stats.gd")
+const DeckBonds = preload("res://src/content/deck_bonds.gd")
 const IntroFeatures = preload("res://src/progression/intro_features.gd")
 const RunStory = preload("res://src/progression/run_story.gd")
 const Cosmetics = preload("res://src/progression/cosmetics.gd")
@@ -1077,7 +1079,12 @@ func _on_battle_done():
 		told["foe"] = db.base_of(face) if face != "" else told["foe"]
 	if battle_night != "":
 		told["night"] = true
+	if battle_portent != "":
+		told["portent"] = true
+	if bool(run.state.get("combat", {}).get("bonds", false)) and not DeckBonds.bonus_powers(db, run.state["deck"]).is_empty():
+		told["bond"] = true
 	RunRecap.add_battle(run.state, told)
+	FeatureStats.add_battle(run.state, told)   # what the newer features' goals count
 	var flawless = flawless_gold() if game.winner == ME and int(game.players[ME].get("nexus_lost", 0)) == 0 and not game.fled else 0
 	if game.fled and typeof(run.state.get("combat")) == TYPE_DICTIONARY:
 		run.state["combat"]["fled"] = true   # a golden foe that got away pays no golden reward (src/adventure/gilded.gd)

@@ -78,6 +78,9 @@ static func note(state: Dictionary, kind: String, words: Dictionary = {}, pic :=
 		return
 	if typeof(state.get("story")) != TYPE_ARRAY:
 		state["story"] = []
+	var tally = state.get("story_tally", {})   # every moment counts, also one the list drops later (feature_stats.gd)
+	tally[kind] = int(tally.get(kind, 0)) + 1
+	state["story_tally"] = tally
 	state["story"].append({"k": kind, "w": words, "pic": pic, "at": battles(state).size()})
 	if state["story"].size() > MAX_NOTES:   # endless runs: the smallest moments go first
 		var least = 0

@@ -231,6 +231,7 @@ func hub_sections(hub) -> Array:
 				{"id": "quests", "title": "Quests", "call": func(): quests_section = "quests"; show_quests(), "tip": "Legend level, daily, weekly and monthly quests"},
 				{"id": "achievements", "title": "Achievements", "call": func(): quests_section = "achievements"; show_quests(),
 					"kids": [{"id": "account", "title": "Account", "call": func(): _on_achievement_group("account")},
+						{"id": "features", "title": "Features", "call": func(): _on_achievement_group("features"), "tip": "Goals for giants, rivals, fusions, your stronghold and the other newer features"},
 						{"id": "champions", "title": "Champions", "call": func(): _on_achievement_group("champions")}]}]
 		"battles":
 			var out = []
@@ -2616,7 +2617,7 @@ var relic_grid = []           # [grid box, champion, slot, entries] of the open 
 # ---------- quests, challenges and achievements ----------
 var quests_scroll = null       # the Quests page's scroll list (tests read it)
 var quest_filter = "open"      # achievements shown: "open" or "all"
-var achievement_group = "account"   # "account" or "champions"
+var achievement_group = "account"   # "account", "features" or "champions"
 var achievement_champion = ""  # the champion shown on the Champions tab
 
 # The Quests page and achievements live in res://src/ui/quests_screen.gd (loaded on first use); these forward to it.

@@ -1868,6 +1868,13 @@ func screenshot_setup(scenario):
 				ui.goals.record_run(fake, 3, ui.local_now())
 			ui.goals.claim(ui.goals.active("daily")[0]) if ui.goals.can_claim(ui.goals.active("daily")[0]) else null
 			ui.menus.show_quests()
+		"quests_features":   # the Features achievements of a player with some of everything done
+			ui.profile["goals"] = {}
+			ui.profile["unlock_ladder"] = "on"
+			ui.profile["adventures"]["won"] = 6
+			ui.goals = Main.Goals.new(ui.db, ui.profile, ui.progression)
+			ui.goals.record_event({"giants_felled": 1, "ultimates": 34, "perfect_taps": 61, "night_wins": 5, "rivals_beaten": 1, "cards_fused": 3, "trials_won": 2, "last_stands_won": 1}, ui.local_now())
+			ui.menus._on_achievement_group("features")
 		"relic_builds":
 			for rid in ["base:relic_whetstone", "base:relic_ember_coal", "base:relic_sturdy_boots"]:
 				ui.progression.grant_relic(rid)

@@ -5998,3 +5998,9 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
   by binding 49%. So a forged relic is about as good as the best epics.
 - Shots: forge, forge_crown, forge_yours, forge_yours_edit, forge_poor, forge_boss, forge_end; the forging moment:
   tools/menu_fx_frames.gd only=forge. Tests: tests/suites/relic_forge.gd, tests/test_relic_forge.py.
+
+## Newer features one at a time, and goals for them (2026-12-23)
+- Every feature of 22-23 December opens at its own moment on the new-player ladder: Ultimates and perfect timing inside the first adventure, the rest over the first eight wins, never more than four at once (assets/intro/features.json). Two defeats count as one win. "Open everything now" (Settings > Guide) skips the wait. Saves from before the ladder, the sandbox and shared run codes keep everything.
+- The first time a feature is in front of you a card explains it: picture, name, two sentences. One per visit; on the map the nearest one first, and what can wait leaves two stops after the last card. Old saves see the cards too. Settings > Gameplay "Explain new features" or NO MORE TIPS turns them off; Settings > Guide keeps them all.
+- 77 quests and achievements (8 daily, 9 weekly, 4 monthly, 56 achievements) for 22 features, in their own Features list on the Quests page, and nine looks to earn (five card backs, two tables, two Nexus gems). Hidden until their feature is open.
+- Tests: tests/suites/intro_features.gd, feature_cards.gd, feature_goals.gd, tests/test_feature_goals.py. Scenarios: field_guide, field_guide_new, feature_card, feature_card_battle, feature_card_camp, feature_card_forge, quests_features.

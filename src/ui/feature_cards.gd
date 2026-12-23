@@ -137,7 +137,7 @@ func _nearest(stops, holds: Callable) -> int:
 
 # ---------- the card ----------
 # `reading` = opened from the Field Guide: nothing to turn off, and no page waits behind it.
-func open(id, reading := false):
+func open(id, reading := false) -> Variant:
 	var f = IntroFeatures.entry(id)
 	if f.is_empty():
 		return null

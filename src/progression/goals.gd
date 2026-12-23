@@ -9,10 +9,12 @@ extends RefCounted
 # so new and pack champions get them too. Rotating quests with "pick" choose a champion, region or adventure
 # from the seed when the period starts ("Featured champion: win 2 battles with Kaito").
 const Rng = preload("res://src/engine/rng.gd")
+const FeatureStats = preload("res://src/progression/feature_stats.gd")   # the goals of the newer features
 const PERIODS = ["daily", "weekly", "monthly"]
 const DAY_NAMES = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 # Stats read from the profile whenever they are shown (levels, stars, unlocks), not counted from play.
-const STATE_STATS = ["champion_level", "stars_unlocked", "champions_unlocked", "legend_level", "endless_floor", "regions_won", "ascent_level"]
+const STATE_STATS = ["champion_level", "stars_unlocked", "champions_unlocked", "legend_level", "endless_floor", "regions_won", "ascent_level",
+	"stronghold_levels", "keepsakes_found", "gilded_cards", "features_met"]
 # Stats counted from each battle against the AI: quest stat -> Combat.players[p]["counters"] key.
 const BATTLE_STATS = {"cards_played": "cards_played", "spells_cast": "spells_cast", "champion_levelups": "champion_levelups",
 	"nexus_strikes": "nexus_strikes", "units_destroyed": "enemies_died", "blocks": "blocks"}
@@ -252,7 +254,10 @@ func _on_day(q, now):
 	return days.has(weekday(now, schedule()))
 
 # A champion quest needs that champion unlocked; an adventure quest needs that adventure open.
+# A quest of a newer feature ("feature") needs that feature open and switched on.
 func _quest_usable(q):
+	if not feature_on(q):
+		return false
 	var champ = q.get("champion", "")
 	if champ != "" and (not db.champions.has(champ) or not prog.is_unlocked(champ)):
 		return false
@@ -444,7 +449,7 @@ func state_value(q):
 				if str(key).begins_with("adventures_won@region:") and int(life[key]) > 0:
 					n += 1
 			return n
-	return 0
+	return FeatureStats.value(profile, str(q.get("stat", "")))
 
 # The highest main star bought for a champion's active constellation. Unlike Progression.stars, the
 # "all stars" test setting does not count, so star achievements can't be claimed for free.
@@ -481,7 +486,14 @@ func is_claimed(quest_id):
 func is_visible(quest_id):
 	var q = all_quests().get(quest_id, {})
 	var champ = q.get("champion", "")
-	return champ == "" or (db.champions.has(champ) and prog.is_unlocked(champ))
+	if champ != "" and not (db.champions.has(champ) and prog.is_unlocked(champ)):
+		return false
+	return feature_on(q) or is_claimed(quest_id)
+
+# Goals of a newer feature stay out of sight until the feature has opened (src/progression/intro_features.gd), and
+# while it is switched off in Settings.
+func feature_on(q) -> bool:
+	return FeatureStats.feature_on(profile, prog.intro_wins(), str(q.get("feature", "")))
 
 func can_claim(quest_id):
 	if not has_quest(quest_id) or is_claimed(quest_id):
@@ -530,7 +542,8 @@ func batch(f: Callable):
 func claimable_count():
 	return claimable().size()
 
-# Achievements in display order. group: "" (all), "account" (no champion) or a champion id.
+# Achievements in display order. group: "" (all), "account" (no champion), "features" (the newer features' own, also
+# the ones still hidden: see visible_achievements) or a champion id.
 func achievements(group = ""):
 	var all = all_quests()
 	if _ach_lists.is_empty():
@@ -540,7 +553,7 @@ func achievements(group = ""):
 		for id in all:
 			var q = all[id]
 			if q.get("period", "") == "achievement":
-				keyed.append([int(q.get("order", 0)), id, str(q.get("champion", ""))])
+				keyed.append([int(q.get("order", 0)), id, str(q.get("group", q.get("champion", "")))])
 		keyed.sort()
 		_ach_lists[""] = []
 		_ach_lists["account"] = []
@@ -552,9 +565,13 @@ func achievements(group = ""):
 			_ach_lists[g].append(k[1])
 	return _ach_lists.get(group, []).duplicate()
 
+# The same without the ones a feature still hides.
+func visible_achievements(group = ""):
+	return achievements(group).filter(is_visible)
+
 # [claimed, total] for an achievement group.
 func achievement_count(group = ""):
-	var list = achievements(group)
+	var list = visible_achievements(group) if group == "features" else achievements(group)
 	return [list.filter(func(id): return is_claimed(id)).size(), list.size()]
 
 # Pays a quest's reward. Returns the legend levels it reached (empty when nothing was claimed).
@@ -616,12 +633,14 @@ func run_stats(run_state, levels_gained):
 		elif kinds.get(id, "") == "boss":
 			bosses += 1
 	# The boss that ends a won run finishes the run in finish_combat, so it is in `completed` too.
-	return {"adventures_played": 1, "adventures_won": 1 if won else 0, "nightmares_won": 1 if won and adv.get("nightmare", false) else 0,
+	var out = {"adventures_played": 1, "adventures_won": 1 if won else 0, "nightmares_won": 1 if won and adv.get("nightmare", false) else 0,
 		"battles_won": int(st.get("wins", 0)), "elites_won": elites, "bosses_won": bosses, "gold_earned": int(st.get("gold_earned", 0)),
 		"cards_added": int(st.get("cards_added", 0)), "items_added": int(st.get("items_added", 0)), "powers_gained": int(st.get("powers_gained", 0)),
 		"supports_recruited": run_state.get("supports", []).size(), "relics_found": run_state.get("relics_found", []).size(),
 		"champion_levels": levels_gained, "modes_won": 1 if won and run_state.get("mode_id", "") != "" else 0,
 		"gf_adventures_won": 1 if won and run_state.get("girlfriend", false) else 0}
+	out.merge(FeatureStats.of_run(run_state))
+	return out
 
 func _ids_to_watch():
 	var out = []

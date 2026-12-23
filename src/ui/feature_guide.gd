@@ -6,7 +6,6 @@ const UITheme = preload("res://src/ui/ui_theme.gd")
 const StatIcon = preload("res://src/ui/stat_icon.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const ConfirmPanel = preload("res://src/ui/confirm_panel.gd")
-const SettingsModel = preload("res://src/ui/settings_model.gd")
 const FeatureCards = preload("res://src/ui/feature_cards.gd")
 const IntroFeatures = preload("res://src/progression/intro_features.gd")
 
@@ -82,7 +81,7 @@ func _entry(grid, f, is_open):
 	e.locked = not is_open
 	if not is_open:
 		e.line = IntroFeatures.opens_text(ui.profile, wins(), str(f["id"]))
-	elif str(f["setting"]) != "" and not _switched_on(str(f["setting"])):
+	elif not IntroFeatures.switched_on(ui.profile, str(f["id"])):
 		e.line = "Turned off in Settings. " + e.line
 	e.disabled = not is_open
 	e.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -90,10 +89,6 @@ func _entry(grid, f, is_open):
 		ui.sfx("click")
 		ui.feature_cards().open(str(f["id"]), true))
 	grid.add_child(e)
-
-func _switched_on(key) -> bool:
-	var v = SettingsModel.value(ui.profile.get("settings", {}), key)
-	return v != "off" if typeof(v) == TYPE_STRING else bool(v)
 
 func ask_open_all():
 	ConfirmPanel.open(ui, "OpenEverythingConfirm", "OPEN EVERYTHING NOW?", "Every feature joins your next adventure at once. Each still gets its card the first time you see it.", "OPEN EVERYTHING", "KEEP IT STEP BY STEP", open_all)

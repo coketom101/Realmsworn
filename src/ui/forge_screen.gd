@@ -290,6 +290,7 @@ func _on_forge():
 	var id = RelicForge.forge(_prog(), parts, own_name)
 	if id == "":
 		return
+	ui.goals.record_event({"relics_forged": 1}, ui.local_now())
 	ui.save_profile()
 	ui.sfx("equip")
 	own_name = ""

@@ -19,7 +19,18 @@ func test_features_open_with_wins():
 	check(IntroFeatures.open_in({}, "trials"), "runs without intro_wins have every feature")
 	check(not IntroFeatures.open_in({"intro_wins": 0}, "trials"), "a brand-new player meets no trials")
 	check(IntroFeatures.open_in({"intro_wins": 2}, "trials") and not IntroFeatures.open_in({"intro_wins": 2}, "oaths"), "2 wins open trials, not Oaths")
-	check(IntroFeatures.opened(1, 2) == ["trials"] and IntroFeatures.opened(2, 3) == ["oaths"] and IntroFeatures.opened(3, 4).is_empty(), "each feature opens once")
+	check(IntroFeatures.opened(1, 2) == ["trials", "grudges"] and IntroFeatures.opened(2, 3) == ["oaths", "bonds", "forge"], "each feature opens once")
+	check(IntroFeatures.opened(0, 1) == ["day_night", "stronghold"], "the ones that open inside the first run are not named again (%s)" % str(IntroFeatures.opened(0, 1)))
+	var last = 0
+	for f in IntroFeatures.all():
+		last = max(last, int(f["wins"]))
+	var named = []
+	for w in range(last):
+		var now = IntroFeatures.opened(w, w + 1)
+		check(now.size() <= 4, "never more than a few at once (win %d: %s)" % [w + 1, str(now)])
+		named += now
+	check(IntroFeatures.opened(last, last + 1).is_empty(), "nothing is left after win %d" % last)
+	check(named.size() == IntroFeatures.all().filter(func(f): return int(f["wins"]) > 0 and not f.has("battles")).size(), "every other feature is named by one win")
 	var run = AdventureRun.new(db)
 	run.start("base:adv_undercity", "base:champ_veyra", 4)
 	var all = _trials(run)
@@ -39,9 +50,34 @@ func test_the_results_name_a_feature_once():
 	check(prog.intro_wins() == 1, "a new player's wins")
 	var st = {"status": "won", "adventure": "base:adv_ashen_road", "champion_id": "base:champ_veyra", "stats": {"wins": 3}, "xp": 0}
 	var res = prog.apply_run(st)
-	check(res.get("features", []) == ["trials"], "the second win opens battle trials (%s)" % str(res.get("features", [])))
-	check(prog.apply_run(st.duplicate(true)).get("features", []) == ["oaths"], "the third win names Oaths only")
-	check(not prog.apply_run(st.duplicate(true)).has("features"), "the fourth win names nothing")
+	check(res.get("features", []) == ["trials", "grudges"], "the second win opens battle trials and grudges (%s)" % str(res.get("features", [])))
+	check(prog.apply_run(st.duplicate(true)).get("features", []) == ["oaths", "bonds", "forge"], "the third win names what it opens only")
+	st["status"] = "lost"
+	check(not prog.apply_run(st.duplicate(true)).has("features"), "one defeat opens nothing")
+	check(prog.apply_run(st.duplicate(true)).get("features", []) == ["fusion", "portents"], "two defeats count as one win")
 	prog.profile["unlock_ladder"] = "old"
 	check(prog.intro_wins() == -1, "older profiles have every feature")
+	completed = true
+
+func test_old_saves_keep_everything():
+	var prof = SaveSystem.new().new_profile("t")
+	prof["adventures"]["started"] = 12
+	var prog = Progression.new(db, prof)
+	check(prog.intro_wins() == -1 or IntroFeatures.is_open(prof, prog.intro_wins(), "bonds"), "a save on its way keeps Deck Bonds")
+	prof["unlock_ladder"] = "old"
+	for id in IntroFeatures.ids():
+		check(IntroFeatures.is_open(prof, prog.intro_wins(), id), "older save: %s is open" % id)
+	completed = true
+
+func test_open_everything_and_opened_early():
+	var prof = SaveSystem.new().new_profile("t")
+	var prog = Progression.new(db, prof)
+	prof["unlock_ladder"] = "on"
+	check(not IntroFeatures.is_open(prof, prog.intro_wins(), "giants"), "a new player has no giants yet")
+	check(IntroFeatures.opens_text(prof, prog.intro_wins(), "giants") == "Opens after 5 more adventures won.", IntroFeatures.opens_text(prof, 0, "giants"))
+	check(not IntroFeatures.is_open(prof, 0, "heroics", 1) and IntroFeatures.is_open(prof, 0, "heroics", 2), "Ultimates open inside the first adventure")
+	IntroFeatures.keep_open(prof, 0, "heroics")
+	check(IntroFeatures.is_open(prof, 0, "heroics"), "and stay open in the next one")
+	IntroFeatures.open_all(prof)
+	check(prog.intro_wins() == -1 and IntroFeatures.is_open(prof, prog.intro_wins(), "giants"), "Open everything now opens everything")
 	completed = true

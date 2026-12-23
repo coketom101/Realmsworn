@@ -5887,3 +5887,30 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
 - Fixed on the way: the names on the VS picture could turn into white boxes, when a new battle emptied the letter sheets after the picture was drawn (main._clear_screen now redraws what stays on the screen).
 - Films: tools/drama_showcase.gd acts land:<region>, turn, ult, partners, hurt, any legendary card id, foe:<card id> (the enemy plays it). Tests: tests/suites/game_drama2.gd.
 - Not tried on a real phone: how strong the weather and the camera feel there, and the sounds on phone speakers.
+
+## The Encroaching Dark (2026-12-22, Thomas: "ya i go with encroaching dark as well")
+- A slow campaign on the painted world map. After 5 adventures won the Dark wakes and takes two places; every third run it
+  takes one more (at most 6), creeping to a place near those it holds. The first two lands (Iron Dominion, Thornwild) are
+  never taken. A win at the place it reaches for turns it away for 9 runs.
+- A place it holds gets darker every second spread: Dusk, Night, Midnight. Its roads give every enemy a Dark curse (two at
+  Midnight; eight in all) and more Nexus, and pay more: +25/40/60% XP and rewards, +20/30/40% gold and one more choice in
+  every reward. Three wins there (a Nightmare counts as two) free it. A win on a dark road also holds the spread back.
+- A freed place gives gemstones, stardust and wild fragments, a story line, 24 runs of safety, and a dawn perk: a power
+  its champions have in every adventure from then on (28 of them, one per place; the three places without champions of
+  their own serve everyone or their neighbours). Freed again later, the perk goes to rank II.
+- Five places freed open the road to the Heart of the Dark (mode kind `dark_heart`): lost bosses of the lands you freed,
+  then the Unlit King. Breaking the Heart frees every place at once; the Dark sleeps for 8 runs and wakes a little
+  stronger (+5% enemy Nexus a chapter, at most +20%).
+- What it looks like: drifting smoke over held places, a trail of violet lights to the place it reaches for, sunlight on
+  freed ones, wins as small suns under the crest; a banner with the lamps left; a panel with all of it; story moments over
+  the map (a freed land's painting goes from night to day). On a dark road the map and battles stand in the land's own dark
+  painting, battles play its boss music, and all music sounds lower and far away (filter, echo and pitch, no new files).
+- Rules src/progression/encroaching_dark.gd (profile["dark"], hashed rolls), look and hooks src/ui/dark_ui.gd, numbers,
+  curses, perks and stories from `python tools/encroaching_dark.py`. Runs carry state["dark"] and state["lasting"]; both
+  work like the season's powers (never held). Shared run codes never carry either.
+- Setting Settings > Gameplay "The Encroaching Dark" (on; not on the testing profile). Perks stay when it is off.
+- Art: 28 dark paintings and the Heart (art/dark), 10 power icons ($1.27, OpenAI); the 28 perk icons are made from the
+  region crests (tools/art/dark_art.py --perks), no cost.
+- Balance: docs/balance/encroaching_dark_2026-12-22.md. Sims: `dark=0|1|2`, `dawn=1|2`.
+- Shots: dark_map, dark_place, dark_next, dark_freed_place, dark_all, dark_heart, dark_story, dark_dawn, dark_run,
+  dark_battle, dark_end. Tests: tests/suites/encroaching_dark.gd, tests/test_encroaching_dark.py.

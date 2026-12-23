@@ -334,6 +334,7 @@ func run_rule(key):
 	var sr = state.get("season", {}).get("run", {}) if typeof(state.get("season")) == TYPE_DICTIONARY else {}
 	if typeof(sr) == TYPE_DICTIONARY:   # rule seasons (src/adventure/seasons.gd)
 		n += int(sr.get(key, 0))
+	n += int(dark().get("run", {}).get(key, 0))   # richer loot on a road the Dark holds
 	var from_powers = 0
 	for pw in state.get("powers", []) + pet_powers() + season_powers():
 		var r = db.powers.get(pw, {}).get("run", {})
@@ -370,12 +371,19 @@ func pet_powers() -> Array:
 	var pw = str(state.get("pet_power", ""))
 	return [pw] if pw != "" and db.powers.has(pw) else []
 
-# The rule season's powers for you and for every enemy (src/adventure/seasons.gd; [] outside a season).
+# The powers a run plays under without holding them, for you or for every enemy: the rule season's
+# (src/adventure/seasons.gd), your lasting perks (state["lasting"]: the dawn perks of src/progression/encroaching_dark.gd)
+# and the curses of a road the Dark holds. They never count as powers held.
 func season_powers(side = "player_powers") -> Array:
 	var s = state.get("season", {})
-	if typeof(s) != TYPE_DICTIONARY:
-		return []
-	return s.get(side, []).filter(func(p): return db.powers.has(p))
+	var ids = s.get(side, []).filter(func(p): return db.powers.has(p)) if typeof(s) == TYPE_DICTIONARY else []
+	var more = state.get("lasting", []) if side == "player_powers" else dark().get("curses", [])
+	return ids + (more.filter(func(p): return db.ability_source(p) != null) if typeof(more) == TYPE_ARRAY else [])
+
+# The Dark on this road ({} on every other): {place, level, curses, nexus, pay, run} (EncroachingDark.terms).
+func dark() -> Dictionary:
+	var d = state.get("dark", {})
+	return d if typeof(d) == TYPE_DICTIONARY else {}
 
 # Girlfriend mode (the setting, kept in step by main): its run rules and double XP follow state["girlfriend"].
 # Story events (src/adventure/stories.gd): main turns them on from the "story_events" setting right after start().
@@ -1106,7 +1114,7 @@ func encounter_config():
 		var total = int(round(float(nexus + grown) * float(Prestige.pick(prestige_enemy(), "nexus", ptier))))
 		grown = total - nexus
 	# Percent mutators (Ascent levels): the enemy's whole Nexus, then its unit/champion stats and effect numbers.
-	var nexus_pct = int(mut.get("enemy_nexus_percent", 0))
+	var nexus_pct = int(mut.get("enemy_nexus_percent", 0)) + int(dark().get("nexus_boosted" if RunPressure.boosted(self) else "nexus", 0))   # a road the Dark holds
 	var answer = heroics_answer()   # tougher enemies where you have an Ultimate and chains
 	if not (typeof(fight) == TYPE_DICTIONARY and fight.has("enemy")):   # softer ones on living ground for a new champion
 		var ease = LivingGround.ease(self, n)

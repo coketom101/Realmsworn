@@ -58,6 +58,8 @@ func show_map():
 	elif ask_row != main:
 		ask.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		_chaser_chip(ask_row)
+	if ui.run != null and ui.run.state.has("dark"):
+		ui.dark_ui().add_chip(ask_row)
 	if host.run().can_claim_comeback():
 		var cb = UITheme.primary(ui._add_button(main, "Claim your comeback boon: a free power", host._on_comeback))
 		cb.name = "ComebackBoon"

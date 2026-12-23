@@ -910,7 +910,7 @@ func show_champion_first():
 
 # ---------- game modes ----------
 const MODE_ART = {"random": "spell", "daily": "unit", "weekly": "champion", "monthly": "relic", "boss_rush": "landmark", "endless": "equipment",
-	"draft": "spell", "double": "champion", "nightmare_week": "landmark", "trial": "relic", "world": "landmark", "ladder": "champion"}
+	"draft": "spell", "double": "champion", "nightmare_week": "landmark", "trial": "relic", "world": "landmark", "ladder": "champion", "dark_heart": "landmark"}
 
 # A painted picture per mode kind, reused from the screen backgrounds (art/backgrounds/<id>.jpg); a mode can name its own with "art".
 const MODE_PICTURE = {"random": "thornwild", "daily": "starweald", "weekly": "iron_dominion", "monthly": "saltspire",
@@ -918,6 +918,8 @@ const MODE_PICTURE = {"random": "thornwild", "daily": "starweald", "weekly": "ir
 	"nightmare_week": "nightmare", "trial": "frostmere", "ladder": "beyond_spine_climb"}
 
 static func mode_picture(m) -> String:
+	if m.get("kind", "") == "dark_heart":
+		return ArtFolder.find("dark", "heart")
 	var id = str(m.get("art", MODE_PICTURE.get(m.get("kind", ""), "menu")))
 	return ArtFolder.find("backgrounds", id)
 

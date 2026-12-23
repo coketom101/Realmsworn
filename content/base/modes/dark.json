@@ -1,0 +1,27 @@
+{
+ "schema_version": 1,
+ "modes": [
+  {
+   "id": "base:mode_dark_heart",
+   "name": "The Heart of the Dark",
+   "kind": "dark_heart",
+   "order": 90,
+   "description": "The road to the thing itself: bosses of the lands you freed, bent by the Dark, and the Unlit King at the end. Break the Heart and every land goes free at once.",
+   "difficulty": 4,
+   "columns": 8,
+   "rewards": {
+    "win": {
+     "wild_fragments": 25,
+     "gemstones": 200,
+     "stardust": 400,
+     "star_crystals": 2,
+     "nova_crystals": 1
+    },
+    "loss": {
+     "fragments": 6,
+     "gemstones": 20
+    }
+   }
+  }
+ ]
+}

@@ -1364,6 +1364,8 @@ func screenshot_setup(scenario):
 			dark_shot(scenario)   # the Encroaching Dark (src/ui/dark_ui.gd)
 		"trips", "trips_mission", "trips_pick", "trips_story", "trips_stories", "trips_keepsakes", "trips_new":
 			trips_shot(scenario)   # expeditions (src/ui/expeditions_screen.gd)
+		"field_guide", "field_guide_new", "feature_card", "feature_card_battle", "feature_card_camp", "feature_card_forge":
+			intro_shot(scenario)   # the newer features one at a time (src/ui/feature_cards.gd, feature_guide.gd)
 		"keep", "keep_new", "keep_built", "keep_grand", "keep_story":
 			keep_shot(scenario)   # your stronghold (src/ui/stronghold_screen.gd)
 		"champion_deck", "champion_looks", "champion_marks":
@@ -2263,3 +2265,20 @@ func keep_shot(scenario):
 	if scenario == "keep_built":
 		page.show("war_room")
 		page.build()
+
+# The Field Guide (all open, a new player's) and three explanation cards over the page they are about.
+func intro_shot(scenario):
+	ui.profile.erase("intro")
+	ui.profile["unlock_ladder"] = "on" if scenario == "field_guide_new" else "old"
+	ui.profile["adventures"]["won"] = 9
+	match scenario:
+		"field_guide", "field_guide_new":
+			ui.profile["adventures"]["won"] = 3
+			ui.profile["adventures"]["lost"] = 1
+			ui.menus.show_field_guide()
+		"feature_card_forge":
+			ui.menus.show_forge()
+			ui.feature_cards().open("forge")
+		_:
+			ui.start_adventure("base:adv_undercity", "base:champ_veyra", 4)
+			ui.feature_cards().open({"feature_card": "day_night", "feature_card_battle": "heroics", "feature_card_camp": "ground"}[scenario])

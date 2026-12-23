@@ -11,6 +11,7 @@ extends RefCounted
 # main.giants_live), so tests, tools and sims stay as they were unless they ask (simulate_adventure.gd `giants`).
 const PATH = "res://assets/giants/giants.json"
 const RunPacing = preload("res://src/adventure/run_pacing.gd")
+const IntroFeatures = preload("res://src/progression/intro_features.gd")
 const Portents = preload("res://src/adventure/portents.gd")
 const Rng = preload("res://src/engine/rng.gd")
 const NONE = "none"
@@ -54,7 +55,7 @@ static func on_road(run) -> bool:
 	var adv = run.adventure()
 	if run.state.has("guided") or not adv.get("giants", true) or int(adv.get("difficulty", 1)) < int(numbers().get("difficulty", 2)):
 		return false
-	return int(run.state.get("intro_wins", 99)) >= int(numbers().get("wins", 0))   # a new player's first roads stay simple
+	return IntroFeatures.open_in(run.state, "giants")   # a new player's first roads stay simple
 
 static func _roll(run):
 	var key = "giant|%d|%d|%s" % [int(run.state.get("seed", 0)), int(run.state.get("floor", 1)), str(run.state.get("adventure", ""))]

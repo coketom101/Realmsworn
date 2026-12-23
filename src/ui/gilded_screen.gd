@@ -20,6 +20,7 @@ func _init(main_ui, menu_screens):
 
 func show():
 	ui.screen = "gilded"
+	ui.feature_look("gilded")
 	var page = menus.hub_page("Collection", "collection", "gilded")
 	var scroll = ScrollContainer.new()
 	scroll.name = "GildedScroll"

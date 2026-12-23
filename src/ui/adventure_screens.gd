@@ -1789,7 +1789,7 @@ func result_lines(result, state, won) -> Array:
 			names.append(adventure_group(advs))
 		out.append(["UNLOCKED", "New: %s." % ", ".join(PackedStringArray(names)), UITheme.GOLD_BRIGHT])
 	for f in result.get("features", []):   # a road feature this win opened for a new player (src/progression/intro_features.gd)
-		var info = IntroFeatures.FEATURES.get(str(f), {})
+		var info = IntroFeatures.entry(str(f))
 		if not info.is_empty():
 			out.append(["NEW ON THE ROAD", "%s: %s." % [info["name"], info["text"]], UITheme.GOLD_BRIGHT])
 	var next = result.get("next_unlock", {})

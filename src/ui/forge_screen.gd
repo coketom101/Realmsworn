@@ -43,6 +43,7 @@ func _prog():
 
 func show():
 	ui.screen = "forge"
+	ui.feature_look("forge")
 	trade_from = ""
 	melting = ""
 	renaming = ""

@@ -13,6 +13,7 @@ func apply_run(run_state):
 	var open_before = unlocked_now()
 	var adv = profile["adventures"]
 	var won_before = int(adv["won"])
+	var intro_before = intro_wins()
 	if won:
 		adv["won"] += 1
 		adv["completed"][run_state["adventure"]] = int(adv["completed"].get(run_state["adventure"], 0)) + 1
@@ -188,17 +189,17 @@ func apply_run(run_state):
 	if not next.is_empty():
 		result["next_unlock"] = next
 	if intro_wins() >= 0:   # road features a new player meets one at a time (src/progression/intro_features.gd)
-		var features = IntroFeatures.opened(won_before, int(adv["won"]))
+		var features = IntroFeatures.opened(intro_before, intro_wins(), profile)
 		if not features.is_empty():
 			result["features"] = features
 	return result
 
-# A new player's adventures won for IntroFeatures (run state "intro_wins"), or -1 when the profile has every road
-# feature (older profiles that were past the new-player ladder, sandbox).
+# How far a new player has come for IntroFeatures (run state "intro_wins": adventures won, two defeats count as one),
+# or -1 when the profile has every feature (saves that were past the new-player ladder, "Open everything now", sandbox).
 func intro_wins() -> int:
-	if str(profile.get("unlock_ladder", "")) != "on" or profile.get("sandbox", false):
+	if str(profile.get("unlock_ladder", "")) != "on" or profile.get("sandbox", false) or profile.get("intro", {}).get("all", false):
 		return -1
-	return int(profile.get("adventures", {}).get("won", 0))
+	return IntroFeatures.wins_of(profile.get("adventures", {}))
 
 # Champions and adventures open now: {"champions": [ids], "adventures": [ids]} (sandbox profiles: everything).
 func unlocked_now() -> Dictionary:

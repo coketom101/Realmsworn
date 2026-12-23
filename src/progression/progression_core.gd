@@ -426,6 +426,7 @@ func ladder_on() -> bool:
 # Called once at load: profiles that have won 2 or more adventures keep the old rules (everything already open);
 # newer ones climb the ladder, and champions they could already pick stay open (profile "unlock_kept").
 func start_ladder() -> void:
+	IntroFeatures.begin(profile)   # the newer features one at a time (src/progression/intro_features.gd)
 	if profile.has("unlock_ladder") or profile.get("sandbox", false):
 		return
 	var won = int(profile.get("adventures", {}).get("won", 0))

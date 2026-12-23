@@ -19,6 +19,7 @@ class Cover extends Control:
 
 const RISE = 0.18
 static func dress(shade: ColorRect, box: Control):
+	shade.set_meta("modal", true)   # (feature_cards.gd waits while one is open)
 	var cover = Cover.new()
 	cover.dark = Color(cover.dark, max(shade.color.a, 0.5))
 	shade.color = Color(0, 0, 0, 0)

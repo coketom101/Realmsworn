@@ -25,8 +25,8 @@ POWERS_FILE = "content/base/powers/giants.json"
 
 # Shared numbers: tear = percent of a broken part's health the core loses with it, wear = guard pips it takes,
 # gold = paid per broken part after a win, chance = percent of fitting runs that meet a giant, difficulty = the
-# easiest road that has them, wins = the battles a new player has won first.
-NUMBERS = {"tear": 50, "wear": 2, "gold": 15, "chance": 70, "difficulty": 2, "wins": 2}
+# easiest road that has them.
+NUMBERS = {"tear": 50, "wear": 2, "gold": 15, "chance": 70, "difficulty": 2}
 
 
 LOWEST = 0.5   # a part's aim mark stands no lower in the painting: your half of the table starts there

@@ -22,7 +22,7 @@ const PLACE = {"menu": "home", "world_map": "play", "modes": "play", "high_score
 	"choose_adventure": "play", "adventure_setup": "play", "journey_champions": "play", "expeditions": "play", "stronghold": "play", "champions": "champions", "champion": "champions",
 	"constellation": "champions", "quests": "quests", "cards": "collection", "cosmetics": "collection", "pets": "collection",
 	"treasures": "collection", "gilded": "collection", "forge": "collection", "codex": "collection", "cache": "collection", "battles": "battles", "create": "create",
-	"settings": "settings", "tutorials": "settings", "credits": "settings"}
+	"settings": "settings", "tutorials": "settings", "field_guide": "settings", "credits": "settings"}
 const UPRIGHT_ROW = ["home", "champions", "play", "collection", "quests"]   # PLAY in the middle, raised
 
 var ui

@@ -61,6 +61,7 @@ const PageTour = preload("res://src/ui/page_tour.gd")
 const MatchHistory = preload("res://src/progression/match_history.gd")
 const RunHistory = preload("res://src/progression/run_history.gd")
 const RunRecap = preload("res://src/progression/run_recap.gd")
+const IntroFeatures = preload("res://src/progression/intro_features.gd")
 const RunStory = preload("res://src/progression/run_story.gd")
 const Cosmetics = preload("res://src/progression/cosmetics.gd")
 const UndoGuard = preload("res://src/ui/undo_guard.gd")
@@ -568,8 +569,7 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 		run.start(adventure_id, who, seed_value, pet_bonus(progression.start_bonuses(who), who), progression.equipped_relics(who), "", extras)
 		if pending_code.is_empty():
 			run.offer_comeback(progression.take_comeback(who))   # a free power choice after an early loss
-			if progression.intro_wins() >= 0:
-				run.state["intro_wins"] = progression.intro_wins()   # road features one at a time (src/progression/intro_features.gd)
+			_note_intro()
 			if season_on():
 				Seasons.apply(run, Seasons.current(db, local_now()))   # the two-week rule season (src/adventure/seasons.gd)
 		else:
@@ -599,6 +599,11 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 	saves.save(PROFILE, profile)
 	save_run()
 	show_run()
+
+# What a new player's run may meet by itself (src/progression/intro_features.gd open_in).
+func _note_intro():
+	if progression.intro_wins() >= 0:
+		run.state["intro_wins"] = progression.intro_wins()
 
 # ---------- shareable run codes (src/adventure/run_code.gd) ----------
 var pending_code = {}   # the code being started (RunCode.read), only while start_adventure/start_mode run
@@ -773,6 +778,8 @@ func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):
 	else:
 		run.start(built["adventure"], who, built["seed"], {}, [], kind, built["opts"])
 	run.state["mode_id"] = mode_id
+	if pending_code.is_empty():
+		_note_intro()
 	run.set_stories(stories_on() if pending_code.is_empty() else bool(pending_code.get("stories", false)))   # story events (src/adventure/stories.gd); a shared run keeps the sharer's
 	_place_grudge()
 	run.set_portents(portents_on() if pending_code.is_empty() else bool(pending_code.get("portents", false)))   # portents (src/adventure/portents.gd); a shared run keeps the sharer's
@@ -924,6 +931,7 @@ func show_run():
 				XpResults.show(self)
 			else:
 				adventure_ui.show_end()
+	feature_look(str(run.state["status"]))   # the first time something new is here (src/ui/feature_cards.gd)
 
 # A stop's own sound when the run arrives at a new status: the shop bell, a chest, a book opening (sound_map.json).
 func _arrival_sound():
@@ -968,6 +976,9 @@ func start_run_battle():
 		run.state["combat"]["last_stand"] = last_stand_on() and run.can_last_stand() and run.state["combat"].get("history", []).is_empty()
 	if not run.state["combat"].has("timing"):   # perfect timing (src/engine/timing.gd), frozen the same way
 		run.state["combat"]["timing"] = timing_on() and not run.state.has("guided") and run.state["combat"].get("history", []).is_empty()
+	for id in ["heroics", "timing"]:   # opened during a first run (src/progression/intro_features.gd): they stay
+		if run.state["combat"][id]:
+			IntroFeatures.keep_open(profile, progression.intro_wins(), id)
 	# Rules version (Combat.RULES): a battle saved part-way before versioning was played under rules 1.
 	if not run.state["combat"].has("rules"):
 		run.state["combat"]["rules"] = 1 if not run.state["combat"].get("history", []).is_empty() else Combat.RULES
@@ -1078,7 +1089,7 @@ func _on_battle_done():
 	run.state.erase("forge_drop")
 	save_run()
 	show_run()
-	if spoils != "" and toasts != null:
+	if spoils != "" and toasts != null and feature_open("forge"):
 		toasts.say("The boss drops %s." % spoils)
 
 # Applies XP, relics and records once per finished run. The flag is saved with the run,
@@ -1351,11 +1362,29 @@ func board_look() -> Dictionary:
 # Rule seasons (src/adventure/seasons.gd): on unless turned off in Settings; never on the sandbox profile. They follow
 # the calendar, so only the real game (or a test/tool that sets seasons_live) gets them: runs that tests and tools
 # start stay the same whatever the date.
+# The newer features reach a new player one at a time (src/progression/intro_features.gd): every <feature>_on() below
+# asks this too. Saves past the new-player ladder, the sandbox, tests and tools have them all.
+func feature_open(id) -> bool:
+	return profile == null or progression == null or IntroFeatures.is_open(profile, progression.intro_wins(), str(id), int(run.state.get("stats", {}).get("wins", 0)) if run != null else 0)
+
+# What a feature does, told the first time it is in front of you (src/ui/feature_cards.gd, setting feature_cards). Asked
+# for by show_run and by the pages of a feature; only the real game, or a test or tool that sets feature_cards_live.
+var feature_cards_live = null
+var _feature_cards = null
+func feature_cards():
+	if _feature_cards == null:
+		_feature_cards = load("res://src/ui/feature_cards.gd").new(self)
+	return _feature_cards
+
+func feature_look(page):
+	if profile != null and (owns_window() if feature_cards_live == null else bool(feature_cards_live)) and bool(SettingsModel.value(profile.get("settings", {}), "feature_cards")):
+		feature_cards().look.call_deferred(page) if is_inside_tree() else feature_cards().look(page)
+
 var seasons_live = null
 func season_on() -> bool:
 	if not (owns_window() if seasons_live == null else bool(seasons_live)):
 		return false
-	return profile != null and not profile.get("sandbox", false) and bool(SettingsModel.value(profile.get("settings", {}), "rule_seasons"))
+	return profile != null and not profile.get("sandbox", false) and bool(SettingsModel.value(profile.get("settings", {}), "rule_seasons")) and feature_open("seasons")
 
 # Story events (src/adventure/stories.gd): on unless turned off in Settings. Like rule seasons only the real game
 # (or a test/tool that sets stories_live) gets them, so runs that tests, tools and sims start stay as they were.
@@ -1376,7 +1405,7 @@ var missions_live = null
 func missions_on() -> bool:
 	if not (owns_window() if missions_live == null else bool(missions_live)):
 		return false
-	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "missions"))
+	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "missions")) and feature_open("missions")
 
 # Portents (src/adventure/portents.gd, setting "portents"): like story events, only the real game (or a test/tool that
 # sets portents_live) turns them on for a new run, so runs that tests, tools and sims start stay as they were.
@@ -1384,21 +1413,21 @@ var portents_live = null
 func portents_on() -> bool:
 	if not (owns_window() if portents_live == null else bool(portents_live)):
 		return false
-	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "portents"))
+	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "portents")) and feature_open("portents")
 
 # Living battlefields (src/adventure/living_ground.gd, setting "living_ground"): the same rule, for new runs.
 var ground_live = null
 func ground_on() -> bool:
 	if not (owns_window() if ground_live == null else bool(ground_live)):
 		return false
-	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "living_ground"))
+	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "living_ground")) and feature_open("ground")
 
 # Day and night on the road (src/adventure/day_night.gd, setting "day_night"): the same rule, for new runs.
 var night_live = null
 func night_on() -> bool:
 	if not (owns_window() if night_live == null else bool(night_live)):
 		return false
-	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "day_night"))
+	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "day_night")) and feature_open("day_night")
 
 # Gilded cards and golden foes (setting "gilded", src/adventure/gilded.gd): like story events, only the real game
 # (or a test/tool that sets gilded_live) turns them on, and never a run started from a shared run code.
@@ -1406,7 +1435,7 @@ var gilded_live = null
 func gilded_on() -> bool:
 	if not (owns_window() if gilded_live == null else bool(gilded_live)):
 		return false
-	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "gilded"))
+	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "gilded")) and feature_open("gilded")
 
 # Treasure comes in a chest you crack open (drama/reward_chest.gd, setting battle_drama): only the real game, or a tool
 # that sets chest_live, so tools and tests find the rewards at once.
@@ -1425,7 +1454,7 @@ var hunt_live = null
 func hunt_on() -> bool:
 	if not (owns_window() if hunt_live == null else bool(hunt_live)):
 		return false
-	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "map_hunter"))
+	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "map_hunter")) and feature_open("hunter")
 
 # Recruit your enemies (src/adventure/recruits.gd, setting recruit_elites): the same rule, for new runs. Nothing about it
 # is rolled, so a run started from a shared code follows your own setting.
@@ -1447,7 +1476,7 @@ var recruits_live = null
 func recruits_on() -> bool:
 	if not (owns_window() if recruits_live == null else bool(recruits_live)):
 		return false
-	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "recruit_elites"))
+	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "recruit_elites")) and feature_open("recruits")
 
 # The Encroaching Dark (src/progression/encroaching_dark.gd, setting encroaching_dark): the same rule; it spreads, is fought
 # and shows only while it is on. Its look, story and hooks are src/ui/dark_ui.gd.
@@ -1457,7 +1486,7 @@ var _dark_ui = null
 func dark_on() -> bool:
 	if not (owns_window() if dark_live == null else bool(dark_live)):
 		return false
-	return profile != null and not profile.get("sandbox", false) and bool(SettingsModel.value(profile.get("settings", {}), "encroaching_dark"))
+	return profile != null and not profile.get("sandbox", false) and bool(SettingsModel.value(profile.get("settings", {}), "encroaching_dark")) and feature_open("dark")
 
 func dark_ui():
 	if _dark_ui == null:
@@ -1470,7 +1499,7 @@ var giants_live = null
 func giants_on() -> bool:
 	if not (owns_window() if giants_live == null else bool(giants_live)):
 		return false
-	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "giant_bosses"))
+	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "giant_bosses")) and feature_open("giants")
 
 # The road rival (src/adventure/road_rival.gd, setting road_rival): the same rule, for new runs.
 var rival_live = null
@@ -1478,7 +1507,7 @@ var rival_live = null
 func rival_on() -> bool:
 	if not (owns_window() if rival_live == null else bool(rival_live)):
 		return false
-	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "road_rival"))
+	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "road_rival")) and feature_open("rival")
 
 # Deck Bonds (setting "deck_bonds", src/content/deck_bonds.gd): frozen per battle in start_run_battle. Like story
 # events, only the real game (or a test/tool that sets bonds_live) turns them on, so tests and tools stay as they were.
@@ -1486,7 +1515,7 @@ var bonds_live = null
 func bonds_on() -> bool:
 	if not (owns_window() if bonds_live == null else bool(bonds_live)):
 		return false
-	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "deck_bonds"))
+	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "deck_bonds")) and feature_open("bonds")
 
 # Ultimates and chains (setting "heroics", src/engine/heroics.gd): like Deck Bonds, on in the real game or for a test or
 # tool that sets heroics_live, and frozen per battle.
@@ -1494,7 +1523,7 @@ var heroics_live = null
 func heroics_on() -> bool:
 	if not (owns_window() if heroics_live == null else bool(heroics_live)):
 		return false
-	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "heroics"))
+	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "heroics")) and feature_open("heroics")
 
 # The last stand (setting "last_stand", src/engine/last_stand.gd): once a run, the blow that would beat you gives you
 # one final round instead. Like Ultimates, on in the real game or for a test or tool that sets last_stand_live, and
@@ -1511,7 +1540,7 @@ var timing_live = null
 func timing_on() -> bool:
 	if not (owns_window() if timing_live == null else bool(timing_live)) or profile == null:
 		return false
-	return str(SettingsModel.value(profile.get("settings", {}), "perfect_timing")) != "off" and effects_level() != "off" and playback_delay() > 0.0
+	return str(SettingsModel.value(profile.get("settings", {}), "perfect_timing")) != "off" and feature_open("timing") and effects_level() != "off" and playback_delay() > 0.0
 
 # The rings over the fight that is starting (src/ui/timing_ui.gd), null while there are none.
 var timing_rings = null
@@ -1539,7 +1568,7 @@ var grudges_live = null
 func grudges_on() -> bool:
 	if not (owns_window() if grudges_live == null else bool(grudges_live)):
 		return false
-	return profile != null and not profile.get("sandbox", false) and bool(SettingsModel.value(profile.get("settings", {}), "grudge_foes"))
+	return profile != null and not profile.get("sandbox", false) and bool(SettingsModel.value(profile.get("settings", {}), "grudge_foes")) and feature_open("grudges")
 
 func _place_grudge():
 	if run != null and pending_code.is_empty() and grudges_on():   # a shared run code never meets your grudges

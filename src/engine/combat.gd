@@ -409,6 +409,10 @@ func stack_counts(u):
 			out[kw] = stacks_of(u, kw)
 	return out
 
+# MAX_STACKS: keywords that pass on when a unit dies (Vrell's Hive) double their stacks with every death. Without a
+# limit a swarm held billions of them, and one "summon a Broodling per stack" locked the game up (2026-12-23).
+const MAX_STACKS = 999
+
 func add_stacks(u, kw, n):
 	if u == null or n == 0:
 		return
@@ -417,7 +421,7 @@ func add_stacks(u, kw, n):
 	if n > 0:
 		n += kw_bonus(u, str(kw) + ".stacks")   # keyword rule: more stacks each time some are added
 	var before = int(u["stacks"].get(kw, 0))
-	var v = max(0, before + n)
+	var v = clampi(before + n, 0, MAX_STACKS)
 	if v == 0 and before > 0:
 		# Queued while the last stack is still there, so the keyword's own on_stacks_gone ability (Crew) runs too.
 		_queue_unit(u, "on_stacks_gone", {"keyword": kw})

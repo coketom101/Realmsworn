@@ -207,6 +207,8 @@ func start(adventure_id, who, seed_value, bonuses = {}, relics = [], mode = "", 
 		state["support_items"] = bonuses["support_items"].duplicate()
 	if not bonuses.get("perks", {}).is_empty():
 		state["perks"] = bonuses["perks"].duplicate()
+	if float(bonuses.get("keep", 0.0)) > 0.0:
+		state["keep"] = float(bonuses["keep"])   # how much of your stronghold stands, 0 to 1 (keep_answer)
 	if mode != "":
 		state["mode"] = mode
 		state["mode_opts"] = mode_opts.duplicate(true)
@@ -1148,6 +1150,9 @@ func encounter_config():
 	# Percent mutators (Ascent levels): the enemy's whole Nexus, then its unit/champion stats and effect numbers.
 	var nexus_pct = int(mut.get("enemy_nexus_percent", 0)) + int(dark().get("nexus_boosted" if RunPressure.boosted(self) else "nexus", 0))   # a road the Dark holds
 	var answer = heroics_answer()   # tougher enemies where you have an Ultimate and chains
+	var walls = keep_answer()   # and the more of your stronghold stands
+	for k in answer:
+		answer[k] = int(round((100.0 + answer[k]) * (100.0 + walls[k]) / 100.0)) - 100
 	if not (typeof(fight) == TYPE_DICTIONARY and fight.has("enemy")):   # softer ones on living ground for a new champion
 		var ease = LivingGround.ease(self, n)
 		var dark = DayNight.harder(self, n)   # and tougher ones at night (src/adventure/day_night.gd)
@@ -1595,10 +1600,11 @@ const NIGHTMARE_RAMP = {"ramp_start": 50, "ramp_per_win": 50}
 # Nightmares apart, and Balanced apart from boosted player power (Power Fantasy and up, RunPressure.boosted): there the
 # enemies already grow with RunPressure, and their own chains and boss Ultimates hit with that growth. Tuned with
 # tools/balance_recheck.py (docs/balance/after_overhaul_2026-12-22.md). "nightmare_top" is Nightmares of difficulty 9
-# and 10, which Balanced plays with stronger enemies to begin with; without it they use "nightmare". A static var so the sims can try numbers.
+# and 10, which Balanced plays with stronger enemies to begin with; without it they use "nightmare". "easy" is roads of
+# 1 and 2 stars, in the same way ("normal" without it). A static var so the sims can try numbers.
 static var HEROICS_ANSWER = {
 	"boosted": {"normal": {"nexus": 35, "power": 0}, "nightmare": {"nexus": 35, "power": 0}},
-	"balanced": {"normal": {"nexus": 20, "power": 24}, "nightmare": {"nexus": 20, "power": 48}, "nightmare_top": {"nexus": 20, "power": 18}}}
+	"balanced": {"easy": {"nexus": 20, "power": 48}, "normal": {"nexus": 20, "power": 24}, "nightmare": {"nexus": 20, "power": 48}, "nightmare_top": {"nexus": 20, "power": 18}}}
 
 # The answer grows with the powers that count (RunPressure.counted_powers): a champion with all its stars has nearly
 # all of it from the first battle, a brand-new one (no powers yet) meets the same enemies as before and the tougher
@@ -1614,14 +1620,25 @@ static var TIMING_ANSWER = {"boosted": {"normal": {"nexus": 4, "power": 0}, "nig
 func heroics_answer() -> Dictionary:
 	var out = {"nexus": 0, "power": 0}
 	var row = "nightmare" if adventure().get("nightmare", false) else "normal"
-	var top = row == "nightmare" and int(adventure().get("difficulty", 1)) >= 9
+	var stars = int(adventure().get("difficulty", 1))
+	var own = "nightmare_top" if row == "nightmare" and stars >= 9 else "easy" if row == "normal" and stars <= 2 else row
 	var power = "boosted" if RunPressure.boosted(self) else "balanced"
 	var share = clampf(RunPressure.counted_powers(self) / HEROICS_FULL_AT, 0.0, 1.0)
 	for part in [["heroics", HEROICS_ANSWER[power]], ["timing", TIMING_ANSWER[power]]]:
 		if bool(state.get("combat", {}).get(part[0], false)):
 			for k in out:
-				out[k] += int(round(part[1].get("nightmare_top" if top else row, part[1][row])[k] * share))
+				out[k] += int(round(part[1].get(own, part[1][row])[k] * share))
 	return out
+
+# What the enemies get for your stronghold (src/progression/stronghold.gd): percent with every room at its top level,
+# less for what is still a ruin. Its perks (a revive, better offers, a rare item from the start) won a max-star champion
+# up to 11 more runs in 100 (docs/balance/final_recheck_2026-12-23.md). state["keep"] is what stood when the run set out.
+static var KEEP_ANSWER = {"boosted": {"nexus": 60, "power": 0}, "balanced": {"nexus": 70, "power": 0}}
+
+func keep_answer() -> Dictionary:
+	var row = KEEP_ANSWER["boosted" if RunPressure.boosted(self) else "balanced"]
+	var share = clampf(float(state.get("keep", 0.0)), 0.0, 1.0)
+	return {"nexus": int(round(row["nexus"] * share)), "power": int(round(row["power"] * share))}
 
 func enemy_scaling():
 	var tuning = enemy_tuning()

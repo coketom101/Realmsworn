@@ -6093,3 +6093,10 @@ Every screen (238 set-ups) was photographed on PC, phone sideways and phone upri
 - World map: curses fold behind one button (the ones you chose stay visible); STRONGHOLD says what is ready in its own line.
 - Hubs: tabs that wrap share the lines evenly upright; Relic Forge materials, Gilded page, constellation currencies and the tournament table fit upright; at most two notices at a time.
 - Tests: tests/suites/clutter_cleanup.gd. Pictures with everything on: scenarios busy_* (src/dev/busy_scenarios.gd), `tools/scroll_check.gd -- <w> <h> [touch phone] look shots=<dir> busy_map busy_battle ...`.
+
+## Last balance check before the release (2026-12-23)
+- Every road was played again with everything in main switched on (docs/balance/final_recheck_2026-12-23.md). All hard roads and Nightmares are in their range on both settings.
+- Enemies answer a finished stronghold with more Nexus (AdventureRun.KEEP_ANSWER, up to +60% on Power Fantasy, +70% on Balanced, by how much of it stands). Without it four roads became too easy or nearly so.
+- Balanced roads of 1 and 2 stars: enemies +48% strength (was +24%) for champions with star powers.
+- A freeze fixed: Hive drones with Brood doubled their stacks with every death until a Round End never finished; keyword stacks stop at 999.
+- tools/balance_recheck.py plays a new player's roads with only the features open by then; keep_nexus= and keep_power= try other numbers.

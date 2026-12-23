@@ -81,7 +81,8 @@ extends SceneTree
 # two or more different cards to play); tools/engagement_check.py reads these lines.
 # "dark=0|1|2" plays the road as the Encroaching Dark holds it at Dusk, Night or Midnight (src/progression/encroaching_dark.gd;
 # its curses change with the seed, or dark_curse=<power id> after it for just that one). "dawn=1|2" gives each champion the perk of its own land at that rank.
-# "keep=1..5" plays with every room of the stronghold (src/progression/stronghold.gd) at that level.
+# "keep=1..5" plays with every room of the stronghold (src/progression/stronghold.gd) at that level; keep_nexus=,
+# keep_power= try the enemies' answer to a finished one (AdventureRun.KEEP_ANSWER).
 const EncroachingDark = preload("res://src/progression/encroaching_dark.gd")
 const CampFusion = preload("res://src/adventure/camp_fusion.gd")
 const CardDB = preload("res://src/engine/card_db.gd")
@@ -355,6 +356,10 @@ func _initialize():
 				if a.begins_with("keep=") and db.champions.has(deck):   # a stronghold with every room at this level
 					profile["stronghold"] = {"rooms": {"forge": int(a.substr(5)), "library": int(a.substr(5)), "war_room": int(a.substr(5))}}
 					bonuses = prog.start_bonuses(deck)
+				for k in ["nexus", "power"]:   # keep_nexus=, keep_power=: try the enemies' answer to it
+					if a.begins_with("keep_%s=" % k):
+						for row in AdventureRun.KEEP_ANSWER.values():
+							row[k] = int(a.get_slice("=", 1))
 			if mode_id != "" and db.champions.has(deck) and not modes.fixed_progress(mode_id).is_empty():
 				bonuses = prog.start_bonuses(deck, modes.fixed_progress(mode_id))
 			for a in args:

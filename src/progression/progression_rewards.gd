@@ -167,6 +167,8 @@ func start_bonuses(champ_id, fixed = {}):
 				b["items"].append(pair)
 		if Stronghold.extra(profile, "champion_item") > 0:
 			b["champion_item"] = "rare"
+		if Stronghold.levels(profile) > 0:   # the enemies answer it (AdventureRun.KEEP_ANSWER)
+			b["keep"] = Stronghold.levels(profile) / float(Stronghold.MAX_LEVEL * Stronghold.rooms().size())
 	return b
 
 # Adds up level rewards and star effects (the studio's champion playtest uses this too).

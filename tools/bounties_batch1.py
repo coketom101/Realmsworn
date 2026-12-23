@@ -28,7 +28,6 @@ MODES_FILE = "content/base/modes/bounties.json"
 MODE = "base:mode_hunt"
 
 NUMBERS = {
-    "wins": 4,             # adventures won before the board opens
     "posters": 3,          # monsters on the board
     "tracks": 2,           # stops with fresh tracks in a run ...
     "home_tracks": 3,      # ... and in the monster's own land

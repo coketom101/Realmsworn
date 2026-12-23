@@ -23,6 +23,7 @@ extends RefCounted
 #   state["bounty_hunt"] = {"monster", "tool", "weak", "crossed": [tools], "proven": bool, "pick": bool, "slain": bool, ...}.
 const MapGenerator = preload("res://src/adventure/map_generator.gd")
 const RunStory = preload("res://src/progression/run_story.gd")   # moments for the run's end page
+const IntroFeatures = preload("res://src/progression/intro_features.gd")   # when a new player gets the board
 const PATH = "res://assets/bounties/bounties.json"
 const NONE = "none"        # no enemy effect, portent, trial or living ground on the monster's stops
 const LOG_MAX = 30
@@ -87,9 +88,9 @@ static func book(profile: Dictionary) -> Dictionary:
 
 # Adventures a new player has to win before the board opens (0 = it is open).
 static func wins_missing(profile: Dictionary) -> int:
-	if profile.get("sandbox", false):
+	if profile.get("sandbox", false) or str(profile.get("unlock_ladder", "on")) == "old" or profile.get("intro", {}).get("all", false) or IntroFeatures.met(profile).has("bounties"):
 		return 0
-	return max(0, int(numbers().get("wins", 0)) - int(profile.get("adventures", {}).get("won", 0)))
+	return max(0, IntroFeatures.wins_for("bounties") - IntroFeatures.wins_of(profile.get("adventures", {})))
 
 # The posters on the board, filled up to `posters`: the monsters you have slain least come first, the easier ones
 # before you have slain any. The first poster is tracked until you choose another.

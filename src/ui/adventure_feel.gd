@@ -668,7 +668,6 @@ static func deck_summary(db, ids) -> Dictionary:
 		out["keywords"].append(str(db.keywords[k].get("name", k)))
 	return out
 
-# The chips under a stop's name: its style, then its deck (units, spells, average cost, main keywords).
 # How the enemy plays, in one quiet line (clean-up 2026-12-23: it was a second row of chips under the stakes):
 # "Control deck: 11 units, 6 spells, 3 other, average cost 2.2. Attune, Fated."
 static func deck_line(brief) -> String:

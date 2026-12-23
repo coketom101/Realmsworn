@@ -196,11 +196,11 @@ static func stakes(run, n) -> Array:
 		return []
 	return [["moon", "NIGHT: +%d%% NEXUS" % int(DayNight.harder(run, n)["nexus"]), MOON]]
 
-# What only the night pays, for the same row.
-static func pay_stakes(run, n, tone: Color) -> Array:
+# What only the night pays, for the same row. `beside` is the gold the stop pays anyway: one chip counts both.
+static func pay_stakes(run, n, tone: Color, beside = 0) -> Array:
 	if run == null or not DayNight.is_night(run, n):
 		return []
-	var out = [["coin", "+%d gold at night" % DayNight.gold(run, n), tone]]
+	var out = [["coin", ("%d gold at night" % (beside + DayNight.gold(run, n))) if beside > 0 else "+%d gold at night" % DayNight.gold(run, n), tone]]
 	if str(n.get("reward", {}).get("choose", "")) != "":
-		out.append(["card", "+1 choice at night", tone])
+		out.append(["card", "+1 choice", tone])
 	return out

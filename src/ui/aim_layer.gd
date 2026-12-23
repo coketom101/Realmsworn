@@ -470,9 +470,12 @@ func _draw_preview(pv):
 			text += " if unblocked"
 		if pv.get("lethal", false) and side == 1:
 			text = "LETHAL" + (" if unblocked" if pv["mode"] == "attack" else "")
-		var y = orb.end.y + 12 if side == 1 else orb.position.y - 12
-		if side == 1 and is_instance_valid(host.monster_widget) and orb.grow(24).intersects(host.monster_widget.get_global_rect()):
-			y = orb.position.y   # upright a wild monster's plate lies right under the enemy's panel
+		# on its own hero's painting, over the gem (under the enemy's it covered your name plate); a low panel has no room
+		# there, so it hangs on that panel's lower edge
+		var y = orb.position.y - 12
+		var hero = host.hero_widgets[side] if side < host.hero_widgets.size() else null
+		if hero != null and is_instance_valid(hero) and y - hero.get_global_rect().position.y < 50.0:
+			y = hero.get_global_rect().end.y + 5
 		_pill(Vector2(orb.position.x + 44, y) - global_position, text, COL_DIE, font, true)
 
 # The icons for one unit's outcome, top to bottom: ["skull"] or [kind, text, colour].

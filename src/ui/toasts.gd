@@ -5,7 +5,7 @@ extends Control
 #  - what a menu page has to say about the last press (say(): MenuScreens._header; it used to push the page down);
 #  - a press opens the page it is about; in an adventure it only closes the notice (the run stays on screen);
 #  - at most MOST at a time; the rest wait, and a long list ends in one "and n more". In an adventure one at a time, over
-#    the middle of the title bar, so no reward or stop is covered; a finished run's own pages list what it earned, so
+#    the road on the run bar, so no reward, stop or number is covered; a finished run's own pages list what it earned, so
 #    nothing pops up over them (it is told on the next page);
 # main._fade_in asks for a look after each new page (look_soon), LOOK_AFTER later so it never lands in a page's own
 # redraw. The first look after a start or a profile switch only learns what is already there.
@@ -13,7 +13,7 @@ const UITheme = preload("res://src/ui/ui_theme.gd")
 const StatIcon = preload("res://src/ui/stat_icon.gd")
 const Expeditions = preload("res://src/progression/expeditions.gd")
 
-const MOST = 3
+const MOST = 2   # (three stood over a third of an upright page)
 const LOOK_AFTER = 0.55
 const HOLD = 4.2
 const SLIDE = 0.30
@@ -131,7 +131,18 @@ func _show(n):
 	t.pressed.connect(_pressed.bind(t, n))
 	var w = min(WIDTH, size.x - 24.0)
 	t.size = Vector2(w, t.height_for(w))
-	var to = _spot(shown.size() - 1)
+	t.left = float(n.get("hold", HOLD))
+	if ui.screen == "adventure" and is_inside_tree():   # a page that was only just built has no places yet: wait until it is laid out
+		t.visible = false
+		for i in range(2):
+			await get_tree().process_frame
+		if not is_instance_valid(t) or t.is_queued_for_deletion():
+			return
+		t.visible = true
+	_slide_in(t)
+
+func _slide_in(t):
+	var to = _spot(max(0, shown.find(t)))
 	t.position = to
 	ui.sfx("rise")
 	if not UITheme.reduced_motion:
@@ -140,18 +151,26 @@ func _show(n):
 		var tw = t.create_tween().set_parallel(true)
 		tw.tween_property(t, "position", to, SLIDE).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT)
 		tw.tween_property(t, "modulate:a", 1.0, SLIDE * 0.7)
-	t.left = float(n.get("hold", HOLD))
 
 func _spot(i) -> Vector2:
 	var m = ui.edge_margins
 	var w = min(WIDTH, size.x - 24.0)
 	if ui.screen == "adventure":
-		return Vector2((size.x - w) / 2.0, max(12.0, m[1] - 2.0))
+		return Vector2(clampf(_road_middle() - w / 2.0, 12.0, size.x - w - 12.0), _road_top())
 	var x = (size.x - w) / 2.0 if UITheme.upright else size.x - w - max(14.0, m[2])
 	var y = max(10.0, m[1]) + (74.0 if not UITheme.upright else 84.0)   # under the title bar
 	for k in range(i):
 		y += shown[k].size.y + GAP
 	return Vector2(x, y)
+
+# Over the road on the run bar: a notice there covers neither your Nexus and gold nor a stop or a reward.
+func _road_middle() -> float:
+	var road = ui.run_road
+	return road.get_global_rect().get_center().x if is_instance_valid(road) and road.is_inside_tree() else size.x / 2.0
+
+func _road_top() -> float:
+	var road = ui.run_road
+	return road.get_global_rect().position.y if is_instance_valid(road) and road.is_inside_tree() and road.size.y > 0.0 else max(12.0, ui.edge_margins[1] - 2.0)
 
 func _pressed(t, n):
 	close(t)

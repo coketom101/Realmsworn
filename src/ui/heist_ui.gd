@@ -65,7 +65,9 @@ static func add_meter(host, row) -> Variant:
 static func add_stats(host, stats, narrow: bool):
 	var s = host.run().state
 	var level = Heist.alarm(s)
-	var list = [["bell", str(level), tone(level), "Alarm %d of %d: %s" % [level, Heist.alarm_max(), Heist.stage(s)["name"]], "Alarm"]]
+	var status = str(s.get("status", ""))
+	var metered = status == "map" or (status == "reward" and str(s.get("offer", {}).get("kind", "")) == "haul")   # the meter on the page says it bigger
+	var list = [] if metered else [["bell", str(level), tone(level), "Alarm %d of %d: %s" % [level, Heist.alarm_max(), Heist.stage(s)["name"]], "Alarm"]]
 	if not narrow and not s["heist"]["bag"].is_empty():
 		list.append(["sack", str(Heist.bag_value(s)), UITheme.TEXT, carry_text(s), "Haul"])
 	for l in list:
@@ -365,6 +367,7 @@ static func battle_chip(ui, bar) -> Variant:
 	var b = Button.new()
 	b.name = "AlarmChip"
 	b.text = ("ALARM %d: " % level) + ("LOUD FIGHT" if loud else str(Heist.stage(ui.run.state)["name"]).to_upper())
+	b.set_meta("urgent", loud)   # a warning keeps its own chip on a crowded bar (BattleScreen._merge_rules)
 	b.focus_mode = Control.FOCUS_NONE
 	UITheme.chip(b, false)
 	b.add_theme_color_override("font_color", c)

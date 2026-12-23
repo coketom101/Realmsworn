@@ -163,7 +163,7 @@ func test_map_badge_preview_and_battle_chip():
 		check(ui.run.state["status"] == "combat", "into the battle")
 		ui._refresh()
 		check(ui.battle_portent == ui.run.portent_for(ui.run.node(id)), "the battle knows its portent")
-		check(ui.screen_root.find_child("PortentChip", true, false) != null, "the battle bar shows the portent")
+		check(runner.battle_rule(ui, "PortentChip", str(ui.db.powers[ui.battle_portent]["name"])), "the battle bar shows the portent")
 	ui.saves.delete_run(ui.PROFILE)
 	ui.profile["settings"]["portents"] = false
 	ui.start_adventure(ADV, "base:starter_veyra", 301)

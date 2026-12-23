@@ -249,11 +249,19 @@ func _find(ui, name) -> Variant:
 	var found = ui.screen_root.find_children(name, "", true, false)   # a redraw keeps the old page for a moment: the newest is last
 	return null if found.is_empty() else found.back()
 
+func _stat(ui) -> Variant:
+	var row = HBoxContainer.new()
+	HeistUI.add_stats(ui.adventure_ui, row, false)
+	return row.find_child("RunStat_Alarm", true, false)
+
 func test_the_map_shows_the_alarm_and_the_way_out():
 	var ui = _heist_ui()
 	check(Heist.on(ui.run.state) and _find(ui, "AlarmMeter") != null, "the meter is on the map")
 	check(_find(ui, "HeistLeave").disabled, "no running before two wins")
-	check(_find(ui, "RunStat_Alarm") != null, "and the alarm on the run bar")
+	check(_find(ui, "RunStat_Alarm") == null, "and only once: the run bar shows it on pages without the meter")
+	ui.run.state["status"] = "healer"
+	check(_stat(ui) != null, "such as the camp")
+	ui.run.state["status"] = "map"
 	for i in range(2):
 		_to_battle(ui.run)
 		_win(ui.run, 1)
@@ -328,7 +336,8 @@ func test_the_camp_the_shop_and_the_battle():
 	ui.run._open_stop(Heist.VAULT)
 	ui.show_run()
 	var chip = _find(ui, "AlarmChip")
-	check(chip != null and chip.text.contains("SUSPICIOUS"), "the battle bar shows the alarm")
+	var rules = _find(ui, "RulesPill")   # beside other rules of the battle it stands in their one pill
+	check((chip != null and chip.text.contains("SUSPICIOUS")) or (rules != null and rules.tooltip_text.contains("Suspicious")), "the battle bar shows the alarm")
 	ui.game.round_num = 7
 	ui._refresh()
 	check(_find(ui, "AlarmChip").text.contains("LOUD"), "and warns when the fight gets loud")

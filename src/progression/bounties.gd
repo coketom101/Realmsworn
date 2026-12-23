@@ -490,6 +490,16 @@ static func map_text(run) -> String:
 	return "%s fears the %s. Track it to its lair." % [monster(h["monster"])["name"], tool_name(h["tool"])] if h["proven"] \
 		else "You hunt %s with the %s." % [monster(h["monster"])["name"], tool_name(h["tool"])]
 
+# The same in two or three words, for its chip on the map (src/ui/map_notes.gd).
+static func map_short(run) -> String:
+	var state = run.state
+	var t = state.get("tracks", {})
+	var left = t.get("stops", []).filter(func(id): return not state.get("completed", []).has(id)).size()
+	if left > 0:
+		return "Tracks: %d stop%s" % [left, "" if left == 1 else "s"]
+	var h = hunt(run)
+	return "" if h.is_empty() or bool(h["slain"]) else "Hunting %s" % monster(h["monster"])["name"]
+
 # What the monster does at a moment of its fight (the speech bubble; it growls, it doesn't talk). The first meeting
 # shows at once whether the tool works.
 static func speech(run, n, moment: String) -> String:

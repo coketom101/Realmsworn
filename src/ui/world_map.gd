@@ -394,9 +394,9 @@ func _stronghold_tile(col, tile_h):
 	var out = Expeditions.state(ui.profile).get("away", []).size()
 	var back = Expeditions.waiting(ui.profile, ui.local_now()).size()
 	var build = not Stronghold.ready(ui.profile).is_empty()
-	t.tag = "%d BACK" % back if back > 0 else "BUILD" if build else ""
-	t.selected = t.tag != ""
-	var line = "Hear their story" if back > 0 else "Expeditions: %d out" % out if out > 0 else "Rooms and expeditions"
+	# a gold rim and one line say it (clean-up 2026-12-23: a tag as well lay over the name on phones)
+	t.selected = back > 0 or build
+	var line = "%d back with a story" % back if back > 0 else "Ready to build" if build else "Expeditions: %d out" % out if out > 0 else "Rooms and expeditions"
 	t.setup("STRONGHOLD", [line], ArtFolder.find("stronghold", Stronghold.look(Stronghold.levels(ui.profile) / 3)))
 	t.tooltip_text = "Your home between adventures. Build its rooms with stone for lasting perks, and send champions you are not playing on missions."
 	t.pressed.connect(func():
@@ -733,8 +733,15 @@ func _curses(body):
 	var won = int(ui.profile.get("adventures", {}).get("won", 0))
 	var heat = RunExtras.heat(db(), cs)
 	var pct = RunExtras.reward_percent(heat, prog().economy().get("curses", {}))
-	var title = ui._add_label(body, ("CURSES  -  heat %d, +%d%% rewards" % [heat, pct]) if heat > 0 else "CURSES  -  optional, harder runs pay more", 12, UITheme.GOLD_DIM)
-	title.name = "PanelCursesTitle"
+	# closed: one button and the curses you chose; open: all of them (sixteen chips stood under every adventure)
+	var open = menus.curses_open
+	var words = "Curses: heat %d, +%d%% rewards" % [heat, pct] if heat > 0 else "Curses: harder runs pay more"
+	var toggle = UITheme.chip(ui._add_button(body, words + ("  (hide)" if open else "  (show)"), toggle_curse_list), heat > 0)
+	toggle.name = "PanelCursesTitle"
+	toggle.set_meta("chip", true)
+	toggle.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	if not open and cs.is_empty():
+		return
 	var flow = HFlowContainer.new()
 	flow.name = "PanelCurses"
 	flow.add_theme_constant_override("h_separation", 6)
@@ -743,6 +750,8 @@ func _curses(body):
 	for cid in RunExtras.curse_ids(db()):
 		var c = db().curses[cid]
 		var on = cs.has(cid)
+		if not open and not on:
+			continue
 		var why = "" if on else RunExtras.why_not_curse(db(), cid, cs, won)
 		var b = Button.new()
 		b.name = "PanelCurse_" + cid.replace(":", "_")
@@ -753,6 +762,11 @@ func _curses(body):
 		UITheme.chip(b, on)
 		b.pressed.connect(toggle_curse.bind(cid))
 		flow.add_child(b)
+
+func toggle_curse_list():
+	menus.curses_open = not menus.curses_open
+	ui.sfx("click")
+	show()
 
 func toggle_curse(cid):
 	var cs = curses()

@@ -91,25 +91,11 @@ func add_chip(row) -> Variant:
 	var d = ui.run.state.get("dark", {})
 	if typeof(d) != TYPE_DICTIONARY or d.is_empty():
 		return null
-	var names = d.get("curses", []).map(func(c): return str(ui.db.powers.get(c, {}).get("name", "")))
-	var chip = Label.new()
-	chip.name = "DarkChip"
-	chip.text = "THE DARK: %s" % ", ".join(PackedStringArray(names))   # not its level: "NIGHT" beside the road's own night (night_ui.gd) reads wrong
-	chip.mouse_filter = Control.MOUSE_FILTER_STOP
-	chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	chip.add_theme_font_size_override("font_size", UITheme.fs(13))
-	chip.add_theme_color_override("font_color", Color("#dccbff"))
-	var box = UITheme.box(Color(VIOLET_DEEP, 0.34), Color(VIOLET, 0.6), 1, 12)
-	box.set_content_margin_all(5)
-	box.content_margin_left = 12
-	box.content_margin_right = 12
-	chip.add_theme_stylebox_override("normal", box)
 	var lines = ["The Dark holds this land. Every enemy here has:"]
 	for c in d.get("curses", []):
 		lines.append(_plain(ui.db.powers.get(c, {})))
-	chip.tooltip_text = "\n".join(PackedStringArray(lines + [pay_text(d)]))
-	row.add_child(chip)
-	return chip
+	var text = "\n".join(PackedStringArray(lines + [pay_text(d)]))
+	return load("res://src/ui/map_notes.gd").note(ui.adventure_ui, row, "DarkChip", "The Dark", text, VIOLET)
 
 static func _plain(p) -> String:
 	return "%s: %s" % [p.get("name", ""), str(p.get("text", "")).trim_prefix("Dark curse. ")]

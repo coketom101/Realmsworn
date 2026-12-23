@@ -401,12 +401,13 @@ func _view(page):
 		_table(scroll)
 
 func _table(scroll):
-	var cols = HBoxContainer.new()
+	var upright = UITheme.phone_pages and UITheme.upright   # the pairings under the table, all seven columns in sight
+	var cols = VBoxContainer.new() if upright else HBoxContainer.new()
 	cols.add_theme_constant_override("separation", 24)
 	scroll.add_child(cols)
 	var grid = GridContainer.new()
 	grid.columns = 7
-	grid.add_theme_constant_override("h_separation", 18)
+	grid.add_theme_constant_override("h_separation", 10 if upright else 18)
 	grid.add_theme_constant_override("v_separation", 6)
 	cols.add_child(grid)
 	for h in ["#", "DECK", "PLAYED", "WON", "LOST", "DRAWN", "POINTS"]:
@@ -417,7 +418,7 @@ func _table(scroll):
 		var lead = rank == 1 and t.is_over()
 		ui._add_label(grid, str(rank), 14, UITheme.GOLD if lead else UITheme.DIM)
 		var n = ui._add_label(grid, r["name"], 14, UITheme.GOLD if lead else UITheme.TEXT)
-		n.custom_minimum_size.x = 260
+		n.custom_minimum_size.x = 200 if upright else 260
 		for k in ["played", "won", "lost", "drawn", "points"]:
 			ui._add_label(grid, str(r[k]), 14, UITheme.TEXT if k == "points" else UITheme.DIM)
 	var list = VBoxContainer.new()

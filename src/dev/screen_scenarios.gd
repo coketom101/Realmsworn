@@ -688,6 +688,9 @@ func screenshot_setup(scenario):
 	if scenario in ["giant_map", "giant_preview", "giant_vs"]:
 		_giant_road_shot(scenario)
 		return
+	if scenario.begins_with("busy_"):   # everything switched on at once (busy_scenarios.gd)
+		load("res://src/dev/busy_scenarios.gd").new(ui).shot(scenario)
+		return
 	if scenario.begins_with("bounty"):
 		_bounty_shot(scenario)
 		return

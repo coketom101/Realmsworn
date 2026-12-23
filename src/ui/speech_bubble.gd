@@ -6,6 +6,8 @@ extends Control
 const UITheme = preload("res://src/ui/ui_theme.gd")
 
 const WIDTH = 300.0
+const WIDE = 420.0     # a long line gets a wider, lower bubble: it fits between the rows of the table
+const LONG = 60        # letters
 const TAIL = 12.0
 const FILL = Color(0.07, 0.06, 0.09, 0.93)
 const RIM = Color(0.86, 0.68, 0.36)
@@ -38,14 +40,15 @@ func setup(who: String, said: String, down: bool, seconds_left: float, fade_in: 
 	line.name = "Line"
 	line.text = "“%s”" % said
 	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	line.custom_minimum_size = Vector2(WIDTH - 28, 0)
+	var wide = WIDE if said.length() > LONG else WIDTH
+	line.custom_minimum_size = Vector2(wide - 28, 0)
 	line.add_theme_font_size_override("font_size", UITheme.fs(14))
 	line.add_theme_color_override("font_color", Color(0.96, 0.93, 0.86))
 	box.add_child(line)
 	# height from the text: about 36 letters a line at this size
-	var rows = max(1, ceil(float(line.text.length()) / 34.0))
+	var rows = max(1, ceil(float(line.text.length()) / (34.0 * wide / WIDTH)))
 	var h = 10 + 18 + rows * 20 + 12
-	size = Vector2(WIDTH, h + TAIL)
+	size = Vector2(wide, h + TAIL)
 	custom_minimum_size = size
 	left = seconds_left
 	fades_in = fade_in
@@ -62,12 +65,13 @@ func follow(c: Control):
 	var box = get_child(0) if get_child_count() > 0 else null
 	if box != null:
 		box.position = Vector2(TAIL + 14, 10)
-	size.x = WIDTH + TAIL
+	size.x += TAIL
 	custom_minimum_size = size
 	return self
 
-var avoid = []         # controls it must not cover (the units and cards beside the speaker)
-var tail_at = 0.5      # how far down the bubble its tail leaves (it moves when the bubble steps aside)
+var avoid = []         # what it must not cover: controls, or Callables that give a Rect2 (units, cards, labels, buttons)
+var panel = null       # the speaker's painting: the bubble starts beside it where the screen has room
+var tail_at = 0.5      # how far down the bubble its tail leaves (it moves when the bubble steps aside; below 0: no tail)
 
 func _process(_d):
 	if target == null or not is_instance_valid(target) or not target.is_inside_tree() or get_parent() == null:
@@ -75,26 +79,45 @@ func _process(_d):
 	var r = target.get_global_rect()
 	var origin = (get_parent() as Control).get_global_rect().position if get_parent() is Control else Vector2.ZERO
 	var h = size.y - TAIL
-	var solids = avoid.filter(func(c): return is_instance_valid(c) and c.is_inside_tree()).map(func(c): return c.get_global_rect())
-	var room = get_viewport_rect().size.y
-	var y = clear_y(r.end.x + 6.0, r.get_center().y - h * 0.5, Vector2(size.x, h), solids, room)
-	position = Vector2(r.end.x + 6.0, y) - origin
-	var k = clampf((r.get_center().y - y) / h, 0.2, 0.8)
+	var solids = []
+	for c in avoid:
+		if c is Callable:
+			solids.append(c.call())
+		elif c != null and is_instance_valid(c) and c.is_inside_tree() and c.is_visible_in_tree():
+			solids.append(c.get_global_rect())
+	var view = get_viewport_rect().size
+	var x = r.end.x + 6.0
+	if panel != null and is_instance_valid(panel) and panel.is_inside_tree() and panel.get_global_rect().end.x + 6.0 + size.x < view.x:
+		x = panel.get_global_rect().end.x + 2.0
+	x = max(4.0, min(x, view.x - size.x - 4.0))
+	var y = clear_y(x, r.get_center().y - h * 0.5, Vector2(size.x, h), solids, view.y)
+	position = Vector2(x, y) - origin
+	var far = (r.get_center().y - y) / h
+	var k = clampf(far, 0.2, 0.8) if far > -0.4 and far < 1.4 else -1.0   # too far off to point at its speaker: no tail
 	if not is_equal_approx(k, tail_at):
 		tail_at = k
 		queue_redraw()
 
-# The height nearest to `y` where a bubble of `box` covers none of `solids`; `y` itself when there is no such place.
+# The height nearest to `y` where a bubble of `box` covers none of `solids`; when there is no such place, the one that
+# covers least.
 static func clear_y(x: float, y: float, box: Vector2, solids: Array, room: float) -> float:
+	var best = y
+	var least = INF
 	for i in range(0, 60):
 		for way in ([1.0] if i == 0 else [-1.0, 1.0]):
 			var at = y + way * i * 6.0
 			if at < 4.0 or at + box.y > room - 4.0:
 				continue
 			var r = Rect2(Vector2(x, at), box)
-			if not solids.any(func(s): return s.intersects(r)):
+			var covered = 0.0
+			for s in solids:
+				covered += s.intersection(r).get_area()
+			if covered <= 0.0:
 				return at
-	return y
+			if covered < least - 1.0:
+				least = covered
+				best = at
+	return best
 
 func _ready():
 	set_process(target != null)
@@ -114,6 +137,8 @@ func _draw():
 		sbl.set_border_width_all(2)
 		sbl.set_corner_radius_all(10)
 		draw_style_box(sbl, bl)
+		if tail_at < 0.0:
+			return
 		var y = bl.size.y * tail_at
 		var tl = PackedVector2Array([Vector2(TAIL + 1, y - 9), Vector2(TAIL + 1, y + 9), Vector2(0, y + 2)])
 		draw_colored_polygon(tl, FILL)

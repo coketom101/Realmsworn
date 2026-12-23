@@ -12,6 +12,8 @@ const VEYRA = "base:champ_veyra"
 func check_eq(got, want, what):
 	check(got == want, "%s (%s, expected %s)" % [what, str(got).left(120), str(want).left(120)])
 
+var last_ui = null
+
 func _fresh_ui(rooms = {}, stone = 0):
 	var ui = make_ui(3)
 	ui.clock_override = NOW
@@ -21,7 +23,14 @@ func _fresh_ui(rooms = {}, stone = 0):
 		s["seen"] = true
 		s["rooms"] = rooms
 		s["stone"] = stone
+	last_ui = ui
 	return ui
+
+# The tests share one saved profile: a built keep left in it would strengthen every later test's champions.
+func _tear_down():
+	last_ui.profile.erase("stronghold")
+	last_ui.saves.save(last_ui.PROFILE, last_ui.profile)
+	last_ui = null
 
 func test_the_data_fits_the_game():
 	check_eq(Stronghold.rooms().size(), 3, "three rooms")
@@ -57,6 +66,7 @@ func test_stone_and_building():
 	Stronghold.open_state(kept)
 	check_eq(Stronghold.stone(kept), 0, "and mended")
 	check(SaveTransfer.PROFILE_DICTS.has("stronghold"), "imports check its shape")
+	_tear_down()
 	completed = true
 
 func test_perks_reach_the_run():
@@ -83,6 +93,7 @@ func test_perks_reach_the_run():
 		again.start(aid, VEYRA, s, b)
 		check_eq(again.state["deck"], run.state["deck"], "the same run again gets the same item")
 	check(seen.size() > 1, "not always the same item (%d)" % seen.size())
+	_tear_down()
 	completed = true
 
 func test_perks_outside_the_run():
@@ -104,6 +115,7 @@ func test_perks_outside_the_run():
 		run.state["status"] = "won"
 		xp.append(int(ui.progression.apply_run(run.state)["xp"]))
 	check(abs(xp[1] - xp[0] * 1.25) <= 1.0, "a quarter more XP (%s)" % str(xp))
+	_tear_down()
 	completed = true
 
 func test_expeditions_bring_stone():
@@ -115,6 +127,7 @@ func test_expeditions_bring_stone():
 	var r = Trips.collect(ui.progression, ui.profile, Trips.state(ui.profile)["away"][0], NOW)
 	check_eq(r["loot"].get("stone", 0), Stronghold.trip_stone("long"), "the tale names the stone")
 	check_eq(Stronghold.stone(ui.profile), Stronghold.trip_stone("long"), "and it is home")
+	_tear_down()
 	completed = true
 
 func test_the_end_of_a_run_brings_stone():
@@ -128,6 +141,7 @@ func test_the_end_of_a_run_brings_stone():
 	check(lines.any(func(l): return l[0] == "STONE" and l[1].contains("enough to build")), "the end page says so")
 	ui._apply_run_result()
 	check_eq(Stronghold.stone(ui.profile), n, "only once")
+	_tear_down()
 	completed = true
 
 func test_the_page():
@@ -147,6 +161,7 @@ func test_the_page():
 	button.call()
 	check(Stronghold.level(ui.profile, "library") == 2 and Stronghold.stone(ui.profile) == 0, "until the stone is gone")
 	check(ui.menus.expeditions().hub_sections()[0]["id"] == "stronghold", "it is the first section beside the expeditions")
+	_tear_down()
 	completed = true
 
 func test_by_the_fire():
@@ -160,4 +175,5 @@ func test_by_the_fire():
 		check(h["who"][0] != h["who"][1] and not h["text"].contains("{"), "two different people: " + h["text"])
 		lines[h["text"]] = true
 	check(lines.size() > 8, "many different evenings (%d)" % lines.size())
+	_tear_down()
 	completed = true

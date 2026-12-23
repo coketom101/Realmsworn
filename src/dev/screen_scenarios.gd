@@ -2086,10 +2086,10 @@ func dark_shot(scenario):
 			var aid = ui.db.adventures.keys().filter(func(a): return Dark.WorldMaps.place_of(a, ui.db.adventures[a])["place"] == "frostmere" and not ui.db.adventures[a].get("nightmare", false))
 			ui.start_adventure(aid[0], "base:champ_veyra", 5)
 			if scenario == "dark_battle":
-				ui.run.enter_node(ui.run.available_nodes()[0])
+				ui.run.enter(ui.run.available_nodes()[0])
 				while ui.run.state["status"] == "reward":
 					ui.run.choose_reward(0)
-				ui.run.enter_node(ui.run.available_nodes()[0])
+				ui.run.enter(ui.run.available_nodes()[0])
 				ui.show_run()
 			elif scenario == "dark_end":
 				ui.run.state["status"] = "won"

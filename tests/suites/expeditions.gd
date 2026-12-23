@@ -14,6 +14,7 @@ func _fresh_ui():
 	var ui = make_ui(3)
 	ui.profile.erase("expeditions")
 	ui.profile.erase("dark")
+	ui.profile.erase("stronghold")   # its library pays travellers more
 	ui.clock_override = NOW
 	return ui
 

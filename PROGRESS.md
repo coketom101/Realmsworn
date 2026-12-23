@@ -5953,3 +5953,12 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
   from `python tools/stronghold.py`. Art: 6 paintings (tools/art/stronghold_art.py), $0.27.
 - Balance: docs/balance/stronghold_2026-12-22.md. Sims: `keep=1..5`.
 - Shots: keep, keep_new, keep_built, keep_grand, keep_story. Tests: tests/suites/stronghold.gd, tests/test_stronghold.py.
+
+## Enemies after the overhaul (2026-12-22, thread "Balance enemies after the overhaul")
+- The enemy increase for Ultimates and Chains (AdventureRun.HEROICS_ANSWER) was tuned on Balanced only. On Power Fantasy,
+  the default, max-star Nightmare runs fell from 76% to 51% won. It now has a row of its own there: 35% more enemy
+  Nexus, no extra strength, on every road. Balanced went the other way: with
+  giants, recruits, fusion, perfect timing and the last stand its Nightmare 8 (89%) and 5-star road (94%) were too easy, so
+  enemies there get more strength (+48% and +24%). The player's side is untouched.
+- `python tools/balance_recheck.py` measures both settings with every live feature on (simulate_adventure.gd `live`; a
+  new feature adds its flag to LIVE there). Numbers and how to repeat: docs/balance/after_overhaul_2026-12-22.md.

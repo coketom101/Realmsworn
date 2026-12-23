@@ -91,6 +91,9 @@ func test_main_gives_your_pet_to_new_runs():
 	check(ui.pet_bonus({}).get("pet_power", "") == "base:pet_pebble", "the pet you wear joins a new run")
 	check(ui.equip_cosmetic("pet_none"), "No pet can be worn")
 	check(not ui.pet_bonus({"gold": 1}).has("pet") and ui.pet_bonus({"gold": 1})["gold"] == 1, "No pet: no perk, other bonuses untouched")
+	# the test profile is shared: a suite before this one may have won a Nightmare, which unlocks Cinder
+	ui.profile["goals"]["achievements"].erase("base:q_a_nm1")
+	ui.profile["goals"]["lifetime"].erase("nightmares_won")
 	check(not ui.equip_cosmetic("pet_cinder"), "a locked pet cannot be worn")
 	ui.equip_cosmetic("pet_none")
 	ui.free()

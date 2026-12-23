@@ -1,7 +1,7 @@
 extends SceneTree
 # Dev tool: records the moments outside battle (menu_fx.gd) as numbered PNG frames, like tools/anim_frames.gd.
 #   xvfb-run -a godot --path . --audio-driver Dummy -s tools/menu_fx_frames.gd -- <out dir> [only=star,relic,...]
-# Parts, in order: star (light a star on the star map), star_six (only=star_six: the last of the six), relic (set a relic), treasure (choose one, then level it),
+# Parts, in order: star (light a star on the star map), star_six (only=star_six: the last of the six), relic (set a relic), forge (forge one), treasure (choose one, then level it),
 # prestige (Veyra reaches Bronze), buy (a shop buy), walk (the token walks to the next stop; last, as it enters
 # a battle).
 # Each part opens its page (so the page's arrival shows too), waits, then acts. frames.txt has each frame's time.
@@ -14,7 +14,7 @@ var out = "user://menu_fx"
 var shots = []
 var times = []
 var t0 = 0
-var parts = ["star", "relic", "treasure", "prestige", "buy", "walk"]
+var parts = ["star", "relic", "forge", "treasure", "prestige", "buy", "walk"]
 var plan = []          # [frame, callable]
 var last = 0
 
@@ -78,6 +78,10 @@ func _build_plan():
 			"relic":
 				plan.append([f, func(): ui.screenshot_setup("relic_picker")])
 				plan.append([f + 14, func(): ui.menus._on_relic_set(CHAMP, 1, "base:relic_whetstone")])
+				f += 60
+			"forge":   # a relic comes off the anvil (forge_screen.gd)
+				plan.append([f, func(): ui.screenshot_setup("forge")])
+				plan.append([f + 14, func(): ui.menus.forge_screen._on_forge()])
 				f += 60
 			"treasure":
 				plan.append([f, func():

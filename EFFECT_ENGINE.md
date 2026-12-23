@@ -572,6 +572,10 @@ A side's battle set-up may carry `ultimate` {name, text, how, need, charge {trig
   (-1 = the core) is free, keeps priority and is in `legal_actions`: tools and AIs that walk the list must accept it.
   Damage to that side's Nexus (Combat.damage_nexus) goes to the aimed part first. State `players[p].giant`; fx `part_hit`,
   `part_break`, `giant_topple`; counter `parts_broken` (of the side that broke them).
+- Battles with a mission (src/engine/mission.gd): the battle config may carry `mission` {kind hold|escort|ritual|gate, goal,
+  rounds, waves, wave_from, wave_every, ...}. State `Combat.mission` {count, state open|won|lost, hp, max_hp}. Doing it wins
+  the battle for side 0; strikes at side 0's Nexus hit the caravan while it stands. Fx `mission` (how: step, hit, wave,
+  beast, won, lost).
 
 ## Last stand (2026-12-22, src/engine/last_stand.gd, assets/heroics/heroics.json "last_stand")
 

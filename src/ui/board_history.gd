@@ -46,7 +46,9 @@ static func entries(db, before: Dictionary, after: Dictionary, events: Array) ->
 			"strike":
 				var src = card_of.call(e.get("src", ""))
 				var side = side_of.call(e.get("src", ""))
-				if e.has("nexus"):
+				if e.get("caravan", false):   # a mission's caravan took it (src/engine/mission.gd)
+					out.append({"round": rnd, "side": side, "card": src, "kind": "strike", "text": "%s hit your caravan for %d" % [whose.call(side, src), int(e.get("amount", 0))]})
+				elif e.has("nexus"):
 					struck_nexus[int(e["nexus"])] += int(e.get("amount", 0))   # what a giant's part took of it comes off at "part_hit"
 					out.append({"round": rnd, "side": side, "card": src, "kind": "nexus",
 						"text": "%s hit the %s Nexus for %d" % [whose.call(side, src), "enemy" if side == 0 else "your", int(e.get("amount", 0))]})
@@ -90,6 +92,12 @@ static func entries(db, before: Dictionary, after: Dictionary, events: Array) ->
 				out.append({"round": rnd, "side": hot, "card": card_of.call(e["uid"]), "kind": "strike", "text": "%s burned for %d" % [whose.call(hot, card_of.call(e["uid"])), Battlefield.BURN]})
 			"ground_crack":
 				out.append({"round": rnd, "side": -1, "card": "", "kind": "round", "text": "The ice in the %s lane broke" % Battlefield.PLACES[int(e["lane"])]})
+			"mission":
+				var said = {"won": "Mission complete", "lost": "Mission failed"}.get(str(e["how"]), "")
+				if str(e["how"]) in ["wave", "beast"]:
+					said = "%s joined the enemy" % name_of.call(e["card"])
+				if said != "":
+					out.append({"round": rnd, "side": 0 if e["how"] == "won" else 1, "card": str(e.get("card", "")), "kind": "ultimate", "text": said})
 			"guard_break":
 				out.append({"round": rnd, "side": 1 - int(e["p"]), "card": "", "kind": "ultimate", "text": "%s guard broken" % ("The enemy's" if int(e["p"]) == 1 else "Your")})
 			"champion_call":

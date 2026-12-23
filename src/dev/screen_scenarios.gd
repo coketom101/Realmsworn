@@ -4,6 +4,7 @@ extends RefCounted
 # the game itself never parses them: main.screenshot_setup() and main.fx_demo_step() load this file on first use
 # and forward here. `ui` is the running main.gd; main's constants and preloads are read as Main.<NAME>.
 const Heroics = preload("res://src/engine/heroics.gd")
+const RelicForge = preload("res://src/progression/relic_forge.gd")
 const Battlefield = preload("res://src/engine/battlefield.gd")
 const BossGuard = preload("res://src/engine/boss_guard.gd")
 const Giants = preload("res://src/adventure/giants.gd")
@@ -24,6 +25,27 @@ func fx_demo_step(n):
 	var pace = ui.playback_speed()
 	ui.profile["settings"]["enemy_pace"] = "instant"
 	match n:
+		60, 61:   # a mission moves (mission_<kind> scenarios): 60 the enemy attacks (or your attack on the gate), 61 its last step
+			var g = ui.game
+			var side = ui.FOE if g.mission["kind"] == "escort" and n == 60 else ui.ME
+			for u in g.players[1 - side]["board"].duplicate():
+				g.obliterate(u)
+			while g.players[side]["board"].size() < 2:
+				g.summon(side, "base:recruit")
+			if n == 61:
+				g.mission["count"] = int(g.mission["goal"]) - 2
+			g.fx.clear()
+			ui.fx_seen = 0
+			g.phase = "main"
+			g.attacks = []
+			g.players[side]["attack_token"] = true
+			g.priority = side
+			ui.fx_before = Main.BattleFx.snapshot(g)
+			ui._do({"type": "attack", "player": side, "attackers": g.players[side]["board"].map(func(u): return {"attacker": u["uid"]})})
+			if g.phase == "block":
+				ui._do({"type": "block", "player": 1 - side, "blocks": {}})
+			while g.phase == "combat_response":
+				ui._do({"type": "pass", "player": g.priority})
 		50:   # your Ultimate (heroics_ready scenario)
 			ui._do({"type": "ultimate", "player": ui.ME})
 		51:   # the card that makes a chain of three
@@ -374,6 +396,82 @@ func _giant_road_shot(scenario):
 	if scenario == "giant_preview":   # once the map has settled in its window
 		ui.get_tree().create_timer(0.3).timeout.connect(func(): ui.adventure_ui.open_stop_preview(stop))
 
+# Monster bounties (src/progression/bounties.gd): bounty_gate, bounty_new, bounty (two clues), bounty_ready (every
+# clue), bounty_champion, bounty_tracks (a map with fresh tracks), bounty_travel, bounty_clue, bounty_hunt (the hunt's
+# map), bounty_tool, bounty_preview, bounty_vs, bounty_battle, bounty_lair, bounty_end. `monster=<id>` picks which.
+func _bounty_shot(scenario):
+	var which = "redmaw"
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("monster="):
+			which = a.substr(8)
+	var B = Main.Bounties
+	ui.bounties_live = true
+	ui.heroics_live = true
+	ui.saves.delete_run(ui.PROFILE)
+	ui.profile["adventures"]["won"] = 0 if scenario == "bounty_gate" else 5
+	ui.profile["bounties"] = {"seed": 11, "board": [which] + ["rimeantler", "fogspinner", "old_grist"].filter(func(x): return x != which).slice(0, 2), "tracking": which}
+	B.case_of(ui.profile, "rimeantler")["clues"] = 1
+	var c = B.case_of(ui.profile, which)
+	c["clues"] = {"bounty_new": 0, "bounty_ready": 4, "bounty_tracks": 1, "bounty_travel": 1, "bounty_clue": 1}.get(scenario, 2)
+	c["seen"] = c["clues"]
+	var champ = "base:champ_veyra"
+	if scenario in ["bounty", "bounty_gate", "bounty_new", "bounty_ready"]:
+		ui.menus.show_bounties()
+		return
+	if scenario in ["bounty_tracks", "bounty_travel", "bounty_clue"]:
+		ui.start_adventure("base:adv_undercity", champ, 7)
+		var stop = str(ui.run.state["tracks"]["stops"][0])
+		for n in ui.run.adventure()["nodes"]:
+			if (n.get("next", []) as Array).has(stop):
+				ui.run.state["position"] = n["id"]
+				ui.run.state["completed"] = [n["id"]]
+		if scenario == "bounty_clue":
+			B.after_stop(ui.run.state, stop)
+			ui.save_run()
+		ui.show_run()
+		if scenario == "bounty_travel":
+			ui.get_tree().create_timer(0.3).timeout.connect(func(): ui.adventure_ui.open_stop_preview(stop) if ui.run.node(stop)["type"] in ["encounter", "elite"] else ui.adventure_ui.open_stop_popup(stop))
+		return
+	var right = scenario in ["bounty_lair", "bounty_end"]
+	var tool_id = B.weakness(ui.profile, which) if right else B.tools_left(ui.profile, which).filter(func(t): return t != B.weakness(ui.profile, which))[0]
+	B.prepare(ui.profile, which, tool_id)
+	if scenario == "bounty_champion":
+		ui.menus.show_adventure_champions("", B.mode_id())
+		return
+	ui.start_mode(B.mode_id(), champ, 7)
+	var bosses = ui.run.adventure()["nodes"].filter(func(n): return n["type"] == "boss")
+	var at = bosses[1 if scenario in ["bounty_tool", "bounty_lair", "bounty_end"] else 0]
+	for n in ui.run.adventure()["nodes"]:
+		if (n.get("next", []) as Array).has(at["id"]):
+			ui.run.state["position"] = n["id"]
+			ui.run.state["completed"] = [n["id"]]
+	ui.run.state["status"] = "map"
+	match scenario:
+		"bounty_tool":
+			B.won(ui.run, bosses[0])
+			ui.show_run()
+		"bounty_hunt", "bounty_preview":
+			ui.show_run()
+			if scenario == "bounty_preview":
+				ui.get_tree().create_timer(0.3).timeout.connect(func(): ui.adventure_ui.open_stop_preview(at["id"]))
+		"bounty_end":
+			for b in bosses:
+				Main.RunRecap.add_battle(ui.run.state, {"name": b["name"], "type": "boss", "won": true, "rounds": 5, "dealt": 30, "taken": 9, "best_hit": 12, "cards": 11, "kills": 6, "levelups": 1,
+					"left": 14, "max": 24, "low": 9, "foe_left": 0, "foe_max": 40, "how": "nexus", "pic": "bounty:" + which})
+			B.won(ui.run, at)
+			ui.run.state["status"] = "won"
+			ui.show_run()
+		_:
+			ui.run.enter(at["id"])
+			ui.start_run_battle()
+			if scenario != "bounty_vs":
+				if ui.intro_node != null and is_instance_valid(ui.intro_node):
+					ui.intro_node.queue_free()
+					ui.intro_node = null
+				for p in [ui.ME, ui.FOE]:
+					ui.game.apply({"type": "mulligan", "player": p, "indices": []})
+				ui._refresh()
+
 func _rival_shot(scenario):
 	ui.saves.delete_run(ui.PROFILE)
 	ui.profile["settings"]["enemy_pace"] = "instant"
@@ -537,6 +635,9 @@ func screenshot_setup(scenario):
 	if scenario in ["giant_map", "giant_preview", "giant_vs"]:
 		_giant_road_shot(scenario)
 		return
+	if scenario.begins_with("bounty"):
+		_bounty_shot(scenario)
+		return
 	if scenario.begins_with("grudge_"):
 		_grudge_shot(scenario)
 		return
@@ -585,6 +686,33 @@ func screenshot_setup(scenario):
 		return
 	if scenario in ["monster_map", "monster_preview", "monster_coming", "monster_battle", "monster_hunt", "monster_attack", "monster_six", "monster_taken", "monster_vs"]:
 		_monster_shot(scenario)
+	if scenario in ["day_map", "night_map", "night_preview", "night_battle", "night_camp", "night_rules"]:   # day and night
+		var live = ui.night_live
+		ui.night_live = true
+		for s in range(300, 460):
+			ui.saves.delete_run(ui.PROFILE)
+			ui.start_adventure("base:adv_frostmere", "base:starter_veyra", s)
+			if scenario == "day_map":
+				ui.show_run()
+				break
+			var stop = _walk_to_night("healer" if scenario == "night_camp" else "encounter")
+			if stop == "":
+				continue
+			if scenario in ["night_map", "night_preview", "night_rules"]:
+				ui.show_run()
+				if scenario == "night_rules":   # what the map's chip says when it is tapped
+					ui.screen_root.find_child("NightChip", true, false).pressed.emit()
+				if scenario == "night_preview":
+					ui.adventure_ui.open_stop_preview(stop)
+			else:
+				if scenario == "night_camp":
+					ui.run.state["nexus"] = int(ui.run.state["max_nexus"]) / 2
+				ui.run.enter(stop)
+				ui.show_run()
+				if scenario == "night_battle":
+					ui._on_confirm_mulligan()
+			break
+		ui.night_live = live
 		return
 	if scenario in ["ground_map", "ground_preview", "ground_battle", "ground_attack", "ground_full", "ground_block"]:   # living battlefields
 		var live = ui.ground_live
@@ -608,6 +736,8 @@ func screenshot_setup(scenario):
 				_ground_table(scenario)
 			break
 		ui.ground_live = live
+	if scenario.begins_with("mission_"):   # battles with a mission: mission_map, mission_preview, mission_intro, mission_<kind> (some rounds in)
+		_mission_shot(scenario.trim_prefix("mission_"))
 		return
 	match scenario:
 		"tournament_setup", "tournament_setup8", "tournament_bracket", "tournament_rr", "sandbox_setup":
@@ -696,6 +826,46 @@ func screenshot_setup(scenario):
 				ui.game.players[ui.ME]["board"][1]["kills"] = 2
 				ui.game._settle()
 			ui._refresh()
+		"forge_boss", "forge_end":   # what a boss drops: said before the fight, paid at the end of the run
+			ui.saves.delete_run(ui.PROFILE)
+			ui.start_adventure("base:adv_ashen_road", "base:champ_veyra", 5)
+			var last = ui.run.adventure()["nodes"].filter(func(n): return n["type"] == "boss" and n.get("next", []).is_empty())[0]
+			if scenario == "forge_end":
+				RelicForge.after_win(ui.run, last)
+				ui.run.state["forge_mats"][RelicForge.CROWN] = 1
+				ui.run.state["xp"] = 1400
+				ui.run.state["status"] = "won"
+				ui.show_run()
+				return
+			for n in ui.run.adventure()["nodes"]:
+				if n.get("next", []).has(last["id"]):
+					ui.run.state["position"] = n["id"]
+			ui.run.state["status"] = "map"
+			ui.show_run()
+			ui.adventure_ui.open_stop_preview(last["id"])
+		"forge", "forge_crown", "forge_yours", "forge_yours_edit", "forge_poor":   # the Relic Forge (src/ui/forge_screen.gd)
+			for key in RelicForge.MATERIALS:
+				ui.progression.add_currency(key, (2 if scenario == "forge_poor" else 23) - ui.progression.currency(key))
+			ui.menus.show_forge()
+			var fs = ui.menus.forge_screen
+			fs.parts = {"moment": "shield", "rune": "storm", "binding": "blood", "second": ""}
+			fs.own_name = ""
+			if scenario == "forge_crown":
+				fs.parts = {"moment": "crown", "rune": "flame", "binding": "crowd", "second": "spark"}
+			fs.set_tab({"forge": "rune", "forge_crown": "second", "forge_poor": "binding"}.get(scenario, "yours"))
+			if scenario == "forge_poor":
+				fs.trade_from = "forge_rime"
+			if scenario.begins_with("forge_yours"):
+				for d in [["standard.might.lone", "Grandmother's Horn"], ["hourglass.siege.blood", ""], ["crown.flame.crowd.spark", "The Last Bonfire"], ["urn.return.first", ""], ["key.brood.plain", ""], ["lantern.wither.lone", ""]]:
+					var id = RelicForge.PREFIX + d[0]
+					if not RelicForge.parts_of(id).is_empty():
+						ui.profile["relics"][id] = 1
+						RelicForge.rename(ui.db, ui.profile, id, d[1])
+				ui.profile["relic_ranks"] = {RelicForge.PREFIX + "standard.might.lone": 3}
+				if scenario == "forge_yours_edit":
+					fs.renaming = RelicForge.PREFIX + "crown.flame.crowd.spark"
+					fs.melting = RelicForge.PREFIX + "hourglass.siege.blood"
+			fs.refresh()
 		"gilded", "gilded_empty", "gilded_reward", "gilded_shop", "golden_map", "golden_preview", "golden_combat", "golden_fled":   # src/adventure/gilded.gd
 			ui.gilded_live = true
 			ui.profile.erase("gilded")
@@ -1288,6 +1458,12 @@ func screenshot_setup(scenario):
 				ui.profile["journeys"] = {sid: {"done": [0]}}
 			ui.menus.champion_tab = "showroom"
 			ui.menus.show_champions(sid)
+		"dark_map", "dark_place", "dark_next", "dark_all", "dark_heart", "dark_freed_place", "dark_story", "dark_dawn", "dark_run", "dark_battle", "dark_end", "dark_night_map", "dark_night_battle":
+			dark_shot(scenario)   # the Encroaching Dark (src/ui/dark_ui.gd)
+		"trips", "trips_mission", "trips_pick", "trips_story", "trips_stories", "trips_keepsakes", "trips_new":
+			trips_shot(scenario)   # expeditions (src/ui/expeditions_screen.gd)
+		"keep", "keep_new", "keep_built", "keep_grand", "keep_story":
+			keep_shot(scenario)   # your stronghold (src/ui/stronghold_screen.gd)
 		"champion_deck", "champion_looks", "champion_marks":
 			ui.progression.add_xp("base:champ_veyra", 2500)
 			ui.menus.champion_tab = scenario.trim_prefix("champion_")
@@ -2074,3 +2250,177 @@ func _story_run(scenario: String):
 		ui.menus.battles_tab = "runs"
 		ui.menus.show_battles()
 		ui.menus.run_history_screen.toggle(int(ui.run_history.runs[0]["time"]))
+
+# Walks the run to where it can enter a night stop of `type` and gives that stop ("" when this road has none).
+func _walk_to_night(type) -> String:
+	var DayNight = load("res://src/adventure/day_night.gd")
+	var run = ui.run
+	for step in range(40):
+		var open = run.available_nodes()
+		if open.is_empty():
+			break
+		for id in open:
+			if str(run.node(id)["type"]) == type and DayNight.is_night(run, run.node(id)):
+				return id
+		run.state["completed"].append(open[0])
+		run.state["position"] = open[0]
+	return ""
+
+# Battles with a mission (src/adventure/missions.gd): every open stop gets one, the battle is shown some rounds in.
+func _mission_shot(what: String):
+	ui.saves.delete_run(ui.PROFILE)
+	ui.start_adventure("base:adv_frostmere", "base:starter_veyra", 304)
+	ui.run.enter("boon0")
+	ui.run.choose_reward(0)
+	ui.run.set_missions(true)
+	ui.run.state["map_nodes"] = ui.run.adventure()["nodes"].duplicate(true)
+	var kinds = ["escort", "gate", "ritual", "hold"]
+	var intro = what == "intro"
+	if intro:
+		what = "hold"
+	for i in range(ui.run.available_nodes().size()):
+		ui.run.node(ui.run.available_nodes()[i])["enemy"]["mission"] = what if kinds.has(what) else kinds[i % 4]
+	var stop = ui.run.available_nodes()[0]
+	if not kinds.has(what):
+		ui.show_run()
+		if what == "preview":
+			ui.adventure_ui.open_stop_preview(stop)
+		return
+	ui.run.enter(stop)
+	ui.show_run()
+	if intro:
+		return
+	if ui.intro_node != null and is_instance_valid(ui.intro_node):   # (the shot skips the VS intro)
+		ui.intro_node.queue_free()
+		ui.intro_node = null
+	ui._on_confirm_mulligan()
+	var g = ui.game
+	for i in range(3):
+		g.summon(0, "base:recruit")
+	for i in range(2):
+		g.summon(1, "base:recruit")
+	g.round_num = 4
+	g.mission["count"] = 3
+	if what == "escort":
+		g.mission["hp"] = ceili(g.mission["max_hp"] * 0.7)
+	g.fx.clear()
+	ui.fx_seen = 0
+	ui._refresh()
+
+# The Encroaching Dark a few weeks in: three places held at three depths, one reached for, two freed.
+func dark_shot(scenario):
+	var Dark = Main.EncroachingDark
+	ui.dark_live = true
+	ui.progression.add_xp("base:champ_veyra", 2500)
+	ui.profile["last_champion"] = "base:champ_veyra"
+	ui.profile["adventures"]["won"] = 30
+	ui.saves.delete_run(ui.PROFILE)
+	var pool = Dark.data()["curses"]
+	ui.profile["dark"] = {"chapter": 1, "runs": 20, "tick": 1, "next": "crimson_reach", "seed": 7, "broken": 5 if scenario == "dark_heart" else 2,
+		"hearts": 0, "rest": 0, "warded": {}, "news": [], "held": {"frostmere": {"wins": 2, "age": 4, "curses": [pool[0], pool[1]], "since": 4},
+		"gearhaven": {"wins": 1, "age": 2, "curses": [pool[2], pool[3]], "since": 9}, "hollowfen": {"wins": 0, "age": 0, "curses": [pool[4], pool[5]], "since": 17}},
+		"freed": {"saltspire": {"times": 2, "rank": 2, "until": 30}, "starweald": {"times": 1, "rank": 1, "until": 18}}}
+	var s = ui.profile["dark"]
+	var world = ui.menus.world_map()
+	match scenario:
+		"dark_story":
+			s["news"] = [{"t": "fell", "place": "hollowfen"}]
+		"dark_dawn":
+			s["news"] = [{"t": "freed", "place": "saltspire", "rank": 1}]
+		"dark_run", "dark_battle", "dark_end":
+			var aid = ui.db.adventures.keys().filter(func(a): return Dark.WorldMaps.place_of(a, ui.db.adventures[a])["place"] == "frostmere" and not ui.db.adventures[a].get("nightmare", false))
+			ui.start_adventure(aid[0], "base:champ_veyra", 5)
+			if scenario == "dark_battle":
+				ui.run.enter(ui.run.available_nodes()[0])
+				while ui.run.state["status"] == "reward":
+					ui.run.choose_reward(0)
+				ui.run.enter(ui.run.available_nodes()[0])
+				ui.show_run()
+			elif scenario == "dark_end":
+				ui.run.state["status"] = "won"
+				ui.show_run()
+			return
+		"dark_night_map", "dark_night_battle":   # a night on a road the Dark holds (src/adventure/day_night.gd)
+			var live = ui.night_live
+			ui.night_live = true
+			for n in range(5, 60):
+				ui.saves.delete_run(ui.PROFILE)
+				ui.start_adventure("base:adv_frostmere", "base:champ_veyra", n)
+				var stop = _walk_to_night("encounter")
+				if stop != "":
+					if scenario == "dark_night_battle":
+						ui.run.enter(stop)
+					ui.show_run()
+					if scenario == "dark_night_battle":
+						ui._on_confirm_mulligan()
+					break
+			ui.night_live = live
+			return
+	world.open("base:champ_veyra")
+	match scenario:
+		"dark_place", "dark_next", "dark_freed_place":
+			world.open_place({"dark_place": "frostmere", "dark_next": "crimson_reach", "dark_freed_place": "saltspire"}[scenario])
+		"dark_all", "dark_heart":
+			world.open_place("~dark")
+
+# Expeditions: two parties out, one back, stories and keepsakes brought home.
+func trips_shot(scenario):
+	var Trips = Main.Expeditions
+	ui.profile.erase("expeditions")
+	var now = 1766400000
+	ui.clock_override = now
+	var i = 0
+	for id in ui.db.champions:
+		i += 1
+		if ui.progression.is_unlocked(id):
+			ui.progression.add_xp(id, 300 * (i % 17))
+	var page = ui.menus.expeditions()
+	if scenario == "trips_new":
+		page.open()
+		return
+	Trips.board(ui.db, ui.profile, now)
+	var s = Trips.state(ui.profile)
+	s["seed"] = 5
+	for n in range(14):   # stories already told
+		var m = Trips.board(ui.db, ui.profile, now)[n % 5]
+		Trips.send(ui.progression, ui.profile, m["id"], Trips.best_party(ui.progression, ui.profile, m), now - 200000)
+		Trips.collect(ui.progression, ui.profile, s["away"][0], now)
+	var ages = [3, 30, 1]
+	for n in range(3):
+		var m = Trips.board(ui.db, ui.profile, now)[n]
+		m["length"] = "long" if n != 1 else "medium"
+		Trips.send(ui.progression, ui.profile, m["id"], Trips.best_party(ui.progression, ui.profile, m), now - ages[n] * Trips.HOUR)
+	if scenario != "trips_story":
+		s["away"].pop_back()
+	page.open()
+	match scenario:
+		"trips_mission":
+			page.choose_mission(int(s["board"][1]["id"]))
+		"trips_pick":
+			page.choose_mission(int(s["board"][1]["id"]))
+			page.pick_for(0)
+		"trips_story":
+			var a = Trips.waiting(ui.profile, now)[0]
+			a["roll"] = 99
+			page.tell(a)
+		"trips_stories":
+			page.show("stories")
+		"trips_keepsakes":
+			page.show("keepsakes")
+
+# The stronghold: half built, never seen, a room just built, everything built.
+func keep_shot(scenario):
+	ui.clock_override = 1766400000
+	ui.profile.erase("stronghold")
+	var page = ui.menus.stronghold()
+	if scenario == "keep_story":
+		page.open()
+		return
+	var s = Main.Stronghold.open_state(ui.profile)
+	s["seen"] = true
+	s["stone"] = 0 if scenario == "keep_new" else 64
+	s["rooms"] = {} if scenario == "keep_new" else {"forge": 3, "library": 1, "war_room": 0} if scenario != "keep_grand" else {"forge": 5, "library": 5, "war_room": 5}
+	page.open()
+	if scenario == "keep_built":
+		page.show("war_room")
+		page.build()

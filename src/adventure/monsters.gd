@@ -68,7 +68,7 @@ static func for_stop(run, n) -> String:
 		return ""
 	if int(state.get("intro_wins", 99)) < int(numbers().get("wins", 0)):   # a new player's first roads stay simple
 		return ""
-	if Portents.for_stop(run, n) != "" or LivingGround.for_stop(run, n) != "" or Gilded.is_golden(run, n):
+	if not run.mission_for(n).is_empty() or Portents.for_stop(run, n) != "" or LivingGround.for_stop(run, n) != "" or Gilded.is_golden(run, n):
 		return ""
 	# MD5, not hash(): neighbouring stop names get neighbouring hashes, which roll alike (portents.gd)
 	var key = "monster|%d|%d|%s|%s" % [int(state.get("seed", 0)), int(state.get("floor", 1)), str(state.get("adventure", "")), str(n.get("id", ""))]

@@ -1,7 +1,7 @@
 extends Control
 # Pop-up notices (2026-12-22, UI overhaul): what you just finished slides in at the top right (upright phones: across
 # the top) and leaves by itself, on any page but a battle. Before, a finished quest only showed as a number on Home.
-#  - quests and achievements ready to claim, and champions unlocked, since the last look (news(), pure);
+#  - quests and achievements ready to claim, champions unlocked and expeditions back since the last look (news(), pure);
 #  - what a menu page has to say about the last press (say(): MenuScreens._header; it used to push the page down);
 #  - a press opens the page it is about; in an adventure it only closes the notice (the run stays on screen);
 #  - at most MOST at a time; the rest wait, and a long list ends in one "and n more". In an adventure one at a time, over
@@ -11,6 +11,7 @@ extends Control
 # redraw. The first look after a start or a profile switch only learns what is already there.
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const StatIcon = preload("res://src/ui/stat_icon.gd")
+const Expeditions = preload("res://src/progression/expeditions.gd")
 
 const MOST = 3
 const LOOK_AFTER = 0.55
@@ -21,7 +22,7 @@ const GAP = 8.0
 const MESSAGE_LINES = 6
 
 var ui
-var known = {}         # {"quests": {id: true}, "champions": {id: true}} at the last look
+var known = {}         # {"quests": {id: true}, "champions": {id: true}, "trips": {id: true}} at the last look
 var known_for = null   # the profile it was learnt from
 var waiting = []       # notices still to show
 var shown = []         # Notice controls on screen, top first
@@ -71,6 +72,7 @@ func look() -> Array:
 		return []
 	var quests = ui.goals.claimable()
 	var champs = ui.progression.new_champions()
+	var back = Expeditions.waiting(ui.profile, ui.local_now()).map(func(a): return int(a["mission"]["id"]))
 	var first = not is_same(known_for, ui.profile)
 	var out = []
 	if not first:
@@ -79,8 +81,10 @@ func look() -> Array:
 				out.append(quest_notice(id))
 		for id in news(known["champions"], champs):
 			out.append({"kind": "champion", "title": "CHAMPION UNLOCKED", "line": str(ui.db.champions.get(id, {}).get("name", id)), "go": "champion", "id": id, "icon": "star"})
+	if ui.screen != "expeditions" and (first or not news(known["trips"], back).is_empty()) and not back.is_empty():   # (told at a start too)
+		out.append({"kind": "expedition", "title": "BACK FROM AN EXPEDITION", "line": "%d waiting with a story" % back.size(), "go": "expeditions", "icon": "star"})
 	known_for = ui.profile
-	known = {"quests": _set_of(quests), "champions": _set_of(champs)}
+	known = {"quests": _set_of(quests), "champions": _set_of(champs), "trips": _set_of(back)}
 	out = trimmed(out, MOST)
 	for n in out:
 		waiting.append(n)
@@ -159,6 +163,7 @@ func _pressed(t, n):
 		"achievements":
 			ui.menus.quests_section = "achievements"
 			ui.menus.show_quests()
+		"expeditions": ui.menus.show_expeditions()
 		"quests":
 			ui.menus.quests_section = "quests"
 			ui.menus.show_quests()
@@ -232,7 +237,7 @@ class Notice extends Button:
 				l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 				l.max_lines_visible = MESSAGE_LINES
 			l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			l.clip_text = true
+			l.clip_text = kind != "message"   # (a wrapping label that clips asks for no height: its words never showed)
 			l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 			l.add_theme_font_size_override("font_size", part[1])
 			l.add_theme_color_override("font_color", part[2])

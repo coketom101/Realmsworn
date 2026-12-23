@@ -12,6 +12,7 @@ const Timing = preload("res://src/engine/timing.gd")
 const Battlefield = preload("res://src/engine/battlefield.gd")
 const Monster = preload("res://src/engine/monster.gd")
 const BattleTale = preload("res://src/engine/battle_tale.gd")
+const Mission = preload("res://src/engine/mission.gd")
 const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
 const PowerDials = preload("res://src/engine/power_dials.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
@@ -103,6 +104,7 @@ var flee_round = 0
 var fled = false
 var stand_side = -1   # the side fighting its last stand's final round (src/engine/last_stand.gd), -1 = nobody
 var field = {}   # a living battlefield: lanes that burn, freeze or flood (src/engine/battlefield.gd); {} = plain ground
+var mission = {}   # a battle with a mission (src/engine/mission.gd, config "mission"); {} = none
 var monster = {}   # a wild monster that attacks both sides (src/engine/monster.gd); {} = none
 var regalia = -1   # the Regalia (Aurenne): the player holding the crown, -1 while nobody has claimed it this battle
 var _timed = {}   # the pair striking now had a well-timed tap (timing.gd); only set inside _resolve_combat
@@ -140,7 +142,7 @@ func kw_buffs_on() -> bool:
 # The copy has no history or log; its random numbers continue from the same state.
 const CLONE_FIELDS = ["players", "round_num", "priority", "phase", "winner", "attacks", "attacking_player", "stack", "passes",
 	"next_uid", "events", "choices", "sandbox", "max_effect_steps", "error", "first_attacker", "din", "season", "rules", "regalia", "round_limit",
-	"flee_round", "fled", "field", "monster", "stand_side"]
+	"flee_round", "fled", "field", "stand_side", "mission", "monster"]
 
 func clone():
 	var c = get_script().new(db, 1)
@@ -249,6 +251,7 @@ func setup(config):
 				draw_card(p, true)
 			if s.get("open_play", false):
 				_playable_opening(p, max(1, int(s.get("gems", 1))))
+	Mission.setup(self, config.get("mission", {}))
 	events = []   # a starting board does not trigger Summon abilities
 
 # Side config "open_play" (AdventureRun, RunPacing.playable_open, engagement round 13): an opening hand with nothing
@@ -1545,9 +1548,12 @@ func _strike_attacker(a, defender):
 			SmallLands.nexus_strikes(self, defender, att)
 			if health_of(att) <= 0:
 				return
+		var caravan = Mission.shields(self, defender)
 		var dealt = damage_nexus(defender, strike_power(att) + (overwhelm_extra(att) if rules >= KW_RULES and has_kw(att, "overwhelm") else 0), false, att["owner"])
 		fx.append({"t": "strike", "src": att["uid"], "nexus": defender, "amount": dealt, "nx": players[defender]["nexus"],
 			"card": att["card"], "blade": att.get("volley", false)})
+		if caravan:
+			fx[-1]["caravan"] = true   # UI: the blow lands on the caravan, not on your Nexus gem
 		_lifesteal(att, dealt)
 		_formidable_grows(att)
 		if has_kw(att, "impact"):
@@ -2897,6 +2903,11 @@ func damage_nexus(p, amount, noncombat = true, by = -1):
 	if players[p].has("giant"):
 		split = Giant.take(self, p, amount)
 		amount = split["core"] + split["tear"]
+	# Battles with a mission (mission.gd): strikes at your Nexus hit the caravan; a hit on theirs breaks the gate.
+	if not mission.is_empty() and amount > 0:
+		if not noncombat and Mission.shields(self, p):
+			return Mission.take(self, amount)
+		Mission.nexus_hit(self, p, amount)
 	var dealt = min(max(0, amount), players[p]["nexus"])
 	if players[p].has("stand") and LastStand.unbreakable(self, p):
 		dealt = 0
@@ -3313,6 +3324,8 @@ func _check_deaths():
 							ally["power_temp"] += 1
 				var dead_info = {"event_unit": -1, "event_card": u["card"], "event_keywords": keywords_of(u), "event_stacks": stack_counts(u),
 					"event_equip": u["equip"]}
+				if not mission.is_empty():
+					Mission.unit_died(self, p)
 				_count(p, "allies_died", 1)
 				_count(1 - p, "enemies_died", 1)
 				_broadcast(p, "ally_dies", dead_info)
@@ -4151,6 +4164,9 @@ func declare_winner(p, reason):
 func _check_winner():
 	if phase == "over":
 		return
+	if mission.get("state", "") == "won":
+		declare_winner(Mission.HERO, "mission done")
+		return
 	var lost = []
 	for p in range(2):
 		lost.append((players[p]["nexus"] <= 0 or players[p]["decked"]) and not LastStand.saves(self, p))
@@ -4280,6 +4296,8 @@ func _start_round():
 	for p in [attacker, 1 - attacker]:
 		SmallLands.climb(self, p)
 	_call_recruit()
+	if not mission.is_empty():
+		Mission.round_start(self)
 	_round_starting = true
 	for p in [attacker, 1 - attacker]:
 		_broadcast(p, "round_start", {})   # units, landmarks, powers (and op echo "round_start")
@@ -4328,6 +4346,11 @@ func _end_round():
 			u["frozen"] = false
 			u["stunned"] = false
 	_check_winner()
+	if phase != "over" and not mission.is_empty():
+		Mission.round_end(self)
+		_check_deaths()
+		_resolve_events()
+		_check_winner()
 	if phase != "over" and round_limit > 0 and round_num >= round_limit:
 		declare_winner(1, "the puzzle's last round ended")
 	if phase != "over" and flee_round > 0 and round_num >= flee_round:

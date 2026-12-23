@@ -45,6 +45,8 @@ func _put(i):
 			Heroics.setup(ui.game.players[p], {"ultimate": Heroics.ultimate_for({"playstyle": "aggro", "region": "", "card": "base:veyra"}), "chains": Heroics.chains(), "guard": {"pips": 8, "more": 2} if p == 1 else {}})
 	if OS.get_cmdline_user_args().has("portent"):   # with a Portent's chip on the battle bar (src/adventure/portents.gd)
 		ui.battle_portent = "base:portent_duelists_moon"
+	if OS.get_cmdline_user_args().has("night"):   # a battle at night: its chip on the bar (src/adventure/day_night.gd)
+		ui.battle_night = "base:fx_night_moonlit_blades"
 	if OS.get_cmdline_user_args().has("monster"):   # a wild monster between the two sides, hunted by both
 		load("res://src/engine/monster.gd").setup(ui.game, load("res://src/adventure/monsters.gd").config("behemoth"))
 		ui.game.monster.merge({"state": "here", "hunters": [true, true], "hurt": [2, 0]}, true)
@@ -55,6 +57,11 @@ func _put(i):
 	if OS.get_cmdline_user_args().has("ground"):   # a living battlefield: three lanes, its chip on the bar
 		var Battlefield = load("res://src/engine/battlefield.gd")
 		Battlefield.setup(ui.game, Battlefield.config("broken_elements"))
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("mission="):   # with a mission's strip (src/ui/mission_ui.gd): mission=hold|escort|ritual|gate
+			var Mission = load("res://src/engine/mission.gd")
+			var road = {"difficulty": 9, "nightmare": true}
+			Mission.setup(ui.game, load("res://src/adventure/missions.gd").config(ui.db, road, {"cards": ui.db.decks.values()[0]["cards"]}, a.substr(8)))
 	if OS.get_cmdline_user_args().has("golden"):   # a golden foe's chip in the bar
 		ui.game.flee_round = 3
 	if OS.get_cmdline_user_args().has("lands"):   # second thrones, Nexuses that fight, a Bribe in hand and a row of Dominoes (src/ui/small_lands_ui.gd)

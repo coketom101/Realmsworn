@@ -24,10 +24,10 @@ const KEEP_BACKUPS = 5
 const RUN_STATUSES = ["map", "combat", "reward", "shop", "healer", "event", "defeated", "won", "lost", "trader"]
 # Profile parts the game reads as dictionaries or lists: a save where they are anything else is damaged.
 # Other keys are allowed (a newer game may add parts).
-const PROFILE_DICTS = ["adventures", "champions", "relics", "loadouts", "relic_builds", "settings", "currencies",
+const PROFILE_DICTS = ["adventures", "champions", "relics", "loadouts", "relic_builds", "forged", "settings", "currencies",
 	"constellations", "active_constellation", "duplicates", "heat", "journeys", "modes", "relic_ranks", "secrets",
 	"signature_off", "tournament", "tutorials", "goals", "marks", "cosmetics", "vault", "prestige", "treasure_levels", "treasure_pick",
-	"level_currencies", "gilded", "rivals"]
+	"level_currencies", "gilded", "rivals", "dark", "expeditions", "stronghold", "bounties"]
 const PROFILE_LISTS = ["treasury", "new_champions", "unlock_kept", "seen_stops", "grudges", "grudge_trophies"]
 
 # ---------- export ----------

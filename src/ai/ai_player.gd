@@ -43,6 +43,7 @@ const Giant = preload("res://src/engine/giant.gd")
 const AIMonster = preload("res://src/ai/ai_monster.gd")
 const Battlefield = preload("res://src/engine/battlefield.gd")
 const Goals = preload("res://src/ai/ai_goals.gd")
+const Missions = preload("res://src/ai/ai_mission.gd")
 const DIFFICULTIES = ["easy", "normal", "hard"]
 const LOOKAHEAD_CANDIDATES = 6
 const REACTION_CANDIDATES = {"normal": 3, "hard": 6}
@@ -212,7 +213,7 @@ func _slip(c, every):
 func _prepare(c, p):
 	_plan_cache = {}
 	if personality != "auto" and personality != "boss":
-		_w = _deck_clock(c, p, Personality.weights(personality, tuning))
+		_w = Missions.bend(c, p, _deck_clock(c, p, Personality.weights(personality, tuning)))
 		return
 	if deck_style == "":
 		deck_style = read_deck_style(c, p)
@@ -229,7 +230,7 @@ func _prepare(c, p):
 	for k in tuning:
 		if w.has(k) and (typeof(tuning[k]) == TYPE_INT or typeof(tuning[k]) == TYPE_FLOAT):
 			w[k] = float(tuning[k])
-	_w = _deck_clock(c, p, w)
+	_w = Missions.bend(c, p, _deck_clock(c, p, w))
 
 # Deck exhaustion: a side whose deck is running out must win soon (press harder); against a side that is
 # running out, it pays to stall (guard the Nexus instead). Deck sizes are public.
@@ -298,7 +299,7 @@ static func race_turns(c, p):
 		for u in c.players[side]["board"]:
 			if not c.has_kw(u, "immobile"):
 				power += c.strike_power(u)
-		var target = c.players[1 - side]["nexus"]
+		var target = Missions.wall(c, 1 - side)
 		out.append(99 if power <= 0 else int(ceil(float(target) / power)))
 	return out
 
@@ -332,11 +333,12 @@ func evaluate(c, p):
 	# A deck-out plan (its cards read the enemy deck): every card gone from the enemy deck is progress.
 	if _plan_reads(c, p, "enemy_deck"):
 		score += 0.3 * max(0, 30 - foe["deck"].size())
-	# Lethal threats on the board.
-	if potential_damage(c, 1 - p) >= me["nexus"]:
-		score -= 10.0 * float(w["safety"])
-	if potential_damage(c, p) >= foe["nexus"]:
+	# Lethal threats on the board (half of it when it is a mission's caravan that would fall).
+	if potential_damage(c, 1 - p) >= Missions.wall(c, p):
+		score -= (5.0 if Missions.Mission.shields(c, p) else 10.0) * float(w["safety"])
+	if potential_damage(c, p) >= Missions.wall(c, 1 - p):
 		score += 5.0 * float(w["aggression"])
+	score += Missions.position(c, p)
 	score += _reserve_value(c, p)
 	# A second throne is half a Nexus more to break; a Nexus that fights is a body on the table.
 	for side in [p, 1 - p]:
@@ -1024,7 +1026,7 @@ func _add_plan(c, p, plays, key):
 	cards.sort_custom(func(x, y): return x["score"] > y["score"])
 	cards = cards.slice(0, PLAN_CARDS)
 	var foe_nexus = c.players[1 - p]["nexus"]
-	var swing = potential_damage(c, p) if me["attack_token"] else 0
+	var swing = potential_damage(c, p) if me["attack_token"] and not Missions.Mission.shields(c, 1 - p) else 0
 	var room = c.MAX_BOARD - me["board"].size() - me["landmarks"].size()
 	for e in plays:
 		var a = e["action"]
@@ -1502,7 +1504,7 @@ func _score_op(c, p, e, target, depth, source):
 			if spec == "enemy_nexus":
 				var foe_n = c.players[1 - p]["nexus"]
 				var hit = (_nexus_value(foe_n) - _nexus_value(foe_n - amt)) * float(w["aggression"])
-				return hit + (0.4 * amt if op == "drain" else 0.0) + (100.0 if amt >= foe_n else 0.0)
+				return hit + Missions.planks(c, 1 - p, amt) + (0.4 * amt if op == "drain" else 0.0) + (100.0 if amt >= foe_n else 0.0)
 			if spec == "own_nexus":
 				var own_n = c.players[p]["nexus"]
 				return -(_nexus_value(own_n) - _nexus_value(own_n - amt)) * float(w["safety"]) - (100.0 if amt >= own_n else 0.0)
@@ -1533,7 +1535,7 @@ func _score_op(c, p, e, target, depth, source):
 						# Offerings: a unit whose Last Breath pays out costs less to give up (Lamb of the Altar...).
 						tot -= h["share"] * _loss(c, hu, _value(c, hu)) * 0.6 - (1.0 if _listens(c, p, "ally_dies") else 0.0)
 				else:
-					tot += h["share"] * _removal_gain(c, _value(c, hu) * (1.1 if op == "obliterate" else 1.0))
+					tot += h["share"] * _removal_gain(c, _value(c, hu) * (1.1 if op == "obliterate" else 1.0) + (Missions.candle(c, hu["owner"]) if op == "kill" else 0.0))
 			return tot
 		"silence", "recall":
 			if u == null:
@@ -2099,7 +2101,7 @@ func _damage_delta(c, p, u, amt, chosen):
 	var lethal = dealt >= c.health_of(u)
 	var delta = 0.0
 	if lethal and not c.has_kw(u, "deathless"):
-		delta = _value(c, u)
+		delta = _value(c, u) + Missions.candle(c, u["owner"])
 	elif lethal:
 		delta = 0.5 + CMath.keyword_worth(c, "deathless")
 	else:
@@ -2263,7 +2265,7 @@ func _loss(c, u, worth):
 	var key = "death|%d|%s|%d" % [u["uid"], u["card"], int(u.get("silenced", false))]
 	if not _plan_cache.has(key):
 		_plan_cache[key] = _death_payoff(c, u)
-	return max(0.2 * worth, worth - _plan_cache[key])
+	return max(0.2 * worth, worth - _plan_cache[key]) + Missions.candle(c, u["owner"])
 
 # This-round stats a unit gives itself when it attacks (Overclock, Trample, Strongman, Bloodrush...), so the
 # trade predictor sees the attacker it will be. Public: the abilities are on the board.
@@ -2482,8 +2484,8 @@ func _trade_value(c, p, att, blk, out):
 		v -= sign * _value(c, att)
 	if blk != null and out["blk_dies"]:
 		v += sign * _value(c, blk)
-	var foe_n = c.players[1 - att["owner"]]["nexus"]
-	v += sign * (_nexus_value(foe_n) - _nexus_value(foe_n - out["nexus"]))
+	var foe_n = Missions.wall(c, 1 - att["owner"])
+	v += sign * (_nexus_value(foe_n) - _nexus_value(foe_n - out["nexus"]) + Missions.planks(c, 1 - att["owner"], out["nexus"]))
 	return v
 
 # Counters that side p's champions level up with or its win conditions read.
@@ -2548,7 +2550,7 @@ func _block_plan(c, p, mode):
 			open.append(att)
 	if open.is_empty():
 		return result
-	var nexus = c.players[p]["nexus"]
+	var nexus = Missions.wall(c, p)
 	var incoming = 0
 	for att in open:
 		incoming += CMath.unblocked_damage(c, att)
@@ -2576,6 +2578,7 @@ func _block_plan(c, p, mode):
 					pairs.append({"att": att["uid"], "blk": b["uid"], "score": stopped * 10.0 - lost, "stopped": stopped})
 					continue
 			var pr = {"att": att["uid"], "blk": b["uid"], "stopped": stopped, "kill": kill, "lost": lost,
+				"gate": Missions.planks(c, p, raw) - Missions.planks(c, p, out["nexus"]),
 				"chump": out["blk_dies"] and not out["att_dies"]}
 			# The attacker's open mana: a trick on the attacker may turn a good block into a lost blocker.
 			if trick["chance"] > 0.0:
@@ -2634,7 +2637,7 @@ func _block_score(pr, after, safety, chump):
 	var stop_value = (_nexus_value(after + pr["stopped"]) - _nexus_value(after)) * safety
 	if pr["chump"]:
 		stop_value *= chump   # a chump block: only the damage it stops pays for it
-	return pr["kill"] + stop_value - pr["lost"]
+	return pr["kill"] + stop_value + pr.get("gate", 0.0) - pr["lost"]
 
 # ---------- attacks ----------
 # The attack group by predicted trades: each attacker is matched against the defender's best block for it
@@ -2647,7 +2650,7 @@ func _attackers(c, p):
 			cands.append(u)
 	if cands.is_empty():
 		return []
-	var foe_nexus = c.players[foe]["nexus"]
+	var foe_nexus = Missions.wall(c, foe)
 	var aggression = float(_w["aggression"])
 	var trick = trick_threat(c, foe)
 	var worth = {}
@@ -2704,7 +2707,7 @@ func _attackers(c, p):
 				gain -= trick["chance"] * max(0.0, gain - gain_ct)
 		else:
 			var raw = CMath.duel(c, u, null, bonus[u["uid"]])["nexus"]
-			var hit_value = (_nexus_value(foe_nexus) - _nexus_value(foe_nexus - raw)) * aggression
+			var hit_value = (_nexus_value(foe_nexus) - _nexus_value(foe_nexus - raw)) * aggression + Missions.planks(c, foe, raw)
 			# The defender's best block against this attacker (by the defender's own trade value).
 			var best_def = null
 			var best_def_score = 0.3
@@ -2723,12 +2726,12 @@ func _attackers(c, p):
 				taken.append(best_def["d"]["uid"])
 				var o = best_def["out"]
 				gain = (loss[best_def["d"]["uid"]] if o["blk_dies"] else 0.0) - (loss[u["uid"]] if o["att_dies"] else 0.0) \
-					+ (_nexus_value(foe_nexus) - _nexus_value(foe_nexus - o["nexus"])) * aggression
+					+ (_nexus_value(foe_nexus) - _nexus_value(foe_nexus - o["nexus"])) * aggression + Missions.planks(c, foe, o["nexus"])
 				# The defender's open mana: a trick on its blocker may turn the trade around.
 				if trick["chance"] > 0.0:
 					var ot = CMath.duel(c, u, best_def["d"], bonus[u["uid"]], trick["bonus"])
 					var gain_t = (loss[best_def["d"]["uid"]] if ot["blk_dies"] else 0.0) - (loss[u["uid"]] if ot["att_dies"] else 0.0) \
-						+ (_nexus_value(foe_nexus) - _nexus_value(foe_nexus - ot["nexus"])) * aggression
+						+ (_nexus_value(foe_nexus) - _nexus_value(foe_nexus - ot["nexus"])) * aggression + Missions.planks(c, foe, ot["nexus"])
 					gain -= trick["chance"] * max(0.0, gain - gain_t)
 		if c.has_kw(u, "ephemeral"):
 			gain += 1.0     # it dies at Round End anyway

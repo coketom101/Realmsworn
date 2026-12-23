@@ -33,13 +33,17 @@ const RunStory = preload("res://src/progression/run_story.gd")   # moments for t
 const GirlfriendMode = preload("res://src/progression/girlfriend_mode.gd")
 const RelicRanks = preload("res://src/progression/relic_ranks.gd")
 const Portents = preload("res://src/adventure/portents.gd")
+const Missions = preload("res://src/adventure/missions.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
+const RelicForge = preload("res://src/progression/relic_forge.gd")
 const LivingGround = preload("res://src/adventure/living_ground.gd")
 const Monsters = preload("res://src/adventure/monsters.gd")
 const Battlefield = preload("res://src/engine/battlefield.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
 const Giants = preload("res://src/adventure/giants.gd")
+const Bounties = preload("res://src/progression/bounties.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
+const DayNight = preload("res://src/adventure/day_night.gd")
 const VERSION = 1
 const COMBAT_TYPES = ["encounter", "elite", "boss"]
 const NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion",
@@ -193,6 +197,8 @@ func start(adventure_id, who, seed_value, bonuses = {}, relics = [], mode = "", 
 	_cast_boss_pool()
 	GuestStars.place(self)   # one event stop may become the Wandering Star (guest stars)
 	_relic_start_bonuses()
+	if bonuses.get("champion_item", "") != "":
+		_champion_gift(str(bonuses["champion_item"]))
 	# Bonus-star run effects (src/progression/star_effects.gd): items on gained cards and support champions, perks.
 	if not bonuses.get("acquire_items", []).is_empty():
 		state["acquire_items"] = bonuses["acquire_items"].duplicate(true)
@@ -334,6 +340,7 @@ func run_rule(key):
 	var sr = state.get("season", {}).get("run", {}) if typeof(state.get("season")) == TYPE_DICTIONARY else {}
 	if typeof(sr) == TYPE_DICTIONARY:   # rule seasons (src/adventure/seasons.gd)
 		n += int(sr.get(key, 0))
+	n += int(dark().get("run", {}).get(key, 0))   # richer loot on a road the Dark holds
 	var from_powers = 0
 	for pw in state.get("powers", []) + pet_powers() + season_powers():
 		var r = db.powers.get(pw, {}).get("run", {})
@@ -370,12 +377,19 @@ func pet_powers() -> Array:
 	var pw = str(state.get("pet_power", ""))
 	return [pw] if pw != "" and db.powers.has(pw) else []
 
-# The rule season's powers for you and for every enemy (src/adventure/seasons.gd; [] outside a season).
+# The powers a run plays under without holding them, for you or for every enemy: the rule season's
+# (src/adventure/seasons.gd), your lasting perks (state["lasting"]: the dawn perks of src/progression/encroaching_dark.gd)
+# and the curses of a road the Dark holds. They never count as powers held.
 func season_powers(side = "player_powers") -> Array:
 	var s = state.get("season", {})
-	if typeof(s) != TYPE_DICTIONARY:
-		return []
-	return s.get(side, []).filter(func(p): return db.powers.has(p))
+	var ids = s.get(side, []).filter(func(p): return db.powers.has(p)) if typeof(s) == TYPE_DICTIONARY else []
+	var more = state.get("lasting", []) if side == "player_powers" else dark().get("curses", [])
+	return ids + (more.filter(func(p): return db.ability_source(p) != null) if typeof(more) == TYPE_ARRAY else [])
+
+# The Dark on this road ({} on every other): {place, level, curses, nexus, pay, run} (EncroachingDark.terms).
+func dark() -> Dictionary:
+	var d = state.get("dark", {})
+	return d if typeof(d) == TYPE_DICTIONARY else {}
 
 # Girlfriend mode (the setting, kept in step by main): its run rules and double XP follow state["girlfriend"].
 # Story events (src/adventure/stories.gd): main turns them on from the "story_events" setting right after start().
@@ -400,6 +414,13 @@ func set_living_ground(on):
 	else:
 		state.erase("living_ground")
 
+# Battles with a mission (src/adventure/missions.gd): main turns them on from the "missions" setting after start().
+func set_missions(on):
+	if on:
+		state["missions"] = true
+	else:
+		state.erase("missions")
+
 # Wild monsters (src/adventure/monsters.gd): main turns them on from the "wild_monsters" setting after start().
 func set_wild_monsters(on):
 	if on:
@@ -422,6 +443,16 @@ func set_giants(on):
 		Giants.place(self)
 	else:
 		state.erase("giants")
+
+# Day and night (src/adventure/day_night.gd): main turns them on from the "day_night" setting, once grudge foes and
+# giants have taken their stops.
+func set_day_night(on):
+	if on:
+		state["day_night"] = true
+		DayNight.cast(self)
+	else:
+		state.erase("day_night")
+		state.erase("night")
 
 # The Hunter (src/adventure/map_hunter.gd): main turns it on from the "map_hunter" setting right after start().
 func set_hunter(on):
@@ -454,8 +485,10 @@ func set_recruiting(on):
 	else:
 		state.erase("recruiting")
 
-# A new map (an endless floor, a world chapter) starts a new race or a new hunt.
+# A new map (an endless floor, a world chapter) starts a new day and a new race or a new hunt.
 func _cast_chasers():
+	if state.get("day_night", false):
+		DayNight.cast(self)
 	set_rival(state.get("race", false))
 	_cast_hunter()
 
@@ -923,6 +956,7 @@ func _finish_node():
 		return
 	if not state["completed"].has(id):
 		state["completed"].append(id)
+	Bounties.after_stop(state, id)   # fresh tracks here: a clue (src/progression/bounties.gd)
 	state["position"] = id
 	state["offer"] = {}
 	state["combat"] = {}
@@ -1085,7 +1119,9 @@ func encounter_config():
 	var effect = node_effect(n)
 	if effect != "" and not enemy_powers.has(effect):
 		enemy_powers.append(effect)
-	for pw in prestige_enemy_powers(n, fight) + extra_enemy_effects(n, fight):
+	var is_event_fight = typeof(fight) == TYPE_DICTIONARY and fight.has("enemy")
+	var night_effect = DayNight.effect(self, n) if not is_event_fight else ""
+	for pw in prestige_enemy_powers(n, fight) + extra_enemy_effects(n, fight) + ([night_effect] if night_effect != "" else []):
 		if not enemy_powers.has(pw):
 			enemy_powers.append(pw)
 	var phase = boss_phase(n, fight)
@@ -1098,6 +1134,7 @@ func encounter_config():
 	var portent = portent_for(n) if not (typeof(fight) == TYPE_DICTIONARY and fight.has("enemy")) else ""
 	if portent != "" and not enemy_powers.has(portent):
 		enemy_powers.append(portent)
+	var mission = mission_for(n) if not (typeof(fight) == TYPE_DICTIONARY and fight.has("enemy")) else {}
 	var nexus = enemy_base_nexus(n, foe)
 	var grown = enemy_nexus_bonus(nexus)
 	var ptier = prestige_tier()
@@ -1105,18 +1142,21 @@ func encounter_config():
 		var total = int(round(float(nexus + grown) * float(Prestige.pick(prestige_enemy(), "nexus", ptier))))
 		grown = total - nexus
 	# Percent mutators (Ascent levels): the enemy's whole Nexus, then its unit/champion stats and effect numbers.
-	var nexus_pct = int(mut.get("enemy_nexus_percent", 0))
+	var nexus_pct = int(mut.get("enemy_nexus_percent", 0)) + int(dark().get("nexus_boosted" if RunPressure.boosted(self) else "nexus", 0))   # a road the Dark holds
 	var answer = heroics_answer()   # tougher enemies where you have an Ultimate and chains
 	if not (typeof(fight) == TYPE_DICTIONARY and fight.has("enemy")):   # softer ones on living ground for a new champion
 		var ease = LivingGround.ease(self, n)
+		var dark = DayNight.harder(self, n)   # and tougher ones at night (src/adventure/day_night.gd)
 		for k in answer:
-			answer[k] = int(round((100.0 + answer[k]) * (100.0 - ease[k]) / 100.0)) - 100
+			answer[k] = int(round((100.0 + answer[k]) * (100.0 - ease[k]) * (100.0 + dark[k]) / 10000.0)) - 100
 	if answer["nexus"] != 0:
 		nexus_pct = int(round((1.0 + nexus_pct / 100.0) * (1.0 + answer["nexus"] / 100.0) * 100.0)) - 100
 	if nexus_pct != 0:
 		grown = max(1, int(round(float(nexus + grown) * (1.0 + nexus_pct / 100.0)))) - nexus
 	if is_scouted(n) and not (typeof(fight) == TYPE_DICTIONARY and fight.has("enemy")):   # you know its weak spots (the camp)
 		grown = max(1, int(round(float(nexus + grown) * (1.0 - SCOUT_PERCENT / 100.0)))) - nexus
+	if not mission.is_empty():   # another way to win, so its Nexus is the long way round
+		grown = int(round(float(nexus + grown) * (1.0 + float(mission.get("nexus_percent", 0)) / 100.0))) - nexus
 	var enemy = {"nexus": nexus + grown, "powers": enemy_powers,
 		"personality": foe.get("personality", "midrange"), "items": foe.get("items", []) + mut.get("enemy_items", [])}
 	if foe.has("cards"):
@@ -1230,10 +1270,16 @@ func encounter_config():
 	var ground = battlefield_for(n) if not is_fight else ""   # lanes that burn, freeze or flood (src/engine/battlefield.gd)
 	if ground != "":
 		out["battlefield"] = Battlefield.config(ground)
+	if not is_fight and DayNight.is_night(self, n):   # shown by the battle (its effect's id)
+		out["night"] = night_effect if night_effect != "" else "night"
+	if not mission.is_empty():
+		out["mission"] = mission
 	var beast = monster_for(n) if not is_fight else ""   # a wild monster attacks both sides (src/engine/monster.gd)
 	if beast != "":
 		out["monster"] = Monsters.config(beast)
 	Gilded.golden_config(self, n, out, fight)   # a golden foe flees after Round 3 (src/adventure/gilded.gd)
+	if not is_fight:
+		Bounties.arm(self, n, out)   # a bounty hunt: your tool, and the hide it takes away
 	out["player"]["purse"] = max(0, int(state["gold"]))   # what Bribes are paid from (src/engine/small_lands.gd)
 	return out
 
@@ -1292,11 +1338,18 @@ func stop_enemy_powers(n) -> Array:
 	for pw in foe.get("powers", []) + adventure().get("enemy_powers", []) + mut.get("enemy_powers", []) + season_powers("enemy_powers"):
 		if db.ability_source(pw) != null and not out.any(func(e): return e[0] == pw):
 			var kind = "stolen" if stolen.has(pw) else ("part" if db.powers.get(pw, {}).has("giant_part") else "power")
+			if db.powers.get(pw, {}).get("bounty", {}).get("part", "") == "hide":
+				kind = "hide"   # a monster's hide: the right hunting tool takes it away
+				if bool(state.get("bounty_hunt", {}).get("proven", false)):
+					continue
 			out.append([str(pw), kind])   # "stolen": a grudge foe took it from you; "part": gone once that part of the giant breaks
 	var effect = node_effect(n)
 	for pw in ([effect] if effect != "" else []) + extra_enemy_effects(n):
 		if not out.any(func(e): return e[0] == pw):
 			out.append([pw, "effect"])
+	var night_effect = DayNight.effect(self, n)
+	if night_effect != "" and not out.any(func(e): return e[0] == night_effect):
+		out.append([night_effect, "night"])
 	var phase = boss_phase(n)
 	if phase != "" and not out.any(func(e): return e[0] == phase):
 		out.append([phase, "phase"])
@@ -1316,6 +1369,10 @@ func portent_for(n) -> String:
 # The living battlefield of a battle stop (src/engine/battlefield.gd "id"); "" when its ground is plain.
 func battlefield_for(n) -> String:
 	return LivingGround.for_stop(self, n)
+
+# The mission of a battle stop as its battle config (src/adventure/missions.gd); {} when it has none.
+func mission_for(n) -> Dictionary:
+	return Missions.for_stop(self, n)
 
 # The wild monster that joins a battle stop (src/adventure/monsters.gd "id"); "" when none does.
 func monster_for(n) -> String:
@@ -1528,8 +1585,13 @@ const NIGHTMARE_RAMP = {"ramp_start": 50, "ramp_per_win": 50}
 
 # What the enemies get for your Ultimate and chains (Thomas, 2026-12-22: raise the enemies, never lower the player):
 # their Nexus and their stats and effect numbers, in percent, in battles that have them on. Normal adventures and
-# Nightmares apart. Tuned with tools/balance_loop.py `heroics`. The Nightmare row went up with Break the boss. A static var so the sims can try numbers.
-static var HEROICS_ANSWER = {"normal": {"nexus": 20, "power": 10}, "nightmare": {"nexus": 20, "power": 18}}
+# Nightmares apart, and Balanced apart from boosted player power (Power Fantasy and up, RunPressure.boosted): there the
+# enemies already grow with RunPressure, and their own chains and boss Ultimates hit with that growth. Tuned with
+# tools/balance_recheck.py (docs/balance/after_overhaul_2026-12-22.md). "nightmare_top" is Nightmares of difficulty 9
+# and 10, which Balanced plays with stronger enemies to begin with; without it they use "nightmare". A static var so the sims can try numbers.
+static var HEROICS_ANSWER = {
+	"boosted": {"normal": {"nexus": 35, "power": 0}, "nightmare": {"nexus": 35, "power": 0}},
+	"balanced": {"normal": {"nexus": 20, "power": 24}, "nightmare": {"nexus": 20, "power": 48}, "nightmare_top": {"nexus": 20, "power": 18}}}
 
 # The answer grows with the powers that count (RunPressure.counted_powers): a champion with all its stars has nearly
 # all of it from the first battle, a brand-new one (no powers yet) meets the same enemies as before and the tougher
@@ -1545,11 +1607,13 @@ static var TIMING_ANSWER = {"boosted": {"normal": {"nexus": 4, "power": 0}, "nig
 func heroics_answer() -> Dictionary:
 	var out = {"nexus": 0, "power": 0}
 	var row = "nightmare" if adventure().get("nightmare", false) else "normal"
+	var top = row == "nightmare" and int(adventure().get("difficulty", 1)) >= 9
+	var power = "boosted" if RunPressure.boosted(self) else "balanced"
 	var share = clampf(RunPressure.counted_powers(self) / HEROICS_FULL_AT, 0.0, 1.0)
-	for part in [["heroics", HEROICS_ANSWER], ["timing", TIMING_ANSWER["boosted" if RunPressure.boosted(self) else "balanced"]]]:
+	for part in [["heroics", HEROICS_ANSWER[power]], ["timing", TIMING_ANSWER[power]]]:
 		if bool(state.get("combat", {}).get(part[0], false)):
 			for k in out:
-				out[k] += int(round(part[1][row][k] * share))
+				out[k] += int(round(part[1].get("nightmare_top" if top else row, part[1][row])[k] * share))
 	return out
 
 func enemy_scaling():
@@ -1787,6 +1851,7 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 		state["combat"] = {}
 		# Grudge foes (src/adventure/grudges.gd): an elite or boss that ends the run keeps a grudge (main records it).
 		var fell = Grudges.candidate(self, current_node())
+		Bounties.lost(self, current_node())   # a wrong hunting tool shows itself either way
 		if fell.is_empty():
 			state.erase("fell_to")
 		else:
@@ -1829,11 +1894,15 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 	state["stats"]["wins"] += 1
 	if purse_left != null:
 		state["gold"] = min(int(state["gold"]), int(purse_left))
+	Missions.after_win(self)   # the mission's own pay (src/adventure/missions.gd)
 	Gilded.after_win(self)   # a golden foe beaten before it fled (src/adventure/gilded.gd)
 	state.erase("fell_to")   # a loss before a revive no longer counts
 	if Grudges.won(self, won_node):
 		_log("Grudge settled: " + str(won_node.get("name", "")))
 		RunStory.note(state, "grudge")
+	if typeof(state.get("fight")) != TYPE_DICTIONARY:
+		RelicForge.after_win(self, won_node)   # bosses carry materials for the Relic Forge
+	Bounties.won(self, won_node)   # the monster of a hunt got away, or it is slain
 	MapHunter.on_win(state, won_node)   # an elite or boss win gains you a stop on the Hunter
 	Oaths.on_win(self)   # a sworn Oath counts the win and turns into its Vow at the last one
 	_quest_relics(was_flawless, won_node.get("type", "") if won_node != null and typeof(state.get("fight")) != TYPE_DICTIONARY else "")
@@ -1856,6 +1925,12 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 		_log("Trial won: %d gold" % tg)
 		RunStory.note(state, "trial")
 		state.erase("trial")
+	var after_dark = DayNight.gold(self, won_node) if won_node != null and typeof(state.get("fight")) != TYPE_DICTIONARY else 0
+	if after_dark > 0:   # nights pay better (src/adventure/day_night.gd)
+		state["gold"] += after_dark
+		state["stats"]["gold_earned"] += after_dark
+		state["stats"]["nights_won"] = int(state["stats"].get("nights_won", 0)) + 1
+		_log("Night pay: %d gold" % after_dark)
 	if int(flawless_gold) > 0:
 		state["gold"] += int(flawless_gold)
 		state["stats"]["gold_earned"] += int(flawless_gold)
@@ -1889,6 +1964,8 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 	if event_fight:
 		reward = state["fight"].get("reward", {})
 		state.erase("fight")
+	else:
+		reward = DayNight.reward(self, current_node(), reward)
 	# Boss loot stolen during the battle (steal_card) is kept: it joins your Treasure Vault (treasures are only
 	# collected, never added to a run's deck; Thomas, 2026-12-07).
 	for id in state["persist"].get("loot_stolen", []):
@@ -1948,7 +2025,7 @@ func is_legendary_relic(id) -> bool:
 
 # Every universal legendary relic (sorted ids; upgraded copies left out).
 func legendary_relics() -> Array:
-	var out = db.relics.keys().filter(func(id): return not str(id).contains("+") and is_legendary_relic(id))
+	var out = db.relics.keys().filter(func(id): return not str(id).contains("+") and not RelicForge.is_forged(id) and is_legendary_relic(id))
 	out.sort()
 	return out
 
@@ -2696,6 +2773,21 @@ func item_targets(item_id, target = ""):
 	return out
 
 # Puts an item on the card at deck_index. `expected` guards against the deck having changed since the offer.
+# The smith of your stronghold (start bonus "champion_item" = a rarity): the champion sets out with a random item of that
+# rarity, the same for the same run seed.
+func _champion_gift(rarity):
+	var at = deck_index_of(state["champion"])
+	if at < 0:
+		return
+	var fits = _pool("item", "").filter(func(i): return db.items.has(i) and str(db.items[i].get("rarity", "")) == rarity and item_offered(i) \
+		and why_no_item_offer(i) == "" and db.why_no_item(state["deck"][at], i) == "")
+	if fits.is_empty():
+		return
+	fits.sort()
+	var item = fits[Rng.new(hash("%d|smith" % int(state["seed"])) & 0x7fffffff | 1).next_int(fits.size())]
+	if _apply_item(at, item):
+		state["smith_item"] = item
+
 func _apply_item(deck_index, item_id, expected = ""):
 	if expected != "" and (deck_index >= state["deck"].size() or state["deck"][deck_index] != expected):
 		deck_index = deck_index_of(expected)
@@ -3530,6 +3622,9 @@ func use_healer():
 	if state["status"] != "healer":
 		return false
 	_log("Healed %d" % heal_nexus(heal_amount()))
+	if DayNight.can_sleep(self):   # sleep until dawn
+		DayNight.sleep(self)
+		_log("Slept until dawn")
 	_finish_node()
 	return true
 

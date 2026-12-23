@@ -2,6 +2,7 @@ extends Button
 # A round, drawn map node used by the adventure map and the constellation: an orb with a glyph,
 # a caption underneath, and a state (open = can be chosen, done, locked, current).
 const UITheme = preload("res://src/ui/ui_theme.gd")
+const BountyUI = preload("res://src/ui/bounty_ui.gd")
 const BattlefieldView = preload("res://src/ui/battlefield_view.gd")
 const MonsterUI = preload("res://src/ui/monster_ui.gd")
 
@@ -21,6 +22,7 @@ var trial = ""   # "offered" or "taken": a battle trial badge on the upper left 
 const PORTENT_COLOUR = Color("#7fd6ff")
 var ground = []   # the badge of a living battlefield, in the same place: what its lanes do ("fire", "ice", "flood")
 var portent = false   # a blue badge on the lower right: this battle has a portent, a rule both sides play under
+var mission = null   # a Color: a flag in it on the lower right: this battle has a mission (src/adventure/missions.gd), never a portent
 var tier = ""   # "rare" or "epic": a stop tier gem on the lower left of the orb (src/adventure/wayfarers.gd)
 const TIER_COLORS = {"rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0)}
 # What kind of stop it is at a glance (UI overhaul part 3): the ring and the sign of a stop you can't enter yet carry
@@ -34,6 +36,7 @@ const GRUDGE_COLOR = Color("#ff7a6a")
 var monster = false   # a wild monster joins this battle (src/ui/monster_ui.gd)
 var giant = false   # a giant boss (src/adventure/giants.gd): a ring of eight stones round the orb
 const GIANT_COLOR = Color("#ff9a5a")
+var tracks = false   # fresh tracks of the monster you are after (src/progression/bounties.gd): a green paw at its left
 var claimed = false   # the road rival took this stop (src/adventure/road_rival.gd): a blue pennant on the orb
 const CLAIMED_COLOR = Color("#4f7dff")
 var caption_above = false   # the caption goes over the orb (stars in the upper half of the constellation)
@@ -147,6 +150,11 @@ func _draw():
 			draw_line(cat + Vector2(x - 2.0, -5.0), cat + Vector2(x + 2.0, 5.0), Color(GRUDGE_COLOR, a), 1.6, true)
 	if picture == null:
 		_glyph(c, r * 0.5, ink)
+	if tracks:
+		var paw = c - Vector2(r + 3.0, 0)
+		draw_circle(paw, 11.0, Color("#0c1a0c"), true, -1.0, true)
+		draw_arc(paw, 11.0, 0, TAU, 24, Color(BountyUI.GREEN, 0.9), 1.5, true)
+		BountyUI.paw(self, paw, 7.5, BountyUI.GREEN)
 	if claimed:
 		var foot = c + Vector2(r * 0.25, -r * 0.35)
 		var top = foot - Vector2(0, r * 0.95)
@@ -186,6 +194,12 @@ func _draw():
 		draw_circle(mat, 9.0, Color("#0b1a10"))
 		draw_arc(mat, 9.0, 0, TAU, 20, Color(MonsterUI.COLOUR, 0.9), 1.5, true)
 		MonsterUI.Kit.claw(self, mat, 6.5, MonsterUI.COLOUR)
+	if mission != null:
+		var mat = c + Vector2(r * 0.76, r * 0.62)
+		draw_circle(mat, 9.5, Color("#10122a"))
+		draw_arc(mat, 9.5, 0, TAU, 28, mission, 1.5, true)
+		draw_line(mat + Vector2(-3.5, 6), mat + Vector2(-3.5, -6), Color(0.95, 0.93, 0.86), 1.5, true)
+		draw_colored_polygon(PackedVector2Array([mat + Vector2(-3, -6), mat + Vector2(6, -3), mat + Vector2(-3, 1)]), mission)
 	var font = UITheme.ui_font(600, 1)
 	if font == null:
 		font = get_theme_default_font()

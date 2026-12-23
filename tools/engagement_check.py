@@ -30,6 +30,11 @@ def run(adv, runs, extra, jobs, sample):
     parts = jobs * max(1, sample)
     with ThreadPoolExecutor(jobs) as pool:
         outs = list(pool.map(lambda p: balance_sweep.run_part(adv, runs, extra + ["engage"], p, parts), range(1, jobs + 1)))
+    return collect(outs)
+
+
+def collect(outs):
+    """(runs won, runs played, {stop type: raw sums}) from the "engage" lines of simulate_adventure.gd outputs."""
     won = played = 0
     kinds = {}
     for out in outs:

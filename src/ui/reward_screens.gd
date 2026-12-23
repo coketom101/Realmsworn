@@ -18,6 +18,9 @@ func _init(screens):
 	ui = screens.ui
 
 # ---------- reward choice ----------
+const Chest = preload("res://src/ui/drama/reward_chest.gd")
+var _chest_at = ""   # the stop whose chest has been opened
+
 func show_reward():
 	if not Recruits.offered(host.run()).is_empty():   # a beaten elite: its loot, or the elite itself
 		load(RECRUIT_SCREEN).new(host).show()
@@ -489,7 +492,23 @@ func _reveal_rewards(offer, faces):
 		return
 	host.revealed_offer = key
 	Host.RewardReveal.hold(faces, host.last_reveal_plan)
-	Host.RewardReveal.play(faces, host.last_reveal_plan, ui.sfx)
+	var plan = host.last_reveal_plan
+	var reveal = func(): Host.RewardReveal.play(faces, plan, ui.sfx)
+	if _in_chest(offer):
+		Chest.show_over(ui, "Boss treasure" if offer["kind"] == "loot" else "Treasure", reveal)
+	else:
+		reveal.call()
+
+# Whether this offer comes in a chest to crack open: the first reward of a treasure stop or a boss.
+func _in_chest(offer) -> bool:
+	if not ui.chest_on() or host.run().state.has("guided") or typeof(host.run().state.get("fight")) == TYPE_DICTIONARY:
+		return false
+	var n = host.run().current_node()
+	var stop = "%s:%s:%s" % [host.run().state.get("seed", 0), host.run().state.get("floor", 0), host.run().state.get("node", "")]
+	if n == null or not Chest.due(str(offer["kind"]), str(n.get("type", ""))) or stop == _chest_at:
+		return false
+	_chest_at = stop
+	return true
 
 # How rare an offered reward is: powers, relics and items carry a rarity; champions are legendary; a champion's
 # card is epic and other cards common.

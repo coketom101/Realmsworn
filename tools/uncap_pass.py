@@ -26,8 +26,9 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KINDS = ("cards", "keywords", "relics", "powers", "items")
 ENEMY_PREFIXES = ("boss_", "elite_", "fx_", "nightmare_", "curse_", "miniboss_", "foe_",
-                  "portent_")   # a Portent is a rule for both sides (tools/portents_batch1.py), and its round is part of the rule
-ENEMY_TEXT = ("Boss power", "Miniboss power", "Elite power", "Enemy effect", "Giant part", "Monster power", "Nightmare", "Curse.")
+                  "portent_",   # a Portent is a rule for both sides (tools/portents_batch1.py), and its round is part of the rule
+                  "dark_", "dawn_")   # Dark curses and dawn perks (tools/encroaching_dark.py)
+ENEMY_TEXT = ("Boss power", "Miniboss power", "Elite power", "Enemy effect", "Giant part", "Monster", "Second phase", "Hunting Kit", "Nightmare", "Curse.")
 
 # trigger -> ops that can make the same trigger fire again inside one resolution
 LOOP = {

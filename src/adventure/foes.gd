@@ -4,7 +4,8 @@ extends RefCounted
 # different deck styles and archetypes").
 #
 # A foe: {id, name, archetype, description, tiers [lo, hi], stops ["encounter", "elite"], cards [...] or deck,
-#   personality, ai_weights, powers [...], regions [...], weight, gems, board, hand, spell_mana, style}.
+#   personality, ai_weights, powers [...], regions [...], weight, gems, board, hand, spell_mana, style, night}.
+# "night": true foes are never rolled here: they take over stops of the road's nights (src/adventure/day_night.gd).
 # "style" is an optional player-facing line that replaces the archetype's (pack foes use it for their set's flavour).
 # "tiers" is the range of adventure difficulty it fits; a Nightmare adventure counts as its difficulty + 3
 # (as in map_generator.gd), so tier 10-13 foes meet only Nightmares.
@@ -71,7 +72,7 @@ func pool(adv, stop_type) -> Array:
 	var tier = tier_of(adv)
 	var out = []
 	for id in db.foes:
-		if fits(db.foes[id], tier, stop_type):
+		if fits(db.foes[id], tier, stop_type) and not db.foes[id].get("night", false):   # those come out at night (day_night.gd)
 			out.append(id)
 	if str(adv.get("foes", "")) == "region":
 		var region = str(adv.get("region", ""))

@@ -73,6 +73,8 @@ static func for_stop(run, n) -> String:
 	if n.get("enemy", {}).has("portent"):
 		var named = str(n["enemy"]["portent"])
 		return named if named != NONE and is_portent(db, named) else ""
+	if not run.mission_for(n).is_empty():   # a mission is rule enough (src/adventure/missions.gd)
+		return ""
 	# MD5, not hash(): stops named "a1", "b1" ... get neighbouring hashes, and those roll alike (whole roads of portents)
 	var key = "portent|%d|%d|%s|%s" % [int(state.get("seed", 0)), int(state.get("floor", 1)), str(state.get("adventure", "")), str(n.get("id", ""))]
 	var roll = Rng.new(key.md5_text().substr(0, 7).hex_to_int() | 1)

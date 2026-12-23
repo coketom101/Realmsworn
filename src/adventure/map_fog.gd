@@ -1,10 +1,11 @@
 extends RefCounted
 # Map fog (2026-12-11, Thomas picked "on by default" after the study of runs at every star level): stops farther
 # than your sight from where you are, or have been, show as unknown on the adventure map. Bosses and power stops
-# always show, and so does a grudge foe (src/adventure/grudges.gd). Sight is BASE_SIGHT steps plus the run's "vision" (champion levels, powers and relics may add it).
+# always show, and so do a grudge foe (src/adventure/grudges.gd) and fresh tracks. Sight is BASE_SIGHT steps plus the run's "vision" (champion levels, powers and relics may add it).
 # Display only: it never changes which stops are open, so saved runs, sims and run codes are unchanged.
 # Setting "map_fog" (on by default) turns it off; guided runs never have it.
 
+const Bounties = preload("res://src/progression/bounties.gd")
 const BASE_SIGHT = 2
 const ALWAYS_SHOWN = ["boss", "power"]
 
@@ -48,7 +49,7 @@ static func fogged(adv: Dictionary, state: Dictionary) -> Dictionary:
 	if nodes.has(scouted):   # the camp's scouts saw the whole road up to that boss
 		see = max(see, int(dist.get(scouted, 0)))
 	for id in nodes:
-		if always_shown(nodes[id]):
+		if always_shown(nodes[id]) or Bounties.tracks_at(state, id) != "":   # (fresh tracks: a monster bounty)
 			continue
 		if not dist.has(id) or int(dist[id]) > see:
 			out[id] = true

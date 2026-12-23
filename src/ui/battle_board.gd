@@ -126,6 +126,9 @@ func _unit_slot(parent, u, side, card_size, compact, lane = false, ground = ""):
 	if not lane and ui.effects_level() == "full" and not Main.UITheme.reduced_motion and ui.is_inside_tree():
 		var data = ui.db.cards.get(ui.db.base_of(u["card"]), {})
 		Main.CardWeight.breathe(slot, int(u["uid"]), Main.CardWeight.tier(int(data.get("cost", 0)), bool(data.get("champion", false))))
+	if ui.effects_level() == "full" and not Main.UITheme.reduced_motion:
+		var left = int(ui.game.health_of(u))   # hurt badly, it sags and pants
+		Main.BattleFx.Reactions.rest(slot, u["uid"], left, left + int(u.get("damage", 0)))
 	return slot
 
 # Board cards are drawn as tiles (CardWidget): stats on the edge facing the centre line, and the looks of the
@@ -628,7 +631,8 @@ func _fill_lane(row, side, pairs):
 			_lane_columns(row)
 		var hint = ""
 		if side == ui.ME and not ui.watching and ui.game.priority == ui.ME and ui.game.phase == "main" and ui.game.can_attack(ui.ME) and ui.selected_hand == -1:
-			hint = "DRAG UNITS HERE" if Main.UITheme.upright else "DRAG UNITS HERE TO ATTACK"   # (upright: 600 wide)
+			# (short words upright, 600 wide, and where the sandbox's tools and a wild monster leave little room)
+			hint = "DRAG UNITS HERE" if Main.UITheme.upright or ui._table_w() - MonsterUI.lane_room(ui) < 450.0 else "DRAG UNITS HERE TO ATTACK"
 		if hint != "":
 			var l = ui._add_label(row, hint, 12)
 			Main.UITheme.heading(l, 12, Color(Main.UITheme.GOLD_BRIGHT, 0.8), 4, 700)   # readable over the painting (UI review 2026-12-11: it was grey on grey)
@@ -938,7 +942,7 @@ func _fill_hand(box):
 		# Realmsworn 2.0: astralab holds the hand as a flat, overlapping row (no fan)
 		var arc_drop = 0.0
 		var arc_turn = 0.0
-		w.position = Vector2(left + step * i, rest_y + t * t * arc_drop - (18 if mark == "selected" else 0))
+		w.position = Vector2(left + step * i, rest_y + t * t * arc_drop - (18 if mark == "selected" else 0) - Main.BattleFx.LivingHand.rise(mark))
 		if grid:
 			w.position = gplan["cards"][i]
 		w.rotation_degrees = t * arc_turn
@@ -946,7 +950,7 @@ func _fill_hand(box):
 		w.lift_home = w.position
 		w.lift_rot = w.rotation_degrees
 		# (a lifted card ends in the same place wherever the hand rests, so it always shows whole)
-		w.lift_by = _hand_lift() + turn_shift - ui.hand_peek_px if ui.game.phase != "mulligan" else 16.0
+		w.lift_by = _hand_lift() + turn_shift - ui.hand_peek_px - Main.BattleFx.LivingHand.rise(mark) if ui.game.phase != "mulligan" else 16.0
 		w.small_lift = ui.game.phase == "mulligan"
 		w.gui_input.connect(_on_hand_input.bind(i, w))
 		w.mouse_entered.connect(ui.sfx.bind("hover"))
@@ -1153,6 +1157,7 @@ func _on_hand_input(event, i, w):
 		elif ui.aim.dragging:
 			w.accept_event()   # a drop is not also a click
 			_note_drop()
+			Main.BattleFx.LivingHand.dim()
 			var act = ui.aim.release(event.global_position)
 			if not act.is_empty() and act.has("target") and ui.game.target_specs(ui.game.card(ui.game.players[ui.ME]["hand"][i])).size() > 1:
 				# a card with more picks: the drop makes the first one, the rest are clicked
@@ -1165,7 +1170,10 @@ func _on_hand_input(event, i, w):
 		else:
 			ui.aim.pressing = false
 	elif event is InputEventMouseMotion and ui.aim.pressing:
+		var held = ui.aim.dragging
 		ui.aim.motion(event.global_position)
+		if ui.aim.dragging and not held:
+			Main.BattleFx.LivingHand.glow(ui, i)   # the cards that work with it light up
 
 # What a dragged hand card does: {} when it can't be played now.
 func drag_plan(i):
@@ -1311,6 +1319,7 @@ func _echo_pick(i):
 	if i < ui.hand_widgets.size() and is_instance_valid(ui.hand_widgets[i]):
 		ui.hand_widgets[i].mark = "selected"
 		ui.hand_widgets[i].queue_redraw()
+		Main.BattleFx.LivingHand.glow(ui, i)
 
 # A hand card you can't play now says no at once: a low buzz, the card shakes its head, the reason rises over it and
 # a mana shortfall flashes your mana (src/ui/refuse_fx.gd; 2026-12-12, game feel: a drag did nothing at all).

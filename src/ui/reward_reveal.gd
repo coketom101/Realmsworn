@@ -6,27 +6,36 @@ extends RefCounted
 # plan() is pure data (tested); hold() lays a card back over each face at once so nothing shows early; play() runs
 # the plan (call it only inside the scene tree).
 const CardWidget = preload("res://src/ui/card_widget.gd")
+const Drama = preload("res://src/ui/drama/drama.gd")
+const Haptics = preload("res://src/ui/haptics.gd")
 const Painted = preload("res://src/ui/vfx/painted_fx.gd")
 
 const RARITY_COLORS = {"common": Color(0.85, 0.88, 0.95), "rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0), "legendary": Color("#f3d48a")}
 const START = 0.18     # seconds before the first card turns
 const STEP = 0.22      # between cards
+const HOLD = 0.75      # a legendary holds its breath this long before it turns: it trembles, light leaks out, the rest dims
 const FLIP = 0.15      # each half of the turn (back closing, face opening)
 
-# One step per offered reward, in order: {"index", "at", "rarity", "flip", "burst"}.
+# One step per offered reward, in order: {"index", "at", "rarity", "flip", "burst"}; the first legendary also has
+# "hold" (battle drama), and what comes after it waits.
 static func plan(rarities, level):
 	if level == "off":
 		return []
 	var out = []
+	var late = 0.0
 	for i in range(rarities.size()):
 		var r = rarities[i] if RARITY_COLORS.has(rarities[i]) else "common"
-		out.append({"index": i, "at": START + i * STEP, "rarity": r, "flip": level == "full", "burst": level == "full" and r != "common"})
+		var s = {"index": i, "at": START + i * STEP + late, "rarity": r, "flip": level == "full", "burst": level == "full" and r != "common"}
+		if r == "legendary" and level == "full" and late == 0.0 and Drama.on():
+			s["hold"] = HOLD
+			late = HOLD
+		out.append(s)
 	return out
 
 static func duration(steps):
 	var end = 0.0
 	for s in steps:
-		end = max(end, float(s["at"]) + FLIP * 2 + (0.6 if s["burst"] else 0.0))
+		end = max(end, float(s["at"]) + float(s.get("hold", 0.0)) + FLIP * 2 + (0.6 if s["burst"] else 0.0))
 	return end
 
 # Puts each card face down at once (a card back laid over the face), or hides it for a fade, so nothing shows early.
@@ -64,6 +73,9 @@ static func play(widgets, steps, sound = Callable()):
 			continue
 		var back = w.get_node_or_null("RevealBack")
 		w.pivot_offset = w.size / 2
+		if s.has("hold"):
+			_suspense(widgets, w, at, float(s["hold"]), sound)
+			t.tween_interval(float(s["hold"]))
 		t.tween_property(w, "scale:x", 0.0, FLIP).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 		if back != null:
 			t.tween_callback(back.queue_free)
@@ -87,6 +99,38 @@ static func play(widgets, steps, sound = Callable()):
 			t.tween_property(b, "modulate:a", 1.0, 0.05)
 			t.tween_property(b, "t", 1.0, 0.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 			t.tween_callback(b.queue_free)
+
+# The moment before a legendary turns: the others dim, it trembles harder and harder and light leaks out round it.
+static func _suspense(widgets, w, at: float, hold: float, sound):
+	for o in widgets:
+		if is_instance_valid(o) and o != w:
+			var d = o.create_tween()
+			d.tween_interval(at)
+			d.tween_property(o, "modulate", Color(0.45, 0.45, 0.55), hold * 0.5)
+			d.tween_interval(hold * 0.5 + FLIP)
+			d.tween_property(o, "modulate", Color.WHITE, 0.3)
+	var glow = Sprite2D.new()
+	glow.texture = Painted.texture("treasure_burst")
+	glow.show_behind_parent = true
+	glow.material = CanvasItemMaterial.new()
+	glow.material.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	glow.modulate = Color(1.0, 0.82, 0.45, 0.0)
+	glow.position = w.size / 2
+	if glow.texture != null:
+		glow.scale = Vector2.ONE * w.size.y * 1.9 / glow.texture.get_width()
+	w.add_child(glow)
+	var t = w.create_tween()
+	t.tween_interval(at)
+	if sound.is_valid():
+		t.tween_callback(sound.bind("rise"))
+	t.tween_callback(Haptics.pattern.bind("legendary", w))
+	t.tween_method(func(k):
+		w.rotation = sin(k * 58.0) * 0.032 * k * k
+		glow.rotation = k * 0.9
+		glow.modulate.a = 0.95 * k * k, 0.0, 1.0, hold)
+	t.tween_property(w, "rotation", 0.0, 0.05)
+	t.tween_property(glow, "modulate:a", 0.0, 0.7)
+	t.tween_callback(glow.queue_free)
 
 # A ring of light that widens and fades, with short rays for the rarest rewards.
 class Burst:

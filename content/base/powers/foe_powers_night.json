@@ -1,0 +1,273 @@
+{
+ "schema_version": 1,
+ "powers": [
+  {
+   "id": "base:foe_night_moonrise_howl",
+   "name": "Moonrise Howl",
+   "rarity": "common",
+   "text": "Enemy power. Round End: Grant your strongest ally +1|+0 and your weakest ally +0|+1.",
+   "abilities": [
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      },
+      {
+       "op": "buff",
+       "target": "weakest_ally",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_wild"
+  },
+  {
+   "id": "base:foe_night_silver_coats",
+   "name": "Silver Coats",
+   "rarity": "rare",
+   "text": "Enemy power. When an ally survives damage, grant it +1|+2.",
+   "abilities": [
+    {
+     "trigger": "ally_survives_damage",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_wild"
+  },
+  {
+   "id": "base:foe_night_high_moon",
+   "name": "High Moon",
+   "rarity": "epic",
+   "text": "Enemy power. When an ally attacks, grant it +1|+1.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_wild"
+  },
+  {
+   "id": "base:foe_night_soft_shoes",
+   "name": "Soft Shoes",
+   "rarity": "common",
+   "text": "Enemy power. When an ally strikes the enemy Nexus, heal your Nexus 2.",
+   "abilities": [
+    {
+     "trigger": "ally_strikes_nexus",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_raiders"
+  },
+  {
+   "id": "base:foe_night_lights_out",
+   "name": "Lights Out",
+   "rarity": "rare",
+   "text": "Enemy power. Round Start: Grant the strongest enemy -2|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_enemy",
+       "power": -2,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_raiders"
+  },
+  {
+   "id": "base:foe_night_midnight_share",
+   "name": "The Midnight Share",
+   "rarity": "epic",
+   "text": "Enemy power. When an ally strikes the enemy Nexus, grant all allies +1|+0.",
+   "abilities": [
+    {
+     "trigger": "ally_strikes_nexus",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_raiders"
+  },
+  {
+   "id": "base:foe_night_corpse_candles",
+   "name": "Corpse Candles",
+   "rarity": "common",
+   "text": "Enemy power. Round Start: Summon a Wisp.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:wisp"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_grave"
+  },
+  {
+   "id": "base:foe_night_cold_hands",
+   "name": "Cold Hands",
+   "rarity": "rare",
+   "text": "Enemy power. When an ally dies, heal your Nexus 2.",
+   "abilities": [
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 2
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_grave"
+  },
+  {
+   "id": "base:foe_night_the_dead_hour",
+   "name": "The Dead Hour",
+   "rarity": "epic",
+   "text": "Enemy power. Round Start: Summon two Wisps. When an ally dies, heal your Nexus 1.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "base:wisp",
+       "count": 2
+      }
+     ]
+    },
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 1
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_grave"
+  },
+  {
+   "id": "base:foe_night_silent_wings",
+   "name": "Silent Wings",
+   "rarity": "common",
+   "text": "Enemy power. When an ally attacks, grant it Fearsome this round.",
+   "abilities": [
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "fearsome",
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_hunters"
+  },
+  {
+   "id": "base:foe_night_moth_dust",
+   "name": "Moth Dust",
+   "rarity": "rare",
+   "text": "Enemy power. Round Start: Stun the weakest enemy.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "stun",
+       "target": "weakest_enemy"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_hunters"
+  },
+  {
+   "id": "base:foe_night_bad_dreams",
+   "name": "Bad Dreams",
+   "rarity": "epic",
+   "text": "Enemy power. Round Start: Grant all enemies -1|+0 this round.",
+   "abilities": [
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_enemies",
+       "power": -1,
+       "health": 0,
+       "duration": "round"
+      }
+     ]
+    }
+   ],
+   "weight": 0,
+   "archetype": "foe_hunters"
+  }
+ ]
+}

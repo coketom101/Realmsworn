@@ -229,6 +229,15 @@ func test_which_stops():
 			check(n["type"] != "boss" and Portents.for_stop(run, n) == "" and LivingGround.for_stop(run, n) == "", "only where nothing else is going on")
 			check(not Foes.opening_stops(adv, adv["nodes"]).has(n["id"]), "never the first battle")
 	var share = 100.0 * found / battles
+	var missions = 0
+	for s in range(1, 21):
+		var run = _run(s)
+		run.state["missions"] = true
+		for n in run.adventure()["nodes"].filter(func(x): return x["type"] in ["encounter", "elite"]):
+			if not run.mission_for(n).is_empty():
+				missions += 1
+				check(run.monster_for(n) == "", "a battle with a mission has none")
+	check(missions > 5, "there were missions to look at: %d" % missions)
 	check(share > 7.0 and share < 20.0, "about one battle stop in eight: %.1f%% of %d" % [share, battles])
 	check(seen.size() >= 4, "different ones: %s" % str(seen.keys()))
 	var off = _run(3, false)
@@ -239,6 +248,10 @@ func test_named_and_forbidden():
 	var run = _run(5)
 	var n = {"id": "x", "type": "encounter", "enemy": {"monster": "kraken"}}
 	check(run.monster_for(n) == "kraken", "a stop can name its own")
+	run.state["missions"] = true
+	for i in range(12):
+		check(run.mission_for({"id": "m%d" % i, "type": "encounter", "enemy": {"monster": "kraken", "cards": {"base:recruit": 30}}}).is_empty(), "and then has no mission")
+	run.state.erase("missions")
 	n["enemy"]["monster"] = "none"
 	check(run.monster_for(n) == "", "or refuse one")
 	n["enemy"]["monster"] = "nobody"

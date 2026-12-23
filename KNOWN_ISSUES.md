@@ -710,6 +710,36 @@ check the code before relying on one.
 ## The road rival (2026-12-22)
 - Not seen on a real phone yet; the pages were checked at phone sizes on a PC.
 - The simulated players pick their road without looking at what the rival would take, so the numbers in docs/balance/road_rival_2026-12-22.md are for people who ignore the race or always run it, not for people who weigh each stop.
+
+## Battles with a mission (2026-12-22)
+- Balance comes from bots with every battle a mission (docs/balance/battle_missions_2026-12-22.md); a real run has about one in five. Strong decks on Nightmare roads often break the thicker Nexus before the mission is done.
+- The enemy AI plans against a mission one round at a time, as it does everything else.
+- Not seen on a real phone yet.
+
+## The Encroaching Dark (2026-12-22)
+- How fast it spreads (a place every three runs) is a first guess: bots measure single roads, not weeks of play.
+- The low, far-away music was only checked by its settings, not by ear on a phone; if it sounds muddy on small speakers, raise MusicPlayer.SHADE_CUTOFF.
+- A run shared by code leaves out the Dark and the perks, so its rewards can differ from the sharer's dark run.
+
+## Expeditions (2026-12-22)
+- They run on the device's clock: moving it forward brings everyone home at once. That is left alone in an offline game.
+- Stories are put together from parts; after a few dozen some sentences come back.
+- No notification on the phone when someone is back: the badge on Play and a note at the next start say it.
+
+## Stronghold (2026-12-22)
+- Shared run codes give the same map and rewards, but the person playing them brings their own stronghold (as with levels
+  and stars), so rolled choices can be one longer.
+- The keep has three looks, so levels 2, 4 and 5 of a room only glow when built and look like the level before.
+
+## Relic Forge (2026-12-22)
+- Not seen on a real phone yet; the pages were checked at phone sizes on a PC.
+- Crowned (two-rune) relics are checked for their rules and texts but only sampled in sims. A few designs only help the decks they are made for (the Gauntlet needs equipment, the Tome needs spells).
+- Materials of an abandoned run are lost with its other rewards.
+
+## Monster bounties (2026-12-22)
+- Not seen on a real phone yet; the pages were checked at phone sizes on a PC.
+- The bots' hunts are small samples (30 to 50 a row), and bots pick the right or wrong tool by order, not by weighing clues.
+
 ## Wild monsters (2026-12-22)
 - Not seen on a real phone yet; the battle was checked at phone sizes, sideways and upright, on a PC.
 - Balance comes from bots, which decide each turn whether to hunt from the same sums as the enemy AI. People who time the last hit will take more of the powers than the sims say.

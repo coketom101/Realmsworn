@@ -130,6 +130,8 @@ static func result_of(game, me) -> Dictionary:
 		line = "Won in round %d with %d Nexus health left." % [int(game.round_num), max(0, int(mine["nexus"]))]
 		if int(theirs["nexus"]) > 0:
 			line = "Won in round %d. The enemy's Nexus still stood at %d." % [int(game.round_num), int(theirs["nexus"])]
+		if str(game.mission.get("state", "")) == "won":   # a battle with a mission (src/engine/mission.gd)
+			line = "%s, in round %d." % [str(game.mission.get("won", "Mission done")), int(game.round_num)]
 	else:
 		line = "Fell in round %d. The enemy's Nexus had %d left." % [int(game.round_num), max(0, int(theirs["nexus"]))]
 	# feats the result screen shows as chips: a win without any damage to your Nexus is FLAWLESS
@@ -222,6 +224,8 @@ class ResultScreen extends Control:
 				UITheme.primary(b)
 			else:
 				UITheme.back(b)   # the quiet look of a way out (not the back gesture's button)
+				if a[0] == "WATCH AGAIN":
+					b.icon = null   # not a way out: no arrow pointing back
 				b.remove_meta("back")
 			b.text = str(a[0])
 			b.custom_minimum_size = Vector2(220 if a.size() > 2 and a[2] else 180, 50)

@@ -3,6 +3,7 @@ extends RefCounted
 # and result, totals for what is shown, and each run's recap (battles, best plays, powers, relics) one tap away.
 # The rules live in src/progression/run_history.gd and src/progression/run_recap.gd.
 const UITheme = preload("res://src/ui/ui_theme.gd")
+const RelicForge = preload("res://src/progression/relic_forge.gd")
 const RunRecords = preload("res://src/progression/run_records.gd")
 const RunHistory = preload("res://src/progression/run_history.gd")
 const StoryPage = preload("res://src/ui/story_page.gd")
@@ -221,7 +222,7 @@ func _recap(v, r):
 		for b in battles:
 			_battle_line(left, b)
 	var pieces = [["POWERS", r.get("powers", []).map(func(p): return [str(p.get("id", "")), str(p.get("name", p.get("id", ""))), "powers"])],
-		["RELICS", r.get("relics", []).map(func(id): return [str(id), str(ui.db.relics.get(id, {}).get("name", id)), "relics"])]]
+		["RELICS", r.get("relics", []).map(func(id): return [str(id), RelicForge.shown_name(ui.db, str(id)), "relics"])]]
 	for sec in pieces:
 		if sec[1].is_empty():
 			continue

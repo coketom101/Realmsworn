@@ -1,7 +1,11 @@
 extends Control
 # Placeholder-art UI. It reads engine state and sends actions; it never changes state itself.
+const DayNight = preload("res://src/adventure/day_night.gd")
 const CardDB = preload("res://src/engine/card_db.gd")
 const RunRecords = preload("res://src/progression/run_records.gd")
+const Expeditions = preload("res://src/progression/expeditions.gd")   # champions out on missions
+const Stronghold = preload("res://src/progression/stronghold.gd")   # your keep
+const RelicForge = preload("res://src/progression/relic_forge.gd")
 const Gilded = preload("res://src/adventure/gilded.gd")   # gilded cards and golden foes
 const Combat = preload("res://src/engine/combat.gd")
 const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
@@ -43,6 +47,8 @@ const ArtFolder = preload("res://src/content/art_folder.gd")
 const HudWidgets = preload("res://src/ui/hud_widgets.gd")
 const BossLines = preload("res://src/content/boss_lines.gd")
 const Grudges = preload("res://src/adventure/grudges.gd")
+const Bounties = preload("res://src/progression/bounties.gd")
+const BountyUI = preload("res://src/ui/bounty_ui.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
 const AdventureFeel = preload("res://src/ui/adventure_feel.gd")
 const SpeechBubble = preload("res://src/ui/speech_bubble.gd")
@@ -72,6 +78,7 @@ const TableMoments = preload("res://src/ui/table_moments.gd")
 const Motion = preload("res://src/ui/astral_motion.gd")
 const MULLIGAN_DIM = Color(1, 1, 1, 0.38)
 var mulligan_shown = -1   # battle_serial whose opening hand has risen in (once per battle)
+const InstantReplay = preload("res://src/ui/drama/instant_replay.gd")   # the best moment again after a win
 const BattleFx = preload("res://src/ui/battle_fx.gd")
 const MenuFx = preload("res://src/ui/menu_fx.gd")
 const BattleJuice = preload("res://src/ui/battle_juice.gd")
@@ -119,6 +126,7 @@ const UpdateService = preload("res://src/update/update_service.gd")
 const PrestigeBadge = preload("res://src/ui/prestige_badge.gd")
 const Seasons = preload("res://src/adventure/seasons.gd")
 const RunCode = preload("res://src/adventure/run_code.gd")
+const EncroachingDark = preload("res://src/progression/encroaching_dark.gd")
 const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
@@ -240,6 +248,7 @@ var content_problems = []
 var battle_config = {}    # last battle started outside an adventure, for "Play again"
 var battle_effect = ""    # the enemy effect of the adventure stop being fought ("" outside adventures)
 var battle_trial = ""     # the battle trial taken for this stop (AdventureRun.trial_for), "" when none
+var battle_night = ""     # a battle at night: its effect's id, or "night" (src/adventure/day_night.gd), "" by day
 var battle_portent = ""   # this battle's portent, a rule both sides play under (src/adventure/portents.gd), "" when none
 var battle_boss = ""      # the boss's name when this battle is a boss stop: it talks in a speech bubble (BossLines)
 var boss_region = ""      # its adventure's region, for bosses without lines of their own
@@ -573,12 +582,19 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 	_place_grudge()
 	run.set_portents(portents_on() if pending_code.is_empty() else bool(pending_code.get("portents", false)))   # portents (src/adventure/portents.gd); a shared run keeps the sharer's
 	run.set_living_ground(ground_on() if pending_code.is_empty() else bool(pending_code.get("living_ground", false)))   # lanes that burn, freeze or flood (src/adventure/living_ground.gd)
+	run.set_missions(missions_on() if pending_code.is_empty() else bool(pending_code.get("missions", false)))   # battles with a mission (src/adventure/missions.gd)
 	run.set_wild_monsters(monsters_on() if pending_code.is_empty() else bool(pending_code.get("wild_monsters", false)))   # a monster that attacks both sides (src/adventure/monsters.gd)
 	run.set_gilded(gilded_on() and pending_code.is_empty())   # gilded cards and golden foes (src/adventure/gilded.gd)
 	run.set_giants(giants_on() if pending_code.is_empty() else bool(pending_code.get("giants", false)))   # giant bosses (src/adventure/giants.gd)
+	run.set_day_night(night_on() if pending_code.is_empty() else bool(pending_code.get("day_night", false)))   # day and night (src/adventure/day_night.gd), once grudge foes and giants stand
 	run.set_rival(rival_on() if pending_code.is_empty() else bool(pending_code.get("rival", false)))   # the road rival (src/adventure/road_rival.gd); before the Hunter: a road has one of them
 	run.set_hunter(hunt_on() if pending_code.is_empty() else bool(pending_code.get("hunter", false)))   # the map Hunter (src/adventure/map_hunter.gd)
 	run.set_recruiting(recruits_on())   # beaten elites may join you (src/adventure/recruits.gd)
+	if profile.has("dark"):
+		dark_ui().at_start()   # the Encroaching Dark on this road, and the perks of the places you freed
+	Expeditions.recall(profile, str(run.state.get("champion_id", "")))   # out on an expedition: they come home to play
+	if bounties_on():   # fresh tracks of the monster you are after (src/progression/bounties.gd)
+		Bounties.mark(profile, run)
 	_pay_curses()
 	_stamp_run_code()
 	profile["adventures"]["started"] += 1
@@ -766,12 +782,19 @@ func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):
 	_place_grudge()
 	run.set_portents(portents_on() if pending_code.is_empty() else bool(pending_code.get("portents", false)))   # portents (src/adventure/portents.gd); a shared run keeps the sharer's
 	run.set_living_ground(ground_on() if pending_code.is_empty() else bool(pending_code.get("living_ground", false)))   # lanes that burn, freeze or flood (src/adventure/living_ground.gd)
+	run.set_missions(missions_on() if pending_code.is_empty() else bool(pending_code.get("missions", false)))   # battles with a mission (src/adventure/missions.gd)
 	run.set_wild_monsters(monsters_on() if pending_code.is_empty() else bool(pending_code.get("wild_monsters", false)))   # a monster that attacks both sides (src/adventure/monsters.gd)
 	run.set_gilded(gilded_on() and pending_code.is_empty())   # gilded cards and golden foes (src/adventure/gilded.gd)
 	run.set_giants(giants_on() if pending_code.is_empty() else bool(pending_code.get("giants", false)))   # giant bosses (src/adventure/giants.gd)
+	run.set_day_night(night_on() if pending_code.is_empty() else bool(pending_code.get("day_night", false)))   # day and night (src/adventure/day_night.gd), once grudge foes and giants stand
 	run.set_rival(rival_on() if pending_code.is_empty() else bool(pending_code.get("rival", false)))   # the road rival (src/adventure/road_rival.gd); before the Hunter: a road has one of them
 	run.set_hunter(hunt_on() if pending_code.is_empty() else bool(pending_code.get("hunter", false)))   # the map Hunter (src/adventure/map_hunter.gd)
 	run.set_recruiting(recruits_on())   # beaten elites may join you (src/adventure/recruits.gd)
+	if profile.has("dark"):
+		dark_ui().at_start()   # the Encroaching Dark on this road, and the perks of the places you freed
+	Expeditions.recall(profile, str(run.state.get("champion_id", "")))   # out on an expedition: they come home to play
+	if bounties_on():   # fresh tracks of the monster you are after (src/progression/bounties.gd)
+		Bounties.mark(profile, run)
 	_pay_curses()
 	_stamp_run_code()
 	modes.start_attempt(mode_id, local_now(), who)
@@ -869,6 +892,8 @@ func save_run():
 		if _run_clock_at > 0:
 			RunRecords.tick(run.state, now - _run_clock_at)
 		_run_clock_at = now
+		if Bounties.bank(profile, run.state):   # a clue found is yours at once, whatever happens to the run
+			saves.save(PROFILE, profile)
 		saves.save_run(PROFILE, run.state)
 
 # Shows whatever the run is waiting for.
@@ -883,6 +908,7 @@ func show_run():
 	match run.state["status"]:
 		"map":
 			adventure_ui.show_map()
+			BountyUI.over_map(self)   # a clue just found, or a new hunting tool to choose
 		"combat":
 			start_run_battle()
 		"reward":
@@ -989,6 +1015,7 @@ func start_run_battle():
 	battle_effect = str(cfg.get("node_effect", ""))
 	battle_trial = str(cfg.get("trial", ""))
 	battle_portent = str(cfg.get("portent", ""))
+	battle_night = str(cfg.get("night", ""))
 	_boss_setup()
 	encounter_id = ""
 	seed_used = run.state["combat"]["seed"]
@@ -1019,16 +1046,24 @@ func _run_intro(cfg: Dictionary) -> Dictionary:
 	if run.current_node() != null:
 		theirs["kind"] = "rival" if run.current_node().get("rival", false) else str(run.current_node().get("type", ""))   # a boss or elite comes in with painted smoke and sigils
 	if backgrounds != null:
-		theirs["picture"] = str(backgrounds.pick(backdrop_context()).get("path", ""))
+		theirs["picture"] = EncroachingDark.painting(run.state) if EncroachingDark.painting(run.state) != "" else str(backgrounds.pick(backdrop_context()).get("path", ""))
 	var giant = str(cfg["enemy"].get("giant", {}).get("id", ""))
 	if ArtFolder.find("giants", giant) != "":   # a giant fills its half by itself (src/adventure/giants.gd)
 		theirs.merge({"picture": ArtFolder.find("giants", giant), "kind": "giant", "alone": true}, true)
+	var beast = str(cfg.get("bounty", {}).get("monster", ""))   # a monster of the bounty board, the same way
+	if ArtFolder.find("bounties", beast) != "":
+		theirs.merge({"picture": ArtFolder.find("bounties", beast), "kind": "monster", "alone": true}, true)
 	var out = {"sides": [mine, theirs]}
 	var portent = db.ability_source(str(cfg.get("portent", ""))) if str(cfg.get("portent", "")) != "" else null
 	if portent != null:   # a rule both sides play under (src/adventure/portents.gd), named under the VS diamond
 		out["portent"] = {"name": str(portent.get("name", "")), "text": str(portent.get("text", "")).trim_prefix("Portent. ")}
+	var dark = db.ability_source(str(cfg["night"])) if cfg.has("night") else null
+	if dark != null:   # a battle at night (src/adventure/day_night.gd)
+		out["night"] = {"name": str(dark["name"]), "text": str(dark["text"]).trim_prefix("Enemy effect. ")}
 	if cfg.has("battlefield"):   # living ground (src/engine/battlefield.gd), named in the same place
 		out["battlefield"] = {"name": str(cfg["battlefield"]["name"]), "text": str(cfg["battlefield"]["text"])}
+	if cfg.has("mission"):   # another way to win it (src/adventure/missions.gd)
+		out["mission"] = {"name": str(cfg["mission"].get("name", "")), "short": str(cfg["mission"].get("short", ""))}
 	if cfg.has("monster"):   # a wild monster is on its way (src/engine/monster.gd)
 		out["monster"] = {"name": str(cfg["monster"]["name"]), "text": "It attacks both sides. Whoever lands the last hit takes its power."}
 	return out
@@ -1045,16 +1080,28 @@ func _on_battle_done():
 	if run.current_node() != null:   # the face the map showed for this stop, so the run's story shows the same foe
 		var face = AdventureFeel.enemy_face(db, run.current_node())
 		told["foe"] = db.base_of(face) if face != "" else told["foe"]
+	if battle_night != "":
+		told["night"] = true
+		var beast = Bounties.of_enemy(run.current_node().get("enemy"))
+		if not beast.is_empty():
+			told["pic"] = "bounty:" + str(beast["id"])
 	RunRecap.add_battle(run.state, told)
 	var flawless = flawless_gold() if game.winner == ME and int(game.players[ME].get("nexus_lost", 0)) == 0 and not game.fled else 0
 	if game.fled and typeof(run.state.get("combat")) == TYPE_DICTIONARY:
 		run.state["combat"]["fled"] = true   # a golden foe that got away pays no golden reward (src/adventure/gilded.gd)
+	if game.mission.get("state", "") == "won" and typeof(run.state.get("combat")) == TYPE_DICTIONARY:
+		run.state["combat"]["mission_gold"] = int(game.mission.get("gold", 0))   # src/adventure/missions.gd
+		run.state["combat"]["mission_kind"] = str(game.mission["kind"])
 	run.finish_combat(game.winner, game.base_nexus(ME), game.players[ME]["persist"], flawless)
+	var spoils = RelicForge.words(run.state.get("forge_drop", {}))   # a boss's materials (src/progression/relic_forge.gd)
+	run.state.erase("forge_drop")
 	if game.winner == ME and int(game.monster.get("by", -1)) == ME:   # a wild monster fell to you (src/engine/monster.gd)
 		RunStory.note(run.state, "monster", {"name": str(game.monster["name"]), "power": str(db.powers.get(game.monster["power"], {}).get("name", ""))},
 			"card:" + str(game.monster["card"]))
 	save_run()
 	show_run()
+	if spoils != "" and toasts != null:
+		toasts.say("The boss drops %s." % spoils)
 
 # Applies XP, relics and records once per finished run. The flag is saved with the run,
 # so quitting on the results screen and coming back does not apply them twice.
@@ -1081,12 +1128,20 @@ func _apply_run_result():
 	var settled = Grudges.settle(profile, run.state, local_now())   # a grudge beaten in this run (src/adventure/grudges.gd)
 	if not settled.is_empty():
 		run.state["result"]["grudge_settled"] = settled
+	var hunted = Bounties.settle(profile, run.state, local_now())   # a monster slain, or a hunt lost (src/progression/bounties.gd)
+	if not hunted.is_empty():
+		run.state["result"]["bounty"] = hunted
 	var duel = RoadRival.record(profile, run.state)   # who won against the rival on this road (src/adventure/road_rival.gd)
 	if not duel.is_empty():
 		run.state["result"]["rival"] = duel
 	var grudge = Grudges.record(profile, db, run.state, local_now()) if grudges_on() else {}
 	if not grudge.is_empty():
 		run.state["result"]["grudge"] = Grudges.summary(grudge)
+	if profile.has("dark"):
+		dark_ui().after_run()   # the Encroaching Dark: this road's place, then the world map
+	Expeditions.after_run(profile)   # everyone who is out comes nearer
+	run.state["result"]["stone"] = Stronghold.after_run(profile, run.state, bool(db.adventures.get(run.state.get("adventure", ""), {}).get("nightmare", false)),
+		bool(run.state["result"].get("dark", {}).get("freed", false)))
 	var g = goals.record_run(run.state, run.state["result"].get("levels", []).size(), local_now())
 	run.state["result"]["quests_done"] = g["quests_done"]
 	run.state["result"]["quests_near"] = g["quests_near"]
@@ -1132,8 +1187,8 @@ func play_again_plan() -> Dictionary:
 	if not db.champions.has(champ):
 		return {}
 	var mode_id = str(s.get("mode_id", ""))
-	if mode_id != "" and not db.modes.has(mode_id):
-		return {}
+	if mode_id != "" and (not db.modes.has(mode_id) or db.modes[mode_id].get("kind", "") == "hunt"):
+		return {}   # (a hunt starts from its poster)
 	if mode_id == "" and not db.adventures.has(str(s.get("adventure", ""))):
 		return {}
 	var second = str(s.get("second_champion", ""))
@@ -1183,6 +1238,7 @@ func start_config(enc, seed_value = -1):
 	battle_effect = ""
 	battle_trial = ""
 	battle_portent = ""
+	battle_night = ""
 	if seed_value < 0 and enc.has("puzzle_seed"):
 		seed_value = int(enc["puzzle_seed"])   # a puzzle always plays its own seed (Restart and TRY AGAIN too)
 	if seed_value < 0:
@@ -1340,6 +1396,13 @@ func map_fog_on() -> bool:
 		return false
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "map_fog"))
 
+# Battles with a mission (src/adventure/missions.gd, setting "missions"), on for new runs the way Portents are.
+var missions_live = null
+func missions_on() -> bool:
+	if not (owns_window() if missions_live == null else bool(missions_live)):
+		return false
+	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "missions"))
+
 # Portents (src/adventure/portents.gd, setting "portents"): like story events, only the real game (or a test/tool that
 # sets portents_live) turns them on for a new run, so runs that tests, tools and sims start stay as they were.
 var portents_live = null
@@ -1354,6 +1417,13 @@ func ground_on() -> bool:
 	if not (owns_window() if ground_live == null else bool(ground_live)):
 		return false
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "living_ground"))
+
+# Day and night on the road (src/adventure/day_night.gd, setting "day_night"): the same rule, for new runs.
+var night_live = null
+func night_on() -> bool:
+	if not (owns_window() if night_live == null else bool(night_live)):
+		return false
+	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "day_night"))
 
 # Wild monsters (src/adventure/monsters.gd, setting "wild_monsters"): the same rule, for new runs.
 var monsters_live = null
@@ -1370,6 +1440,12 @@ func gilded_on() -> bool:
 		return false
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "gilded"))
 
+# Treasure comes in a chest you crack open (drama/reward_chest.gd, setting battle_drama): only the real game, or a tool
+# that sets chest_live, so tools and tests find the rewards at once.
+var chest_live = null
+func chest_on() -> bool:
+	return BattleFx.Drama.on() and is_inside_tree() and effects_level() != "off" and (owns_window() if chest_live == null else bool(chest_live))
+
 func stories_on() -> bool:
 	if not (owns_window() if stories_live == null else bool(stories_live)):
 		return false
@@ -1385,12 +1461,40 @@ func hunt_on() -> bool:
 
 # Recruit your enemies (src/adventure/recruits.gd, setting recruit_elites): the same rule, for new runs. Nothing about it
 # is rolled, so a run started from a shared code follows your own setting.
+# Instant replay of a won battle's best moment (drama/instant_replay.gd): only the real game, or a tool that sets this.
+var replay_live = null
+var instant_replay = null   # the one playing now
+
+func replay_on() -> bool:
+	return is_inside_tree() and (owns_window() if replay_live == null else bool(replay_live)) and replay_mode() != "off"
+
+func replay_mode() -> String:
+	return str(SettingsModel.value(profile.get("settings", {}) if profile != null else {}, "instant_replay"))
+
+func watch_moment():
+	InstantReplay.start(self, Callable())
+
 var recruits_live = null
 
 func recruits_on() -> bool:
 	if not (owns_window() if recruits_live == null else bool(recruits_live)):
 		return false
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "recruit_elites"))
+
+# The Encroaching Dark (src/progression/encroaching_dark.gd, setting encroaching_dark): the same rule; it spreads, is fought
+# and shows only while it is on. Its look, story and hooks are src/ui/dark_ui.gd.
+var dark_live = null
+var _dark_ui = null
+
+func dark_on() -> bool:
+	if not (owns_window() if dark_live == null else bool(dark_live)):
+		return false
+	return profile != null and not profile.get("sandbox", false) and bool(SettingsModel.value(profile.get("settings", {}), "encroaching_dark"))
+
+func dark_ui():
+	if _dark_ui == null:
+		_dark_ui = load("res://src/ui/dark_ui.gd").new(self)
+	return _dark_ui
 
 # Giant bosses (src/adventure/giants.gd, setting giant_bosses): the same rule, for new runs.
 var giants_live = null
@@ -1460,6 +1564,13 @@ func timed_fight(action, then: Callable) -> bool:
 
 func can_time_fight() -> bool:
 	return game != null and game.players[ME].has("timing") and _paced() and not watching and tutorial == null and timing_on()
+
+# Monster bounties (src/progression/bounties.gd, setting "monster_bounties"): the board and the tracks in new runs.
+var bounties_live = null
+func bounties_on() -> bool:
+	if not (owns_window() if bounties_live == null else bool(bounties_live)):
+		return false
+	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "monster_bounties"))
 
 # Grudge foes (src/adventure/grudges.gd, setting "grudge_foes"): the elite or boss that ended a run comes back in a
 # later one. Like story events, only the real game (or a test/tool that sets grudges_live) records and places them.
@@ -1589,6 +1700,11 @@ func apply_settings():
 	BattleFx.Painted.quality = ("light" if TouchInput.is_phone() else "full") if painted == "auto" else painted
 	if UITheme.reduced_motion and BattleFx.Painted.quality == "full":
 		BattleFx.Painted.quality = "light"   # no bent-air rings or burning cards
+	var drama = SettingsModel.value(settings, "battle_drama")
+	BattleFx.Drama.level = ("light" if TouchInput.is_phone() else "full") if drama == "auto" else drama
+	if UITheme.reduced_motion:
+		BattleFx.Drama.level = "off"   # nothing hops, leans or shakes
+	BattleFx.Camera.on = BattleFx.shake   # (both move the whole screen)
 	CardShine.still = UITheme.reduced_motion
 	PetSprites.on = SettingsModel.value(settings, "painted_pets")
 	var ui_scale = SettingsModel.ui_text_scale(settings)
@@ -2142,9 +2258,11 @@ func _advance():
 		break
 	skip_pending = false
 	var won_run_battle = false
+	var won_now = false
 	if game.phase == "over" and not recorded:
 		recorded = true
-		won_run_battle = run != null and game.winner == ME and not watching
+		won_now = game.winner == ME and not watching
+		won_run_battle = run != null and won_now
 		if battle_config.has("puzzle"):
 			Puzzles.note_try(profile, battle_config["puzzle"], game.winner == ME)
 			saves.save(PROFILE, profile)
@@ -2176,6 +2294,12 @@ func _advance():
 		get_tree().create_timer(max(AnswerWindow.ANSWER_PAUSE / battle_speed(), fx_left() + READ_BEAT / battle_speed())).timeout.connect(_after_block_pause.bind(game, answer_pause_step))
 	if won_run_battle:
 		_queue_auto_continue()
+	if won_now and (run == null or not auto_continue_on()) and InstantReplay.offered(self):
+		get_tree().create_timer(auto_continue_delay()).timeout.connect(_replay_moment.bind(battle_serial))   # then back to the victory screen
+
+func _replay_moment(serial):
+	if serial == battle_serial and InstantReplay.wanted(self):
+		watch_moment()
 
 # When the enemy blocks your attack and Auto pass would resolve the fight at once, the blockers first stand in the
 # lanes across from your attackers for BLOCK_PAUSE seconds (shorter at a higher battle speed), so a block is never
@@ -2242,6 +2366,8 @@ func _queue_auto_continue():
 func _auto_continue(serial):
 	if serial != battle_serial or screen != "combat" or run == null or game == null or game.phase != "over" or game.winner != ME:
 		return
+	if InstantReplay.wanted(self) and InstantReplay.start(self, _on_battle_done):
+		return   # the best moment once more, then on (any tap skips it)
 	_on_battle_done()
 
 # ---------- playback: speed, skip, effects, sound ----------
@@ -2813,6 +2939,11 @@ func sfx(name):
 	if sound != null:
 		sound.play(name)
 
+# The same, higher or lower (footsteps on the map, relics that click).
+func sound_at(name, pitch: float):
+	if sound != null:
+		sound.play(name, pitch)
+
 # ---------- music ----------
 # Screens ask for music whenever they redraw; the check runs once at the end of the frame, after the screen has
 # set ui.screen and the run status. The same moment (key) never restarts its track.
@@ -2826,7 +2957,9 @@ func update_music():
 	_music_queued = false
 	if music == null or music_lib == null:
 		return
+	fight_music.mix(music, fight_music.mood(fight_music.read(game, ME)) if screen == "combat" and game != null and instant_replay == null else {"mood": "off", "k": 1.0})
 	var req = music_request()
+	music.set_shade(in_the_dark())
 	if req["key"] == music.current_key or (not music.pending.is_empty() and music.pending["key"] == req["key"]):
 		return
 	music.request(req["key"], music_lib.track_for(req["ctx"]), req["wait"])
@@ -2846,6 +2979,7 @@ func update_backdrop():
 	if backdrop == null or backgrounds == null:
 		return
 	backdrop.animate = is_inside_tree() and effects_level() != "off"
+	backdrop.set_night(battle_night != "" if screen == "combat" else (screen == "adventure" and run != null and DayNight.now(run)))
 	var on = profile == null or profile.get("settings", {}).get("backgrounds", true)
 	# the adventure choice shows the chosen leg's or adventure's own picture (src/ui/adventure_picker.gd)
 	var own = backdrop_picture if screen == "choose_adventure" else ""
@@ -2856,11 +2990,13 @@ func update_backdrop():
 			background.set_mood("nebula")
 		var giant = game.players[FOE].get("giant", {})   # a giant boss stands there itself (src/ui/giant_ui.gd)
 		var its_art = ArtFolder.find("giants", giant["id"]) if not giant.is_empty() and not UITheme.upright else ""
+		if its_art == "" and not UITheme.upright and not BountyUI.in_battle(self).is_empty():   # or the monster you hunt
+			its_art = BountyUI.art(BountyUI.in_battle(self)["id"])
 		backdrop.set_mood("giant" if its_art != "" else "battle")
 		if its_art != "":
 			backdrop.show_picture(its_art)
 			return
-		backdrop.show_picture(backgrounds.pick(backdrop_context()).get("path", "") if on else "", BATTLE_PAINTING_W)
+		backdrop.show_picture(run_painting() if on else "", BATTLE_PAINTING_W)
 		return
 	if screen == "constellation":
 		# the constellation hangs in astralab's night sky: a nebula, no painting (Realmsworn 2.0)
@@ -2880,7 +3016,15 @@ func update_backdrop():
 			background.set_mood("page")
 		backdrop.show_picture("")
 		return
-	backdrop.show_picture((own if own != "" else backgrounds.pick(backdrop_context()).get("path", "")) if on else "")
+	backdrop.show_picture((own if own != "" else run_painting()) if on else "")
+
+# The painting behind the page or battle: a road the Dark holds shows its place as the Dark left it (art kind "dark").
+func run_painting() -> String:
+	if run != null and screen in ["combat", "adventure"]:
+		var its = EncroachingDark.painting(run.state)
+		if its != "":
+			return its
+	return str(backgrounds.pick(backdrop_context()).get("path", ""))
 
 const BATTLE_PAINTING_W = 960   # the battle's painting is dimmed and mostly under the table: half size saves video memory
 # The night sky stops drawing while an opaque painting covers it (Backdrop.behind / refresh_cover, every screen;
@@ -2916,6 +3060,22 @@ func _battle_region() -> String:
 					return r
 	return ""
 
+# Whose land the battle stands in, as its painting has it: its adventure's region, else _battle_region(). Kept for the
+# battle, because the cards it is read from come and go.
+var _land = {}
+func battle_land() -> String:
+	if _land.get("battle", -1) != battle_serial:
+		var adv = run.adventure() if run != null and run.state.get("status", "") == "combat" else {}
+		var r = str(adv.get("region", ""))
+		_land = {"battle": battle_serial, "region": backgrounds.region_key(r if r != "" else _battle_region()) if backgrounds != null else ""}
+	return _land["region"]
+
+# On a road the Dark holds (or looking at one on the world map) every tune sounds lower and far away.
+func in_the_dark() -> bool:
+	if screen in ["combat", "adventure"]:
+		return run != null and run.state.get("status", "") != "won" and EncroachingDark.painting(run.state) != ""
+	return screen == "world_map" and _dark_ui != null and _dark_ui.looking_at_dark()
+
 # What should play now: {key, ctx (for MusicLibrary.track_for), wait (true: let a stinger finish first)}.
 # Once a victory/defeat stinger has ended on a screen that stays (a battle's result, a finished run), the map or
 # menu music comes back instead of silence.
@@ -2931,14 +3091,16 @@ func _music_moment() -> Dictionary:
 	var adv = run.adventure() if run != null else {}
 	var aid = str(adv.get("id", run.state.get("adventure", "") if run != null else ""))
 	if screen == "combat" and game != null:
-		if game.phase == "over":
-			var slot = "victory" if game.winner == ME else "defeat"
+		if game.phase == "over" or instant_replay != null:   # (the victory plays on through a replay)
+			var slot = "victory" if game.winner == ME or instant_replay != null else "defeat"
 			return {"key": "%s:%d" % [slot, battle_serial], "ctx": {"slot": slot, "adventure": adv}, "wait": false}
 		var ctx = {"slot": "battle", "adventure": adv}
 		if run != null and run.state.get("status", "") == "combat":
 			var node = run.current_node()
 			ctx["node"] = node
 			ctx["slot"] = MusicLibrary.battle_slot(adv, node)
+			if ctx["slot"] == "battle" and EncroachingDark.painting(run.state) != "":
+				ctx["slot"] = "boss"   # the land's own boss music for every battle the Dark watches
 			if girlfriend_on():   # softer music: the map's tune for battles (bosses keep theirs)
 				ctx["slot"] = GirlfriendMode.soft_slot(ctx["slot"])
 		else:
@@ -3005,8 +3167,10 @@ func _clear_screen():
 	# Letter sheets of sizes the old screens used (memory, ui_theme.gd). Not on a battle's own redraws: the battle
 	# uses more sizes than the limit, so every move threw away every letter and the next frame drew them all again
 	# (about 30 ms on a PC, the biggest part of each redraw's hitch; 2026-12-12 game feel round 12).
-	if font_trim_due():
-		UITheme.trim_font_cache()
+	if font_trim_due() and UITheme.trim_font_cache():
+		# what stays while the page changes (the VS picture, the menu bar, notices, a page fading out) has drawn its
+		# letters from the old sheets: without a new drawing they turn into white boxes (seen on the VS names, 2026-12-22)
+		propagate_call("queue_redraw")
 	_fade_in.call_deferred()
 	if upright_widen != 0 and screen != _widen_screen:
 		upright_widen = 0   # a new screen starts on the upright canvas again
@@ -3188,6 +3352,7 @@ var unit_widgets = {}   # uid -> CardWidget on the board now
 var nexus_widgets = [null, null]
 var ult_widgets = [null, null]   # the Ultimate buttons (src/ui/ultimate_ui.gd)
 var hero_widgets = [null, null]   # both heroes' paintings (hero_panel.gd)
+var mission_widget = null          # the mission's strip (src/ui/mission_ui.gd), null in a battle without one
 var guard_widgets = [null, null]   # a boss's guard bar (src/ui/guard_ui.gd)
 var monster_widget = null   # a wild monster's plate (src/ui/monster_ui.gd)
 var giant_widgets = {}   # a giant boss's painting and plates (src/ui/giant_ui.gd)
@@ -3198,6 +3363,8 @@ var fx_before = {}      # BattleFx.snapshot at the previous render
 var result_banner = null  # the VICTORY/DEFEAT words while a battle is over (the finishing blow holds them back)
 var danger_edges = null   # the red heartbeat at the screen edges while your Nexus is low (BattleJuice.Danger)
 var fx_seen = 0         # how much of game.fx the last render has shown
+var table_node = null   # the battle table (battle_table.gd), which carries the fight's marks (drama/board_scars.gd)
+var fight_music = BattleFx.FightMusic.new()   # the battle track follows the fight (drama/battle_music.gd)
 var fx_game = null      # the battle fx_seen belongs to
 var last_fx_plan = []   # the animation steps of the latest render (tests read it)
 var aim = null          # AimLayer: targeting arrow and drag-to-play

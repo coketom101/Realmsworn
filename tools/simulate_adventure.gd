@@ -34,14 +34,23 @@ extends SceneTree
 # last stand and "last stands N won M in R runs" at the end; might= and draw= try its numbers.
 # "ground" turns living battlefields on (the game's default setting; src/adventure/living_ground.gd). ground_chance=100
 # puts them in every battle, which shows their effect clearly; ground_nexus=, ground_power= try LivingGround.EASE.
+# "night" turns day and night on (the game's default setting; src/adventure/day_night.gd). night_nexus= and
+# night_power= try what a night battle adds to the enemy, night_foes= the percent of its stops with a night foe.
 # "monsters" turns wild monsters on (the game's default setting; src/adventure/monsters.gd). monsters_chance=100 puts one in
 # every battle and elite that has no other special rule. Prints "monster <id> met N won W player P
 # enemy E": battles, battles won, slain by you, slain by the enemy.
 # "portents" turns Portents on (the game's default setting; src/adventure/portents.gd).
+# "missions" turns battles with a mission on (the game's default setting; src/adventure/missions.gd); missions=hold|
+# escort|ritual|gate|mix gives every normal and elite battle one (mix = by stop). With either, each of those battles
+# prints "MISSION <kind or -> <stop type> <rounds> <won> <done|lost|open>" (tools/balance_sweep.py adds them up).
 # grudge=elite|boss|home[:wins] puts a grudge foe (src/adventure/grudges.gd) on every map: an elite or the final boss of
 # this road that ended `wins` runs before (default 1), holding an epic universal power for each win (at most two). It
 # stands in for a normal battle, as on another road; home = the final boss itself carries the grudge. Its battles count
 # as stop type "grudge" in the "rounds" and "lost kind" lines, so they compare with the normal elites and bosses.
+# "live" plays with everything the real game has on by default (LIVE: add a new feature there): Ultimates, Chains, Portents,
+# the Hunter, giant bosses, recruited elites, card fusion, perfect timing, day and night, wild monsters, stories, gilded cards and golden foes ("gilded"
+# alone turns just those on), Deck Bonds, and a grudge foe (an elite that won once) in half of the runs. Use it for every
+# "how hard is the game now" question (tools/balance_recheck.py); leave it out to compare one feature with none.
 # "spread" gives every champion its own run seeds (maps, foes and rolls differ per champion; see run_seed).
 # route=safe|greedy|smart walks the map by stop type instead of at random (does the route matter?).
 # "variety" prints per stop type how many battles were against an enemy (foe or enemy deck) already met earlier in the
@@ -61,9 +70,16 @@ extends SceneTree
 # "rival" turns road rivals on (src/adventure/road_rival.gd, the game's default setting: about half of the roads of 2
 # stars and more; with "hunter" too, a road has one of them). rival=all puts one on every
 # road, rival=race also always goes to the stop the rival wants. The duel counts as stop type "rival".
+# base:mode_hunt plays bounty hunts (src/progression/bounties.gd), another monster every run (bounty_only=<id>: just that
+# one): tool=right (default) brings the tool it fears, tool=wrong a wrong one and the right one to the lair, tool=never
+# only wrong ones; rank=N a monster slain N times before. Prints "bounty <id> met N won W lair L" (hunts, slain, lairs reached).
 # "engage" prints, per stop type, how close battles came (your Nexus low point as a share of the start, battles that
 # took you under half or a quarter, gross Nexus damage taken) and how many real choices you had (priority steps with
 # two or more different cards to play); tools/engagement_check.py reads these lines.
+# "dark=0|1|2" plays the road as the Encroaching Dark holds it at Dusk, Night or Midnight (src/progression/encroaching_dark.gd;
+# its curses change with the seed, or dark_curse=<power id> after it for just that one). "dawn=1|2" gives each champion the perk of its own land at that rank.
+# "keep=1..5" plays with every room of the stronghold (src/progression/stronghold.gd) at that level.
+const EncroachingDark = preload("res://src/progression/encroaching_dark.gd")
 const CampFusion = preload("res://src/adventure/camp_fusion.gd")
 const CardDB = preload("res://src/engine/card_db.gd")
 const Combat = preload("res://src/engine/combat.gd")
@@ -77,6 +93,7 @@ const RunExtras = preload("res://src/adventure/run_extras.gd")
 const DeckBonds = preload("res://src/content/deck_bonds.gd")
 const Ascent = preload("res://src/adventure/ascent.gd")
 const Grudges = preload("res://src/adventure/grudges.gd")
+const Bounties = preload("res://src/progression/bounties.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
 const Heroics = preload("res://src/engine/heroics.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
@@ -84,6 +101,20 @@ const Giants = preload("res://src/adventure/giants.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
 const LivingGround = preload("res://src/adventure/living_ground.gd")
 const Monsters = preload("res://src/adventure/monsters.gd")
+const DayNight = preload("res://src/adventure/day_night.gd")
+
+func _go_dark(run, level, run_seed):
+	var pool = EncroachingDark.data()["curses"]
+	var at = int(run_seed) % pool.size()
+	var age = level * EncroachingDark.num("deepen_every")
+	var profile = {"dark": {"chapter": 1, "runs": 1, "rest": 0, "held": {"frostmere": {"wins": 0, "age": age, "curses": [pool[at], pool[(at + 3) % pool.size()]]}}}}
+	run.state["dark"] = EncroachingDark.terms(run.db, profile, "frostmere")
+
+func _add_dawn(run, rank):
+	var freed = {}
+	for p in EncroachingDark.all_places():
+		freed[p["id"]] = {"times": rank, "rank": rank, "until": 0}
+	run.state["lasting"] = EncroachingDark.perks_of(run.db, {"dark": {"freed": freed}}, [str(run.state.get("champion_id", ""))])
 
 # The taps of a simulated player for the fight about to start: seeded by the battle, so sweeps repeat exactly.
 func _taps(g, args) -> Array:
@@ -97,8 +128,15 @@ func _taps(g, args) -> Array:
 		var roll = hand.randi_range(0, 99)
 		return 2 if roll < odds[0] else 1 if roll < odds[0] + odds[1] else 0)
 
+# What "live" stands for (the grudge foe is added per run, _add_grudge).
+const LIVE = ["heroics", "portents", "rival", "hunter", "stories", "gilded", "ground", "bonds", "giants", "recruit", "fuse", "timing", "laststand", "missions", "night", "monsters"]
+
 func _initialize():
 	var args = OS.get_cmdline_user_args()
+	if args.has("live"):
+		for f in LIVE:
+			if not args.has(f):
+				args.append(f)
 	var runs = int(args[0]) if args.size() > 0 else 20
 	var db = CardDB.new()
 	db.load_pack("res://content/base")
@@ -242,6 +280,7 @@ func _initialize():
 	var fast_wins = {}
 	var lost_battles = 0
 	var trials_taken = 0
+	var bounty_stats = {}  # monster id -> [hunts, slain, lairs reached]
 	var giant_stats = {}   # giant id -> [met, won, parts broken]
 	var monster_stats = {}   # monster id -> [met, battles won, slain by you, slain by the enemy]
 	var lost_kinds = {}   # stop type -> battles lost there
@@ -273,6 +312,8 @@ func _initialize():
 			# can't decide a whole sweep; without it every champion plays the same seeds 1..runs, as before.
 			if args.has("spread"):
 				run_seed = seed_value + 100 * (abs(hash(str(deck))) % 1000000)
+			if mode_id == Bounties.mode_id():
+				_bounty(profile, args, abs(hash(str(deck))) + seed_value)
 			if mode_id != "":
 				var built = modes.build(mode_id, 1796342400 + seed_value * 86400, seed_value)
 				target = built["adventure"]
@@ -295,6 +336,10 @@ func _initialize():
 			if db.champions.has(deck) and (level > 1 or args.has("level=1") or args.has("stars") or star_cap >= 0):
 				prog.record(deck)["xp"] = prog.total_xp_for_level(deck, level)
 				bonuses = prog.start_bonuses(deck)
+			for a in args:
+				if a.begins_with("keep=") and db.champions.has(deck):   # a stronghold with every room at this level
+					profile["stronghold"] = {"rooms": {"forge": int(a.substr(5)), "library": int(a.substr(5)), "war_room": int(a.substr(5))}}
+					bonuses = prog.start_bonuses(deck)
 			if mode_id != "" and db.champions.has(deck) and not modes.fixed_progress(mode_id).is_empty():
 				bonuses = prog.start_bonuses(deck, modes.fixed_progress(mode_id))
 			for a in args:
@@ -351,6 +396,16 @@ func _initialize():
 					for k in LivingGround.EASE:
 						if a.begins_with("ground_%s=" % k):
 							LivingGround.EASE[k] = int(a.get_slice("=", 1))
+			if args.has("missions"):
+				run.set_missions(true)
+			for a in args:
+				if a.begins_with("missions="):
+					run.set_missions(true)
+					_give_missions(run, a.substr(9))
+			if args.has("gilded"):
+				run.set_gilded(true)   # gilded cards and golden foes (src/adventure/gilded.gd)
+			if args.has("live") and ("%d|sim_live" % int(run.state.get("seed", 0))).md5_text().substr(0, 7).hex_to_int() % 2 == 0:
+				_add_grudge(run, "elite")   # a grudge foe comes back in about half of the runs that can meet one
 			if args.has("monsters"):
 				run.set_wild_monsters(true)   # a monster that attacks both sides (src/adventure/monsters.gd)
 				for a in args:
@@ -365,6 +420,16 @@ func _initialize():
 				if args.has("giants=sure"):
 					run.state["giants"] = true
 					Giants.place(run, true)
+			if args.has("night"):
+				for a in args:
+					for k in ["nexus", "power"]:
+						if a.begins_with("night_%s=" % k):
+							for row in DayNight.HARDER:
+								DayNight.HARDER[row][k] = int(a.get_slice("=", 1))
+					if a.begins_with("night_foes="):
+						for t in DayNight.FOE_CHANCE:
+							DayNight.FOE_CHANCE[t] = int(a.get_slice("=", 1))
+				run.set_day_night(true)   # day and night (src/adventure/day_night.gd)
 			if args.has("rival"):
 				run.set_rival(true)   # the road rival (src/adventure/road_rival.gd)
 			elif (args.has("rival=all") or args.has("rival=race")) and RoadRival.fits(run):
@@ -380,11 +445,22 @@ func _initialize():
 			run.state["enemy_strength"] = enemy_strength
 			if not dials.is_empty():
 				run.state["power_dials"] = dials
+			for a in args:
+				if a.begins_with("dark="):   # a road the Encroaching Dark holds
+					_go_dark(run, int(a.substr(5)), run_seed)
+				elif a.begins_with("dark_curse=") and run.state.has("dark"):   # after dark=: just this curse
+					run.state["dark"]["curses"] = [a.substr(11)]
+				elif a.begins_with("dawn="):   # with the dawn perk of the champion's own land, at this rank
+					_add_dawn(run, int(a.substr(5)))
 			var guard = 0
 			while not run.is_over() and guard < (400 if kind == "endless" else 200):
 				guard += 1
 				match run.state["status"]:
 					"map":
+						if bool(run.state.get("bounty_hunt", {}).get("pick", false)):   # the tool did not work: another one for the lair
+							var pack = Bounties.pack_tools(run.state["bounty_hunt"])
+							var weak = run.state["bounty_hunt"]["weak"]
+							Bounties.choose_tool(run, weak if not args.has("tool=never") else pack.filter(func(t): return t != weak)[0])
 						var opts = run.available_nodes()
 						var hidden = opts.filter(func(id): return run.node(id).has("secret"))
 						var pick = opts[0] if opts.size() == 1 else ""
@@ -415,8 +491,9 @@ func _initialize():
 							for a in args:   # try numbers: heroics_nexus=<percent>, heroics_power=<percent> (AdventureRun.HEROICS_ANSWER)
 								for k in ["nexus", "power"]:
 									if a.begins_with("heroics_%s=" % k):
-										for row in AdventureRun.HEROICS_ANSWER.values():
-											row[k] = int(a.get_slice("=", 1))
+										for setting in AdventureRun.HEROICS_ANSWER.values():
+											for row in setting.values():
+												row[k] = int(a.get_slice("=", 1))
 						if args.has("laststand"):
 							for a in args:
 								for k in ["might", "draw"]:
@@ -504,6 +581,11 @@ func _initialize():
 								break
 						if args.has("guardlog") and g.players[1].has("guard"):   # GUARD <mid|final> <breaks> <rounds> <won>: how often bosses are broken
 							print("GUARD %s %d %d %d" % ["mid" if run.is_midboss(run.current_node()) else "final", int(g.players[1]["guard"]["breaks"]), g.round_num, 1 if g.winner == 0 else 0])
+						if run.state.has("missions") and run.current_node()["type"] in ["encounter", "elite"]:
+							print("MISSION %s %s %d %d %s" % [g.mission.get("kind", "-"), run.current_node()["type"], g.round_num, 1 if g.winner == 0 else 0, g.mission.get("state", "-")])
+						if g.mission.get("state", "") == "won":
+							run.state["combat"]["mission_gold"] = int(g.mission.get("gold", 0))
+							run.state["combat"]["mission_kind"] = str(g.mission["kind"])
 						if args.has("engage"):
 							var now_end = int(g.players[0]["nexus"])
 							hit_taken += max(0, last_nexus - now_end)
@@ -694,6 +776,10 @@ func _initialize():
 						if args.has("offerlog"):
 							print("EVENT %s %d %s pick %d of %d" % [deck, seed_value, str(run.current_event().get("id", "?")), pick, run.event_options().size()])
 						run.pick_event(pick)
+			if Bounties.is_hunt(run):
+				var h = Bounties.hunt(run)
+				var bs = bounty_stats.get(h["monster"], [0, 0, 0])
+				bounty_stats[h["monster"]] = [bs[0] + 1, bs[1] + int(h["slain"]), bs[2] + int(run.state["node"] == run.adventure()["nodes"].back()["id"])]
 			floors += int(run.state.get("floor", 1))
 			if args.has("bonds"):
 				for e in DeckBonds.progress(db, run.state["deck"]):
@@ -728,6 +814,8 @@ func _initialize():
 		print("%s%s%s: won %d/%d%s, average Nexus left on wins %.1f, losses at %s" % [deck, ("" if power == "" else " [%s]" % db.power_levels[power]["name"]), ("" if level <= 1 else " (level %d)" % level) + (" (all stars)" if args.has("stars") else "") + ("" if star_cap < 0 else " (%d stars)" % star_cap), won, runs, (" (secret bosses beaten %d)" % secret_wins) if secret_wins > 0 else "", float(nexus_total) / max(1, won), str(ends)] + ("" if mode_id != "base:mode_endless" else "  average floor %.1f" % (float(floors) / runs)))
 	for vk in variety:
 		print("%s battles %d repeats %d personalities %s" % [vk, variety[vk][0], variety[vk][1], JSON.stringify(variety[vk][2])])
+	for bk in bounty_stats:
+		print("bounty %s met %d won %d lair %d" % [bk, bounty_stats[bk][0], bounty_stats[bk][1], bounty_stats[bk][2]])
 	for gk in giant_stats:
 		print("giant %s met %d won %d parts %d" % [gk, giant_stats[gk][0], giant_stats[gk][1], giant_stats[gk][2]])
 	for mk in monster_stats:
@@ -842,6 +930,16 @@ func _kind_of(n) -> String:
 	return "grudge" if n.has("grudge") else ("rival" if n.get("rival", false) else ("giant" if n.get("enemy", {}).has("giant") else str(n.get("type", "?"))))
 
 # grudge=elite|boss|home[:wins]: one of this road's own elites (or its final boss) comes back as a grudge foe.
+# missions=<kind|mix>: every normal and elite battle of the map gets that mission (mix: a different one per stop).
+func _give_missions(run, kind: String):
+	var kinds = ["hold", "escort", "ritual", "gate"]
+	var nodes = run.adventure()["nodes"].duplicate(true)
+	for i in range(nodes.size()):
+		var n = nodes[i]
+		if str(n["type"]) in ["encounter", "elite"] and typeof(n.get("enemy")) == TYPE_DICTIONARY:
+			n["enemy"]["mission"] = kinds[("%d|%s" % [int(run.state.get("seed", 0)), n["id"]]).md5_text().substr(0, 6).hex_to_int() % kinds.size()] if kind == "mix" else kind
+	run.state["map_nodes"] = nodes
+
 func _add_grudge(run, spec: String):
 	var home = spec.begins_with("home")
 	var kind = "boss" if home else spec.get_slice(":", 0)
@@ -867,3 +965,19 @@ func _add_grudge(run, spec: String):
 	for i in range(min(wins, Grudges.MAX_STOLEN)):
 		g["stolen"].append(pool[abs(hash("%d|sim_stolen|%d" % [salt, i])) % pool.size()])
 	Grudges.place(run, g, "")
+
+# A bounty hunt (base:mode_hunt): puts a monster on the board with two clues and packs the tool for it.
+func _bounty(profile, args, n):
+	var all = Bounties.data()["monsters"].map(func(m): return m["id"])
+	var right = not (args.has("tool=wrong") or args.has("tool=never"))
+	var id = all[n % all.size()]
+	var rank = 0
+	for a in args:
+		if a.begins_with("bounty_only="):
+			id = a.get_slice("=", 1)
+		if a.begins_with("rank="):
+			rank = int(a.get_slice("=", 1))
+	profile["adventures"]["won"] = 10
+	profile["bounties"] = {"seed": n * 7 + 1, "board": [id], "slain": {id: rank}, "cases": {id: {"clues": 2, "tried": [], "fails": 0, "seen": 2}}}
+	var weak = Bounties.weakness(profile, id)
+	Bounties.prepare(profile, id, weak if right else Bounties.tools_left(profile, id).filter(func(t): return t != weak)[0])

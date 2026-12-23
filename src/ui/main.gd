@@ -1736,6 +1736,7 @@ func apply_settings():
 	CardShine.level = SettingsModel.value(settings, "card_motion")
 	CardWidget.art_cache_limit = CardWidget.PHONE_ART_CACHE if TouchInput.is_phone() else CardWidget.PC_ART_CACHE
 	CardWidget.art_cache_mb = CardWidget.PHONE_ART_CACHE_MB if TouchInput.is_phone() else CardWidget.PC_ART_CACHE_MB
+	UITheme.sheet_limit = UITheme.PHONE_FONT_SIZE_CACHE_LIMIT if TouchInput.is_phone() else UITheme.FONT_SIZE_CACHE_LIMIT
 	BattleFx.Painted.cache_mb = BattleFx.Painted.PHONE_CACHE_MB if TouchInput.is_phone() else BattleFx.Painted.PC_CACHE_MB
 	var painted = SettingsModel.value(settings, "painted_fx")
 	BattleFx.Painted.quality = ("light" if TouchInput.is_phone() else "full") if painted == "auto" else painted

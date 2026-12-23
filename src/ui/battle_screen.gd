@@ -1584,7 +1584,7 @@ func _giant(table_glass, layout):
 		var beast = BountyUI.in_battle(ui)   # a monster of the bounty board stands there too
 		if not beast.is_empty():
 			table_glass.clear = true
-			var den = BountyUI.Beast.new().setup_beast(ui, beast["id"])
+			var den = BountyUI.beast(ui, beast["id"])
 			ui.screen_root.add_child(den)
 			ui.screen_root.move_child(den, 0)
 		return

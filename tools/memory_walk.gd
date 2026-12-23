@@ -134,7 +134,8 @@ func census():
 	print("census: card art cache ", tex_mb(CardWidget._art), "  pack pictures ", tex_mb(CardWidget._textures))
 	print("census: painted effects ", tex_mb(load("res://src/ui/vfx/painted_fx.gd")._tex))
 	print("census: pet sheets ", tex_mb(load("res://src/ui/pet_sprites.gd")._sheets), "  region icons ", tex_mb(load("res://src/ui/region_icon.gd")._textures))
-	for name in ["base", "symbols"]:
+	print("census: card frames ", tex_mb(load("res://src/ui/card_frame.gd")._textures), "  map land ", tex_mb(load("res://src/ui/map_land.gd")._kept))
+	for name in ["base", "ui_base_400", "ui_base_500", "ui_base_600", "ui_base_700", "symbols"]:
 		var ff = load("res://src/ui/ui_theme.gd")._fonts.get(name)
 		if ff is FontFile:
 			print("census: font %s %s" % [name, font_mb(ff)])

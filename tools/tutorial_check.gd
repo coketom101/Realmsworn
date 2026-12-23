@@ -32,6 +32,7 @@ var attack_round = -1
 var tapped_attackers = {}  # units tapped into this round's attack (a Challenger's second tap would take it out)
 var tour_steps = 0
 var stops_done = 0
+var ring_waits = 0         # looks at a map page whose ring has not found its stop yet
 var shot_names = {}
 var pending = ""           # a second tap that must follow ("target", "ring", "block_attacker")
 var pending_uid = -1
@@ -213,6 +214,11 @@ func _guided_tick():
 				return
 			var ring = find("GuidePoint")
 			var target = ring.targets()[0] if ring != null and not ring.targets().is_empty() else null
+			if target == null and ring_waits < 2:   # the page has only just been drawn: the ring finds its stop a moment later
+				ring_waits += 1
+				later(15)
+				return
+			ring_waits = 0
 			check(target != null, "the guide rings a stop on the map (%s)" % ui.run.state.get("position", "start"))
 			if target == null:
 				var open = ui.run.available_nodes()
@@ -459,7 +465,8 @@ func _tour_tick():
 	var ring = find("PageTourRing")
 	var ok = ring != null and ring.visible and screen_rect().grow(2).encloses(ring.get_global_rect())
 	check(ok, "tour ring around %s is on screen" % s.get("target", ""))
-	if ok and box != null:
+	# a step about the whole page has nothing to keep clear of the box
+	if ok and box != null and ring.get_global_rect().get_area() < screen_rect().get_area() * 0.5:
 		var overlap = box.get_global_rect().intersection(ring.get_global_rect().grow(-10))
 		check(overlap.get_area() < box.get_global_rect().get_area() * 0.6, "the tour box leaves %s in sight" % s.get("target", ""))
 	shot("07_tour_%d" % (pt.step + 1))

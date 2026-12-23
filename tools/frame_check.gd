@@ -13,7 +13,7 @@ extends SceneTree
 #  - process: nodes with _process on; time: visible items whose shader reads TIME (the screen never stops changing);
 #    screen: items whose shader reads the screen (a screen copy each frame);
 #  - textures: pictures shown much smaller than they were loaded (memory and bandwidth spent for nothing).
-# shots=<dir> saves a picture of each screen. off=<script>,...: hides every node of those scripts while sampling, to see what one element costs.
+# shots=<dir> saves a picture of each screen. off=<script or node name>,...: hides every such node while sampling, to see what one element costs.
 # The summary at the end lists every screen's median frame time and the worst per-frame offenders.
 const TouchInput = preload("res://src/ui/touch_input.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
@@ -107,7 +107,7 @@ func _hide_off():
 		return
 	for n in _all(root, []):
 		var s = n.get_script()
-		if n is CanvasItem and s != null and off.has(s.resource_path.get_file().get_basename()):
+		if n is CanvasItem and (off.has(str(n.name)) or (s != null and off.has(s.resource_path.get_file().get_basename()))):
 			n.visible = false
 
 func _watch():

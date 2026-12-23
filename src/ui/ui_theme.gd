@@ -146,22 +146,26 @@ static func ui_font(weight = 600, spacing = 1) -> Variant:
 # (2026-12-09, Thomas: "the amount of ram usage is too high"). A new screen trims them once past the limit: the
 # letters the new screen shows are drawn again on its first frame (a few milliseconds), and the rest are let go.
 # (A signed-distance font would keep one sheet per weight, but it drew small text heavier and lost word spaces.)
+# The limit is for all faces together: when the interface font came in, each of its four weights and the display face
+# kept that many of their own (up to 600 sheets, 23 Dec sweep).
 const FONT_SIZE_CACHE_LIMIT = 120
-static func trim_font_cache(limit = FONT_SIZE_CACHE_LIMIT) -> bool:
-	var trimmed = false
-	for key in ["base", "ui_base_400", "ui_base_500", "ui_base_600", "ui_base_700"]:
-		var f = _fonts.get(key)
-		if not f is FontFile:
-			continue
-		var n = 0
-		for c in range(f.get_cache_count()):
-			n += f.get_size_cache_list(c).size()
-		if n <= limit:
-			continue
+const PHONE_FONT_SIZE_CACHE_LIMIT = 70   # a phone keeps about half, as with pictures (main sets sheet_limit)
+static var sheet_limit = FONT_SIZE_CACHE_LIMIT
+const SHEET_FACES = ["base", "ui_base_400", "ui_base_500", "ui_base_600", "ui_base_700"]
+static func trim_font_cache(limit = sheet_limit) -> bool:
+	var faces = SHEET_FACES.map(func(key): return _fonts.get(key)).filter(func(f): return f is FontFile)
+	if faces.reduce(func(n, f): return n + _sheets(f), 0) <= limit:
+		return false
+	for f in faces:
 		for c in range(f.get_cache_count()):
 			f.clear_size_cache(c)
-		trimmed = true
-	return trimmed
+	return true
+
+static func _sheets(f: FontFile) -> int:
+	var n = 0
+	for c in range(f.get_cache_count()):
+		n += f.get_size_cache_list(c).size()
+	return n
 
 static func _base_font() -> Variant:
 	if _fonts.has("base"):

@@ -485,6 +485,8 @@ func tap_lane(lane) -> bool:
 # lane: the living lane it was dropped on (-1 on ordinary ground).
 func drop_unit_on(uid, into_lanes, foe, attacker, lane = -1):
 	var changed = false
+	if ui.game.find_unit(uid) == null:
+		return changed   # it left while you dragged it
 	if ui._defending():
 		var blocking = -1
 		for key in ui.blocks:
@@ -1341,8 +1343,8 @@ func _on_unit(uid, side):
 	if _drop_click():
 		return
 	ui.flush_held_refresh()
-	if ui.game.phase == "over" or ui.game.phase == "mulligan" or ui.game.priority != ui.ME:
-		return
+	if ui.game.phase == "over" or ui.game.phase == "mulligan" or ui.game.priority != ui.ME or ui.game.find_unit(uid) == null:
+		return   # (the last: a unit that just left, tapped on the board that still showed it)
 	ui.message = ""
 	if ui.selected_hand != -1:
 		_pick_target(uid)

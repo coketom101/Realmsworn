@@ -82,6 +82,24 @@ func test_effect_paintings_stay_under_the_memory_budget():
 	PaintedFx.cache_mb = keep
 	completed = true
 
+# The limit is for all faces together: sheets of the interface font count too (they once had a limit each).
+func test_the_letter_sheet_limit_counts_every_face():
+	var ui_font = UITheme.ui_font(600, 1)
+	var base = UITheme._fonts.get("ui_base_600")
+	if not base is FontFile or not UITheme._base_font() is FontFile:
+		completed = true
+		return
+	UITheme.trim_font_cache(0)
+	for size in range(8, 28):
+		UITheme._base_font().get_string_size("Every face", HORIZONTAL_ALIGNMENT_LEFT, -1, size)
+		ui_font.get_string_size("Every face", HORIZONTAL_ALIGNMENT_LEFT, -1, size)
+	var a = UITheme._sheets(UITheme._base_font())
+	var b = UITheme._sheets(base)
+	check(a >= 20 and b >= 20, "both faces have sheets (%d and %d)" % [a, b])
+	check(UITheme.trim_font_cache(a + b - 1), "together they are over a limit that neither reaches alone")
+	check(UITheme._sheets(base) == 0 and UITheme._sheets(UITheme._base_font()) == 0, "and both are let go")
+	completed = true
+
 func test_font_letter_sheets_are_trimmed():
 	var f = UITheme._base_font()
 	if not f is FontFile:

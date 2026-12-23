@@ -73,3 +73,16 @@ func test_the_champion_tracker_fits_its_column():
 	check(BattleScreen.prompt_height(l, 60) > BattleScreen.prompt_height(l, 600), "more lines, more height")
 	l.free()
 	completed = true
+
+# The board waits for running animations before it is drawn again, so for a moment it still shows a unit that has left.
+func test_a_tap_on_a_unit_that_just_left_does_nothing():
+	var ui = make_ui(80)
+	ui.game.apply({"type": "mulligan", "player": 0, "indices": []})
+	ui.game.apply({"type": "mulligan", "player": 1, "indices": []})
+	ui.game.priority = ui.ME
+	ui.game.players[ui.ME]["attack_token"] = true
+	runner.put(ui.game, ui.ME, "base:kael")
+	ui._on_unit(9999, ui.ME)
+	ui.drop_unit_on(9999, true, -1, -1)
+	check(ui.attack_group.is_empty(), "nobody joined the attack")
+	completed = true

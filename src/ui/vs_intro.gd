@@ -6,6 +6,7 @@ extends Control
 #
 #   plan(db, info, first) -> pure data for each side {name, deck, champions, regions, picture} (tested)
 #   setup(ui, info, first) builds it; play() runs the animation (only inside the scene tree).
+const SceneBackdrop = preload("res://src/ui/scene_backdrop.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const DeckBanner = preload("res://src/ui/deck_banner.gd")
@@ -125,6 +126,8 @@ func setup(ui, info: Dictionary, first_side: int) -> Control:
 		pic.size = half.size
 		pic.pivot_offset = half.size / 2.0
 		pic.toward_seam = 0.0 if tall else (1.0 if s == 0 else -1.0)
+		if s == 1 and typeof(info.get("night")) == TYPE_DICTIONARY:   # their ground by moonlight (src/adventure/day_night.gd)
+			pic.modulate = SceneBackdrop.NIGHT_TINT
 		half.add_child(pic)
 		pictures.append(pic)
 		var cx = hw / 2.0
@@ -220,6 +223,12 @@ func setup(ui, info: Dictionary, first_side: int) -> Control:
 	var mission = info.get("mission", {})
 	if typeof(mission) == TYPE_DICTIONARY and str(mission.get("name", "")) != "":
 		_rule_line("MissionLine", "MISSION: %s\n%s and you win" % [str(mission["name"]).to_upper(), str(mission.get("short", ""))], MISSION, w, h)
+	# A battle at night (src/adventure/day_night.gd), above the VS diamond: it can come with any of the others.
+	var night = info.get("night", {})
+	if typeof(night) == TYPE_DICTIONARY and str(night.get("name", "")) != "":
+		var nl = _rule_line("NightLine", "NIGHT: %s\n%s" % [str(night["name"]).to_upper(), str(night.get("text", ""))], Color("#b9c6ff"), w, h)
+		nl.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+		nl.position.y = h * 0.5 - 140
 	gui_input.connect(func(e): if (e is InputEventMouseButton or e is InputEventScreenTouch) and e.pressed: leave(true))
 	return self
 
@@ -268,7 +277,7 @@ func _giant_title(half: Control, full: String, hw: float, hh: float):
 		_goes_first(half, hw / 2.0, y - 96)
 
 # A rule of this battle, under the VS diamond.
-func _rule_line(id: String, text: String, colour: Color, w: float, h: float):
+func _rule_line(id: String, text: String, colour: Color, w: float, h: float) -> Label:
 	var pl = _ui._add_label(self, text, 18, colour)
 	pl.name = id
 	pl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -278,6 +287,7 @@ func _rule_line(id: String, text: String, colour: Color, w: float, h: float):
 	pl.size = Vector2(min(w - 40.0, 720.0), 70)
 	pl.position = Vector2((w - pl.size.x) / 2.0, h * 0.5 + 70)
 	pl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return pl
 
 # Where a side's half stands, and where it waits off the screen.
 func home_of(s: int) -> Vector2:

@@ -9,6 +9,7 @@ const Grudges = preload("res://src/adventure/grudges.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
 const Giants = preload("res://src/adventure/giants.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
+const NightUI = preload("res://src/ui/night_ui.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const Foes = preload("res://src/adventure/foes.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
@@ -334,7 +335,7 @@ static func stop_preview(screens, n, can_go) -> Control:
 	var mission = screens.run().mission_for(n) if previews(n) and screens.run() != null else {}
 	if not mission.is_empty():
 		inside.add_child(mission_section(mission))
-	var listed = brief["powers"].filter(func(p): return p["kind"] != "trial" and p["kind"] != "portent")
+	var listed = brief["powers"].filter(func(p): return not ["trial", "portent", "night"].has(p["kind"]))
 	for group in [["ITS PARTS: BREAK ONE TO END ITS POWER", listed.filter(func(p): return p["kind"] == "part")],   # giant bosses
 			["ENEMY POWERS", listed.filter(func(p): return p["kind"] != "part")]]:
 		if group[1].is_empty():
@@ -345,6 +346,15 @@ static func stop_preview(screens, n, can_go) -> Control:
 		inside.add_child(cap)
 		for p in group[1]:
 			inside.add_child(power_row(p))
+	# Day and night (src/adventure/day_night.gd): what the dark adds to this battle.
+	for p in brief["powers"].filter(func(p): return p["kind"] == "night"):
+		var ncap = Label.new()
+		ncap.name = "NightCaption"
+		ncap.text = "AT NIGHT THE ENEMY ALSO HAS"
+		UITheme.caption(ncap)
+		ncap.add_theme_color_override("font_color", NIGHT_RING)
+		inside.add_child(ncap)
+		inside.add_child(power_row(p))
 	# Portents (src/adventure/portents.gd): one rule both sides play under in this battle.
 	for p in brief["powers"].filter(func(p): return p["kind"] == "portent"):
 		var pcap = Label.new()
@@ -465,6 +475,7 @@ const POWER_ICON = 60
 const ENEMY_RING = Color("#e06a5a")
 const EFFECT_RING = Color("#c08cff")
 const TRIAL_RING = Color("#ffb85a")
+const NIGHT_RING = Color("#a9b8ff")     # the night's own effect (src/adventure/day_night.gd)
 const PORTENT_RING = Color("#7fd6ff")   # portents: a rule both sides play under
 
 # What a battle stop's enemy brings, for the stop preview (pure data, tested):
@@ -674,7 +685,7 @@ static func _chip(row, text, colour, chip_name):
 const RISK = Color("#e88a6a")
 const PAYS = Color("#9fd89a")
 static func stakes(run, n, heroic = false) -> Array:
-	var out = []
+	var out = NightUI.stakes(run, n)
 	var t = str(n.get("type", ""))
 	if t == "elite":
 		# 3-star roads and harder (RunPressure.hard_elite, boosted power settings): the elite opens with extra gems
@@ -690,6 +701,7 @@ static func stakes(run, n, heroic = false) -> Array:
 	var r = n.get("reward", {})
 	if typeof(r) == TYPE_DICTIONARY and r.has("gold"):
 		out.append(["coin", "%d gold" % int(r["gold"]), PAYS])
+	out.append_array(NightUI.pay_stakes(run, n, PAYS))
 	if not Giants.of_enemy(n.get("enemy")).is_empty():
 		out.append(["coin", "+%d gold per part" % int(Giants.numbers().get("gold", 0)), PAYS])
 	var step = r
@@ -758,7 +770,7 @@ static func power_row(p) -> Control:
 	row.name = "EnemyPower"
 	row.set_meta("power_id", p["id"])
 	row.add_theme_constant_override("separation", 12)
-	var icon = PowerIcon.new().setup(p["art_file"], {"effect": EFFECT_RING, "trial": TRIAL_RING, "portent": PORTENT_RING}.get(p["kind"], ENEMY_RING), POWER_ICON)
+	var icon = PowerIcon.new().setup(p["art_file"], {"effect": EFFECT_RING, "trial": TRIAL_RING, "portent": PORTENT_RING, "night": NIGHT_RING}.get(p["kind"], ENEMY_RING), POWER_ICON)
 	row.add_child(icon)
 	var col = VBoxContainer.new()
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL

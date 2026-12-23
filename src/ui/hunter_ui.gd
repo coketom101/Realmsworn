@@ -85,9 +85,10 @@ static func add_chip(host, row) -> Variant:
 		return null
 	return chip(host, row, "HunterChip", MapHunter.chip_text(s), MapHunter.ID, MapHunter.rules_text(s), RED, RED_SOFT, MapHunter.can_fight(s))
 
-# A coloured chip that opens an off-map stop's preview (the Hunter's here, the rival's in rival_ui.gd); `strong`: lit up.
-static func chip(host, row, name: String, words: String, id: String, tip: String, tone: Color, soft: Color, strong: bool) -> Button:
-	var b = host.ui._add_button(row, words, host.open_stop_preview.bind(id))
+# A coloured chip that opens an off-map stop's preview (the Hunter's here, the rival's in rival_ui.gd), or does
+# `on_press` (night_ui.gd); `strong`: lit up.
+static func chip(host, row, name: String, words: String, id: String, tip: String, tone: Color, soft: Color, strong: bool, on_press = null) -> Button:
+	var b = host.ui._add_button(row, words, on_press if on_press != null else host.open_stop_preview.bind(id))
 	b.name = name
 	UITheme.chip(b, false)
 	b.icon = null

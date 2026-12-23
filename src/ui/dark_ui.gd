@@ -94,7 +94,7 @@ func add_chip(row) -> Variant:
 	var names = d.get("curses", []).map(func(c): return str(ui.db.powers.get(c, {}).get("name", "")))
 	var chip = Label.new()
 	chip.name = "DarkChip"
-	chip.text = "%s: %s" % [str(Dark.level_info(d["level"]).get("name", "")).to_upper(), ", ".join(PackedStringArray(names))]
+	chip.text = "THE DARK: %s" % ", ".join(PackedStringArray(names))   # not its level: "NIGHT" beside the road's own night (night_ui.gd) reads wrong
 	chip.mouse_filter = Control.MOUSE_FILTER_STOP
 	chip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	chip.add_theme_font_size_override("font_size", UITheme.fs(13))

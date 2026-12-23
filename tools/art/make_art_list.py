@@ -702,6 +702,12 @@ if os.path.exists(_PORTENT_LOOKS_FILE):
     with open(_PORTENT_LOOKS_FILE, encoding="utf-8") as _f:
         for _k, _v in json.load(_f).items():
             OBJECT_LOOKS.setdefault(_k, _v)
+# Night foe powers and night effects (tools/night_batch1.py writes night_looks.json).
+_NIGHT_LOOKS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "night_looks.json")
+if os.path.exists(_NIGHT_LOOKS_FILE):
+    with open(_NIGHT_LOOKS_FILE, encoding="utf-8") as _f:
+        for _k, _v in json.load(_f).items():
+            OBJECT_LOOKS.setdefault(_k, _v)
 # The Dark's curses and its king (tools/encroaching_dark.py; painted by tools/art/dark_art.py, which also puts the dawn
 # perks' icons together from the region crests).
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "dark_looks.json"), encoding="utf-8") as _f:

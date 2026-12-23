@@ -40,6 +40,7 @@ const Battlefield = preload("res://src/engine/battlefield.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
 const Giants = preload("res://src/adventure/giants.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
+const DayNight = preload("res://src/adventure/day_night.gd")
 const VERSION = 1
 const COMBAT_TYPES = ["encounter", "elite", "boss"]
 const NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion",
@@ -433,6 +434,16 @@ func set_giants(on):
 	else:
 		state.erase("giants")
 
+# Day and night (src/adventure/day_night.gd): main turns them on from the "day_night" setting, once grudge foes and
+# giants have taken their stops.
+func set_day_night(on):
+	if on:
+		state["day_night"] = true
+		DayNight.cast(self)
+	else:
+		state.erase("day_night")
+		state.erase("night")
+
 # The Hunter (src/adventure/map_hunter.gd): main turns it on from the "map_hunter" setting right after start().
 func set_hunter(on):
 	if on:
@@ -464,8 +475,10 @@ func set_recruiting(on):
 	else:
 		state.erase("recruiting")
 
-# A new map (an endless floor, a world chapter) starts a new race or a new hunt.
+# A new map (an endless floor, a world chapter) starts a new day and a new race or a new hunt.
 func _cast_chasers():
+	if state.get("day_night", false):
+		DayNight.cast(self)
 	set_rival(state.get("race", false))
 	_cast_hunter()
 
@@ -1095,7 +1108,9 @@ func encounter_config():
 	var effect = node_effect(n)
 	if effect != "" and not enemy_powers.has(effect):
 		enemy_powers.append(effect)
-	for pw in prestige_enemy_powers(n, fight) + extra_enemy_effects(n, fight):
+	var is_event_fight = typeof(fight) == TYPE_DICTIONARY and fight.has("enemy")
+	var night_effect = DayNight.effect(self, n) if not is_event_fight else ""
+	for pw in prestige_enemy_powers(n, fight) + extra_enemy_effects(n, fight) + ([night_effect] if night_effect != "" else []):
 		if not enemy_powers.has(pw):
 			enemy_powers.append(pw)
 	var phase = boss_phase(n, fight)
@@ -1120,8 +1135,9 @@ func encounter_config():
 	var answer = heroics_answer()   # tougher enemies where you have an Ultimate and chains
 	if not (typeof(fight) == TYPE_DICTIONARY and fight.has("enemy")):   # softer ones on living ground for a new champion
 		var ease = LivingGround.ease(self, n)
+		var dark = DayNight.harder(self, n)   # and tougher ones at night (src/adventure/day_night.gd)
 		for k in answer:
-			answer[k] = int(round((100.0 + answer[k]) * (100.0 - ease[k]) / 100.0)) - 100
+			answer[k] = int(round((100.0 + answer[k]) * (100.0 - ease[k]) * (100.0 + dark[k]) / 10000.0)) - 100
 	if answer["nexus"] != 0:
 		nexus_pct = int(round((1.0 + nexus_pct / 100.0) * (1.0 + answer["nexus"] / 100.0) * 100.0)) - 100
 	if nexus_pct != 0:
@@ -1243,6 +1259,8 @@ func encounter_config():
 	var ground = battlefield_for(n) if not is_fight else ""   # lanes that burn, freeze or flood (src/engine/battlefield.gd)
 	if ground != "":
 		out["battlefield"] = Battlefield.config(ground)
+	if not is_fight and DayNight.is_night(self, n):   # shown by the battle (its effect's id)
+		out["night"] = night_effect if night_effect != "" else "night"
 	if not mission.is_empty():
 		out["mission"] = mission
 	Gilded.golden_config(self, n, out, fight)   # a golden foe flees after Round 3 (src/adventure/gilded.gd)
@@ -1309,6 +1327,9 @@ func stop_enemy_powers(n) -> Array:
 	for pw in ([effect] if effect != "" else []) + extra_enemy_effects(n):
 		if not out.any(func(e): return e[0] == pw):
 			out.append([pw, "effect"])
+	var night_effect = DayNight.effect(self, n)
+	if night_effect != "" and not out.any(func(e): return e[0] == night_effect):
+		out.append([night_effect, "night"])
 	var phase = boss_phase(n)
 	if phase != "" and not out.any(func(e): return e[0] == phase):
 		out.append([phase, "phase"])
@@ -1876,6 +1897,12 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 		_log("Trial won: %d gold" % tg)
 		RunStory.note(state, "trial")
 		state.erase("trial")
+	var after_dark = DayNight.gold(self, won_node) if won_node != null and typeof(state.get("fight")) != TYPE_DICTIONARY else 0
+	if after_dark > 0:   # nights pay better (src/adventure/day_night.gd)
+		state["gold"] += after_dark
+		state["stats"]["gold_earned"] += after_dark
+		state["stats"]["nights_won"] = int(state["stats"].get("nights_won", 0)) + 1
+		_log("Night pay: %d gold" % after_dark)
 	if int(flawless_gold) > 0:
 		state["gold"] += int(flawless_gold)
 		state["stats"]["gold_earned"] += int(flawless_gold)
@@ -1909,6 +1936,8 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 	if event_fight:
 		reward = state["fight"].get("reward", {})
 		state.erase("fight")
+	else:
+		reward = DayNight.reward(self, current_node(), reward)
 	# Boss loot stolen during the battle (steal_card) is kept: it joins your Treasure Vault (treasures are only
 	# collected, never added to a run's deck; Thomas, 2026-12-07).
 	for id in state["persist"].get("loot_stolen", []):
@@ -3565,6 +3594,9 @@ func use_healer():
 	if state["status"] != "healer":
 		return false
 	_log("Healed %d" % heal_nexus(heal_amount()))
+	if DayNight.can_sleep(self):   # sleep until dawn
+		DayNight.sleep(self)
+		_log("Slept until dawn")
 	_finish_node()
 	return true
 

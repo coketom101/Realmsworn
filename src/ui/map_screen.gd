@@ -11,6 +11,7 @@ const AdventureFeel = preload("res://src/ui/adventure_feel.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const Battlefield = preload("res://src/engine/battlefield.gd")
 const CardView = preload("res://src/ui/card_view.gd")
+const DayNight = preload("res://src/adventure/day_night.gd")
 const HunterUI = preload("res://src/ui/hunter_ui.gd")
 const RivalUI = preload("res://src/ui/rival_ui.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
@@ -20,6 +21,7 @@ const MapPan = preload("res://src/ui/map_pan.gd")
 const MapView = preload("res://src/ui/map_view.gd")
 const Journey = preload("res://src/ui/drama/journey.gd")
 const MenuFx = preload("res://src/ui/menu_fx.gd")
+const NightUI = preload("res://src/ui/night_ui.gd")
 const NodeButton = preload("res://src/ui/node_button.gd")
 const PetScript = preload("res://src/ui/pet.gd")
 const RunPacing = preload("res://src/adventure/run_pacing.gd")
@@ -60,6 +62,24 @@ func show_map():
 		_chaser_chip(ask_row)
 	if ui.run != null and ui.run.state.has("dark"):
 		ui.dark_ui().add_chip(ask_row)
+	var light = ask_row   # when night falls or dawn comes (src/ui/night_ui.gd)
+	if lines == main and ask_row != main:
+		light = HBoxContainer.new()   # upright phones: the chaser's chip has the question's row
+		main.add_child(light)
+	elif lines == main:
+		light = null
+	if light != null:
+		NightUI.add_chip(host, light)
+	elif DayNight.forecast(host.run()) != "":
+		ask_row = HBoxContainer.new()
+		main.add_child(ask_row)
+		main.move_child(ask_row, ask.get_index())
+		ask.reparent(ask_row)
+		ask.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		NightUI.add_chip(host, ask_row)
+	var turned = NightUI.change(host.run())
+	if turned != "" and ui.toasts != null:
+		ui.toasts.say(turned)
 	if host.run().can_claim_comeback():
 		var cb = UITheme.primary(ui._add_button(main, "Claim your comeback boon: a free power", host._on_comeback))
 		cb.name = "ComebackBoon"
@@ -108,6 +128,7 @@ func show_map():
 		pan.foot_cover = 130.0   # ...and "you are here" opens in the middle of the part above it
 	pan.zoom = clamp(ui.map_zoom if ui.map_zoom > 0.0 else host.auto_map_zoom(extent, dir), MapPan.ZOOM_MIN, MapPan.ZOOM_MAX)
 	pan.set_content(view, extent)
+	NightUI.add_sky(host.run(), pan, nodes, centers, dir)
 	pan.zoom_changed = func(z): ui.map_zoom = z
 	# "You are here": the middle of where you stand and the stops you can go to next. The map opens there; after a
 	# stop it starts where the last map was and glides over, and Back to me returns there after looking around.
@@ -351,6 +372,12 @@ func node_details(n, drawn = false):
 		var back = RunPacing.recovery_percent(host.run().adventure())
 		if host.run().is_midboss(n) and not n.has("secret") and back > 0:
 			lines.append("Win: recover %s of the Nexus health you have lost." % ("all" if back >= 100 else "%d%%" % back))
+	var night = NightUI.stop_text(host.run(), n)
+	if night != "" and not (drawn and n.has("enemy")):   # (the stop preview draws it as chips)
+		lines.append(night)
+		var dark = DayNight.effect(host.run(), n)
+		if dark != "" and not drawn:
+			lines.append("Night effect: %s - %s" % [host.db().ability_source(dark)["name"], host.db().ability_source(dark)["text"].trim_prefix("Enemy effect. ")])
 	var chase = MapHunter.stop_text(host.run().state, n)   # what resting here means with the Hunter behind you
 	if chase != "" and host.run().available_nodes().has(n["id"]):
 		lines.append(chase)
@@ -471,12 +498,13 @@ func open_stop_popup(id):
 	var pic_h = 110 if UITheme.phone_pages else 120
 	var chase = MapHunter.stop_text(host.run().state, n)
 	var race = RoadRival.stop_text(host.run(), n)
-	if (StopGuide.purpose(host.run(), n) != "" or chase != "" or race != "") and UITheme.phone_pages and not UITheme.upright:
+	var night = NightUI.stop_text(host.run(), n)
+	if (StopGuide.purpose(host.run(), n) != "" or chase != "" or race != "" or night != "") and UITheme.phone_pages and not UITheme.upright:
 		pic_h = 64
 	pic.custom_minimum_size = Vector2(w - 24, pic_h)
 	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_child(pic)
-	if (chase != "" or race != "") and UITheme.phone_pages and not UITheme.upright:
+	if (chase != "" or race != "" or night != "") and UITheme.phone_pages and not UITheme.upright:
 		pic.visible = false   # the Hunter's or the rival's line takes the picture's place where there is so little height
 	var kind = ui._add_label(box, host.node_label(n).to_upper(), 22, UITheme.GOLD)
 	UITheme.heading(kind, 22, UITheme.GOLD, 4, 700)
@@ -506,6 +534,10 @@ func open_stop_popup(id):
 		hl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		hl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		hl.custom_minimum_size.x = w - 24
+	if night != "":
+		var dl = AdventureFeel.tinted_line(box, "StopPopupNight", night, NightUI.MOON, 13)
+		dl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		dl.custom_minimum_size.x = w - 24
 	if race != "":
 		var rl = AdventureFeel.tinted_line(box, "StopPopupRival", race, RoadRival.SOFT, 13)
 		rl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

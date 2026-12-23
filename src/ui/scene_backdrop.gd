@@ -6,13 +6,14 @@ const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 
 const DIM = 0.72         # how bright the scene shows behind the page (0.5 until UI pass 29, when the panel still repeated it)
+const NIGHT_TINT = Color(0.5, 0.62, 1.0)   # by moonlight (src/adventure/day_night.gd)
 const DRIFT = 0.06       # how much closer it drifts over DRIFT_TIME with full effects
 const DRIFT_TIME = 24.0
 
 # Lays the scene picture `file` over the whole of `root` (behind everything already in it, past the screen's edge
-# margins `margins` [left, top, right, bottom]); `level` is the Effects setting. Returns the backdrop, or null
-# without a picture.
-static func add(root: Control, file: String, margins = [0, 0, 0, 0], level = "full") -> Variant:
+# margins `margins` [left, top, right, bottom]); `level` is the Effects setting, `night`: by
+# moonlight. Returns the backdrop, or null without a picture.
+static func add(root: Control, file: String, margins = [0, 0, 0, 0], level = "full", night = false) -> Variant:
 	if file == "":
 		return null
 	var b = SceneBackdrop.new()
@@ -21,6 +22,8 @@ static func add(root: Control, file: String, margins = [0, 0, 0, 0], level = "fu
 	b.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.bleed = [float(margins[0]), float(margins[1]), float(margins[2]), float(margins[3])]
 	b.drift = level == "full"
+	if night:
+		b.modulate = NIGHT_TINT
 	root.add_child(b)   # the screen root is a margin container: it gives the backdrop the page's rect
 	root.move_child(b, 0)
 	return b

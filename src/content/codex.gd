@@ -635,7 +635,7 @@ func _power_detail(id) -> Dictionary:
 		lore_line = _pick(lore.get("enemy_power", []), id)
 	if p.has("node_effect"):
 		out.append("Enemy effect: can be rolled on %s stops %s." % [", ".join(PackedStringArray(p["node_effect"].get("nodes", ["battle"]))),
-			"in Nightmare adventures only" if str(p["node_effect"].get("only", "")) == "nightmare" else "in any adventure"])
+			{"nightmare": "in Nightmare adventures only", "night": "at night, on roads with day and night"}.get(str(p["node_effect"].get("only", "")), "in any adventure")])
 	if p.has("giant_part"):
 		out.append("Part of a giant boss: %s. Break the part and this power is gone." % Giants.giant(p["giant_part"].get("giant", "")).get("name", "a giant"))
 	if p.get("dark_curse", false):

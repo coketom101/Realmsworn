@@ -456,6 +456,7 @@ func _grow_upright_table():
 # bars and the right column keep their size. Outside the scene tree (tests) nothing grows.
 const PC_GROW_MAX = 1.35   # the most the table and its cards grow
 const GROUND_COLOUR = Color("#ffb070")    # living battlefields
+const NIGHT_COLOUR = Color("#a9b8ff")     # day and night
 const PORTENT_COLOUR = Color("#7fd6ff")   # portents (src/adventure/portents.gd), as on the map badge
 func _grow_pc_table():
 	if not ui.is_inside_tree() or ui.size.y <= 0 or (ui.game != null and ui.game.sandbox and ui.show_tools):
@@ -1761,6 +1762,7 @@ func _top_bar(box):
 	LastStandUI.chip(ui, rest, ui.ME)
 	_effect_chip(rest)
 	_intent_chip(rest)
+	_night_chip(rest)
 	_trial_chip(rest)
 	_portent_chip(rest)
 	_battlefield_chip(rest)
@@ -1817,7 +1819,7 @@ func _mission_strip(parent, place: int):
 # of "ENEMY EFFECT: ..."). When they don't fit, several fold into "ENEMY INFO (n)", and when that is still too wide
 # the chip says only "INFO"; a tap or hover lists every text. Chips that act (Signature Move, Surge) never fold.
 const FOE_PLATE_LEAST = 190.0
-const INFO_CHIPS = ["EffectChip", "IntentChip", "TrialChip", "PortentChip", "BattlefieldChip", "GoldenChip", "DinChip", "SnareChip"]
+const INFO_CHIPS = ["EffectChip", "IntentChip", "NightChip", "TrialChip", "PortentChip", "BattlefieldChip", "GoldenChip", "DinChip", "SnareChip"]
 func _fold_info_chips(bar, rest_box, rest):
 	var info = []
 	var need = 0.0
@@ -2124,6 +2126,27 @@ func _trial_chip(bar) -> Variant:
 	chip.mouse_entered.connect(ui._on_inspect.bind(text))
 	chip.pressed.connect(ui._on_inspect.bind(text))
 	chip.set_meta("ref_source", ui.battle_trial)
+	bar.add_child(chip)
+	return chip
+
+# A battle at night (src/adventure/day_night.gd): the effect the dark gives the enemy.
+func _night_chip(bar) -> Variant:
+	if ui.battle_night == "":
+		return null
+	var src = ui.db.ability_source(ui.battle_night)
+	var chip = Button.new()
+	chip.name = "NightChip"
+	chip.text = "NIGHT" + (": " + str(src["name"]).to_upper() if src != null else "")
+	chip.focus_mode = Control.FOCUS_NONE
+	Main.UITheme.chip(chip, false)
+	chip.add_theme_color_override("font_color", NIGHT_COLOUR)
+	var text = "Night battle%s\nThe enemy has more Nexus health in the dark. Win for more gold and one more reward to choose from." % (
+		": %s\n%s" % [src["name"], str(src["text"]).trim_prefix("Enemy effect. ")] if src != null else "")
+	chip.tooltip_text = text
+	chip.mouse_entered.connect(ui._on_inspect.bind(text))
+	chip.pressed.connect(ui._on_inspect.bind(text))
+	if src != null:
+		chip.set_meta("ref_source", ui.battle_night)
 	bar.add_child(chip)
 	return chip
 

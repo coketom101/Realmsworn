@@ -34,6 +34,8 @@ extends SceneTree
 # last stand and "last stands N won M in R runs" at the end; might= and draw= try its numbers.
 # "ground" turns living battlefields on (the game's default setting; src/adventure/living_ground.gd). ground_chance=100
 # puts them in every battle, which shows their effect clearly; ground_nexus=, ground_power= try LivingGround.EASE.
+# "night" turns day and night on (the game's default setting; src/adventure/day_night.gd). night_nexus= and
+# night_power= try what a night battle adds to the enemy, night_foes= the percent of its stops with a night foe.
 # "portents" turns Portents on (the game's default setting; src/adventure/portents.gd).
 # "missions" turns battles with a mission on (the game's default setting; src/adventure/missions.gd); missions=hold|
 # escort|ritual|gate|mix gives every normal and elite battle one (mix = by stop). With either, each of those battles
@@ -43,7 +45,7 @@ extends SceneTree
 # stands in for a normal battle, as on another road; home = the final boss itself carries the grudge. Its battles count
 # as stop type "grudge" in the "rounds" and "lost kind" lines, so they compare with the normal elites and bosses.
 # "live" plays with everything the real game has on by default (LIVE: add a new feature there): Ultimates, Chains, Portents,
-# the Hunter, giant bosses, recruited elites, card fusion, perfect timing, stories, gilded cards and golden foes ("gilded"
+# the Hunter, giant bosses, recruited elites, card fusion, perfect timing, day and night, stories, gilded cards and golden foes ("gilded"
 # alone turns just those on), Deck Bonds, and a grudge foe (an elite that won once) in half of the runs. Use it for every
 # "how hard is the game now" question (tools/balance_recheck.py); leave it out to compare one feature with none.
 # "spread" gives every champion its own run seeds (maps, foes and rolls differ per champion; see run_seed).
@@ -91,6 +93,7 @@ const MapHunter = preload("res://src/adventure/map_hunter.gd")
 const Giants = preload("res://src/adventure/giants.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
 const LivingGround = preload("res://src/adventure/living_ground.gd")
+const DayNight = preload("res://src/adventure/day_night.gd")
 
 func _go_dark(run, level, run_seed):
 	var pool = EncroachingDark.data()["curses"]
@@ -118,7 +121,7 @@ func _taps(g, args) -> Array:
 		return 2 if roll < odds[0] else 1 if roll < odds[0] + odds[1] else 0)
 
 # What "live" stands for (the grudge foe is added per run, _add_grudge).
-const LIVE = ["heroics", "portents", "rival", "hunter", "stories", "gilded", "ground", "bonds", "giants", "recruit", "fuse", "timing", "laststand", "missions"]
+const LIVE = ["heroics", "portents", "rival", "hunter", "stories", "gilded", "ground", "bonds", "giants", "recruit", "fuse", "timing", "laststand", "missions", "night"]
 
 func _initialize():
 	var args = OS.get_cmdline_user_args()
@@ -400,6 +403,16 @@ func _initialize():
 				if args.has("giants=sure"):
 					run.state["giants"] = true
 					Giants.place(run, true)
+			if args.has("night"):
+				for a in args:
+					for k in ["nexus", "power"]:
+						if a.begins_with("night_%s=" % k):
+							for row in DayNight.HARDER:
+								DayNight.HARDER[row][k] = int(a.get_slice("=", 1))
+					if a.begins_with("night_foes="):
+						for t in DayNight.FOE_CHANCE:
+							DayNight.FOE_CHANCE[t] = int(a.get_slice("=", 1))
+				run.set_day_night(true)   # day and night (src/adventure/day_night.gd)
 			if args.has("rival"):
 				run.set_rival(true)   # the road rival (src/adventure/road_rival.gd)
 			elif (args.has("rival=all") or args.has("rival=race")) and RoadRival.fits(run):

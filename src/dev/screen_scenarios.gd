@@ -591,6 +591,34 @@ func screenshot_setup(scenario):
 			break
 		ui.portents_live = live
 		return
+	if scenario in ["day_map", "night_map", "night_preview", "night_battle", "night_camp", "night_rules"]:   # day and night
+		var live = ui.night_live
+		ui.night_live = true
+		for s in range(300, 460):
+			ui.saves.delete_run(ui.PROFILE)
+			ui.start_adventure("base:adv_frostmere", "base:starter_veyra", s)
+			if scenario == "day_map":
+				ui.show_run()
+				break
+			var stop = _walk_to_night("healer" if scenario == "night_camp" else "encounter")
+			if stop == "":
+				continue
+			if scenario in ["night_map", "night_preview", "night_rules"]:
+				ui.show_run()
+				if scenario == "night_rules":   # what the map's chip says when it is tapped
+					ui.screen_root.find_child("NightChip", true, false).pressed.emit()
+				if scenario == "night_preview":
+					ui.adventure_ui.open_stop_preview(stop)
+			else:
+				if scenario == "night_camp":
+					ui.run.state["nexus"] = int(ui.run.state["max_nexus"]) / 2
+				ui.run.enter(stop)
+				ui.show_run()
+				if scenario == "night_battle":
+					ui._on_confirm_mulligan()
+			break
+		ui.night_live = live
+		return
 	if scenario in ["ground_map", "ground_preview", "ground_battle", "ground_attack", "ground_full", "ground_block"]:   # living battlefields
 		var live = ui.ground_live
 		ui.ground_live = true
@@ -1291,7 +1319,7 @@ func screenshot_setup(scenario):
 				ui.profile["journeys"] = {sid: {"done": [0]}}
 			ui.menus.champion_tab = "showroom"
 			ui.menus.show_champions(sid)
-		"dark_map", "dark_place", "dark_next", "dark_all", "dark_heart", "dark_freed_place", "dark_story", "dark_dawn", "dark_run", "dark_battle", "dark_end":
+		"dark_map", "dark_place", "dark_next", "dark_all", "dark_heart", "dark_freed_place", "dark_story", "dark_dawn", "dark_run", "dark_battle", "dark_end", "dark_night_map", "dark_night_battle":
 			dark_shot(scenario)   # the Encroaching Dark (src/ui/dark_ui.gd)
 		"trips", "trips_mission", "trips_pick", "trips_story", "trips_stories", "trips_keepsakes", "trips_new":
 			trips_shot(scenario)   # expeditions (src/ui/expeditions_screen.gd)
@@ -2021,6 +2049,21 @@ func _story_run(scenario: String):
 		ui.menus.show_battles()
 		ui.menus.run_history_screen.toggle(int(ui.run_history.runs[0]["time"]))
 
+# Walks the run to where it can enter a night stop of `type` and gives that stop ("" when this road has none).
+func _walk_to_night(type) -> String:
+	var DayNight = load("res://src/adventure/day_night.gd")
+	var run = ui.run
+	for step in range(40):
+		var open = run.available_nodes()
+		if open.is_empty():
+			break
+		for id in open:
+			if str(run.node(id)["type"]) == type and DayNight.is_night(run, run.node(id)):
+				return id
+		run.state["completed"].append(open[0])
+		run.state["position"] = open[0]
+	return ""
+
 # Battles with a mission (src/adventure/missions.gd): every open stop gets one, the battle is shown some rounds in.
 func _mission_shot(what: String):
 	ui.saves.delete_run(ui.PROFILE)
@@ -2094,6 +2137,22 @@ func dark_shot(scenario):
 			elif scenario == "dark_end":
 				ui.run.state["status"] = "won"
 				ui.show_run()
+			return
+		"dark_night_map", "dark_night_battle":   # a night on a road the Dark holds (src/adventure/day_night.gd)
+			var live = ui.night_live
+			ui.night_live = true
+			for n in range(5, 60):
+				ui.saves.delete_run(ui.PROFILE)
+				ui.start_adventure("base:adv_frostmere", "base:champ_veyra", n)
+				var stop = _walk_to_night("encounter")
+				if stop != "":
+					if scenario == "dark_night_battle":
+						ui.run.enter(stop)
+					ui.show_run()
+					if scenario == "dark_night_battle":
+						ui._on_confirm_mulligan()
+					break
+			ui.night_live = live
 			return
 	world.open("base:champ_veyra")
 	match scenario:

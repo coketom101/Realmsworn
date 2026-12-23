@@ -45,6 +45,8 @@ func _put(i):
 			Heroics.setup(ui.game.players[p], {"ultimate": Heroics.ultimate_for({"playstyle": "aggro", "region": "", "card": "base:veyra"}), "chains": Heroics.chains(), "guard": {"pips": 8, "more": 2} if p == 1 else {}})
 	if OS.get_cmdline_user_args().has("portent"):   # with a Portent's chip on the battle bar (src/adventure/portents.gd)
 		ui.battle_portent = "base:portent_duelists_moon"
+	if OS.get_cmdline_user_args().has("night"):   # a battle at night: its chip on the bar (src/adventure/day_night.gd)
+		ui.battle_night = "base:fx_night_moonlit_blades"
 	if OS.get_cmdline_user_args().has("giant"):   # a giant boss: its painting, its part plates, one of them aimed at
 		var Giants = load("res://src/adventure/giants.gd")
 		load("res://src/engine/giant.gd").setup(ui.game.players[ui.FOE], {"giant": Giants.config(Giants.giant("karghul"))})

@@ -13,6 +13,7 @@ var content = null          # the map itself; its size at zoom 1 is `extent`
 var extent = Vector2.ZERO
 var zoom = 1.0
 var offset = Vector2.ZERO   # where the content's top left corner sits inside this control
+var under = null            # something drawn behind the map that follows it (NightUI.NightSky), or null
 var view_override = null    # tests: the size to use instead of the control's own
 var zoom_changed = Callable()   # called with the new zoom (the screen remembers it for the next map)
 var moved = Callable()          # called with the new offset whenever the map moves (the screen remembers it too)
@@ -93,6 +94,8 @@ func _place():
 	if content != null and is_instance_valid(content):
 		content.scale = Vector2(zoom, zoom)
 		content.position = (offset + lead()).round()
+	if under != null and is_instance_valid(under):
+		under.queue_redraw()
 	if home_button != null and is_instance_valid(home_button):
 		home_button.visible = is_away() and _glide == null   # not while the map is still gliding home
 		home_button.position = view_size() - home_button.size - Vector2(12, 12)

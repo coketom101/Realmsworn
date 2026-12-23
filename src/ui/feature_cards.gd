@@ -50,9 +50,9 @@ func look(page):
 	if not ui.is_inside_tree():
 		open(id)
 		return
-	var root = ui.screen_root
+	var root = weakref(ui.screen_root)   # the page may be gone by then, and a lambda must not hold a freed control
 	ui.get_tree().create_timer(WAIT).timeout.connect(func():
-		if is_instance_valid(root) and ui.screen_root == root and not busy() and pick(page) == id:
+		if root.get_ref() != null and ui.screen_root == root.get_ref() and not busy() and pick(page) == id:
 			open(id))
 
 # Something else is open over the page: the card waits for the next visit.

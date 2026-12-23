@@ -61,7 +61,9 @@ func test_map_reward_and_scene_panels():
 	if ui.run.state["status"] == "reward":
 		var panel = ui.screen_root.find_child("RewardPanel", true, false)
 		check(panel != null, "rewards sit on a glass panel")
-		var skip = ui.screen_root.find_children("*", "Button", true, false).filter(func(b): return b.text == "Skip")
+		# among the reward's own buttons: a new player's home page has a Skip too (the tutorial offer)
+		var row = ui.screen_root.find_child("RewardButtons", true, false)
+		var skip = row.find_children("*", "Button", true, false).filter(func(b): return b.text == "Skip") if row != null else []
 		check(skip.size() == 1 and not skip[0].has_meta("back"), "Skip is its own button, not the back gesture")
 	else:
 		check(false, "the first stop should be the opening power reward, got %s" % ui.run.state["status"])

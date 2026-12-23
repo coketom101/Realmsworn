@@ -58,7 +58,9 @@ func _notification(what):
 			_open()
 		elif _above != null:
 			show_above(_above[0], _above[1])
-		elif _at_home and _glide == null:
+		elif _glide != null:
+			go_home()        # still on its way: the middle of the view is somewhere else now
+		elif _at_home:
 			focus_on(home)   # the page was still settling when the map opened (upright guided runs opened on the old size)
 		else:
 			_place()

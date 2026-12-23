@@ -7,6 +7,7 @@ const CardWidget = preload("res://src/ui/card_widget.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 
 const MAX_SHOWN = 4
+const BADGE_W = 52.0
 
 # [{card, name, where, value, needed, ready, art_file}] for each different champion card of `side` that can still
 # level up, board first, then hand, then deck; at most MAX_SHOWN.
@@ -41,12 +42,15 @@ static func entries(game, side) -> Array:
 			break
 	return out
 
+static func spacing(n: int, room: float) -> int:
+	return 4 if room <= 0.0 or n < 2 else mini(4, floori((room - n * BADGE_W) / (n - 1)))
+
 # One portrait with its progress ring.
 class Badge extends Control:
 	var entry = {}
 	func _init(e):
 		entry = e
-		custom_minimum_size = Vector2(52, 66)
+		custom_minimum_size = Vector2(BADGE_W, 66)
 		mouse_filter = Control.MOUSE_FILTER_STOP
 		tooltip_text = "%s (%s): level up %d / %d" % [e["name"], e["where"], e["value"], e["needed"]]
 
@@ -81,10 +85,13 @@ class Badge extends Control:
 		var w = font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 		draw_string(font, Vector2(26 - w / 2, 63), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col if entry["ready"] else Color("#c8cde6"))
 
-func setup(game, side) -> HBoxContainer:
+# room: the column's width; more portraits than fit side by side stand closer, like a hand of coins (four of them
+# made the left column, and with it the whole page, wider than the screen).
+func setup(game, side, room = 0.0) -> HBoxContainer:
 	name = "ChampionTracker"
-	add_theme_constant_override("separation", 4)
-	for e in entries(game, side):
+	var list = entries(game, side)
+	add_theme_constant_override("separation", spacing(list.size(), room))
+	for e in list:
 		var b = Badge.new(e)
 		b.name = "Track_" + str(e["name"]).replace(" ", "_").replace(",", "")
 		add_child(b)

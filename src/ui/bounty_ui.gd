@@ -270,10 +270,12 @@ static func in_battle(ui) -> Dictionary:
 	return Bounties.of_enemy(ui.run.current_node().get("enemy"))
 
 # The monster behind its units, as a giant boss stands there, but in one piece.
-class Beast extends GiantUI.Painting:
-	func setup_beast(main, id: String):
-		setup(main, "", {"parts": [], "aim": -1})
-		name = "BountyPainting"
-		file = ArtFolder.find("bounties", id)
-		fallen = 0.0
-		return self
+# (Not a class of its own: inheriting from a class inside another script makes Godot keep the parsed source of that
+# script and of everything it uses, 15 MB here.)
+static func beast(main, id: String) -> Control:
+	var b = GiantUI.Painting.new()
+	b.setup(main, "", {"parts": [], "aim": -1})
+	b.name = "BountyPainting"
+	b.file = ArtFolder.find("bounties", id)
+	b.fallen = 0.0
+	return b

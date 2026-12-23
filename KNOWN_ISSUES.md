@@ -753,3 +753,7 @@ check the code before relying on one.
 - Not seen on a real phone yet: by the cloud's measure it costs as much to draw as a battle. If maps feel slow, Settings > Display > Living map turns it off.
 - The eight small lands (Greywall, Oakhallow ...) have no paintings of their own and borrow another region's land.
 - The walkers are code-drawn figures, plainer than the painted land around them.
+
+## Bug and speed sweep (2026-12-23)
+- A battle left half way in 2.6.7 or older may continue a little differently: those saves hold no copy of the card numbers (later ones do, battle_freeze.gd). Say so in the release notes.
+- The living map costs about 24 ms of its frame on the cloud's phone renderer (ground 11, horizon 5, shade 4, roads and lights 5). Drawing the ground's mist in the same pass saved 3-5 ms, too little to be worth a second look; painting the land once into a picture would save more but needs memory. Not measured on a real phone.

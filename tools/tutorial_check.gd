@@ -3,6 +3,7 @@ extends SceneTree
 # game: the main menu's offer -> the guided adventure (map stops, its three battles, rewards, shop or healer, the
 # relic stop) -> the Adventure page tour -> Settings > Gameplay "Tutorial" (the tour again, then a lesson).
 #   xvfb-run -a godot --path . --audio-driver Dummy -s tools/tutorial_check.gd -- [w h] [touch] [phone] [shots=<dir>]
+#   (half a minute instead of ten, without pictures: godot --headless --fixed-fps 60 --path . ...)
 # Battles are played with taps too: the hand card the coach asks for, units into the attack, blocks, spell targets
 # and the round ring. When nothing a tap can do moves the battle on (a choice, a stuck state), one engine move is
 # made instead and counted as a fallback. Checks: the coach box and its ring are on screen at every step, every
@@ -32,6 +33,8 @@ var attack_round = -1
 var tapped_attackers = {}  # units tapped into this round's attack (a Challenger's second tap would take it out)
 var tour_steps = 0
 var stops_done = 0
+var moving_for = 0
+var ring_waits = 0         # looks at a map page whose ring has not found its stop yet
 var shot_names = {}
 var pending = ""           # a second tap that must follow ("target", "ring", "block_attacker")
 var pending_uid = -1
@@ -151,16 +154,30 @@ func shot(name):
 	var img = root.get_texture().get_image()
 	img.save_png(shots + "/" + name + ".png")
 
+# True while the page still slides or zooms into place (a second at most): nothing on it is where it will stay.
+func _moving() -> bool:
+	var page = ui.screen_root if ui != null else null
+	var still = page == null or not is_instance_valid(page) or (page.scale.is_equal_approx(Vector2.ONE) and page.position.length() < 0.5)
+	moving_for = 0 if still else moving_for + 1
+	return not still and moving_for < 15
+
 func later(frames):
+	if DisplayServer.get_name() == "headless":
+		frames *= 3   # without a screen the frames are short: give pages the time they need to slide in
 	wait_until = frame + frames
 
 func _process(_delta):
 	frame += 1
+	if DisplayServer.get_name() == "headless" and root.size != view:   # a window nobody shows forgets its size
+		root.size = view
 	if frame < wait_until:
 		return false
 	if frame > 60 * 60 * 25:
 		check(false, "the check finished in time (stuck in %s)" % phase)
 		_finish()
+		return false
+	if _moving():
+		later(4)
 		return false
 	match phase:
 		"start":
@@ -213,6 +230,11 @@ func _guided_tick():
 				return
 			var ring = find("GuidePoint")
 			var target = ring.targets()[0] if ring != null and not ring.targets().is_empty() else null
+			if target == null and ring_waits < 2:   # the page has only just been drawn: the ring finds its stop a moment later
+				ring_waits += 1
+				later(15)
+				return
+			ring_waits = 0
 			check(target != null, "the guide rings a stop on the map (%s)" % ui.run.state.get("position", "start"))
 			if target == null:
 				var open = ui.run.available_nodes()
@@ -459,7 +481,8 @@ func _tour_tick():
 	var ring = find("PageTourRing")
 	var ok = ring != null and ring.visible and screen_rect().grow(2).encloses(ring.get_global_rect())
 	check(ok, "tour ring around %s is on screen" % s.get("target", ""))
-	if ok and box != null:
+	# a step about the whole page has nothing to keep clear of the box
+	if ok and box != null and ring.get_global_rect().get_area() < screen_rect().get_area() * 0.5:
 		var overlap = box.get_global_rect().intersection(ring.get_global_rect().grow(-10))
 		check(overlap.get_area() < box.get_global_rect().get_area() * 0.6, "the tour box leaves %s in sight" % s.get("target", ""))
 	shot("07_tour_%d" % (pt.step + 1))

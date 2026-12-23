@@ -149,6 +149,7 @@ func test_the_plain_map_is_still_there():
 	check(SettingsModel.value({}, "living_map") == true, "the living map is on by default")
 	check("living_map" in SettingsModel.TAB_KEYS["display"], "... and Reset on the Display tab knows it")
 	var ui = make_ui(3)
+	ui.saves.delete_run(ui.PROFILE)   # the test profile is shared: an earlier suite may have left a run in it
 	ui.start_adventure("base:adv_ashen_road", "base:champ_veyra", 3)
 	check(ui.screen_root.find_child("MapPan", true, false) != null, "the map opens")
 	check(ui.screen_root.find_child("MapLand", true, false) == null, "without a page to draw on (or its pictures) it stays plain")

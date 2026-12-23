@@ -1441,12 +1441,12 @@ const SMALL_CARD_UP_TO = 170
 const LARGE_ART_WIDTH = 528   # big cards on 1440p/4K screens: a 704 px picture drawn under ~530 px is shrunk first
 const THUMB_DIR = "user://art_thumbs"
 const THUMB_VERSION = 2   # bump to drop every saved thumbnail (2: Lanczos instead of the grainy cubic shrink)
-static var art_scale = 1.0   # screen pixels per layout pixel (main.fit_window_shape on PC; phones keep 1)
+static var art_scale = 1.0   # screen pixels per layout pixel (main.fit_window_shape on PC, fit_canvas on phones)
 static var art_cache_limit = {"thumb": 420, "small": 300, "large": 80, "full": 40}
 # Phones keep fewer decoded pictures (phone speed pass 2026-12-08): the old limits could hold about 550 MB of
 # pictures, and a phone's graphics share its memory. Pictures dropped here come back from user://art_thumbs.
 const PC_ART_CACHE = {"thumb": 420, "small": 300, "large": 80, "full": 40}
-const PHONE_ART_CACHE = {"thumb": 300, "small": 120, "large": 24, "full": 8}
+const PHONE_ART_CACHE = {"thumb": 300, "small": 120, "large": 40, "full": 8}
 # On top of the counts, every tier together stays under a memory budget (2026-12-09, Thomas: "the amount of ram usage
 # is too high"): the counts above let the cache reach ~520 MB of decoded pictures on PC and a walk through the lists
 # and one battle held 112 MB. Pictures on screen keep their own reference (_shown_tex, the _held_art meta), so the
@@ -1454,7 +1454,7 @@ const PHONE_ART_CACHE = {"thumb": 300, "small": 120, "large": 24, "full": 8}
 # worker thread. Decoded pictures cost width x height x 4 bytes on the graphics side, which phones and PCs with
 # integrated graphics take from the same memory.
 const PC_ART_CACHE_MB = 64.0
-const PHONE_ART_CACHE_MB = 32.0
+const PHONE_ART_CACHE_MB = 40.0   # 32 until 3.0.1, whose phone pictures are about twice as wide
 static var art_cache_mb = PC_ART_CACHE_MB
 static var _art_bytes = 0
 static var art_budget_usec = 6000   # 0 = no limit (screenshots)
@@ -1520,8 +1520,7 @@ static func card_texture(path, width, budget = false) -> Variant:
 		if img == null and tex == null:
 			img = ArtFolder.load_image(path)
 		if img != null and tier != "full":
-			img = _shrink(img, tier)
-			_thumb_write(path, tier, img)
+			img = _shrunk_copy(path, tier, img)
 	if img != null:
 		tex = ImageTexture.create_from_image(img)
 		_note_art(path, img)   # a tiny copy, for the landscape cut board tiles show (art_focus)
@@ -1533,6 +1532,7 @@ static func card_texture(path, width, budget = false) -> Variant:
 static func _store(key, tex):
 	if _art.has(key):
 		_art_bytes -= _bytes_of(_art[key])
+		_art.erase(key)   # back in as the newest: left in its old place it stopped the clearing below short
 	_art[key] = tex
 	_art_bytes += _bytes_of(tex)
 	var tier = key.get_slice("|", 0)
@@ -1563,6 +1563,15 @@ static func _shrink(img: Image, tier) -> Image:
 	var w = tier_width(tier)
 	if w > 0 and img.get_width() > w:
 		img.resize(w, max(1, int(round(float(w) * img.get_height() / img.get_width()))), Image.INTERPOLATE_LANCZOS)
+	return img
+
+# `img` at the tier's width, saved for next time. A plain file that is no wider than that (most of the phone art
+# pack) is as quick to read as its copy would be: saving one would only fill the phone and squeeze it a second time.
+static func _shrunk_copy(path, tier, img: Image) -> Image:
+	var smaller = img.get_width() > tier_width(tier)
+	img = _shrink(img, tier)
+	if smaller or ArtFolder.is_imported(path):
+		_thumb_write(path, tier, img)
 	return img
 
 static func clear_art_cache():
@@ -1671,8 +1680,7 @@ static func _decode_job(path, tier, key):
 	if img == null:
 		img = ArtFolder.load_image(path)
 		if img != null and tier != "full":
-			img = _shrink(img, tier)
-			_thumb_write(path, tier, img)
+			img = _shrunk_copy(path, tier, img)
 	_lock.lock()
 	_results[key] = img
 	_lock.unlock()

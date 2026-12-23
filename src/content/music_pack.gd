@@ -100,7 +100,7 @@ static func mount_installed() -> bool:
 	if not split():
 		PhonePack.forget(spec())   # this build has all its music and sounds inside: an old download would cover them
 		return false
-	var path = PhonePack.tidy(spec())
+	var path = PhonePack.tidy(spec(), manifest())
 	if status() in ["missing", "outdated"]:
 		var beside = beside_file()
 		if beside != "" and install(beside)["ok"]:

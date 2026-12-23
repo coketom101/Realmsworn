@@ -119,6 +119,38 @@ func test_an_update_keeps_the_old_pack_and_offers_the_new_one():
 	_teardown()
 	completed = true
 
+func test_a_stopped_download_goes_on():
+	var t = _setup("resume")
+	var whole = _make_pack(t["dir"], "whole", "all of it")
+	_write_manifest(ArtPack.manifest_path, whole, "art_whole")
+	var bytes = FileAccess.get_file_as_bytes(whole)
+	var dl = ArtDownload.new()
+	var put = func(path, part):
+		var f = FileAccess.open(path, FileAccess.WRITE)
+		f.store_buffer(part)
+		f.close()
+	check(dl.gather() == 0, "nothing yet")
+	put.call(dl.temp_file(), bytes.slice(0, 40))
+	ArtPack.mounted = ""
+	ArtPack.mount_installed()
+	check(FileAccess.file_exists(dl.temp_file()), "a stopped download of this pack stays at start-up")
+	put.call(dl.temp_file(40), bytes.slice(40, 90))
+	put.call(dl.temp_file(7), bytes.slice(0, 5))
+	check(dl.gather() == 90, "the next piece is added")
+	check(dl._pieces().size() == 1 and dl.gather() == 90, "one piece is left, asking again changes nothing")
+	put.call(dl.temp_file(90), bytes.slice(90))
+	check(dl.gather() == bytes.size(), "whole")
+	var done = ArtPack.install(dl.temp_file(), true)
+	check(done["ok"] and ArtPack.status() == "ready", "and it is the right pack: " + str(done["error"]))
+	put.call(dl.temp_file(), bytes.slice(0, 40))
+	_write_manifest(ArtPack.manifest_path, _make_pack(t["dir"], "later", "another pack"), "art_later")
+	ArtPack.mounted = ""
+	ArtPack.mount_installed()
+	check(dl._pieces().is_empty() and DirAccess.get_files_at(ArtPack.folder).size() == Array(DirAccess.get_files_at(ArtPack.folder)).filter(func(f): return not f.ends_with(".part")).size(), "pieces of another version's pack go")
+	dl.free()
+	_teardown()
+	completed = true
+
 func test_download_errors_are_explained():
 	check("internet" in ArtDownload._why(HTTPRequest.RESULT_CANT_CONNECT, 0), "offline")
 	check("file" in ArtDownload._why(HTTPRequest.RESULT_SUCCESS, 404), "not on the release page")

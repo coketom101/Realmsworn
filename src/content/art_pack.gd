@@ -71,7 +71,7 @@ static func size_text(bytes = -1) -> String:
 
 # Start-up: mount the installed pack (if any) and clear away leftovers (an older pack, a half-finished download).
 static func mount_installed() -> bool:
-	var path = PhonePack.tidy(spec())
+	var path = PhonePack.tidy(spec(), manifest())
 	return path != "" and _mount(path)
 
 static func _mount(path) -> bool:

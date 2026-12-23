@@ -26,5 +26,5 @@ def test_every_land_can_furnish_a_road():
 
 def test_the_pictures_stay_small():
     size = sum(p.stat().st_size for p in map_land.OUT.glob("*.webp"))
-    assert size < 8_000_000   # phones load them from the art pack, which has to stay under 100 MB
+    assert size < 8_000_000   # phones load them from the art pack, so they stay small
     assert stage_project.MOBILE_WIDTH["map_land"] <= 2048

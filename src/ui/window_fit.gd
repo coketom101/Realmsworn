@@ -102,8 +102,7 @@ func fit_window_shape(window_size = null):
 			return
 		window_size = win.size
 	if UITheme.phone:
-		CardWidget.art_scale = 1.0   # phone pictures are small already (art pack): keep the layout-size tiers
-		ui.fit_canvas()
+		ui.fit_canvas()   # (sets CardWidget.art_scale for the phone canvas)
 		return
 	var fit = SettingsModel.desktop_fit(window_size)
 	# screen pixels per layout pixel, so card pictures are picked for the size they are drawn on the screen
@@ -163,7 +162,18 @@ func fit_canvas():
 	if win.content_scale_size != want:
 		win.content_scale_size = want
 	ui.layout_size = want
+	CardWidget.art_scale = phone_art_scale(shape, want)
 	ui._set_upright(UITheme.phone and TouchInput.upright_canvas(shape))
+
+# Screen pixels per canvas pixel on a phone, for picking card pictures (CardWidget.art_tier). Until 3.0.1 phones kept
+# 1, so a card drawn 370 px wide on the glass took the 224 px copy and looked soft (Thomas, 2026-12-23: "why is the art
+# quality bad"). A picture may be stretched by PHONE_ART_STRETCH before the next bigger copy is taken: nobody sees 15% on
+# a phone, and cards at 360 px would otherwise hold 528 px copies (2.2 times the memory). Capped: on a 1440p phone the
+# art pack has no sharper picture to give.
+const PHONE_ART_STRETCH = 1.15
+const PHONE_ART_SCALE_MAX = 2.0
+static func phone_art_scale(screen, canvas) -> float:
+	return clamp(min(float(screen.x) / max(1, canvas.x), float(screen.y) / max(1, canvas.y)) / PHONE_ART_STRETCH, 1.0, PHONE_ART_SCALE_MAX)
 
 # The upright phone layout (Settings > Display "Screen", UITheme.upright): pages and the battle are drawn on a canvas
 # 600 wide and as tall as the screen allows. Turning the screen while a page shows draws that page again for its new

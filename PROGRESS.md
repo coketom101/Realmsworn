@@ -6100,3 +6100,7 @@ Every screen (238 set-ups) was photographed on PC, phone sideways and phone upri
 - Balanced roads of 1 and 2 stars: enemies +48% strength (was +24%) for champions with star powers.
 - A freeze fixed: Hive drones with Brood doubled their stacks with every death until a Round End never finished; keyword stacks stop at 999.
 - tools/balance_recheck.py plays a new player's roads with only the features open by then; keep_nexus= and keep_power= try other numbers.
+
+## Last pass on the final version (2026-12-23)
+- With the clean-up and the balance changes in: 13 more bot runs in the three layouts, the eight saves of 2.6.7, the battle layout, the tutorial and random presses. No dead ends, no freezes.
+- Fixed: WATCH on a recorded battle whose content pack was switched off or deleted since opened a battle page without players (main.missing_in_battle; it now says why); the timer of a feature card asked for a run that had just been left; the relic picker looked up the name of a champion that is not loaded. Tests: tests/suites/sweep_fixes.gd.

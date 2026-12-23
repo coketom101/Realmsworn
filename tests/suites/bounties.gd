@@ -247,6 +247,7 @@ func hunter_ui(won = 5):
 	ui.run = null
 	ui.profile["adventures"]["won"] = won
 	ui.profile["unlock_ladder"] = "on"
+	ui.profile["intro"] = {}   # features open by wins here (make_ui opens them all)
 	ui.profile["bounties"] = {"seed": 11, "board": ["redmaw", "rimeantler", "fogspinner"], "tracking": "redmaw"}
 	return ui
 

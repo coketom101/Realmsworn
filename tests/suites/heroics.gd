@@ -231,8 +231,11 @@ func test_enemies_answer_with_more_health_and_power():
 			run.state["node"] = n["id"]
 			break
 	var kept = AdventureRun.HEROICS_ANSWER
-	check(kept["normal"]["nexus"] >= 0 and kept["normal"]["power"] >= 0 and kept["nightmare"]["nexus"] >= 0 and kept["nightmare"]["power"] >= 0, "enemies only ever gain")
-	AdventureRun.HEROICS_ANSWER = {"normal": {"nexus": 50, "power": 20}, "nightmare": {"nexus": 0, "power": 0}}
+	for setting in ["boosted", "balanced"]:
+		for road in kept[setting]:
+			check(kept[setting][road]["nexus"] >= 0 and kept[setting][road]["power"] >= 0, "enemies only ever gain (%s, %s)" % [setting, road])
+	AdventureRun.HEROICS_ANSWER = {"boosted": {"normal": {"nexus": 100, "power": 40}, "nightmare": {"nexus": 0, "power": 0}},
+		"balanced": {"normal": {"nexus": 50, "power": 20}, "nightmare": {"nexus": 0, "power": 0}}}
 	run.state["combat"] = {"seed": 1, "history": []}
 	run.state["powers"] = []
 	var fresh = run.encounter_config()
@@ -243,6 +246,16 @@ func test_enemies_answer_with_more_health_and_power():
 	var on = run.encounter_config()
 	run.state["combat"] = {"seed": 1, "history": []}
 	var plain = run.encounter_config()
+	run.state["combat"] = {"seed": 1, "history": [], "heroics": true, "power_fantasy": "base:power_story"}
+	run.state["start_powers"] = 9
+	check(run.heroics_answer() == {"nexus": 100, "power": 40}, "Power Fantasy has an answer of its own: %s" % str(run.heroics_answer()))
+	var hard = AdventureRun.new(db)
+	for road in [["base:adv_nightmare_ashen_road", 7], ["base:adv_nightmare_crown", 3]]:
+		hard.start(road[0], "base:champ_veyra", 5)
+		hard.state["combat"] = {"seed": 1, "history": [], "heroics": true}
+		hard.state["powers"] = run.state["powers"].duplicate()
+		AdventureRun.HEROICS_ANSWER["balanced"] = {"normal": {"nexus": 1, "power": 1}, "nightmare": {"nexus": 0, "power": 7}, "nightmare_top": {"nexus": 0, "power": 3}}
+		check(hard.heroics_answer()["power"] == road[1], "Nightmares 9-10 have a row of their own (%s: %s)" % [road[0], str(hard.heroics_answer())])
 	AdventureRun.HEROICS_ANSWER = kept
 	check(absi(int(on["enemy"]["nexus"]) - int(round(int(plain["enemy"]["nexus"]) * 1.5))) <= 1, "half again the enemy's Nexus: %s -> %s" % [plain["enemy"]["nexus"], on["enemy"]["nexus"]])
 	check(is_equal_approx(on["enemy"]["power_mult"]["unit_stats"], plain["enemy"].get("power_mult", {}).get("unit_stats", 1.0) * 1.2), "and stronger units")

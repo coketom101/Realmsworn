@@ -11,6 +11,7 @@ extends Control
 # Q and E step through the places on a keyboard (step_key), like the shoulder buttons of a gamepad.
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const HomeParts = preload("res://src/ui/home_parts.gd")
+const Expeditions = preload("res://src/progression/expeditions.gd")
 
 const RAIL_W = 92
 const PHONE_RAIL_W = 84
@@ -18,7 +19,7 @@ const BAR_H = 72
 const HIDDEN = ["", "adventure", "combat", "studio", "sandbox", "packs"]
 # screen -> the entry it belongs to
 const PLACE = {"menu": "home", "world_map": "play", "modes": "play", "high_scores": "play", "adventure_champions": "play",
-	"choose_adventure": "play", "adventure_setup": "play", "journey_champions": "play", "champions": "champions", "champion": "champions",
+	"choose_adventure": "play", "adventure_setup": "play", "journey_champions": "play", "expeditions": "play", "stronghold": "play", "champions": "champions", "champion": "champions",
 	"constellation": "champions", "quests": "quests", "cards": "collection", "cosmetics": "collection", "pets": "collection",
 	"treasures": "collection", "gilded": "collection", "codex": "collection", "cache": "collection", "battles": "battles", "create": "create",
 	"settings": "settings", "tutorials": "settings", "credits": "settings"}
@@ -66,7 +67,7 @@ func entries() -> Array:
 	var looks = ui.cosmetics().unseen().size() if ui.cosmetics() != null else 0
 	return [
 		{"key": "home", "name": "Menu_home", "text": "HOME", "go": m.show_menu, "tip": "The home screen"},
-		{"key": "play", "name": "Menu_play", "text": "PLAY", "go": m.go_play, "tip": "Carry on with your run, or choose a road on the world map"},
+		{"key": "play", "name": "Menu_play", "text": "PLAY", "go": m.go_play, "tip": "Carry on with your run, or choose a road on the world map", "badge": Expeditions.waiting(ui.profile, ui.local_now()).size() if ui.profile != null else 0},
 		{"key": "champions", "name": "HomeTileChampions", "text": "CHAMPIONS", "go": m.show_champions, "tip": "Levels, stars and relics", "badge": ui.progression.new_champions().size() if ui.progression != null else 0},
 		{"key": "collection", "name": "Menu_collection", "text": "COLLECTION", "go": ui.show_cards, "tip": "Cards, decks, looks, pets, treasures, the Codex and the Weekly Cache", "dot": looks > 0 or m.caches_waiting() > 0},
 		{"key": "quests", "name": "HomeTileQuests", "text": "QUESTS", "go": m.show_quests, "tip": "Legend level, quests and achievements", "badge": ready},

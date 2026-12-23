@@ -152,6 +152,8 @@ func start_bonuses(champ_id, fixed = {}):
 	if not marks.is_empty():
 		# Champion Marks power up with the champion's prestige tier like its stars do
 		sources.append(Prestige.tier_effect(db, {"powers": marks}, prestige_tier(champ_id)))
+	if not fixed.has("stars"):   # what you built at home (src/progression/stronghold.gd)
+		sources.append_array(Stronghold.bonuses(profile))
 	var b = combine_bonuses(sources, int(template(champ_id).get("base_relic_slots", 1)))
 	# The treasure the champion carries (one per adventure); trials with fixed stars leave it out like marks.
 	var tr = chosen_treasure(champ_id) if not fixed.has("stars") else ""
@@ -162,6 +164,8 @@ func start_bonuses(champ_id, fixed = {}):
 		for pair in TestBench.items(profile, champ_id):
 			if db.items.has(pair["item"]) and db.cards.has(pair["card"]):
 				b["items"].append(pair)
+		if Stronghold.extra(profile, "champion_item") > 0:
+			b["champion_item"] = "rare"
 	return b
 
 # Adds up level rewards and star effects (the studio's champion playtest uses this too).
@@ -238,7 +242,11 @@ func relic_upgrade_cost(relic_id):
 	var list = costs.get(rarity, costs.get("common", []))
 	if list.is_empty():
 		return {}
-	return list[clamp(rank - 1, 0, list.size() - 1)].duplicate()
+	var cost = list[clamp(rank - 1, 0, list.size() - 1)].duplicate()
+	var less = Stronghold.extra(profile, "relic_cost_percent")   # the deep anvil of your forge
+	for k in cost if less > 0 else {}:
+		cost[k] = int(ceil(int(cost[k]) * (100 - less) / 100.0))
+	return cost
 
 func why_cannot_upgrade_relic(relic_id):
 	if not db.relics.has(relic_id) or str(relic_id).contains(RelicRanks.SEP):

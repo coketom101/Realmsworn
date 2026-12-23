@@ -3,6 +3,8 @@ extends Control
 const DayNight = preload("res://src/adventure/day_night.gd")
 const CardDB = preload("res://src/engine/card_db.gd")
 const RunRecords = preload("res://src/progression/run_records.gd")
+const Expeditions = preload("res://src/progression/expeditions.gd")   # champions out on missions
+const Stronghold = preload("res://src/progression/stronghold.gd")   # your keep
 const Gilded = preload("res://src/adventure/gilded.gd")   # gilded cards and golden foes
 const Combat = preload("res://src/engine/combat.gd")
 const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
@@ -121,6 +123,7 @@ const UpdateService = preload("res://src/update/update_service.gd")
 const PrestigeBadge = preload("res://src/ui/prestige_badge.gd")
 const Seasons = preload("res://src/adventure/seasons.gd")
 const RunCode = preload("res://src/adventure/run_code.gd")
+const EncroachingDark = preload("res://src/progression/encroaching_dark.gd")
 const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
@@ -583,6 +586,9 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 	run.set_rival(rival_on() if pending_code.is_empty() else bool(pending_code.get("rival", false)))   # the road rival (src/adventure/road_rival.gd); before the Hunter: a road has one of them
 	run.set_hunter(hunt_on() if pending_code.is_empty() else bool(pending_code.get("hunter", false)))   # the map Hunter (src/adventure/map_hunter.gd)
 	run.set_recruiting(recruits_on())   # beaten elites may join you (src/adventure/recruits.gd)
+	if profile.has("dark"):
+		dark_ui().at_start()   # the Encroaching Dark on this road, and the perks of the places you freed
+	Expeditions.recall(profile, str(run.state.get("champion_id", "")))   # out on an expedition: they come home to play
 	_pay_curses()
 	_stamp_run_code()
 	profile["adventures"]["started"] += 1
@@ -777,6 +783,9 @@ func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):
 	run.set_rival(rival_on() if pending_code.is_empty() else bool(pending_code.get("rival", false)))   # the road rival (src/adventure/road_rival.gd); before the Hunter: a road has one of them
 	run.set_hunter(hunt_on() if pending_code.is_empty() else bool(pending_code.get("hunter", false)))   # the map Hunter (src/adventure/map_hunter.gd)
 	run.set_recruiting(recruits_on())   # beaten elites may join you (src/adventure/recruits.gd)
+	if profile.has("dark"):
+		dark_ui().at_start()   # the Encroaching Dark on this road, and the perks of the places you freed
+	Expeditions.recall(profile, str(run.state.get("champion_id", "")))   # out on an expedition: they come home to play
 	_pay_curses()
 	_stamp_run_code()
 	modes.start_attempt(mode_id, local_now(), who)
@@ -1025,7 +1034,7 @@ func _run_intro(cfg: Dictionary) -> Dictionary:
 	if run.current_node() != null:
 		theirs["kind"] = "rival" if run.current_node().get("rival", false) else str(run.current_node().get("type", ""))   # a boss or elite comes in with painted smoke and sigils
 	if backgrounds != null:
-		theirs["picture"] = str(backgrounds.pick(backdrop_context()).get("path", ""))
+		theirs["picture"] = EncroachingDark.painting(run.state) if EncroachingDark.painting(run.state) != "" else str(backgrounds.pick(backdrop_context()).get("path", ""))
 	var giant = str(cfg["enemy"].get("giant", {}).get("id", ""))
 	if ArtFolder.find("giants", giant) != "":   # a giant fills its half by itself (src/adventure/giants.gd)
 		theirs.merge({"picture": ArtFolder.find("giants", giant), "kind": "giant", "alone": true}, true)
@@ -1098,6 +1107,11 @@ func _apply_run_result():
 	var grudge = Grudges.record(profile, db, run.state, local_now()) if grudges_on() else {}
 	if not grudge.is_empty():
 		run.state["result"]["grudge"] = Grudges.summary(grudge)
+	if profile.has("dark"):
+		dark_ui().after_run()   # the Encroaching Dark: this road's place, then the world map
+	Expeditions.after_run(profile)   # everyone who is out comes nearer
+	run.state["result"]["stone"] = Stronghold.after_run(profile, run.state, bool(db.adventures.get(run.state.get("adventure", ""), {}).get("nightmare", false)),
+		bool(run.state["result"].get("dark", {}).get("freed", false)))
 	var g = goals.record_run(run.state, run.state["result"].get("levels", []).size(), local_now())
 	run.state["result"]["quests_done"] = g["quests_done"]
 	run.state["result"]["quests_near"] = g["quests_near"]
@@ -1429,6 +1443,21 @@ func recruits_on() -> bool:
 	if not (owns_window() if recruits_live == null else bool(recruits_live)):
 		return false
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "recruit_elites"))
+
+# The Encroaching Dark (src/progression/encroaching_dark.gd, setting encroaching_dark): the same rule; it spreads, is fought
+# and shows only while it is on. Its look, story and hooks are src/ui/dark_ui.gd.
+var dark_live = null
+var _dark_ui = null
+
+func dark_on() -> bool:
+	if not (owns_window() if dark_live == null else bool(dark_live)):
+		return false
+	return profile != null and not profile.get("sandbox", false) and bool(SettingsModel.value(profile.get("settings", {}), "encroaching_dark"))
+
+func dark_ui():
+	if _dark_ui == null:
+		_dark_ui = load("res://src/ui/dark_ui.gd").new(self)
+	return _dark_ui
 
 # Giant bosses (src/adventure/giants.gd, setting giant_bosses): the same rule, for new runs.
 var giants_live = null
@@ -2885,6 +2914,7 @@ func update_music():
 		return
 	fight_music.mix(music, fight_music.mood(fight_music.read(game, ME)) if screen == "combat" and game != null and instant_replay == null else {"mood": "off", "k": 1.0})
 	var req = music_request()
+	music.set_shade(in_the_dark())
 	if req["key"] == music.current_key or (not music.pending.is_empty() and music.pending["key"] == req["key"]):
 		return
 	music.request(req["key"], music_lib.track_for(req["ctx"]), req["wait"])
@@ -2919,7 +2949,7 @@ func update_backdrop():
 		if its_art != "":
 			backdrop.show_picture(its_art)
 			return
-		backdrop.show_picture(backgrounds.pick(backdrop_context()).get("path", "") if on else "", BATTLE_PAINTING_W)
+		backdrop.show_picture(run_painting() if on else "", BATTLE_PAINTING_W)
 		return
 	if screen == "constellation":
 		# the constellation hangs in astralab's night sky: a nebula, no painting (Realmsworn 2.0)
@@ -2939,7 +2969,15 @@ func update_backdrop():
 			background.set_mood("page")
 		backdrop.show_picture("")
 		return
-	backdrop.show_picture((own if own != "" else backgrounds.pick(backdrop_context()).get("path", "")) if on else "")
+	backdrop.show_picture((own if own != "" else run_painting()) if on else "")
+
+# The painting behind the page or battle: a road the Dark holds shows its place as the Dark left it (art kind "dark").
+func run_painting() -> String:
+	if run != null and screen in ["combat", "adventure"]:
+		var its = EncroachingDark.painting(run.state)
+		if its != "":
+			return its
+	return str(backgrounds.pick(backdrop_context()).get("path", ""))
 
 const BATTLE_PAINTING_W = 960   # the battle's painting is dimmed and mostly under the table: half size saves video memory
 # The night sky stops drawing while an opaque painting covers it (Backdrop.behind / refresh_cover, every screen;
@@ -2985,6 +3023,12 @@ func battle_land() -> String:
 		_land = {"battle": battle_serial, "region": backgrounds.region_key(r if r != "" else _battle_region()) if backgrounds != null else ""}
 	return _land["region"]
 
+# On a road the Dark holds (or looking at one on the world map) every tune sounds lower and far away.
+func in_the_dark() -> bool:
+	if screen in ["combat", "adventure"]:
+		return run != null and run.state.get("status", "") != "won" and EncroachingDark.painting(run.state) != ""
+	return screen == "world_map" and _dark_ui != null and _dark_ui.looking_at_dark()
+
 # What should play now: {key, ctx (for MusicLibrary.track_for), wait (true: let a stinger finish first)}.
 # Once a victory/defeat stinger has ended on a screen that stays (a battle's result, a finished run), the map or
 # menu music comes back instead of silence.
@@ -3008,6 +3052,8 @@ func _music_moment() -> Dictionary:
 			var node = run.current_node()
 			ctx["node"] = node
 			ctx["slot"] = MusicLibrary.battle_slot(adv, node)
+			if ctx["slot"] == "battle" and EncroachingDark.painting(run.state) != "":
+				ctx["slot"] = "boss"   # the land's own boss music for every battle the Dark watches
 			if girlfriend_on():   # softer music: the map's tune for battles (bosses keep theirs)
 				ctx["slot"] = GirlfriendMode.soft_slot(ctx["slot"])
 		else:

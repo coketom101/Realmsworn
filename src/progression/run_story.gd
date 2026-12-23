@@ -39,6 +39,7 @@ const KINDS = {
 	"end_left": {"tag": "THE ROAD NOT TAKEN", "title": "{road}", "text": "You turned back after {sum}.", "icon": "reroll", "tint": "#8890a8"},
 	# noted by the features themselves
 	"secret_boss": {"tag": "SECRET BOSS", "title": "{foe}", "text": "You found what the road was hiding, and beat it.", "weight": 78, "icon": "star", "tint": "#c79bff"},
+	"dawn": {"tag": "DAWN", "title": "{place}", "text": "{how}", "weight": 76, "icon": "star", "tint": "#ffd98a"},
 	"grudge": {"tag": "GRUDGE SETTLED", "title": "{foe}", "text": "It ended an earlier run of yours. Not this one.", "weight": 74, "icon": "sword", "tint": "#ff7a5a"},
 	"recruit": {"tag": "AN ENEMY JOINS", "title": "{name}", "text": "Beaten by you, then won over: it left its captain to fight for you.", "weight": 62, "icon": "unit", "tint": "#8fe0a8"},
 	"last_stand": {"tag": "LAST STAND", "title": "{foe}", "text": "It had you beaten. You had one round left, and won it.", "weight": 72, "icon": "heart", "tint": GOLD},

@@ -60,6 +60,8 @@ func show_map():
 	elif ask_row != main:
 		ask.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		_chaser_chip(ask_row)
+	if ui.run != null and ui.run.state.has("dark"):
+		ui.dark_ui().add_chip(ask_row)
 	var light = ask_row   # when night falls or dawn comes (src/ui/night_ui.gd)
 	if lines == main and ask_row != main:
 		light = HBoxContainer.new()   # upright phones: the chaser's chip has the question's row

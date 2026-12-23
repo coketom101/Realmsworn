@@ -28,7 +28,10 @@ const SCENARIOS = ["menu", "home_fresh", "create", "notices", "champions", "cham
 	"adventure_end", "day_map", "night_map", "night_preview", "night_camp", "run_story", "run_story_lost", "run_story_long", "run_story_history", "guided_map", "guided_offer", "guided_reward", "replay", "mulligan", "combat", "choice",
 	"victory", "gilded", "gilded_empty", "gilded_reward", "gilded_shop", "golden_map", "golden_preview", "golden_combat", "golden_fled",
 	"grudge_lost", "grudge_map", "grudge_preview", "grudge_battle", "grudge_boss", "grudge_settled",
-	"giant", "giant_many", "giant_broken", "giant_map", "giant_preview"]
+	"giant", "giant_many", "giant_broken", "giant_map", "giant_preview",
+	"dark_map", "dark_place", "dark_next", "dark_freed_place", "dark_all", "dark_heart", "dark_story", "dark_dawn", "dark_run", "dark_end",
+	"trips", "trips_mission", "trips_pick", "trips_story", "trips_stories", "trips_keepsakes", "trips_new",
+	"keep", "keep_new", "keep_built", "keep_grand", "keep_story"]
 
 
 # Late-run adventure screens ("heavy"): each starts from the map scenario's run, made heavy by _heavy().
@@ -505,6 +508,8 @@ func _process(_d):
 			wait = frames + 3
 			return false
 		var still = TouchInput.control_at(ui, jb[1])
+		if ui.toasts != null:   # a passing notice over the spot takes the wheel for its few seconds
+			ui.toasts.visible = false
 		if still == null or not (still == jb[0] or jb[0].is_ancestor_of(still)):
 			job += 1
 			return false

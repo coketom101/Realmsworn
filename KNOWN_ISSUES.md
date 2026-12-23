@@ -715,3 +715,18 @@ check the code before relying on one.
 - Balance comes from bots with every battle a mission (docs/balance/battle_missions_2026-12-22.md); a real run has about one in five. Strong decks on Nightmare roads often break the thicker Nexus before the mission is done.
 - The enemy AI plans against a mission one round at a time, as it does everything else.
 - Not seen on a real phone yet.
+
+## The Encroaching Dark (2026-12-22)
+- How fast it spreads (a place every three runs) is a first guess: bots measure single roads, not weeks of play.
+- The low, far-away music was only checked by its settings, not by ear on a phone; if it sounds muddy on small speakers, raise MusicPlayer.SHADE_CUTOFF.
+- A run shared by code leaves out the Dark and the perks, so its rewards can differ from the sharer's dark run.
+
+## Expeditions (2026-12-22)
+- They run on the device's clock: moving it forward brings everyone home at once. That is left alone in an offline game.
+- Stories are put together from parts; after a few dozen some sentences come back.
+- No notification on the phone when someone is back: the badge on Play and a note at the next start say it.
+
+## Stronghold (2026-12-22)
+- Shared run codes give the same map and rewards, but the person playing them brings their own stronghold (as with levels
+  and stars), so rolled choices can be one longer.
+- The keep has three looks, so levels 2, 4 and 5 of a room only glow when built and look like the level before.

@@ -21,6 +21,9 @@ func apply_run(run_state):
 	var eco = economy()
 	# Curses: the run's heat adds a percentage to the XP and currencies it pays (economy "curses").
 	var bonus = RunExtras.reward_percent(int(run_state.get("heat", 0)), eco.get("curses", {}))
+	# A road the Dark holds pays more the same way (src/progression/encroaching_dark.gd).
+	var dark_pay = int(run_state["dark"].get("pay", 0)) if typeof(run_state.get("dark")) == TYPE_DICTIONARY else 0
+	bonus += dark_pay
 	var result = {"xp": int(run_state.get("xp", 0)) * (100 + bonus) / 100, "levels": [], "currencies": {}, "converted": {}}
 	var xtier = clamp(int(run_state.get("prestige", 0)), 0, Prestige.MAX_TIER)
 	if xtier > 0:   # prestige adventures pay more XP too
@@ -33,10 +36,15 @@ func apply_run(run_state):
 	if dial_bonus > 0.0 and dial_wins > 0:
 		result["xp"] = int(round(float(result["xp"]) * (1.0 + dial_bonus / dial_wins)))
 		result["dial_bonus"] = dial_bonus / dial_wins
+	var taught = Stronghold.extra(profile, "champion_xp_percent")   # your library (src/progression/stronghold.gd)
+	if taught > 0:
+		result["xp"] = int(round(result["xp"] * (100 + taught) / 100.0))
 	if run_state.get("girlfriend", false):   # Girlfriend mode doubles champion XP (src/progression/girlfriend_mode.gd)
 		result["xp"] *= GirlfriendMode.XP_MULT
-	if bonus > 0:
-		result["curse_bonus"] = bonus
+	if bonus > dark_pay:
+		result["curse_bonus"] = bonus - dark_pay
+	if dark_pay > 0:
+		result["dark_bonus"] = dark_pay
 	for relic_id in run_state.get("relics_found", []):
 		_note_conversion(result, grant_relic(relic_id))
 	# Treasures won in the run (boss rewards or stolen) join the Treasure Vault for good, win or lose.

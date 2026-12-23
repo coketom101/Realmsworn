@@ -194,6 +194,8 @@ func start(adventure_id, who, seed_value, bonuses = {}, relics = [], mode = "", 
 	_cast_boss_pool()
 	GuestStars.place(self)   # one event stop may become the Wandering Star (guest stars)
 	_relic_start_bonuses()
+	if bonuses.get("champion_item", "") != "":
+		_champion_gift(str(bonuses["champion_item"]))
 	# Bonus-star run effects (src/progression/star_effects.gd): items on gained cards and support champions, perks.
 	if not bonuses.get("acquire_items", []).is_empty():
 		state["acquire_items"] = bonuses["acquire_items"].duplicate(true)
@@ -335,6 +337,7 @@ func run_rule(key):
 	var sr = state.get("season", {}).get("run", {}) if typeof(state.get("season")) == TYPE_DICTIONARY else {}
 	if typeof(sr) == TYPE_DICTIONARY:   # rule seasons (src/adventure/seasons.gd)
 		n += int(sr.get(key, 0))
+	n += int(dark().get("run", {}).get(key, 0))   # richer loot on a road the Dark holds
 	var from_powers = 0
 	for pw in state.get("powers", []) + pet_powers() + season_powers():
 		var r = db.powers.get(pw, {}).get("run", {})
@@ -371,12 +374,19 @@ func pet_powers() -> Array:
 	var pw = str(state.get("pet_power", ""))
 	return [pw] if pw != "" and db.powers.has(pw) else []
 
-# The rule season's powers for you and for every enemy (src/adventure/seasons.gd; [] outside a season).
+# The powers a run plays under without holding them, for you or for every enemy: the rule season's
+# (src/adventure/seasons.gd), your lasting perks (state["lasting"]: the dawn perks of src/progression/encroaching_dark.gd)
+# and the curses of a road the Dark holds. They never count as powers held.
 func season_powers(side = "player_powers") -> Array:
 	var s = state.get("season", {})
-	if typeof(s) != TYPE_DICTIONARY:
-		return []
-	return s.get(side, []).filter(func(p): return db.powers.has(p))
+	var ids = s.get(side, []).filter(func(p): return db.powers.has(p)) if typeof(s) == TYPE_DICTIONARY else []
+	var more = state.get("lasting", []) if side == "player_powers" else dark().get("curses", [])
+	return ids + (more.filter(func(p): return db.ability_source(p) != null) if typeof(more) == TYPE_ARRAY else [])
+
+# The Dark on this road ({} on every other): {place, level, curses, nexus, pay, run} (EncroachingDark.terms).
+func dark() -> Dictionary:
+	var d = state.get("dark", {})
+	return d if typeof(d) == TYPE_DICTIONARY else {}
 
 # Girlfriend mode (the setting, kept in step by main): its run rules and double XP follow state["girlfriend"].
 # Story events (src/adventure/stories.gd): main turns them on from the "story_events" setting right after start().
@@ -1121,7 +1131,7 @@ func encounter_config():
 		var total = int(round(float(nexus + grown) * float(Prestige.pick(prestige_enemy(), "nexus", ptier))))
 		grown = total - nexus
 	# Percent mutators (Ascent levels): the enemy's whole Nexus, then its unit/champion stats and effect numbers.
-	var nexus_pct = int(mut.get("enemy_nexus_percent", 0))
+	var nexus_pct = int(mut.get("enemy_nexus_percent", 0)) + int(dark().get("nexus_boosted" if RunPressure.boosted(self) else "nexus", 0))   # a road the Dark holds
 	var answer = heroics_answer()   # tougher enemies where you have an Ultimate and chains
 	if not (typeof(fight) == TYPE_DICTIONARY and fight.has("enemy")):   # softer ones on living ground for a new champion
 		var ease = LivingGround.ease(self, n)
@@ -1551,8 +1561,13 @@ const NIGHTMARE_RAMP = {"ramp_start": 50, "ramp_per_win": 50}
 
 # What the enemies get for your Ultimate and chains (Thomas, 2026-12-22: raise the enemies, never lower the player):
 # their Nexus and their stats and effect numbers, in percent, in battles that have them on. Normal adventures and
-# Nightmares apart. Tuned with tools/balance_loop.py `heroics`. The Nightmare row went up with Break the boss. A static var so the sims can try numbers.
-static var HEROICS_ANSWER = {"normal": {"nexus": 20, "power": 10}, "nightmare": {"nexus": 20, "power": 18}}
+# Nightmares apart, and Balanced apart from boosted player power (Power Fantasy and up, RunPressure.boosted): there the
+# enemies already grow with RunPressure, and their own chains and boss Ultimates hit with that growth. Tuned with
+# tools/balance_recheck.py (docs/balance/after_overhaul_2026-12-22.md). "nightmare_top" is Nightmares of difficulty 9
+# and 10, which Balanced plays with stronger enemies to begin with; without it they use "nightmare". A static var so the sims can try numbers.
+static var HEROICS_ANSWER = {
+	"boosted": {"normal": {"nexus": 35, "power": 0}, "nightmare": {"nexus": 35, "power": 0}},
+	"balanced": {"normal": {"nexus": 20, "power": 24}, "nightmare": {"nexus": 20, "power": 48}, "nightmare_top": {"nexus": 20, "power": 18}}}
 
 # The answer grows with the powers that count (RunPressure.counted_powers): a champion with all its stars has nearly
 # all of it from the first battle, a brand-new one (no powers yet) meets the same enemies as before and the tougher
@@ -1568,11 +1583,13 @@ static var TIMING_ANSWER = {"boosted": {"normal": {"nexus": 4, "power": 0}, "nig
 func heroics_answer() -> Dictionary:
 	var out = {"nexus": 0, "power": 0}
 	var row = "nightmare" if adventure().get("nightmare", false) else "normal"
+	var top = row == "nightmare" and int(adventure().get("difficulty", 1)) >= 9
+	var power = "boosted" if RunPressure.boosted(self) else "balanced"
 	var share = clampf(RunPressure.counted_powers(self) / HEROICS_FULL_AT, 0.0, 1.0)
-	for part in [["heroics", HEROICS_ANSWER], ["timing", TIMING_ANSWER["boosted" if RunPressure.boosted(self) else "balanced"]]]:
+	for part in [["heroics", HEROICS_ANSWER[power]], ["timing", TIMING_ANSWER[power]]]:
 		if bool(state.get("combat", {}).get(part[0], false)):
 			for k in out:
-				out[k] += int(round(part[1][row][k] * share))
+				out[k] += int(round(part[1].get("nightmare_top" if top else row, part[1][row])[k] * share))
 	return out
 
 func enemy_scaling():
@@ -2728,6 +2745,21 @@ func item_targets(item_id, target = ""):
 	return out
 
 # Puts an item on the card at deck_index. `expected` guards against the deck having changed since the offer.
+# The smith of your stronghold (start bonus "champion_item" = a rarity): the champion sets out with a random item of that
+# rarity, the same for the same run seed.
+func _champion_gift(rarity):
+	var at = deck_index_of(state["champion"])
+	if at < 0:
+		return
+	var fits = _pool("item", "").filter(func(i): return db.items.has(i) and str(db.items[i].get("rarity", "")) == rarity and item_offered(i) \
+		and why_no_item_offer(i) == "" and db.why_no_item(state["deck"][at], i) == "")
+	if fits.is_empty():
+		return
+	fits.sort()
+	var item = fits[Rng.new(hash("%d|smith" % int(state["seed"])) & 0x7fffffff | 1).next_int(fits.size())]
+	if _apply_item(at, item):
+		state["smith_item"] = item
+
 func _apply_item(deck_index, item_id, expected = ""):
 	if expected != "" and (deck_index >= state["deck"].size() or state["deck"][deck_index] != expected):
 		deck_index = deck_index_of(expected)

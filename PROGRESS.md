@@ -5888,6 +5888,81 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
 - Films: tools/drama_showcase.gd acts land:<region>, turn, ult, partners, hurt, any legendary card id, foe:<card id> (the enemy plays it). Tests: tests/suites/game_drama2.gd.
 - Not tried on a real phone: how strong the weather and the camera feel there, and the sounds on phone speakers.
 
+## The Encroaching Dark (2026-12-22, Thomas: "ya i go with encroaching dark as well")
+- A slow campaign on the painted world map. After 5 adventures won the Dark wakes and takes two places; every third run it
+  takes one more (at most 6), creeping to a place near those it holds. The first two lands (Iron Dominion, Thornwild) are
+  never taken. A win at the place it reaches for turns it away for 9 runs.
+- A place it holds gets darker every second spread: Dusk, Night, Midnight. Its roads give every enemy a Dark curse (two at
+  Midnight; eight in all) and more Nexus, and pay more: +25/40/60% XP and rewards, +20/30/40% gold and one more choice in
+  every reward. Three wins there (a Nightmare counts as two) free it. A win on a dark road also holds the spread back.
+- A freed place gives gemstones, stardust and wild fragments, a story line, 24 runs of safety, and a dawn perk: a power
+  its champions have in every adventure from then on (28 of them, one per place; the three places without champions of
+  their own serve everyone or their neighbours). Freed again later, the perk goes to rank II.
+- Five places freed open the road to the Heart of the Dark (mode kind `dark_heart`): lost bosses of the lands you freed,
+  then the Unlit King. Breaking the Heart frees every place at once; the Dark sleeps for 8 runs and wakes a little
+  stronger (+5% enemy Nexus a chapter, at most +20%).
+- What it looks like: drifting smoke over held places, a trail of violet lights to the place it reaches for, sunlight on
+  freed ones, wins as small suns under the crest; a banner with the lamps left; a panel with all of it; story moments over
+  the map (a freed land's painting goes from night to day). On a dark road the map and battles stand in the land's own dark
+  painting, battles play its boss music, and all music sounds lower and far away (filter, echo and pitch, no new files).
+- Rules src/progression/encroaching_dark.gd (profile["dark"], hashed rolls), look and hooks src/ui/dark_ui.gd, numbers,
+  curses, perks and stories from `python tools/encroaching_dark.py`. Runs carry state["dark"] and state["lasting"]; both
+  work like the season's powers (never held). Shared run codes never carry either.
+- Setting Settings > Gameplay "The Encroaching Dark" (on; not on the testing profile). Perks stay when it is off.
+- Art: 28 dark paintings and the Heart (art/dark), 10 power icons ($1.27, OpenAI); the 28 perk icons are made from the
+  region crests (tools/art/dark_art.py --perks), no cost.
+- Balance: docs/balance/encroaching_dark_2026-12-22.md. Sims: `dark=0|1|2`, `dawn=1|2`.
+- Shots: dark_map, dark_place, dark_next, dark_freed_place, dark_all, dark_heart, dark_story, dark_dawn, dark_run,
+  dark_battle, dark_end. Tests: tests/suites/encroaching_dark.gd, tests/test_encroaching_dark.py.
+
+## Expeditions (2026-12-22, Thomas: "send champions you aren't playing on missions, and they come back later with loot and stories")
+- Play > EXPEDITIONS (also a tile on the world map): a board of five missions, each in a place of its own. Every mission
+  takes 2, 6 or 12 real hours and up to 1, 2 or 3 champions, and looks for something (a playstyle, a theme, someone who
+  knows the place). The right party moves the odds between a hard road, a good one and a great one; BEST PARTY picks one.
+- Every adventure you finish brings everyone who is out 3 hours nearer. The board changes every 12 hours. One expedition at
+  a time at first, two after 3 finished, three after 12.
+- They come back with gemstones, stardust, fragments of their own, XP, now and then a relic or star crystal, and a story
+  put together from the mission, how it went, their playstyle, the place and who they went with. Nobody ever gets hurt and
+  a hard road still pays half. Playing a champion who is out calls them home; the others carry on.
+- 84 keepsakes, three hidden in every place, painted; all three of a place pay a bonus. A bonus too when 5, 10, 25 ...
+  different champions have been out: the point is that everybody gets to do something.
+- Tied to the Encroaching Dark: a place it holds offers "carry a lamp", which counts as one win towards freeing it (never
+  the last one, that has to be yours).
+- Rules src/progression/expeditions.gd (profile["expeditions"], hashed rolls, nothing needs the internet), page
+  src/ui/expeditions_screen.gd, missions, stories, keepsakes and numbers from `python tools/expeditions.py`. The story
+  window is src/ui/story_panel.gd, shared with the Dark.
+- Art: 10 sheets cut into 28 strips (tools/art/keepsake_art.py), $0.45.
+- Shots: trips, trips_mission, trips_pick, trips_story, trips_stories, trips_keepsakes, trips_new. Tests:
+  tests/suites/expeditions.gd, tests/test_expeditions.py.
+
+## Your stronghold (2026-12-22, Thomas: "a home base you build up between runs, with a forge, a library and a war room that each unlock perks")
+- Play > STRONGHOLD (a tile on the world map; the Stronghold, Missions, Stories and Keepsakes are one hub). A ruined keep
+  above the clouds with three rooms of five levels. Every level unlocks a lasting perk for all champions:
+  - Forge: 1 more item to choose from, shops 10% cheaper, relic levels 20% cheaper, supports bring 1 more item, and the
+    champion starts every adventure with a random rare item;
+  - Library: 1 more reroll, 10% and then 25% more champion XP, 1 more card and 1 more power to choose from;
+  - War Room: see 2 more steps of the map, expeditions 2 hours nearer with every adventure, one more expedition, heal 2
+    after every battle won with the Dark one adventure slower, and 1 more revive.
+- Stone builds it (10, 20, 35, 55, 80 a level, 600 for everything): a won adventure brings 10, a lost one 4, a Nightmare 5
+  more, a place freed from the Dark 25, an expedition 1 to 4. It has no other use. The end page says what a run brought.
+- The painting shows what is built: three paintings of the same keep (ruin, rebuilt, grand) lie on each other and every
+  room shows the one of its own level; building fades the room over in warm light. By the fire two champions who are at
+  home are up to something, another line after every adventure.
+- Never in trials with fixed progress (their start bonuses leave it out).
+- Rules src/progression/stronghold.gd (profile["stronghold"]), page src/ui/stronghold_screen.gd, numbers, perks and words
+  from `python tools/stronghold.py`. Art: 6 paintings (tools/art/stronghold_art.py), $0.27.
+- Balance: docs/balance/stronghold_2026-12-22.md. Sims: `keep=1..5`.
+- Shots: keep, keep_new, keep_built, keep_grand, keep_story. Tests: tests/suites/stronghold.gd, tests/test_stronghold.py.
+
+## Enemies after the overhaul (2026-12-22, thread "Balance enemies after the overhaul")
+- The enemy increase for Ultimates and Chains (AdventureRun.HEROICS_ANSWER) was tuned on Balanced only. On Power Fantasy,
+  the default, max-star Nightmare runs fell from 76% to 51% won. It now has a row of its own there: 35% more enemy
+  Nexus, no extra strength, on every road. Balanced went the other way: with
+  giants, recruits, fusion, perfect timing and the last stand its Nightmare 8 (89%) and 5-star road (94%) were too easy, so
+  enemies there get more strength (+48% and +24%). The player's side is untouched.
+- `python tools/balance_recheck.py` measures both settings with every live feature on (simulate_adventure.gd `live`; a
+  new feature adds its flag to LIVE there). Numbers and how to repeat: docs/balance/after_overhaul_2026-12-22.md.
+
 ## Day and night on the road (2026-12-22, thread "Add day and night to adventures"; Thomas: "ok do all of them then" to "the road moves from day to night. Nights are harder, pay better and bring out different foes")
 - Every road of 8 or more stops goes from day to night and back: night falls after 4 to 6 stops, lasts 3, and dawn always
   breaks before the last boss. At night the enemy has a bigger Nexus and one more effect, night foes come out (20 of them
@@ -5904,5 +5979,5 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
 - Balance (bot runs, all features on): Power Fantasy loses 1 to 4 points of wins on normal roads and about 7 in Nightmares,
   Balanced nothing; all inside their targets but the hardest Balanced Nightmare, which was under it before
   (docs/balance/day_and_night_2026-12-22.md).
-- Shots: day_map, night_map, night_preview, night_battle, night_camp. Tests: tests/suites/day_night.gd; battle_fit_check
+- Shots: day_map, night_map, night_preview, night_battle, night_camp; with the Encroaching Dark dark_night_map, dark_night_battle. Tests: tests/suites/day_night.gd; battle_fit_check
   takes `night`.

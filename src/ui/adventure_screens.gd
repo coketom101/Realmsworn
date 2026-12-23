@@ -50,6 +50,7 @@ const ROW_GAP = 124
 const MapLayout = preload("res://src/adventure/map_layout.gd")
 const PrestigeBadge = preload("res://src/ui/prestige_badge.gd")
 const Prestige = preload("res://src/progression/prestige.gd")
+const Stronghold = preload("res://src/progression/stronghold.gd")
 const StopGuide = preload("res://src/progression/stop_guide.gd")
 const MAP_PAD = Vector2(24, 34)
 var map_direction = "across"   # "across" (left to right) or "up" (bottom to top)
@@ -1763,6 +1764,12 @@ func result_lines(result, state, won) -> Array:
 		var took = gr.get("stolen", [])
 		out.push_front(["GRUDGE", "%s holds a grudge%s. It will come back in a later run." % [Grudges.title(db(), gr),
 			(" and took your " + str(db().powers.get(str(took[-1]), {}).get("name", "power"))) if not took.is_empty() else ""], Grudges.COLOR])
+	if typeof(result.get("dark")) == TYPE_DICTIONARY:   # the Encroaching Dark (src/ui/dark_ui.gd)
+		out.append_array(ui.dark_ui().result_lines(result["dark"]))
+	if int(result.get("dark_bonus", 0)) > 0:
+		out.append(["DARK ROAD", "+%d%% XP and rewards" % int(result["dark_bonus"]), ui.dark_ui().VIOLET])
+	if int(result.get("stone", 0)) > 0:   # your keep (src/ui/stronghold_screen.gd)
+		out.append(["STONE", "+%d for your stronghold%s" % [int(result["stone"]), ". There is enough to build!" if not Stronghold.ready(ui.profile).is_empty() else ""], Color("#c9d0e0")])
 	var opened = result.get("unlocked", {})   # champions and adventures this run opened (Progression.apply_run)
 	if typeof(opened) == TYPE_DICTIONARY and not opened.is_empty():
 		var names = []

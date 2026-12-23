@@ -1319,6 +1319,12 @@ func screenshot_setup(scenario):
 				ui.profile["journeys"] = {sid: {"done": [0]}}
 			ui.menus.champion_tab = "showroom"
 			ui.menus.show_champions(sid)
+		"dark_map", "dark_place", "dark_next", "dark_all", "dark_heart", "dark_freed_place", "dark_story", "dark_dawn", "dark_run", "dark_battle", "dark_end", "dark_night_map", "dark_night_battle":
+			dark_shot(scenario)   # the Encroaching Dark (src/ui/dark_ui.gd)
+		"trips", "trips_mission", "trips_pick", "trips_story", "trips_stories", "trips_keepsakes", "trips_new":
+			trips_shot(scenario)   # expeditions (src/ui/expeditions_screen.gd)
+		"keep", "keep_new", "keep_built", "keep_grand", "keep_story":
+			keep_shot(scenario)   # your stronghold (src/ui/stronghold_screen.gd)
 		"champion_deck", "champion_looks", "champion_marks":
 			ui.progression.add_xp("base:champ_veyra", 2500)
 			ui.menus.champion_tab = scenario.trim_prefix("champion_")
@@ -2098,3 +2104,121 @@ func _mission_shot(what: String):
 	g.fx.clear()
 	ui.fx_seen = 0
 	ui._refresh()
+
+# The Encroaching Dark a few weeks in: three places held at three depths, one reached for, two freed.
+func dark_shot(scenario):
+	var Dark = Main.EncroachingDark
+	ui.dark_live = true
+	ui.progression.add_xp("base:champ_veyra", 2500)
+	ui.profile["last_champion"] = "base:champ_veyra"
+	ui.profile["adventures"]["won"] = 30
+	ui.saves.delete_run(ui.PROFILE)
+	var pool = Dark.data()["curses"]
+	ui.profile["dark"] = {"chapter": 1, "runs": 20, "tick": 1, "next": "crimson_reach", "seed": 7, "broken": 5 if scenario == "dark_heart" else 2,
+		"hearts": 0, "rest": 0, "warded": {}, "news": [], "held": {"frostmere": {"wins": 2, "age": 4, "curses": [pool[0], pool[1]], "since": 4},
+		"gearhaven": {"wins": 1, "age": 2, "curses": [pool[2], pool[3]], "since": 9}, "hollowfen": {"wins": 0, "age": 0, "curses": [pool[4], pool[5]], "since": 17}},
+		"freed": {"saltspire": {"times": 2, "rank": 2, "until": 30}, "starweald": {"times": 1, "rank": 1, "until": 18}}}
+	var s = ui.profile["dark"]
+	var world = ui.menus.world_map()
+	match scenario:
+		"dark_story":
+			s["news"] = [{"t": "fell", "place": "hollowfen"}]
+		"dark_dawn":
+			s["news"] = [{"t": "freed", "place": "saltspire", "rank": 1}]
+		"dark_run", "dark_battle", "dark_end":
+			var aid = ui.db.adventures.keys().filter(func(a): return Dark.WorldMaps.place_of(a, ui.db.adventures[a])["place"] == "frostmere" and not ui.db.adventures[a].get("nightmare", false))
+			ui.start_adventure(aid[0], "base:champ_veyra", 5)
+			if scenario == "dark_battle":
+				ui.run.enter(ui.run.available_nodes()[0])
+				while ui.run.state["status"] == "reward":
+					ui.run.choose_reward(0)
+				ui.run.enter(ui.run.available_nodes()[0])
+				ui.show_run()
+			elif scenario == "dark_end":
+				ui.run.state["status"] = "won"
+				ui.show_run()
+			return
+		"dark_night_map", "dark_night_battle":   # a night on a road the Dark holds (src/adventure/day_night.gd)
+			var live = ui.night_live
+			ui.night_live = true
+			for n in range(5, 60):
+				ui.saves.delete_run(ui.PROFILE)
+				ui.start_adventure("base:adv_frostmere", "base:champ_veyra", n)
+				var stop = _walk_to_night("encounter")
+				if stop != "":
+					if scenario == "dark_night_battle":
+						ui.run.enter(stop)
+					ui.show_run()
+					if scenario == "dark_night_battle":
+						ui._on_confirm_mulligan()
+					break
+			ui.night_live = live
+			return
+	world.open("base:champ_veyra")
+	match scenario:
+		"dark_place", "dark_next", "dark_freed_place":
+			world.open_place({"dark_place": "frostmere", "dark_next": "crimson_reach", "dark_freed_place": "saltspire"}[scenario])
+		"dark_all", "dark_heart":
+			world.open_place("~dark")
+
+# Expeditions: two parties out, one back, stories and keepsakes brought home.
+func trips_shot(scenario):
+	var Trips = Main.Expeditions
+	ui.profile.erase("expeditions")
+	var now = 1766400000
+	ui.clock_override = now
+	var i = 0
+	for id in ui.db.champions:
+		i += 1
+		if ui.progression.is_unlocked(id):
+			ui.progression.add_xp(id, 300 * (i % 17))
+	var page = ui.menus.expeditions()
+	if scenario == "trips_new":
+		page.open()
+		return
+	Trips.board(ui.db, ui.profile, now)
+	var s = Trips.state(ui.profile)
+	s["seed"] = 5
+	for n in range(14):   # stories already told
+		var m = Trips.board(ui.db, ui.profile, now)[n % 5]
+		Trips.send(ui.progression, ui.profile, m["id"], Trips.best_party(ui.progression, ui.profile, m), now - 200000)
+		Trips.collect(ui.progression, ui.profile, s["away"][0], now)
+	var ages = [3, 30, 1]
+	for n in range(3):
+		var m = Trips.board(ui.db, ui.profile, now)[n]
+		m["length"] = "long" if n != 1 else "medium"
+		Trips.send(ui.progression, ui.profile, m["id"], Trips.best_party(ui.progression, ui.profile, m), now - ages[n] * Trips.HOUR)
+	if scenario != "trips_story":
+		s["away"].pop_back()
+	page.open()
+	match scenario:
+		"trips_mission":
+			page.choose_mission(int(s["board"][1]["id"]))
+		"trips_pick":
+			page.choose_mission(int(s["board"][1]["id"]))
+			page.pick_for(0)
+		"trips_story":
+			var a = Trips.waiting(ui.profile, now)[0]
+			a["roll"] = 99
+			page.tell(a)
+		"trips_stories":
+			page.show("stories")
+		"trips_keepsakes":
+			page.show("keepsakes")
+
+# The stronghold: half built, never seen, a room just built, everything built.
+func keep_shot(scenario):
+	ui.clock_override = 1766400000
+	ui.profile.erase("stronghold")
+	var page = ui.menus.stronghold()
+	if scenario == "keep_story":
+		page.open()
+		return
+	var s = Main.Stronghold.open_state(ui.profile)
+	s["seen"] = true
+	s["stone"] = 0 if scenario == "keep_new" else 64
+	s["rooms"] = {} if scenario == "keep_new" else {"forge": 3, "library": 1, "war_room": 0} if scenario != "keep_grand" else {"forge": 5, "library": 5, "war_room": 5}
+	page.open()
+	if scenario == "keep_built":
+		page.show("war_room")
+		page.build()

@@ -17,6 +17,7 @@ extends SceneTree
 #   RESUME   the game closed and opened again at a random moment: the run or the battle is not where it was
 #   LAYOUT   a page taller or wider than the window
 # Ends with "adventure_bot: N problems (M distinct), R runs: ..."; the exit code is the number of distinct problems.
+const Bounties = preload("res://src/progression/bounties.gd")
 const AIPlayer = preload("res://src/ai/ai_player.gd")
 const TouchInput = preload("res://src/ui/touch_input.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
@@ -204,6 +205,12 @@ func _start_next():
 	var second = ""
 	if mode and ui.db.modes[id].get("kind", "") == "double":
 		second = pool.filter(func(c): return c != champ)[0]
+	if mode and ui.db.modes[id].get("kind", "") == "hunt":   # it sets out from a poster: a monster, some clues and a tool
+		var beast = Bounties.board(ui.profile)[rng.randi_range(0, Bounties.board(ui.profile).size() - 1)]
+		var need = int(Bounties.numbers()["hunt_at"])
+		Bounties.case_of(ui.profile, beast)["clues"] = rng.randi_range(need, max(need, Bounties.clue_total()))
+		var left = Bounties.tools_left(ui.profile, beast)
+		Bounties.prepare(ui.profile, beast, left[rng.randi_range(0, left.size() - 1)])
 	label = "%s with %s" % [id, champ]
 	_say("run %d: %s%s" % [run_no, label, " (full effects)" if full else ""])
 	var seed_value = rng.randi_range(1, 1000000)

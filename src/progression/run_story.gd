@@ -17,7 +17,7 @@ extends RefCounted
 #     moment is one row in KINDS and that one call; the page needs no change.
 # KINDS row: "tag" (small caps over the scene), "title" and "text" with {words} from the note, "weight" (how likely it
 # is to make the page: 60+ always shows when there is room, below 30 only fills it), "icon" (stat_icon.gd), "tint".
-# picture: "card:<id>", "power:<id>", "relic:<id>", "adventure:<id>", "giant:<id>", "region:<name>:<1-4>" or "" (a big icon instead).
+# picture: "card:<id>", "power:<id>", "relic:<id>", "adventure:<id>", "giant:<id>", "bounty:<id>", "region:<name>:<1-4>" or "" (a big icon instead).
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const RegionArt = preload("res://src/content/region_art.gd")
 const RunRecap = preload("res://src/progression/run_recap.gd")
@@ -41,6 +41,8 @@ const KINDS = {
 	"secret_boss": {"tag": "SECRET BOSS", "title": "{foe}", "text": "You found what the road was hiding, and beat it.", "weight": 78, "icon": "star", "tint": "#c79bff"},
 	"dawn": {"tag": "DAWN", "title": "{place}", "text": "{how}", "weight": 76, "icon": "star", "tint": "#ffd98a"},
 	"grudge": {"tag": "GRUDGE SETTLED", "title": "{foe}", "text": "It ended an earlier run of yours. Not this one.", "weight": 74, "icon": "sword", "tint": "#ff7a5a"},
+	"bounty": {"tag": "BOUNTY HUNTED DOWN", "title": "{name}", "text": "{how}", "weight": 80, "icon": "sword", "tint": "#a9e27c"},
+	"tracks": {"tag": "FRESH TRACKS", "title": "{name}", "text": "You found a clue about it on this road.", "weight": 40, "icon": "spark", "tint": "#a9e27c"},
 	"recruit": {"tag": "AN ENEMY JOINS", "title": "{name}", "text": "Beaten by you, then won over: it left its captain to fight for you.", "weight": 62, "icon": "unit", "tint": "#8fe0a8"},
 	"last_stand": {"tag": "LAST STAND", "title": "{foe}", "text": "It had you beaten. You had one round left, and won it.", "weight": 72, "icon": "heart", "tint": GOLD},
 	"mission": {"tag": "MISSION DONE", "title": "{foe}", "text": "{how}", "weight": 57, "icon": "star", "tint": "#8fd4c0"},
@@ -138,7 +140,8 @@ static func moments(state: Dictionary, db, status := "") -> Array:
 
 # A painting of the adventure's land, else of the champion's ("" when neither has one), another one per stop.
 static func _land(state, db, n: int) -> String:
-	for region in [db.adventures.get(str(state.get("adventure", "")), {}).get("region", ""), db.champions.get(str(state.get("champion_id", "")), {}).get("region", "")]:
+	var made = state["generated"].get("region", "") if typeof(state.get("generated")) == TYPE_DICTIONARY else ""
+	for region in [db.adventures.get(str(state.get("adventure", "")), {}).get("region", made), db.champions.get(str(state.get("champion_id", "")), {}).get("region", "")]:
 		if RegionArt.has_all(region):
 			return "region:%s:%d" % [region, n % RegionArt.COUNT + 1]
 	return ""
@@ -156,7 +159,7 @@ static func _start(state, db) -> Dictionary:
 	if not gained.is_empty() and db.powers.has(gained[0]):
 		first = ", with %s as the first power" % db.powers[gained[0]].get("name", "")
 	var name = str(db.champions.get(champ, {}).get("name", db.cards.get(card, {}).get("name", "Your champion")))
-	return _scene("start", {"name": name, "road": road_name(state, db), "first": first}, "card:" + card if card != "" else "", 0)
+	return _scene("start", {"name": name, "road": road_name(state, db).replace("The hunt for", "the hunt for"), "first": first}, "card:" + card if card != "" else "", 0)
 
 static func _champion_card(state, db) -> String:
 	var champ = str(state.get("champion_id", ""))
@@ -265,6 +268,8 @@ static func _ending(state, db, list: Array, status) -> Dictionary:
 	var road = road_name(state, db)
 	var pic = "adventure:" + str(state.get("adventure", ""))
 	var at = list.size() + 1
+	if picture(db, pic) == "":   # a generated road has no picture of its own: its land stands in
+		pic = _land(state, db, at)
 	match status:
 		"won":
 			var rounds = 0
@@ -396,6 +401,8 @@ static func picture(db, pic: String) -> String:
 			return RegionArt.find(id.get_slice(":", 0), int(id.get_slice(":", 1)))
 		"power", "relic", "adventure", "item", "background", "giant":
 			return ArtFolder.find(kind + "s", id)
+		"bounty":
+			return ArtFolder.find("bounties", id)
 	return ArtFolder.find(kind, id)
 
 # ---------- the road and the deck ----------

@@ -30,6 +30,7 @@ const STRONGHOLD_SCREEN = "res://src/ui/stronghold_screen.gd"   # your keep (src
 const EXPEDITIONS_SCREEN = "res://src/ui/expeditions_screen.gd"   # champions out on missions (src/progression/expeditions.gd)
 const FORGE_SCREEN = "res://src/ui/forge_screen.gd"   # the Relic Forge (src/progression/relic_forge.gd)
 const FIELD_GUIDE = "res://src/ui/feature_guide.gd"   # every newer feature and when it opens (src/progression/intro_features.gd)
+const BOUNTY_BOARD = "res://src/ui/bounty_board.gd"   # monster bounties (src/progression/bounties.gd)
 const GILDED_SCREEN = "res://src/ui/gilded_screen.gd"   # the Gilded Collection book (src/progression/gilded_book.gd)
 const TREASURE_UI = "res://src/ui/treasure_ui.gd"
 const SETTINGS_SCREEN = "res://src/ui/settings_screen.gd"
@@ -227,12 +228,16 @@ func hub_sections(hub) -> Array:
 		"expeditions":
 			return expeditions().hub_sections()
 		"quests":
-			return [
+			var out = [
 				{"id": "quests", "title": "Quests", "call": func(): quests_section = "quests"; show_quests(), "tip": "Legend level, daily, weekly and monthly quests"},
 				{"id": "achievements", "title": "Achievements", "call": func(): quests_section = "achievements"; show_quests(),
 					"kids": [{"id": "account", "title": "Account", "call": func(): _on_achievement_group("account")},
 						{"id": "features", "title": "Features", "call": func(): _on_achievement_group("features"), "tip": "Goals for giants, rivals, fusions, your stronghold and the other newer features"},
 						{"id": "champions", "title": "Champions", "call": func(): _on_achievement_group("champions")}]}]
+			if ui.bounties_on():
+				out.append({"id": "bounties", "title": "Bounties", "call": show_bounties, "badge": 0 if ui.Bounties.news(ui.profile).is_empty() else 1,
+					"tip": "Track a monster over several adventures, find out what it fears, then hunt it"})
+			return out
 		"battles":
 			var out = []
 			for t in BATTLES_TABS:
@@ -897,6 +902,13 @@ func show_forge():
 	if forge_screen == null:
 		forge_screen = load(FORGE_SCREEN).new(ui, self)
 	forge_screen.show()
+
+var bounty_board = null
+
+func show_bounties():
+	if bounty_board == null:
+		bounty_board = load(BOUNTY_BOARD).new(ui, self)
+	bounty_board.show()
 
 var feature_guide = null
 

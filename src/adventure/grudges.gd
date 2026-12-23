@@ -44,6 +44,8 @@ static func candidate(run, n) -> Dictionary:
 		return {}
 	if n.get("hunter", false) or n.get("rival", false):   # the map Hunter and the road rival (map_hunter.gd, road_rival.gd) keep their own stories
 		return {}
+	if n.get("enemy", {}).has("bounty"):   # a bounty monster (src/progression/bounties.gd) waits on its own poster
+		return {}
 	if n.get("enemy", {}).has("giant"):   # a giant (src/adventure/giants.gd) stays on its road: it is too big to follow you home
 		return {}
 	var g = n.get("grudge", {})
@@ -139,7 +141,7 @@ static func fits(g, adv) -> bool:
 # At a new run's start (main, setting grudge_foes): the grudge that comes back, placed on the map with the trophy it
 # pays (`owned` tells which relics the profile has). Returns the stop id, "" when none came back.
 static func at_start(profile, run, owned: Callable) -> String:
-	if run.state.has("guided") or run.state.has("world") or not run.db.champions.has(str(run.state.get("champion_id", ""))):
+	if run.state.has("guided") or run.state.has("world") or run.adventure().has("hunt") or not run.db.champions.has(str(run.state.get("champion_id", ""))):
 		return ""
 	if not IntroFeatures.open_in(run.state, "grudges"):   # the first hours stay gentle (src/progression/intro_features.gd)
 		return ""
@@ -254,7 +256,7 @@ static func trophy_for(db, g, owned: Callable) -> String:
 	return pool[abs(hash(str(g.get("key", "")))) % pool.size()]
 
 static func trophies(db) -> Array:
-	var out = db.relics.keys().filter(func(id): return db.relics[id].get("trophy", false) and not str(id).contains("+"))
+	var out = db.relics.keys().filter(func(id): return db.relics[id].get("trophy", false) and not db.relics[id].has("bounty") and not str(id).contains("+"))
 	out.sort()
 	return out
 

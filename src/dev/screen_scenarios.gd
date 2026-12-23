@@ -383,6 +383,82 @@ func _giant_road_shot(scenario):
 	if scenario == "giant_preview":   # once the map has settled in its window
 		ui.get_tree().create_timer(0.3).timeout.connect(func(): ui.adventure_ui.open_stop_preview(stop))
 
+# Monster bounties (src/progression/bounties.gd): bounty_gate, bounty_new, bounty (two clues), bounty_ready (every
+# clue), bounty_champion, bounty_tracks (a map with fresh tracks), bounty_travel, bounty_clue, bounty_hunt (the hunt's
+# map), bounty_tool, bounty_preview, bounty_vs, bounty_battle, bounty_lair, bounty_end. `monster=<id>` picks which.
+func _bounty_shot(scenario):
+	var which = "redmaw"
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("monster="):
+			which = a.substr(8)
+	var B = Main.Bounties
+	ui.bounties_live = true
+	ui.heroics_live = true
+	ui.saves.delete_run(ui.PROFILE)
+	ui.profile["adventures"]["won"] = 0 if scenario == "bounty_gate" else 5
+	ui.profile["bounties"] = {"seed": 11, "board": [which] + ["rimeantler", "fogspinner", "old_grist"].filter(func(x): return x != which).slice(0, 2), "tracking": which}
+	B.case_of(ui.profile, "rimeantler")["clues"] = 1
+	var c = B.case_of(ui.profile, which)
+	c["clues"] = {"bounty_new": 0, "bounty_ready": 4, "bounty_tracks": 1, "bounty_travel": 1, "bounty_clue": 1}.get(scenario, 2)
+	c["seen"] = c["clues"]
+	var champ = "base:champ_veyra"
+	if scenario in ["bounty", "bounty_gate", "bounty_new", "bounty_ready"]:
+		ui.menus.show_bounties()
+		return
+	if scenario in ["bounty_tracks", "bounty_travel", "bounty_clue"]:
+		ui.start_adventure("base:adv_undercity", champ, 7)
+		var stop = str(ui.run.state["tracks"]["stops"][0])
+		for n in ui.run.adventure()["nodes"]:
+			if (n.get("next", []) as Array).has(stop):
+				ui.run.state["position"] = n["id"]
+				ui.run.state["completed"] = [n["id"]]
+		if scenario == "bounty_clue":
+			B.after_stop(ui.run.state, stop)
+			ui.save_run()
+		ui.show_run()
+		if scenario == "bounty_travel":
+			ui.get_tree().create_timer(0.3).timeout.connect(func(): ui.adventure_ui.open_stop_preview(stop) if ui.run.node(stop)["type"] in ["encounter", "elite"] else ui.adventure_ui.open_stop_popup(stop))
+		return
+	var right = scenario in ["bounty_lair", "bounty_end"]
+	var tool_id = B.weakness(ui.profile, which) if right else B.tools_left(ui.profile, which).filter(func(t): return t != B.weakness(ui.profile, which))[0]
+	B.prepare(ui.profile, which, tool_id)
+	if scenario == "bounty_champion":
+		ui.menus.show_adventure_champions("", B.mode_id())
+		return
+	ui.start_mode(B.mode_id(), champ, 7)
+	var bosses = ui.run.adventure()["nodes"].filter(func(n): return n["type"] == "boss")
+	var at = bosses[1 if scenario in ["bounty_tool", "bounty_lair", "bounty_end"] else 0]
+	for n in ui.run.adventure()["nodes"]:
+		if (n.get("next", []) as Array).has(at["id"]):
+			ui.run.state["position"] = n["id"]
+			ui.run.state["completed"] = [n["id"]]
+	ui.run.state["status"] = "map"
+	match scenario:
+		"bounty_tool":
+			B.won(ui.run, bosses[0])
+			ui.show_run()
+		"bounty_hunt", "bounty_preview":
+			ui.show_run()
+			if scenario == "bounty_preview":
+				ui.get_tree().create_timer(0.3).timeout.connect(func(): ui.adventure_ui.open_stop_preview(at["id"]))
+		"bounty_end":
+			for b in bosses:
+				Main.RunRecap.add_battle(ui.run.state, {"name": b["name"], "type": "boss", "won": true, "rounds": 5, "dealt": 30, "taken": 9, "best_hit": 12, "cards": 11, "kills": 6, "levelups": 1,
+					"left": 14, "max": 24, "low": 9, "foe_left": 0, "foe_max": 40, "how": "nexus", "pic": "bounty:" + which})
+			B.won(ui.run, at)
+			ui.run.state["status"] = "won"
+			ui.show_run()
+		_:
+			ui.run.enter(at["id"])
+			ui.start_run_battle()
+			if scenario != "bounty_vs":
+				if ui.intro_node != null and is_instance_valid(ui.intro_node):
+					ui.intro_node.queue_free()
+					ui.intro_node = null
+				for p in [ui.ME, ui.FOE]:
+					ui.game.apply({"type": "mulligan", "player": p, "indices": []})
+				ui._refresh()
+
 func _rival_shot(scenario):
 	ui.saves.delete_run(ui.PROFILE)
 	ui.profile["settings"]["enemy_pace"] = "instant"
@@ -545,6 +621,9 @@ func screenshot_setup(scenario):
 		return
 	if scenario in ["giant_map", "giant_preview", "giant_vs"]:
 		_giant_road_shot(scenario)
+		return
+	if scenario.begins_with("bounty"):
+		_bounty_shot(scenario)
 		return
 	if scenario.begins_with("grudge_"):
 		_grudge_shot(scenario)

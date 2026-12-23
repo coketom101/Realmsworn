@@ -6,6 +6,8 @@ extends RefCounted
 # token_walking, last_walk ...), `ui` the running main.gd; AdventureScreens' constants are read as Host.<NAME>.
 const Host = preload("res://src/ui/adventure_screens.gd")
 const Grudges = preload("res://src/adventure/grudges.gd")
+const BountyUI = preload("res://src/ui/bounty_ui.gd")
+const Bounties = preload("res://src/progression/bounties.gd")
 const Giants = preload("res://src/adventure/giants.gd")
 const AdventureFeel = preload("res://src/ui/adventure_feel.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
@@ -80,6 +82,9 @@ func show_map():
 	var turned = NightUI.change(host.run())
 	if turned != "" and ui.toasts != null:
 		ui.toasts.say(turned)
+	var bounty = Bounties.map_text(host.run())   # fresh tracks on this road, or how the hunt stands
+	if bounty != "":
+		ui._add_label(lines, bounty, 14, BountyUI.GREEN).name = "BountyLine"
 	if host.run().can_claim_comeback():
 		var cb = UITheme.primary(ui._add_button(main, "Claim your comeback boon: a free power", host._on_comeback))
 		cb.name = "ComebackBoon"
@@ -210,6 +215,7 @@ func show_map():
 			var face = AdventureFeel.enemy_art(host.db(), n)
 			if face != "":
 				b.picture = ui.CardWidget.card_texture(face, 128, false)
+		b.tracks = Bounties.tracks_at(host.run().state, n["id"]) != ""   # a green paw: fresh tracks (src/progression/bounties.gd)
 		b.claimed = gone.has(str(n["id"]))   # the rival took this stop: their pennant (src/adventure/road_rival.gd)
 		b.position = centers[n["id"]] - b.center()
 		if state == "open":
@@ -329,6 +335,8 @@ func node_label(n):
 		return "Giant"
 	if n.get("rival", false):
 		return "Your rival"
+	if not Bounties.of_enemy(n.get("enemy")).is_empty():
+		return "Its lair" if n.get("lair", false) else "Sighting"
 	if host.run().is_midboss(n):
 		return "Mid-boss"
 	if n["type"] == "item" and n.get("reward", {}).get("target", "") == "champion":
@@ -381,6 +389,9 @@ func node_details(n, drawn = false):
 	var chase = MapHunter.stop_text(host.run().state, n)   # what resting here means with the Hunter behind you
 	if chase != "" and host.run().available_nodes().has(n["id"]):
 		lines.append(chase)
+	var trail = Bounties.stop_text(host.run(), n)
+	if trail != "" and not drawn:
+		lines.append(trail)
 	if not drawn:
 		var race = RoadRival.stop_text(host.run(), n)   # who gets what if you go here
 		var took = str(host.run().state.get("rival", {}).get("gone", {}).get(str(n["id"]), ""))
@@ -499,12 +510,13 @@ func open_stop_popup(id):
 	var chase = MapHunter.stop_text(host.run().state, n)
 	var race = RoadRival.stop_text(host.run(), n)
 	var night = NightUI.stop_text(host.run(), n)
-	if (StopGuide.purpose(host.run(), n) != "" or chase != "" or race != "" or night != "") and UITheme.phone_pages and not UITheme.upright:
+	var trail = Bounties.stop_text(host.run(), n)
+	if (StopGuide.purpose(host.run(), n) != "" or chase != "" or race != "" or night != "" or trail != "") and UITheme.phone_pages and not UITheme.upright:
 		pic_h = 64
 	pic.custom_minimum_size = Vector2(w - 24, pic_h)
 	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_child(pic)
-	if (chase != "" or race != "" or night != "") and UITheme.phone_pages and not UITheme.upright:
+	if (chase != "" or race != "" or night != "" or trail != "") and UITheme.phone_pages and not UITheme.upright:
 		pic.visible = false   # the Hunter's or the rival's line takes the picture's place where there is so little height
 	var kind = ui._add_label(box, host.node_label(n).to_upper(), 22, UITheme.GOLD)
 	UITheme.heading(kind, 22, UITheme.GOLD, 4, 700)
@@ -542,6 +554,10 @@ func open_stop_popup(id):
 		var rl = AdventureFeel.tinted_line(box, "StopPopupRival", race, RoadRival.SOFT, 13)
 		rl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		rl.custom_minimum_size.x = w - 24
+	if trail != "":
+		var tl = AdventureFeel.tinted_line(box, "StopPopupBounty", trail, BountyUI.GREEN, 13)
+		tl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		tl.custom_minimum_size.x = w - 24
 	var go = UITheme.primary(ui._add_button(box, "TRAVEL", host.go_from_preview.bind(str(id))))
 	go.name = "StopTravel"
 	go.custom_minimum_size.y = 54 if UITheme.phone_pages else 46

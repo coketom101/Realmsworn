@@ -15,7 +15,7 @@ const Motion = preload("res://src/ui/astral_motion.gd")
 
 # A ranked foe's half gets a stamp over its name that slams down after the diamond (game feel round 7, from the
 # engagement thread: elites got tougher and their arrival looked like any battle's).
-const RANKS = {"elite": ["ELITE", Color("#ffb85a")], "boss": ["BOSS", Color("#ff6a5a")], "giant": ["GIANT", Color("#ff8a4a")], "rival": ["RIVAL", Color("#a9c2ff")]}
+const RANKS = {"elite": ["ELITE", Color("#ffb85a")], "boss": ["BOSS", Color("#ff6a5a")], "giant": ["GIANT", Color("#ff8a4a")], "monster": ["BOUNTY", Color("#a9e27c")], "rival": ["RIVAL", Color("#a9c2ff")]}
 const STAMP_AT = 1.0      # seconds into the intro the stamp lands (the cards have risen by then)
 const STAMP_FALL = 0.2
 const HOLD = 5.0          # astralab starts leaving after about five seconds
@@ -132,7 +132,7 @@ func setup(ui, info: Dictionary, first_side: int) -> Control:
 		pictures.append(pic)
 		var cx = hw / 2.0
 		if sides[s]["alone"]:   # a giant: its name at the foot of its painting, and nothing in front of it
-			_giant_title(half, str(sides[s]["name"]), hw, hh)
+			_giant_title(half, str(sides[s]["name"]), hw, hh, str(sides[s]["rank"]))
 			continue
 		var name_size = fit_size(str(sides[s]["name"]).to_upper(), 46, hw - 40.0)
 		var nm = ui._add_label(half, sides[s]["name"].to_upper(), name_size)
@@ -255,9 +255,9 @@ func _stamp(half: Control, rank: String, cx: float, y: float):
 	half.add_child(stamp)
 
 # A giant's title: the stamp, its name in big letters and what it is called under it ("Karghul, the Walking Siege").
-func _giant_title(half: Control, full: String, hw: float, hh: float):
+func _giant_title(half: Control, full: String, hw: float, hh: float, rank := "giant"):
 	var y = hh * (0.5 if tall else 0.68)
-	_stamp(half, "giant", hw / 2.0, y - 58)
+	_stamp(half, rank, hw / 2.0, y - 58)
 	var said = full.split(", ", true, 1)
 	for i in range(said.size()):
 		var words = said[i].to_upper()

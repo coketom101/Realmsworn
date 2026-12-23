@@ -47,6 +47,8 @@ const ArtFolder = preload("res://src/content/art_folder.gd")
 const HudWidgets = preload("res://src/ui/hud_widgets.gd")
 const BossLines = preload("res://src/content/boss_lines.gd")
 const Grudges = preload("res://src/adventure/grudges.gd")
+const Bounties = preload("res://src/progression/bounties.gd")
+const BountyUI = preload("res://src/ui/bounty_ui.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
 const AdventureFeel = preload("res://src/ui/adventure_feel.gd")
 const SpeechBubble = preload("res://src/ui/speech_bubble.gd")
@@ -592,6 +594,8 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 	if profile.has("dark"):
 		dark_ui().at_start()   # the Encroaching Dark on this road, and the perks of the places you freed
 	Expeditions.recall(profile, str(run.state.get("champion_id", "")))   # out on an expedition: they come home to play
+	if bounties_on():   # fresh tracks of the monster you are after (src/progression/bounties.gd)
+		Bounties.mark(profile, run)
 	_pay_curses()
 	_stamp_run_code()
 	profile["adventures"]["started"] += 1
@@ -796,6 +800,8 @@ func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):
 	if profile.has("dark"):
 		dark_ui().at_start()   # the Encroaching Dark on this road, and the perks of the places you freed
 	Expeditions.recall(profile, str(run.state.get("champion_id", "")))   # out on an expedition: they come home to play
+	if bounties_on():   # fresh tracks of the monster you are after (src/progression/bounties.gd)
+		Bounties.mark(profile, run)
 	_pay_curses()
 	_stamp_run_code()
 	modes.start_attempt(mode_id, local_now(), who)
@@ -893,6 +899,8 @@ func save_run():
 		if _run_clock_at > 0:
 			RunRecords.tick(run.state, now - _run_clock_at)
 		_run_clock_at = now
+		if Bounties.bank(profile, run.state):   # a clue found is yours at once, whatever happens to the run
+			saves.save(PROFILE, profile)
 		saves.save_run(PROFILE, run.state)
 
 # Shows whatever the run is waiting for.
@@ -907,6 +915,7 @@ func show_run():
 	match run.state["status"]:
 		"map":
 			adventure_ui.show_map()
+			BountyUI.over_map(self)   # a clue just found, or a new hunting tool to choose
 		"combat":
 			start_run_battle()
 		"reward":
@@ -1052,6 +1061,9 @@ func _run_intro(cfg: Dictionary) -> Dictionary:
 	var giant = str(cfg["enemy"].get("giant", {}).get("id", ""))
 	if ArtFolder.find("giants", giant) != "":   # a giant fills its half by itself (src/adventure/giants.gd)
 		theirs.merge({"picture": ArtFolder.find("giants", giant), "kind": "giant", "alone": true}, true)
+	var beast = str(cfg.get("bounty", {}).get("monster", ""))   # a monster of the bounty board, the same way
+	if ArtFolder.find("bounties", beast) != "":
+		theirs.merge({"picture": ArtFolder.find("bounties", beast), "kind": "monster", "alone": true}, true)
 	var out = {"sides": [mine, theirs]}
 	var portent = db.ability_source(str(cfg.get("portent", ""))) if str(cfg.get("portent", "")) != "" else null
 	if portent != null:   # a rule both sides play under (src/adventure/portents.gd), named under the VS diamond
@@ -1083,6 +1095,9 @@ func _on_battle_done():
 		told["portent"] = true
 	if bool(run.state.get("combat", {}).get("bonds", false)) and not DeckBonds.bonus_powers(db, run.state["deck"]).is_empty():
 		told["bond"] = true
+	var beast = Bounties.of_enemy(run.current_node().get("enemy")) if run.current_node() != null else {}
+	if not beast.is_empty():
+		told["pic"] = "bounty:" + str(beast["id"])
 	RunRecap.add_battle(run.state, told)
 	FeatureStats.add_battle(run.state, told)   # what the newer features' goals count
 	var flawless = flawless_gold() if game.winner == ME and int(game.players[ME].get("nexus_lost", 0)) == 0 and not game.fled else 0
@@ -1124,6 +1139,9 @@ func _apply_run_result():
 	var settled = Grudges.settle(profile, run.state, local_now())   # a grudge beaten in this run (src/adventure/grudges.gd)
 	if not settled.is_empty():
 		run.state["result"]["grudge_settled"] = settled
+	var hunted = Bounties.settle(profile, run.state, local_now())   # a monster slain, or a hunt lost (src/progression/bounties.gd)
+	if not hunted.is_empty():
+		run.state["result"]["bounty"] = hunted
 	var duel = RoadRival.record(profile, run.state)   # who won against the rival on this road (src/adventure/road_rival.gd)
 	if not duel.is_empty():
 		run.state["result"]["rival"] = duel
@@ -1180,8 +1198,8 @@ func play_again_plan() -> Dictionary:
 	if not db.champions.has(champ):
 		return {}
 	var mode_id = str(s.get("mode_id", ""))
-	if mode_id != "" and not db.modes.has(mode_id):
-		return {}
+	if mode_id != "" and (not db.modes.has(mode_id) or db.modes[mode_id].get("kind", "") == "hunt"):
+		return {}   # (a hunt starts from its poster)
 	if mode_id == "" and not db.adventures.has(str(s.get("adventure", ""))):
 		return {}
 	var second = str(s.get("second_champion", ""))
@@ -1568,6 +1586,13 @@ func timed_fight(action, then: Callable) -> bool:
 
 func can_time_fight() -> bool:
 	return game != null and game.players[ME].has("timing") and _paced() and not watching and tutorial == null and timing_on()
+
+# Monster bounties (src/progression/bounties.gd, setting "monster_bounties"): the board and the tracks in new runs.
+var bounties_live = null
+func bounties_on() -> bool:
+	if not (owns_window() if bounties_live == null else bool(bounties_live)):
+		return false
+	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "monster_bounties")) and feature_open("bounties")
 
 # Grudge foes (src/adventure/grudges.gd, setting "grudge_foes"): the elite or boss that ended a run comes back in a
 # later one. Like story events, only the real game (or a test/tool that sets grudges_live) records and places them.
@@ -2986,6 +3011,8 @@ func update_backdrop():
 			background.set_mood("nebula")
 		var giant = game.players[FOE].get("giant", {})   # a giant boss stands there itself (src/ui/giant_ui.gd)
 		var its_art = ArtFolder.find("giants", giant["id"]) if not giant.is_empty() and not UITheme.upright else ""
+		if its_art == "" and not UITheme.upright and not BountyUI.in_battle(self).is_empty():   # or the monster you hunt
+			its_art = BountyUI.art(BountyUI.in_battle(self)["id"])
 		backdrop.set_mood("giant" if its_art != "" else "battle")
 		if its_art != "":
 			backdrop.show_picture(its_art)

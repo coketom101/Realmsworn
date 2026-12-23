@@ -55,7 +55,7 @@ func test_card_library_order_is_made_once():
 	var lib = CardLibrary.new(db)
 	var ids = lib.all_ids()
 	var slow = db.content_card_ids()
-	slow.sort_custom(func(a, b): return lib._sort_key(a) < lib._sort_key(b))
+	slow.sort_custom(func(a, b): return [lib._sort_key(a), a] < [lib._sort_key(b), b])   # cards of the same name and cost (a hunting tool and its dud) go by id
 	check(ids == slow, "same order as sorting by cost then name")
 	ids.clear()
 	check(lib.all_ids().size() == slow.size(), "callers get a copy")

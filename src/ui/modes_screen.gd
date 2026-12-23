@@ -237,7 +237,11 @@ func show_adventure_champions(adv_id, mode_id = "", first = ""):
 	if mode_id == "" and (host.duo_on or first != ""):
 		double = true
 	host.ui.message = ""
-	var page = host._header(adv["name"], true, host.show_adventures if mode_id == "" else show_modes)
+	var back = host.show_adventures if mode_id == "" else show_modes
+	if mode_id != "" and host.db().modes[mode_id].get("kind", "") == "hunt":   # a monster of the bounty board
+		adv["name"] = "The hunt for %s" % host.ui.Bounties.monster(host.ui.Bounties.tracking(host.ui.profile))["name"]
+		back = host.show_bounties
+	var page = host._header(adv["name"], true, back)
 	var prompt = "CHOOSE YOUR CHAMPION"
 	if double:
 		prompt = "CHOOSE YOUR FIRST CHAMPION" if first == "" else "CHOOSE A SECOND CHAMPION TO JOIN %s" % host.db().champions[first]["name"].to_upper()

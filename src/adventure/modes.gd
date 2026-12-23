@@ -10,9 +10,10 @@ const Rng = preload("res://src/engine/rng.gd")
 const World = preload("res://src/adventure/world.gd")
 const RunExtras = preload("res://src/adventure/run_extras.gd")
 const Ladder = preload("res://src/adventure/ladder.gd")
+const Heist = preload("res://src/adventure/heist.gd")
 const Bounties = preload("res://src/progression/bounties.gd")
 const EncroachingDark = preload("res://src/progression/encroaching_dark.gd")
-const KINDS = ["random", "daily", "weekly", "monthly", "boss_rush", "endless", "draft", "double", "nightmare_week", "trial", "world", "ladder", "dark_heart", "hunt"]
+const KINDS = ["random", "daily", "weekly", "monthly", "boss_rush", "endless", "draft", "double", "nightmare_week", "trial", "world", "ladder", "dark_heart", "hunt", "heist"]
 
 var db
 var profile
@@ -106,6 +107,8 @@ func build(mode_id, now, random_seed):
 		opts["ladder"] = true
 		opts["name"] = "%s  -  Rung %d" % [m["name"], rung + 1]
 		opts["difficulty"] = Ladder.difficulty(m, rung)
+	if kind == Heist.KIND:   # a short job in one region with a vault and a way out (src/adventure/heist.gd)
+		opts.merge(Heist.opts(m, seed_value), true)
 	if kind == "draft":
 		opts["picks"] = int(m.get("picks", 20))
 		opts["champion_copies"] = int(m.get("champion_copies", 3))
@@ -134,6 +137,11 @@ func build(mode_id, now, random_seed):
 	if kind == "ladder":   # the rung's reward (a milestone pays more) and its ramp; finish() reads adv["ladder"]
 		adv["rewards"] = Ladder.rewards(m, rung)
 		adv["ladder"] = {"key": key, "rung": rung}
+	if kind == Heist.KIND:
+		adv["night"] = false   # a job is done in one night: no dawn, and no sleeping until it (src/adventure/day_night.gd)
+		adv["heist"] = {"job": Heist.job_of(seed_value)["id"], "loot": float(m.get("loot", 1.0))}
+		if m.has("power_per"):
+			adv["heist"]["power_per"] = int(m["power_per"])
 	# Rules that every run of this mode has, then the twists the seed picked.
 	_apply_rules(adv, m)
 	if kind == "ladder":
@@ -291,6 +299,8 @@ func finish(run_state):
 		if Ladder.better(ls, r.get("ladder_best", {})):
 			r["ladder_best"] = {"key": ls["key"], "rung": int(ls["rung"]), "losses": int(ls.get("losses", 0))}
 		result["ladder"] = {"rung": int(ls["rung"]), "losses": int(ls.get("losses", 0)), "milestone": won and Ladder.milestones(db.modes[mode_id]).has(int(ls["rung"]))}
+	if Heist.on(run_state):
+		result["heist"] = Heist.record(r, run_state)
 	var best = r.get("best", {})
 	if best.is_empty() or _score(result) > _score(best):
 		r["best"] = result

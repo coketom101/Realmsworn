@@ -710,6 +710,10 @@ check the code before relying on one.
 ## The road rival (2026-12-22)
 - Not seen on a real phone yet; the pages were checked at phone sizes on a PC.
 - The simulated players pick their road without looking at what the rival would take, so the numbers in docs/balance/road_rival_2026-12-22.md are for people who ignore the race or always run it, not for people who weigh each stop.
+## Heist runs (2026-12-22)
+- Not seen on a real phone yet; the pages were checked at phone sizes on a PC.
+- The balance numbers are from before missions, last stands and wild monsters reached main.
+- The simulated players follow a fixed plan (always the loudest piece, or always the middle one) and never look at the alarm before they choose, so a person who weighs each piece should do better than docs/balance/heist_2026-12-22.md says.
 
 ## Battles with a mission (2026-12-22)
 - Balance comes from bots with every battle a mission (docs/balance/battle_missions_2026-12-22.md); a real run has about one in five. Strong decks on Nightmare roads often break the thicker Nexus before the mission is done.

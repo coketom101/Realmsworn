@@ -1119,7 +1119,7 @@ def validate_power_levels(levels, keyword_ids):
                     errs.append(f"{lid} {side}: unknown key {k}")
     return errs
 
-MODE_KINDS = {"random", "daily", "weekly", "monthly", "boss_rush", "endless", "draft", "double", "nightmare_week", "trial", "world", "ladder", "dark_heart", "hunt"}
+MODE_KINDS = {"random", "daily", "weekly", "monthly", "boss_rush", "endless", "draft", "double", "nightmare_week", "trial", "world", "ladder", "dark_heart", "hunt", "heist"}
 MODE_START_KEYS = {"nexus", "gold", "revives", "rerolls", "powers"}
 MODE_MUTATOR_KEYS = {"enemy_powers", "player_powers", "enemy_nexus", "enemy_items", "ai_level"}
 
@@ -1174,6 +1174,19 @@ def validate_ladder(m):
         errs.append(f"{mid}: a ladder pays rung_rewards and milestones, not rewards")
     return errs
 
+def validate_heist(m):
+    """Heists (kind "heist", src/adventure/heist.gd): how much its loot is worth, and a fresh job every run."""
+    mid, errs = m.get("id", "?"), []
+    if m.get("seed", "") != "":
+        errs.append(f"{mid}: a heist rolls a new job every run (no seed)")
+    if not isinstance(m.get("loot", 1.0), (int, float)) or not 0.5 <= m.get("loot", 1.0) <= 5:
+        errs.append(f"{mid}: loot must be 0.5 to 5")
+    if not isinstance(m.get("power_per", 0), int) or not 0 <= m.get("power_per", 0) <= 10:
+        errs.append(f"{mid}: power_per must be a whole number of 0 to 10")
+    for k in ("win", "loss"):
+        errs += _bundle_errs(f"{mid} rewards {k}", m.get("rewards", {}).get(k, {}))
+    return errs
+
 def validate_world(m, adv_ids, relic_ids):
     """World adventures (kind "world", src/adventure/world.gd): chapters, checkpoints and rewards."""
     mid, errs = m.get("id", "?"), []
@@ -1200,6 +1213,8 @@ def validate_modes(modes, power_ids, adv_ids=None, relic_ids=frozenset()):
             errs += validate_world(m, adv_ids, relic_ids)
         if m.get("kind") == "ladder":
             errs += validate_ladder(m)
+        if m.get("kind") == "heist":
+            errs += validate_heist(m)
         if m.get("kind") not in MODE_KINDS:
             errs.append(f"{mid}: unknown kind {m.get('kind')}")
         if not 1 <= int(m.get("difficulty", 2)) <= 5 or not 5 <= int(m.get("columns", 7)) <= 28:

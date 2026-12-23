@@ -44,7 +44,8 @@ static func pool(run) -> Array:
 
 # Whether winning this stop offers an Oath: an elite or a boss that is not the last stop of the map.
 static func offer_here(run, n) -> bool:
-	if n == null or not str(n.get("type", "")) in ["elite", "boss"] or n.get("next", []).is_empty():
+	if n == null or not str(n.get("type", "")) in ["elite", "boss"] or n.get("next", []).is_empty() \
+			or run.state.has("heist"):   # (a heist is over before an Oath could turn)
 		return false
 	return not pool(run).is_empty()
 

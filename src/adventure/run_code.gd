@@ -33,7 +33,7 @@ const ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
 const OFFERS = ["wild", "mixed", "focused"]
 # Game modes whose run is decided by the run seed alone. Daily, weekly and monthly maps already match for everyone
 # on that day; the ladder, worlds and the Nightmare of the week follow the calendar and the player's own record.
-const MODE_KINDS = ["random", "boss_rush", "endless", "draft", "double", "trial"]
+const MODE_KINDS = ["random", "boss_rush", "endless", "draft", "double", "trial", "heist"]
 
 # ---------- what a run is ----------
 # Whether a run (AdventureRun.state) can be shared: normal adventures (Journey legs too) and seed-only game modes.

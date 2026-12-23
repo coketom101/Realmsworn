@@ -1,0 +1,230 @@
+{
+ "_about": "Heist runs (src/adventure/heist.gd). alarm: what raises it; stages: what it does (nexus_per = percent more enemy Nexus for each point above the quiet stage); depth: how much more a piece is worth after each fight won; loot: pieces by noise 0, 1 and 2, vault: what the vault holds; jobs: one per region, picked by the run's seed. Pictures art/heists/<id>.jpg (tools/art/heist_art.py).",
+ "alarm": {
+  "encounter": 1,
+  "elite": 2,
+  "boss": 2,
+  "loud_from": 7,
+  "loud": 1,
+  "max": 15,
+  "nexus_per": 9,
+  "quiet_to": 2
+ },
+ "stages": [
+  {
+   "id": "quiet",
+   "name": "Quiet",
+   "from": 0,
+   "guard": 0,
+   "gems": 0,
+   "text": "Nobody knows you are here. You can slip out without a fight."
+  },
+  {
+   "id": "suspicious",
+   "name": "Suspicious",
+   "from": 3,
+   "guard": 0,
+   "gems": 0,
+   "text": "The watch is stirring. Leaving now means a fight at the way out."
+  },
+  {
+   "id": "searching",
+   "name": "Searching",
+   "from": 6,
+   "guard": 1,
+   "gems": 0,
+   "text": "They want your head. Enemies start with a guard on the board."
+  },
+  {
+   "id": "lockdown",
+   "name": "Lockdown",
+   "from": 10,
+   "guard": 2,
+   "gems": 2,
+   "text": "Every gate is shut. Enemies start with two guards and 2 more mana gems."
+  }
+ ],
+ "min_wins": 2,
+ "lay_low": 2,
+ "bribe": {
+  "alarm": 1,
+  "gold": 40
+ },
+ "depth": [
+  1.0,
+  1.5,
+  2.2
+ ],
+ "loot": [
+  {
+   "id": "coin_purse",
+   "name": "Coin Purse",
+   "noise": 0,
+   "text": "Small, soft and quiet.",
+   "pays": {
+    "stardust": 4
+   }
+  },
+  {
+   "id": "pearl_earrings",
+   "name": "Pearl Earrings",
+   "noise": 0,
+   "text": "They fit in a glove.",
+   "pays": {
+    "gemstones": 2
+   }
+  },
+  {
+   "id": "torn_diary",
+   "name": "Pages of a Diary",
+   "noise": 0,
+   "text": "Your champion's old secrets.",
+   "pays": {
+    "fragments": 2
+   }
+  },
+  {
+   "id": "silver_candelabra",
+   "name": "Silver Candelabra",
+   "noise": 1,
+   "text": "It clinks when you run.",
+   "pays": {
+    "stardust": 7
+   }
+  },
+  {
+   "id": "jewelled_goblet",
+   "name": "Jewelled Goblet",
+   "noise": 1,
+   "text": "Wrap it in something.",
+   "pays": {
+    "gemstones": 4
+   }
+  },
+  {
+   "id": "champions_medal",
+   "name": "Hero's Medals",
+   "noise": 1,
+   "text": "A whole row of them, on a chain.",
+   "pays": {
+    "fragments": 3
+   }
+  },
+  {
+   "id": "gilded_idol",
+   "name": "Gilded Idol",
+   "noise": 2,
+   "text": "It takes two hands and a lot of grunting.",
+   "pays": {
+    "stardust": 12
+   }
+  },
+  {
+   "id": "lost_crown",
+   "name": "Crown of a Lost Queen",
+   "noise": 2,
+   "text": "The empty cushion will be noticed.",
+   "pays": {
+    "gemstones": 6
+   }
+  },
+  {
+   "id": "bronze_bust",
+   "name": "Bronze Bust",
+   "noise": 2,
+   "text": "Your champion's own head. It is heavy.",
+   "pays": {
+    "fragments": 5
+   }
+  }
+ ],
+ "vault": [
+  {
+   "id": "uncut_gems",
+   "name": "Roll of Uncut Gems",
+   "noise": 0,
+   "text": "Velvet makes no sound.",
+   "pays": {
+    "gemstones": 8,
+    "stardust": 10
+   }
+  },
+  {
+   "id": "sealed_reliquary",
+   "name": "Sealed Reliquary",
+   "noise": 1,
+   "text": "Something inside it hums.",
+   "pays": {
+    "stardust": 10
+   },
+   "relic": true
+  },
+  {
+   "id": "vault_heart",
+   "name": "Heart of the Vault",
+   "noise": 2,
+   "text": "The whole vault goes dark when you lift it.",
+   "pays": {
+    "star_crystals": 1,
+    "gemstones": 12,
+    "stardust": 25
+   }
+  }
+ ],
+ "jobs": [
+  {
+   "id": "crimson_reach",
+   "region": "Crimson Reach",
+   "name": "The Champion's Purse",
+   "text": "The arena's prize money is counted once a year, and tonight is the night."
+  },
+  {
+   "id": "iron_dominion",
+   "region": "Iron Dominion",
+   "name": "The War Chest",
+   "text": "An army marches at dawn. Its pay sleeps in one iron room until then."
+  },
+  {
+   "id": "frostmere",
+   "region": "Frostmere",
+   "name": "The Frozen Treasury",
+   "text": "The old kings froze their gold into a lake. Somebody has just drilled a door."
+  },
+  {
+   "id": "gearhaven",
+   "region": "Gearhaven",
+   "name": "The Clockwork Mint",
+   "text": "The mint counts itself every hour. You have the minutes in between."
+  },
+  {
+   "id": "cinderholt",
+   "region": "Cinderholt",
+   "name": "The Ember Bank",
+   "text": "A bank inside a volcano. It has no windows, and a warm floor."
+  },
+  {
+   "id": "hollowfen",
+   "region": "Hollowfen",
+   "name": "The Drowned Vault",
+   "text": "The vault sank with its owner. He still walks his rounds."
+  },
+  {
+   "id": "saltspire",
+   "region": "Saltspire",
+   "name": "The Harbourmaster's Safe",
+   "text": "Every ship pays the harbourmaster. Tonight the harbourmaster pays you."
+  },
+  {
+   "id": "starweald",
+   "region": "Starweald",
+   "name": "The Star Ledger",
+   "text": "The observatory keeps fallen stars under the floor, with a label on each."
+  },
+  {
+   "id": "thornwild",
+   "region": "Thornwild",
+   "name": "The Root Cellar",
+   "text": "The forest hides its treasures under its oldest tree. The tree is listening."
+  }
+ ]
+}

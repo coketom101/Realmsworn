@@ -70,6 +70,9 @@ extends SceneTree
 # "rival" turns road rivals on (src/adventure/road_rival.gd, the game's default setting: about half of the roads of 2
 # stars and more; with "hunter" too, a road has one of them). rival=all puts one on every
 # road, rival=race also always goes to the stop the rival wants. The duel counts as stop type "rival".
+# heist=<noise>,<wins>[,calm]: how the bot robs a heist mode (src/adventure/heist.gd): it lifts the piece of that noise
+# (0 to 2, -1 = nothing), runs for it after that many wins (9 = never before the way out) and with "calm" lies low and
+# bribes whenever it can. Default 1,9,calm. Prints "heist runs N out O clean C worth W alarm A" and battles by alarm stage.
 # base:mode_hunt plays bounty hunts (src/progression/bounties.gd), another monster every run (bounty_only=<id>: just that
 # one): tool=right (default) brings the tool it fears, tool=wrong a wrong one and the right one to the lair, tool=never
 # only wrong ones; rank=N a monster slain N times before. Prints "bounty <id> met N won W lair L" (hunts, slain, lairs reached).
@@ -115,6 +118,16 @@ func _add_dawn(run, rank):
 	for p in EncroachingDark.all_places():
 		freed[p["id"]] = {"times": rank, "rank": rank, "until": 0}
 	run.state["lasting"] = EncroachingDark.perks_of(run.db, {"dark": {"freed": freed}}, [str(run.state.get("champion_id", ""))])
+
+const Heist = preload("res://src/adventure/heist.gd")
+
+# heist=<noise>,<wins>[,calm] (see the header): {"noise", "wins", "calm"}
+static func _heist_plan(args) -> Dictionary:
+	for a in args:
+		if a.begins_with("heist="):
+			var p = a.substr(6).split(",")
+			return {"noise": int(p[0]), "wins": int(p[1]) if p.size() > 1 else 9, "calm": p.size() > 2}
+	return {"noise": 1, "wins": 9, "calm": true}
 
 # The taps of a simulated player for the fight about to start: seeded by the battle, so sweeps repeat exactly.
 func _taps(g, args) -> Array:
@@ -280,6 +293,8 @@ func _initialize():
 	var fast_wins = {}
 	var lost_battles = 0
 	var trials_taken = 0
+	var heist = _heist_plan(args)
+	var heist_stats = {"runs": 0, "out": 0, "clean": 0, "worth": 0, "alarm": 0, "stages": {}}
 	var bounty_stats = {}  # monster id -> [hunts, slain, lairs reached]
 	var giant_stats = {}   # giant id -> [met, won, parts broken]
 	var monster_stats = {}   # monster id -> [met, battles won, slain by you, slain by the enemy]
@@ -473,7 +488,9 @@ func _initialize():
 						else:
 							pick = opts[run.rng.next_int(opts.size())]
 						# "trials": take every battle trial offered (harder fight for gold, AdventureRun.take_trial)
-						if args.has("hunter=fight") and MapHunter.can_fight(run.state):
+						if Heist.on(run.state) and int(run.state["stats"]["wins"]) >= heist["wins"] and Heist.leave(run):
+							pass   # the bot runs for it
+						elif args.has("hunter=fight") and MapHunter.can_fight(run.state):
 							run.enter(MapHunter.ID)   # turn and fight the Hunter at once
 						else:
 							if args.has("trials") and run.take_trial(pick):
@@ -676,7 +693,11 @@ func _initialize():
 								stands[1] += 1 if g.winner == 0 else 0
 								# LASTSTAND <stop type> <round> <won> <enemy Nexus when it began> <at the end> <of> <champion>
 								print("LASTSTAND %s %d %d %d %d %d %s" % [_kind_of(run.current_node()), g.round_num, 1 if g.winner == 0 else 0, ls_nexus, int(g.players[1]["nexus"]), int(g.players[1]["max_nexus"]), deck])
-							run.finish_combat(g.winner, g.base_nexus(0), null)
+							if Heist.on(run.state):
+								var hs = heist_stats["stages"].get(Heist.stage(run.state)["id"], [0, 0])
+								heist_stats["stages"][Heist.stage(run.state)["id"]] = [hs[0] + 1, hs[1] + (1 if g.winner == 0 else 0)]
+								run.state["combat"]["rounds"] = g.round_num
+							run.finish_combat(g.winner, g.base_nexus(0))
 						# "forms": how often your champions level up once and twice (a levelled form levelling again)
 						battles += 1
 						if run.state.has("recruits"):
@@ -710,6 +731,8 @@ func _initialize():
 						for a in args:
 							if str(a).begins_with("skipkind=") and str(run.state["offer"].get("kind", "")) in str(a).substr(9).split(","):
 								pick_at = -1
+						if str(run.state["offer"].get("kind", "")) == Heist.OFFER:
+							pick_at = heist["noise"]
 						if args.has("offerlog"):   # every reward offer: OFFER <champion> <seed> <kind> <option ids> (variety between runs)
 							var ids = []
 							for o in run.state["offer"].get("options", []):
@@ -738,8 +761,12 @@ func _initialize():
 								bought += 1
 						if args.has("offerlog"):   # SHOP <champion> <seed> <wares> <bought> <gold in> <gold left>
 							print("SHOP %s %d %d %d %d %d" % [deck, seed_value, wares, bought, gold_in, int(run.state.get("gold", 0))])
+						if heist["calm"]:
+							Heist.bribe(run)
 						run.leave()
 					"healer":
+						if heist["calm"] and Heist.lie_low(run):
+							continue
 						if args.has("bless"):   # buy the healer's blessing when the gold is there (AdventureRun.buy_blessing)
 							run.buy_blessing()
 						var heal_in = int(run.state["nexus"])
@@ -776,6 +803,13 @@ func _initialize():
 						if args.has("offerlog"):
 							print("EVENT %s %d %s pick %d of %d" % [deck, seed_value, str(run.current_event().get("id", "?")), pick, run.event_options().size()])
 						run.pick_event(pick)
+			if Heist.on(run.state):
+				var free = run.state["status"] == "won"
+				heist_stats["runs"] += 1
+				heist_stats["out"] += 1 if free else 0
+				heist_stats["clean"] += 1 if bool(run.state["heist"].get("clean", false)) else 0
+				heist_stats["worth"] += Heist.bag_value(run.state) if free else 0
+				heist_stats["alarm"] += Heist.alarm(run.state)
 			if Bounties.is_hunt(run):
 				var h = Bounties.hunt(run)
 				var bs = bounty_stats.get(h["monster"], [0, 0, 0])
@@ -814,6 +848,10 @@ func _initialize():
 		print("%s%s%s: won %d/%d%s, average Nexus left on wins %.1f, losses at %s" % [deck, ("" if power == "" else " [%s]" % db.power_levels[power]["name"]), ("" if level <= 1 else " (level %d)" % level) + (" (all stars)" if args.has("stars") else "") + ("" if star_cap < 0 else " (%d stars)" % star_cap), won, runs, (" (secret bosses beaten %d)" % secret_wins) if secret_wins > 0 else "", float(nexus_total) / max(1, won), str(ends)] + ("" if mode_id != "base:mode_endless" else "  average floor %.1f" % (float(floors) / runs)))
 	for vk in variety:
 		print("%s battles %d repeats %d personalities %s" % [vk, variety[vk][0], variety[vk][1], JSON.stringify(variety[vk][2])])
+	if heist_stats["runs"] > 0:
+		print("heist runs %d out %d clean %d worth %d alarm %d" % [heist_stats["runs"], heist_stats["out"], heist_stats["clean"], heist_stats["worth"], heist_stats["alarm"]])
+		for sk in heist_stats["stages"]:
+			print("heist stage %s battles %d won %d" % [sk, heist_stats["stages"][sk][0], heist_stats["stages"][sk][1]])
 	for bk in bounty_stats:
 		print("bounty %s met %d won %d lair %d" % [bk, bounty_stats[bk][0], bounty_stats[bk][1], bounty_stats[bk][2]])
 	for gk in giant_stats:

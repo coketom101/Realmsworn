@@ -4,10 +4,12 @@ extends "res://src/progression/progression_rewards.gd"
 # Layers: progression_core.gd (records, currencies, stars, prestige, unlocks) <- progression_rewards.gd (XP, Mastery,
 # start bonuses, relics, treasures, signature slot, builds) <- this file (set-up, adventure results, reward slots,
 # the champion test bench). A lower layer never calls a function of a higher one.
+const Heist = preload("res://src/adventure/heist.gd")
 
 # ---------- adventure results ----------
 # Applies a finished run to the profile: XP, relics found, records. Returns {xp, levels}.
 func apply_run(run_state):
+	Heist.settle(run_state)   # a heist's bag is paid or lost (src/adventure/heist.gd)
 	var champ = run_state.get("champion_id", "")
 	var won = run_state["status"] == "won"
 	var open_before = unlocked_now()

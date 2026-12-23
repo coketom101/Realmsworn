@@ -6,6 +6,8 @@ extends RefCounted
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const StatIcon = preload("res://src/ui/stat_icon.gd")
 const AdventureFeel = preload("res://src/ui/adventure_feel.gd")
+const Heist = preload("res://src/adventure/heist.gd")
+const HeistUI = preload("res://src/ui/heist_ui.gd")
 const HunterUI = preload("res://src/ui/hunter_ui.gd")
 const GoldPour = preload("res://src/ui/drama/gold_pour.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
@@ -65,6 +67,8 @@ static func build(host, top, under, title: String) -> Control:
 		pair.add_child(n)
 		if st[2] == "Gold" and int(st[1]) > int(from.get("gold", st[1])):
 			GoldPour.pour(ui, n, int(st[1]) - int(from["gold"]))   # coins stream into the purse
+	if Heist.on(s):   # a heist: how loud it is, and what the bag is worth (src/ui/heist_ui.gd)
+		HeistUI.add_stats(host, stats, under != null)
 	var road = Road.new().setup(steps_of(host), "%s  \u00b7  %s" % [host.run_name(), title.to_upper()])
 	road.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	(under if under != null else top).add_child(road)

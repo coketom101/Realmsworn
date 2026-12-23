@@ -7,6 +7,7 @@ const Bounties = preload("res://src/progression/bounties.gd")
 const BOUNTY_GREEN = Color("#a9e27c")
 const Grudges = preload("res://src/adventure/grudges.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
+const HeistUI = preload("res://src/ui/heist_ui.gd")
 const MapFog = preload("res://src/adventure/map_fog.gd")
 const RunPacing = preload("res://src/adventure/run_pacing.gd")
 const RunRecords = preload("res://src/progression/run_records.gd")
@@ -992,6 +993,7 @@ func show_defeated():
 	var left = int(run().state.get("revives", 0))
 	var text = "Your Nexus fell. Spend a revive to fight this battle again from the start (your Nexus health is as it was before the battle), or end the adventure."
 	var stand = run().state.get("last_stand", {})
+	text += HeistUI.defeat_text(run().state)   # a heist: what you would drop
 	var cps = run().checkpoints_left()
 	if run().state.has("world"):
 		text = "Your Nexus fell. Spend a revive to fight this battle again, go back to the checkpoint at the start of this chapter (with the deck, Nexus and gold you had then), or end the world adventure. Chapter rewards you banked are kept either way."
@@ -1852,6 +1854,8 @@ func result_lines(result, state, won) -> Array:
 				vline += ", %d more to tier %d" % [v.to_next(), v.tier() + 1]
 		out.append(["WEEKLY CACHE", vline, UITheme.GOLD])
 	var mode = result.get("mode", {})
+	for l in HeistUI.result_lines(state, mode.get("heist", {})):   # a heist: what you got away with, or lost
+		out.push_front(l)
 	if not mode.is_empty():
 		var mline = "Floor reached: %d" % int(mode.get("floor", 1)) if state.get("mode", "") == "endless" else "Battles won: %d" % int(mode.get("battles", 0))
 		if mode.get("new_best", false):

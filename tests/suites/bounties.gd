@@ -288,6 +288,7 @@ func test_a_clue_on_the_map():
 	ui.start_adventure("base:adv_undercity", "base:champ_veyra", 7)
 	var stops = ui.run.state["tracks"]["stops"]
 	check(stops.size() == 2 and "2 stops" in button(ui, "BountyLine").text, "fresh tracks on the road")
+	check(button(ui, "BountyLine").autowrap_mode == TextServer.AUTOWRAP_OFF, "on one line: beside the question a wrapping label stands on end")
 	ui.fog_live = true
 	ui.show_run()
 	for id in stops:

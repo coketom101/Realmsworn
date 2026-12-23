@@ -17,7 +17,7 @@ extends RefCounted
 #     moment is one row in KINDS and that one call; the page needs no change.
 # KINDS row: "tag" (small caps over the scene), "title" and "text" with {words} from the note, "weight" (how likely it
 # is to make the page: 60+ always shows when there is room, below 30 only fills it), "icon" (stat_icon.gd), "tint".
-# picture: "card:<id>", "power:<id>", "relic:<id>", "adventure:<id>", "giant:<id>", "bounty:<id>", "region:<name>:<1-4>" or "" (a big icon instead).
+# picture: "card:<id>", "power:<id>", "relic:<id>", "adventure:<id>", "giant:<id>", "bounty:<id>", "heist:<id>", "region:<name>:<1-4>" or "" (a big icon instead).
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const RegionArt = preload("res://src/content/region_art.gd")
 const RunRecap = preload("res://src/progression/run_recap.gd")
@@ -59,6 +59,8 @@ const KINDS = {
 	"power": {"tag": "A GREAT POWER", "title": "{name}", "text": "{text}", "weight": 34, "icon": "power", "tint": "#d8a8ff"},
 	"relic": {"tag": "RELIC FOUND", "title": "{name}", "text": "{text}", "weight": 32, "icon": "relic", "tint": "#d8a8ff"},
 	"support": {"tag": "AN ALLY JOINS", "title": "{name}", "text": "Joined your deck and stayed for the rest of the road.", "weight": 30, "icon": "unit", "tint": "#7fd08a"},
+	"heist_out": {"tag": "OUT WITH THE LOOT", "title": "{name}", "text": "{how} with {n} in the bag, a haul of {value}.", "weight": 76, "icon": "sack", "tint": GOLD},
+	"heist_drop": {"tag": "DROPPED IN THE RUSH", "title": "{name}", "text": "{foe} nearly had you. You got away, and it did not.", "weight": 57, "icon": "bell", "tint": "#ee4b45"},
 	# read from the battles
 	"giant": {"tag": "GIANT FELLED", "title": "{foe}", "text": "You broke {parts} off it before it came down.", "weight": 66, "icon": "shield", "tint": "#ffb85a"},
 	"other_win": {"tag": "ANOTHER WAY TO WIN", "title": "{foe}", "text": "{how}", "weight": 48, "icon": "spark", "tint": "#9fb8e8"},
@@ -265,6 +267,8 @@ static func _ending(state, db, list: Array, status) -> Dictionary:
 	var fights = _times(list.filter(func(b): return b.get("won", false)).size(), "battle", "battles")
 	var road = road_name(state, db)
 	var pic = "adventure:" + str(state.get("adventure", ""))
+	if state.has("heist"):   # a job has no picture of its own: the mode's
+		pic = "background:" + str(db.modes.get(str(state.get("mode_id", "")), {}).get("art", "heist"))
 	var at = list.size() + 1
 	if picture(db, pic) == "":   # a generated road has no picture of its own: its land stands in
 		pic = _land(state, db, at)
@@ -397,7 +401,7 @@ static func picture(db, pic: String) -> String:
 			return str(db.art_file(id)) if db.cards.has(id) else ""
 		"region":
 			return RegionArt.find(id.get_slice(":", 0), int(id.get_slice(":", 1)))
-		"power", "relic", "adventure", "item", "background", "giant":
+		"power", "relic", "adventure", "item", "background", "giant", "heist":
 			return ArtFolder.find(kind + "s", id)
 		"bounty":
 			return ArtFolder.find("bounties", id)

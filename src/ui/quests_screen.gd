@@ -218,6 +218,7 @@ func _achievements_section(page, g, now):
 			host.ui._add_label(page, "Unlock a champion to see their achievements.", 13, Host.UITheme.DIM)
 	var grid = GridContainer.new()
 	grid.columns = max(1, int((host.page_w() + 14.0) / (390.0 + 14.0)))
+	var card_w = min(390.0, floor((host.page_w() - 16.0 - 14.0 * (grid.columns - 1)) / grid.columns))   # the scroll bar keeps its room
 	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	grid.add_theme_constant_override("h_separation", 14)
 	grid.add_theme_constant_override("v_separation", 10)
@@ -234,7 +235,7 @@ func _achievements_section(page, g, now):
 	list.sort_custom(func(a, b): return keys[a] < keys[b])
 	for id in list:
 		# Cells build as they scroll into view (LazyList); a built cell grows to fit its text.
-		Host.LazyList.slot(grid, Vector2(390, 96), func(slot): _quest_card(slot, id, now, 390), true)
+		Host.LazyList.slot(grid, Vector2(card_w, 96), func(slot): _quest_card(slot, id, now, card_w), true)
 	if list.is_empty() and group != "":
 		host.ui._add_label(grid, "Every achievement here is claimed." if host.quest_filter == "open" else "No achievements.", 13, Host.UITheme.DIM)
 

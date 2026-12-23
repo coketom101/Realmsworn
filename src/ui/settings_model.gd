@@ -43,7 +43,7 @@ const DEFAULTS = {
 	"edge_margin": "auto", "enemy_strength": "weaker", "battle_speed": "1x", "take_back": true,
 	"auto_pass": true, "auto_continue": true, "lane_text": false, "card_motion": "special", "painted_fx": "auto", "battle_drama": "auto",
 	"update_check": true, "hand_tap": "details", "stop_preview": true,
-	"sound_style": "new", "power_offers": "mixed", "ui_layout": "auto", "screen_turn": "sideways", "girlfriend_mode": false, "pet_sounds": true, "painted_pets": true,
+	"sound_style": "new", "power_offers": "mixed", "ui_layout": "auto", "screen_turn": "sideways", "girlfriend_mode": false, "pet_sounds": true, "painted_pets": true, "living_map": true,
 	"speech_bubbles": true, "rule_seasons": true, "story_events": true, "grudge_foes": true, "recruit_elites": true, "portents": true, "living_ground": true, "missions": true, "day_night": true, "wild_monsters": true, "gilded": true, "map_fog": true, "map_hunter": true, "monster_bounties": true, "road_rival": true, "giant_bosses": true, "encroaching_dark": true, "deck_bonds": true, "heroics": true, "last_stand": true, "answer_window": "auto", "perfect_timing": "on", "instant_replay": "auto",
 }
 
@@ -74,7 +74,7 @@ const LONG_PRESS_SECONDS = {"short": 0.3, "normal": 0.45, "long": 0.75}
 # Which settings each tab of the Settings screen resets with "Restore defaults".
 const TAB_KEYS = {
 	"sound": ["master_volume", "sfx_volume", "music_volume", "muted", "sound_style", "pet_sounds"],
-	"display": ["ui_layout", "screen_turn", "window_mode", "window_size", "vsync", "max_fps", "fullscreen", "backgrounds", "edge_margin", "card_motion", "painted_fx", "battle_drama", "painted_pets"],
+	"display": ["ui_layout", "screen_turn", "window_mode", "window_size", "vsync", "max_fps", "fullscreen", "backgrounds", "edge_margin", "card_motion", "painted_fx", "battle_drama", "living_map", "painted_pets"],
 	"accessibility": ["text_size", "ui_text_size", "colour_mode", "colour_safe", "reduced_motion", "screen_shake", "flashes", "anim_speed"],
 	"controls": ["keys", "touch_layout", "long_press", "vibrate", "hand_tap"],
 	"updates": ["update_check"],

@@ -12,7 +12,7 @@ extends RefCounted
 const Recruits = preload("res://src/adventure/recruits.gd")
 const RelicForge = preload("res://src/progression/relic_forge.gd")
 const EXTS = ["png", "jpg", "jpeg", "webp"]
-const KINDS = ["cards", "relics", "powers", "items", "adventures", "keywords", "backgrounds", "scenes", "regions", "region_crests", "maps", "giants", "dark", "keepsakes", "stronghold", "bounties", "heists"]
+const KINDS = ["cards", "relics", "powers", "items", "adventures", "keywords", "backgrounds", "scenes", "regions", "region_crests", "maps", "giants", "dark", "keepsakes", "stronghold", "bounties", "heists", "map_land"]
 
 const PC_ART_FALLBACK = "user://art_pack"   # PcArt.FALLBACK_DIR
 static var _found = {}          # "kind|id" -> path ("" when there is none)

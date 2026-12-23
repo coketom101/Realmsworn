@@ -748,3 +748,8 @@ check the code before relying on one.
 - Not seen on a real phone yet; the battle was checked at phone sizes, sideways and upright, on a PC.
 - Balance comes from bots, which decide each turn whether to hunt from the same sums as the enemy AI. People who time the last hit will take more of the powers than the sims say.
 - The enemy AI weighs the hunt only for the attack or spell it is about to make; it does not hold back a turn to leave you short of the last hit.
+
+## Living adventure map (2026-12-23)
+- Not seen on a real phone yet: by the cloud's measure it costs as much to draw as a battle. If maps feel slow, Settings > Display > Living map turns it off.
+- The eight small lands (Greywall, Oakhallow ...) have no paintings of their own and borrow another region's land.
+- The walkers are code-drawn figures, plainer than the painted land around them.

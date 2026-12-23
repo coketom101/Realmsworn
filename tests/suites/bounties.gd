@@ -350,3 +350,21 @@ func test_the_hunt_on_the_screen():
 	ui.saves.delete_run(ui.PROFILE)   # no adventure left over for the next suite
 	ui.free()
 	completed = true
+
+func test_the_runs_story_shows_the_monster():
+	var ui = hunter_ui()
+	Bounties.case_of(ui.profile, "redmaw")["clues"] = 2
+	Bounties.prepare(ui.profile, "redmaw", Bounties.weakness(ui.profile, "redmaw"))
+	ui.start_mode(Bounties.mode_id(), "base:champ_veyra", 7)
+	var stop = boss_stops(ui.run)[0]
+	ui.run.state["position"] = stop["id"]
+	ui.run.state["node"] = stop["id"]
+	ui.run.state["status"] = "combat"
+	ui.run.state["combat"] = {"seed": 5, "history": []}
+	ui.start_run_battle()
+	ui.game.winner = 0
+	ui._on_battle_done()
+	check(ui.run.state["recap"]["battles"][-1].get("pic", "") == "bounty:redmaw", "a hunted monster has its painting in the story, by day too")
+	ui.saves.delete_run(ui.PROFILE)
+	ui.free()
+	completed = true

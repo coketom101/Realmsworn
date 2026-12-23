@@ -5,7 +5,8 @@ python tools/balance_recheck.py [set=power_fantasy|balanced|all] [only=<scenario
 
 Plays the scenarios of tools/engagement_targets.json (Power Fantasy, the default setting) and tools/balance_targets.json
 (Balanced) with simulate_adventure.gd's `live` flag: every feature the real game has on by default (its LIVE list: a new
-feature adds its flag there). Everything takes about two hours on four cores, `sample=3` about 45 minutes. All scenarios share one queue of small
+feature adds its flag there). A scenario of a new player names its own list ("live" in the JSON): the features that
+assets/intro/features.json has opened by then. Everything takes about two hours on four cores, `sample=3` about 45 minutes. All scenarios share one queue of small
 parts, so no core waits. The whole roster plays each scenario once (sample=N: every N-th champion, same champions in every
 case and whatever `jobs` is).
 
@@ -42,7 +43,8 @@ def scenarios(which="all"):
         for s in data["scenarios"]:
             targets = s["targets"].get("all", s["targets"])
             out.append({"id": s["id"], "set": name, "name": s["name"], "adventure": s["adventure"],
-                        "args": data["common_args"] + s.get("args", []), "target": targets["win_rate"]})
+                        "args": data["common_args"] + s.get("args", []), "target": targets["win_rate"],
+                        "live": s.get("live", ["live"])})
     return out
 
 
@@ -115,7 +117,7 @@ def main():
         waiting = []
         for s in todo:
             for name, live, args in cases:
-                full = s["args"] + (["live"] if live else []) + args + extra
+                full = s["args"] + (s["live"] if live else []) + args + extra
                 waiting.append((s, name, [pool.submit(part_output, s, full, p, parts * sample, folder) for p in range(1, parts + 1)]))
         base = {}
         for s, name, futures in waiting:

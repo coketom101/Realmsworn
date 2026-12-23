@@ -93,6 +93,7 @@ func test_perks_reach_the_run():
 		again.start(aid, VEYRA, s, b)
 		check_eq(again.state["deck"], run.state["deck"], "the same run again gets the same item")
 	check(seen.size() > 1, "not always the same item (%d)" % seen.size())
+	check(not a.has("keep") and is_equal_approx(b["keep"], 1.0) and not trial.has("keep"), "a finished keep is told to the run")
 	_tear_down()
 	completed = true
 
@@ -176,4 +177,29 @@ func test_by_the_fire():
 		lines[h["text"]] = true
 	check(lines.size() > 8, "many different evenings (%d)" % lines.size())
 	_tear_down()
+	completed = true
+
+# The enemies grow with what stands of your stronghold; your own side never changes (AdventureRun.KEEP_ANSWER).
+func test_enemies_answer_a_stronghold():
+	var kept = AdventureRun.KEEP_ANSWER
+	for setting in kept:
+		check(kept[setting]["nexus"] >= 0 and kept[setting]["power"] >= 0, "enemies only ever gain (%s)" % setting)
+	check(kept["boosted"]["power"] == 0, "only more Nexus on Power Fantasy")
+	AdventureRun.KEEP_ANSWER = {"boosted": {"nexus": 100, "power": 0}, "balanced": {"nexus": 50, "power": 20}}
+	var fights = []
+	for keep in [0.0, 0.5, 1.0]:
+		var run = AdventureRun.new(db)
+		run.start("base:adv_ashen_road", VEYRA, 5, {"keep": keep})
+		check(run.state.has("keep") == (keep > 0.0), "no stronghold leaves no mark on the run")
+		run.state["status"] = "combat"
+		run.state["combat"] = {"seed": 1, "history": []}
+		run.state["node"] = run.adventure()["nodes"].filter(func(n): return n["type"] == "encounter")[0]["id"]
+		fights.append(run.encounter_config())
+	var bare = int(fights[0]["enemy"]["nexus"])
+	for i in [1, 2]:
+		check(absi(int(fights[i]["enemy"]["nexus"]) - int(round(bare * (1.0 + 0.25 * i)))) <= 1, "more enemy Nexus, by how much stands: %d -> %d" % [bare, fights[i]["enemy"]["nexus"]])
+		check(fights[i]["player"]["nexus"] == fights[0]["player"]["nexus"], "your side is untouched")
+	var stats = func(f): return float(f["enemy"].get("power_mult", {}).get("unit_stats", 1.0))
+	check(is_equal_approx(stats.call(fights[2]), stats.call(fights[0]) * 1.2), "and stronger units on Balanced")
+	AdventureRun.KEEP_ANSWER = kept
 	completed = true

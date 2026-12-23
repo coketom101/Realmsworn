@@ -14,6 +14,9 @@ def test_scenarios_cover_both_power_settings():
     for r in rows:
         assert "dials=%s" % r["set"] in r["args"]
         assert r["target"][0] < r["target"][1]
+        assert r["live"], r["id"]
+    new = [r for r in rows if r["id"] == "new"][0]
+    assert "live" not in new["live"] and "laststand" in new["live"]   # a new player's first road: only what is open by then
     assert all(r["set"] == "balanced" for r in balance_recheck.scenarios("balanced"))
 
 

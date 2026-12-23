@@ -1,6 +1,6 @@
 # Test report
 
-## How the game is tested (2.6.7, 2026-12-18)
+## How the game is tested (3.0, 2026-12-23)
 Every pull request and every change to main runs on GitHub Actions (.github/workflows/tests.yml); a red PR is never
 merged. Release notes (docs/releases/) say what was checked by hand or with the real-UI tools for each release.
 - Godot suite: `godot --headless --path . -s tests/run_tests.gd`, in three parts side by side (`TEST_SHARD=<i>/3`).
@@ -13,7 +13,7 @@ merged. Release notes (docs/releases/) say what was checked by hand or with the 
 - Android: every PR builds the APK.
 - Real-UI tools for bigger changes and releases: tools/monkey.gd (random play through the real UI, PC and phone),
   playtest.gd, scroll_check.gd, battle_fit_check.gd, drag_check.gd, touch_check.gd, tutorial_check.gd and the others
-  named in CLAUDE.md, plus balance sweeps (tools/balance_sweep.py) and the AI measures in tools/ai/.
+  named in CLAUDE.md, whole runs played by bots with every feature on (tools/adventure_bot.gd), plus balance sweeps (tools/balance_sweep.py) and the AI measures in tools/ai/.
 
 ## Latest full run (2026-12-18, main 2.6.7 plus the validator split, PR 451)
 63,704 checks, 0 failures, 1,994 tests (part 1: 23,657 checks, 674 tests, peak 2,854 MB; part 2: 17,380 checks,

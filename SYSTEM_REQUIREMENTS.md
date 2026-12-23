@@ -31,7 +31,7 @@ renderer's times, and each one says so. The table at the end separates the two.
   1.40 GB). About 0.3 GB of that is graphics memory (on a separate graphics card it lives on the card) and about
   0.3 GB is the software Vulkan driver itself, which a real driver mostly does not need. Windows 10 uses about
   2 GB of its own, hence 4 GB minimum.
-- **Disk.** The next Windows zip is about 760 MB (pictures, music and sounds are inside it since PR 285) and takes
+- **Disk.** The 3.0 Windows zip is about 890 MB (pictures, music and sounds are inside it since PR 285) and takes
   about 0.8 GB unpacked (estimate: its pictures and music are already compressed). The in-game updater downloads the
   new zip into the game folder and unpacks it beside the old copy before swapping, so an update briefly needs about
   1.6 GB more. Saves and caches (`%APPDATA%\Realmsworn`) start at about 40 MB and grow with the pictures you look at,
@@ -48,7 +48,7 @@ renderer's times, and each one says so. The table at the end separates the two.
 | Processor | 64-bit ARM (arm64-v8a). **32-bit-only phones can't install it** | 64-bit with 3 or more fast cores (Snapdragon 845 / Exynos 9810 class, 2018) or newer |
 | Memory (RAM) | 3 GB | 4 GB or more |
 | Graphics | OpenGL ES 3.0 (Adreno 306, Mali-T628 or newer) | Vulkan 1.1 (Adreno 505, Mali-G71 or newer) |
-| Storage | 400 MB free | 1 GB free |
+| Storage | 450 MB free | 1 GB free |
 | Screen | Landscape, 16:9 or wider | Landscape, 18:9 to 21:9 |
 
 - **Graphics.** Android uses Godot's Mobile renderer on Vulkan. Godot only picks Vulkan when the phone reports
@@ -68,9 +68,9 @@ renderer's times, and each one says so. The table at the end separates the two.
   Light engine peaked at 0.90 GB over the walk with battles. About 0.3 GB of the Mobile figures is the software
   Vulkan driver, and the runs used the full-size PC pictures, so expect roughly 0.9-1.1 GB on a real phone
   (estimate). Android closes big apps in the background on 2 GB phones, hence 3 GB minimum.
-- **Storage.** APK 65.7 MB + card art download 97.9 MB + music download 44.8 MB (2.6.2 sizes) = about 210 MB,
-  plus saves and the picture cache. An update downloads a new APK (about 66 MB) and, when they changed, new packs
-  before the old ones are removed, so keep about 400 MB free; 1 GB leaves room for the cache to grow.
+- **Storage.** APK 78 MB + card art download 91 MB + music download 41 MB (3.0 sizes) = about 210 MB,
+  plus saves and the picture cache. An update downloads a new APK (about 78 MB) and, when they changed, new packs
+  before the old ones are removed, so keep about 450 MB free; 1 GB leaves room for the cache to grow.
 - **Without the downloads** the game still plays: cards show without their pictures and only the core music plays.
 
 ## How fast it draws (software renderer, for comparison only)
@@ -120,7 +120,7 @@ Copy this block into a release's notes:
 **Windows PC:** Windows 10 or 11 (64-bit), a 64-bit CPU with 2+ cores, 4 GB RAM (8 GB recommended), graphics with
 Vulkan or DirectX 12 (Intel HD 510 / AMD Radeon R5 / NVIDIA GeForce 600 or newer; older OpenGL 3.3 cards may work),
 2 GB free disk space (download about 760 MB).
-**Android:** Android 7.0 or newer (9+ recommended) on a 64-bit phone, 3 GB RAM (4 GB recommended), about 400 MB
+**Android:** Android 7.0 or newer (9+ recommended) on a 64-bit phone, 3 GB RAM (4 GB recommended), about 450 MB
 free storage for the app plus the card art and music downloads. On a weak phone, try Settings > Display >
 Graphics engine > Light (OpenGL), applied from the next start.
 The game uses about 1.4 GB of memory at most on a PC and about 1.2 GB on a phone layout in our tests. These are measured in the cloud and estimated for real

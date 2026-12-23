@@ -6104,3 +6104,9 @@ Every screen (238 set-ups) was photographed on PC, phone sideways and phone upri
 ## Last pass on the final version (2026-12-23)
 - With the clean-up and the balance changes in: 13 more bot runs in the three layouts, the eight saves of 2.6.7, the battle layout, the tutorial and random presses. No dead ends, no freezes.
 - Fixed: WATCH on a recorded battle whose content pack was switched off or deleted since opened a battle page without players (main.missing_in_battle; it now says why); the timer of a feature card asked for a run that had just been left; the relic picker looked up the name of a champion that is not loaded. Tests: tests/suites/sweep_fixes.gd.
+
+## Release 3.0 (2026-12-23)
+- main.VERSION and project.godot config/version 3.0, notes in docs/releases/3.0.md (with the system requirements block). Holds everything merged since 2.6.7: the UX, game feel, AI and refactor rounds of 18-19 December (PRs 451-477), the UI overhaul (478-483), the new features of 22-23 December (484-510), the clean-up and the bug sweep (511, 512) and the last balance check. Thomas (22 Dec): "once all these are done then push the deployment".
+- Sizes of the trial build: APK 78 MB (2.6.7: 67), phone art pack 91 MB (81; new pictures, so phones download it once more), phone music pack 41 MB (the same music id as in 2.6.7, so nobody downloads it again).
+- Checked: four battles left half way in 2.6.7 (rounds 3 to 7) resumed in 3.0 with the same boards, hands and dice, and their runs were played to the end by tools/adventure_bot.gd; so was a run saved on the map. 2.6.7's own menu offers 3.0 with its buttons on the screen, on PC and phone.
+- Fixed on the way: a tap on a card that had just left the hand raised a script error (battle_board.use_hand_card; tests/suites/sweep_fixes.gd).

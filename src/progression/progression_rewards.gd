@@ -500,7 +500,7 @@ func why_cannot_equip(champ_id, slot, relic_id):
 		return "It sits in its own signature slot."
 	var only = db.relics[relic_id].get("champion", "")
 	if only != "" and only != champ_id:
-		return "Only %s can use that relic." % db.champions[only]["name"]
+		return "Only %s can use that relic." % db.champions.get(only, {}).get("name", "another champion")   # (its pack may be off)
 	for i in range(current.size()):
 		if i != slot and current[i] == relic_id and not db.relics[relic_id].get("stackable", false):
 			return "That relic is already equipped."

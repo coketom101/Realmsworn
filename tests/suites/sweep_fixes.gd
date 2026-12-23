@@ -115,3 +115,38 @@ func test_a_map_that_is_resized_on_its_way_still_ends_on_you():
 	check(pan.offset == pan.home_offset(), "the map sits on you: %s, home is %s" % [pan.offset, pan.home_offset()])
 	pan.free()
 	completed = true
+
+# Leaving the run right after its map opened: the card's timer asked a run that was gone.
+func test_feature_cards_stay_quiet_after_the_run_was_left():
+	var ui = make_ui(79)
+	ui.feature_cards_live = true
+	ui.run = null
+	check(ui.feature_cards().pick("map") == "", "no run, no card about the map")
+	completed = true
+
+# WATCH on a battle recorded with a content pack that is switched off now opened a battle page without players.
+func test_a_recorded_battle_without_its_cards_is_not_played_back():
+	var ui = make_ui(80)
+	var side = {"deck": "base:starter_oren", "nexus": 20}
+	check(ui.missing_in_battle({"player": side, "enemy": {"deck": "gone:starter"}}) == ["gone:starter"], "the missing deck is named")
+	check(ui.missing_in_battle({"player": {"cards": ["base:recruit", "gone:card"], "powers": ["gone:power"]}, "enemy": side}) == ["gone:card", "gone:power"], "missing cards and powers too")
+	ui.run = runner.new_run()
+	var id = ui.run.available_nodes().filter(func(n): return ui.run.node(n).get("type", "") == "battle" or ui.run.node(n).has("enemy"))[0]
+	ui.run.enter(id)
+	check(ui.missing_in_battle(ui.run.encounter_config()).is_empty(), "an adventure's battle has all it needs")
+	ui.run = null
+	check(not ui.watch_match({"config": {"player": side, "enemy": {"deck": "gone:starter"}}, "actions": []}), "it is refused")
+	check(not ui.watching and ui.screen == "battles", "the history page stays")
+	completed = true
+
+# A copied pack's relic can belong to a champion that is not loaded: its name was looked up all the same.
+func test_a_relic_of_a_champion_that_is_not_loaded_is_refused():
+	var ui = make_ui(81)
+	var relic = ui.db.relics.keys()[0]
+	var kept = ui.db.relics[relic]
+	ui.db.relics[relic] = kept.duplicate()
+	ui.db.relics[relic]["champion"] = "gone:champ"
+	ui.profile["sandbox"] = true
+	check(str(ui.progression.why_cannot_equip("base:champ_oren", 0, relic)) != "", "a reason, not an error")
+	ui.db.relics[relic] = kept
+	completed = true

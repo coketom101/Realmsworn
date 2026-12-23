@@ -871,6 +871,20 @@ func missing_content(state):
 		out.append(champ)
 	return out
 
+# The same for a battle's set-up (a recorded battle whose content pack was switched off or deleted since).
+func missing_in_battle(cfg) -> Array:
+	var out = []
+	for side in [cfg["player"], cfg["enemy"]]:
+		if not side.has("cards") and not db.decks.has(side.get("deck", "")):
+			out.append(str(side.get("deck", "")))
+		for id in side.get("cards", []) + side.get("bottom", []):
+			if not db.materialize(id):
+				out.append(str(id))
+		for id in side.get("powers", []):
+			if db.ability_source(id) == null:
+				out.append(str(id))
+	return out
+
 # Abandoning asks first (Thomas, 2.2 playtest: there was no clear way to give up a run in the game). The home
 # screen, the adventure map's footer and the battle menu all open this; abandon_run() does it without asking.
 func ask_abandon_run():
@@ -2609,6 +2623,10 @@ func watch_match(m):
 	var cfg = m.get("config", {}).duplicate(true)
 	if typeof(cfg.get("player")) != TYPE_DICTIONARY or typeof(cfg.get("enemy")) != TYPE_DICTIONARY:
 		message = "That battle can't be played back."
+		show_history()
+		return false
+	if not missing_in_battle(cfg).is_empty():
+		message = "That battle uses cards that are not loaded. Turn their content pack on to watch it."
 		show_history()
 		return false
 	cfg["hotseat"] = true

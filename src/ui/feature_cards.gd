@@ -51,8 +51,9 @@ func look(page):
 		open(id)
 		return
 	var root = weakref(ui.screen_root)   # the page may be gone by then, and a lambda must not hold a freed control
+	var at = ui.screen
 	ui.get_tree().create_timer(WAIT).timeout.connect(func():
-		if root.get_ref() != null and ui.screen_root == root.get_ref() and not busy() and pick(page) == id:
+		if root.get_ref() != null and ui.screen_root == root.get_ref() and ui.screen == at and not busy() and pick(page) == id:
 			open(id))
 
 # Something else is open over the page: the card waits for the next visit.
@@ -65,7 +66,7 @@ func busy() -> bool:
 
 # The feature to explain on this page now ("" for none).
 func pick(page) -> String:
-	if ui.profile == null or (ui.run != null and PAGES.has(page) and ui.run.state.has("guided")):
+	if ui.profile == null or (PAGES.has(page) and (ui.run == null or ui.run.state.has("guided"))):   # (null: the run was left)
 		return ""
 	var met = IntroFeatures.met(ui.profile)
 	var stops = ahead(ui.run) if page == "map" else {}

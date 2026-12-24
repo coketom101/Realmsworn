@@ -732,6 +732,9 @@ func screenshot_setup(scenario):
 							ui._refresh()
 						return
 		return
+	if scenario.begins_with("banter_"):
+		_banter_shot(scenario)
+		return
 	if scenario in ["giant_map", "giant_preview", "giant_vs"]:
 		_giant_road_shot(scenario)
 		return
@@ -2563,3 +2566,32 @@ func intro_shot(scenario):
 		_:
 			ui.start_adventure("base:adv_undercity", "base:champ_veyra", 4)
 			ui.feature_cards().open({"feature_card": "day_night", "feature_card_battle": "heroics", "feature_card_camp": "ground", "feature_card_monster": "monsters"}[scenario])
+
+# Champions who talk (src/ui/battle_talk.gd): banter_allies and banter_foes (two who know each other meet on the table),
+# banter_boss (the boss opens, your champion answers), banter_taunt (your champion has just fallen).
+func _banter_shot(scenario):
+	screenshot_setup("boss_lines")
+	var g = ui.game
+	ui.run.state["champion_id"] = "base:champ_veyra"
+	ui.run.state["banter"] = {}
+	ui.boss_said = {} if scenario == "banter_boss" else {"intro": true}
+	ui.boss_bubble = {}
+	ui.hero_bubble = {}
+	if scenario == "banter_boss":
+		ui._refresh()
+		return
+	var pair = ["base:champ_veyra", "base:champ_grask"]
+	var there = str(ui.db.champions[pair[1]]["card"])
+	var foe = scenario == "banter_foes"
+	for i in range(3):   # a table with something on it
+		g.summon(ui.ME, "base:recruit")
+		g.summon(ui.FOE, "base:recruit")
+	var other = g.summon(ui.FOE if foe else ui.ME, there)
+	ui._refresh()
+	if scenario == "banter_taunt":
+		g.players[ui.ME]["board"].erase(other)
+		ui._refresh()
+		return
+	g.summon(ui.ME, str(ui.db.champions[pair[0]]["card"]))
+	g.fx.append({"t": "play", "p": ui.ME, "card": str(ui.db.champions[pair[0]]["card"]), "type": "unit"})
+	ui._refresh()

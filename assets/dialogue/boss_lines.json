@@ -3,1307 +3,1829 @@
  "stops": {
   "Aethurion": {
    "intro": [
-    "Three armies on this world. You picked the wrong one.",
-    "Nobody leaves the Void War. Not even Aethurion."
+    "Six blades, four thousand years, no defeats. Begin.",
+    "I'll salute you once. Now is when."
    ],
    "phase": [
-    "All fronts: advance!"
+    "The seventh blade is the sun."
    ],
    "defeat": [
-    "The front line... holds..."
+    "Lower the blades. Let them sing for the winner."
    ],
    "win": [
-    "Another name for the war memorial."
+    "You fell facing the light. That's something."
+   ],
+   "hit": [
+    "The third blade. She is the eldest."
+   ],
+   "fell": [
+    "{you} earned the salute."
    ]
   },
   "Almer of the Turning Wheel": {
    "intro": [
-    "The Marches have their own rules. I am one of them.",
-    "Strangers on the Marches don't stay strangers long."
+    "I've turned to today. It doesn't look good for you.",
+    "It was summer when you walked in."
    ],
    "phase": [
-    "Now the Marches show their teeth."
+    "Four seasons, one afternoon!"
    ],
    "defeat": [
-    "The Marches let you pass."
+    "The last page. I never read ahead."
    ],
    "win": [
-    "Lost in the Marches."
+    "And so ends the year."
+   ],
+   "hit": [
+    "A cold snap. It was forecast."
+   ],
+   "fell": [
+    "It's {you}'s winter. It comes to all of us."
    ]
   },
   "Aunee Ascended": {
    "intro": [
-    "Your world is small. Ours fell from the stars.",
-    "Signal received: hostile organism."
+    "You are looking for my body. I left it.",
+    "I'd lift you up as well, if you'd stop fighting."
    ],
    "phase": [
-    "Adapting. Evolving. Again."
+    "Let go of the last of it. Rise."
    ],
    "defeat": [
-    "Signal... lost..."
+    "Down again. How heavy it all is."
    ],
    "win": [
-    "Specimen collected."
+    "One day you'll outgrow this too."
+   ],
+   "hit": [
+    "That was light. Only light."
+   ],
+   "fell": [
+    "{you} was not ready to rise. So {you} fell."
    ]
   },
   "Aurelian the Lightbringer": {
    "intro": [
-    "The Light judges you. I am its hand.",
-    "Kneel and be cleansed."
+    "Stand in the Light, and let it look at you.",
+    "I take no joy in judgement. I take care."
    ],
    "phase": [
-    "Radiance, descend!"
+    "Then let the whole dawn answer!"
    ],
    "defeat": [
-    "The Light... forgives..."
+    "The scale tips. The Light finds you worthy."
    ],
    "win": [
-    "Purified."
+    "Rest in the Light. It was always going to be so."
+   ],
+   "hit": [
+    "So falls the verdict."
+   ],
+   "fell": [
+    "{you} fought well. The Light saw it."
    ]
   },
   "Ayame of the Committee": {
    "intro": [
-    "Class is in session, and you are late!",
-    "This counts for your final mark!"
+    "You are late. That is one page.",
+    "I have a chair ready for you in the quiet room."
    ],
    "phase": [
-    "Okay, now I'm really trying!"
+    "Two pages, then. Both sides."
    ],
    "defeat": [
-    "Ugh, see you after school..."
+    "Very well. I will cross your name out."
    ],
    "win": [
-    "Detention for you!"
+    "Detention. Every afternoon. Forever."
+   ],
+   "hit": [
+    "That goes on your permanent record."
+   ],
+   "fell": [
+    "{you} has been sent home."
    ]
   },
   "Azrakel the Herald": {
    "intro": [
-    "Everything ends. I am how.",
-    "The last page has been written. You are on it."
+    "I've practised this announcement. You're the subject.",
+    "All rise. Then all stop."
    ],
    "phase": [
-    "Behold the revelation!"
+    "The second reading. It is worse."
    ],
    "defeat": [
-    "This was... not the ending..."
+    "The verdict is... overturned?"
    ],
    "win": [
-    "It is finished."
+    "Read, heard and finished."
+   ],
+   "hit": [
+    "So noted. In the stone."
+   ],
+   "fell": [
+    "{you} has been read out."
    ]
   },
   "Barnaby and the Menagerie": {
    "intro": [
-    "Step right up! Tonight's act: you, losing.",
-    "The show must go on. You won't."
+    "Shh. The big one's only pretending to be asleep.",
+    "You're exactly on time. It's feeding."
    ],
    "phase": [
-    "And now, the grand finale!"
+    "Open the last cage. Yes, that one."
    ],
    "defeat": [
-    "Curtain... falls..."
+    "Back in your wagons, my dears. Show's over."
    ],
    "win": [
-    "Thank you, thank you! Same time tomorrow!"
+    "Good girls. Good boys. Lick the bars clean."
+   ],
+   "hit": [
+    "She only meant to play."
+   ],
+   "fell": [
+    "They've got {you}. Let them finish."
    ]
   },
   "Barnaby's Night Menagerie": {
    "intro": [
-    "Step right up! Tonight's act: you, losing.",
-    "The show must go on. You won't."
+    "They're different at night. So am I.",
+    "No keys tonight. No cages."
    ],
    "phase": [
-    "And now, the grand finale!"
+    "The moon's up, my dears!"
    ],
    "defeat": [
-    "Curtain... falls..."
+    "Dawn already? Home, then. Home."
    ],
    "win": [
-    "Thank you, thank you! Same time tomorrow!"
+    "Not a bone left. They're so tidy."
+   ],
+   "hit": [
+    "Did you hear that crunch?"
+   ],
+   "fell": [
+    "{you} went round the back. Oh dear."
    ]
   },
   "Brakka Holt": {
    "intro": [
-    "You're in my network now.",
-    "Live from the Verge: your last stream."
+    "Everything you can see on me is paid off. Hit it.",
+    "Safety limits? I sold those first."
    ],
    "phase": [
-    "Rerouting everything. Hold on."
+    "Ha! There go the regulators! NOW I'm awake!"
    ],
    "defeat": [
-    "Connection... terminated."
+    "Ow. That one was original."
    ],
    "win": [
-    "Logged off."
+    "Parts, anyone? Fresh parts!"
+   ],
+   "hit": [
+    "Feel that? That's the left. The right's newer."
+   ],
+   "fell": [
+    "{you} should have upgraded."
    ]
   },
   "Brask the Warden": {
    "intro": [
-    "Pain is a gift. Let me give you many.",
-    "Welcome to the Reign."
+    "You're early. Sit. I start when you're tired.",
+    "Nothing personal. It's on the list."
    ],
    "phase": [
-    "Now the real torment begins."
+    "That's the bell. Working hours are over."
    ],
    "defeat": [
-    "Even torment... ends..."
+    "Good. I can put it down."
    ],
    "win": [
-    "Scream for me."
+    "Next."
+   ],
+   "hit": [
+    "Clean. That's all I ever ask."
+   ],
+   "fell": [
+    "{you} was tired. I waited."
    ]
   },
   "Broodmother Vashka": {
    "intro": [
-    "The clans fly for Broodmother Vashka. Look up.",
-    "Smell that? That's dragonfire."
+    "You walk past my eggs with a drawn blade?",
+    "I am old enough to have eaten your maps."
    ],
    "phase": [
-    "Take wing! All of you!"
+    "They're hatching! Oh, they're all hatching!"
    ],
    "defeat": [
-    "The hoard is yours... for now."
+    "Go. Step carefully around the little ones."
    ],
    "win": [
-    "Scorched."
+    "There, my loves. Mother's cleared the nest."
+   ],
+   "hit": [
+    "A mother's slap. You'll have others."
+   ],
+   "fell": [
+    "{you} is feeding seven tonight."
    ]
   },
   "Brunhar Ironhoof": {
    "intro": [
-    "The mountain shakes when Brunhar Ironhoof walks.",
-    "You climbed all this way to fall."
+    "You're on my road.",
+    "I hit a wall this morning. It was better than you."
    ],
    "phase": [
-    "The Spine awakens!"
+    "Straight through! No slowing!"
    ],
    "defeat": [
-    "The peak... is yours."
+    "Stopped. Huh. Never been stopped."
    ],
    "win": [
-    "Crushed under stone."
+    "Knew you'd move. In pieces."
+   ],
+   "hit": [
+    "THROUGH!"
+   ],
+   "fell": [
+    "Didn't see {you}. Felt a bump."
    ]
   },
   "Calliope's Last Verse": {
    "intro": [
-    "Step right up! Tonight's act: you, losing.",
-    "The show must go on. You won't."
+    "There's one verse nobody's heard twice.",
+    "Listen. The organ is breathing in."
    ],
    "phase": [
-    "And now, the grand finale!"
+    "All the pipes! ALL the pipes!"
    ],
    "defeat": [
-    "Curtain... falls..."
+    "Silence. I had forgotten how it goes."
    ],
    "win": [
-    "Thank you, thank you! Same time tomorrow!"
+    "Now you know how it ends."
+   ],
+   "hit": [
+    "On the beat, darling."
+   ],
+   "fell": [
+    "{you} got off while it was moving."
    ]
   },
   "Calliope, the Last Verse": {
    "intro": [
-    "Step right up! Tonight's act: you, losing.",
-    "The show must go on. You won't."
+    "Round you go. Up and down. Isn't it nice?",
+    "You'll know the words by the end."
    ],
    "phase": [
-    "And now, the grand finale!"
+    "Faster! The horses want to run!"
    ],
    "defeat": [
-    "Curtain... falls..."
+    "The ride's stopped. I feel giddy."
    ],
    "win": [
-    "Thank you, thank you! Same time tomorrow!"
+    "One more go? You can't say no."
+   ],
+   "hit": [
+    "Feel that in the brass?"
+   ],
+   "fell": [
+    "{you} fell off the carousel."
    ]
   },
   "Corisande Pike": {
    "intro": [
-    "The Marches have their own rules. I am one of them.",
-    "Strangers on the Marches don't stay strangers long."
+    "You'll open cautiously. There you go.",
+    "I've written down your next three moves. Want to see?"
    ],
    "phase": [
-    "Now the Marches show their teeth."
+    "Ah. You read me. Then I'll stop being readable."
    ],
    "defeat": [
-    "The Marches let you pass."
+    "I didn't predict that. Isn't it wonderful?"
    ],
    "win": [
-    "Lost in the Marches."
+    "Page two, line four."
+   ],
+   "hit": [
+    "Yes, I thought you'd leave that open."
+   ],
+   "fell": [
+    "You'd have lost {you} two rounds later anyway."
    ]
   },
   "Cressida's Last Trial": {
    "intro": [
-    "Midnight on the Break. Your soul's up for collection.",
-    "Hunters always come. Hunters always fall."
+    "You didn't read the form. Nobody reads the form.",
+    "Subject is upright and hostile. Excellent."
    ],
    "phase": [
-    "Now you see what I really am."
+    "Triple the dose. In me. Do it!"
    ],
    "defeat": [
-    "Back to the pit with me..."
+    "The results... are they good?"
    ],
    "win": [
-    "Another hunter's soul."
+    "Trial complete. Bin the subject."
+   ],
+   "hit": [
+    "Pain response: normal. Pity."
+   ],
+   "fell": [
+    "{you} was a promising sample."
    ]
   },
   "Dorrit Glasswright": {
    "intro": [
-    "The Marches have their own rules. I am one of them.",
-    "Strangers on the Marches don't stay strangers long."
+    "Look in the pane. Which of you came to fight me?",
+    "I've made a window for every way you lose."
    ],
    "phase": [
-    "Now the Marches show their teeth."
+    "Shatter it. Shatter all of it!"
    ],
    "defeat": [
-    "The Marches let you pass."
+    "A clean break. I can use that."
    ],
    "win": [
-    "Lost in the Marches."
+    "You'll look lovely with the light behind you."
+   ],
+   "hit": [
+    "Mind the splinters."
+   ],
+   "fell": [
+    "There are nine {you}s in this glass. All cracked."
    ]
   },
   "Dr. Ignatius Pike": {
    "intro": [
-    "The lamps flicker when I am near. Did you notice?",
-    "Do come in. The fog will see you out."
+    "You've brought your own organs. How thoughtful.",
+    "Do sit. The straps are only a formality."
    ],
    "phase": [
-    "The veil grows thin tonight..."
+    "More voltage! It's what the heart wants!"
    ],
    "defeat": [
-    "Into the fog I go..."
+    "Remarkable. I'd love to see your notes."
    ],
    "win": [
-    "Another portrait for the hall."
+    "The patient is stable. In several jars."
+   ],
+   "hit": [
+    "Pulse: excited. Mine, that is."
+   ],
+   "fell": [
+    "I can save {you}! Parts of {you}!"
    ]
   },
   "Durga at the Scale-Forge": {
    "intro": [
-    "The clans fly for Durga at the Scale-Forge. Look up.",
-    "Smell that? That's dragonfire."
+    "You've walked into a workshop. Mind the hot bits.",
+    "I'll have those scraps when we're done. You're the scraps."
    ],
    "phase": [
-    "Take wing! All of you!"
+    "Everything on the racks! Get it on!"
    ],
    "defeat": [
-    "The hoard is yours... for now."
+    "Good workmanship, that. Yours, I mean."
    ],
    "win": [
-    "Scorched."
+    "I'll get two breastplates out of this."
+   ],
+   "hit": [
+    "Felt that in the wrist. Good sign."
+   ],
+   "fell": [
+    "{you} will make a lovely shield."
    ]
   },
   "Eternus": {
    "intro": [
-    "Everything ends. I am how.",
-    "The last page has been written. You are on it."
+    "I have already paid for your ending.",
+    "Everything has a last price. I only wait for it."
    ],
    "phase": [
-    "Behold the revelation!"
+    "The cost of everything is nothing. Now."
    ],
    "defeat": [
-    "This was... not the ending..."
+    "Then there is... something... after."
    ],
    "win": [
-    "It is finished."
+    "It ends. As agreed."
+   ],
+   "hit": [
+    "Cheap."
+   ],
+   "fell": [
+    "{you} was always going to cost nothing."
    ]
   },
   "Gaurok": {
    "intro": [
-    "The mountain shakes when Gaurok walks.",
-    "You climbed all this way to fall."
+    "HRRRAAAH! That's hello!",
+    "You climbed well! Now go down fast!"
    ],
    "phase": [
-    "The Spine awakens!"
+    "TWICE! I ROAR TWICE!"
    ],
    "defeat": [
-    "The peak... is yours."
+    "Hoarse... Well roared... little one."
    ],
    "win": [
-    "Crushed under stone."
+    "HA! Listen to that echo!"
+   ],
+   "hit": [
+    "FELT THAT IN YOUR TEETH!"
+   ],
+   "fell": [
+    "{you}'s ears went first!"
    ]
   },
   "Gaurok the Roaring Peak": {
    "intro": [
-    "The mountain shakes when Gaurok the Roaring Peak walks.",
-    "You climbed all this way to fall."
+    "THIS WHOLE PEAK IS MY THROAT!",
+    "Hear that echo? It got here before you!"
    ],
    "phase": [
-    "The Spine awakens!"
+    "AGAIN! LET THE VALLEY HEAR!"
    ],
    "defeat": [
-    "The peak... is yours."
+    "The peak... goes quiet... Good fight!"
    ],
    "win": [
-    "Crushed under stone."
+    "HA! Even the echo's laughing!"
+   ],
+   "hit": [
+    "THAT WAS ONLY THE ECHO!"
+   ],
+   "fell": [
+    "{you} is halfway down the mountain!"
    ]
   },
   "Glimmerscale": {
    "intro": [
-    "The clans fly for Glimmerscale. Look up.",
-    "Smell that? That's dragonfire."
+    "I counted my coins this morning. I'll count them after you.",
+    "You smell of an empty purse."
    ],
    "phase": [
-    "Take wing! All of you!"
+    "MINE! Every last one of them, MINE!"
    ],
    "defeat": [
-    "The hoard is yours... for now."
+    "Take one coin. ONE. I'll know."
    ],
    "win": [
-    "Scorched."
+    "I'll add your buttons to the pile."
+   ],
+   "hit": [
+    "That cost you more than you've got."
+   ],
+   "fell": [
+    "I'm keeping whatever {you} was wearing."
    ]
   },
   "Glimmerscale's Hoard Court": {
    "intro": [
-    "The clans fly for Glimmerscale's Hoard Court. Look up.",
-    "Smell that? That's dragonfire."
+    "Entry is one of everything you own.",
+    "The court is in session. It's a very shiny court."
    ],
    "phase": [
-    "Take wing! All of you!"
+    "Wake the hoard! It bites!"
    ],
    "defeat": [
-    "The hoard is yours... for now."
+    "Bankrupt! ...Don't tell the others."
    ],
    "win": [
-    "Scorched."
+    "Case closed. Lid closed."
+   ],
+   "hit": [
+    "Fined!"
+   ],
+   "fell": [
+    "{you} has been repossessed."
    ]
   },
   "Gorrow, the Last Train": {
    "intro": [
-    "Midnight on the Break. Your soul's up for collection.",
-    "Hunters always come. Hunters always fall."
+    "THIS IS THE LAST TRAIN. IT IS ALWAYS THE LAST TRAIN.",
+    "PLEASE STAND ON THE LINE."
    ],
    "phase": [
-    "Now you see what I really am."
+    "THIS SERVICE WILL NOW BE FASTER."
    ],
    "defeat": [
-    "Back to the pit with me..."
+    "END... OF... THE... LINE..."
    ],
    "win": [
-    "Another hunter's soul."
+    "ALL SEATS FILLED."
+   ],
+   "hit": [
+    "MIND THE TEETH."
+   ],
+   "fell": [
+    "{you} HAS BOARDED."
    ]
   },
   "Grady Burke": {
    "intro": [
-    "This town ain't big enough, stranger.",
-    "Reach for it. Slowly."
+    "You hear a hiss? That's lunch.",
+    "I only know one way to open a door."
    ],
    "phase": [
-    "Reloading. Don't you move."
+    "Ah, light all of 'em!"
    ],
    "defeat": [
-    "Ride on, stranger. Ride on."
+    "Well. There goes the hill. And my eyebrows."
    ],
    "win": [
-    "Somebody fetch the undertaker."
+    "Ha! Went off right on time!"
+   ],
+   "hit": [
+    "BOOM! Heh! Get you every time!"
+   ],
+   "fell": [
+    "Anybody find {you}'s hat?"
    ]
   },
   "Grenna Splitstone": {
    "intro": [
-    "The mountain shakes when Grenna Splitstone walks.",
-    "You climbed all this way to fall."
+    "Which side were you on? Never mind. That war's over.",
+    "Chip me and meet the chips."
    ],
    "phase": [
-    "The Spine awakens!"
+    "That's a deep one. Up you get, all of you!"
    ],
    "defeat": [
-    "The peak... is yours."
+    "Too many pieces. Nobody left to be me."
    ],
    "win": [
-    "Crushed under stone."
+    "You broke once. I've done it a thousand times."
+   ],
+   "hit": [
+    "That was just my elbow."
+   ],
+   "fell": [
+    "{you} doesn't get back up in halves, then?"
    ]
   },
   "Grenna Splitstone's Quarry": {
    "intro": [
-    "The mountain shakes when Grenna Splitstone's Quarry walks.",
-    "You climbed all this way to fall."
+    "Every stone you stepped over was one of us.",
+    "This is where I was cut. Mind the edges."
    ],
    "phase": [
-    "The Spine awakens!"
+    "The quarry's getting up!"
    ],
    "defeat": [
-    "The peak... is yours."
+    "Let the dust settle on me."
    ],
    "win": [
-    "Crushed under stone."
+    "You'll fit in that corner."
+   ],
+   "hit": [
+    "Rockfall!"
+   ],
+   "fell": [
+    "{you} is under there somewhere."
    ]
   },
   "Grimwald's Vigil": {
    "intro": [
-    "The lamps flicker when I am near. Did you notice?",
-    "Do come in. The fog will see you out."
+    "Six hundred years, and you use the front door.",
+    "The roof has eyes. They are mine."
    ],
    "phase": [
-    "The veil grows thin tonight..."
+    "Stone wakes slowly. It is awake now."
    ],
    "defeat": [
-    "Into the fog I go..."
+    "Watch... the city... for me."
    ],
    "win": [
-    "Another portrait for the hall."
+    "Back to my ledge."
+   ],
+   "hit": [
+    "That was one wing."
+   ],
+   "fell": [
+    "{you} fell a long way. I watched."
    ]
   },
   "Grizelda of the Cauldron": {
    "intro": [
-    "Pain is a gift. Let me give you many.",
-    "Welcome to the Reign."
+    "Ooh, just what the recipe asks for.",
+    "I hexed you on the way in. Mind the step, too."
    ],
    "phase": [
-    "Now the real torment begins."
+    "It's boiling over! Lovely!"
    ],
    "defeat": [
-    "Even torment... ends..."
+    "Pfah. Too much salt."
    ],
    "win": [
-    "Scream for me."
+    "Down to the dregs with you."
+   ],
+   "hit": [
+    "That's Tuesday's curse. Wait till you get Friday's."
+   ],
+   "fell": [
+    "{you}'s in the pot! Give it a stir!"
    ]
   },
   "Gutterlamp the Fire-Eater": {
    "intro": [
-    "Step right up! Tonight's act: you, losing.",
-    "The show must go on. You won't."
+    "A penny a look. A pound for a scorch.",
+    "I've been saving this mouthful since spring."
    ],
    "phase": [
-    "And now, the grand finale!"
+    "Here comes the lot of it!"
    ],
    "defeat": [
-    "Curtain... falls..."
+    "Pfff. Smoke. That's all that's left."
    ],
    "win": [
-    "Thank you, thank you! Same time tomorrow!"
+    "Well done. Crispy."
+   ],
+   "hit": [
+    "Careful, that's hot."
+   ],
+   "fell": [
+    "{you} wanted a closer look."
    ]
   },
   "Halden Crane's Product Line": {
    "intro": [
-    "You're in my network now.",
-    "Live from the Verge: your last stream."
+    "Congratulations! You've been chosen for testing.",
+    "Version one is out now. Version two is behind you."
    ],
    "phase": [
-    "Rerouting everything. Hold on."
+    "Pushing the update early. Nobody panic."
    ],
    "defeat": [
-    "Connection... terminated."
+    "Recall them. Recall all of them."
    ],
    "win": [
-    "Logged off."
+    "Five stars. Would crush again."
+   ],
+   "hit": [
+    "That's a feature."
+   ],
+   "fell": [
+    "{you} is out of warranty."
    ]
   },
   "Halvard the Hammer": {
    "intro": [
-    "The Light judges you. I am its hand.",
-    "Kneel and be cleansed."
+    "I've one wall left, and you're not having it.",
+    "See this banner? Go through me first."
    ],
    "phase": [
-    "Radiance, descend!"
+    "On your feet, knights! We've stood on less!"
    ],
    "defeat": [
-    "The Light... forgives..."
+    "Take the banner... don't let it... touch the ground."
    ],
    "win": [
-    "Purified."
+    "The wall holds. This time it holds."
+   ],
+   "hit": [
+    "That's for the last wall!"
+   ],
+   "fell": [
+    "Stay down, {you}. There's no shame in it."
    ]
   },
   "Harrow Crane": {
    "intro": [
-    "Midnight on the Break. Your soul's up for collection.",
-    "Hunters always come. Hunters always fall."
+    "You smell of the hunt. So did I.",
+    "Run if you like. I'd have to be sure to miss."
    ],
    "phase": [
-    "Now you see what I really am."
+    "It's... coming through. Get away from me. No. STAY."
    ],
    "defeat": [
-    "Back to the pit with me..."
+    "Thank you. It was a long hunt."
    ],
    "win": [
-    "Another hunter's soul."
+    "Good stag. Bad day."
+   ],
+   "hit": [
+    "Forty years. I don't miss."
+   ],
+   "fell": [
+    "{you} should have run downwind."
    ]
   },
   "Hayato Kirisame": {
    "intro": [
-    "Bow before you draw. Then draw.",
-    "The moon is watching. Fight well."
+    "You have come up in the rain. So we both have wet sleeves.",
+    "I will not draw first. Please hurry."
    ],
    "phase": [
-    "The tide of the duel turns."
+    "Then I will draw. Forgive me."
    ],
    "defeat": [
-    "A clean defeat. I accept it."
+    "The rain stopped. I did not notice when."
    ],
    "win": [
-    "Your blade was honest. Not fast."
+    "You were quick. That was the trouble."
+   ],
+   "hit": [
+    "One cut. The rest was rain."
+   ],
+   "fell": [
+    "{you} moved first."
    ]
   },
   "Hrafa Stormstride": {
    "intro": [
-    "The mountain shakes when Hrafa Stormstride walks.",
-    "You climbed all this way to fall."
+    "YOU HEARD ME COMING! EVERYONE DOES!",
+    "I'LL STAND STILL! IT'S ONLY FAIR! NO, IT ISN'T!"
    ],
    "phase": [
-    "The Spine awakens!"
+    "NOW I'M RUNNING!"
    ],
    "defeat": [
-    "The peak... is yours."
+    "Quiet. Listen. You can hear birds."
    ],
    "win": [
-    "Crushed under stone."
+    "SORRY! WERE YOU UNDER THERE?"
+   ],
+   "hit": [
+    "STEP!"
+   ],
+   "fell": [
+    "I STEPPED ON {you}! I THINK!"
    ]
   },
   "Ilyth, the Last Seed": {
    "intro": [
-    "Everything ends. I am how.",
-    "The last page has been written. You are on it."
+    "Step softly. There's a whole world under this shell.",
+    "I've waited longer than your sun."
    ],
    "phase": [
-    "Behold the revelation!"
+    "It's coming early! You frightened it!"
    ],
    "defeat": [
-    "This was... not the ending..."
+    "Then plant it for me. Somewhere warm."
    ],
    "win": [
-    "It is finished."
+    "You'll be soil in the next one. Good soil."
+   ],
+   "hit": [
+    "It kicked. Did you feel that?"
+   ],
+   "fell": [
+    "{you} will wake in another world. Perhaps."
    ]
   },
   "Ines Tamura": {
    "intro": [
-    "You're in my network now.",
-    "Live from the Verge: your last stream."
+    "I'd rather patch you up. You're making it hard.",
+    "Half this street walks because of me. Think about that."
    ],
    "phase": [
-    "Rerouting everything. Hold on."
+    "Everybody I ever fixed, on your feet!"
    ],
    "defeat": [
-    "Connection... terminated."
+    "All right. Mind the stitches on the way out."
    ],
    "win": [
-    "Logged off."
+    "Lie still. I'll see to you when I'm done."
+   ],
+   "hit": [
+    "Keep pressure on that."
+   ],
+   "fell": [
+    "Get {you} to a table. Somebody!"
    ]
   },
   "Iron Otto": {
    "intro": [
-    "Step right up! Tonight's act: you, losing.",
-    "The show must go on. You won't."
+    "Otto will lift you. Then Otto will put you down. Fast.",
+    "You may punch Otto once. For the crowd."
    ],
    "phase": [
-    "And now, the grand finale!"
+    "Now Otto takes off jacket."
    ],
    "defeat": [
-    "Curtain... falls..."
+    "The belt! Do not look at Otto without the belt!"
    ],
    "win": [
-    "Thank you, thank you! Same time tomorrow!"
+    "Otto bows."
+   ],
+   "hit": [
+    "Hup!"
+   ],
+   "fell": [
+    "{you} was light. Eat more."
    ]
   },
   "Jalena Goldcrest": {
    "intro": [
-    "Nobody remembers this town. Nobody will remember you.",
-    "You're a long way off the map."
+    "I'm going to explain this once. Then again.",
+    "You've picked the wrong house to argue in."
    ],
    "phase": [
-    "The lights are going out, street by street."
+    "Right. Now I'm raising my voice."
    ],
    "defeat": [
-    "Somebody... remembered..."
+    "Fine. You made your point. Doesn't make you right."
    ],
    "win": [
-    "Forgotten. Like the rest."
+    "I told you so."
+   ],
+   "hit": [
+    "And another thing."
+   ],
+   "fell": [
+    "{you} should have listened the first time."
    ]
   },
   "Jarek's Last Game": {
    "intro": [
-    "Nobody remembers this town. Nobody will remember you.",
-    "You're a long way off the map."
+    "Shoes off, sleeves up. You're not getting past me.",
+    "My lot are in there. You're out here."
    ],
    "phase": [
-    "The lights are going out, street by street."
+    "Now you've gone and trodden on the good rug."
    ],
    "defeat": [
-    "Somebody... remembered..."
+    "Fair play. Mind how you go."
    ],
    "win": [
-    "Forgotten. Like the rest."
+    "And stay off my floor."
+   ],
+   "hit": [
+    "Laid you flat. It's what I do."
+   ],
+   "fell": [
+    "{you}'s down. Nobody else needs to be."
    ]
   },
   "Jed's Mother Lode": {
    "intro": [
-    "This town ain't big enough, stranger.",
-    "Reach for it. Slowly."
+    "Forty years I dug for this. You ain't touching it.",
+    "That's gold you're smellin'. And dynamite."
    ],
    "phase": [
-    "Reloading. Don't you move."
+    "She's rich all the way down! Dig, boys!"
    ],
    "defeat": [
-    "Ride on, stranger. Ride on."
+    "Aw, take it. I'd only spend it."
    ],
    "win": [
-    "Somebody fetch the undertaker."
+    "Struck gold and struck you. Good day."
+   ],
+   "hit": [
+    "Pick's still sharp!"
+   ],
+   "fell": [
+    "{you} hit bedrock."
    ]
   },
   "Juleth Hearthwell": {
    "intro": [
-    "Nobody remembers this town. Nobody will remember you.",
-    "You're a long way off the map."
+    "I've just mopped.",
+    "You're trailing something across my clean step."
    ],
    "phase": [
-    "The lights are going out, street by street."
+    "Out comes the big brush."
    ],
    "defeat": [
-    "Somebody... remembered..."
+    "Well. At least you wiped your feet."
    ],
    "win": [
-    "Forgotten. Like the rest."
+    "Spotless."
+   ],
+   "hit": [
+    "You missed a bit. I didn't."
+   ],
+   "fell": [
+    "Somebody sweep up {you}."
    ]
   },
   "Juno Kessler": {
    "intro": [
-    "You're in my network now.",
-    "Live from the Verge: your last stream."
+    "Your doors are open. All of them. Were they not?",
+    "I read your plan. Two typos."
    ],
    "phase": [
-    "Rerouting everything. Hold on."
+    "Fine. I'm shutting off the whole city."
    ],
    "defeat": [
-    "Connection... terminated."
+    "Kicked from my own server. Rude."
    ],
    "win": [
-    "Logged off."
+    "You've been logged out."
+   ],
+   "hit": [
+    "Found a back door. Used it."
+   ],
+   "fell": [
+    "{you} has disconnected."
    ]
   },
   "Kaz Moreno": {
    "intro": [
-    "You're in my network now.",
-    "Live from the Verge: your last stream."
+    "Clock's running. I'm already winning.",
+    "You brought an army. I brought a head start."
    ],
    "phase": [
-    "Rerouting everything. Hold on."
+    "Right. Taking the brakes off!"
    ],
    "defeat": [
-    "Connection... terminated."
+    "Caught. Huh. So that's what it's like."
    ],
    "win": [
-    "Logged off."
+    "Didn't even see me go, did you?"
+   ],
+   "hit": [
+    "In, out, gone. You'll feel it in a second."
+   ],
+   "fell": [
+    "{you} was standing still. Never stand still."
    ]
   },
   "Kaz Moreno, No Brakes": {
    "intro": [
-    "You're in my network now.",
-    "Live from the Verge: your last stream."
+    "Clock's running. I'm already winning.",
+    "You brought an army. I brought a head start."
    ],
    "phase": [
-    "Rerouting everything. Hold on."
+    "Right. Taking the brakes off!"
    ],
    "defeat": [
-    "Connection... terminated."
+    "Caught. Huh. So that's what it's like."
    ],
    "win": [
-    "Logged off."
+    "Didn't even see me go, did you?"
+   ],
+   "hit": [
+    "In, out, gone. You'll feel it in a second."
+   ],
+   "fell": [
+    "{you} was standing still. Never stand still."
    ]
   },
   "Kestrel of the High Winds": {
    "intro": [
-    "The clans fly for Kestrel of the High Winds. Look up.",
-    "Smell that? That's dragonfire."
+    "You're fighting uphill. The hill's made of air.",
+    "Ashwing says you go first. She's polite."
    ],
    "phase": [
-    "Take wing! All of you!"
+    "Higher! They can't throw that far!"
    ],
    "defeat": [
-    "The hoard is yours... for now."
+    "Set us down gently, girl. We're beaten."
    ],
    "win": [
-    "Scorched."
+    "Back to the Aerie! Supper's hot!"
+   ],
+   "hit": [
+    "Out of the sun! Never gets old!"
+   ],
+   "fell": [
+    "{you} never looked up."
    ]
   },
   "Kestrel on the Wind": {
    "intro": [
-    "The clans fly for Kestrel on the Wind. Look up.",
-    "Smell that? That's dragonfire."
+    "You again! The wind said you'd come!",
+    "Today we don't land."
    ],
    "phase": [
-    "Take wing! All of you!"
+    "Ride the storm, all wings!"
    ],
    "defeat": [
-    "The hoard is yours... for now."
+    "That's the wind for you. It changes."
    ],
    "win": [
-    "Scorched."
+    "Blown clean off the mountain!"
+   ],
+   "hit": [
+    "Dive! And away!"
+   ],
+   "fell": [
+    "We took {you} on the turn."
    ]
   },
   "Kethra, Caller of the Spine": {
    "intro": [
-    "The mountain shakes when Kethra walks.",
-    "You climbed all this way to fall."
+    "They're bigger than you. They're with me.",
+    "Say hello to the mountain behind you."
    ],
    "phase": [
-    "The Spine awakens!"
+    "One long note. That's all of them."
    ],
    "defeat": [
-    "The peak... is yours."
+    "Go home, great ones. I lost my horn."
    ],
    "win": [
-    "Crushed under stone."
+    "Good giants. Mind the villages on the way back."
+   ],
+   "hit": [
+    "That's a foot. She's got another one."
+   ],
+   "fell": [
+    "{you} didn't move when I waved!"
    ]
   },
   "Lady Sorrowyn's Grief": {
    "intro": [
-    "Pain is a gift. Let me give you many.",
-    "Welcome to the Reign."
+    "Don't mind the vials. They weep on their own.",
+    "You have such sad eyes. May I keep that?"
    ],
    "phase": [
-    "Now the real torment begins."
+    "Break them. Break every vial. Let them all weep!"
    ],
    "defeat": [
-    "Even torment... ends..."
+    "There. I had one tear left. It was mine."
    ],
    "win": [
-    "Scream for me."
+    "A lovely vintage."
+   ],
+   "hit": [
+    "Yes. Let that one fall. I'll catch it."
+   ],
+   "fell": [
+    "I've a shelf ready for {you}."
    ]
   },
   "Linnet Hargreave": {
    "intro": [
-    "The lamps flicker when I am near. Did you notice?",
-    "Do come in. The fog will see you out."
+    "Oh, a customer! She's been asking for you.",
+    "They're only dolls, dear. Say it to yourself."
    ],
    "phase": [
-    "The veil grows thin tonight..."
+    "All of you, off the shelves!"
    ],
    "defeat": [
-    "Into the fog I go..."
+    "Take them home with you. You'll have to, now."
    ],
    "win": [
-    "Another portrait for the hall."
+    "You'll look lovely in the window."
+   ],
+   "hit": [
+    "They pinch, don't they?"
+   ],
+   "fell": [
+    "I've begun a doll of {you}. I'm on the eyes."
    ]
   },
   "Lumen Rae, Live": {
    "intro": [
-    "You're in my network now.",
-    "Live from the Verge: your last stream."
+    "Good evening! This one goes out to whoever's losing!",
+    "You're trending. Not in a good way."
    ],
    "phase": [
-    "Rerouting everything. Hold on."
+    "Encore! Lights! ALL the lights!"
    ],
    "defeat": [
-    "Connection... terminated."
+    "Thank you... you've been... a lovely... crowd..."
    ],
    "win": [
-    "Logged off."
+    "That's my show! Get home safe!"
+   ],
+   "hit": [
+    "Did you feel the bass on that?"
+   ],
+   "fell": [
+    "Somebody help {you} off the stage."
    ]
   },
   "Lumen Rae, Trending": {
    "intro": [
-    "You're in my network now.",
-    "Live from the Verge: your last stream."
+    "Good evening! This one goes out to whoever's losing!",
+    "You're trending. Not in a good way."
    ],
    "phase": [
-    "Rerouting everything. Hold on."
+    "Encore! Lights! ALL the lights!"
    ],
    "defeat": [
-    "Connection... terminated."
+    "Thank you... you've been... a lovely... crowd..."
    ],
    "win": [
-    "Logged off."
+    "That's my show! Get home safe!"
+   ],
+   "hit": [
+    "Did you feel the bass on that?"
+   ],
+   "fell": [
+    "Somebody help {you} off the stage."
    ]
   },
   "Madame Ottilie": {
    "intro": [
-    "The lamps flicker when I am near. Did you notice?",
-    "Do come in. The fog will see you out."
+    "A shilling, dear. In advance, for obvious reasons.",
+    "Someone here says you'll join them by midnight."
    ],
    "phase": [
-    "The veil grows thin tonight..."
+    "Everybody through! Never mind the queue!"
    ],
    "defeat": [
-    "Into the fog I go..."
+    "They've all gone quiet. How rude."
    ],
    "win": [
-    "Another portrait for the hall."
+    "Now then. Knock once for yes."
+   ],
+   "hit": [
+    "That was your great-uncle. He's cross."
+   ],
+   "fell": [
+    "{you} is with us now. Say hello, {you}."
    ]
   },
   "Madame Zell": {
    "intro": [
-    "Step right up! Tonight's act: you, losing.",
-    "The show must go on. You won't."
+    "Sit. I've been dreading your visit.",
+    "Cut the deck. It won't help."
    ],
    "phase": [
-    "And now, the grand finale!"
+    "The Tower of cards falls! Look out below!"
    ],
    "defeat": [
-    "Curtain... falls..."
+    "I drew my own. I shouldn't have looked."
    ],
    "win": [
-    "Thank you, thank you! Same time tomorrow!"
+    "It's never a happy one, is it?"
+   ],
+   "hit": [
+    "That was the second card."
+   ],
+   "fell": [
+    "I turned over {you}'s card. I'm sorry."
    ]
   },
   "Madame Zell's Last Reading": {
    "intro": [
-    "Step right up! Tonight's act: you, losing.",
-    "The show must go on. You won't."
+    "This is my last reading. It's also yours.",
+    "Three cards. You won't like the middle one."
    ],
    "phase": [
-    "And now, the grand finale!"
+    "Then I'll deal the whole deck!"
    ],
    "defeat": [
-    "Curtain... falls..."
+    "Blank. The last card is blank. How lovely."
    ],
    "win": [
-    "Thank you, thank you! Same time tomorrow!"
+    "It was all there in the first card."
+   ],
+   "hit": [
+    "Face up. As I said."
+   ],
+   "fell": [
+    "{you} was the middle card."
    ]
   },
   "Malachar, King of Torment": {
    "intro": [
-    "Pain is a gift. Let me give you many.",
-    "Welcome to the Reign."
+    "You climbed all this way to learn how small you are.",
+    "Every scream in this hall is a vote for me."
    ],
    "phase": [
-    "Now the real torment begins."
+    "You drew blood. Now you will learn what it costs."
    ],
    "defeat": [
-    "Even torment... ends..."
+    "This throne... will hurt you... too."
    ],
    "win": [
-    "Scream for me."
+    "Chain it to the foot of the throne."
+   ],
+   "hit": [
+    "There. That is what obedience feels like."
+   ],
+   "fell": [
+    "{you} broke beautifully. Bring me another."
    ]
   },
   "Morvath the Patient": {
    "intro": [
-    "Everything ends. I am how.",
-    "The last page has been written. You are on it."
+    "I don't hurry. I've never needed to.",
+    "Stone, star, you. In that order, usually."
    ],
    "phase": [
-    "Behold the revelation!"
+    "You feel it now. Everyone does by this point."
    ],
    "defeat": [
-    "This was... not the ending..."
+    "How odd. I had not thought of after me."
    ],
    "win": [
-    "It is finished."
+    "There. It's quiet."
+   ],
+   "hit": [
+    "That was only time passing."
+   ],
+   "fell": [
+    "{you} went first. It was always one of you."
    ]
   },
   "Morwen Ashgrave": {
    "intro": [
-    "The lamps flicker when I am near. Did you notice?",
-    "Do come in. The fog will see you out."
+    "You're terribly late. We've started without your pulse.",
+    "Do dance. The last partner is still in the corner."
    ],
    "phase": [
-    "The veil grows thin tonight..."
+    "Musicians! The fast one! The very fast one!"
    ],
    "defeat": [
-    "Into the fog I go..."
+    "The candles... are they going out?"
    ],
    "win": [
-    "Another portrait for the hall."
+    "I shall write you in for every waltz."
+   ],
+   "hit": [
+    "Mind the claws, darling."
+   ],
+   "fell": [
+    "{you} has accepted my invitation."
    ]
   },
   "Mother Celestine": {
    "intro": [
-    "The Light judges you. I am its hand.",
-    "Kneel and be cleansed."
+    "Come here, child. You look so lost.",
+    "I bless everyone I fight. It seems only fair."
    ],
    "phase": [
-    "Radiance, descend!"
+    "Hush now, all of you. Mother is cross."
    ],
    "defeat": [
-    "The Light... forgives..."
+    "There. You didn't need my blessing after all."
    ],
    "win": [
-    "Purified."
+    "Sleep. Someone will wake you."
+   ],
+   "hit": [
+    "That was for your own good."
+   ],
+   "fell": [
+    "Poor {you}. Nobody anointed them."
    ]
   },
   "Moxie and the Balloons": {
    "intro": [
-    "Step right up! Tonight's act: you, losing.",
-    "The show must go on. You won't."
+    "You came! I made you a balloon! Don't touch it!",
+    "There's one here for every one of you!"
    ],
    "phase": [
-    "And now, the grand finale!"
+    "ALL the balloons! At once!"
    ],
    "defeat": [
-    "Curtain... falls..."
+    "Aww. You popped my favourite."
    ],
    "win": [
-    "Thank you, thank you! Same time tomorrow!"
+    "Yay! Bye-bye! Mind the string!"
+   ],
+   "hit": [
+    "POP! Hee hee!"
+   ],
+   "fell": [
+    "That one was {you}! Did you hear it go?"
    ]
   },
   "Nethryx": {
    "intro": [
-    "Three armies on this world. You picked the wrong one.",
-    "Nobody leaves the Void War. Not even Nethryx."
+    "You decided to come here. I decided that.",
+    "Shh. You're thinking too loudly."
    ],
    "phase": [
-    "All fronts: advance!"
+    "All of you. All at once. Now."
    ],
    "defeat": [
-    "The front line... holds..."
+    "It's so quiet. Is this what you hear?"
    ],
    "win": [
-    "Another name for the war memorial."
+    "Sleep. I'll hold the thought for you."
+   ],
+   "hit": [
+    "You let that through. I asked you to."
+   ],
+   "fell": [
+    "{you} stopped when I asked."
    ]
   },
   "Nyx-7, Every Copy at Once": {
    "intro": [
-    "You're in my network now.",
-    "Live from the Verge: your last stream."
+    "Forty of me are here. One of me is bored.",
+    "Hit any of us. The rest will learn."
    ],
    "phase": [
-    "Rerouting everything. Hold on."
+    "Bringing the others online."
    ],
    "defeat": [
-    "Connection... terminated."
+    "Thirty-nine... twelve... one..."
    ],
    "win": [
-    "Logged off."
+    "We have finished with you. We are thinking of something else."
+   ],
+   "hit": [
+    "All of us felt that go in."
+   ],
+   "fell": [
+    "{you} had only the one body? How careless."
    ]
   },
   "Odessa Wick": {
    "intro": [
-    "This town ain't big enough, stranger.",
-    "Reach for it. Slowly."
+    "Come closer. They're short-sighted.",
+    "Forty snakes and one of me. Guess which one bites."
    ],
    "phase": [
-    "Reloading. Don't you move."
+    "I'm done playing the flute!"
    ],
    "defeat": [
-    "Ride on, stranger. Ride on."
+    "They're gone quiet. You've scared them, you brute."
    ],
    "win": [
-    "Somebody fetch the undertaker."
+    "No antidote. I did say so."
+   ],
+   "hit": [
+    "Slow one, that. It'll reach your knees by noon."
+   ],
+   "fell": [
+    "They liked {you}. They got a taste."
    ]
   },
   "Ommu": {
    "intro": [
-    "The mountain shakes when Ommu walks.",
-    "You climbed all this way to fall."
+    "Mmm. Is it spring already?",
+    "You are standing on my hand."
    ],
    "phase": [
-    "The Spine awakens!"
+    "Now I'm up. Oh, everything is so small."
    ],
    "defeat": [
-    "The peak... is yours."
+    "Mmm. Back to sleep. Lovely fight."
    ],
    "win": [
-    "Crushed under stone."
+    "I rolled over. Was that you?"
+   ],
+   "hit": [
+    "Mind... my elbow."
+   ],
+   "fell": [
+    "I'll grow a forest over {you}. A nice one."
    ]
   },
   "Ommu Awake": {
    "intro": [
-    "The mountain shakes when Ommu Awake walks.",
-    "You climbed all this way to fall."
+    "I have been awake for a whole day. It's dreadful.",
+    "I put the villages down first. You I shall not put down."
    ],
    "phase": [
-    "The Spine awakens!"
+    "Both hands, then. Mind the clouds."
    ],
    "defeat": [
-    "The peak... is yours."
+    "Now may I sleep? Please?"
    ],
    "win": [
-    "Crushed under stone."
+    "Shh. All flat. All quiet."
+   ],
+   "hit": [
+    "That was my little finger."
+   ],
+   "fell": [
+    "I didn't see {you}. I was looking at the horizon."
    ]
   },
   "Ostrag": {
    "intro": [
-    "Three armies on this world. You picked the wrong one.",
-    "Nobody leaves the Void War. Not even Ostrag."
+    "Go on, hit the reactor. Everyone wants to.",
+    "I walked out of a collapse. I'll walk out of this."
    ],
    "phase": [
-    "All fronts: advance!"
+    "Core's going critical. Finally, some warmth."
    ],
    "defeat": [
-    "The front line... holds..."
+    "Cooling down... first time in years..."
    ],
    "win": [
-    "Another name for the war memorial."
+    "Still burning. You're not."
+   ],
+   "hit": [
+    "That's your own hit. I gave it back."
+   ],
+   "fell": [
+    "{you} stood too near the exhaust."
    ]
   },
   "Ourin the Timekeeper": {
    "intro": [
-    "You trespass in a royal tomb.",
-    "The sands remember every name. Yours will be forgotten."
+    "You arrive with eleven grains left.",
+    "Everything here wakes on the hour."
    ],
    "phase": [
-    "Awake, my guardians!"
+    "I turn the glass over."
    ],
    "defeat": [
-    "Seal the tomb behind you..."
+    "My last grain. I kept it so long."
    ],
    "win": [
-    "Entombed."
+    "Time."
+   ],
+   "hit": [
+    "That cost you a year."
+   ],
+   "fell": [
+    "{you} has run out."
    ]
   },
   "Ozzie Pell": {
    "intro": [
-    "You're in my network now.",
-    "Live from the Verge: your last stream."
+    "See that cloud? That's not a cloud.",
+    "Bet you can't swat a hundred."
    ],
    "phase": [
-    "Rerouting everything. Hold on."
+    "Everybody up! Even the toaster one!"
    ],
    "defeat": [
-    "Connection... terminated."
+    "Aw. That's three weeks of bins."
    ],
    "win": [
-    "Logged off."
+    "We win! Good job, little guys!"
+   ],
+   "hit": [
+    "Buzz buzz, mate."
+   ],
+   "fell": [
+    "They got {you}! They actually got one!"
    ]
   },
   "Perfect Adaptation": {
    "intro": [
-    "Three armies on this world. You picked the wrong one.",
-    "Nobody leaves the Void War. Not even Perfect Adaptation."
+    "You brought what beat the last one. I am not the last one.",
+    "I have been waiting for something I hadn't seen."
    ],
    "phase": [
-    "All fronts: advance!"
+    "Adaptation complete."
    ],
    "defeat": [
-    "The front line... holds..."
+    "No answer... to... you."
    ],
    "win": [
-    "Another name for the war memorial."
+    "You had one idea."
+   ],
+   "hit": [
+    "Your weakness was the first thing I learned."
+   ],
+   "fell": [
+    "{you} worked once."
    ]
   },
   "Pip and Cinder": {
    "intro": [
-    "The clans fly for Pip and Cinder. Look up.",
-    "Smell that? That's dragonfire."
+    "Halt! This is OUR mountain! Sort of!",
+    "She's only little! But she's been practising!"
    ],
    "phase": [
-    "Take wing! All of you!"
+    "Cinder, do the thing! DO THE THING!"
    ],
    "defeat": [
-    "The hoard is yours... for now."
+    "Okay! Okay, you win! Don't be mean to her!"
    ],
    "win": [
-    "Scorched."
+    "We did it! Did you SEE that?"
+   ],
+   "hit": [
+    "That was her biggest one ever!"
+   ],
+   "fell": [
+    "Oh no. Is {you} all right? ...Keep going, Cinder!"
    ]
   },
   "President Reiko": {
    "intro": [
-    "Class is in session, and you are late!",
-    "This counts for your final mark!"
+    "The council will now discuss you.",
+    "I have cleared four minutes for this."
    ],
    "phase": [
-    "Okay, now I'm really trying!"
+    "Emergency session! All members, on your feet!"
    ],
    "defeat": [
-    "Ugh, see you after school..."
+    "The motion... fails. How novel."
    ],
    "win": [
-    "Detention for you!"
+    "Carried. Unanimously."
+   ],
+   "hit": [
+    "Let the minutes show that it hurt."
+   ],
+   "fell": [
+    "{you} has lost the floor."
    ]
   },
   "Professor Hearthwell": {
    "intro": [
-    "Nobody remembers this town. Nobody will remember you.",
-    "You're a long way off the map."
+    "Ah, the control sample. Do come in.",
+    "I've written down everything you did on the way here."
    ],
    "phase": [
-    "The lights are going out, street by street."
+    "A new variable! Splendid! Double the dose!"
    ],
    "defeat": [
-    "Somebody... remembered..."
+    "A flawed method. Mine. I'll revise it."
    ],
    "win": [
-    "Forgotten. Like the rest."
+    "Conclusion: as expected."
+   ],
+   "hit": [
+    "Precisely the predicted reaction."
+   ],
+   "fell": [
+    "{you}: dissolved. Note the time."
    ]
   },
   "Queen Nefrekka": {
    "intro": [
-    "You trespass in a royal tomb.",
-    "The sands remember every name. Yours will be forgotten."
+    "Forgive the bandages. I've only just got up.",
+    "I have died twice. It bored me twice."
    ],
    "phase": [
-    "Awake, my guardians!"
+    "Unwrap me. Let them see."
    ],
    "defeat": [
-    "Seal the tomb behind you..."
+    "Oh, not the box again."
    ],
    "win": [
-    "Entombed."
+    "Bring linen. A great deal of linen."
+   ],
+   "hit": [
+    "I've waited centuries to do that."
+   ],
+   "fell": [
+    "Wrap {you} up. We'll wake them later."
    ]
   },
   "Quorra-Vel": {
    "intro": [
-    "Your world is small. Ours fell from the stars.",
-    "Signal received: hostile organism."
+    "You'll be labelled by evening.",
+    "Two legs. Bad temper. Local. Yes, I want it."
    ],
    "phase": [
-    "Adapting. Evolving. Again."
+    "Open the hull. Take everything."
    ],
    "defeat": [
-    "Signal... lost..."
+    "Uncatalogued. Let it stay so."
    ],
    "win": [
-    "Specimen collected."
+    "Sealed, labelled, shelved."
+   ],
+   "hit": [
+    "Handling damage. Acceptable."
+   ],
+   "fell": [
+    "{you}: acquired. Slightly chipped."
    ]
   },
   "Ragna Hornbreaker": {
    "intro": [
-    "The mountain shakes when Ragna Hornbreaker walks.",
-    "You climbed all this way to fall."
+    "I've been saving this peak for someone nice.",
+    "Stand by that rock. No, the round one. Perfect."
    ],
    "phase": [
-    "The Spine awakens!"
+    "Forget the rocks! I'll throw the RIDGE!"
    ],
    "defeat": [
-    "The peak... is yours."
+    "Nothing left to throw. Good match!"
    ],
    "win": [
-    "Crushed under stone."
+    "Bullseye!"
+   ],
+   "hit": [
+    "Three hundred years of practice!"
+   ],
+   "fell": [
+    "I aimed at {you}! I actually aimed!"
    ]
   },
   "Rangva of the Clans": {
    "intro": [
-    "The clans fly for Rangva of the Clans. Look up.",
-    "Smell that? That's dragonfire."
+    "Three chiefs said what you're about to say.",
+    "The Iron Crag does not open. It falls on you."
    ],
    "phase": [
-    "Take wing! All of you!"
+    "Every clan! Every wing! WITH ME!"
    ],
    "defeat": [
-    "The hoard is yours... for now."
+    "You broke my scales. The clans will follow that."
    ],
    "win": [
-    "Scorched."
+    "Nail their banner under the others."
+   ],
+   "hit": [
+    "That's how you break a scale!"
+   ],
+   "fell": [
+    "{you} was a good chief. Past tense."
    ]
   },
   "Ringmaster Corvo Lurch": {
    "intro": [
-    "Step right up! Tonight's act: you, losing.",
-    "The show must go on. You won't."
+    "Ladies and gentlemen! For one night, and every night!",
+    "We've been one act short for a century."
    ],
    "phase": [
-    "And now, the grand finale!"
+    "Bring up the lights! The FINAL final act!"
    ],
    "defeat": [
-    "Curtain... falls..."
+    "Is that... the exit? I've never seen the exit."
    ],
    "win": [
-    "Thank you, thank you! Same time tomorrow!"
+    "Same time tomorrow. You haven't a choice."
+   ],
+   "hit": [
+    "A round of applause for that one!"
+   ],
+   "fell": [
+    "{you} has joined the company!"
    ]
   },
   "Seraphine Unveiled": {
    "intro": [
-    "The Light judges you. I am its hand.",
-    "Kneel and be cleansed."
+    "Oh, you came close enough to see me. I'm sorry.",
+    "I will try to be gentle. I have never managed it."
    ],
    "phase": [
-    "Radiance, descend!"
+    "I can't hold it in! Shade your eyes!"
    ],
    "defeat": [
-    "The Light... forgives..."
+    "It's dimmer now. How restful."
    ],
    "win": [
-    "Purified."
+    "I gave you too much. I always do."
+   ],
+   "hit": [
+    "Did that burn? It was meant to be kind."
+   ],
+   "fell": [
+    "{you} looked straight at me. They always look."
    ]
   },
   "Seskra the Seeder": {
    "intro": [
-    "Your world is small. Ours fell from the stars.",
-    "Signal received: hostile organism."
+    "You walked here through my garden. Check your shoes.",
+    "It doesn't hurt until it flowers."
    ],
    "phase": [
-    "Adapting. Evolving. Again."
+    "Bloom! Everything! All at once!"
    ],
    "defeat": [
-    "Signal... lost..."
+    "A late frost. It happens to gardeners."
    ],
    "win": [
-    "Specimen collected."
+    "You've taken beautifully."
+   ],
+   "hit": [
+    "Just turning the soil."
+   ],
+   "fell": [
+    "I've planted three in {you} already."
    ]
   },
   "Sev Arkady": {
    "intro": [
-    "You're in my network now.",
-    "Live from the Verge: your last stream."
+    "I sent you something this morning. You opened it.",
+    "It's a short poem. It ends with you."
    ],
    "phase": [
-    "Rerouting everything. Hold on."
+    "Second stanza. This is where it turns."
    ],
    "defeat": [
-    "Connection... terminated."
+    "Hm. Doesn't scan."
    ],
    "win": [
-    "Logged off."
+    "End of file."
+   ],
+   "hit": [
+    "Slow, isn't it? That's the metre."
+   ],
+   "fell": [
+    "{you} was already infected. I'm sorry. I'm not."
    ]
   },
   "Sev Arkady, Patient Zero": {
    "intro": [
-    "You're in my network now.",
-    "Live from the Verge: your last stream."
+    "I sent you something this morning. You opened it.",
+    "It's a short poem. It ends with you."
    ],
    "phase": [
-    "Rerouting everything. Hold on."
+    "Second stanza. This is where it turns."
    ],
    "defeat": [
-    "Connection... terminated."
+    "Hm. Doesn't scan."
    ],
    "win": [
-    "Logged off."
+    "End of file."
+   ],
+   "hit": [
+    "Slow, isn't it? That's the metre."
+   ],
+   "fell": [
+    "{you} was already infected. I'm sorry. I'm not."
    ]
   },
   "Silas Crowe": {
    "intro": [
-    "This town ain't big enough, stranger.",
-    "Reach for it. Slowly."
+    "Say when. Doesn't matter what you say.",
+    "You're number... no. I'd sooner not tell you."
    ],
    "phase": [
-    "Reloading. Don't you move."
+    "Reloading. That's the only warnin' you get."
    ],
    "defeat": [
-    "Ride on, stranger. Ride on."
+    "Faster than me. Took thirty years."
    ],
    "win": [
-    "Somebody fetch the undertaker."
+    "Bury 'em with the rest of the fast ones."
+   ],
+   "hit": [
+    "One."
+   ],
+   "fell": [
+    "That's {you} counted."
    ]
   },
   "Sister Mirabel": {
    "intro": [
-    "The Light judges you. I am its hand.",
-    "Kneel and be cleansed."
+    "I've nothing to steal, dear. But you may try.",
+    "Have some bread first. It's a long fight."
    ],
    "phase": [
-    "Radiance, descend!"
+    "Then I'll give them everything! Every crumb!"
    ],
    "defeat": [
-    "The Light... forgives..."
+    "Take it. Take it all. I'll be lighter."
    ],
    "win": [
-    "Purified."
+    "I've given you a rest. You needed one."
+   ],
+   "hit": [
+    "Here. That one was a gift."
+   ],
+   "fell": [
+    "Give {you} my cloak. They'll be cold."
    ]
   },
   "Takharu of the Scarabs": {
    "intro": [
-    "You trespass in a royal tomb.",
-    "The sands remember every name. Yours will be forgotten."
+    "Mind your feet. They're all somebody.",
+    "They went out this morning. They're coming home through you."
    ],
    "phase": [
-    "Awake, my guardians!"
+    "Every one of you, home! Now!"
    ],
    "defeat": [
-    "Seal the tomb behind you..."
+    "One... didn't come back. It was me."
    ],
    "win": [
-    "Entombed."
+    "Off you go, little ones. Dinner."
+   ],
+   "hit": [
+    "They go for the ankles."
+   ],
+   "fell": [
+    "{you} is being carried home. In pieces."
    ]
   },
   "Tamlin Hearthwell": {
    "intro": [
-    "Nobody remembers this town. Nobody will remember you.",
-    "You're a long way off the map."
+    "Hi. Sorry about this. Really sorry.",
+    "We don't have to do this. We could have a sandwich."
    ],
    "phase": [
-    "The lights are going out, street by street."
+    "I said I was SORRY!"
    ],
    "defeat": [
-    "Somebody... remembered..."
+    "It's okay. I'm okay. Are you okay?"
    ],
    "win": [
-    "Forgotten. Like the rest."
+    "Oh no. I've done it again."
+   ],
+   "hit": [
+    "Sorry! Sorry. That was a big one."
+   ],
+   "fell": [
+    "I didn't mean to hit {you} that hard!"
    ]
   },
   "Tavi the Egg Thief": {
    "intro": [
-    "The clans fly for Tavi the Egg Thief. Look up.",
-    "Smell that? That's dragonfire."
+    "It's not stealing if I'm faster!",
+    "You want the egg? It's behind you! Made you look!"
    ],
    "phase": [
-    "Take wing! All of you!"
+    "Fine! No more going easy! I was going easy!"
    ],
    "defeat": [
-    "The hoard is yours... for now."
+    "You CAUGHT me? Nobody tell Kestrel!"
    ],
    "win": [
-    "Scorched."
+    "Got the egg, got your lunch, bye!"
+   ],
+   "hit": [
+    "Tag!"
+   ],
+   "fell": [
+    "{you} blinked!"
    ]
   },
   "The Ash Ferryman": {
@@ -1319,6 +1841,12 @@
    ],
    "win": [
     "All aboard."
+   ],
+   "hit": [
+    "Fare collected."
+   ],
+   "fell": [
+    "{you} is sitting at the back of the boat."
    ]
   },
   "The Ash Tyrant": {
@@ -1334,6 +1862,12 @@
    ],
    "win": [
     "Sweep them into the ash pile."
+   ],
+   "hit": [
+    "I have smaller hammers. I didn't want them."
+   ],
+   "fell": [
+    "Add {you} to the ash. Thinly."
    ]
   },
   "The Banner Knight": {
@@ -1349,6 +1883,12 @@
    ],
    "win": [
     "Another banner for my lance."
+   ],
+   "hit": [
+    "One banner planted in your wall."
+   ],
+   "fell": [
+    "I'll fly {you}'s colours beside the nine."
    ]
   },
   "The Beastmaster": {
@@ -1364,6 +1904,12 @@
    ],
    "win": [
     "Feeding time."
+   ],
+   "hit": [
+    "Good bite! Good girl!"
+   ],
+   "fell": [
+    "{you} ran. Never run."
    ]
   },
   "The Bramble Warden": {
@@ -1379,6 +1925,12 @@
    ],
    "win": [
     "Rest in the brambles, traveller."
+   ],
+   "hit": [
+    "Snagged you."
+   ],
+   "fell": [
+    "{you} is in the hedge. The hedge is pleased."
    ]
   },
   "The Brass Foreman": {
@@ -1394,6 +1946,12 @@
    ],
    "win": [
     "Scrap that one and bring the next."
+   ],
+   "hit": [
+    "That's called productivity."
+   ],
+   "fell": [
+    "{you}'s clocked off early."
    ]
   },
   "The Castellan": {
@@ -1409,6 +1967,12 @@
    ],
    "win": [
     "The wall stands."
+   ],
+   "hit": [
+    "That's how you knock on a door."
+   ],
+   "fell": [
+    "{you} never got past the ditch."
    ]
   },
   "The Cinder Pretender": {
@@ -1424,6 +1988,12 @@
    ],
    "win": [
     "Long live me."
+   ],
+   "hit": [
+    "A royal decree! Ow, to you!"
+   ],
+   "fell": [
+    "Did {you} kneel at the end? Say they knelt."
    ]
   },
   "The Cinder Pretender, Crowned": {
@@ -1439,6 +2009,12 @@
    ],
    "win": [
     "Your bones will make a fine footstool."
+   ],
+   "hit": [
+    "The crown did that. I only nodded."
+   ],
+   "fell": [
+    "{you} will be buried without honours."
    ]
   },
   "The Clockless Saint": {
@@ -1454,6 +2030,12 @@
    ],
    "win": [
     "Your clock stops here."
+   ],
+   "hit": [
+    "A minute gone. You won't miss it yet."
+   ],
+   "fell": [
+    "{you}'s clock is stopped. I have it here."
    ]
   },
   "The Crimson Champion": {
@@ -1469,6 +2051,12 @@
    ],
    "win": [
     "Champion, still."
+   ],
+   "hit": [
+    "Hear them? They loved that!"
+   ],
+   "fell": [
+    "{you}'s blood is on the sand! Listen to them roar!"
    ]
   },
   "The Crown Beneath": {
@@ -1484,6 +2072,12 @@
    ],
    "win": [
     "The throne beneath has room for one more."
+   ],
+   "hit": [
+    "There's another floor below that one."
+   ],
+   "fell": [
+    "{you} has found the way down."
    ]
   },
   "The Crucible Keeper": {
@@ -1499,6 +2093,12 @@
    ],
    "win": [
     "Smelted."
+   ],
+   "hit": [
+    "You're softening nicely."
+   ],
+   "fell": [
+    "{you} melted down to very little."
    ]
   },
   "The Drowned Bell": {
@@ -1514,6 +2114,12 @@
    ],
    "win": [
     "Ring it again. Another soul for the deep."
+   ],
+   "hit": [
+    "One toll for that."
+   ],
+   "fell": [
+    "A long toll, for {you}."
    ]
   },
   "The Duelist of Ash": {
@@ -1529,6 +2135,12 @@
    ],
    "win": [
     "You held your blade too low."
+   ],
+   "hit": [
+    "First blood. We'll not stop there."
+   ],
+   "fell": [
+    "Pick up {you}'s sword. Carry on."
    ]
   },
   "The Ember Marshal": {
@@ -1544,6 +2156,12 @@
    ],
    "win": [
     "Report to the Tyrant: another one fell."
+   ],
+   "hit": [
+    "Fire by ranks! Again!"
+   ],
+   "fell": [
+    "{you} is down! Advance over them!"
    ]
   },
   "The Ember Sentinel": {
@@ -1559,6 +2177,12 @@
    ],
    "win": [
     "Ash to ash. Next traveller."
+   ],
+   "hit": [
+    "Smell that? That's your roof."
+   ],
+   "fell": [
+    "{you} burns like any other traveller."
    ]
   },
   "The Feast Lord": {
@@ -1574,6 +2198,12 @@
    ],
    "win": [
     "Delicious."
+   ],
+   "hit": [
+    "Mmm. Crackling."
+   ],
+   "fell": [
+    "Who ordered {you}? Rare, was it?"
    ]
   },
   "The Forge Sovereign": {
@@ -1589,6 +2219,12 @@
    ],
    "win": [
     "Quench them."
+   ],
+   "hit": [
+    "That was the small hammer."
+   ],
+   "fell": [
+    "{you} was poorly tempered."
    ]
   },
   "The Frost Herald": {
@@ -1604,21 +2240,33 @@
    ],
    "win": [
     "The lake keeps you now."
+   ],
+   "hit": [
+    "The Matron asked me to pass that on."
+   ],
+   "fell": [
+    "{you} did not know the answer."
    ]
   },
   "The Gardener Who Prunes": {
    "intro": [
-    "Bow before you draw. Then draw.",
-    "The moon is watching. Fight well."
+    "Ah. An overgrown one.",
+    "I'll need the ladder and the small shears."
    ],
    "phase": [
-    "The tide of the duel turns."
+    "A hard cut, then. It's for the shape."
    ],
    "defeat": [
-    "A clean defeat. I accept it."
+    "You have cut me back. I may grow better."
    ],
    "win": [
-    "Your blade was honest. Not fast."
+    "There. Much tidier."
+   ],
+   "hit": [
+    "Just above the bud."
+   ],
+   "fell": [
+    "{you} was drawing strength from the rest."
    ]
   },
   "The Gatekeeper": {
@@ -1634,21 +2282,33 @@
    ],
    "win": [
     "Paid in full."
+   ],
+   "hit": [
+    "That's the toll, plus the late fee."
+   ],
+   "fell": [
+    "{you} paid for everyone."
    ]
   },
   "The Girl Who Lived Today Twice": {
    "intro": [
-    "Class is in session, and you are late!",
-    "This counts for your final mark!"
+    "You open with your left. You always do.",
+    "Hi again. You don't remember. You never do."
    ],
    "phase": [
-    "Okay, now I'm really trying!"
+    "That's new. That has never happened before!"
    ],
    "defeat": [
-    "Ugh, see you after school..."
+    "Oh. So this is what Wednesday feels like."
    ],
    "win": [
-    "Detention for you!"
+    "Same as last Tuesday."
+   ],
+   "hit": [
+    "I told you to duck. Eleven times."
+   ],
+   "fell": [
+    "{you} falls right there. Every time."
    ]
   },
   "The Glass Adept": {
@@ -1664,6 +2324,12 @@
    ],
    "win": [
     "A flawless pane."
+   ],
+   "hit": [
+    "A splinter. There are more in the air."
+   ],
+   "fell": [
+    "{you} cracked along the grain."
    ]
   },
   "The Glass Choir": {
@@ -1679,6 +2345,12 @@
    ],
    "win": [
     "Your echo joins the choir."
+   ],
+   "hit": [
+    "That was only the altos."
+   ],
+   "fell": [
+    "We've kept {you}'s last note."
    ]
   },
   "The Grey Reeve": {
@@ -1694,6 +2366,12 @@
    ],
    "win": [
     "Account settled."
+   ],
+   "hit": [
+    "A lawful seizure."
+   ],
+   "fell": [
+    "{you} is struck from the parish."
    ]
   },
   "The Harbourmaster": {
@@ -1709,6 +2387,12 @@
    ],
    "win": [
     "Impounded."
+   ],
+   "hit": [
+    "That's a mooring fee."
+   ],
+   "fell": [
+    "{you} is no longer on any crew list."
    ]
   },
   "The Hedge Witch": {
@@ -1724,6 +2408,12 @@
    ],
    "win": [
     "Into the pot with you."
+   ],
+   "hit": [
+    "That was the hawthorn. She's in a mood."
+   ],
+   "fell": [
+    "{you} ate the berries, didn't they?"
    ]
   },
   "The Herald's Echo": {
@@ -1739,6 +2429,12 @@
    ],
    "win": [
     "...and again... and again..."
+   ],
+   "hit": [
+    "Again... again... again..."
+   ],
+   "fell": [
+    "{you}... {you}... {you}..."
    ]
   },
   "The Hollow King": {
@@ -1754,6 +2450,12 @@
    ],
    "win": [
     "Rise, new servant."
+   ],
+   "hit": [
+    "Listen to how empty that sounded."
+   ],
+   "fell": [
+    "{you} will look well in my guard."
    ]
   },
   "The Iron Bride": {
@@ -1769,6 +2471,12 @@
    ],
    "win": [
     "The forge keeps what it loves."
+   ],
+   "hit": [
+    "Something borrowed. Something broken."
+   ],
+   "fell": [
+    "{you} objected. I heard the clang."
    ]
   },
   "The Iron Chancellor": {
@@ -1784,6 +2492,12 @@
    ],
    "win": [
     "Add them to the roll of the fallen."
+   ],
+   "hit": [
+    "Consider that a reorganisation."
+   ],
+   "fell": [
+    "{you} has been relieved of duty."
    ]
   },
   "The Iron Warden": {
@@ -1799,6 +2513,12 @@
    ],
    "win": [
     "Another name for the warden's ledger."
+   ],
+   "hit": [
+    "Contraband. Confiscated."
+   ],
+   "fell": [
+    "{you} is in the cells. What's left of them."
    ]
   },
   "The Kiln Scholar": {
@@ -1814,6 +2534,12 @@
    ],
    "win": [
     "Thesis proven."
+   ],
+   "hit": [
+    "Note: roof burns before walls."
+   ],
+   "fell": [
+    "{you} went at nine hundred degrees. Remarkable."
    ]
   },
   "The Lantern Widow": {
@@ -1829,6 +2555,12 @@
    ],
    "win": [
     "Hush now. Hush."
+   ],
+   "hit": [
+    "Hold still, the wick's catching."
+   ],
+   "fell": [
+    "I've lit one for {you}. It's very small."
    ]
   },
   "The Lantern Widow, Drowned": {
@@ -1844,6 +2576,12 @@
    ],
    "win": [
     "Stay with me, under the reeds."
+   ],
+   "hit": [
+    "Cold water, isn't it? Come further."
+   ],
+   "fell": [
+    "{you} is down here with us now."
    ]
   },
   "The Last Ember": {
@@ -1859,6 +2597,12 @@
    ],
    "win": [
     "Still burning."
+   ],
+   "hit": [
+    "It only takes one spark on you."
+   ],
+   "fell": [
+    "{you} was dry tinder."
    ]
   },
   "The Last Ember, Rekindled": {
@@ -1874,6 +2618,12 @@
    ],
    "win": [
     "Rekindled, and you are the kindling."
+   ],
+   "hit": [
+    "Hotter than last time, isn't it?"
+   ],
+   "fell": [
+    "{you} burned longer than I did."
    ]
   },
   "The Legion Prefect": {
@@ -1889,6 +2639,12 @@
    ],
    "win": [
     "March on."
+   ],
+   "hit": [
+    "Good order! Again, in step!"
+   ],
+   "fell": [
+    "{you} broke formation."
    ]
   },
   "The Lens Keeper": {
@@ -1904,6 +2660,12 @@
    ],
    "win": [
     "Blind, like the others."
+   ],
+   "hit": [
+    "In focus at last."
+   ],
+   "fell": [
+    "I watched {you} go. In great detail."
    ]
   },
   "The Loom Mother": {
@@ -1919,6 +2681,12 @@
    ],
    "win": [
     "Woven in."
+   ],
+   "hit": [
+    "Over, under, and through you."
+   ],
+   "fell": [
+    "I've pulled {you}'s thread. See the rest unravel."
    ]
   },
   "The Mask Beneath": {
@@ -1934,6 +2702,12 @@
    ],
    "win": [
     "Wear my face. I insist."
+   ],
+   "hit": [
+    "You looked away. I didn't."
+   ],
+   "fell": [
+    "{you} had such a good face. Had."
    ]
   },
   "The Masked Herald": {
@@ -1949,21 +2723,33 @@
    ],
    "win": [
     "Your face will make a fine mask."
+   ],
+   "hit": [
+    "Which face did that? I shan't say."
+   ],
+   "fell": [
+    "I've a new mask. Does {you} suit me?"
    ]
   },
   "The Mirthmaker": {
    "intro": [
-    "Step right up! Tonight's act: you, losing.",
-    "The show must go on. You won't."
+    "Somebody left the toy box open. In you get.",
+    "Stand up straight. I'm painting your smile."
    ],
    "phase": [
-    "And now, the grand finale!"
+    "Wind them all! Tighter!"
    ],
    "defeat": [
-    "Curtain... falls..."
+    "The key. It's gone in the wrong way."
    ],
    "win": [
-    "Thank you, thank you! Same time tomorrow!"
+    "On the shelf with the others."
+   ],
+   "hit": [
+    "Squeak."
+   ],
+   "fell": [
+    "{you}'s spring has gone. Tut tut."
    ]
   },
   "The Mist Bride": {
@@ -1979,6 +2765,12 @@
    ],
    "win": [
     "Till the mist do us part."
+   ],
+   "hit": [
+    "You felt my hand. It's so cold, they say."
+   ],
+   "fell": [
+    "{you} said yes. They all say yes."
    ]
   },
   "The Moor Shepherd": {
@@ -1994,6 +2786,12 @@
    ],
    "win": [
     "The herd grows by one."
+   ],
+   "hit": [
+    "One stray, brought to heel."
+   ],
+   "fell": [
+    "{you} has wandered off for good."
    ]
   },
   "The Oath Marshal": {
@@ -2009,6 +2807,12 @@
    ],
    "win": [
     "Oath fulfilled."
+   ],
+   "hit": [
+    "One clause fulfilled."
+   ],
+   "fell": [
+    "I swore {you} would fall. Tick."
    ]
   },
   "The Pale Sovereign": {
@@ -2024,6 +2828,12 @@
    ],
    "win": [
     "Rest. The cold is kind to the still."
+   ],
+   "hit": [
+    "A small frost. I have larger ones."
+   ],
+   "fell": [
+    "{you} may sleep in my hall."
    ]
   },
   "The Pass Warden": {
@@ -2039,6 +2849,12 @@
    ],
    "win": [
     "Turned back, like all the rest."
+   ],
+   "hit": [
+    "The pass threw that stone. I only asked."
+   ],
+   "fell": [
+    "{you} is under the snow. Turn back."
    ]
   },
   "The Peat Cutter": {
@@ -2054,6 +2870,12 @@
    ],
    "win": [
     "One more for the peat."
+   ],
+   "hit": [
+    "Cuts clean, wet or dry."
+   ],
+   "fell": [
+    "{you} will keep a thousand years in this."
    ]
   },
   "The Pit Matron": {
@@ -2069,6 +2891,12 @@
    ],
    "win": [
     "Drag that one out."
+   ],
+   "hit": [
+    "Oh, that opened up nicely."
+   ],
+   "fell": [
+    "{you} bled well. I'll give them that."
    ]
   },
   "The Pit Mother": {
@@ -2084,21 +2912,33 @@
    ],
    "win": [
     "Mother keeps her children."
+   ],
+   "hit": [
+    "They're chanting for more."
+   ],
+   "fell": [
+    "{you} is one of my children now."
    ]
   },
   "The Riddle of Hekau": {
    "intro": [
-    "You trespass in a royal tomb.",
-    "The sands remember every name. Yours will be forgotten."
+    "What walks in proud and is carried out? Take your time.",
+    "Answer me, and I may let you be wrong."
    ],
    "phase": [
-    "Awake, my guardians!"
+    "A harder one, then."
    ],
    "defeat": [
-    "Seal the tomb behind you..."
+    "Correct."
    ],
    "win": [
-    "Entombed."
+    "The answer was 'you'."
+   ],
+   "hit": [
+    "Wrong."
+   ],
+   "fell": [
+    "What was here, and is not? Ah. {you}."
    ]
   },
   "The Rift Herald": {
@@ -2114,6 +2954,12 @@
    ],
    "win": [
     "The King will hear of this."
+   ],
+   "hit": [
+    "The King felt that. He smiled."
+   ],
+   "fell": [
+    "The King asks for {you} by name."
    ]
   },
   "The Rime Matron": {
@@ -2129,21 +2975,33 @@
    ],
    "win": [
     "Another statue for my hall."
+   ],
+   "hit": [
+    "Your fingers will go numb next."
+   ],
+   "fell": [
+    "I have put {you} by the window. Such good light."
    ]
   },
   "The Ringmaster's Encore": {
    "intro": [
-    "Step right up! Tonight's act: you, losing.",
-    "The show must go on. You won't."
+    "You clapped. That means we have to do it again.",
+    "They bought tickets for this. With what, I shan't say."
    ],
    "phase": [
-    "And now, the grand finale!"
+    "The band plays on! Louder!"
    ],
    "defeat": [
-    "Curtain... falls..."
+    "No more bows. No more. Thank you."
    ],
    "win": [
-    "Thank you, thank you! Same time tomorrow!"
+    "And that's why we never close."
+   ],
+   "hit": [
+    "They're on their feet! Well, some of them."
+   ],
+   "fell": [
+    "{you} exits, stage below."
    ]
   },
   "The Seer Below": {
@@ -2159,21 +3017,33 @@
    ],
    "win": [
     "As foretold."
+   ],
+   "hit": [
+    "I flinched for you yesterday."
+   ],
+   "fell": [
+    "I had already mourned {you}."
    ]
   },
   "The Seventh Copy": {
    "intro": [
-    "You're in my network now.",
-    "Live from the Verge: your last stream."
+    "The first six made mistakes. I kept notes.",
+    "I am the best of her. Ask her."
    ],
    "phase": [
-    "Rerouting everything. Hold on."
+    "Sharing the pain among the others."
    ],
    "defeat": [
-    "Connection... terminated."
+    "An eighth will know better."
    ],
    "win": [
-    "Logged off."
+    "Copy seven: success."
+   ],
+   "hit": [
+    "That was learned from copy three."
+   ],
+   "fell": [
+    "{you} should have made a spare."
    ]
   },
   "The Smoke Matron": {
@@ -2189,6 +3059,12 @@
    ],
    "win": [
     "Lost in the smoke, like the rest."
+   ],
+   "hit": [
+    "Breathe in. That's it. Deeper."
+   ],
+   "fell": [
+    "{you} went to sleep in the smoke."
    ]
   },
   "The Star Reader": {
@@ -2204,6 +3080,12 @@
    ],
    "win": [
     "Written in the stars."
+   ],
+   "hit": [
+    "Exactly where the chart said."
+   ],
+   "fell": [
+    "{you}'s star was never very bright."
    ]
   },
   "The Storm Lantern": {
@@ -2219,6 +3101,12 @@
    ],
    "win": [
     "Struck down. The light guides no one tonight."
+   ],
+   "hit": [
+    "Did you see it before you felt it?"
+   ],
+   "fell": [
+    "{you} stood too near the light."
    ]
   },
   "The Thorn Regent": {
@@ -2234,6 +3122,12 @@
    ],
    "win": [
     "Feed the roots."
+   ],
+   "hit": [
+    "You prick so easily."
+   ],
+   "fell": [
+    "{you} shall be mulched with honours."
    ]
   },
   "The Unbroken Column": {
@@ -2249,21 +3143,33 @@
    ],
    "win": [
     "Forward, column."
+   ],
+   "hit": [
+    "Left. Right. Left."
+   ],
+   "fell": [
+    "We marched over {you}. We did not stop."
    ]
   },
   "The Unfinished Colossus": {
    "intro": [
-    "The mountain shakes when The Unfinished Colossus walks.",
-    "You climbed all this way to fall."
+    "NO... FACE... YET...",
+    "WHO... HOLDS... THE CHISEL?"
    ],
    "phase": [
-    "The Spine awakens!"
+    "FINISH... ME... WITH... THEM."
    ],
    "defeat": [
-    "The peak... is yours."
+    "FINISHED... NOW..."
    ],
    "win": [
-    "Crushed under stone."
+    "STILL... HOLLOW."
+   ],
+   "hit": [
+    "HAND... WORKS."
+   ],
+   "fell": [
+    "{you}... STOPPED. LIKE... STATUE."
    ]
   },
   "The Unquenched Flame": {
@@ -2279,6 +3185,12 @@
    ],
    "win": [
     "Unquenched. Always."
+   ],
+   "hit": [
+    "You feel the warmth of my dead."
+   ],
+   "fell": [
+    "{you} went out. I don't."
    ]
   },
   "The Valve Master": {
@@ -2294,6 +3206,12 @@
    ],
    "win": [
     "Pressure always wins."
+   ],
+   "hit": [
+    "Whoosh. Lovely head of steam."
+   ],
+   "fell": [
+    "{you} stood by the wrong pipe."
    ]
   },
   "The War Engineer": {
@@ -2309,381 +3227,537 @@
    ],
    "win": [
     "The siege holds."
+   ],
+   "hit": [
+    "Range is good. Two notches up."
+   ],
+   "fell": [
+    "Direct hit on {you}. I'll frame the plans."
    ]
   },
   "Thessilune the Upturned": {
    "intro": [
-    "Everything ends. I am how.",
-    "The last page has been written. You are on it."
+    "Look down. That is the sky.",
+    "How strong you must be. How sad for you."
    ],
    "phase": [
-    "Behold the revelation!"
+    "Fall with me. Up. Up!"
    ],
    "defeat": [
-    "This was... not the ending..."
+    "Oh. The ground. I had forgotten it."
    ],
    "win": [
-    "It is finished."
+    "Heavy things rest. So rest."
+   ],
+   "hit": [
+    "You felt your own weight, didn't you?"
+   ],
+   "fell": [
+    "{you} was too strong to stand."
    ]
   },
   "Thorvaxis Unbound": {
    "intro": [
-    "The clans fly for Thorvaxis Unbound. Look up.",
-    "Smell that? That's dragonfire."
+    "A thousand years I slept. You lasted an hour.",
+    "Say why you woke me. Be brief."
    ],
    "phase": [
-    "Take wing! All of you!"
+    "NOW I am awake."
    ],
    "defeat": [
-    "The hoard is yours... for now."
+    "Good. I was tired. Close the snow behind you."
    ],
    "win": [
-    "Scorched."
+    "Quiet. At last."
+   ],
+   "hit": [
+    "That was a yawn."
+   ],
+   "fell": [
+    "The one called {you} is ash. Go home."
    ]
   },
   "Thorvaxis the Mountain": {
    "intro": [
-    "The clans fly for Thorvaxis the Mountain. Look up.",
-    "Smell that? That's dragonfire."
+    "You have been climbing me for an hour.",
+    "That was not thunder. That was me, turning over."
    ],
    "phase": [
-    "Take wing! All of you!"
+    "Shake off the snow."
    ],
    "defeat": [
-    "The hoard is yours... for now."
+    "Mind the slope on your way down."
    ],
    "win": [
-    "Scorched."
+    "Snow, settle."
+   ],
+   "hit": [
+    "You shouted near an avalanche."
+   ],
+   "fell": [
+    "I felt {you} stop moving. Good."
    ]
   },
   "Tiko": {
    "intro": [
-    "The mountain shakes when Tiko walks.",
-    "You climbed all this way to fall."
+    "I'm not supposed to fight. Don't tell Ommu!",
+    "Are you a doll? You're the right size!"
    ],
    "phase": [
-    "The Spine awakens!"
+    "I'm growing! Right now! Look!"
    ],
    "defeat": [
-    "The peak... is yours."
+    "Ow! That's not fair! I'm only three hundred!"
    ],
    "win": [
-    "Crushed under stone."
+    "I won! I won! Do you want to be friends now?"
+   ],
+   "hit": [
+    "Oops!"
+   ],
+   "fell": [
+    "I only poked {you}!"
    ]
   },
   "Tilda the Tumbler": {
    "intro": [
-    "Step right up! Tonight's act: you, losing.",
-    "The show must go on. You won't."
+    "Look up! I'm over here! No, here!",
+    "No net tonight! For you, either!"
    ],
    "phase": [
-    "And now, the grand finale!"
+    "Triple turn! Nobody's ever lived through it!"
    ],
    "defeat": [
-    "Curtain... falls..."
+    "Missed the bar. Knew I would, one day."
    ],
    "win": [
-    "Thank you, thank you! Same time tomorrow!"
+    "Ta-da!"
+   ],
+   "hit": [
+    "Both feet! Did it look good?"
+   ],
+   "fell": [
+    "{you} forgot to let go!"
    ]
   },
   "Tomoe at the Bridge": {
    "intro": [
-    "Bow before you draw. Then draw.",
-    "The moon is watching. Fight well."
+    "One at a time across this bridge. You first.",
+    "Tell me your name. I bow to every name."
    ],
    "phase": [
-    "The tide of the duel turns."
+    "Both hands, now. You have earned both hands."
    ],
    "defeat": [
-    "A clean defeat. I accept it."
+    "A good bridge. A good day. Cross."
    ],
    "win": [
-    "Your blade was honest. Not fast."
+    "I will say your name at the shrine."
+   ],
+   "hit": [
+    "That was the distance between us."
+   ],
+   "fell": [
+    "Rest, {you}. That was honourably done."
    ]
   },
   "Tsubaki of the Foxfire": {
    "intro": [
-    "Bow before you draw. Then draw.",
-    "The moon is watching. Fight well."
+    "You followed the lanterns. How sweet. How silly.",
+    "We're one guest short for the wedding."
    ],
    "phase": [
-    "The tide of the duel turns."
+    "Every lantern! Let the whole wood burn blue!"
    ],
    "defeat": [
-    "A clean defeat. I accept it."
+    "It's raining. The sun has gone. I must go too."
    ],
    "win": [
-    "Your blade was honest. Not fast."
+    "You'll carry a lantern now."
+   ],
+   "hit": [
+    "It only burns if you look at it."
+   ],
+   "fell": [
+    "{you} is in the procession. See? Third from the end."
    ]
   },
   "Uvvu": {
    "intro": [
-    "The mountain shakes when Uvvu walks.",
-    "You climbed all this way to fall."
+    "Light. Put it out.",
+    "You came down. Nobody comes down."
    ],
    "phase": [
-    "The Spine awakens!"
+    "Deeper. Now you are deeper."
    ],
    "defeat": [
-    "The peak... is yours."
+    "Too bright... back... down..."
    ],
    "win": [
-    "Crushed under stone."
+    "Dark now. Good."
+   ],
+   "hit": [
+    "Teeth."
+   ],
+   "fell": [
+    "{you} went into the dark. Uvvu is the dark."
    ]
   },
   "Vaeth of the Void": {
    "intro": [
-    "Everything ends. I am how.",
-    "The last page has been written. You are on it."
+    "I've seen you leave this room. You were carried.",
+    "You're on time. That's the sad part."
    ],
    "phase": [
-    "Behold the revelation!"
+    "This is the hour I told you about."
    ],
    "defeat": [
-    "This was... not the ending..."
+    "I saw this too. I hoped I'd misread it."
    ],
    "win": [
-    "It is finished."
+    "As it was. As it will be."
+   ],
+   "hit": [
+    "Three, two. There."
+   ],
+   "fell": [
+    "{you}, at this exact moment. I had it written down."
    ]
   },
   "Vaultmaw, the Debt Emperor": {
    "intro": [
-    "Midnight on the Break. Your soul's up for collection.",
-    "Hunters always come. Hunters always fall."
+    "I bought your debt this morning. It was a bargain.",
+    "Everyone who comes here thinks they came to fight."
    ],
    "phase": [
-    "Now you see what I really am."
+    "I am calling it in. All of it. From everyone."
    ],
    "defeat": [
-    "Back to the pit with me..."
+    "Insolvent...? Me?"
    ],
    "win": [
-    "Another hunter's soul."
+    "Foreclosed."
+   ],
+   "hit": [
+    "A partial payment."
+   ],
+   "fell": [
+    "{you} has been collected."
    ]
   },
   "Vellka Stonewright": {
    "intro": [
-    "The mountain shakes when Vellka Stonewright walks.",
-    "You climbed all this way to fall."
+    "I need a model for the feet. Hold still.",
+    "They were blocks last week. Aren't they coming on?"
    ],
    "phase": [
-    "The Spine awakens!"
+    "Never mind the polish, wake them all!"
    ],
    "defeat": [
-    "The peak... is yours."
+    "Cracked in the firing. I'll start again."
    ],
    "win": [
-    "Crushed under stone."
+    "I'll use the rubble. I always do."
+   ],
+   "hit": [
+    "He's got my father's hands."
+   ],
+   "fell": [
+    "{you} would've made a fine gargoyle."
    ]
   },
   "Velvetine": {
    "intro": [
-    "Midnight on the Break. Your soul's up for collection.",
-    "Hunters always come. Hunters always fall."
+    "You don't remember coming in, do you, sweetheart?",
+    "This next one's about you. It's a sad one."
    ],
    "phase": [
-    "Now you see what I really am."
+    "Smoke. Lights. Now you'll do as I sing."
    ],
    "defeat": [
-    "Back to the pit with me..."
+    "The music stopped. Who stopped the music?"
    ],
    "win": [
-    "Another hunter's soul."
+    "You were a wonderful audience."
+   ],
+   "hit": [
+    "Hit the low note, felt it in your ribs."
+   ],
+   "fell": [
+    "{you}'s with the band now."
    ]
   },
   "Vesper Knell": {
    "intro": [
-    "Step right up! Tonight's act: you, losing.",
-    "The show must go on. You won't."
+    "The wheel's empty. Hop on.",
+    "I'll call out where I'm aiming. It won't matter."
    ],
    "phase": [
-    "And now, the grand finale!"
+    "Blindfold, please."
    ],
    "defeat": [
-    "Curtain... falls..."
+    "I missed. So that's how it sounds."
    ],
    "win": [
-    "Thank you, thank you! Same time tomorrow!"
+    "Every outline tells a story. Yours is short."
+   ],
+   "hit": [
+    "Left ear."
+   ],
+   "fell": [
+    "I said hold still, {you}."
    ]
   },
   "Vesper at the Knife Wheel": {
    "intro": [
-    "Step right up! Tonight's act: you, losing.",
-    "The show must go on. You won't."
+    "Round and round. Say stop. I won't.",
+    "Twelve knives. Eleven are for show."
    ],
    "phase": [
-    "And now, the grand finale!"
+    "Spin it faster! I'm getting bored!"
    ],
    "defeat": [
-    "Curtain... falls..."
+    "You caught it? By the blade?"
    ],
    "win": [
-    "Thank you, thank you! Same time tomorrow!"
+    "Give the wheel a wipe. Next!"
+   ],
+   "hit": [
+    "I was aiming there."
+   ],
+   "fell": [
+    "{you} leaned the wrong way."
    ]
   },
   "Vizier Teremun": {
    "intro": [
-    "You trespass in a royal tomb.",
-    "The sands remember every name. Yours will be forgotten."
+    "Welcome. That will be nine coins.",
+    "I have buried eleven masters. I invoiced each."
    ],
    "phase": [
-    "Awake, my guardians!"
+    "The rate has gone up."
    ],
    "defeat": [
-    "Seal the tomb behind you..."
+    "An audit? Of me?"
    ],
    "win": [
-    "Entombed."
+    "Paid in full, and then some."
+   ],
+   "hit": [
+    "A small deduction."
+   ],
+   "fell": [
+    "{you} could not afford it."
    ]
   },
   "Vorath": {
    "intro": [
-    "Three armies on this world. You picked the wrong one.",
-    "Nobody leaves the Void War. Not even Vorath."
+    "Smell you.",
+    "You brought food. You are food."
    ],
    "phase": [
-    "All fronts: advance!"
+    "MORE."
    ],
    "defeat": [
-    "The front line... holds..."
+    "Full... never... full..."
    ],
    "win": [
-    "Another name for the war memorial."
+    "Ate."
+   ],
+   "hit": [
+    "Bone. Good."
+   ],
+   "fell": [
+    "Ate {you}. Kept the claws."
    ]
   },
   "Vrell of the Hive": {
    "intro": [
-    "Your world is small. Ours fell from the stars.",
-    "Signal received: hostile organism."
+    "You're speaking to one. All are listening.",
+    "You have brought so few."
    ],
    "phase": [
-    "Adapting. Evolving. Again."
+    "The hive wakes. The whole hive."
    ],
    "defeat": [
-    "Signal... lost..."
+    "Nine thousand. Four hundred. Us. Me."
    ],
    "win": [
-    "Specimen collected."
+    "You'll be remembered. By ten thousand."
+   ],
+   "hit": [
+    "Every sting in one place."
+   ],
+   "fell": [
+    "{you} thought alone. {you} fell alone."
    ]
   },
   "Vyrrith the Shedding": {
    "intro": [
-    "The clans fly for Vyrrith the Shedding. Look up.",
-    "Smell that? That's dragonfire."
+    "Seven skins on that wall, and none of them lost.",
+    "Wait a moment. This one is nearly off."
    ],
    "phase": [
-    "Take wing! All of you!"
+    "There. Fresh. Now you may begin again."
    ],
    "defeat": [
-    "The hoard is yours... for now."
+    "That one was my favourite."
    ],
    "win": [
-    "Scorched."
+    "Fold them up with my old skins."
+   ],
+   "hit": [
+    "New claws. Do you like them?"
+   ],
+   "fell": [
+    "{you} had nothing underneath."
    ]
   },
   "Vyrrith, Seventh Skin": {
    "intro": [
-    "The clans fly for Vyrrith. Look up.",
-    "Smell that? That's dragonfire."
+    "I had a skin like yours once. It split.",
+    "You'll wound this one. I have others."
    ],
    "phase": [
-    "Take wing! All of you!"
+    "It's too tight now. Let it tear."
    ],
    "defeat": [
-    "The hoard is yours... for now."
+    "No skin beneath this one. How strange. How cold."
    ],
    "win": [
-    "Scorched."
+    "I'll leave you here with the old skins."
+   ],
+   "hit": [
+    "You've only the one hide, haven't you?"
+   ],
+   "fell": [
+    "{you} forgot to shed."
    ]
   },
   "Warden-77": {
    "intro": [
-    "You're in my network now.",
-    "Live from the Verge: your last stream."
+    "HALT. THIS GATE IS CLOSED. IT HAS ALWAYS BEEN CLOSED.",
+    "YOU ARE TRESPASSER NUMBER 4,016."
    ],
    "phase": [
-    "Rerouting everything. Hold on."
+    "LETHAL FORCE NOW AUTHORISED. IT WAS BEFORE."
    ],
    "defeat": [
-    "Connection... terminated."
+    "GATE... UNATTENDED... PLEASE... WAIT..."
    ],
    "win": [
-    "Logged off."
+    "GATE SECURE."
+   ],
+   "hit": [
+    "WARNING SHOT COMPLETE."
+   ],
+   "fell": [
+    "INTRUDER {you} REMOVED."
    ]
   },
   "Warden-77, Override": {
    "intro": [
-    "You're in my network now.",
-    "Live from the Verge: your last stream."
+    "HALT. THIS GATE IS CLOSED. IT HAS ALWAYS BEEN CLOSED.",
+    "YOU ARE TRESPASSER NUMBER 4,016."
    ],
    "phase": [
-    "Rerouting everything. Hold on."
+    "LETHAL FORCE NOW AUTHORISED. IT WAS BEFORE."
    ],
    "defeat": [
-    "Connection... terminated."
+    "GATE... UNATTENDED... PLEASE... WAIT..."
    ],
    "win": [
-    "Logged off."
+    "GATE SECURE."
+   ],
+   "hit": [
+    "WARNING SHOT COMPLETE."
+   ],
+   "fell": [
+    "INTRUDER {you} REMOVED."
    ]
   },
   "Wenna Hushfoot": {
    "intro": [
-    "The Marches have their own rules. I am one of them.",
-    "Strangers on the Marches don't stay strangers long."
+    "Oh no. No, no. You'll wake it.",
+    "Whisper your war cry. Please."
    ],
    "phase": [
-    "Now the Marches show their teeth."
+    "It's awake! IT'S AWAKE!"
    ],
    "defeat": [
-    "The Marches let you pass."
+    "Shh... let it sleep..."
    ],
    "win": [
-    "Lost in the Marches."
+    "Told you. Too loud."
+   ],
+   "hit": [
+    "Sorry! You were about to sneeze!"
+   ],
+   "fell": [
+    "{you} trod on a twig. I heard it. So did it."
    ]
   },
   "Ysgarde the Headsman": {
    "intro": [
-    "Pain is a gift. Let me give you many.",
-    "Welcome to the Reign."
+    "Strike me. I would like it in writing.",
+    "I've a page with your family name on it."
    ],
    "phase": [
-    "Now the real torment begins."
+    "That is every slight repaid. With interest!"
    ],
    "defeat": [
-    "Even torment... ends..."
+    "I had so much... still to repay..."
    ],
    "win": [
-    "Scream for me."
+    "Crossed out."
+   ],
+   "hit": [
+    "That was for the first blow."
+   ],
+   "fell": [
+    "{you} owed me that."
    ]
   },
   "Ysra's Firestorm": {
    "intro": [
-    "The clans fly for Ysra's Firestorm. Look up.",
-    "Smell that? That's dragonfire."
+    "You can hear them breathing in, can't you?",
+    "I sang once and the forest left."
    ],
    "phase": [
-    "Take wing! All of you!"
+    "The high note! All of you! BURN!"
    ],
    "defeat": [
-    "The hoard is yours... for now."
+    "My voice... they can't hear me..."
    ],
    "win": [
-    "Scorched."
+    "Rest there. That's the end of the verse."
+   ],
+   "hit": [
+    "Every drake on that one!"
+   ],
+   "fell": [
+    "{you} was in the chorus. Briefly."
    ]
   },
   "Ysra, Voice of the Moot": {
    "intro": [
-    "The clans fly for Ysra. Look up.",
-    "Smell that? That's dragonfire."
+    "I speak for the Moot. The Moot says no.",
+    "They won't move until I sing. I'm about to."
    ],
    "phase": [
-    "Take wing! All of you!"
+    "The whole Moot, together! From the top!"
    ],
    "defeat": [
-    "The hoard is yours... for now."
+    "The song passes to you. Don't rush it."
    ],
    "win": [
-    "Scorched."
+    "So say the clans."
+   ],
+   "hit": [
+    "In key, and on target."
+   ],
+   "fell": [
+    "The Moot has heard {you}. It disagreed."
    ]
   }
  },
@@ -2701,6 +3775,21 @@
    ],
    "win": [
     "Another ember gone out."
+   ],
+   "hit": [
+    "The keep has stood through worse than you."
+   ],
+   "fell": [
+    "Sweep {you} up with the ash."
+   ],
+   "guard": [
+    "You cracked the armour. The fire's still in it."
+   ],
+   "back": [
+    "Back up the hill? Your ashes were barely cold."
+   ],
+   "beaten": [
+    "You burned me out once. I've laid more wood."
    ]
   },
   "Cinderholt": {
@@ -2716,6 +3805,21 @@
    ],
    "win": [
     "Into the slag."
+   ],
+   "hit": [
+    "Hot enough for you?"
+   ],
+   "fell": [
+    "{you} went into the furnace feet first."
+   ],
+   "guard": [
+    "You've knocked the slag off. That's all."
+   ],
+   "back": [
+    "Reheated, are you? You'll crack the same."
+   ],
+   "beaten": [
+    "You quenched me once. I've been re-forged."
    ]
   },
   "Crimson Reach": {
@@ -2731,6 +3835,21 @@
    ],
    "win": [
     "Drag the body out."
+   ],
+   "hit": [
+    "Listen to that crowd!"
+   ],
+   "fell": [
+    "{you} is down! The Reach gets its blood!"
+   ],
+   "guard": [
+    "First blood to you. The crowd likes that. I don't."
+   ],
+   "back": [
+    "They had already scrubbed you off the sand."
+   ],
+   "beaten": [
+    "They still talk of the day you beat me. They'll stop."
    ]
   },
   "Frostmere": {
@@ -2746,6 +3865,21 @@
    ],
    "win": [
     "Frozen where you stood."
+   ],
+   "hit": [
+    "That's the cold getting in."
+   ],
+   "fell": [
+    "{you} will keep till spring."
+   ],
+   "guard": [
+    "The ice splits. There is more ice."
+   ],
+   "back": [
+    "You thawed? I must have been careless."
+   ],
+   "beaten": [
+    "You were the last warm thing I saw. I remember."
    ]
   },
   "Gearhaven": {
@@ -2761,6 +3895,21 @@
    ],
    "win": [
     "Recycle that one."
+   ],
+   "hit": [
+    "Working as designed."
+   ],
+   "fell": [
+    "{you} has stopped ticking."
+   ],
+   "guard": [
+    "You've sprung a plate. There's a spare."
+   ],
+   "back": [
+    "Back for repairs?"
+   ],
+   "beaten": [
+    "I rebuilt everything you broke. Twice as thick."
    ]
   },
   "Hikari Academy": {
@@ -2776,6 +3925,21 @@
    ],
    "win": [
     "Detention for you!"
+   ],
+   "hit": [
+    "That's a point to me."
+   ],
+   "fell": [
+    "{you} should go to the nurse."
+   ],
+   "guard": [
+    "Hey! That was my good stance!"
+   ],
+   "back": [
+    "A retake? Same questions, I'm afraid."
+   ],
+   "beaten": [
+    "I studied our last match. Every night."
    ]
   },
   "Hollowfen": {
@@ -2791,6 +3955,21 @@
    ],
    "win": [
     "The fen keeps you."
+   ],
+   "hit": [
+    "The fen has got into your walls."
+   ],
+   "fell": [
+    "{you} has gone under. The bubbles have stopped."
+   ],
+   "guard": [
+    "A light went out. I have others."
+   ],
+   "back": [
+    "I felt you sink. How are you here?"
+   ],
+   "beaten": [
+    "You walked out once. The path has moved."
    ]
   },
   "Iron Dominion": {
@@ -2806,6 +3985,21 @@
    ],
    "win": [
     "Order restored."
+   ],
+   "hit": [
+    "Hold the line and hit again."
+   ],
+   "fell": [
+    "{you} has fallen out of rank."
+   ],
+   "guard": [
+    "Close that gap! Shields up!"
+   ],
+   "back": [
+    "Repeat offenders get less mercy."
+   ],
+   "beaten": [
+    "The Dominion studied that defeat. In writing."
    ]
   },
   "Neon Verge": {
@@ -2821,6 +4015,21 @@
    ],
    "win": [
     "Logged off."
+   ],
+   "hit": [
+    "Critical hit. Screenshot it."
+   ],
+   "fell": [
+    "{you} has dropped from the feed."
+   ],
+   "guard": [
+    "Shield's down. Rebooting it."
+   ],
+   "back": [
+    "You respawned? Cute."
+   ],
+   "beaten": [
+    "I watched the replay of last time. A lot."
    ]
   },
   "Order of the Eternal Light": {
@@ -2836,6 +4045,21 @@
    ],
    "win": [
     "Purified."
+   ],
+   "hit": [
+    "The Light does not miss."
+   ],
+   "fell": [
+    "{you} has been called home."
+   ],
+   "guard": [
+    "You pierced the ward. The Light is behind it."
+   ],
+   "back": [
+    "You were judged already. Do you appeal?"
+   ],
+   "beaten": [
+    "You bested me once. I gave thanks for the lesson."
    ]
   },
   "Reign of Torment": {
@@ -2851,6 +4075,21 @@
    ],
    "win": [
     "Scream for me."
+   ],
+   "hit": [
+    "Louder. The back rows can't hear."
+   ],
+   "fell": [
+    "{you} broke before you did. Interesting."
+   ],
+   "guard": [
+    "You opened my armour. Now I can feel it. Wonderful."
+   ],
+   "back": [
+    "You came back. They always learn to like it."
+   ],
+   "beaten": [
+    "You hurt me last time. I have missed it."
    ]
   },
   "Saltspire": {
@@ -2866,6 +4105,21 @@
    ],
    "win": [
     "Overboard."
+   ],
+   "hit": [
+    "That's a wave. There's a sea behind it."
+   ],
+   "fell": [
+    "{you} is lost with all hands."
+   ],
+   "guard": [
+    "Hull's breached! Man the pumps!"
+   ],
+   "back": [
+    "The tide washed you out. And in again."
+   ],
+   "beaten": [
+    "You sank me once. I float."
    ]
   },
   "Starweald": {
@@ -2881,6 +4135,21 @@
    ],
    "win": [
     "As the heavens wrote."
+   ],
+   "hit": [
+    "It was written there, above you."
+   ],
+   "fell": [
+    "A star has gone out. {you}, I think."
+   ],
+   "guard": [
+    "My ward is glass today. Mind the pieces."
+   ],
+   "back": [
+    "The stars showed me this twice. You lose twice."
+   ],
+   "beaten": [
+    "I've redrawn the sky since you beat me."
    ]
   },
   "The Ashfall Frontier": {
@@ -2896,6 +4165,21 @@
    ],
    "win": [
     "Somebody fetch the undertaker."
+   ],
+   "hit": [
+    "Right between the fence posts."
+   ],
+   "fell": [
+    "Somebody close {you}'s eyes."
+   ],
+   "guard": [
+    "You shot my hat off. That was my good hat."
+   ],
+   "back": [
+    "Thought I buried you out past the ridge."
+   ],
+   "beaten": [
+    "You got the drop on me once. Once."
    ]
   },
   "The Drake Clans": {
@@ -2911,6 +4195,21 @@
    ],
    "win": [
     "Scorched."
+   ],
+   "hit": [
+    "From above! It's always from above!"
+   ],
+   "fell": [
+    "{you} is burning. The clans saw it."
+   ],
+   "guard": [
+    "A scale's off! It'll grow back meaner!"
+   ],
+   "back": [
+    "You still smell of last time's smoke."
+   ],
+   "beaten": [
+    "You grounded me once. I've been flying angry since."
    ]
   },
   "The Final Revelation": {
@@ -2926,6 +4225,21 @@
    ],
    "win": [
     "It is finished."
+   ],
+   "hit": [
+    "The page turns."
+   ],
+   "fell": [
+    "{you}'s name is no longer written."
+   ],
+   "guard": [
+    "A crack in the last wall. How like the prophecy."
+   ],
+   "back": [
+    "You ended here once already."
+   ],
+   "beaten": [
+    "You were the one line I had not foreseen."
    ]
   },
   "The Forgotten One": {
@@ -2941,6 +4255,21 @@
    ],
    "win": [
     "Forgotten. Like the rest."
+   ],
+   "hit": [
+    "That one had your name on it."
+   ],
+   "fell": [
+    "{you}'s light just went off."
+   ],
+   "guard": [
+    "You found the soft spot. Took you long enough."
+   ],
+   "back": [
+    "You came back? People don't, usually."
+   ],
+   "beaten": [
+    "You remembered the way. I hoped you would. I hoped you wouldn't."
    ]
   },
   "The Gaslit Veil": {
@@ -2956,6 +4285,21 @@
    ],
    "win": [
     "Another portrait for the hall."
+   ],
+   "hit": [
+    "Something in the fog has teeth."
+   ],
+   "fell": [
+    "{you} is lying very still under the lamp."
+   ],
+   "guard": [
+    "You've torn my best coat."
+   ],
+   "back": [
+    "I read your obituary. It was generous."
+   ],
+   "beaten": [
+    "You left by the front door last time. Few do."
    ]
   },
   "The Gilded Necropolis": {
@@ -2971,6 +4315,21 @@
    ],
    "win": [
     "Entombed."
+   ],
+   "hit": [
+    "A curse was included with that."
+   ],
+   "fell": [
+    "A tomb has been set aside for {you}."
+   ],
+   "guard": [
+    "The gold peels. The stone does not."
+   ],
+   "back": [
+    "I had your tomb sealed. Who opened it?"
+   ],
+   "beaten": [
+    "You robbed me once. I counted what was left."
    ]
   },
   "The Hellbreak": {
@@ -2986,6 +4345,21 @@
    ],
    "win": [
     "Another hunter's soul."
+   ],
+   "hit": [
+    "That's going on your soul's bill."
+   ],
+   "fell": [
+    "{you}'s soul just changed hands."
+   ],
+   "guard": [
+    "You've cracked the skin. Now meet the rest of me."
+   ],
+   "back": [
+    "Your soul was still warm on my shelf."
+   ],
+   "beaten": [
+    "Last time you sent me down. I learned the way up."
    ]
   },
   "The Hollow Carnival": {
@@ -3001,6 +4375,21 @@
    ],
    "win": [
     "Thank you, thank you! Same time tomorrow!"
+   ],
+   "hit": [
+    "Oh, that got a laugh!"
+   ],
+   "fell": [
+    "{you} won't be back for act two!"
+   ],
+   "guard": [
+    "Somebody's torn the costume!"
+   ],
+   "back": [
+    "An encore! They want to see you lose again!"
+   ],
+   "beaten": [
+    "You walked out before the end last time. So rude."
    ]
   },
   "The Moonward Isles": {
@@ -3016,6 +4405,21 @@
    ],
    "win": [
     "Your blade was honest. Not fast."
+   ],
+   "hit": [
+    "The wind brought you that."
+   ],
+   "fell": [
+    "{you} has fallen with the blossom."
+   ],
+   "guard": [
+    "You found the gap in my stance. Well seen."
+   ],
+   "back": [
+    "We have bowed before. You did not rise."
+   ],
+   "beaten": [
+    "I have practised since you beat me. Every dawn."
    ]
   },
   "The Rift": {
@@ -3031,6 +4435,21 @@
    ],
    "win": [
     "Fall, and keep falling."
+   ],
+   "hit": [
+    "It goes all the way through."
+   ],
+   "fell": [
+    "{you} is on our side now."
+   ],
+   "guard": [
+    "The dark has a hole in it. More dark comes out."
+   ],
+   "back": [
+    "You climbed out? I shall have to dig deeper."
+   ],
+   "beaten": [
+    "You closed me once. Things open again."
    ]
   },
   "The Starfall": {
@@ -3046,6 +4465,21 @@
    ],
    "win": [
     "Specimen collected."
+   ],
+   "hit": [
+    "Impact recorded."
+   ],
+   "fell": [
+    "{you} is no longer transmitting."
+   ],
+   "guard": [
+    "Shell breached. The rest of us is inside."
+   ],
+   "back": [
+    "This specimen was marked 'finished'."
+   ],
+   "beaten": [
+    "You're the one the stars complained about."
    ]
   },
   "The Void War": {
@@ -3061,6 +4495,21 @@
    ],
    "win": [
     "Another name for the war memorial."
+   ],
+   "hit": [
+    "Direct hit. Next battery."
+   ],
+   "fell": [
+    "{you} is off the board. Push forward!"
+   ],
+   "guard": [
+    "Armour breach! Seal it! Keep firing!"
+   ],
+   "back": [
+    "We listed you as destroyed. Clerical error."
+   ],
+   "beaten": [
+    "You broke my front once. I've dug in since."
    ]
   },
   "The Worldspine": {
@@ -3076,6 +4525,21 @@
    ],
    "win": [
     "Crushed under stone."
+   ],
+   "hit": [
+    "That was a small rock."
+   ],
+   "fell": [
+    "{you} is under the scree."
+   ],
+   "guard": [
+    "A bit fell off. There's plenty of mountain."
+   ],
+   "back": [
+    "You bounced all the way down. And walked back up?"
+   ],
+   "beaten": [
+    "The mountain remembers where you hit it."
    ]
   },
   "Thornwild": {
@@ -3091,6 +4555,21 @@
    ],
    "win": [
     "Feed the roots."
+   ],
+   "hit": [
+    "The thorns went deep on that one."
+   ],
+   "fell": [
+    "The roots have taken {you}."
+   ],
+   "guard": [
+    "You've cut the bark. I've rings and rings to go."
+   ],
+   "back": [
+    "I grew moss over where you fell."
+   ],
+   "beaten": [
+    "You cut me down once. Look how I grew."
    ]
   },
   "Varrow Marches": {
@@ -3106,6 +4585,21 @@
    ],
    "win": [
     "Lost in the Marches."
+   ],
+   "hit": [
+    "That's how we say hello out here."
+   ],
+   "fell": [
+    "{you} won't be crossing."
+   ],
+   "guard": [
+    "You've broken my fence."
+   ],
+   "back": [
+    "You've your own milestone out there. Didn't you see it?"
+   ],
+   "beaten": [
+    "They still mark the spot where you beat me. I moved it."
    ]
   }
  },
@@ -3122,6 +4616,21 @@
   ],
   "win": [
    "Rest now."
+  ],
+  "hit": [
+   "You felt that. Good."
+  ],
+  "fell": [
+   "{you} has fallen. Will you?"
+  ],
+  "guard": [
+   "My guard...! You'll pay for that opening."
+  ],
+  "back": [
+   "You again. Did it not hurt enough the first time?"
+  ],
+  "beaten": [
+   "You beat me once. I have thought about it since."
   ]
  }
 }

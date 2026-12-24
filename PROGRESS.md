@@ -6149,3 +6149,12 @@ Every screen (238 set-ups) was photographed on PC, phone sideways and phone upri
 - Sideways phone, an enemy attack with a three-line prompt: the battle page was 617 px tall in 600. BattleScreen.pile_height left out the room round a deck's stack (DeckStack.ROOM), so your Ultimate did not shrink enough. tools/battle_fit_check.gd has the state "the enemy attacks" (run it with `heroics`).
 - MenuFx.pop asked a freed control what it is; GoldPour.pour and MenuFx.page_turns asked a page that was gone for its tree between two frames. Keep the tree in a variable before the first `await`, and check is_instance_valid before `is`.
 - The Codex index is built on a worker thread. A battle started meanwhile adds derived cards to db.cards, and walking that table on the other thread ended the whole game. Anything that reads the card database on a thread takes `db.snapshot()` first.
+
+## Written banter and boss taunts (2026-12-24, Thomas: "Can you try written one first")
+- Champions talk to each other. When a champion is played and another stands on the table, friends hail each other and enemies challenge: 238 exchanges between 226 pairs who know each other, and five lines for each of the 297 champions for everyone else. A line or a pair's words are heard once an adventure; after that the champion's own play line comes as before.
+- Your champion answers a boss when the battle opens. The boss that ends the road gets its challenge; a boss that is a champion yours knows shares words with it instead.
+- Bosses taunt: when one blow takes a fifth of your Nexus or more, when a champion of yours falls (by name) and when their guard breaks. Each once a battle, at most one a round, never over other talk. All 179 boss stops have lines of their own now (60 before).
+- Bosses remember: one that beat you greets you with it, one you beat does too (every other meeting, so their own opening line is heard as well). Profile key boss_meets, part of save transfer.
+- Bubbles show the speaker's face, are as wide as their words, stay on their own side of the table and step round units, cards, mana, dials and each other. The setting "Speech bubbles" turns all of it off.
+- Written only: no sound, no paid art. Lines sit in assets/dialogue/banter.json and boss_lines.json by champion and moment, so voices could be added to them later.
+- Code: src/ui/battle_talk.gd (moved out of battle_screen.gd), src/content/banter.gd; tests/suites/banter.gd, tests/test_banter_lines.py. Shots: banter_foes, banter_allies, banter_boss, banter_taunt.

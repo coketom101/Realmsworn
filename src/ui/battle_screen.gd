@@ -7,7 +7,6 @@ extends RefCounted
 const Main = preload("res://src/ui/main.gd")
 const Grudges = preload("res://src/adventure/grudges.gd")
 const Echoes = preload("res://src/adventure/echoes.gd")
-const Recruits = preload("res://src/adventure/recruits.gd")
 const Battlefield = preload("res://src/engine/battlefield.gd")
 const BattlefieldView = preload("res://src/ui/battlefield_view.gd")
 
@@ -79,6 +78,7 @@ const MissionUI = preload("res://src/ui/mission_ui.gd")
 const SmallLandsUI = preload("res://src/ui/small_lands_ui.gd")
 const LastStandUI = preload("res://src/ui/last_stand_ui.gd")
 const BountyUI = preload("res://src/ui/bounty_ui.gd")
+const BattleTalk = preload("res://src/ui/battle_talk.gd")
 const GiantUI = preload("res://src/ui/giant_ui.gd")
 const HeistUI = preload("res://src/ui/heist_ui.gd")
 const MonsterUI = preload("res://src/ui/monster_ui.gd")
@@ -851,7 +851,7 @@ func _build_overlays():
 		sv.add_child(ss)
 		var st = ui._add_label(ss, ui.state_text(), 12)
 		st.custom_minimum_size.x = 510
-	_speech_bubble(overlay)
+	talk_part()._speech_bubble(overlay)
 	if ui.game.phase == "over":
 		# the result over the table: a veil, a crest and VICTORY or DEFEAT across it (TableMoments.ResultScreen)
 		# over the whole screen, with the way on as its own buttons (Thomas, 0.40: the old one covered only the table)
@@ -878,141 +878,12 @@ func _build_overlays():
 			banner.set_meta("tween", t)   # the finishing blow (battle_juice.gd) holds it back until it has played
 		ui.result_banner = banner
 
-# Bosses that talk (2026-12-08): a boss stop's enemy says a line when the battle opens (after the mulligan), when
-# its Nexus first falls to half and when the battle ends. A resumed battle does not repeat what was already said.
-func _boss_setup():
-	ui.battle_boss = ""
-	ui.boss_region = ""
-	ui.boss_said = {}
-	ui.boss_bubble = {}
-	ui.hero_bubble = {}
-	var node = ui.run.current_node() if ui.run != null else null
-	var grudge = node != null and (node.has("grudge") or node.has("echo"))   # grudge foes and Echoes talk too
-	if node == null or (str(node.get("type", "")) != "boss" and not grudge and not node.get("rival", false)) or ui.run.state.has("guided"):
-		return
-	ui.battle_boss = ui.battle_name
-	ui.boss_region = str(ui.run.adventure().get("region", ""))
-	if ui.boss_region == "":
-		ui.boss_region = ui._battle_region()
-	if not ui.run.state["combat"].get("history", []).is_empty():
-		ui.boss_said["intro"] = true
-	if ui.game.players[ui.FOE].get("half_fired", false):
-		ui.boss_said["phase"] = true
-
-func _after_intro():
-	ui.intro_node = null
-	if ui.screen == "combat" and ui.game != null and boss_moment() == "intro" and not ui.boss_said.has("intro"):
-		_refresh.call_deferred()
-
-# The moment the boss speaks for now ("" none): the latest of intro, phase and the result.
-func boss_moment() -> String:
-	if ui.battle_boss == "" or ui.watching or ui.game == null or ui.profile == null:
-		return ""
-	if not bool(Main.SettingsModel.value(ui.profile.get("settings", {}), "speech_bubbles")):
-		return ""
-	if ui.game.phase == "over":
-		return "defeat" if ui.game.winner == ui.ME else ("win" if ui.game.winner == ui.FOE else "")
-	if ui.game.phase == "mulligan":
-		return ""
-	return "phase" if ui.game.players[ui.FOE].get("half_fired", false) else "intro"
-
-func _speech_bubble(overlay):
-	var now = Time.get_ticks_msec()
-	var m = boss_moment()
-	var waiting = m == "intro" and ui.intro_node != null and is_instance_valid(ui.intro_node) and ui.intro_node.is_inside_tree()
-	if waiting:   # the VS intro is still up: the boss speaks once it has gone
-		if not ui.intro_node.tree_exited.is_connected(_after_intro):
-			ui.intro_node.tree_exited.connect(_after_intro, ui.CONNECT_ONE_SHOT)
-	elif m != "" and not ui.boss_said.has(m):
-		ui.boss_said[m] = true
-		var line = _grudge_line(m)
-		if line == "":
-			line = Main.BossLines.pick(ui.battle_boss, ui.boss_region, m, ui.seed_used)
-		if line != "":
-			ui.boss_bubble = {"text": line, "until": now + Main.BUBBLE_MS, "new": true, "who": ui.battle_boss}
-	_hero_speech(now)
-	if _my_choice():
-		return   # you are picking a card: nobody talks over it
-	_show_bubble(overlay, ui.boss_bubble, ui.FOE, now)
-	if ui.game == null or ui.game.winner == -1:   # the result panel is up: your champion's play line would sit under it (UX round 1)
-		_show_bubble(overlay, ui.hero_bubble, ui.ME, now)
-
-# A grudge foe's line for the moment: it remembers the champion and the power it took ("" at other stops).
-func _grudge_line(moment) -> String:
-	if ui.run != null and str(ui.run.state.get("node", "")) == Main.RoadRival.ID:   # so does the road rival (src/adventure/road_rival.gd)
-		return Main.RoadRival.line(ui.run, moment, ui.seed_used)
-	if not BountyUI.in_battle(ui).is_empty():   # a hunted monster growls (src/progression/bounties.gd)
-		return Main.Bounties.speech(ui.run, ui.run.current_node(), moment)
-	if not _echo().is_empty():
-		return Echoes.line(ui.db, _echo(), moment, str(ui.run.state.get("champion_id", "")), ui.seed_used)
-	var held = _grudge()
-	if held.is_empty():
-		return ""
-	return Grudges.line(ui.db, held, moment, str(ui.run.state.get("champion_id", "")), ui.seed_used)
-
-# Your champion speaks (2026-12-08, Thomas): a line when you play its card and when it levels up, read from the
-# battle's fx (new entries only: a resumed or rebuilt battle stays quiet about what already happened).
-func _hero_speech(now):
-	if ui.game == null:
-		return
-	if not is_same(ui.hero_game, ui.game):
-		ui.hero_game = ui.game
-		ui.hero_fx_seen = ui.game.fx.size()
-		return
-	var fresh = ui.game.fx.slice(ui.hero_fx_seen)
-	ui.hero_fx_seen = ui.game.fx.size()
-	if ui.watching or ui.profile == null or not bool(Main.SettingsModel.value(ui.profile.get("settings", {}), "speech_bubbles")):
-		return
-	for e in fresh:
-		if not (e is Dictionary) or int(e.get("p", -1)) != ui.ME:
-			continue
-		var t = str(e.get("t", ""))
-		if t != "play" and t != "level_up":
-			continue
-		var card = str(e.get("card", ""))
-		if t == "play" and Recruits.is_recruit_card(card):   # an elite that joined you (src/adventure/recruits.gd)
-			ui.hero_bubble = {"text": Recruits.line(Recruits.CALLS, card + str(ui.seed_used)), "until": now + Main.BUBBLE_MS, "new": true,
-				"who": str(ui.db.cards.get(Main.CardDB.strip_mods(card), {}).get("name", ""))}
-			continue
-		var info = Main.ChampionLines.entry(ui.db, card)
-		if info.is_empty():
-			continue
-		var final_form = t == "level_up" and Main.CardDB.level_forms(ui.db.cards.get(Main.CardDB.base_of(card), {})).is_empty()
-		var line = Main.ChampionLines.line(ui.db, card, "play" if t == "play" else "level", final_form)
-		if line != "":
-			ui.hero_bubble = {"text": line, "until": now + Main.BUBBLE_MS, "new": true, "who": str(info.get("name", ""))}
-
-# One speaker's bubble beside its side's Nexus, rebuilt on every redraw with the time it has left.
-func _show_bubble(overlay, bubble: Dictionary, side: int, now):
-	if bubble.is_empty() or now >= int(bubble["until"]):
-		return
-	var b = Main.SpeechBubble.new().setup(str(bubble.get("who", "")), str(bubble["text"]), false,
-		float(int(bubble["until"]) - now) / 1000.0, bool(bubble["new"]) and ui.effects_level() != "off")
-	b.name = "SpeechBubble" if side == ui.FOE else "HeroBubble"
-	bubble["new"] = false
-	b.position = Vector2(110, 290 if side == ui.FOE else 400)   # beside the Nexus; follow() keeps it there once laid out
-	var orb = ui.nexus_widgets[side] if ui.nexus_widgets.size() > side else null
-	if orb != null and is_instance_valid(orb):
-		b.follow(orb)
-		for w in ui.unit_widgets.values():   # the slot a unit stands in, which stays put while the unit lands or lunges
-			b.avoid.append(w.get_parent() if w.get_parent() is Control else w)
-		b.avoid.append_array(ui.hand_widgets)
-		for row in ui.lane_rows:   # the lane's hint and its Attack with all button
-			b.avoid.append_array(row.get_children().filter(func(c): return c is Label or c is Button))
-		if ui.table_parts.has("line"):
-			b.avoid.append(ui.table_parts["line"].round_rect)
-		b.avoid.append_array([ui.monster_widget, ui.mission_widget, ui.pass_ring_widget, ui.prompt_label])
-		b.avoid.append_array(ui.ult_widgets)
-		if ui.giant_widgets.has("row"):   # the row itself is as big as the screen
-			b.avoid.append_array(ui.giant_widgets["row"].plates)
-		var bar = ui.battle_bar
-		if bar != null and is_instance_valid(bar):
-			b.avoid.append_array(bar.find_children("*", "Button", true, false))
-		for pile in ui.deck_piles:
-			if pile != null and is_instance_valid(pile):
-				b.avoid.append(pile.get_parent())
-		b.panel = ui.hero_widgets[side] if ui.hero_widgets.size() > side else null
-	overlay.add_child(b)
+# Who says what in battle: bosses, your champion, champions among themselves.
+var talk = null
+func talk_part():
+	if talk == null:
+		talk = BattleTalk.new(ui, self)
+	return talk
 
 # Your Nexus is low: the screen edges glow red, beating like a heart (still with reduced effects; none when off).
 func _danger_edges():

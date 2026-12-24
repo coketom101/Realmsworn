@@ -1,13 +1,15 @@
 """Builds assets/dialogue/boss_lines.json: what each boss says in its speech bubble (written lines, no audio).
 
-Lines live in tools/boss_lines_data.py (BOSSES by stop name, SETS by region or set, DEFAULT). This script walks every
+Lines live in tools/boss_lines_data.py (BOSSES by stop name, SETS by region or set, DEFAULT) and, since 2026-12-24, in
+tools/boss_taunts_data.py (OWN: more bosses with lines of their own; what bosses say in the middle of a fight and when
+you meet again). This script walks every
 boss stop of every bundled adventure, finds its region (the adventure's own region, else the region most of the
 enemy's cards print) and writes the resolved lines per stop name, so the game only has to look a name up. Stops the
 game meets that are not in the file (studio adventures, custom packs) fall back on the region pools and DEFAULT, which
 are written too. src/content/boss_lines.gd reads the file.
 
     python tools/boss_lines.py           # write the file
-    python tools/boss_lines.py --check   # fail if the file is stale or a BOSSES entry names no boss stop
+    python tools/boss_lines.py --check   # fail if the file is stale a boss lacks a line or an entry names no boss stop
 """
 import collections
 import glob
@@ -18,9 +20,36 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import boss_lines_data as data  # noqa: E402
+import boss_taunts_data as taunts  # noqa: E402
 
 OUT = os.path.join(ROOT, "assets", "dialogue", "boss_lines.json")
 MOMENTS = ["intro", "phase", "defeat", "win"]
+TAUNTS = ["hit", "fell"]                       # in the middle of a fight
+SHARED = TAUNTS + ["guard", "back", "beaten"]  # what a region's pool holds on top of MOMENTS
+MAX = 90
+
+
+def bosses():
+    """Every boss with lines of its own: {name: {moment: [lines]}}."""
+    out = {name: dict(lines) for name, lines in data.BOSSES.items()}
+    for name, (intro, intro2, phase, defeat, win, hit, fell) in taunts.rows(taunts.OWN, 7).items():
+        out[name] = {"intro": [intro, intro2], "phase": [phase], "defeat": [defeat], "win": [win], "hit": [hit], "fell": [fell]}
+    for name, (hit, fell) in taunts.rows(taunts.TAUNTS, 2).items():
+        out.setdefault(name, {}).update({"hit": [hit], "fell": [fell]})
+    return out
+
+
+def pools():
+    """The pool of every region or set, "DEFAULT" included."""
+    out = {name: {m: list(lines.get(m, data.DEFAULT[m])) for m in MOMENTS}
+           for name, lines in list(data.SETS.items()) + [("DEFAULT", data.DEFAULT)]}
+    for name, cells in taunts.rows(taunts.SETS, 5).items():
+        out.setdefault(name, {}).update({m: [line] for m, line in zip(SHARED, cells)})
+    return out
+
+
+BOSSES = bosses()
+POOLS = pools()
 
 
 def _files(kind):
@@ -60,11 +89,9 @@ def _enemy_region(enemy, cards, decks):
 
 def lines_for(name, region):
     """The lines for one boss stop: its own (by full name, then short name), else its region's pool, else DEFAULT."""
-    own = data.BOSSES.get(name) or data.BOSSES.get(short_name(name))
-    if own:
-        return {m: list(own.get(m, data.DEFAULT[m])) for m in MOMENTS}
-    pool = data.SETS.get(region, data.DEFAULT)
-    return {m: [line.replace("{name}", short_name(name)) for line in pool.get(m, data.DEFAULT[m])] for m in MOMENTS}
+    pool = POOLS.get(region, POOLS["DEFAULT"])
+    own = BOSSES.get(name) or BOSSES.get(short_name(name)) or {}
+    return {m: [line.replace("{name}", short_name(name)) for line in own.get(m, pool[m])] for m in MOMENTS + TAUNTS}
 
 
 def build():
@@ -85,26 +112,29 @@ def build():
             regions[name] = region
             stops[name] = lines_for(name, region)
     out = {"schema_version": 1, "stops": dict(sorted(stops.items())),
-           "sets": {k: {m: list(v.get(m, data.DEFAULT[m])) for m in MOMENTS} for k, v in sorted(data.SETS.items())},
-           "default": {m: list(data.DEFAULT[m]) for m in MOMENTS}}
+           "sets": {k: v for k, v in sorted(POOLS.items()) if k != "DEFAULT"},
+           "default": POOLS["DEFAULT"]}
     return out, regions
 
 
 def problems(out):
     found = []
     names = set(out["stops"]) | {short_name(n) for n in out["stops"]}
-    for key in data.BOSSES:
+    for key in BOSSES:
         if key not in names:
-            found.append("BOSSES names no boss stop: %s" % key)
-    for group in [data.BOSSES, data.SETS, {"DEFAULT": data.DEFAULT}]:
-        for key, entry in group.items():
-            for m in MOMENTS:
-                for line in entry.get(m, []):
-                    if len(line) > 90:
-                        found.append("%s %s line over 90 characters: %s" % (key, m, line))
-    for m in MOMENTS:
-        if not data.DEFAULT.get(m):
-            found.append("DEFAULT has no %s line" % m)
+            found.append("lines for a boss that is no boss stop: %s" % key)
+        for m in MOMENTS + TAUNTS:
+            if not BOSSES[key].get(m):
+                found.append("%s has no %s line" % (key, m))
+    for key, pool in POOLS.items():
+        for m in MOMENTS + SHARED:
+            if not pool.get(m):
+                found.append("the pool %s has no %s line" % (key, m))
+    for key, entry in list(BOSSES.items()) + list(POOLS.items()):
+        for m, lines in entry.items():
+            for line in lines:
+                if len(line) > MAX:
+                    found.append("%s %s line over %d characters: %s" % (key, m, MAX, line))
     return found
 
 
@@ -125,9 +155,9 @@ def main():
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as fh:
         fh.write(text(out))
-    own = sum(1 for n in out["stops"] if n in data.BOSSES or short_name(n) in data.BOSSES)
+    own = sum(1 for n in out["stops"] if n in BOSSES or short_name(n) in BOSSES)
     pooled = collections.Counter(regions[n] or "(default)" for n in out["stops"]
-                                 if not (n in data.BOSSES or short_name(n) in data.BOSSES))
+                                 if not (n in BOSSES or short_name(n) in BOSSES))
     print("%d boss stops: %d with their own lines, the rest from pools %s" % (len(out["stops"]), own, dict(pooled)))
     for f in found:
         print("PROBLEM", f)

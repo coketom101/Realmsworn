@@ -45,7 +45,6 @@ const CardText = preload("res://src/ui/card_text.gd")
 const KeyBindings = preload("res://src/ui/key_bindings.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const HudWidgets = preload("res://src/ui/hud_widgets.gd")
-const BossLines = preload("res://src/content/boss_lines.gd")
 const Grudges = preload("res://src/adventure/grudges.gd")
 const Echoes = preload("res://src/adventure/echoes.gd")
 const Bounties = preload("res://src/progression/bounties.gd")
@@ -256,11 +255,11 @@ var battle_night = ""     # a battle at night: its effect's id, or "night" (src/
 var battle_portent = ""   # this battle's portent, a rule both sides play under (src/adventure/portents.gd), "" when none
 var battle_boss = ""      # the boss's name when this battle is a boss stop: it talks in a speech bubble (BossLines)
 var boss_region = ""      # its adventure's region, for bosses without lines of their own
-var boss_said = {}        # moments (intro/phase/defeat/win) already said this battle
-var boss_bubble = {}      # the line on screen: {text, until (msec), new}
+var boss_said = {}        # moments (intro/phase/defeat/win, and its taunts) already said this battle
+var boss_bubble = {}      # the enemy side's line on screen: {text, who, art, from, until (msec), new, next: the line after it}
 var intro_node = null     # the VS intro while it plays (a boss waits for it to leave before it speaks)
 const BUBBLE_MS = 4500
-var hero_bubble = {}      # your champion's line on screen (played, levelled up): {text, until, new, who}
+var hero_bubble = {}      # your side's line on screen, the same way (src/ui/battle_talk.gd)
 var hero_game = null      # the battle hero_fx_seen counts in
 var hero_fx_seen = 0
 
@@ -1129,6 +1128,7 @@ func _on_battle_done():
 	if game.mission.get("state", "") == "won" and typeof(run.state.get("combat")) == TYPE_DICTIONARY:
 		run.state["combat"]["mission_gold"] = int(game.mission.get("gold", 0))   # src/adventure/missions.gd
 		run.state["combat"]["mission_kind"] = str(game.mission["kind"])
+	_screen_part().talk_part().remember_boss()   # it knows you the next time you meet
 	run.finish_combat(game.winner, game.base_nexus(ME), game.players[ME]["persist"], flawless)
 	var spoils = RelicForge.words(run.state.get("forge_drop", {}))   # a boss's materials (src/progression/relic_forge.gd)
 	run.state.erase("forge_drop")
@@ -3613,13 +3613,13 @@ static func fit_parts(parts, font, size, width) -> String:
 	return load("res://src/ui/battle_screen.gd").fit_parts(parts, font, size, width)
 
 func _boss_setup():
-	return _screen_part()._boss_setup()
+	return _screen_part().talk_part()._boss_setup()
 
 func _speech_bubble(overlay):
-	return _screen_part()._speech_bubble(overlay)
+	return _screen_part().talk_part()._speech_bubble(overlay)
 
 func _hero_speech(now):
-	return _screen_part()._hero_speech(now)
+	return _screen_part().talk_part()._hero_speech(now)
 
 func _my_choice():
 	return _screen_part()._my_choice()

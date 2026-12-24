@@ -6128,3 +6128,10 @@ Every screen (238 set-ups) was photographed on PC, phone sideways and phone upri
 - Living map: grounds are lit up to a set lightness (MapLand.lift_of; most were nearly black), and the map goes on behind its notes up to the run bar, so no stop is cut in half on open land (MapPan.show_over). The notes' chips are solid.
 - Cost on the phone renderer in the cloud (median ms, before and after): map 56.0 and 54.9, with the Hunter 62.9 and 60.2, stronghold 47.2 and 44.1, battle with Ultimates 66.4 and 56.0: no slower. Not seen on a real phone yet.
 - tools/timing_check.gd knows the device's delay and has a "too late" play; 1200x540 phone is the same layout as 2400x1080 at a quarter of the drawing. Tests tests/suites/phone_polish.gd and perfect_timing.gd.
+
+## Attack controls (2026-12-24)
+- Thomas, on 3.0.1: a buff spell cast while an attack was lined up sent everyone home again. True for every spell, unit and equipment (main._do threw the line-up away after each move). Now the attack, its challenges, its lanes and lined-up blocks stay; only what can no longer happen drops out (a recalled or stunned unit, a challenged enemy that left, a new round). CANCEL on a picked spell and taking a move back keep it too.
+- Everyone at once: swipe up on the empty table around your units and all of them go into the lane, or sweep one unit sideways over the others to pick them up. The empty lane dragged down brings them home. "Attack with all" stays.
+- Then the enemies: drag one onto your Challenger (or a Vulnerable enemy onto any attacker). Enemies that can be chosen glow after the attack is lined up; dragging across changes them over, dragging back up lets go. Tapping works as before.
+- Code: src/ui/attack_plan.gd; tests/suites/attack_plan.gd; tools/drag_check.gd does all of it with real mouse and finger events.
+- Not yet tried on a real phone.

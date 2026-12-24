@@ -101,7 +101,8 @@ static func chip(host, row, name: String, words: String, id: String, tip: String
 	b.icon = null
 	for st in ["normal", "pressed", "hover", "hover_pressed"]:
 		var sb = b.get_theme_stylebox(st).duplicate()
-		sb.bg_color = Color(tone, (0.42 if strong else 0.2) + (0.12 if st.begins_with("hover") else 0.0))
+		# the tone on dark ink, nearly solid: the map goes on behind these chips
+		sb.bg_color = Color(Color(0.04, 0.05, 0.11).lerp(tone, (0.42 if strong else 0.2) + (0.12 if st.begins_with("hover") else 0.0)), 0.94)
 		sb.border_color = Color(tone, 0.9 if strong else 0.45)
 		sb.set_border_width_all(1)
 		b.add_theme_stylebox_override(st, sb)

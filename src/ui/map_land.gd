@@ -39,6 +39,8 @@ const SINK = 46.0               # the far country's foot goes on this far under 
 const DRIFT = 0.55              # how fast the far country moves, at most, beside the road
 const VEIL = 0.62               # how thick the night lies over it
 const NIGHT = Color(0.72, 0.8, 1.0)
+const GROUND_LIGHT = 56.0 / 255.0   # how light a ground is at least on average, as far as LIFT_MAX goes: the grounds are cut
+const LIFT_MAX = 1.6                # from dark paintings, and on a phone in daylight most of them were nearly black
 const DARK = Color(0.74, 0.62, 0.98)
 const FADE = 0.35
 
@@ -68,6 +70,17 @@ static func land_of(region: String, key := 0) -> String:
 		if kind != "" and Weather.kind_of(slug.replace("_", " ")) == kind:
 			return slug
 	return base[absi(key) % base.size()] if table().has(base[0]) else ""
+
+# How much a ground picture is lit up (1 = as painted).
+static func lift_of(img: Image) -> float:
+	var small = img.duplicate()
+	small.resize(8, 8, Image.INTERPOLATE_TRILINEAR)
+	var sum = 0.0
+	for x in range(8):
+		for y in range(8):
+			var c = small.get_pixel(x, y)
+			sum += 0.299 * c.r + 0.587 * c.g + 0.114 * c.b
+	return clampf(GROUND_LIGHT / maxf(0.01, sum / 64.0), 1.0, LIFT_MAX)
 
 static func picture(slug: String, part: String) -> String:
 	return ArtFolder.find("map_land", "%s_%s" % [slug, part])
@@ -271,6 +284,8 @@ class Land extends Control:
 				var img = ArtFolder.load_image(files[part])
 				if img != null:
 					img.generate_mipmaps()   # the map is mostly seen smaller than these are
+				if part == "ground" and img != null:
+					job["lift"] = Host.lift_of(img)
 				job[part] = img)
 		set_process(true)
 
@@ -280,7 +295,7 @@ class Land extends Control:
 		set_process(false)
 		WorkerThreadPool.wait_for_task_completion(_task)
 		_task = -1
-		var got = {"slug": _job["slug"]}
+		var got = {"slug": _job["slug"], "lift": _job.get("lift", 1.0)}
 		for part in ["far", "ground", "things"]:
 			if _job.get(part) == null:
 				return   # a broken file: the plain map stays
@@ -327,7 +342,8 @@ class Land extends Control:
 		ground.tex = _loaded["ground"]
 		ground.mist = colours["mist"]
 		ground.wide = Vector2(-Host.BEYOND * 3.0, info["extent"].x + Host.BEYOND * 3.0)
-		ground.modulate = tint
+		var lift = float(_loaded.get("lift", 1.0))
+		ground.modulate = tint * Color(lift, lift, lift)
 		stage.add_child(ground)
 		var axis = 1 if info["dir"] == "up" else 0
 		var roads = Roads.new()

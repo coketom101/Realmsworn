@@ -266,6 +266,14 @@ func _lay_land(pan, view, nodes, centers, extent, dir, fog, night_sky):
 	if land == null:
 		return
 	view.on_land = true
+	var lines = pan.get_parent().get_parent().get_parent().get_node_or_null("MapLines")
+	if lines != null:   # the land has no edge under the notes: the map goes on behind them, up to the run bar
+		lines.z_index = 9   # over the stops, the roads and what walks there
+		var fit = func(): pan.show_over = maxf(0.0, pan.global_position.y - lines.global_position.y + 11.0) / maxf(0.01, pan.get_global_transform().get_scale().y)
+		pan.open_page(11.0)
+		pan.resized.connect(fit)
+		lines.resized.connect(fit)
+		fit.call_deferred()
 	land.sky = night_sky
 	if land.built() and night_sky != null:
 		land.take_sky()

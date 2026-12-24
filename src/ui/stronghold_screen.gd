@@ -23,6 +23,7 @@ var ui
 var menus
 var room = ""
 var back_to = null
+var just_built = false   # this page is the one after BUILD: the new level tells its story
 var fresh = {}   # {room, from}: the room just built, for the painting's next picture
 
 func _init(main_ui, menu_screens):
@@ -54,6 +55,7 @@ func show(which = ""):
 	keep.chosen = room
 	keep.fresh = fresh
 	keep.moving = ui.effects_level() != "off" and not UITheme.reduced_motion
+	just_built = fresh.get("room", "") == room
 	fresh = {}
 	if menus.upright_pages():
 		var scroll = ScrollContainer.new()
@@ -90,6 +92,13 @@ func show(which = ""):
 		frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		frame.custom_minimum_size.x = PANEL_W
 		frame.clip_contents = true
+		var pic = TripsScreen.TripPicture.new()
+		pic.art_file = ArtFolder.find("stronghold", room)
+		if UITheme.phone_pages:   # a low screen scrolls through the levels: which room they belong to stays in view
+			pic.name = "RoomName"
+			pic.title = Stronghold.room(room)["name"]
+			pic.custom_minimum_size = Vector2(0, 74)
+			box.add_child(pic)
 		var scroll = ScrollContainer.new()
 		scroll.name = "RoomScroll"
 		scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -99,10 +108,9 @@ func show(which = ""):
 		v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		v.add_theme_constant_override("separation", 10)
 		scroll.add_child(v)
-		var pic = TripsScreen.TripPicture.new()
-		pic.art_file = ArtFolder.find("stronghold", room)
-		pic.custom_minimum_size = Vector2(0, 92 if UITheme.phone_pages else 150)
-		v.add_child(pic)
+		if not UITheme.phone_pages:
+			pic.custom_minimum_size = Vector2(0, 150)
+			v.add_child(pic)
 		var pad = _pad(v, 14, 0)
 		_room_words(pad, scroll)
 		_build_button(_pad(box, 12, 12))
@@ -138,9 +146,10 @@ func _earn_text() -> String:
 func _room_words(v, scroll = null):
 	var r = Stronghold.room(room)
 	var at = Stronghold.level(ui.profile, room)
-	var h = _word(v, r["name"], 24)
-	UITheme.heading(h, 24, UITheme.GOLD_BRIGHT, 2, 700)
-	h.name = "RoomName"
+	if scroll == null or not UITheme.phone_pages:   # (else it is on the picture above the list)
+		var h = _word(v, r["name"], 24)
+		UITheme.heading(h, 24, UITheme.GOLD_BRIGHT, 2, 700)
+		h.name = "RoomName"
 	_text(v, r["line"], 14, UITheme.DIM)
 	for i in range(r["levels"].size()):
 		var row = _level_row(v, r["levels"][i], i + 1, at)
@@ -149,7 +158,9 @@ func _room_words(v, scroll = null):
 	if at < Stronghold.MAX_LEVEL:
 		_text(v, _earn_text(), 13, UITheme.DIM)
 
-# One level: the newest shows its little story, the next one stands out, the rest wait.
+# One level: the newest shows its little story, the next one stands out, the rest wait. On a phone what you have built
+# takes one line each, its story a tap away, so the level to build and its price are what you see; the story is told
+# in the list only right after building.
 func _level_row(v, l, n, at) -> Control:
 	var built = n <= at
 	var next = n == at + 1
@@ -170,9 +181,17 @@ func _level_row(v, l, n, at) -> Control:
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	col.add_theme_constant_override("separation", 1)
 	row.add_child(col)
-	_text(col, l["name"], 13, WARM if built or next else UITheme.DIM)
-	_text(col, l["text"], 15, UITheme.TEXT if built or next else Color(UITheme.TEXT, 0.62))
-	if n == at:
+	var short = UITheme.phone_pages and built and not (n == at and just_built)
+	if short:
+		sb.set_content_margin_all(6)
+		sb.content_margin_left = 9
+	else:
+		_text(col, l["name"], 13, WARM if built or next else UITheme.DIM)
+	_text(col, l["text"], 14 if short else 15, UITheme.TEXT if built or next else Color(UITheme.TEXT, 0.62))
+	if short:
+		p.tooltip_text = "%s. %s" % [l["name"], l["story"]]
+		p.set_meta("tap_tip", true)
+	elif n == at:
 		_text(col, l["story"], 13, UITheme.DIM).name = "LevelStory"
 	elif built:
 		p.tooltip_text = l["story"]
@@ -208,6 +227,8 @@ func build():
 	fresh = {"room": room, "from": from}
 	show()
 	MenuFx.treasure(ui, ["Room_" + room], from + 1)
+	if ui.toasts != null:   # what it gave you, wherever the list stands
+		ui.toasts.say("%s, level %d: %s" % [Stronghold.room(room)["name"], from + 1, l["text"]])
 	if Stronghold.levels(ui.profile) == Stronghold.MAX_LEVEL * Stronghold.rooms().size():
 		_tell("THE KEEP STANDS", Stronghold.data()["grand"], "GOOD", "grand")
 
@@ -374,7 +395,7 @@ class Plaque extends Button:
 		set_meta("compact", true)
 		tooltip_text = "%s: level %d of 5%s" % [r["name"], level, ". There is enough stone to build." if ready_now else ""]
 		var f = _font()
-		custom_minimum_size = Vector2(max(96.0, f.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, _fs()).x + 28.0), 52.0 if UITheme.touch else 44.0)
+		custom_minimum_size = Vector2(max(96.0, f.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, _fs()).x + 28.0), 64.0 if UITheme.touch else 44.0)
 		for s in [mouse_entered, mouse_exited]:
 			s.connect(queue_redraw)
 
@@ -414,6 +435,7 @@ class Purse extends PanelContainer:
 		sb.content_margin_right = 14
 		add_theme_stylebox_override("panel", sb)
 		tooltip_text = tip
+		set_meta("tap_tip", true)
 		var row = HBoxContainer.new()
 		row.add_theme_constant_override("separation", 8)
 		row.mouse_filter = Control.MOUSE_FILTER_IGNORE

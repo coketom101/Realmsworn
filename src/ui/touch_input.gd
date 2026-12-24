@@ -206,13 +206,17 @@ func _input(event):
 			_held = 0.0
 			set_process(true)
 		else:
+			var was_down = _down
 			_down = false
 			drop_ring()
 			set_process(false)
 			if _armed:
 				release_long_press(event.position)
-			elif tap_up.is_valid():
-				tap_up.call()   # main: a plain tap leaves no hover card behind outside battles
+			else:
+				if was_down:
+					tap_tip(control_at(get_tree().root, event.position), event.position)
+				if tap_up.is_valid():
+					tap_up.call()   # main: a plain tap leaves no hover card behind outside battles
 	elif event is InputEventScreenDrag and event.index == 0 and (_down or _armed):
 		if event.position.distance_to(_start) > MOVE_SLOP:
 			_down = false
@@ -452,6 +456,15 @@ func long_press(c, pos = Vector2.ZERO) -> Variant:
 	if str(target.tooltip_text) != "":
 		show_tip(target.tooltip_text, pos)
 	return target
+
+# A plain tap on something that is only there to be read (meta "tap_tip": the battle's rule chips, a boss's guard, your
+# chain, the stone you hold) shows its words at once, until the next touch. Returns true when it did.
+func tap_tip(c, pos) -> bool:
+	var target = hover_target(c)
+	if target == null or not target.has_meta("tap_tip") or str(target.tooltip_text) == "":
+		return false
+	show_tip(target.tooltip_text, pos)
+	return true
 
 # The control a long-press should "hover": `c` or its nearest ancestor with a tooltip or hover handler.
 static func hover_target(c) -> Variant:

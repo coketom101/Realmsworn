@@ -376,6 +376,7 @@ static func battle_chip(ui, bar) -> Variant:
 	b.tooltip_text = text
 	b.mouse_entered.connect(ui._on_inspect.bind(text))
 	b.pressed.connect(ui._on_inspect.bind(text))
+	b.set_meta("tap_tip", true)
 	bar.add_child(b)
 	return b
 

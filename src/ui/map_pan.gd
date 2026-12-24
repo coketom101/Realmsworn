@@ -35,7 +35,28 @@ var _glide = null
 var _above = null           # [map point, room] while show_above holds the view
 var foot_cover = 0.0        # the view's foot covered by the map's own HUD (upright: the champion chip); home centres above it
 var _at_home = false        # the view sits where focus_on(home) put it: a resize (the page settling) re-centres it
+var show_over = 0.0:        # how far above its window the map still shows (behind the notes over it): only drawn there, a
+	set(v):                 # press there is not the map's. Without it a stop's name is cut in half on open land.
+		show_over = v
+		queue_redraw()
 var tail = 0.0              # extra room to move the map up, for a sheet covering the view's foot (upright stop preview)
+
+# (A control that clips is cut to its drawing box, which Godot sets to its size just before this.)
+func _draw():
+	if show_over > 0.0:
+		_cut_at(self, show_over)
+
+static func _cut_at(c: Control, over: float):
+	RenderingServer.canvas_item_set_custom_rect(c.get_canvas_item(), true, Rect2(0, -over, c.size.x, c.size.y + over))
+
+# ... and the scrolling page the map sits in may show this much above itself (the gap under the run bar).
+func open_page(over: float):
+	var p = get_parent()
+	while p != null and not p is ScrollContainer:
+		p = p.get_parent()
+	if p != null:
+		p.draw.connect(func(): _cut_at(p, over))
+		p.queue_redraw()
 
 func _init():
 	clip_contents = true

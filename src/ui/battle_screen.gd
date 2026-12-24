@@ -28,6 +28,7 @@ func _effect_chip(bar) -> Variant:
 	chip.tooltip_text = text
 	chip.mouse_entered.connect(ui._on_inspect.bind(text))
 	chip.pressed.connect(ui._on_inspect.bind(text))
+	chip.set_meta("tap_tip", true)
 	chip.name = "EffectChip"
 	chip.set_meta("ref_source", ui.battle_effect)   # the cards and keywords it names beside it (ref_peek.gd)
 	bar.add_child(chip)
@@ -64,7 +65,8 @@ func _build_left(box):
 		mine.custom_minimum_size.y = clampf(room_mine, HERO_PHONE_H, foe_h)
 
 const PHONE_BAR_H = 44.0       # the same on a sideways phone
-const ULT_LEAST = 60.0         # the least your Ultimate's button shrinks to there
+const PILE_H = 66.0            # a deck's stack of cards
+const ULT_LEAST = 64.0         # the least your Ultimate's button shrinks to there
 const HERO_MAX_H = 300.0
 const GUARD_Y = 33.0           # the guard bar, just under the name plate
 const BAR_H = 48.0             # the top bar and the gap under it
@@ -143,6 +145,7 @@ func _grudge_title(h, wide):
 	band.tooltip_text = Grudges.brief(ui.db, held)
 	band.mouse_filter = Control.MOUSE_FILTER_PASS
 	band.mouse_entered.connect(ui._on_inspect.bind(band.tooltip_text))
+	band.set_meta("tap_tip", true)
 
 # A boss's guard (src/engine/boss_guard.gd): its pips under the name plate, cracks over the painting while it is broken.
 func _guard(h, side, wide):
@@ -161,6 +164,7 @@ func _guard(h, side, wide):
 	var text = GuardUI.words(ui.game, side)
 	bar.tooltip_text = text
 	bar.mouse_entered.connect(ui._on_inspect.bind(text))
+	bar.set_meta("tap_tip", true)
 	bar.gui_input.connect(func(e):
 		if e is InputEventMouseButton and e.pressed:
 			ui._on_inspect(text))
@@ -187,8 +191,6 @@ func hero_face(side) -> String:
 	return HeroPanel.face(ui.game, side, str(_leads.get(side, "")))
 
 # ---------- Ultimates and Chains (src/engine/heroics.gd, src/ui/ultimate_ui.gd) ----------
-var ult_armed = -1   # touch: the move count when the Ultimate was tapped once (the second tap lets it go)
-
 func _ult_meter(side, d) -> Variant:
 	var u = ui.game.players[side].get("ult", {})
 	if u.is_empty():
@@ -199,28 +201,41 @@ func _ult_meter(side, d) -> Variant:
 	var m = UltimateUI.Meter.new().setup(u, ui.db.art_file(art if ui.db.cards.has(art) else hero_face(side)), mine, can, d)
 	var text = UltimateUI.words(u, mine)
 	m.tooltip_text = text
-	m.armed = mine and ult_armed == ui.game.history.size()
 	m.mouse_entered.connect(ui._on_inspect.bind(text))
-	m.pressed.connect(func(): use_ultimate(text) if mine else ui._on_inspect(text))
+	m.pressed.connect(func(): use_ultimate(text) if mine else explain_ultimate(side, text))
 	ui.ult_widgets[side] = m
 	return m
 
-# Pressing the button (or its key): on touch the first tap shows what it does, so a stray thumb never spends it.
+# Pressing the button (or its key): on touch the first tap opens a card that says what it does, so a stray thumb never
+# spends it; its button (or a second tap on the Ultimate) lets it go.
 func use_ultimate(text = ""):
 	if ui.watching or not ui.game.can_ultimate(ui.ME):
 		if text != "":
-			ui._on_inspect(text)
+			explain_ultimate(ui.ME, text)
 		return
-	if Main.UITheme.touch and ult_armed != ui.game.history.size():
-		ult_armed = ui.game.history.size()
-		var m = ui.ult_widgets[ui.ME]
-		if is_instance_valid(m):
-			m.armed = true
-			m.queue_redraw()
-		ui._on_inspect(text if text != "" else UltimateUI.words(ui.game.players[ui.ME]["ult"], true))
+	if Main.UITheme.touch and not is_instance_valid(ult_card):
+		explain_ultimate(ui.ME, text)
 		return
-	ult_armed = -1
+	close_ultimate_card()
 	ui._do({"type": "ultimate", "player": ui.ME})
+
+var ult_card = null   # that card while it is open (UltimateUI.Card); a redraw takes it away with the page
+
+func explain_ultimate(side, text):
+	ui._on_inspect(text)
+	if not Main.UITheme.touch or ui.ult_widgets[side] == null or not is_instance_valid(ui.ult_widgets[side]):
+		return
+	close_ultimate_card()
+	var mine = side == ui.ME
+	ult_card = UltimateUI.Card.new()
+	ui.screen_root.add_child(ult_card)
+	ult_card.setup(ui, ui.game.players[side]["ult"], mine, mine and ui.game.can_ultimate(side) and not ui.watching, ui.ult_widgets[side], use_ultimate, close_ultimate_card)
+
+func close_ultimate_card():
+	if is_instance_valid(ult_card):
+		ult_card.hide()
+		ult_card.queue_free()
+	ult_card = null
 
 # The marks of this round's chain, under your mana.
 func _chain_marks(box) -> Variant:
@@ -620,7 +635,12 @@ func _build_right(box):
 		# three prompt lines and a button beside it left too little: the Ultimate gives way, never the page
 		var over = -ui.size.y + ui.edge_margins[1] + ui.edge_margins[3] + PHONE_BAR_H
 		for c in box.get_children():
-			over += prompt_height(prompt, Main.RIGHT_W) if c == prompt else c.get_combined_minimum_size().y
+			if c == prompt:
+				over += prompt_height(prompt, Main.RIGHT_W)
+			elif c.has_meta("pile_words"):
+				over += pile_height(c.get_meta("pile_words"))
+			else:
+				over += c.get_combined_minimum_size().y
 		if over > 0.0:
 			ult.custom_minimum_size = Vector2.ONE * maxf(ULT_LEAST, 90.0 - over)
 
@@ -655,6 +675,14 @@ static func prompt_height(label, width, size = -1) -> float:
 	var lines = round(font.get_multiline_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, width, size).y / line)
 	return lines * line + (lines - 1) * label.get_theme_constant("line_spacing")
 
+# How tall a deck's row will be once it is laid out: the pile, or the words beside it (their labels still claim to be
+# very tall then, which made your Ultimate shrink to its least on every sideways phone).
+static func pile_height(col) -> float:
+	var h = 0.0
+	for l in col.get_children():
+		h += l.get_theme_font("font").get_height(l.get_theme_font_size("font_size")) + col.get_theme_constant("separation")
+	return maxf(PILE_H, h)
+
 # One side's attack-token moon and its mana (count, gem pips, spell-mana orbs).
 func _mana_row(side):
 	var pl = ui.game.players[side]
@@ -677,7 +705,7 @@ func _deck_pile(box, side):
 	row.add_theme_constant_override("separation", 10)
 	box.add_child(row)
 	# astralab's deck: a tilted stack floating over a soft glow (src/ui/deck_stack.gd)
-	var pile = Main.DeckStack.new().setup(pl["deck"].size(), Vector2(48, 66), -8.0 if side == ui.ME else 8.0)
+	var pile = Main.DeckStack.new().setup(pl["deck"].size(), Vector2(48, PILE_H), -8.0 if side == ui.ME else 8.0)
 	row.add_child(pile)
 	ui.deck_piles[side] = pile
 	if ui.game.phase == "mulligan":
@@ -687,6 +715,7 @@ func _deck_pile(box, side):
 	col.add_theme_constant_override("separation", -4)
 	row.add_child(col)
 	var count = ui._add_label(col, str(pl["deck"].size()), 28)
+	count.autowrap_mode = TextServer.AUTOWRAP_OFF
 	Main.UITheme.heading(count, 28, Color.WHITE, 0, 800)
 	var facts = ui._add_label(col, "deck  -  hand %d" % pl["hand"].size(), 11, Main.UITheme.DIM)
 	facts.autowrap_mode = TextServer.AUTOWRAP_OFF
@@ -709,6 +738,7 @@ func _deck_pile(box, side):
 	# enemy's: their counters would tell you about cards you cannot see.
 	if side == ui.ME:
 		_pile_line(row, col, Main.PlaystyleCounters.parts(ui.game, side), Color(0.62, 0.82, 1.0), "Tracker%d" % side, "Your champions")
+	row.set_meta("pile_words", col)
 	row.name = "DeckPile%d" % side
 	row.mouse_filter = Control.MOUSE_FILTER_STOP
 	row.gui_input.connect(func(ev):
@@ -1901,6 +1931,7 @@ func _joined_chip(rest, chips: Array, id: String, words: String) -> Button:
 	chip.tooltip_text = text
 	chip.mouse_entered.connect(ui._on_inspect.bind(text))
 	chip.pressed.connect(ui._on_inspect.bind(text))
+	chip.set_meta("tap_tip", true)
 	rest.add_child(chip)
 	return chip
 
@@ -1940,6 +1971,7 @@ func _mission_strip(parent, place: int):
 	var text = MissionUI.words(ui.game)
 	strip.tooltip_text = text
 	strip.mouse_entered.connect(ui._on_inspect.bind(text))
+	strip.set_meta("tap_tip", true)
 	strip.gui_input.connect(func(e): if e is InputEventMouseButton and e.pressed: ui._on_inspect(text))
 	ui.mission_widget = strip
 
@@ -2003,6 +2035,7 @@ func _din_chip(bar) -> Variant:
 	chip.tooltip_text = text
 	chip.mouse_entered.connect(ui._on_inspect.bind(text))
 	chip.pressed.connect(ui._on_inspect.bind(text))
+	chip.set_meta("tap_tip", true)
 	chip.name = "DinChip"
 	bar.add_child(chip)
 	return chip
@@ -2148,6 +2181,7 @@ func _snare_chip(bar) -> Variant:
 	chip.tooltip_text = text
 	chip.mouse_entered.connect(ui._on_inspect.bind(text))
 	chip.pressed.connect(ui._on_inspect.bind(text))
+	chip.set_meta("tap_tip", true)
 	bar.add_child(chip)
 	return chip
 
@@ -2208,6 +2242,7 @@ func _intent_chip(bar) -> Variant:
 	chip.tooltip_text = text
 	chip.mouse_entered.connect(ui._on_inspect.bind(text))
 	chip.pressed.connect(ui._on_inspect.bind(text))
+	chip.set_meta("tap_tip", true)
 	var first = s.get("round_end", s.get("next_round", []))
 	if not first.is_empty():
 		chip.set_meta("ref_source", first[0]["id"])   # the cards and keywords it names beside it (ref_peek.gd)
@@ -2231,6 +2266,7 @@ func _trial_chip(bar) -> Variant:
 	chip.tooltip_text = text
 	chip.mouse_entered.connect(ui._on_inspect.bind(text))
 	chip.pressed.connect(ui._on_inspect.bind(text))
+	chip.set_meta("tap_tip", true)
 	chip.set_meta("ref_source", ui.battle_trial)
 	bar.add_child(chip)
 	return chip
@@ -2251,6 +2287,7 @@ func _night_chip(bar) -> Variant:
 	chip.tooltip_text = text
 	chip.mouse_entered.connect(ui._on_inspect.bind(text))
 	chip.pressed.connect(ui._on_inspect.bind(text))
+	chip.set_meta("tap_tip", true)
 	if src != null:
 		chip.set_meta("ref_source", ui.battle_night)
 	bar.add_child(chip)
@@ -2271,6 +2308,7 @@ func _portent_chip(bar) -> Variant:
 	chip.tooltip_text = text
 	chip.mouse_entered.connect(ui._on_inspect.bind(text))
 	chip.pressed.connect(ui._on_inspect.bind(text))
+	chip.set_meta("tap_tip", true)
 	chip.set_meta("ref_source", ui.battle_portent)
 	bar.add_child(chip)
 	return chip
@@ -2293,6 +2331,7 @@ func _battlefield_chip(bar) -> Variant:
 	chip.tooltip_text = text
 	chip.mouse_entered.connect(ui._on_inspect.bind(text))
 	chip.pressed.connect(ui._on_inspect.bind(text))
+	chip.set_meta("tap_tip", true)
 	bar.add_child(chip)
 	return chip
 
@@ -2317,6 +2356,7 @@ func _monster_chip(bar) -> Variant:
 	chip.tooltip_text = text
 	chip.mouse_entered.connect(ui._on_inspect.bind(text))
 	chip.pressed.connect(ui._on_inspect.bind(text))
+	chip.set_meta("tap_tip", true)
 	bar.add_child(chip)
 	return chip
 
@@ -2334,6 +2374,7 @@ func _golden_chip(bar) -> Variant:
 	chip.tooltip_text = text
 	chip.mouse_entered.connect(ui._on_inspect.bind(text))
 	chip.pressed.connect(ui._on_inspect.bind(text))
+	chip.set_meta("tap_tip", true)
 	bar.add_child(chip)
 	return chip
 

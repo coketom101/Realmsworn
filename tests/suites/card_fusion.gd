@@ -334,3 +334,17 @@ func test_the_fuse_page():
 	check(info.has("fused") and info.has("fused_file"), "cards know their second picture")
 	ui.free()
 	completed = true
+
+# A fusion that carries a champion's spell isn't that champion's own spell, whenever the card was built: a battle
+# and the same battle rebuilt from its save hand out the same stand-in (2026-12-24).
+func test_a_fusion_never_becomes_the_champion_spell():
+	var own = db.champion_spell_for("base:veyra")
+	check(own > "base:bolt", "a card before it in the list (%s)" % own)
+	var id = _fuse(own, "base:bolt")
+	if not id.begins_with("base:bolt"):
+		id = _fuse("base:bolt", own)
+	check(str(db.cards[id].get("champion_spell_of", "")) != "" and id < own, "carries the champion's spell and comes first (%s)" % id)
+	db._roots = {}   # as after the content is loaded: the list is made again, now with the fused card about
+	db._champion_spells = {}
+	check(db.champion_spell_for("base:veyra") == own, "the champion's own spell stays the plain card (%s)" % db.champion_spell_for("base:veyra"))
+	completed = true

@@ -2194,7 +2194,7 @@ func conjure(p, card_type, subtype, max_cost, tokens = false):
 	for id in db.content_card_ids():
 		var c = card(id)
 		# tokens: true lets a subtype's tokens in (Odran's Spirit Calls); only with a subtype, never for a plain Conjure
-		if (c.get("token", false) and not (tokens and subtype != "")) or c.get("champion", false) or c.get("level", 1) > 1 or c.get("enemy_only", false) or c.get("loot", false):
+		if (c.get("token", false) and not (tokens and subtype != "")) or c.get("champion", false) or c.get("level", 1) > 1 or c.get("enemy_only", false) or c.get("loot", false) or c.has("star_set"):   # (star_set: a spare star set's own card)
 			continue
 		if card_type != "" and c["type"] != card_type:
 			continue
@@ -3299,11 +3299,39 @@ func _count(p, key, n):
 	players[p]["counters"][key] = players[p]["counters"].get(key, 0) + n
 	if tale != null and BattleTale.COUNTS.has(key):
 		tale.count(self, p, key, n)
+	if n > 0 and _hears_counts(p):
+		var to = int(players[p]["counters"][key])
+		_broadcast(p, "count_raised", {"event_counter": key, "amount": n, "event_from": to - n, "event_to": to})
+
+# Trigger count_raised (the spare star sets' "Every 5 kills, ..."): any counter of this side went up, whoever raised it:
+# the engine itself (forges, kills, throws), a rule of the champion's own, or op add_counter. The older trigger
+# counter_added only knows op add_counter. Sent only when a held power or relic listens, because counters rise all
+# the time. _count_ears [p] = [how many powers, does one listen]: worked out on first use, also in a clone.
+var _count_ears = [[-1, false], [-1, false]]
+
+func _hears_counts(p):
+	var held = players[p]["powers"]
+	if _count_ears[p][0] != held.size():
+		var hears = false
+		for id in held:
+			var source = db.ability_source(id)
+			if source != null:
+				for a in source.get("abilities", []):
+					hears = hears or a["trigger"] == "count_raised"
+		_count_ears[p] = [held.size(), hears]
+	return _count_ears[p][1]
 
 # Trigger counter_added (op add_counter going up; Null's Void Shards): event_counter, amount, event_from, event_to.
 # Value {"counter_steps": name, "every": N} reads how many multiples of N it passed.
-func counter_added(p, key, before, n):
-	_broadcast(p, "counter_added", {"event_counter": key, "amount": n, "event_from": before, "event_to": before + n})
+# ctx: the event the count came from. Its unit and card go along, so "Every 4th time an ally attacks, grant it +2|+2"
+# still knows which ally that was.
+func counter_added(p, key, before, n, ctx = {}):
+	var info = {}
+	for k in ctx:
+		if str(k).begins_with("event_"):
+			info[k] = ctx[k]
+	info.merge({"event_counter": key, "amount": n, "event_from": before, "event_to": before + n}, true)
+	_broadcast(p, "counter_added", info)
 
 func _check_deaths():
 	for p in range(2):

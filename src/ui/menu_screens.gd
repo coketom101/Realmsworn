@@ -1954,7 +1954,7 @@ func starting_deck_view(body, id, card_size = null):
 		ui._add_label(body, "This champion has no starting deck.", 13, UITheme.DIM)
 		return
 	var b = prog().start_bonuses(id)
-	var cards = db().deck_list(c["starter_deck"]) + b.get("cards", [])
+	var cards = prog().starting_deck(id) + b.get("cards", [])
 	var counts = {}
 	var kinds = {}
 	for cid in cards:
@@ -2488,7 +2488,7 @@ func _gameplan_tab(body, id):
 	cards.add_theme_constant_override("h_separation", 10)
 	cards.add_theme_constant_override("v_separation", 10)
 	body.add_child(cards)
-	for line in ChampionGuide.plan(db(), id):
+	for line in ChampionGuide.plan(db(), id, prog().active_constellation(id)):
 		if str(line["title"]).begins_with("Skill: "):
 			continue   # the Difficulty box above says it
 		var card = PanelContainer.new()
@@ -2510,7 +2510,7 @@ func _gameplan_tab(body, id):
 		head.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # a long relic name wraps inside its half of the row
 		var t = ui._add_label(col, str(line["text"]), 14, UITheme.TEXT)
 		t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var kws = ChampionGuide.keywords(db(), id)
+	var kws = ChampionGuide.keywords(db(), id, prog().active_constellation(id))
 	if not kws.is_empty():
 		UITheme.caption(ui._add_label(body, "KEYWORDS", 13))
 		var grid = HFlowContainer.new()
@@ -2538,7 +2538,7 @@ func _gameplan_tab(body, id):
 			var lv = ui._add_label(holder, "LEVEL %d" % int(f[1]), 11)
 			UITheme.heading(lv, 11, UITheme.GOLD_DIM, 2, 700)
 			lv.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var d = ChampionGuide.deck_summary(db(), id)
+	var d = ChampionGuide.deck_summary(db(), id, prog().active_constellation(id))
 	if d["cards"] > 0:
 		UITheme.caption(ui._add_label(body, "STARTING DECK AT A GLANCE", 13))
 		var row = HFlowContainer.new()

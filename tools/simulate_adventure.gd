@@ -4,6 +4,9 @@ extends SceneTree
 # level=N plays each champion with the start bonuses of champion level N (Nexus, gold, revives, rerolls; relic slots stay empty).
 # Without level= a champion gets no level rewards at all; level=1 gives the level-1 ones (what a new player has).
 # "stars" adds every constellation star of the champion's default constellation.
+# set=2 or set=3 plays each champion with that spare star set, its deck changes included (src/progression/star_sets.gd).
+# "starfires": per ability of a held star power, in how many battles it went off ("STARFIRE <power>:<ability> <battles>
+# <battles held>"), to find stars whose trigger never comes.
 # prestige=N / champ_tier=N / adv_tier=N: champion prestige tier (needs "stars") and prestige adventure tier.
 # stars=N adds only the main stars 1..N of the active constellation (no bonus stars), to compare star levels (e.g. 5 vs 6).
 # The packs that ship with the game (content/packs) are loaded too; "nopacks" leaves them out.
@@ -89,7 +92,7 @@ extends SceneTree
 # its curses change with the seed, or dark_curse=<power id> after it for just that one). "dawn=1|2" gives each champion the perk of its own land at that rank.
 # "keep=1..5" plays with every room of the stronghold (src/progression/stronghold.gd) at that level; keep_nexus=,
 # keep_power= try the enemies' answer to a finished one (AdventureRun.KEEP_ANSWER). stars_nexus=, stars_power= try their
-# answer to the champion's star powers (AdventureRun.STARS_ANSWER).
+# answer to the champion's star powers (AdventureRun.STARS_ANSWER), spare_power= to a spare star set (SPARE_SET_ANSWER).
 const EncroachingDark = preload("res://src/progression/encroaching_dark.gd")
 const CampFusion = preload("res://src/adventure/camp_fusion.gd")
 const CardDB = preload("res://src/engine/card_db.gd")
@@ -128,6 +131,7 @@ func _add_dawn(run, rank):
 		freed[p["id"]] = {"times": rank, "rank": rank, "until": 0}
 	run.state["lasting"] = EncroachingDark.perks_of(run.db, {"dark": {"freed": freed}}, [str(run.state.get("champion_id", ""))])
 
+const StarSets = preload("res://src/progression/star_sets.gd")
 const Heist = preload("res://src/adventure/heist.gd")
 
 # heist=<noise>,<wins>[,calm] (see the header): {"noise", "wins", "calm"}
@@ -221,6 +225,7 @@ func _initialize():
 	var profile = SaveSystem.new().new_profile("sim")
 	profile["settings"]["all_stars"] = args.has("stars")
 	var star_cap = -1
+	var star_fires = {}
 	for a in args:
 		if a.begins_with("stars="):
 			star_cap = int(a.substr(6))
@@ -349,6 +354,11 @@ func _initialize():
 					gen_opts["second"] = ids[(ids.find(deck) + 1) % ids.size()]
 				run_seed = built["seed"]
 			var bonuses = {}
+			for a in args:
+				if a.begins_with("set=") and db.champions.has(deck):
+					for con in prog.constellations_for(deck):
+						if StarSets.number(db, con) == int(a.substr(4)):
+							prog.set_active_constellation(deck, con)
 			if db.champions.has(deck) and star_cap >= 0:
 				var cid = prog.active_constellation(deck)
 				if cid != "":
@@ -356,7 +366,7 @@ func _initialize():
 					for n in db.constellations[cid]["nodes"]:
 						if n.get("kind", "") == "star" and int(n.get("star", 0)) <= star_cap:
 							picked.append(n["id"])
-					profile["constellations"][cid] = picked
+					profile["constellations"][StarSets.home(db, cid)] = picked
 			if db.champions.has(deck) and (level > 1 or args.has("level=1") or args.has("stars") or star_cap >= 0):
 				prog.record(deck)["xp"] = prog.total_xp_for_level(deck, level)
 				bonuses = prog.start_bonuses(deck)
@@ -369,6 +379,9 @@ func _initialize():
 						for rows in AdventureRun.STARS_ANSWER.values():
 							for row in rows.values():
 								row[k] = int(a.get_slice("=", 1))
+				if a.begins_with("spare_power="):   # try the enemies' answer to a spare star set on Nightmares
+					for row in AdventureRun.SPARE_SET_ANSWER.values():
+						row["nightmare"] = int(a.get_slice("=", 1))
 				for k in ["nexus", "power"]:   # keep_nexus=, keep_power=: try the enemies' answer to it
 					if a.begins_with("keep_%s=" % k):
 						for row in AdventureRun.KEEP_ANSWER.values():
@@ -722,6 +735,8 @@ func _initialize():
 								heist_stats["stages"][Heist.stage(run.state)["id"]] = [hs[0] + 1, hs[1] + (1 if g.winner == 0 else 0)]
 								run.state["combat"]["rounds"] = g.round_num
 							run.finish_combat(g.winner, g.base_nexus(0))
+							if args.has("starfires"):
+								_count_star_fires(g, star_fires)
 						# "forms": how often your champions level up once and twice (a levelled form levelling again)
 						battles += 1
 						if run.state.has("recruits"):
@@ -904,6 +919,8 @@ func _initialize():
 			print("lost stop %s %d" % [k, lost_stops[k]])
 		for k in bond_tiers:
 			print("bond tier %s %d" % [k, bond_tiers[k]])
+	for k in star_fires:
+		print("STARFIRE %s %d %d" % [k, star_fires[k][0], star_fires[k][1]])
 	if args.has("engage"):
 		for k in engage:
 			var es = engage[k]
@@ -912,6 +929,17 @@ func _initialize():
 				es.get("foe1", 0), es.get("dead1", 0), es.get("foe2", 0), es.get("dead2", 0)])
 	quit()
 
+
+func _count_star_fires(g, into):
+	var uses = g.players[0]["uses"]
+	for id in g.players[0]["powers"]:
+		if not str(id).contains(":star_"):
+			continue
+		for i in range(g.db.powers[id].get("abilities", []).size()):
+			var key = "%s:%d" % [id, i]
+			var row = into.get_or_add(key, [0, 0])
+			row[0] += 1 if int(uses.get(key, {}).get("game", 0)) > 0 else 0
+			row[1] += 1
 
 # The pair of deck cards a sensible player would fuse: the most the leading card gains for the mana it now costs more,
 # times the copies, and nothing that ends up too dear to play early (a 4-cost champion fused with a 7-cost beast costs 9).

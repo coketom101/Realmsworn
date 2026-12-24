@@ -3,7 +3,7 @@
 ## How the game is tested (3.1, 2026-12-24)
 Every pull request and every change to main runs on GitHub Actions (.github/workflows/tests.yml); a red PR is never
 merged. Release notes (docs/releases/) say what was checked by hand or with the real-UI tools for each release.
-- Godot suite: `godot --headless --path . -s tests/run_tests.gd`, in three parts side by side (`TEST_SHARD=<i>/3`).
+- Godot suite: `godot --headless --path . -s tests/run_tests.gd`, in four parts side by side (`TEST_SHARD=<i>/4`).
   Each part fails on any failed check, a test that does not reach its end, or a SCRIPT ERROR, and warns from 3,000 MB
   of memory (MEMORY_WARN_MB). The 258 older tests live in tests/run_tests.gd; everything since lives in
   tests/suites/*.gd (one file per topic, found by the runner).

@@ -9,7 +9,7 @@ func test_astralab_champions_have_stars_and_relics():
 		var c = d.champions[champ]
 		var relic = c.get("signature_relic", "")
 		check(d.relics.has(relic) and d.relics[relic].get("champion", "") == champ, champ + " has its signature relic")
-		var stars = d.powers.values().filter(func(p): return p.get("kind", "") == "star_power" and p.get("champion", "") == champ)
+		var stars = d.powers.values().filter(func(p): return p.get("kind", "") == "star_power" and not p.has("star_set") and p.get("champion", "") == champ)
 		check(stars.size() == 6, "%s has 6 star powers (%d)" % [champ, stars.size()])
 		var cons = d.constellations[champ.replace(":champ_", ":const_")]
 		var given = []

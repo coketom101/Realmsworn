@@ -31,7 +31,7 @@ func test_constellation_variants_and_sandbox():
 	var prof = runner.fresh_profile()
 	var pr = Progression.new(db, prof)
 	var c = "base:champ_veyra"
-	check(pr.constellations_for(c).size() == 2, "two variants")
+	check(pr.constellations_for(c).size() == 4, "her three star sets and the iron variant")
 	check(pr.set_active_constellation(c, "base:const_veyra_iron"), "switched")
 	prof["settings"]["all_stars"] = true
 	var b = pr.start_bonuses(c)

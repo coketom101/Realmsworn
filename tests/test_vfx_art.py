@@ -24,8 +24,11 @@ def test_prompts_name_no_other_work():
 
 def test_painted_pictures_stay_small():
     d = os.path.join(ROOT, "assets", "vfx", "elements")
-    total = sum(os.path.getsize(os.path.join(d, f)) for f in os.listdir(d) if f.endswith(".webp")) if os.path.isdir(d) else 0
-    assert total < 16 * 1024 * 1024, total
+    files = [f for f in os.listdir(d) if f.endswith(".webp")]
+    sets = [f for f in files if f.startswith("set_")]   # one per spare star set (tools/art/star_set_art.py), 594
+    size = lambda names: sum(os.path.getsize(os.path.join(d, f)) for f in names)
+    assert size(f for f in files if f not in set(sets)) < 16 * 1024 * 1024
+    assert size(sets) < 8 * 1024 * 1024, size(sets)
 
 
 def test_every_champion_keyword_and_effect_has_its_painting():

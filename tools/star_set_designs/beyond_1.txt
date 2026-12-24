@@ -1,0 +1,241 @@
+@beyond:champ_ixa
+>2 The Drone Choir | swarm | The signal was never for the sky. It was for the small ones.
+Little Receivers: When a countdown ends, summon a Wisp and grant it +2|+2. Round Start: Grant your weakest ally +1|+1.
+Shared Battery: Round End: Heal your Nexus 1 for each ally (up to 4). When a countdown ends, refill 1 mana (once a round).
+Echo Pattern: Every 4th time you summon an ally, create a Signal Spire and grant all allies +1|+0.
+Ask the Next One: When you summon an ally, advance your landmarks 1 (3 times a round).
+Hive Harmonics: When you summon a Drone, grant all allies +1|+0 and it +1|+1.
+Every Voice at Once: When a countdown ends, grant all allies +2|+1. Round Start: Summon 2 Wisps and advance your landmarks 1.
++ Choir Drone | unit 3 2|4 [Signal] | When summoned: Advance your landmarks 1. When a countdown ends, I get +2|+1. | a small hovering alien drone with a glowing coral throat singing rings of light
+~ pulsing teal rings of light from many tiny drones
+>3 First Contact | removal | They heard her. They are answering with something heavier than words.
+Range Finder: Round Start: Deal 2 to the strongest enemy. When a countdown ends, deal 1 to all enemies.
+Shielded Dish: When a countdown ends, heal your Nexus 3 and draw 1 (once a round).
+Orbital Reply: When you play a landmark, deal 2 to a random enemy and 1 to the enemy Nexus.
+Burn Through the Clouds: Every 2 countdowns, deal 4 to the strongest enemy and Stun a random enemy.
+Alien Escort: When an Alien attacks, deal 1 to all enemies.
+The Answer Arrives: Round Start: Advance your landmarks 2. When a countdown ends, deal 4 to all enemies and the enemy Nexus.
++ Orbital Reply Beam | spell 4 slow | Deal 3 to all enemies. Advance your landmarks 1. | a column of teal light striking a ruined city from a ring-shaped ship in orbit
+~ a vertical teal orbital beam scorching the ground
+
+@beyond:champ_quorra
+>2 The Menagerie | swarm | Nothing in the collection is dead. It is merely sorted.
+Open Enclosures: When you capture an enemy, summon a Wisp and grant it +2|+2. Round Start: Your strongest ally captures the weakest enemy follower.
+Feeding Schedule: Round End: Heal all allies 1 and your Nexus 2.
+Bred in Orbit: Every 3 captures, recruit 2 costing 4 or less.
+Keeper of Small Things: When you summon an ally, grant it +1|+1 and Tough this round.
+Tagged and Released: When you summon an Alien, grant your weakest ally +2|+2.
+Every Cage at Once: Round Start: Recruit 1 costing 5 or less and grant all allies +1|+1. When you capture an enemy, grant all allies +1|+1.
++ Menagerie Handler | unit 4 3|5 | When summoned: Recruit 1 costing 3 or less. | a slender alien keeper leading strange glowing creatures on light leashes through a ship
+~ glass domes opening with glowing alien creatures leaping out
+>3 Cold Storage | lockdown | Do not struggle. It smudges the glass.
+Chilled Slab: Round Start: Frostbite the strongest enemy and Stun the weakest enemy.
+Vital Signs: When you Frostbite an enemy, heal your Nexus 1. Round Start: If the enemy has 3 or more units, draw 1.
+Suspended Pulse: Round Start: Deal 2 to each Stunned enemy and 1 to each Frostbitten enemy.
+Preservation Fluid: Every 2 captures, Stun all enemies and grant your champions +2|+2.
+No Fingerprints: When an Alien attacks, Stun the weakest enemy.
+Shelf Life, Forever: Round Start: Stun the strongest enemy and Frostbite all enemies. When you capture an enemy, deal 3 to the enemy Nexus.
++ Cryo-Vault Warden | unit 5 4|6 [Tough] | When summoned: Stun the strongest enemy and Frostbite a random enemy. | a tall alien warden among rows of frosted glass stasis tubes glowing pale blue
+~ frosted glass sealing over with pale blue vapour
+
+@beyond:champ_nnel
+! mutate (.+) => one at random: [give $1 Tough], [give $1 Quick Attack], [give $1 Overwhelm], [give $1 Lifesteal], [give $1 Regeneration] or [give $1 SpellShield]; add 1 mutation
+= mutation: mutations
+>2 The Budding | swarm | Cut one in half. Now you have a conversation.
+Split and Smile: When an ally survives damage, summon a copy of it (once a round). Round Start: Mutate your weakest ally.
+Soft Tissue: Round End: Heal all allies 2. When you summon an ally, heal your Nexus 1.
+Twice Is a Habit: Every 4th time you summon an ally, summon a copy of it and draw 1.
+Many Little Hands: When you summon an ally, grant all allies +1|+0 this round and mutate your weakest ally (twice a round).
+Same Smile, New Arms: When you summon an Alien, grant it +2|+2.
+Too Many to Count: Round Start: Mutate all allies and grant all allies +1|+1. When an ally dies, summon a copy of it (once a round).
++ Budding Twin | unit 3 2|4 [Mutagen] | When I survive damage, grant all allies +1|+0. | a translucent alien creature splitting into two identical smiling halves
+~ glowing cells dividing again and again in pink light
+>3 The Apex Strain | giants | All those tries. This is what they were for.
+Selective Pressure: Round Start: Mutate your strongest ally and grant it +2|+2.
+Fast Metabolism: Round Start: Heal your champions 4 and your Nexus 1.
+Predator's Draft: Every 3 mutations, grant your champions +2|+1.
+Armoured Phase: When an ally with 5 or more Power attacks, mutate it and grant it +1|+1.
+Alpha Marker: When an Alien kills an enemy, grant it +2|+2 and heal it 2.
+Nothing Left to Improve: Round Start: Grant your champions +3|+3, Quick Attack and Overwhelm. When one of your champions strikes the enemy Nexus, mutate all allies.
++ The Final Draft of Nnel | unit 6 6|6 [Mutagen, Overwhelm] | When I kill a unit: Grant me +2|+2. | a towering many-armed alien predator with bioluminescent armour plates breaking out of a tank
+~ bioluminescent claws tearing through a glass tank
+
+@beyond:champ_hayato
+>2 Walking in Rain | evasion | You felt one drop. That was the whole fight.
+First Drop: When an ally attacks, grant it Quick Attack this round. Round Start: Grant your strongest ally Elusive this round.
+Umbrella Shelter: When an ally strikes the enemy Nexus, heal your Nexus 2 and draw 1 (once a round).
+Between the Drops: When an ally attacks, deal 2 to the weakest enemy.
+Gone Before the Puddle Stills: Every 3rd time an ally strikes the enemy Nexus, grant all allies +2|+1 and Elusive this round.
+Masterless March: When a Samurai attacks, grant it +2|+0 and Iai.
+The Storm Passes Through: Round Start: Grant your champions +2|+1, Elusive and Quick Attack this round. When an ally kills an enemy, deal 3 to the enemy Nexus.
++ Umbrella Ronin | unit 3 4|2 [Quick Attack, Iai] | Attack: Deal 1 to the weakest enemy. | a masterless swordsman with a black paper umbrella mid-step in heavy rain, sword half drawn
+~ slanting rain cut by a single silver sword line
+>3 The Unmoved Stone | giants | He practised one cut for forty years. He is still practising.
+Ten Thousand Cuts: Round Start: Grant your champions +1|+2. When an ally blocks, grant it +2|+0.
+Tea Before Battle: Round Start: Heal your champions 3. If you have 3 or fewer allies, draw 1.
+Mountain Stance: When one of your champions blocks, deal damage equal to its Power to the strongest enemy.
+Forty Years of One Cut: Every 4 blocks, grant your champions +3|+3 and Double Attack this round.
+Old Master's Nod: Round Start: Your Samurai get Tough and Challenger.
+One Cut: Round Start: Your strongest ally strikes the strongest enemy. When an ally blocks, grant all allies +1|+1 and heal it 3.
++ Moss-Grown Swordsaint | unit 6 5|8 [Iai, Tough] | Block: Grant me +2|+2. | an ancient swordsman sitting so still under a waterfall that moss covers his robes
+~ a single huge horizontal sword cut splitting a waterfall
+
+@beyond:champ_chiyo
+>2 The Rooted Tree | bulwark | The petals fall every year. The tree is eight hundred.
+What the Roots Remember: When an ally with Blossom dies, grant your strongest ally +1|+2. Round Start: Heal your weakest ally 2.
+Sap and Honey: When an ally dies, heal your Nexus 2.
+Bark Closing Over: Every 4 petals, grant all allies +1|+2 and Tough.
+Branches Overhead: When an ally blocks, summon a Petal Spirit (once a round) and heal your Nexus 1.
+Old Yokai of the Grove: Round Start: Your Yokai get +1|+1 and Regeneration.
+Eight Hundred Springs: Round Start: Grant all allies +1|+2 and Barrier this round. When an ally with Blossom dies, grant your champions +2|+2.
++ Cherrywood Guardian | unit 5 4|7 [Tough, Blossom] | Round Start: Summon a Petal Spirit. | an ancient cherry tree spirit with a serene wooden face and pink blossom branches as arms
+~ a great cherry tree blooming in a second with deep glowing roots
+>3 The Knife in the Garden | removal | Beautiful, isn't it? Don't touch.
+Edge of a Petal: When an ally with Blossom dies, deal 2 to the weakest enemy. Round Start: Summon a Petal Spirit.
+Perfumed Silence: When an enemy dies, heal your Nexus 1 and draw 1 (once a round).
+Pink on Steel: When an ally with 2 or less Power attacks, deal 1 to a random enemy.
+Storm of Ten Thousand: Every 6 petals, deal 3 to all enemies.
+Painted Smiles: When a Yokai attacks, give the strongest enemy -1|-1.
+Do Not Walk on the Grass: Round Start: Summon 2 Petal Spirits. When an ally with Blossom dies, deal 1 to all enemies and the enemy Nexus.
++ Razor-Petal Geisha | unit 4 4|3 [Blossom, Quick Attack] | When an ally dies, deal 1 to a random enemy. | an elegant spirit dancer whose fan releases petals edged like tiny blades
+~ razor-sharp pink petals slicing in a spiral
+
+@beyond:champ_kuroha
+>2 The Shadow Clan | swarm | You looked for one assassin. That was the plan.
+Hand Signals: When you summon an ally, it gets +1|+1 and Elusive this round.
+Rice Balls and Rope: Round End: If you attacked this round, heal your Nexus 2 and draw 1.
+All From the Rafters: Every 4 ambushes, grant all allies +1|+1 and deal 2 to the weakest enemy.
+Smoke After Smoke: When an ally strikes the enemy Nexus, recruit 1 costing 2 or less (once a round) and grant all allies +1|+0 this round.
+Students of the Black Feather: When you summon a Samurai, grant it Ambush and +1|+1.
+The Whole Roof Moves: Round Start: Recruit 1 costing 3 or less and grant all allies Elusive this round. When an ally strikes the enemy Nexus, grant it +1|+1.
++ Rafter Apprentice | unit 2 2|2 [Ambush, Elusive] | Nexus Strike: Grant all allies +1|+0. | a young masked ninja hanging upside down from temple rafters holding two short blades
+~ black feathers and shadowy figures dropping from above
+>3 One Black Feather | giants | He sends one feather ahead. It is only polite.
+Sharpened Patience: Round Start: Grant your champions +2|+0 and the champions in your hand get +2|+1.
+Moonless Rest: When one of your champions kills an enemy, heal your Nexus 3 and draw 1 (once a round).
+Name on the Feather: Round Start: Give the strongest enemy Vulnerable. When an ally kills an enemy, grant it +1|+1.
+Unseen, Then Too Late: When one of your champions attacks, deal 3 to the strongest enemy.
+Blade Kept Wet: When a Samurai kills an enemy, grant it +2|+1.
+Already Behind You: Round Start: Your strongest ally strikes the strongest enemy and grant your champions +2|+2 and Quick Attack. When one of your champions kills an enemy, Rally (once a round).
++ Feather-Marked Killer | unit 5 6|4 [Lurk, Ambush] | When I kill a unit: Deal 2 to the enemy Nexus. | a lone masked assassin crouched on a moonlit statue with a single black feather drifting down
+~ a single black feather falling then a dark violet slash
+
+@beyond:champ_hoshi
+>2 The Paper Shikigami | swarm | She writes a name, folds it twice, and it stands up.
+Folded Familiar: Round Start: Summon a Wisp and grant it +1|+1. When you create a card, grant your weakest ally +1|+1.
+Ink and Incense: When you create a card, heal your Nexus 1 and refill 1 mana (once a round).
+Paper Escort: When you play a card, grant a random ally +1|+0.
+Names in Bundles: Every 3 seals, summon 3 Wisps and grant all allies +1|+1.
+Class Charms: When you summon a Student, grant it +1|+1 and SpellShield.
+Festival of Spirits: Round Start: Grant all allies +1|+1 for every 3 allies (up to 3). When an ally kills an enemy, summon a Wisp and grant it +2|+2 (twice a round).
++ Shikigami Fox | unit 3 3|3 [Seal] | When summoned: Summon a Wisp. | a white paper fox spirit unfolding from an inked talisman with small blue flames
+~ paper talismans unfolding into glowing fox spirits
+>3 The Closed Circle | lockdown | Seven strokes. The eighth one is the door, and she never draws it.
+Chalk Line: Round Start: Stun the weakest enemy. When an ally kills an enemy, Stun a random enemy.
+Quiet Shrine: Round End: Heal your Nexus 2. If you have 4 or more cards in your hand, draw 1.
+Eight Trigrams: When you cast a spell, deal 1 to the strongest enemy and Silence it (once a round).
+Unwritten Stroke: Every 3 seals, the cards in the enemy hand cost 1 more and Stun the strongest enemy.
+Hall Monitors: When a Student attacks, give the strongest enemy -1|-0.
+No Way Out but Through Her: Round Start: Stun the strongest enemy and deal 2 to each Stunned enemy. When an ally kills an enemy, grant all allies +1|+1 and deal 2 to the enemy Nexus.
++ Eightfold Seal | spell 4 fast | Stun 2 random enemies. Deal 2 to each Stunned enemy. | a glowing eight-sided chalk circle closing on a shadow monster in a school corridor
+~ a glowing eight-sided seal circle snapping shut
+
+@beyond:champ_haru
+>2 Captain of Nobody | giants | He carried the whole team once. He could do it again.
+Carry the Bag: Round Start: Grant your champions +1|+1 for each ally (up to 3).
+Breath Between Shouts: Round Start: Heal your champions 3 and your Nexus 1.
+Shout Their Names: Every 3 bonds, grant your champions +2|+2 and Quick Attack this round.
+Standing in Front: When an ally survives damage, grant your champions +1|+1.
+Jackets on Shoulders: When you summon a Student, grant your champions +1|+1 and SpellShield.
+For All of You: When one of your champions attacks, grant your champions +1|+0 for each ally (up to 6) and Overwhelm.
++ Rooftop Rival | unit 5 5|5 [Bonded, Challenger] | Attack: Grant me +1|+1 for each Student. | a confident rival student with a jacket over one shoulder on a windy school rooftop at sunset
+~ a sunset wind with fluttering jackets and a golden fist
+>3 The Festival Committee | engine | Somebody has to make the list. The list is the fun part.
+Clipboard Magic: When you summon an ally, the newest card in your hand costs 1 less (once a round). Round Start: Foresee 1.
+Lemonade Stand: When you summon an ally, heal your Nexus 1 and gain 1 spell mana (once a round).
+Lantern Rota: Every 4 bonds, draw 1 and refill 2 mana.
+Everyone Gets a Job: When you play a card, grant your weakest ally +1|+1.
+Class Photo: When you summon a Student, create a copy of it in hand (once a round).
+Fireworks at Nine: Round End: Grant all allies +1|+1 for each card you played this round (up to 3) and deal 2 to the enemy Nexus.
++ Festival Treasurer | unit 4 3|4 [Bonded] | When summoned: Draw 1. Round Start: The newest card in your hand costs 1 less. | a cheerful student with a clipboard and cash box amid paper lanterns at a school festival
+~ colourful fireworks bursting over paper lanterns
+
+@beyond:champ_kaiden
+>2 The Capsule Army | swarm | The city is big. He is starting to think he should not be the only giant.
+Volunteer Squad: When you summon an ally, grant it +1|+1. Round Start: Add 1 Light.
+Rubble Clearing: When an ally dies, heal your Nexus 2.
+Blue Light in the Crowd: Every 4 light, grant all allies +1|+1 and draw 1.
+Evacuation Drill: When an ally dies, recruit 1 costing 2 or less (once a round) and add 1 Light.
+Science Patrol: When you summon a Student, grant all allies +1|+0 this round and add 1 Light.
+A City of Giants: Round Start: Grant all allies +1|+1 and add 2 Light. When an ally with 5 or more Power attacks, deal 2 to the enemy Nexus.
++ Patrol Cadet | unit 2 2|3 [Kindle] | When summoned: Add 1 Light. | a cadet in an orange patrol jumpsuit saluting beneath a giant glowing silhouette in the city
+~ blue-white light beams rising from a crowd of small figures
+>3 Beam of the Last Minute | removal | The timer on his chest is blinking. Good. He works better that way.
+Crossed Arms: When you cast a spell, deal 2 to the strongest enemy and add 1 Light.
+Blinking Core: Round Start: If your Nexus is at half health or less, refill 2 mana. Round End: Heal your Nexus 2.
+Cutter Halo: Every 3 light, deal 3 to a random enemy.
+Tail Grab: When an ally with 5 or more Power attacks, Stun the strongest enemy and deal 2 to it.
+Classroom Barricade: When an enemy attacks, deal 2 to it and heal your Nexus 1.
+Sixty Seconds: Round Start: Add 2 Light and deal 3 to all enemies. Every 5 light, deal 5 to the enemy Nexus.
++ Halo Cutter | spell 3 fast | Deal 4 to an enemy. Add 2 Light. | a spinning blue-white ring of light slicing through a stone kaiju above a night city
+~ a spinning blue-white ring of light slicing outward
+
+@beyond:champ_koharu
+>2 Marathon | healing | Everyone else is sprinting. She will see them at kilometre thirty.
+In for Four, Out for Four: When you play a card, heal your weakest ally 2. Round Start: Grant your champions +1|+1.
+Water Station: Round End: Heal your Nexus 1 for each card you played this round (up to 4).
+Kilometre Thirty: Round End: If you played 3 or more cards this round, grant all allies +1|+2.
+Blisters and Bandages: When an ally survives damage, grant it +1|+1 and heal your Nexus 1.
+Four Legs, One Ribbon: Round Start: Your Students get Regeneration and +0|+1.
+Still Running: Round Start: Grant all allies +2|+2. When you play a card, heal all allies 1 and your Nexus 1.
++ Pace-Setter | unit 4 3|5 [Momentum, Regeneration] | When you play a card, heal your Nexus 1. | a determined runner in a race bib leading a crowd along a sunlit coastal road
+~ sunlit running trails and streaming ribbons
+>3 The Whistle | engine | One card. Two cards. Go.
+On Your Marks: When you play a card, deal 1 to a random enemy. Round Start: Refill 1 mana.
+Sports Drink: Round Start: Gain 1 spell mana. When you play a card, grant a random ally +1|+0.
+Second Lap: Every 5th time you play a card, draw 1 and deal 2 to all enemies.
+False Start: When you play a card, the newest card in your hand costs 1 less (once a round).
+Sprint Squad: When a Student attacks, grant it Quick Attack this round and +1|+0.
+Photo Finish: When you play a card, deal 2 to the enemy Nexus and grant all allies +1|+0 this round. Round Start: Refill 2 mana.
++ Baton Pass | spell 1 burst | Grant an ally +1|+1 and Quick Attack this round. Draw 1. | a relay baton changing hands in a blur of motion with sparks on a running track
+~ a blur of speed lines and a flashing white whistle
+
+@beyond:champ_takumi
+>2 The Hangar Crew | swarm | Six mechanics, one wrench, and a robot who has started to learn their names.
+Spare Parts Bin: When you equip an ally, summon a Wisp and grant it +1|+1. Round Start: Grant your weakest ally +1|+1.
+Coffee at Four: Round End: Heal all allies 2 and your Nexus 1.
+Crew Chief: Every 3rd time you equip an ally, recruit 1 costing 3 or less and draw 1.
+Oil on Everyone: When you summon an ally, grant it Pilot and +1|+0 (once a round).
+Hangar Doors: When you summon a Mecha, grant all allies +1|+0 and it +1|+1.
+All Units, Scramble: Round Start: Grant all allies +1|+1 and create a Training Frame. When you equip an ally, grant all allies +1|+0.
++ Hangar Prodigy | unit 3 2|3 [Pilot] | When summoned: Create a Training Frame. | a small grinning mechanic girl on top of a huge robot head with a wrench
+~ hangar doors opening with sparks and launch lights
+>3 Red-Line Pilot | assault | The gauge has a red part. The red part is where it gets good.
+Past the Limiter: When an equipped ally attacks, grant it +2|+0 and Quick Attack this round.
+Emergency Coolant: When an equipped ally survives damage, heal it 3 and heal your Nexus 1.
+Boost Kick: When an equipped ally attacks, deal 2 to the weakest enemy.
+Alarm Lights: Every 4th time an ally attacks, Rally and grant your equipped allies +1|+1.
+Wingmen: When a Student attacks, grant it Overwhelm this round and +1|+1.
+Core Meltdown: Round Start: Your equipped allies get +2|+0 and Double Attack this round. When an equipped ally strikes the enemy Nexus, deal 3 to all enemies.
++ Afterburner Ace | unit 4 4|3 [Pilot, Quick Attack] | Attack: If I am equipped, deal 2 to the strongest enemy. | an ace pilot in a red flight suit with a cracked visor and afterburner glare behind
+~ red afterburner flames and warning lights streaking
+
+@beyond:champ_tokiko
+>2 The Stopped Clock | lockdown | It is always eleven fifty-nine in here. You will find that inconvenient.
+Eleven Fifty-Nine: Round Start: Stun a random enemy. When an ally dies, Stun the weakest enemy.
+Dust Held Still: Round End: Heal your Nexus 2. If the enemy has 3 or more units, draw 1.
+Paused Mid-Swing: When an enemy attacks, give it -2|-0.
+Borrowed Second: Every 2 rewinds, Stun all enemies and refill 1 mana.
+Class Never Ends: When you summon a Student, the cards in your hand cost 1 less (once a round) and grant it +1|+1.
+Midnight Does Not Come: Round Start: Stun the strongest enemy and deal 2 to each Stunned enemy. When an ally dies, draw 1 (once a round) and deal 2 to the enemy Nexus.
++ Halted Hour | spell 3 fast | Stun an enemy. Deal 1 to each Stunned enemy. Heal your Nexus 2. | a classroom frozen mid-moment with floating chalk dust around a cracked giant clock
+~ a cracked clock face freezing with suspended dust
+>3 Every Version of Me | giants | She remembers all the times it went wrong. All of them hit harder now.
+Déjà Fight: When an ally dies, grant your champions +1|+2. Round Start: Grant your strongest ally +1|+1.
+Yesterday's Lunch: When an ally dies, heal your Nexus 3.
+Third Time She Saw It Coming: When one of your champions survives damage, grant your champions +2|+2.
+Folded Timelines: Every 3 rewinds, grant your champions +3|+3 and SpellShield.
+Tomorrow's Notes: When a Student dies, draw 1 (once a round) and grant your champions +1|+1.
+All of Us, Now: Round Start: Grant your champions +1|+1 for every 2 dead allies (up to 5) and Overwhelm. When an ally dies, deal 3 to the strongest enemy.
++ Paradox Elder | unit 6 5|7 [Rewind] | When an ally dies, I get +1|+1. | a silver-haired older version of a schoolgirl standing among shattered floating clock faces
+~ overlapping ghostly clock hands spinning backwards

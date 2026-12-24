@@ -766,3 +766,9 @@ check the code before relying on one.
 - Not seen on a real phone yet; map, preview, battle and reward were checked at phone sizes on a PC, sideways and upright.
 - An Echo leaves out what belongs to its run alone: treasures, Gilded copies, recruited captains, fused halves, star powers and Marks. A deck that lived off its star powers is a weaker Echo.
 - Won runs from before 3.0 left no deck in the run history, so they have no Echo.
+
+## Star sets (2026-12-24)
+- Target `summoned` after a recruit or a revive finds nothing (only ops that summon a named card fill it): two older texts
+  still use it (tools/power_rewrites.py, tools/support_cards_base.py). New effects use `reached`.
+- The spare sets' pictures (594 cards, 594 battle effects) add about 107 MB to the repository, 55 MB to the PC zip, 14 MB
+  to the phone's art download and 3 MB to the APK.

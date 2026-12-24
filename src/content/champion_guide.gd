@@ -3,6 +3,7 @@ extends RefCounted
 # The Champions page shows it on the "Gameplan" tab: how the champion wins, how each form levels up,
 # the keywords its forms and starting deck use (with their rules text) and the deck at a glance.
 # Nothing here is hand-written per champion, so new and custom champions get a gameplan too.
+const StarSets = preload("res://src/progression/star_sets.gd")
 const CardDB = preload("res://src/engine/card_db.gd")
 const ChampionFilters = preload("res://src/content/champion_filters.gd")
 const CardText = preload("res://src/ui/card_text.gd")
@@ -54,18 +55,16 @@ static func level_steps(db, champ_id) -> Array:
 	return out
 
 # The cards a champion starts with: [card id, copies] (starting deck plus support cards, champion forms first).
-static func deck_cards(db, champ_id) -> Dictionary:
-	var c = db.champions.get(champ_id, {})
+# `const_id`: the star set the champion plays, which changes a few of them (src/progression/star_sets.gd).
+static func deck_cards(db, champ_id, const_id = "") -> Dictionary:
 	var counts = {}
-	var deck = str(c.get("starter_deck", ""))
-	if db.decks.has(deck):
-		for cid in db.deck_list(deck):
-			counts[cid] = counts.get(cid, 0) + 1
+	for cid in StarSets.deck_list(db, champ_id, const_id):
+		counts[cid] = counts.get(cid, 0) + 1
 	return counts
 
 # Keywords this champion plays with: [{id, name, text, cards, on_champion}], champion forms first, then by how
 # many starting cards use them. Keywords named in the champions' rules text count too (as used by the champion).
-static func keywords(db, champ_id) -> Array:
+static func keywords(db, champ_id, const_id = "") -> Array:
 	var found = {}
 	var champ_cards = forms(db, champ_id).map(func(f): return f[0])
 	for cid in champ_cards:
@@ -75,7 +74,7 @@ static func keywords(db, champ_id) -> Array:
 		for e in CardText.glossary(str(card.get("text", "")), db.keywords):
 			if e.has("keyword_id"):
 				_note(db, found, str(e["keyword_id"]), 0, true)
-	var counts = deck_cards(db, champ_id)
+	var counts = deck_cards(db, champ_id, const_id)
 	var support = db.champions.get(champ_id, {}).get("support_cards", [])
 	for cid in support:
 		if not counts.has(cid):
@@ -113,10 +112,10 @@ static func _note(db, found, kw, copies, on_champion):
 		found[kw]["on_champion"] = true
 
 # The starting deck at a glance: {"cards": n, "units": n, "spells": n, "other": n, "avg_cost": float}.
-static func deck_summary(db, champ_id) -> Dictionary:
+static func deck_summary(db, champ_id, const_id = "") -> Dictionary:
 	var out = {"cards": 0, "units": 0, "spells": 0, "other": 0, "avg_cost": 0.0}
 	var total = 0
-	var counts = deck_cards(db, champ_id)
+	var counts = deck_cards(db, champ_id, const_id)
 	for cid in counts:
 		if not db.cards.has(cid):
 			continue
@@ -135,8 +134,11 @@ static func deck_summary(db, champ_id) -> Dictionary:
 	return out
 
 # The gameplan as short lines: [{"icon": kind, "title": ..., "text": ...}]. Icon kinds are StatIcon kinds.
-static func plan(db, champ_id) -> Array:
+static func plan(db, champ_id, const_id = "") -> Array:
 	var out = []
+	var chosen = db.constellations.get(const_id, {})
+	if chosen.has("set"):
+		out.append({"icon": "star", "title": "Star set: " + str(chosen["name"]), "text": str(chosen.get("text", ""))})
 	var c = db.champions.get(champ_id, {})
 	var style = ChampionFilters.playstyle(db, champ_id)
 	if style != "":

@@ -8,6 +8,7 @@ extends RefCounted
 const Host = preload("res://src/ui/menu_screens.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
+const StarSetPicker = preload("res://src/ui/star_set_picker.gd")
 const HomeParts = preload("res://src/ui/home_parts.gd")
 const StatIcon = preload("res://src/ui/stat_icon.gd")
 const PrestigeLook = preload("res://src/ui/prestige_look.gd")
@@ -496,6 +497,7 @@ func _arc(parent, id, fresh):
 	var rows = star_rows(id)
 	var side = _column(parent, "ShowroomStarSide")
 	side.custom_minimum_size.x = arc_w()
+	StarSetPicker.button(host, side, id, host.show_champions.bind(id))
 	var arc = StarArc.new()
 	arc.name = "ShowroomStars"
 	arc.colour = UITheme.GOLD

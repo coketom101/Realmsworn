@@ -1650,7 +1650,7 @@ func _score_op(c, p, e, target, depth, source):
 		"add_counter":
 			# counter_added listeners (Null's Unmaking shrinks every enemy per 3 Void Shards) make each count worth more.
 			var per = 1.5 if _goal_counter(c, p, e.get("counter", "")) else 0.4
-			if _listens(c, p, "counter_added"):
+			if _listens(c, p, "counter_added") or _listens(c, p, "count_raised"):
 				per += 0.5
 			return per * max(1, _amount(c, p, e, target))
 		"advance_countdown", "destroy_landmark", "copy_landmark":

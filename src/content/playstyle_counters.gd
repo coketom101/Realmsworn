@@ -95,7 +95,7 @@ static func meters(game, p) -> Array:
 		if src == null or not ["star_power", "bonus_star"].has(str(src.get("kind", ""))):
 			continue
 		for a in src.get("abilities", []):
-			if str(a.get("trigger", "")) != "counter_added":
+			if not str(a.get("trigger", "")) in ["counter_added", "count_raised"]:
 				continue
 			for c in a.get("conditions", []):
 				var left = c.get("left") if typeof(c) == TYPE_DICTIONARY else null

@@ -1,0 +1,214 @@
+@astra_rev:champ_rev_eternus
+>2 The Long Procession | swarm | They have been walking towards the end for a thousand years. Tonight they arrive.
+Barefoot Vanguard: Game Start: Awakening 12. Round Start: Recruit 1 costing 2 or less and grant it +1|+2.
+Shared Bread: Round End: Heal your Nexus 1 for each ally (up to 5). Awakening 1.
+Footsore, Still Singing: When you summon an ally, Awakening 1 and grant it +0|+1.
+A Mile of Candles: Every 5th time you summon an ally, grant all allies +2|+2 and Awakening 4.
+Banner-Bearers: When you summon a Herald, grant your weakest ally +2|+2 and Tough.
+The Procession Arrives: Round Start: Recruit 1 costing 3 or less and Awakening 4. When an ally strikes the enemy Nexus, grant all allies +1|+1.
++ Torchlit Marcher | unit 3 3|4 | When summoned: Recruit 1 costing 2 or less. | an endless line of robed pilgrims with torches crossing a grey desert under a cracked sky
+~ a long line of torches flaring one after another
+>3 Seven Seals | spells | He is behind the seventh door. Please stop knocking on the sixth.
+Wax and Iron: Game Start: Awakening 12. When you cast a spell, deal 1 to the strongest enemy and Awakening 1.
+Oil for the Lamps: Round Start: Gain 1 spell mana and Awakening 2.
+A Crack of Light: When you cast a spell, grant a random ally +2|+1 and heal your Nexus 1.
+Seal by Seal: Every 5th time you cast a spell, deal 3 to all enemies and Awakening 5.
+Choir at the Door: When you summon a Herald, the spells in your hand cost 1 less.
+The Seventh Door: Round Start: Draw 1 and Awakening 4. When you cast a spell, deal 2 to all enemies and the enemy Nexus.
++ Broken Sixth Seal | spell 3 fast | Deal 3 to an enemy. Grant your allies +1|+0 this round. | a giant wax seal cracking open with blinding light on an iron door covered in runes
+~ a great wax seal shattering with white light behind it
+
+@astra_rev:champ_unburdened
+= unburden: unburdened
+>2 Light as Ash | evasion | He set down his name last. It was the heaviest thing he had.
+First Thing Dropped: When you play a card that costs 2 or less, grant a random ally +1|+1 and Elusive this round.
+No Shoes, No Purse: Round Start: Refill 1 mana. If you have 3 or fewer cards in hand, draw 1.
+Drift: When an ally strikes the enemy Nexus, the costliest card in your hand costs 1 less and grant it +1|+1.
+Off the Ground: Every 6 unburden, grant all allies Elusive this round and +2|+0.
+Ashen Choir: When you summon a Herald, grant it Elusive and +1|+1.
+Nothing Left to Hold: Round Start: Grant all allies Elusive this round and +1|+1. When you play a card that costs 2 or less, deal 2 to the enemy Nexus.
++ Drifting Penitent | unit 2 2|3 [Elusive] | Nexus Strike: The costliest card in your hand costs 1 less. | a barefoot robed pilgrim floating above a road littered with dropped armour and coins
+~ grey ash and dropped coins drifting upward
+>3 The Heap of Crowns | discard | Everyone who came before him left something. He is throwing it at you.
+Clear the Shelf: Round Start: Discard 1 at random and draw 1. When you discard a card, deal 2 to a random enemy.
+Someone Else's Coat: When you discard a card, heal your Nexus 2 and grant your weakest ally +1|+1.
+Thrown Sceptre: When you discard a card, grant your champions +1|+1 and deal 1 to the enemy Nexus.
+Pile Grows: Every 5th time you discard a card, deal 3 to all enemies and draw 1.
+Relic Bearers: When you summon a Herald, discard 1 at random and draw 1 (once a round). Grant it +2|+1.
+Avalanche of Gold: Round Start: Discard 1 at random and draw 2. When you discard a card, deal 2 to all enemies.
++ Tossed Regalia | spell 2 burst | Discard 1 at random, then draw 2. Deal 2 to a random enemy. | crowns sceptres and golden robes tumbling down a hill in a glittering avalanche
+~ crowns and sceptres tumbling in a golden avalanche
+
+@astra_rev:champ_null
+! unmake (.+) => obliterate $1; add 1 unmade
+= void shard: void
+= unmade: unmade
+= void shards: void
+>2 The Quiet Between Stars | lockdown | It did not destroy the sound. It simply stopped agreeing with it.
+A Word Withdrawn: Round Start: Silence the weakest enemy and add 1 void shard. Give the strongest enemy -1|-0.
+Cold Vacuum: Round End: Heal your Nexus 2 and add 1 void shard.
+Mouths Without Names: When you cast a spell, Silence the strongest enemy and give it -1|-1.
+Nothing Answers: Every 4 void shards, Stun the strongest enemy and grant your champions +2|+2.
+Hush of the Void: When you summon a Voidborn, give the strongest enemy -1|-1.
+Deaf Universe: Round Start: Silence all enemies and give all enemies -1|-0. Add 2 void shards.
++ Silent Aperture | unit 4 3|5 [Unmake] | When summoned: Silence the strongest enemy. | a black circular hole in the air swallowing sound waves and starlight around a robed figure
+~ a black circle swallowing rings of sound
+>3 What the Hole Keeps | giants | Everything it erased is still in there. Growing.
+Swallowed Stars: Game Start: Add 4 void shards. Round Start: Grant your strongest ally +2|+1.
+Hungry Orbit: When an enemy dies, heal your Nexus 2 and add 1 void shard.
+Event Weight: Round Start: Grant your champions +1|+1 for every 4 void shards (up to 3).
+Spaghettified: Every 5 void shards, grant your champions +3|+3 and Overwhelm.
+Mass From Nothing: When you summon a Voidborn, grant it +2|+3.
+Collapse Inward: Round Start: Unmake the weakest enemy and grant your champions +2|+2. When one of your champions attacks, deal 2 to all enemies.
++ Devoured Constellation | unit 7 7|7 [Unmake, Overwhelm] | When summoned: Grant your champions +2|+2. | a colossal being of black void with swallowed stars glowing inside its ribs
+~ stars spiralling into a black hole's bright ring
+
+@astra_rev:champ_orvanne
+= recur: recurs
+>2 The Unpaid Dead | removal | They came back with a list. You are on it.
+A Knock at Dusk: When an ally dies, deal 2 to a random enemy. Round Start: Grant your weakest ally +1|+1.
+Coins for the Ferry: When an ally dies, heal your Nexus 2 and refill 1 mana (once a round).
+Old Grievance: When an ally Recurs, grant it +1|+0 and deal 2 to the strongest enemy.
+Collected in Full: Every 4 recurs, kill the weakest enemy and grant all allies +1|+1.
+Echoing Heralds: When a Herald dies, deal 1 to all enemies.
+Every Debt at Once: Round Start: Deal 1 to all enemies for every 3 dead allies (up to 3). When an ally Recurs, deal 3 to the enemy Nexus.
++ Creditor From Below | unit 4 4|3 [Recur] | Last Breath: Deal 3 to the strongest enemy. | a gaunt ghostly debt collector rising from a grave with a ledger and a lantern
+~ spectral hands reaching out of the ground with ledgers
+>3 One Voice, Many Throats | empower | The echo came back louder. It had been practising.
+Second Verse: When an ally Recurs, grant your champions +1|+1 and it +1|+1.
+Warm Breath: Round Start: Heal your champions 3 and your Nexus 1.
+Resonance Chamber: When one of your champions attacks, grant all allies +1|+0 this round and draw 1 (once a round).
+Louder Each Time: Every 3 recurs, grant your champions +2|+2 and SpellShield.
+Refrain of Heralds: When you summon a Herald, grant your champions +1|+1.
+The Last Echo Is First: Round Start: Grant your champions +2|+2. When an ally Recurs, grant all allies +1|+1 and deal 2 to the enemy Nexus.
++ Resonant Cantor | unit 5 4|6 [Recur, Tough] | Round Start: Grant your champions +1|+1. | a tall herald singer whose voice forms glowing rings that become ghostly singers
+~ golden sound rings splitting into ghostly singers
+
+@astra_rev:champ_kethra
+= weighed: weighed
+>2 The Loaded Pan | giants | The scale is fair. She is simply very heavy.
+Lead in the Hem: Round Start: Grant your champions +2|+2. If you have 2 or fewer allies, grant your champions +1|+1.
+Measured Sips: Round End: Heal your champions 3 and your Nexus 2.
+One Outweighs Many: When one of your champions attacks, deal 1 to all enemies and heal your Nexus 1.
+Bronze Counterweight: Every 4 weighed, grant your champions +3|+3 and Overwhelm.
+Tipping Heralds: When you summon a Herald, grant your champions +1|+2.
+Unmoved: Round Start: Grant your champions +3|+3 and SpellShield. When an enemy dies, deal 2 to the enemy Nexus.
++ Colossal Counterweight | unit 6 4|8 [Tough] | When summoned: If you have 2 or fewer allies, grant your champions +3|+3. | an enormous bronze weight carved with a sleeping face hanging from golden chains
+~ a massive bronze weight crashing down on golden chains
+>3 Feather and Heart | healing | She weighs yours against a feather. She has brought a very light feather.
+Pour the Libation: Round Start: Heal your Nexus 2 and your weakest ally 2. When you heal your Nexus past full, grant your weakest ally +1|+1.
+Scented Smoke: Round End: Heal all allies 2 and your Nexus 1.
+Lighter Than Guilt: When you heal your Nexus past full, deal 2 to the strongest enemy.
+Verdict Rendered: Every 3 weighed, drain 4 from the enemy Nexus and grant all allies +1|+1.
+Absolved: When you summon a Herald, heal your Nexus 3.
+Heart Found Wanting: Round Start: Heal your Nexus 4. When you heal your Nexus past full, deal 2 to all enemies and grant your champions +1|+1.
++ Feather-Weigher | unit 3 2|5 [Lifesteal] | When summoned: Heal your Nexus 3. | a robed judge holding a golden scale with a glowing heart on one pan and a white feather on the other
+~ a white feather and a glowing heart on golden scales
+
+@astra_rev:champ_ilyth
+= gestate: gestated
+>2 Clutch of Ten Thousand | swarm | One egg is a promise. This is a threat.
+Warm Shells: Round Start: Create a Star-Seed. When you summon an ally with Gestate, grant it +1|+1 and Tough.
+Nesting Hum: Round End: Heal your Nexus 1 for each ally (up to 4).
+They All Hatch: When you summon an ally with Gestate, grant all allies +1|+1.
+Every Crack at Once: Every 6 gestate, summon 2 Star-Seeds and grant all allies +1|+0.
+Voidborn Wet-Nurses: When you summon a Voidborn, the newest card in your hand gets +2|+2.
+Sky Full of Shells: Round Start: Summon 2 Star-Seeds and grant them +2|+2. When an ally strikes the enemy Nexus, grant all allies +1|+0.
++ Egg-Cluster Matron | unit 4 3|5 [Gestate] | When summoned: Summon 2 Star-Seeds. | an alien mother creature curled around dozens of glowing translucent star-filled eggs
+~ glowing eggs cracking open one after another
+>3 Born Hungry | death | The first thing it ate was the shell. The second was the midwife.
+Something Kicks: Round Start: Deal 1 to your weakest ally. When an ally dies, the units in your hand get +1|+1.
+Afterbirth: When an ally dies, heal your Nexus 2 and draw 1 (once a round).
+First Meal: When you summon an ally with Gestate, deal 2 to the weakest enemy.
+Hollow Shell: Every 2nd time an ally dies, summon a Star-Seed and grant your champions +2|+2.
+Cradle Eaters: When a Voidborn kills an enemy, grant it +2|+2.
+It Came Out Laughing: Round Start: The units in your hand get +2|+2. When an ally dies, deal 2 to all enemies and the enemy Nexus.
++ Shellbreaker Infant | unit 5 5|5 [Gestate, Overwhelm] | When I kill a unit, I get +2|+2. | a huge newborn cosmic creature with too many teeth climbing out of a broken starry egg
+~ a clawed hand bursting through a starry eggshell
+
+@astra_rev:champ_azrakel
+! petrify (.+) => transform $1 into an Ash Statue; add 1 statue
+= statue: petrified
+= statues: petrified
+>2 The Sculpture Garden | bulwark | Everyone who came to argue is still here. Very well posed.
+Marble Patience: Round Start: Grant your weakest ally +0|+3 and Tough. When an ally blocks, grant it +1|+1.
+Fountain Among Statues: Round End: Heal your Nexus 1 for each enemy (up to 4).
+Cold Pedestal: When an ally survives damage, petrify the weakest enemy follower (once a round).
+A Row of Faces: Every 3 statues, grant all allies +1|+2 and Barrier.
+Guardians of the Path: When you summon a Herald, grant all allies +0|+2.
+Gallery Closed: Round Start: Grant all allies +1|+3 and Tough. When an enemy dies, grant your champions +2|+1 and deal 1 to the enemy Nexus.
++ Garden Caryatid | unit 4 3|6 [Tough] | Block: Petrify the weakest enemy follower. | a stone caryatid woman holding up a garden arch surrounded by grey ash statues
+~ grey stone creeping over outstretched hands
+>3 Shatterer of Kings | assault | Turning them to ash was mercy. This part is for him.
+Hammer to Marble: When an ally attacks, grant it +1|+0 and deal 1 to the weakest enemy.
+Grit in the Wine: When an enemy dies, heal your Nexus 2 and refill 1 mana (once a round).
+Kick the Plinth: When an ally attacks, petrify the weakest enemy follower (once a round) and grant all allies +1|+0 this round.
+Rubble Barrage: Every 4 statues, Rally and deal 2 to all enemies.
+Trumpets Too Close: When a Herald attacks, grant it +2|+0 this round and Overwhelm this round.
+Kingdom of Dust: Round Start: Petrify the weakest enemy follower and grant all allies +2|+0. When an enemy dies, deal 3 to the enemy Nexus.
++ Statue-Breaker | unit 5 6|4 [Overwhelm] | When I kill a unit, deal 2 to the enemy Nexus. | a winged armoured herald smashing a grey stone king statue with a burning hammer
+~ a stone king statue exploding into ash
+
+@astra_rev:champ_vaeth
+= doom hour: doom_hour
+>2 Twelve Strokes | landmarks | Every clock he passes stops. Except the big one.
+Mainspring Wound: Round Start: Grant your allies with Doom +1|+1 and advance your landmarks 1.
+Between Tick and Tock: Round Start: Heal your Nexus 1 for every 2 rounds (up to 4) and Foresee 1.
+Pendulum Stroke: Round Start: Deal 1 to the strongest enemy for every 2 rounds (up to 5).
+On the Quarter: Every 4th time an ally with Doom attacks, deal 4 to the enemy Nexus and grant all allies +1|+1.
+Belfry Heralds: When you summon a Herald, grant it Doom and +0|+2.
+Midnight Always Comes: Round Start: Grant all allies +1|+1 for every 3 rounds (up to 4). Round End: Deal 3 to all enemies.
++ Belfry of the Twelfth | unit 5 3|7 [Doom, Tough] | Round End: Deal 2 to the enemy Nexus. | a living bell tower giant with a glowing clock face for a chest looming in fog
+~ a giant clock hand sweeping to twelve
+>3 Grace Period | healing | He gives you until sunrise. He does not say whose.
+Reprieve: Round Start: Heal your Nexus 3 and your weakest ally 3. When you heal your Nexus past full, grant your champions +1|+1.
+Borrowed Hours: Round Start: Gain 1 spell mana and Foresee 1.
+Kindness With Teeth: When you heal your Nexus past full, deal 2 to the strongest enemy.
+Extension Denied: Every 3rd time you heal your Nexus past full, kill the weakest enemy.
+Mourners in Waiting: When you summon a Herald, heal all allies 2 and your Nexus 1.
+Sunrise Never Came: Round Start: Heal your Nexus 5 and grant all allies +0|+2. When you heal your Nexus past full, deal 2 to all enemies and the enemy Nexus.
++ Hourglass Almoner | unit 4 2|6 [Doom, Lifesteal] | When summoned: Heal your Nexus 4. | a gentle hooded herald offering a glowing hourglass of golden sand to a kneeling soldier
+~ golden sand pouring upward out of a broken hourglass
+
+@astra_rev:champ_thessilune
+= invert: inverts
+= inverts: inverts
+>2 Moon Over the Mirror | bulwark | Hit her shield. Now it is a sword. She thanks you.
+Silver Backing: Round Start: Grant your champions +0|+3. When an ally blocks, grant it +0|+2.
+Tide in a Cup: Round End: Heal all allies 1 and your Nexus 2.
+The Shield Turns Over: When an ally survives damage, invert it and grant it +1|+1.
+Pale Reflection: Every 4 inverts, grant all allies Barrier and +0|+2.
+Voidborn Tides: When a Voidborn blocks, grant it +2|+2.
+Full Moon Inside Out: Round Start: Grant all allies +0|+3 and Tough. When you invert a unit, deal 2 to the enemy Nexus.
++ Mirror-Moon Warden | unit 4 1|8 [Invert] | When I survive damage, I get +2|+0. | a pale knight whose tall shield is a perfect mirror reflecting an upside-down moon
+~ a silver moon flipping like a coin
+>3 The Room Upside Down | removal | Your giants have very small hearts. She checked by turning them over.
+Pockets Emptied: Round Start: Give the strongest enemy -0|-2. When you invert a unit, deal 1 to the weakest enemy.
+Falling Upward: When an enemy dies, draw 1 (once a round) and heal your Nexus 1.
+Floor Becomes Ceiling: When you cast a spell, invert the strongest enemy and deal 1 to it.
+Gravity Apologises: Every 5 inverts, deal 3 to all enemies.
+Stars Dropped From Pockets: When a Voidborn attacks, deal 2 to the strongest enemy.
+Everything Lets Go: Round Start: Invert all enemies and give all enemies -1|-1. When an enemy dies, deal 2 to the enemy Nexus.
++ Topple the Horizon | spell 4 fast | Invert an enemy, then deal 3 to it. Draw 1. | a palace hall turned upside down with knights falling towards a starry ceiling
+~ a hall of pillars rotating upside down
+
+@astra_rev:champ_morvath
+= entropy: entropy
+>2 The Still Ones | swarm | Everything ends. His friends are just very late.
+Kept From the Clock: Round Start: Recruit 1 costing 2 or less and grant it Endure and +0|+1.
+Ember Rationing: Round End: Heal your Nexus 1 for each ally (up to 5).
+Cold Company: When you summon an ally, grant it +1|+1 and give the weakest enemy -0|-1.
+Outlasting: Every 8 entropy, grant all allies +2|+2.
+Brood of the Stillness: When you summon a Voidborn, grant all allies +1|+0 and it Endure.
+Last Ones Standing: Round Start: Recruit 1 costing 3 or less and grant all allies Endure. Round End: Grant all allies +1|+1 and deal 1 to all enemies.
++ Stillborn Choir | unit 4 3|4 [Endure] | When summoned: Grant your other allies Endure and +1|+1. | a ring of motionless grey void children singing around the last candle in a frozen hall
+~ a ring of pale figures around one last candle flame
+>3 Rust Tithe | thievery | What time takes from you has to go somewhere.
+Flaking Gold: Round Start: Give the strongest enemy -1|-1 and grant your weakest ally +1|+1.
+Pocketed Hours: When an enemy dies, heal your Nexus 2 and steal a card from the enemy deck (once a round).
+Second-Hand Strength: When you steal a card, give a random enemy -2|-1 and grant your champions +1|+1.
+Everything Changes Owner: Every 7 entropy, steal a card from the enemy hand and grant your champions +2|+2.
+Tarnished Hands: When you summon a Voidborn, grant it +1|+1 and give the strongest enemy -1|-0.
+Heir of All Things: Round End: Take the weakest enemy for good. Round Start: Give all enemies -1|-0 and grant all allies +1|+0.
++ Rust-Handed Heir | unit 5 4|6 [Endure] | When summoned: Give the strongest enemy -2|-2. I get +2|+2. | a hooded void noble whose touch turns a golden throne to flakes of rust that swirl into his cloak
+~ gold flaking into rust and swirling into a dark hand

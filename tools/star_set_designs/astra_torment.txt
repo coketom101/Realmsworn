@@ -1,0 +1,203 @@
+@astra_torment:champ_torment_king
+>2 The Iron Tithe | thievery | Everything that enters his hall is taxed. Including the guests.
+Toll at the Gate: When your opponent plays a card, heal your Nexus 1 and grant a random ally +1|+1.
+Skimmed Purse: Every 4th time your opponent plays a card, steal a card from the enemy deck and refill 1 mana.
+Tax on Breath: Round Start: The cards in the enemy hand cost 1 more. When your opponent draws a card, grant your champions +1|+0.
+Debtors' March: Every 5th time your opponent draws a card, shatter an enemy mana gem and draw 1.
+Bailiffs of Thorn: When you summon a Tormentor, steal a card from the enemy hand (once a round) and grant it +1|+1.
+What Is Yours Is Mine: Round Start: Take the strongest enemy until Round End and steal the top card of the enemy deck. When you steal a card, deal 2 to the enemy Nexus.
++ Collector of Tithes | unit 4 4|5 [Tough] | When summoned: Steal a card from the enemy hand. | a gaunt armoured tax collector with an iron chest strapped to his back and thorn-wrapped gauntlets
+~ iron coins and thorned chains spilling from a cracked chest
+>3 The Throne Rises | giants | He was sitting. You should have left while he was sitting.
+Weight of the Crown: Round Start: Grant your champions +2|+1. When your opponent plays a card, grant your champions +0|+1.
+Kneel First: Round Start: Heal your champions 3. When an enemy attacks, heal your Nexus 1.
+Hall of Broken Swords: When one of your champions strikes the enemy Nexus, deal 3 to the strongest enemy.
+Slow, Certain Steps: Every 5 enemy cards played, grant your champions +3|+3 and Overwhelm.
+Shadow of the Throne: When one of your champions attacks, deal 1 to all enemies and grant your Tormentors +1|+1.
+He Stands Up: Round Start: Your strongest ally strikes the strongest enemy. When your opponent plays a card, grant your champions +1|+1.
++ Throne-Bound Titan | unit 7 7|8 [Tough, Fearsome] | When your opponent plays a card, I get +1|+0. | a colossal walking seat of smooth black basalt with stone arms and legs and a wreath of thorn branches, no swords
+~ a smooth round seat of black basalt bursting apart as a storm of crimson thorn branches coils up around it, no swords, no spikes
+
+@astra_torment:champ_vexis
+! shackle (.+) => give $1 Shackle; add 1 shackle
+= shackle: shackled
+= shackles: shackled
+>2 The Prison Break | assault | Open every door at once and point them at the enemy.
+Loosed Dogs: When an ally attacks, grant it +1|+0 this round and deal 1 to a random enemy. Round Start: Shackle the weakest enemy.
+Bread and Water: Round End: If you attacked this round, heal your Nexus 3 and draw 1.
+Swinging Irons: When an ally attacks, grant it Overwhelm this round and shackle the strongest enemy (once a round).
+Doors Off Their Hinges: Every 4 shackles, Rally and grant all allies +1|+0.
+Wardens in Front: When a Tormentor attacks, grant it +2|+1 and Quick Attack this round.
+No Cell Holds Them: Round Start: Grant all allies +2|+0 and shackle the weakest enemy. When an ally strikes the enemy Nexus, deal 2 to all enemies.
++ Chain-Whip Turnkey | unit 3 4|3 [Quick Attack] | Attack: Deal 1 to all enemies. | a snarling jailer whirling a long rusted chain with a ring of keys at the end
+~ rusted chains snapping and whipping with sparks
+>3 The Oubliette | thievery | Some prisoners are never on the ledger at all.
+Unlisted Prisoner: Round Start: Your strongest ally captures the weakest enemy. When you capture an enemy, grant your weakest ally +1|+1.
+Rations for One: When you capture an enemy, heal your Nexus 3 and draw 1 (once a round).
+Key Under the Tongue: When you capture an enemy, shackle the strongest enemy and grant your champions +1|+1.
+Lower Levels: Every 3rd time you capture an enemy, steal a card from the enemy hand and refill 2 mana.
+Black Cells: When you summon a Tormentor, grant it Tough and +0|+2.
+Forgotten on Purpose: Round Start: Your strongest ally captures the strongest enemy. When you capture an enemy, deal 3 to the enemy Nexus.
++ Oubliette Keeper | unit 5 4|7 [Tough] | When summoned: Your strongest ally captures the weakest enemy. | a hooded jailer lowering a lantern into a deep dark stone pit with bars
+~ a dark round pit with bars slamming shut and pale hands reaching
+
+@astra_torment:champ_hollowmaw
+! offer (.+) => kill $1; add 1 offering
+>2 The Fat Season | swarm | Fill the pens first. The altar can wait a week.
+Open the Pens: Round Start: Summon a Lamb of the Altar. When an ally dies, grant your weakest ally +1|+1.
+Feast Day: Round End: Heal your Nexus 1 for each ally (up to 5). When an ally dies, refill 1 mana (once a round).
+Shepherd of Knives: When an ally dies, grant all allies +1|+0. When you summon an ally with 3 or more Power, heal your Nexus 1.
+Overflowing Trough: Every 3 offerings, summon 2 Lambs of the Altar.
+Acolytes in Rows: When you summon an Acolyte, grant it +1|+1 and summon a Lamb of the Altar (once a round).
+The Flock Turns on the Wolf: Round Start: Grant all allies +1|+1 for every 2 allies (up to 3). When an ally dies, deal 1 to all enemies.
++ Pen-Keeper Acolyte | unit 4 3|4 | When summoned: Summon a Lamb of the Altar. Last Breath: Draw 1. | a masked acolyte opening a wooden pen gate as pale glowing-eyed lambs pour out
+~ a flood of pale glowing-eyed lambs in red candle smoke
+>3 The God in the Pit | giants | It has been fed for a hundred years. It is still a baby.
+First Mouthful: Round Start: Offer your weakest follower; grant your champions +3|+2 and draw 1.
+Red Broth: When an ally dies, heal your champions 3 and your Nexus 2.
+Longer Teeth: When an ally dies, grant your champions +1|+2.
+Second Stomach: Every 4 offerings, grant your champions Overwhelm and Regeneration and deal 3 to all enemies.
+Fed by the Faithful: When an Acolyte dies, grant your champions +2|+2.
+It Climbs Out: When an ally dies, your strongest ally strikes the weakest enemy (twice a round). Round Start: Grant your champions +3|+3.
++ Spawn of the Pit | unit 6 6|6 [Overwhelm] | When an ally dies, I get +2|+1. | a huge pale many-toothed beast hauling itself out of a candlelit sacrificial pit
+~ a giant toothed maw rising from a ring of candles
+
+@astra_torment:champ_seratha
+>2 The Rat Queen | swarm | The plague is just how they say hello.
+Scratching in the Walls: Round Start: Summon a Rat Herald. When an ally dies, give a random enemy Contagion.
+Grain Barge: When you summon an ally, heal your Nexus 1. Round End: If you have 4 or more allies, draw 1.
+Bite and Run: When an ally with 3 or less Power attacks, deal 1 to a random enemy and give it Contagion.
+A Hundred Tails: Every 4th time you summon an ally, summon a Plague Rat and grant all allies +1|+0.
+Court of Whiskers: Round Start: Your Vermin get +1|+1 and Fearsome.
+The City Belongs to Us: When you summon an ally, deal 1 to the enemy Nexus. Round Start: Summon 2 Plague Rats and grant all allies +1|+1.
++ Rat-Crowned Herald | unit 3 2|4 | When summoned: Summon 2 Plague Rats. | a giant rat in a tattered velvet cloak wearing a crown made of twisted cutlery
+~ a swarm of rats with glowing green eyes pouring outward
+>3 The Grey Physician | healing | Every cure is a sickness that has chosen a side.
+Jar of Green Leeches: Round Start: Drain 1 from the strongest enemy. When an enemy dies, grant your weakest ally +1|+1.
+Bitter Draught: Round End: Heal all allies 2 and your Nexus 1.
+Sweating It Out: When you heal your Nexus past full, give the strongest enemy Contagion and deal 2 to it.
+Bill of Mortality: Every 3rd time an enemy dies, heal your Nexus 4 and grant all allies +2|+2.
+Sisters of the Beaked Mask: Round Start: Your Witches get Lifesteal and +1|+0.
+Everyone Pays the Doctor: Round Start: Drain 1 from all enemies and give the strongest enemy Contagion. When an enemy dies, drain 2 from the enemy Nexus.
++ Beaked Chirurgeon | unit 4 3|5 [Lifesteal] | Round Start: Give the weakest enemy Contagion and heal your Nexus 2. | a plague doctor with a long beaked mask holding a jar of glowing green leeches
+~ green smoke curling from a beaked mask with healing motes
+
+@astra_torment:champ_dreadmaw
+>2 The Lone Nightmare | giants | One shape at the end of the corridor. It is always closer.
+Longer in the Dark: Round Start: Grant your champions +2|+2. If you have 2 or fewer allies, grant your champions Overwhelm.
+Sleepless: When one of your champions strikes the enemy Nexus, heal your Nexus 3 and draw 1 (once a round).
+Under the Bed: When one of your champions attacks, deal 3 to the weakest enemy.
+Teeth Behind Teeth: Every 4 nexus strikes, grant your champions +3|+3 and Double Attack this round.
+Fear Has a Shape: When you summon a Beast, grant your champions +1|+1.
+Nobody Wakes Up: Round Start: Grant your champions +2|+2 and SpellShield. When one of your champions attacks, give all enemies -1|-0.
++ Corridor Thing | unit 6 7|5 [Terror] | Nexus Strike: I get +2|+2. | a long-limbed shadow creature with too many teeth filling the end of a dark hallway
+~ rows of pale teeth opening in total darkness
+>3 The Long Hunt | removal | It does not chase you. It follows you.
+Blood on the Snow: Round Start: Give the weakest enemy Vulnerable and deal 1 to it. When an ally kills an enemy, grant it +1|+1.
+Marrow: When an enemy dies, heal your Nexus 2 and refill 1 mana (once a round).
+Hamstring: When an ally attacks, give the strongest enemy -1|-1.
+Cornered Prey: Every 3rd time an ally kills an enemy, grant all allies +2|+0 and draw 1.
+Pack in the Fog: When a Beast attacks, grant it Challenger and +1|+1.
+The Hunt Ends Here: Round Start: Your strongest ally strikes the weakest enemy. When an enemy dies, deal 2 to the enemy Nexus and grant all allies +1|+0.
++ Fog Stalker | unit 4 5|3 [Challenger, Quick Attack] | When I kill a unit: Grant me +1|+1 and Terror. | a lean smoke-black wolf-like beast with glowing red eyes stepping out of fog
+~ red eyes and claw slashes tearing through fog
+
+@astra_torment:champ_sorrowyn
+>2 The Empty House | removal | She does not break the furniture. She simply leaves nothing worth staying for.
+Dust Sheets: Round Start: Deal 1 to the strongest enemy; your opponent discards 1 at random. When your opponent discards a card, deal 1 to a random enemy.
+Cold Tea: When an enemy dies, heal your Nexus 2 and draw 1 (once a round).
+Unanswered Letters: When your opponent plays a card, deal 1 to the strongest enemy.
+Portraits Turned Away: Every 4th time your opponent discards a card, kill the weakest enemy.
+Mourners in Grey: When a Tormentor attacks, your opponent discards 1 at random (once a round) and deal 2 to the weakest enemy.
+Nobody Home: Round Start: Your opponent discards 2 at random. When your opponent discards a card, deal 2 to all enemies.
++ Veiled Housekeeper | unit 4 3|5 | When your opponent discards a card, deal 1 to all enemies. | a faceless veiled housekeeper snuffing out candles in a grand abandoned hall
+~ candles going out one by one with grey dust and torn lace
+>3 The Weeping Choir | empower | Every tear they shed is a voice added to hers.
+Shared Grief: When your opponent discards a card, grant your Tormentors +1|+1. Round Start: Your opponent discards 1 at random.
+Handkerchief: When your opponent discards a card, heal your weakest ally 3 and your Nexus 1.
+Harmony in Black: Every 3rd time your opponent discards a card, grant all allies +2|+2.
+Low Voices: Round Start: Grant your champions Fearsome and +1|+1 for every 4 enemy discards (up to 4).
+Second Soprano: When you summon a Tormentor, grant your champions +1|+1 and it +1|+1.
+Requiem for the Living: Round Start: Your opponent discards 1 at random and grant all allies +2|+2. If the enemy has 1 or fewer cards in hand, grant all allies Overwhelm.
++ Mourning Chorister | unit 3 3|3 [Despair] | When your opponent discards a card, I get +1|+1. | a pale singer in a black veil with tears of silver light in a ruined opera box
+~ silver tears turning into black musical notes
+
+@astra_torment:champ_casimir
+>2 The Quick Change | engine | You will be looking at the wrong hand. Everyone does.
+Curtain Up: When you summon an ally, grant it +1|+0 and Elusive this round. Round Start: Take the weakest enemy follower until Round End.
+Hat Passed Round: When an ally strikes the enemy Nexus, refill 1 mana (once a round) and heal your Nexus 1.
+Sleight of Blade: When you play a card, grant your champions +1|+0 this round.
+Costume Trunk: Every 3rd time you summon an ally, grant all allies +1|+1 and draw 1.
+Stagehands: When a Tormentor strikes the enemy Nexus, deal 2 to the strongest enemy.
+Roses on the Stage: Round Start: Take the strongest enemy until Round End and grant all allies +2|+0 this round. When an ally strikes the enemy Nexus, Rally (once a round).
++ Trapdoor Harlequin | unit 3 3|2 [Elusive] | Nexus Strike: Draw 1 (once a round). | a grinning harlequin leaping out of a stage trapdoor in a burst of red confetti
+~ red velvet curtains whipping open with confetti
+>3 The Private Collection | thievery | He gives them back, usually. These ones he liked.
+Glass Case: When you steal a card, grant a random ally +1|+1. Round Start: Steal a card from the enemy deck.
+Forged Provenance: When you steal a card, it costs 1 less and heal your Nexus 1.
+Hook and Wire: Round End: Take the weakest enemy for good (once a battle). Round Start: Take a random enemy until Round End.
+Cabinet of Faces: Every 3 steals, grant your champions +2|+2 and draw 1.
+Curators: When you summon a Tormentor, steal a card from the enemy hand (once a round) and grant it +1|+1.
+Everything on Strings: Round Start: Take the strongest enemy follower until Round End and steal a card from the enemy hand. When you steal a card, deal 2 to the enemy Nexus.
++ Curator of Puppets | unit 5 4|5 [Strings] | When summoned: Steal a card from the enemy hand. | an elegant pale collector in a museum of life-size marionettes behind glass
+~ glowing strings descending and lifting shadowy puppets
+
+@astra_torment:champ_ysgarde
+>2 The Oath of Scars | healing | Every wound she lives through is one they cannot use twice.
+Closed Wound: When your Nexus takes damage, heal your weakest ally 2 and grant it +1|+1. Round End: Heal your Nexus 2.
+Red Bandages: When an ally survives damage, heal your Nexus 2.
+Old Pain, New Iron: Every 4 nexus hits, grant all allies Tough and +0|+3.
+Taking It Back: When you heal, deal 1 to a random enemy (4 times a round).
+Sworn Sisters: Round Start: Your Knights get Lifesteal and +1|+1.
+Cannot Be Finished: Round End: Heal your Nexus 5 and all allies 2. When your Nexus takes damage, drain 3 from the enemy Nexus.
++ Scar-Sworn Knight | unit 4 4|5 [Lifesteal, Spite] | When I survive damage, heal your Nexus 2. | a knight binding a glowing red wound with a torn banner strip between two duels
+~ red scars closing into lines of golden light
+>3 The Grudge Match | assault | She has kept a list. It is your turn on the list.
+Page One: When your Nexus takes damage, grant your strongest ally +2|+0 and it strikes the weakest enemy.
+Spit and Water: When your Nexus takes damage, refill 1 mana and draw 1 (once a round).
+Paid in Kind: When an enemy attacks, deal 2 to it.
+Names Crossed Out: Every 3rd time an ally kills an enemy, Rally and grant all allies +1|+0.
+Hard Company: When a Tormentor attacks, grant it Overwhelm and +2|+0 this round.
+The Last Name: Round Start: Your strongest ally duels the strongest enemy. When your Nexus takes damage, grant all allies +2|+0 and deal 2 to the enemy Nexus.
++ List-Keeper Enforcer | unit 4 5|3 [Challenger, Spite] | When your Nexus takes damage, I get +2|+0. | a hulking enforcer in black plate reading a long bloodstained list by torchlight
+~ red ink slashes striking names off a burning scroll
+
+@astra_torment:champ_grizelda
+>2 The Cauldron Club | empower | Thirteen witches, one pot, and nobody wrote down the recipe.
+Pinch of Everything: Round Start: Grant a random ally +1|+1 and a random ally +1|+1. When a Hex goes off, grant your Witches +1|+1.
+Stir Three Times: When you cast a spell, heal your Nexus 1 and grant a random ally +1|+0.
+Bubbling Over: Every 3 hexes, grant all allies +2|+2 and refill 1 mana.
+Taste Test: Round Start: One at random: [grant all allies +2|+0 this round], [grant all allies +0|+2] or [grant your champions Regeneration and SpellShield].
+Sisterhood of the Ladle: When you summon a Witch, grant your Witches +1|+1 and plant a Hex in the enemy deck.
+The Pot Boils Itself: Round Start: Grant your Witches +2|+2 and plant 2 Hexes in the enemy deck. When a Hex goes off, grant all allies +1|+1.
++ Thirteenth Sister | unit 4 3|4 [Hex] | Round End: Grant your weakest ally +1|+1. | a cackling old witch riding the rim of a giant bubbling cauldron in a swamp hut
+~ a bubbling green cauldron overflowing with glowing stars and toads
+>3 Seven Years' Bad Luck | lockdown | Nothing went wrong. That is what worried them.
+Black Cat Crossing: Round Start: Stun a random enemy and plant a Hex in the enemy deck. When a Hex goes off, give the strongest enemy -1|-1.
+Salt Over the Shoulder: When a Hex goes off, heal your Nexus 2 and draw 1 (once a round).
+Broken Mirror: Round Start: Deal 2 to each Stunned enemy. When an enemy attacks, give it -1|-0.
+Thirteen at Table: Every 4 hexes, the cards in the enemy hand cost 1 more and Silence the strongest enemy.
+Ladder and Shadow: When a Witch attacks, Stun the weakest enemy.
+The Worst Day of Your Life: Round Start: Stun the strongest enemy and Silence it. When a Hex goes off, Stun a random enemy and deal 2 to the enemy Nexus.
++ Cracked Looking-Glass | spell 3 fast | Stun an enemy and give it -2|-2. Plant 2 Hexes in the enemy deck. | a shattering ornate mirror with a horrified reflection and seven black shards
+~ black mirror shards bursting with a shrieking cat shadow
+
+@astra_torment:champ_brask
+>2 The Hooded Chorus | death | It is a village job. Everybody holds the rope.
+Turn by Turn: When an ally dies, grant your champions +1|+1. When an enemy dies, grant your weakest ally +1|+1.
+Last Meal: When an ally dies or an enemy dies, heal your Nexus 1. Round End: If you have 2 or fewer allies, draw 1.
+Cart Behind the Scaffold: Every 4 enemy deaths, revive an ally and draw 1.
+Blood on Both Hands: When an ally dies, deal 2 to the weakest enemy. When an enemy dies, deal 1 to the enemy Nexus.
+Hoods and Lanterns: When a Tormentor kills an enemy, grant it +1|+1 and heal it 2.
+The Whole Village Came: Round End: Kill the weakest enemy and revive an ally. When an enemy dies, grant all allies +1|+0.
++ Rope-Holder | unit 3 3|4 | Last Breath: Deal 3 to the weakest enemy. | a hooded villager gripping a thick rope with a crowd of lanterns behind them at dusk
+~ a ring of hooded lantern bearers with a falling shadow
+>3 The Two-Handed Axe | giants | He only ever needed the one tool.
+Whetstone Song: Round Start: Grant your strongest ally +2|+1. When an ally kills an enemy, grant it +1|+1.
+Leather Apron: Round End: Heal your champions 3 and your Nexus 1.
+Full Swing: When one of your champions attacks, deal 2 to all enemies.
+Grindstone Sparks: Every 3rd time an enemy dies, grant your champions +3|+3 and Quick Attack.
+Door-Wide Shoulders: When an ally with 5 or more Power kills an enemy, deal 2 to the enemy Nexus and grant it +1|+1.
+Through the Block: Round Start: Grant your champions +2|+2 and Overwhelm. Your strongest ally strikes the strongest enemy.
++ Block-Splitter Giant | unit 6 7|6 [Execute, Overwhelm] | Attack: Deal 2 to the weakest enemy. | a giant hooded headsman dragging an axe the size of a door across cobblestones
+~ a colossal axe blade falling with red sparks

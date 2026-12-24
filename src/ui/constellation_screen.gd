@@ -5,6 +5,7 @@ extends RefCounted
 # main.gd; MenuScreens' constants and inner classes are read as Host.<NAME>.
 const ChampionMark = preload("res://src/ui/champion_mark.gd")
 const Host = preload("res://src/ui/menu_screens.gd")
+const StarSetPicker = preload("res://src/ui/star_set_picker.gd")
 const CardRefs = preload("res://src/ui/card_refs.gd")
 const StatIcon = preload("res://src/ui/stat_icon.gd")
 
@@ -37,26 +38,12 @@ func show_constellation(champ_id, back_to = null):
 		row.add_theme_constant_override("v_separation", 6)
 	page.add_child(row)
 	var const_id = host.prog().active_constellation(champ_id)
-	var pick = OptionButton.new()
-	pick.name = "ConstellationVariant"
-	pick.custom_minimum_size.x = 240 if ui._content_w() >= 1300 else 200   # (a 1280 window: 240 and the six named chips ran 4 px past it)
-	pick.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	if not upright:   # a long variant name ends in "..." instead of pushing the currency chips past the edge (2.6.7 check)
-		pick.fit_to_longest_item = false
-		pick.clip_text = true
-	else:   # a line of its own, and the six currencies side by side under it (they stood in two uneven rows)
-		pick.custom_minimum_size.x = ui._content_w() * 0.8
-		pick.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var ids = host.prog().constellations_for(champ_id)
-	for i in range(ids.size()):
-		pick.add_item(host.db().constellations[ids[i]]["name"])
-		pick.set_item_metadata(i, ids[i])
-	pick.select(max(0, ids.find(const_id)))
-	pick.item_selected.connect(_on_variant.bind(champ_id, pick))
-	pick.disabled = ui.saves.load_run(ui.PROFILE) != null
-	if pick.disabled:
-		pick.tooltip_text = "Finish or abandon your adventure to switch variants."
-	row.add_child(pick)
+	var pick = StarSetPicker.button(host, row, champ_id, show_constellation.bind(champ_id))
+	if pick != null:   # (a long name ends in "..." instead of pushing the currency chips past the edge)
+		pick.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		pick.custom_minimum_size.x = ui._content_w() * 0.8 if upright else (260.0 if ui._content_w() >= 1300 else 200.0)
+		if upright:   # a line of its own, and the six currencies side by side under it (they stood in two uneven rows)
+			pick.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if not upright:
 		var spacer = Control.new()
 		spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -562,8 +549,3 @@ func _light_up(const_id, node_id):
 		ui.sfx("fanfare" if last else "star")
 		var at = chart.get_global_transform() * chart.orb_point(node_id)
 		Host.MenuFx.star_burst(ui, at, n, star, last, chart.tone, chart.get_global_rect()))
-
-func _on_variant(index, champ_id, pick):
-	host.prog().set_active_constellation(champ_id, pick.get_item_metadata(index))
-	ui.saves.save(ui.PROFILE, ui.profile)
-	show_constellation(champ_id)

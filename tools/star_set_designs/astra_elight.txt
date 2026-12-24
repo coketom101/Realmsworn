@@ -1,0 +1,199 @@
+@astra_elight:champ_elight_aurelian
+>2 The Merciful Sun | healing | A court that forgives, and a light that never quite sets.
+Morning Absolution: Round Start: Heal your weakest ally 3 and grant it Blessed.
+Warm Marble: When you draw a card, heal your Nexus 1. When you cast a spell, heal all allies 1.
+Sunlit Pews: When you heal your Nexus past full, grant all allies +1|+1 (twice a round).
+Petition Granted: Every 6 cards drawn, heal all allies fully and grant them Barrier this round.
+Procession of Light: Round Start: Your Templars get Lifesteal and +0|+1.
+Noon Without End: Round Start: Heal your Nexus 3 and create a Divine Blessing. If your Nexus is at full health, grant all allies +3|+3 this round.
++ Dawn Almoner | unit 4 3|6 [Lifesteal] | When summoned: Create a Divine Blessing. Round End: Heal your weakest ally 3. | a kind silver-haired templar handing out bowls of light in a sunlit marble hall
+~ warm golden sunbeams streaming through a round window
+>3 The Heavy Gavel | removal | Mercy was yesterday. Today the court reads the sentence.
+The Charges Are Read: Round Start: Deal 2 to the strongest enemy. When you draw a card, deal 1 to a random enemy.
+Court Recess: When an enemy dies, heal your Nexus 2 and refill 1 mana (once a round).
+Contempt of Court: When an enemy attacks, deal 2 to it and heal your Nexus 1.
+Cross-Examination: Every 4th time you cast a spell, Stun the strongest enemy and Silence it.
+Bailiffs: When a Templar attacks, deal 2 to the weakest enemy.
+The Last Appeal: Round End: Kill the weakest enemy. Every 7 cards drawn, deal 4 to all enemies.
++ Gavel of the Sun | spell 4 slow | Stun an enemy and deal 5 to it. Heal your Nexus 3. | a huge radiant golden gavel descending from storm clouds onto a cracked marble floor
+~ a giant golden gavel striking with rings of light
+
+@astra_elight:champ_odile
+>2 The Belfry Guard | bulwark | Ring the bell for the living first.
+Watch the Rope: Round Start: Grant your weakest ally Hallowed and Tough. When an ally blocks, grant it +1|+1.
+Bronze Lullaby: Round End: Heal all allies 1 and your Nexus 1.
+Held Note: When an ally survives damage, grant it +1|+2 and heal your Nexus 1.
+Stone Under the Bell: Every 3 tolls, grant all allies Barrier and +0|+2.
+Bellwarden's Oath: When you summon a Templar, grant it Tough and Hallowed.
+Curfew: Round Start: Stun the strongest enemy. When an ally blocks, deal 2 to all enemies and heal your Nexus 2.
++ Belfry Sentinel | unit 5 4|7 [Tough, Hallowed] | When an ally dies, I get +1|+1. | an armoured guardian standing beneath a colossal bronze bell with a rope in hand
+~ a huge bronze bell swinging with golden sound rings
+>3 Funeral March | assault | Every soldier lost is a drumbeat for the ones still walking.
+First Peal: When a Hallowed ally dies, grant all allies +2|+0 this round. Round Start: Grant your strongest ally Hallowed.
+Candles for the Column: When an ally dies, refill 1 mana (once a round) and heal your Nexus 1.
+Marching Over Graves: When an ally attacks, grant it +1|+0 for every 2 dead allies (up to 4).
+Knell and Charge: Every 3 tolls, Rally and grant all allies +1|+0.
+Black Banners: When a Templar attacks, grant it Overwhelm and +1|+0.
+The Whole Crypt Walks: Round Start: Revive an ally and grant all allies +1|+1. When a Hallowed ally dies, deal 3 to the enemy Nexus.
++ Mourning Vanguard | unit 3 4|2 [Hallowed] | Attack: Other allies get +1|+0 this round. | a veiled knight in black and gold carrying a tattered funeral banner at a march
+~ black and gold funeral banners sweeping with a bell shockwave
+
+@astra_elight:champ_benedikt
+>2 Relic Bearers | death | Nothing here is owned. It is only carried for a while.
+Passed Along: When an ally dies, grant your weakest ally Reliquary and +1|+1. Round Start: Grant your weakest ally +2|+0.
+Reliquary Oil: When an ally dies, draw 1 (once a round) and heal your Nexus 1.
+Hands of the Dead: When you equip an ally, grant it +1|+1 for every 2 dead allies (up to 4).
+Unbroken Chain: Every 4th time an ally dies, revive an ally and create a Lightforged Mace.
+Vigil at the Anvil: When a Templar dies, grant all allies +1|+1.
+All Saints: Round Start: Revive an ally and grant your equipped allies +2|+2. When an equipped ally dies, deal 3 to all enemies.
++ Bearer of Old Iron | unit 3 3|3 [Reliquary] | Last Breath: Create a Lightforged Mace and heal your Nexus 3. | an old monk carrying a saint's glowing mace wrapped in linen through candlelight
+~ ghostly hands passing a glowing golden mace
+>3 The Sun-Hammer | removal | The forge is hot. So is the argument.
+Struck Sparks: When you equip an ally, deal 2 to the strongest enemy. Round Start: Deal 1 to a random enemy.
+Ash and Incense: When an enemy dies, heal your Nexus 2. Round Start: If you have an equipped ally, refill 1 mana.
+Anvil Sermon: When an equipped ally attacks, deal 2 to the weakest enemy.
+Bright Slag: Every 3rd time you equip an ally, deal 3 to all enemies.
+Consecrated Edge: When an equipped ally kills an enemy, grant it +2|+1 and heal it 3.
+The Hammer Falls at Noon: Round Start: Your strongest ally strikes the weakest enemy. When you equip an ally, deal damage equal to its Power to the strongest enemy (once a round).
++ Sunstruck Maul | spell 3 fast | Deal 3 to an enemy and 1 to all enemies. Create a Lightforged Mace. | a blazing golden war maul smashing down and throwing sparks in an abbey forge
+~ a blazing golden hammer blow with molten sparks
+
+@astra_elight:champ_ysmeine
+>2 The Endless Hymnal | spells | One more verse. There is always one more verse.
+Turn the Page: When you cast a spell, deal 1 to a random enemy and grant a random ally +1|+1.
+Choir Breath: Every 3rd time you cast a spell, refill 1 mana and draw 1.
+Countermelody: When you cast a spell, grant your champions +1|+0 and heal your Nexus 1.
+Sung in Rounds: Every 4th time you cast a spell, create a copy of that card in hand and deal 2 to all enemies.
+Lamps for Evensong: Round Start: The spells in your hand cost 1 less. Grant your Pilgrims +1|+1.
+The Hymn Has No Last Line: When you cast a spell, grant all allies +1|+0 this round and deal 1 to the enemy Nexus. Round Start: Refill 2 mana.
++ Illuminated Psalm | spell 2 fast | Deal 2 to an enemy. Draw 1. Grant your champions +1|+1. | an open choir book with golden notes rising from the pages in a dark cathedral
+~ golden sheet music ribbons and glowing notes swirling
+>3 The Quiet Order | bulwark | The loudest thing in the abbey is a hundred people breathing together.
+Held Chord: Round Start: Grant your weakest ally +1|+2 and Hymn.
+Knees on Stone: Round End: Heal all allies 2. If you have 4 or more allies, heal your Nexus 2.
+Descant of Shields: Every 3 crescendos, grant all allies Barrier and +0|+3.
+Sanctuary Rule: When an ally survives damage, grant it Tough and add 1 verse.
+Pilgrim Ranks: Round Start: Your Pilgrims get Tough and +0|+1.
+Silence Before the Amen: Round End: Grant all allies +1|+2. Round Start: Stun the strongest enemy and grant your champions +2|+2.
++ Abbey Contralto | unit 4 3|6 [Hymn, Tough] | Round End: Heal your weakest ally 2. | a broad-shouldered choir singer in heavy white robes standing like a wall of calm
+~ a dome of pale golden light formed by chanting rings
+
+@astra_elight:champ_lumen
+>2 The Night Patrol | assault | A lantern is a poor weapon. It is an excellent signal.
+Lit Path: Round Start: Grant your strongest ally Lightwatch and +2|+0. When an ally attacks, advance your landmarks 1.
+Oil and Bread: When a countdown ends, heal your Nexus 3 and draw 1 (once a round).
+Signal Fires: Every 2nd time a countdown ends, Rally.
+Ride by Lamplight: When an ally attacks, grant it +1|+0 for each landmark (up to 3). Round Start: Advance your landmarks 1.
+Beam in the Dark: When a Knight attacks, grant it Quick Attack this round and +1|+0.
+Every Window Bright: When a countdown ends, summon a Lantern Bearer and grant all allies +2|+0. Round Start: Play an Unlit Beacon.
++ Lamplit Outrider | unit 3 4|3 [Lightwatch] | Attack: Advance your landmarks 1. | a mounted knight galloping at night with a swinging golden lantern on a lance
+~ a sweeping lantern beam cutting through dark fog
+>3 The Great Lighthouse | giants | He is building one lamp large enough for everyone.
+First Stone of the Tower: Game Start: Summon an Unlit Beacon. Round Start: Grant your champions +1|+1 for each landmark (up to 3).
+Keeper's Stair: Round Start: Heal your champions 3 and advance your nearest landmark 1.
+Lens and Flame: When a countdown ends, grant your strongest ally +2|+3 and SpellShield.
+Tower of One: Every 2nd time a countdown ends, grant your champions Overwhelm and +3|+3.
+Knight of the Lamp: Round Start: Your strongest ally strikes the weakest enemy.
+A Sun on a Hill: Round Start: Deal 1 to all enemies for each landmark (up to 4) and grant your champions +2|+2.
++ Lighthouse Golem | unit 6 6|7 [Tough] | When a countdown ends, I get +2|+2. | a giant stone golem whose head is a lit lighthouse lamp standing above a harbour
+~ a towering lighthouse beam blazing in gold
+
+@astra_elight:champ_celestine
+>2 The Anointed Few | giants | She does not raise armies. She raises one person, properly.
+Seven Drops of Oil: Round Start: The costliest unit in your hand gets +2|+1. When you summon an ally that costs 5 or more, grant it Tough.
+Quiet Coronation: When you summon an ally with 5 or more Power, heal your Nexus 3 and draw 1 (once a round).
+Weight of Blessing: When an ally with 5 or more Power attacks, deal 2 to all enemies.
+Heir of the Font: Every 5 anoints, the costliest unit in your hand costs 2 less and gets +3|+3.
+Templar's Regalia: When you summon a Templar, grant it +2|+2 and Overwhelm.
+One Bright Giant: Round Start: Grant your strongest ally +3|+3 and SpellShield. When an ally with 5 or more Power strikes the enemy Nexus, Rally (once a round).
++ Font-Crowned Champion | unit 6 5|7 [Anoint, Overwhelm] | When summoned: The units in your hand get +1|+1. | a towering templar crowned with drops of glowing holy oil kneeling and rising
+~ drops of glowing golden oil raining into a radiant crown
+>3 Mother of Many | swarm | There is room. There is always room.
+Bread for the Door: When you summon an ally, grant it +1|+1 and add 1 anoint.
+Crowded Chapel: Round End: Heal your Nexus 1 for each ally (up to 5).
+Hand Me Downs: When you summon an ally, the newest card in your hand gets +1|+1. Every 4th time you summon an ally, draw 1.
+Small Hands, Much Work: Every 6 anoints, recruit 1 costing 3 or less and grant all allies +1|+1.
+Choir of Templars: Round Start: Your Templars get +1|+1. When you summon an ally, heal your weakest ally 2.
+A House Full of Saints: Round Start: Recruit 1 costing 3 or less. When you summon an ally, grant all allies +1|+1 (twice a round).
++ Foundling Procession | unit 3 2|3 [Anoint] | When summoned: Recruit 1 costing 2 or less. | a line of children in white robes with candles following a gentle nun at dawn
+~ many small candle flames joining into one warm glow
+
+@astra_elight:champ_aldwin
+>2 The Duellist's Creed | removal | One shield, one sword, one appointment at dawn.
+Glove Thrown: Round Start: Give the strongest enemy Vulnerable and grant your champions Barrier this round.
+Seconds Ready: When an ally's Barrier breaks, heal your Nexus 2 and draw 1 (once a round).
+Answer in Steel: When an ally's Barrier breaks, deal 3 to the weakest enemy.
+Points of Honour: Every 4 broken barriers, grant your strongest ally +2|+2 and your strongest ally strikes the strongest enemy.
+Lists at Sunrise: When a Knight kills an enemy, grant it Barrier and +2|+1.
+No Quarter Asked: Round Start: Your strongest ally strikes the strongest enemy. When an ally's Barrier breaks, deal 2 to all enemies.
++ Dawn Challenger | unit 4 5|4 [Challenger, Barrier] | When I kill a unit: Grant me Barrier and +1|+1. | a gleaming knight pointing a longsword at an unseen rival in the first light
+~ crossed golden longswords ringing with a flash
+>3 Shield Procession | swarm | A wall is only people who agreed not to step back.
+Shield for the Next in Line: When you summon an ally, grant it Barrier this round and +1|+0.
+Tent Hospital: Round End: Heal all allies 2. Round Start: If you have 4 or more allies, draw 1.
+Shieldbearers Two by Two: Round Start: Recruit 1 costing 2 or less and grant it Aegis.
+Overlapping Rims: Every 5 broken barriers, grant all allies +2|+1 and recruit 1 costing 3 or less.
+Order of the White Rim: When you summon a Templar, grant your weakest ally Barrier and +1|+1.
+A Hundred Shields Turn: Round Start: Grant all allies Barrier this round and +1|+1. When an ally's Barrier breaks, deal 2 to the enemy Nexus.
++ Rim-to-Rim Recruit | unit 2 2|3 [Aegis, Barrier] | When summoned: Grant your weakest ally Barrier. | a nervous young shieldbearer locking a round white shield with others beside them
+~ a row of white round shields locking with golden light
+
+@astra_elight:champ_mirabel
+>2 Barefoot Running | assault | You cannot rob a woman with nothing in her hands.
+Empty Pockets: When you play a card, grant your champions +1|+0 this round. Round Start: If you have 2 or fewer cards in hand, Foresee 1 and draw 1.
+Dust for Supper: Round End: If your hand is empty, heal your Nexus 4.
+Shortest Road: When an ally attacks, grant it +1|+0. If you have 2 or fewer cards in hand, grant it Quick Attack this round.
+Lighter Than the Road: Every 6th time an ally attacks, Rally.
+Sandals Off: When a Pilgrim attacks, draw 1 (once a round) and grant it +1|+1.
+Run Until Morning: Round Start: If you have 2 or fewer cards in hand, grant all allies +3|+1 this round and Overwhelm. When an ally strikes the enemy Nexus, refill 1 mana (twice a round).
++ Barefoot Zealot | unit 2 3|2 [Vow] | Attack: If you have 2 or fewer cards in hand, grant me +2|+0. | a barefoot pilgrim sprinting down a dusty road with a torn white cloak
+~ a rush of white dust and golden wind streaks
+>3 The Open Hand | healing | Give it away. It comes back wearing armour.
+Alms at the Gate: When you discard a card, grant all allies +1|+0 and heal your Nexus 2. Round Start: Discard 1 and draw 1.
+Soup Kitchen: Round End: Heal all allies 2. When you discard a card, refill 1 mana (once a round).
+Widow's Coin: When you heal an ally, grant it +1|+1 (3 times a round).
+Vow of Plenty: Every 4 vows kept, heal your Nexus 5 and grant all allies +2|+2.
+Hospice Road: Round Start: Your Pilgrims get Lifesteal and +1|+1.
+Everything I Had: Round End: Discard 2; heal your Nexus 4 and grant all allies +2|+2. Round Start: Draw 2.
++ Almoner of the Road | unit 4 3|5 [Vow, Lifesteal] | Round Start: Discard 1, then draw 1 and heal all allies 1. | a smiling pilgrim with a patched cloak giving away a loaf of glowing bread
+~ open hands scattering glowing golden coins of light
+
+@astra_elight:champ_seraphine
+>2 Six Wings | empower | She used to fly alone. Then someone asked to hold her hand.
+First Feather: Round Start: Grant your champions +1|+1 and heal your Nexus 1. When you heal your Nexus past full, grant all allies +1|+0.
+Down and Warmth: Round End: Heal your weakest ally 3 and your Nexus 2.
+Borrowed Wings: Round Start: Grant your weakest ally Elusive this round and +2|+1.
+Molting Light: Every 2 radiance bursts, grant all allies +2|+2 and SpellShield.
+Celestial Escort: When you summon a Celestial, heal your Nexus 2 and grant it +2|+2.
+The Sixth Wing Opens: Round Start: Grant your champions +2|+2 and Elusive. When you heal your Nexus past full, grant all allies +1|+1 (3 times a round).
++ Featherlight Herald | unit 4 3|5 [Elusive, Radiance] | When summoned: Heal your Nexus 4. | a slender winged celestial descending with a trail of glowing white feathers
+~ white wings unfolding in a burst of glowing feathers
+>3 White Fire | removal | Light is only gentle from a long way off.
+Too Bright to Look At: Round Start: Deal 1 to all enemies and heal your Nexus 1.
+Ember of Grace: When an enemy dies, heal your Nexus 3.
+Searing Hymnal: When you cast a spell, deal 2 to the weakest enemy and heal your Nexus 1.
+Second Dawn: Every 2 radiance bursts, deal 4 to all enemies.
+Burning Halo: When a Celestial attacks, deal 1 to all enemies.
+Nothing Casts a Shadow: Round Start: Heal your Nexus 4 and deal 2 to all enemies. When you heal your Nexus past full, deal 2 to the strongest enemy.
++ Whitefire Lance | spell 4 fast | Deal 4 to an enemy. Heal your Nexus 4. | a lance of blinding white fire falling from an opened sky onto dark ground
+~ a pillar of white fire with a halo ring
+
+@astra_elight:champ_halvard
+>2 The Last Hundred | bulwark | They were a hundred. They held the pass until they were one.
+Teeth and Oak: When your Nexus takes damage, grant all allies +0|+1 and your strongest ally +2|+0.
+Splints and Brandy: Round End: If your Nexus is at half health or less, heal your Nexus 4 and heal all allies 2.
+Hold This Pass: When an ally blocks, grant it +2|+2. If your Nexus is at half health or less, deal 2 to the strongest enemy.
+Scar for Scar: Every 3rd time an ally survives damage, grant all allies Tough and +1|+0.
+Old Templars: Round Start: Your Templars get Regeneration and +0|+1.
+Then They Were One: Round Start: If your Nexus is at half health or less, grant all allies Barrier this round and +2|+2. When an ally blocks, deal 3 to the enemy Nexus.
++ Pass-Holder Veteran | unit 5 5|6 [Tough, Valor] | When your Nexus takes damage, I get +1|+1. | a scarred grey-bearded templar bracing a splintered shield in a snowy mountain pass
+~ a battered golden shield flaring under impact with snow
+>3 Banner High | swarm | If the flag is up, somebody is still standing under it.
+Raise It Again: Round Start: Recruit 1 costing 3 or less and grant it Valor.
+Stand Beside Me: When you summon an ally, grant it +1|+1 and heal your Nexus 1.
+Rally on the Flag: Every 5th time an ally attacks, grant all allies +2|+0 and draw 1.
+Charge of the Household: When an ally attacks, grant your weakest ally +1|+1.
+Templars of the Banner: When you summon a Templar, grant it Overwhelm and +2|+0.
+The Flag Never Touched the Ground: Round Start: Recruit 1 costing 3 or less and grant all allies +1|+1. When your Nexus takes damage, Rally (once a round).
++ Standard of the Hundred | unit 3 3|3 [Valor] | When summoned: Recruit 1 costing 3 or less. | a young squire planting a huge golden battle standard on a windy hilltop at dusk
+~ a huge golden battle standard unfurling in wind

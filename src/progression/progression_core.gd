@@ -23,6 +23,7 @@ const Pets = preload("res://src/progression/pets.gd")
 const Stronghold = preload("res://src/progression/stronghold.gd")
 const GildedBook = preload("res://src/progression/gilded_book.gd")
 const TestBench = preload("res://src/progression/test_bench.gd")
+const StarSets = preload("res://src/progression/star_sets.gd")
 const UnlockLadder = preload("res://src/progression/unlock_ladder.gd")
 var db
 var profile
@@ -126,7 +127,7 @@ func constellations_for(champ_id):
 				_by_champ[c] = []
 			_by_champ[c].append(id)
 		for c in _by_champ:
-			_by_champ[c].sort()
+			_by_champ[c] = StarSets.in_order(db, _by_champ[c])
 	return _by_champ.get(champ_id, []).duplicate()
 
 var _by_champ = {}
@@ -149,6 +150,14 @@ func set_active_constellation(champ_id, const_id):
 	profile["active_constellation"][champ_id] = const_id
 	return true
 
+# The cards the champion starts an adventure with, as its chosen star set changes them (src/progression/star_sets.gd).
+func starting_deck(champ_id) -> Array:
+	return StarSets.deck_list(db, champ_id, active_constellation(champ_id))
+
+# The unlocked stars of a constellation at Normal (a spare star set uses the champion's own record).
+func lit_nodes(const_id) -> Array:
+	return profile["constellations"].get(StarSets.home(db, const_id), [])
+
 func const_node(const_id, node_id) -> Variant:
 	for n in db.constellations[const_id]["nodes"]:
 		if n["id"] == node_id:
@@ -168,7 +177,7 @@ func node_unlocked(const_id, node_id):
 	var tier = prestige_tier(champ) if champ != "" else 0
 	if tier > 0 and _prestige_node(const_id, node_id):
 		return prestige_record(champ)["lit"].has(node_id)
-	return profile["constellations"].get(const_id, []).has(node_id)
+	return lit_nodes(const_id).has(node_id)
 
 # A star the sandbox test bench switched off for this constellation's champion (never off outside the sandbox).
 func _bench_off(const_id, node_id) -> bool:
@@ -216,9 +225,9 @@ func unlock_node(const_id, node_id):
 		var rec = prestige_record(champ)
 		rec["lit"].append(node_id)
 		return true
-	var list = profile["constellations"].get(const_id, [])
+	var list = lit_nodes(const_id)
 	list.append(node_id)
-	profile["constellations"][const_id] = list
+	profile["constellations"][StarSets.home(db, const_id)] = list
 	return true
 
 # A node's price at the champion's prestige tier (its normal price times the tier's cost multiplier).
@@ -518,7 +527,7 @@ func convert_old_duplicates():
 func needs_fragments(champ_id):
 	for const_id in constellations_for(champ_id):
 		for n in db.constellations[const_id]["nodes"]:
-			if n.get("cost", {}).has("fragments") and not profile["constellations"].get(const_id, []).has(n["id"]):
+			if n.get("cost", {}).has("fragments") and not lit_nodes(const_id).has(n["id"]):
 				return true
 	return false
 

@@ -46,7 +46,7 @@ func test_beyond4_roster():
 		var deck = d.deck_list(ch["starter_deck"])
 		check(deck.size() >= 18 and deck.all(func(id): return d.cards.has(id)), key + " starter deck: " + str(deck.size()))
 		check(d.relics.has(ch["signature_relic"]), key + " signature relic")
-		var stars = d.powers.values().filter(func(pw): return pw.get("champion", "") == cid and pw.get("kind", "") == "star_power")
+		var stars = d.powers.values().filter(func(pw): return pw.get("champion", "") == cid and pw.get("kind", "") == "star_power" and not pw.has("star_set"))
 		check(stars.size() == 6, key + " has six star powers")
 		check(d.cards.values().filter(func(c): return c.get("champion_spell_of", "") == ch["card"]).size() == 1, key + " champion spell")
 	check(d.keywords.has("beyond:embrace"), "Embrace keyword")

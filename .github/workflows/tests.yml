@@ -28,19 +28,19 @@ jobs:
       - run: python tools/validate_content.py
       - run: python -m pytest -q tests
 
-  # The Godot run goes as three parts side by side: tests/run_tests.gd deals its own tests and the suite files out by
+  # The Godot run goes as four parts side by side: tests/run_tests.gd deals its own tests and the suite files out by
   # TEST_SHARD=<part>/<parts>. (One process once held 14 GB and was killed with exit 143; since the runner frees every
-  # test's left-over nodes a part holds about 1 GB.) To add a part, change the matrix and the "/3" below together.
+  # test's left-over nodes a part holds about 1 GB.) To add a part, change the matrix and the "/4" below together.
   godot-parts:
-    name: Godot tests (part ${{ matrix.part }} of 3)
+    name: Godot tests (part ${{ matrix.part }} of 4)
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3]
+        part: [1, 2, 3, 4]
     env:
-      TEST_SHARD: ${{ matrix.part }}/3
+      TEST_SHARD: ${{ matrix.part }}/4
     steps:
       - uses: actions/checkout@v4
       - name: Cache Godot

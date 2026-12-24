@@ -17,7 +17,7 @@ Content is never executed as code: values are small JSON expressions with a fixe
 
 ## Conditions
 damage_is_noncombat, event_unit_is_champion, event_unit_has_keyword {keyword}, event_is_other (event unit is not the ability's source),
-event_card_is {card}, event_card_type {card_type}, event_card_subtype {subtype} (0.12), event_unit_survives, source_is_champion, champion_on_board {card?},
+event_card_is {card}, event_card_type {card_type}, event_card_subtype {subtype} (0.12), event_unit_subtype {subtype} (the unit itself: use it for kills, where the event card is what was killed), event_unit_survives, source_is_champion, champion_on_board {card?},
 event_unit_is_ally (0.23), compare {left, op, right} (values), counter_at_least {counter, value, scope?}, round_at_least {value}, chance {percent},
 not {condition}, any {conditions}, took_path {path} (a champion on your side levelled up along that path this battle).
 
@@ -635,3 +635,12 @@ Ten champions, one rule each. All of it is off until a card or power of theirs t
   with `{"counter_steps": counter, "every": n} >= 1`. `counter_added` only fires for counters raised by op add_counter,
   never for the engine's own counts (blocks, spells_cast...). PlaystyleCounters.meters shows them under your deck pile
   ("Masterwork 3/5", the nearest to going off first).
+
+## Star sets (2026-12-24)
+- Trigger `count_raised` {event_counter, event_from, event_to, amount}: any counter of this side went up, whoever raised
+  it (engine counts too, unlike `counter_added`). Read it with the value `{"counter_steps": <counter>, "every": n}`:
+  how many times the counter passed a multiple of n just now ("Every 5 kills, ...").
+- Target `reached`: the units the effects before it in the same list reached ("Deal 2 to a random enemy and stun it").
+- Value `{"stat": "equipped", "of": <target>}`: 1 when that unit carries equipment (a unit that just died: when it did).
+- Condition `event_unit_subtype {subtype}`: the event's unit itself. For `ally_kills` the event card is the unit that was
+  killed, so "When a Knight kills an enemy" must ask this one, not `event_card_subtype`.

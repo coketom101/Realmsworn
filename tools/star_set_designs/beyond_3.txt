@@ -1,0 +1,579 @@
+@beyond:champ_ourin
+= hour: hours
+= hours: hours
+>2 The Buried Alarm | swarm | Every glass in the tomb is set to the same minute. This one.
+Many Small Glasses: Round Start: Recruit 1 costing 2 or less and grant it Sandglass and +0|+1.
+Sweeping the Sand: Round End: Heal your Nexus 1 for each ally (up to 4) and Foresee 1.
+All at the Same Time: When you summon an ally, grant all allies +1|+0 this round and it +1|+1.
+The Bell Under the Dune: Every 6 hours, recruit 2 costing 3 or less and grant all allies +1|+1.
+Watchmen in Linen: When you summon a Mummy, grant it Sandglass and +1|+2.
+The Whole Tomb Wakes: Round Start: Recruit 1 costing 4 or less and grant all allies Sandglass. When an ally strikes the enemy Nexus, grant all allies +1|+1.
++ Tomb of Small Clocks | unit 4 3|5 [Sandglass] | When summoned: Grant your other allies Sandglass and +1|+0. | a tomb chamber full of tiny golden hourglasses all turning over at once around a mummy guard
+~ dozens of small hourglasses flipping over together
+>3 He Who Outlived the Sun | bulwark | He does not win. He waits until winning has happened.
+Patient as Basalt: Round Start: Grant your champions +0|+3. When an ally survives damage, grant it +1|+1.
+Parasol of Slate: Round End: Heal your champions 3 and your Nexus 1.
+Nothing Hurries Him: When an ally blocks, grant it +1|+2 and deal 1 to the strongest enemy.
+Slow Grain: Every 5 hours, grant all allies Barrier and heal your Nexus 3.
+Basalt Mourners: When a Mummy blocks, grant it Tough and +1|+1.
+Still Here: Round Start: Grant all allies +0|+3 and Tough. Round End: Deal 1 to the enemy Nexus for each ally (up to 5).
++ Basalt Timekeeper | unit 5 3|8 [Sandglass, Tough] | Round End: Heal your Nexus 2. | an ancient seated stone king holding a cracked hourglass in his lap as dunes rise around him
+~ a stone king's hourglass glowing as sand buries the ground
+
+@beyond:champ_abaket
+= pounce: pounces
+= pounces: pounces
+>2 Nine Tails, No Shadow | evasion | You heard her. That was her tail, over there. She is behind you.
+Silent on Sandstone: Round Start: Grant your weakest ally Elusive this round and +1|+1. When you summon a Beast, grant it +1|+0.
+Warm Windowsill: When an ally strikes the enemy Nexus, heal your Nexus 2 and refill 1 mana (once a round).
+Through the Curtain: When an ally strikes the enemy Nexus, grant it +2|+1 and deal 1 to the weakest enemy.
+Lost in the Torchlight: Every 5 pounces, grant all allies Elusive this round and +1|+1.
+Alley Lessons: When a Beast attacks, grant it Quick Attack this round and +1|+0.
+Nobody Saw the Cat: Round Start: Grant all allies Elusive this round and +1|+0. When an ally strikes the enemy Nexus, grant your champions +2|+2.
++ Shadowless Prowler | unit 3 3|2 [Pounce, Elusive] | Nexus Strike: Draw 1 (once a round). | a sleek black temple cat with nine tails slipping between torchlit pillars
+~ a black cat silhouette splitting into nine tails
+>3 The Sphinx's Temper | giants | She stopped growing when she was the size of the temple.
+Stretching: Round Start: Grant your champions +2|+2. When a unit dies, heal your champions 1.
+Bowl of Cream: Round End: Heal your champions 3 and your Nexus 1.
+One Paw: When one of your champions attacks, grant it +1|+0 and deal 3 to the weakest enemy.
+Purring Like Thunder: Every 4 pounces, grant your champions +3|+3 and Overwhelm.
+Kittens Watching: When you summon a Beast, grant your champions +1|+1.
+The Statue Blinks: Round Start: Grant your champions +2|+2 and Tough. When one of your champions kills an enemy, deal 3 to the enemy Nexus and grant all allies +1|+1.
++ Waking Sphinx | unit 6 6|6 [Pounce, Overwhelm] | When I kill a unit, I get +2|+2. | a colossal stone sphinx with a cat face cracking free of the desert and opening one golden eye
+~ a giant stone paw slamming down in sand
+
+@beyond:champ_seskra
+! infest (.+) => give $1 Infest
+= hatching: hatchings
+= hatchings: hatchings
+>2 The Garden Inside | healing | She does not farm the land. She farms the tenants.
+Soft Roots: Round Start: Infest the weakest enemy and heal your weakest ally 2. When an enemy dies, grant a random ally +1|+1.
+Nectar: When an enemy dies, heal your Nexus 3 and refill 1 mana (once a round).
+Overgrowth: When you heal your Nexus past full, grant all allies +1|+0 and infest a random enemy.
+Second Harvest: Every 4 hatchings, heal your Nexus 3 and grant all allies +2|+2.
+Gardeners From Orbit: When you summon an Alien, heal your Nexus 1 and grant it +1|+2.
+Everything Blooms: Round Start: Infest all enemies and heal your Nexus 3. When an enemy dies, drain 2 from the enemy Nexus and grant your champions +1|+1.
++ Nectar Matriarch | unit 5 4|6 [Lifesteal] | When summoned: Give the strongest enemy Infest and heal your Nexus 3. | an elegant alien queen watering glowing flowers that grow out of sleeping armoured soldiers
+~ glowing alien flowers blooming out of dark armour
+>3 Loose in the Ship | assault | It started with one egg in the vents. It is always the vents.
+Scratching Overhead: Round Start: Summon a Skitterling and grant it +1|+1. When a Skitterling attacks, grant it +1|+0.
+Crew Rations: When an enemy dies, draw 1 (once a round) and heal your Nexus 1.
+Out of the Walls: When a Skitterling attacks, deal 1 to a random enemy.
+Hull Breach: Every 4 hatchings, Rally and grant all allies +1|+0.
+Many Legs, One Mind: When an Alien attacks, grant all allies +1|+0 this round.
+Last Transmission: Round Start: Summon 2 Skitterlings and grant all allies +2|+1. When an ally kills an enemy, deal 2 to the enemy Nexus.
++ Vent Stalker | unit 3 4|3 [Quick Attack] | When I kill a unit, summon a Skitterling. | a many-legged alien hunter dropping from a dark spaceship ventilation shaft
+~ clawed legs bursting out of a metal vent
+
+@beyond:champ_tomoe
+= duel won: duels_won
+= duels won: duels_won
+>2 The Undefeated Wall | bulwark | Forty challengers came up the steps. She has not left the top one.
+Feet Like Roots: Round Start: Grant your champions +0|+3. When an ally wins a duel, grant it +0|+2.
+Tea Between Bouts: When an ally wins a duel, heal it 3 and heal your Nexus 1.
+Next: When an ally survives damage, grant it +2|+0 and deal 1 to the weakest enemy.
+Fortieth Step: Every 4 duels won, grant all allies +1|+2 and Barrier.
+Temple Seconds: When a Samurai blocks, grant it +1|+2.
+Nobody Reached the Door: Round Start: Grant all allies +0|+3 and your champions Barrier. When an ally wins a duel, deal 2 to the enemy Nexus.
++ Keeper of the Top Step | unit 5 4|7 [Duel, Tough] | When I survive damage, I get +2|+0. | a calm swordswoman on the top step of a long temple stairway littered with broken swords
+~ broken swords scattering down stone steps
+>3 Iai: One Draw | assault | The blade was out and back before you finished being brave.
+Thumb on the Guard: When you play a card, grant your champions +1|+0. Round Start: Grant your strongest ally Quick Attack this round.
+Breath Held: Round Start: Refill 1 mana. When an ally wins a duel, refill 1 mana (once a round).
+Second Heartbeat: When you play the 2nd card of a round, deal 2 to the strongest enemy.
+Petal Cut in Half: Every 3 duels won, Rally and grant your champions +1|+1.
+Students of the Draw: When you summon a Samurai, it gets +2|+0 and Quick Attack this round.
+Already Sheathed: Round Start: Grant all allies +1|+0 and Quick Attack this round. When an ally wins a duel, grant your champions +2|+1 and deal 2 to the enemy Nexus.
++ Sheathed Lightning | spell 3 fast | Deal 4 to an enemy. Grant your champions +1|+0. | a single silver sword stroke frozen in moonlight with a cherry petal split in two
+~ a single silver crescent slash and a split petal
+
+@beyond:champ_rin
+= promotion: promotions
+= promotions: promotions
+>2 A Wall of Pawns | bulwark | You are attacking the king. He has eight friends who disagree.
+Closed Position: Round Start: Grant your weakest ally +1|+2. When an ally blocks, grant it Promote.
+Adjournment Tea: Round End: Heal your Nexus 1 for each ally (up to 5).
+Pawns Hold Hands: When an ally blocks, grant all allies +0|+1 and deal 1 to the strongest enemy.
+Fortress Drawn: Every 4 promotions, grant all allies Tough and +1|+2.
+Club Members: When you summon a Student, grant it +1|+2 and Promote.
+Zugzwang: Round Start: Grant all allies +1|+2 and Barrier. When an ally strikes the enemy Nexus, give all enemies -1|-0.
++ Rook of Books | unit 5 3|8 [Promote, Tough] | When summoned: Grant your other allies +0|+2. | a towering chess rook built from stacked library books guarding a small student king
+~ a glowing chessboard rising into a wall of pawns
+>3 Blitz Chess | engine | Thirty seconds on the clock. She has already used your turn.
+Slapped Clock: Round Start: Refill 1 mana. When you play a card, grant a random ally +1|+0.
+Rehearsed Opening: Round Start: The newest card in your hand costs 1 less.
+Fork: When you play the 2nd card of a round, deal 2 to the strongest enemy and 2 to the weakest enemy.
+Discovered Attack: Every 3 promotions, Rally and draw 1.
+Speed Pairs: When you summon a Student, refill 1 mana (once a round) and grant it +1|+1.
+Mate in One: Round Start: Refill 2 mana and grant all allies Promote. When you play a card, deal 1 to all enemies and grant your champions +1|+0.
++ Flagged Clock | spell 2 burst | Refill 2 mana. Grant your allies +1|+0 this round. | a hand slamming a glowing chess clock with pieces flying off the board
+~ a chess clock slammed with pieces flying
+
+@beyond:champ_silas
+= round fired: shots_fired
+= rounds fired: shots_fired
+>2 The Longest Barrel | giants | He traded six small bullets for one large opinion.
+Oiled and Heavy: Round Start: Grant your champions +2|+1 and 1 Rounds. When an enemy dies, grant your champions +1|+0.
+Boots Up: Round End: Heal your champions 3 and your Nexus 1.
+One Hole, Three Men: When one of your champions attacks, deal 2 to the strongest enemy and 1 to all enemies.
+Custom Work: Every 8 rounds fired, grant your champions +3|+3 and Overwhelm.
+Hired to Carry It: When you summon an Outlaw, grant your champions +1|+1.
+Heard in the Next County: Round Start: Grant your champions +2|+2 and 2 Rounds. When one of your champions kills an enemy, deal 3 to the enemy Nexus.
++ Buffalo Cannon | spell 5 slow | Deal 5 to an enemy and 2 to the enemy Nexus. Grant your champions +2|+0. | an absurdly long engraved rifle resting on a rock firing across a red canyon at sunset
+~ a long rifle muzzle flash lighting a red canyon
+>3 The Empty Saddle | death | He was buried with his gun. That was the mistake.
+Dug Himself Out: When an ally dies, grant your champions +1|+1 and your weakest ally 1 Rounds.
+Coffin Nails: When an ally dies, heal your Nexus 2 and draw 1 (once a round).
+Last Man's Bullets: When an ally dies, deal 1 to all enemies.
+Six Feet Up: Every 6 rounds fired, revive 1 and grant it 2 Rounds.
+Riders Without Horses: When an Outlaw dies, deal 2 to the enemy Nexus and grant all allies +1|+0.
+Boot Hill Empties: Round Start: Revive 1 and grant all allies 1 Rounds. When an ally dies, grant your champions +2|+1 and deal 2 to the enemy Nexus.
++ Hanged Rider | unit 4 4|3 | Last Breath: Grant your allies 1 Rounds and +1|+0. | a skeletal gunslinger with a frayed noose riding past open graves at midnight
+~ pale gun smoke curling out of an open grave
+
+@beyond:champ_ada
+! post a Bounty on (.+) => give $1 Bounty; give $1 Vulnerable
+= bounty: bounties
+= bounties: bounties
+>2 The Reward Money | thievery | Crime does not pay. Catching it does. She did the arithmetic.
+Evidence Locker: Round Start: Post a Bounty on the weakest enemy. When a Vulnerable enemy dies, steal a card from the enemy deck (once a round).
+Finder's Fee: When an enemy dies, heal your Nexus 2 and refill 1 mana (once a round).
+Confiscated: When you steal a card, grant your champions +1|+1 and deal 1 to the strongest enemy.
+Stacks of Posters: Every 3 bounties, gain 1 gold and steal a card from the enemy hand.
+Deputies on Commission: When you summon a Lawman, the newest card in your hand costs 1 less.
+Everybody Has a Price: Round Start: Post a Bounty on all enemies. When an enemy dies, draw 1 (once a round) and grant all allies +1|+1.
++ Bounty Clerk | unit 3 2|4 | When summoned: Give the strongest enemy Bounty. Steal a card from the enemy deck. | a tired frontier clerk behind a desk buried in wanted posters and confiscated goods
+~ wanted posters whirling around a pile of coins
+>3 High Noon | removal | The clock strikes. The street empties. One of you walks home.
+Street Clears Out: Round Start: Deal 1 to the strongest enemy and give it Vulnerable. When an enemy dies, grant your champions +1|+0.
+Cold Lemonade: When an enemy dies, heal your Nexus 2 and your champions 2.
+Faster Hand: When one of your champions attacks, deal damage equal to its Power to the weakest enemy.
+Twelve O'Clock: Every 4 bounties, deal 4 to all enemies and grant your champions +2|+2.
+Town Marshals: When a Lawman attacks, grant it +1|+0 and deal 1 to the strongest enemy.
+The Clock Stops: Round Start: Deal 2 to all enemies. When an enemy dies, deal 2 to the enemy Nexus and grant your champions +2|+1.
++ Noon Shadow Marshal | unit 5 5|4 [Challenger, Quick Attack] | When summoned: Deal 2 to the strongest enemy. | a lone marshal standing in an empty frontier street under a blazing white noon sun
+~ a blazing noon sun over a long gun shadow
+
+@beyond:champ_hettie
+! brew => one at random: [create a Bitter Tonic], [create a Sweet Tonic], [create a Fizzy Tonic] or [create a Smoky Tonic]
+= tonic: tonics
+= tonics: tonics
+>2 Bottled Fury | empower | Side effects include muscles, shouting, and more muscles.
+Hair on Your Chest: Round Start: Grant your champions +1|+1. When you cast a spell on an ally, grant it +1|+1.
+Free Sample: Round Start: Heal your weakest ally 3 and your Nexus 1.
+Double Dose: When you cast a spell on an ally, grant it Overwhelm this round and +2|+0 this round.
+Proof Ninety-Nine: Every 5 tonics, grant all allies +2|+2.
+Satisfied Customers: When you summon an Outlaw, grant it +1|+1 and your strongest ally +1|+0.
+Not Approved by Anyone: Round Start: Brew and grant all allies +1|+1. When you cast a spell, grant your champions +1|+1 and deal 1 to the enemy Nexus.
++ Bottle of Bull | spell 3 burst | Grant an ally +3|+3 and Overwhelm. | a glowing red patent medicine bottle with a charging bull on the label steaming on a bar
+~ a red bottle bursting into a charging bull of steam
+>3 Snake Oil and Matches | removal | It cures everything. It has never had a complaint from anyone standing.
+Corrosive Batch: When you cast a spell, deal 1 to the weakest enemy. Round Start: Deal 1 to a random enemy.
+Medicinal Purposes: When an enemy dies, heal your Nexus 2 and refill 1 mana (once a round).
+Shaken Hard: When you play the 2nd card of a round, deal 2 to all enemies.
+Case of Twelve: Every 6 tonics, deal 4 to the strongest enemy and 4 to the enemy Nexus.
+Burning Wagon: When an Outlaw attacks, deal 2 to a random enemy.
+The Whole Wagon Goes: Round Start: Deal 1 to all enemies and brew. When you cast a spell, deal 2 to the strongest enemy and the enemy Nexus.
++ Fulminating Elixir | spell 4 fast | Deal 3 to an enemy and 1 to all enemies. Heal your Nexus 2. | a medicine show wagon exploding in green and orange fire as bottles fly
+~ green fire bursting from shattering medicine bottles
+
+@beyond:champ_morwen
+= thrall: thralls
+= thralls: thralls
+>2 The Red Vintage | healing | She has a cellar. It is not wine. You may look at the labels.
+First Sip: Round Start: Drain 1 from the strongest enemy. When an ally with Lifesteal attacks, grant it +1|+1.
+Crystal Decanter: Round End: Heal your Nexus 2 and your champions 2.
+Blush on Her Cheeks: When you heal your Nexus past full, grant your champions +1|+1.
+Aged to Perfection: Every 3 thralls, drain 3 from the enemy Nexus and grant all allies +1|+1.
+Pale Sommeliers: When you summon a Phantom, grant it Lifesteal and +1|+0.
+The Cellar Runs Deep: Round Start: Drain 1 from all enemies and grant your champions +2|+1. When you heal your Nexus past full, deal 2 to the enemy Nexus.
++ Crimson Sommelier | unit 4 3|5 [Embrace, Lifesteal] | When summoned: Drain 2 from the strongest enemy. | an elegant pale vampire pouring glowing red wine in a candlelit stone cellar lined with bottles
+~ dark red wine swirling out of a crystal glass
+>3 Invited In | evasion | You left the window open. You do not remember leaving the window open.
+Mist Under the Door: Round Start: Grant your weakest ally Elusive this round and +1|+1. When you summon an Ephemeral ally, grant it Elusive.
+Moonlit Sill: When an ally strikes the enemy Nexus, heal your Nexus 2 and draw 1 (once a round).
+Cold Kiss at Three: When an ally strikes the enemy Nexus, grant it +1|+0 and give the strongest enemy -1|-1.
+Bats in the Belfry: Every 4 thralls, grant all allies Elusive this round and +2|+0.
+Guests of the House: When you summon a Phantom, grant it Elusive this round and +1|+1.
+Every Window Open: Round Start: Grant all allies Elusive this round and +1|+1. When an ally strikes the enemy Nexus, drain 1 from the enemy Nexus and grant your champions +1|+1.
++ Mist-Borne Suitor | unit 3 3|2 [Embrace, Elusive] | Nexus Strike: Give the strongest enemy -1|-1. | a pale gentleman forming out of silver mist at an open bedroom window under the moon
+~ silver mist and bats pouring through an open window
+
+@beyond:champ_ottilie
+= ghost: ghosts
+= ghosts: ghosts
+! hold a Seance => raise 1 ghost; add 1 ghost
+>2 Rapping on the Table | lockdown | Three knocks for yes. Two for no. One long one for run.
+One Knock: Round Start: Stun the weakest enemy. When an ally dies, give the strongest enemy -1|-0.
+Hartshorn and Brandy: When an ally dies, heal your Nexus 2 and draw 1 (once a round).
+Cold Hand on Yours: When you summon an Ephemeral ally, grant it +1|+1 and give the strongest enemy -1|-0.
+The Table Lifts: Every 4 ghosts, Stun all enemies and grant all allies +1|+1.
+Curtains Breathing: When a Phantom dies, deal 1 to a random enemy and Stun it.
+Do Not Break the Circle: Round Start: Hold a Seance and Stun the strongest enemy. When an ally dies, deal 1 to all enemies and 1 to the enemy Nexus.
++ Levitating Table | unit 4 2|6 [Seance] | When summoned: Stun the strongest enemy. Round Start: Give a random enemy -1|-0. | a heavy round seance table floating in a dark parlour while guests recoil
+~ a round table rising with candles flaring blue
+>3 The Good Medium | healing | They only want to say goodbye. It takes them a very long time.
+Handkerchiefs: Round Start: Heal your Nexus 2 and your weakest ally 2. When an ally dies, heal your Nexus 1.
+Letters From Beyond: Round Start: If you have 3 or more dead allies, draw 1 and heal your Nexus 1.
+Comforting Presence: When you heal your Nexus past full, grant all allies +1|+1.
+One Last Word: Every 3 ghosts, drain 3 from the enemy Nexus and heal all allies 3.
+Relatives Visiting: When you summon a Phantom, heal your Nexus 2 and grant it +1|+1.
+Nobody Has to Leave: Round Start: Hold a Seance and heal your Nexus 3. When you heal your Nexus past full, deal 2 to all enemies and grant your champions +1|+1.
++ Widow's Comforter | unit 4 3|5 [Seance, Lifesteal] | When an ally dies, heal your Nexus 1. | a kind translucent grandmother wrapping a shawl around a weeping woman by lamplight
+~ soft blue ghostly hands holding a letter
+
+@beyond:champ_pike
+= horror: horrors
+= horrors: horrors
+= spare part: spare_parts
+>2 One Very Large Patient | giants | Why make many monsters badly when you can make one enormously.
+Bigger Table: Round Start: Grant your strongest ally +2|+2. When a unit dies, grant your champions +1|+0.
+Chamomile and Morphine: Round End: Heal your strongest ally 4 and your Nexus 1.
+Second Heart: When an enemy dies, grant your strongest ally +2|+2.
+Third Lung: Every 2 horrors, grant your strongest ally +3|+3 and Overwhelm.
+Load-Bearing Rivets: When you summon a Construct, grant your strongest ally +1|+1 and it +1|+1.
+He Fills the Room: Round Start: Grant your strongest ally +4|+4 and Regeneration. When an ally strikes the enemy Nexus, deal 2 to all enemies.
++ The Magnum Opus | unit 7 7|8 [Salvage, Tough] | When a unit dies, I get +1|+1. | a gigantic stitched creature breaking through a laboratory skylight in a lightning storm
+~ giant stitches tearing open with lightning
+>3 The Mail-Order Clinic | engine | He sells replacement limbs by post. Satisfaction is attached.
+Postage Paid: Game Start: Add 2 spare parts. Round Start: Add 1 spare part and grant a random ally +1|+1.
+Itemised Bill: Round Start: Refill 1 mana. When a Construct dies, draw 1 (once a round).
+Warranty Claim: When an ally dies, summon a Wisp and grant it +2|+1 (twice a round).
+Bulk Order: Every 5 spare parts, summon a Patchwork Horror and grant all allies +1|+0.
+Assembly Included: When you summon a Construct, add 1 spare part and grant it +1|+1.
+Same-Day Delivery: Round Start: Summon a Patchwork Horror and add 2 spare parts. When you summon a Construct, deal 1 to all enemies and grant all allies +1|+0.
++ Crate of Limbs | spell 3 burst | Add 2 spare parts and draw 1. Grant your allies +1|+0. | an opened wooden postal crate packed with straw and brass-jointed limbs with labels
+~ a wooden crate bursting open with brass limbs
+
+@beyond:champ_teremun
+! tithe => the cost of a random card in the enemy hand goes up
+= card tithed: tithed
+= cards tithed: tithed
+>2 The Golden Barge | giants | Your taxes at work. It is a very large boat, and he is on it.
+Gilded Oars: Round Start: Grant your champions +2|+1 and the cards in the enemy hand cost 1 more (once a battle).
+Cushions of State: Round End: Heal your champions 3 and your Nexus 1.
+Paid for by You: When your opponent plays a card, grant your champions +1|+1 (twice a round).
+Another Deck Added: Every 4 cards tithed, grant your champions +3|+3 and Tough.
+Rowers in Linen: When you summon a Mummy, grant your champions +1|+2.
+Flagship of the Dead: Round Start: Grant your champions +3|+3 and Overwhelm. When one of your champions strikes the enemy Nexus, shatter an enemy mana gem.
++ Colossus of the Levy | unit 6 5|7 [Tithe, Tough] | When summoned: The cards in the enemy hand cost 1 more. | a towering golden statue-barge with a jackal-crowned vizier carved into its prow on a dark river
+~ a golden barge prow cutting through dark water
+>3 Seizure of Assets | thievery | You were going to use that. The state thanks you for your contribution.
+Sealed Jar: Round Start: Steal a card from the enemy deck. When you steal a card, grant your weakest ally +1|+1.
+Rounding Up: When you steal a card, heal your Nexus 2 and it costs 1 less.
+Late Fee: When your opponent plays a card, deal 1 to the strongest enemy and 1 to the enemy Nexus.
+Forfeit: Every 5 cards tithed, steal a card from the enemy hand and grant all allies +1|+1.
+Inspectors at the Gate: When you summon a Mummy, give the strongest enemy -1|-1.
+All of It: Round Start: Steal a card from the enemy hand and the cards in the enemy hand cost 1 more. When you steal a card, grant your champions +2|+1.
++ Royal Assessor | unit 4 3|5 [Tithe] | When summoned: Steal a card from the enemy hand. | a masked scribe weighing a commoner's possessions on golden scales while guards carry chests away
+~ golden chains wrapping around a treasure chest
+
+@beyond:champ_nefrekka
+= refusal: refused_death
+= refusals: refused_death
+>2 The Queen's Court | swarm | She did not want to be buried alone. She had the guest list ready.
+Servants Below: Round Start: Recruit 1 costing 2 or less and grant it Deathless.
+Dates in a Silver Bowl: Round End: Heal your Nexus 1 for each ally (up to 5).
+Courtly Manners: When you summon an ally, grant it +1|+1 and heal your weakest ally 1.
+Nobody Dismissed: Every 4 refusals, recruit 2 costing 3 or less and grant all allies +1|+1.
+Ladies in Linen: When you summon a Mummy, grant all allies +1|+0 and it +1|+1.
+The Court Sits: Round Start: Recruit 1 costing 3 or less and grant all allies Deathless. When an ally refuses to die, grant all allies +1|+0.
++ Handmaid of the Afterlife | unit 3 3|3 [Embalm, Deathless] | When summoned: Recruit 1 costing 2 or less. | a wrapped handmaiden carrying a golden tray at the head of a line of servants in a torchlit tomb
+~ golden bandages unrolling into a line of figures
+>3 The Curse on the Door | removal | It said do not open in nine languages. They opened it.
+They Read It Aloud: Round Start: Give the strongest enemy -1|-1. When an ally dies, deal 2 to a random enemy.
+Resin and Myrrh: When an enemy dies, heal your Nexus 2 and draw 1 (once a round).
+Plague of Small Regrets: When an ally refuses to die, deal 2 to all enemies.
+Ninth Language: Every 3 refusals, kill the weakest enemy and give all enemies -1|-0.
+Tomb Guards: When a Mummy attacks, grant it +1|+0 and deal 1 to the strongest enemy.
+The Door Was Open: Round Start: Grant your weakest ally Deathless and give all enemies -1|-1. When an enemy dies, deal 2 to the enemy Nexus.
++ Curse-Warded Threshold | unit 5 2|7 [Deathless, Tough] | When I survive damage, deal 2 to all enemies. | a sealed stone tomb door covered in glowing curse script with a skeletal hand creeping round it
+~ green curse script pouring out of a stone door
+
+@beyond:champ_takharu
+= rebirth: scarabs_reborn
+= rebirths: scarabs_reborn
+>2 Khepri's Boulder | giants | They have been rolling it since the first morning. It is quite big now.
+Push: Round Start: Summon a Sacred Scarab. When an ally dies, grant your strongest ally +1|+1.
+Warm Dung: Round End: Heal your strongest ally 3 and your Nexus 1.
+Downhill: When one of your champions attacks, grant it +2|+0 and Overwhelm this round.
+One More Layer: Every 3 rebirths, grant your strongest ally +3|+3.
+Everyone Behind It: When you summon a Vermin, grant your strongest ally +1|+1.
+It Blots Out the Sun: Round Start: Grant your champions +3|+3 and Tough. When one of your champions strikes the enemy Nexus, deal 3 to all enemies.
++ The Rolling Sun | unit 7 7|7 [Rebirth, Overwhelm] | When an ally dies, I get +1|+1. | hundreds of gold scarabs pushing an enormous burning ball of sand over a dune at dawn
+~ a huge burning sphere rolling over a dune
+>3 Skin Under Skin | death | Ten thousand legs. You will feel perhaps the first thirty.
+Itch: Round Start: Deal 1 to a random enemy. When a Vermin dies, deal 1 to a random enemy.
+Grain Store: When an ally dies, heal your Nexus 1 and draw 1 (once a round).
+Through the Sandals: When a Vermin dies, give the strongest enemy -1|-1 and grant your champions +1|+0.
+Nest in the Wall: Every 4 rebirths, summon 2 Sacred Scarabs and deal 2 to the enemy Nexus.
+Beetle Priests: When you summon a Vermin, grant it +1|+0 and Quick Attack this round.
+Bones in an Hour: Round Start: Summon 2 Sacred Scarabs and deal 1 to all enemies. When an ally dies, deal 1 to the enemy Nexus and grant all allies +1|+0 this round.
++ Flesh-Eater Swarm | unit 4 4|2 [Rebirth] | Last Breath: Deal 2 to all enemies. | a black glittering wave of scarabs pouring down a tomb corridor over armour and bones
+~ a black glittering wave of beetles
+
+@beyond:champ_velorrun
+! crush (.+) => give $1 -1|-0; add 1 crush
+= crush: crushed
+= crushes: crushed
+>2 The Heaviest Friend | giants | Nothing escapes him. That includes compliments, light, and small moons.
+Gathering Mass: Round Start: Grant your champions +2|+2. When an enemy dies, grant your champions +1|+1.
+Warm Orbit: Round End: Heal your champions 3 and your Nexus 1.
+Tidal Lock: When one of your champions attacks, grant it +1|+0 and crush the strongest enemy.
+Accretion: Every 5 crushes, grant your champions +3|+3 and Overwhelm.
+Small Moons: When you summon an Alien, grant your champions +1|+1 and it +0|+2.
+Critical Density: Round Start: Grant your champions +3|+3. When one of your champions strikes the enemy Nexus, deal 3 to all enemies.
++ Collapsed Giant | unit 6 5|8 [Crush, Tough] | When summoned: Give all enemies -1|-0. | a hunched colossal alien of black stone with rings of debris orbiting its shoulders
+~ rings of rock orbiting a dense black core
+>3 Slingshot | evasion | Throw a pebble round a black hole and it comes back as an argument.
+Skimming the Edge: Round Start: Grant your weakest ally Elusive this round and +1|+1. Crush the strongest enemy.
+Weightless Tea: When an ally strikes the enemy Nexus, heal your Nexus 2 and refill 1 mana (once a round).
+Round the Far Side: When an ally strikes the enemy Nexus, grant it +1|+1 and crush a random enemy.
+Escape Velocity: Every 4 crushes, grant all allies +1|+0 and Elusive this round.
+Comet Riders: When an Alien attacks, grant it Quick Attack this round and +1|+0.
+No Up, No Down: Round Start: Grant all allies Elusive this round and crush all enemies. When an ally strikes the enemy Nexus, grant all allies +1|+0.
++ Slingshot Skiff | unit 3 3|3 [Elusive] | Nexus Strike: Give the strongest enemy -2|-0. | a tiny silver skiff whipping around the glowing edge of a black hole
+~ a silver streak bending around a black hole
+
+@beyond:champ_oxx
+= mana eaten: hunger
+>2 The Litter | swarm | Oxx was one of many. The many have found out where Oxx lives.
+Rattling Bowls: Round Start: Summon a Void Larva and grant it +1|+0.
+Leftovers for Everyone: Round End: Heal your Nexus 1 for each ally (up to 4). If you have unspent mana, draw 1.
+Fighting Over Scraps: When you summon an ally, grant it +1|+1 and your weakest ally +0|+1.
+Growth Spurt: Every 5 mana eaten, grant all allies +2|+2.
+Cousins From Orbit: When you summon an Alien, grant it Tough and +1|+1.
+Dinner Is You: Round Start: Summon 2 Void Larvae and grant all allies +1|+1. When an ally kills an enemy, grant all allies +1|+0.
++ Den of Little Mouths | unit 5 4|5 [Hunger] | When summoned: Summon 2 Void Larvae. | a burrow full of tiny round alien pups with glowing eyes and too many teeth around a big sleeping one
+~ dozens of glowing eyes and small teeth in the dark
+>3 Eat the Rich | thievery | He has tried the menu. Now he would like to try yours.
+Sniffing Around: Round Start: Steal a card from the enemy deck. When you steal a card, grant your champions +1|+1.
+Doggy Bag: When you steal a card, heal your Nexus 1 and gain 1 spell mana (once a round).
+Bite Off the Plate: When you play a card that costs 5 or more, grant your champions +2|+2 and steal a card from the enemy deck (once a round).
+No Such Thing as Full: Every 6 mana eaten, steal a card from the enemy hand and grant your champions +2|+2.
+Table Manners: When you summon an Alien, grant it +1|+1 and give a random enemy -1|-1.
+Licking the Safe: Round Start: Take the weakest enemy until Round End and steal a card from the enemy hand. When an enemy dies, grant your champions +2|+1 and deal 2 to the enemy Nexus.
++ Vault Gnawer | unit 5 5|5 [Hunger] | When I kill a unit, steal a card from the enemy hand. | a stout round alien with a huge jaw chewing through a steel vault door in a spaceship
+~ giant teeth biting through a steel vault door
+
+@beyond:champ_kessa
+= clone: clones
+= clones: clones
+>2 The Original | giants | There are nine of her. Only one of them gets the good arm.
+Prime Subject: Round Start: Grant your champions +2|+1. When you summon an Ephemeral ally, grant your champions +1|+0.
+Nutrient Bath: Round End: Heal your champions 3 and your Nexus 1.
+Reabsorbed: When an Ephemeral ally dies, grant your champions +1|+1.
+Version Ten: Every 4 clones, grant your champions +3|+3 and SpellShield.
+Donor Stock: When you summon an Alien, grant your champions +1|+1.
+There Can Be One: Round Start: Grant your champions +2|+2 and Overwhelm. When an Ephemeral ally dies, grant your champions +1|+1 and deal 2 to the enemy Nexus.
++ Prototype Zero | unit 6 6|7 [Clone, Tough] | When an ally dies, I get +1|+1. | a towering unfinished clone warrior stepping out of a cracked green tank trailing cables
+~ a cracked green tank flooding with light
+>3 Disposable Heroes | assault | Six of her go over the wall. Six more are drying off.
+Fresh From the Vat: When you summon an ally, it gets Quick Attack this round and +1|+0. Round Start: Deal 1 to a random enemy.
+Recycled Oxygen: When an Ephemeral ally dies, heal your Nexus 1 and draw 1 (once a round).
+Shared Reflexes: When an Ephemeral ally attacks, grant all allies +1|+0 this round.
+Wave After Wave: Every 5 clones, Rally and grant all allies +1|+0.
+Expendable Marines: When an Alien attacks, grant it +1|+0 and deal 1 to the weakest enemy.
+Same Face, Bigger Gun: Round Start: Summon 2 Vat Tender Clones and grant all allies +1|+1. When an ally attacks, grant it +1|+0 and Overwhelm this round.
++ Drop-Pod Doubles | unit 4 3|3 [Clone] | When summoned: Summon 2 Vat Tender Clones. | identical armoured women leaping out of a burning drop pod in mirrored poses
+~ mirrored silhouettes leaping out of blue fire
+
+@beyond:champ_ulshen
+= study: studied
+= studies: studied
+>2 Applied Science | empower | He has read everything about you. Now he would like to try it on himself.
+Marginal Notes: Round Start: The newest card in your hand gets +2|+2. When you summon an Alien, grant your champions +1|+0.
+Steeped Leaves: Round Start: Heal your weakest ally 2 and refill 1 mana.
+Proof of Concept: When you summon an ally, grant it +1|+1 and your champions +0|+1.
+Peer Reviewed: Every 4 studies, grant all allies +2|+2 and the units in your hand get +1|+1.
+Lab Assistants: When you summon an Alien, grant it SpellShield and +1|+1.
+Theory of Everything: Round Start: Grant all allies +2|+2 and the units in your hand get +1|+1. When an ally strikes the enemy Nexus, grant your champions +2|+2.
++ Self-Experiment | spell 3 burst | Grant an ally +3|+2 and SpellShield. Draw 1. | a tall slender alien scholar injecting himself with glowing formulae in a library of floating slides
+~ glowing formulae wrapping around a raised arm
+>3 The Dissection Table | removal | To understand a thing, first ask it to hold still. Then in half.
+Pinned Specimen: Round Start: Deal 2 to the strongest enemy. When an enemy dies, grant your weakest ally +1|+1.
+Labelled Jars: When an enemy dies, heal your Nexus 2 and draw 1 (once a round).
+Known Weakness: When you cast a spell, give the strongest enemy -1|-2.
+Footnote Seven: Every 3 studies, deal 3 to all enemies.
+Field Team: When an Alien attacks, deal 2 to the weakest enemy.
+Complete Anatomy: Round Start: Deal 2 to all enemies and give the strongest enemy -2|-0. When an enemy dies, grant your champions +1|+1 and deal 2 to the enemy Nexus.
++ Vivisector Frame | unit 5 4|5 [Study] | When summoned: Deal 3 to the strongest enemy. | a spindly surgical machine with crystal scalpels unfolding over a glowing table
+~ crystal scalpels unfolding in cold light
+
+@beyond:champ_vrell
+= inheritance: inherited
+= inheritances: inherited
+>2 Royal Jelly | giants | A queen is only a drone that was fed properly.
+Extra Portions: Round Start: Grant your strongest ally +2|+2. When an ally dies, heal your strongest ally 2.
+Amber Light: Round End: Heal your Nexus 1 and your champions 3.
+Eaten by the Next: When a Drone dies, grant your champions +2|+1.
+Crowned in Chitin: Every 3 inheritances, grant your champions +2|+2 and Tough.
+Court of Wings: When you summon a Drone, grant your champions +1|+0 and it +0|+2.
+The Queen Takes Off: Round Start: Grant your champions +2|+3 and Elusive this round. When an ally dies, grant your champions +1|+1 and deal 2 to the enemy Nexus.
++ Gorged Broodqueen | unit 6 5|7 [Hive, Regeneration] | When an ally dies, I get +1|+1. | a colossal crowned alien hive queen feeding on glowing golden jelly in an amber chamber
+~ golden jelly dripping over a chitin crown
+>3 Wasps, Actually | assault | People keep saying bees. People are about to be corrected.
+Angry Already: When a Drone attacks, grant it +1|+0 and Quick Attack this round. Round Start: Summon a Spine Drone.
+Sugar Water: When an ally kills an enemy, heal your Nexus 2 and draw 1 (once a round).
+Stingers Out: When an ally attacks, deal 1 to a random enemy.
+Kicked Nest: Every 4 inheritances, Rally and grant all allies +1|+0.
+Dive Formation: When you summon a Drone, grant all allies +1|+0 this round and it +1|+1.
+The Hum Gets Louder: Round Start: Summon 2 Leech Drones. When an ally attacks, grant all allies +1|+0 this round and deal 1 to the enemy Nexus.
++ Stinger Vanguard | unit 3 4|2 [Hive, Quick Attack] | Attack: Deal 1 to a random enemy. | a diving formation of sleek black and gold alien wasps with glowing stingers
+~ glowing stingers diving in formation
+
+@beyond:champ_aunee
+= ascension: ascended
+= ascensions: ascended
+>2 The Ones She Carries | swarm | She could have gone alone. She keeps coming back down for one more.
+Outstretched Hand: Round Start: Recruit 1 costing 2 or less and grant it +2|+0.
+Thin Air: Round End: Heal your Nexus 1 for each ally (up to 5).
+Pulled Up Together: When you summon an ally, grant your weakest ally +1|+1 and it +1|+0.
+Starlit Ladder: Every 2 ascensions, recruit 2 costing 3 or less and grant all allies +1|+1.
+Travellers in Light: When you summon an Alien, grant all allies +1|+0 and it Elusive this round.
+No One Left Below: Round Start: Recruit 1 costing 3 or less and grant all allies +1|+1. When an ally strikes the enemy Nexus, grant all allies +1|+0.
++ Lifted Pilgrims | unit 4 3|4 | When summoned: Recruit 2 costing 2 or less. | a glowing starlit being lifting several small travellers by the hand towards a bright constellation
+~ hands of starlight reaching down
+>3 Falling, on Purpose | removal | A star is most impressive on the way down.
+Kindled Trail: Round Start: Deal 1 to all enemies. When an ally strikes the enemy Nexus, grant it +1|+0.
+Wish Upon Her: When an enemy dies, heal your Nexus 2 and refill 1 mana (once a round).
+Impact Site: When one of your champions attacks, deal 2 to all enemies.
+Meteor Season: Every 3 ascensions, deal 4 to all enemies and grant your champions +2|+2.
+Bright Fragments: When you summon an Alien, deal 2 to a random enemy.
+Nothing Left Overhead: Round Start: Deal 3 to all enemies and grant your champions +2|+0. When an enemy dies, deal 2 to the enemy Nexus.
++ Starfall Descent | spell 5 slow | Deal 3 to all enemies. Grant your champions +2|+0. | a radiant winged being plunging head-first from the sky wrapped in white fire over a battlefield
+~ a burning star streaking down in white fire
+
+@beyond:champ_sumi
+= growth: ink_grown
+= growths: ink_grown
+>2 One Enormous Drawing | giants | She ran out of small paper.
+Bigger Brush: When you cast a spell, grant your strongest ally +1|+1. Round Start: Grant your champions +1|+1.
+Rinsed Bristles: Round Start: Gain 1 spell mana. Round End: Heal your strongest ally 3.
+Bold Outline: When you cast a spell that costs 3 or more, grant your champions +2|+2 and Overwhelm this round.
+Second Sheet: Every 8 growths, grant your strongest ally +4|+4.
+Yokai in the Margins: When you summon a Yokai, grant your strongest ally +1|+1 and it Inked.
+It Steps Off the Wall: Round Start: Grant your strongest ally +3|+3 and SpellShield. When you cast a spell, grant your champions +1|+1 and deal 1 to the enemy Nexus.
++ Painted Dragon | unit 6 5|6 [Inked, Overwhelm] | When you cast a spell, I get +1|+1. | a huge black ink dragon peeling itself off a temple wall painting in wet brushstrokes
+~ black ink brushstrokes forming a dragon
+>3 Forgeries | thievery | Yours was nice. Hers is nice too, and she has it now.
+Tracing Paper: Round Start: Steal a card from the enemy deck. When you cast a spell, grant a random ally +1|+0.
+Drying Rack: When you steal a card, heal your Nexus 2 and gain 1 spell mana (once a round).
+Signed Someone Else: When you cast a spell, give the strongest enemy -1|-0 and grant your champions +1|+0.
+Gallery Opening: Every 10 growths, steal a card from the enemy hand and summon an Ink Sketch.
+Brush-Thieves: When you summon a Yokai, it gets Elusive this round and the newest card in your hand costs 1 less.
+The Original Is the Fake: Round Start: Steal a card from the enemy hand and take the weakest enemy until Round End. When you cast a spell, deal 1 to all enemies.
++ Perfect Copy | spell 3 burst | Steal a card from the enemy hand. Grant your champions +1|+1. | two identical ink paintings on easels with one figure stepping from one frame to the other
+~ an ink figure stepping between two frames
+
+@beyond:champ_daigo
+= drumbeat: beats_spent
+= drumbeats: beats_spent
+>2 The Low Drum | bulwark | You do not hear this one. You notice you have stopped walking.
+Heartbeat Under Stone: Round Start: Grant your weakest ally 1 Drumbeat and +0|+2. When an ally blocks, grant it +1|+1.
+Rice Wine, Warm: Round End: Heal all allies 1 and your Nexus 2.
+Felt in the Knees: When an ally blocks, it gets Tough this round and give the strongest enemy -1|-0.
+Mountain Answers: Every 6 drumbeats, grant all allies +1|+2 and Barrier.
+Line of Shields: When a Samurai blocks, grant all allies +0|+1 and it 1 Drumbeat.
+The Ground Keeps Time: Round Start: Grant all allies 1 Drumbeat and +0|+3. When an ally survives damage, deal 2 to the enemy Nexus and grant it +2|+0.
++ Great Taiko Bearer | unit 5 3|8 [Drumbeat, Tough] | Block: Grant all allies +1|+1. | a massive samurai carrying an enormous war drum on his back up a snowy mountain
+~ slow rings rolling out from a huge drum
+>3 Faster | assault | Your heart is trying to keep up. It should not.
+Double Sticks: When you play a card, grant a random ally 1 Drumbeat and +1|+0.
+Sweat and Sake: Round Start: Refill 1 mana. When you play the 3rd card of a round, draw 1 (once a round).
+Off the Skin, Off the Rim: When you play the 2nd card of a round, grant all allies +1|+0 and deal 1 to the enemy Nexus.
+No Rest Bar: Every 9 drumbeats, Rally and refill 2 mana.
+Runners With Banners: When you summon a Samurai, grant it 1 Drumbeat and it gets Quick Attack this round.
+Hands You Cannot See: Round Start: Refill 2 mana and grant all allies 1 Drumbeat. When you play a card, deal 1 to all enemies and grant your champions +1|+0.
++ Blur of Drumsticks | spell 2 burst | Grant your allies 1 Drumbeat. Refill 1 mana. | a drummer's hands and red sticks blurring into dozens above a rattling drumhead
+~ a blur of red drumsticks and sparks
+
+@beyond:champ_hisoka
+! gust (.+) => recall $1; add 1 gust
+= gust: gusted
+= gusts: gusted
+>2 The Eye of It | bulwark | It is perfectly calm where he is standing. That is the trick to typhoons.
+Still Centre: Round Start: Grant your champions +0|+2. When an enemy attacks, give it -1|-0 this round.
+Wind Chimes: Round End: Heal your Nexus 2 and your weakest ally 2.
+Leaning Into It: When an ally survives damage, grant it +1|+1 and give a random enemy -1|-0.
+Turned Around: Every 3 gusts, grant all allies Barrier and +1|+1.
+Reeds That Bend: When a Yokai blocks, grant it +1|+2.
+Everything Else Is Moving: Round Start: Gust the strongest enemy and grant all allies +0|+3. When an ally survives damage, deal 2 to the enemy Nexus.
++ Paper-Lantern Hermit | unit 4 2|7 [Gust] | Round End: Heal your Nexus 1 and grant your weakest ally +0|+1. | an old wind spirit meditating beside an unmoving paper lantern while a typhoon rages around him
+~ a still paper lantern inside a spinning storm
+>3 Knives on the Wind | removal | It was only a breeze. It had nine hundred small edges.
+Leaf Edge: Round Start: Deal 1 to all enemies. When an ally attacks, deal 1 to a random enemy.
+Whistled Tune: When an enemy dies, heal your Nexus 1 and draw 1 (once a round).
+Cut Before the Sound: When you cast a spell, deal 2 to the strongest enemy and 1 to the weakest enemy.
+Nine Hundred Edges: Every 4 gusts, deal 3 to all enemies.
+Sickle Weasels: When a Yokai attacks, deal 2 to the weakest enemy.
+The Air Itself: Round Start: Deal 2 to all enemies and gust the weakest enemy. When an enemy dies, grant your champions +2|+1 and deal 1 to the enemy Nexus.
++ Sickle Wind | spell 4 slow | Deal 2 to all enemies and 2 to the strongest enemy. | invisible crescent blades of wind slicing a bamboo forest into falling pieces
+~ crescent blades of wind slicing bamboo
+
+@beyond:champ_tsubaki
+! light (\d) Foxfire on (.+) => give $2 $1 Foxfire; add $1 foxfire
+= foxfire: foxfire_lit
+>2 The Fox Wedding | swarm | It rains while the sun shines. Do not follow the lanterns. They will invite you.
+Lantern Bearers: Round Start: Summon a Fox Kit and grant it +1|+1. Light 1 Foxfire on the weakest enemy.
+Red Bean Rice: Round End: Heal your Nexus 1 for each ally (up to 5).
+Sun Shower: When you summon an ally, grant it +1|+0 and light 1 Foxfire on a random enemy.
+Nine Generations: Every 7 foxfire, recruit 1 costing 3 or less and grant all allies +1|+1.
+Cousins in Kimono: When you summon a Yokai, grant all allies +1|+0 and it +0|+2.
+You Are Family Now: Round Start: Summon 2 Fox Kits and grant all allies +1|+1. When an ally strikes the enemy Nexus, grant all allies +1|+0.
++ Bride Under Rain | unit 4 3|4 | When summoned: Summon 2 Fox Kits. | a fox-masked bride leading a lantern procession of foxes in kimono through a sunlit rain
+~ a row of blue paper lanterns bobbing in rain
+>3 Someone You Trust | thievery | Your captain gave the order. Your captain is asleep in his tent.
+Borrowed Face: Round Start: Steal a card from the enemy deck. When you steal a card, grant your champions +1|+0.
+Smile With Teeth: When you steal a card, heal your Nexus 1 and it costs 1 less.
+Wrong Shadow: When you cast a spell, light 1 Foxfire on the strongest enemy and give it -1|-0.
+Nine Different Voices: Every 6 foxfire, take the weakest enemy until Round End and grant it +2|+0.
+Shrine Pranksters: When you summon a Yokai, steal a card from the enemy deck (once a round). Grant it Elusive this round.
+Nobody Is Who They Were: Round Start: Take the strongest enemy until Round End and light 1 Foxfire on all enemies. When you steal a card, deal 2 to the enemy Nexus.
++ Mask of Your Captain | unit 4 4|3 [Elusive] | When summoned: Steal a card from the enemy hand. | a slender fox spirit holding a soldier's smiling face like a mask before her own
+~ blue flames peeling back a smiling mask
+
+@beyond:champ_hanae
+= serene round: serene
+= serene rounds: serene
+>2 The Shadow in the Tearoom | removal | The tea was perfect. He mentioned the bitterness only once.
+Steeped Too Long: Round Start: Deal 1 to the strongest enemy. Round End: If you didn't attack this round, deal 2 to the strongest enemy.
+Second Pour: When an enemy dies, heal your Nexus 2 and draw 1 (once a round).
+A Blade Behind the Screen: When you cast a spell, deal 2 to the weakest enemy.
+Bitter Finish: Every 4 serene rounds, kill the weakest enemy and heal your Nexus 2.
+Kneeling Guards: When you summon a Samurai, give the strongest enemy -1|-1.
+The Guests Do Not Rise: Round End: Deal 2 to all enemies. When an enemy dies, deal 2 to the enemy Nexus and grant your champions +1|+1.
++ Hemlock Blend | spell 3 fast | Deal 4 to an enemy. Heal your Nexus 2. | a porcelain tea bowl with faint green vapour shaped like a skull on a lacquered tray
+~ green vapour curling out of a tea bowl
+>3 Garden of Stone and Moss | healing | She rakes the gravel. She has raked it for eighty years. It is nearly right.
+Raked Lines: Round End: Heal all allies 2 and your Nexus 1. When you heal an ally, grant it +0|+1 (3 times a round).
+Cedar Bath: Round Start: Heal your Nexus 3. If you have 3 or fewer allies, draw 1.
+Moss Over Everything: When you heal your Nexus past full, grant all allies +1|+1.
+Eighty Years: Every 5 serene rounds, grant all allies +2|+3 and heal your Nexus 4.
+Gardeners With Swords: When you summon a Samurai, heal your Nexus 2 and grant it Regeneration.
+Nearly Right: Round End: Heal your Nexus 5 and grant all allies +1|+2. When you heal your Nexus past full, deal 2 to the enemy Nexus and 1 to all enemies.
++ Moss-Covered Guardian | unit 5 3|7 [Serenity, Regeneration] | Round End: Heal your Nexus 2. | an ancient samurai statue overgrown with bright moss in a raked stone garden at dawn
+~ ripples spreading through raked white gravel
+
+@beyond:champ_kenzo
+! prune (.+) => deal 1 to $1; grant $1 +1|+2; add 1 prune
+= prune: pruned
+= prunes: pruned
+>2 The Little Forest | swarm | He was told to keep one tree. He has misunderstood on purpose.
+Seedlings: Round Start: Summon a Wisp and prune your weakest ally.
+Watering Can: Round End: Heal all allies 1 and your Nexus 1.
+Room to Spread: When you summon an ally, grant it +1|+1 and your weakest ally +0|+1.
+Thicket: Every 5 prunes, recruit 2 costing 3 or less and grant all allies +1|+1.
+Groundskeepers: When you summon a Samurai, grant all allies +0|+1 and prune it.
+Cannot See the Swords for the Trees: Round Start: Recruit 1 costing 3 or less and grant all allies +1|+1. When an ally survives damage, grant it +1|+0.
++ Nursery Bed | unit 3 2|5 [Prune] | When summoned: Summon 2 Wisps and grant your weakest ally +1|+1. | rows of tiny glowing bonsai trees in clay pots on a wooden veranda at dusk
+~ tiny glowing trees sprouting in rows
+>3 Shears | removal | The tree does not mind. He has stopped asking other people.
+Dead Wood First: Round Start: Deal 1 to the weakest enemy and prune your weakest ally. When an enemy dies, grant your champions +1|+0.
+Sap and Bandages: When an ally survives damage, heal your Nexus 1 and heal it 1.
+Clean Cut: When an ally survives damage, deal 2 to the strongest enemy.
+Shape Emerging: Every 4 prunes, deal 3 to all enemies and grant your champions +2|+1.
+Blades of the House: When a Samurai attacks, deal 1 to the strongest enemy and 1 to the weakest enemy.
+Only What Belongs: Round Start: Kill the weakest enemy and prune your champions. When an ally survives damage, deal 2 to all enemies.
++ Master's Shears | spell 3 fast | Deal 1 to an ally and grant it +2|+3. Deal 3 to the strongest enemy. | antique iron garden shears opened wide over a gnarled bonsai with red leaves falling
+~ iron shears snapping shut with red leaves

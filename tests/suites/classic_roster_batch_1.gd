@@ -86,7 +86,7 @@ func test_roster_champions_are_complete():
 		check(db.relics.has(ch["signature_relic"]), key + " has a signature relic")
 		var stars = 0
 		for cid in db.constellations:
-			if db.constellations[cid]["champion"] == ch["id"]:
+			if db.constellations[cid]["champion"] == ch["id"] and db.constellations[cid].get("default", false):
 				for node in db.constellations[cid]["nodes"]:
 					if node["kind"] == "star":
 						stars += 1

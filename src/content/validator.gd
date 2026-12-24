@@ -712,6 +712,7 @@ func _champion(c, extra):
 func _constellation(c, extra):
 	if not _has(null, c.get("champion", ""), extra, "champions"):
 		_err("unknown champion " + str(c.get("champion", "")))
+	_star_set(c, extra)
 	var list = c.get("nodes")
 	if typeof(list) != TYPE_ARRAY or list.is_empty():
 		_err("needs at least one node")
@@ -757,6 +758,31 @@ func _constellation(c, extra):
 		if _loops(id, nodes, "requires", state):
 			_err("prerequisites loop back at node " + id)
 			break
+
+# The fields of a spare star set (src/progression/star_sets.gd).
+func _star_set(c, extra):
+	if c.has("set") and not _int_range(c["set"], 2, 9):
+		_err("set must be a number from 2 to 9")
+	if c.has("shares"):
+		var from = extra.get("constellations", {}).get(c["shares"], db.constellations.get(c["shares"])) if typeof(c["shares"]) == TYPE_STRING else null
+		if from == null or from.get("champion", "") != c.get("champion", "") or from.has("shares"):
+			_err("shares must name the same champion's own constellation")
+	if c.has("focus") and not _has(null, str(c["focus"]), extra, "synergies"):
+		_err("unknown focus " + str(c["focus"]))
+	if not c.has("deck"):
+		return
+	if typeof(c["deck"]) != TYPE_DICTIONARY:
+		_err("deck must be an object with in and out")
+		return
+	for side in c["deck"]:
+		if not side in ["in", "out"] or typeof(c["deck"][side]) != TYPE_DICTIONARY:
+			_err("deck holds only in and out, each {card id: copies}")
+			continue
+		for id in c["deck"][side]:
+			if not _has(null, id, extra, "cards"):
+				_err("deck %s: unknown card %s" % [side, id])
+			elif not _int_range(c["deck"][side][id], 1, 20):
+				_err("deck %s: copies of %s must be 1 to 20" % [side, id])
 
 func _star_effect(e, w, extra):
 	if typeof(e) != TYPE_DICTIONARY:

@@ -1,0 +1,438 @@
+@expansion1:champ_halja
+= key counted: halja_three
+= key shard count: halja_four
+>2 The Doors Stay Shut | bulwark | Five keys. Five doors. She has decided against all of them.
+Iron Bolts: Round Start: Grant your weakest ally +0|+3. When you cast a spell, grant your champions +0|+2.
+Travel Rations: Round End: Heal your Nexus 2. If you have 5 or more cards in hand, draw 1.
+Shoulder to the Hinge: When an ally blocks, grant it +1|+1 and draw a Key Shard (once a round).
+Nobody Knocks Twice: When an ally survives damage, grant all allies +0|+1 and deal 1 to the strongest enemy.
+Threshold Kin: When you summon a Rimeborn, grant it Tough and +1|+2.
+There Was Something Behind the Fifth: Round Start: Grant all allies +1|+3 and draw a Key Shard. When an ally blocks, deal 2 to all enemies.
++ Warden of the Fifth Door | unit 5 3|8 [Key Shard, Tough] | Block: Create a random Key Shard. | a frost-bearded giant leaning against a huge glowing door that something is pushing from the other side
+~ a huge door straining with light round its edges
+>3 The Traveller's Luck | assault | Wrong mountain. Right mammoth. Very wrong mammoth.
+Good Boots: Round Start: Draw a Key Shard and gain 1 spell mana.
+Whistling in the Pass: When you play the 2nd card of a round, heal your Nexus 2 and refill 1 mana.
+Whatever Is in the Pocket: When you cast a spell, grant a random ally +2|+0 and deal 1 to a random enemy.
+Picked Up on the Way: When you play the 3rd card of a round, draw 2 (once a round) and grant all allies +1|+1.
+Fellow Travellers: When you summon a Rimeborn, it gets Quick Attack this round and draw a Key Shard (once a round).
+Right Door, Wrong Mammoth: Round Start: Draw a Key Shard, refill 2 mana and grant all allies +1|+1. When you cast a spell, deal 2 to the strongest enemy and 1 to the enemy Nexus.
++ Mammoth on the Wrong Mountain | unit 5 6|5 [Key Shard, Overwhelm] | When summoned: Draw 1 and refill 1 mana. | an embarrassed armoured traveller on a woolly mammoth stuck on a narrow snowy ledge
+~ snowy bootprints with spinning keys
+
+@expansion1:champ_hettle
+= coalesce: coalesced
+= coalesces: coalesced
+>2 Compost | death | It all goes back in. She is patient with it, and it is patient with her.
+Turning the Heap: When an ally dies, summon a Moss Sprout (twice a round). Round Start: Summon a Moss Sprout.
+Warm Underneath: When an ally dies, heal your Nexus 2.
+Everything Feeds Something: When an ally dies, grant your strongest ally +1|+1.
+Black Gold: Every 2 coalesces, revive 1 and grant all allies +1|+1.
+Beetles at Work: When a Treant dies, draw 1 (once a round) and grant all allies +1|+0.
+Nothing Is Wasted: Round Start: Revive 1 and grant all allies +1|+1. When an ally dies, deal 1 to all enemies and heal your Nexus 1.
++ Heap That Breathes | unit 5 4|6 [Coalesce] | When an ally dies, I get +1|+1. | a warm steaming compost giant with sprouts and beetles all over it in a misty forest
+~ steam and beetles rising from dark soil
+>3 Overgrown | lockdown | They stopped to rest on some moss. The moss had also been waiting for a rest.
+Vines on Boots: Round Start: Stun the weakest enemy. When you summon a Treant, give a random enemy -1|-0.
+Dew: Round End: Heal your Nexus 2 and all allies 1.
+Up to the Knees: When your allies coalesce, Stun the strongest enemy and give it -2|-0.
+Up to the Chin: Every 2 coalesces, Stun all enemies and grant all allies +1|+2.
+Hedge With Intentions: When a Treant blocks, grant it +1|+1 and give the strongest enemy -1|-1.
+The Moss Rested: Round Start: Summon 2 Moss Sprouts and Stun the strongest enemy. When your allies coalesce, deal 3 to all enemies.
++ Moss Blanket | spell 4 slow | Stun an enemy. Summon 2 Moss Sprouts. | a sleeping knight completely covered in soft glowing moss with only a hand showing
+~ moss creeping over sleeping armour
+
+@expansion1:champ_hilde
+= crewed engine: crewed
+= crewed engines: crewed
+>2 Fire at Will | removal | Will was very surprised.
+Range Finding: Round Start: Deal 1 to the strongest enemy. When you summon an ally, take 1 Crew off your allies (once a round).
+Gunpowder Tea: When an enemy dies, heal your Nexus 2.
+Load, Aim, Apologise: When a Construct attacks, deal 2 to all enemies.
+Second Volley: Every 2 crewed engines, deal 3 to all enemies.
+Shell Runners: When you summon an Inventor, deal 2 to the weakest enemy and take 1 Crew off your allies.
+All Batteries: Round Start: Deal 2 to all enemies and take 2 Crew off your allies. When an ally attacks, deal 2 to the enemy Nexus.
++ Overcalibrated Mortar | unit 5 6|4 [Crew 2] | When summoned: Deal 2 to all enemies. | a comically huge brass mortar on tiny wheels being aimed by four worried engineers
+~ a mortar shell arcing with brass sparks
+>3 The Mobile Fortress | bulwark | It has a kitchen, a chapel and a leak. It does four miles an hour.
+Bolted Down Twice: Round Start: Grant your weakest ally +0|+3 and take 1 Crew off your allies.
+Kitchen on Deck Three: Round End: Heal all allies 2 and your Nexus 1.
+Riveted: When an ally survives damage, grant it +1|+1 and Tough.
+Another Deck: Every 2 crewed engines, grant all allies +1|+3.
+Leak Wardens: When you summon an Inventor, grant your Constructs +1|+2 and it +0|+2.
+Four Miles an Hour, Forever: Round Start: Grant all allies +1|+3 and take 2 Crew off your allies. When an ally survives damage, deal 2 to the enemy Nexus and 1 to all enemies.
++ Fortress, Walking Pace | unit 6 5|9 [Crew 2, Tough] | Round Start: Grant your other allies +0|+1. | a huge rolling iron fortress with a chapel tower and laundry lines crossing a muddy field
+~ iron plates and rivets slamming shut
+
+@expansion1:champ_ilyo
+= move: moves
+= moves: moves
+>2 Standing Still | bulwark | You hit him. He thanked you. You hit him again. He made tea.
+Rooted Stance: Round Start: Grant your champions +0|+3. When an enemy attacks, grant your champions +1|+0.
+Jasmine: When your champion uses its Signature Move, heal your champions 3 and your Nexus 2.
+Let It Pass Through: When an ally survives damage, deal 2 to the strongest enemy.
+Mountain Breathes Out: Every 2 moves, grant all allies +1|+3 and Barrier.
+Pupils Holding Buckets: When you summon a Monk, grant it Tough and +0|+2.
+He Made Tea: Round Start: Grant all allies +1|+3 and Tough. When an ally survives damage, grant it +2|+0 and deal 2 to the enemy Nexus.
++ Bucket-Stance Pupil | unit 4 3|6 [Tough] | When I survive damage, I get +2|+1. | a determined monk pupil standing on one post holding full water buckets in a storm
+~ still water with one perfect ripple
+>3 The Whole School | swarm | He taught one student. That student had friends.
+First Bow: Round Start: Recruit 1 costing 2 or less. When you summon an ally, grant it +1|+0.
+Rice for Forty: Round End: Heal your Nexus 1 for each ally (up to 5).
+Copy the Master: When your champion uses its Signature Move, grant all allies +1|+2.
+Top of the Class: Every 2 moves, recruit 2 costing 3 or less and grant all allies +1|+0.
+Belts of Every Colour: When you summon a Monk, grant all allies +1|+0 and it +1|+1.
+Forty Palms at Once: Round Start: Recruit 1 costing 3 or less and grant all allies +1|+1. When an ally attacks, deal 1 to the weakest enemy and 1 to the enemy Nexus.
++ Lined-Up Students | unit 5 4|5 [] | When summoned: Recruit 2 costing 2 or less. | rows of young monks in a courtyard striking the same palm pose at sunrise
+~ one large glowing golden palm print striking the air, golden rings and gold dust bursting out of it
+
+@expansion1:champ_ivo
+= surge: surges
+= surges: surges
+>2 Boiler Room Choir | swarm | It started with one man humming. Now the whole engine is in tune.
+Hands on Deck: Round Start: Recruit 1 costing 2 or less and grant it +1|+1.
+Soot and Sandwiches: Round End: Heal your Nexus 1 for each ally (up to 5).
+In Tune: When you play a Surged card, grant all allies +1|+1.
+Whole Shift Clocks In: Every 2 surges, recruit 2 costing 3 or less.
+Brass-Buttoned Knights: When you summon a Knight, grant all allies +1|+0 and gain 1 spell mana.
+The Engine Is Singing: Round Start: Recruit 1 costing 3 or less and refill 1 mana. When you play a Surged card, grant all allies +2|+1 and deal 1 to all enemies.
++ Stokers' Shift | unit 5 4|5 [] | When summoned: Recruit 2 costing 3 or less. | soot-faced stokers singing in harmony while shovelling coal into a glowing engine
+~ glowing coal and musical steam whistles
+>3 The Spare Boiler | giants | One was enough. He welded on the other one anyway.
+Double Pressure: Round Start: Grant your champions +2|+1. When you play a card that costs 5 or more, grant your champions +1|+1.
+Condensation: Round End: Heal your champions 3 and your Nexus 1.
+Piston Fist: When one of your champions attacks, deal damage equal to its Power to the weakest enemy.
+Needle Off the Dial: Every 2 surges, grant your champions +4|+3.
+Escort Knights: When you summon a Knight, grant your champions +1|+1 and SpellShield.
+Two Hearts of Brass: Round Start: Grant your champions +3|+3 and refill 2 mana. When one of your champions strikes the enemy Nexus, spill over 5.
++ Twin-Boiler Juggernaut | unit 7 8|7 [Overwhelm] | When summoned: Refill 2 mana. | an armoured brass knight the size of a house with two roaring furnaces in its chest
+~ twin furnaces flaring in a brass chest
+
+@expansion1:champ_kragmaw
+= ruin kill: ruined
+= ruin kills: ruined
+>2 The Last Titan | giants | There were nine of them. He does not talk about dinner.
+Bigger Every Winter: Round Start: Grant your champions +2|+2. When an enemy dies, grant your champions +0|+1.
+Whole Ox: When an enemy dies, heal your champions 3 and your Nexus 1.
+Mountain for a Pillow: When one of your champions kills an enemy, grant it +2|+2.
+Ninth Helping: Every 2 ruin kills, grant your champions +4|+4.
+Lesser Cousins: When you summon a Giant, grant it +2|+2 and grant your champions +1|+0.
+He Does Not Talk About Dinner: Round Start: Grant your champions +4|+4 and Regeneration. When one of your champions attacks, deal 3 to the strongest enemy and 2 to the enemy Nexus.
++ Bone-Pile Titan | unit 7 8|7 [Overwhelm] | When an enemy dies, I get +1|+1. | a mountain-sized red giant picking its teeth with a castle flagpole on a hill of bones
+~ a giant red fist closing over a hilltop
+>3 The Worshippers | swarm | He has never asked for followers. They bring him wagons.
+Kneeling Room: Round Start: Recruit 1 costing 2 or less and grant it +1|+1.
+Wagons of Meat: Round End: Heal your Nexus 1 for each ally (up to 5).
+Chanting His Name: When you summon an ally, grant your champions +1|+0 and it +0|+1.
+Whole Towns Convert: Every 2 ruin kills, recruit 2 costing 4 or less.
+Smaller Gods: When you summon a Giant, grant all allies +1|+0 and it +1|+1.
+Praise Be to the Foot: Round Start: Recruit 1 costing 3 or less and grant all allies +1|+1. When an enemy dies, grant all allies +1|+0 and deal 1 to the enemy Nexus.
++ Wagon Procession | unit 5 4|5 [] | When summoned: Recruit 2 costing 3 or less. | red-robed worshippers pulling wagons of offerings toward two colossal feet
+~ red banners waving round a giant footprint
+
+@expansion1:champ_mabyn
+= finished chronicle: chronicles
+= finished chronicles: chronicles
+>2 The Villain's Chapter | removal | She writes a good death. She has had notes from the dead.
+Foreshadowing: Round Start: Give the strongest enemy -1|-0. When a countdown ends, deal 2 to the strongest enemy.
+Ink-Stained Biscuits: When an enemy dies, heal your Nexus 2.
+And Then the Bridge Fell: When you play a landmark, deal 2 to all enemies.
+Killed Off in Act Two: Every 2 finished chronicles, kill the weakest enemy and deal 1 to all enemies.
+Critics in the Margins: When you summon a Mage, grant it +1|+1 and deal 2 to a random enemy.
+Notes From the Dead: Round Start: Ripen and deal 2 to all enemies. When an enemy dies, deal 2 to the enemy Nexus and grant your champions +1|+1.
++ Unhappy Ending | spell 5 slow | Kill an enemy. Create a random Chronicle. | an author's quill crossing out a painted knight on an open book as the real knight fades
+~ a quill stroke slashing across a page
+>3 Children's Hour | swarm | Everyone lives happily ever after. She checked twice.
+Once Upon a Time: Round Start: Recruit 1 costing 2 or less and grant it +1|+1.
+Milk and Biscuits: Round End: Heal your Nexus 1 for each ally (up to 5).
+The Animals Could Talk: When a countdown ends, recruit 1 costing 3 or less and grant all allies +0|+1.
+Another Story, Please: Every 2 finished chronicles, grant all allies +2|+2 and create a random Chronicle.
+Readers on the Rug: When you summon a Mage, grant all allies +1|+0 and ripen (once a round).
+Happily Ever After: Round Start: Ripen and recruit 1 costing 3 or less. When a countdown ends, grant all allies +2|+2.
++ Storybook Parade | unit 5 4|5 [Ripen] | When summoned: Recruit 2 costing 2 or less. | painted storybook animals in little coats marching out of a giant open book at bedtime
+~ paper animals leaping from an open book
+
+@expansion1:champ_maddoc
+= climb: climbs
+= climbs: climbs
+>2 Stampede at Dusk | assault | The gate was open. He is almost sure he shut it.
+Open Gate: Round Start: Your beasts climb 1 and heal your Nexus 1. When an ally attacks, grant it +1|+0.
+Dust and Cider: When an ally strikes the enemy Nexus, heal your Nexus 2.
+Downhill, Too: When a beast bursts out, it gets Quick Attack this round and grant all allies +1|+0.
+Forty Hooves: Every 6 climbs, Rally and grant all allies +1|+0.
+Hunters Riding Bareback: When a Hunter attacks, your beasts climb 1 and deal 1 to the enemy Nexus.
+He Did Not Shut It: Round Start: Your beasts climb 3 and grant all allies +2|+0. When an ally attacks, deal 1 to all enemies.
++ Dusk Bull | unit 5 6|4 [Overwhelm, Quick Attack] | Attack: Grant your other allies +1|+0. | a black bull charging through a broken farm gate against a burning orange sunset
+~ splintered fence rails and red dust
+>3 Prize Livestock | empower | First place, eleven years running. The judges are frightened of it.
+Brushed Until It Shines: Round Start: Grant your strongest ally +1|+1 and your beasts climb 1.
+Sweet Hay: Round End: Heal your strongest ally 3 and your Nexus 1.
+Blue Ribbon: When a beast bursts out, it gets +2|+2 and SpellShield.
+Eleven Years Running: Every 5 climbs, grant all allies +2|+2.
+Proud Handlers: When you summon a Hunter, grant your strongest ally +1|+1 and your beasts climb 1.
+Best in Show, Forever: Round Start: Your beasts climb 3 and grant all allies +1|+1. When a beast bursts out, grant all allies +2|+2.
++ Best in Show | unit 6 6|7 [SpellShield] | Round Start: Grant your other allies +1|+1. | an absurdly fluffy enormous highland cow with a blue ribbon and three terrified judges
+~ blue ribbons and polished horns
+
+@expansion1:champ_maelis
+= unveiling: unveils
+= unveilings: unveils
+>2 The False Harbour | lockdown | The lights said come in. The rocks said thank you.
+Lantern on the Cliff: Round Start: Give the strongest enemy -1|-0. When an ally unveils, Stun the weakest enemy.
+Smuggler's Tea: Round End: Heal your Nexus 2. If you have 2 or more allies, heal your weakest ally 2.
+Fog Rolls Back: When an ally unveils, give all enemies -1|-0 and grant it +1|+1.
+No Harbour Here: Every 2 unveilings, Stun all enemies and deal 1 to all enemies.
+Wreckers: When you summon a Pirate, grant it +1|+0 and Stun a random enemy.
+All Lights Are Hers: Round Start: Create a random Veiled card and Stun the strongest enemy. When an ally unveils, deal 2 to all enemies.
++ False-Light Keeper | unit 4 3|5 [Elusive] | When summoned: Stun the strongest enemy. | a hooded woman swinging a lantern on a foggy cliff as a ship steers toward the rocks
+~ a swinging lantern in thick fog
+>3 Everyone Is Someone Else | thievery | The admiral took off his face. Underneath was your wallet.
+Borrowed Coat: Round Start: Create a random Veiled card and heal your Nexus 1. When an ally strikes the enemy Nexus, steal a card from the enemy deck (once a round).
+Forged Papers: When you steal a card, heal your Nexus 2.
+Underneath Was You: When an ally unveils, steal a card from the enemy deck (once a round) and grant all allies +1|+0.
+Whole Crew of Admirals: Every 2 unveilings, steal a card from the enemy hand and create a random Veiled card.
+Pickpockets on Parade: When you summon a Pirate, it gets Elusive this round and give the strongest enemy -1|-0.
+Nobody Was Ever Maelis: Round Start: Create a random Veiled card and grant all allies +1|+1. When you steal a card, deal 1 to the enemy Nexus and grant all allies +1|+1.
++ Wallet Behind the Mask | spell 3 fast | Steal a card from the enemy hand. Create a random Veiled card. | a gloved hand lifting an admiral's mask away to reveal a grinning thief holding a purse
+~ masks peeling away into fog
+
+@expansion1:champ_merrit
+= waking: coalesced
+= wakings: coalesced
+>2 Mother Bear Rules | bulwark | Do not go near the den. That is the only rule. It is also the last one.
+Den Mouth: Round Start: Grant your weakest ally +0|+3. When an ally blocks, grant it +1|+1.
+Honey on Bread: Round End: Heal all allies 1 and your Nexus 1.
+Hackles Up: When an ally survives damage, grant it +2|+1.
+Sleeping in a Pile: Every 2 wakings, grant all allies +1|+3 and Tough.
+Little Guards: When you summon a Beast, grant your weakest ally +1|+1 and it +0|+1.
+That Was the Only Rule: Round Start: Grant all allies +1|+2 and create a Dozing Fawn. When an ally blocks, deal 3 to the strongest enemy.
++ One-Eye-Open Bear | unit 5 4|7 [Tough] | When I survive damage, I get +2|+1. | a huge gentle bear wrapped around a heap of sleeping forest babies with one eye open
+~ big paws curling round a warm glow
+>3 Wide Awake | assault | They had sugar.
+Four in the Morning: Round Start: Create a Fleeting Dozing Fawn. When Kindred wake, it gets Quick Attack this round.
+Jam: When an ally strikes the enemy Nexus, heal your Nexus 1 and draw 1 (once a round).
+Bouncing Off the Trees: When an ally attacks, grant all allies +1|+0 this round.
+Second Sugar: Every 2 wakings, Rally and grant all allies +1|+1.
+Kittens With Slingshots: When a Beast attacks, deal 1 to a random enemy and 1 to the enemy Nexus.
+Nobody Is Napping Today: Round Start: Create 2 Fleeting Dozing Fawns and grant all allies +1|+0. When an ally attacks, grant it +2|+1 and Overwhelm this round.
++ Sugar-Mad Fawn | unit 2 3|2 [Kindred, Quick Attack] | Attack: Grant your other allies +1|+0 this round. | a wide-eyed fawn covered in jam leaping over a picnic blanket at full speed
+~ jam splashes and tiny hoofprints
+
+@expansion1:champ_mudge
+= dollop: dollops
+= dollops: dollops
+>2 The Bog Swallows | removal | He is sorry about the horse.
+Soft Ground: Round Start: Deal 1 to the weakest enemy. When you summon an ally, deal 1 to a random enemy.
+Puddle Bath: When you shuffle a card into your deck, heal your Nexus 1.
+Knee-Deep: When an ally attacks, give the strongest enemy -1|-0 and deal 1 to it.
+Glup: Every 6 dollops, kill the weakest enemy and grant all allies +1|+1.
+Things in the Reeds: When you summon an Elemental, give a random enemy -1|-1.
+Sorry About the Horse: Round Start: Shuffle 2 Dollops into your deck and deal 2 to all enemies. When an enemy dies, deal 2 to the enemy Nexus and heal your Nexus 1.
++ Polite Quicksand | spell 4 slow | Give an enemy -4|-4. Shuffle 2 Dollops into your deck. | a pair of friendly eyes in a swamp puddle beside a floating hat and one boot
+~ a mud puddle blinking and bubbling
+>3 One Enormous Mudge | giants | He held hands with himself. It went very well.
+Rolled in More: Round Start: Grant your strongest ally +2|+2 and shuffle a Dollop into your deck.
+Nice and Squishy: Round End: Heal your strongest ally 4.
+Hugs: When an ally with 5 or more Power attacks, deal 2 to all enemies.
+Lake With Arms: Every 5 dollops, grant your champions +3|+3 and Regeneration.
+Friends Stick Together: When you summon an Elemental, grant your strongest ally +1|+1 and grant it +0|+2.
+He Held Hands With Himself: Round Start: Grant your champions +4|+4 and shuffle 2 Dollops into your deck. When one of your champions strikes the enemy Nexus, deal 3 to all enemies.
++ Mudge, But a Hill | unit 6 6|8 [Sodden] | Attack: Shuffle 2 Dollops into your deck. | a hill-sized happy mud creature with reeds for hair and ducks on its shoulders hugging a tower
+~ a wave of mud with a smiling face
+
+@expansion1:champ_odran
+= spirit called: odran_kinship
+= spirits called: odran_kinship
+>2 The Pack Remembers | swarm | He walks alone. There are eleven sets of prints beside his.
+Second Set of Prints: Round Start: Recruit 1 costing 2 or less. When you summon a Beast, grant it +1|+1.
+Fire for Twelve: Round End: Heal your Nexus 1 for each ally (up to 5).
+Howl Passed Along: When you cast a spell, grant all allies +1|+0 and your weakest ally +0|+1.
+Eleventh Wolf: When you cast a spell, recruit 1 costing 3 or less (once a round) and grant all allies +0|+1.
+Kin of the Long Snow: When you summon a Rimeborn, grant all allies +1|+0 and it +1|+1.
+He Was Never Alone: Round Start: Call a Spirit and recruit 1 costing 3 or less. When you cast a spell, grant all allies +1|+1 and deal 1 to the enemy Nexus.
++ Prints Beside His | unit 4 3|5 [] | When summoned: Recruit 1 costing 3 or less. Call a Spirit. | a lone wanderer crossing moonlit snow with glowing ghost animals walking beside him
+~ glowing paw prints crossing snow
+>3 The Bear He Refused | giants | There is a fifth spirit. He said no once. It is still asking.
+Growl in the Chest: Round Start: Grant your champions +2|+1. When you cast a spell, grant your champions +1|+0.
+Long Winter Nap: Round End: Heal your champions 4 and your Nexus 1.
+Fur at the Collar: When one of your champions survives damage, grant it +2|+2.
+Claws Instead of Hands: When one of your champions attacks, grant it Overwhelm this round and deal 3 to the strongest enemy.
+Those Who Have Seen It: When you summon a Rimeborn, grant your champions +1|+1 and it +1|+0.
+Yes: Round Start: Grant your champions +4|+4 and Regeneration. When one of your champions attacks, deal 3 to all enemies.
++ The Asking Bear | unit 6 7|7 [Regeneration] | Round Start: Grant your champions +1|+1. | a colossal translucent spirit bear leaning over a small stubborn man at a campfire
+~ a spirit bear's roar in blue light
+
+@expansion1:champ_ondine
+= amalgam: amalgams
+= amalgams: amalgams
+>2 Vat Overflow | swarm | The recipe says serves one. The recipe is wrong.
+Rolling Boil: Round Start: Recruit 1 costing 2 or less. When an ally dies, summon a Vat Rat (once a round).
+Tasting Spoon: When an ally dies, heal your Nexus 2.
+Growing Boys: When you summon an ally, grant it +1|+1.
+Lid Comes Off: Every 5th time you summon an ally, summon 2 Vat Rats and grant all allies +1|+1.
+Lab Assistants, Plural: When you summon an Inventor, recruit 1 costing 2 or less (once a round) and grant all allies +1|+0.
+Serves Everyone: Round Start: Summon 2 Vat Rats and grant all allies +1|+0. When an ally dies, grant all allies +1|+1.
++ Bubbling Batch | spell 5 slow | Summon 2 Vat Rats. Grant your allies +1|+1. | an overflowing glass vat with a dozen cheerful mutant rats climbing down a ladder
+~ green bubbles bursting into little shapes
+>3 Acid Test | removal | It dissolves anything. They are still looking for the bucket.
+Drip: Round Start: Deal 1 to all enemies.
+Goggles Off: When an enemy dies, heal your Nexus 2.
+No Known Antidote: When an ally dies, deal 3 to the strongest enemy.
+Bucket Gone: Every amalgam, deal 3 to all enemies.
+Hazard Team: When you summon an Inventor, give the strongest enemy -2|-1.
+Floor Gone Too: Round Start: Deal 2 to all enemies. When an enemy dies, grant your strongest ally +2|+1 and deal 2 to the enemy Nexus.
++ Dissolving Agent | spell 5 fast | Deal 5 to an enemy and 1 to all enemies. | a smoking hole through nine laboratory floors with scientists peering down from each one
+~ green acid eating through metal
+
+@expansion1:champ_orsolya
+= joining: fused
+= joinings: fused
+>2 Hot Iron | removal | Imre holds the tongs. Orsolya holds the grudge.
+Sparks Fly Upward: Round Start: Deal 1 to a random enemy. When you summon a Smith, deal 1 to the strongest enemy.
+Burnt Toast: When an enemy dies, heal your Nexus 2.
+Struck While Hot: When an ally attacks, deal 2 to the weakest enemy.
+Slag Pour: When your partners join, deal 3 to all enemies.
+Tongs and Grudges: When a Smith attacks, grant it +1|+0 and deal 2 to the strongest enemy.
+The Grudge Is White-Hot: Round Start: Deal 2 to all enemies and create a Fleeting Imre. When an enemy dies, grant all allies +1|+0 and deal 2 to the enemy Nexus.
++ Ladle of Slag | spell 5 slow | Deal 3 to all enemies. Create an Imre. | a boy and a huge blacksmith tipping a glowing ladle of molten slag over a balcony
+~ a pour of glowing molten metal
+>3 Apprentice Year | engine | He burns the soup. He burns the bread. The swords are perfect.
+Up Before Dawn: Round Start: Create a Fleeting Imre. When you summon a Smith, refill 1 mana (once a round).
+Burnt Soup: Round End: Heal your Nexus 3.
+Learned by Watching: When you play a unit, the units in your hand get +1|+1.
+Masterpiece on the First Try: When your partners join, draw 2 (once a round) and refill 2 mana.
+Every Forge in Town: When you summon a Smith, the units in your hand get +1|+0 and grant all allies +0|+1.
+The Swords Are Perfect: Round Start: Create a Fleeting Imre and refill 1 mana. When you summon an ally, grant all allies +1|+1.
++ Smoke in the Kitchen | spell 2 burst | Draw 1. The units in your hand get +1|+1. | a boy in a smoky kitchen beside burnt soup proudly holding a flawless gleaming sword
+~ smoke and one flawless spark
+
+@expansion1:champ_osbert
+= rewrite: rewrites
+= rewrites: rewrites
+>2 Vandalism | removal | He gave the general a moustache. Then the general found out it was real.
+Wet Brush: Round Start: Rewrite a card. When you cast a spell, deal 1 to a random enemy.
+Turpentine Tea: When you Rewrite a card, heal your Nexus 2.
+Painted Out: When you cast a spell, give the strongest enemy -1|-1.
+Black Square: Every 3 rewrites, kill the weakest enemy and draw 1.
+Gallery of Wanted Men: When you summon a Mage, give all enemies -1|-0 and Rewrite a card (once a round).
+The Moustache Was Real: Round Start: Rewrite a card and deal 2 to all enemies. When you cast a spell, deal 2 to the strongest enemy and 1 to the enemy Nexus.
++ Painted-Out General | spell 4 fast | Give an enemy -4|-3. Rewrite a card in your hand. | a giggling painter blacking out half a general's portrait while the real general vanishes
+~ a wide black brushstroke wiping across
+>3 Crowd Scene | swarm | He ran out of canvas at the ninth hundred. He started on the wall.
+Quick Sketches: Round Start: Recruit 1 costing 2 or less. When you summon an ally, grant it +1|+0.
+Lunch Painted On: Round End: Heal your Nexus 1 for each ally (up to 5).
+Every Face Different: When you Rewrite a card, grant all allies +1|+1.
+Started on the Wall: Every 3 rewrites, recruit 2 costing 3 or less.
+Painters' Ladder: When you summon a Mage, grant all allies +1|+0 and Rewrite a card (once a round).
+Nine Hundred and One: Round Start: Recruit 1 costing 3 or less and Rewrite a card. When you summon an ally, grant all allies +1|+0 and deal 1 to the enemy Nexus.
++ Figures From the Fresco | unit 5 4|5 [Rewrite] | When summoned: Recruit 2 costing 2 or less. | painted townsfolk stepping down off a huge fresco still dripping with colour
+~ painted figures peeling off a wall
+
+@expansion1:champ_ottoline
+= countdown: countdowns_completed
+= countdowns: countdowns_completed
+>2 The Quiet Clock | bulwark | It does not tick. That should worry you more.
+Felt Slippers: Game Start: Shuffle 2 Clockwork Charges into your deck. Round Start: Grant your weakest ally +0|+2.
+Cucumber Sandwiches: Round End: Heal your Nexus 2 and all allies 1.
+Blast Shutters: When a countdown ends, grant all allies +0|+2 and your champions Barrier.
+Sandbagged Parlour: Every 3 countdowns, grant all allies +1|+2 and heal your Nexus 3.
+Assistants Behind Glass: When you summon an Inventor, grant it Tough and advance your nearest landmark 1.
+You Should Have Worried: Round Start: Summon a Clockwork Charge and grant all allies +1|+2. When a countdown ends, deal 2 to the strongest enemy and 1 to the enemy Nexus.
++ Blast-Proof Butler | unit 4 2|7 [Tough] | When summoned: Shuffle 2 Clockwork Charges into your deck. | an unflappable brass butler carrying tea through an explosion without spilling a drop
+~ brass shutters closing over a blast
+>3 Fireworks Night | assault | Bring a blanket. Stand well back. Further. Further than that.
+First Fizz: Game Start: Shuffle 2 Clockwork Charges into your deck. When an ally attacks, grant it +1|+0 this round.
+Toffee Apples: When a countdown ends, heal your Nexus 1 and grant a random ally +1|+1.
+Ooh: When a countdown ends, grant all allies +1|+0 and deal 1 to the enemy Nexus.
+Aah: Every 3 countdowns, Rally and grant all allies +2|+0.
+Rocket Skates: When you summon an Inventor, it gets Quick Attack this round and advance your landmarks 1.
+Further Than That: Round Start: Summon a Clockwork Charge and advance your landmarks 1. When a countdown ends, grant all allies +1|+1 and deal 2 to the enemy Nexus.
++ Rocket-Skate Enthusiast | unit 3 4|2 [Quick Attack] | Attack: Advance your landmarks 1. | a delighted inventor on rocket skates trailing fireworks across a crowded town square
+~ fireworks exploding in rings of gold
+
+@expansion1:champ_pascal
+= reprise: reprises
+= reprises: reprises
+>2 The Slow Song | healing | He plays it last. Nobody has ever left before it finishes.
+Tune the Low String: Round Start: Heal your Nexus 1 and gain 1 spell mana. When you cast a spell, heal your weakest ally 2.
+Rum With Honey: When you cast a spell, heal your Nexus 1.
+Swaying Lanterns: When you heal your Nexus past full, grant all allies +1|+1.
+Last Verse: Every 2 reprises, heal your Nexus 5 and grant all allies +1|+2.
+Weeping Pirates: When you summon a Pirate, heal your Nexus 2 and grant it Lifesteal.
+Nobody Left: Round Start: Heal your Nexus 3 and Reprise your last spell. When you heal your Nexus past full, deal 2 to all enemies and 1 to the enemy Nexus.
++ Lullaby for the Crew | spell 3 burst | Heal your Nexus 4. Grant your allies +0|+2. Draw 1. | a pirate playing a softly glowing concertina to a deck of teary sailors under the stars
+~ soft lantern light swaying to music
+>3 Stage Dive | assault | They did catch him. Eventually.
+Two-Four Time: When you cast a spell, grant your strongest ally +1|+0. Round Start: Gain 1 spell mana.
+Tips in the Hat: When an ally strikes the enemy Nexus, heal your Nexus 2 and gain 1 spell mana (once a round).
+Everybody Jump: When you cast a spell that costs 2 or more, grant all allies +1|+0.
+Encore, Encore: Every 2 reprises, Rally and grant all allies +1|+1.
+Rowdy Front Row: When a Pirate attacks, grant it +1|+0 and deal 1 to the enemy Nexus.
+They Caught Him: Round Start: Reprise your last spell and grant all allies +2|+0. When you cast a spell, grant all allies +1|+0 and deal 1 to all enemies.
++ Crowd-Surfing Bosun | unit 4 5|3 [Quick Attack] | When you cast a spell, I get +1|+0. | a laughing pirate musician being carried on a sea of hands across a ship's deck
+~ hands and concertina notes in a spotlight
+
+@expansion1:champ_raskol
+= terrain round: terrain_rounds
+= terrain rounds: terrain_rounds
+>2 Glacier Pace | assault | It moves a foot a year. Then it had somewhere to be.
+Grinding: Round Start: Grant your strongest ally +1|+1. If you have a landmark, grant all allies +1|+0.
+Meltwater Bath: Round End: Heal your champions 3 and your Nexus 1.
+Whole Slope Behind Him: When one of your champions attacks, grant all allies +2|+0 this round and deal 1 to all enemies.
+Somewhere to Be: Every 3 terrain rounds, Rally and grant all allies +2|+1.
+Boulder Cousins: When a Giant attacks, grant it Overwhelm this round and deal 2 to the enemy Nexus.
+A Mile Before Breakfast: Round Start: Grant all allies +2|+2 and Overwhelm this round. When an ally attacks, deal 1 to all enemies.
++ Glacier With a Grudge | unit 7 8|8 [Overwhelm] | Attack: Deal 2 to all enemies. | a colossal glacier with a craggy scowling face sliding down on a startled army
+~ a wall of blue ice grinding forward
+>3 The Weather Is His | removal | He looked up. It got worse.
+Grey Sky: Round Start: Deal 1 to the weakest enemy and Frostbite a random enemy.
+Hot Rocks in the Snow: When an enemy dies, heal your Nexus 2.
+Hailstones Like Fists: When you play a landmark, deal 3 to all enemies.
+Whiteout: Every 3 terrain rounds, deal 3 to all enemies and Frostbite all enemies.
+Giants Who Whistle Up Wind: When you summon a Giant, deal 2 to the strongest enemy.
+It Got Worse: Round Start: Deal 2 to all enemies and Frostbite the strongest enemy. When an enemy dies, grant your champions +1|+1 and deal 2 to the enemy Nexus.
++ Hailstorm Glare | spell 5 slow | Deal 3 to all enemies. Create a random Terrain. | a giant glaring at the sky as fist-sized hailstones begin to fall on a camp
+~ fist-sized hail hammering down
+
+@expansion1:champ_sorrel
+= bane kill: bane_kills
+= bane kills: bane_kills
+>2 The Physic Garden | healing | The dose makes the poison. She is generous with the dose.
+Left Bed Cures: Round Start: Heal your Nexus 2 and your weakest ally 2. When an enemy dies, grant your weakest ally +1|+1.
+Right Bed Does Not: Round End: Heal your Nexus 2. If you have 3 or more allies, draw 1.
+One Drop Too Many: When you heal, deal 1 to the strongest enemy.
+Whole Bottle: Every 3 bane kills, heal your Nexus 5 and grant all allies +2|+2.
+Herb Wives: When you summon a Witch, heal your Nexus 2 and grant it Lifesteal.
+She Is Generous: Round Start: Heal your Nexus 3 and grant all allies +1|+1. When you heal, deal 1 to all enemies and 1 to the enemy Nexus.
++ Generous Dose | spell 4 fast | Give an enemy -3|-3. Heal your Nexus 3. | a kindly witch in a walled garden pouring a whole bottle into a tiny teaspoon
+~ a green bottle pouring over glowing herbs
+>3 Thornback | assault | She rides at night. The hedge rides with her.
+Briar Saddle: When an ally attacks, grant it +1|+0. Round Start: Grant your weakest ally Bane this round.
+Night Berries: When an ally kills an enemy, heal your Nexus 2 and draw 1 (once a round).
+Pricked in Passing: When an ally attacks, deal 1 to a random enemy and 1 to the enemy Nexus.
+Hedge at Full Gallop: Every 2 bane kills, Rally and grant all allies +1|+0.
+Riding Coven: When you summon a Witch, it gets Quick Attack this round and +1|+1.
+Every Road Has Thorns: Round Start: Grant all allies +1|+1 and Bane this round. When an ally kills an enemy, grant all allies +1|+0 and deal 1 to the enemy Nexus.
++ Thorn-Mare Rider | unit 3 4|2 [Bane, Quick Attack] | Attack: Grant your other allies +1|+0 this round. | a witch riding a horse woven of living thorns through a moonlit village
+~ thorny vines galloping in moonlight
+
+@expansion1:champ_wendell
+= temper: rage
+>2 A Good Listener | healing | He carried your sheep home. He sat with the sheep a while.
+Big Soft Hands: Round Start: Heal your weakest ally 3 and grant it +1|+1.
+Cabbage Soup: Round End: Heal your Nexus 3.
+Room in the Barn: When you heal, grant your weakest ally +1|+1.
+He Hummed to It: When you heal your Nexus past full, grant your champions +2|+2 and your weakest ally +0|+2.
+Shy Cousins: When you summon a Giant, heal your Nexus 3 and grant it Regeneration.
+The Whole Valley Slept Well: Round Start: Heal your Nexus 4 and grant all allies +2|+2. When you heal your Nexus past full, deal 2 to all enemies.
++ Sheep in Both Pockets | unit 5 4|8 [Regeneration] | Round End: Heal your Nexus 2 and your weakest ally 2. | a gentle giant carrying sleepy sheep in his coat pockets through soft evening snow
+~ warm lantern light over giant gentle hands
+>3 Who Kicked the Dog | removal | He asked quietly. Then he put his hat down.
+Hat on the Fence Post: Round Start: Add 1 temper and deal 1 to the strongest enemy.
+Bandaged Paw: When an enemy dies, heal your champions 3 and your Nexus 1.
+Picked Up by the Ankles: When one of your champions attacks, deal 3 to the strongest enemy.
+Quietly, the Second Time: When your champion levels up, deal 4 to the strongest enemy and 1 to all enemies.
+Neighbours With Pitchforks: When you summon a Giant, deal 2 to the weakest enemy and add 1 temper.
+The Dog Is Fine Now: Round Start: Deal 2 to all enemies and grant your champions +2|+2. When an enemy dies, deal 2 to the enemy Nexus and add 1 temper (once a round).
++ Thrown Barn Door | spell 4 fast | Deal 4 to an enemy. Add 1 temper. Draw 1. | a barn door spinning across a farmyard toward three fleeing bandits while a small dog watches
+~ a barn door spinning through the air

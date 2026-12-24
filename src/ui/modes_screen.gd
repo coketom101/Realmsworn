@@ -342,7 +342,7 @@ func champion_summary(champ) -> String:
 		lines.append("%s: %s" % [Host.ChampionFilters.label_of(style), Host.ChampionFilters.hint_of(style)])
 	for step in Host.ChampionGuide.level_steps(host.db(), champ).slice(0, 2):
 		lines.append("Level %d: %s" % [step["level"], step["text"]])
-	var names = Host.ChampionGuide.keywords(host.db(), champ).slice(0, 5).map(func(k): return k["name"])
+	var names = Host.ChampionGuide.keywords(host.db(), champ, host.prog().active_constellation(champ)).slice(0, 5).map(func(k): return k["name"])
 	if not names.is_empty():
 		lines.append("Keywords: " + ", ".join(PackedStringArray(names)))
 	return "\n".join(PackedStringArray(lines))

@@ -636,7 +636,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_vaeth",
-      "text": "Doom ticks every round: Round Start: Your allies with Doom get +2|+0. From Round 6 the hour is late: Doom also gives them +0|+2 and Overwhelm.",
+      "text": "Doom ticks every round: Round Start: Your allies with Doom get +2|+0. With 3 or more allies, the hour is theirs: Doom also gives +0|+2 and Overwhelm.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -672,8 +672,12 @@
           ],
           "conditions": [
             {
-              "type": "round_at_least",
-              "value": 6
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 3
             }
           ]
         }
@@ -719,7 +723,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_vaeth",
-      "text": "Round Start: Deal damage equal to half the round number to the enemy Nexus and all enemies. From Round 8, the full number.",
+      "text": "Round Start: Deal damage equal to the round number to the enemy Nexus, and half of it to all enemies.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -728,22 +732,8 @@
               "op": "damage",
               "target": "enemy_nexus",
               "amount": {
-                "div": [
-                  {
-                    "round": true
-                  },
-                  2
-                ]
-              },
-              "conditions": [
-                {
-                  "type": "not",
-                  "condition": {
-                    "type": "round_at_least",
-                    "value": 8
-                  }
-                }
-              ]
+                "round": true
+              }
             },
             {
               "op": "damage",
@@ -755,42 +745,7 @@
                   },
                   2
                 ]
-              },
-              "conditions": [
-                {
-                  "type": "not",
-                  "condition": {
-                    "type": "round_at_least",
-                    "value": 8
-                  }
-                }
-              ]
-            },
-            {
-              "op": "damage",
-              "target": "enemy_nexus",
-              "amount": {
-                "round": true
-              },
-              "conditions": [
-                {
-                  "type": "round_at_least",
-                  "value": 8
-                }
-              ]
-            },
-            {
-              "op": "damage",
-              "target": "all_enemies",
-              "amount": {
-                "round": true
-              },
-              "conditions": [
-                {
-                  "type": "round_at_least",
-                  "value": 8
-                }
-              ]
+              }
             }
           ]
         }

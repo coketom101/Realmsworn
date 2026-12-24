@@ -142,7 +142,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_isveig",
-      "text": "Round End: The enemy discards 1 card. Give the strongest enemy 1 Rime. From Round 5 the cold comes indoors: they discard another and you heal 2.",
+      "text": "Round End: The enemy discards 1 card. Give the strongest enemy 1 Rime. With 8 Frost the cold comes indoors: they discard another and you heal 2.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -178,8 +178,9 @@
           ],
           "conditions": [
             {
-              "type": "round_at_least",
-              "value": 5
+              "type": "counter_at_least",
+              "counter": "frost",
+              "value": 8
             }
           ]
         }
@@ -1030,7 +1031,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sigrun",
-      "text": "Game Start: Add 4 Auguries. Round Start: Foresee 3. When you Foresee, your weakest ally gets +1|+0.",
+      "text": "Game Start: Add 4 Auguries. Round Start: Foresee 3. When you Foresee, the strongest enemy gets -1|-0 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1056,10 +1057,10 @@
           "effects": [
             {
               "op": "buff",
-              "target": "weakest_ally",
-              "power": 1,
+              "target": "strongest_enemy",
+              "power": -1,
               "health": 0,
-              "duration": "permanent"
+              "duration": "round"
             }
           ]
         }

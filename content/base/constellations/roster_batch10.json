@@ -153,6 +153,10 @@
               {
                 "card": "base:grand_refrain",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "base:duet_busker",
+                "item": "base:item_lantern_wisp"
               }
             ]
           }
@@ -170,10 +174,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
               "support_options": 1,
-              "support_item_bonus": 1
+              "support_item_bonus": 2
             }
           }
         },
@@ -398,6 +402,10 @@
               {
                 "card": "base:gather_the_storm",
                 "item": "base:item_echo_rune"
+              },
+              {
+                "card": "base:open_the_lamp",
+                "item": "base:item_echo_rune"
               }
             ]
           }
@@ -415,9 +423,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "card_options": 1
+              "card_options": 1,
+              "shop_discount": 15
             }
           }
         },

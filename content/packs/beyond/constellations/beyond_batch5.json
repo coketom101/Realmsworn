@@ -153,6 +153,10 @@
               {
                 "card": "beyond:the_great_levy",
                 "item": "base:item_rime_rune"
+              },
+              {
+                "card": "beyond:tax_collector",
+                "item": "base:item_spellward_charm"
               }
             ]
           }
@@ -170,9 +174,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "power_options": 1
+              "power_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -397,6 +402,10 @@
               {
                 "card": "beyond:rite_of_the_open_mouth",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "beyond:tomb_sphinx",
+                "item": "base:item_last_gift"
               }
             ]
           }
@@ -414,10 +423,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
               "support_options": 1,
-              "support_item_bonus": 1
+              "support_item_bonus": 2
             }
           }
         },
@@ -642,6 +651,10 @@
               {
                 "card": "beyond:the_great_swarm",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "beyond:beetle_priest",
+                "item": "base:item_lantern_wisp"
               }
             ]
           }
@@ -659,10 +672,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
               "support_options": 1,
-              "support_item_bonus": 1
+              "support_item_bonus": 2
             }
           }
         },

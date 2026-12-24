@@ -7,11 +7,11 @@ constellations and community constellation ideas as a starting point (patterns o
 Each constellation keeps its five bonus nodes (ids, places, costs and prerequisites unchanged); their effects are
 rewritten from the champion's own kit:
 
-  Blessing Star  (after 2 stars)  Signature edge: an item on the champion's key starting-deck card (its champion
-                                  spell when it has one in the deck, else its most-played card of its main bucket),
-                                  picked for the card type and the bucket.
-  Bounty Star    (after 3 stars)  +1 reroll and a run perk for the champion's main bucket (more card or power
-                                  choices, cheaper shops, or better support champions).
+  Blessing Star  (after 2 stars)  Signature edge: an item on each of the champion's two key starting-deck cards (its
+                                  champion spell when it has one in the deck, then its most-played cards of its main
+                                  bucket), picked for the card type and the bucket.
+  Bounty Star    (after 3 stars)  +2 rerolls and two run perks for the champion's main bucket (more card or power
+                                  choices and cheaper shops, much cheaper shops, or better support champions).
   Discovery Star (after 4 stars)  Cards of the champion's second synergy bucket (the main one if it has one) that
                                   you gain in adventures arrive with that bucket's star item (unit, spell and, for
                                   equipment and landmark buckets, those types).
@@ -19,6 +19,9 @@ rewritten from the champion's own kit:
                                   first round with no per-round limit.
   Legend Star    (after 6 stars)  A champion item for the champion's playstyle on your champion's cards, and the same
                                   item on every support champion that joins you.
+
+Raised on 2026-12-24 (Thomas: "All star powers and bonues stars get buffs"): every number below went up, Blessing
+gives two cards an item and Bounty two rerolls. Never lower them; enemies answer instead (docs/balance).
 
 New content: content/base/items/bonus_stars.json (star items, archetype "bonus_star": never offered as random item
 rewards) and content/base/powers/bonus_stars.json (Wonder powers, kind "bonus_star", weight 0, not universal).
@@ -67,65 +70,74 @@ def grant(target, kw, duration="permanent"):
     return {"op": "grant_keyword", "target": target, "keyword": kw, "duration": duration}
 
 
+def _every(trigger, counter, n, effects):
+    """Every nth time `trigger` happens, `effects` (a meter of the star's own, as in tools/star_dynamic)."""
+    return [_ab(trigger, [{"op": "add_counter", "counter": counter, "amount": 1}]),
+            _ab("counter_added", effects,
+                conditions=[{"type": "compare", "left": {"counter_steps": counter, "every": n}, "op": ">=", "right": 1}])]
+
+
 B = "base:syn_"
 
 # ---------------------------------------------------------------- Wonder Star powers (one per main bucket)
 WONDER = {
-    "swarm": ("Teeming Sky", "When you summon an ally, grant all allies +1|+0 this round.",
-              [_ab("ally_summoned", [buff("all_allies", 1, 0, "round")])], "a sky of tiny lanterns swarming into a star"),
-    "empower": ("Ever Rising", "Round End: Grant all allies +1|+1 and the units in your hand +1|+0.",
-                [_ab("round_end", [buff("all_allies", 1, 1), {"op": "buff_hand", "cards": "hand_units", "power": 1, "health": 0}])],
+    "swarm": ("Teeming Sky", "When you summon an ally, grant all allies +1|+1 this round. Every 5th summon: Grant it for good.",
+              [_ab("ally_summoned", [buff("all_allies", 1, 1, "round")])] + _every("ally_summoned", "bonus_teeming", 5, [buff("all_allies", 1, 1)]),
+              "a sky of tiny lanterns swarming into a star"),
+    "empower": ("Ever Rising", "Round End: Grant all allies +2|+1 and the units in your hand +1|+1.",
+                [_ab("round_end", [buff("all_allies", 2, 1), {"op": "buff_hand", "cards": "hand_units", "power": 1, "health": 1}])],
                 "a sapling of light growing out of a star"),
-    "giants": ("Titan's Welcome", "Game Start: Gain 1 mana gem. When you summon an ally that costs 5 or more, grant it Overwhelm and +2|+2.",
+    "giants": ("Titan's Welcome", "Game Start: Gain 1 mana gem. Allies you summon that cost 5+ get Overwhelm, +3|+3 and make your costliest unit cost 1 less.",
                [_ab("game_start", [{"op": "gain_gem", "amount": 1}]),
-                _ab("ally_summoned", [grant("event_unit", "overwhelm"), buff("event_unit", 2, 2)],
+                _ab("ally_summoned", [grant("event_unit", "overwhelm"), buff("event_unit", 3, 3),
+                                      {"op": "reduce_cost", "cards": "costliest_hand_unit", "amount": 1}],
                     conditions=[{"type": "compare", "left": {"stat": "cost", "of": "event_unit"}, "op": ">=", "right": 5}])],
                "a giant's silhouette rising behind a mountain of stars"),
-    "spells": ("Spellstorm", "When you cast a spell, deal 1 to the strongest enemy and grant your champions +1|+0.",
-               [_ab("spell_cast", [{"op": "damage", "target": "strongest_enemy", "amount": 1}, buff("ally_champions", 1, 0)])],
+    "spells": ("Spellstorm", "When you cast a spell, deal 2 to the strongest enemy and grant your champions +1|+1.",
+               [_ab("spell_cast", [{"op": "damage", "target": "strongest_enemy", "amount": 2}, buff("ally_champions", 1, 1)])],
                "a whirling storm of glowing runes"),
-    "equipment": ("Starforged Arms", "When you equip an ally, grant it Overwhelm and +1|+1.",
-                  [_ab("ally_equipped", [grant("event_unit", "overwhelm"), buff("event_unit", 1, 1)])],
+    "equipment": ("Starforged Arms", "When you equip an ally, grant it Overwhelm and +2|+2.",
+                  [_ab("ally_equipped", [grant("event_unit", "overwhelm"), buff("event_unit", 2, 2)])],
                   "an anvil striking sparks shaped like stars"),
-    "healing": ("Wellspring", "Allies you summon gain Lifesteal. When you heal your Nexus past full, deal 2 to the enemy Nexus.",
+    "healing": ("Wellspring", "Allies you summon gain Lifesteal. Heal past full: 3 to the enemy Nexus, strongest ally +1|+1.",
                 [_ab("ally_summoned", [grant("event_unit", "lifesteal")]),
-                 _ab("nexus_overheals", [{"op": "damage", "target": "enemy_nexus", "amount": 2}])],
+                 _ab("nexus_overheals", [{"op": "damage", "target": "enemy_nexus", "amount": 3}, buff("strongest_ally", 1, 1)])],
                 "a spring of red light overflowing a stone basin"),
-    "bulwark": ("Unbroken Line", "Allies you summon gain Tough. When an ally blocks, grant it +1|+1.",
-                [_ab("ally_summoned", [grant("event_unit", "tough")]), _ab("ally_blocks", [buff("event_unit", 1, 1)])],
+    "bulwark": ("Unbroken Line", "Allies you summon gain Tough and +0|+1. When an ally blocks, grant it +2|+2.",
+                [_ab("ally_summoned", [grant("event_unit", "tough"), buff("event_unit", 0, 1)]), _ab("ally_blocks", [buff("event_unit", 2, 2)])],
                 "a row of tower shields glowing like stars"),
-    "assault": ("Endless Charge", "Allies you summon gain Scout. When an ally strikes the enemy Nexus, deal 1 to the enemy Nexus.",
+    "assault": ("Endless Charge", "Allies you summon gain Scout. When an ally strikes the enemy Nexus, deal 2 more and it gets +1|+1.",
                 [_ab("ally_summoned", [grant("event_unit", "scout")]),
-                 _ab("ally_strikes_nexus", [{"op": "damage", "target": "enemy_nexus", "amount": 1}])],
+                 _ab("ally_strikes_nexus", [{"op": "damage", "target": "enemy_nexus", "amount": 2}, buff("event_unit", 1, 1)])],
                 "a charging banner trailing comet fire"),
-    "evasion": ("Veilwalk", "Round Start: Grant your strongest ally Elusive this round. Once a round, when an ally strikes the enemy Nexus, draw 1.",
-                [_ab("round_start", [grant("strongest_ally", "elusive", "round")]),
+    "evasion": ("Veilwalk", "Round Start: Strongest ally gets Elusive, +2|+0 this round. First Nexus strike a round: draw 1.",
+                [_ab("round_start", [grant("strongest_ally", "elusive", "round"), buff("strongest_ally", 2, 0, "round")]),
                  _ab("ally_strikes_nexus", [{"op": "draw", "amount": 1}], restriction=ONCE)],
                 "a hooded shadow stepping through a veil of stars"),
-    "removal": ("Falling Stars", "Round Start: Deal 2 to the strongest enemy. When an enemy dies, grant your strongest ally +1|+0.",
-                [_ab("round_start", [{"op": "damage", "target": "strongest_enemy", "amount": 2}]),
-                 _ab("enemy_dies", [buff("strongest_ally", 1, 0)])],
+    "removal": ("Falling Stars", "Round Start: Deal 3 to the strongest enemy. When an enemy dies, grant your strongest ally +2|+1.",
+                [_ab("round_start", [{"op": "damage", "target": "strongest_enemy", "amount": 3}]),
+                 _ab("enemy_dies", [buff("strongest_ally", 2, 1)])],
                 "meteors falling on a dark battlefield"),
-    "lockdown": ("Frozen Court", "Round Start: Frostbite the strongest enemy. When you Frostbite an enemy, deal 1 to the enemy Nexus.",
+    "lockdown": ("Frozen Court", "Round Start: Frostbite the strongest enemy. Frostbite: 2 to the enemy Nexus, strongest ally +1|+1.",
                  [_ab("round_start", [{"op": "frostbite", "target": "strongest_enemy"}]),
-                  _ab("enemy_frostbitten", [{"op": "damage", "target": "enemy_nexus", "amount": 1}])],
+                  _ab("enemy_frostbitten", [{"op": "damage", "target": "enemy_nexus", "amount": 2}, buff("strongest_ally", 1, 1)])],
                  "an ice throne under a frozen star"),
-    "death": ("Restless Dead", "When an ally dies, grant your strongest ally +1|+1 and deal 1 to the enemy Nexus.",
-              [_ab("ally_dies", [buff("strongest_ally", 1, 1), {"op": "damage", "target": "enemy_nexus", "amount": 1}])],
+    "death": ("Restless Dead", "When an ally dies, grant your strongest ally +2|+1 and deal 2 to the enemy Nexus.",
+              [_ab("ally_dies", [buff("strongest_ally", 2, 1), {"op": "damage", "target": "enemy_nexus", "amount": 2}])],
               "pale spirits rising from graves toward a star"),
-    "engine": ("Endless Library", "Round Start: Foresee 1. When you create a card, it costs 1 less.",
-               [_ab("round_start", [{"op": "foresee", "amount": 1}]),
-                _ab("card_created", [{"op": "reduce_cost", "cards": "newest_hand_card", "amount": 1}])],
+    "engine": ("Endless Library", "Round Start: Foresee 2. When you create a card, it costs 1 less and your strongest ally gets +1|+1.",
+               [_ab("round_start", [{"op": "foresee", "amount": 2}]),
+                _ab("card_created", [{"op": "reduce_cost", "cards": "newest_hand_card", "amount": 1}, buff("strongest_ally", 1, 1)])],
                "an open book with pages turning into stars"),
-    "discard": ("Ashen Pact", "When you discard a card, deal 1 to the enemy Nexus and grant your strongest ally +1|+0.",
-                [_ab("card_discarded", [{"op": "damage", "target": "enemy_nexus", "amount": 1}, buff("strongest_ally", 1, 0)])],
+    "discard": ("Ashen Pact", "When you discard a card, deal 2 to the enemy Nexus and grant your strongest ally +2|+1.",
+                [_ab("card_discarded", [{"op": "damage", "target": "enemy_nexus", "amount": 2}, buff("strongest_ally", 2, 1)])],
                 "a burning card crumbling into glowing ash"),
-    "landmarks": ("Monument Ward", "Round Start: Advance your landmarks 1. When an allied countdown ends, grant all allies +1|+1.",
+    "landmarks": ("Monument Ward", "Round Start: Advance your landmarks 1. When an allied countdown ends, grant all allies +2|+2.",
                   [_ab("round_start", [{"op": "advance_countdown", "target": "all_ally_landmarks", "amount": 1}]),
-                   _ab("ally_countdown_completes", [buff("all_allies", 1, 1)])],
+                   _ab("ally_countdown_completes", [buff("all_allies", 2, 2)])],
                   "a stone monument crowned with a star"),
-    "thievery": ("Pilfered Stars", "When you steal a card or unit, draw 1 and grant all allies +1|+0 this round (once each round).",
-                 [_ab("you_steal", [{"op": "draw", "amount": 1}, buff("all_allies", 1, 0, "round")], restriction=ONCE)],
+    "thievery": ("Pilfered Stars", "When you steal a card or unit, grant all allies +2|+1 this round and, once a round, draw 1.",
+                 [_ab("you_steal", [buff("all_allies", 2, 1, "round")]), _ab("you_steal", [{"op": "draw", "amount": 1}], restriction=ONCE)],
                  "a gloved hand plucking a star from the sky"),
 }
 
@@ -144,93 +156,97 @@ def kit(slot, name, text, **f):
 
 
 DISCOVERY = {
-    "swarm": ([unit("Starling Pin", "When summoned: Grant your other allies +1|+0 this round.",
-                    abilities=[_ab("on_summon", [buff("other_allies", 1, 0, "round")])]),
-               spell("Swarm Sigil", "Also summon a Wisp.", effects=[{"op": "summon", "card": "base:wisp"}])],
+    "swarm": ([unit("Starling Pin", "When summoned: Grant your other allies +2|+1 this round.",
+                    abilities=[_ab("on_summon", [buff("other_allies", 2, 1, "round")])]),
+               spell("Swarm Sigil", "Also summon 2 Wisps, then grant all allies +1|+0 this round.",
+                     effects=[{"op": "summon", "card": "base:wisp", "count": 2}, buff("all_allies", 1, 0, "round")])],
               "a brass pin shaped like a flock of tiny birds"),
-    "empower": ([unit("Growing Star", "Round End: Grant me +1|+1.", abilities=[_ab("round_end", [buff("self", 1, 1)])]),
-                 spell("Kindling Sigil", "Also grant your weakest ally +2|+2.", effects=[buff("weakest_ally", 2, 2)])],
+    "empower": ([unit("Growing Star", "Round End: Grant me +2|+2.", abilities=[_ab("round_end", [buff("self", 2, 2)])]),
+                 spell("Kindling Sigil", "Also grant your weakest ally +3|+3.", effects=[buff("weakest_ally", 3, 3)])],
                 "a glowing seed sprouting a small star"),
-    "giants": ([unit("Titan Seed", "+1|+1. Costs 1 less.", power=1, health=1, cost=-1),
-                spell("Rootdeep Sigil", "Also reduce the cost of the costliest unit in your hand by 1.",
-                      effects=[{"op": "reduce_cost", "cards": "costliest_hand_unit", "amount": 1}])],
+    "giants": ([unit("Titan Seed", "+3|+3. Costs 1 less.", power=3, health=3, cost=-1),
+                spell("Rootdeep Sigil", "Also reduce the cost of the costliest unit in your hand by 2.",
+                      effects=[{"op": "reduce_cost", "cards": "costliest_hand_unit", "amount": 2}])],
                "a huge stone seed glowing with green light"),
-    "spells": ([unit("Spellbound Charm", "When you cast a spell, grant me +1|+0.",
-                     abilities=[_ab("spell_cast", [buff("self", 1, 0)])]),
-                spell("Echoing Sigil", "Costs 1 less. Also deal 1 to the enemy Nexus.", cost=-1,
-                      effects=[{"op": "damage", "target": "enemy_nexus", "amount": 1}])],
+    "spells": ([unit("Spellbound Charm", "When you cast a spell, grant me +1|+1.",
+                     abilities=[_ab("spell_cast", [buff("self", 1, 1)])]),
+                spell("Echoing Sigil", "Costs 1 less. Also deal 2 to the enemy Nexus.", cost=-1,
+                      effects=[{"op": "damage", "target": "enemy_nexus", "amount": 2}])],
                "a ring of floating rune stones"),
-    "equipment": ([unit("Quartermaster's Mark", "When summoned: Grant me +1|+1 and Tough.",
-                        abilities=[_ab("on_summon", [buff("self", 1, 1), grant("self", "tough")])]),
-                   spell("Tinker's Sigil", "Costs 1 less. Also grant your strongest ally +1|+1.", cost=-1,
-                         effects=[buff("strongest_ally", 1, 1)]),
-                   kit("equipment", "Starforged Edge", "+1|+1. Costs 1 less.", power=1, health=1, cost=-1)],
+    "equipment": ([unit("Quartermaster's Mark", "When summoned: Grant me +2|+2 and Tough.",
+                        abilities=[_ab("on_summon", [buff("self", 2, 2), grant("self", "tough")])]),
+                   spell("Tinker's Sigil", "Costs 1 less. Also grant your strongest ally +2|+2.", cost=-1,
+                         effects=[buff("strongest_ally", 2, 2)]),
+                   kit("equipment", "Starforged Edge", "+2|+2. Costs 1 less.", power=2, health=2, cost=-1)],
                   "a star-shaped smith's hammer mark"),
-    "healing": ([unit("Mending Star", "Lifesteal. When summoned: Heal your Nexus 2.", keywords=["lifesteal"],
-                      abilities=[_ab("on_summon", [{"op": "heal", "target": "own_nexus", "amount": 2}])]),
-                 spell("Mercy Sigil", "Also heal all allies and your Nexus 2.",
-                       effects=[{"op": "heal", "target": "all_allies", "amount": 2}, {"op": "heal", "target": "own_nexus", "amount": 2}])],
+    "healing": ([unit("Mending Star", "+1|+1 and Lifesteal. When summoned: Heal your Nexus 3.", power=1, health=1, keywords=["lifesteal"],
+                      abilities=[_ab("on_summon", [{"op": "heal", "target": "own_nexus", "amount": 3}])]),
+                 spell("Mercy Sigil", "Also heal all allies and your Nexus 4.",
+                       effects=[{"op": "heal", "target": "all_allies", "amount": 4}, {"op": "heal", "target": "own_nexus", "amount": 4}])],
                 "a red crystal heart with a soft glow"),
-    "bulwark": ([unit("Bulwark Star", "+0|+2 and Tough.", health=2, keywords=["tough"]),
-                 spell("Aegis Sigil", "Also grant your weakest ally Barrier this round.", effects=[grant("weakest_ally", "barrier", "round")])],
+    "bulwark": ([unit("Bulwark Star", "+1|+4 and Tough.", power=1, health=4, keywords=["tough"]),
+                 spell("Aegis Sigil", "Also grant your weakest ally Barrier this round and +1|+2.",
+                       effects=[grant("weakest_ally", "barrier", "round"), buff("weakest_ally", 1, 2)])],
                 "a small round shield with a star boss"),
-    "assault": ([unit("Charging Star", "Quick Attack. When I attack: Grant me +1|+0.", keywords=["quick_attack"],
-                      abilities=[_ab("on_attack", [buff("self", 1, 0)])]),
-                 spell("War Sigil", "Also grant all allies +1|+0 this round.", effects=[buff("all_allies", 1, 0, "round")])],
+    "assault": ([unit("Charging Star", "Quick Attack. When I attack: Grant me +2|+1.", keywords=["quick_attack"],
+                      abilities=[_ab("on_attack", [buff("self", 2, 1)])]),
+                 spell("War Sigil", "Also grant all allies +2|+0 this round.", effects=[buff("all_allies", 2, 0, "round")])],
                 "a spearhead blazing like a comet"),
-    "evasion": ([unit("Shadowstep Star", "When I strike the enemy Nexus: Draw 1 (once each round).",
+    "evasion": ([unit("Shadowstep Star", "+2|+1. When I strike the enemy Nexus: Draw 1 (once each round).", power=2, health=1,
                       abilities=[_ab("on_nexus_strike", [{"op": "draw", "amount": 1}], restriction=ONCE)]),
-                 spell("Veil Sigil", "Also grant your strongest ally Elusive this round.", effects=[grant("strongest_ally", "elusive", "round")])],
+                 spell("Veil Sigil", "Also grant your strongest ally Elusive and +2|+0 this round.",
+                       effects=[grant("strongest_ally", "elusive", "round"), buff("strongest_ally", 2, 0, "round")])],
                 "a dark hooded cloak clasp with a star"),
-    "removal": ([unit("Hunter's Star", "When summoned: Deal 2 to the weakest enemy.",
-                      abilities=[_ab("on_summon", [{"op": "damage", "target": "weakest_enemy", "amount": 2}])]),
-                 spell("Ruin Sigil", "Also deal 2 to the strongest enemy.", effects=[{"op": "damage", "target": "strongest_enemy", "amount": 2}])],
+    "removal": ([unit("Hunter's Star", "When summoned: Deal 3 to the weakest enemy.",
+                      abilities=[_ab("on_summon", [{"op": "damage", "target": "weakest_enemy", "amount": 3}])]),
+                 spell("Ruin Sigil", "Also deal 3 to the strongest enemy.", effects=[{"op": "damage", "target": "strongest_enemy", "amount": 3}])],
                 "a hunter's arrowhead trailing starfire"),
-    "lockdown": ([unit("Rime Star", "When summoned: Frostbite the strongest enemy.",
+    "lockdown": ([unit("Rime Star", "+1|+1. When summoned: Frostbite the strongest enemy.", power=1, health=1,
                        abilities=[_ab("on_summon", [{"op": "frostbite", "target": "strongest_enemy"}])]),
-                  spell("Binding Sigil", "Also Stun the weakest enemy.", effects=[{"op": "stun", "target": "weakest_enemy"}])],
+                  spell("Binding Sigil", "Also deal 2 to the weakest enemy and Stun it.",
+                        effects=[{"op": "stun", "target": "weakest_enemy"}, {"op": "damage", "target": "weakest_enemy", "amount": 2}])],
                  "a frozen chain wrapped around a star"),
-    "death": ([unit("Grave Star", "Last Breath: Summon a Wisp.", keywords=["last_breath"],
-                    abilities=[_ab("on_death", [{"op": "summon", "card": "base:wisp"}])]),
-               spell("Soul Sigil", "Also revive your most recently dead ally as Ephemeral.",
-                     effects=[{"op": "revive", "count": 1, "ephemeral": True}])],
+    "death": ([unit("Grave Star", "Last Breath: Summon a Wisp and grant your strongest ally +2|+1.", keywords=["last_breath"],
+                    abilities=[_ab("on_death", [{"op": "summon", "card": "base:wisp"}, buff("strongest_ally", 2, 1)])]),
+               spell("Soul Sigil", "Also revive your most recently dead ally as Ephemeral and grant your strongest ally +1|+1.",
+                     effects=[{"op": "revive", "count": 1, "ephemeral": True}, buff("strongest_ally", 1, 1)])],
               "a pale lantern hanging from a grave marker"),
-    "engine": ([unit("Scholar's Star", "When summoned: Foresee 1 and draw 1 (once each round).",
+    "engine": ([unit("Scholar's Star", "+1|+1. When summoned: Foresee 1 and draw 1 (once each round).", power=1, health=1,
                      abilities=[_ab("on_summon", [{"op": "foresee", "amount": 1}, {"op": "draw", "amount": 1}], restriction=ONCE)]),
-                spell("Insight Sigil", "Also draw 1 and Foresee 1.", effects=[{"op": "draw", "amount": 1}, {"op": "foresee", "amount": 1}])],
+                spell("Insight Sigil", "Costs 1 less. Also draw 1 and Foresee 1.", cost=-1, effects=[{"op": "draw", "amount": 1}, {"op": "foresee", "amount": 1}])],
                "a scholar's quill writing a star"),
-    "discard": ([unit("Ember Star", "When summoned: Discard your cheapest card, then deal 2 to the enemy Nexus.",
+    "discard": ([unit("Ember Star", "When summoned: Discard your cheapest card, then deal 3 to the enemy Nexus.",
                       abilities=[_ab("on_summon", [{"op": "discard", "amount": 1, "pick": "cheapest"},
-                                                   {"op": "damage", "target": "enemy_nexus", "amount": 2}])]),
-                 spell("Ash Sigil", "Also the enemy discards the top 2 cards of their deck.", effects=[{"op": "mill", "amount": 2, "side": "enemy"}])],
+                                                   {"op": "damage", "target": "enemy_nexus", "amount": 3}])]),
+                 spell("Ash Sigil", "Also the enemy discards the top 4 cards of their deck.", effects=[{"op": "mill", "amount": 4, "side": "enemy"}])],
                 "a smouldering card edge glowing with embers"),
-    "landmarks": ([unit("Mason's Star", "When summoned: Advance your landmarks 1.",
+    "landmarks": ([unit("Mason's Star", "+1|+2. When summoned: Advance your landmarks 1.", power=1, health=2,
                         abilities=[_ab("on_summon", [{"op": "advance_countdown", "target": "all_ally_landmarks", "amount": 1}])]),
-                   spell("Keystone Sigil", "Also advance your landmarks 1.",
-                         effects=[{"op": "advance_countdown", "target": "all_ally_landmarks", "amount": 1}]),
-                   kit("landmark", "Cornerstar", "Countdown 1 less. When played: Grant all allies +0|+1.", countdown=-1,
-                       abilities=[_ab("on_play", [buff("all_allies", 0, 1)])])],
+                   spell("Keystone Sigil", "Also advance your landmarks 1 and grant all allies +1|+0.",
+                         effects=[{"op": "advance_countdown", "target": "all_ally_landmarks", "amount": 1}, buff("all_allies", 1, 0)]),
+                   kit("landmark", "Cornerstar", "Countdown 1 less. When played: Grant all allies +1|+1.", countdown=-1,
+                       abilities=[_ab("on_play", [buff("all_allies", 1, 1)])])],
                   "a carved keystone with a star in its face"),
-    "thievery": ([unit("Cutpurse Star", "When summoned: Filch 1 from the enemy deck.",
+    "thievery": ([unit("Cutpurse Star", "+1|+1. When summoned: Filch 1 from the enemy deck.", power=1, health=1,
                        abilities=[_ab("on_summon", [{"op": "steal_card", "from": "deck", "amount": 1}])]),
-                  spell("Pilfer Sigil", "Also Filch 1 from the enemy deck.", effects=[{"op": "steal_card", "from": "deck", "amount": 1}])],
+                  spell("Pilfer Sigil", "Costs 1 less. Also Filch 1 from the enemy deck.", cost=-1, effects=[{"op": "steal_card", "from": "deck", "amount": 1}])],
                  "a small coin purse spilling stars"),
 }
 
 # ---------------------------------------------------------------- Legend Star champion items (per playstyle)
 LEGEND = {
-    "aggro": ("Vanguard Star", "+2|+1, Quick Attack and Overwhelm.", dict(power=2, health=1, keywords=["quick_attack", "overwhelm"]),
+    "aggro": ("Vanguard Star", "+3|+2, Quick Attack and Overwhelm.", dict(power=3, health=2, keywords=["quick_attack", "overwhelm"]),
               "a burning vanguard banner topped with a star"),
-    "midrange": ("Captain's Star", "+2|+2. When summoned: Grant your other allies +1|+1.",
-                 dict(power=2, health=2, abilities=[_ab("on_summon", [buff("other_allies", 1, 1)])]), "a captain's star-shaped medal"),
-    "control": ("Warden's Star", "+1|+3 and Tough. When summoned: Frostbite the strongest enemy.",
-                dict(power=1, health=3, keywords=["tough"], abilities=[_ab("on_summon", [{"op": "frostbite", "target": "strongest_enemy"}])]),
+    "midrange": ("Captain's Star", "+3|+3. When summoned: Grant your other allies +2|+1.",
+                 dict(power=3, health=3, abilities=[_ab("on_summon", [buff("other_allies", 2, 1)])]), "a captain's star-shaped medal"),
+    "control": ("Warden's Star", "+2|+5 and Tough. When summoned: Frostbite the strongest enemy.",
+                dict(power=2, health=5, keywords=["tough"], abilities=[_ab("on_summon", [{"op": "frostbite", "target": "strongest_enemy"}])]),
                 "a warden's key ring with a cold blue star"),
-    "combo": ("Schemer's Star", "Costs 1 less. When summoned: Draw 1 (once each round).",
-              dict(cost=-1, abilities=[_ab("on_summon", [{"op": "draw", "amount": 1}], restriction=ONCE)]), "a folded letter sealed with a star"),
-    "tempo": ("Duelist's Star", "+1|+1, Challenger and Quick Attack.", dict(power=1, health=1, keywords=["challenger", "quick_attack"]),
+    "combo": ("Schemer's Star", "+1|+2. Costs 1 less. When summoned: Draw 1 (once each round).",
+              dict(power=1, health=2, cost=-1, abilities=[_ab("on_summon", [{"op": "draw", "amount": 1}], restriction=ONCE)]), "a folded letter sealed with a star"),
+    "tempo": ("Duelist's Star", "+2|+3, Challenger and Quick Attack.", dict(power=2, health=3, keywords=["challenger", "quick_attack"]),
               "two crossed rapiers under a star"),
-    "ramp": ("Colossus Star", "+3|+3 and Overwhelm.", dict(power=3, health=3, keywords=["overwhelm"]), "a giant's crown with a star jewel"),
+    "ramp": ("Colossus Star", "+5|+5 and Overwhelm.", dict(power=5, health=5, keywords=["overwhelm"]), "a giant's crown with a star jewel"),
 }
 
 # ---------------------------------------------------------------- Blessing Star: existing items for the key card
@@ -251,6 +267,7 @@ BLESS_SPELL = {
     "discard": ["base:item_insight_rune", "base:item_thrift_rune"],
 }
 BLESS_SPELL_DEFAULT = ["base:item_thrift_rune", "base:item_insight_rune"]
+BLESSED_CARDS = 2   # how many of the champion's key cards start with an item
 BLESS_OTHER = {"equipment": ["base:item_masterwork", "base:item_tempered"], "landmark": ["base:item_quick_gears", "base:item_surveyors_stake"]}
 
 # ---------------------------------------------------------------- Bounty Star perks (by main bucket)
@@ -260,8 +277,9 @@ BOUNTY = {
     "shop_discount": ["equipment", "giants", "landmarks", "bulwark"],
     "support_options": ["swarm", "death", "healing"],
 }
-BOUNTY_VALUES = {"card_options": {"card_options": 1}, "power_options": {"power_options": 1}, "shop_discount": {"shop_discount": 25},
-                 "support_options": {"support_options": 1, "support_item_bonus": 1}}
+BOUNTY_VALUES = {"card_options": {"card_options": 1, "shop_discount": 15}, "power_options": {"power_options": 1, "shop_discount": 15},
+                 "shop_discount": {"shop_discount": 35, "item_options": 1}, "support_options": {"support_options": 1, "support_item_bonus": 2}}
+BOUNTY_REROLLS = 2
 
 
 def wonder_id(b):
@@ -349,24 +367,22 @@ def slot_of(card):
     return card.get("type", "")
 
 
-def key_card(champ, decks, cards, synergies, main):
-    """The champion's key starting-deck card: its champion spell when the deck holds one, else the most-played
-    non-champion card that fits its main bucket (ties: costliest, then id), else the most-played non-champion card."""
+def key_cards(champ, decks, cards, synergies, main):
+    """The champion's key starting-deck cards, best first: its champion spell when the deck holds one, then its other
+    non-champion cards (those that fit its main bucket first, then the most-played, the costliest, the id)."""
     deck = decks.get(champ.get("starter_deck", ""), {})
     counts = deck.get("cards", {})
     champ_card = champ.get("card", "")
-    for cid in sorted(counts):
-        if cards.get(cid, {}).get("champion_spell_of") == champ_card:
-            return cid
+    own = [cid for cid in sorted(counts) if cards.get(cid, {}).get("champion_spell_of") == champ_card][:1]
     ranked = []
     for cid, n in counts.items():
         c = cards.get(cid)
-        if c is None or c.get("champion") or slot_of(c) not in ("unit", "spell", "equipment", "landmark"):
+        if c is None or cid in own or c.get("champion") or slot_of(c) not in ("unit", "spell", "equipment", "landmark"):
             continue
         fits = main in synergy_buckets.card_buckets(c, synergies)
         ranked.append((not fits, -n, -int(c.get("cost", 0)), cid))
     ranked.sort()
-    return ranked[0][3] if ranked else ""
+    return own + [r[3] for r in ranked]
 
 
 def blessing_item(card, main, items, taken):
@@ -433,20 +449,19 @@ def design(champ, decks, cards, synergies, items):
     style = champ.get("playstyle", "midrange") if champ.get("playstyle") in LEGEND else "midrange"
     out = {}
     # Blessing
-    kc = key_card(champ, decks, cards, synergies, buckets[0])
-    taken = set()
-    for e in champ.get("level_rewards", []):
-        for pair in e.get("reward", {}).get("items", []):
-            if pair.get("card") == kc:
-                taken.add(pair.get("item"))
-    bi = blessing_item(cards[kc], main, items, taken) if kc else ""
-    if bi:
-        out["b_blessing"] = {"items": [{"card": kc, "item": bi}]}
-    else:
-        out["b_blessing"] = {"perks": {"card_options": 1}}
+    pairs = []
+    for kc in key_cards(champ, decks, cards, synergies, buckets[0]):
+        taken = {pair.get("item") for e in champ.get("level_rewards", []) for pair in e.get("reward", {}).get("items", [])
+                 if pair.get("card") == kc}
+        bi = blessing_item(cards[kc], main, items, taken)
+        if bi:
+            pairs.append({"card": kc, "item": bi})
+        if len(pairs) == BLESSED_CARDS:
+            break
+    out["b_blessing"] = {"items": pairs} if pairs else {"perks": {"card_options": 2}}
     # Bounty
     perk = next((k for k, v in BOUNTY.items() if main in v), "card_options")
-    eff = {"rerolls": 1, "perks": dict(BOUNTY_VALUES[perk])}
+    eff = {"rerolls": BOUNTY_REROLLS, "perks": dict(BOUNTY_VALUES[perk])}
     out["b_bounty"] = eff
     # Discovery
     entries = [{"bucket": B + second, "item": item_id(second, slot)} for slot, *_ in DISCOVERY[second][0]]
@@ -551,8 +566,7 @@ def main():
     if "--report" in sys.argv:
         _, report, _ = run(write=False)
         for cid, plan in report:
-            b = plan["b_blessing"].get("items", [{}])[0]
-            print(cid, "| bless", b.get("card", "-"), b.get("item", "-"), "| bounty", plan["b_bounty"]["perks"],
+            print(cid, "| bless", *[f"{b['card']} {b['item']}" for b in plan["b_blessing"].get("items", [])], "| bounty", plan["b_bounty"]["perks"],
                   "| disc", plan["b_discovery"]["acquire_items"][0]["bucket"], "| wonder", plan["b_wonder"]["powers"][0],
                   "| legend", plan[LEGEND_ID]["support_items"][0])
         return

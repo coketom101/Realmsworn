@@ -212,10 +212,7 @@
               "op": ">=",
               "right": 4
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ]
     },
@@ -743,7 +740,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_garn",
-      "text": "Game Start: Add 2 quenches. Create a Rough Blade and a Quench in hand. When you equip an ally, it gets +1|+1.",
+      "text": "Game Start: Add 2 quenches. Create a Rough Blade and a Quench in hand. When you equip an ally, sparks fly: deal 1 to a random enemy and it gets +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -767,10 +764,15 @@
           "trigger": "ally_equipped",
           "effects": [
             {
+              "op": "damage",
+              "target": "random_enemy",
+              "amount": 1
+            },
+            {
               "op": "buff",
               "target": "event_unit",
               "power": 1,
-              "health": 1,
+              "health": 0,
               "duration": "permanent"
             }
           ]

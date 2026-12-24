@@ -128,7 +128,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_raskol",
-      "text": "Round Start: Your landmarks count 1 more Terrain round toward Raskol's level-up. Every 2nd round the ground moves again: create a random Terrain.",
+      "text": "Round Start: Your landmarks count 1 more Terrain round toward Raskol's level-up. Every 2nd round the ground moves again: grant all allies +1|+3.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -164,33 +164,11 @@
           "trigger": "counter_added",
           "effects": [
             {
-              "op": "choose_random",
-              "options": [
-                [
-                  {
-                    "op": "create",
-                    "card": "expansion1:blizzard_pass"
-                  }
-                ],
-                [
-                  {
-                    "op": "create",
-                    "card": "expansion1:glacier_field"
-                  }
-                ],
-                [
-                  {
-                    "op": "create",
-                    "card": "expansion1:hot_springs"
-                  }
-                ],
-                [
-                  {
-                    "op": "create",
-                    "card": "expansion1:frozen_tundra"
-                  }
-                ]
-              ]
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 3,
+              "duration": "permanent"
             }
           ],
           "conditions": [

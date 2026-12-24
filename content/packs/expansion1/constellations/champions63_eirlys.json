@@ -153,6 +153,10 @@
               {
                 "card": "expansion1:the_other_side",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "expansion1:the_tower_below",
+                "item": "base:item_ward_charm"
               }
             ]
           }
@@ -170,9 +174,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "shop_discount": 25
+              "shop_discount": 35,
+              "item_options": 1
             }
           }
         },

@@ -154,6 +154,10 @@
               {
                 "card": "voidwar:meltdown_protocol",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "voidwar:siege_walker",
+                "item": "base:item_ward_charm"
               }
             ]
           }
@@ -171,9 +175,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "shop_discount": 25
+              "shop_discount": 35,
+              "item_options": 1
             }
           }
         },
@@ -399,6 +404,10 @@
               {
                 "card": "voidwar:phantom_legion",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "voidwar:spectre_gunship",
+                "item": "base:item_gale_boots"
               }
             ]
           }
@@ -416,9 +425,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "power_options": 1
+              "power_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -644,6 +654,10 @@
               {
                 "card": "voidwar:titan_assembly",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "voidwar:siege_colossus",
+                "item": "base:item_lantern_wisp"
               }
             ]
           }
@@ -661,10 +675,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
               "support_options": 1,
-              "support_item_bonus": 1
+              "support_item_bonus": 2
             }
           }
         },
@@ -890,6 +904,10 @@
               {
                 "card": "voidwar:atmospheric_collapse",
                 "item": "base:item_echo_rune"
+              },
+              {
+                "card": "voidwar:stormwing_interceptor",
+                "item": "base:item_spellward_charm"
               }
             ]
           }
@@ -907,9 +925,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "card_options": 1
+              "card_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -1135,6 +1154,10 @@
               {
                 "card": "voidwar:event_horizon",
                 "item": "base:item_rime_rune"
+              },
+              {
+                "card": "voidwar:graviton_engine",
+                "item": "base:item_spellward_charm"
               }
             ]
           }
@@ -1152,9 +1175,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "power_options": 1
+              "power_options": 1,
+              "shop_discount": 15
             }
           }
         },

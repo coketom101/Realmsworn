@@ -1,13 +1,16 @@
 """Dynamic stars of the base game's 40 champions (see __init__.py)."""
 from star_dynamic.core import *  # noqa: F401,F403
 
+PAY_1 = {"min": [1, {"sub": [{"nexus": "own"}, 1]}]}   # a Toll of 1 that never takes your last point of Nexus
+
 STARS = {
     "base:champ_veyra": {
         4: P("Every 6th time an ally survives, heal all allies fully and grant them +2|+2.",
              M("ally_survives_damage", "veyra_vows", 6, heal("all_allies", 99), buff("all_allies", 2, 2))),
         6: S("Blood Tide", "Round End: Drain 1 from the enemy Nexus per time an ally survived damage this round. After 6 or more, "
              "the tide keeps your allies +1|+1.",
-             RE(drain("enemy_nexus", C("bled_round")), when(cmp(C("bled_round"), ">=", 6), buff("all_allies", 1, 1)))),
+             A("ally_survives_damage", ctr("bled_round", 1)),
+             RE(drain("enemy_nexus", C("bled_round")), when(cmp(C("bled_round"), ">=", 6), buff("all_allies", 1, 1)), reset("bled_round"))),
     },
     "base:champ_orla": {
         2: P("Round Start: Heal your equipped allies fully.", RS(heal("all_equipped_allies", 99))),
@@ -166,7 +169,8 @@ STARS = {
     "base:champ_idris": {
         1: S("Torn Pages", "Game Start: Your opponent discards their top 4 cards; create a Blot Out. Round Start: They discard their top 2 "
              "cards. Each counts toward my level-up.",
-             GS(op("mill", amount=4, side="enemy"), create("base:blot_out")), RS(op("mill", amount=2, side="enemy"))),
+             GS(op("mill", amount=4, side="enemy"), ctr("pages_unwritten", 4), create("base:blot_out")),
+             RS(op("mill", amount=2, side="enemy"), ctr("pages_unwritten", 2))),
         2: S("Marginalia", "Game Start: Gain 1 mana gem and draw 2. Round Start: Notes in the margin: the newest card in your hand costs 1 less.",
              GS(gem(1), draw(2)), RS(op("reduce_cost", cards="newest_hand_card", amount=1))),
         4: P("Every 4th card they draw comes back torn: deal 2 to all enemies.",
@@ -233,7 +237,7 @@ STARS = {
     },
     "base:champ_garrow": {
         2: P("Round Start: If you have exactly 1 ally, draw 1 (once a round).",
-             RS(draw(1), cond=cmp(N("allies"), "==", 1), once_round=True)),
+             RS(draw(1), cond=cmp(N("allies"), "==", 1))),
         4: P("Every 4th Vigil the mountain answers: it strikes with Double Attack and Overwhelm for good.",
              A("counter_added", kw("strongest_ally", "double_attack"), kw("strongest_ally", "overwhelm"),
                cond=step("vigil", 4))),
@@ -257,7 +261,7 @@ STARS = {
                 when(cmp(N("gems"), ">=", 10), buff("all_allies", 2, 2)))),
     },
     "base:champ_aldous": {
-        2: P("Round Start: Pay 1 from your Nexus: your weakest ally gets +2|+1.", RS(dmg("own_nexus", 1), buff("weakest_ally", 2, 1), ctr("toll", 1))),
+        2: P("Round Start: Pay 1 from your Nexus: your weakest ally gets +2|+1.", RS(ctr("toll", PAY_1), dmg("own_nexus", PAY_1), buff("weakest_ally", 2, 1))),
         4: P("The lower you sink the harder you collect: at half health, Round Start: your allies get +2|+0 and Lifesteal this round.",
              RS(temp("all_allies", 2, 0), tkw("all_allies", "lifesteal"), cond=nexus_low())),
         6: P("At 15 Toll the ledger closes: Round End: the enemy pays 3 more.", RE(drain("enemy_nexus", 3), cond=at_least("toll", 15))),
@@ -280,7 +284,7 @@ STARS = {
              GS(ctr("hoard", 2), draw(2)), RS(buff("strongest_ally", per(N("hand"), 2), per(N("hand"), 2)))),
         2: S("Pocket Change", "Game Start: Gain 1 mana gem. Round Start: With 3 or fewer cards in hand draw 1; with more, your cheapest finds "
              "shine: gain 1 spell mana.",
-             GS(gem(1)), RS(draw(1), cond=cmp(N("hand"), "<=", 3), once_round=True),
+             GS(gem(1)), RS(draw(1), cond=cmp(N("hand"), "<=", 3)),
              RS(op("gain_spell_mana", amount=1), cond=cmp(N("hand"), ">=", 4))),
         4: S("Glittering Pile", "Round Start: Grant all allies +1|+0 this round for every 2 cards in your hand. With 8 or more, they keep it.",
              RS(when(cmp(N("hand"), ">=", 8), buff("all_allies", per(N("hand"), 2), 0)),
@@ -298,6 +302,8 @@ STARS = {
              A("card_created", buff("all_allies", 1, 0), cond=at_least("cards_created", 15))),
     },
     "base:champ_maren": {
+        2: S("Spring Rain", "Game Start: Gain 1 mana gem. Round Start: Heal your Nexus 2 and your weakest ally 3.",
+             GS(gem(1)), RS(heal("own_nexus", 2), heal("weakest_ally", 3))),
         4: P("Every 8th Mended the river floods: deal 3 to all enemies and heal all allies fully.",
              A("counter_added", dmg("all_enemies", 3), heal("all_allies", 99), cond=step("mended", 8))),
     },

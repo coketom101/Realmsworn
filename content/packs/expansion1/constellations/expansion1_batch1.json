@@ -153,6 +153,10 @@
               {
                 "card": "expansion1:let_it_ride",
                 "item": "base:item_insight_rune"
+              },
+              {
+                "card": "expansion1:fold",
+                "item": "base:item_insight_rune"
               }
             ]
           }
@@ -170,9 +174,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "card_options": 1
+              "card_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -401,6 +406,10 @@
               {
                 "card": "expansion1:two_halves_one_crown",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "expansion1:twinholt_shieldmaiden",
+                "item": "base:item_ward_charm"
               }
             ]
           }
@@ -418,9 +427,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "shop_discount": 25
+              "shop_discount": 35,
+              "item_options": 1
             }
           }
         },
@@ -645,6 +655,10 @@
               {
                 "card": "expansion1:copy_the_door",
                 "item": "base:item_echo_rune"
+              },
+              {
+                "card": "expansion1:salve_seal",
+                "item": "base:item_echo_rune"
               }
             ]
           }
@@ -662,9 +676,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "card_options": 1
+              "card_options": 1,
+              "shop_discount": 15
             }
           }
         },

@@ -153,6 +153,10 @@
               {
                 "card": "astra_elight:holy_oil",
                 "item": "base:item_insight_rune"
+              },
+              {
+                "card": "astra_elight:elder_of_the_order",
+                "item": "base:item_blood_bandage"
               }
             ]
           }
@@ -170,9 +174,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "power_options": 1
+              "power_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -397,6 +402,10 @@
               {
                 "card": "astra_elight:raise_the_shield",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "astra_elight:bulwark_knight",
+                "item": "base:item_ward_charm"
               }
             ]
           }
@@ -414,9 +423,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "shop_discount": 25
+              "shop_discount": 35,
+              "item_options": 1
             }
           }
         },
@@ -641,6 +651,10 @@
               {
                 "card": "astra_elight:alms",
                 "item": "base:item_mending_rune"
+              },
+              {
+                "card": "astra_elight:almoner",
+                "item": "base:item_blood_thorn"
               }
             ]
           }
@@ -658,10 +672,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
               "support_options": 1,
-              "support_item_bonus": 1
+              "support_item_bonus": 2
             }
           }
         },
@@ -886,6 +900,10 @@
               {
                 "card": "astra_elight:overflow",
                 "item": "base:item_mending_rune"
+              },
+              {
+                "card": "astra_elight:font_keeper",
+                "item": "base:item_blood_thorn"
               }
             ]
           }
@@ -903,10 +921,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
               "support_options": 1,
-              "support_item_bonus": 1
+              "support_item_bonus": 2
             }
           }
         },
@@ -1131,6 +1149,10 @@
               {
                 "card": "astra_elight:rally_to_the_banner",
                 "item": "base:item_spark_rune"
+              },
+              {
+                "card": "astra_elight:sunlance_paladin",
+                "item": "base:item_swift_greaves"
               }
             ]
           }
@@ -1148,9 +1170,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "power_options": 1
+              "power_options": 1,
+              "shop_discount": 15
             }
           }
         },

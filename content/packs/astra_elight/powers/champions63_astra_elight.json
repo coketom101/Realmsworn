@@ -303,7 +303,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_benedikt",
-      "text": "Game Start: Gain 1 mana gem and create a Lightforged Mace in hand. When you equip an ally, heal your Nexus 2.",
+      "text": "Game Start: Gain 1 mana gem and create a Lightforged Mace in hand. Round Start: The abbey prays: your equipped allies heal 3.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -319,12 +319,12 @@
           ]
         },
         {
-          "trigger": "ally_equipped",
+          "trigger": "round_start",
           "effects": [
             {
               "op": "heal",
-              "target": "own_nexus",
-              "amount": 2
+              "target": "all_equipped_allies",
+              "amount": 3
             }
           ]
         }

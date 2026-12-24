@@ -153,6 +153,10 @@
               {
                 "card": "expansion1:knock_knock",
                 "item": "base:item_spark_rune"
+              },
+              {
+                "card": "expansion1:log_team",
+                "item": "base:item_swift_greaves"
               }
             ]
           }
@@ -170,9 +174,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "power_options": 1
+              "power_options": 1,
+              "shop_discount": 15
             }
           }
         },

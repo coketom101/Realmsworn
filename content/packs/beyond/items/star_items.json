@@ -909,7 +909,7 @@
       ],
       "champion": "beyond:champ_hinako",
       "archetype": "star_signature",
-      "text": "+1|+1 and Tough. When I rise: Draw 1. Strike: Grant your other allies +1|+1.",
+      "text": "+2|+2 and Tough. When I rise: Draw 1. Strike: Grant your other allies +1|+1.",
       "power": 2,
       "health": 2,
       "keywords": [
@@ -3275,7 +3275,7 @@
       ],
       "champion": "beyond:champ_vyrrith",
       "archetype": "star_signature",
-      "text": "+2|+3 and Regeneration. When I survive damage: I get +2|+2.",
+      "text": "+2|+3 and Regeneration. Each time I survive damage: I grow +2|+2.",
       "power": 2,
       "health": 3,
       "keywords": [

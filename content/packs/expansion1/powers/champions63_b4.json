@@ -336,7 +336,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_pell",
-      "text": "When you play a Prototype, Iterate once more. With 10 Iterations, refill 2 mana as well.",
+      "text": "When you play a Prototype, Iterate once more. With 10 Iterations, your first card each round refills 2 mana.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -368,11 +368,16 @@
               "type": "counter_at_least",
               "counter": "iterations",
               "value": 10
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": "==",
+              "right": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ]
     },

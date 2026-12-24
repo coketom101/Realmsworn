@@ -416,7 +416,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ourin",
-      "text": "Round Start: Give every ally 1 Sandglass. Round End: Deal 1 to the enemy Nexus for every 3 hours struck. From Round 8, time runs out: also deal 3 to all enemies.",
+      "text": "Round Start: Give every ally 1 Sandglass. Round End: Deal 1 to the enemy Nexus for every 3 hours struck. With 9 struck, time runs out: also deal 3 to all enemies.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -464,8 +464,9 @@
           ],
           "conditions": [
             {
-              "type": "round_at_least",
-              "value": 8
+              "type": "counter_at_least",
+              "counter": "hours",
+              "value": 9
             },
             {
               "type": "compare",

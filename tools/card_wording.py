@@ -77,6 +77,7 @@ PLAIN_FIXES = [
 LONG_OK = {
     # Texts over their limit that have no hand rewrite. Hand rewrites that stay over the limit carry their reason in
     # tools/card_wording_rewrites.json ("long"). Nothing passes LONG_CAP.
+    "base:bonus_wonder_giants": "a mana gem, the keyword and stats for big units, and the discount on the next",
     "expansion1:power_the_door": "lists the seven sigils and what marks each",
     # Playstyle swaps (2026-12-18): the old kit stays whole and the new style is added, cut as far as it goes.
     "base:tamsin_2": "spell ping, Ticking Shard and Backlash, with the level-up",

@@ -9,7 +9,7 @@
     "unit"
    ],
    "archetype": "bonus_star",
-   "text": "When summoned: Grant your other allies +1|+0 this round.",
+   "text": "When summoned: Grant your other allies +2|+1 this round.",
    "abilities": [
     {
      "trigger": "on_summon",
@@ -17,8 +17,8 @@
       {
        "op": "buff",
        "target": "other_allies",
-       "power": 1,
-       "health": 0,
+       "power": 2,
+       "health": 1,
        "duration": "round"
       }
      ]
@@ -33,11 +33,19 @@
     "spell"
    ],
    "archetype": "bonus_star",
-   "text": "Also summon a Wisp.",
+   "text": "Also summon 2 Wisps, then grant all allies +1|+0 this round.",
    "effects": [
     {
      "op": "summon",
-     "card": "base:wisp"
+     "card": "base:wisp",
+     "count": 2
+    },
+    {
+     "op": "buff",
+     "target": "all_allies",
+     "power": 1,
+     "health": 0,
+     "duration": "round"
     }
    ]
   },
@@ -49,7 +57,7 @@
     "unit"
    ],
    "archetype": "bonus_star",
-   "text": "Round End: I get +1|+1.",
+   "text": "Round End: I get +2|+2.",
    "abilities": [
     {
      "trigger": "round_end",
@@ -57,8 +65,8 @@
       {
        "op": "buff",
        "target": "self",
-       "power": 1,
-       "health": 1,
+       "power": 2,
+       "health": 2,
        "duration": "permanent"
       }
      ]
@@ -73,13 +81,13 @@
     "spell"
    ],
    "archetype": "bonus_star",
-   "text": "Also grant your weakest ally +2|+2.",
+   "text": "Also grant your weakest ally +3|+3.",
    "effects": [
     {
      "op": "buff",
      "target": "weakest_ally",
-     "power": 2,
-     "health": 2,
+     "power": 3,
+     "health": 3,
      "duration": "permanent"
     }
    ]
@@ -92,9 +100,9 @@
     "unit"
    ],
    "archetype": "bonus_star",
-   "text": "+1|+1. Costs 1 less.",
-   "power": 1,
-   "health": 1,
+   "text": "+3|+3. Costs 1 less.",
+   "power": 3,
+   "health": 3,
    "cost": -1
   },
   {
@@ -105,12 +113,12 @@
     "spell"
    ],
    "archetype": "bonus_star",
-   "text": "Also reduce the cost of the costliest unit in your hand by 1.",
+   "text": "Also reduce the cost of the costliest unit in your hand by 2.",
    "effects": [
     {
      "op": "reduce_cost",
      "cards": "costliest_hand_unit",
-     "amount": 1
+     "amount": 2
     }
    ]
   },
@@ -122,7 +130,7 @@
     "unit"
    ],
    "archetype": "bonus_star",
-   "text": "When you cast a spell, I get +1|+0.",
+   "text": "When you cast a spell, I get +1|+1.",
    "abilities": [
     {
      "trigger": "spell_cast",
@@ -131,7 +139,7 @@
        "op": "buff",
        "target": "self",
        "power": 1,
-       "health": 0,
+       "health": 1,
        "duration": "permanent"
       }
      ]
@@ -146,13 +154,13 @@
     "spell"
    ],
    "archetype": "bonus_star",
-   "text": "Costs 1 less. Also deal 1 to the enemy Nexus.",
+   "text": "Costs 1 less. Also deal 2 to the enemy Nexus.",
    "cost": -1,
    "effects": [
     {
      "op": "damage",
      "target": "enemy_nexus",
-     "amount": 1
+     "amount": 2
     }
    ]
   },
@@ -164,7 +172,7 @@
     "unit"
    ],
    "archetype": "bonus_star",
-   "text": "When summoned: I get +1|+1 and Tough.",
+   "text": "When summoned: I get +2|+2 and Tough.",
    "abilities": [
     {
      "trigger": "on_summon",
@@ -172,8 +180,8 @@
       {
        "op": "buff",
        "target": "self",
-       "power": 1,
-       "health": 1,
+       "power": 2,
+       "health": 2,
        "duration": "permanent"
       },
       {
@@ -194,14 +202,14 @@
     "spell"
    ],
    "archetype": "bonus_star",
-   "text": "Costs 1 less. Also grant your strongest ally +1|+1.",
+   "text": "Costs 1 less. Also grant your strongest ally +2|+2.",
    "cost": -1,
    "effects": [
     {
      "op": "buff",
      "target": "strongest_ally",
-     "power": 1,
-     "health": 1,
+     "power": 2,
+     "health": 2,
      "duration": "permanent"
     }
    ]
@@ -214,9 +222,9 @@
     "equipment"
    ],
    "archetype": "bonus_star",
-   "text": "+1|+1. Costs 1 less.",
-   "power": 1,
-   "health": 1,
+   "text": "+2|+2. Costs 1 less.",
+   "power": 2,
+   "health": 2,
    "cost": -1
   },
   {
@@ -227,7 +235,9 @@
     "unit"
    ],
    "archetype": "bonus_star",
-   "text": "Lifesteal. When summoned: Heal your Nexus 2.",
+   "text": "+1|+1 and Lifesteal. When summoned: Heal your Nexus 3.",
+   "power": 1,
+   "health": 1,
    "keywords": [
     "lifesteal"
    ],
@@ -238,7 +248,7 @@
       {
        "op": "heal",
        "target": "own_nexus",
-       "amount": 2
+       "amount": 3
       }
      ]
     }
@@ -252,17 +262,17 @@
     "spell"
    ],
    "archetype": "bonus_star",
-   "text": "Also heal all allies and your Nexus 2.",
+   "text": "Also heal all allies and your Nexus 4.",
    "effects": [
     {
      "op": "heal",
      "target": "all_allies",
-     "amount": 2
+     "amount": 4
     },
     {
      "op": "heal",
      "target": "own_nexus",
-     "amount": 2
+     "amount": 4
     }
    ]
   },
@@ -274,8 +284,9 @@
     "unit"
    ],
    "archetype": "bonus_star",
-   "text": "+0|+2 and Tough.",
-   "health": 2,
+   "text": "+1|+4 and Tough.",
+   "power": 1,
+   "health": 4,
    "keywords": [
     "tough"
    ]
@@ -288,13 +299,20 @@
     "spell"
    ],
    "archetype": "bonus_star",
-   "text": "Also grant your weakest ally Barrier this round.",
+   "text": "Also grant your weakest ally Barrier this round and +1|+2.",
    "effects": [
     {
      "op": "grant_keyword",
      "target": "weakest_ally",
      "keyword": "barrier",
      "duration": "round"
+    },
+    {
+     "op": "buff",
+     "target": "weakest_ally",
+     "power": 1,
+     "health": 2,
+     "duration": "permanent"
     }
    ]
   },
@@ -306,7 +324,7 @@
     "unit"
    ],
    "archetype": "bonus_star",
-   "text": "Quick Attack. Attack: I get +1|+0.",
+   "text": "Quick Attack. Attack: I get +2|+1.",
    "keywords": [
     "quick_attack"
    ],
@@ -317,8 +335,8 @@
       {
        "op": "buff",
        "target": "self",
-       "power": 1,
-       "health": 0,
+       "power": 2,
+       "health": 1,
        "duration": "permanent"
       }
      ]
@@ -333,12 +351,12 @@
     "spell"
    ],
    "archetype": "bonus_star",
-   "text": "Also grant all allies +1|+0 this round.",
+   "text": "Also grant all allies +2|+0 this round.",
    "effects": [
     {
      "op": "buff",
      "target": "all_allies",
-     "power": 1,
+     "power": 2,
      "health": 0,
      "duration": "round"
     }
@@ -352,7 +370,9 @@
     "unit"
    ],
    "archetype": "bonus_star",
-   "text": "Nexus Strike: Draw 1 (once each round).",
+   "text": "+2|+1. Nexus Strike: Draw 1 (once each round).",
+   "power": 2,
+   "health": 1,
    "abilities": [
     {
      "trigger": "on_nexus_strike",
@@ -376,12 +396,19 @@
     "spell"
    ],
    "archetype": "bonus_star",
-   "text": "Also grant your strongest ally Elusive this round.",
+   "text": "Also grant your strongest ally Elusive and +2|+0 this round.",
    "effects": [
     {
      "op": "grant_keyword",
      "target": "strongest_ally",
      "keyword": "elusive",
+     "duration": "round"
+    },
+    {
+     "op": "buff",
+     "target": "strongest_ally",
+     "power": 2,
+     "health": 0,
      "duration": "round"
     }
    ]
@@ -394,7 +421,7 @@
     "unit"
    ],
    "archetype": "bonus_star",
-   "text": "When summoned: Deal 2 to the weakest enemy.",
+   "text": "When summoned: Deal 3 to the weakest enemy.",
    "abilities": [
     {
      "trigger": "on_summon",
@@ -402,7 +429,7 @@
       {
        "op": "damage",
        "target": "weakest_enemy",
-       "amount": 2
+       "amount": 3
       }
      ]
     }
@@ -416,12 +443,12 @@
     "spell"
    ],
    "archetype": "bonus_star",
-   "text": "Also deal 2 to the strongest enemy.",
+   "text": "Also deal 3 to the strongest enemy.",
    "effects": [
     {
      "op": "damage",
      "target": "strongest_enemy",
-     "amount": 2
+     "amount": 3
     }
    ]
   },
@@ -433,7 +460,9 @@
     "unit"
    ],
    "archetype": "bonus_star",
-   "text": "When summoned: Frostbite the strongest enemy.",
+   "text": "+1|+1. When summoned: Frostbite the strongest enemy.",
+   "power": 1,
+   "health": 1,
    "abilities": [
     {
      "trigger": "on_summon",
@@ -454,11 +483,16 @@
     "spell"
    ],
    "archetype": "bonus_star",
-   "text": "Also Stun the weakest enemy.",
+   "text": "Also deal 2 to the weakest enemy and Stun it.",
    "effects": [
     {
      "op": "stun",
      "target": "weakest_enemy"
+    },
+    {
+     "op": "damage",
+     "target": "weakest_enemy",
+     "amount": 2
     }
    ]
   },
@@ -470,7 +504,7 @@
     "unit"
    ],
    "archetype": "bonus_star",
-   "text": "Last Breath: Summon a Wisp.",
+   "text": "Last Breath: Summon a Wisp and grant your strongest ally +2|+1.",
    "keywords": [
     "last_breath"
    ],
@@ -481,6 +515,13 @@
       {
        "op": "summon",
        "card": "base:wisp"
+      },
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 2,
+       "health": 1,
+       "duration": "permanent"
       }
      ]
     }
@@ -494,12 +535,19 @@
     "spell"
    ],
    "archetype": "bonus_star",
-   "text": "Also revive your most recently dead ally as Ephemeral.",
+   "text": "Also revive your most recently dead ally as Ephemeral and grant your strongest ally +1|+1.",
    "effects": [
     {
      "op": "revive",
      "count": 1,
      "ephemeral": true
+    },
+    {
+     "op": "buff",
+     "target": "strongest_ally",
+     "power": 1,
+     "health": 1,
+     "duration": "permanent"
     }
    ]
   },
@@ -511,7 +559,9 @@
     "unit"
    ],
    "archetype": "bonus_star",
-   "text": "When summoned: Foresee 1 and draw 1 (once each round).",
+   "text": "+1|+1. When summoned: Foresee 1 and draw 1 (once each round).",
+   "power": 1,
+   "health": 1,
    "abilities": [
     {
      "trigger": "on_summon",
@@ -539,7 +589,8 @@
     "spell"
    ],
    "archetype": "bonus_star",
-   "text": "Also draw 1 and Foresee 1.",
+   "text": "Costs 1 less. Also draw 1 and Foresee 1.",
+   "cost": -1,
    "effects": [
     {
      "op": "draw",
@@ -559,7 +610,7 @@
     "unit"
    ],
    "archetype": "bonus_star",
-   "text": "When summoned: Discard your cheapest card, then deal 2 to the enemy Nexus.",
+   "text": "When summoned: Discard your cheapest card, then deal 3 to the enemy Nexus.",
    "abilities": [
     {
      "trigger": "on_summon",
@@ -572,7 +623,7 @@
       {
        "op": "damage",
        "target": "enemy_nexus",
-       "amount": 2
+       "amount": 3
       }
      ]
     }
@@ -586,11 +637,11 @@
     "spell"
    ],
    "archetype": "bonus_star",
-   "text": "Also the enemy discards the top 2 cards of their deck.",
+   "text": "Also the enemy discards the top 4 cards of their deck.",
    "effects": [
     {
      "op": "mill",
-     "amount": 2,
+     "amount": 4,
      "side": "enemy"
     }
    ]
@@ -603,7 +654,9 @@
     "unit"
    ],
    "archetype": "bonus_star",
-   "text": "When summoned: Advance your landmarks 1.",
+   "text": "+1|+2. When summoned: Advance your landmarks 1.",
+   "power": 1,
+   "health": 2,
    "abilities": [
     {
      "trigger": "on_summon",
@@ -625,12 +678,19 @@
     "spell"
    ],
    "archetype": "bonus_star",
-   "text": "Also advance your landmarks 1.",
+   "text": "Also advance your landmarks 1 and grant all allies +1|+0.",
    "effects": [
     {
      "op": "advance_countdown",
      "target": "all_ally_landmarks",
      "amount": 1
+    },
+    {
+     "op": "buff",
+     "target": "all_allies",
+     "power": 1,
+     "health": 0,
+     "duration": "permanent"
     }
    ]
   },
@@ -642,7 +702,7 @@
     "landmark"
    ],
    "archetype": "bonus_star",
-   "text": "Countdown 1 less. When played: Grant all allies +0|+1.",
+   "text": "Countdown 1 less. When played: Grant all allies +1|+1.",
    "countdown": -1,
    "abilities": [
     {
@@ -651,7 +711,7 @@
       {
        "op": "buff",
        "target": "all_allies",
-       "power": 0,
+       "power": 1,
        "health": 1,
        "duration": "permanent"
       }
@@ -667,7 +727,9 @@
     "unit"
    ],
    "archetype": "bonus_star",
-   "text": "When summoned: Filch 1 from the enemy deck.",
+   "text": "+1|+1. When summoned: Filch 1 from the enemy deck.",
+   "power": 1,
+   "health": 1,
    "abilities": [
     {
      "trigger": "on_summon",
@@ -689,7 +751,8 @@
     "spell"
    ],
    "archetype": "bonus_star",
-   "text": "Also Filch 1 from the enemy deck.",
+   "text": "Costs 1 less. Also Filch 1 from the enemy deck.",
+   "cost": -1,
    "effects": [
     {
      "op": "steal_card",
@@ -706,9 +769,9 @@
     "champion"
    ],
    "archetype": "bonus_star",
-   "text": "+2|+1, Quick Attack and Overwhelm.",
-   "power": 2,
-   "health": 1,
+   "text": "+3|+2, Quick Attack and Overwhelm.",
+   "power": 3,
+   "health": 2,
    "keywords": [
     "quick_attack",
     "overwhelm"
@@ -722,9 +785,9 @@
     "champion"
    ],
    "archetype": "bonus_star",
-   "text": "+2|+2. When summoned: Grant your other allies +1|+1.",
-   "power": 2,
-   "health": 2,
+   "text": "+3|+3. When summoned: Grant your other allies +2|+1.",
+   "power": 3,
+   "health": 3,
    "abilities": [
     {
      "trigger": "on_summon",
@@ -732,7 +795,7 @@
       {
        "op": "buff",
        "target": "other_allies",
-       "power": 1,
+       "power": 2,
        "health": 1,
        "duration": "permanent"
       }
@@ -748,9 +811,9 @@
     "champion"
    ],
    "archetype": "bonus_star",
-   "text": "+1|+3 and Tough. When summoned: Frostbite the strongest enemy.",
-   "power": 1,
-   "health": 3,
+   "text": "+2|+5 and Tough. When summoned: Frostbite the strongest enemy.",
+   "power": 2,
+   "health": 5,
    "keywords": [
     "tough"
    ],
@@ -774,7 +837,9 @@
     "champion"
    ],
    "archetype": "bonus_star",
-   "text": "Costs 1 less. When summoned: Draw 1 (once each round).",
+   "text": "+1|+2. Costs 1 less. When summoned: Draw 1 (once each round).",
+   "power": 1,
+   "health": 2,
    "cost": -1,
    "abilities": [
     {
@@ -799,9 +864,9 @@
     "champion"
    ],
    "archetype": "bonus_star",
-   "text": "+1|+1, Challenger and Quick Attack.",
-   "power": 1,
-   "health": 1,
+   "text": "+2|+3, Challenger and Quick Attack.",
+   "power": 2,
+   "health": 3,
    "keywords": [
     "challenger",
     "quick_attack"
@@ -815,9 +880,9 @@
     "champion"
    ],
    "archetype": "bonus_star",
-   "text": "+3|+3 and Overwhelm.",
-   "power": 3,
-   "health": 3,
+   "text": "+5|+5 and Overwhelm.",
+   "power": 5,
+   "health": 5,
    "keywords": [
     "overwhelm"
    ]

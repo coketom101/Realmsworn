@@ -179,8 +179,8 @@ STARS = {
              RE(ctr("xyra_cloud")), full("xyra_cloud", 3, stun("strongest_enemy"), dmg("strongest_enemy", 3))),
         4: P("When one dies, your Brood grows: +1|+1.",
              A("enemy_dies", buff("all_allies", 1, 1, with_subtype="brood"), cond=has_kw(V + "spores"))),
-        6: P("From Round 6, the weakest simply stops: kill it.",
-             RS(op("kill", target="weakest_enemy"), cond=[{"type": "round_at_least", "value": 6}, FOE])),
+        6: P("With 12 Spores spread, the weakest simply stops: kill it.",
+             RS(op("kill", target="weakest_enemy"), cond=[at_least("spores_spread", 12), FOE])),
     },
     V + "champ_gorvax": {
         1: P("When a blocker of yours survives, it hardens: +0|+1.", A("ally_survives_damage", buff("event_unit", 0, 1))),

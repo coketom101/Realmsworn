@@ -4,10 +4,6 @@ from star_dynamic.core import *  # noqa: F401,F403
 E = "expansion1:"
 
 
-def late(n):
-    return {"type": "round_at_least", "value": n}
-
-
 STARS = {
     E + "champ_annis": {
         1: P("Whenever an enemy attacks, the water stirs: your copies get +1|+0.",
@@ -72,8 +68,8 @@ STARS = {
         1: P("Every 3rd Frostbite spreads: Frostbite the strongest enemy too.",
              M("enemy_frostbitten", "isveig_spread", 3, frost("strongest_enemy"))),
         3: P("One that is already Frostbitten takes 2.", RE(dmg("frostbitten_enemies", 2), cond=FOE)),
-        4: P("From Round 5 the cold comes indoors: they discard another and you heal 2.",
-             RE(op("discard", amount=1, side="enemy", pick="random"), heal("own_nexus", 2), cond=late(5))),
+        4: P("With 8 Frost the cold comes indoors: they discard another and you heal 2.",
+             RE(op("discard", amount=1, side="enemy", pick="random"), heal("own_nexus", 2), cond=at_least("frost", 8))),
         6: P("With 12 Frost, everything stops: Stun all enemies each Round Start.",
              RS(stun("all_enemies"), cond=[at_least("frost", 12), FOE])),
     },
@@ -92,14 +88,14 @@ STARS = {
                cond=any_(*[card_is(E + "rune_of_" + r) for r in ("ash", "ice", "iron", "star", "wolf")]))),
     },
     E + "champ_sigrun": {
-        1: P("When you Foresee, your weakest ally gets +1|+0.", A("foreseen", buff("weakest_ally", 1, 0))),
+        1: P("When you Foresee, the strongest enemy gets -1|-0 this round.", A("foreseen", temp("strongest_enemy", -1, 0))),
         3: P("Every 3rd vision shows a battle won: grant all allies +1|+1.", M("foreseen", "sigrun_vision", 3, buff("all_allies", 1, 1))),
         6: P("If it is a unit, your allies get +1|+2 instead.",
              RS(buff("all_allies", 1, 2), cond={"type": "top_card_type", "card_type": "unit"})),
     },
     E + "champ_ignatia": {
         6: P("If you cast 4 or more, the fire feeds itself: draw 2.",
-             RE(draw(2), cond=cmp(C("spells_cast_round"), ">=", 4), once_round=True)),
+             RE(draw(2), cond=cmp(C("spells_cast_round"), ">=", 4))),
     },
     E + "champ_hadda": {
         1: P("When you summon a Construct, the clay is still wet: grant it +1|+1.",
@@ -117,7 +113,7 @@ STARS = {
              A("ally_survives_damage", buff("event_unit", 1, 1), cond=has_kw(E + "fireproof"))),
     },
     E + "champ_garn": {
-        1: P("When you equip an ally, it gets +1|+1.", A("ally_equipped", buff("event_unit", 1, 1))),
+        1: P("When you equip an ally, sparks fly: deal 1 to a random enemy and it gets +1|+0.", A("ally_equipped", dmg("random_enemy", 1), buff("event_unit", 1, 0))),
         3: P("Every 4th Forge vents steam: deal 1 to all enemies and draw 1.", M("ally_forged", "garn_steam", 4, dmg("all_enemies", 1), draw(1))),
         4: P("Every 3rd Quench, choose the edge.",
              M("spell_cast", "garn_edge", 3,
@@ -134,8 +130,8 @@ STARS = {
     E + "champ_pell": {
         3: P("Every 3rd test is a breakthrough: draw 1 and your strongest ally gets +3|+3.",
              M("ally_summoned", "pell_tests", 3, draw(1), buff("strongest_ally", 3, 3), cond=has_kw(E + "prototype"))),
-        4: P("With 10 Iterations, refill 2 mana as well.",
-             A("card_played", op("refill_mana", amount=2), cond=at_least("iterations", 10), once_round=True)),
+        4: P("With 10 Iterations, your first card each round refills 2 mana.",
+             A("card_played", op("refill_mana", amount=2), cond=[at_least("iterations", 10), cmp(C("cards_played_round"), "==", 1)])),
         6: P("With 12 Iterations, they strike twice: Double Attack this round.",
              RS(tkw("all_allies", "double_attack", with_keyword=E + "prototype"), cond=at_least("iterations", 12))),
     },
@@ -154,7 +150,7 @@ STARS = {
         1: P("When you play a Celestial, heal your Nexus 2.", A("card_played", heal("own_nexus", 2), cond=card_sub("celestial"))),
         2: P("Round Start: Gain 1 spell mana.", RS(op("gain_spell_mana", amount=1))),
         3: P("With fewer, the sky answers: conjure a Celestial.",
-             RS(op("conjure", subtype="celestial"), cond=cmp(SUB("celestial"), "<=", 0), once_round=True)),
+             RS(op("conjure", subtype="celestial"), cond=cmp(SUB("celestial"), "<=", 0))),
         4: P("Every 3rd Celestial aligns: grant all allies +2|+2.",
              M("card_played", "selka_align", 3, buff("all_allies", 2, 2), cond=card_sub("celestial"))),
         6: P("The pair burns bright: your Celestials get +1|+1.",

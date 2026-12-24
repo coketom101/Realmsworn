@@ -374,10 +374,7 @@
               "op": "<=",
               "right": 0
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ]
     },

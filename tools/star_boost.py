@@ -17,7 +17,7 @@ import json
 import re
 
 STAT = re.compile(r"\+(\d+)\|\+(\d+)")
-OWN = ("all_allies", "other_allies", "self", "event_unit", "own_nexus")
+OWN = ("self", "own_nexus")
 
 
 def _walk(o, fn):
@@ -28,6 +28,11 @@ def _walk(o, fn):
     elif isinstance(o, list):
         for v in o:
             _walk(v, fn)
+
+
+def _own_side(o):
+    t = str(o.get("target", ""))
+    return "ally" in t or "allies" in t or t in OWN
 
 
 def _up(n):
@@ -64,6 +69,8 @@ def _amounts(text, ab, ops, pattern, up=_up):
         if o.get("op") in ops and isinstance(o.get("amount"), int) and o["amount"] > 0:
             found.append(o)
     _walk(ab, look)
+    if "damage" in ops and any(_own_side(o) for o in found):
+        return text, False      # a star that hurts your own side keeps its price: only what you get for it grows
     rx = re.compile(pattern)
     said = [int(m[1]) for m in rx.finditer(text)]
     if not found or not said or set(said) != {o["amount"] for o in found}:

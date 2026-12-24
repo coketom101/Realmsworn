@@ -571,7 +571,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_xyra",
-      "text": "Round Start: Give every enemy 2 Spores. From Round 6, the weakest simply stops: kill it.",
+      "text": "Round Start: Give every enemy 2 Spores. With 12 Spores spread, the weakest simply stops: kill it.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -615,8 +615,9 @@
           ],
           "conditions": [
             {
-              "type": "round_at_least",
-              "value": 6
+              "type": "counter_at_least",
+              "counter": "spores_spread",
+              "value": 12
             },
             {
               "type": "compare",

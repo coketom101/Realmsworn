@@ -142,7 +142,7 @@
       ],
       "champion": "astra_torment:champ_hollowmaw",
       "archetype": "star_signature",
-      "text": "+1|+1. Last Breath: Draw 1. Attack: Grant your allies with Last Breath +1|+0 this round.",
+      "text": "+2|+2. Last Breath: Draw 1. Attack: Grant your allies with Last Breath +1|+0 this round.",
       "power": 2,
       "health": 2,
       "keywords": [

@@ -153,6 +153,10 @@
               {
                 "card": "expansion1:final_fitting",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "expansion1:apprentice_fitter",
+                "item": "base:item_duelists_ribbon"
               }
             ]
           }
@@ -170,9 +174,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "shop_discount": 25
+              "shop_discount": 35,
+              "item_options": 1
             }
           }
         },
@@ -397,6 +402,10 @@
               {
                 "card": "expansion1:lucky_hem",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "expansion1:bead_stringer",
+                "item": "base:item_duelists_ribbon"
               }
             ]
           }
@@ -414,9 +423,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "shop_discount": 25
+              "shop_discount": 35,
+              "item_options": 1
             }
           }
         },

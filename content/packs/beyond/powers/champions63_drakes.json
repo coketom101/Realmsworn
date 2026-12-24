@@ -1195,7 +1195,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_glimmerscale",
-      "text": "Your Hoard Coins refill 1 more mana. Round Start: With 3 or fewer cards in hand, mint one: create a Hoard Coin.",
+      "text": "Your Hoard Coins refill 1 more mana. When an enemy dies, its pockets are yours: refill 1 mana and gain 1 adventure gold.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -1213,21 +1213,15 @@
           ]
         },
         {
-          "trigger": "round_start",
+          "trigger": "enemy_dies",
           "effects": [
             {
-              "op": "create",
-              "card": "beyond:hoard_coin"
-            }
-          ],
-          "conditions": [
+              "op": "refill_mana",
+              "amount": 1
+            },
             {
-              "type": "compare",
-              "left": {
-                "count": "hand"
-              },
-              "op": "<=",
-              "right": 3
+              "op": "gain_gold",
+              "amount": 1
             }
           ]
         }

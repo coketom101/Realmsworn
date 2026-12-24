@@ -113,7 +113,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_odran",
-      "text": "Round Start: If Odran isn't on the board, Call a Spirit. Every 4th Spirit Call, a beast stays: summon an Elk Ward.",
+      "text": "Round Start: If Odran isn't on the board, Call a Spirit. Every 4th Spirit Call, a beast stays: summon an Ancestor Elk.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -168,7 +168,7 @@
           "effects": [
             {
               "op": "summon",
-              "card": "expansion1:elk_ward"
+              "card": "expansion1:ancestor_elk"
             }
           ],
           "conditions": [

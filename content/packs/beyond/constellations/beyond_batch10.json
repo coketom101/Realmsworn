@@ -153,6 +153,10 @@
               {
                 "card": "beyond:final_whistle",
                 "item": "base:item_spark_rune"
+              },
+              {
+                "card": "beyond:track_captain",
+                "item": "base:item_swift_greaves"
               }
             ]
           }
@@ -170,9 +174,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "power_options": 1
+              "power_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -397,6 +402,10 @@
               {
                 "card": "beyond:launch_sequence",
                 "item": "base:item_insight_rune"
+              },
+              {
+                "card": "beyond:training_frame",
+                "item": "base:item_masterwork"
               }
             ]
           }
@@ -414,9 +423,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "shop_discount": 25
+              "shop_discount": 35,
+              "item_options": 1
             }
           }
         },
@@ -641,6 +651,10 @@
               {
                 "card": "beyond:one_more_time",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "beyond:clockwork_cat",
+                "item": "base:item_last_gift"
               }
             ]
           }
@@ -658,10 +672,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
               "support_options": 1,
-              "support_item_bonus": 1
+              "support_item_bonus": 2
             }
           }
         },

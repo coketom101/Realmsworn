@@ -153,6 +153,10 @@
               {
                 "card": "expansion1:bloom_together",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "expansion1:bog_beetle",
+                "item": "base:item_lantern_wisp"
               }
             ]
           }
@@ -170,10 +174,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
               "support_options": 1,
-              "support_item_bonus": 1
+              "support_item_bonus": 2
             }
           }
         },

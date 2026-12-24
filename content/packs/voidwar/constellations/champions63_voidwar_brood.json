@@ -154,6 +154,10 @@
               {
                 "card": "voidwar:apex_hunt",
                 "item": "base:item_spark_rune"
+              },
+              {
+                "card": "voidwar:abyssal_leviathan",
+                "item": "base:item_swift_greaves"
               }
             ]
           }
@@ -171,9 +175,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "power_options": 1
+              "power_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -399,6 +404,10 @@
               {
                 "card": "voidwar:extinction_bloom",
                 "item": "base:item_spark_rune"
+              },
+              {
+                "card": "voidwar:rot_bloom",
+                "item": "base:item_spark_rune"
               }
             ]
           }
@@ -416,9 +425,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "card_options": 1
+              "card_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -644,6 +654,10 @@
               {
                 "card": "voidwar:carapace_cataclysm",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "voidwar:siege_beast",
+                "item": "base:item_ward_charm"
               }
             ]
           }
@@ -661,9 +675,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "shop_discount": 25
+              "shop_discount": 35,
+              "item_options": 1
             }
           }
         },
@@ -889,6 +904,10 @@
               {
                 "card": "voidwar:hive_convergence",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "voidwar:neural_overseer",
+                "item": "base:item_ink_stain"
               }
             ]
           }
@@ -906,9 +925,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "card_options": 1
+              "card_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -1134,6 +1154,10 @@
               {
                 "card": "voidwar:perfect_adaptation",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "voidwar:counter_evolve",
+                "item": "base:item_insight_rune"
               }
             ]
           }
@@ -1151,9 +1175,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "power_options": 1
+              "power_options": 1,
+              "shop_discount": 15
             }
           }
         },

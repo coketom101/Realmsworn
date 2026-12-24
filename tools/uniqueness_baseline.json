@@ -2,38 +2,6 @@
  "note": "Repeats waiting for their rewrite (tools/uniqueness_check.py). Only ever shrink this. Since uniqueness step 3 (2026-12-08) only 2-star pairs are left: every 2-star opens with 'Gain 1 mana gem' by design, and tests/test_uniqueness.py refuses any other pair here.",
  "pairs": [
   [
-   "base:star_tamsin_2",
-   "expansion1:star_ilvane_2"
-  ],
-  [
-   "base:star_mirela_2",
-   "expansion1:star_ambrel_2"
-  ],
-  [
-   "astra_elight:star_aldwin_2",
-   "astra_elight:star_halvard_2"
-  ],
-  [
-   "astra_elight:star_aldwin_2",
-   "astra_elight:star_seraphine_2"
-  ],
-  [
-   "astra_elight:star_aldwin_2",
-   "astra_torment:star_ysgarde_2"
-  ],
-  [
-   "astra_elight:star_halvard_2",
-   "astra_elight:star_seraphine_2"
-  ],
-  [
-   "astra_elight:star_halvard_2",
-   "astra_torment:star_ysgarde_2"
-  ],
-  [
-   "astra_elight:star_seraphine_2",
-   "astra_torment:star_ysgarde_2"
-  ],
-  [
    "astra_torment:star_hollowmaw_2",
    "astra_torment:star_malachar_2"
   ],

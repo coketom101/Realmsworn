@@ -153,6 +153,10 @@
               {
                 "card": "expansion1:pyre_scribes_quill",
                 "item": "base:item_echo_rune"
+              },
+              {
+                "card": "expansion1:searing_sentence",
+                "item": "base:item_echo_rune"
               }
             ]
           }
@@ -170,9 +174,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "card_options": 1
+              "card_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -397,6 +402,10 @@
               {
                 "card": "expansion1:kilnmothers_call",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "expansion1:kiln_golem",
+                "item": "base:item_lantern_wisp"
               }
             ]
           }
@@ -414,10 +423,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
               "support_options": 1,
-              "support_item_bonus": 1
+              "support_item_bonus": 2
             }
           }
         },
@@ -642,6 +651,10 @@
               {
                 "card": "expansion1:calderas_eruption",
                 "item": "base:item_spark_rune"
+              },
+              {
+                "card": "expansion1:magma_brute",
+                "item": "base:item_ember_heart"
               }
             ]
           }
@@ -659,9 +672,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "card_options": 1
+              "card_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -886,6 +900,10 @@
               {
                 "card": "expansion1:sootbeards_quench",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "expansion1:steam_smith",
+                "item": "base:item_duelists_ribbon"
               }
             ]
           }
@@ -903,9 +921,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "shop_discount": 25
+              "shop_discount": 35,
+              "item_options": 1
             }
           }
         },
@@ -1130,6 +1149,10 @@
               {
                 "card": "expansion1:smelters_crucible",
                 "item": "base:item_spark_rune"
+              },
+              {
+                "card": "expansion1:crucible_pour",
+                "item": "base:item_spark_rune"
               }
             ]
           }
@@ -1147,9 +1170,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "card_options": 1
+              "card_options": 1,
+              "shop_discount": 15
             }
           }
         },

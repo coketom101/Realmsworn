@@ -27,7 +27,7 @@ STARS = {
              RS(kw("all_allies", "deathless", with_keyword=HAL), cond=at_least("tolls", 8))),
     },
     "astra_elight:champ_benedikt": {
-        2: P("When you equip an ally, heal your Nexus 2.", A("ally_equipped", heal("own_nexus", 2))),
+        2: P("Round Start: The abbey prays: your equipped allies heal 3.", RS(heal("all_equipped_allies", 3))),
         3: P("Every 4th equip, a saint's hand guides it: your equipped allies get +2|+2.",
              M("ally_equipped", "benedikt_saints", 4, buff("all_equipped_allies", 2, 2))),
         4: P("Round Start: With 3 heirlooms passed on, all allies get +1|+1 and Tough.",
@@ -61,7 +61,7 @@ STARS = {
         2: P("Round Start: The road is kind to light feet: with 3 or fewer cards in hand, they get +1|+1.",
              RS(buff("ally_champions", 1, 1), cond=cmp(N("hand"), "<=", 3))),
         3: S("Light Pack", "Round End: If you have 2 cards or fewer in hand, draw 1 and grant all allies +0|+1.",
-             RE(draw(1), buff("all_allies", 0, 1), cond=cmp(N("hand"), "<=", 2), once_round=True)),
+             RE(draw(1), buff("all_allies", 0, 1), cond=cmp(N("hand"), "<=", 2))),
         4: P("Every 3rd kept Vow, the road gives back: draw 2 and refill 2 mana.",
              A("counter_added", draw(2), op("refill_mana", amount=2), cond=step("vows_kept", 3))),
     },
@@ -87,8 +87,8 @@ STARS = {
                     ("Open Heavens", "Heal your Nexus 5 and all allies fully.", heal("own_nexus", 5), heal("all_allies", 99))))),
         4: S("The Faithful Fall", "When an ally dies, Awakening 3. Every 5th martyr calls the rest: grant all allies +2|+2.",
              A("ally_dies", awaken(3)), M("ally_dies", "eternus_martyrs", 5, buff("all_allies", 2, 2))),
-        6: P("From Round 5 the sky splits: also deal 2 to all enemies.",
-             RS(dmg("all_enemies", 2), cond={"type": "round_at_least", "value": 5})),
+        6: P("With 8 spells cast, the sky splits: also deal 2 to all enemies.",
+             RS(dmg("all_enemies", 2), cond=at_least("spells_cast", 8))),
     },
     "astra_rev:champ_unburdened": {
         3: P("Every 4th free card, let one more go: the costliest card in your hand costs 3 less.",
@@ -129,15 +129,11 @@ STARS = {
         6: P("The statues crumble in time: Round End: deal 1 to all enemies.", RE(dmg("all_enemies", 1), cond=FOE)),
     },
     "astra_rev:champ_vaeth": {
-        4: P("From Round 6 the hour is late: Doom also gives them +0|+2 and Overwhelm.",
+        4: P("With 3 or more allies, the hour is theirs: Doom also gives +0|+2 and Overwhelm.",
              RS(buff("all_allies", 0, 2, with_keyword="astra_rev:doom"), kw("all_allies", "overwhelm", with_keyword="astra_rev:doom"),
-                cond={"type": "round_at_least", "value": 6})),
-        6: S("The End Is Here", "Round Start: Deal damage equal to half the round number to the enemy Nexus and all enemies. From Round 8, the "
-             "full number.",
-             RS(when(not_({"type": "round_at_least", "value": 8}), dmg("enemy_nexus", per({"round": True}, 2))),
-                when(not_({"type": "round_at_least", "value": 8}), dmg("all_enemies", per({"round": True}, 2))),
-                when({"type": "round_at_least", "value": 8}, dmg("enemy_nexus", {"round": True})),
-                when({"type": "round_at_least", "value": 8}, dmg("all_enemies", {"round": True})))),
+                cond=cmp(N("allies"), ">=", 3))),
+        6: S("The End Is Here", "Round Start: Deal damage equal to the round number to the enemy Nexus, and half of it to all enemies.",
+             RS(dmg("enemy_nexus", {"round": True}), dmg("all_enemies", per({"round": True}, 2)))),
     },
     "astra_rev:champ_thessilune": {
         4: P("Every 5th Invert, choose which way is up.",

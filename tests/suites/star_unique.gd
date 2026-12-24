@@ -85,7 +85,7 @@ func test_night_terrors_hurts_stunned_enemies():
 	var other = g.summon(1, "base:recruit")
 	other["health"] = 5
 	g._end_round()
-	check(foe["damage"] == 2, "Mordaunt's 3-star: 2 to a Stunned enemy at Round End (%d)" % foe["damage"])
+	check(foe["damage"] == 3, "Mordaunt's 3-star: 3 to a Stunned enemy at Round End (%d)" % foe["damage"])
 	check(other["damage"] == 0, "an enemy that is not Stunned is left alone (%d)" % other["damage"])
 	completed = true
 
@@ -106,7 +106,7 @@ func test_mountain_quake_on_big_units():
 	var d = bundled_db()
 	var without = _quake_damage(d, [])
 	var with_star = _quake_damage(d, ["base:star_kettu_3"])
-	check(with_star - without == 2, "Kettu's 3-star: a 6+ cost unit deals 2 to all enemies (%d vs %d)" % [with_star, without])
+	check(with_star - without == 3, "Kettu's 3-star: a 6+ cost unit deals 3 to all enemies (%d vs %d)" % [with_star, without])
 	completed = true
 
 func test_signature_item_rule_runs_on_the_champion():
@@ -128,7 +128,7 @@ func test_tidal_pull_hits_small_enemies():
 	big["health"] = 9
 	big["power"] = 5
 	g._end_round()
-	check(small["damage"] == 2, "Vel-Orrun's 3-star: 2 to an enemy with 2 Power at Round End (%d)" % small["damage"])
+	check(small["damage"] == 3, "Vel-Orrun's 3-star: 3 to an enemy with 2 Power at Round End (%d)" % small["damage"])
 	check(big["damage"] == 0, "a bigger enemy is left alone (%d)" % big["damage"])
 	completed = true
 

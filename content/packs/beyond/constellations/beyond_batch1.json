@@ -153,6 +153,10 @@
               {
                 "card": "beyond:call_from_above",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "beyond:listening_drone",
+                "item": "base:item_lean_build"
               }
             ]
           }
@@ -170,9 +174,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "shop_discount": 25
+              "shop_discount": 35,
+              "item_options": 1
             }
           }
         },
@@ -397,6 +402,10 @@
               {
                 "card": "beyond:collectors_beam",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "beyond:probe_technician",
+                "item": "base:item_ink_stain"
               }
             ]
           }
@@ -414,9 +423,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "card_options": 1
+              "card_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -641,6 +651,10 @@
               {
                 "card": "beyond:final_form_serum",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "beyond:forced_mutation",
+                "item": "base:item_thrift_rune"
               }
             ]
           }
@@ -658,9 +672,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "power_options": 1
+              "power_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -885,6 +900,10 @@
               {
                 "card": "beyond:rainfall_stance",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "beyond:dojo_master",
+                "item": "base:item_ward_charm"
               }
             ]
           }
@@ -902,9 +921,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "shop_discount": 25
+              "shop_discount": 35,
+              "item_options": 1
             }
           }
         },
@@ -1129,6 +1149,10 @@
               {
                 "card": "beyond:thousand_petal_storm",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "beyond:wind_through_the_garden",
+                "item": "base:item_insight_rune"
               }
             ]
           }
@@ -1146,10 +1170,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
               "support_options": 1,
-              "support_item_bonus": 1
+              "support_item_bonus": 2
             }
           }
         },
@@ -1374,6 +1398,10 @@
               {
                 "card": "beyond:death_from_the_dark",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "beyond:night_watch_ambusher",
+                "item": "base:item_gale_boots"
               }
             ]
           }
@@ -1391,9 +1419,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "power_options": 1
+              "power_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -1618,6 +1647,10 @@
               {
                 "card": "beyond:wardens_decree",
                 "item": "base:item_spark_rune"
+              },
+              {
+                "card": "beyond:seal_prefect",
+                "item": "base:item_ember_heart"
               }
             ]
           }
@@ -1635,9 +1668,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "card_options": 1
+              "card_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -1862,6 +1896,10 @@
               {
                 "card": "beyond:all_together_now",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "beyond:transfer_student",
+                "item": "base:item_lantern_wisp"
               }
             ]
           }
@@ -1879,10 +1917,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
               "support_options": 1,
-              "support_item_bonus": 1
+              "support_item_bonus": 2
             }
           }
         },
@@ -2107,6 +2145,10 @@
               {
                 "card": "beyond:transformation_device",
                 "item": "base:item_echo_rune"
+              },
+              {
+                "card": "beyond:beam_of_dawn",
+                "item": "base:item_echo_rune"
               }
             ]
           }
@@ -2124,9 +2166,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "card_options": 1
+              "card_options": 1,
+              "shop_discount": 15
             }
           }
         },

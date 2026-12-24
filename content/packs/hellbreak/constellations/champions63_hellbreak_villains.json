@@ -153,6 +153,10 @@
               {
                 "card": "hellbreak:call_in_the_debt",
                 "item": "base:item_spark_rune"
+              },
+              {
+                "card": "hellbreak:debt_collector",
+                "item": "base:item_ember_heart"
               }
             ]
           }
@@ -170,9 +174,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "card_options": 1
+              "card_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -397,6 +402,10 @@
               {
                 "card": "hellbreak:overdose",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "hellbreak:containment_breach",
+                "item": "base:item_thrift_rune"
               }
             ]
           }
@@ -414,9 +423,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "power_options": 1
+              "power_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -641,6 +651,10 @@
               {
                 "card": "hellbreak:call_the_hunt",
                 "item": "base:item_spark_rune"
+              },
+              {
+                "card": "hellbreak:thorn_stalker",
+                "item": "base:item_swift_greaves"
               }
             ]
           }
@@ -658,9 +672,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "power_options": 1
+              "power_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -885,6 +900,10 @@
               {
                 "card": "hellbreak:velvet_kiss",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "hellbreak:dance_floor_fiend",
+                "item": "base:item_ink_stain"
               }
             ]
           }
@@ -902,9 +921,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "card_options": 1
+              "card_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -1129,6 +1149,10 @@
               {
                 "card": "hellbreak:mind_the_gap",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "hellbreak:full_steam",
+                "item": "base:item_thrift_rune"
               }
             ]
           }
@@ -1146,9 +1170,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "shop_discount": 25
+              "shop_discount": 35,
+              "item_options": 1
             }
           }
         },

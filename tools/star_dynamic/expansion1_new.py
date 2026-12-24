@@ -34,7 +34,7 @@ STARS = {
              RS(dmg("all_enemies", upto(per(C("spells_cast"), 3), 4)), cond=[at_least("spells_cast", 3), FOE])),
     },
     E + "champ_dace": {
-        1: P("When you play a card from an edge, your champions get +1|+0.", A("card_played", buff("ally_champions", 1, 0), cond={"type": "played_from_edge"})),
+        1: P("When you play a card from an edge, nick them: deal 1 to the weakest enemy.", A("card_played", dmg("weakest_enemy", 1), cond={"type": "played_from_edge"})),
         4: P("Every 5th edge play, cut the deck: draw 2.",
              M("card_played", "dace_cut", 5, draw(2), cond={"type": "played_from_edge"})),
     },
@@ -133,8 +133,8 @@ STARS = {
     E + "champ_odran": {
         1: P("When you cast a Spirit Call, the drum answers: your champions get +1|+1.",
              A("spell_cast", buff("ally_champions", 1, 1), cond=card_sub("spirit_call"))),
-        4: P("Every 4th Spirit Call, a beast stays: summon an Elk Ward.",
-             M("spell_cast", "odran_stays", 4, summon(E + "elk_ward"), cond=card_sub("spirit_call"))),
+        4: P("Every 4th Spirit Call, a beast stays: summon an Ancestor Elk.",
+             M("spell_cast", "odran_stays", 4, summon(E + "ancestor_elk"), cond=card_sub("spirit_call"))),
         6: P("Your Beasts run with him: +2|+2.", RS(buff("all_allies", 2, 2, with_subtype="beast"))),
     },
     E + "champ_ondine": {
@@ -158,8 +158,8 @@ STARS = {
         3: P("Every 5th blast knocks them flat: Stun all enemies.", M("ally_countdown_completes", "ottoline_flat", 5, stun("all_enemies"))),
         4: P("When 2 end in one round, grant all allies +1|+1.",
              A("ally_countdown_completes", buff("all_allies", 1, 1), cond=cmp(C("countdowns_round"), "==", 2))),
-        6: P("From Round 6 the whole town hears it: Round Start: deal 2 to all enemies.",
-             RS(dmg("all_enemies", 2), cond=[{"type": "round_at_least", "value": 6}, FOE])),
+        6: P("With 8 countdowns ended, the whole town hears it: Round Start: deal 2 to all enemies.",
+             RS(dmg("all_enemies", 2), cond=[at_least("countdowns_completed", 8), FOE])),
     },
     E + "champ_pascal": {
         1: P("When you cast your 2nd spell each round, the crowd hums: grant your allies +1|+0.",
@@ -176,10 +176,9 @@ STARS = {
     E + "champ_raskol": {
         1: P("While you have a landmark, dig in: Round End: heal all allies 2.",
              RE(heal("all_allies", 2), cond=cmp(N("landmarks"), ">=", 1))),
-        4: P("Every 2nd round the ground moves again: create a random Terrain.",
+        4: P("Every 2nd round the ground moves again: grant all allies +1|+3.",
              RS(ctr("raskol_ground")),
-             full("raskol_ground", 2, op("choose_random", options=[[create(E + t)] for t in
-                                                                   ("blizzard_pass", "glacier_field", "hot_springs", "frozen_tundra")]))),
+             full("raskol_ground", 2, buff("all_allies", 1, 3))),
     },
     E + "champ_sorrel": {
         1: P("When an ally with Bane kills, it gets +1|+1.", A("ally_kills", buff("event_unit", 1, 1), cond=has_kw(BANE))),

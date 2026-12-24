@@ -644,7 +644,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hisoka",
-      "text": "Round Start: Gust the weakest enemy and the strongest enemy follower. What the wind returns costs them: every card in their hand costs 1 more.",
+      "text": "Round Start: Gust the weakest enemy and the strongest enemy follower. With 6 Gusts, what returns costs them: every card in their hand costs 1 more.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -685,8 +685,9 @@
           ],
           "conditions": [
             {
-              "type": "round_at_least",
-              "value": 3
+              "type": "counter_at_least",
+              "counter": "gusted",
+              "value": 6
             }
           ]
         }

@@ -622,7 +622,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_ysgarde",
-      "text": "Round Start: Deal 2 to your Nexus and grant your allies +2|+0 this round.",
+      "text": "Round Start: Deal 1 to your Nexus and grant your allies +2|+0 this round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -630,7 +630,7 @@
             {
               "op": "damage",
               "target": "own_nexus",
-              "amount": 2
+              "amount": 1
             },
             {
               "op": "buff",

@@ -349,14 +349,6 @@
   "old": "When an ally survives damage, drain 1 from the enemy Nexus and count it for this adventure.",
   "new": "When an ally survives damage, drain 1 from the enemy Nexus (counted this adventure)."
  },
- "base:bonus_wonder_evasion": {
-  "old": "Round Start: Grant your strongest ally Elusive this round. Once a round, when an ally strikes the enemy Nexus, draw 1.",
-  "new": "Round Start: Strongest ally gets Elusive this round. First Nexus strike each round: draw 1."
- },
- "base:bonus_wonder_giants": {
-  "old": "Game Start: Gain 1 mana gem. When you summon an ally that costs 5 or more, grant it Overwhelm and +2|+2.",
-  "new": "Game Start: Gain 1 mana gem. Allies you summon that cost 5+ get Overwhelm and +2|+2."
- },
  "base:boss_ash_tyrant": {
   "old": "Boss power. Your units are Titanic. At half Nexus health: Summon a Reedback Colossus and grant all allies +2|+0.",
   "new": "Boss power. Your units are Titanic. Half health: Summon a Reedback Colossus; allies +2|+0."
@@ -1745,8 +1737,8 @@
   "new": "Round Start: Infest a random enemy. Infested enemy dies: +1|+1, draw 1 (once a round). Level up: 10 hatched."
  },
  "beyond:sig_vyrrith": {
-  "old": "+1|+2 and Regeneration. When I survive damage: I get +2|+2.",
-  "new": "+1|+2 and Regeneration. Each time I survive damage: I grow +2|+2.",
+  "old": "+2|+3 and Regeneration. When I survive damage: I get +2|+2.",
+  "new": "+2|+3 and Regeneration. Each time I survive damage: I grow +2|+2.",
   "why": "keeps it apart from a look-alike item in tools/uniqueness_check.py"
  },
  "beyond:silas": {
@@ -2461,16 +2453,16 @@
   "new": "Deal 1 to all units. Allies take none but count as surviving it. Frostbite all enemies."
  },
  "expansion1:sig_corisande": {
-  "old": "+1|+1 and Challenger. When summoned: Make a Gambit. If it comes true, grant your champions Everywhere +2|+2.",
-  "new": "+1|+1, Challenger. When summoned: Make a Gambit. If it comes true, champions get Everywhere +2|+2."
+  "old": "+2|+2 and Challenger. When summoned: Make a Gambit. If it comes true, grant your champions Everywhere +2|+2.",
+  "new": "+2|+2, Challenger. When summoned: Make a Gambit. If it comes true, champions get Everywhere +2|+2."
  },
  "expansion1:sig_tharald": {
-  "old": "+1|+1 and SpellShield. Attack: Grant your Rimeborn allies +1|+1 this round and Frostbite the strongest enemy.",
-  "new": "+1|+1 and SpellShield. Attack: Rimeborn allies +1|+1 this round; Frostbite the strongest enemy."
+  "old": "+2|+2 and SpellShield. Attack: Grant your Rimeborn allies +1|+1 this round and Frostbite the strongest enemy.",
+  "new": "+2|+2 and SpellShield. Attack: Rimeborn allies +1|+1 this round; Frostbite the strongest enemy."
  },
  "expansion1:sig_thyra": {
-  "old": "+1|+2 and Tough. When you Frostbite an enemy: I get +1|+0. When summoned: Frostbite every enemy with 3 or less Power.",
-  "new": "+1|+2, Tough. When summoned: Frostbite enemies at 3 or less Power. Your Frostbites give me +1|+0."
+  "old": "+2|+3 and Tough. When you Frostbite an enemy: I get +1|+0. When summoned: Frostbite every enemy with 3 or less Power.",
+  "new": "+2|+3, Tough. When summoned: Frostbite enemies at 3 or less Power. Your Frostbites give me +1|+0."
  },
  "expansion1:sigrun": {
   "old": "Round Start: Foresee 2. If the top card is a unit, I get +1|+1 and add 1 Augury. With 5 or fewer cards left, shuffle 3 Glimpses into your deck. Level up: 6 Auguries.",

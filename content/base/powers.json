@@ -266,7 +266,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_veyra",
-      "text": "Game Start: Add 2 survivals toward my level-up. Round Start: Deal 2 to all allies, then grant them +2|+2.",
+      "text": "Game Start: Add 2 survivals toward my level-up. Round Start: Deal 1 to all allies, then grant them +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -284,7 +284,7 @@
             {
               "op": "damage",
               "target": "all_allies",
-              "amount": 2
+              "amount": 1
             },
             {
               "op": "buff",
@@ -336,6 +336,16 @@
       "text": "Round End: Drain 1 from the enemy Nexus per time an ally survived damage this round. After 6 or more, the tide keeps your allies +1|+1.",
       "abilities": [
         {
+          "trigger": "ally_survives_damage",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "bled_round",
+              "amount": 1
+            }
+          ]
+        },
+        {
           "trigger": "round_end",
           "effects": [
             {
@@ -361,6 +371,18 @@
                   "right": 6
                 }
               ]
+            },
+            {
+              "op": "add_counter",
+              "counter": "bled_round",
+              "amount": {
+                "mul": [
+                  {
+                    "counter": "bled_round"
+                  },
+                  -1
+                ]
+              }
             }
           ]
         }
@@ -2177,7 +2199,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_grask",
-      "text": "Round Start: Grant all allies +2|+2, then deal 2 to them. With 10 or more Rage, they also get +4|+0 and Overwhelm this round.",
+      "text": "Round Start: Grant all allies +2|+2, then deal 1 to them. With 10 or more Rage, they also get +4|+0 and Overwhelm this round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -2192,7 +2214,7 @@
             {
               "op": "damage",
               "target": "all_allies",
-              "amount": 2
+              "amount": 1
             }
           ]
         },
@@ -3773,6 +3795,11 @@
               "side": "enemy"
             },
             {
+              "op": "add_counter",
+              "counter": "pages_unwritten",
+              "amount": 4
+            },
+            {
               "op": "create",
               "card": "base:blot_out"
             }
@@ -3785,6 +3812,11 @@
               "op": "mill",
               "amount": 2,
               "side": "enemy"
+            },
+            {
+              "op": "add_counter",
+              "counter": "pages_unwritten",
+              "amount": 2
             }
           ]
         }

@@ -234,7 +234,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_rev_eternus",
-      "text": "Round Start: Awakening equal to the round number. From Round 5 the sky splits: also deal 2 to all enemies.",
+      "text": "Round Start: Awakening equal to the round number. With 8 spells cast, the sky splits: also deal 2 to all enemies.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -261,8 +261,9 @@
           ],
           "conditions": [
             {
-              "type": "round_at_least",
-              "value": 5
+              "type": "counter_at_least",
+              "counter": "spells_cast",
+              "value": 8
             }
           ]
         }

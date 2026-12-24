@@ -549,7 +549,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kenzo",
-      "text": "Game Start: Add 3 Prunes toward my level-up. Round Start: Grant your strongest other ally +3|+3, then deal 2 to it.",
+      "text": "Game Start: Add 3 Prunes toward my level-up. Round Start: Grant your strongest other ally +3|+3, then deal 1 to it.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -574,7 +574,7 @@
             {
               "op": "damage",
               "target": "strongest_other_ally",
-              "amount": 2
+              "amount": 1
             },
             {
               "op": "add_counter",
@@ -722,7 +722,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kenzo",
-      "text": "Round Start: Grant all your allies +2|+3 and Regeneration, then deal 2 to each.",
+      "text": "Round Start: Grant all your allies +2|+3 and Regeneration, then deal 1 to each.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -743,7 +743,7 @@
             {
               "op": "damage",
               "target": "all_allies",
-              "amount": 2
+              "amount": 1
             },
             {
               "op": "add_counter",

@@ -153,6 +153,10 @@
        {
         "card": "beyond:system_crash",
         "item": "base:item_rime_rune"
+       },
+       {
+        "card": "beyond:ice_breaker",
+        "item": "base:item_spellward_charm"
        }
       ]
      }
@@ -170,9 +174,10 @@
       "gemstones": 60
      },
      "effect": {
-      "rerolls": 1,
+      "rerolls": 2,
       "perks": {
-       "power_options": 1
+       "power_options": 1,
+       "shop_discount": 15
       }
      }
     },
@@ -397,6 +402,10 @@
        {
         "card": "beyond:redline_punch",
         "item": "base:item_spark_rune"
+       },
+       {
+        "card": "beyond:pain_dampener",
+        "item": "base:item_swift_greaves"
        }
       ]
      }
@@ -414,9 +423,10 @@
       "gemstones": 60
      },
      "effect": {
-      "rerolls": 1,
+      "rerolls": 2,
       "perks": {
-       "power_options": 1
+       "power_options": 1,
+       "shop_discount": 15
       }
      }
     },
@@ -641,6 +651,10 @@
        {
         "card": "beyond:total_sync",
         "item": "base:item_insight_rune"
+       },
+       {
+        "card": "beyond:android_courier",
+        "item": "base:item_blood_bandage"
        }
       ]
      }
@@ -658,9 +672,10 @@
       "gemstones": 60
      },
      "effect": {
-      "rerolls": 1,
+      "rerolls": 2,
       "perks": {
-       "power_options": 1
+       "power_options": 1,
+       "shop_discount": 15
       }
      }
     },
@@ -885,6 +900,10 @@
        {
         "card": "beyond:emergency_surgery",
         "item": "base:item_insight_rune"
+       },
+       {
+        "card": "base:hydra_of_the_mire",
+        "item": "base:item_blood_bandage"
        }
       ]
      }
@@ -902,9 +921,10 @@
       "gemstones": 60
      },
      "effect": {
-      "rerolls": 1,
+      "rerolls": 2,
       "perks": {
-       "power_options": 1
+       "power_options": 1,
+       "shop_discount": 15
       }
      }
     },
@@ -1129,6 +1149,10 @@
        {
         "card": "beyond:product_launch",
         "item": "base:item_insight_rune"
+       },
+       {
+        "card": "beyond:beta_test",
+        "item": "base:item_insight_rune"
        }
       ]
      }
@@ -1146,10 +1170,10 @@
       "gemstones": 60
      },
      "effect": {
-      "rerolls": 1,
+      "rerolls": 2,
       "perks": {
        "support_options": 1,
-       "support_item_bonus": 1
+       "support_item_bonus": 2
       }
      }
     },
@@ -1374,6 +1398,10 @@
        {
         "card": "beyond:launch_codes",
         "item": "base:item_insight_rune"
+       },
+       {
+        "card": "beyond:drone_swarm",
+        "item": "base:item_insight_rune"
        }
       ]
      }
@@ -1391,10 +1419,10 @@
       "gemstones": 60
      },
      "effect": {
-      "rerolls": 1,
+      "rerolls": 2,
       "perks": {
        "support_options": 1,
-       "support_item_bonus": 1
+       "support_item_bonus": 2
       }
      }
     },
@@ -1619,6 +1647,10 @@
        {
         "card": "beyond:smash_and_dash",
         "item": "base:item_insight_rune"
+       },
+       {
+        "card": "beyond:bike_courier",
+        "item": "base:item_gale_boots"
        }
       ]
      }
@@ -1636,9 +1668,10 @@
       "gemstones": 60
      },
      "effect": {
-      "rerolls": 1,
+      "rerolls": 2,
       "perks": {
-       "power_options": 1
+       "power_options": 1,
+       "shop_discount": 15
       }
      }
     },
@@ -1863,6 +1896,10 @@
        {
         "card": "beyond:sold_out_show",
         "item": "base:item_insight_rune"
+       },
+       {
+        "card": "beyond:stage_manager",
+        "item": "base:item_blood_bandage"
        }
       ]
      }
@@ -1880,9 +1917,10 @@
       "gemstones": 60
      },
      "effect": {
-      "rerolls": 1,
+      "rerolls": 2,
       "perks": {
-       "power_options": 1
+       "power_options": 1,
+       "shop_discount": 15
       }
      }
     },
@@ -2107,6 +2145,10 @@
        {
         "card": "beyond:kill_zone",
         "item": "base:item_insight_rune"
+       },
+       {
+        "card": "beyond:barricade_drone",
+        "item": "base:item_ward_charm"
        }
       ]
      }
@@ -2124,9 +2166,10 @@
       "gemstones": 60
      },
      "effect": {
-      "rerolls": 1,
+      "rerolls": 2,
       "perks": {
-       "shop_discount": 25
+       "shop_discount": 35,
+       "item_options": 1
       }
      }
     },
@@ -2351,6 +2394,10 @@
        {
         "card": "beyond:outbreak",
         "item": "base:item_spark_rune"
+       },
+       {
+        "card": "beyond:ransomware",
+        "item": "base:item_spark_rune"
        }
       ]
      }
@@ -2368,9 +2415,10 @@
       "gemstones": 60
      },
      "effect": {
-      "rerolls": 1,
+      "rerolls": 2,
       "perks": {
-       "card_options": 1
+       "card_options": 1,
+       "shop_discount": 15
       }
      }
     },

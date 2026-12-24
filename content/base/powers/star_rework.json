@@ -3650,10 +3650,7 @@
               "op": "==",
               "right": 1
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         }
       ]
     },
@@ -4033,9 +4030,38 @@
           "trigger": "round_start",
           "effects": [
             {
+              "op": "add_counter",
+              "counter": "toll",
+              "amount": {
+                "min": [
+                  1,
+                  {
+                    "sub": [
+                      {
+                        "nexus": "own"
+                      },
+                      1
+                    ]
+                  }
+                ]
+              }
+            },
+            {
               "op": "damage",
               "target": "own_nexus",
-              "amount": 1
+              "amount": {
+                "min": [
+                  1,
+                  {
+                    "sub": [
+                      {
+                        "nexus": "own"
+                      },
+                      1
+                    ]
+                  }
+                ]
+              }
             },
             {
               "op": "buff",
@@ -4043,11 +4069,6 @@
               "power": 2,
               "health": 1,
               "duration": "permanent"
-            },
-            {
-              "op": "add_counter",
-              "counter": "toll",
-              "amount": 1
             }
           ]
         }
@@ -4309,10 +4330,7 @@
               "op": "<=",
               "right": 3
             }
-          ],
-          "restriction": {
-            "per_round": 1
-          }
+          ]
         },
         {
           "trigger": "round_start",
@@ -4566,7 +4584,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_maren",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Heal your Nexus 2.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Heal your Nexus 2 and your weakest ally 3.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -4584,6 +4602,11 @@
               "op": "heal",
               "target": "own_nexus",
               "amount": 2
+            },
+            {
+              "op": "heal",
+              "target": "weakest_ally",
+              "amount": 3
             }
           ]
         }

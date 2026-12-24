@@ -153,6 +153,10 @@
               {
                 "card": "expansion1:second_charge",
                 "item": "base:item_spark_rune"
+              },
+              {
+                "card": "expansion1:second_wave_lancer",
+                "item": "base:item_swift_greaves"
               }
             ]
           }
@@ -170,9 +174,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "power_options": 1
+              "power_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -397,6 +402,10 @@
               {
                 "card": "expansion1:wanted_in_every_port",
                 "item": "base:item_spark_rune"
+              },
+              {
+                "card": "expansion1:bounty_collector",
+                "item": "base:item_ember_heart"
               }
             ]
           }
@@ -414,9 +423,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "card_options": 1
+              "card_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -641,6 +651,10 @@
               {
                 "card": "expansion1:pocketful_of_cogs",
                 "item": "base:item_insight_rune"
+              },
+              {
+                "card": "expansion1:overclock",
+                "item": "base:item_insight_rune"
               }
             ]
           }
@@ -658,9 +672,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "card_options": 1
+              "card_options": 1,
+              "shop_discount": 15
             }
           }
         },

@@ -76,8 +76,11 @@ def apply(designs):
     for cid, c in designs.items():
         mine = hand.get(cid, {})
         goals = _goals(cards, champs.get(cid, {}).get("card", ""))
+        was = f"+{c.item['power']}|+{c.item['health']}"
         c.item["power"] += 1
         c.item["health"] += 1
+        if (c.item_text or "").startswith(was):  # an item with a text of its own names its stats itself
+            c.item_text = f"+{c.item['power']}|+{c.item['health']}" + c.item_text[len(was):]
         for n in range(1, 7):
             old, new = c.stars[n], mine.get(n)
             if new is not None and not isinstance(new, P):

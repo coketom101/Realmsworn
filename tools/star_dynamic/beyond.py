@@ -4,10 +4,6 @@ from star_dynamic.core import *  # noqa: F401,F403
 B = "beyond:"
 
 
-def late(n):
-    return {"type": "round_at_least", "value": n}
-
-
 STARS = {
     # --------------------------------------------------------------------------------------------- The Starfall
     B + "champ_ixa": {
@@ -101,8 +97,8 @@ STARS = {
              A("counter_added", pick(("Tailwind", "Grant your Elusive allies +2|+1.", buff("all_allies", 2, 1, with_keyword="elusive")),
                                      ("Crosswind", "Deal 3 to the strongest enemy.", dmg("strongest_enemy", 3)),
                                      ("Updraft", "Your allies get Elusive this round.", tkw("all_allies", "elusive"))), cond=step("gusted", 4))),
-        6: P("What the wind returns costs them: every card in their hand costs 1 more.",
-             RS(op("tax", cards="hand", amount=1), cond=late(3))),
+        6: P("With 6 Gusts, what returns costs them: every card in their hand costs 1 more.",
+             RS(op("tax", cards="hand", amount=1), cond=at_least("gusted", 6))),
     },
     B + "champ_tsubaki": {
         3: P("Every 3rd enemy to burn out, a tail grows: your Yokai get +2|+1.",
@@ -201,10 +197,14 @@ STARS = {
              A("ally_attacks", dmg("all_enemies", 1), cond=cmp(N("attackers"), "==", 4))),
     },
     B + "champ_odessa": {
+        4: S("Slow Poison", "Round End: Every enemy with Venom takes 2 and gets -1|-0 for good.",
+             RE(dmg("all_enemies", 2, with_keyword=B + "venom"), buff("all_enemies", -1, 0, with_keyword=B + "venom"))),
         6: P("At 15 Venom given, one bite is enough: Round End: kill the weakest enemy.",
              RE(op("kill", target="weakest_enemy"), cond=[at_least("envenomed", 15), FOE])),
     },
     B + "champ_hosea": {
+        4: S("Heavy Freight", "When you play a card that costs 5 or more, grant your allies +2|+2 and heal your Nexus 2.",
+             A("card_played", buff("all_allies", 2, 2), heal("own_nexus", 2), cond=cmp({"event_cost": True}, ">=", 5))),
         3: P("Every 3rd whistle, the whole train moves: grant all allies +2|+2.",
              M("card_played", "hosea_train", 3, buff("all_allies", 2, 2), cond=[card_type("unit"), cmp({"event_cost": True}, ">=", 5)])),
     },
@@ -316,7 +316,7 @@ STARS = {
     },
     B + "champ_ourin": {
         1: P("When a glass runs out, turn it for yourself: heal your Nexus 2.", A("counter_added", heal("own_nexus", 2), cond=step("hours", 1))),
-        6: P("From Round 8, time runs out: also deal 3 to all enemies.", RE(dmg("all_enemies", 3), cond=[late(8), FOE])),
+        6: P("With 9 struck, time runs out: also deal 3 to all enemies.", RE(dmg("all_enemies", 3), cond=[at_least("hours", 9), FOE])),
     },
     B + "champ_abaket": {
         1: P("Kittens learn fast: an ally with 3 or less Power gets +1|+1 when it attacks.",

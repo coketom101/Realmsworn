@@ -265,7 +265,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ottoline",
-      "text": "Game Start: Add 2 Blast. The first time 3 of your countdowns end in one round, all your other landmarks' countdowns end too. From Round 6 the whole town hears it: Round Start: deal 2 to all enemies.",
+      "text": "Game Start: Add 2 Blast. The first time 3 of your countdowns end in one round, all your other landmarks' countdowns end too. With 8 countdowns ended, the whole town hears it: Round Start: deal 2 to all enemies.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -338,8 +338,9 @@
           ],
           "conditions": [
             {
-              "type": "round_at_least",
-              "value": 6
+              "type": "counter_at_least",
+              "counter": "countdowns_completed",
+              "value": 8
             },
             {
               "type": "compare",

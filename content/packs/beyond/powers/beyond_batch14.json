@@ -551,7 +551,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_edmund",
-      "text": "Game Start: Add 3 Feral growths toward my level-up. Round Start: Grant your allies with Feral Everywhere +2|+3, then deal 2 to them.",
+      "text": "Game Start: Add 3 Feral growths toward my level-up. Round Start: Grant your allies with Feral Everywhere +2|+3, then deal 1 to them.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -578,7 +578,7 @@
             {
               "op": "damage",
               "target": "all_allies",
-              "amount": 2,
+              "amount": 1,
               "with_keyword": "beyond:feral"
             }
           ]

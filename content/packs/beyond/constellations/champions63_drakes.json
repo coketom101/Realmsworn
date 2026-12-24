@@ -153,6 +153,10 @@
               {
                 "card": "beyond:hatching_song",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "beyond:brood_matriarch",
+                "item": "base:item_lantern_wisp"
               }
             ]
           }
@@ -170,10 +174,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
               "support_options": 1,
-              "support_item_bonus": 1
+              "support_item_bonus": 2
             }
           }
         },
@@ -402,6 +406,10 @@
               {
                 "card": "beyond:wing_and_saddle",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "beyond:clanfather_of_flame",
+                "item": "base:item_duelists_ribbon"
               }
             ]
           }
@@ -419,9 +427,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "shop_discount": 25
+              "shop_discount": 35,
+              "item_options": 1
             }
           }
         },
@@ -646,6 +655,10 @@
               {
                 "card": "beyond:elders_roar",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "beyond:ash_wyrm",
+                "item": "base:item_ram_plating"
               }
             ]
           }
@@ -663,9 +676,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "shop_discount": 25
+              "shop_discount": 35,
+              "item_options": 1
             }
           }
         },
@@ -890,6 +904,10 @@
               {
                 "card": "beyond:blood_of_the_clans",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "beyond:call_the_clans",
+                "item": "base:item_thrift_rune"
               }
             ]
           }
@@ -907,10 +925,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
               "support_options": 1,
-              "support_item_bonus": 1
+              "support_item_bonus": 2
             }
           }
         },
@@ -1135,6 +1153,10 @@
               {
                 "card": "beyond:glittering_breath",
                 "item": "base:item_insight_rune"
+              },
+              {
+                "card": "beyond:gold_rush",
+                "item": "base:item_thrift_rune"
               }
             ]
           }
@@ -1152,9 +1174,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "card_options": 1
+              "card_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -1379,6 +1402,10 @@
               {
                 "card": "beyond:flamecallers_rite",
                 "item": "base:item_spark_rune"
+              },
+              {
+                "card": "beyond:pyre_drake",
+                "item": "base:item_ember_heart"
               }
             ]
           }
@@ -1396,9 +1423,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "card_options": 1
+              "card_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -1623,6 +1651,10 @@
               {
                 "card": "beyond:skyclaw_dive",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "beyond:stormwing",
+                "item": "base:item_gale_boots"
               }
             ]
           }
@@ -1640,9 +1672,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "power_options": 1
+              "power_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -1867,6 +1900,10 @@
               {
                 "card": "beyond:scale_smiths_masterwork",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "beyond:scale_buckler",
+                "item": "base:item_masterwork"
               }
             ]
           }
@@ -1884,9 +1921,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "shop_discount": 25
+              "shop_discount": 35,
+              "item_options": 1
             }
           }
         },
@@ -2111,6 +2149,10 @@
               {
                 "card": "beyond:pips_promise",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "beyond:big_sister_drake",
+                "item": "base:item_blood_bandage"
               }
             ]
           }
@@ -2128,9 +2170,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "power_options": 1
+              "power_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -2355,6 +2398,10 @@
               {
                 "card": "beyond:the_long_molt",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "beyond:cast_off_husk",
+                "item": "base:item_last_gift"
               }
             ]
           }
@@ -2372,10 +2419,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
               "support_options": 1,
-              "support_item_bonus": 1
+              "support_item_bonus": 2
             }
           }
         },

@@ -578,7 +578,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_odessa",
-      "text": "Round End: Deal 2 to every enemy with Venom.",
+      "text": "Round End: Every enemy with Venom takes 2 and gets -1|-0 for good.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -587,6 +587,14 @@
               "op": "damage",
               "target": "all_enemies",
               "amount": 2,
+              "with_keyword": "beyond:venom"
+            },
+            {
+              "op": "buff",
+              "target": "all_enemies",
+              "power": -1,
+              "health": 0,
+              "duration": "permanent",
               "with_keyword": "beyond:venom"
             }
           ]
@@ -854,7 +862,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hosea",
-      "text": "When you play a card that costs 5 or more, grant your allies +2|+2.",
+      "text": "When you play a card that costs 5 or more, grant your allies +2|+2 and heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -865,6 +873,11 @@
               "power": 2,
               "health": 2,
               "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
             }
           ],
           "conditions": [

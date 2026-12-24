@@ -2,7 +2,7 @@ extends SceneTree
 # Dev tool: the battle page must fit the window with every prompt and button set of the right column (0.40: on
 # the phone layout, choosing attackers put Select all, Pass instead and Clear on three rows and the page grew
 # 21 px taller than the screen; 46 px while picking a Challenger target).
-#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/battle_fit_check.gd -- <width> <height> [touch] [phone] [sandbox] [plain] [heroics] [portent] [ground] [golden] [lands] [giant] [monster] [laststand] [edge=<space>] [shots=<dir>]
+#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/battle_fit_check.gd -- <width> <height> [touch] [phone] [sandbox] [plain] [heroics] [portent] [ground] [golden] [lands] [seeded] [champions] [giant] [monster] [laststand] [edge=<space>] [shots=<dir>]
 # With "phone" the set-up battle is shown as a normal battle (the phone board, 600 canvas); add "sandbox" to keep
 # the sandbox's own battle (PC canvas and its tools drawer).
 # Ends with "battle fit check: N failures".
@@ -129,6 +129,8 @@ func _process(_d):
 					ui.game.players[ui.ME]["deck"].append(id)
 			ui.game.players[ui.ME]["counters"]["held"] = 2
 			ui.game.players[ui.ME]["counters"]["hinako_worship"] = 1
+		if a.has("champions"):   # three champions waiting beside the deck (upright they ran 34 px off the page until 3.1)
+			ui.game.players[ui.ME]["deck"] = ["base:hessa", "voidwar:gorvax", "astra_elight:lumen", "base:recruit"].filter(func(id): return ui.db.cards.has(id))
 		if ui.attack_group.is_empty() and not ui.game.can_attack(ui.ME):
 			print("FAIL  the set-up battle cannot attack: nothing to check")
 			failures += 1

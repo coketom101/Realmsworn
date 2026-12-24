@@ -179,7 +179,7 @@ static func _strip(ui, parent, entries, active, active_kid) -> Dictionary:
 	var list = _strip_row(col, "SideNavScroll", "SideNavList")
 	for e in entries:
 		var on = str(e["id"]) == str(active)
-		var b = row(ui, list, str(e["title"]) + ("  (%d new)" % int(e["badge"]) if int(e.get("badge", 0)) > 0 else ""), on, e["call"], false)
+		var b = row(ui, list, str(e["title"]) + ("  (%d %s)" % [int(e["badge"]), e.get("badge_word", "new")] if int(e.get("badge", 0)) > 0 else ""), on, e["call"], false)
 		b.name = str(e.get("name", "Section_" + str(e["id"])))
 		strip_tab(b, on)
 		if e.has("tip"):

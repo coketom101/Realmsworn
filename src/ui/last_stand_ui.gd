@@ -74,6 +74,7 @@ static func chip(ui, bar, me: int) -> Variant:
 	c.tooltip_text = text
 	c.mouse_entered.connect(ui._on_inspect.bind(text))
 	c.pressed.connect(ui._on_inspect.bind(text))
+	c.set_meta("tap_tip", true)
 	bar.add_child(c)
 	return c
 

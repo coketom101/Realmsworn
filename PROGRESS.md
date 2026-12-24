@@ -6118,3 +6118,13 @@ Every screen (238 set-ups) was photographed on PC, phone sideways and phone upri
 - The big download comes in 16 MB pieces: it heals a broken connection by itself and goes on where it was after a stop or after closing the game.
 - Memory of the phone walk (tools/memory_walk.gd, before and after): 1,175 to 1,301 MB at the highest. Not seen on a real phone yet.
 - PC pictures are unchanged (cards 528 px in the zip); its champion page stretches them about 2.4 times at 1080p.
+
+## The 3.0 features on a phone (2026-12-24)
+- Thomas asked to polish 3.0 from his phone. Looked at the living map, Ultimates, tap timing and the stronghold at 2400x1080 and 1080x2400 with the phone layout, and fixed what was confusing. No paid art.
+- Ultimates: on every sideways phone the button had shrunk to a small unlabelled portrait, because the deck pile's row was counted three times too tall before the page was laid out (BattleScreen.pile_height). It is full size with its word again. On touch the first tap opens a card (UltimateUI.Card: what it does, how it charges, UNLEASH IT), the enemy's too. "ULTIMATE READY" in the top bar was the enemy's and now says so.
+- Tips on a tap: rule chips, the boss's guard, the mission strip, your chain and the stone you hold did nothing when tapped (their words waited for a long press). They answer a plain tap now (meta "tap_tip", TouchInput.tap_tip).
+- Tap timing: a phone shows the ring and hears the finger late, so taps on touch are judged 45 ms kinder, and after 6 taps by how late this device really is (timing_taps in the profile, TimingUI.lag_of, never over 0.1 s). Until four taps were in time everything runs 1.5 times slower. One ring is bright at a time; the skulls, damage numbers and crossed blades under the rings are gone while they close, the turn button steps back, and a tap just after a missed blow says TOO LATE.
+- Stronghold: sideways the room's name stays above the list, built levels take one line (their story on a tap, or right after building), so the next level and its price are in view. A notice says what a new level gives.
+- Living map: grounds are lit up to a set lightness (MapLand.lift_of; most were nearly black), and the map goes on behind its notes up to the run bar, so no stop is cut in half on open land (MapPan.show_over). The notes' chips are solid.
+- Cost on the phone renderer in the cloud (median ms, before and after): map 56.0 and 54.9, with the Hunter 62.9 and 60.2, stronghold 47.2 and 44.1, battle with Ultimates 66.4 and 56.0: no slower. Not seen on a real phone yet.
+- tools/timing_check.gd knows the device's delay and has a "too late" play; 1200x540 phone is the same layout as 2400x1080 at a quarter of the drawing. Tests tests/suites/phone_polish.gd and perfect_timing.gd.

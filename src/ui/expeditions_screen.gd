@@ -57,7 +57,7 @@ func busy() -> String:
 
 func hub_sections() -> Array:
 	var keep = {"id": "stronghold", "title": "Stronghold", "call": func(): menus.show_stronghold(back_to), "name": "StrongholdSection",
-		"tip": "Your keep: build its rooms with stone for lasting perks", "badge": Stronghold.ready(ui.profile).size()}
+		"tip": "Your keep: build its rooms with stone for lasting perks", "badge": Stronghold.ready(ui.profile).size(), "badge_word": "to build"}
 	var tips = {"missions": "Who is out, and the missions on the board", "stories": "Every tale your champions brought home", "keepsakes": "Three small things to find in every place"}
 	var ready = Trips.waiting(ui.profile, ui.local_now()).size()
 	if not ui.feature_open("expeditions"):   # a new player has only the keep at first (src/progression/intro_features.gd)

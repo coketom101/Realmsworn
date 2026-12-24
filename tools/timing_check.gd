@@ -20,6 +20,7 @@ const PLAYS = [
 	["too early, none, on the beat", "timing", "key", [-0.25, null, 0.0], [0, 0, 2], "on"],
 	["easier", "timing", "mouse", [-0.2, 0.06, null], [1, 2, 0], "easy"],
 	["guarding", "timing_guard", "touch", [0.0, null, 0.0], [2, 0, 2], "on"],
+	["too late", "timing", "touch", [0.3, 0.0, 0.0], [0, 2, 2], "on"],
 	["drumming", "timing", "drum", [], [], "on"],
 	["skip", "timing_guard", "skip", [], [0, 0, 0], "on"],
 	["a giant's part", "timing_giant", "mouse", [0.0, 0.0, 0.0], [2, 2, 2], "on"],
@@ -131,7 +132,7 @@ func _play(play):
 		elif n < play[3].size() and n < r.beats.size():
 			if play[3][n] == null:
 				n += 1
-			elif r.t >= r.beats[n]["at"] + play[3][n] - 0.008:
+			elif r.t >= r.beats[n]["at"] + r.lag + play[3][n] - 0.008:
 				press(how)
 				n += 1
 		await process_frame
@@ -151,3 +152,4 @@ func _play(play):
 	await create_timer(1.2).timeout
 	await shot("%s_after" % play[0].replace(" ", "_").replace(",", ""))
 	ui.profile.erase("timing_quiet")
+	ui.profile.erase("timing_taps")   # every play starts with a device it does not know

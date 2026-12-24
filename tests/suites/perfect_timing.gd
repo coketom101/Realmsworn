@@ -117,6 +117,19 @@ func test_how_a_tap_is_judged():
 			check(TimingUI.judge(beats[0]["at"] - beats[1]["at"], easy) == -1, "and its tap does not count for the next")
 	completed = true
 
+func test_a_late_phone_and_the_first_fights():
+	check(TimingUI.lag_of([], false) == 0.0 and TimingUI.lag_of([], true) == TimingUI.LAG_TOUCH, "a phone is taken to be a little late until it is known")
+	check(TimingUI.lag_of([0.09, 0.08, 0.1, 0.07, 0.08, -0.2], true) == 0.08, "then your own taps say how late")
+	check(TimingUI.lag_of([-0.1, -0.1, -0.1, -0.1, -0.1, -0.1], true) == 0.0 and TimingUI.lag_of([0.3, 0.3, 0.3, 0.3, 0.3, 0.3], false) == TimingUI.LAG_MAX, "within bounds")
+	check(TimingUI.lag_of("damaged", false) == 0.0 and TimingUI.lag_of([null, "x", {}], true) == TimingUI.LAG_TOUCH, "a damaged save is a new device")
+	for easy in [false, true]:   # the latest device, the fastest battle: still one blow at a time
+		check(TimingUI.late_by(easy) + TimingUI.LAG_MAX < TimingUI.GAP[3], "a late tap never reaches the next blow")
+	var blows = [{"i": 0, "ring": true}, {"i": 1, "ring": true}]
+	var usual = TimingUI.schedule(blows, 1.0)
+	var first = TimingUI.schedule(blows, 1.0, {}, TimingUI.LEARN)
+	check(first[0]["at"] > usual[0]["at"] and first[1]["at"] - first[0]["at"] > usual[1]["at"] - usual[0]["at"], "slower while you learn it")
+	completed = true
+
 func test_the_blows_shown_match_the_fight_and_come_once():
 	var gm = fight(0)
 	var before = BattleFx.snapshot(gm)

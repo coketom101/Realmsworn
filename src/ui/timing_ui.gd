@@ -13,6 +13,7 @@ const Haptics = preload("res://src/ui/haptics.gd")
 const InstantReplay = preload("res://src/ui/drama/instant_replay.gd")
 const KeyBindings = preload("res://src/ui/key_bindings.gd")
 const Timing = preload("res://src/engine/timing.gd")
+const TouchInput = preload("res://src/ui/touch_input.gd")
 const Monster = preload("res://src/engine/monster.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 
@@ -29,6 +30,12 @@ const EASY = 1.7            # the "easier" setting: both windows this much wider
 const EASY_LATE = 1.3       # and after it (the unit waits at its target for a late tap)
 const EARLY_FROM = -0.32    # a tap from here to the good window is too early and spends the blow (no drumming)
 const HINT_HITS = 4         # the line of help shows until this many taps were in time
+const LEARN = 1.5           # until then everything is this much slower
+const LAG_TOUCH = 0.045     # a phone shows the ring and hears the finger this much late, until it knows better:
+const LAG_MAX = 0.1         # the middle one of your last LAG_KEEP taps says how late this device really is
+const LAG_KEEP = 24
+const LAG_FROM = 6          # taps it takes to say so
+const TOO_LATE = 0.45       # a tap this soon after a blow you missed was meant for it
 const QUIET_FIGHTS = 5      # after this many fights in a row without one tap, the off switch is pointed out once
 const STEPS = ["lunge", "clash", "hit", "nexus_hit", "kw", "part_hit", "monster_hit", "react"]   # of a pair's plan: the rest waits for the end
 
@@ -42,6 +49,9 @@ var hits = []           # the results, one per pair of Combat.attacks
 var shown = {}          # what the board shows now (BattleFx.snapshot)
 var pairs = {}          # pair -> true once its strikes were shown
 var easy = false
+var slow = 1.0          # LEARN in your first fights
+var lag = 0.0           # how late this device shows and hears things (lag_of)
+var offs = []           # how far each tap was from its blow, before the lag is taken off
 var t = 0.0
 var ticks = 0
 var end_at = -1.0
@@ -66,11 +76,20 @@ static func judge(off: float, is_easy: bool) -> int:
 static func late_by(is_easy: bool) -> float:
 	return GOOD_IN[1] * (EASY_LATE if is_easy else 1.0)
 
+# How late a device is, from how far your last taps were from their blows. A hand that taps on what it sees is late by
+# exactly that; one that taps early is not "early hardware", so it never goes below 0.
+static func lag_of(taps, touch: bool) -> float:
+	var known = taps.filter(func(x): return typeof(x) in [TYPE_FLOAT, TYPE_INT]) if typeof(taps) == TYPE_ARRAY else []
+	if known.size() < LAG_FROM:
+		return LAG_TOUCH if touch else 0.0
+	known.sort()
+	return clampf(float(known[known.size() / 2]), 0.0, LAG_MAX)
+
 # When each blow lands. extra: pair -> seconds its own later strikes take (Double Attack).
-static func schedule(blows: Array, battle_speed: float, extra: Dictionary = {}) -> Array:
-	var gap = GAP.get(clampi(int(round(battle_speed)), 1, 3), GAP[1])
+static func schedule(blows: Array, battle_speed: float, extra: Dictionary = {}, slower = 1.0) -> Array:
+	var gap = GAP.get(clampi(int(round(battle_speed)), 1, 3), GAP[1]) * slower
 	var out = []
-	var at = LEAD
+	var at = LEAD * slower
 	for b in blows:
 		var beat = b.duplicate()
 		beat["at"] = at
@@ -144,6 +163,8 @@ func setup(main_ui, act: Dictionary, done: Callable) -> bool:
 	then = done
 	step = game.history.size()
 	easy = str(ui.SettingsModel.value(ui.profile.get("settings", {}), "perfect_timing")) == "easy"
+	slow = LEARN if int(ui.profile.get("timing_hits", 0)) < HINT_HITS else 1.0
+	lag = lag_of(_known_taps().get(_device(), []), TouchInput.is_touch())
 	var blows = Timing.blows(game)
 	if not blows.any(func(b): return b["ring"]):
 		return false
@@ -153,7 +174,7 @@ func setup(main_ui, act: Dictionary, done: Callable) -> bool:
 	var extra = {}
 	for i in plain:
 		extra[i] = max(0, blow_count(plain[i]["strikes"]) - 1) * BattleFx.strike_gap() / _pace()
-	beats = schedule(blows.filter(func(b): return plain.has(b["i"])), ui.battle_speed(), extra)
+	beats = schedule(blows.filter(func(b): return plain.has(b["i"])), ui.battle_speed(), extra, slow)
 	if not beats.any(func(b): return b["ring"]):
 		return false
 	shown = BattleFx.snapshot(game)
@@ -167,12 +188,31 @@ func _ready():
 	var note = ui.screen_root.find_child("AnswerWindow", true, false)
 	if note != null:
 		note.visible = false   # "start the fight" is answered, and it lies over the right-hand lanes
+	_clear_the_table()
 	layer = _on_page(15)
 	rings = Rings.new()
 	rings.host = self
 	_on_page(16).add_child(rings)
 	rings.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	ticks = Time.get_ticks_usec()
+
+# Only the rings ask for something now: what the fight will do (skulls and numbers) goes, and the turn button and its
+# words step back. finish() draws the page again.
+func _clear_the_table():
+	ui.preview = {}
+	if is_instance_valid(ui.aim):
+		ui.aim.queue_redraw()
+	for c in [ui.pass_ring_widget, ui.prompt_label]:
+		if is_instance_valid(c):
+			create_tween().tween_property(c, "modulate:a", 0.25, 0.15)
+
+# Taps are remembered for a finger and for a mouse or key on their own: a save can move between a phone and a PC.
+func _device() -> String:
+	return "touch" if TouchInput.is_touch() else "keys"
+
+func _known_taps() -> Dictionary:
+	var d = ui.profile.get("timing_taps", {})
+	return d if typeof(d) == TYPE_DICTIONARY else {}
 
 func _on_page(z: int) -> Control:
 	var c = Control.new()
@@ -212,7 +252,7 @@ func _process(delta):
 			continue
 		if not b.has("off") and t >= b["at"] - BattleFx.LUNGE_IN:
 			_charge(b)
-		if t >= b["at"] and (b["tap"] != -1 or not b["ring"] or t >= b["at"] + late_by(easy)):
+		if t >= b["at"] and (b["tap"] != -1 or not b["ring"] or t >= b["at"] + late_by(easy) + lag):
 			_land(b)
 		break   # one after another
 	if end_at >= 0.0 and t >= end_at:
@@ -248,9 +288,10 @@ func tap(at: float):
 	for b in beats:
 		if b["done"] or b["tap"] != -1 or not b["ring"]:
 			continue
-		var r = judge(at - b["at"], easy)
+		var r = judge(at - lag - b["at"], easy)
 		if r == -1:
-			return
+			break
+		offs.append(snappedf(at - b["at"], 0.001))
 		tapped += 1
 		b["tap"] = r
 		b["tap_at"] = t
@@ -259,6 +300,17 @@ func tap(at: float):
 			ui.sfx("timing_perfect" if r == Timing.PERFECT else "timing_good")
 			Haptics.thump(7.0 if r == Timing.PERFECT else 3.0)
 		return
+	_say_late()
+
+# A tap that no ring wants, just after one you missed: say what went wrong, or it looks as if the game never heard it.
+func _say_late():
+	for i in range(beats.size() - 1, -1, -1):
+		var b = beats[i]
+		if b["done"] and b["ring"]:
+			if b["tap"] == -1 and not b.has("late") and t - b["landed"] <= TOO_LATE:
+				b["late"] = t
+				offs.append(snappedf(t - b["at"], 0.001))
+			return
 
 # The attacker reaches its target exactly on the beat and stays there until the blow is judged.
 func _charge(b):
@@ -293,6 +345,7 @@ func _goal(b) -> Vector2:
 # The blow lands: this pair's strikes with the tap's result, taken from a copy of the battle.
 func _land(b):
 	b["done"] = true
+	b["landed"] = t
 	var all = by_pair(_try().fx)
 	var pair = all.get(b["i"], {"strikes": [], "fx": [], "nexus": []})
 	pairs[b["i"]] = true
@@ -397,10 +450,22 @@ func _remember():
 	var good = hits.filter(func(h): return h > Timing.NONE).size()
 	if good > 0:
 		ui.profile["timing_hits"] = int(ui.profile.get("timing_hits", 0)) + good
+	if not offs.is_empty():
+		var known = _known_taps().duplicate()
+		var mine = known.get(_device(), [])
+		known[_device()] = ((mine if typeof(mine) == TYPE_ARRAY else []) + offs).slice(-LAG_KEEP)
+		ui.profile["timing_taps"] = known
 	var quiet = 0 if tapped > 0 else int(ui.profile.get("timing_quiet", 0)) + 1
 	ui.profile["timing_quiet"] = quiet
 	if quiet == QUIET_FIGHTS and int(ui.profile.get("timing_hits", 0)) == 0 and ui.toasts != null:
 		ui.toasts.say("Don't want to tap in fights? Settings > Gameplay > Perfect timing switches it off.")
+
+# The ring a tap is for now.
+func next_ring() -> Variant:
+	for b in beats:
+		if b["ring"] and b["tap"] == -1 and not b["done"]:
+			return b
+	return null
 
 # Where a beat's ring sits: on the edge of the attacker that faces the centre line, so the rings stand in one row.
 func spot(b) -> Vector2:
@@ -452,30 +517,36 @@ class Rings extends Control:
 
 	func _ring(b, c: Vector2):
 		var col = GUARD_COL if b["guard"] else HIT_COL
+		var ring_time = RING_TIME * host.slow
 		var left = b["at"] - host.t
 		if b["tap"] == -1 and not b["done"]:
-			if left > RING_TIME + 0.25:
+			if left > ring_time + 0.25:
 				return
-			var come = clamp((RING_TIME + 0.25 - left) / 0.25, 0.0, 1.0)
-			var near = clamp(1.0 - left / RING_TIME, 0.0, 1.0)
+			var come = clamp((ring_time + 0.25 - left) / 0.25, 0.0, 1.0)
+			if not is_same(b, host.next_ring()):
+				come *= 0.35   # one ring at a time: this one comes after it
+			var near = clamp(1.0 - left / ring_time, 0.0, 1.0)
 			draw_circle(c, RADIUS + 3.0, Color(0.02, 0.03, 0.08, 0.62 * come), true, -1.0, true)
 			draw_arc(c, RADIUS, 0, TAU, 48, Color(1, 1, 1, 0.95 * come), 3.5, true)
 			if left > 0.0:
 				# a dark edge keeps the ring clear of the fire of the blow before it
-				draw_arc(c, RADIUS + FAR * left / RING_TIME, 0, TAU, 64, Color(0.01, 0.01, 0.04, 0.6 * come * near), 8.0 + 5.0 * near, true)
-				draw_arc(c, RADIUS + FAR * left / RING_TIME, 0, TAU, 64, Color(col, come * (0.35 + 0.65 * near)), 3.0 + 4.0 * near, true)
+				draw_arc(c, RADIUS + FAR * left / ring_time, 0, TAU, 64, Color(0.01, 0.01, 0.04, 0.6 * come * near), 8.0 + 5.0 * near, true)
+				draw_arc(c, RADIUS + FAR * left / ring_time, 0, TAU, 64, Color(col, come * (0.35 + 0.65 * near)), 3.0 + 4.0 * near, true)
 			else:
 				draw_circle(c, RADIUS * 0.8, Color(col, 0.55), true, -1.0, true)   # now, or never
 			return
 		# judged: a flash that opens, and what it was worth
 		var since = host.t - float(b.get("tap_at", b["at"]))
 		var k = clamp(since / WORD_TIME, 0.0, 1.0)
+		if b.has("late"):
+			var gone = clamp((host.t - b["late"]) / WORD_TIME, 0.0, 1.0)
+			_missed("TOO LATE", c, 1.0 - gone * gone)
+			return
 		if k >= 1.0 or b["tap"] == -1:
 			return
 		var fade = 1.0 - k * k
 		if b["tap"] == Timing.NONE:
-			draw_arc(c, RADIUS, 0, TAU, 48, Color(0.7, 0.7, 0.78, 0.5 * fade), 3.0, true)
-			_say(UITheme.ui_font(700), "TOO EARLY", c - Vector2(0, 40), 17, Color(0.8, 0.82, 0.9), fade)
+			_missed("TOO EARLY", c, fade)
 			return
 		var perfect = b["tap"] == Timing.PERFECT
 		var out = 1.0 - pow(1.0 - clamp(since / 0.35, 0.0, 1.0), 3.0)
@@ -490,6 +561,10 @@ class Rings extends Control:
 			word += "  %s%d" % ["-" if b["guard"] else "+", int(b.get("change", host._change(b)))]
 		var grow = 1.0 + 0.5 * (1.0 - clamp(since / 0.12, 0.0, 1.0)) if perfect else 1.0
 		_say(UITheme.ui_font(800), word, c - Vector2(0, 42 + 12 * k), int((26 if perfect else 20) * grow), col.lightened(0.25), fade)
+
+	func _missed(word: String, c: Vector2, fade: float):
+		draw_arc(c, RADIUS, 0, TAU, 48, Color(0.7, 0.7, 0.78, 0.5 * fade), 3.0, true)
+		_say(UITheme.ui_font(700), word, c - Vector2(0, 40), 20, Color(0.8, 0.82, 0.9), fade)
 
 	func _say(font, text, at: Vector2, fs: int, col: Color, a: float):
 		if font == null:

@@ -993,7 +993,7 @@ func screenshot_setup(scenario):
 		"combat":
 			ui.start_game("base:enc_hours", 21)
 			ui._on_confirm_mulligan()
-		"heroics", "heroics_ready", "heroics_boss", "guard", "guard_last", "guard_broken":   # Ultimates and chains on a table with units on both sides
+		"heroics", "heroics_ready", "heroics_armed", "heroics_foe_card", "heroics_boss", "guard", "guard_last", "guard_broken":   # Ultimates and chains on a table with units on both sides
 			ui.heroics_live = true
 			var hc = {"name": "The Ashen Judge", "player": {"deck": "base:starter_veyra"}, "enemy": {"deck": "base:starter_orla", "personality": "control"}}
 			for side in ["player", "enemy"]:
@@ -1022,6 +1022,8 @@ func screenshot_setup(scenario):
 				BossGuard.wear(ui.game, ui.FOE, 99, "hit")
 			ui.fx_seen = ui.game.fx.size()
 			ui._refresh()
+			if scenario in ["heroics_armed", "heroics_foe_card"]:   # touch: a tap on your Ultimate, or on a boss's
+				ui.ult_widgets[ui.ME if scenario == "heroics_armed" else ui.FOE].pressed.emit()
 			if scenario == "heroics_boss":
 				ui.ai_enabled = false
 				ui.game.priority = ui.FOE

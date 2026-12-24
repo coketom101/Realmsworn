@@ -195,7 +195,7 @@ func test_a_charged_enemy_ultimate_is_announced():
 	check(not Intent.summary(gm, 1).has("ultimate"), "nothing to warn about while it charges")
 	gm.players[1]["ult"]["points"] = gm.players[1]["ult"]["need"]
 	var s = Intent.summary(gm, 1)
-	check(Intent.chip_text(s).begins_with("ULTIMATE READY"), "the battle bar warns: " + Intent.chip_text(s))
+	check(Intent.chip_text(s).begins_with("ENEMY ULTIMATE"), "the battle bar warns: " + Intent.chip_text(s))
 	check(Intent.describe(s).contains(gm.players[1]["ult"]["text"]), "and says what it does")
 	completed = true
 

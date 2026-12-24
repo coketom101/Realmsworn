@@ -72,7 +72,7 @@ static func chip_text(s) -> String:
 	if s.is_empty():
 		return ""
 	if s.has("ultimate"):
-		return "ULTIMATE READY: %s" % str(s["ultimate"]["name"]).to_upper()
+		return "ENEMY ULTIMATE: %s" % str(s["ultimate"]["name"]).to_upper()
 	var first = ""
 	var count = 0
 	for key in ["round_end", "next_round"]:

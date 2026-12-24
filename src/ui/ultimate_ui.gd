@@ -27,7 +27,6 @@ class Meter extends Button:
 	var full = false
 	var used = false
 	var mine = true
-	var armed = false      # touch: the first tap says what it does, the second lets it go
 	var clock = 0.0
 	func setup(u: Dictionary, path: String, is_mine: bool, can: bool, d: float):
 		name = "Ultimate%d" % (0 if is_mine else 1)
@@ -79,18 +78,109 @@ class Meter extends Button:
 			draw_arc(c, r, a, a + 0.7, 14, Color(1, 1, 1, 0.75), w * 0.55, true)
 		if is_hovered():
 			draw_arc(c, r + w, 0, TAU, 56, Color(1, 1, 1, 0.35), 1.5, true)
-		if size.x < 70.0:
+		if size.x < (60.0 if mine else 70.0):
 			return
 		var f = UITheme.ui_font(700, 1)
 		if f == null:
 			f = ThemeDB.fallback_font
-		var t = "USED" if used else (("AGAIN!" if armed else "ULTIMATE") if full else "%d%%" % int(frac * 100.0))
-		var fs = 14 if full or used else 17
+		var t = "USED" if used else ("ULTIMATE" if full else "%d%%" % int(frac * 100.0))
+		var fs = 14 if full or used or size.x < 80.0 else 17
 		var tw = f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 		var tag = Rect2(c.x - tw / 2.0 - 8.0, size.y - fs - 9.0, tw + 16.0, fs + 8.0)
 		var sb = UITheme.box(Color(0.012, 0.018, 0.06, 0.94) if not full else tone, Color(tone, 0.8) if full else Color(1, 1, 1, 0.18), 1, 8)
 		draw_style_box(sb, tag)
 		draw_string(f, Vector2(tag.position.x + 8.0, tag.position.y + fs + 1.0), t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("#1a1204") if full else Color("#c9d2ee"))
+
+# On touch a tap on an Ultimate opens this beside it: its name, what it does, how it charges and, once it is full, the
+# button that lets it go. A tap anywhere else (or Back) closes it.
+class Card extends Button:
+	const WIDE = 330.0
+	var box = null
+	var by = null
+	var done = Callable()
+	var use = Callable()
+
+	func setup(ui, u: Dictionary, mine: bool, can: bool, meter: Control, let_go: Callable, shut: Callable):
+		name = "UltimateCard"
+		flat = true
+		focus_mode = Control.FOCUS_NONE
+		z_index = 40
+		set_meta("back", true)
+		for st in ["normal", "hover", "pressed", "focus"]:
+			add_theme_stylebox_override(st, StyleBoxEmpty.new())
+		set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		for side in [SIDE_LEFT, SIDE_TOP]:   # over the page's margins too
+			set_offset(side, -BLEED)
+		for side in [SIDE_RIGHT, SIDE_BOTTOM]:
+			set_offset(side, BLEED)
+		by = meter
+		done = shut
+		use = let_go if can else Callable()
+		pressed.connect(_press)
+		var tone = FULL if mine else FOE
+		box = PanelContainer.new()
+		var sb = UITheme.box(Color(0.025, 0.035, 0.10, 0.98), Color(tone, 0.85), 2, 14)
+		sb.set_content_margin_all(16)
+		sb.shadow_color = Color(tone, 0.28)
+		sb.shadow_size = 16
+		box.add_theme_stylebox_override("panel", sb)
+		box.mouse_filter = Control.MOUSE_FILTER_STOP
+		add_child(box)
+		var col = VBoxContainer.new()
+		col.custom_minimum_size.x = WIDE
+		col.add_theme_constant_override("separation", 6)
+		box.add_child(col)
+		var used = bool(u["used"])
+		var part = clampf(float(u["points"]) / float(u["need"]), 0.0, 1.0)
+		var state = "USED THIS BATTLE" if used else ("READY" if part >= 1.0 else "%d%% CHARGED" % int(part * 100.0))
+		var cap = ui._add_label(col, "%s  -  %s" % ["YOUR ULTIMATE" if mine else "ENEMY ULTIMATE", state], 13, Color(tone, 0.9))
+		cap.autowrap_mode = TextServer.AUTOWRAP_OFF
+		var title = ui._add_label(col, str(u["name"]), 24, Color.WHITE)
+		UITheme.heading(title, 24, Color.WHITE, 1, 800)
+		for l in [title, ui._add_label(col, str(u["text"]), 17, UITheme.TEXT)]:
+			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			l.custom_minimum_size.x = WIDE
+		var more = []
+		if mine and not used and part < 1.0:
+			more.append("%s to charge it." % str(u["how"]).trim_suffix("."))
+		if u.has("toll"):   # Everburn (Averil): it never burns out
+			more.append("It never burns out: %s." % ("the next use costs %d Nexus health" % int(u["toll"]) if int(u.get("fired", 0)) > 0 else "this use is free, each later one costs %d Nexus health" % int(u["toll"])))
+		elif not used:
+			more.append("Free, once a battle.")
+		if mine and part >= 1.0 and not used and not can:
+			more.append("You can use it on your turn.")
+		if not more.is_empty():
+			var l = ui._add_label(col, " ".join(PackedStringArray(more)), 14, UITheme.DIM)
+			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			l.custom_minimum_size.x = WIDE
+		if can:
+			var b = UITheme.primary(ui._add_button(col, "UNLEASH IT", let_go))
+			b.name = "UltimateGo"
+			b.custom_minimum_size.y = 56
+		_place()
+		box.minimum_size_changed.connect(_place)
+		if not UITheme.reduced_motion and is_inside_tree():
+			box.modulate.a = 0.0
+			create_tween().tween_property(box, "modulate:a", 1.0, 0.12)
+
+	func _press():
+		if use.is_valid() and is_instance_valid(by) and by.get_global_rect().grow(8.0).has_point(get_global_mouse_position()):
+			use.call()   # the second tap on the Ultimate itself
+		else:
+			done.call()
+
+	# Beside the medallion, above your thumb, always whole on the screen.
+	func _place():
+		if not is_instance_valid(by) or not is_inside_tree():
+			return
+		box.size = box.get_combined_minimum_size()
+		var m = by.get_global_rect()
+		var room = get_viewport_rect().size
+		var at = Vector2(m.get_center().x - box.size.x / 2.0, m.position.y - box.size.y - 14.0)
+		if at.y < 10.0:
+			at.y = m.end.y + 14.0   # (the enemy's, near the top)
+		at = at.clamp(Vector2(14, 10), (room - box.size - Vector2(14, 10)).max(Vector2(14, 10)))
+		box.position = at - global_position
 
 # The chain of cards played this round: a mark per card, the ones that pay are bigger diamonds.
 class Chain extends Control:
@@ -102,6 +192,7 @@ class Chain extends Control:
 		steps = list
 		custom_minimum_size = Vector2(150, 22)
 		mouse_filter = Control.MOUSE_FILTER_PASS
+		set_meta("tap_tip", true)
 		var lines = ["Chain: cards you played this round (%d)" % played]
 		for s in list:
 			lines.append("%d cards: %s" % [int(s["at"]), s["text"]])

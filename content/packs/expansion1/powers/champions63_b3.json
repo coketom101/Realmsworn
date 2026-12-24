@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ignatia",
-      "text": "Game Start: Add 3 spells cast toward my level-up. Create 2 Cinder Scripts in hand. When you cast a Cinder Script, draw 1 (once a round).",
+      "text": "Game Start: Add 4 spells cast toward my level-up. Create 2 Cinder Scripts in hand. When you cast a Cinder Script, draw 1 (once a round).",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "spells_cast",
-              "amount": 3
+              "amount": 4
             },
             {
               "op": "create",
@@ -50,7 +50,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ignatia",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Ember Line, or your Ember Line in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Ember Line, or your Ember Line in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -67,7 +67,7 @@
             {
               "op": "create",
               "card": "expansion1:ember_line",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -79,7 +79,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ignatia",
-      "text": "When you cast a Cinder Script, deal 2 to the strongest enemy.",
+      "text": "When you cast a Cinder Script, deal 3 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -87,7 +87,7 @@
             {
               "op": "damage",
               "target": "strongest_enemy",
-              "amount": 2
+              "amount": 3
             }
           ],
           "conditions": [
@@ -113,7 +113,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ignatia",
-      "text": "When you cast your second spell each round, deal 1 to all enemies.",
+      "text": "When you cast your second spell each round, deal 2 to all enemies.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -121,7 +121,7 @@
             {
               "op": "damage",
               "target": "all_enemies",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -143,7 +143,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ignatia",
-      "text": "Ignatia carries Burning Quill (+1|+1, SpellShield). Your Mage allies get +1|+0 when you cast a spell.",
+      "text": "Ignatia carries Burning Quill (+2|+2, SpellShield). Your Mage allies get +2|+0 when you cast a spell.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -151,7 +151,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent",
               "with_subtype": "mage"
@@ -166,7 +166,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ignatia",
-      "text": "Round End: Deal 1 to all enemies for every 2 spells you cast this round.",
+      "text": "Round End: Deal 1 to all enemies for every 2 spells you cast this round. If you cast 4 or more, the fire feeds itself: draw 2.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -194,6 +194,25 @@
               "right": 2
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast_round"
+              },
+              "op": ">=",
+              "right": 4
+            }
+          ]
         }
       ]
     },
@@ -203,7 +222,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hadda",
-      "text": "Game Start: Add 2 Golems and create a Clay Golem and a Brick Golem in hand.",
+      "text": "Game Start: Add 2 Golems and create a Clay Golem and a Brick Golem in hand. When you summon a Construct, the clay is still wet: grant it +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -222,6 +241,24 @@
               "card": "expansion1:brick_golem"
             }
           ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "construct"
+            }
+          ]
         }
       ]
     },
@@ -231,7 +268,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hadda",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Glaze, or your Glaze in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Glaze, or your Glaze in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -248,7 +285,7 @@
             {
               "op": "create",
               "card": "expansion1:glaze",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -260,7 +297,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hadda",
-      "text": "Round End: Fire the kiln: grant your Construct allies Everywhere +1|+1, or +2|+2 with 3 or more Constructs.",
+      "text": "Round End: Fire the kiln: grant your Construct allies Everywhere +1|+1, or +2|+2 with 3 or more Constructs. With 5 or more, they come out glazed: they get SpellShield.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -300,6 +337,30 @@
               "right": 3
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "spellshield",
+              "duration": "permanent",
+              "with_subtype": "construct",
+              "everywhere": true
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "construct",
+                "in": "board"
+              },
+              "op": ">=",
+              "right": 5
+            }
+          ]
         }
       ]
     },
@@ -309,7 +370,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hadda",
-      "text": "When you summon a Construct, grant it Tough. Tough blocks 1 more damage.",
+      "text": "When you summon a Construct, grant it Tough. Tough blocks 1 more damage. When a Construct survives damage, it hardens: +1|+1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -338,6 +399,24 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "ally_survives_damage",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "construct"
+            }
+          ]
         }
       ]
     },
@@ -347,7 +426,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hadda",
-      "text": "Hadda carries Kilnmother's Apron (+1|+2, Tough). Your Construct allies have Kiln.",
+      "text": "Hadda carries Kilnmother's Apron (+2|+3, Tough). Your Construct allies have Kiln.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -374,7 +453,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hadda",
-      "text": "Round Start: Grant all your Constructs Everywhere +1|+1 for each Construct you have, up to +3|+3.",
+      "text": "Round Start: Grant all your Constructs Everywhere +1|+1 for each Construct you have, up to +3|+3. With 4 or more, they march as one: Overwhelm this round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -403,6 +482,29 @@
               "everywhere": true
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "overwhelm",
+              "duration": "round",
+              "with_subtype": "construct"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "construct",
+                "in": "board"
+              },
+              "op": ">=",
+              "right": 4
+            }
+          ]
         }
       ]
     },
@@ -412,7 +514,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_caldera",
-      "text": "Game Start: Add 2 eruptions. Round Start: Grant your two weakest allies Fireproof.",
+      "text": "Game Start: Add 2 eruptions. Round Start: Grant your two weakest allies Fireproof. Every 2nd round the pressure builds: deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -440,6 +542,47 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "caldera_pressure",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "enemies"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "caldera_pressure",
+                "every": 2
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -449,7 +592,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_caldera",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Obsidian Skin, or your Obsidian Skin in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Obsidian Skin, or your Obsidian Skin in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -466,7 +609,7 @@
             {
               "op": "create",
               "card": "expansion1:obsidian_skin",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -478,7 +621,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_caldera",
-      "text": "Round End: Grant your allies with Fireproof Everywhere +1|+1, then deal 1 to every enemy without Fireproof.",
+      "text": "Round End: Grant your allies with Fireproof Everywhere +2|+2, then deal 2 to every enemy without Fireproof.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -486,8 +629,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent",
               "with_keyword": "expansion1:fireproof",
               "everywhere": true
@@ -495,7 +638,7 @@
             {
               "op": "damage",
               "target": "all_enemies",
-              "amount": 1,
+              "amount": 2,
               "without_keyword": "expansion1:fireproof"
             }
           ]
@@ -508,7 +651,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_caldera",
-      "text": "Your allies have Fireproof Everywhere: in play, in hand and in your deck.",
+      "text": "Your allies have Fireproof Everywhere: in play, in hand and in your deck. When one survives damage, the rock cools harder: it gets +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -521,6 +664,24 @@
               "everywhere": true
             }
           ]
+        },
+        {
+          "trigger": "ally_survives_damage",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "expansion1:fireproof"
+            }
+          ]
         }
       ]
     },
@@ -530,7 +691,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_caldera",
-      "text": "Caldera carries Obsidian Mantle (+1|+3, Tough). Your Elemental allies get +1|+1 when summoned.",
+      "text": "Caldera carries Obsidian Mantle (+2|+4, Tough). Your Elemental allies get +2|+2 when summoned.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -538,8 +699,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -558,7 +719,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_caldera",
-      "text": "Round End: Deal 2 more to every enemy without Fireproof.",
+      "text": "Round End: Deal 3 more to every enemy without Fireproof.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -566,7 +727,7 @@
             {
               "op": "damage",
               "target": "all_enemies",
-              "amount": 2,
+              "amount": 3,
               "without_keyword": "expansion1:fireproof"
             }
           ]
@@ -579,7 +740,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_garn",
-      "text": "Game Start: Add 2 quenches. Create a Rough Blade and a Quench in hand.",
+      "text": "Game Start: Add 2 quenches. Create a Rough Blade and a Quench in hand. When you equip an ally, sparks fly: it gets +1|+0 and you deal 1 to a random enemy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -598,6 +759,23 @@
               "card": "expansion1:quench"
             }
           ]
+        },
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "random_enemy",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -607,7 +785,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_garn",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Tempered Axe, or your Tempered Axe in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Tempered Axe, or your Tempered Axe in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -624,7 +802,7 @@
             {
               "op": "create",
               "card": "expansion1:tempered_axe",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -636,7 +814,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_garn",
-      "text": "When you cast a spell, Forge your strongest ally 1.",
+      "text": "When you cast a spell, Forge your strongest ally 1. Every 4th Forge vents steam: deal 1 to all enemies and draw 1.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -645,6 +823,41 @@
               "op": "forge",
               "target": "strongest_ally",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_forged",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "garn_steam",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "garn_steam",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -656,7 +869,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_garn",
-      "text": "When you Quench, Forge your strongest ally by 2.",
+      "text": "When you Quench, Forge your strongest ally by 2. Every 3rd Quench, choose the edge.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -686,6 +899,87 @@
               ]
             }
           ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "garn_edge",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "any",
+              "conditions": [
+                {
+                  "type": "event_card_is",
+                  "card": "expansion1:quench"
+                },
+                {
+                  "type": "event_card_is",
+                  "card": "expansion1:hiss_and_steam"
+                },
+                {
+                  "type": "event_card_is",
+                  "card": "expansion1:sootbeards_quench"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "strongest_ally",
+                    "keyword": "quick_attack",
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "buff",
+                    "target": "strongest_ally",
+                    "power": 2,
+                    "health": 0,
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "strongest_ally",
+                    "keyword": "overwhelm",
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "buff",
+                    "target": "strongest_ally",
+                    "power": 0,
+                    "health": 3,
+                    "duration": "permanent"
+                  }
+                ]
+              ],
+              "labels": "Keen: Your strongest ally gets Quick Attack and +2|+0.\nHeavy: Your strongest ally gets Overwhelm and +0|+3."
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "garn_edge",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -695,7 +989,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_garn",
-      "text": "Garn carries Quenching Tongs (+2|+1, Overwhelm). Your Smith allies get +1|+1 when you equip an ally.",
+      "text": "Garn carries Quenching Tongs (+3|+2, Overwhelm). Your Smith allies get +2|+2 when you equip an ally.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -703,8 +997,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent",
               "with_subtype": "smith"
             }
@@ -718,7 +1012,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_garn",
-      "text": "When you equip an ally, grant it Overwhelm and +2|+0.",
+      "text": "When you equip an ally, grant it Overwhelm and +3|+0.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -732,7 +1026,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
+              "power": 3,
               "health": 0,
               "duration": "permanent"
             }
@@ -746,7 +1040,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hulda",
-      "text": "Game Start: Add 2 Ingots smelted and create 2 Ingots in hand.",
+      "text": "Game Start: Add 2 Ingots smelted and create 2 Ingots in hand. When an enemy dies, its scrap is worth 1 spell mana.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -762,6 +1056,15 @@
               "count": 2
             }
           ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "gain_spell_mana",
+              "amount": 1
+            }
+          ]
         }
       ]
     },
@@ -771,7 +1074,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hulda",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Hot Shrapnel, or your Hot Shrapnel in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Hot Shrapnel, or your Hot Shrapnel in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -788,7 +1091,7 @@
             {
               "op": "create",
               "card": "expansion1:hot_shrapnel",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -800,7 +1103,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hulda",
-      "text": "When an enemy dies, smelt 1 Ingot and your strongest ally gets +1|+0.",
+      "text": "When an enemy dies, smelt 1 Ingot and your strongest ally gets +2|+0.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -813,7 +1116,7 @@
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -827,7 +1130,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hulda",
-      "text": "When an enemy dies, grant your equipped allies +1|+1.",
+      "text": "When an enemy dies, grant your equipped allies +2|+2.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -835,8 +1138,8 @@
             {
               "op": "buff",
               "target": "all_equipped_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -849,7 +1152,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hulda",
-      "text": "Hulda carries Smelter's Ladle (+2|+1, Overwhelm). Your Smith allies get +1|+0 when an enemy dies.",
+      "text": "Hulda carries Smelter's Ladle (+3|+2, Overwhelm). Your Smith allies get +2|+0 when an enemy dies.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -857,7 +1160,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent",
               "with_subtype": "smith"
@@ -872,7 +1175,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hulda",
-      "text": "When you equip an ally, grant all equipped allies +1|+1 and Overwhelm.",
+      "text": "When you equip an ally, grant all equipped allies +2|+2 and Overwhelm.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -880,8 +1183,8 @@
             {
               "op": "buff",
               "target": "all_equipped_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             },
             {

@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_unburdened",
-      "text": "Game Start: Add 4 Unburdens toward my level-up. When you play a card that costs 0, grant your strongest ally +1|+1.",
+      "text": "Game Start: Add 5 Unburdens toward my level-up. When you play a card that costs 0, grant your strongest ally +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "unburdened",
-              "amount": 4
+              "amount": 5
             }
           ]
         },
@@ -25,8 +25,8 @@
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -49,7 +49,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_unburdened",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Shed the Weight, or your Shed the Weight in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Shed the Weight, or your Shed the Weight in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -66,7 +66,7 @@
             {
               "op": "create",
               "card": "astra_rev:shed_the_weight",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -78,7 +78,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_unburdened",
-      "text": "When you play a card that costs 0, draw 1 (once a round).",
+      "text": "When you play a card that costs 0, draw 1 (once a round). Every 4th free card, let one more go: the costliest card in your hand costs 3 less.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -101,6 +101,47 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "unburdened_gifts",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "event_cost": true
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "costliest_hand_card",
+              "amount": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "unburdened_gifts",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -110,7 +151,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_unburdened",
-      "text": "Round Start: The cards in your hand cost 1 less.",
+      "text": "Round Start: The cards in your hand cost 1 less. Every 10th Unburden you float: your allies get +2|+2 and Elusive this round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -119,6 +160,35 @@
               "op": "reduce_cost",
               "cards": "hand",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "elusive",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "unburdened",
+                "every": 10
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -130,7 +200,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_unburdened",
-      "text": "Unburdened carries The Discarded Crown (+1|+1, SpellShield). When you summon a Herald, the costliest card in your hand costs 1 less.",
+      "text": "Unburdened carries The Discarded Crown (+2|+2, SpellShield). When you summon a Herald, the costliest card in your hand costs 1 less.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -156,7 +226,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_unburdened",
-      "text": "When you play a card that costs 0, deal 1 to all enemies.",
+      "text": "When you play a card that costs 0, deal 2 to all enemies.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -164,7 +234,7 @@
             {
               "op": "damage",
               "target": "all_enemies",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -186,7 +256,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_null",
-      "text": "Game Start: Add 2 Unmade toward my level-up and 4 Void Shards. Round Start: Add 1 Void Shard and grant your allies +1|+0.",
+      "text": "Game Start: Add 3 Unmade toward my level-up and 4 Void Shards. Round Start: Add 1 Void Shard and grant your allies +2|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -194,7 +264,7 @@
             {
               "op": "add_counter",
               "counter": "unmade",
-              "amount": 2
+              "amount": 3
             },
             {
               "op": "add_counter",
@@ -214,7 +284,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -228,7 +298,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_null",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Fade, or your Fade in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Fade, or your Fade in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -245,7 +315,7 @@
             {
               "op": "create",
               "card": "astra_rev:fade",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -257,7 +327,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_null",
-      "text": "Round End: Unmake the weakest enemy follower if it has 1 or less Power.",
+      "text": "Round End: Unmake the weakest enemy follower if it has 2 or less Power, or 1 per 3 Void Shards you have.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -285,7 +355,19 @@
                 "of": "weakest_enemy_follower"
               },
               "op": "<=",
-              "right": 1
+              "right": {
+                "max": [
+                  2,
+                  {
+                    "div": [
+                      {
+                        "counter": "void"
+                      },
+                      3
+                    ]
+                  }
+                ]
+              }
             },
             {
               "type": "compare",
@@ -305,7 +387,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_null",
-      "text": "When an enemy dies, add 1 Void Shard and grant your champions +1|+0.",
+      "text": "When an enemy dies, add 1 Void Shard and grant your champions +2|+0.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -318,7 +400,7 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -332,7 +414,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_null",
-      "text": "Null carries Null's Black Mirror (+1|+2, SpellShield). When you summon a Voidborn, grant it +1|+1 for each 3 Void Shards.",
+      "text": "Null carries Null's Black Mirror (+2|+3, SpellShield). When you summon a Voidborn, grant it +1|+1 for each 3 Void Shards.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -374,7 +456,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_null",
-      "text": "The Unmaking takes Health too: for every 3 Void Shards you gather, also give enemies Everywhere -0|-1.",
+      "text": "The Unmaking takes Health too: for every 3 Void Shards you gather, also give enemies Everywhere -0|-1. At 15 Void Shards the silence is complete: Round End: Obliterate the strongest enemy.",
       "abilities": [
         {
           "trigger": "counter_added",
@@ -402,6 +484,30 @@
               "left": {
                 "counter_steps": "void",
                 "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "obliterate",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "void",
+              "value": 15
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
               },
               "op": ">=",
               "right": 1
@@ -456,7 +562,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_orvanne",
-      "text": "Game Start: Add 2 Recurs toward my level-up. When an ally Recurs, grant it +1|+1.",
+      "text": "Game Start: Add 2 Recurs toward my level-up. When an ally Recurs, grant it +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -474,8 +580,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -488,7 +594,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_orvanne",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Remember Me, or your Remember Me in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Remember Me, or your Remember Me in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -505,7 +611,7 @@
             {
               "op": "create",
               "card": "astra_rev:remember_me",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -517,7 +623,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_orvanne",
-      "text": "When an ally Recurs, draw 1 (once a round).",
+      "text": "When an ally Recurs, draw 1 (once a round). Every 3rd Recur calls louder: revive your last dead ally.",
       "abilities": [
         {
           "trigger": "ally_recurs",
@@ -530,6 +636,36 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "ally_recurs",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "orvanne_call",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "revive",
+              "count": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "orvanne_call",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -539,7 +675,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_orvanne",
-      "text": "When you summon a follower, grant it Recur.",
+      "text": "When you summon a follower, grant it Recur. Each return is louder: an ally that Recurs gets +1|+1 for every 3 Recurs so far (up to +4).",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -559,6 +695,42 @@
               }
             }
           ]
+        },
+        {
+          "trigger": "ally_recurs",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": {
+                "min": [
+                  {
+                    "div": [
+                      {
+                        "counter": "recurs"
+                      },
+                      3
+                    ]
+                  },
+                  4
+                ]
+              },
+              "health": {
+                "min": [
+                  {
+                    "div": [
+                      {
+                        "counter": "recurs"
+                      },
+                      3
+                    ]
+                  },
+                  4
+                ]
+              },
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -568,7 +740,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_orvanne",
-      "text": "Orvanne carries Orvanne's Silver Ring (+1|+1, Tough). When a Herald ally Recurs, Rally.",
+      "text": "Orvanne carries Orvanne's Silver Ring (+2|+2, Tough). When a Herald ally Recurs, Rally.",
       "abilities": [
         {
           "trigger": "ally_recurs",
@@ -592,7 +764,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_orvanne",
-      "text": "When an ally Recurs, grant all allies +1|+0 and deal 1 to the enemy Nexus.",
+      "text": "When an ally Recurs, grant all allies +2|+0 and deal 2 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "ally_recurs",
@@ -600,14 +772,14 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             },
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -619,7 +791,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_kethra",
-      "text": "Game Start: Add 2 weighed toward my level-up. Round Start: If you have fewer units than the enemy, grant all allies +1|+1.",
+      "text": "Game Start: Add 3 weighed toward my level-up. Round Start: If you have fewer units than the enemy, grant all allies +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -627,7 +799,7 @@
             {
               "op": "add_counter",
               "counter": "weighed",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -637,8 +809,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -663,7 +835,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_kethra",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Even Footing, or your Even Footing in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Even Footing, or your Even Footing in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -680,7 +852,7 @@
             {
               "op": "create",
               "card": "astra_rev:even_footing",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -692,7 +864,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_kethra",
-      "text": "Round End: If you have fewer units than the enemy, draw 1.",
+      "text": "Round End: If you have fewer units than the enemy, draw 1. If you have as many or more, the pans tip back: heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -714,6 +886,28 @@
               }
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": {
+                "count": "enemies"
+              }
+            }
+          ]
         }
       ]
     },
@@ -723,7 +917,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_kethra",
-      "text": "Round End: Kill the weakest enemy if the sides are even.",
+      "text": "Round End: Kill the weakest enemy if the sides are even. Round Start: Choose a pan: feathers (allies +1|+2) or lead (enemies -1|-0).",
       "abilities": [
         {
           "trigger": "round_end",
@@ -758,6 +952,35 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "buff",
+                    "target": "all_allies",
+                    "power": 1,
+                    "health": 2,
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "all_enemies",
+                    "power": -1,
+                    "health": 0,
+                    "duration": "permanent"
+                  }
+                ]
+              ],
+              "labels": "Feathers: Grant all allies +1|+2.\nLead: Grant all enemies -1|-0 for good."
+            }
+          ]
         }
       ]
     },
@@ -767,7 +990,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_kethra",
-      "text": "Kethra carries Kethra's Blindfold (+1|+2, Tough). When you summon a Herald, grant it +1|+1 if you have fewer units than the enemy.",
+      "text": "Kethra carries Kethra's Blindfold (+2|+3, Tough). When you summon a Herald, grant it +2|+2 if you have fewer units than the enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -775,8 +998,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -805,7 +1028,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_kethra",
-      "text": "Round Start: Kill the weakest enemy for each unit the enemy has more than you.",
+      "text": "Round Start: Kill the weakest enemy for each unit the enemy has more than you. With the sides even, justice pays: grant all allies +2|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -833,6 +1056,30 @@
                   "amount": 1
                 }
               ]
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "==",
+              "right": {
+                "count": "enemies"
+              }
             }
           ]
         }

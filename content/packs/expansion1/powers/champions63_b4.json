@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ambrel",
-      "text": "Game Start: Add 4 different cards toward my level-up. Conjure 2 cards that cost 2 or less.",
+      "text": "Game Start: Add 5 different cards toward my level-up. Conjure 2 cards that cost 2 or less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "different_cards",
-              "amount": 4
+              "amount": 5
             },
             {
               "op": "conjure",
@@ -35,7 +35,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ambrel",
-      "text": "Game Start: Gain 1 mana gem and conjure a spell that costs 1.",
+      "text": "Game Start: Gain 1 mana gem and conjure a spell that costs 1. Every 5th card you play is a donation: refill 1 mana.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -50,6 +50,36 @@
               "max_cost": 1
             }
           ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ambrel_donation",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "refill_mana",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "ambrel_donation",
+                "every": 5
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -59,7 +89,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ambrel",
-      "text": "Round End: If you have played 8 or more different cards, draw 1.",
+      "text": "Round End: If you have played 6 or more different cards, draw 1.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -73,7 +103,7 @@
             {
               "type": "counter_at_least",
               "counter": "different_cards",
-              "value": 8
+              "value": 6
             }
           ]
         }
@@ -85,7 +115,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ambrel",
-      "text": "When you play a card: If you have played 6 or more different cards, grant your champions +1|+0.",
+      "text": "When you play a card: If you have played 6 or more different cards, grant your champions +2|+0.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -93,7 +123,7 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -117,7 +147,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ambrel",
-      "text": "Ambrel carries Curator's Lens (+1|+1, SpellShield). When you summon an ally with Exhibit, grant it +1|+1.",
+      "text": "Ambrel carries Curator's Lens (+2|+2, SpellShield). When you summon an ally with Exhibit, grant it +2|+2.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -125,8 +155,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -145,7 +175,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ambrel",
-      "text": "When you play a card: If you have played 10 different cards, you win.",
+      "text": "When you play a card: If you have played 8 different cards, you win.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -162,7 +192,7 @@
                 "counter": "different_cards"
               },
               "op": ">=",
-              "right": 10
+              "right": 8
             }
           ]
         }
@@ -174,7 +204,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_pell",
-      "text": "Game Start: Add 3 Iterations toward my level-up. Iterate twice.",
+      "text": "Game Start: Add 4 Iterations toward my level-up. Iterate twice.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -182,7 +212,7 @@
             {
               "op": "add_counter",
               "counter": "iterations",
-              "amount": 3
+              "amount": 4
             },
             {
               "op": "iterate",
@@ -206,7 +236,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_pell",
-      "text": "Game Start: Gain 1 mana gem. Your Prototypes in hand and deck get +0|+1.",
+      "text": "Game Start: Gain 1 mana gem. Your Prototypes in hand and deck get +0|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -219,7 +249,7 @@
               "op": "iterate",
               "keyword": "expansion1:prototype",
               "power": 0,
-              "health": 1
+              "health": 2
             }
           ]
         }
@@ -231,7 +261,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_pell",
-      "text": "When you summon a Prototype ally, Iterate.",
+      "text": "When you summon a Prototype ally, Iterate. Every 3rd test is a breakthrough: draw 1 and your strongest ally gets +3|+3.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -254,6 +284,49 @@
               "keyword": "expansion1:prototype"
             }
           ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "pell_tests",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "expansion1:prototype"
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 3,
+              "health": 3,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "pell_tests",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -263,7 +336,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_pell",
-      "text": "When you play a Prototype, Iterate once more.",
+      "text": "When you play a Prototype, Iterate once more. With 10 Iterations, your first card each round refills 2 mana.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -281,6 +354,30 @@
               "keyword": "expansion1:prototype"
             }
           ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "refill_mana",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "iterations",
+              "value": 10
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": "==",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -290,7 +387,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_pell",
-      "text": "Pell carries Pell's Goggles (+1|+2, Tough). When you summon a Prototype ally, grant it +1|+1.",
+      "text": "Pell carries Pell's Goggles (+2|+3, Tough). When you summon a Prototype ally, grant it +2|+2.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -298,8 +395,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -318,7 +415,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_pell",
-      "text": "Round Start: Iterate twice. Grant your Prototype allies Everywhere Overwhelm.",
+      "text": "Round Start: Iterate twice. Grant your Prototype allies Everywhere Overwhelm. With 12 Iterations, they strike twice: Double Attack this round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -344,6 +441,25 @@
               "everywhere": true
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "double_attack",
+              "duration": "round",
+              "with_keyword": "expansion1:prototype"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "iterations",
+              "value": 12
+            }
+          ]
         }
       ]
     },
@@ -353,7 +469,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_vosk",
-      "text": "Game Start: Add 3 Overclocks toward my level-up. Create 2 Redline Levers in hand.",
+      "text": "Game Start: Add 3 Overclocks toward my level-up. Create 2 Redline Levers in hand. When a champion of yours survives damage, it runs hotter: +2|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -369,6 +485,23 @@
               "count": 2
             }
           ]
+        },
+        {
+          "trigger": "ally_survives_damage",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
+            }
+          ]
         }
       ]
     },
@@ -378,7 +511,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_vosk",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Coolant Flask, or your Coolant Flask in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Coolant Flask, or your Coolant Flask in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -395,7 +528,7 @@
             {
               "op": "create",
               "card": "expansion1:coolant_flask",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -407,7 +540,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_vosk",
-      "text": "When an ally with Redline survives damage, grant it +2|+0.",
+      "text": "When an ally with Redline survives damage, grant it +3|+0.",
       "abilities": [
         {
           "trigger": "ally_survives_damage",
@@ -415,7 +548,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
+              "power": 3,
               "health": 0,
               "duration": "permanent"
             }
@@ -435,7 +568,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_vosk",
-      "text": "Round End: Grant your allies with Redline Everywhere +1|+1.",
+      "text": "Round End: Grant your allies with Redline Everywhere +2|+2.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -443,8 +576,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent",
               "with_keyword": "expansion1:redline",
               "everywhere": true
@@ -459,7 +592,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_vosk",
-      "text": "Vosk carries Overclock Gauntlet (+2|+0, Quick Attack). When an ally kills a unit, grant it +1|+0.",
+      "text": "Vosk carries Overclock Gauntlet (+3|+1, Quick Attack). When an ally kills a unit, grant it +2|+0.",
       "abilities": [
         {
           "trigger": "ally_kills",
@@ -467,7 +600,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -481,7 +614,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_vosk",
-      "text": "Round Start: Grant all allies Quick Attack. When an ally attacks, grant it +1|+0 this round.",
+      "text": "Round Start: Grant all allies Quick Attack. When an ally attacks, grant it +2|+0 this round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -500,7 +633,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round"
             }

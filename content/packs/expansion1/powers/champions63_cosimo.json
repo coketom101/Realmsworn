@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_cosimo",
-      "text": "Game Start: Put 10 gold in your purse. When you pay a Bribe: Grant your weakest ally +1|+2.",
+      "text": "Game Start: Put 10 gold in your purse. When you pay a Bribe: Grant your weakest ally +2|+3.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -24,8 +24,8 @@
             {
               "op": "buff",
               "target": "weakest_ally",
-              "power": 1,
-              "health": 2,
+              "power": 2,
+              "health": 3,
               "duration": "permanent"
             }
           ],
@@ -43,7 +43,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_cosimo",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Sealed Envelope, or your Sealed Envelope in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Sealed Envelope, or your Sealed Envelope in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -60,7 +60,7 @@
             {
               "op": "create",
               "card": "expansion1:sealed_envelope",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -72,7 +72,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_cosimo",
-      "text": "When you pay a Bribe: Deal 2 to the strongest enemy.",
+      "text": "When you pay a Bribe: Deal 3 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -80,7 +80,7 @@
             {
               "op": "damage",
               "target": "strongest_enemy",
-              "amount": 2
+              "amount": 3
             }
           ],
           "conditions": [
@@ -97,7 +97,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_cosimo",
-      "text": "Round Start: Put 5 gold in your purse. With 30 or more in it, draw 1.",
+      "text": "Round Start: Put 5 gold in your purse. With 30 or more in it, draw 1. Every 3rd Bribe you pay is called in: a favour of your choice.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -121,6 +121,64 @@
               ]
             }
           ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "cosimo_favours",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "bribed"
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "fill_purse",
+                    "amount": 10
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "all_allies",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "stun",
+                    "target": "all_enemies"
+                  }
+                ]
+              ],
+              "labels": "Coin: Put 10 gold in your purse.\nMuscle: Grant all allies +2|+2.\nSilence: Stun all enemies."
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "cosimo_favours",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -130,7 +188,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_cosimo",
-      "text": "Cosimo carries Signet of Good Conduct (+2|+3, SpellShield). When you pay a Bribe: Grant your champions +1|+2.",
+      "text": "Cosimo carries Signet of Good Conduct (+3|+4, SpellShield). When you pay a Bribe: Grant your champions +2|+3.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -138,8 +196,8 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
-              "health": 2,
+              "power": 2,
+              "health": 3,
               "duration": "permanent"
             }
           ],
@@ -157,7 +215,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_cosimo",
-      "text": "Round End: If you've paid a Bribe this battle, seize the weakest enemy.",
+      "text": "Round End: If you've paid a Bribe this battle, seize the weakest enemy. Everyone you have bought stays bought: units on your side get +1|+1 when you attack.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -172,6 +230,18 @@
                   "value": 1
                 }
               ]
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }

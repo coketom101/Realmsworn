@@ -153,6 +153,10 @@
               {
                 "card": "expansion1:two_hammers_one_anvil",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "expansion1:side_by_side",
+                "item": "base:item_thrift_rune"
               }
             ]
           }
@@ -170,9 +174,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "power_options": 1
+              "power_options": 1,
+              "shop_discount": 15
             }
           }
         },

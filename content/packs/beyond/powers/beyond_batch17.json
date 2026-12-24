@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hekau",
-      "text": "Game Start: Add 2 Foresees toward my level-up. When you Foresee, grant your strongest ally +1|+1. With 8 or more Foresees, grant all allies +1|+1 instead.",
+      "text": "Game Start: Add 3 Foresees toward my level-up. When you Foresee, grant your strongest ally +2|+2. With 8 or more Foresees, grant all allies +2|+2 instead.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "foresees",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -25,8 +25,8 @@
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -47,8 +47,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -68,7 +68,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hekau",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Answer Wrongly, or your Answer Wrongly in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Answer Wrongly, or your Answer Wrongly in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -85,7 +85,7 @@
             {
               "op": "create",
               "card": "beyond:answer_wrongly",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -97,7 +97,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hekau",
-      "text": "When you Foresee, grant your Sentinel allies +0|+2.",
+      "text": "When you Foresee, grant your Sentinel allies +0|+3.",
       "abilities": [
         {
           "trigger": "foreseen",
@@ -106,7 +106,7 @@
               "op": "buff",
               "target": "all_allies",
               "power": 0,
-              "health": 2,
+              "health": 3,
               "duration": "permanent",
               "with_subtype": "sentinel"
             }
@@ -120,7 +120,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hekau",
-      "text": "When you summon a Sentinel ally, Foresee 1.",
+      "text": "When you summon a Sentinel ally, Foresee 1. Every 5th Foresee is a riddle they fail: the enemy discards a card and your Sentinels get +1|+1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -136,6 +136,46 @@
               "subtype": "sentinel"
             }
           ]
+        },
+        {
+          "trigger": "foreseen",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hekau_fail",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "discard",
+              "amount": 1,
+              "side": "enemy",
+              "pick": "random"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "sentinel"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "hekau_fail",
+                "every": 5
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -145,7 +185,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hekau",
-      "text": "Hekau carries Sphinx Circlet (+1|+2, SpellShield). When you Foresee, deal 1 to the weakest enemy.",
+      "text": "Hekau carries Sphinx Circlet (+2|+3, SpellShield). When you Foresee, deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "foreseen",
@@ -153,7 +193,7 @@
             {
               "op": "damage",
               "target": "weakest_enemy",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -165,7 +205,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hekau",
-      "text": "Round Start: Foresee 2. When you have Foreseen 15 times, you win.",
+      "text": "Round Start: Foresee 2. When you have Foreseen 12 times, you win.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -188,7 +228,7 @@
             {
               "type": "counter_at_least",
               "counter": "foresees",
-              "value": 15
+              "value": 12
             }
           ]
         }
@@ -200,7 +240,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ourin",
-      "text": "Game Start: Add 2 struck hours toward my level-up. Round Start: Give your strongest other ally 2 Sandglass.",
+      "text": "Game Start: Add 2 struck hours toward my level-up. Round Start: Give your strongest other ally 2 Sandglass. When a glass runs out, turn it for yourself: heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -232,6 +272,27 @@
               "right": 2
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "hours",
+                "every": 1
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -241,7 +302,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ourin",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Watcher of the Hours, or grant your Watcher of the Hours on the board +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Watcher of the Hours, or grant your Watcher of the Hours on the board +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -258,8 +319,8 @@
             {
               "op": "summon",
               "card": "beyond:hour_watcher",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -271,7 +332,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ourin",
-      "text": "Round Start: Your allies with Sandglass get +1|+1 and 1 more Sandglass.",
+      "text": "Round Start: Your allies with Sandglass get +2|+2 and 1 more Sandglass.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -279,8 +340,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent",
               "with_keyword": "beyond:sandglass"
             },
@@ -301,7 +362,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ourin",
-      "text": "When an ally with Sandglass attacks, deal 1 to the enemy Nexus.",
+      "text": "When an ally with Sandglass attacks, deal 2 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -309,7 +370,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -327,7 +388,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ourin",
-      "text": "Ourin carries Gilded Hourglass (+1|+1, Quick Attack). When an ally with Sandglass attacks, grant it +1|+1 this round.",
+      "text": "Ourin carries Gilded Hourglass (+2|+2, Quick Attack). When an ally with Sandglass attacks, grant it +2|+2 this round.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -335,8 +396,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "round"
             }
           ],
@@ -355,7 +416,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ourin",
-      "text": "Round Start: Give every ally 1 Sandglass. Round End: Deal 1 to the enemy Nexus for every 3 hours struck.",
+      "text": "Round Start: Give every ally 1 Sandglass. Round End: Deal 1 to the enemy Nexus for every 3 hours struck. With 9 struck, time runs out: also deal 3 to all enemies.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -391,6 +452,31 @@
               "value": 3
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "hours",
+              "value": 9
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -400,7 +486,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_abaket",
-      "text": "Game Start: Add 2 Pounces toward my level-up. Round Start: Grant your weakest and strongest allies Pounce.",
+      "text": "Game Start: Add 2 Pounces toward my level-up. Round Start: Grant your weakest and strongest allies Pounce. Kittens learn fast: an ally with 3 or less Power gets +1|+1 when it attacks.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -428,6 +514,29 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "power",
+                "of": "event_unit"
+              },
+              "op": "<=",
+              "right": 3
+            }
+          ]
         }
       ]
     },
@@ -437,7 +546,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_abaket",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Nine Lives, or your Nine Lives in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Nine Lives, or your Nine Lives in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -454,7 +563,7 @@
             {
               "op": "create",
               "card": "beyond:nine_lives",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -466,7 +575,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_abaket",
-      "text": "Round Start: Your Beast allies get +1|+0 and Quick Attack this round.",
+      "text": "Round Start: Your Beast allies get +2|+0 and Quick Attack this round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -474,7 +583,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round",
               "with_subtype": "beast"
@@ -496,7 +605,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_abaket",
-      "text": "When an ally with Pounce attacks, deal 1 more to the weakest enemy.",
+      "text": "When an ally with Pounce attacks, deal 2 more to the weakest enemy.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -504,7 +613,7 @@
             {
               "op": "damage",
               "target": "weakest_enemy",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -522,7 +631,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_abaket",
-      "text": "Abaket carries Golden Collar (+1|+1, Elusive). Your Beast allies have Pounce.",
+      "text": "Abaket carries Golden Collar (+2|+2, Elusive). Your Beast allies have Pounce.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -544,7 +653,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_abaket",
-      "text": "When an ally with Pounce attacks, grant your allies +1|+0 this round and deal 1 to the enemy Nexus.",
+      "text": "When an ally with Pounce attacks, grant your allies +2|+0 this round and deal 2 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -552,14 +661,14 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round"
             },
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [

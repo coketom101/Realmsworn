@@ -77,7 +77,48 @@ static func items(game, p) -> Array:
 	# numbers already moving first (stable: each champion's own order otherwise)
 	var moving = out.filter(func(it): return it["value"] != 0)
 	moving.append_array(out.filter(func(it): return it["value"] == 0))
-	return moving.slice(0, MAX_ITEMS)
+	# star power meters fill the places left, and always get one: the meter nearest to going off
+	var bars = meters(game, p).filter(func(it): return not shown.has(it["counter"]))
+	if bars.is_empty():
+		return moving.slice(0, MAX_ITEMS)
+	var list = moving.slice(0, MAX_ITEMS - 1)
+	list.append_array(bars.slice(0, MAX_ITEMS - list.size()))
+	return list
+
+# The meters of the star powers you hold ("every 5th equip ...", tools/star_dynamic): how far each is on its way,
+# "Masterwork 3/5", the ones nearest to going off first.
+static func meters(game, p) -> Array:
+	var out = []
+	var seen = {}
+	for id in game.players[p].get("powers", []):
+		var src = game.db.ability_source(str(id).get_slice("#", 0))
+		if src == null or not ["star_power", "bonus_star"].has(str(src.get("kind", ""))):
+			continue
+		for a in src.get("abilities", []):
+			if str(a.get("trigger", "")) != "counter_added":
+				continue
+			for c in a.get("conditions", []):
+				var left = c.get("left") if typeof(c) == TYPE_DICTIONARY else null
+				if typeof(left) != TYPE_DICTIONARY or typeof(left.get("counter_steps")) != TYPE_STRING or seen.has(left["counter_steps"]):
+					continue
+				var name = left["counter_steps"]
+				var goal = int(left.get("every", 1)) if typeof(left.get("every", 1)) != TYPE_DICTIONARY else 1
+				if goal < 2 or _skip(name):
+					continue
+				seen[name] = true
+				var v = posmod(int(game.players[p]["counters"].get(name, 0)), goal)
+				out.append({"text": "%s %d/%d" % [_short(name, _owner(src)), v, goal], "counter": name, "value": v, "goal": goal})
+	var order = range(out.size())
+	order.sort_custom(func(a, b):
+		var x = out[a]["goal"] - out[a]["value"]
+		var y = out[b]["goal"] - out[b]["value"]
+		return x < y if x != y else a < b)
+	return order.map(func(i): return out[i])
+
+# The word a meter's counter starts with and the screen leaves out ("orla_masterwork" reads "Masterwork").
+static func _owner(src) -> String:
+	return "bonus" if src.get("kind", "") == "bonus_star" else str(src.get("champion", "")).get_slice("champ_", 1)
+
 
 static func _cards_of(game, p) -> Array:
 	var pl = game.players[p]

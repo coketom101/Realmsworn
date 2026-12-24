@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_hollis",
-      "text": "Game Start: Create 2 Waymarker Stones in hand and add 1 Cornerstone. When you play a landmark, heal your Nexus 1 and draw 1 (draw once a round).",
+      "text": "Game Start: Create 2 Waymarker Stones in hand and add 1 Cornerstone. When you play a landmark, heal your Nexus 2 and draw 1 (draw once a round).",
       "abilities": [
         {
           "trigger": "game_start",
@@ -30,7 +30,7 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -66,7 +66,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_hollis",
-      "text": "When your landmark is destroyed, grant all allies +1|+1. The first time each round, also draw 1.",
+      "text": "When your landmark is destroyed, grant all allies +2|+2. The first time each round, also draw 1.",
       "abilities": [
         {
           "trigger": "landmark_destroyed",
@@ -74,8 +74,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -100,7 +100,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_hollis",
-      "text": "Round Start: Refill 1 mana for each landmark you have. When you have played 5 landmarks in a battle, the city is built: you win.",
+      "text": "Round Start: Refill 1 mana for each landmark you have. When you have played 4 landmarks in a battle, the city is built: you win.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -155,7 +155,7 @@
             {
               "type": "counter_at_least",
               "counter": "city_stones",
-              "value": 5
+              "value": 4
             }
           ]
         }
@@ -167,7 +167,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_vesna",
-      "text": "Game Start: Add 2 discards toward my level-up and create a Burn the Notes. When you discard a card, deal 1 to the weakest enemy and the enemy Nexus.",
+      "text": "Game Start: Add 3 discards toward my level-up and create a Burn the Notes. When you discard a card, deal 2 to the weakest enemy and the enemy Nexus.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -175,7 +175,7 @@
             {
               "op": "add_counter",
               "counter": "cards_discarded",
-              "amount": 2
+              "amount": 3
             },
             {
               "op": "create",
@@ -189,12 +189,12 @@
             {
               "op": "damage",
               "target": "weakest_enemy",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -206,7 +206,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_vesna",
-      "text": "When you discard a spell, deal 1 to all enemies.",
+      "text": "When you discard a spell, deal 2 to all enemies.",
       "abilities": [
         {
           "trigger": "card_discarded",
@@ -214,7 +214,7 @@
             {
               "op": "damage",
               "target": "all_enemies",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -230,7 +230,9 @@
       "id": "base:star_vesna_6",
       "name": "Bonfire of Pages",
       "rarity": "legendary",
-      "text": "When you discard a card, deal damage equal to its cost (at least 1) to the strongest enemy.",
+      "kind": "star_power",
+      "champion": "base:champ_vesna",
+      "text": "When you discard a card, deal damage equal to its cost (at least 1) to the strongest enemy. What burns feeds the fire: grant your champions +1|+0.",
       "abilities": [
         {
           "trigger": "card_discarded",
@@ -248,10 +250,20 @@
               }
             }
           ]
+        },
+        {
+          "trigger": "card_discarded",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "base:champ_vesna"
+      ]
     },
     {
       "id": "base:star_caius_1",
@@ -259,7 +271,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_caius",
-      "text": "Game Start: Add 2 Refractions and create 2 Glint Darts in hand. When you cast a spell, deal 1 to the weakest enemy.",
+      "text": "Game Start: Add 2 Refractions and create 2 Glint Darts in hand. When you cast a spell, deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -282,7 +294,7 @@
             {
               "op": "damage",
               "target": "weakest_enemy",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -294,7 +306,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_caius",
-      "text": "When you cast a spell that costs 3 or more, deal 2 to all enemies.",
+      "text": "When you cast a spell that costs 3 or more, deal 3 to all enemies.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -302,7 +314,7 @@
             {
               "op": "damage",
               "target": "all_enemies",
-              "amount": 2
+              "amount": 3
             }
           ],
           "conditions": [
@@ -324,7 +336,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_caius",
-      "text": "When you cast a spell, deal damage to the enemy Nexus equal to the spells you have cast this round.",
+      "text": "When you cast a spell, deal damage to the enemy Nexus equal to the spells you have cast this round. The third spell each round also hits every enemy for 3.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -359,6 +371,26 @@
               }
             }
           ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast_round"
+              },
+              "op": "==",
+              "right": 3
+            }
+          ]
         }
       ]
     },
@@ -368,7 +400,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_tibbet",
-      "text": "Game Start: Summon 2 Thistlings and add 2 Thistlings called toward my level-up. When you summon a Thistling, grant it +1|+0 and your other Thistlings +0|+1.",
+      "text": "Game Start: Summon 2 Thistlings and add 2 Thistlings called toward my level-up. When you summon a Thistling, grant it +2|+0 and your other Thistlings +0|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -391,7 +423,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             },
@@ -399,7 +431,7 @@
               "op": "buff",
               "target": "other_allies",
               "power": 0,
-              "health": 1,
+              "health": 2,
               "duration": "permanent",
               "with_subtype": "thistling"
             }
@@ -419,7 +451,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_tibbet",
-      "text": "When a Thistling dies, grant your Thistlings +1|+1.",
+      "text": "When a Thistling dies, grant your Thistlings +2|+2.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -427,8 +459,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent",
               "with_subtype": "thistling"
             }
@@ -448,7 +480,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_tibbet",
-      "text": "When you summon a Thistling, it copies the Power, Health and keywords of your strongest Thistling.",
+      "text": "When you summon a Thistling, it copies the Power, Health and keywords of your strongest Thistling. With 6 allies the hedge closes: Round Start: your Thistlings are Elusive this round.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -463,6 +495,28 @@
             {
               "type": "event_card_subtype",
               "subtype": "thistling"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "elusive",
+              "duration": "round",
+              "with_subtype": "thistling"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 6
             }
           ]
         }

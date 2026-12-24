@@ -198,6 +198,8 @@ static func step_text(g, a) -> String:
 			var name = str(opt)
 			if typeof(opt) == TYPE_STRING and g.db.materialize(opt):
 				name = str(g.card(opt)["name"])
+			if not g.choices.is_empty() and g.choices[0].get("kind", "") == "mode":
+				name = name.get_slice(":", 0)
 			return "Choose " + name
 		"move":
 			return "Use your champion's Signature Move"

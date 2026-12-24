@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_thyra",
-      "text": "Game Start: Add 6 Meltwater and create a Glacier Tomb in hand. Round Start: Melt 1 and Frostbite the weakest enemy.",
+      "text": "Game Start: Add 6 Meltwater and create a Glacier Tomb in hand. Round Start: Melt 1 and Frostbite the weakest enemy. At 12 Meltwater the floes move: deal 1 to all enemies each Round Start.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -43,6 +43,31 @@
               "target": "weakest_enemy"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "meltwater",
+              "value": 12
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -52,7 +77,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_thyra",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Thaw Song, or your Thaw Song in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Thaw Song, or your Thaw Song in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -69,7 +94,7 @@
             {
               "op": "create",
               "card": "expansion1:thaw_song",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -81,7 +106,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_thyra",
-      "text": "When you Frostbite an enemy: Bury 1 card from the bottom of the enemy deck and grant your Thaw allies +0|+1.",
+      "text": "When you Frostbite an enemy: Bury 1 card from the bottom of the enemy deck and grant your Thaw allies +0|+2.",
       "abilities": [
         {
           "trigger": "enemy_frostbitten",
@@ -96,7 +121,7 @@
               "op": "buff",
               "target": "all_allies",
               "power": 0,
-              "health": 1,
+              "health": 2,
               "duration": "permanent",
               "with_keyword": "expansion1:thaw"
             }
@@ -110,7 +135,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_thyra",
-      "text": "Game Start: Your Glacier Tombs cost 3 less, in hand and deck. When you summon an ally with Thaw, it loses 1 Thaw.",
+      "text": "Game Start: Your Glacier Tombs cost 3 less, in hand and deck. When you summon an ally with Thaw, it loses 1 Thaw. When a countdown of yours ends, what wakes is well rested: your strongest ally gets +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -140,6 +165,18 @@
               "keyword": "expansion1:thaw"
             }
           ]
+        },
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -149,7 +186,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_thyra",
-      "text": "Thyra carries Hoarfrost Circlet (+1|+2, Tough). When you summon an ally with Thaw, Frostbite the weakest enemy.",
+      "text": "Thyra carries Hoarfrost Circlet (+2|+3, Tough). When you summon an ally with Thaw, Frostbite the weakest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -174,7 +211,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_thyra",
-      "text": "Game Start: Raise Hrimgard on your board. Round End: Bury the bottom card of the enemy deck.",
+      "text": "Game Start: Raise Hrimgard on your board. Round End: Bury the bottom card of the enemy deck. Every 5th Frostbite, he takes a step: Stun the strongest enemy and deal 4 to it.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -193,6 +230,41 @@
               "amount": 1,
               "side": "enemy",
               "bottom": true
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_frostbitten",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "thyra_step",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 4
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "thyra_step",
+                "every": 5
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

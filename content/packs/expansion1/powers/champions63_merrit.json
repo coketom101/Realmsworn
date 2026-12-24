@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_merrit",
-      "text": "Game Start: Create a Sleepy Owlet in hand. Merrit counts 1 waking toward his level-up.",
+      "text": "Game Start: Create a Sleepy Owlet in hand. Merrit counts 1 waking toward his level-up. When Kindred wake, they yawn and stretch: the new one gets +1|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -22,6 +22,18 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "ally_coalesces",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -31,7 +43,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_merrit",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Nesting Hare, or your Nesting Hare in hand gets +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Nesting Hare, or your Nesting Hare in hand gets +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -48,8 +60,8 @@
             {
               "op": "create",
               "card": "expansion1:nesting_hare",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -61,7 +73,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_merrit",
-      "text": "When Kindred wake: Create a Pine Kit in hand and grant your Kindred +1|+0.",
+      "text": "When Kindred wake: Create a Pine Kit in hand and grant your Kindred +2|+0.",
       "abilities": [
         {
           "trigger": "ally_coalesces",
@@ -73,7 +85,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent",
               "with_keyword": "expansion1:kindred"
@@ -88,7 +100,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_merrit",
-      "text": "Round Start: Grant your Kindred Everywhere +1|+1.",
+      "text": "Round Start: Grant your Kindred Everywhere +2|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -96,8 +108,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent",
               "with_keyword": "expansion1:kindred",
               "everywhere": true
@@ -112,7 +124,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_merrit",
-      "text": "Merrit carries Twinwood Crook (+2|+2, Regeneration). When Kindred wake: Grant your other allies +1|+0.",
+      "text": "Merrit carries Twinwood Crook (+3|+3, Regeneration). When Kindred wake: Grant your other allies +2|+0.",
       "abilities": [
         {
           "trigger": "ally_coalesces",
@@ -120,7 +132,7 @@
             {
               "op": "buff",
               "target": "other_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -134,7 +146,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_merrit",
-      "text": "Round Start: Summon a Waking Stag. Your Kindred wake with Overwhelm.",
+      "text": "Round Start: Summon a Waking Stag. Your Kindred wake with Overwhelm. Every 3rd waking calls the forest: grant all allies +3|+3.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -153,6 +165,39 @@
               "target": "event_unit",
               "keyword": "overwhelm",
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_coalesces",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "merrit_forest",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 3,
+              "health": 3,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "merrit_forest",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

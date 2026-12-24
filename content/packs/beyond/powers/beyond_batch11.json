@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ayame",
-      "text": "Game Start: Add 2 Detentions toward my level-up. Round Start: Give the strongest and the weakest enemy Detention.",
+      "text": "Game Start: Add 2 Detentions toward my level-up. Round Start: Give the strongest and the weakest enemy Detention. Order is restful: Round End: heal your Nexus 1 for every 2 Detentions given (up to 4).",
       "abilities": [
         {
           "trigger": "game_start",
@@ -50,6 +50,35 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": {
+                "min": [
+                  {
+                    "div": [
+                      {
+                        "counter": "detentions"
+                      },
+                      2
+                    ]
+                  },
+                  4
+                ]
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "detentions",
+              "value": 2
+            }
+          ]
         }
       ]
     },
@@ -59,7 +88,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ayame",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Hall Monitor, or your Hall Monitor in hand gets +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Hall Monitor, or your Hall Monitor in hand gets +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -76,8 +105,8 @@
             {
               "op": "create",
               "card": "beyond:hall_monitor",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -89,7 +118,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ayame",
-      "text": "Round End: Give every enemy with 1 Power or less Detention.",
+      "text": "Round End: Give every enemy with 1 Power or less Detention. Every 6th Detention becomes an expulsion: Obliterate the weakest enemy.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -117,6 +146,34 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "obliterate",
+              "target": "weakest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "detentions",
+                "every": 6
+              },
+              "op": ">=",
+              "right": 1
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -126,7 +183,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ayame",
-      "text": "When an enemy is Stunned, it takes 2 damage.",
+      "text": "When an enemy is Stunned, it takes 2 damage. It writes lines, too: -1|-0 for good.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -139,6 +196,28 @@
               "on": "enemies"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "stunned_enemies",
+              "power": -1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -148,7 +227,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ayame",
-      "text": "Ayame carries Prefect's Armband (+1|+1, SpellShield). When you summon a Student ally, give a random enemy Detention.",
+      "text": "Ayame carries Prefect's Armband (+2|+2, SpellShield). When you summon a Student ally, give a random enemy Detention.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -188,7 +267,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ayame",
-      "text": "Round End: Every Stunned enemy gets Detention again and takes 1 damage.",
+      "text": "Round End: Every Stunned enemy gets Detention again and takes 2 damage.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -202,7 +281,7 @@
             {
               "op": "damage",
               "target": "stunned_enemies",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -214,7 +293,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kyo",
-      "text": "Game Start: Add 2 Psi surges toward my level-up. Round Start: The strongest enemy gets -2|-0 and the weakest -1|-0 this round.",
+      "text": "Game Start: Add 3 Psi surges toward my level-up. Round Start: The strongest enemy gets -2|-0 and the weakest -1|-0 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -222,7 +301,7 @@
             {
               "op": "add_counter",
               "counter": "psi",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -253,7 +332,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kyo",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Mind over Matter, or your Mind over Matter in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Mind over Matter, or your Mind over Matter in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -270,7 +349,7 @@
             {
               "op": "create",
               "card": "beyond:mind_over_matter",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -282,7 +361,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kyo",
-      "text": "Round Start: Stun every enemy with 1 Power or less.",
+      "text": "Round Start: Stun every enemy with 1 Power or less. With 8 Psi used, stun those with 3 Power or less.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -308,6 +387,31 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "all_enemies",
+              "max_power": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "psi",
+              "value": 8
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -317,7 +421,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kyo",
-      "text": "When you summon an ally with Psi, the strongest enemy also gets -1|-0 for good.",
+      "text": "When you summon an ally with Psi, the strongest enemy also gets -1|-0 for good. Every 5th Psi turns the thought around: your allies get +2|+0.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -336,6 +440,29 @@
               "keyword": "beyond:psi"
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "psi",
+                "every": 5
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -345,7 +472,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kyo",
-      "text": "Kyo carries Focus Headband (+1|+1, Elusive). When you summon a Student ally, the strongest enemy gets -1|-0 this round.",
+      "text": "Kyo carries Focus Headband (+2|+2, Elusive). When you summon a Student ally, the strongest enemy gets -1|-0 this round.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -373,7 +500,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kyo",
-      "text": "When you summon an ally with Psi, Stun the strongest enemy and deal 2 to it.",
+      "text": "When you summon an ally with Psi, Stun the strongest enemy and deal 3 to it.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -385,7 +512,7 @@
             {
               "op": "damage",
               "target": "strongest_enemy",
-              "amount": 2
+              "amount": 3
             }
           ],
           "conditions": [
@@ -411,7 +538,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_reiko",
-      "text": "Game Start: Add 3 Council votes toward my level-up. When you summon a Council ally, grant your champions +1|+1.",
+      "text": "Game Start: Add 4 Council votes toward my level-up. When you summon a Council ally, grant your champions +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -419,7 +546,7 @@
             {
               "op": "add_counter",
               "counter": "votes",
-              "amount": 3
+              "amount": 4
             }
           ]
         },
@@ -429,8 +556,8 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -449,7 +576,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_reiko",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Council Secretary, or your Council Secretary in hand gets +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Council Secretary, or your Council Secretary in hand gets +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -466,8 +593,8 @@
             {
               "op": "create",
               "card": "beyond:council_secretary",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -479,7 +606,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_reiko",
-      "text": "Round End: Grant your Council allies Everywhere +0|+2.",
+      "text": "Round End: Grant your Council allies Everywhere +0|+3.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -488,7 +615,7 @@
               "op": "buff",
               "target": "all_allies",
               "power": 0,
-              "health": 2,
+              "health": 3,
               "duration": "permanent",
               "with_keyword": "beyond:council",
               "everywhere": true
@@ -508,7 +635,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_reiko",
-      "text": "Every ally you summon joins the Council.",
+      "text": "Every ally you summon joins the Council. Every 6th vote, table a motion.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -520,6 +647,53 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "draw",
+                    "amount": 1
+                  },
+                  {
+                    "op": "refill_mana",
+                    "amount": 2
+                  }
+                ],
+                [
+                  {
+                    "op": "stun",
+                    "target": "all_enemies"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "all_allies",
+                    "power": 2,
+                    "health": 1,
+                    "duration": "permanent"
+                  }
+                ]
+              ],
+              "labels": "Budget: Draw 1 and refill 2 mana.\nDiscipline: Stun all enemies.\nFestival: Grant all allies +2|+1."
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "votes",
+                "every": 6
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -529,7 +703,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_reiko",
-      "text": "Reiko carries President's Gavel (+1|+1, SpellShield). Round Start: Your Council allies get +1|+0 this round.",
+      "text": "Reiko carries President's Gavel (+2|+2, SpellShield). Round Start: Your Council allies get +2|+0 this round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -537,7 +711,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round",
               "with_keyword": "beyond:council"
@@ -552,7 +726,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_reiko",
-      "text": "Round Start: Grant your Council allies Everywhere +1|+1. When your Council allies have grown 25 times, you win.",
+      "text": "Round Start: Grant your Council allies Everywhere +2|+2. When your Council allies have grown 25 times, you win.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -560,8 +734,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent",
               "with_keyword": "beyond:council",
               "everywhere": true

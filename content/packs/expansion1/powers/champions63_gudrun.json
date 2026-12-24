@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_gudrun",
-      "text": "Game Start: Guard the enemy Nexus with 4. Round Start: Batter 2. When an ally strikes the enemy Nexus: Batter 1.",
+      "text": "Game Start: Guard the enemy Nexus with 4. Round Start: Batter 2. When an ally strikes the enemy Nexus: Batter 1. At 4 hits on the enemy Nexus, batter harder: 2 more each Round Start.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -35,6 +35,22 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "batter",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "nexus_strikes",
+              "value": 4
+            }
+          ]
         }
       ]
     },
@@ -44,7 +60,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_gudrun",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Loose Brick, or your Loose Brick in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Loose Brick, or your Loose Brick in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -61,7 +77,7 @@
             {
               "op": "create",
               "card": "expansion1:loose_brick",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -73,7 +89,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_gudrun",
-      "text": "Guard broken: Grant your champions +3|+3 and your strongest ally +4|+0.",
+      "text": "Guard broken: Grant your champions +4|+4 and your strongest ally +5|+0.",
       "abilities": [
         {
           "trigger": "guard_broken",
@@ -81,14 +97,14 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 3,
-              "health": 3,
+              "power": 4,
+              "health": 4,
               "duration": "permanent"
             },
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 4,
+              "power": 5,
               "health": 0,
               "duration": "permanent"
             }
@@ -102,7 +118,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_gudrun",
-      "text": "Round Start: If you've broken a guard, heal your Nexus 6 and grant all allies +2|+3.",
+      "text": "Round Start: If you've broken a guard, heal your Nexus 8 and grant all allies +3|+4.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -110,7 +126,7 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 6,
+              "amount": 8,
               "conditions": [
                 {
                   "type": "compare",
@@ -125,8 +141,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 2,
-              "health": 3,
+              "power": 3,
+              "health": 4,
               "duration": "permanent",
               "conditions": [
                 {
@@ -149,7 +165,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_gudrun",
-      "text": "Gudrun carries Gate-Iron Pauldrons (+3|+3, Tough). When your champion attacks: Batter 2 and grant it +2|+2.",
+      "text": "Gudrun carries Gate-Iron Pauldrons (+4|+4, Tough). When your champion attacks: Batter 2 and grant it +3|+3.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -161,8 +177,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 2,
+              "power": 3,
+              "health": 3,
               "duration": "permanent"
             }
           ],
@@ -180,7 +196,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_gudrun",
-      "text": "Guard broken: Stun all enemies and steal 2 powers. If there are none, draw 2 and gain 2 mana gems.",
+      "text": "Guard broken: Stun all enemies and steal 2 powers. If there are none, draw 2 and gain 2 mana gems. The door makes a fine shield: grant all allies +2|+2 and Barrier.",
       "abilities": [
         {
           "trigger": "guard_broken",
@@ -202,6 +218,24 @@
                   "amount": 2
                 }
               ]
+            }
+          ]
+        },
+        {
+          "trigger": "guard_broken",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "barrier",
+              "duration": "permanent"
             }
           ]
         }

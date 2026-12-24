@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ivo",
-      "text": "Game Start: Create a Gauge Check in hand. Ivo counts 1 Surge toward his level-up.",
+      "text": "Game Start: Create a Gauge Check in hand. Ivo counts 1 Surge toward his level-up. When you play a Surged card, bank the steam: gain 1 spell mana.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -22,6 +22,20 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "gain_spell_mana",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "surged"
+            }
+          ]
         }
       ]
     },
@@ -31,7 +45,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ivo",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Steam Recruit, or your Steam Recruit in hand gets +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Steam Recruit, or your Steam Recruit in hand gets +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -48,8 +62,8 @@
             {
               "op": "create",
               "card": "expansion1:steam_recruit",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -61,7 +75,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ivo",
-      "text": "When you play a Surged card: Grant your strongest ally +2|+1.",
+      "text": "When you play a Surged card: Grant your strongest ally +3|+2.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -69,8 +83,8 @@
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 2,
-              "health": 1,
+              "power": 3,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -88,7 +102,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ivo",
-      "text": "Round Start: If you have 6 or more mana gems, spill over 4.",
+      "text": "Round Start: If you have 5 or more mana gems, spill over 4.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -103,7 +117,7 @@
                     "count": "gems"
                   },
                   "op": ">=",
-                  "right": 6
+                  "right": 5
                 }
               ]
             }
@@ -117,7 +131,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ivo",
-      "text": "Ivo carries Brass Boiler Heart (+2|+2, Overwhelm). When you play a Surged card: Grant your champions +1|+1.",
+      "text": "Ivo carries Brass Boiler Heart (+3|+3, Overwhelm). When you play a Surged card: Grant your champions +2|+2.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -125,8 +139,8 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -144,7 +158,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ivo",
-      "text": "When you play a Surged card: Spill over 5.",
+      "text": "When you play a Surged card: Spill over 5. Every 3rd Surge blows a valve: deal 3 to all enemies.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -157,6 +171,42 @@
           "conditions": [
             {
               "type": "surged"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ivo_valve",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "surged"
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "ivo_valve",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

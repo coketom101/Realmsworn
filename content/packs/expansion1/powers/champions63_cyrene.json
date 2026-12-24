@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_cyrene",
-      "text": "Game Start: Create an Unweave in hand. Cyrene counts 1 Unweave toward her level-up.",
+      "text": "Game Start: Create an Unweave in hand. Cyrene counts 1 Unweave toward her level-up. When you cast your first spell each round, the weakest enemy gets -1|-1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -22,6 +22,36 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_enemy",
+              "power": -1,
+              "health": -1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast_round"
+              },
+              "op": "==",
+              "right": 1
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -31,7 +61,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_cyrene",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Court Scribe, or your Court Scribe in hand gets +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Court Scribe, or your Court Scribe in hand gets +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -48,8 +78,8 @@
             {
               "op": "create",
               "card": "expansion1:court_scribe",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -61,7 +91,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_cyrene",
-      "text": "When you cast a spell: Grant your champions +1|+0 and deal 1 to the weakest enemy.",
+      "text": "When you cast a spell: Grant your champions +2|+0 and deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -69,14 +99,14 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             },
             {
               "op": "damage",
               "target": "weakest_enemy",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -88,7 +118,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_cyrene",
-      "text": "Round Start: Silence the strongest enemy. It counts as an Unweave.",
+      "text": "Round Start: Silence the strongest enemy. It counts as an Unweave. Every 3rd ruling is binding: that enemy is Stunned and gets -2|-2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -103,6 +133,53 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "cyrene_ruling",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "buff",
+              "target": "strongest_enemy",
+              "power": -2,
+              "health": -2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "cyrene_ruling",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -112,7 +189,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_cyrene",
-      "text": "Cyrene carries Silver Quill of Judgement (+2|+2, SpellShield). When you cast a spell: Grant your other allies +0|+1.",
+      "text": "Cyrene carries Silver Quill of Judgement (+3|+3, SpellShield). When you cast a spell: Grant your other allies +0|+2.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -121,7 +198,7 @@
               "op": "buff",
               "target": "other_allies",
               "power": 0,
-              "health": 1,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -134,7 +211,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_cyrene",
-      "text": "Round Start: Unweave and Silence all enemies.",
+      "text": "Round Start: Unweave and Silence all enemies. Then sentence them: deal 1 to all enemies for every 3 spells you cast this battle (up to 4).",
       "abilities": [
         {
           "trigger": "round_start",
@@ -145,6 +222,43 @@
             {
               "op": "silence",
               "target": "all_enemies"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": {
+                "min": [
+                  {
+                    "div": [
+                      {
+                        "counter": "spells_cast"
+                      },
+                      3
+                    ]
+                  },
+                  4
+                ]
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "spells_cast",
+              "value": 3
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

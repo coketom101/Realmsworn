@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_gilda",
-      "text": "Game Start: Add 2 Hones toward my level-up. When you summon a Soldier ally, Outfit it with a rare item.",
+      "text": "Game Start: Add 3 Hones toward my level-up. When you summon a Soldier ally, Outfit it with a rare item.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "hones",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -41,7 +41,9 @@
       "id": "expansion1:star_gilda_2",
       "name": "Oiled Edges",
       "rarity": "legendary",
-      "text": "Game Start: Gain 1 mana gem. When an item on an ally is Honed, heal that ally 2.",
+      "kind": "star_power",
+      "champion": "expansion1:champ_gilda",
+      "text": "Game Start: Gain 1 mana gem. When an item on an ally is Honed, heal that ally 2. It also gets +0|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -61,10 +63,20 @@
               "amount": 2
             }
           ]
+        },
+        {
+          "trigger": "ally_honed",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "expansion1:champ_gilda"
+      ]
     },
     {
       "id": "expansion1:star_gilda_3",
@@ -72,7 +84,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_gilda",
-      "text": "Round Start: Outfit your weakest ally with an epic item.",
+      "text": "Round Start: Outfit your weakest ally with an epic item. With 4 or more allies, business is good: gain 1 adventure gold.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -81,6 +93,25 @@
               "op": "outfit",
               "target": "weakest_ally",
               "rarity": "epic"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "gain_gold",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 4
             }
           ]
         }
@@ -92,7 +123,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_gilda",
-      "text": "Round End: Hone every ally's items 1.",
+      "text": "Round End: Hone every ally's items 1. Every 6th Hone rings the anvil: grant all allies +1|+2.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -104,6 +135,39 @@
               "each": true
             }
           ]
+        },
+        {
+          "trigger": "ally_honed",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "gilda_anvil",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "gilda_anvil",
+                "every": 6
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -113,7 +177,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_gilda",
-      "text": "Gilda carries Master Rivet (+1|+1, Overwhelm). Your Soldier allies have Tough.",
+      "text": "Gilda carries Master Rivet (+2|+2, Overwhelm). Your Soldier allies have Tough.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -135,7 +199,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_gilda",
-      "text": "When an item is Honed to legendary, grant that ally +2|+2 and Overwhelm, then Hone every ally's items 1.",
+      "text": "When an item is Honed to legendary, grant that ally +3|+3 and Overwhelm, then Hone every ally's items 1.",
       "abilities": [
         {
           "trigger": "ally_honed",
@@ -143,8 +207,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 2,
+              "power": 3,
+              "health": 3,
               "duration": "permanent"
             },
             {
@@ -175,7 +239,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_peregrine",
-      "text": "Game Start: Gain 3 Luck and add 2 Fortune Threads toward my level-up. When you use a Talisman, grant your champions +1|+1.",
+      "text": "Game Start: Gain 3 Luck and add 2 Fortune Threads toward my level-up. When you use a Talisman, grant your champions +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -198,8 +262,8 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -212,7 +276,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_peregrine",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Talisman, or your Talisman in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Talisman, or your Talisman in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -229,7 +293,7 @@
             {
               "op": "create",
               "card": "expansion1:talisman",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -241,7 +305,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_peregrine",
-      "text": "Round Start: Roll a Talisman for one ally.",
+      "text": "Round Start: Roll a Talisman for one ally. Every 4th Talisman, make your own luck.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -249,6 +313,65 @@
             {
               "op": "talisman",
               "count": 1
+            }
+          ]
+        },
+        {
+          "trigger": "talisman_rolled",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "peregrine_luck",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "add_counter",
+                    "counter": "luck",
+                    "amount": 3
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "all_allies",
+                    "power": 1,
+                    "health": 3,
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "damage",
+                    "target": "strongest_enemy",
+                    "amount": 3
+                  },
+                  {
+                    "op": "stun",
+                    "target": "strongest_enemy"
+                  }
+                ]
+              ],
+              "labels": "Fortune: Gain 3 Luck.\nShelter: Grant all allies +1|+3.\nMischief: Deal 3 to the strongest enemy and Stun it."
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "peregrine_luck",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -260,7 +383,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_peregrine",
-      "text": "Every Talisman rolls twice and keeps the better result.",
+      "text": "Every Talisman rolls twice and keeps the better result. The ally it lands on gets +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -269,6 +392,18 @@
               "op": "add_counter",
               "counter": "talisman_rolls",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "talisman_rolled",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }
@@ -280,7 +415,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_peregrine",
-      "text": "Peregrine carries Lucky Thread (+1|+1, SpellShield). When a Talisman rolls epic or better, grant your allies +1|+1.",
+      "text": "Peregrine carries Lucky Thread (+2|+2, SpellShield). When a Talisman rolls epic or better, grant your allies +2|+2.",
       "abilities": [
         {
           "trigger": "talisman_rolled",
@@ -288,8 +423,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -308,7 +443,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_peregrine",
-      "text": "Every third Talisman rolls at least epic, and a legendary Talisman blesses every ally.",
+      "text": "Every third Talisman rolls at least epic, and a legendary Talisman blesses every ally. Round Start: Gain 1 Luck.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -321,6 +456,16 @@
             {
               "op": "add_counter",
               "counter": "talisman_legend_all",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "luck",
               "amount": 1
             }
           ]

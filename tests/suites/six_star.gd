@@ -85,10 +85,10 @@ func test_six_star_eternus_malachar_scaling():
 	m.players[0]["counters"]["enemy_cards_played_round"] = 3
 	m._fire_powers(0, "enemy_plays", {})
 	m._resolve_events()
-	check(m.players[1]["nexus"] == mn - 3, "Reign of Torment: the opponent's third card in a round drains 3")
+	check(m.players[1]["nexus"] == mn - 4, "Reign of Torment: the opponent's third card in a round drains 4")
 	m.draw_card(1)
 	m._resolve_events()
-	check(m.players[1]["nexus"] == mn - 4, "and each of their draws deals 1 to their Nexus")
+	check(m.players[1]["nexus"] == mn - 6, "and each of their draws deals 2 to their Nexus")
 	completed = true
 
 func _bundled(d, powers):

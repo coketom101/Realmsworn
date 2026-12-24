@@ -153,6 +153,10 @@
               {
                 "card": "expansion1:raiders_howl",
                 "item": "base:item_spark_rune"
+              },
+              {
+                "card": "expansion1:bloodied_axemaster",
+                "item": "base:item_swift_greaves"
               }
             ]
           }
@@ -170,9 +174,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "power_options": 1
+              "power_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -397,6 +402,10 @@
               {
                 "card": "expansion1:pitcallers_verdict",
                 "item": "base:item_spark_rune"
+              },
+              {
+                "card": "expansion1:arena_brute",
+                "item": "base:item_swift_greaves"
               }
             ]
           }
@@ -414,9 +423,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "power_options": 1
+              "power_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -641,6 +651,10 @@
               {
                 "card": "expansion1:skullbreakers_fury",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "expansion1:bonepit_titan",
+                "item": "base:item_ram_plating"
               }
             ]
           }
@@ -658,9 +672,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "shop_discount": 25
+              "shop_discount": 35,
+              "item_options": 1
             }
           }
         },
@@ -885,6 +900,10 @@
               {
                 "card": "expansion1:marshals_order",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "expansion1:close_ranks",
+                "item": "base:item_insight_rune"
               }
             ]
           }
@@ -902,9 +921,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "power_options": 1
+              "power_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -1129,6 +1149,10 @@
               {
                 "card": "expansion1:banner_of_the_dominion",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "expansion1:dominion_sergeant",
+                "item": "base:item_blood_bandage"
               }
             ]
           }
@@ -1146,9 +1170,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "power_options": 1
+              "power_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -1373,6 +1398,10 @@
               {
                 "card": "expansion1:call_the_debts",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "base:ninth_legion_colossus",
+                "item": "base:item_ram_plating"
               }
             ]
           }
@@ -1390,9 +1419,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "shop_discount": 25
+              "shop_discount": 35,
+              "item_options": 1
             }
           }
         },
@@ -1617,6 +1647,10 @@
               {
                 "card": "expansion1:sergeants_bellow",
                 "item": "base:item_spark_rune"
+              },
+              {
+                "card": "expansion1:shock_trooper",
+                "item": "base:item_swift_greaves"
               }
             ]
           }
@@ -1634,9 +1668,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "power_options": 1
+              "power_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -1861,6 +1896,10 @@
               {
                 "card": "expansion1:gorehelm_roar",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "expansion1:test_of_strength",
+                "item": "base:item_insight_rune"
               }
             ]
           }
@@ -1878,9 +1917,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "power_options": 1
+              "power_options": 1,
+              "shop_discount": 15
             }
           }
         },

@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tsubaki",
-      "text": "Game Start: Add 3 Foxfire toward my level-up. When an enemy with Foxfire dies, light 2 Foxfire on the strongest enemy.",
+      "text": "Game Start: Add 4 Foxfire toward my level-up. When an enemy with Foxfire dies, light 2 Foxfire on the strongest enemy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "foxfire_lit",
-              "amount": 3
+              "amount": 4
             }
           ]
         },
@@ -57,7 +57,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tsubaki",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Fox Kit, or grant your Fox Kit on the board +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Fox Kit, or grant your Fox Kit on the board +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -74,8 +74,8 @@
             {
               "op": "summon",
               "card": "beyond:fox_kit",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -87,7 +87,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tsubaki",
-      "text": "Round Start: Enemies with Foxfire get -1|-0 this round.",
+      "text": "Round Start: Enemies with Foxfire get -1|-0 this round. Every 3rd enemy to burn out, a tail grows: your Yokai get +2|+1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -101,6 +101,40 @@
               "with_keyword": "beyond:foxfire"
             }
           ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "tsubaki_tails",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "yokai"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "tsubaki_tails",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -110,7 +144,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tsubaki",
-      "text": "Round End: Every enemy with Foxfire gets 1 more, so it never goes out.",
+      "text": "Round End: Every enemy with Foxfire gets 1 more, so it never goes out. At 20 Foxfire lit, the night burns: deal 2 to all enemies.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -123,6 +157,31 @@
               "with_keyword": "beyond:foxfire"
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "foxfire_lit",
+              "value": 20
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -132,7 +191,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tsubaki",
-      "text": "Tsubaki carries Fox Mask (+1|+1, SpellShield). When you summon a Yokai ally, light 1 Foxfire on the strongest enemy.",
+      "text": "Tsubaki carries Fox Mask (+2|+2, SpellShield). When you summon a Yokai ally, light 1 Foxfire on the strongest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -172,7 +231,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tsubaki",
-      "text": "Each time you light Foxfire, light 1 more. When an enemy with Foxfire dies, deal 2 to the enemy Nexus.",
+      "text": "Each time you light Foxfire, light 1 more. When an enemy with Foxfire dies, deal 3 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -192,7 +251,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 2
+              "amount": 3
             }
           ],
           "conditions": [
@@ -210,7 +269,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hanae",
-      "text": "Game Start: Add 4 Serene rounds toward my level-up. Round End: If you didn't attack this round, heal your Nexus 3 and grant your strongest ally +1|+1.",
+      "text": "Game Start: Add 5 Serene rounds toward my level-up. Round End: If you didn't attack this round, heal your Nexus 4 and grant your strongest ally +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -218,7 +277,7 @@
             {
               "op": "add_counter",
               "counter": "serene",
-              "amount": 4
+              "amount": 5
             }
           ]
         },
@@ -228,13 +287,13 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 3
+              "amount": 4
             },
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -257,7 +316,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hanae",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Whisked Matcha, or your Whisked Matcha in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Whisked Matcha, or your Whisked Matcha in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -274,7 +333,7 @@
             {
               "op": "create",
               "card": "beyond:whisked_matcha",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -286,7 +345,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hanae",
-      "text": "Round End: Your allies with Serenity get +1|+1 Everywhere, or +2|+2 if you didn't attack this round.",
+      "text": "Round End: Your allies with Serenity get +1|+1 Everywhere, or +2|+2 if you didn't attack this round. Every 3rd calm round, breathe.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -325,6 +384,77 @@
               "right": 0
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hanae_breath",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "attacks_round"
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "heal",
+                    "target": "own_nexus",
+                    "amount": 6
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "all_allies",
+                    "keyword": "barrier",
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "buff",
+                    "target": "all_allies",
+                    "power": 0,
+                    "health": 2,
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "damage",
+                    "target": "all_enemies",
+                    "amount": 3
+                  }
+                ]
+              ],
+              "labels": "In: Heal your Nexus 6.\nHold: Grant all allies Barrier and +0|+2.\nOut: Deal 3 to all enemies."
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "hanae_breath",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -334,7 +464,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hanae",
-      "text": "When an ally with Serenity attacks, grant it +2|+0 this round.",
+      "text": "When an ally with Serenity attacks, grant it +3|+0 this round.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -342,7 +472,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
+              "power": 3,
               "health": 0,
               "duration": "round"
             }
@@ -362,7 +492,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hanae",
-      "text": "Hanae carries Tea Ceremony Fan (+0|+2, Tough). Your Samurai allies have Serenity.",
+      "text": "Hanae carries Tea Ceremony Fan (+1|+3, Tough). Your Samurai allies have Serenity.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -384,7 +514,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hanae",
-      "text": "Round End: If you didn't attack this round, deal 2 to all enemies and the enemy Nexus.",
+      "text": "Round End: If you didn't attack this round, deal 3 to all enemies and the enemy Nexus.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -392,12 +522,12 @@
             {
               "op": "damage",
               "target": "all_enemies",
-              "amount": 2
+              "amount": 3
             },
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 2
+              "amount": 3
             }
           ],
           "conditions": [
@@ -419,7 +549,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kenzo",
-      "text": "Game Start: Add 2 Prunes toward my level-up. Round Start: Grant your strongest other ally +2|+2, then deal 1 to it.",
+      "text": "Game Start: Add 3 Prunes toward my level-up. Round Start: Grant your strongest other ally +3|+3, then deal 1 to it.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -427,7 +557,7 @@
             {
               "op": "add_counter",
               "counter": "pruned",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -437,8 +567,8 @@
             {
               "op": "buff",
               "target": "strongest_other_ally",
-              "power": 2,
-              "health": 2,
+              "power": 3,
+              "health": 3,
               "duration": "permanent"
             },
             {
@@ -471,7 +601,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kenzo",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Careful Cut, or your Careful Cut in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Careful Cut, or your Careful Cut in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -488,7 +618,7 @@
             {
               "op": "create",
               "card": "beyond:careful_cut",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -500,7 +630,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kenzo",
-      "text": "When an ally with Regeneration attacks, Prune it: deal 1 to it, then grant it +2|+2.",
+      "text": "When an ally with Regeneration attacks, Prune it: deal 2 to it, then grant it +3|+3.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -508,13 +638,13 @@
             {
               "op": "damage",
               "target": "event_unit",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 2,
+              "power": 3,
+              "health": 3,
               "duration": "permanent"
             }
           ],
@@ -533,7 +663,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kenzo",
-      "text": "When you summon another ally, grant it +1|+2, then deal 1 to it.",
+      "text": "When you summon another ally, grant it +2|+3, then deal 2 to it.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -541,14 +671,14 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 2,
+              "power": 2,
+              "health": 3,
               "duration": "permanent"
             },
             {
               "op": "damage",
               "target": "event_unit",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "add_counter",
@@ -570,7 +700,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kenzo",
-      "text": "Kenzo carries Gardener's Gloves (+1|+2, Regeneration). When an ally survives damage, grant it +1|+0.",
+      "text": "Kenzo carries Gardener's Gloves (+2|+3, Regeneration). When an ally survives damage, grant it +2|+0.",
       "abilities": [
         {
           "trigger": "ally_survives_damage",
@@ -578,7 +708,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -592,7 +722,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kenzo",
-      "text": "Round Start: Grant all your allies +1|+2 and Regeneration, then deal 1 to each.",
+      "text": "Round Start: Grant all your allies +2|+3 and Regeneration, then deal 1 to each.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -600,8 +730,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 2,
+              "power": 2,
+              "health": 3,
               "duration": "permanent"
             },
             {

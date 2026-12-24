@@ -153,6 +153,10 @@
               {
                 "card": "expansion1:call_the_storm",
                 "item": "base:item_echo_rune"
+              },
+              {
+                "card": "expansion1:thunderclap",
+                "item": "base:item_echo_rune"
               }
             ]
           }
@@ -170,9 +174,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "card_options": 1
+              "card_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -397,6 +402,10 @@
               {
                 "card": "expansion1:starwrights_thread",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "expansion1:star_chart",
+                "item": "base:item_thrift_rune"
               }
             ]
           }
@@ -414,9 +423,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "shop_discount": 25
+              "shop_discount": 35,
+              "item_options": 1
             }
           }
         },
@@ -641,6 +651,10 @@
               {
                 "card": "expansion1:mirror_rite",
                 "item": "base:item_echo_rune"
+              },
+              {
+                "card": "expansion1:returned_blow",
+                "item": "base:item_echo_rune"
               }
             ]
           }
@@ -658,9 +672,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "card_options": 1
+              "card_options": 1,
+              "shop_discount": 15
             }
           }
         },

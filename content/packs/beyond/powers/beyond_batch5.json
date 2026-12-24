@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_teremun",
-      "text": "Game Start: Add 2 Tithes toward my level-up. When you summon an ally, Tithe.",
+      "text": "Game Start: Add 3 Tithes toward my level-up. When you summon an ally, Tithe.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "tithed",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -37,7 +37,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_teremun",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Royal Decree, or your Royal Decree in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Royal Decree, or your Royal Decree in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -54,7 +54,7 @@
             {
               "op": "create",
               "card": "beyond:royal_decree",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -66,7 +66,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_teremun",
-      "text": "Round End: If the enemy holds 5 or more cards, drain 2 from the enemy Nexus and Tithe.",
+      "text": "Round End: If the enemy holds 5 or more cards, drain 3 from the enemy Nexus and Tithe.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -74,7 +74,7 @@
             {
               "op": "drain",
               "target": "enemy_nexus",
-              "amount": 2
+              "amount": 3
             },
             {
               "op": "tax",
@@ -106,7 +106,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_teremun",
-      "text": "When the enemy plays a card, Tithe.",
+      "text": "When the enemy plays a card, Tithe. Every 5th card they play fills the treasury: draw 1 and gain 1 adventure gold.",
       "abilities": [
         {
           "trigger": "enemy_plays",
@@ -115,6 +115,40 @@
               "op": "tax",
               "cards": "random_hand_card",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_plays",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "teremun_treasury",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "gain_gold",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "teremun_treasury",
+                "every": 5
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -126,7 +160,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_teremun",
-      "text": "Vizier carries Crook of Office (+1|+1, SpellShield). When the enemy plays a card that costs 5 or more, grant your allies +1|+1.",
+      "text": "Vizier carries Crook of Office (+2|+2, SpellShield). When the enemy plays a card that costs 5 or more, grant your allies +2|+2.",
       "abilities": [
         {
           "trigger": "enemy_plays",
@@ -134,8 +168,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -158,7 +192,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_teremun",
-      "text": "When an ally strikes the enemy Nexus, shatter an enemy mana gem and deal 1 more.",
+      "text": "When an ally strikes the enemy Nexus, shatter an enemy mana gem and deal 2 more.",
       "abilities": [
         {
           "trigger": "ally_strikes_nexus",
@@ -170,7 +204,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -182,7 +216,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nefrekka",
-      "text": "Game Start: Add 2 refused deaths toward my level-up. When an ally refuses to die, grant it +2|+3 and Tough.",
+      "text": "Game Start: Add 2 refused deaths toward my level-up. When an ally refuses to die, grant it +3|+4 and Tough.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -200,8 +234,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 3,
+              "power": 3,
+              "health": 4,
               "duration": "permanent"
             },
             {
@@ -220,7 +254,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nefrekka",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Linen Wrappings, or your Linen Wrappings in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Linen Wrappings, or your Linen Wrappings in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -237,7 +271,7 @@
             {
               "op": "create",
               "card": "beyond:linen_wrappings",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -249,7 +283,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nefrekka",
-      "text": "When an ally refuses to die, deal 2 to the enemy Nexus.",
+      "text": "When an ally refuses to die, deal 3 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "ally_refuses_death",
@@ -257,7 +291,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 2
+              "amount": 3
             }
           ]
         }
@@ -269,7 +303,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nefrekka",
-      "text": "When an ally refuses to die, heal it fully and grant your allies +1|+0.",
+      "text": "When an ally refuses to die, heal it fully and grant your allies +2|+0.",
       "abilities": [
         {
           "trigger": "ally_refuses_death",
@@ -282,7 +316,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -296,7 +330,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nefrekka",
-      "text": "Queen carries Golden Death Mask (+1|+1, SpellShield). Your Mummy allies have Deathless.",
+      "text": "Queen carries Golden Death Mask (+2|+2, SpellShield). Your Mummy allies have Deathless.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -318,7 +352,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nefrekka",
-      "text": "When an ally refuses to die, it gets +1|+1. Your champions get Deathless again.",
+      "text": "When an ally refuses to die, it gets +2|+2. Your champions get Deathless again.",
       "abilities": [
         {
           "trigger": "ally_refuses_death",
@@ -326,8 +360,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -356,7 +390,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_takharu",
-      "text": "Game Start: Add 2 reborn Scarabs toward my level-up. When a Sacred Scarab dies, grant your strongest ally +1|+1.",
+      "text": "Game Start: Add 3 reborn Scarabs toward my level-up. When a Sacred Scarab dies, grant your strongest ally +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -364,7 +398,7 @@
             {
               "op": "add_counter",
               "counter": "scarabs_reborn",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -374,8 +408,8 @@
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -394,7 +428,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_takharu",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Dawn of Wings, or your Dawn of Wings in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Dawn of Wings, or your Dawn of Wings in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -411,7 +445,7 @@
             {
               "op": "create",
               "card": "beyond:dawn_of_wings",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -423,7 +457,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_takharu",
-      "text": "When you summon a Sacred Scarab, grant it Tough and +1|+0.",
+      "text": "When you summon a Sacred Scarab, grant it Tough and +2|+0.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -437,7 +471,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -457,7 +491,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_takharu",
-      "text": "When a Sacred Scarab dies, another one crawls out: summon a Sacred Scarab.",
+      "text": "When a Sacred Scarab dies, another one crawls out: summon a Sacred Scarab. Every 6th Scarab lost, the sun rises: grant all allies +2|+2.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -473,6 +507,45 @@
               "card": "beyond:sacred_scarab"
             }
           ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "takharu_sun",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "beyond:sacred_scarab"
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "takharu_sun",
+                "every": 6
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -482,7 +555,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_takharu",
-      "text": "Takharu carries Scarab Amulet (+1|+1, Regeneration). When you summon a Sacred Scarab, grant your champions +1|+0.",
+      "text": "Takharu carries Scarab Amulet (+2|+2, Regeneration). When you summon a Sacred Scarab, grant your champions +2|+0.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -490,7 +563,7 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -510,7 +583,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_takharu",
-      "text": "Round Start: Summon a Sacred Scarab for every 4 Scarabs reborn (up to 3). Your Sacred Scarabs have Overwhelm.",
+      "text": "Round Start: Summon a Sacred Scarab for every 3 Scarabs reborn (up to 3). Your Sacred Scarabs have Overwhelm.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -537,7 +610,7 @@
             {
               "type": "counter_at_least",
               "counter": "scarabs_reborn",
-              "value": 4
+              "value": 3
             }
           ]
         },

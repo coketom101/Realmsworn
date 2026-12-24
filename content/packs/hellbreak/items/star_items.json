@@ -10,9 +10,9 @@
       ],
       "champion": "hellbreak:champ_ambrose",
       "archetype": "star_signature",
-      "text": "+1|+2, Challenger and Fated. Attack: Foresee 2.",
-      "power": 1,
-      "health": 2,
+      "text": "+2|+3, Challenger and Fated. Attack: Foresee 2.",
+      "power": 2,
+      "health": 3,
       "keywords": [
         "challenger",
         "fated"
@@ -38,9 +38,9 @@
       ],
       "champion": "hellbreak:champ_bridget",
       "archetype": "star_signature",
-      "text": "+2|+1, Scout and Impact. Attack: Grant your allies with Sharpshot +1|+0 this round.",
-      "power": 2,
-      "health": 1,
+      "text": "+3|+2, Scout and Impact. Attack: Grant your allies with Sharpshot +1|+0 this round.",
+      "power": 3,
+      "health": 2,
       "keywords": [
         "scout",
         "impact"
@@ -70,9 +70,9 @@
       ],
       "champion": "hellbreak:champ_cressida",
       "archetype": "star_signature",
-      "text": "+1|+1, Regeneration and Lifesteal. Attack: Grant your Infused allies +1|+1 this round.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2, Regeneration and Lifesteal. Attack: Grant your Infused allies +1|+1 this round.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "regeneration",
         "lifesteal"
@@ -102,9 +102,9 @@
       ],
       "champion": "hellbreak:champ_gorrow",
       "archetype": "star_signature",
-      "text": "+2|+3, Overwhelm and Tough. Attack: I get +1|+0 this round per Graft you've made.",
-      "power": 2,
-      "health": 3,
+      "text": "+3|+4, Overwhelm and Tough. Attack: I get +1|+0 this round per Graft you've made.",
+      "power": 3,
+      "health": 4,
       "keywords": [
         "overwhelm",
         "tough"
@@ -135,9 +135,9 @@
       ],
       "champion": "hellbreak:champ_harrow",
       "archetype": "star_signature",
-      "text": "+2|+1, Challenger and Overwhelm. Attack: Deal 2 to every Quarry.",
-      "power": 2,
-      "health": 1,
+      "text": "+3|+2, Challenger and Overwhelm. Attack: Deal 2 to every Quarry.",
+      "power": 3,
+      "health": 2,
       "keywords": [
         "challenger",
         "overwhelm"
@@ -165,9 +165,9 @@
       ],
       "champion": "hellbreak:champ_rhea",
       "archetype": "star_signature",
-      "text": "+1|+1, Elusive and Quick Attack. Attack: Pin the strongest enemy.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2, Elusive and Quick Attack. Attack: Pin the strongest enemy.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "elusive",
         "quick_attack"
@@ -205,8 +205,9 @@
       ],
       "champion": "hellbreak:champ_sol",
       "archetype": "star_signature",
-      "text": "+2|+0, Fury and Impact. Strike: Gain 2 Flair.",
-      "power": 2,
+      "text": "+3|+1, Fury and Impact. Strike: Gain 2 Flair.",
+      "power": 3,
+      "health": 1,
       "keywords": [
         "fury",
         "impact"
@@ -233,8 +234,9 @@
       ],
       "champion": "hellbreak:champ_teo",
       "archetype": "star_signature",
-      "text": "+2|+0 and Double Attack. Attack: Gain 2 Flair.",
-      "power": 2,
+      "text": "+3|+1 and Double Attack. Attack: Gain 2 Flair.",
+      "power": 3,
+      "health": 1,
       "keywords": [
         "double_attack"
       ],
@@ -260,8 +262,9 @@
       ],
       "champion": "hellbreak:champ_vaultmaw",
       "archetype": "star_signature",
-      "text": "+0|+3, SpellShield and Tough. When I kill a unit: Gain 2 Souls.",
-      "health": 3,
+      "text": "+1|+4, SpellShield and Tough. When I kill a unit: Gain 2 Souls.",
+      "power": 1,
+      "health": 4,
       "keywords": [
         "spellshield",
         "tough"
@@ -288,9 +291,9 @@
       ],
       "champion": "hellbreak:champ_velvetine",
       "archetype": "star_signature",
-      "text": "+1|+2, Elusive and Lifesteal. Attack: Borrow the weakest enemy follower until Round End.",
-      "power": 1,
-      "health": 2,
+      "text": "+2|+3, Elusive and Lifesteal. Attack: Borrow the weakest enemy follower until Round End.",
+      "power": 2,
+      "health": 3,
       "keywords": [
         "elusive",
         "lifesteal"

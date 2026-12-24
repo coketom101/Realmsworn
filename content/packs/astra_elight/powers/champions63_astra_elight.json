@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_odile",
-      "text": "Game Start: Add 2 tolls toward my level-up. Round Start: Your Hallowed allies get +0|+1 Everywhere. Hallowed allies you summon get +1|+1.",
+      "text": "Game Start: Add 2 tolls toward my level-up. Round Start: Your Hallowed allies get +0|+2 Everywhere. Hallowed allies you summon get +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -26,7 +26,7 @@
               "op": "buff",
               "target": "all_allies",
               "power": 0,
-              "health": 1,
+              "health": 2,
               "duration": "permanent",
               "with_keyword": "hallowed",
               "everywhere": true
@@ -39,8 +39,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -59,7 +59,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_odile",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Last Rites, or your Last Rites in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Last Rites, or your Last Rites in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -76,7 +76,7 @@
             {
               "op": "create",
               "card": "astra_elight:last_rites",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -88,7 +88,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_odile",
-      "text": "When a Hallowed ally dies, the bell tolls again: add 1 toll, heal your Nexus 2 and draw 1 (draw once a round).",
+      "text": "When a Hallowed ally dies, the bell tolls again: add 1 toll, heal your Nexus 3 and draw 1 (draw once a round).",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -101,7 +101,7 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 2
+              "amount": 3
             }
           ],
           "conditions": [
@@ -137,7 +137,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_odile",
-      "text": "When a Hallowed ally dies, the bell also grants all allies +1|+0.",
+      "text": "When a Hallowed ally dies, the bell also grants all allies +2|+0. Every 4th toll wakes the crypt: revive your 2 last dead allies.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -145,7 +145,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -154,6 +154,26 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "hallowed"
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "revive",
+              "count": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "tolls",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -165,7 +185,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_odile",
-      "text": "Odile carries Odile's Bell Rope (+1|+2, Tough). Your Templars have Hallowed.",
+      "text": "Odile carries Odile's Bell Rope (+2|+3, Tough). Your Templars have Hallowed.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -192,7 +212,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_odile",
-      "text": "When a Hallowed ally dies, grant your weakest ally Hallowed and +2|+2.",
+      "text": "When a Hallowed ally dies, grant your weakest ally Hallowed and +3|+3. At 8 tolls, your Hallowed allies are Deathless.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -206,8 +226,8 @@
             {
               "op": "buff",
               "target": "weakest_ally",
-              "power": 2,
-              "health": 2,
+              "power": 3,
+              "health": 3,
               "duration": "permanent"
             }
           ],
@@ -215,6 +235,25 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "hallowed"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "deathless",
+              "duration": "permanent",
+              "with_keyword": "hallowed"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "tolls",
+              "value": 8
             }
           ]
         }
@@ -226,7 +265,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_benedikt",
-      "text": "Game Start: Add 2 passes toward my level-up. Every ally you equip is blessed at the forge: +2|+2 and Reliquary.",
+      "text": "Game Start: Add 2 passes toward my level-up. Every ally you equip is blessed at the forge: +3|+3 and Reliquary.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -244,8 +283,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 2,
+              "power": 3,
+              "health": 3,
               "duration": "permanent"
             },
             {
@@ -264,7 +303,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_benedikt",
-      "text": "Game Start: Gain 1 mana gem and create a Lightforged Mace in hand.",
+      "text": "Game Start: Gain 1 mana gem and create a Lightforged Mace in hand. Round Start: The abbey prays: your equipped allies heal 3.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -278,6 +317,16 @@
               "card": "astra_elight:lightforged_mace"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "all_equipped_allies",
+              "amount": 3
+            }
+          ]
         }
       ]
     },
@@ -287,7 +336,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_benedikt",
-      "text": "When you equip an ally, refill 1 mana and draw 1 (once a round).",
+      "text": "When you equip an ally, refill 1 mana and draw 1 (once a round). Every 4th equip, a saint's hand guides it: your equipped allies get +2|+2.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -304,6 +353,39 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "benedikt_saints",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_equipped_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "benedikt_saints",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -313,7 +395,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_benedikt",
-      "text": "When you equip an ally, grant it Reliquary and grant your allies +1|+0.",
+      "text": "When you equip an ally, grant it Reliquary and grant your allies +2|+0. Round Start: With 3 heirlooms passed on, all allies get +1|+1 and Tough.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -327,9 +409,34 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "tough",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "equipment_passed",
+              "value": 3
             }
           ]
         }
@@ -341,7 +448,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_benedikt",
-      "text": "Benedikt carries Benedikt's Forge Hammer (+1|+1, Tough). Your Templars have Reliquary.",
+      "text": "Benedikt carries Benedikt's Forge Hammer (+2|+2, Tough). Your Templars have Reliquary.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -368,7 +475,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_benedikt",
-      "text": "Round Start: Grant your equipped allies +1|+1 and Barrier this round.",
+      "text": "Round Start: Grant your equipped allies +2|+2 and Barrier this round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -376,8 +483,8 @@
             {
               "op": "buff",
               "target": "all_equipped_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             },
             {
@@ -396,7 +503,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_ysmeine",
-      "text": "Game Start: Add 1 Crescendo toward my level-up. When you summon an ally with Hymn, grant it +2|+1.",
+      "text": "Game Start: Add 1 Crescendo toward my level-up. When you summon an ally with Hymn, grant it +3|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -414,8 +521,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 1,
+              "power": 3,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -434,7 +541,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_ysmeine",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Canticle, or your Canticle in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Canticle, or your Canticle in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -451,7 +558,7 @@
             {
               "op": "create",
               "card": "astra_elight:canticle",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -463,7 +570,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_ysmeine",
-      "text": "Round End: Grant your Pilgrim allies +1|+1. When you summon an ally with Hymn, they sing along: Everywhere +1|+1.",
+      "text": "Round End: Grant your Pilgrim allies +2|+2. When you summon an ally with Hymn, they sing along: Everywhere +2|+2.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -471,8 +578,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent",
               "with_subtype": "pilgrim",
               "everywhere": true
@@ -485,8 +592,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent",
               "with_subtype": "pilgrim",
               "everywhere": true
@@ -507,7 +614,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_ysmeine",
-      "text": "Round Start: Add a Verse.",
+      "text": "Round Start: Add a Verse. Every 4th Verse, choose the harmony: high, low or full.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -516,6 +623,62 @@
               "op": "add_counter",
               "counter": "verse",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "buff",
+                    "target": "all_allies",
+                    "power": 2,
+                    "health": 0,
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "all_allies",
+                    "keyword": "quick_attack",
+                    "duration": "round"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "all_allies",
+                    "power": 0,
+                    "health": 3,
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "draw",
+                    "amount": 1
+                  },
+                  {
+                    "op": "refill_mana",
+                    "amount": 2
+                  }
+                ]
+              ],
+              "labels": "High: Grant all allies +2|+0 and Quick Attack this round.\nLow: Grant all allies +0|+3.\nFull: Draw 1 and refill 2 mana."
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "verse",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -527,7 +690,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_ysmeine",
-      "text": "Ysmeine carries Ysmeine's Baton (+1|+1, Barrier). When you summon a Pilgrim or a Templar, grant it +1|+1.",
+      "text": "Ysmeine carries Ysmeine's Baton (+2|+2, Barrier). When you summon a Pilgrim or a Templar, grant it +2|+2.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -535,8 +698,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -564,7 +727,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_ysmeine",
-      "text": "Your Crescendos also deal 2 to all enemies. Round Start: Grant all allies +1|+0 this round for each Crescendo sung (up to 3).",
+      "text": "Your Crescendos also deal 2 to all enemies. Round Start: Grant all allies +1|+0 this round for each Crescendo sung (up to 3). The third Crescendo and every one after also Rallies.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -601,6 +764,30 @@
               "value": 1
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "rally"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "crescendos",
+                "every": 1
+              },
+              "op": ">=",
+              "right": 1
+            },
+            {
+              "type": "counter_at_least",
+              "counter": "crescendos",
+              "value": 3
+            }
+          ]
         }
       ]
     },
@@ -610,7 +797,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_lumen",
-      "text": "Game Start: Play an Unlit Beacon and add 1 Beacon lit toward my level-up. Round Start: Advance your Beacons 1.",
+      "text": "Game Start: Play an Unlit Beacon and add 1 Beacon lit toward my level-up. Round Start: Advance your Beacons 2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -632,7 +819,7 @@
             {
               "op": "advance_countdown",
               "target": "all_ally_landmarks",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -644,7 +831,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_lumen",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Kindle, or your Kindle in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Kindle, or your Kindle in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -661,7 +848,7 @@
             {
               "op": "create",
               "card": "astra_elight:kindle",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -673,7 +860,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_lumen",
-      "text": "Round End: Advance your Beacons 1, then your Knight allies get Everywhere +0|+2.",
+      "text": "Round End: Advance your Beacons 1, then your Knight allies get Everywhere +0|+3.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -687,7 +874,7 @@
               "op": "buff",
               "target": "all_allies",
               "power": 0,
-              "health": 2,
+              "health": 3,
               "duration": "permanent",
               "with_subtype": "knight",
               "everywhere": true
@@ -702,7 +889,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_lumen",
-      "text": "When a Beacon is lit, grant all allies Barrier this round.",
+      "text": "When a Beacon is lit, grant all allies Barrier this round. A lamp with nothing to shield burns: with 2 or fewer allies, it deals 3 to all enemies.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",
@@ -714,6 +901,26 @@
               "duration": "round"
             }
           ]
+        },
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "<=",
+              "right": 2
+            }
+          ]
         }
       ]
     },
@@ -723,7 +930,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_lumen",
-      "text": "Lumen carries Lumen's Lantern (+1|+1, Barrier). Your Knights have Lightwatch.",
+      "text": "Lumen carries Lumen's Lantern (+2|+2, Barrier). Your Knights have Lightwatch.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -750,7 +957,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_lumen",
-      "text": "When a Beacon is lit, grant all allies +1|+1 and play an Unlit Beacon.",
+      "text": "When a Beacon is lit, grant all allies +2|+2 and play an Unlit Beacon.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",
@@ -758,8 +965,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             },
             {

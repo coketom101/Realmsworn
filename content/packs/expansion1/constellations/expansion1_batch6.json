@@ -153,6 +153,10 @@
               {
                 "card": "expansion1:wake_the_wyrm",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "expansion1:hoard_sentinel",
+                "item": "base:item_ward_charm"
               }
             ]
           }
@@ -170,9 +174,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "shop_discount": 25
+              "shop_discount": 35,
+              "item_options": 1
             }
           }
         },
@@ -397,6 +402,10 @@
               {
                 "card": "expansion1:double_bluff",
                 "item": "base:item_insight_rune"
+              },
+              {
+                "card": "expansion1:read_the_field",
+                "item": "base:item_insight_rune"
               }
             ]
           }
@@ -414,9 +423,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "card_options": 1
+              "card_options": 1,
+              "shop_discount": 15
             }
           }
         },

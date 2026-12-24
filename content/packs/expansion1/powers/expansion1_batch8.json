@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_kesh",
-      "text": "Game Start: Create a Change of Tempo in hand and add 2 Beats toward my level-up. When you play a card On the Beat, grant your champions +1|+1 this round.",
+      "text": "Game Start: Create a Change of Tempo in hand and add 2 Beats toward my level-up. When you play a card On the Beat, grant your champions +2|+2 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -29,8 +29,8 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "round"
             }
           ]
@@ -43,7 +43,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_kesh",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Warband Drummer, or grant your Warband Drummer on the board +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Warband Drummer, or grant your Warband Drummer on the board +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -60,8 +60,8 @@
             {
               "op": "summon",
               "card": "expansion1:warband_drummer",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -73,7 +73,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_kesh",
-      "text": "Drumroll: Draw 2.",
+      "text": "Drumroll: Draw 2. The pit roars: grant all allies +1|+0.",
       "abilities": [
         {
           "trigger": "drumroll",
@@ -86,6 +86,18 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "drumroll",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -95,7 +107,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_kesh",
-      "text": "Drumroll: Your next 3 cards are On the Beat.",
+      "text": "Drumroll: Your next 3 cards are On the Beat. Every 6th Beat, deal 2 to all enemies.",
       "abilities": [
         {
           "trigger": "drumroll",
@@ -104,6 +116,37 @@
               "op": "add_counter",
               "counter": "beat_wild",
               "amount": 3
+            }
+          ]
+        },
+        {
+          "trigger": "on_beat",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "kesh_pit",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "kesh_pit",
+                "every": 6
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -115,7 +158,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_kesh",
-      "text": "Kesh carries Pit Drumstick (+1|+1, Quick Attack). Drumroll: Grant your allies +2|+0 this round.",
+      "text": "Kesh carries Pit Drumstick (+2|+2, Quick Attack). Drumroll: Grant your allies +3|+0 this round.",
       "abilities": [
         {
           "trigger": "drumroll",
@@ -123,7 +166,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 2,
+              "power": 3,
               "health": 0,
               "duration": "round"
             }
@@ -137,7 +180,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_kesh",
-      "text": "Every card you play is On the Beat.",
+      "text": "Every card you play is On the Beat. Each one gives your weakest ally +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -146,6 +189,18 @@
               "op": "add_counter",
               "counter": "beat_wild",
               "amount": 999
+            }
+          ]
+        },
+        {
+          "trigger": "on_beat",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }
@@ -157,7 +212,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_almer",
-      "text": "Game Start: Start the Wheel, create a Turn of the Year in hand and add 2 turns toward my level-up. When the Wheel turns, grant your strongest ally +2|+2.",
+      "text": "Game Start: Start the Wheel, create a Turn of the Year in hand and add 2 turns toward my level-up. When the Wheel turns, grant your strongest ally +3|+3.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -182,8 +237,8 @@
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 2,
-              "health": 2,
+              "power": 3,
+              "health": 3,
               "duration": "permanent"
             }
           ]
@@ -196,7 +251,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_almer",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Spring Sower, or grant your Spring Sower on the board +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Spring Sower, or grant your Spring Sower on the board +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -213,8 +268,8 @@
             {
               "op": "summon",
               "card": "expansion1:spring_sower",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -226,7 +281,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_almer",
-      "text": "When the Wheel turns, heal your Nexus 2 and your allies 1.",
+      "text": "When the Wheel turns, heal your Nexus 2 and your allies 1. Every 4th turn is a festival: grant all allies +2|+2.",
       "abilities": [
         {
           "trigger": "season_turns",
@@ -242,6 +297,39 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "season_turns",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "almer_festival",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "almer_festival",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -251,7 +339,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_almer",
-      "text": "Round Start: Turn the Wheel one more season.",
+      "text": "Round Start: Turn the Wheel one more season. In Winter, the frost is yours too: Frostbite the weakest enemy and deal 2 to it.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -259,6 +347,26 @@
             {
               "op": "season",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "season_turns",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "weakest_enemy"
+            },
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "season_is",
+              "season": "winter"
             }
           ]
         }
@@ -270,7 +378,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_almer",
-      "text": "Almer carries Pressed Leaf Charm (+1|+1, Regeneration). When the Wheel turns, grant your Treant allies Everywhere +1|+1.",
+      "text": "Almer carries Pressed Leaf Charm (+2|+2, Regeneration). When the Wheel turns, grant your Treant allies Everywhere +2|+2.",
       "abilities": [
         {
           "trigger": "season_turns",
@@ -278,8 +386,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent",
               "with_subtype": "treant",
               "everywhere": true
@@ -294,7 +402,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_almer",
-      "text": "When the Wheel turns, deal 2 to the enemy Nexus and grant your allies +1|+1.",
+      "text": "When the Wheel turns, deal 3 to the enemy Nexus and grant your allies +2|+2.",
       "abilities": [
         {
           "trigger": "season_turns",
@@ -302,13 +410,13 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 2
+              "amount": 3
             },
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]

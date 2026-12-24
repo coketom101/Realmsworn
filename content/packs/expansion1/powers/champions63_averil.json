@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_averil",
-      "text": "Game Start: Charge your Ultimate 50%. When you use your Ultimate: Grant your strongest ally +3|+3.",
+      "text": "Game Start: Charge your Ultimate 50%. When you use your Ultimate: Grant your strongest ally +4|+4.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -28,8 +28,8 @@
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 3,
-              "health": 3,
+              "power": 4,
+              "health": 4,
               "duration": "permanent"
             }
           ]
@@ -42,7 +42,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_averil",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create an A Year of Mine, or your A Year of Mine in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create an A Year of Mine, or your A Year of Mine in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -59,7 +59,7 @@
             {
               "op": "create",
               "card": "expansion1:a_year_of_mine",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -71,7 +71,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_averil",
-      "text": "When your Nexus takes damage: Charge your Ultimate 10%.",
+      "text": "When your Nexus takes damage: Charge your Ultimate 10%. At half health the steel turns white: charge 15% more.",
       "abilities": [
         {
           "trigger": "nexus_damaged",
@@ -79,6 +79,32 @@
             {
               "op": "charge_ultimate",
               "amount": 10
+            }
+          ]
+        },
+        {
+          "trigger": "nexus_damaged",
+          "effects": [
+            {
+              "op": "charge_ultimate",
+              "amount": 15
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "nexus": "own"
+              },
+              "op": "<=",
+              "right": {
+                "div": [
+                  {
+                    "nexus_max": "own"
+                  },
+                  2
+                ]
+              }
             }
           ]
         }
@@ -90,13 +116,25 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_averil",
-      "text": "When you use your Ultimate: Rally.",
+      "text": "When you use your Ultimate: Rally. The metal keeps its heat: grant all allies +2|+1.",
       "abilities": [
         {
           "trigger": "ultimate_used",
           "effects": [
             {
               "op": "rally"
+            }
+          ]
+        },
+        {
+          "trigger": "ultimate_used",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }
@@ -108,7 +146,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_averil",
-      "text": "Averil carries Hammer of Spent Years (+3|+2, Lifesteal). When you use your Ultimate: Grant your champions +3|+3 and heal your Nexus 4.",
+      "text": "Averil carries Hammer of Spent Years (+4|+3, Lifesteal). When you use your Ultimate: Grant your champions +4|+4 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "ultimate_used",
@@ -116,14 +154,14 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 3,
-              "health": 3,
+              "power": 4,
+              "health": 4,
               "duration": "permanent"
             },
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 4
+              "amount": 6
             }
           ]
         }
@@ -135,7 +173,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_averil",
-      "text": "Your Ultimate costs no Nexus health. Round Start: Charge it 60%.",
+      "text": "Your Ultimate costs no Nexus health. Round Start: Charge it 60%. Every 3rd Ultimate burns the field clean: deal 5 to all enemies.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -156,6 +194,37 @@
             {
               "op": "charge_ultimate",
               "amount": 60
+            }
+          ]
+        },
+        {
+          "trigger": "ultimate_used",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "averil_candle",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 5
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "averil_candle",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

@@ -153,6 +153,10 @@
               {
                 "card": "expansion1:detonate",
                 "item": "base:item_insight_rune"
+              },
+              {
+                "card": "expansion1:blast_warden",
+                "item": "base:item_lean_build"
               }
             ]
           }
@@ -170,9 +174,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "shop_discount": 25
+              "shop_discount": 35,
+              "item_options": 1
             }
           }
         },

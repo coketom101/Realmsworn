@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sorrel",
-      "text": "Game Start: Create an Envenom in hand and count 1 Bane kill toward Sorrel's level-up.",
+      "text": "Game Start: Create an Envenom in hand and count 1 Bane kill toward Sorrel's level-up. When an ally with Bane kills, it gets +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -22,6 +22,24 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "ally_kills",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "expansion1:bane"
+            }
+          ]
         }
       ]
     },
@@ -31,7 +49,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sorrel",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Toxic Toad, or your Toxic Toad in hand gets +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Toxic Toad, or your Toxic Toad in hand gets +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -48,8 +66,8 @@
             {
               "op": "create",
               "card": "expansion1:toxic_toad",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -61,7 +79,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sorrel",
-      "text": "When an ally with Bane kills a unit: Grant all allies +1|+0.",
+      "text": "When an ally with Bane kills a unit: Grant all allies +2|+0.",
       "abilities": [
         {
           "trigger": "ally_kills",
@@ -69,7 +87,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -89,7 +107,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sorrel",
-      "text": "Round Start: Grant your allies with Bane Quick Attack this round.",
+      "text": "Round Start: Grant your allies with Bane Quick Attack this round. Every 4th enemy to die, the garden grows: grant your allies +1|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -102,6 +120,39 @@
               "with_keyword": "expansion1:bane"
             }
           ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "sorrel_garden",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "sorrel_garden",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -111,7 +162,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sorrel",
-      "text": "Sorrel carries Blackthorn Gloves (+1|+2, Lifesteal). When you summon an ally that costs 3 or less: Grant it Bane.",
+      "text": "Sorrel carries Blackthorn Gloves (+2|+3, Lifesteal). When you summon an ally that costs 3 or less: Grant it Bane.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -142,7 +193,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sorrel",
-      "text": "Round Start: Grant all allies Bane.",
+      "text": "Round Start: Grant all allies Bane. The air itself is poison: all enemies get -0|-1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -152,6 +203,28 @@
               "target": "all_allies",
               "keyword": "expansion1:bane",
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_enemies",
+              "power": 0,
+              "health": -1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

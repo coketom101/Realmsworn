@@ -268,7 +268,7 @@ ENGINES = {
         RS(buff("strongest_ally", 2, 1), cond=ALLY_UP),
         RS(buff("weakest_ally", 1, 1), cond=cmp(stat("power", "strongest_ally"), ">=", 6)))},
     "beyond:champ_brakka": {3: E(
-        "When an ally with Overclock attacks, it vents steam: deal 1 to the strongest enemy and grant it +1|+0 for good.",
+        "When an ally with Overclock attacks, it vents steam: it gets +1|+0 for good and you deal 1 to the strongest enemy.",
         A("ally_attacks", buff("event_unit", 1, 0), cond=has_kw(OVERCLOCK)),
         A("ally_attacks", dmg("strongest_enemy", 1), cond=[has_kw(OVERCLOCK), ENEMY_UP]))},
     "beyond:champ_brunhar": {1: E(
@@ -345,7 +345,7 @@ ENGINES = {
         A("ally_attacks", dmg("weakest_enemy", {"div": [stat("power", "event_unit"), 2]}),
           cond=[has_kw("lurk"), ENEMY_UP, cmp(stat("power", "event_unit"), ">=", 2)]))},
     "beyond:champ_mae": {3: E(
-        "When an ally with Quickdraw attacks, it fires again: deal 1 to the strongest enemy and grant it +1|+0.",
+        "When an ally with Quickdraw attacks, it fires again: it gets +1|+0 and you deal 1 to the strongest enemy.",
         A("ally_attacks", dmg("strongest_enemy", 1), buff("event_unit", 1, 0), cond=[has_kw(QUICKDRAW), ENEMY_UP]))},
     "beyond:champ_mirthmaker": {
         1: E("Round Start: Give the weakest enemy -2|-0 this round. If that drops it to 0 Power, it becomes a Wind-up Toy.",

@@ -10,9 +10,9 @@
       ],
       "champion": "astra_rev:champ_azrakel",
       "archetype": "star_signature",
-      "text": "+1|+1 and Fearsome. Attack: Stun the strongest enemy.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and Fearsome. Attack: Stun the strongest enemy.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "fearsome"
       ],
@@ -47,9 +47,9 @@
       ],
       "champion": "astra_rev:champ_ilyth",
       "archetype": "star_signature",
-      "text": "+1|+2 and Regeneration. Attack: Grant the units in your hand +1|+0.",
-      "power": 1,
-      "health": 2,
+      "text": "+2|+3 and Regeneration. Attack: Grant the units in your hand +1|+0.",
+      "power": 2,
+      "health": 3,
       "keywords": [
         "regeneration"
       ],
@@ -76,9 +76,9 @@
       ],
       "champion": "astra_rev:champ_kethra",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough. Block: If you have fewer units than the enemy, I get +2|+2.",
-      "power": 1,
-      "health": 2,
+      "text": "+2|+3 and Tough. Block: If you have fewer units than the enemy, I get +2|+2.",
+      "power": 2,
+      "health": 3,
       "keywords": [
         "tough"
       ],
@@ -118,9 +118,9 @@
       ],
       "champion": "astra_rev:champ_morvath",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough. Block: The attacker gets -2|-2 for good.",
-      "power": 1,
-      "health": 2,
+      "text": "+2|+3 and Tough. Block: The attacker gets -2|-2 for good.",
+      "power": 2,
+      "health": 3,
       "keywords": [
         "tough"
       ],
@@ -148,9 +148,9 @@
       ],
       "champion": "astra_rev:champ_null",
       "archetype": "star_signature",
-      "text": "+1|+2 and SpellShield. When I kill a unit: Add 2 Void Shards.",
-      "power": 1,
-      "health": 2,
+      "text": "+2|+3 and SpellShield. When I kill a unit: Add 2 Void Shards.",
+      "power": 2,
+      "health": 3,
       "keywords": [
         "spellshield"
       ],
@@ -176,9 +176,9 @@
       ],
       "champion": "astra_rev:champ_orvanne",
       "archetype": "star_signature",
-      "text": "+1|+1 and Tough. When summoned: Grant your other allies Recur.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and Tough. When summoned: Grant your other allies Recur.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "tough"
       ],
@@ -205,9 +205,9 @@
       ],
       "champion": "astra_rev:champ_rev_eternus",
       "archetype": "star_signature",
-      "text": "+1|+1 and Lifesteal. When summoned: Heal your Nexus 5 and grant your Herald allies Everywhere +1|+1.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and Lifesteal. When summoned: Heal your Nexus 5 and grant your Herald allies Everywhere +1|+1.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "lifesteal"
       ],
@@ -242,9 +242,9 @@
       ],
       "champion": "astra_rev:champ_thessilune",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield. Attack: Swap the Power and Health of the weakest enemy.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and SpellShield. Attack: Swap the Power and Health of the weakest enemy.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "spellshield"
       ],
@@ -284,9 +284,9 @@
       ],
       "champion": "astra_rev:champ_unburdened",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield. Attack: The costliest card in your hand costs 2 less.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and SpellShield. Attack: The costliest card in your hand costs 2 less.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "spellshield"
       ],
@@ -312,8 +312,9 @@
       ],
       "champion": "astra_rev:champ_vaeth",
       "archetype": "star_signature",
-      "text": "+0|+2 and Tough. Attack: Deal 1 to all enemies per 4 rounds played.",
-      "health": 2,
+      "text": "+1|+3 and Tough. Attack: Deal 1 to all enemies per 4 rounds played.",
+      "power": 1,
+      "health": 3,
       "keywords": [
         "tough"
       ],

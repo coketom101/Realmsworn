@@ -35,6 +35,7 @@ not rewritten yet, and this script puts the new ones back.
     python tools/star_rewrite.py --check    # exit 1 if the content differs from the designs here
     python tools/star_rewrite.py --list     # print every rewritten champion's six stars
 """
+import copy
 import glob
 import importlib
 import json
@@ -336,7 +337,7 @@ def keyword_names():
 DONE_FILE = os.path.join(ROOT, "tests", "star_unique_done.json")
 
 
-def designs():
+def designs(dynamic=True):
     out = {}
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     for m in MODULES:
@@ -348,7 +349,7 @@ def designs():
             raise
         for c in mod.CHAMPIONS:
             assert c.cid not in out, "two designs for " + c.cid
-            out[c.cid] = c
+            out[c.cid] = copy.deepcopy(c)   # the passes below change the designs, and designs() is called more than once
     for m in UNIQUE_MODULES:
         try:
             mod = importlib.import_module(m)
@@ -363,6 +364,9 @@ def designs():
     star_openers.apply(out)
     import star_tools  # direction 4 of the uniqueness report: 2-stars that come back and improve instead of stacking
     star_tools.apply(out)
+    if dynamic:
+        import star_dynamic  # every star stronger, and the plain ones redesigned (2026-12-24)
+        star_dynamic.apply(out)
     return out
 
 

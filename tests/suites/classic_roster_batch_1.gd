@@ -73,7 +73,7 @@ func test_roster_nerra_nexus_strikes():
 	check(g.apply({"type": "attack", "player": 0, "attackers": [{"attacker": imp["uid"]}]}), "attack")
 	g.apply({"type": "block", "player": 1, "blocks": {}})
 	g.apply({"type": "pass", "player": 0})
-	check(g.players[1]["nexus"] == nexus - 5, "imp strike 2 + imp ability 1 + the 3-star's 2: %d" % (nexus - g.players[1]["nexus"]))
+	check(g.players[1]["nexus"] == nexus - 6, "imp strike 2 + imp ability 1 + the star's 3: %d" % (nexus - g.players[1]["nexus"]))
 	# the 3-star counts 2 Nexus strikes at Game Start, so the first strike levels Nerra
 	check(n["card"] == "base:nerra_2", "levelled after three Nexus strikes (2 from the 3-star)")
 	completed = true

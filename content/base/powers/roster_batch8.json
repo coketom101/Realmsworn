@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_aldous",
-      "text": "Game Start: Add 4 Toll. When your Nexus takes damage, grant your strongest ally +1|+1.",
+      "text": "Game Start: Add 4 Toll. When your Nexus takes damage, grant your strongest ally +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -25,8 +25,8 @@
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -39,7 +39,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_aldous",
-      "text": "Round End: If your Nexus has less Health than the enemy Nexus, drain 2 from it.",
+      "text": "Round End: If your Nexus has less Health than the enemy Nexus, drain 3 from it.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -47,7 +47,7 @@
             {
               "op": "drain",
               "target": "enemy_nexus",
-              "amount": 2
+              "amount": 3
             }
           ],
           "conditions": [
@@ -71,7 +71,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_aldous",
-      "text": "Round End: Drain 1 from the enemy Nexus for every 3 Toll you have paid this battle.",
+      "text": "Round End: Drain 1 from the enemy Nexus for every 3 Toll you have paid this battle. At 15 Toll the ledger closes: Round End: the enemy pays 3 more.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -96,6 +96,23 @@
               "value": 3
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "drain",
+              "target": "enemy_nexus",
+              "amount": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "toll",
+              "value": 15
+            }
+          ]
         }
       ]
     },
@@ -105,7 +122,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_mordaunt",
-      "text": "Game Start: Add 2 Dread and create a Fog Lullaby in hand. Round Start: Stun the strongest enemy and Corrupt a random enemy.",
+      "text": "Game Start: Add 2 Dread and create a Fog Lullaby in hand. Round Start: Stun the strongest enemy and Corrupt 2 random enemies.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -133,6 +150,22 @@
               "target": "random_enemy",
               "keyword": "corrupted",
               "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "random_enemy",
+              "keyword": "corrupted",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -144,7 +177,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_mordaunt",
-      "text": "Round End: Deal 2 to every Stunned enemy.",
+      "text": "Round End: Deal 3 to every Stunned enemy.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -152,7 +185,7 @@
             {
               "op": "damage",
               "target": "stunned_enemies",
-              "amount": 2
+              "amount": 3
             }
           ]
         }
@@ -164,7 +197,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_mordaunt",
-      "text": "Round Start: Stun every enemy whose Power is lower than your Dread.",
+      "text": "Round Start: Stun every enemy whose Power is lower than your Dread. Sleepers feed the nightmare: when an enemy dies, your champions get +1|+1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -182,6 +215,18 @@
               }
             }
           ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -191,7 +236,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_corra",
-      "text": "Game Start: Add 2 Hoard and draw 2. Round Start: Grant your strongest ally +1|+1 for every 3 cards in your hand.",
+      "text": "Game Start: Add 2 Hoard and draw 2. Round Start: Grant your strongest ally +1|+1 for every 2 cards in your hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -218,7 +263,7 @@
                   {
                     "count": "hand"
                   },
-                  3
+                  2
                 ]
               },
               "health": {
@@ -226,20 +271,10 @@
                   {
                     "count": "hand"
                   },
-                  3
+                  2
                 ]
               },
               "duration": "permanent"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "compare",
-              "left": {
-                "count": "hand"
-              },
-              "op": ">=",
-              "right": 3
             }
           ]
         }
@@ -251,7 +286,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_corra",
-      "text": "When you draw a card, grant your champions +0|+1, or +1|+1 while you hold 5 or more cards.",
+      "text": "When you draw a card, grant your champions +0|+1, or +1|+1 while you hold 4 or more cards.",
       "abilities": [
         {
           "trigger": "card_drawn",
@@ -283,7 +318,7 @@
                 "count": "hand"
               },
               "op": ">=",
-              "right": 5
+              "right": 4
             }
           ]
         }
@@ -293,7 +328,9 @@
       "id": "base:star_corra_6",
       "name": "A Dragon's Hoard",
       "rarity": "legendary",
-      "text": "Round Start: Draw 1. Round End: If you have 10 cards in hand, the hoard is complete: you win.",
+      "kind": "star_power",
+      "champion": "base:champ_corra",
+      "text": "Round Start: Draw 1. Round End: If you have 8 cards in hand, the hoard is complete: you win. Guarding it: with 7 or more cards, deal 2 to all enemies at Round End.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -319,13 +356,31 @@
                 "count": "hand"
               },
               "op": ">=",
-              "right": 10
+              "right": 8
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": ">=",
+              "right": 7
             }
           ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "base:champ_corra"
+      ]
     },
     {
       "id": "base:star_liesl_1",
@@ -333,7 +388,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_liesl",
-      "text": "Game Start: Add 3 cards created toward my level-up and Conjure a spell that costs 2 or less. When you create a card, grant your strongest ally +1|+1.",
+      "text": "Game Start: Add 4 cards created toward my level-up and Conjure a spell that costs 2 or less. When you create a card, grant your strongest ally +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -341,7 +396,7 @@
             {
               "op": "add_counter",
               "counter": "cards_created",
-              "amount": 3
+              "amount": 4
             },
             {
               "op": "conjure",
@@ -356,8 +411,8 @@
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -370,7 +425,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_liesl",
-      "text": "When you create a card, grant it +1|+1 if it is a unit.",
+      "text": "When you create a card, grant it +2|+2 if it is a unit.",
       "abilities": [
         {
           "trigger": "card_created",
@@ -378,8 +433,8 @@
             {
               "op": "buff_hand",
               "cards": "newest_hand_card",
-              "power": 1,
-              "health": 1
+              "power": 2,
+              "health": 2
             }
           ],
           "conditions": [
@@ -397,7 +452,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_liesl",
-      "text": "Round Start: Conjure a spell and a unit that cost 3 or less.",
+      "text": "Round Start: Conjure a spell and a unit that cost 3 or less. At 15 cards created the loom runs itself: cards you create also grant all allies +1|+0.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -411,6 +466,25 @@
               "op": "conjure",
               "card_type": "unit",
               "max_cost": 3
+            }
+          ]
+        },
+        {
+          "trigger": "card_created",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "cards_created",
+              "value": 15
             }
           ]
         }

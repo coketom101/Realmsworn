@@ -1000,6 +1000,9 @@ static func _run(c, effect, ctx, depth = 0):
 				options = options.filter(func(o): return not o.is_empty() and conditions_met(c, o[0].get("conditions", []), ctx))
 			if not options.is_empty():
 				run_list(c, options[c.rng.next_int(options.size())], ctx, depth + 1)
+		"choose_one":
+			# The player picks which of the options happens (star powers: a champion's forms, seasons, orders...).
+			c.ask_mode(p, effect["options"], str(effect.get("labels", "")).split("\n", false), ctx)
 		"reduce_cost":
 			# card: only copies of that card. deck: true also changes the copies still in your deck (for this battle).
 			var only = effect.get("card", "")

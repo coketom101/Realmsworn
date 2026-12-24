@@ -153,6 +153,10 @@
        {
         "card": "beyond:the_mountain_wakes",
         "item": "base:item_insight_rune"
+       },
+       {
+        "card": "beyond:deepstone_smith",
+        "item": "base:item_ram_plating"
        }
       ]
      }
@@ -170,9 +174,10 @@
       "gemstones": 60
      },
      "effect": {
-      "rerolls": 1,
+      "rerolls": 2,
       "perks": {
-       "shop_discount": 25
+       "shop_discount": 35,
+       "item_options": 1
       }
      }
     },
@@ -397,6 +402,10 @@
        {
         "card": "beyond:thunder_stride",
         "item": "base:item_spark_rune"
+       },
+       {
+        "card": "beyond:gale_runner",
+        "item": "base:item_swift_greaves"
        }
       ]
      }
@@ -414,9 +423,10 @@
       "gemstones": 60
      },
      "effect": {
-      "rerolls": 1,
+      "rerolls": 2,
       "perks": {
-       "power_options": 1
+       "power_options": 1,
+       "shop_discount": 15
       }
      }
     },
@@ -641,6 +651,10 @@
        {
         "card": "beyond:shattering_blow",
         "item": "base:item_insight_rune"
+       },
+       {
+        "card": "beyond:splitstone",
+        "item": "base:item_insight_rune"
        }
       ]
      }
@@ -658,10 +672,10 @@
       "gemstones": 60
      },
      "effect": {
-      "rerolls": 1,
+      "rerolls": 2,
       "perks": {
        "support_options": 1,
-       "support_item_bonus": 1
+       "support_item_bonus": 2
       }
      }
     },
@@ -886,6 +900,10 @@
        {
         "card": "beyond:great_calling",
         "item": "base:item_insight_rune"
+       },
+       {
+        "card": "beyond:call_of_the_horn",
+        "item": "base:item_insight_rune"
        }
       ]
      }
@@ -903,9 +921,10 @@
       "gemstones": 60
      },
      "effect": {
-      "rerolls": 1,
+      "rerolls": 2,
       "perks": {
-       "shop_discount": 25
+       "shop_discount": 35,
+       "item_options": 1
       }
      }
     },
@@ -1130,6 +1149,10 @@
        {
         "card": "beyond:deep_hunger",
         "item": "base:item_spark_rune"
+       },
+       {
+        "card": "beyond:into_the_maw",
+        "item": "base:item_spark_rune"
        }
       ]
      }
@@ -1147,9 +1170,10 @@
       "gemstones": 60
      },
      "effect": {
-      "rerolls": 1,
+      "rerolls": 2,
       "perks": {
-       "card_options": 1
+       "card_options": 1,
+       "shop_discount": 15
       }
      }
     },
@@ -1374,6 +1398,10 @@
        {
         "card": "beyond:skybreaker_throw",
         "item": "base:item_spark_rune"
+       },
+       {
+        "card": "beyond:boulder",
+        "item": "base:item_spark_rune"
        }
       ]
      }
@@ -1391,9 +1419,10 @@
       "gemstones": 60
      },
      "effect": {
-      "rerolls": 1,
+      "rerolls": 2,
       "perks": {
-       "card_options": 1
+       "card_options": 1,
+       "shop_discount": 15
       }
      }
     },
@@ -1618,6 +1647,10 @@
        {
         "card": "beyond:unstoppable_charge",
         "item": "base:item_spark_rune"
+       },
+       {
+        "card": "beyond:herd_leader",
+        "item": "base:item_swift_greaves"
        }
       ]
      }
@@ -1635,9 +1668,10 @@
       "gemstones": 60
      },
      "effect": {
-      "rerolls": 1,
+      "rerolls": 2,
       "perks": {
-       "power_options": 1
+       "power_options": 1,
+       "shop_discount": 15
       }
      }
     },
@@ -1862,6 +1896,10 @@
        {
         "card": "beyond:mountain_bellow",
         "item": "base:item_spark_rune"
+       },
+       {
+        "card": "beyond:echoing_crag",
+        "item": "base:item_swift_greaves"
        }
       ]
      }
@@ -1879,9 +1917,10 @@
       "gemstones": 60
      },
      "effect": {
-      "rerolls": 1,
+      "rerolls": 2,
       "perks": {
-       "power_options": 1
+       "power_options": 1,
+       "shop_discount": 15
       }
      }
     },
@@ -2106,6 +2145,10 @@
        {
         "card": "beyond:big_day",
         "item": "base:item_insight_rune"
+       },
+       {
+        "card": "beyond:playmate_giant",
+        "item": "base:item_blood_bandage"
        }
       ]
      }
@@ -2123,9 +2166,10 @@
       "gemstones": 60
      },
      "effect": {
-      "rerolls": 1,
+      "rerolls": 2,
       "perks": {
-       "power_options": 1
+       "power_options": 1,
+       "shop_discount": 15
       }
      }
     },
@@ -2350,6 +2394,10 @@
        {
         "card": "beyond:raise_the_colossus",
         "item": "base:item_insight_rune"
+       },
+       {
+        "card": "beyond:walking_fortress",
+        "item": "base:item_ram_plating"
        }
       ]
      }
@@ -2367,9 +2415,10 @@
       "gemstones": 60
      },
      "effect": {
-      "rerolls": 1,
+      "rerolls": 2,
       "perks": {
-       "shop_discount": 25
+       "shop_discount": 35,
+       "item_options": 1
       }
      }
     },

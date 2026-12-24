@@ -10,9 +10,9 @@
       ],
       "champion": "base:champ_aldous",
       "archetype": "star_signature",
-      "text": "+1|+1 and Lifesteal. Nexus Strike: Add 2 Toll and draw 1.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and Lifesteal. Nexus Strike: Add 2 Toll and draw 1.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "lifesteal"
       ],
@@ -45,9 +45,9 @@
       ],
       "champion": "base:champ_anselm",
       "archetype": "star_signature",
-      "text": "+1|+1 and Elusive. When summoned: Grant your other allies +1|+1.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and Elusive. When summoned: Grant your other allies +1|+1.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "elusive"
       ],
@@ -75,9 +75,9 @@
       ],
       "champion": "base:champ_brisa",
       "archetype": "star_signature",
-      "text": "+1|+1 and Lifesteal. When summoned: Heal all allies fully.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and Lifesteal. When summoned: Heal all allies fully.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "lifesteal"
       ],
@@ -103,9 +103,9 @@
       ],
       "champion": "base:champ_caius",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield. Nexus Strike: Gain 1 spell mana and add 1 Refraction.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and SpellShield. Nexus Strike: Gain 1 spell mana and add 1 Refraction.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "spellshield"
       ],
@@ -135,9 +135,9 @@
       ],
       "champion": "base:champ_corra",
       "archetype": "star_signature",
-      "text": "+1|+1 and Tough. Attack: Draw 1.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and Tough. Attack: Draw 1.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "tough"
       ],
@@ -165,9 +165,9 @@
       ],
       "champion": "base:champ_corvin",
       "archetype": "star_signature",
-      "text": "+1|+1 and Regeneration. When I kill a unit: Revive your most recently dead ally.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and Regeneration. When I kill a unit: Revive your most recently dead ally.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "regeneration"
       ],
@@ -192,9 +192,9 @@
       ],
       "champion": "base:champ_garrow",
       "archetype": "star_signature",
-      "text": "+2|+2 and Regeneration. Nexus Strike: Heal me fully and add 1 Vigil.",
-      "power": 2,
-      "health": 2,
+      "text": "+3|+3 and Regeneration. Nexus Strike: Heal me fully and add 1 Vigil.",
+      "power": 3,
+      "health": 3,
       "keywords": [
         "regeneration"
       ],
@@ -225,9 +225,9 @@
       ],
       "champion": "base:champ_gorm",
       "archetype": "star_signature",
-      "text": "+1|+1 and Overwhelm. Strike: Summon a Morsel.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and Overwhelm. Strike: Summon a Morsel.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "overwhelm"
       ],
@@ -252,9 +252,9 @@
       ],
       "champion": "base:champ_grask",
       "archetype": "star_signature",
-      "text": "+1|+1 and Regeneration. Attack: Add 1 Rage and grant all attacking allies Overwhelm this round.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and Regeneration. Attack: Add 1 Rage and grant all attacking allies Overwhelm this round.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "regeneration"
       ],
@@ -286,9 +286,9 @@
       ],
       "champion": "base:champ_hesper",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield. Attack: Add 2 Charge.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and SpellShield. Attack: Add 2 Charge.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "spellshield"
       ],
@@ -314,9 +314,9 @@
       ],
       "champion": "base:champ_hessa",
       "archetype": "star_signature",
-      "text": "+1|+1 and Tough. Strike: Forge me 1.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and Tough. Strike: Forge me 1.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "tough"
       ],
@@ -342,9 +342,9 @@
       ],
       "champion": "base:champ_hollis",
       "archetype": "star_signature",
-      "text": "+1|+1 and Regeneration. Attack: I get +1|+1 per landmark you have.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and Regeneration. Attack: I get +1|+1 per landmark you have.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "regeneration"
       ],
@@ -376,9 +376,9 @@
       ],
       "champion": "base:champ_idris",
       "archetype": "star_signature",
-      "text": "+1|+1 and Elusive. Nexus Strike: Your opponent discards their top 3 cards.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and Elusive. Nexus Strike: Your opponent discards their top 3 cards.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "elusive"
       ],
@@ -404,9 +404,9 @@
       ],
       "champion": "base:champ_ilse",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack. Nexus Strike: Add 1 Dawn and draw 1.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and Quick Attack. Nexus Strike: Add 1 Dawn and draw 1.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "quick_attack"
       ],
@@ -439,9 +439,9 @@
       ],
       "champion": "base:champ_kael",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack. When I kill a unit: Heal me fully and grant me Barrier this round.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and Quick Attack. When I kill a unit: Heal me fully and grant me Barrier this round.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "quick_attack"
       ],
@@ -473,9 +473,9 @@
       ],
       "champion": "base:champ_kaito",
       "archetype": "star_signature",
-      "text": "+1|+1 and Barrier. Strike: Heal your Nexus 2.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and Barrier. Strike: Heal your Nexus 2.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "barrier"
       ],
@@ -501,9 +501,9 @@
       ],
       "champion": "base:champ_kettu",
       "archetype": "star_signature",
-      "text": "+1|+2 and Regeneration. Round Start: I get +1|+1.",
-      "power": 1,
-      "health": 2,
+      "text": "+2|+3 and Regeneration. Round Start: I get +1|+1.",
+      "power": 2,
+      "health": 3,
       "keywords": [
         "regeneration"
       ],
@@ -531,9 +531,9 @@
       ],
       "champion": "base:champ_liesl",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield. Attack: Conjure a spell that costs 2 or less.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and SpellShield. Attack: Conjure a spell that costs 2 or less.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "spellshield"
       ],
@@ -559,9 +559,9 @@
       ],
       "champion": "base:champ_lio",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield. Attack: Gain 2 spell mana.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and SpellShield. Attack: Gain 2 spell mana.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "spellshield"
       ],
@@ -586,9 +586,9 @@
       ],
       "champion": "base:champ_maren",
       "archetype": "star_signature",
-      "text": "+1|+1 and Regeneration. Nexus Strike: Heal your Nexus 3.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and Regeneration. Nexus Strike: Heal your Nexus 3.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "regeneration"
       ],
@@ -614,9 +614,9 @@
       ],
       "champion": "base:champ_mirela",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield. Attack: Foresee 2.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and SpellShield. Attack: Foresee 2.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "spellshield"
       ],
@@ -641,9 +641,9 @@
       ],
       "champion": "base:champ_mordaunt",
       "archetype": "star_signature",
-      "text": "+1|+1 and Fearsome. Nexus Strike: Stun the strongest enemy.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and Fearsome. Nexus Strike: Stun the strongest enemy.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "fearsome"
       ],
@@ -668,9 +668,9 @@
       ],
       "champion": "base:champ_nerra",
       "archetype": "star_signature",
-      "text": "+1|+1 and Elusive. Attack: Grant your weakest ally Elusive this round.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and Elusive. Attack: Grant your weakest ally Elusive this round.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "elusive"
       ],
@@ -697,9 +697,9 @@
       ],
       "champion": "base:champ_oren",
       "archetype": "star_signature",
-      "text": "+1|+1 and Overwhelm. Attack: I get +1|+1 and add 1 mask worn.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and Overwhelm. Attack: I get +1|+1 and add 1 mask worn.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "overwhelm"
       ],
@@ -732,9 +732,9 @@
       ],
       "champion": "base:champ_orla",
       "archetype": "star_signature",
-      "text": "+1|+1 and Overwhelm. Attack: Grant your equipped allies +1|+1 this round.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and Overwhelm. Attack: Grant your equipped allies +1|+1 this round.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "overwhelm"
       ],
@@ -762,9 +762,9 @@
       ],
       "champion": "base:champ_oswin",
       "archetype": "star_signature",
-      "text": "+1|+1 and Overwhelm. When summoned: Toss 3 and draw 1.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and Overwhelm. When summoned: Toss 3 and draw 1.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "overwhelm"
       ],
@@ -793,8 +793,9 @@
       ],
       "champion": "base:champ_rhoswen",
       "archetype": "star_signature",
-      "text": "+0|+2 and Regeneration. Block: Heal all allies 2.",
-      "health": 2,
+      "text": "+1|+3 and Regeneration. Block: Heal all allies 2.",
+      "power": 1,
+      "health": 3,
       "keywords": [
         "regeneration"
       ],
@@ -820,9 +821,9 @@
       ],
       "champion": "base:champ_rosalind",
       "archetype": "star_signature",
-      "text": "+1|+1 and Lifesteal. Round Start: Add 1 Harmony and heal me 2.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and Lifesteal. Round Start: Add 1 Harmony and heal me 2.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "lifesteal"
       ],
@@ -853,9 +854,9 @@
       ],
       "champion": "base:champ_sefa",
       "archetype": "star_signature",
-      "text": "+1|+1 and Deathless. When summoned: Revive your most recently dead ally.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and Deathless. When summoned: Revive your most recently dead ally.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "deathless"
       ],
@@ -880,9 +881,9 @@
       ],
       "champion": "base:champ_skarn",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack. Attack: Discard your cheapest card, then draw 1.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and Quick Attack. Attack: Discard your cheapest card, then draw 1.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "quick_attack"
       ],
@@ -915,9 +916,9 @@
       ],
       "champion": "base:champ_sorvane",
       "archetype": "star_signature",
-      "text": "+1|+1 and Overwhelm. Round Start: Grant your Soldiers Everywhere +1|+1.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and Overwhelm. Round Start: Grant your Soldiers Everywhere +1|+1.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "overwhelm"
       ],
@@ -947,9 +948,9 @@
       ],
       "champion": "base:champ_specimen_v",
       "archetype": "star_signature",
-      "text": "+1|+1 and Lifesteal. When I kill a unit: Add 1 Assimilated and I get +1|+1.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and Lifesteal. When I kill a unit: Add 1 Assimilated and I get +1|+1.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "lifesteal"
       ],
@@ -982,8 +983,9 @@
       ],
       "champion": "base:champ_tamsin",
       "archetype": "star_signature",
-      "text": "+1|+0 and Quick Attack. Attack: Deal 1 to the enemy Nexus per spell you cast this round.",
-      "power": 1,
+      "text": "+2|+1 and Quick Attack. Attack: Deal 1 to the enemy Nexus per spell you cast this round.",
+      "power": 2,
+      "health": 1,
       "keywords": [
         "quick_attack"
       ],
@@ -1011,9 +1013,9 @@
       ],
       "champion": "base:champ_tibbet",
       "archetype": "star_signature",
-      "text": "+1|+1 and Elusive. Attack: Grant your Thistlings +1|+0 this round.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and Elusive. Attack: Grant your Thistlings +1|+0 this round.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "elusive"
       ],
@@ -1042,8 +1044,9 @@
       ],
       "champion": "base:champ_tova",
       "archetype": "star_signature",
-      "text": "+2|+0 and Overwhelm. Attack: Grant all attacking allies +1|+0 this round and add 1 Command.",
-      "power": 2,
+      "text": "+3|+1 and Overwhelm. Attack: Grant all attacking allies +1|+0 this round and add 1 Command.",
+      "power": 3,
+      "health": 1,
       "keywords": [
         "overwhelm"
       ],
@@ -1076,9 +1079,9 @@
       ],
       "champion": "base:champ_varek",
       "archetype": "star_signature",
-      "text": "+1|+1 and Tough. When I kill a unit: Add 2 Pride and I get +1|+1.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and Tough. When I kill a unit: Add 2 Pride and I get +1|+1.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "tough"
       ],
@@ -1111,8 +1114,9 @@
       ],
       "champion": "base:champ_velzhar",
       "archetype": "star_signature",
-      "text": "+0|+2 and SpellShield. Attack: Corrupt every enemy with 2 or less Power.",
-      "health": 2,
+      "text": "+1|+3 and SpellShield. Attack: Corrupt every enemy with 2 or less Power.",
+      "power": 1,
+      "health": 3,
       "keywords": [
         "spellshield"
       ],
@@ -1140,9 +1144,9 @@
       ],
       "champion": "base:champ_vesna",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack. Attack: I get +1|+0 this round per 2 cards you have discarded.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and Quick Attack. Attack: I get +1|+0 this round per 2 cards you have discarded.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "quick_attack"
       ],
@@ -1177,9 +1181,9 @@
       ],
       "champion": "base:champ_veyra",
       "archetype": "star_signature",
-      "text": "+1|+2 and Regeneration. When I survive damage: Grant all allies +1|+0.",
-      "power": 1,
-      "health": 2,
+      "text": "+2|+3 and Regeneration. When I survive damage: Grant all allies +1|+0.",
+      "power": 2,
+      "health": 3,
       "keywords": [
         "regeneration"
       ],
@@ -1207,8 +1211,9 @@
       ],
       "champion": "base:champ_ysolde",
       "archetype": "star_signature",
-      "text": "+0|+2 and SpellShield. When summoned: Advance your landmarks 2.",
-      "health": 2,
+      "text": "+1|+3 and SpellShield. When summoned: Advance your landmarks 2.",
+      "power": 1,
+      "health": 3,
       "keywords": [
         "spellshield"
       ],

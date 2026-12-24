@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hettle",
-      "text": "Game Start: Create a Fungal Twins in hand and count 1 coalesce toward Hettle's level-up.",
+      "text": "Game Start: Create a Fungal Twins in hand and count 1 coalesce toward Hettle's level-up. When allies coalesce, the new one gets +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -22,6 +22,18 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "ally_coalesces",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -31,7 +43,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hettle",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Bramble Pup, or your Bramble Pup in hand gets +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Bramble Pup, or your Bramble Pup in hand gets +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -48,8 +60,8 @@
             {
               "op": "create",
               "card": "expansion1:bramble_pup",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -61,7 +73,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hettle",
-      "text": "When an ally coalesces: Summon a Moss Sprout.",
+      "text": "When an ally coalesces: Summon a Moss Sprout. Every 3rd time, the moss runs over: grant all allies +1|+2.",
       "abilities": [
         {
           "trigger": "ally_coalesces",
@@ -69,6 +81,39 @@
             {
               "op": "summon",
               "card": "expansion1:moss_sprout"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_coalesces",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hettle_moss",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "hettle_moss",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -80,7 +125,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hettle",
-      "text": "Round Start: Heal all allies 2 and grant your Coalesce allies Everywhere +1|+1.",
+      "text": "Round Start: Heal all allies 3 and grant your Coalesce allies Everywhere +2|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -88,13 +133,13 @@
             {
               "op": "heal",
               "target": "all_allies",
-              "amount": 2
+              "amount": 3
             },
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent",
               "with_keyword": "expansion1:coalesce",
               "everywhere": true
@@ -109,7 +154,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hettle",
-      "text": "Hettle carries Moss-Root Shawl (+1|+2, Regeneration). When an ally coalesces: Grant all allies +1|+0.",
+      "text": "Hettle carries Moss-Root Shawl (+2|+3, Regeneration). When an ally coalesces: Grant all allies +2|+0.",
       "abilities": [
         {
           "trigger": "ally_coalesces",
@@ -117,7 +162,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -131,7 +176,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hettle",
-      "text": "Round Start: Summon 3 Moss Sprouts.",
+      "text": "Round Start: Summon 3 Moss Sprouts. Every 8th sprout is a wave: your allies get Overwhelm and +1|+0.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -140,6 +185,45 @@
               "op": "summon",
               "card": "expansion1:moss_sprout",
               "count": 3
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hettle_wave",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "hettle_wave",
+                "every": 8
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

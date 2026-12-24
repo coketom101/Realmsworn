@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_celandine",
-      "text": "Game Start: Shuffle 6 Chimes into your top 10 cards. When you summon an ally: Shuffle 1 more Chime. Your Chimes double after 5 ring, not 8.",
+      "text": "Game Start: Shuffle 6 Chimes into your top 10 cards. When you summon an ally: Shuffle 1 more Chime. Your Chimes double after 4 ring, not 8.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -65,7 +65,7 @@
                     "counter": "chimes_rung"
                   },
                   "op": ">=",
-                  "right": 5
+                  "right": 4
                 },
                 {
                   "type": "compare",
@@ -87,7 +87,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_celandine",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Toll the Hour, or your Toll the Hour in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Toll the Hour, or your Toll the Hour in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -104,7 +104,7 @@
             {
               "op": "create",
               "card": "expansion1:toll_the_hour",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -116,7 +116,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_celandine",
-      "text": "When a Chime rings: Grant the units in your hand +1|+1.",
+      "text": "When a Chime rings: Grant the units in your hand +2|+2.",
       "abilities": [
         {
           "trigger": "chime_rung",
@@ -124,8 +124,8 @@
             {
               "op": "buff_hand",
               "cards": "hand_units",
-              "power": 1,
-              "health": 1
+              "power": 2,
+              "health": 2
             }
           ]
         }
@@ -137,7 +137,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_celandine",
-      "text": "Every Chime gives a second blessing at random.",
+      "text": "Every Chime gives a second blessing at random. Every 6th Chime, name the note yourself.",
       "abilities": [
         {
           "trigger": "chime_rung",
@@ -262,6 +262,66 @@
               ]
             }
           ]
+        },
+        {
+          "trigger": "chime_rung",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "celandine_note",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "buff",
+                    "target": "all_allies",
+                    "power": 0,
+                    "health": 4,
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "all_allies",
+                    "power": 3,
+                    "health": 0,
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "draw",
+                    "amount": 2
+                  },
+                  {
+                    "op": "refill_mana",
+                    "amount": 2
+                  }
+                ]
+              ],
+              "labels": "Low: Grant all allies +0|+4.\nHigh: Grant all allies +3|+0.\nClear: Draw 2 and refill 2 mana."
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "celandine_note",
+                "every": 6
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -271,7 +331,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_celandine",
-      "text": "Celandine carries Starglass Pendant (+1|+2, Elusive). When a Chime rings: Grant all other allies +1|+0 and Celandine +0|+1.",
+      "text": "Celandine carries Starglass Pendant (+2|+3, Elusive). When a Chime rings: Grant all other allies +2|+0 and Celandine +0|+2.",
       "abilities": [
         {
           "trigger": "chime_rung",
@@ -279,7 +339,7 @@
             {
               "op": "buff",
               "target": "other_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             },
@@ -287,7 +347,7 @@
               "op": "buff",
               "target": "ally_champions",
               "power": 0,
-              "health": 1,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -300,7 +360,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_celandine",
-      "text": "Your Chimes triple instead of doubling. Round Start: If 8 Chimes have rung, ring every Chime in your deck.",
+      "text": "Your Chimes triple instead of doubling. Round Start: If 6 Chimes have rung, ring every Chime in your deck.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -337,7 +397,7 @@
                     "counter": "chimes_rung"
                   },
                   "op": ">=",
-                  "right": 8
+                  "right": 6
                 }
               ]
             }
@@ -358,7 +418,7 @@
                 "counter": "chimes_rung"
               },
               "op": ">=",
-              "right": 8
+              "right": 6
             }
           ]
         }

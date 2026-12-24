@@ -1152,8 +1152,9 @@ func encounter_config():
 	var nexus_pct = int(mut.get("enemy_nexus_percent", 0)) + int(dark().get("nexus_boosted" if RunPressure.boosted(self) else "nexus", 0))   # a road the Dark holds
 	var answer = heroics_answer()   # tougher enemies where you have an Ultimate and chains
 	var walls = keep_answer()   # and the more of your stronghold stands
+	var lit = stars_answer()   # and the more stars your champion has
 	for k in answer:
-		answer[k] = int(round((100.0 + answer[k]) * (100.0 + walls[k]) / 100.0)) - 100
+		answer[k] = int(round((100.0 + answer[k]) * (100.0 + walls[k]) * (100.0 + lit[k]) / 10000.0)) - 100
 	if not (typeof(fight) == TYPE_DICTIONARY and fight.has("enemy")):   # softer ones on living ground for a new champion
 		var ease = LivingGround.ease(self, n)
 		var dark = DayNight.harder(self, n)   # and tougher ones at night (src/adventure/day_night.gd)
@@ -1553,7 +1554,8 @@ func is_midboss(n):
 # Version 15: shorter boss and elite fights on a new player's first road (RunPressure.FIRST_ROAD_NEXUS).
 # Version 16: your-champion-first draws (lead_cards) only for boosted player power, not Balanced.
 # Version 17: star powers no longer count as enemy threat on Balanced (RunPressure.balanced_star_discount).
-const ENEMY_TUNING = 17
+# Version 18: the enemies answer the stronger star powers of 24 Dec 2026 (STARS_ANSWER).
+const ENEMY_TUNING = 18
 const BALANCED_LEAD_OFF = 16
 const ENEMY_SCALING_V1 = {"per_power": 4, "per_support": 6, "per_item": 2, "max": 60}
 const ENEMY_SCALING_V2 = {"per_power": 8, "per_support": 6, "per_item": 2, "max": 150}
@@ -1622,11 +1624,17 @@ const HEROICS_FULL_AT = 6.0
 static var TIMING_ANSWER = {"boosted": {"normal": {"nexus": 4, "power": 0}, "nightmare": {"nexus": 4, "power": 0}},
 	"balanced": {"normal": {"nexus": 4, "power": 2}, "nightmare": {"nexus": 4, "power": 2}}}
 
+# The row of the answer tables this road reads (a table without the narrow rows uses "nightmare" or "normal").
+func answer_row() -> String:
+	var stars = int(adventure().get("difficulty", 1))
+	if adventure().get("nightmare", false):
+		return "nightmare_top" if stars >= 9 else "nightmare"
+	return "easy" if stars <= 2 else "normal"
+
 func heroics_answer() -> Dictionary:
 	var out = {"nexus": 0, "power": 0}
 	var row = "nightmare" if adventure().get("nightmare", false) else "normal"
-	var stars = int(adventure().get("difficulty", 1))
-	var own = "nightmare_top" if row == "nightmare" and stars >= 9 else "easy" if row == "normal" and stars <= 2 else row
+	var own = answer_row()
 	var power = "boosted" if RunPressure.boosted(self) else "balanced"
 	var share = clampf(RunPressure.counted_powers(self) / HEROICS_FULL_AT, 0.0, 1.0)
 	for part in [["heroics", HEROICS_ANSWER[power]], ["timing", TIMING_ANSWER[power]]]:
@@ -1644,6 +1652,29 @@ func keep_answer() -> Dictionary:
 	var row = KEEP_ANSWER["boosted" if RunPressure.boosted(self) else "balanced"]
 	var share = clampf(float(state.get("keep", 0.0)), 0.0, 1.0)
 	return {"nexus": int(round(row["nexus"] * share)), "power": int(round(row["power"] * share))}
+
+# What the enemies get for the stronger star powers and bonus stars (Thomas, 24 Dec 2026: every star buffed; the
+# enemies grow, never the player shrinks): percent with all six stars lit, less with fewer, so a champion without stars
+# meets the same enemies as before. Rows as in HEROICS_ANSWER. Tuned with tools/balance_recheck.py
+# (docs/balance/dynamic_stars_2026-12-24.md).
+const STARS_TUNING = 18
+static var STARS_ANSWER = {
+	"boosted": {"normal": {"nexus": 60, "power": 0}, "nightmare": {"nexus": 60, "power": 0}},
+	"balanced": {"normal": {"nexus": 50, "power": 0}, "nightmare": {"nexus": 60, "power": 0}, "nightmare_top": {"nexus": 100, "power": 5}}}
+
+func stars_answer() -> Dictionary:
+	var out = {"nexus": 0, "power": 0}
+	if enemy_tuning() < STARS_TUNING:
+		return out
+	var lit = 0
+	for id in state.get("powers", []):
+		if db.power_kind(id) == "star":
+			lit += 1
+	var rows = STARS_ANSWER["boosted" if RunPressure.boosted(self) else "balanced"]
+	var row = rows.get(answer_row(), rows["nightmare" if adventure().get("nightmare", false) else "normal"])
+	for k in out:
+		out[k] = int(round(row[k] * clampf(lit / 6.0, 0.0, 1.0)))
+	return out
 
 func enemy_scaling():
 	var tuning = enemy_tuning()

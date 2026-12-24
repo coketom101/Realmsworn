@@ -7,7 +7,7 @@
    "rarity": "legendary",
    "kind": "bonus_star",
    "weight": 0,
-   "text": "When you summon an ally, grant all allies +1|+0 this round.",
+   "text": "When you summon an ally, grant all allies +1|+1 this round. Every 5th summon: Grant it for good.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -16,8 +16,41 @@
        "op": "buff",
        "target": "all_allies",
        "power": 1,
-       "health": 0,
+       "health": 1,
        "duration": "round"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "bonus_teeming",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "counter_added",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter_steps": "bonus_teeming",
+        "every": 5
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }
@@ -29,7 +62,7 @@
    "rarity": "legendary",
    "kind": "bonus_star",
    "weight": 0,
-   "text": "Round End: Grant all allies +1|+1 and the units in your hand +1|+0.",
+   "text": "Round End: Grant all allies +2|+1 and the units in your hand +1|+1.",
    "abilities": [
     {
      "trigger": "round_end",
@@ -37,7 +70,7 @@
       {
        "op": "buff",
        "target": "all_allies",
-       "power": 1,
+       "power": 2,
        "health": 1,
        "duration": "permanent"
       },
@@ -45,7 +78,7 @@
        "op": "buff_hand",
        "cards": "hand_units",
        "power": 1,
-       "health": 0
+       "health": 1
       }
      ]
     }
@@ -57,7 +90,7 @@
    "rarity": "legendary",
    "kind": "bonus_star",
    "weight": 0,
-   "text": "Game Start: Gain 1 mana gem. Allies you summon that cost 5+ get Overwhelm and +2|+2.",
+   "text": "Game Start: Gain 1 mana gem. Allies you summon that cost 5+ get Overwhelm, +3|+3 and make your costliest unit cost 1 less.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -80,9 +113,14 @@
       {
        "op": "buff",
        "target": "event_unit",
-       "power": 2,
-       "health": 2,
+       "power": 3,
+       "health": 3,
        "duration": "permanent"
+      },
+      {
+       "op": "reduce_cost",
+       "cards": "costliest_hand_unit",
+       "amount": 1
       }
      ],
      "conditions": [
@@ -105,7 +143,7 @@
    "rarity": "legendary",
    "kind": "bonus_star",
    "weight": 0,
-   "text": "When you cast a spell, deal 1 to the strongest enemy and grant your champions +1|+0.",
+   "text": "When you cast a spell, deal 2 to the strongest enemy and grant your champions +1|+1.",
    "abilities": [
     {
      "trigger": "spell_cast",
@@ -113,13 +151,13 @@
       {
        "op": "damage",
        "target": "strongest_enemy",
-       "amount": 1
+       "amount": 2
       },
       {
        "op": "buff",
        "target": "ally_champions",
        "power": 1,
-       "health": 0,
+       "health": 1,
        "duration": "permanent"
       }
      ]
@@ -132,7 +170,7 @@
    "rarity": "legendary",
    "kind": "bonus_star",
    "weight": 0,
-   "text": "When you equip an ally, grant it Overwhelm and +1|+1.",
+   "text": "When you equip an ally, grant it Overwhelm and +2|+2.",
    "abilities": [
     {
      "trigger": "ally_equipped",
@@ -146,8 +184,8 @@
       {
        "op": "buff",
        "target": "event_unit",
-       "power": 1,
-       "health": 1,
+       "power": 2,
+       "health": 2,
        "duration": "permanent"
       }
      ]
@@ -160,7 +198,7 @@
    "rarity": "legendary",
    "kind": "bonus_star",
    "weight": 0,
-   "text": "Allies you summon gain Lifesteal. When you heal your Nexus past full, deal 2 to the enemy Nexus.",
+   "text": "Allies you summon gain Lifesteal. Heal past full: 3 to the enemy Nexus, strongest ally +1|+1.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -179,7 +217,14 @@
       {
        "op": "damage",
        "target": "enemy_nexus",
-       "amount": 2
+       "amount": 3
+      },
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
       }
      ]
     }
@@ -191,7 +236,7 @@
    "rarity": "legendary",
    "kind": "bonus_star",
    "weight": 0,
-   "text": "Allies you summon gain Tough. When an ally blocks, grant it +1|+1.",
+   "text": "Allies you summon gain Tough and +0|+1. When an ally blocks, grant it +2|+2.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -200,6 +245,13 @@
        "op": "grant_keyword",
        "target": "event_unit",
        "keyword": "tough",
+       "duration": "permanent"
+      },
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 0,
+       "health": 1,
        "duration": "permanent"
       }
      ]
@@ -210,8 +262,8 @@
       {
        "op": "buff",
        "target": "event_unit",
-       "power": 1,
-       "health": 1,
+       "power": 2,
+       "health": 2,
        "duration": "permanent"
       }
      ]
@@ -224,7 +276,7 @@
    "rarity": "legendary",
    "kind": "bonus_star",
    "weight": 0,
-   "text": "Allies you summon gain Scout. When an ally strikes the enemy Nexus, deal 1 to the enemy Nexus.",
+   "text": "Allies you summon gain Scout. When an ally strikes the enemy Nexus, deal 2 more and it gets +1|+1.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -243,7 +295,14 @@
       {
        "op": "damage",
        "target": "enemy_nexus",
-       "amount": 1
+       "amount": 2
+      },
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
       }
      ]
     }
@@ -255,7 +314,7 @@
    "rarity": "legendary",
    "kind": "bonus_star",
    "weight": 0,
-   "text": "Round Start: Strongest ally gets Elusive this round. First Nexus strike each round: draw 1.",
+   "text": "Round Start: Strongest ally gets Elusive, +2|+0 this round. First Nexus strike a round: draw 1.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -264,6 +323,13 @@
        "op": "grant_keyword",
        "target": "strongest_ally",
        "keyword": "elusive",
+       "duration": "round"
+      },
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 2,
+       "health": 0,
        "duration": "round"
       }
      ]
@@ -288,7 +354,7 @@
    "rarity": "legendary",
    "kind": "bonus_star",
    "weight": 0,
-   "text": "Round Start: Deal 2 to the strongest enemy. When an enemy dies, grant your strongest ally +1|+0.",
+   "text": "Round Start: Deal 3 to the strongest enemy. When an enemy dies, grant your strongest ally +2|+1.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -296,7 +362,7 @@
       {
        "op": "damage",
        "target": "strongest_enemy",
-       "amount": 2
+       "amount": 3
       }
      ]
     },
@@ -306,8 +372,8 @@
       {
        "op": "buff",
        "target": "strongest_ally",
-       "power": 1,
-       "health": 0,
+       "power": 2,
+       "health": 1,
        "duration": "permanent"
       }
      ]
@@ -320,7 +386,7 @@
    "rarity": "legendary",
    "kind": "bonus_star",
    "weight": 0,
-   "text": "Round Start: Frostbite the strongest enemy. When you Frostbite an enemy, deal 1 to the enemy Nexus.",
+   "text": "Round Start: Frostbite the strongest enemy. Frostbite: 2 to the enemy Nexus, strongest ally +1|+1.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -337,7 +403,14 @@
       {
        "op": "damage",
        "target": "enemy_nexus",
-       "amount": 1
+       "amount": 2
+      },
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
       }
      ]
     }
@@ -349,7 +422,7 @@
    "rarity": "legendary",
    "kind": "bonus_star",
    "weight": 0,
-   "text": "When an ally dies, grant your strongest ally +1|+1 and deal 1 to the enemy Nexus.",
+   "text": "When an ally dies, grant your strongest ally +2|+1 and deal 2 to the enemy Nexus.",
    "abilities": [
     {
      "trigger": "ally_dies",
@@ -357,14 +430,14 @@
       {
        "op": "buff",
        "target": "strongest_ally",
-       "power": 1,
+       "power": 2,
        "health": 1,
        "duration": "permanent"
       },
       {
        "op": "damage",
        "target": "enemy_nexus",
-       "amount": 1
+       "amount": 2
       }
      ]
     }
@@ -376,14 +449,14 @@
    "rarity": "legendary",
    "kind": "bonus_star",
    "weight": 0,
-   "text": "Round Start: Foresee 1. When you create a card, it costs 1 less.",
+   "text": "Round Start: Foresee 2. When you create a card, it costs 1 less and your strongest ally gets +1|+1.",
    "abilities": [
     {
      "trigger": "round_start",
      "effects": [
       {
        "op": "foresee",
-       "amount": 1
+       "amount": 2
       }
      ]
     },
@@ -394,6 +467,13 @@
        "op": "reduce_cost",
        "cards": "newest_hand_card",
        "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
       }
      ]
     }
@@ -405,7 +485,7 @@
    "rarity": "legendary",
    "kind": "bonus_star",
    "weight": 0,
-   "text": "When you discard a card, deal 1 to the enemy Nexus and grant your strongest ally +1|+0.",
+   "text": "When you discard a card, deal 2 to the enemy Nexus and grant your strongest ally +2|+1.",
    "abilities": [
     {
      "trigger": "card_discarded",
@@ -413,13 +493,13 @@
       {
        "op": "damage",
        "target": "enemy_nexus",
-       "amount": 1
+       "amount": 2
       },
       {
        "op": "buff",
        "target": "strongest_ally",
-       "power": 1,
-       "health": 0,
+       "power": 2,
+       "health": 1,
        "duration": "permanent"
       }
      ]
@@ -432,7 +512,7 @@
    "rarity": "legendary",
    "kind": "bonus_star",
    "weight": 0,
-   "text": "Round Start: Advance your landmarks 1. When an allied countdown ends, grant all allies +1|+1.",
+   "text": "Round Start: Advance your landmarks 1. When an allied countdown ends, grant all allies +2|+2.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -450,8 +530,8 @@
       {
        "op": "buff",
        "target": "all_allies",
-       "power": 1,
-       "health": 1,
+       "power": 2,
+       "health": 2,
        "duration": "permanent"
       }
      ]
@@ -464,21 +544,26 @@
    "rarity": "legendary",
    "kind": "bonus_star",
    "weight": 0,
-   "text": "When you steal a card or unit, draw 1 and grant all allies +1|+0 this round (once each round).",
+   "text": "When you steal a card or unit, grant all allies +2|+1 this round and, once a round, draw 1.",
    "abilities": [
+    {
+     "trigger": "you_steal",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 2,
+       "health": 1,
+       "duration": "round"
+      }
+     ]
+    },
     {
      "trigger": "you_steal",
      "effects": [
       {
        "op": "draw",
        "amount": 1
-      },
-      {
-       "op": "buff",
-       "target": "all_allies",
-       "power": 1,
-       "health": 0,
-       "duration": "round"
       }
      ],
      "restriction": {

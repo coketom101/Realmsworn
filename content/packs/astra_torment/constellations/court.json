@@ -153,6 +153,10 @@
               {
                 "card": "astra_torment:weep",
                 "item": "base:item_insight_rune"
+              },
+              {
+                "card": "astra_torment:sorrows_grasp",
+                "item": "base:item_insight_rune"
               }
             ]
           }
@@ -170,9 +174,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "card_options": 1
+              "card_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -397,6 +402,10 @@
               {
                 "card": "astra_torment:dance_puppet",
                 "item": "base:item_insight_rune"
+              },
+              {
+                "card": "astra_torment:warden_of_screams",
+                "item": "base:item_ink_stain"
               }
             ]
           }
@@ -414,9 +423,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "card_options": 1
+              "card_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -641,6 +651,10 @@
               {
                 "card": "astra_torment:grudge",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "astra_torment:thorn_crowned_guard",
+                "item": "base:item_padded_vest"
               }
             ]
           }
@@ -658,9 +672,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "shop_discount": 25
+              "shop_discount": 35,
+              "item_options": 1
             }
           }
         },
@@ -885,6 +900,10 @@
               {
                 "card": "astra_torment:brew_of_ill_luck",
                 "item": "base:item_insight_rune"
+              },
+              {
+                "card": "astra_torment:witch_light",
+                "item": "base:item_insight_rune"
               }
             ]
           }
@@ -902,9 +921,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "card_options": 1
+              "card_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -1129,6 +1149,10 @@
               {
                 "card": "astra_torment:the_block",
                 "item": "base:item_spark_rune"
+              },
+              {
+                "card": "astra_torment:headsmans_guard",
+                "item": "base:item_ember_heart"
               }
             ]
           }
@@ -1146,9 +1170,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "card_options": 1
+              "card_options": 1,
+              "shop_discount": 15
             }
           }
         },

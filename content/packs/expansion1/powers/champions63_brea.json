@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_brea",
-      "text": "Game Start: Set a Hex Tripwire. Brea counts 1 sprung Snare toward her level-up.",
+      "text": "Game Start: Set a Hex Tripwire. Brea counts 1 sprung Snare toward her level-up. When an enemy attacks past your Snares, it limps: -1|-0 for good.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -22,6 +22,18 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "enemy_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": -1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -31,7 +43,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_brea",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Trapper's Apprentice, or your Trapper's Apprentice in hand gets +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Trapper's Apprentice, or your Trapper's Apprentice in hand gets +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -48,8 +60,8 @@
             {
               "op": "create",
               "card": "expansion1:trapper_apprentice",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -61,7 +73,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_brea",
-      "text": "When a Snare springs: Grant your champions +1|+1 and deal 1 to the weakest enemy.",
+      "text": "When a Snare springs: Grant your champions +2|+2 and deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "snare_sprung",
@@ -69,14 +81,14 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             },
             {
               "op": "damage",
               "target": "weakest_enemy",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -88,7 +100,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_brea",
-      "text": "Round End: Set a Briar Tripwire.",
+      "text": "Round End: Set a Briar Tripwire. Every 3rd Snare to spring, the fen feeds you: draw 1 and heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -96,6 +108,41 @@
             {
               "op": "set_snare",
               "card": "expansion1:bramble_snare"
+            }
+          ]
+        },
+        {
+          "trigger": "snare_sprung",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "brea_fen",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "brea_fen",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -107,7 +154,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_brea",
-      "text": "Brea carries Thornwick Snare-Pole (+2|+2, Elusive). When a Snare springs: Grant all allies +0|+1.",
+      "text": "Brea carries Thornwick Snare-Pole (+3|+3, Elusive). When a Snare springs: Grant all allies +0|+2.",
       "abilities": [
         {
           "trigger": "snare_sprung",
@@ -116,7 +163,7 @@
               "op": "buff",
               "target": "all_allies",
               "power": 0,
-              "health": 1,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -129,7 +176,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_brea",
-      "text": "When a Snare springs: Set a Mire Sinkhole.",
+      "text": "When a Snare springs: Set a Mire Sinkhole. The strongest enemy sinks: -2|-2.",
       "abilities": [
         {
           "trigger": "snare_sprung",
@@ -137,6 +184,28 @@
             {
               "op": "set_snare",
               "card": "expansion1:mire_sinkhole"
+            }
+          ]
+        },
+        {
+          "trigger": "snare_sprung",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_enemy",
+              "power": -2,
+              "health": -2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

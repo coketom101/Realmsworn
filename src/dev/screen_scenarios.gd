@@ -1452,6 +1452,21 @@ func screenshot_setup(scenario):
 				if not g.stack.is_empty():
 					g.apply({"type": "pass", "player": ui.FOE})
 				ui._refresh()
+		"star_choice":
+			# a star power that lets you choose one (op choose_one), with a meter under the deck pile
+			ui.start_game("base:enc_hours", 21)
+			ui._on_confirm_mulligan()
+			if ui.game.phase == "mulligan":
+				ui.game.apply({"type": "mulligan", "player": ui.FOE, "indices": []})
+			ui.game.players[ui.ME]["powers"] = ["base:star_orla_4", "base:star_kaito_6"]
+			ui.game.players[ui.ME]["counters"]["orla_masterwork"] = 3
+			for id in ui.db.powers:
+				var picks = ui.db.powers[id].get("abilities", []).filter(func(a): return str(a["effects"][0].get("op", "")) == "choose_one")
+				if ui.db.powers[id].get("kind", "") == "star_power" and not picks.is_empty() and picks[0]["effects"][0]["options"].size() == 3:
+					preload("res://src/engine/effects.gd").run_list(ui.game, picks[0]["effects"], {"player": ui.ME, "source": -1, "power": id})
+					break
+			ui.game.priority = ui.ME
+			ui._refresh()
 		"sandbox", "sandbox_battle":
 			ui.show_sandbox()
 			ui.sandbox_ui.load_encounter("base:enc_showcase")

@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_grenna",
-      "text": "Game Start: Add 2 mana gems toward my level-up. Create 2 World-Root Shoots in hand.",
+      "text": "Game Start: Add 2 mana gems toward my level-up. Create 2 World-Root Shoots in hand. When you play a unit that costs 5 or more, grant it +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -23,6 +23,32 @@
               "count": 2
             }
           ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "unit"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "event_cost": true
+              },
+              "op": ">=",
+              "right": 5
+            }
+          ]
         }
       ]
     },
@@ -32,7 +58,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_grenna",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Bark Wall, or your Bark Wall in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Bark Wall, or your Bark Wall in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -49,7 +75,7 @@
             {
               "op": "create",
               "card": "expansion1:bark_wall",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -61,7 +87,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_grenna",
-      "text": "Round End: Grant your Treant allies Everywhere +2|+2. With 10 mana gems, grant all allies +1|+1 too.",
+      "text": "Round End: Grant your Treant allies Everywhere +3|+3. With 10 mana gems, grant all allies +2|+2 too.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -69,8 +95,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 2,
-              "health": 2,
+              "power": 3,
+              "health": 3,
               "duration": "permanent",
               "with_subtype": "treant",
               "everywhere": true
@@ -83,8 +109,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -107,7 +133,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_grenna",
-      "text": "Round Start: If you have 10 mana gems, gain a Ring.",
+      "text": "Round Start: If you have 8 mana gems, gain a Ring.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -124,7 +150,7 @@
                 "count": "gems"
               },
               "op": ">=",
-              "right": 10
+              "right": 8
             }
           ]
         }
@@ -136,7 +162,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_grenna",
-      "text": "Rowanne carries Root-Mother's Staff (+0|+3, Regeneration). Round Start: If you have 10 mana gems, grant all allies +1|+1.",
+      "text": "Rowanne carries Root-Mother's Staff (+1|+4, Regeneration). Round Start: If you have 10 mana gems, grant all allies +2|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -144,8 +170,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -168,7 +194,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_grenna",
-      "text": "With 3 Rings, you win.",
+      "text": "With 3 Rings, you win. Each Ring thickens the bark: Round Start: grant all allies +0|+1 per Ring.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -207,6 +233,27 @@
               "right": 3
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": {
+                "counter": "rings"
+              },
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "rings",
+              "value": 1
+            }
+          ]
         }
       ]
     },
@@ -216,7 +263,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_fen",
-      "text": "Game Start: Add 2 feedings toward my level-up. Create 2 Badger Treats in hand.",
+      "text": "Game Start: Add 2 feedings toward my level-up. Create 2 Badger Treats in hand. When an ally with Companion survives damage, it bites back: +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -232,6 +279,24 @@
               "count": 2
             }
           ]
+        },
+        {
+          "trigger": "ally_survives_damage",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "expansion1:companion"
+            }
+          ]
         }
       ]
     },
@@ -241,7 +306,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_fen",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Honeycomb, or your Honeycomb in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Honeycomb, or your Honeycomb in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -258,7 +323,7 @@
             {
               "op": "create",
               "card": "expansion1:honeycomb",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -270,7 +335,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_fen",
-      "text": "When you play a Badger Treat, draw 1.",
+      "text": "When you play a Badger Treat, draw 1. Every 3rd treat is one for you: heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -286,6 +351,43 @@
               "card": "expansion1:badger_treat"
             }
           ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "fen_treats",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "expansion1:badger_treat"
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "fen_treats",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -295,7 +397,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_fen",
-      "text": "When an ally with Companion attacks, Feed Bramble.",
+      "text": "When an ally with Companion attacks, Feed Bramble. When it kills an enemy, it brings you something: refill 1 mana.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -326,6 +428,21 @@
               "keyword": "expansion1:companion"
             }
           ]
+        },
+        {
+          "trigger": "ally_kills",
+          "effects": [
+            {
+              "op": "refill_mana",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "expansion1:companion"
+            }
+          ]
         }
       ]
     },
@@ -335,7 +452,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_fen",
-      "text": "Fen carries Fen's Walking Stick (+1|+1, Challenger). Round Start: Grant all allies +1|+1 this round for every 5 times Bramble was fed this adventure.",
+      "text": "Fen carries Fen's Walking Stick (+2|+2, Challenger). Round Start: Grant all allies +1|+1 this round for every 5 times Bramble was fed this adventure.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -373,7 +490,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_fen",
-      "text": "When you summon an ally with Companion, it gets its Companion growth again, and Overwhelm.",
+      "text": "When you summon an ally with Companion, it gets its Companion growth again, and Overwhelm. If you have only 2 allies or fewer, the friends fight back to back: +2|+2 each Round Start.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -404,6 +521,36 @@
               "keyword": "expansion1:companion"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "<=",
+              "right": 2
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -413,7 +560,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_morel",
-      "text": "Game Start: Add 3 Spores toward my level-up. Create 2 Spore Clouds in hand.",
+      "text": "Game Start: Add 4 Spores toward my level-up. Create 2 Spore Clouds in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -421,7 +568,7 @@
             {
               "op": "add_counter",
               "counter": "spores",
-              "amount": 3
+              "amount": 4
             },
             {
               "op": "create",
@@ -438,7 +585,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_morel",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Puffball, or your Puffball in hand gets +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Puffball, or your Puffball in hand gets +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -455,8 +602,8 @@
             {
               "op": "create",
               "card": "expansion1:puffball",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -468,7 +615,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_morel",
-      "text": "When a Spore dies, grant your weakest ally +1|+1.",
+      "text": "When a Spore dies, grant your weakest ally +2|+2.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -476,8 +623,8 @@
             {
               "op": "buff",
               "target": "weakest_ally",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -496,7 +643,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_morel",
-      "text": "When an ally dies, grant a random ally +1|+1.",
+      "text": "When an ally dies, grant a random ally +2|+2.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -504,8 +651,8 @@
             {
               "op": "buff",
               "target": "random_ally",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -518,7 +665,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_morel",
-      "text": "Morel carries Mushroom Cap Hat (+1|+2, Regeneration). When you summon a Spore, grant all allies +1|+0 this round.",
+      "text": "Morel carries Mushroom Cap Hat (+2|+3, Regeneration). When you summon a Spore, grant all allies +2|+0 this round.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -526,7 +673,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round"
             }
@@ -546,7 +693,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_morel",
-      "text": "Round Start: Grant all allies Sporeburst. When you summon an ally, grant it Sporeburst.",
+      "text": "Round Start: Grant all allies Sporeburst. When you summon an ally, grant it Sporeburst. Every 6th ally to die, the wood takes one of theirs: kill the weakest enemy.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -567,6 +714,46 @@
               "target": "event_unit",
               "keyword": "expansion1:sporeburst",
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "morel_rot",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "kill",
+              "target": "weakest_enemy",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "enemies"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "morel_rot",
+                "every": 6
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

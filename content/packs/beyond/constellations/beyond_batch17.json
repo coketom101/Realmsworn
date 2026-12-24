@@ -153,6 +153,10 @@
               {
                 "card": "beyond:the_last_riddle",
                 "item": "base:item_insight_rune"
+              },
+              {
+                "card": "beyond:temple_oracle",
+                "item": "base:item_last_gift"
               }
             ]
           }
@@ -170,9 +174,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "card_options": 1
+              "card_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -397,6 +402,10 @@
               {
                 "card": "beyond:the_twelfth_hour",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "beyond:night_priest",
+                "item": "base:item_blood_bandage"
               }
             ]
           }
@@ -414,9 +423,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "power_options": 1
+              "power_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -641,6 +651,10 @@
               {
                 "card": "beyond:the_night_hunt",
                 "item": "base:item_spark_rune"
+              },
+              {
+                "card": "beyond:bronze_cat",
+                "item": "base:item_swift_greaves"
               }
             ]
           }
@@ -658,9 +672,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "power_options": 1
+              "power_options": 1,
+              "shop_discount": 15
             }
           }
         },

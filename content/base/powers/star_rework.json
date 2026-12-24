@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_veyra",
-      "text": "Game Start: Gain 1 mana gem. When an ally survives damage, heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem. When an ally survives damage, heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -24,7 +24,7 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -36,7 +36,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_veyra",
-      "text": "Your \"when an ally survives damage\" effects go off twice.",
+      "text": "Your \"when an ally survives damage\" effects go off twice. Every 6th time an ally survives, heal all allies fully and grant them +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -45,6 +45,44 @@
               "op": "echo",
               "trigger": "ally_survives_damage",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_survives_damage",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "veyra_vows",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 99
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "veyra_vows",
+                "every": 6
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -56,7 +94,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_veyra",
-      "text": "Veyra carries Bloodsworn Pendant (+1|+2, Regeneration). Your Bloodsworn allies have Lifesteal.",
+      "text": "Veyra carries Bloodsworn Pendant (+2|+3, Regeneration). Your Bloodsworn allies have Lifesteal.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -78,7 +116,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_orla",
-      "text": "Game Start: Gain 1 mana gem. When you equip an ally, draw 1 (once a round).",
+      "text": "Game Start: Gain 1 mana gem. When you equip an ally, draw 1 (once a round). Round Start: Heal your equipped allies fully.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -100,6 +138,16 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "all_equipped_allies",
+              "amount": 99
+            }
+          ]
         }
       ]
     },
@@ -109,7 +157,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_orla",
-      "text": "Your \"when you equip an ally\" effects go off twice.",
+      "text": "Your \"when you equip an ally\" effects go off twice. Every 5th equip is a masterwork: your strongest ally gets +4|+4 and Quick Attack.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -118,6 +166,45 @@
               "op": "echo",
               "trigger": "ally_equipped",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "orla_masterwork",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 4,
+              "health": 4,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "quick_attack",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "orla_masterwork",
+                "every": 5
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -129,7 +216,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_orla",
-      "text": "Orla carries Anvil Heart (+1|+1, Overwhelm). Round Start: Grant your equipped allies +1|+0 and Overwhelm.",
+      "text": "Orla carries Anvil Heart (+2|+2, Overwhelm). Round Start: Grant your equipped allies +2|+0 and Overwhelm.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -137,7 +224,7 @@
             {
               "op": "buff",
               "target": "all_equipped_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             },
@@ -157,7 +244,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_kael",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Grant your strongest ally Challenger.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Grant your strongest ally Challenger. When your strongest ally is the only attacker, it gets Double Attack this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -178,6 +265,27 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "double_attack",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "attackers"
+              },
+              "op": "==",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -187,7 +295,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_kael",
-      "text": "When an ally kills a unit, Rally (once a round).",
+      "text": "When an ally kills a unit, Rally (once a round). The crowd wants more: every 3rd kill makes your champions Quick, then Overwhelming, and +2|+2.",
       "abilities": [
         {
           "trigger": "ally_kills",
@@ -199,6 +307,58 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "ally_kills",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "kael_crowd",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "ally_champions",
+              "keyword": "quick_attack",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "ally_champions",
+              "keyword": "overwhelm",
+              "duration": "permanent",
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "kael_crowd",
+                  "value": 6
+                }
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "kael_crowd",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -208,7 +368,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_kael",
-      "text": "Kael carries Pit Crown (+1|+1, Quick Attack). Your Gladiator allies have Challenger. When an ally with Challenger attacks, grant it +1|+0 this round.",
+      "text": "Kael carries Pit Crown (+2|+2, Quick Attack). Your Gladiator allies have Challenger. When an ally with Challenger attacks, grant it +2|+0 this round.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -228,7 +388,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round"
             }
@@ -248,7 +408,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_ysolde",
-      "text": "Game Start: Gain 1 mana gem. When you Frostbite an enemy, it becomes Vulnerable this round.",
+      "text": "Game Start: Gain 1 mana gem. When you Frostbite an enemy, it becomes Vulnerable this round. Every 3rd Frostbite gives you 1 spell mana.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -269,6 +429,36 @@
               "duration": "round"
             }
           ]
+        },
+        {
+          "trigger": "enemy_frostbitten",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ysolde_wind",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "gain_spell_mana",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "ysolde_wind",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -278,7 +468,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_ysolde",
-      "text": "When you Frostbite an enemy, give it Wither 1 (it loses 1|1 for good each Round Start).",
+      "text": "When you Frostbite an enemy, give it Wither 1 (it loses 1|1 for good each Round Start). Every 6th Frostbite freezes the board over: Frostbite and Stun all enemies.",
       "abilities": [
         {
           "trigger": "enemy_frostbitten",
@@ -290,6 +480,40 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "enemy_frostbitten",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ysolde_ice",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "frostbite",
+              "target": "all_enemies"
+            },
+            {
+              "op": "stun",
+              "target": "all_enemies"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "ysolde_ice",
+                "every": 6
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -299,7 +523,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_ysolde",
-      "text": "Ysolde carries Rime Crown (+0|+2, SpellShield). When an allied countdown ends, Frostbite every enemy.",
+      "text": "Ysolde carries Rime Crown (+1|+3, SpellShield). When an allied countdown ends, Frostbite every enemy.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",
@@ -318,7 +542,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_tamsin",
-      "text": "Game Start: Gain 1 mana gem and 2 spell mana.",
+      "text": "Game Start: Gain 1 mana gem and 2 spell mana. Every 3rd spell refunds 2 spell mana.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -332,6 +556,36 @@
               "amount": 2
             }
           ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "tamsin_springs",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "gain_spell_mana",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "tamsin_springs",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -341,7 +595,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_tamsin",
-      "text": "While Tamsin is on board, spells hit the enemy Nexus 1 more. When you cast a spell, deal 1 to the strongest enemy.",
+      "text": "While Tamsin is on board, spells hit the enemy Nexus 1 more. When you cast a spell, deal 2 to the strongest enemy. Every 6th spell winds a Construct up: your Constructs get +2|+2.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -349,7 +603,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -378,7 +632,41 @@
             {
               "op": "damage",
               "target": "strongest_enemy",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "tamsin_winding",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent",
+              "with_subtype": "construct"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "tamsin_winding",
+                "every": 6
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -390,7 +678,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_tamsin",
-      "text": "Tamsin carries Mainspring Coil (+1|+0, Quick Attack). Your Constructs have Quick Attack. Round Start: Gain 1 spell mana.",
+      "text": "Tamsin carries Mainspring Coil (+2|+1, Quick Attack). Your Constructs have Quick Attack. Round Start: Gain 1 spell mana.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -421,7 +709,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_corvin",
-      "text": "Game Start: Gain 1 mana gem. When an enemy dies, grant your weakest ally +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. When an enemy dies, grant your weakest ally +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -438,8 +726,8 @@
             {
               "op": "buff",
               "target": "weakest_ally",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -452,7 +740,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_corvin",
-      "text": "Every death counts toward both of my paths: an ally's death also counts as an enemy's, and an enemy's as an ally's.",
+      "text": "Every death counts toward both of my paths: an ally's death also counts as an enemy's, and an enemy's as an ally's. Round Start: Choose a shore. The living: your allies get +1|+1. The dead: revive your last dead ally.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -473,6 +761,42 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "buff",
+                    "target": "all_allies",
+                    "power": 1,
+                    "health": 1,
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "revive",
+                    "count": 1
+                  }
+                ]
+              ],
+              "labels": "Shore of the Living: Grant all allies +1|+1.\nShore of the Dead: Revive your most recently dead ally."
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "dead_allies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -482,7 +806,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_corvin",
-      "text": "Corvin carries Ferry Lantern (+1|+1, Regeneration). When an enemy dies, drain 1 from the enemy Nexus.",
+      "text": "Corvin carries Ferry Lantern (+2|+2, Regeneration). When an enemy dies, drain 2 from the enemy Nexus.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -490,7 +814,7 @@
             {
               "op": "drain",
               "target": "enemy_nexus",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -502,7 +826,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_nerra",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Grant your weakest ally Elusive.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Grant your weakest ally Elusive. When you have the attack token, it also gets +2|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -523,6 +847,28 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "attack_token"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -532,7 +878,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_nerra",
-      "text": "Allies you summon with 3 or less Power get Elusive.",
+      "text": "Allies you summon with 3 or less Power get Elusive. The current keeps them: when an Elusive ally strikes the enemy Nexus, it gets +1|+1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -545,6 +891,24 @@
               "max_power": 3
             }
           ]
+        },
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "elusive"
+            }
+          ]
         }
       ]
     },
@@ -554,7 +918,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_nerra",
-      "text": "Nerra carries Tide Compass (+1|+1, Elusive). Your Pirate allies have Lifesteal.",
+      "text": "Nerra carries Tide Compass (+2|+2, Elusive). Your Pirate allies have Lifesteal.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -576,7 +940,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_kaito",
-      "text": "Game Start: Gain 1 mana gem. When you heal an ally, grant it +1|+0.",
+      "text": "Game Start: Gain 1 mana gem. When you heal an ally, grant it +2|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -593,7 +957,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -607,7 +971,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_kaito",
-      "text": "Round Start: Grant all allies +1|+1 this round for every 4 Ascension you have.",
+      "text": "Round Start: Grant all allies +1|+1 this round for every 3 Ascension you have.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -638,7 +1002,7 @@
             {
               "type": "counter_at_least",
               "counter": "ascension",
-              "value": 4
+              "value": 3
             }
           ]
         }
@@ -650,7 +1014,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_kaito",
-      "text": "Kaito carries Pilgrim Beads (+1|+1, Barrier). Round Start: Grant your Monk allies Barrier this round.",
+      "text": "Kaito carries Pilgrim Beads (+2|+2, Barrier). Round Start: Grant your Monk allies Barrier this round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -672,7 +1036,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_varek",
-      "text": "Game Start: Gain 1 mana gem. When an ally kills a unit, heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem. When an ally kills a unit, heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -689,7 +1053,7 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -701,7 +1065,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_varek",
-      "text": "When an ally kills a unit, add 1 Pride. Attacking allies with Challenger get +1|+0 for every 4 Pride.",
+      "text": "When an ally kills a unit, add 1 Pride. Attacking allies with Challenger get +1|+0 for every 3 Pride. Every 10th Pride, your champions duel all comers: each duels the weakest enemy.",
       "abilities": [
         {
           "trigger": "ally_kills",
@@ -739,7 +1103,41 @@
             {
               "type": "counter_at_least",
               "counter": "pride",
-              "value": 4
+              "value": 3
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "duel",
+              "target": "weakest_enemy",
+              "fighter": "strongest_ally"
+            },
+            {
+              "op": "duel",
+              "target": "weakest_enemy",
+              "fighter": "strongest_ally"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "pride",
+                "every": 10
+              },
+              "op": ">=",
+              "right": 1
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -751,7 +1149,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_varek",
-      "text": "Varek carries Ashen Gauntlet (+1|+1, Tough). Your Knight allies have Challenger and Tough.",
+      "text": "Varek carries Ashen Gauntlet (+2|+2, Tough). Your Knight allies have Challenger and Tough.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -785,7 +1183,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_gorm",
-      "text": "Game Start: Gain 1 mana gem. When an ally dies, heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem. When an ally dies, heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -802,7 +1200,7 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -814,7 +1212,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_gorm",
-      "text": "When a Morsel dies, grant all your allies +1|+0 and heal your Nexus 1.",
+      "text": "When a Morsel dies, grant all your allies +2|+0 and heal your Nexus 2. Every 5th Morsel eaten, the Maw belches: deal 3 to all enemies.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -822,20 +1220,41 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             },
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
             {
               "type": "event_card_is",
               "card": "base:morsel"
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "morsels_eaten",
+                "every": 5
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -847,7 +1266,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_gorm",
-      "text": "Gorm carries Gullet Chain (+1|+1, Overwhelm). When a Morsel dies, deal 1 to the enemy Nexus.",
+      "text": "Gorm carries Gullet Chain (+2|+2, Overwhelm). When a Morsel dies, deal 2 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -855,7 +1274,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -873,7 +1292,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_sorvane",
-      "text": "Game Start: Gain 1 mana gem. When a Soldier dies, draw 1 (once a round).",
+      "text": "Game Start: Gain 1 mana gem. When a Soldier dies, draw 1 (once a round). Round End: Fall in: grant your Soldier allies Everywhere +0|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -901,6 +1320,20 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "soldier",
+              "everywhere": true
+            }
+          ]
         }
       ]
     },
@@ -910,7 +1343,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_sorvane",
-      "text": "Your \"when an ally dies\" effects go off twice.",
+      "text": "Your \"when an ally dies\" effects go off twice. Every 6th death sounds the charge: Rally and grant your allies +2|+0 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -919,6 +1352,42 @@
               "op": "echo",
               "trigger": "ally_dies",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "sorvane_charge",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "rally"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "sorvane_charge",
+                "every": 6
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -930,7 +1399,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_sorvane",
-      "text": "Empress carries Iron Diadem (+1|+1, Overwhelm). Your Soldier allies have Overwhelm.",
+      "text": "Empress carries Iron Diadem (+2|+2, Overwhelm). Your Soldier allies have Overwhelm.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -952,7 +1421,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_specimen_v",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Lab Drone, or grant your Lab Drone on the board +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Lab Drone, or grant your Lab Drone on the board +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -969,8 +1438,8 @@
             {
               "op": "summon",
               "card": "base:lab_drone",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -982,7 +1451,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_specimen_v",
-      "text": "Every enemy that dies feeds the vat: add 1 Assimilated and grant your champions +1|+0.",
+      "text": "Every enemy that dies feeds the vat: add 1 Assimilated and grant your champions +2|+0. At 6 Assimilated the vat overflows: your champions also have Overwhelm Everywhere.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -995,9 +1464,28 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "ally_champions",
+              "keyword": "overwhelm",
+              "duration": "permanent",
+              "everywhere": true
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "assimilated",
+              "value": 6
             }
           ]
         }
@@ -1009,7 +1497,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_specimen_v",
-      "text": "Specimen V carries Vat Heart (+1|+1, Lifesteal). Your Construct allies have Regeneration.",
+      "text": "Specimen V carries Vat Heart (+2|+2, Lifesteal). Your Construct allies have Regeneration.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1031,7 +1519,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_grask",
-      "text": "Game Start: Gain 1 mana gem. When an ally dies, grant your champions +1|+0 this round.",
+      "text": "Game Start: Gain 1 mana gem. When an ally dies, grant your champions +2|+0 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1048,7 +1536,7 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round"
             }
@@ -1062,7 +1550,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_grask",
-      "text": "Every ally that survives damage adds 1 Rage, not just me.",
+      "text": "Every ally that survives damage adds 1 Rage, not just me. Every 6th Rage boils over: your allies strike back. Deal 2 to all enemies and Rally.",
       "abilities": [
         {
           "trigger": "ally_survives_damage",
@@ -1081,6 +1569,30 @@
               }
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
+            },
+            {
+              "op": "rally"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "rage",
+                "every": 6
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -1090,7 +1602,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_grask",
-      "text": "Grask carries War Totem (+1|+1, Regeneration). Your Bloodsworn allies have Fury.",
+      "text": "Grask carries War Totem (+2|+2, Regeneration). Your Bloodsworn allies have Fury.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1112,7 +1624,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_velzhar",
-      "text": "Game Start: Gain 1 mana gem. When a Corrupted enemy dies, draw 1 (once a round).",
+      "text": "Game Start: Gain 1 mana gem. When a Corrupted enemy dies, draw 1 (once a round). The rift feeds you too: heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1140,6 +1652,22 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "corrupted"
+            }
+          ]
         }
       ]
     },
@@ -1149,7 +1677,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_velzhar",
-      "text": "Corrupted enemies take 1 more damage each Round Start.",
+      "text": "Corrupted enemies take 1 more damage each Round Start. Every 5th Corruption tears the rift open: Obliterate the weakest enemy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1162,6 +1690,34 @@
               "on": "enemies"
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "obliterate",
+              "target": "weakest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "corruption",
+                "every": 5
+              },
+              "op": ">=",
+              "right": 1
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -1171,7 +1727,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_velzhar",
-      "text": "Vel'Zhar carries Rift Shard (+0|+2, SpellShield). When a Corrupted enemy dies, Corrupt a random enemy.",
+      "text": "Vel'Zhar carries Rift Shard (+1|+3, SpellShield). When a Corrupted enemy dies, Corrupt a random enemy.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -1198,7 +1754,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_hessa",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Hearthsteel Hammer, or your Hearthsteel Hammer in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Hearthsteel Hammer, or your Hearthsteel Hammer in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1215,7 +1771,7 @@
             {
               "op": "create",
               "card": "base:hearthsteel_hammer",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -1227,7 +1783,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_hessa",
-      "text": "When you Forge an ally, grant it +0|+1 and Tough.",
+      "text": "When you Forge an ally, grant it +0|+2 and Tough.",
       "abilities": [
         {
           "trigger": "ally_forged",
@@ -1236,7 +1792,7 @@
               "op": "buff",
               "target": "event_unit",
               "power": 0,
-              "health": 1,
+              "health": 2,
               "duration": "permanent"
             },
             {
@@ -1255,7 +1811,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_hessa",
-      "text": "Hessa carries Bellows Brand (+1|+1, Tough). When you Forge an ally, grant it Quick Attack this round. Your Smith allies have Overwhelm.",
+      "text": "Hessa carries Bellows Brand (+2|+2, Tough). When you Forge an ally, grant it Quick Attack this round. Your Smith allies have Overwhelm.",
       "abilities": [
         {
           "trigger": "ally_forged",
@@ -1288,7 +1844,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_mirela",
-      "text": "Game Start: Gain 1 mana gem and Conjure a spell that costs 3 or less.",
+      "text": "Game Start: Gain 1 mana gem and Conjure a spell that costs 3 or less. Round Start: The next card is a promise: the newest card in your hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1303,6 +1859,16 @@
               "max_cost": 3
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "newest_hand_card",
+              "amount": 1
+            }
+          ]
         }
       ]
     },
@@ -1312,7 +1878,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_mirela",
-      "text": "When you Foresee, deal 1 to the enemy Nexus and grant all allies +1|+0 this round.",
+      "text": "When you Foresee, deal 2 to the enemy Nexus and grant all allies +2|+0 this round. Round Start: Choose a constellation: the Sword (+1|+1), the River (heal 3) or the Eye (Foresee 3).",
       "abilities": [
         {
           "trigger": "foreseen",
@@ -1320,14 +1886,52 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "buff",
+                    "target": "all_allies",
+                    "power": 1,
+                    "health": 1,
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "heal",
+                    "target": "all_allies",
+                    "amount": 3
+                  },
+                  {
+                    "op": "heal",
+                    "target": "own_nexus",
+                    "amount": 3
+                  }
+                ],
+                [
+                  {
+                    "op": "foresee",
+                    "amount": 3
+                  }
+                ]
+              ],
+              "labels": "The Sword: Grant all allies +1|+1.\nThe River: Heal all allies and your Nexus 3.\nThe Eye: Foresee 3."
             }
           ]
         }
@@ -1339,7 +1943,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_mirela",
-      "text": "Mirela carries Starglass Veil (+1|+1, SpellShield). Round Start: Foresee 1. Your Celestial allies have Elusive.",
+      "text": "Mirela carries Starglass Veil (+2|+2, SpellShield). Round Start: Foresee 1. Your Celestial allies have Elusive.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1370,7 +1974,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_lio",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Chant of Echoes, or your Chant of Echoes in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Chant of Echoes, or your Chant of Echoes in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1387,7 +1991,7 @@
             {
               "op": "create",
               "card": "base:chant_of_echoes",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -1399,7 +2003,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_lio",
-      "text": "Your \"when you cast a spell\" effects go off twice.",
+      "text": "Your \"when you cast a spell\" effects go off twice. Every 7th spell is an encore: your champions get +3|+3 and SpellShield.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1408,6 +2012,45 @@
               "op": "echo",
               "trigger": "spell_cast",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "lio_encore",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 3,
+              "health": 3,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "ally_champions",
+              "keyword": "spellshield",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "lio_encore",
+                "every": 7
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -1419,7 +2062,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_lio",
-      "text": "Lio carries Echo Charm (+1|+1, SpellShield). When you cast a spell, grant your Mage allies +1|+0 this round.",
+      "text": "Lio carries Echo Charm (+2|+2, SpellShield). When you cast a spell, grant your Mage allies +2|+0 this round.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -1427,7 +2070,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round",
               "with_subtype": "mage"
@@ -1442,7 +2085,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_rhoswen",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Watchful Sentry, or grant your Watchful Sentry on the board +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Watchful Sentry, or grant your Watchful Sentry on the board +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1459,8 +2102,8 @@
             {
               "op": "summon",
               "card": "base:watchful_sentry",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -1472,7 +2115,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_rhoswen",
-      "text": "When an ally blocks, grant it +1|+1 for good.",
+      "text": "When an ally blocks, grant it +2|+2 for good. Every 4th block, the wall marches: Rally.",
       "abilities": [
         {
           "trigger": "ally_blocks",
@@ -1480,9 +2123,38 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_blocks",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "rhoswen_march",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "rally"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "rhoswen_march",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -1494,7 +2166,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_rhoswen",
-      "text": "Rhoswen carries Watch Lantern (+0|+2, Regeneration). Round End: Heal all allies 2. Your Rimeborn allies have Tough.",
+      "text": "Rhoswen carries Watch Lantern (+1|+3, Regeneration). Round End: Heal all allies 3. Your Rimeborn allies have Tough.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -1502,7 +2174,7 @@
             {
               "op": "heal",
               "target": "all_allies",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -1526,7 +2198,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_tova",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Banner Squire, or grant your Banner Squire on the board +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Banner Squire, or grant your Banner Squire on the board +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1543,8 +2215,8 @@
             {
               "op": "summon",
               "card": "base:banner_squire",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -1556,7 +2228,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_tova",
-      "text": "While Tova is on board, every attacking ally gets her Support: +2|+0 and Overwhelm this round.",
+      "text": "While Tova is on board, every attacking ally gets her Support: +3|+0 and Overwhelm this round. Every 8th Command, the whole band gets +2|+2.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -1564,7 +2236,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
+              "power": 3,
               "health": 0,
               "duration": "round"
             },
@@ -1597,6 +2269,29 @@
               "type": "event_is_other"
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "command",
+                "every": 8
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -1606,7 +2301,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_tova",
-      "text": "Tova carries Harrow Standard (+2|+0, Overwhelm). Your Soldier allies have Impact.",
+      "text": "Tova carries Harrow Standard (+3|+1, Overwhelm). Your Soldier allies have Impact.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1628,7 +2323,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_skarn",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Rummage, or your Rummage in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Rummage, or your Rummage in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1645,7 +2340,7 @@
             {
               "op": "create",
               "card": "base:rummage",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -1657,7 +2352,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_skarn",
-      "text": "When you discard a spell, the costliest card in your hand costs 1 less.",
+      "text": "When you discard a card, the costliest card in your hand costs 1 less. Every 6 discards the heap stands up: your strongest ally gets +3|+3 and Overwhelm.",
       "abilities": [
         {
           "trigger": "card_discarded",
@@ -1667,11 +2362,44 @@
               "cards": "costliest_hand_card",
               "amount": 1
             }
+          ]
+        },
+        {
+          "trigger": "card_discarded",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "skarn_titan",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 3,
+              "health": 3,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            }
           ],
           "conditions": [
             {
-              "type": "event_card_type",
-              "card_type": "spell"
+              "type": "compare",
+              "left": {
+                "counter_steps": "skarn_titan",
+                "every": 6
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -1683,7 +2411,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_skarn",
-      "text": "Skarn carries Scrap Crown (+1|+1, Quick Attack). When you discard a card, grant all allies +1|+0 this round.",
+      "text": "Skarn carries Scrap Crown (+2|+2, Quick Attack). When you discard a card, grant all allies +2|+0 this round.",
       "abilities": [
         {
           "trigger": "card_discarded",
@@ -1691,7 +2419,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round"
             }
@@ -1705,7 +2433,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_oren",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Wear Every Face, or your Wear Every Face in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Wear Every Face, or your Wear Every Face in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1722,7 +2450,7 @@
             {
               "op": "create",
               "card": "base:wear_every_face",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -1734,7 +2462,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_oren",
-      "text": "When you summon an ally, grant it +1|+0 and one of Quick Attack, Elusive or Tough at random.",
+      "text": "When you summon an ally, grant it +2|+0 and one of Quick Attack, Elusive or Tough at random. Round Start: Choose the pack's mask: Stag, Serpent or Bear.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1742,7 +2470,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             },
@@ -1776,6 +2504,62 @@
               ]
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "buff",
+                    "target": "all_allies",
+                    "power": 1,
+                    "health": 0,
+                    "duration": "round"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "all_allies",
+                    "keyword": "quick_attack",
+                    "duration": "round"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "strongest_ally",
+                    "keyword": "elusive",
+                    "duration": "round"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "strongest_other_ally",
+                    "keyword": "elusive",
+                    "duration": "round"
+                  },
+                  {
+                    "op": "buff",
+                    "target": "strongest_ally",
+                    "power": 1,
+                    "health": 0,
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "all_allies",
+                    "power": 0,
+                    "health": 2,
+                    "duration": "permanent"
+                  }
+                ]
+              ],
+              "labels": "Stag: Your allies get +1|+0 and Quick Attack this round.\nSerpent: Your two strongest allies are Elusive this round and get +1|+0.\nBear: Your allies get +0|+2."
+            }
+          ]
         }
       ]
     },
@@ -1785,7 +2569,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_oren",
-      "text": "Oren carries Spirit Mask (+1|+1, Overwhelm). Your Beast allies have +1|+1.",
+      "text": "Oren carries Spirit Mask (+2|+2, Overwhelm). Your Beast allies have +2|+2.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1793,8 +2577,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent",
               "with_subtype": "beast"
             }
@@ -1808,7 +2592,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_brisa",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Warm Meal, or your Warm Meal in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Warm Meal, or your Warm Meal in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1825,7 +2609,7 @@
             {
               "op": "create",
               "card": "base:warm_meal",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -1837,7 +2621,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_brisa",
-      "text": "When you heal an ally, grant it +1|+1.",
+      "text": "When you heal an ally, grant it +2|+2.",
       "abilities": [
         {
           "trigger": "you_heal",
@@ -1845,8 +2629,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -1859,7 +2643,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_brisa",
-      "text": "Brisa carries Hearth Ribbon (+1|+1, Lifesteal). Round Start: Heal all allies 2.",
+      "text": "Brisa carries Hearth Ribbon (+2|+2, Lifesteal). Round Start: Heal all allies 3.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1867,7 +2651,7 @@
             {
               "op": "heal",
               "target": "all_allies",
-              "amount": 2
+              "amount": 3
             }
           ]
         }
@@ -1879,7 +2663,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_idris",
-      "text": "Game Start: Gain 1 mana gem and draw 1.",
+      "text": "Game Start: Gain 1 mana gem and draw 2. Round Start: Notes in the margin: the newest card in your hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1890,6 +2674,16 @@
             },
             {
               "op": "draw",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "reduce_cost",
+              "cards": "newest_hand_card",
               "amount": 1
             }
           ]
@@ -1902,7 +2696,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_idris",
-      "text": "When your opponent draws a card, they discard their top card too.",
+      "text": "When your opponent draws a card, they discard their top card too. Every 4th card they draw comes back torn: deal 2 to all enemies.",
       "abilities": [
         {
           "trigger": "enemy_draws",
@@ -1918,6 +2712,37 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "enemy_draws",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "idris_silence",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "idris_silence",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -1927,7 +2752,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_idris",
-      "text": "Idris carries Vellum Quill (+1|+1, Elusive). Round Start: If your opponent has 15 or fewer cards in their deck, grant all allies +1|+1 this round.",
+      "text": "Idris carries Vellum Quill (+2|+2, Elusive). Round Start: If your opponent has 15 or fewer cards in their deck, grant all allies +2|+2 this round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1935,8 +2760,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "round"
             }
           ],
@@ -1959,7 +2784,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_sefa",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Kindling Acolyte, or grant your Kindling Acolyte on the board +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Kindling Acolyte, or grant your Kindling Acolyte on the board +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1976,8 +2801,8 @@
             {
               "op": "summon",
               "card": "base:kindling_acolyte",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -1989,7 +2814,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_sefa",
-      "text": "When you summon an ally after an ally has died this battle, grant it +1|+1.",
+      "text": "When you summon an ally after an ally has died this battle, grant it +2|+2. Every 5th death relights the lantern: revive your 2 last dead allies.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1997,8 +2822,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -2007,6 +2832,36 @@
               "type": "counter_at_least",
               "counter": "allies_died",
               "value": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "sefa_lantern",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "revive",
+              "count": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "sefa_lantern",
+                "every": 5
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -2018,7 +2873,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_sefa",
-      "text": "Sefa carries Lantern Wick (+1|+1, Deathless). Round Start: Grant your weakest ally Deathless.",
+      "text": "Sefa carries Lantern Wick (+2|+2, Deathless). Round Start: Grant your weakest ally Deathless.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -2039,7 +2894,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_hollis",
-      "text": "Game Start: Gain 1 mana gem. Waymarker Stones cost 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Waymarker Stones cost 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2051,8 +2906,8 @@
             {
               "op": "reduce_cost",
               "cards": "hand",
+              "amount": 2,
               "card": "base:waymarker_stone",
-              "amount": 1,
               "deck": true
             }
           ]
@@ -2065,19 +2920,58 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_hollis",
-      "text": "Round Start: Grant all allies +1|+0 this round for each landmark you have.",
+      "text": "Round Start: Choose what the cairns become. Walls: allies get +0|+1 per landmark. Towers: deal 1 per landmark to the strongest enemy. Roads: allies get +1|+0 per landmark this round.",
       "abilities": [
         {
           "trigger": "round_start",
           "effects": [
             {
-              "op": "buff",
-              "target": "all_allies",
-              "power": {
-                "count": "landmarks"
-              },
-              "health": 0,
-              "duration": "round"
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "buff",
+                    "target": "all_allies",
+                    "power": 0,
+                    "health": {
+                      "count": "landmarks"
+                    },
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "damage",
+                    "target": "strongest_enemy",
+                    "amount": {
+                      "mul": [
+                        2,
+                        {
+                          "count": "landmarks"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "all_allies",
+                    "power": {
+                      "count": "landmarks"
+                    },
+                    "health": 0,
+                    "duration": "round"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "all_allies",
+                    "keyword": "overwhelm",
+                    "duration": "round"
+                  }
+                ]
+              ],
+              "labels": "Walls: Grant all allies +0|+1 for each landmark you have.\nTowers: Deal 2 to the strongest enemy for each landmark you have.\nRoads: Grant all allies +1|+0 this round for each landmark you have, and Overwhelm."
             }
           ],
           "conditions": [
@@ -2099,7 +2993,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_hollis",
-      "text": "Hollis carries Cairn Ring (+1|+1, Regeneration). Round Start: Advance your landmarks 1.",
+      "text": "Hollis carries Cairn Ring (+2|+2, Regeneration). Round Start: Advance your landmarks 1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -2119,7 +3013,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_vesna",
-      "text": "Game Start: Gain 1 mana gem. When you discard a card, grant your strongest ally +1|+0.",
+      "text": "Game Start: Gain 1 mana gem. When you discard a card, grant your strongest ally +2|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2136,7 +3030,7 @@
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -2150,7 +3044,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_vesna",
-      "text": "Your \"when you discard a card\" effects go off twice.",
+      "text": "Your \"when you discard a card\" effects go off twice. Every 7th discard the choir sings: deal 3 to all enemies.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2159,6 +3053,37 @@
               "op": "echo",
               "trigger": "card_discarded",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_discarded",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "vesna_choir",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "vesna_choir",
+                "every": 7
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -2170,7 +3095,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_vesna",
-      "text": "Vesna carries Ember Quill (+1|+1, Quick Attack). Round Start: Discard your cheapest card, then draw 2.",
+      "text": "Vesna carries Ember Quill (+2|+2, Quick Attack). Round Start: Discard your cheapest card, then draw 2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -2195,7 +3120,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_caius",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Gain 1 spell mana.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Gain 2 spell mana.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2211,7 +3136,7 @@
           "effects": [
             {
               "op": "gain_spell_mana",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -2223,7 +3148,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_caius",
-      "text": "Spells you create cost 2 less.",
+      "text": "Spells you create cost 2 less. Every 4th spell you cast bends the light: choose Red, Blue or White.",
       "abilities": [
         {
           "trigger": "card_created",
@@ -2240,6 +3165,64 @@
               "card_type": "spell"
             }
           ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "caius_light",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "damage",
+                    "target": "all_enemies",
+                    "amount": 3
+                  }
+                ],
+                [
+                  {
+                    "op": "draw",
+                    "amount": 1
+                  },
+                  {
+                    "op": "gain_spell_mana",
+                    "amount": 2
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "all_allies",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent"
+                  }
+                ]
+              ],
+              "labels": "Red: Deal 3 to all enemies.\nBlue: Draw 1 and gain 2 spell mana.\nWhite: Grant all allies +2|+2."
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "caius_light",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -2249,7 +3232,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_caius",
-      "text": "Caius carries Prism Lens (+1|+1, SpellShield). When you cast a spell, deal 1 to the enemy Nexus.",
+      "text": "Caius carries Prism Lens (+2|+2, SpellShield). When you cast a spell, deal 2 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -2257,7 +3240,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -2269,7 +3252,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_tibbet",
-      "text": "Game Start: Gain 1 mana gem. When you summon a Thistling, grant it +0|+1.",
+      "text": "Game Start: Gain 1 mana gem. When you summon a Thistling, grant it +0|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2287,7 +3270,7 @@
               "op": "buff",
               "target": "event_unit",
               "power": 0,
-              "health": 1,
+              "health": 2,
               "duration": "permanent",
               "with_subtype": "thistling"
             }
@@ -2301,7 +3284,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_tibbet",
-      "text": "Round Start and when you summon a Thistling: your Thistlings share their keywords with each other.",
+      "text": "Round Start and when you summon a Thistling: your Thistlings share their keywords with each other. Every 6th Thistling you summon calls a Lord: your strongest Thistling gets +3|+3 and Overwhelm.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -2328,6 +3311,53 @@
               "subtype": "thistling"
             }
           ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "tibbet_lords",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "thistling"
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 3,
+              "health": 3,
+              "duration": "permanent",
+              "with_subtype": "thistling"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "overwhelm",
+              "duration": "permanent",
+              "with_subtype": "thistling"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "tibbet_lords",
+                "every": 6
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -2337,7 +3367,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_tibbet",
-      "text": "Tibbet carries Warren Horn (+1|+1, Elusive). Round Start: Give every Thistling Bloom 1 (it grows +1|+1 each Round Start).",
+      "text": "Tibbet carries Warren Horn (+2|+2, Elusive). Round Start: Give every Thistling Bloom 1 (it grows +1|+1 each Round Start).",
       "abilities": [
         {
           "trigger": "round_start",
@@ -2358,7 +3388,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_rosalind",
-      "text": "Game Start: Gain 1 mana gem. When you play a unit, grant it +0|+1.",
+      "text": "Game Start: Gain 1 mana gem. When you play a unit, grant it +0|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2376,7 +3406,7 @@
               "op": "buff",
               "target": "event_unit",
               "power": 0,
-              "health": 1,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -2395,7 +3425,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_rosalind",
-      "text": "When you play a unit, add 1 Harmony. When you cast a spell, add 1 Harmony.",
+      "text": "When you play a unit, add 1 Harmony. When you cast a spell, add 1 Harmony. Every 8th Harmony, a key change: draw 1, refill 2 mana and grant all allies +1|+1.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -2422,6 +3452,37 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "refill_mana",
+              "amount": 2
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "harmony",
+                "every": 8
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -2431,7 +3492,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_rosalind",
-      "text": "Rosalind carries Tuning Fork (+1|+1, Lifesteal). When you cast a spell, grant your strongest ally +1|+1.",
+      "text": "Rosalind carries Tuning Fork (+2|+2, Lifesteal). When you cast a spell, grant your strongest ally +2|+2.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -2439,8 +3500,8 @@
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -2453,7 +3514,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_hesper",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Add 1 Charge.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Add 2 Charge.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2470,7 +3531,7 @@
             {
               "op": "add_counter",
               "counter": "charge",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -2482,7 +3543,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_hesper",
-      "text": "When you cast a spell, add 1 more Charge.",
+      "text": "When you cast a spell, add 1 more Charge. Round Start: Choose to hold the storm (+2 Charge) or ground it (allies get +1|+1).",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -2491,6 +3552,33 @@
               "op": "add_counter",
               "counter": "charge",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "add_counter",
+                    "counter": "charge",
+                    "amount": 2
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "all_allies",
+                    "power": 1,
+                    "health": 1,
+                    "duration": "permanent"
+                  }
+                ]
+              ],
+              "labels": "Hold the Storm: Add 2 Charge.\nGround It: Grant all allies +1|+1."
             }
           ]
         }
@@ -2502,7 +3590,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_hesper",
-      "text": "Hesper carries Lamp Glass (+1|+1, SpellShield). Round Start: With 6 or more Charge, deal 1 to all enemies.",
+      "text": "Hesper carries Lamp Glass (+2|+2, SpellShield). Round Start: With 6 or more Charge, deal 2 to all enemies.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -2510,7 +3598,7 @@
             {
               "op": "damage",
               "target": "all_enemies",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -2529,7 +3617,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_garrow",
-      "text": "Game Start: Gain 1 mana gem and draw a Cairn Oath from your deck.",
+      "text": "Game Start: Gain 1 mana gem and draw a Cairn Oath from your deck. Round Start: If you have exactly 1 ally, draw 1 (once a round).",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2544,6 +3632,25 @@
               "card": "base:cairn_oath"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "==",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -2553,7 +3660,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_garrow",
-      "text": "Round Start: If you have exactly 1 ally, grant it Barrier this round and heal it fully.",
+      "text": "Round Start: If you have exactly 1 ally, grant it Barrier this round and heal it fully. Every 4th Vigil the mountain answers: it strikes with Double Attack and Overwhelm for good.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -2580,6 +3687,34 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "double_attack",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "strongest_ally",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "vigil",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -2589,7 +3724,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_garrow",
-      "text": "Garrow carries Cairn Mantle (+2|+2, Regeneration). Round End: If you have exactly 1 ally, deal 2 to the enemy Nexus and 1 to all enemies.",
+      "text": "Garrow carries Cairn Mantle (+3|+3, Regeneration). Round End: If you have exactly 1 ally, deal 2 to the enemy Nexus and 1 to all enemies.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -2624,7 +3759,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_ilse",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Lark's Call, or your Lark's Call in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Lark's Call, or your Lark's Call in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2641,7 +3776,7 @@
             {
               "op": "create",
               "card": "base:larks_call",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -2653,7 +3788,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_ilse",
-      "text": "Your first card each round also grants all allies +1|+1 this round.",
+      "text": "Your first card each round also grants all allies +2|+2 this round.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -2661,8 +3796,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "round"
             }
           ],
@@ -2685,7 +3820,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_ilse",
-      "text": "Ilse carries Lark Feather (+1|+1, Quick Attack). When you play your first card each round, grant your strongest ally Quick Attack this round.",
+      "text": "Ilse carries Lark Feather (+2|+2, Quick Attack). When you play your first card each round, grant your strongest ally Quick Attack this round.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -2716,7 +3851,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_kettu",
-      "text": "Game Start: Gain 1 mana gem. Round Start: With 8 or more mana gems, draw 1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: With 6 or more mana gems, draw 1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2742,7 +3877,7 @@
                 "count": "gems"
               },
               "op": ">=",
-              "right": 8
+              "right": 6
             }
           ]
         }
@@ -2754,7 +3889,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_kettu",
-      "text": "Round Start: The costliest unit in your hand costs 1 less. When you play a unit that costs 6 or more, gain 1 mana gem.",
+      "text": "Round Start: The costliest unit in your hand costs 1 less. When you play a unit that costs 6 or more, gain 1 mana gem. At 8 mana gems the mountain stirs: Round Start: Choose to stand (allies +0|+3) or slide (deal 3 to all enemies).",
       "abilities": [
         {
           "trigger": "round_start",
@@ -2788,6 +3923,43 @@
               "right": 6
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "buff",
+                    "target": "all_allies",
+                    "power": 0,
+                    "health": 3,
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "damage",
+                    "target": "all_enemies",
+                    "amount": 3
+                  }
+                ]
+              ],
+              "labels": "Stand: Grant all allies +0|+3.\nSlide: Deal 3 to all enemies."
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "gems"
+              },
+              "op": ">=",
+              "right": 8
+            }
+          ]
         }
       ]
     },
@@ -2797,7 +3969,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_kettu",
-      "text": "Kettu carries Old Hide (+1|+2, Regeneration). Your Giant allies have Overwhelm and +1|+1.",
+      "text": "Kettu carries Old Hide (+2|+3, Regeneration). Your Giant allies have Overwhelm and +2|+2.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -2817,8 +3989,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent",
               "with_subtype": "giant"
             }
@@ -2832,7 +4004,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_aldous",
-      "text": "Game Start: Gain 1 mana gem. When you summon an ally, grant it Gloom.",
+      "text": "Game Start: Gain 1 mana gem. When you summon an ally, grant it Gloom. Round Start: Pay 1 from your Nexus: your weakest ally gets +2|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2853,6 +4025,52 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "toll",
+              "amount": {
+                "min": [
+                  1,
+                  {
+                    "sub": [
+                      {
+                        "nexus": "own"
+                      },
+                      1
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "op": "damage",
+              "target": "own_nexus",
+              "amount": {
+                "min": [
+                  1,
+                  {
+                    "sub": [
+                      {
+                        "nexus": "own"
+                      },
+                      1
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -2862,7 +4080,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_aldous",
-      "text": "Gloom works while your Nexus has 15 or less, and gives +1 more Power.",
+      "text": "Gloom works while your Nexus has 15 or less, and gives +1 more Power. The lower you sink the harder you collect: at half health, Round Start: your allies get +2|+0 and Lifesteal this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2880,6 +4098,41 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "lifesteal",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "nexus": "own"
+              },
+              "op": "<=",
+              "right": {
+                "div": [
+                  {
+                    "nexus_max": "own"
+                  },
+                  2
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -2889,7 +4142,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_aldous",
-      "text": "Aldous carries Grey Ledger (+1|+1, Lifesteal). When your Nexus takes damage, deal 1 to the enemy Nexus.",
+      "text": "Aldous carries Grey Ledger (+2|+2, Lifesteal). When your Nexus takes damage, deal 2 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "nexus_damaged",
@@ -2897,7 +4150,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -2909,7 +4162,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_mordaunt",
-      "text": "Game Start: Gain 1 mana gem. Fog Lullabies cost 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Fog Lullabies cost 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2921,8 +4174,8 @@
             {
               "op": "reduce_cost",
               "cards": "hand",
+              "amount": 2,
               "card": "base:fog_lullaby",
-              "amount": 1,
               "deck": true
             }
           ]
@@ -2935,7 +4188,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_mordaunt",
-      "text": "Your allies have Fearsome. When a Fearsome ally strikes the enemy Nexus, add 1 Dread and draw 1 (draw once a round).",
+      "text": "Your allies have Fearsome. When a Fearsome ally strikes the enemy Nexus, add 1 Dread and draw 1 (draw once a round). Every 5th Dread, they wake screaming: Stun all enemies and deal 2 to each.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -2981,6 +4234,31 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "all_enemies"
+            },
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "dread",
+                "every": 5
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -2990,7 +4268,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_mordaunt",
-      "text": "Mordaunt carries Shepherd's Lantern (+1|+1, Fearsome). Round Start: Enemy cards in hand cost 1 more for every 3 Dread you have.",
+      "text": "Mordaunt carries Shepherd's Lantern (+2|+2, Fearsome). Round Start: Enemy cards in hand cost 1 more for every 3 Dread you have.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -3024,7 +4302,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_corra",
-      "text": "Game Start: Gain 1 mana gem. Round Start: If you have 3 or fewer cards in hand, draw 1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: With 3 or fewer cards in hand draw 1; with more, your cheapest finds shine: gain 1 spell mana.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -3053,6 +4331,25 @@
               "right": 3
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "gain_spell_mana",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": ">=",
+              "right": 4
+            }
+          ]
         }
       ]
     },
@@ -3062,7 +4359,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_corra",
-      "text": "Round Start: Grant all allies +1|+0 this round for every 3 cards in your hand.",
+      "text": "Round Start: Grant all allies +1|+0 this round for every 2 cards in your hand. With 8 or more, they keep it.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -3075,21 +4372,45 @@
                   {
                     "count": "hand"
                   },
-                  3
+                  2
                 ]
               },
               "health": 0,
-              "duration": "round"
-            }
-          ],
-          "conditions": [
+              "duration": "permanent",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "hand"
+                  },
+                  "op": ">=",
+                  "right": 8
+                }
+              ]
+            },
             {
-              "type": "compare",
-              "left": {
-                "count": "hand"
+              "op": "buff",
+              "target": "all_allies",
+              "power": {
+                "div": [
+                  {
+                    "count": "hand"
+                  },
+                  2
+                ]
               },
-              "op": ">=",
-              "right": 3
+              "health": 0,
+              "duration": "round",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "hand"
+                  },
+                  "op": "<=",
+                  "right": 7
+                }
+              ]
             }
           ]
         }
@@ -3101,7 +4422,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_corra",
-      "text": "Corra carries Hoard Key (+1|+1, Tough). Round End: If you have 5 or more cards in hand, heal your Nexus 2 and add 1 Hoard.",
+      "text": "Corra carries Hoard Key (+2|+2, Tough). Round End: If you have 5 or more cards in hand, heal your Nexus 3 and add 1 Hoard.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -3109,7 +4430,7 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 2
+              "amount": 3
             },
             {
               "op": "add_counter",
@@ -3136,7 +4457,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_liesl",
-      "text": "Game Start: Gain 1 mana gem. When you create a card, heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem. When you create a card, heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -3153,7 +4474,7 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -3165,7 +4486,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_liesl",
-      "text": "Cards you create cost 1 less.",
+      "text": "Cards you create cost 1 less. Every 5th card you create, choose a thread: Silk, Steel or Gold.",
       "abilities": [
         {
           "trigger": "card_created",
@@ -3174,6 +4495,64 @@
               "op": "reduce_cost",
               "cards": "newest_hand_card",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_created",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "liesl_thread",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "draw",
+                    "amount": 1
+                  },
+                  {
+                    "op": "gain_spell_mana",
+                    "amount": 2
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "all_allies",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "reduce_cost",
+                    "cards": "hand",
+                    "amount": 1
+                  }
+                ]
+              ],
+              "labels": "Silk: Draw 1 and gain 2 spell mana.\nSteel: Grant all allies +2|+2.\nGold: Every card in your hand costs 1 less."
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "liesl_thread",
+                "every": 5
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -3185,7 +4564,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_liesl",
-      "text": "Liesl carries Weaver's Thimble (+1|+1, SpellShield). When you create a card, deal 1 to the enemy Nexus.",
+      "text": "Liesl carries Weaver's Thimble (+2|+2, SpellShield). When you create a card, deal 2 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "card_created",
@@ -3193,7 +4572,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -3205,7 +4584,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_maren",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Heal your Nexus 2 and your weakest ally 3.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -3222,7 +4601,12 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 1
+              "amount": 2
+            },
+            {
+              "op": "heal",
+              "target": "weakest_ally",
+              "amount": 3
             }
           ]
         }
@@ -3234,7 +4618,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_maren",
-      "text": "When you heal your Nexus past full, grant your champions +1|+1 for each point of extra healing.",
+      "text": "When you heal your Nexus past full, grant your champions +1|+1 for each point of extra healing. Every 8th Mended the river floods: deal 3 to all enemies and heal all allies fully.",
       "abilities": [
         {
           "trigger": "nexus_overheals",
@@ -3251,6 +4635,32 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 3
+            },
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 99
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "mended",
+                "every": 8
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -3260,7 +4670,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_maren",
-      "text": "Maren carries Rain Bowl (+1|+1, Regeneration). Round End: Heal all allies 1 and your Nexus 1.",
+      "text": "Maren carries Rain Bowl (+2|+2, Regeneration). Round End: Heal all allies 2 and your Nexus 1.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -3268,12 +4678,12 @@
             {
               "op": "heal",
               "target": "all_allies",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -3285,7 +4695,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_anselm",
-      "text": "Game Start: Gain 1 mana gem. Turning Tides cost 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Turning Tides cost 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -3297,8 +4707,8 @@
             {
               "op": "reduce_cost",
               "cards": "hand",
+              "amount": 2,
               "card": "base:turning_tide",
-              "amount": 1,
               "deck": true
             }
           ]
@@ -3311,7 +4721,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_anselm",
-      "text": "When you summon an ally, deal 1 to the strongest enemy.",
+      "text": "When you summon an ally, deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -3319,7 +4729,7 @@
             {
               "op": "damage",
               "target": "strongest_enemy",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -3341,7 +4751,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_anselm",
-      "text": "Anselm carries Harbour Bell (+1|+1, Elusive). Round End: The costliest unit in your hand costs 1 less.",
+      "text": "Anselm carries Harbour Bell (+2|+2, Elusive). Round End: The costliest unit in your hand costs 1 less.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -3361,7 +4771,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_oswin",
-      "text": "Game Start: Gain 1 mana gem. When you summon an ally with Deep, grant it +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. When you summon an ally with Deep, grant it +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -3378,8 +4788,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent",
               "with_keyword": "deep"
             }
@@ -3393,7 +4803,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_oswin",
-      "text": "When you summon an ally, grant it Deep. Deep turns on with 5 more cards left in your deck.",
+      "text": "When you summon an ally, grant it Deep. Deep turns on with 5 more cards left in your deck. Round End: The deep answers: deal 1 to all enemies for every 10 cards Tossed (up to 4).",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -3416,6 +4826,35 @@
               "amount": 5
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": {
+                "min": [
+                  {
+                    "div": [
+                      {
+                        "counter": "cards_tossed"
+                      },
+                      10
+                    ]
+                  },
+                  4
+                ]
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "cards_tossed",
+              "value": 10
+            }
+          ]
         }
       ]
     },
@@ -3425,7 +4864,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_oswin",
-      "text": "Oswin carries Drowned Bell (+1|+1, Overwhelm). When an ally with Deep attacks, deal 1 to the enemy Nexus.",
+      "text": "Oswin carries Drowned Bell (+2|+2, Overwhelm). When an ally with Deep attacks, deal 2 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -3433,7 +4872,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [

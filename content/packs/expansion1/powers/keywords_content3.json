@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dain",
-      "text": "Game Start: Create a Call Out in hand and add 2 Rivals toward my level-up. When a Rival is defeated, grant your champions +2|+2.",
+      "text": "Game Start: Create a Call Out in hand and add 2 Rivals toward my level-up. When a Rival is defeated, grant your champions +3|+3.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -29,8 +29,8 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 2,
-              "health": 2,
+              "power": 3,
+              "health": 3,
               "duration": "permanent"
             }
           ]
@@ -43,7 +43,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dain",
-      "text": "When a Rival is defeated, refill 1 mana. The first time each round, also draw 1.",
+      "text": "When a Rival is defeated, refill 1 mana. The first time each round, also draw 1. The winner gloats: your strongest ally gets +1|+2.",
       "abilities": [
         {
           "trigger": "on_rival_defeated",
@@ -65,6 +65,18 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "on_rival_defeated",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -74,7 +86,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dain",
-      "text": "Round Start: Grant your strongest ally Rivalry. Round End: If your allies have defeated 10 Rivals this battle, you win.",
+      "text": "Round Start: Grant your strongest ally Rivalry. Round End: If your allies have defeated 8 Rivals this battle, you win.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -102,7 +114,7 @@
                 "counter": "rivals_defeated"
               },
               "op": ">=",
-              "right": 10
+              "right": 8
             }
           ]
         }
@@ -114,7 +126,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_vessa",
-      "text": "Game Start: Add 2 Broodlings toward my level-up and create a Lay Eggs in hand. When you summon an ally other than a Broodling, grant it Brood 1 and +0|+1.",
+      "text": "Game Start: Add 3 Broodlings toward my level-up and create a Lay Eggs in hand. When you summon an ally other than a Broodling, grant it Brood 1 and +0|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -122,7 +134,7 @@
             {
               "op": "add_counter",
               "counter": "broodlings",
-              "amount": 2
+              "amount": 3
             },
             {
               "op": "create",
@@ -143,7 +155,7 @@
               "op": "buff",
               "target": "event_unit",
               "power": 0,
-              "health": 1,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -165,7 +177,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_vessa",
-      "text": "When a Broodling dies, grant all allies +1|+0 this round.",
+      "text": "When a Broodling dies, grant all allies +2|+0 this round.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -173,7 +185,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round"
             }
@@ -193,7 +205,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_vessa",
-      "text": "When you summon a Broodling, grant it Brood 1, so each one hatches another when it dies. When a Broodling dies, grant your champions +1|+1.",
+      "text": "When you summon a Broodling, grant it Brood 1, so each one hatches another when it dies. When a Broodling dies, grant your champions +2|+2.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -218,8 +230,8 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -238,7 +250,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hallam",
-      "text": "Game Start: Create a Banner of Oaths in hand and add 1 Oath. When you summon an Oathbound ally, grant it +1|+1.",
+      "text": "Game Start: Create a Banner of Oaths in hand and add 1 Oath. When you summon an Oathbound ally, grant it +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -260,8 +272,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -280,7 +292,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hallam",
-      "text": "When an Oathbound ally attacks, grant it +1|+1 this round.",
+      "text": "When an Oathbound ally attacks, grant it +2|+2 this round.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -288,8 +300,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "round"
             }
           ],
@@ -308,7 +320,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hallam",
-      "text": "Round Start: Grant all allies Oathbound. When an Oathbound ally strikes the enemy Nexus, grant all allies +1|+0.",
+      "text": "Round Start: Grant all allies Oathbound. When an Oathbound ally strikes the enemy Nexus, grant all allies +2|+0.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -327,7 +339,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -347,7 +359,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ebba",
-      "text": "Game Start: Create a Muster Horn in hand and add 2 recruits toward my level-up. Every ally you summon joins the levy with +1|+1; one that costs 2 or less also gets Warcry.",
+      "text": "Game Start: Create a Muster Horn in hand and add 2 recruits toward my level-up. Every ally you summon joins the levy with +2|+2; one that costs 2 or less also gets Warcry.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -369,8 +381,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -405,7 +417,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ebba",
-      "text": "Round Start: Grant your allies with 2 or less Power +1|+1.",
+      "text": "Round Start: Grant your allies with 2 or less Power +2|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -413,8 +425,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent",
               "max_power": 2
             }
@@ -428,7 +440,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ebba",
-      "text": "Round Start: Recruit units that cost 2 or less until you have 5 allies.",
+      "text": "Round Start: Recruit units that cost 2 or less until you have 5 allies. With all 5, sound the horn: +2|+1 this round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -453,6 +465,28 @@
                 "count": "allies"
               },
               "op": "<",
+              "right": 5
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 1,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
               "right": 5
             }
           ]

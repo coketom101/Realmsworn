@@ -624,3 +624,14 @@ Ten champions, one rule each. All of it is off until a card or power of theirs t
   `strongest_other_ally`, ...). Combat.aim_targets resolves them when the ability fires and puts them in `chosen` /
   `chosen2` / `chosen3`, so a spell's effects work unchanged inside a unit, equipment or landmark. No rolls: the AI asks it too.
 - Ability field `spell: true`: its damage counts as spell damage. Only Fusion writes these fields; they are not for content files.
+
+## Choose one and star meters (2026-12-24, tools/star_dynamic)
+- `{"op": "choose_one", "options": [[effects...], [effects...]], "labels": "Name: rules\nName: rules"}`: its player picks
+  which list of effects happens; the rest of the ability waits for the pick (choice kind "mode", Combat.ask_mode, answered
+  with a "choose" action). One line of `labels` per option. The AI takes the option that scores best on the board
+  (AIPlayer._pick_mode); prestige tiers never repeat a pick and raise each option's own words. The panel shows the picture
+  of the power that asks.
+- Meters: "every nth time" stars add 1 to a counter of their own (`<champion>_<word>`) and act on trigger `counter_added`
+  with `{"counter_steps": counter, "every": n} >= 1`. `counter_added` only fires for counters raised by op add_counter,
+  never for the engine's own counts (blocks, spells_cast...). PlaystyleCounters.meters shows them under your deck pile
+  ("Masterwork 3/5", the nearest to going off first).

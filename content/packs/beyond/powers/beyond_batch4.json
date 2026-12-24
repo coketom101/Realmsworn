@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_morwen",
-      "text": "Game Start: Add 2 thralls toward my level-up. Your Ephemeral allies arrive with Lifesteal and +1|+0.",
+      "text": "Game Start: Add 3 thralls toward my level-up. Your Ephemeral allies arrive with Lifesteal and +2|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "thralls",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -31,7 +31,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -51,7 +51,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_morwen",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Velvet Kiss, or your Velvet Kiss in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Velvet Kiss, or your Velvet Kiss in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -68,7 +68,7 @@
             {
               "op": "create",
               "card": "beyond:velvet_kiss",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -80,7 +80,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_morwen",
-      "text": "When an ally with Lifesteal strikes the enemy Nexus, the blood calls: grant it and your Ephemeral allies +1|+1.",
+      "text": "When an ally with Lifesteal strikes the enemy Nexus, the blood calls: grant it and your Ephemeral allies +2|+2.",
       "abilities": [
         {
           "trigger": "ally_strikes_nexus",
@@ -88,15 +88,15 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             },
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent",
               "with_keyword": "ephemeral"
             }
@@ -116,7 +116,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_morwen",
-      "text": "Embrace raises champions too: when an enemy champion dies, it rises on your side as an Ephemeral thrall.",
+      "text": "Embrace raises champions too: when an enemy champion dies, it rises on your side as an Ephemeral thrall. Every 4th thrall, hold court.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -136,6 +136,53 @@
               "type": "event_card_is_champion"
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "drain",
+                    "target": "enemy_nexus",
+                    "amount": 4
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "all_allies",
+                    "keyword": "elusive",
+                    "duration": "round"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "all_allies",
+                    "power": 3,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_keyword": "ephemeral"
+                  }
+                ]
+              ],
+              "labels": "Feast: Drain 4 from the enemy Nexus.\nWaltz: Your allies get Elusive this round.\nHunt: Grant your Ephemeral allies +3|+2."
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "thralls",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -145,7 +192,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_morwen",
-      "text": "Morwen carries Velvet Choker (+1|+1, SpellShield). When an enemy follower dies, grant your Phantom allies +1|+0.",
+      "text": "Morwen carries Velvet Choker (+2|+2, SpellShield). When an enemy follower dies, grant your Phantom allies +2|+0.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -153,7 +200,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent",
               "with_subtype": "phantom"
@@ -176,7 +223,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_morwen",
-      "text": "When an Ephemeral ally dies, deal 1 to the enemy Nexus and heal yours 1.",
+      "text": "When an Ephemeral ally dies, deal 2 to the enemy Nexus and heal yours 1.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -184,7 +231,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "heal",
@@ -207,7 +254,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ottilie",
-      "text": "Game Start: Add 2 ghosts toward my level-up. Each Ephemeral ally you summon gets +3|+2.",
+      "text": "Game Start: Add 3 ghosts toward my level-up. Each Ephemeral ally you summon gets +4|+3.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -215,7 +262,7 @@
             {
               "op": "add_counter",
               "counter": "ghosts",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -225,8 +272,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 3,
-              "health": 2,
+              "power": 4,
+              "health": 3,
               "duration": "permanent"
             }
           ],
@@ -245,7 +292,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ottilie",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Planchette, or your Planchette in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Planchette, or your Planchette in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -262,7 +309,7 @@
             {
               "op": "create",
               "card": "beyond:planchette",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -274,7 +321,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ottilie",
-      "text": "When an Ephemeral ally dies, deal 1 to the strongest enemy.",
+      "text": "When an Ephemeral ally dies, deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -282,7 +329,7 @@
             {
               "op": "damage",
               "target": "strongest_enemy",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -308,7 +355,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ottilie",
-      "text": "Round End: Hold a Seance. The ghost stays for the next round.",
+      "text": "Round End: Hold a Seance. The ghost stays for the next round. Every 3rd ghost brings a message: draw 1 and all enemies get -1|-0.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -335,6 +382,33 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "all_enemies",
+              "power": -1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "ghosts",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -344,7 +418,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ottilie",
-      "text": "Madame carries Spirit Locket (+1|+1, SpellShield). When a Phantom ally dies, deal 1 to the enemy Nexus and grant your allies +1|+0.",
+      "text": "Madame carries Spirit Locket (+2|+2, SpellShield). When a Phantom ally dies, deal 2 to the enemy Nexus and grant your allies +2|+0.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -352,12 +426,12 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -377,7 +451,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ottilie",
-      "text": "Round Start: Hold a Seance for every 2 allies that have died (up to 4).",
+      "text": "Round Start: Hold a Seance for every 2 allies that have died (up to 4). With 8 dead allies, the table lifts: your Ephemeral allies get +2|+2 Everywhere.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -416,6 +490,30 @@
               "right": 2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent",
+              "with_keyword": "ephemeral",
+              "everywhere": true
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "dead_allies"
+              },
+              "op": ">=",
+              "right": 8
+            }
+          ]
         }
       ]
     },
@@ -425,7 +523,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_pike",
-      "text": "Game Start: Add 2 Spare Parts. When you summon a Patchwork Horror, grant it +3|+3.",
+      "text": "Game Start: Add 2 Spare Parts. When you summon a Patchwork Horror, grant it +4|+4.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -443,8 +541,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 3,
-              "health": 3,
+              "power": 4,
+              "health": 4,
               "duration": "permanent"
             }
           ],
@@ -463,7 +561,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_pike",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Lightning Rod, or your Lightning Rod in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Lightning Rod, or your Lightning Rod in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -480,7 +578,7 @@
             {
               "op": "create",
               "card": "beyond:lightning_rod",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -492,7 +590,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_pike",
-      "text": "When an enemy dies, add 1 more Spare Part and grant your Construct allies +1|+0.",
+      "text": "When an enemy dies, add 1 more Spare Part and grant your Construct allies +2|+0.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -505,7 +603,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent",
               "with_subtype": "construct"
@@ -520,7 +618,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_pike",
-      "text": "Every ally death adds 1 more Spare Part.",
+      "text": "Every ally death adds 1 more Spare Part. Every 3rd Horror stitched, it talks: your Constructs get +2|+2.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -529,6 +627,30 @@
               "op": "add_counter",
               "counter": "spare_parts",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent",
+              "with_subtype": "construct"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "horrors",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -540,7 +662,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_pike",
-      "text": "Dr. carries Surgeon's Needle (+1|+1, Tough). When a Construct ally dies, grant your allies +1|+0.",
+      "text": "Dr. carries Surgeon's Needle (+2|+2, Tough). When a Construct ally dies, grant your allies +2|+0.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -548,7 +670,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -568,7 +690,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_pike",
-      "text": "Round Start: With 4 or more Spare Parts, spend 4 to summon a Patchwork Horror. Your Patchwork Horrors have Overwhelm.",
+      "text": "Round Start: With 4 or more Spare Parts, spend 4 to summon a Patchwork Horror. Your Patchwork Horrors have Overwhelm. With fewer, collect: gain 2 Spare Parts.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -605,6 +727,26 @@
             {
               "type": "event_card_is",
               "card": "beyond:patchwork_horror"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "spare_parts",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spare_parts"
+              },
+              "op": "<",
+              "right": 2
             }
           ]
         }

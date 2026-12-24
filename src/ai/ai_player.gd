@@ -796,6 +796,8 @@ func _block_options(c, p, limit = 5):
 func _pick_option(c, p, choice, deep = true):
 	if choice.get("kind", "") == "path":
 		return _pick_path(c, p, choice, deep)
+	if choice.get("kind", "") == "mode":
+		return _pick_mode(c, p, choice["lists"], int(choice["ctx"].get("source", -1)))
 	if choice.get("kind", "") == "gambit":
 		return choice["options"].find(gambit_call(c, p))
 	var best = 0
@@ -811,6 +813,17 @@ func _pick_option(c, p, choice, deep = true):
 			score += 0.3 * _card_unit_value(c, p, id)
 		if info["cost"] > mana_next:
 			score -= 2.0 * (info["cost"] - mana_next)
+		if score > best_score:
+			best = i
+			best_score = score
+	return best
+
+# Choose one: the list of effects that scores best on this board (the first one on a tie).
+func _pick_mode(c, p, lists, source = -1):
+	var best = 0
+	var best_score = -999.0
+	for i in range(lists.size()):
+		var score = _score_list(c, p, lists[i], -1, [], source)
 		if score > best_score:
 			best = i
 			best_score = score
@@ -1505,6 +1518,14 @@ func _score_op(c, p, e, target, depth, source):
 				for sub in option:
 					avg += _score_effect(c, p, sub, target, depth + 1, source)
 			return avg / max(1, e.get("options", []).size())
+		"choose_one":
+			var top = -999.0
+			for option in e.get("options", []):
+				var worth = 0.0
+				for sub in option:
+					worth += _score_effect(c, p, sub, target, depth + 1, source)
+				top = max(top, worth)
+			return top if top > -999.0 else 0.0
 		"win_game":
 			return 100.0
 		"damage", "drain":

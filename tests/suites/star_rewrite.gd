@@ -128,7 +128,7 @@ func test_tamsin_clock_strikes_thirteen():
 	var nexus = g.players[1]["nexus"]
 	g.players[0]["counters"]["hours"] = 12
 	fire(g, 0, "card_played", {"card": "base:recruit"})
-	check(g.players[1]["nexus"] == nexus - 13, "the 13th Hour deals 13 to the enemy Nexus")
+	check(g.players[1]["nexus"] == nexus - 15, "the 13th Hour deals 15 to the enemy Nexus")
 	check(int(g.players[0]["counters"].get("hours", 0)) == 0, "and the clock starts again: %s" % g.players[0]["counters"].get("hours", 0))
 	completed = true
 
@@ -240,7 +240,7 @@ func test_exp1_wynn_card_sharp_and_double_down():
 	h.players[0]["counters"]["fortune"] = 21
 	var nexus = h.players[1]["nexus"]
 	fire(h, 0, "round_end")
-	check(int(h.players[0]["counters"].get("jackpots", 0)) == 1 and h.players[1]["nexus"] == nexus - 5, "Double Down: an extra Jackpot and 5 damage at 21")
+	check(int(h.players[0]["counters"].get("jackpots", 0)) == 1 and h.players[1]["nexus"] == nexus - 7, "Double Down: an extra Jackpot and 7 damage at 21")
 	completed = true
 
 func test_exp1_juniper_and_kesh_rules():
@@ -343,7 +343,7 @@ func test_beyond_ayame_permanent_record():
 	var hp = g.health_of(e)
 	fire(g, 0, "round_end")
 	check(g.has_kw(e, "beyond:detention"), "a Stunned enemy gets Detention again")
-	check(g.health_of(e) == hp - 1, "and takes 1 damage")
+	check(g.health_of(e) == hp - 2, "and takes 2 damage")
 	completed = true
 
 func test_beyond_velorrun_crush_collapses():
@@ -501,5 +501,5 @@ func test_astra_vaeth_the_end_is_here():
 	g.round_num = 6
 	var en = g.players[1]["nexus"]
 	fire(g, 0, "round_start")
-	check(g.players[1]["nexus"] == en - 3, "round 6: 3 damage to the enemy Nexus (%d)" % (en - g.players[1]["nexus"]))
+	check(g.players[1]["nexus"] == en - 6, "round 6: 6 damage to the enemy Nexus (%d)" % (en - g.players[1]["nexus"]))
 	completed = true

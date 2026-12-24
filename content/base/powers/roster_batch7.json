@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_garrow",
-      "text": "Game Start: Add 2 Vigil. Round Start: If you have exactly 1 ally, grant it +3|+3.",
+      "text": "Game Start: Add 2 Vigil. Round Start: If you have exactly 1 ally, grant it +4|+4.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -25,8 +25,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 3,
-              "health": 3,
+              "power": 4,
+              "health": 4,
               "duration": "permanent"
             }
           ],
@@ -49,7 +49,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_garrow",
-      "text": "When an ally attacks alone, deal 2 to all enemies.",
+      "text": "When an ally attacks alone, deal 3 to all enemies.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -57,7 +57,7 @@
             {
               "op": "damage",
               "target": "all_enemies",
-              "amount": 2
+              "amount": 3
             }
           ],
           "conditions": [
@@ -79,7 +79,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_garrow",
-      "text": "While Garrow is on board, followers you summon are absorbed: your champions gain their Power and Health, and they are obliterated.",
+      "text": "While Garrow is on board, followers you summon are absorbed: your champions gain their Power and Health, and they are obliterated. Each one falls as a rockslide: deal 1 to all enemies.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -127,6 +127,32 @@
               ]
             }
           ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "event_unit_is_champion"
+              }
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -136,7 +162,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_ilse",
-      "text": "Game Start: Add 2 Dawns. Round Start: The costliest card in your hand costs 1 less. Your first card each round draws 1.",
+      "text": "Game Start: Add 2 Dawns. Round Start: The costliest card in your hand costs 1 less. Your first card each round draws 1 and heals your Nexus 2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -164,6 +190,11 @@
             {
               "op": "draw",
               "amount": 1
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
             }
           ],
           "conditions": [
@@ -188,7 +219,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_ilse",
-      "text": "When you play your first card each round, deal 2 to the strongest enemy.",
+      "text": "When you play your first card each round, deal 3 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -196,7 +227,7 @@
             {
               "op": "damage",
               "target": "strongest_enemy",
-              "amount": 2
+              "amount": 3
             }
           ],
           "conditions": [
@@ -226,7 +257,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_ilse",
-      "text": "When you play your first card each round (not a champion), create a copy of it in hand.",
+      "text": "When you play your first card each round (not a champion), create a copy of it in hand. Every 5th Dawn the sun stands still: Rally and refill 3 mana.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -253,6 +284,29 @@
               }
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "rally"
+            },
+            {
+              "op": "refill_mana",
+              "amount": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "dawns",
+                "every": 5
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -262,7 +316,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_kettu",
-      "text": "Game Start: Gain 1 mana gem and draw 1. When you play a unit that costs 6 or more, grant it +2|+2.",
+      "text": "Game Start: Gain 1 mana gem and draw 1. When you play a unit that costs 6 or more, grant it +3|+3.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -283,8 +337,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 2,
+              "power": 3,
+              "health": 3,
               "duration": "permanent"
             }
           ],
@@ -311,7 +365,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_kettu",
-      "text": "When you play a unit that costs 6 or more, it shakes the ground: deal 2 to all enemies.",
+      "text": "When you play a unit that costs 6 or more, it shakes the ground: deal 3 to all enemies.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -319,7 +373,7 @@
             {
               "op": "damage",
               "target": "all_enemies",
-              "amount": 2
+              "amount": 3
             }
           ],
           "conditions": [
@@ -345,7 +399,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_kettu",
-      "text": "Round Start: Gain 1 mana gem. With 10 mana gems, units in your hand cost 2 less.",
+      "text": "Round Start: Gain 1 mana gem. With 8 mana gems, units in your hand cost 2 less. With 10, your allies get +2|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -353,26 +407,38 @@
             {
               "op": "gain_gem",
               "amount": 1
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
+            },
             {
               "op": "reduce_cost",
               "cards": "hand_units",
-              "amount": 2
-            }
-          ],
-          "conditions": [
+              "amount": 2,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "gems"
+                  },
+                  "op": ">=",
+                  "right": 8
+                }
+              ]
+            },
             {
-              "type": "compare",
-              "left": {
-                "count": "gems"
-              },
-              "op": ">=",
-              "right": 10
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "gems"
+                  },
+                  "op": ">=",
+                  "right": 10
+                }
+              ]
             }
           ]
         }

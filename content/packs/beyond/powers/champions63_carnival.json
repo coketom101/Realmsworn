@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_moxie",
-      "text": "Game Start: Add 4 pops toward my level-up. Round Start: Summon a Balloon of your strongest ally.",
+      "text": "Game Start: Add 4 pops toward my level-up. Round Start: Summon a Balloon of your strongest ally. When a Balloon pops, somebody laughs: heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -27,6 +27,16 @@
               "target": "strongest_ally"
             }
           ]
+        },
+        {
+          "trigger": "balloon_pops",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
         }
       ]
     },
@@ -36,7 +46,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_moxie",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Squeaky Twister, or your Squeaky Twister in hand gets +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Squeaky Twister, or your Squeaky Twister in hand gets +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -53,8 +63,8 @@
             {
               "op": "create",
               "card": "beyond:squeaky_twister",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -66,7 +76,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_moxie",
-      "text": "When a Balloon pops, deal 1 to the strongest enemy.",
+      "text": "When a Balloon pops, deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "balloon_pops",
@@ -74,7 +84,7 @@
             {
               "op": "damage",
               "target": "strongest_enemy",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -96,7 +106,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_moxie",
-      "text": "When you summon a Balloon, grant it Challenger. When a Balloon pops, create a Fleeting copy of the card it copied.",
+      "text": "When you summon a Balloon, grant it Challenger. When a Balloon pops, create a Fleeting copy of the card it copied. Every 5th pop, name the game.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -124,6 +134,62 @@
               "fleeting": true
             }
           ]
+        },
+        {
+          "trigger": "balloon_pops",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "moxie_game",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "damage",
+                    "target": "all_enemies",
+                    "amount": 2
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "strongest_ally",
+                    "power": 3,
+                    "health": 3,
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "all_allies",
+                    "keyword": "elusive",
+                    "duration": "round"
+                  }
+                ]
+              ],
+              "labels": "Tag: Deal 2 to all enemies.\nPiggyback: Your strongest ally gets +3|+3.\nHide and Seek: Your allies get Elusive this round."
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "moxie_game",
+                "every": 5
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -133,7 +199,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_moxie",
-      "text": "Moxie carries Moxie's Lucky String (+1|+2, Scout). When a Balloon pops, grant all allies +0|+1.",
+      "text": "Moxie carries Moxie's Lucky String (+2|+3, Scout). When a Balloon pops, grant all allies +0|+2.",
       "abilities": [
         {
           "trigger": "balloon_pops",
@@ -142,7 +208,7 @@
               "op": "buff",
               "target": "all_allies",
               "power": 0,
-              "health": 1,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -155,7 +221,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_moxie",
-      "text": "Round Start: Summon a Balloon of every ally.",
+      "text": "Round Start: Summon a Balloon of every ally. The crowd below cheers: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -163,6 +229,18 @@
             {
               "op": "balloon",
               "target": "all_allies"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }
@@ -174,7 +252,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_corvo",
-      "text": "Game Start: Add 4 pops toward my level-up. Round Start: Grant the centre ally +1|+1.",
+      "text": "Game Start: Add 4 pops toward my level-up. Round Start: Grant the centre ally +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -192,8 +270,8 @@
             {
               "op": "buff",
               "target": "centre_ally",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -206,7 +284,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_corvo",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Balloon Barker, or your Balloon Barker in hand gets +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Balloon Barker, or your Balloon Barker in hand gets +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -223,8 +301,8 @@
             {
               "op": "create",
               "card": "beyond:balloon_seller",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -236,7 +314,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_corvo",
-      "text": "When a Balloon pops, grant your Performer allies +1|+0.",
+      "text": "When a Balloon pops, grant your Performer allies +2|+0.",
       "abilities": [
         {
           "trigger": "balloon_pops",
@@ -244,7 +322,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent",
               "with_subtype": "performer"
@@ -259,7 +337,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_corvo",
-      "text": "Balloons count twice toward my win and level-ups.",
+      "text": "Balloons count twice toward my win and level-ups. Every 6th pop is an ovation: grant all allies +2|+2.",
       "abilities": [
         {
           "trigger": "balloon_pops",
@@ -268,6 +346,39 @@
               "op": "add_counter",
               "counter": "pops",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "balloon_pops",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "corvo_ovation",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "corvo_ovation",
+                "every": 6
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -279,7 +390,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_corvo",
-      "text": "Corvo carries Ringmaster's Top Hat (+1|+1, Challenger). Round Start: Summon a Balloon.",
+      "text": "Corvo carries Ringmaster's Top Hat (+2|+2, Challenger). Round Start: Summon a Balloon.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -297,7 +408,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_corvo",
-      "text": "When 10 Balloons have popped, you win.",
+      "text": "When 8 Balloons have popped, you win.",
       "abilities": [
         {
           "trigger": "balloon_pops",
@@ -311,7 +422,7 @@
             {
               "type": "counter_at_least",
               "counter": "pops",
-              "value": 10
+              "value": 8
             }
           ]
         }
@@ -323,7 +434,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_zell",
-      "text": "Game Start: Add 2 Fortunes toward my level-up and plant 2 random Fortunes in the top 5 of the enemy deck.",
+      "text": "Game Start: Add 2 Fortunes toward my level-up and plant 2 random Fortunes in the top 5 of the enemy deck. When a Fortune comes true, the cards smile on you: your weakest ally gets +1|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -369,6 +480,18 @@
               ]
             }
           ]
+        },
+        {
+          "trigger": "hex_bursts",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -378,7 +501,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_zell",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Cross My Palm, or your Cross My Palm in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Cross My Palm, or your Cross My Palm in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -395,7 +518,7 @@
             {
               "op": "create",
               "card": "beyond:cross_my_palm",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -407,7 +530,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_zell",
-      "text": "When a Fortune comes true, draw 1 (once a round).",
+      "text": "When a Fortune comes true, draw 1 (once a round). Every 3rd one, turn the last card.",
       "abilities": [
         {
           "trigger": "hex_bursts",
@@ -420,6 +543,60 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "hex_bursts",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "zell_last",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "kill",
+                    "target": "weakest_enemy"
+                  }
+                ],
+                [
+                  {
+                    "op": "heal",
+                    "target": "own_nexus",
+                    "amount": 5
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "all_allies",
+                    "power": 2,
+                    "health": 1,
+                    "duration": "permanent"
+                  }
+                ]
+              ],
+              "labels": "Death: Kill the weakest enemy.\nThe Sun: Heal your Nexus 5.\nStrength: Grant all allies +2|+1."
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "zell_last",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -429,7 +606,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_zell",
-      "text": "When a Fortune comes true, plant another in the enemy deck.",
+      "text": "When a Fortune comes true, plant another in the enemy deck. It also lands on their best: deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "hex_bursts",
@@ -464,6 +641,26 @@
               ]
             }
           ]
+        },
+        {
+          "trigger": "hex_bursts",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -473,7 +670,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_zell",
-      "text": "Zell carries Zell's Silk Scarf (+0|+2, SpellShield). When a Fortune comes true, grant all allies +0|+1.",
+      "text": "Zell carries Zell's Silk Scarf (+1|+3, SpellShield). When a Fortune comes true, grant all allies +0|+2.",
       "abilities": [
         {
           "trigger": "hex_bursts",
@@ -482,7 +679,7 @@
               "op": "buff",
               "target": "all_allies",
               "power": 0,
-              "health": 1,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -495,7 +692,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_zell",
-      "text": "Round Start: Plant a random Fortune on top of the enemy deck.",
+      "text": "Round Start: Plant a random Fortune on top of the enemy deck. When they draw, fate leans in: deal 1 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -530,6 +727,26 @@
               ]
             }
           ]
+        },
+        {
+          "trigger": "enemy_draws",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -539,7 +756,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_otto",
-      "text": "Game Start: Add 4 lifts toward my level-up. Round Start: Grant your weakest ally +0|+2 and Strongman.",
+      "text": "Game Start: Add 4 lifts toward my level-up. Round Start: Grant your weakest ally +0|+3 and Strongman.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -558,7 +775,7 @@
               "op": "buff",
               "target": "weakest_ally",
               "power": 0,
-              "health": 2,
+              "health": 3,
               "duration": "permanent"
             },
             {
@@ -587,7 +804,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_otto",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Barbell Boy, or your Barbell Boy in hand gets +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Barbell Boy, or your Barbell Boy in hand gets +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -604,8 +821,8 @@
             {
               "op": "create",
               "card": "beyond:barbell_boy",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -617,7 +834,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_otto",
-      "text": "When an ally with Strongman blocks, it braces: +0|+2 for good, before its Power rises to match.",
+      "text": "When an ally with Strongman blocks, it braces: +0|+3 for good, before its Power rises to match.",
       "abilities": [
         {
           "trigger": "ally_blocks",
@@ -626,7 +843,7 @@
               "op": "buff",
               "target": "event_unit",
               "power": 0,
-              "health": 2,
+              "health": 3,
               "duration": "permanent"
             }
           ],
@@ -645,7 +862,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_otto",
-      "text": "Your allies have Strongman.",
+      "text": "Your allies have Strongman. Every 8th lift, the crowd counts along: grant all allies Tough and +0|+2.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -657,6 +874,35 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "tough",
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "lifts",
+                "every": 8
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -666,7 +912,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_otto",
-      "text": "Otto carries Otto's Iron Belt (+0|+3, Regeneration). Round End: Grant all allies +0|+1.",
+      "text": "Otto carries Otto's Iron Belt (+1|+4, Regeneration). Round End: Grant all allies +0|+2.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -675,7 +921,7 @@
               "op": "buff",
               "target": "all_allies",
               "power": 0,
-              "health": 1,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -688,7 +934,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_otto",
-      "text": "When an ally with Strongman attacks, grant it Overwhelm and +0|+2 this round.",
+      "text": "When an ally with Strongman attacks, grant it Overwhelm and +0|+3 this round.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -703,7 +949,7 @@
               "op": "buff",
               "target": "event_unit",
               "power": 0,
-              "health": 2,
+              "health": 3,
               "duration": "round"
             }
           ],
@@ -722,7 +968,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vesper",
-      "text": "Game Start: Add 2 knives toward my level-up and create 2 Thrown Knives in hand.",
+      "text": "Game Start: Add 3 knives toward my level-up and create 2 Thrown Knives in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -730,7 +976,7 @@
             {
               "op": "add_counter",
               "counter": "knives",
-              "amount": 2
+              "amount": 3
             },
             {
               "op": "create",
@@ -747,7 +993,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vesper",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Flick, or your Flick in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Flick, or your Flick in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -764,7 +1010,7 @@
             {
               "op": "create",
               "card": "beyond:flick",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -776,7 +1022,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vesper",
-      "text": "When you play a Thrown Knife, grant your weakest ally +1|+1.",
+      "text": "When you play a Thrown Knife, grant your weakest ally +2|+2.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -784,8 +1030,8 @@
             {
               "op": "buff",
               "target": "weakest_ally",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -804,7 +1050,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vesper",
-      "text": "Round Start: Gain 1 spell mana.",
+      "text": "Round Start: Gain 1 spell mana. Every 5th card you play, a blade finds the gap: deal 3 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -812,6 +1058,47 @@
             {
               "op": "gain_spell_mana",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "vesper_gap",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 3,
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "enemies"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "vesper_gap",
+                "every": 5
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -823,7 +1110,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vesper",
-      "text": "Vesper carries Vesper's Black Ribbon (+2|+0, Quick Attack). When you cast a spell, grant all allies +1|+0 this round.",
+      "text": "Vesper carries Vesper's Black Ribbon (+3|+1, Quick Attack). When you cast a spell, grant all allies +2|+0 this round.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -831,7 +1118,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round"
             }
@@ -845,7 +1132,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vesper",
-      "text": "Your allies have Knives. When you cast a spell, deal 1 to a random enemy.",
+      "text": "Your allies have Knives. When you cast a spell, deal 2 to a random enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -875,7 +1162,7 @@
             {
               "op": "damage",
               "target": "random_enemy",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -897,7 +1184,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_mirthmaker",
-      "text": "Game Start: Add 2 Toys toward my level-up. Round Start: Give the weakest enemy -2|-0 this round. If that drops it to 0 Power, it becomes a Wind-up Toy.",
+      "text": "Game Start: Add 2 Toys toward my level-up. Round Start: Give the weakest enemy -2|-0 this round. If that drops it to 0 Power, it becomes a Wind-up Toy. Every Toy made makes yours tick faster: your Toys get +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -965,6 +1252,30 @@
               "right": 0
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "toy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "toys",
+                "every": 1
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -974,7 +1285,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_mirthmaker",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Wind Down, or your Wind Down in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Wind Down, or your Wind Down in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -991,7 +1302,7 @@
             {
               "op": "create",
               "card": "beyond:wind_down",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -1003,7 +1314,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_mirthmaker",
-      "text": "Round End: Grant your Toy allies Everywhere +1|+1, and +1|+1 more for each Wind-up Toy on the enemy's side.",
+      "text": "Round End: Grant your Toy allies Everywhere +1|+1, and +1|+1 more for each Wind-up Toy on the enemy's side. Every 3rd turn of the key, the whole shop dances: Stun all enemies.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -1034,6 +1345,36 @@
               "everywhere": true
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "mirth_key",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "all_enemies"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "mirth_key",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -1043,7 +1384,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_mirthmaker",
-      "text": "Round End: Steal the weakest enemy if it's a Toy.",
+      "text": "Round End: Steal the weakest enemy if it's a Toy. It is repainted for its new home: your weakest ally gets +2|+2.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -1052,6 +1393,18 @@
               "op": "steal_unit",
               "target": "weakest_enemy",
               "with_subtype": "toy"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
             }
           ]
         }
@@ -1063,7 +1416,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_mirthmaker",
-      "text": "Mirthmaker carries The Golden Key (+1|+1, SpellShield). Round Start: Grant all allies +1|+0 this round for each enemy Toy (up to 3). Grant your Toys Everywhere +1|+1.",
+      "text": "Mirthmaker carries The Golden Key (+2|+2, SpellShield). Round Start: Grant all allies +1|+0 this round for each enemy Toy (up to 3). Grant your Toys Everywhere +1|+1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1102,7 +1455,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_mirthmaker",
-      "text": "Round Start: Turn the weakest enemy into a Wind-up Toy.",
+      "text": "Round Start: Turn the weakest enemy into a Wind-up Toy. With 6 Toys made, the strongest gets wound up too: -4|-0 for good.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1138,6 +1491,33 @@
               "max_power": 99
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_enemy",
+              "power": -4,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "toys",
+              "value": 6
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -1147,7 +1527,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tilda",
-      "text": "Game Start: Add 4 Leaps toward my level-up. When an ally Leaps, grant it +1|+1 this round.",
+      "text": "Game Start: Add 4 Leaps toward my level-up. When an ally Leaps, grant it +2|+2 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1165,8 +1545,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "round"
             }
           ],
@@ -1185,7 +1565,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tilda",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Tumbling Twin, or your Tumbling Twin in hand gets +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Tumbling Twin, or your Tumbling Twin in hand gets +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1202,8 +1582,8 @@
             {
               "op": "create",
               "card": "beyond:tumbling_twin",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -1215,7 +1595,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tilda",
-      "text": "When an ally with Leap attacks, heal it fully and grant it +0|+1.",
+      "text": "When an ally with Leap attacks, heal it fully and grant it +0|+2.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -1229,7 +1609,7 @@
               "op": "buff",
               "target": "event_unit",
               "power": 0,
-              "health": 1,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -1248,7 +1628,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tilda",
-      "text": "Your Scouts have Leap.",
+      "text": "Your Scouts have Leap. Every 5th Leap is the big trick: that round your attackers get Overwhelm and +2|+0.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1266,6 +1646,35 @@
               "keyword": "scout"
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "overwhelm",
+              "duration": "round"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "leaps",
+                "every": 5
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -1275,7 +1684,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tilda",
-      "text": "Tilda carries Tilda's Spangled Leotard (+1|+0, Elusive). When you summon an ally that costs 2 or less, grant it Scout.",
+      "text": "Tilda carries Tilda's Spangled Leotard (+2|+1, Elusive). When you summon an ally that costs 2 or less, grant it Scout.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1306,7 +1715,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tilda",
-      "text": "Round Start: Grant all allies Leap and Scout.",
+      "text": "Round Start: Grant all allies Leap and Scout. With 5 or more flyers, nobody falls: they get Barrier.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1324,6 +1733,27 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "barrier",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 5
+            }
+          ]
         }
       ]
     },
@@ -1333,7 +1763,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_barnaby",
-      "text": "Game Start: Add 2 freed beasts toward my level-up. Round Start: Advance your cages by 1 and grant your beasts Everywhere +1|+0.",
+      "text": "Game Start: Add 2 freed beasts toward my level-up. Round Start: Advance your cages by 1 and grant your beasts Everywhere +2|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1356,7 +1786,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent",
               "with_subtype": "beast",
@@ -1372,7 +1802,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_barnaby",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Menagerie Hand, or your Menagerie Hand in hand gets +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Menagerie Hand, or your Menagerie Hand in hand gets +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1389,8 +1819,8 @@
             {
               "op": "create",
               "card": "beyond:menagerie_hand",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -1402,7 +1832,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_barnaby",
-      "text": "When an allied countdown ends, grant your Beast allies +2|+0 this round.",
+      "text": "When an allied countdown ends, grant your Beast allies +3|+0 this round.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",
@@ -1410,7 +1840,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 2,
+              "power": 3,
               "health": 0,
               "duration": "round",
               "with_subtype": "beast"
@@ -1425,7 +1855,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_barnaby",
-      "text": "When you play a cage, advance your cages by 1.",
+      "text": "When you play a cage, advance your cages by 1. What gets out remembers you: when a countdown ends, your strongest ally gets +2|+2.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -1442,6 +1872,18 @@
               "card_type": "landmark"
             }
           ]
+        },
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -1451,7 +1893,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_barnaby",
-      "text": "Barnaby carries Barnaby's Ring of Keys (+1|+2, Tough). When a beast breaks free, grant all allies +1|+1.",
+      "text": "Barnaby carries Barnaby's Ring of Keys (+2|+3, Tough). When a beast breaks free, grant all allies +2|+2.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",
@@ -1459,8 +1901,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -1473,7 +1915,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_barnaby",
-      "text": "When you summon a beast that costs 7 or more, summon an Ephemeral copy of it (once a round).",
+      "text": "When you summon a beast that costs 7 or more, summon an Ephemeral copy of it (once a round). Every 3rd beast set free, the crowd runs: enemies get -2|-0 for good.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1500,6 +1942,39 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "barnaby_run",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_enemies",
+              "power": -2,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "barnaby_run",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -1509,7 +1984,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_calliope",
-      "text": "Game Start: Add 2 Sleeps toward my level-up. Round Start: Stunned enemies get -2|-0 this round.",
+      "text": "Game Start: Add 2 Sleeps toward my level-up. Round Start: Stunned enemies get -2|-0 this round. While an enemy sleeps, you rest: heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1532,6 +2007,26 @@
               "duration": "round"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -1541,7 +2036,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_calliope",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Hush, or your Hush in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Hush, or your Hush in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1558,7 +2053,7 @@
             {
               "op": "create",
               "card": "beyond:hush",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -1570,7 +2065,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_calliope",
-      "text": "When a Sleeping enemy dies, draw 1 (once a round).",
+      "text": "When a Sleeping enemy dies, draw 1 (once a round). Every 3rd one put to Sleep has a nightmare: deal 4 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -1589,6 +2084,35 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 4
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "lulled",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -1598,7 +2122,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_calliope",
-      "text": "When you summon a Lullaby ally, grant it +1|+1 and draw 1 (once a round).",
+      "text": "When you summon a Lullaby ally, grant it +2|+2 and draw 1 (once a round).",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1606,8 +2130,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             },
             {
@@ -1633,7 +2157,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_calliope",
-      "text": "Calliope carries Calliope's Music Box (+0|+2, Barrier). Round Start: Grant all allies +1|+0 this round. Sleeping enemies are Vulnerable this round.",
+      "text": "Calliope carries Calliope's Music Box (+1|+3, Barrier). Round Start: Grant all allies +2|+0 this round. Sleeping enemies are Vulnerable this round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1641,7 +2165,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round"
             },
@@ -1662,7 +2186,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_calliope",
-      "text": "Round Start: Put the strongest enemy to Sleep.",
+      "text": "Round Start: Put the strongest enemy to Sleep. The song carries your own: grant all allies +0|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1693,6 +2217,18 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -1702,7 +2238,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_gutterlamp",
-      "text": "Game Start: Add 4 Swallow damage toward my level-up. Round Start: Give your strongest ally 2 Swallow. When you cast a spell, give it 1 more.",
+      "text": "Game Start: Add 5 Swallow damage toward my level-up. Round Start: Give your strongest ally 2 Swallow. When you cast a spell, give it 1 more.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1710,7 +2246,7 @@
             {
               "op": "add_counter",
               "counter": "swallowed",
-              "amount": 4
+              "amount": 5
             }
           ]
         },
@@ -1764,7 +2300,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_gutterlamp",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Lamp Oil, or your Lamp Oil in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Lamp Oil, or your Lamp Oil in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1781,7 +2317,7 @@
             {
               "op": "create",
               "card": "beyond:lamp_oil",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -1793,7 +2329,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_gutterlamp",
-      "text": "When an ally with Swallow attacks, it spits fire: deal 1 to all enemies and give it 1 more Swallow.",
+      "text": "When an ally with Swallow attacks, it spits fire: deal 2 to all enemies and give it 1 more Swallow.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -1801,7 +2337,7 @@
             {
               "op": "damage",
               "target": "all_enemies",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "add_stacks",
@@ -1825,7 +2361,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_gutterlamp",
-      "text": "Round Start: The spells in your hand cost 1 less.",
+      "text": "Round Start: The spells in your hand cost 1 less. Every 5th spell sets the curtain alight: choose where it burns.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1834,6 +2370,59 @@
               "op": "reduce_cost",
               "cards": "hand_spells",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "gutterlamp_curtain",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "add_stacks",
+                    "target": "strongest_ally",
+                    "keyword": "beyond:swallow",
+                    "amount": 3
+                  }
+                ],
+                [
+                  {
+                    "op": "damage",
+                    "target": "all_enemies",
+                    "amount": 3
+                  }
+                ],
+                [
+                  {
+                    "op": "draw",
+                    "amount": 2
+                  }
+                ]
+              ],
+              "labels": "The Stage: Give your strongest ally 3 Swallow.\nThe Seats: Deal 3 to all enemies.\nThe Till: Draw 2."
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "gutterlamp_curtain",
+                "every": 5
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -1845,7 +2434,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_gutterlamp",
-      "text": "Gutterlamp carries Gutterlamp's Brass Lamp (+2|+1, Impact). When you cast a spell, grant your Swallow allies +1|+1.",
+      "text": "Gutterlamp carries Gutterlamp's Brass Lamp (+3|+2, Impact). When you cast a spell, grant your Swallow allies +2|+2.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -1853,8 +2442,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent",
               "with_keyword": "beyond:swallow"
             }
@@ -1868,7 +2457,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_gutterlamp",
-      "text": "Your allies have Swallow.",
+      "text": "Your allies have Swallow. When one attacks, it gets +1|+0 for good.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1888,6 +2477,18 @@
               "op": "grant_keyword",
               "target": "all_allies",
               "keyword": "beyond:swallow",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
               "duration": "permanent"
             }
           ]

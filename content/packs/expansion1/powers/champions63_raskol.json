@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_raskol",
-      "text": "Game Start: Create a Frozen Tundra in hand. Raskol counts 1 Terrain round toward his level-up.",
+      "text": "Game Start: Create a Frozen Tundra in hand. Raskol counts 1 Terrain round toward his level-up. While you have a landmark, dig in: Round End: heal all allies 2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -22,6 +22,26 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "landmarks"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -31,7 +51,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_raskol",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Rime Surveyor, or your Rime Surveyor in hand gets +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Rime Surveyor, or your Rime Surveyor in hand gets +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -48,8 +68,8 @@
             {
               "op": "create",
               "card": "expansion1:rime_surveyor",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -61,7 +81,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_raskol",
-      "text": "Round Start: If you have a landmark, grant your champions Everywhere +1|+1 and draw 1.",
+      "text": "Round Start: If you have a landmark, grant your champions Everywhere +2|+2 and draw 1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -69,8 +89,8 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent",
               "conditions": [
                 {
@@ -108,7 +128,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_raskol",
-      "text": "Round Start: Your landmarks count 1 more Terrain round toward Raskol's level-up.",
+      "text": "Round Start: Your landmarks count 1 more Terrain round toward Raskol's level-up. Every 2nd round the ground moves again: grant all allies +1|+3.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -129,6 +149,39 @@
               ]
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "raskol_ground",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 3,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "raskol_ground",
+                "every": 2
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -138,7 +191,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_raskol",
-      "text": "Raskol carries Glacier Maul (+2|+2, Tough). Round Start: If you have a landmark, grant all allies +0|+1.",
+      "text": "Raskol carries Glacier Maul (+3|+3, Tough). Round Start: If you have a landmark, grant all allies +0|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -147,7 +200,7 @@
               "op": "buff",
               "target": "all_allies",
               "power": 0,
-              "health": 1,
+              "health": 2,
               "duration": "permanent",
               "conditions": [
                 {
@@ -170,7 +223,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_raskol",
-      "text": "Game Start: Place a Mammoth Plains. Round Start: If you have a landmark, deal 2 to all enemies.",
+      "text": "Game Start: Place a Mammoth Plains. Round Start: If you have a landmark, deal 3 to all enemies.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -187,7 +240,7 @@
             {
               "op": "damage",
               "target": "all_enemies",
-              "amount": 2,
+              "amount": 3,
               "conditions": [
                 {
                   "type": "compare",

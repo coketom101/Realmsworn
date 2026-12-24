@@ -148,6 +148,10 @@
               {
                 "card": "base:rite_of_the_red_vow",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "base:scabmail_knight",
+                "item": "base:item_padded_vest"
               }
             ]
           }
@@ -165,9 +169,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "shop_discount": 25
+              "shop_discount": 35,
+              "item_options": 1
             }
           }
         },
@@ -387,6 +392,10 @@
               {
                 "card": "base:rite_of_the_red_vow",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "base:scabmail_knight",
+                "item": "base:item_padded_vest"
               }
             ]
           }
@@ -404,9 +413,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "shop_discount": 25
+              "shop_discount": 35,
+              "item_options": 1
             }
           }
         },
@@ -626,6 +636,10 @@
               {
                 "card": "base:tempering_call",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "base:hammerhand_courier",
+                "item": "base:item_duelists_ribbon"
               }
             ]
           }
@@ -643,9 +657,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "shop_discount": 25
+              "shop_discount": 35,
+              "item_options": 1
             }
           }
         },
@@ -865,6 +880,10 @@
               {
                 "card": "base:blood_sport",
                 "item": "base:item_spark_rune"
+              },
+              {
+                "card": "base:pit_cur",
+                "item": "base:item_ember_heart"
               }
             ]
           }
@@ -882,9 +901,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "card_options": 1
+              "card_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -1104,6 +1124,10 @@
               {
                 "card": "base:rime_vigil",
                 "item": "base:item_rime_rune"
+              },
+              {
+                "card": "base:rimeling",
+                "item": "base:item_spellward_charm"
               }
             ]
           }
@@ -1121,9 +1145,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "power_options": 1
+              "power_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -1347,6 +1372,10 @@
               {
                 "card": "base:wind_the_mainspring",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "base:overclock",
+                "item": "base:item_echo_rune"
               }
             ]
           }
@@ -1364,9 +1393,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "card_options": 1
+              "card_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -1586,6 +1616,10 @@
               {
                 "card": "base:ferrymans_toll",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "base:mourner",
+                "item": "base:item_last_gift"
               }
             ]
           }
@@ -1603,10 +1637,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
               "support_options": 1,
-              "support_item_bonus": 1
+              "support_item_bonus": 2
             }
           }
         },
@@ -1826,6 +1860,10 @@
               {
                 "card": "base:tidecallers_summons",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "base:deckhand_cutthroat",
+                "item": "base:item_gale_boots"
               }
             ]
           }
@@ -1843,9 +1881,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "power_options": 1
+              "power_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -2065,6 +2104,10 @@
               {
                 "card": "base:inner_summit",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "base:summit_dojo",
+                "item": "base:item_quick_gears"
               }
             ]
           }
@@ -2082,9 +2125,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "power_options": 1
+              "power_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -2304,6 +2348,10 @@
               {
                 "card": "base:answer_the_challenge",
                 "item": "base:item_spark_rune"
+              },
+              {
+                "card": "base:ash_guard",
+                "item": "base:item_swift_greaves"
               }
             ]
           }
@@ -2321,9 +2369,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "power_options": 1
+              "power_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -2543,6 +2592,10 @@
               {
                 "card": "base:marsh_banquet",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "base:gluttonous_grub",
+                "item": "base:item_lantern_wisp"
               }
             ]
           }
@@ -2560,10 +2613,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
               "support_options": 1,
-              "support_item_bonus": 1
+              "support_item_bonus": 2
             }
           }
         },
@@ -2783,6 +2836,10 @@
               {
                 "card": "base:decimate_the_ranks",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "base:dominion_recruiter",
+                "item": "base:item_lantern_wisp"
               }
             ]
           }
@@ -2800,10 +2857,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
               "support_options": 1,
-              "support_item_bonus": 1
+              "support_item_bonus": 2
             }
           }
         },
@@ -3023,6 +3080,10 @@
               {
                 "card": "base:recycle_the_vats",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "base:vat_automaton",
+                "item": "base:item_last_gift"
               }
             ]
           }
@@ -3040,10 +3101,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
               "support_options": 1,
-              "support_item_bonus": 1
+              "support_item_bonus": 2
             }
           }
         },
@@ -3263,6 +3324,10 @@
               {
                 "card": "base:blood_frenzy",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "base:scarred_veteran",
+                "item": "base:item_padded_vest"
               }
             ]
           }
@@ -3280,9 +3345,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "shop_discount": 25
+              "shop_discount": 35,
+              "item_options": 1
             }
           }
         },
@@ -3502,6 +3568,10 @@
               {
                 "card": "base:rift_bloom",
                 "item": "base:item_rime_rune"
+              },
+              {
+                "card": "base:blight_leech",
+                "item": "base:item_spellward_charm"
               }
             ]
           }
@@ -3519,9 +3589,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "power_options": 1
+              "power_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -3741,6 +3812,10 @@
               {
                 "card": "base:white_hot_temper",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "base:quench",
+                "item": "base:item_insight_rune"
               }
             ]
           }
@@ -3758,9 +3833,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "shop_discount": 25
+              "shop_discount": 35,
+              "item_options": 1
             }
           }
         },
@@ -3980,6 +4056,10 @@
               {
                 "card": "base:starlit_answer",
                 "item": "base:item_insight_rune"
+              },
+              {
+                "card": "base:lantern_ghost",
+                "item": "base:item_last_gift"
               }
             ]
           }
@@ -3997,9 +4077,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "card_options": 1
+              "card_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -4219,6 +4300,10 @@
               {
                 "card": "base:echoing_word",
                 "item": "base:item_echo_rune"
+              },
+              {
+                "card": "base:twin_bolt",
+                "item": "base:item_echo_rune"
               }
             ]
           }
@@ -4236,9 +4321,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "card_options": 1
+              "card_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -4458,6 +4544,10 @@
               {
                 "card": "base:hold_the_wall",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "base:shield_of_rime",
+                "item": "base:item_thrift_rune"
               }
             ]
           }
@@ -4475,9 +4565,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "shop_discount": 25
+              "shop_discount": 35,
+              "item_options": 1
             }
           }
         },
@@ -4697,6 +4788,10 @@
               {
                 "card": "base:form_the_line",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "base:banner_squire",
+                "item": "base:item_blood_bandage"
               }
             ]
           }
@@ -4714,9 +4809,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "power_options": 1
+              "power_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -4936,6 +5032,10 @@
               {
                 "card": "base:scrap_haul",
                 "item": "base:item_insight_rune"
+              },
+              {
+                "card": "base:junkyard_tinkerer",
+                "item": "base:item_scrappers_glove"
               }
             ]
           }
@@ -4953,9 +5053,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "card_options": 1
+              "card_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -5175,6 +5276,10 @@
               {
                 "card": "base:wear_every_face",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "base:herbwife",
+                "item": "base:item_blood_bandage"
               }
             ]
           }
@@ -5192,9 +5297,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "power_options": 1
+              "power_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -5414,6 +5520,10 @@
               {
                 "card": "base:village_shield",
                 "item": "base:item_mending_rune"
+              },
+              {
+                "card": "base:hearth_guard",
+                "item": "base:item_blood_thorn"
               }
             ]
           }
@@ -5431,10 +5541,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
               "support_options": 1,
-              "support_item_bonus": 1
+              "support_item_bonus": 2
             }
           }
         },
@@ -5654,6 +5764,10 @@
               {
                 "card": "base:tear_the_binding",
                 "item": "base:item_insight_rune"
+              },
+              {
+                "card": "base:lost_chapter",
+                "item": "base:item_thrift_rune"
               }
             ]
           }
@@ -5671,9 +5785,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "card_options": 1
+              "card_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -5893,6 +6008,10 @@
               {
                 "card": "base:lantern_vigil",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "base:kindling_acolyte",
+                "item": "base:item_last_gift"
               }
             ]
           }
@@ -5910,10 +6029,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
               "support_options": 1,
-              "support_item_bonus": 1
+              "support_item_bonus": 2
             }
           }
         },

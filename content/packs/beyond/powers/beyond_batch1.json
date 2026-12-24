@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ixa",
-      "text": "Game Start: Add 1 finished countdown toward my level-up. When you play a landmark, advance your landmarks 2.",
+      "text": "Game Start: Add 1 finished countdown toward my level-up. When you play a landmark, advance your landmarks 2. When a countdown ends, the answer lifts your weakest ally: +1|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -34,6 +34,18 @@
               "card_type": "landmark"
             }
           ]
+        },
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -43,7 +55,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ixa",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Tuning Shard, or your Tuning Shard in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Tuning Shard, or your Tuning Shard in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -60,7 +72,7 @@
             {
               "op": "create",
               "card": "beyond:tuning_shard",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -72,7 +84,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ixa",
-      "text": "When an allied countdown ends, draw 1 (once a round).",
+      "text": "When an allied countdown ends, draw 1 (once a round). Every 3rd signal, choose your reply.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",
@@ -85,6 +97,60 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ixa_reply",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "buff",
+                    "target": "all_allies",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "damage",
+                    "target": "all_enemies",
+                    "amount": 3
+                  }
+                ],
+                [
+                  {
+                    "op": "create",
+                    "card": "beyond:signal_spire"
+                  }
+                ]
+              ],
+              "labels": "We Are Here: Grant all allies +2|+2.\nStay Away: Deal 3 to all enemies.\nSend More: Create a Signal Spire in hand."
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "ixa_reply",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -94,7 +160,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ixa",
-      "text": "When an allied countdown ends, advance your other landmarks 1 (up to 3 times a round) and grant your allies +0|+1.",
+      "text": "When an allied countdown ends, advance your other landmarks 1 (up to 3 times a round) and grant your allies +0|+2.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",
@@ -116,7 +182,7 @@
               "op": "buff",
               "target": "all_allies",
               "power": 0,
-              "health": 1,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -129,7 +195,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ixa",
-      "text": "Ixa carries Signal Antenna (+1|+1, SpellShield). When an allied countdown ends, grant your allies +1|+1.",
+      "text": "Ixa carries Signal Antenna (+2|+2, SpellShield). When an allied countdown ends, grant your allies +2|+2.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",
@@ -137,8 +203,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -151,7 +217,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ixa",
-      "text": "Round Start: Advance your landmarks 1. When 6 countdowns have ended, the sky-ship lands: you win.",
+      "text": "Round Start: Advance your landmarks 1. When 5 countdowns have ended, the sky-ship lands: you win.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -175,7 +241,7 @@
             {
               "type": "counter_at_least",
               "counter": "countdowns_completed",
-              "value": 6
+              "value": 5
             }
           ]
         }
@@ -187,7 +253,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_quorra",
-      "text": "Game Start: Add 2 captures toward my level-up. When you capture an enemy, heal your Nexus 3 and grant your weakest ally +1|+1.",
+      "text": "Game Start: Add 2 captures toward my level-up. When you capture an enemy, heal your Nexus 4 and grant your weakest ally +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -205,13 +271,13 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 3
+              "amount": 4
             },
             {
               "op": "buff",
               "target": "weakest_ally",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -224,7 +290,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_quorra",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Specimen Jar, or your Specimen Jar in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Specimen Jar, or your Specimen Jar in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -241,7 +307,7 @@
             {
               "op": "create",
               "card": "beyond:specimen_jar",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -253,7 +319,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_quorra",
-      "text": "When you capture an enemy, draw 1 (once a round).",
+      "text": "When you capture an enemy, draw 1 (once a round). Every 3rd specimen teaches the fleet: your Aliens get +1|+1 and Tough.",
       "abilities": [
         {
           "trigger": "you_capture",
@@ -266,6 +332,47 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "you_capture",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "quorra_fleet",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "alien"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "tough",
+              "duration": "permanent",
+              "with_subtype": "alien"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "quorra_fleet",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -275,7 +382,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_quorra",
-      "text": "Round Start: Your allies get +1|+0 this round for each enemy you have captured (up to +3).",
+      "text": "Round Start: Your allies get +1|+0 this round for each enemy you have captured (up to +3). With 5 captured, you know their weak points: all enemies are Vulnerable this round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -302,6 +409,32 @@
               "value": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_enemies",
+              "keyword": "vulnerable",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "units_captured",
+              "value": 5
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -311,7 +444,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_quorra",
-      "text": "Quorra-Vel carries Hull Plating (+0|+2, Tough). When you capture an enemy, grant your Alien allies +1|+0 this round.",
+      "text": "Quorra-Vel carries Hull Plating (+1|+3, Tough). When you capture an enemy, grant your Alien allies +2|+0 this round.",
       "abilities": [
         {
           "trigger": "you_capture",
@@ -319,7 +452,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round",
               "with_subtype": "alien"
@@ -334,7 +467,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_quorra",
-      "text": "Round Start: Your strongest ally captures the strongest enemy follower and you deal 1 to the enemy Nexus.",
+      "text": "Round Start: Your strongest ally captures the strongest enemy follower and you deal 2 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -347,7 +480,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -369,7 +502,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nnel",
-      "text": "Game Start: Add 2 mutations toward my level-up. When you summon an Alien ally, it mutates twice.",
+      "text": "Game Start: Add 3 mutations toward my level-up. When you summon an Alien ally, it mutates twice.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -377,7 +510,7 @@
             {
               "op": "add_counter",
               "counter": "mutations",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -595,7 +728,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nnel",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Rapid Evolution, or your Rapid Evolution in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Rapid Evolution, or your Rapid Evolution in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -612,7 +745,7 @@
             {
               "op": "create",
               "card": "beyond:rapid_evolution",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -624,7 +757,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nnel",
-      "text": "Round Start: Your weakest ally mutates twice.",
+      "text": "Round Start: Your weakest ally mutates twice. It also gets +1|+1 for every 4 mutations so far (up to +3|+3).",
       "abilities": [
         {
           "trigger": "round_start",
@@ -822,6 +955,49 @@
               ]
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": {
+                "min": [
+                  {
+                    "div": [
+                      {
+                        "counter": "mutations"
+                      },
+                      4
+                    ]
+                  },
+                  3
+                ]
+              },
+              "health": {
+                "min": [
+                  {
+                    "div": [
+                      {
+                        "counter": "mutations"
+                      },
+                      4
+                    ]
+                  },
+                  3
+                ]
+              },
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "mutations",
+              "value": 4
+            }
+          ]
         }
       ]
     },
@@ -831,7 +1007,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nnel",
-      "text": "Every ally you summon mutates.",
+      "text": "Every ally you summon mutates. Every 6th mutation is unstable: deal 2 to all enemies.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -938,6 +1114,27 @@
               "type": "event_is_other"
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "mutations",
+                "every": 6
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -947,7 +1144,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nnel",
-      "text": "Nnel carries Spore Sac (+1|+1, Regeneration). Round Start: Your strongest ally mutates.",
+      "text": "Nnel carries Spore Sac (+2|+2, Regeneration). Round Start: Your strongest ally mutates.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1058,7 +1255,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nnel",
-      "text": "Round Start: Your allies all gain the same random keyword and +1|+1.",
+      "text": "Round Start: Your allies all gain the same random keyword and +2|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1162,8 +1359,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -1176,7 +1373,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hayato",
-      "text": "Game Start: Add 2 blocks toward my level-up. Round Start: Grant your strongest other ally Iai and Tough this round.",
+      "text": "Game Start: Add 2 blocks toward my level-up. Round Start: Grant your strongest other ally Iai and Tough this round. When an ally blocks, the sheath clicks: heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1204,6 +1401,16 @@
               "duration": "round"
             }
           ]
+        },
+        {
+          "trigger": "ally_blocks",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
         }
       ]
     },
@@ -1213,7 +1420,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hayato",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Rain Ronin, or grant your Rain Ronin on the board +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Rain Ronin, or grant your Rain Ronin on the board +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1230,8 +1437,8 @@
             {
               "op": "summon",
               "card": "beyond:rain_ronin",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -1243,7 +1450,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hayato",
-      "text": "When an ally blocks, grant it +1|+1 and Quick Attack this round.",
+      "text": "When an ally blocks, grant it +2|+2 and Quick Attack this round.",
       "abilities": [
         {
           "trigger": "ally_blocks",
@@ -1251,8 +1458,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "round"
             },
             {
@@ -1271,7 +1478,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hayato",
-      "text": "Every ally you summon has Iai.",
+      "text": "Every ally you summon has Iai. Every 4th block, draw the blade: deal 3 to the strongest enemy and Stun it.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1283,6 +1490,41 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "ally_blocks",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hayato_draw",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 3
+            },
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "hayato_draw",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -1292,7 +1534,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hayato",
-      "text": "Hayato carries Rain-Steel Katana (+1|+1, Quick Attack). When an ally with Iai blocks, grant it +1|+1.",
+      "text": "Hayato carries Rain-Steel Katana (+2|+2, Quick Attack). When an ally with Iai blocks, grant it +2|+2.",
       "abilities": [
         {
           "trigger": "ally_blocks",
@@ -1300,8 +1542,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -1320,7 +1562,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hayato",
-      "text": "When an ally blocks, grant it Barrier and deal 2 to the enemy Nexus.",
+      "text": "When an ally blocks, grant it Barrier and deal 3 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "ally_blocks",
@@ -1334,7 +1576,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 2
+              "amount": 3
             }
           ]
         }
@@ -1346,7 +1588,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_chiyo",
-      "text": "Game Start: Add 3 fallen petals toward my level-up. Round Start: Grant Blossom to your weakest ally and to one random ally.",
+      "text": "Game Start: Add 4 fallen petals toward my level-up. Round Start: Grant Blossom to your weakest ally and to one random ally.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1354,7 +1596,7 @@
             {
               "op": "add_counter",
               "counter": "petals",
-              "amount": 3
+              "amount": 4
             }
           ]
         },
@@ -1383,7 +1625,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_chiyo",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Wind Through the Garden, or your Wind Through the Garden in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Wind Through the Garden, or your Wind Through the Garden in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1400,7 +1642,7 @@
             {
               "op": "create",
               "card": "beyond:wind_through_the_garden",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -1412,7 +1654,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_chiyo",
-      "text": "When an ally with Blossom dies, its petal lands on your weakest ally: grant it Blossom. Draw 1 the first time each round.",
+      "text": "When an ally with Blossom dies, its petal lands on your weakest ally: grant it Blossom. Draw 1 the first time each round. Every 5th petal, a gust carries them: grant all allies +1|+1.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -1456,6 +1698,29 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "petals",
+                "every": 5
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -1465,7 +1730,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_chiyo",
-      "text": "When an ally with Blossom dies, deal 1 to the strongest enemy too.",
+      "text": "When an ally with Blossom dies, deal 2 to the strongest enemy too.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -1473,7 +1738,7 @@
             {
               "op": "damage",
               "target": "strongest_enemy",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -1491,7 +1756,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_chiyo",
-      "text": "Chiyo carries Cherry Hairpin (+1|+1, Elusive). Your Yokai allies have Blossom.",
+      "text": "Chiyo carries Cherry Hairpin (+2|+2, Elusive). Your Yokai allies have Blossom.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1513,7 +1778,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_chiyo",
-      "text": "When an ally with Blossom dies, summon a Petal Spirit and grant your allies +1|+0 this round.",
+      "text": "When an ally with Blossom dies, summon a Petal Spirit and grant your allies +2|+0 this round.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -1525,7 +1790,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round"
             }
@@ -1545,7 +1810,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kuroha",
-      "text": "Game Start: Add 2 Ambushes toward my level-up. Round Start: Grant the units in your hand +1|+1.",
+      "text": "Game Start: Add 3 Ambushes toward my level-up. Round Start: Grant the units in your hand +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1553,7 +1818,7 @@
             {
               "op": "add_counter",
               "counter": "ambushes",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -1563,8 +1828,8 @@
             {
               "op": "buff_hand",
               "cards": "hand_units",
-              "power": 1,
-              "health": 1
+              "power": 2,
+              "health": 2
             }
           ]
         }
@@ -1576,7 +1841,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kuroha",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Vanishing Smoke, or your Vanishing Smoke in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Vanishing Smoke, or your Vanishing Smoke in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1593,7 +1858,7 @@
             {
               "op": "create",
               "card": "beyond:vanishing_smoke",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -1605,7 +1870,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kuroha",
-      "text": "When an ally with Lurk attacks, it springs the ambush: deal 1 to all enemies, then 1 more to the weakest for every 2 Power it has.",
+      "text": "When an ally with Lurk attacks, it springs the ambush: deal 2 to all enemies, then 1 more to the weakest for every 2 Power it has.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -1613,7 +1878,7 @@
             {
               "op": "damage",
               "target": "all_enemies",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -1672,7 +1937,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kuroha",
-      "text": "Every ally you summon Ambushes: deal 1 to the weakest enemy for every 2 Power it has.",
+      "text": "Every ally you summon Ambushes: deal 1 to the weakest enemy for every 2 Power it has. Every 5th Ambush, vanish: your allies get Elusive this round and you draw 1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1711,6 +1976,32 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "elusive",
+              "duration": "round"
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "ambushes",
+                "every": 5
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -1720,7 +2011,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kuroha",
-      "text": "Kuroha carries Ninja Mask (+1|+1, Quick Attack). Your Samurai allies have Lurk.",
+      "text": "Kuroha carries Ninja Mask (+2|+2, Quick Attack). Your Samurai allies have Lurk.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1742,7 +2033,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kuroha",
-      "text": "When an ally strikes the enemy Nexus, grant the units in your hand +1|+1 and deal 1 to all enemies.",
+      "text": "When an ally strikes the enemy Nexus, grant the units in your hand +2|+2 and deal 2 to all enemies.",
       "abilities": [
         {
           "trigger": "ally_strikes_nexus",
@@ -1750,13 +2041,13 @@
             {
               "op": "buff_hand",
               "cards": "hand_units",
-              "power": 1,
-              "health": 1
+              "power": 2,
+              "health": 2
             },
             {
               "op": "damage",
               "target": "all_enemies",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -1768,7 +2059,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hoshi",
-      "text": "Game Start: Add 2 seals toward my level-up. When an ally kills a unit, grant it +1|+0 and the newest card in your hand costs 1 less.",
+      "text": "Game Start: Add 2 seals toward my level-up. When an ally kills a unit, grant it +2|+0 and the newest card in your hand costs 1 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1786,7 +2077,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             },
@@ -1805,7 +2096,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hoshi",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Binding Circle, or your Binding Circle in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Binding Circle, or your Binding Circle in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1822,7 +2113,7 @@
             {
               "op": "create",
               "card": "beyond:binding_circle",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -1834,7 +2125,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hoshi",
-      "text": "When an enemy dies, the costliest card in your hand costs 1 less.",
+      "text": "When an enemy dies, the costliest card in your hand costs 1 less. Every 4th seal closes a circle: Stun all enemies.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -1843,6 +2134,36 @@
               "op": "reduce_cost",
               "cards": "costliest_hand_card",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hoshi_circle",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "all_enemies"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "hoshi_circle",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -1854,7 +2175,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hoshi",
-      "text": "Your allies have Seal: when one kills a unit, create a copy of that unit in your hand.",
+      "text": "Your allies have Seal: when one kills a unit, create a copy of that unit in your hand. It also learns the name: +1|+1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1863,6 +2184,18 @@
               "op": "grant_keyword",
               "target": "event_unit",
               "keyword": "beyond:seal",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_kills",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
               "duration": "permanent"
             }
           ]
@@ -1875,7 +2208,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hoshi",
-      "text": "Hoshi carries Sealing Brush (+1|+1, Quick Attack). Your Student allies have Challenger.",
+      "text": "Hoshi carries Sealing Brush (+2|+2, Quick Attack). Your Student allies have Challenger.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1897,7 +2230,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hoshi",
-      "text": "Round Start: Every card in your hand costs 1 less. When an ally kills a unit, grant your allies +1|+0 this round.",
+      "text": "Round Start: Every card in your hand costs 1 less. When an ally kills a unit, grant your allies +2|+0 this round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1915,7 +2248,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round"
             }
@@ -1929,7 +2262,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_haru",
-      "text": "Game Start: Add 2 Bonds toward my level-up. When you summon another ally while you have a champion on board, grant it +1|+1.",
+      "text": "Game Start: Add 3 Bonds toward my level-up. When you summon another ally while you have a champion on board, grant it +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1937,7 +2270,7 @@
             {
               "op": "add_counter",
               "counter": "bonds",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -1947,8 +2280,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -1969,7 +2302,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_haru",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Rooftop Promise, or your Rooftop Promise in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Rooftop Promise, or your Rooftop Promise in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1986,7 +2319,7 @@
             {
               "op": "create",
               "card": "beyond:rooftop_promise",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -1998,7 +2331,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_haru",
-      "text": "When you summon an ally with Bonded, grant it Barrier this round. Draw 1 the first time each round.",
+      "text": "When you summon an ally with Bonded, grant it Barrier this round. Draw 1 the first time each round. Every 4th Bond, nobody sits alone: grant all allies +1|+2.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -2040,6 +2373,29 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "bonds",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -2049,7 +2405,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_haru",
-      "text": "Bonds count double: when you summon an ally with Bonded, it and your champions get +1|+1 more.",
+      "text": "Bonds count double: when you summon an ally with Bonded, it and your champions get +2|+2 more.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -2057,15 +2413,15 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             },
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             },
             {
@@ -2089,7 +2445,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_haru",
-      "text": "Haru carries Friendship Charm (+1|+1, Lifesteal). When you summon a Student ally, grant your champions +1|+0.",
+      "text": "Haru carries Friendship Charm (+2|+2, Lifesteal). When you summon a Student ally, grant your champions +2|+0.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -2097,7 +2453,7 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -2120,7 +2476,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_haru",
-      "text": "Round Start: Your allies get +1|+0 this round for every 3 Bonds formed.",
+      "text": "Round Start: Your allies get +1|+0 this round for every 3 Bonds formed. With 9 Bonds, throw the caps: +2|+2 for good.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -2147,6 +2503,25 @@
               "value": 3
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "bonds",
+              "value": 9
+            }
+          ]
         }
       ]
     },
@@ -2156,7 +2531,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kaiden",
-      "text": "Game Start: Gain 3 Light and count 1 toward my level-up. When you cast a spell or an ally dies, gain 1 more Light.",
+      "text": "Game Start: Gain 3 Light and count 1 toward my level-up. When you cast a spell or an ally dies, gain 1 more Light. When a Student ally dies, the promise holds: your champions get +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2192,6 +2567,24 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "student"
+            }
+          ]
         }
       ]
     },
@@ -2201,7 +2594,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kaiden",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Light Signal, or your Light Signal in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Light Signal, or your Light Signal in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2218,7 +2611,7 @@
             {
               "op": "create",
               "card": "beyond:light_signal",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -2230,7 +2623,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kaiden",
-      "text": "Round Start: Gain 1 Light and grant your Student allies Everywhere +0|+1.",
+      "text": "Round Start: Gain 1 Light and grant your Student allies Everywhere +0|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -2244,7 +2637,7 @@
               "op": "buff",
               "target": "all_allies",
               "power": 0,
-              "health": 1,
+              "health": 2,
               "duration": "permanent",
               "with_subtype": "student",
               "everywhere": true
@@ -2259,7 +2652,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kaiden",
-      "text": "Round End: If you have exactly 1 Light, gain 1 more, so I grow next round.",
+      "text": "Round End: If you have exactly 1 Light, gain 1 more, so I grow next round. Every 3rd growth, choose how the giant lands.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -2280,6 +2673,50 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "damage",
+                    "target": "all_enemies",
+                    "amount": 3
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "all_allies",
+                    "keyword": "barrier",
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "add_counter",
+                    "counter": "light",
+                    "amount": 2
+                  }
+                ]
+              ],
+              "labels": "Stomp: Deal 3 to all enemies.\nShield: Grant all allies Barrier.\nShine: Gain 2 Light."
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "giant_forms",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -2289,7 +2726,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kaiden",
-      "text": "Kaiden carries Defence Force Badge (+1|+2, Tough). When you summon a Student ally, gain 1 Light.",
+      "text": "Kaiden carries Defence Force Badge (+2|+3, Tough). When you summon a Student ally, gain 1 Light.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -2315,7 +2752,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kaiden",
-      "text": "Round Start: If you have 6 or more Light, spend 6 to deal 4 to all enemies and the enemy Nexus.",
+      "text": "Round Start: If you have 6 or more Light, spend 6 to deal 6 to all enemies and the enemy Nexus.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -2328,12 +2765,12 @@
             {
               "op": "damage",
               "target": "all_enemies",
-              "amount": 4
+              "amount": 6
             },
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 4
+              "amount": 6
             }
           ],
           "conditions": [

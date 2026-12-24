@@ -153,6 +153,10 @@
               {
                 "card": "base:ferrymans_due",
                 "item": "base:item_insight_rune"
+              },
+              {
+                "card": "base:ferry_fare",
+                "item": "base:item_thrift_rune"
               }
             ]
           }
@@ -170,9 +174,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "card_options": 1
+              "card_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -397,6 +402,10 @@
               {
                 "card": "base:shepherds_warning",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "base:moor_hound",
+                "item": "base:item_gale_boots"
               }
             ]
           }
@@ -414,9 +423,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "power_options": 1
+              "power_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -641,6 +651,10 @@
               {
                 "card": "base:call_in_favours",
                 "item": "base:item_insight_rune"
+              },
+              {
+                "card": "base:magpie_fence",
+                "item": "base:item_last_gift"
               }
             ]
           }
@@ -658,9 +672,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "card_options": 1
+              "card_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -885,6 +900,10 @@
               {
                 "card": "base:unravel_and_reweave",
                 "item": "base:item_insight_rune"
+              },
+              {
+                "card": "base:tinker_apprentice",
+                "item": "base:item_last_gift"
               }
             ]
           }
@@ -902,9 +921,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "card_options": 1
+              "card_options": 1,
+              "shop_discount": 15
             }
           }
         },

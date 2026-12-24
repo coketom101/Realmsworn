@@ -153,6 +153,10 @@
               {
                 "card": "beyond:up_up_and_away",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "beyond:squeaky_twister",
+                "item": "base:item_lantern_wisp"
               }
             ]
           }
@@ -170,10 +174,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
               "support_options": 1,
-              "support_item_bonus": 1
+              "support_item_bonus": 2
             }
           }
         },
@@ -398,6 +402,10 @@
               {
                 "card": "beyond:showstopper",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "beyond:usher_of_the_ring",
+                "item": "base:item_lantern_wisp"
               }
             ]
           }
@@ -415,10 +423,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
               "support_options": 1,
-              "support_item_bonus": 1
+              "support_item_bonus": 2
             }
           }
         },
@@ -643,6 +651,10 @@
               {
                 "card": "beyond:the_last_card",
                 "item": "base:item_spark_rune"
+              },
+              {
+                "card": "beyond:ill_omen",
+                "item": "base:item_spark_rune"
               }
             ]
           }
@@ -660,9 +672,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "card_options": 1
+              "card_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -887,6 +900,10 @@
               {
                 "card": "beyond:lift_the_wagon",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "beyond:plate_bender",
+                "item": "base:item_ward_charm"
               }
             ]
           }
@@ -904,9 +921,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "shop_discount": 25
+              "shop_discount": 35,
+              "item_options": 1
             }
           }
         },
@@ -1131,6 +1149,10 @@
               {
                 "card": "beyond:thirteen_knives",
                 "item": "base:item_echo_rune"
+              },
+              {
+                "card": "beyond:near_miss",
+                "item": "base:item_echo_rune"
               }
             ]
           }
@@ -1148,9 +1170,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "card_options": 1
+              "card_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -1375,6 +1398,10 @@
               {
                 "card": "beyond:wind_them_all_up",
                 "item": "base:item_spark_rune"
+              },
+              {
+                "card": "beyond:music_box_dancer",
+                "item": "base:item_ember_heart"
               }
             ]
           }
@@ -1392,9 +1419,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "card_options": 1
+              "card_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -1619,6 +1647,10 @@
               {
                 "card": "beyond:flying_finale",
                 "item": "base:item_spark_rune"
+              },
+              {
+                "card": "beyond:cannon_act",
+                "item": "base:item_swift_greaves"
               }
             ]
           }
@@ -1636,9 +1668,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "power_options": 1
+              "power_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -1863,6 +1896,10 @@
               {
                 "card": "beyond:open_the_cages",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "beyond:great_maned_lion",
+                "item": "base:item_ram_plating"
               }
             ]
           }
@@ -1880,9 +1917,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "shop_discount": 25
+              "shop_discount": 35,
+              "item_options": 1
             }
           }
         },
@@ -2111,6 +2149,10 @@
               {
                 "card": "beyond:last_lullaby",
                 "item": "base:item_rime_rune"
+              },
+              {
+                "card": "beyond:mesmerist",
+                "item": "base:item_spellward_charm"
               }
             ]
           }
@@ -2128,9 +2170,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "power_options": 1
+              "power_options": 1,
+              "shop_discount": 15
             }
           }
         },
@@ -2355,6 +2398,10 @@
               {
                 "card": "beyond:fire_eaters_feast",
                 "item": "base:item_echo_rune"
+              },
+              {
+                "card": "beyond:breathe_fire",
+                "item": "base:item_echo_rune"
               }
             ]
           }
@@ -2372,9 +2419,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "card_options": 1
+              "card_options": 1,
+              "shop_discount": 15
             }
           }
         },

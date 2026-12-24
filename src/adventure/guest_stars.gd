@@ -24,7 +24,8 @@ const DECK_HOOK = 2             # deck cards a keyword or subtype hook needs bef
 const GENERIC_TRIGGERS = ["game_start", "round_start", "round_end", "ally_summoned", "ally_attacks", "ally_blocks",
 	"ally_dies", "ally_kills", "ally_strikes_nexus", "ally_survives_damage", "ally_equipped", "ally_barrier_breaks",
 	"ally_countdown_completes", "enemy_dies", "enemy_plays", "enemy_draws", "enemy_frostbitten", "card_played",
-	"card_drawn", "card_created", "card_discarded", "spell_cast", "you_heal", "nexus_damaged", "landmark_destroyed"]
+	"card_drawn", "card_created", "card_discarded", "spell_cast", "you_heal", "nexus_damaged", "landmark_destroyed",
+	"counter_added"]   # counter_added: the "every nth time" meters of tools/star_dynamic, on counters of their own
 const OWNER_CONDITIONS = ["champion_on_board", "event_card_is", "holds_regalia", "surged", "played_from_edge", "took_path",
 	"bribed", "on_throne"]
 # Ops that only mean something inside one champion's own system (or end the game on its terms).
@@ -105,6 +106,8 @@ static func _walk(x, found, champ_cards):
 		found["writes"][str(x.get("counter", ""))] = true
 	elif x.has("counter") and typeof(x["counter"]) == TYPE_STRING:
 		found["reads"][x["counter"]] = true
+	if typeof(x.get("counter_steps")) == TYPE_STRING:
+		found["reads"][x["counter_steps"]] = true
 	for k in x:
 		var v = x[k]
 		if typeof(v) == TYPE_STRING and champ_cards != null and champ_cards.has(v):

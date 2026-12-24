@@ -50,7 +50,7 @@ const SCALED = {
 	"tax": ["amount"], "volley": ["amount"], "arm_nexus": ["power"], "heal_throne": ["amount"],
 }
 # Abilities holding one of these ops go off once whatever the tier (draws once a round, no hand clog, one-off changes).
-const NO_REPEAT = ["draw", "create", "create_copy", "copy_to_hand", "conjure", "foresee", "win_game", "transform",
+const NO_REPEAT = ["draw", "create", "create_copy", "copy_to_hand", "conjure", "foresee", "choose_one", "win_game", "transform",
 	"echo", "gain_power", "lose_power", "discard", "steal_card", "knot", "gambit", "masquerade", "talisman", "outfit",
 	"hone", "graft", "recruit", "mill", "shuffle_into_deck", "summon_copy", "toss", "saga", "iterate", "reflect",
 	"duel", "capture", "steal_unit", "season", "din", "balloon", "inherit", "pass_equipment", "swap_stats", "set_stats", "distort",
@@ -337,6 +337,14 @@ static func _scale(x, mult, extra, changes):
 			d[k] = {"mul": [v.duplicate(true), int(round(mult))]}
 		else:
 			d[k] = _scale(v, mult, extra, changes)
+	if op == "choose_one" and x.has("labels"):
+		# each option's own words get that option's numbers
+		var words = str(x["labels"]).split("\n")
+		for i in range(min(words.size(), x["options"].size())):
+			var own = []
+			_scale(x["options"][i], mult, extra, own)
+			words[i] = _rewrite_numbers(words[i], own).replace("\n", " ")
+		d["labels"] = "\n".join(words)
 	if extra > 0 and op in ["summon", "revive"] and str(x.get("side", "own")) == "own":
 		var c = x.get("count", 1)
 		if typeof(c) in [TYPE_INT, TYPE_FLOAT]:
@@ -394,7 +402,8 @@ static func _rewrite_numbers(text, changes, tier = 0) -> String:
 	if map.is_empty():
 		return text
 	var re = RegEx.new()
-	re.compile("(?<![\\d])(\\d+)(?![\\d])")
+	# "every 4th", "6 or more": goals, which no tier moves
+	re.compile("(?<![\\d])(\\d+)(?![\\d]|st\\b|nd\\b|rd\\b|th\\b| or more| or fewer| or less)")
 	var found = {}
 	for m in re.search_all(text):
 		found[int(m.get_string(1))] = true

@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_pascal",
-      "text": "Game Start: Create a Sea Shanty in hand and count 1 Reprise toward Pascal's level-up.",
+      "text": "Game Start: Create a Sea Shanty in hand and count 1 Reprise toward Pascal's level-up. When you cast your 2nd spell each round, the crowd hums: grant your allies +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -22,6 +22,28 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast_round"
+              },
+              "op": "==",
+              "right": 2
+            }
+          ]
         }
       ]
     },
@@ -31,7 +53,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_pascal",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Shout for More, or your Shout for More in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Shout for More, or your Shout for More in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -48,7 +70,7 @@
             {
               "op": "create",
               "card": "expansion1:shout_for_more",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -60,7 +82,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_pascal",
-      "text": "Round End: Reprise your last spell.",
+      "text": "Round End: Reprise your last spell. If it was your 3rd or later this round, they stand: heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -68,6 +90,26 @@
             {
               "op": "reprise",
               "pick": "last"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast_round"
+              },
+              "op": ">=",
+              "right": 3
             }
           ]
         }
@@ -79,7 +121,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_pascal",
-      "text": "Your Reprised spells cost 1 less.",
+      "text": "Your Reprised spells cost 1 less. Every 6th spell, take a request.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -88,6 +130,60 @@
               "op": "add_counter",
               "counter": "reprise_discount",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "pascal_request",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "buff",
+                    "target": "all_allies",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "damage",
+                    "target": "all_enemies",
+                    "amount": 3
+                  }
+                ],
+                [
+                  {
+                    "op": "refill_mana",
+                    "amount": 3
+                  }
+                ]
+              ],
+              "labels": "A Shanty: Grant all allies +2|+2.\nA Dirge: Deal 3 to all enemies.\nLouder: Refill 3 mana."
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "pascal_request",
+                "every": 6
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -99,7 +195,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_pascal",
-      "text": "Pascal carries Salt-Worn Lute (+1|+2, SpellShield). When you cast a spell: Grant your champions +1|+1.",
+      "text": "Pascal carries Salt-Worn Lute (+2|+3, SpellShield). When you cast a spell: Grant your champions +2|+2.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -107,8 +203,8 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -121,7 +217,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_pascal",
-      "text": "Round Start: Reprise your last 3 spells, costing 2 less.",
+      "text": "Round Start: Reprise your last 3 spells, costing 2 less. With 9 Reprises, the roof goes: deal 3 to all enemies each Round Start.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -131,6 +227,31 @@
               "pick": "last",
               "amount": 2,
               "count": 3
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "reprises",
+              "value": 9
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

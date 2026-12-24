@@ -22,7 +22,7 @@ func test_roster_kaito_ascension_and_healing():
 	var asc = g.players[0]["counters"].get("ascension", 0)
 	runner.end_round(g)
 	check(g.players[0]["counters"].get("ascension", 0) == asc + 2, "Round Start: Kaito and Inner Calm III each add 1 Ascension: %d" % g.players[0]["counters"].get("ascension", 0))
-	check(g.players[0]["nexus"] == 11, "Inner Calm heals the Nexus 1")
+	check(g.players[0]["nexus"] == 12, "Inner Calm heals the Nexus 2")
 	runner.give(g, "base:mountain_herb")
 	g.priority = 0
 	runner.play_on(g, k["uid"])

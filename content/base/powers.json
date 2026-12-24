@@ -266,7 +266,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_veyra",
-      "text": "Game Start: Add 2 survivals toward my level-up. Round Start: Deal 1 to all allies, then grant them +1|+1.",
+      "text": "Game Start: Add 2 survivals toward my level-up. Round Start: Deal 1 to all allies, then grant them +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -289,8 +289,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -303,7 +303,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_veyra",
-      "text": "When an ally survives damage, deal 1 to the weakest enemy.",
+      "text": "When an ally survives damage, deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "ally_survives_damage",
@@ -311,7 +311,7 @@
             {
               "op": "damage",
               "target": "weakest_enemy",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -333,7 +333,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_veyra",
-      "text": "Round End: Deal 1 to the enemy Nexus for each time an ally survived damage this round.",
+      "text": "Round End: Drain 1 from the enemy Nexus per time an ally survived damage this round. After 6 or more, the tide keeps your allies +1|+1.",
       "abilities": [
         {
           "trigger": "ally_survives_damage",
@@ -349,11 +349,28 @@
           "trigger": "round_end",
           "effects": [
             {
-              "op": "damage",
+              "op": "drain",
               "target": "enemy_nexus",
               "amount": {
                 "counter": "bled_round"
               }
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "counter": "bled_round"
+                  },
+                  "op": ">=",
+                  "right": 6
+                }
+              ]
             },
             {
               "op": "add_counter",
@@ -420,7 +437,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_orla",
-      "text": "Game Start: Add 2 equips toward my level-up and create an Iron Edge in hand. When you equip an ally, grant it +2|+1, and +1|+1 more if it's a Smith.",
+      "text": "Game Start: Add 2 equips toward my level-up and create an Iron Edge in hand. When you equip an ally, grant it +3|+2, and +2|+2 more if it's a Smith.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -442,8 +459,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 1,
+              "power": 3,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -454,8 +471,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent",
               "with_subtype": "smith"
             }
@@ -469,7 +486,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_orla",
-      "text": "When you equip an ally, heal it fully. When an equipped ally dies, its equipment passes to your strongest ally, which gets +1|+1.",
+      "text": "When you equip an ally, heal it fully. When an equipped ally dies, its equipment passes to your strongest ally, which gets +1|+1. Round End: Every blade learns its bearer: grant your equipped allies +1|+1.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -491,6 +508,18 @@
               "health": 1
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_equipped_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -500,7 +529,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_orla",
-      "text": "When you equip an ally, grant it Tough and it strikes the weakest enemy for its Power.",
+      "text": "When you equip an ally, grant it Tough and it strikes the weakest enemy for its Power. After 10 equips the forge roars: allies you equip also get Double Attack.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -535,6 +564,24 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "double_attack",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "allies_equipped",
+              "value": 10
+            }
+          ]
         }
       ]
     },
@@ -544,7 +591,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_kael",
-      "text": "When an ally kills a unit, grant it +2|+2 and heal it fully.",
+      "text": "When an ally kills a unit, grant it +3|+3 and heal it fully.",
       "abilities": [
         {
           "trigger": "ally_kills",
@@ -552,8 +599,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 2,
+              "power": 3,
+              "health": 3,
               "duration": "permanent"
             },
             {
@@ -571,7 +618,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_kael",
-      "text": "When an enemy dies, grant your champions +1|+0. When an ally kills a unit, heal your Nexus 1.",
+      "text": "When an enemy dies, grant your champions +2|+0. When an ally kills a unit, heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -579,7 +626,7 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -591,7 +638,7 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -603,7 +650,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_kael",
-      "text": "When an ally kills a unit, grant your champions +1|+0. When your allies have killed 8 units, the crowd crowns you: you win.",
+      "text": "When an ally kills a unit, grant your champions +2|+0. When your allies have killed 8 units, the crowd crowns you: you win.",
       "abilities": [
         {
           "trigger": "ally_kills",
@@ -611,7 +658,7 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -641,7 +688,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_ysolde",
-      "text": "Game Start: Add 2 countdowns toward my level-up. Round Start: Frostbite the strongest and a random enemy, and advance your landmarks 1.",
+      "text": "Game Start: Add 2 countdowns toward my level-up. Round Start: Frostbite the strongest and 2 random enemies, and advance your landmarks 1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -665,6 +712,10 @@
               "target": "random_enemy"
             },
             {
+              "op": "frostbite",
+              "target": "random_enemy"
+            },
+            {
               "op": "advance_countdown",
               "target": "all_ally_landmarks",
               "amount": 1
@@ -679,7 +730,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_ysolde",
-      "text": "When you Frostbite an enemy, deal 1 to it.",
+      "text": "When you Frostbite an enemy, deal 2 to it.",
       "abilities": [
         {
           "trigger": "enemy_frostbitten",
@@ -687,7 +738,7 @@
             {
               "op": "damage",
               "target": "event_unit",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -699,7 +750,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_ysolde",
-      "text": "A Frostbitten enemy that is dealt any damage shatters (it dies).",
+      "text": "A Frostbitten enemy that is dealt any damage shatters (it dies). When an enemy shatters or dies, its shards deal 1 to all enemies.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -712,6 +763,26 @@
               "on": "enemies"
             }
           ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -721,7 +792,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_tamsin",
-      "text": "Game Start: Add 2 spells toward my level-up and create a Ticking Shard in hand. When you cast a spell, your Constructs get +1|+0.",
+      "text": "Game Start: Add 3 spells toward my level-up and create a Ticking Shard in hand. When you cast a spell, your Constructs get +2|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -729,7 +800,7 @@
             {
               "op": "add_counter",
               "counter": "spells_cast",
-              "amount": 2
+              "amount": 3
             },
             {
               "op": "create",
@@ -743,7 +814,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent",
               "with_subtype": "construct"
@@ -758,7 +829,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_tamsin",
-      "text": "When you cast your third spell each round, deal 3 to all enemies and gain 2 spell mana.",
+      "text": "When you cast your third spell each round, deal 4 to all enemies and gain 2 spell mana.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -766,7 +837,7 @@
             {
               "op": "damage",
               "target": "all_enemies",
-              "amount": 3
+              "amount": 4
             },
             {
               "op": "gain_spell_mana",
@@ -792,7 +863,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_tamsin",
-      "text": "Each card you play adds 1 Hour, each spell 1 more. At 13 Hours, deal 13 to the enemy Nexus and the clock starts again.",
+      "text": "Each card you play adds 1 Hour, each spell 1 more. At 13 Hours, deal 15 to the enemy Nexus and the clock starts again.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -820,7 +891,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 13
+              "amount": 15
             },
             {
               "op": "add_counter",
@@ -849,7 +920,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 13
+              "amount": 15
             },
             {
               "op": "add_counter",
@@ -880,7 +951,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_corvin",
-      "text": "Game Start: Add 2 deaths of each side toward my level-up. When an ally dies, grant your strongest ally +1|+1. Round End: Summon a Bone Wisp.",
+      "text": "Game Start: Add 2 deaths of each side toward my level-up. When an ally dies, grant your strongest ally +2|+2. Round End: Summon a Bone Wisp.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -903,8 +974,8 @@
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -926,7 +997,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_corvin",
-      "text": "Round Start: Kill your weakest follower and grant your champions Everywhere +2|+2.",
+      "text": "Round Start: Kill your weakest follower and grant your champions Everywhere +3|+3.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -938,8 +1009,8 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 2,
-              "health": 2,
+              "power": 3,
+              "health": 3,
               "duration": "permanent",
               "everywhere": true
             }
@@ -953,7 +1024,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_corvin",
-      "text": "Round End: Revive one dead ally for each enemy that died this round.",
+      "text": "Round End: Revive one dead ally for each enemy that died this round. Souls that crossed twice come back stronger: grant your allies +1|+1 for every 4 dead on either side (up to +3).",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -1007,6 +1078,56 @@
               }
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": {
+                "min": [
+                  {
+                    "div": [
+                      {
+                        "add": [
+                          {
+                            "counter": "allies_died"
+                          },
+                          {
+                            "counter": "enemies_died"
+                          }
+                        ]
+                      },
+                      4
+                    ]
+                  },
+                  3
+                ]
+              },
+              "health": {
+                "min": [
+                  {
+                    "div": [
+                      {
+                        "add": [
+                          {
+                            "counter": "allies_died"
+                          },
+                          {
+                            "counter": "enemies_died"
+                          }
+                        ]
+                      },
+                      4
+                    ]
+                  },
+                  3
+                ]
+              },
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -1016,7 +1137,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_nerra",
-      "text": "Game Start: Add 2 Nexus strikes toward my level-up. When an ally strikes the enemy Nexus, deal 2 more to it and draw 1 (draw once a round).",
+      "text": "Game Start: Add 2 Nexus strikes toward my level-up. When an ally strikes the enemy Nexus, deal 3 more to it and draw 1 (draw once a round).",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1034,7 +1155,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -1058,7 +1179,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_nerra",
-      "text": "Round End: For each Nexus strike this round, grant your Elusive allies Everywhere +1|+1. If there was one, draw 1.",
+      "text": "Round End: For each Nexus strike this round, grant your Elusive allies Everywhere +1|+1. If there was one, draw 1. Every 4th Nexus strike brings the riptide: Recall the strongest enemy.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -1088,6 +1209,36 @@
               "value": 1
             }
           ]
+        },
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "nerra_riptide",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "recall",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "nerra_riptide",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -1097,7 +1248,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_nerra",
-      "text": "Round Start: If you have the attack token, grant all allies Elusive this round.",
+      "text": "Round Start: With the attack token the tide rises: all allies are Elusive this round. Without it the tide falls: deal 2 to all enemies.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1119,6 +1270,29 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "not",
+              "condition": {
+                "type": "compare",
+                "left": {
+                  "count": "attack_token"
+                },
+                "op": ">=",
+                "right": 1
+              }
+            }
+          ]
         }
       ]
     },
@@ -1128,7 +1302,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_kaito",
-      "text": "Game Start: Add 2 Ascension. Round Start: Heal your Nexus 1, add 1 Ascension and grant your champions +1|+0 this round.",
+      "text": "Game Start: Add 2 Ascension. Round Start: Heal your Nexus 2, add 1 Ascension and grant your champions +2|+0 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1146,7 +1320,7 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "add_counter",
@@ -1156,7 +1330,7 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round"
             }
@@ -1170,7 +1344,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_kaito",
-      "text": "When you summon a Monk, grant it +1|+1 and add 1 Ascension.",
+      "text": "When you summon a Monk, grant it +2|+2 and add 1 Ascension.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1178,8 +1352,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             },
             {
@@ -1203,7 +1377,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_kaito",
-      "text": "Round Start: Add 1 Ascension. With 12 or more, grant all allies +2|+2 and deal 2 to all enemies.",
+      "text": "Round Start: Add 2 Ascension. At 8, your allies get +2|+2. At 12, also deal 3 to all enemies. At 20, your champions have Double Attack this round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1211,31 +1385,46 @@
             {
               "op": "add_counter",
               "counter": "ascension",
-              "amount": 1
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
+              "amount": 2
+            },
             {
               "op": "buff",
               "target": "all_allies",
               "power": 2,
               "health": 2,
-              "duration": "permanent"
+              "duration": "permanent",
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "ascension",
+                  "value": 8
+                }
+              ]
             },
             {
               "op": "damage",
               "target": "all_enemies",
-              "amount": 2
-            }
-          ],
-          "conditions": [
+              "amount": 3,
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "ascension",
+                  "value": 12
+                }
+              ]
+            },
             {
-              "type": "counter_at_least",
-              "counter": "ascension",
-              "value": 12
+              "op": "grant_keyword",
+              "target": "ally_champions",
+              "keyword": "double_attack",
+              "duration": "round",
+              "conditions": [
+                {
+                  "type": "counter_at_least",
+                  "counter": "ascension",
+                  "value": 20
+                }
+              ]
             }
           ]
         }
@@ -1247,7 +1436,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_varek",
-      "text": "Game Start: Add 2 Pride. When an ally with Challenger attacks, grant it +2|+1 and Tough this round, and add 1 Pride.",
+      "text": "Game Start: Add 2 Pride. When an ally with Challenger attacks, grant it +3|+2 and Tough this round, and add 1 Pride.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1265,8 +1454,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 1,
+              "power": 3,
+              "health": 2,
               "duration": "round"
             },
             {
@@ -1296,7 +1485,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_varek",
-      "text": "Round Start: Your strongest ally duels the strongest enemy. If it wins, add 1 Pride.",
+      "text": "Round Start: Your strongest ally duels the strongest enemy. If it wins, add 1 Pride. Every 4th Pride, grant your champions +2|+1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1324,6 +1513,29 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "pride",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -1333,7 +1545,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_varek",
-      "text": "Round Start: With 6 or more Pride, your champions have Double Attack this round. When a champion kills a unit, Rally (once a round).",
+      "text": "Round Start: With 5 or more Pride, your champions have Double Attack this round. When a champion kills a unit, Rally (once a round).",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1349,7 +1561,7 @@
             {
               "type": "counter_at_least",
               "counter": "pride",
-              "value": 6
+              "value": 5
             }
           ]
         },
@@ -1377,7 +1589,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_gorm",
-      "text": "Game Start: Add 2 Morsels eaten toward my level-up. Round Start: Summon a Morsel. When a Morsel dies, grant your champions +1|+1.",
+      "text": "Game Start: Add 2 Morsels eaten toward my level-up. Round Start: Summon a Morsel. When a Morsel dies, grant your champions +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1404,8 +1616,8 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -1424,7 +1636,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_gorm",
-      "text": "Round End: Gorm eats every Morsel you have: heal your Nexus 1 for each, then they die.",
+      "text": "Round End: Gorm eats every Morsel you have: heal your Nexus 1 for each, then they die. A full belly fights: grant him Everywhere +1|+1 for each.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -1471,6 +1683,25 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": {
+                "subtype_count": "morsel",
+                "in": "board"
+              },
+              "health": {
+                "subtype_count": "morsel",
+                "in": "board"
+              },
+              "duration": "permanent",
+              "everywhere": true
+            }
+          ]
         }
       ]
     },
@@ -1480,7 +1711,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_gorm",
-      "text": "Round End: While Gorm is on board, he devours the weakest enemy: your champions gain its Power and Health, then it dies.",
+      "text": "Round End: While Gorm is on board, he devours the weakest enemy: your champions gain its Power and Health, then it dies. Still hungry: when an enemy dies, deal 2 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -1530,6 +1761,16 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -1539,7 +1780,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_sorvane",
-      "text": "Game Start: Summon 2 Legion Soldiers and add 2 deaths toward my level-up. When a Soldier dies, grant your champions +1|+1.",
+      "text": "Game Start: Summon 2 Legion Soldiers and add 2 deaths toward my level-up. When a Soldier dies, grant your champions +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1562,8 +1803,8 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -1582,7 +1823,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_sorvane",
-      "text": "When an ally dies, deal 2 to the strongest enemy and grant your Soldier allies +1|+0.",
+      "text": "When an ally dies, deal 3 to the strongest enemy and grant your Soldier allies +2|+0.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -1590,12 +1831,12 @@
             {
               "op": "damage",
               "target": "strongest_enemy",
-              "amount": 2
+              "amount": 3
             },
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent",
               "with_subtype": "soldier"
@@ -1618,7 +1859,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent",
               "with_subtype": "soldier"
@@ -1646,7 +1887,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_sorvane",
-      "text": "Round End: Summon a Legion Soldier for each Soldier that died this round.",
+      "text": "Round End: Summon a Legion Soldier for each Soldier that died this round. Each legion outranks the last: Soldiers you summon get +1|+1 for every 3 allies that have died (up to +4).",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -1699,6 +1940,48 @@
               "value": 1
             }
           ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": {
+                "min": [
+                  {
+                    "div": [
+                      {
+                        "counter": "allies_died"
+                      },
+                      3
+                    ]
+                  },
+                  4
+                ]
+              },
+              "health": {
+                "min": [
+                  {
+                    "div": [
+                      {
+                        "counter": "allies_died"
+                      },
+                      3
+                    ]
+                  },
+                  4
+                ]
+              },
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "soldier"
+            }
+          ]
         }
       ]
     },
@@ -1708,7 +1991,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_specimen_v",
-      "text": "Game Start: Add 2 Assimilated. When an allied Construct dies, grant your champions +1|+1 and draw 1 (draw once a round).",
+      "text": "Game Start: Add 2 Assimilated. When an allied Construct dies, grant your champions +2|+2 and draw 1 (draw once a round).",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1726,8 +2009,8 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -1764,7 +2047,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_specimen_v",
-      "text": "When an ally dies, your champions take its keywords.",
+      "text": "When an ally dies, your champions take its keywords. Round End: Splice them again: your champions get +1|+1 Everywhere for every 3 Assimilated.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -1782,6 +2065,33 @@
               }
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": {
+                "div": [
+                  {
+                    "counter": "assimilated"
+                  },
+                  3
+                ]
+              },
+              "health": {
+                "div": [
+                  {
+                    "counter": "assimilated"
+                  },
+                  3
+                ]
+              },
+              "duration": "permanent",
+              "everywhere": true
+            }
+          ]
         }
       ]
     },
@@ -1791,7 +2101,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_specimen_v",
-      "text": "When an allied Construct dies, deal 2 to the enemy Nexus and summon a Lab Drone.",
+      "text": "When an allied Construct dies, deal 3 to the enemy Nexus and summon a Lab Drone.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -1799,7 +2109,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 2
+              "amount": 3
             },
             {
               "op": "summon",
@@ -1821,7 +2131,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_grask",
-      "text": "Game Start: Add 2 Rage. When an ally survives damage, grant it +1|+1 and Fury.",
+      "text": "Game Start: Add 2 Rage. When an ally survives damage, grant it +2|+2 and Fury.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1839,8 +2149,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             },
             {
@@ -1859,7 +2169,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_grask",
-      "text": "When a champion of yours survives damage, deal 1 to all enemies and add 1 Rage.",
+      "text": "When a champion of yours survives damage, deal 2 to all enemies and add 1 Rage.",
       "abilities": [
         {
           "trigger": "ally_survives_damage",
@@ -1867,7 +2177,7 @@
             {
               "op": "damage",
               "target": "all_enemies",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "add_counter",
@@ -1889,7 +2199,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_grask",
-      "text": "Round Start: Grant all allies +1|+1, then deal 1 to them. With 10 or more Rage, they also get +3|+0 and Overwhelm this round.",
+      "text": "Round Start: Grant all allies +2|+2, then deal 1 to them. With 10 or more Rage, they also get +4|+0 and Overwhelm this round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1897,8 +2207,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             },
             {
@@ -1914,7 +2224,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 3,
+              "power": 4,
               "health": 0,
               "duration": "round"
             },
@@ -1941,7 +2251,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_velzhar",
-      "text": "Game Start: Add 2 Corruption. Round Start: Corrupt the strongest enemy and a random enemy.",
+      "text": "Game Start: Add 2 Corruption. Round Start: Corrupt the strongest enemy and 2 random enemies.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1967,6 +2277,22 @@
               "target": "random_enemy",
               "keyword": "corrupted",
               "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "random_enemy",
+              "keyword": "corrupted",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -1978,7 +2304,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_velzhar",
-      "text": "Round Start: Corrupted enemies get -1|-0 for good.",
+      "text": "Round Start: Corrupted enemies get -1|-0 for good, and your allies get +1|+0 for it.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1990,6 +2316,13 @@
               "health": 0,
               "duration": "permanent",
               "with_keyword": "corrupted"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
             }
           ]
         }
@@ -2001,7 +2334,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_velzhar",
-      "text": "Round Start: Corrupt all enemies. When a Corrupted enemy dies, drain 2 from the enemy Nexus.",
+      "text": "Round Start: Corrupt all enemies. When a Corrupted enemy dies, drain 3 from the enemy Nexus.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -2020,7 +2353,7 @@
             {
               "op": "drain",
               "target": "enemy_nexus",
-              "amount": 2
+              "amount": 3
             }
           ],
           "conditions": [
@@ -2038,7 +2371,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_hessa",
-      "text": "Game Start: Add 3 Forges toward my level-up. Round Start: Forge your strongest ally 2 and your weakest ally 1.",
+      "text": "Game Start: Add 4 Forges toward my level-up. Round Start: Forge your strongest ally 2 and your weakest ally 1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2046,7 +2379,7 @@
             {
               "op": "add_counter",
               "counter": "forges",
-              "amount": 3
+              "amount": 4
             }
           ]
         },
@@ -2073,7 +2406,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_hessa",
-      "text": "When you Forge an ally, it strikes: deal 1 to the strongest enemy, +1 for every 4 Power it has.",
+      "text": "When you Forge an ally, it strikes: deal 1 to the strongest enemy, +1 for every 4 Power it has. Every 5th Forge strikes white-hot: deal 2 to all enemies.",
       "abilities": [
         {
           "trigger": "ally_forged",
@@ -2107,6 +2440,37 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "ally_forged",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hessa_heat",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "hessa_heat",
+                "every": 5
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -2114,7 +2478,9 @@
       "id": "base:star_hessa_6",
       "name": "Every Blade Remembers",
       "rarity": "legendary",
-      "text": "Round Start: Forge all your allies 1 and grant them +0|+1.",
+      "kind": "star_power",
+      "champion": "base:champ_hessa",
+      "text": "Round Start: Forge all your allies 1 and grant them +0|+2. The metal remembers you too: with 15 Forges, your allies have Overwhelm and Quick Attack.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -2128,14 +2494,36 @@
               "op": "buff",
               "target": "all_allies",
               "power": 0,
-              "health": 1,
+              "health": 2,
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "quick_attack",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "forges",
+              "value": 15
+            }
+          ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "base:champ_hessa"
+      ]
     },
     {
       "id": "base:star_mirela_1",
@@ -2143,7 +2531,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_mirela",
-      "text": "Game Start: Add 2 Foresees toward my level-up. When you Foresee, grant your strongest ally +1|+1 and deal 1 to the weakest enemy.",
+      "text": "Game Start: Add 2 Foresees toward my level-up. When you Foresee, grant your strongest ally +2|+2 and deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2161,14 +2549,14 @@
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             },
             {
               "op": "damage",
               "target": "weakest_enemy",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -2180,7 +2568,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_mirela",
-      "text": "When you Foresee a spell on top of your deck, gain 1 spell mana; any other card, the costliest card in your hand costs 1 less.",
+      "text": "When you Foresee a spell on top of your deck, gain 1 spell mana; any other card, the costliest card in your hand costs 1 less. Every 5th Foresee, the chart is redrawn: draw 1 and refill 1 mana.",
       "abilities": [
         {
           "trigger": "foreseen",
@@ -2215,6 +2603,40 @@
               }
             }
           ]
+        },
+        {
+          "trigger": "foreseen",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "mirela_chart",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "refill_mana",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "mirela_chart",
+                "every": 5
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -2224,7 +2646,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_mirela",
-      "text": "Every ninth time you Foresee, the stars align: deal 9 to the enemy Nexus and grant all allies +2|+2.",
+      "text": "Every ninth time you Foresee, the stars align: deal 11 to the enemy Nexus and grant all allies +3|+3.",
       "abilities": [
         {
           "trigger": "foreseen",
@@ -2242,13 +2664,13 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 9
+              "amount": 11
             },
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 2,
-              "health": 2,
+              "power": 3,
+              "health": 3,
               "duration": "permanent"
             },
             {
@@ -2280,7 +2702,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_lio",
-      "text": "Game Start: Add 2 spells toward my level-up and create a Spark. When you cast a spell, grant your champions +1|+1 this round.",
+      "text": "Game Start: Add 3 spells toward my level-up and create a Spark. When you cast a spell, grant your champions +2|+2 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2288,7 +2710,7 @@
             {
               "op": "add_counter",
               "counter": "spells_cast",
-              "amount": 2
+              "amount": 3
             },
             {
               "op": "create",
@@ -2302,8 +2724,8 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "round"
             }
           ]
@@ -2316,7 +2738,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_lio",
-      "text": "When you cast your second spell each round, grant your champions +2|+2.",
+      "text": "When you cast your second spell each round, grant your champions +3|+3.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -2324,8 +2746,8 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 2,
-              "health": 2,
+              "power": 3,
+              "health": 3,
               "duration": "permanent"
             }
           ],
@@ -2346,7 +2768,9 @@
       "id": "base:star_lio_6",
       "name": "Echoing Verse",
       "rarity": "legendary",
-      "text": "The first two spells you cast each round are cast again.",
+      "kind": "star_power",
+      "champion": "base:champ_lio",
+      "text": "The first two spells you cast each round are cast again. Every 10th spell the verse swells: refill all your mana and draw 1.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -2358,10 +2782,42 @@
           "restriction": {
             "per_round": 2
           }
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "lio_verse",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "refill_mana",
+              "amount": 10
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "lio_verse",
+                "every": 10
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
-      ],
-      "kind": "star_power",
-      "champion": "base:champ_lio"
+      ]
     },
     {
       "id": "base:star_rhoswen_1",
@@ -2369,7 +2825,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_rhoswen",
-      "text": "Game Start: Add 2 blocks toward my level-up. When an ally blocks, grant it +1|+2 this round and heal your Nexus 1.",
+      "text": "Game Start: Add 2 blocks toward my level-up. When an ally blocks, grant it +2|+3 this round and heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2387,14 +2843,14 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 2,
+              "power": 2,
+              "health": 3,
               "duration": "round"
             },
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -2406,7 +2862,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_rhoswen",
-      "text": "When an ally blocks, deal 1 to the enemy Nexus. The first time each round, also draw 1.",
+      "text": "When an ally blocks, deal 2 to the enemy Nexus. The first time each round, also draw 1.",
       "abilities": [
         {
           "trigger": "ally_blocks",
@@ -2414,7 +2870,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -2438,7 +2894,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_rhoswen",
-      "text": "When an ally blocks, heal your Nexus 1. When your allies have blocked 10 times, the night is over: you win.",
+      "text": "When an ally blocks, heal your Nexus 2. When your allies have blocked 10 times, the night is over: you win.",
       "abilities": [
         {
           "trigger": "ally_blocks",
@@ -2446,7 +2902,7 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -2474,7 +2930,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_tova",
-      "text": "Game Start: Add 2 Command. When an ally attacks, grant it +1|+1 this round. A Support ally that attacks also adds 1 Command.",
+      "text": "Game Start: Add 2 Command. When an ally attacks, grant it +2|+2 this round. A Support ally that attacks also adds 1 Command.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2492,8 +2948,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "round"
             }
           ]
@@ -2522,7 +2978,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_tova",
-      "text": "When an ally attacks beside 2 or more others, grant it Quick Attack this round.",
+      "text": "When an ally attacks beside 2 or more others, grant it Quick Attack this round. Four or more attackers form a wedge: they also get +2|+0 this round.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -2544,6 +3000,28 @@
               "right": 3
             }
           ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 0,
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "attackers"
+              },
+              "op": ">=",
+              "right": 4
+            }
+          ]
         }
       ]
     },
@@ -2553,7 +3031,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_tova",
-      "text": "When your allies have dealt 8 or more to the enemy Nexus in a round, Rally (once a round).",
+      "text": "When your allies have dealt 6 or more to the enemy Nexus in a round, Rally (once a round).",
       "abilities": [
         {
           "trigger": "ally_strikes_nexus",
@@ -2579,7 +3057,7 @@
             {
               "type": "counter_at_least",
               "counter": "onslaught",
-              "value": 8
+              "value": 6
             }
           ],
           "restriction": {
@@ -2611,7 +3089,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_skarn",
-      "text": "Game Start: Add 2 discards toward my level-up. When you discard a card, grant your champions +1|+1 and draw 1 (draw once a round).",
+      "text": "Game Start: Add 3 discards toward my level-up. When you discard a card, grant your champions +2|+2 and draw 1 (draw once a round).",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2619,7 +3097,7 @@
             {
               "op": "add_counter",
               "counter": "cards_discarded",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -2629,8 +3107,8 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -2655,7 +3133,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_skarn",
-      "text": "When you discard a card, grant your strongest ally +1|+0 for each mana it cost.",
+      "text": "When you discard a card, grant your strongest ally +1|+0 for each mana it cost. Every 4th discard turns up a find: Conjure a unit that costs 4 or less. It costs 2 less.",
       "abilities": [
         {
           "trigger": "card_discarded",
@@ -2670,6 +3148,42 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "card_discarded",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "skarn_heap",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "conjure",
+              "card_type": "unit",
+              "max_cost": 4
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "newest_hand_card",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "skarn_heap",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -2679,13 +3193,31 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_skarn",
-      "text": "When you discard a unit, it crawls out of the heap: summon a copy of it.",
+      "text": "When you discard a unit, it crawls out of the heap: summon a copy of it. The whole heap stirs with it: grant all allies +1|+0.",
       "abilities": [
         {
           "trigger": "card_discarded",
           "effects": [
             {
               "op": "summon_copy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "unit"
+            }
+          ]
+        },
+        {
+          "trigger": "card_discarded",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
             }
           ],
           "conditions": [
@@ -2898,7 +3430,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_oren",
-      "text": "Game Start: Add 3 masks worn. Round Start: Grant your strongest ally +1|+1 and Quick Attack, Elusive or Tough this round.",
+      "text": "Game Start: Add 3 masks worn. Round Start: Grant your strongest ally +2|+2 and Quick Attack, Elusive or Tough this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2916,8 +3448,8 @@
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "round"
             },
             {
@@ -2959,7 +3491,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_oren",
-      "text": "When an ally with Quick Attack, Elusive or Tough attacks, grant it +1|+1 this round.",
+      "text": "When an ally with Quick Attack, Elusive or Tough attacks, grant it +2|+2 this round.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -2967,8 +3499,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "round"
             }
           ],
@@ -3000,7 +3532,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_oren",
-      "text": "Round Start: Your allies wear Oren's mask this round. Stag: Quick Attack. Serpent: Elusive. Bear: +0|+2 and Tough.",
+      "text": "Round Start: Your allies wear Oren's mask this round. Stag: Quick Attack. Serpent: Elusive. Bear: +0|+3 and Tough.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -3069,7 +3601,7 @@
               "op": "buff",
               "target": "all_allies",
               "power": 0,
-              "health": 2,
+              "health": 3,
               "duration": "round"
             },
             {
@@ -3107,7 +3639,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_brisa",
-      "text": "Game Start: Add 2 Bond. When you cast a spell on an ally, heal your Nexus 1 and grant the ally +1|+1.",
+      "text": "Game Start: Add 2 Bond. When you cast a spell on an ally, heal your Nexus 2 and grant the ally +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -3125,13 +3657,13 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -3149,7 +3681,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_brisa",
-      "text": "Round Start: Heal your Nexus 1 for each ally you have.",
+      "text": "Round Start: Heal your Nexus 1 for each ally you have. A full table shares the blow: with 4 or more allies, they get +1|+1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -3162,6 +3694,28 @@
               }
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 4
+            }
+          ]
         }
       ]
     },
@@ -3171,7 +3725,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_brisa",
-      "text": "Round Start: Heal all allies fully. When you cast a spell on an ally, grant all allies Barrier this round.",
+      "text": "Round Start: Heal all allies fully. When you cast a spell on an ally, grant all allies Barrier this round. Every 5th Bond, the whole hearth grows: grant all allies +2|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -3198,6 +3752,29 @@
               "type": "event_unit_is_ally"
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "bond",
+                "every": 5
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -3207,20 +3784,20 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_idris",
-      "text": "Game Start: Your opponent discards their top 3 cards; create a Blot Out. Round Start: They discard their top card. Each counts toward my level-up.",
+      "text": "Game Start: Your opponent discards their top 4 cards; create a Blot Out. Round Start: They discard their top 2 cards. Each counts toward my level-up.",
       "abilities": [
         {
           "trigger": "game_start",
           "effects": [
             {
               "op": "mill",
-              "side": "enemy",
-              "amount": 3
+              "amount": 4,
+              "side": "enemy"
             },
             {
               "op": "add_counter",
               "counter": "pages_unwritten",
-              "amount": 3
+              "amount": 4
             },
             {
               "op": "create",
@@ -3233,13 +3810,13 @@
           "effects": [
             {
               "op": "mill",
-              "side": "enemy",
-              "amount": 1
+              "amount": 2,
+              "side": "enemy"
             },
             {
               "op": "add_counter",
               "counter": "pages_unwritten",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -3251,7 +3828,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_idris",
-      "text": "Round End: If your opponent holds 4 or more cards, they discard one at random.",
+      "text": "Round End: If your opponent holds 3 or more cards, they discard one at random.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -3270,7 +3847,7 @@
                 "count": "enemy_hand"
               },
               "op": ">=",
-              "right": 4
+              "right": 3
             }
           ]
         }
@@ -3282,7 +3859,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_idris",
-      "text": "Round End: Your opponent discards one card from their deck for each card in your hand. If their deck is empty, you win.",
+      "text": "Round End: Your opponent discards one card from their deck for each card in your hand. If their deck is empty, you win. Lost words are yours: your allies get +1|+1 when their deck is under half.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -3321,6 +3898,28 @@
               "right": 0
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemy_deck"
+              },
+              "op": "<=",
+              "right": 15
+            }
+          ]
         }
       ]
     },
@@ -3330,7 +3929,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_sefa",
-      "text": "Game Start: Add 2 Rekindled. When an ally dies, heal your Nexus 1 and grant your champions +1|+0.",
+      "text": "Game Start: Add 2 Rekindled. When an ally dies, heal your Nexus 2 and grant your champions +2|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -3348,12 +3947,12 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -3367,7 +3966,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_sefa",
-      "text": "Round Start: Revive your most recently dead ally. It is Ephemeral.",
+      "text": "Round Start: Revive your most recently dead ally. It is Ephemeral. Ephemeral allies you summon get +2|+0 for every 3 Rekindled.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -3388,6 +3987,36 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": {
+                "mul": [
+                  2,
+                  {
+                    "div": [
+                      {
+                        "counter": "rekindled"
+                      },
+                      3
+                    ]
+                  }
+                ]
+              },
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "ephemeral"
+            }
+          ]
         }
       ]
     },
@@ -3397,7 +4026,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_sefa",
-      "text": "Round End: If 8 or more allies have died this battle, revive your 6 most recently dead allies (once a battle).",
+      "text": "Round End: If 6 or more allies have died this battle, revive your 6 most recently dead allies (once a battle).",
       "abilities": [
         {
           "trigger": "round_end",
@@ -3411,7 +4040,7 @@
             {
               "type": "counter_at_least",
               "counter": "allies_died",
-              "value": 8
+              "value": 6
             },
             {
               "type": "compare",

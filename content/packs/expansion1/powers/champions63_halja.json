@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_halja",
-      "text": "Game Start: Draw a Key Shard and count 1 toward Halja's level-up.",
+      "text": "Game Start: Draw a Key Shard and count 1 toward Halja's level-up. When you cast a Key Shard, the matching wall cracks: deal 1 to all enemies.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -23,6 +23,22 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "keyshard"
+            }
+          ]
         }
       ]
     },
@@ -32,7 +48,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_halja",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Shard Seeker, or your Shard Seeker in hand gets +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Shard Seeker, or your Shard Seeker in hand gets +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -49,8 +65,8 @@
             {
               "op": "create",
               "card": "expansion1:shard_seeker",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -62,7 +78,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_halja",
-      "text": "When you cast a Key Shard: Grant all allies +1|+1. Once a round, also draw a Key Shard.",
+      "text": "When you cast a Key Shard: Grant all allies +2|+2. Once a round, also draw a Key Shard.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -70,8 +86,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -109,7 +125,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_halja",
-      "text": "The Fivefold Key needs only 4 different Key Shards.",
+      "text": "The Fivefold Key needs only 4 different Key Shards. Every 4th Key Shard you cast, look through the keyhole: draw 2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -118,6 +134,42 @@
               "op": "add_counter",
               "counter": "halja_key_rule",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "halja_keyhole",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "keyshard"
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "halja_keyhole",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -129,7 +181,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_halja",
-      "text": "Halja carries Fivefold Chain (+1|+3, Tough). Round Start: Grant all allies +1|+0 for each different Key Shard in your hand.",
+      "text": "Halja carries Fivefold Chain (+2|+4, Tough). Round Start: Grant all allies +1|+0 for each different Key Shard in your hand.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -153,7 +205,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_halja",
-      "text": "Three different Key Shards are enough to turn the Fivefold Key. When you draw a Key Shard: Grant all allies +1|+0.",
+      "text": "Three different Key Shards are enough to turn the Fivefold Key. When you draw a Key Shard: Grant all allies +2|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -171,7 +223,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }

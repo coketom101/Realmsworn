@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_silas",
-      "text": "Game Start: Add 3 shots fired toward my level-up. Round Start: Load 2 on your strongest other ally.",
+      "text": "Game Start: Add 4 shots fired toward my level-up. Round Start: Load 2 on your strongest other ally.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "shots_fired",
-              "amount": 3
+              "amount": 4
             }
           ]
         },
@@ -48,7 +48,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_silas",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Reload, or your Reload in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Reload, or your Reload in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -65,7 +65,7 @@
             {
               "op": "create",
               "card": "beyond:reload",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -77,7 +77,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_silas",
-      "text": "When an ally kills a unit, Load 2 on it.",
+      "text": "When an ally kills a unit, Load 2 on it. Every 3rd reload, spin the cylinder.",
       "abilities": [
         {
           "trigger": "ally_kills",
@@ -89,6 +89,60 @@
               "amount": 2
             }
           ]
+        },
+        {
+          "trigger": "ally_kills",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "silas_spin",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "damage",
+                    "target": "all_enemies",
+                    "amount": 2
+                  }
+                ],
+                [
+                  {
+                    "op": "add_stacks",
+                    "target": "strongest_ally",
+                    "keyword": "beyond:rounds",
+                    "amount": 4
+                  }
+                ],
+                [
+                  {
+                    "op": "heal",
+                    "target": "own_nexus",
+                    "amount": 5
+                  }
+                ]
+              ],
+              "labels": "Fan Fire: Deal 2 to all enemies.\nSteady Aim: Load 4 on your strongest ally.\nWhiskey: Heal your Nexus 5."
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "silas_spin",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -98,7 +152,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_silas",
-      "text": "Each time you Load Rounds, add 1 more.",
+      "text": "Each time you Load Rounds, add 1 more. At 12 shots fired, they punch through: your allies get Overwhelm.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -110,6 +164,24 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "shots_fired",
+              "value": 12
+            }
+          ]
         }
       ]
     },
@@ -119,7 +191,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_silas",
-      "text": "Silas carries Gunbelt (+1|+1, Quick Attack). When you summon an Outlaw ally, Load 2 on it.",
+      "text": "Silas carries Gunbelt (+2|+2, Quick Attack). When you summon an Outlaw ally, Load 2 on it.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -146,7 +218,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_silas",
-      "text": "When an enemy dies, Load 1 on every ally.",
+      "text": "When an enemy dies, Load 1 on every ally. The best shot smiles: your champions get +1|+1.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -158,6 +230,18 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -167,7 +251,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ada",
-      "text": "Game Start: Add 2 Bounties toward my level-up. Round Start: Your strongest ally becomes a Challenger with +1|+0 this round.",
+      "text": "Game Start: Add 2 Bounties toward my level-up. Round Start: Your strongest ally becomes a Challenger with +2|+0 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -191,7 +275,7 @@
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round"
             }
@@ -205,7 +289,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ada",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Tin-Star Deputy, or your Tin-Star Deputy in hand gets +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Tin-Star Deputy, or your Tin-Star Deputy in hand gets +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -222,8 +306,8 @@
             {
               "op": "create",
               "card": "beyond:tin_star_deputy",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -235,7 +319,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ada",
-      "text": "When a Vulnerable enemy dies, grant your champions +1|+1. Draw 1 the first time each round.",
+      "text": "When a Vulnerable enemy dies, grant your champions +2|+2. Draw 1 the first time each round.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -243,8 +327,8 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -281,7 +365,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ada",
-      "text": "Vulnerable enemies take 1 more damage from everything.",
+      "text": "Vulnerable enemies take 1 more damage from everything. Every 3rd one brought in, swear in the crowd: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -294,6 +378,39 @@
               "on": "enemies"
             }
           ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ada_crowd",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "ada_crowd",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -303,7 +420,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ada",
-      "text": "Ada carries Sheriff's Star (+1|+1, Quick Attack). Your Lawman allies have Challenger.",
+      "text": "Ada carries Sheriff's Star (+2|+2, Quick Attack). Your Lawman allies have Challenger.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -325,7 +442,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ada",
-      "text": "Round Start: Every enemy becomes Vulnerable. When a Vulnerable enemy dies, deal 1 to the enemy Nexus and gain 1 gold.",
+      "text": "Round Start: Every enemy becomes Vulnerable. When a Vulnerable enemy dies, deal 2 to the enemy Nexus and gain 1 gold.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -344,7 +461,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "gain_gold",
@@ -366,7 +483,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hettie",
-      "text": "Game Start: Add 3 Tonics toward my level-up. When you cast a Tonic, grant your strongest ally +1|+1.",
+      "text": "Game Start: Add 4 Tonics toward my level-up. When you cast a Tonic, grant your strongest ally +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -374,7 +491,7 @@
             {
               "op": "add_counter",
               "counter": "tonics",
-              "amount": 3
+              "amount": 4
             }
           ]
         },
@@ -384,8 +501,8 @@
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -404,7 +521,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hettie",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Travelling Barker, or your Travelling Barker in hand gets +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Travelling Barker, or your Travelling Barker in hand gets +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -421,8 +538,8 @@
             {
               "op": "create",
               "card": "beyond:travelling_barker",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -434,7 +551,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hettie",
-      "text": "When you cast a Tonic, heal your Nexus 2 and your weakest ally 2.",
+      "text": "When you cast a Tonic, heal your Nexus 3 and your weakest ally 2.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -442,12 +559,12 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 2
+              "amount": 3
             },
             {
               "op": "heal",
               "target": "weakest_ally",
-              "amount": 2
+              "amount": 3
             }
           ],
           "conditions": [
@@ -465,7 +582,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hettie",
-      "text": "When you cast a Tonic, Brew: create a random Tonic in hand.",
+      "text": "When you cast a Tonic, Brew: create a random Tonic in hand. Every 7th Tonic, shake the bottle.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -506,6 +623,61 @@
               "subtype": "tonic"
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "buff",
+                    "target": "all_allies",
+                    "power": 2,
+                    "health": 0,
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "all_allies",
+                    "keyword": "quick_attack",
+                    "duration": "round"
+                  }
+                ],
+                [
+                  {
+                    "op": "stun",
+                    "target": "all_enemies"
+                  }
+                ],
+                [
+                  {
+                    "op": "heal",
+                    "target": "own_nexus",
+                    "amount": 4
+                  },
+                  {
+                    "op": "heal",
+                    "target": "all_allies",
+                    "amount": 4
+                  }
+                ]
+              ],
+              "labels": "Fizz: Grant all allies +2|+0 and Quick Attack this round.\nSmoke: Stun all enemies.\nHoney: Heal your Nexus and allies 4."
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "tonics",
+                "every": 7
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -515,7 +687,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hettie",
-      "text": "Hettie carries Medicine Satchel (+1|+1, Lifesteal). When you cast a Tonic, grant your Outlaw allies +1|+0 this round.",
+      "text": "Hettie carries Medicine Satchel (+2|+2, Lifesteal). When you cast a Tonic, grant your Outlaw allies +2|+0 this round.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -523,7 +695,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round",
               "with_subtype": "outlaw"
@@ -544,7 +716,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hettie",
-      "text": "When you cast a Tonic, deal 1 to all enemies and the enemy Nexus.",
+      "text": "When you cast a Tonic, deal 2 to all enemies and the enemy Nexus.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -552,12 +724,12 @@
             {
               "op": "damage",
               "target": "all_enemies",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [

@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_sol",
-      "text": "Game Start: Gain 2 Flair. When an ally kills a unit, gain 1 Flair and grant it +1|+0.",
+      "text": "Game Start: Gain 2 Flair. When an ally kills a unit, gain 1 Flair and grant it +2|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -30,7 +30,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -44,7 +44,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_sol",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Pick of the Pile, or your Pick of the Pile in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Pick of the Pile, or your Pick of the Pile in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -61,7 +61,7 @@
             {
               "op": "create",
               "card": "hellbreak:pick_of_the_pile",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -73,7 +73,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_sol",
-      "text": "Round Start: With 3 or more Flair, your equipped allies get +2|+1 this round.",
+      "text": "Round Start: With 3 or more Flair, your equipped allies get +3|+2 this round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -81,8 +81,8 @@
             {
               "op": "buff",
               "target": "all_equipped_allies",
-              "power": 2,
-              "health": 1,
+              "power": 3,
+              "health": 2,
               "duration": "round"
             }
           ],
@@ -102,7 +102,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_sol",
-      "text": "When you play a unit while you have no Arm in hand, Conjure a Hellforged Arm.",
+      "text": "When you play a unit while you have no Arm in hand, Conjure a Hellforged Arm. Every 6 Flair, take a bow your way.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -124,6 +124,54 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "damage",
+                    "target": "strongest_enemy",
+                    "amount": 3
+                  },
+                  {
+                    "op": "damage",
+                    "target": "weakest_enemy",
+                    "amount": 3
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "all_equipped_allies",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "rally"
+                  }
+                ]
+              ],
+              "labels": "Rakes: Deal 3 to the strongest enemy and 3 to the weakest.\nRoses: Grant your equipped allies +2|+2.\nEncore: Rally."
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "flair",
+                "every": 6
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -133,7 +181,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_sol",
-      "text": "Sol carries Lopsided Grin (+2|+0, Fury, Impact). When you equip an ally with an Arm, grant it +1|+1.",
+      "text": "Sol carries Lopsided Grin (+3|+1, Fury, Impact). When you equip an ally with an Arm, grant it +2|+2.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -141,8 +189,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -161,7 +209,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_sol",
-      "text": "When an equipped ally kills a unit, Forge it 1 and grant your other equipped allies +1|+0.",
+      "text": "When an equipped ally kills a unit, Forge it 1 and grant your other equipped allies +2|+0.",
       "abilities": [
         {
           "trigger": "ally_kills",
@@ -174,7 +222,7 @@
             {
               "op": "buff",
               "target": "all_equipped_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -199,7 +247,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_ambrose",
-      "text": "Game Start: Gain 4 Hour. When you summon a familiar, Foresee 1 and grant it +1|+1.",
+      "text": "Game Start: Gain 4 Hour. When you summon a familiar, Foresee 1 and grant it +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -221,8 +269,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -241,7 +289,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_ambrose",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Read the Clockwork, or your Read the Clockwork in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Read the Clockwork, or your Read the Clockwork in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -258,7 +306,7 @@
             {
               "op": "create",
               "card": "hellbreak:read_the_clockwork",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -270,7 +318,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_ambrose",
-      "text": "Round Start: Gain 1 Hour for each familiar you have.",
+      "text": "Round Start: Gain 1 Hour for each familiar you have. Every 6 Hours the clock strikes: grant your familiars +2|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -284,6 +332,30 @@
               }
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent",
+              "with_subtype": "familiar"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "hour",
+                "every": 6
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -293,7 +365,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_ambrose",
-      "text": "When you Foresee, gain 1 more Hour.",
+      "text": "When you Foresee, gain 1 more Hour. He has already moved: your champions get +1|+0.",
       "abilities": [
         {
           "trigger": "foreseen",
@@ -302,6 +374,18 @@
               "op": "add_counter",
               "counter": "hour",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "foreseen",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
             }
           ]
         }
@@ -313,7 +397,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_ambrose",
-      "text": "Ambrose carries Hourglass Pin (+1|+2, Challenger, Fated). Round Start: If you have no familiar, summon a Chainbound Hound.",
+      "text": "Ambrose carries Hourglass Pin (+2|+3, Challenger, Fated). Round Start: If you have no familiar, summon a Chainbound Hound.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -342,7 +426,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_ambrose",
-      "text": "Round End: If you have 15+ Hour, deal 3 to every enemy and grant your allies +2|+2.",
+      "text": "Round End: If you have 15+ Hour, deal 4 to every enemy and grant your allies +3|+3.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -350,13 +434,13 @@
             {
               "op": "damage",
               "target": "all_enemies",
-              "amount": 3
+              "amount": 4
             },
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 2,
-              "health": 2,
+              "power": 3,
+              "health": 3,
               "duration": "permanent"
             }
           ],
@@ -379,7 +463,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_teo",
-      "text": "Game Start: Add 2 swaps toward my level-up. When you equip a Rig, gain 1 Flair and grant its wielder +1|+0.",
+      "text": "Game Start: Add 2 swaps toward my level-up. When you equip a Rig, gain 1 Flair and grant its wielder +2|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -402,7 +486,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -422,7 +506,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_teo",
-      "text": "Game Start: Gain 1 mana gem and 2 Flair.",
+      "text": "Game Start: Gain 1 mana gem and 2 Flair. Every 3rd equip, a spare: refill 1 mana.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -437,6 +521,36 @@
               "amount": 2
             }
           ]
+        },
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "teo_spare",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "refill_mana",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "teo_spare",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -446,7 +560,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_teo",
-      "text": "When you equip a Rig, refill 1 mana and its wielder gets +1|+1.",
+      "text": "When you equip a Rig, refill 1 mana and its wielder gets +2|+2.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -458,8 +572,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -478,7 +592,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_teo",
-      "text": "Round Start: Create a Fleeting Hot Swap in hand.",
+      "text": "Round Start: Create a Fleeting Hot Swap in hand. Every 4th equip, overcharge the rack.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -487,6 +601,65 @@
               "op": "create",
               "card": "hellbreak:hot_swap",
               "fleeting": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "teo_rack",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "damage",
+                    "target": "all_enemies",
+                    "amount": 3
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "all_equipped_allies",
+                    "power": 3,
+                    "health": 1,
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "add_counter",
+                    "counter": "flair",
+                    "amount": 3
+                  },
+                  {
+                    "op": "draw",
+                    "amount": 1
+                  }
+                ]
+              ],
+              "labels": "Coils: Deal 3 to all enemies.\nPistons: Grant your equipped allies +3|+1.\nServos: Gain 3 Flair and draw 1."
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "teo_rack",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -498,7 +671,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_teo",
-      "text": "Teo carries Cyan Seam (+2|+0, Double Attack). When you equip a Rig, its wielder gains Hotblood.",
+      "text": "Teo carries Cyan Seam (+3|+1, Double Attack). When you equip a Rig, its wielder gains Hotblood.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -525,7 +698,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_teo",
-      "text": "When you equip a Rig, its When equipped effect goes off again.",
+      "text": "When you equip a Rig, its When equipped effect goes off again. The wielder burns hot: +2|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -534,6 +707,24 @@
               "op": "echo",
               "trigger": "on_equip",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "rig"
             }
           ]
         }
@@ -545,7 +736,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_bridget",
-      "text": "Game Start: Add 2 guns toward my level-up. Each gun you equip gives its wielder +1|+1 and deals 1 to the weakest enemy.",
+      "text": "Game Start: Add 2 guns toward my level-up. Each gun you equip gives its wielder +2|+2 and deals 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -563,14 +754,14 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             },
             {
               "op": "damage",
               "target": "weakest_enemy",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -588,7 +779,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_bridget",
-      "text": "Game Start: Gain 1 mana gem and create a Twinbore Pistols in hand.",
+      "text": "Game Start: Gain 1 mana gem and create a Twinbore Pistols in hand. When you equip an ally, heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -602,6 +793,16 @@
               "card": "hellbreak:twinbore_pistols"
             }
           ]
+        },
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
         }
       ]
     },
@@ -611,7 +812,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_bridget",
-      "text": "When an ally with Sharpshot attacks, deal 2 to the strongest enemy and 1 to the weakest.",
+      "text": "When an ally with Sharpshot attacks, deal 2 to the strongest enemy and 1 to the weakest. Every 5th shot comes back for more: Rally.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -641,6 +842,41 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "bridget_ricochet",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "hellbreak:sharpshot"
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "rally"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "bridget_ricochet",
+                "every": 5
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -650,7 +886,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_bridget",
-      "text": "Your units with a gun have Sharpshot.",
+      "text": "Your units with a gun have Sharpshot. Dug in, they see first: equipped allies get +1|+1.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -668,6 +904,18 @@
               "subtype": "gun"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_equipped_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -677,7 +925,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_bridget",
-      "text": "Bridget carries Tally Marks (+2|+1, Scout, Impact). Round Start: Deal 1 to the weakest enemy for each gun you have equipped, up to 3.",
+      "text": "Bridget carries Tally Marks (+3|+2, Scout, Impact). Round Start: Deal 2 to the weakest enemy for each gun you have equipped, up to 3.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -696,7 +944,7 @@
                 {
                   "op": "damage",
                   "target": "weakest_enemy",
-                  "amount": 1
+                  "amount": 2
                 }
               ]
             }
@@ -720,7 +968,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_bridget",
-      "text": "When you equip a gun, create a Fleeting copy of it in hand.",
+      "text": "When you equip a gun, create a Fleeting copy of it in hand. Every 3rd gun, open the locker: grant all allies +2|+2.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -736,6 +984,45 @@
               "subtype": "gun"
             }
           ]
+        },
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "bridget_locker",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "gun"
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "bridget_locker",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -745,7 +1032,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_rhea",
-      "text": "Game Start: Add 2 throws toward my level-up. When an ally throws its equipment, grant it +1|+1 and deal 1 to the weakest enemy.",
+      "text": "Game Start: Add 2 throws toward my level-up. When an ally throws its equipment, grant it +2|+2 and deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -763,14 +1050,14 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             },
             {
               "op": "damage",
               "target": "weakest_enemy",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -782,7 +1069,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_rhea",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Chain Javelin, or your Chain Javelin in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Chain Javelin, or your Chain Javelin in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -799,7 +1086,7 @@
             {
               "op": "create",
               "card": "hellbreak:chain_javelin",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -811,7 +1098,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_rhea",
-      "text": "Round End: Pin the strongest enemy, so it opens next round Stunned.",
+      "text": "Round End: Pin the strongest enemy, so it opens next round Stunned. If they have 2 units or fewer, the storm digs in: deal 3 to it as well.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -833,6 +1120,34 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": "<=",
+              "right": 2
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -842,7 +1157,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_rhea",
-      "text": "When an ally throws, create a Fleeting Thunder Knives in hand.",
+      "text": "When an ally throws, create a Fleeting Thunder Knives in hand. Every 4th throw, change the grip.",
       "abilities": [
         {
           "trigger": "ally_throws",
@@ -851,6 +1166,60 @@
               "op": "create",
               "card": "hellbreak:thunder_knives",
               "fleeting": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_throws",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "rhea_grip",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "damage",
+                    "target": "strongest_enemy",
+                    "amount": 5
+                  }
+                ],
+                [
+                  {
+                    "op": "stun",
+                    "target": "all_enemies"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "ally_champions",
+                    "power": 3,
+                    "health": 3,
+                    "duration": "permanent"
+                  }
+                ]
+              ],
+              "labels": "Overhand: Deal 5 to the strongest enemy.\nSweep: Stun all enemies.\nCatch: Your champions get +3|+3."
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "rhea_grip",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -862,7 +1231,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_rhea",
-      "text": "Rhea carries Mirrored Shades (+1|+1, Elusive, Quick Attack). When an ally throws, Pin the weakest enemy.",
+      "text": "Rhea carries Mirrored Shades (+2|+2, Elusive, Quick Attack). When an ally throws, Pin the weakest enemy.",
       "abilities": [
         {
           "trigger": "ally_throws",
@@ -893,7 +1262,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_rhea",
-      "text": "Round Start: Each of your equipped allies throws its equipment at a random enemy, and it comes back.",
+      "text": "Round Start: Each of your equipped allies throws its equipment at a random enemy, and it comes back. The returning blade cuts deep: your equipped allies get +1|+1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -913,6 +1282,18 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_equipped_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }

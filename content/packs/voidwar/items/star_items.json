@@ -10,9 +10,9 @@
       ],
       "champion": "voidwar:champ_aethurion",
       "archetype": "star_signature",
-      "text": "+2|+3 and SpellShield.",
-      "power": 2,
-      "health": 3,
+      "text": "+3|+4 and SpellShield.",
+      "power": 3,
+      "health": 4,
       "keywords": [
         "spellshield"
       ]
@@ -26,9 +26,9 @@
       ],
       "champion": "voidwar:champ_chronvel",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough.",
-      "power": 1,
-      "health": 2,
+      "text": "+2|+3 and Tough.",
+      "power": 2,
+      "health": 3,
       "keywords": [
         "tough"
       ]
@@ -42,9 +42,9 @@
       ],
       "champion": "voidwar:champ_draxon",
       "archetype": "star_signature",
-      "text": "+1|+3 and Tough.",
-      "power": 1,
-      "health": 3,
+      "text": "+2|+4 and Tough.",
+      "power": 2,
+      "health": 4,
       "keywords": [
         "tough"
       ]
@@ -58,8 +58,9 @@
       ],
       "champion": "voidwar:champ_gorvax",
       "archetype": "star_signature",
-      "text": "+0|+4, Tough and Regeneration.",
-      "health": 4,
+      "text": "+1|+5, Tough and Regeneration.",
+      "power": 1,
+      "health": 5,
       "keywords": [
         "tough",
         "regeneration"
@@ -74,9 +75,9 @@
       ],
       "champion": "voidwar:champ_kaela",
       "archetype": "star_signature",
-      "text": "+1|+1 and Elusive.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and Elusive.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "elusive"
       ]
@@ -90,9 +91,9 @@
       ],
       "champion": "voidwar:champ_lyss",
       "archetype": "star_signature",
-      "text": "+2|+1 and Quick Attack.",
-      "power": 2,
-      "health": 1,
+      "text": "+3|+2 and Quick Attack.",
+      "power": 3,
+      "health": 2,
       "keywords": [
         "quick_attack"
       ]
@@ -106,9 +107,9 @@
       ],
       "champion": "voidwar:champ_malzareth",
       "archetype": "star_signature",
-      "text": "+3|+1 and Overwhelm.",
-      "power": 3,
-      "health": 1,
+      "text": "+4|+2 and Overwhelm.",
+      "power": 4,
+      "health": 2,
       "keywords": [
         "overwhelm"
       ]
@@ -122,9 +123,9 @@
       ],
       "champion": "voidwar:champ_nethryx",
       "archetype": "star_signature",
-      "text": "+1|+2 and SpellShield.",
-      "power": 1,
-      "health": 2,
+      "text": "+2|+3 and SpellShield.",
+      "power": 2,
+      "health": 3,
       "keywords": [
         "spellshield"
       ]
@@ -138,9 +139,9 @@
       ],
       "champion": "voidwar:champ_orion",
       "archetype": "star_signature",
-      "text": "+2|+2 and Challenger.",
-      "power": 2,
-      "health": 2,
+      "text": "+3|+3 and Challenger.",
+      "power": 3,
+      "health": 3,
       "keywords": [
         "challenger"
       ]
@@ -154,9 +155,9 @@
       ],
       "champion": "voidwar:champ_ostrag",
       "archetype": "star_signature",
-      "text": "+3|+2 and Overwhelm.",
-      "power": 3,
-      "health": 2,
+      "text": "+4|+3 and Overwhelm.",
+      "power": 4,
+      "health": 3,
       "keywords": [
         "overwhelm"
       ]
@@ -170,9 +171,9 @@
       ],
       "champion": "voidwar:champ_seralyth",
       "archetype": "star_signature",
-      "text": "+1|+4 and SpellShield.",
-      "power": 1,
-      "health": 4,
+      "text": "+2|+5 and SpellShield.",
+      "power": 2,
+      "health": 5,
       "keywords": [
         "spellshield"
       ]
@@ -186,9 +187,9 @@
       ],
       "champion": "voidwar:champ_sythrix",
       "archetype": "star_signature",
-      "text": "+1|+1, Tough and SpellShield.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2, Tough and SpellShield.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "tough",
         "spellshield"
@@ -203,8 +204,9 @@
       ],
       "champion": "voidwar:champ_vaelkor",
       "archetype": "star_signature",
-      "text": "+2|+0, Elusive and Quick Attack.",
-      "power": 2,
+      "text": "+3|+1, Elusive and Quick Attack.",
+      "power": 3,
+      "health": 1,
       "keywords": [
         "elusive",
         "quick_attack"
@@ -219,9 +221,9 @@
       ],
       "champion": "voidwar:champ_vorath",
       "archetype": "star_signature",
-      "text": "+2|+1 and Regeneration.",
-      "power": 2,
-      "health": 1,
+      "text": "+3|+2 and Regeneration.",
+      "power": 3,
+      "health": 2,
       "keywords": [
         "regeneration"
       ]
@@ -235,8 +237,9 @@
       ],
       "champion": "voidwar:champ_xyra",
       "archetype": "star_signature",
-      "text": "+0|+3, SpellShield and Regeneration.",
-      "health": 3,
+      "text": "+1|+4, SpellShield and Regeneration.",
+      "power": 1,
+      "health": 4,
       "keywords": [
         "spellshield",
         "regeneration"

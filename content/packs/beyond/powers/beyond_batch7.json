@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ulshen",
-      "text": "Game Start: Add 2 Studies toward my level-up. Round Start: The newest card in your hand costs 2 less.",
+      "text": "Game Start: Add 3 Studies toward my level-up. Round Start: The newest card in your hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "studied",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -37,7 +37,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ulshen",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Sample Capsule, or your Sample Capsule in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Sample Capsule, or your Sample Capsule in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -54,7 +54,7 @@
             {
               "op": "create",
               "card": "beyond:sample_capsule",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -66,7 +66,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ulshen",
-      "text": "When you summon an Alien ally, draw 1 (once a round).",
+      "text": "When you summon an Alien ally, draw 1 (once a round). Every 3rd Alien brings a breakthrough: the units in your hand get +2|+2.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -88,6 +88,44 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ulshen_log",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "alien"
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff_hand",
+              "cards": "hand_units",
+              "power": 2,
+              "health": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "ulshen_log",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -97,7 +135,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ulshen",
-      "text": "When you summon an Alien ally, Study the strongest enemy.",
+      "text": "When you summon an Alien ally, Study the strongest enemy. What it reads, it weakens: that enemy gets -1|-1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -129,6 +167,32 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_enemy",
+              "power": -1,
+              "health": -1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "alien"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -138,7 +202,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ulshen",
-      "text": "Ul-Shen carries Probe Lens (+1|+1, Elusive). When you summon an Alien ally, grant it +1|+0.",
+      "text": "Ul-Shen carries Probe Lens (+2|+2, Elusive). When you summon an Alien ally, grant it +2|+0.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -146,7 +210,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -166,7 +230,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ulshen",
-      "text": "Round Start: Study the strongest enemy. The copy costs 0.",
+      "text": "Round Start: Study the strongest enemy. The copy costs 0. With 6 studied, you know them all: your allies get +2|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -196,6 +260,25 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "studied",
+              "value": 6
+            }
+          ]
         }
       ]
     },
@@ -205,7 +288,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vrell",
-      "text": "Game Start: Add 2 inheritances toward my level-up. When you summon a Drone ally, grant it Hive and +1|+1.",
+      "text": "Game Start: Add 2 inheritances toward my level-up. When you summon a Drone ally, grant it Hive and +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -229,8 +312,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -249,7 +332,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vrell",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Carapace Drone, or grant your Carapace Drone on the board +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Carapace Drone, or grant your Carapace Drone on the board +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -266,8 +349,8 @@
             {
               "op": "summon",
               "card": "beyond:carapace_drone",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -279,7 +362,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vrell",
-      "text": "When a Drone ally dies, draw 1 (once a round).",
+      "text": "When a Drone ally dies, draw 1 (once a round). Every 4th Drone lost hardens the rest: your Drones get +1|+2.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -298,6 +381,46 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "vrell_harden",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "drone"
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent",
+              "with_subtype": "drone"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "vrell_harden",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -307,7 +430,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vrell",
-      "text": "Every ally you summon has Hive.",
+      "text": "Every ally you summon has Hive. With 5 or more allies, the mind is one: they get +1|+1 each Round Start.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -319,6 +442,28 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 5
+            }
+          ]
         }
       ]
     },
@@ -328,7 +473,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vrell",
-      "text": "Vrell carries Hive Crown (+1|+1, SpellShield). When an ally with Hive dies, grant your Drone allies +1|+1.",
+      "text": "Vrell carries Hive Crown (+2|+2, SpellShield). When an ally with Hive dies, grant your Drone allies +2|+2.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -336,8 +481,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent",
               "with_subtype": "drone"
             }
@@ -357,7 +502,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vrell",
-      "text": "When an ally with Hive dies, every ally inherits its keywords and gets +1|+0, even without Vrell.",
+      "text": "When an ally with Hive dies, every ally inherits its keywords and gets +2|+0, even without Vrell.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -369,7 +514,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             },
@@ -394,7 +539,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_aunee",
-      "text": "Game Start: Add 1 Ascension toward my level-up. Round Start: Your strongest ally reaches for the sky: +2|+1. If it has 6 or more Power, your weakest ally gets +1|+1 too.",
+      "text": "Game Start: Add 1 Ascension toward my level-up. Round Start: Your strongest ally reaches for the sky: +3|+2. If it has 6 or more Power, your weakest ally gets +2|+2 too.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -412,8 +557,8 @@
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 2,
-              "health": 1,
+              "power": 3,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -434,8 +579,8 @@
             {
               "op": "buff",
               "target": "weakest_ally",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -459,7 +604,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_aunee",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Lift Up, or your Lift Up in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Lift Up, or your Lift Up in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -476,7 +621,7 @@
             {
               "op": "create",
               "card": "beyond:lift_up",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -488,7 +633,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_aunee",
-      "text": "Round End: If your strongest ally has 8 or more Power, draw 1.",
+      "text": "Round End: If your strongest ally has 8 or more Power, draw 1. If it doesn't, lift it: it gets +2|+2.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -509,6 +654,29 @@
               "right": 8
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "power",
+                "of": "strongest_ally"
+              },
+              "op": "<=",
+              "right": 7
+            }
+          ]
         }
       ]
     },
@@ -518,7 +686,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_aunee",
-      "text": "Round End: If your strongest ally has exactly 5 Power, it Ascends (Elusive and +0|+2).",
+      "text": "Round End: If your strongest ally has exactly 5 Power, it Ascends (Elusive and +0|+3).",
       "abilities": [
         {
           "trigger": "round_end",
@@ -539,7 +707,7 @@
               "op": "buff",
               "target": "strongest_ally",
               "power": 0,
-              "health": 2,
+              "health": 3,
               "duration": "permanent"
             },
             {
@@ -568,7 +736,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_aunee",
-      "text": "Aunee carries Star-Woven Halo (+1|+1, SpellShield). Round Start: Your Ascended allies get +1|+1 Everywhere.",
+      "text": "Aunee carries Star-Woven Halo (+2|+2, SpellShield). Round Start: Your Ascended allies get +2|+2 Everywhere.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -576,8 +744,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent",
               "with_keyword": "beyond:ascended",
               "everywhere": true
@@ -592,7 +760,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_aunee",
-      "text": "Round Start: Your Ascended allies get +2|+0 and Overwhelm this round. Deal 1 to the enemy Nexus for each Ascension.",
+      "text": "Round Start: Your Ascended allies get +3|+0 and Overwhelm this round. Deal 1 to the enemy Nexus for each Ascension.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -600,7 +768,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 2,
+              "power": 3,
               "health": 0,
               "duration": "round",
               "with_keyword": "beyond:ascended"

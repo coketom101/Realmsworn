@@ -35,7 +35,7 @@ func test_astralab_star_powers_run():
 	gm.players[0]["hand"].append("astra_rev:rev_eternus")
 	Effects.run(gm, {"op": "reduce_cost", "card": "astra_rev:rev_eternus", "cards": "hand", "deck": true, "amount": 0}, {"player": 0, "source": -1})
 	check(gm.card(gm.players[0]["hand"].back())["cost"] == 100, "Eternus added after Game Start keeps its base cost")
-	# Malachar's Rack and Ruin: every enemy draw deals 1 to their strongest unit.
+	# Malachar's Rack and Ruin: every enemy draw deals 2 to their strongest unit.
 	var gm2 = runner.pack_game(d)
 	gm2.players[0]["powers"].append("astra_torment:star_malachar_4")
 	var foe = runner.put(gm2, 1, "base:troll")
@@ -43,5 +43,5 @@ func test_astralab_star_powers_run():
 	gm2.draw_card(1)
 	gm2.draw_card(1)
 	gm2._resolve_events()
-	check(gm2.health_of(foe) == hp - 2, "Rack and Ruin: 1 per enemy draw, no round cap")
+	check(gm2.health_of(foe) == hp - 4, "Rack and Ruin: 2 per enemy draw, no round cap")
 	completed = true

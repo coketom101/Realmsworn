@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_odran",
-      "text": "Game Start: Add 2 Spirits toward my level-up. Create 2 Spirit Drums in hand.",
+      "text": "Game Start: Add 2 Spirits toward my level-up. Create 2 Spirit Drums in hand. When you cast a Spirit Call, the drum answers: your champions get +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -23,6 +23,24 @@
               "count": 2
             }
           ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "spirit_call"
+            }
+          ]
         }
       ]
     },
@@ -32,7 +50,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_odran",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Elk Ward, or your Elk Ward in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Elk Ward, or your Elk Ward in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -49,7 +67,7 @@
             {
               "op": "create",
               "card": "expansion1:elk_ward",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -61,7 +79,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_odran",
-      "text": "When you summon a Beast, grant it +1|+1 and Barrier this round.",
+      "text": "When you summon a Beast, grant it +2|+2 and Barrier this round.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -69,8 +87,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             },
             {
@@ -95,7 +113,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_odran",
-      "text": "Round Start: If Odran isn't on the board, Call a Spirit.",
+      "text": "Round Start: If Odran isn't on the board, Call a Spirit. Every 4th Spirit Call, a beast stays: summon an Ancestor Elk.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -128,6 +146,42 @@
               }
             }
           ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "odran_stays",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "spirit_call"
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:ancestor_elk"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "odran_stays",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -137,7 +191,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_odran",
-      "text": "Odran carries Pelt of Four Spirits (+1|+2, Regeneration). When you Call a Spirit: Odran gets its buff again, and all other allies get it too, Everywhere (stats and keyword).",
+      "text": "Odran carries Pelt of Four Spirits (+2|+3, Regeneration). When you Call a Spirit: Odran gets its buff again, and all other allies get it too, Everywhere (stats and keyword).",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -283,7 +337,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_odran",
-      "text": "Round Start: Odran takes every Spirit this round.",
+      "text": "Round Start: Odran takes every Spirit this round. Your Beasts run with him: +2|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -315,6 +369,19 @@
               "keyword": "expansion1:owl_spirit",
               "duration": "round",
               "with_keyword": "expansion1:spirit_walker"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent",
+              "with_subtype": "beast"
             }
           ]
         }

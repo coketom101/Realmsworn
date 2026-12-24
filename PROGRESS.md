@@ -6158,3 +6158,13 @@ Every screen (238 set-ups) was photographed on PC, phone sideways and phone upri
 - Bubbles show the speaker's face, are as wide as their words, stay on their own side of the table and step round units, cards, mana, dials and each other. The setting "Speech bubbles" turns all of it off.
 - Written only: no sound, no paid art. Lines sit in assets/dialogue/banter.json and boss_lines.json by champion and moment, so voices could be added to them later.
 - Code: src/ui/battle_talk.gd (moved out of battle_screen.gd), src/content/banter.gd; tests/suites/banter.gd, tests/test_banter_lines.py. Shots: banter_foes, banter_allies, banter_boss, banter_taunt.
+
+## Stronger, more unique star powers and bonus stars (2026-12-24)
+Thomas: "have a look at all the star powers for champions and make them more powerful and unique with dynamic effects and gameplay styles that fit the theme", then "All star powers and bonus stars get buffs".
+- All 1,782 star powers of the 297 champions are stronger. tools/star_boost.py raises the numbers a star prints (never what it costs you); tools/star_dynamic/<pack>.py holds a design for each champion: "every 5th equip is a masterwork", thresholds that open a new rule, effects that read the board, and stars that let you choose. Signature items give +1|+1 more.
+- New effect `choose_one`: 75 star powers offer two or three named options during the battle (panel with the star's picture, AI, prestige and puzzles know it).
+- Meters: a star that counts shows how far it is under your deck pile ("Masterwork 3/5"), and any champion can find such a star as a guest star.
+- Bonus stars (tools/bonus_stars_pass.py): Blessing puts an item on two key cards instead of one, Bounty gives 2 rerolls and two run perks instead of 1 and one, and every Discovery, Wonder and Legend number went up.
+- Found on the way: a redesign that forgot to raise its own counter (Veyra's 6-star) would have read 0 for ever; tests/test_star_dynamic.py now looks for that on every star.
+- No new pictures were needed. Tests: tests/suites/star_dynamic.gd, tests/test_star_dynamic.py; screenshot scenario star_choice.
+- Enemies answer the stars (AdventureRun.STARS_ANSWER, enemy rules 18): up to +60% Nexus on Power Fantasy and +50 to +100% on Balanced with six stars lit, none without stars; the hardest Balanced Nightmares also get 5% strength. Max-star runs had gone up by 3 to 13 in 100; every max-star road is back in its range (docs/balance/dynamic_stars_2026-12-24.md).

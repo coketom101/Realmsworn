@@ -153,6 +153,10 @@
               {
                 "card": "expansion1:the_open_palm",
                 "item": "base:item_thrift_rune"
+              },
+              {
+                "card": "expansion1:rising_kick",
+                "item": "base:item_insight_rune"
               }
             ]
           }
@@ -170,9 +174,10 @@
             "gemstones": 60
           },
           "effect": {
-            "rerolls": 1,
+            "rerolls": 2,
             "perks": {
-              "power_options": 1
+              "power_options": 1,
+              "shop_discount": 15
             }
           }
         },

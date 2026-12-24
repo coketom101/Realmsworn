@@ -51,12 +51,12 @@ func test_numbers_that_help_grow_and_harmful_ones_stay():
 	var buffs = rs.filter(func(e): return e["op"] == "buff")
 	var gold = int(Prestige.DEFAULT_RULES["scale"][3])
 	check(not dmg.is_empty() and dmg.all(func(e): return int(e["amount"]) == 1), "damage to your own allies is never raised: " + str(dmg))
-	check(not buffs.is_empty() and buffs.all(func(e): return int(e["power"]) == gold), "a buff on your allies grows with the Gold scale: " + str(buffs))
+	check(not buffs.is_empty() and buffs.all(func(e): return int(e["power"]) == 2 * gold), "a buff on your allies grows with the Gold scale: " + str(buffs))
 	check(dmg.size() == 1 and buffs.size() == 2, "Gold triggers go off twice (the repeat leaves out the self-damage)")
 	var p6 = d.ability_source("base:star_veyra_6^1")
-	var hit = _ops(p6["abilities"], "round_end").filter(func(e): return e["op"] == "damage")[0]
+	var hit = _ops(p6["abilities"], "round_end").filter(func(e): return e["op"] == "drain")[0]
 	check(typeof(hit["amount"]) == TYPE_DICTIONARY and hit["amount"].has("mul") and int(hit["amount"]["mul"][1]) == 2, "a counted hit on the enemy Nexus doubles at Bronze: " + str(hit))
-	check(p1["text"].contains("1 -> %d" % gold) and p1["text"].contains("Gold: goes off twice"), "the text shows the new numbers: " + p1["text"])
+	check(p1["text"].contains("+%d|+%d" % [2 * gold, 2 * gold]) and p1["text"].contains("Gold: goes off twice"), "the text shows the new numbers: " + p1["text"])
 	check(not p1.has("universal") and int(p1["weight"]) == 0, "a tier version is never offered by itself")
 	completed = true
 
@@ -140,7 +140,7 @@ func test_bonus_stars_and_marks_power_up():
 	var b = prog.start_bonuses(VEYRA)
 	check(b["powers"].has("base:star_veyra_6^2"), "Silver 6-star in play")
 	check(b["rerolls"] >= 1 + 2, "Silver Bounty Star: +2 rerolls: %d" % b["rerolls"])
-	check(int(b["perks"].get("shop_discount", 0)) == 45, "Silver Bounty Star: shop discount 25 -> 45: " + str(b["perks"]))
+	check(int(b["perks"].get("shop_discount", 0)) == 55, "Silver Bounty Star: shop discount 35 -> 55: " + str(b["perks"]))
 	check(b["support_items"].all(func(i): return str(i).ends_with("^2")), "Legend Star support items at Silver: " + str(b["support_items"]))
 	check(b["items"].all(func(pair): return str(pair["item"]).ends_with("^2")), "star items at Silver: " + str(b["items"]))
 	var wonder = []
@@ -331,7 +331,7 @@ func test_tier_words_keep_numbers_that_stay():
 	check(Prestige.materialize(d, "base:star_veyra_1^4"), "Diamond Red Oath builds")
 	var text = str(d.powers["base:star_veyra_1^4"]["text"])
 	check(text.contains("Deal 1 to all allies"), "damage to your own side keeps its number in the words: " + text)
-	check(text.contains("1 -> 6"), "and a line says what grows")
+	check(text.contains("+12|+12"), "and the words show what grows: " + text)
 	completed = true
 
 func test_repeats_never_hurt_your_own_side_again():

@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_annis",
-      "text": "Game Start: Create a Mirror Hex in hand and count 1 Distorted copy toward Annis's level-up.",
+      "text": "Game Start: Create a Mirror Hex in hand and count 1 Distorted copy toward Annis's level-up. Whenever an enemy attacks, the water stirs: your copies get +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -22,6 +22,19 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "enemy_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_keyword": "expansion1:distorted"
+            }
+          ]
         }
       ]
     },
@@ -31,7 +44,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_annis",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Black Water, or your Black Water in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Black Water, or your Black Water in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -48,7 +61,7 @@
             {
               "op": "create",
               "card": "expansion1:black_water",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -60,7 +73,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_annis",
-      "text": "Round Start: Turn your weakest follower into a Distorted copy of the strongest enemy.",
+      "text": "Round Start: Turn your weakest follower into a Distorted copy of the strongest enemy. Every 3rd time, the original forgets itself: Silence it.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -83,6 +96,46 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "annis_tide",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "silence",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "annis_tide",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -92,7 +145,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_annis",
-      "text": "Game Start: Your Distorted copies attack the enemy they copy twice.",
+      "text": "Game Start: Your Distorted copies attack the enemy they copy twice. Every 3rd enemy that dies feeds the mirror: draw 1 and grant your champions +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -101,6 +154,43 @@
               "op": "add_counter",
               "counter": "annis_mirror_law",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "annis_mirror",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "annis_mirror",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -112,7 +202,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_annis",
-      "text": "Annis carries Bog-Glass Locket (+1|+2, Fearsome). When you summon a Distorted ally: Grant all allies +1|+1 Everywhere.",
+      "text": "Annis carries Bog-Glass Locket (+2|+3, Fearsome). When you summon a Distorted ally: Grant all allies +2|+2 Everywhere.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -120,8 +210,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent",
               "everywhere": true
             }
@@ -141,7 +231,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_annis",
-      "text": "Round Start: Summon a Distorted copy of every enemy.",
+      "text": "Round Start: Summon a Distorted copy of every enemy. Then the tide pulls: every enemy gets -1|-0 for good.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -152,6 +242,28 @@
               "item": "expansion1:item_distorted",
               "onto": "board",
               "ephemeral": true
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_enemies",
+              "power": -1,
+              "health": 0,
+              "duration": "permanent"
             }
           ],
           "conditions": [

@@ -15,10 +15,12 @@ plays it on GitHub (an hour or so for everybody), then `fetch` and `build`. `bui
 tools/champion_ratings_runs.json and replaces only the champions, sets and tests it was given.
 """
 import base64
+import bisect
 import json
 import math
 import os
 import re
+import statistics
 import subprocess
 import sys
 import tempfile
@@ -56,9 +58,13 @@ def play_one(test, star_set, runs, shard, only):
     env = dict(os.environ, XDG_DATA_HOME=tempfile.mkdtemp(prefix="rate"))
     cmd = [GODOT, "--headless", "--path", ROOT, "-s", "tools/simulate_adventure.gd", "--", str(runs), t["adventure"]] + COMMON + t["args"]
     cmd += ["shard=" + shard] + (["set=%d" % star_set] if star_set > 1 else []) + (["only=" + ",".join(only)] if only else [])
-    text = subprocess.run(cmd, capture_output=True, text=True, env=env).stdout
+    done = subprocess.run(cmd, capture_output=True, text=True, env=env)
+    # A battle that was cut short is a bug that spoils a rating (Celandine's first one was 1.0 instead of a good one).
+    for line in done.stderr.splitlines():
+        if line.startswith(("Chain cut off", "Battle stalled")):
+            print(("::warning title=broken battle::" if os.environ.get("GITHUB_ACTIONS") else "") + test + ": " + line, flush=True)
     out = {}
-    for line in text.splitlines():
+    for line in done.stdout.splitlines():
         m = RATE.match(line)
         if m:
             out.setdefault(m.group(1), []).append([int(x) for x in m.groups()[2:]])
@@ -114,6 +120,8 @@ def fetch(run_id, out):
         total = 0
         if j["status"] == "completed":
             for a in gh("%s/check-runs/%d/annotations?per_page=100" % (repo, j["id"])):
+                if a.get("title") == "broken battle":
+                    print(a["message"])
                 m = re.match(r"ratings \d+-(\d+)-(\d+)$", a.get("title") or "")
                 if m:
                     bits[int(m.group(1))] = a["message"]
@@ -153,9 +161,17 @@ def percent(rows):
     return round(100.0 * sum(r[0] for r in rows) / len(rows))
 
 
-def points(x, mid, spread):
-    """A measurement as 0-10 beside the whole roster: the average champion 6, and 1.6 for every step away from it."""
-    return round(min(10.0, max(1.0, 6.0 + 1.6 * (x - mid) / spread)), 1)
+def points(x, roster):
+    """A measurement as 1-10 by its place in the roster (sorted): the middle champion 6, the best and weakest few near
+    10 and 1. By place and not by size, because the strongest champions all win nearly everything."""
+    below = bisect.bisect_left(roster, x) + 0.5 * (bisect.bisect_right(roster, x) - bisect.bisect_left(roster, x))
+    place = min(1.0 - 0.5 / len(roster), max(0.5 / len(roster), below / len(roster)))
+    return round(min(10.0, max(1.0, 6.0 + 1.6 * statistics.NormalDist().inv_cdf(place))), 1)
+
+
+# How much of what a champion manages without stars is taken off when its star powers are rated. All of it would mark
+# champions down for being good on their own: who wins half the roads alone can't gain as much as who wins none.
+OWN_SHARE = 0.75
 
 
 def spread_of(values):
@@ -197,10 +213,10 @@ def ratings(runs, db):
         for c in base:
             if c in avg.get("nightmare/%d" % s, {}) and c in avg.get("crown/%d" % s, {}):
                 power[(c, s)] = (avg["nightmare/%d" % s][c] + avg["crown/%d" % s][c]) / 2.0
-                gain[(c, s)] = avg["nightmare/%d" % s][c] - avg["no_stars/1"][c]
+                gain[(c, s)] = power[(c, s)] - OWN_SHARE * avg["no_stars/1"][c]
     # every set is marked beside the champions' own constellations, so a 7 means the same for all three
-    p_mid, p_spread = spread_of([v for k, v in power.items() if k[1] == 1])
-    g_mid, g_spread = spread_of([v for k, v in gain.items() if k[1] == 1])
+    p_roster = sorted(v for k, v in power.items() if k[1] == 1)
+    g_roster = sorted(v for k, v in gain.items() if k[1] == 1)
     asks = {c: demands(db, db.champions[c]) for c in base}
     drop = {c: avg["nightmare/1"][c] - avg["sloppy/1"][c] for c in base}
     a_mid, a_spread = spread_of(list(asks.values()))
@@ -214,8 +230,8 @@ def ratings(runs, db):
     for c in sorted(base):
         sets = [s for s in (1, 2, 3) if (c, s) in power]
         out[c] = {
-            "power": {str(s): points(power[(c, s)], p_mid, p_spread) for s in sets},
-            "stars": {str(s): points(gain[(c, s)], g_mid, g_spread) for s in sets},
+            "power": {str(s): points(power[(c, s)], p_roster) for s in sets},
+            "stars": {str(s): points(gain[(c, s)], g_roster) for s in sets},
             "play": play[c],
             "facts": {str(s): {
                 "won": percent(runs["nightmare/%d" % s][c] + runs["crown/%d" % s][c]),

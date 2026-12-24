@@ -107,7 +107,12 @@ static func differences(db, content) -> Array:
 
 # A copy of `db` with the battle's own entries laid over it. Tables are shallow copies (entries are shared, never
 # changed in place); derived entries are dropped so they rebuild from the kept ones; caches start empty.
-static func battle_db(db, content) -> Variant:
+# Only entries that differ today (`changed`, from differences()) are laid over: a save file sorts the keys of what it
+# holds, and a deck is {card: copies} in the order it is shuffled from, so a kept deck that is still the same must stay
+# the database's own (3.1: battles against a deck of the content restarted after every update).
+static func battle_db(db, content, changed = null) -> Variant:
+	if changed == null:
+		changed = differences(db, content)
 	var out = CardDB.new()
 	for p in db.get_property_list():
 		var name = str(p["name"])
@@ -122,7 +127,7 @@ static func battle_db(db, content) -> Variant:
 		var kept = content.get(kind, {})
 		if typeof(kept) == TYPE_DICTIONARY:
 			for id in kept:
-				if plain(id) and typeof(kept[id]) == TYPE_DICTIONARY:
+				if plain(id) and typeof(kept[id]) == TYPE_DICTIONARY and changed.has("%s:%s" % [kind, id]):
 					table[id] = kept[id]
 		out.set(kind, table)
 	return out
@@ -133,7 +138,7 @@ static func prepare(run, db) -> Dictionary:
 	var cmb = run.state["combat"]
 	if typeof(cmb.get("config")) == TYPE_DICTIONARY and typeof(cmb.get("content")) == TYPE_DICTIONARY:
 		var diff = differences(db, cmb["content"])
-		var use = db if diff.is_empty() else battle_db(db, cmb["content"])
+		var use = db if diff.is_empty() else battle_db(db, cmb["content"], diff)
 		return {"config": cmb["config"].duplicate(true), "db": use, "changed": diff}
 	return {"config": run.encounter_config(), "db": db, "changed": []}
 

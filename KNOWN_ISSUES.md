@@ -7,6 +7,8 @@
 - A battle left half way keeps the cards, powers and set-up it started with (since 2026-12-18), so an update no
   longer restarts it. Battles saved by 2.6.7 or older still replay on the new content the first time, and an engine
   change that is not gated by the rules version can still restart one ("Half-played battles after updates" below).
+- When an update changes the enemy's own deck entry (content kind decks), a half-played battle against it still restarts:
+  the kept copy has lost the order of its cards (save files sort keys). Unchanged decks are fine since 3.1.
 - Enemy AI (all levels) plans one round at most: it plans the round's mana, combat tricks and lethal, but no combo
   across rounds. It never reads your hidden cards (tested).
 - Balanced power setting: every road is inside its target in the bot sims since 2026-12-18 (enemy rules 17: every

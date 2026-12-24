@@ -193,3 +193,26 @@ func test_imported_saves_bring_no_battle_content():
 	check(not cmb.has("content"), "a battle's kept cards are not taken from a file")
 	check(cmb.has("config") and cmb["history"].is_empty(), "the rest of the battle comes over")
 	completed = true
+
+# A save file sorts the keys of a kept deck ({card: copies}), and a deck is shuffled from that order: after an update that
+# changed only other content, the enemy's deck must still be dealt as it was (3.0.1 to 3.1).
+func test_a_kept_deck_is_shuffled_from_its_own_order():
+	var ui = _battle(75, 0)
+	ui.db.decks["base:zz_order"] = {"id": "base:zz_order", "name": "Order", "cards": {"base:troll": 5, "base:brute": 5, "base:ranger": 5, "base:duelist": 5}}
+	var enemy = ui.run.state["combat"]["config"]["enemy"]
+	enemy.erase("cards")
+	enemy["deck"] = "base:zz_order"
+	var cfg = ui.run.state["combat"]["config"]
+	ui.run.state["combat"] = _saved({"seed": 75, "history": [], "config": cfg, "content": BattleFreeze.capture(ui.db, cfg)["content"]})
+	var deal = func(b):
+		var g = Combat.new(b["db"], 75)
+		g.setup(b["config"])
+		return [g.players[1]["hand"], g.players[1]["deck"]]
+	var before = deal.call(BattleFreeze.prepare(ui.run, ui.db))
+	_update_content(ui.db, {"player": {"cards": cfg["player"]["cards"]}})
+	var after = BattleFreeze.prepare(ui.run, ui.db)
+	check(after["db"] != ui.db, "the update gives the battle its own database")
+	check(not after["changed"].has("decks:base:zz_order"), "the deck itself did not change")
+	check(deal.call(after) == before, "and the enemy's cards are dealt in the same order")
+	ui.free()
+	completed = true

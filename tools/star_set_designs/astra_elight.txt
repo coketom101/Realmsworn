@@ -1,11 +1,11 @@
 @astra_elight:champ_elight_aurelian
 >2 The Merciful Sun | healing | A court that forgives, and a light that never quite sets.
-Morning Absolution: Round Start: Heal your weakest ally 3 and grant it Blessed.
+Morning Absolution: Round Start: Heal your weakest ally 3 and grant it Blessed and +1|+1.
 Warm Marble: When you draw a card, heal your Nexus 1. When you cast a spell, heal all allies 1.
 Sunlit Pews: When you heal your Nexus past full, grant all allies +1|+1 (twice a round).
-Petition Granted: Every 6 cards drawn, heal all allies fully and grant them Barrier this round.
+Petition Granted: Every 5 cards drawn, heal all allies fully, grant them +1|+1 and Barrier this round.
 Procession of Light: Round Start: Your Templars get Lifesteal and +0|+1.
-Noon Without End: Round Start: Heal your Nexus 3 and create a Divine Blessing. If your Nexus is at full health, grant all allies +3|+3 this round.
+Noon Without End: Round Start: Heal your Nexus 3 and create a Divine Blessing. If your Nexus is at full health, grant all allies +2|+2.
 + Dawn Almoner | unit 4 3|6 [Lifesteal] | When summoned: Create a Divine Blessing. Round End: Heal your weakest ally 3. | a kind silver-haired templar handing out bowls of light in a sunlit marble hall
 ~ warm golden sunbeams streaming through a round window
 >3 The Heavy Gavel | removal | Mercy was yesterday. Today the court reads the sentence.
@@ -114,7 +114,7 @@ Crowded Chapel: Round End: Heal your Nexus 1 for each ally (up to 5).
 Hand Me Downs: When you summon an ally, the newest card in your hand gets +1|+1. Every 4th time you summon an ally, draw 1.
 Small Hands, Much Work: Every 8 anoints, recruit 1 costing 2 or less and grant all allies +1|+1.
 Choir of Templars: Round Start: Your Templars get +1|+1. When you summon an ally, heal your weakest ally 2.
-A House Full of Saints: Round Start: Recruit 1 costing 2 or less. When you summon an ally, grant all allies +1|+1 (twice a round).
+A House Full of Saints: Round Start: Recruit 1 costing 2 or less. When you summon an ally, grant all allies +1|+1 this round (twice a round).
 + Foundling Procession | unit 3 2|3 [Anoint] | When summoned: Recruit 1 costing 2 or less. | a line of children in white robes with candles following a gentle nun at dawn
 ~ many small candle flames joining into one warm glow
 
@@ -162,10 +162,10 @@ Everything I Had: Round End: Discard 2; heal your Nexus 4 and grant all allies +
 >2 Six Wings | empower | She used to fly alone. Then someone asked to hold her hand.
 First Feather: Round Start: Grant your champions +1|+1 and heal your Nexus 1. When you heal your Nexus past full, grant all allies +1|+0.
 Down and Warmth: Round End: Heal your weakest ally 3 and your Nexus 2.
-Borrowed Wings: Round Start: Grant your weakest ally Elusive this round and +2|+1.
+Borrowed Wings: Round Start: Grant your weakest ally Elusive and +2|+2.
 Molting Light: Every 2 radiance bursts, grant all allies +2|+2 and SpellShield.
 Celestial Escort: When you summon a Celestial, heal your Nexus 2 and grant it +2|+2.
-The Sixth Wing Opens: Round Start: Grant your champions +2|+2 and Elusive. When you heal your Nexus past full, grant all allies +1|+1 (3 times a round).
+The Sixth Wing Opens: Round Start: Grant all allies +2|+2 and your champions Elusive. When you heal your Nexus past full, grant all allies +1|+1 (3 times a round).
 + Featherlight Herald | unit 4 3|5 [Elusive, Radiance] | When summoned: Heal your Nexus 4. | a slender winged celestial descending with a trail of glowing white feathers
 ~ white wings unfolding in a burst of glowing feathers
 >3 White Fire | removal | Light is only gentle from a long way off.

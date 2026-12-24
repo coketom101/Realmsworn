@@ -82,7 +82,7 @@ Popcorn All Round: Round End: Heal your Nexus 1 for each ally (up to 5).
 Second Tier: When you summon an ally, grant your weakest ally +0|+2 and it +1|+1.
 Third Tier: Every 8 lifts, recruit 1 costing 2 or less and grant all allies +1|+1.
 Little Acrobats: When you summon a Performer, grant all allies +0|+1 and it +1|+0.
-Nobody Breathe: Round Start: Recruit 1 costing 2 or less and grant all allies Tough and +1|+1. When an ally blocks, grant all allies +0|+1.
+Nobody Breathe: Round Start: Recruit 1 costing 2 or less and grant all allies Tough and +1|+1. When an ally blocks, grant all allies +0|+1 this round.
 + Pyramid Base | unit 4 1|7 [Strongman, Tough] | When summoned: Recruit 1 costing 2 or less. | a broad strongman holding up a wobbling pyramid of grinning acrobats
 ~ a stack of acrobats silhouetted under lights
 
@@ -227,10 +227,10 @@ Furnace With Legs: Round Start: Grant your champions +2|+3 and 2 Swallow. When a
 >2 The Last Mother | giants | They took one egg. She has not sat down since.
 Counting Them: Round Start: Grant your champions +2|+1. When you summon a Drake, grant your champions +0|+1.
 Nest Heat: Round End: Heal your champions 3 and your Nexus 1.
-Do Not Touch: When one of your champions attacks, deal 2 to all enemies.
+Do Not Touch: When one of your champions attacks, grant it Overwhelm and deal 2 to all enemies.
 Scales Like Doors: Every 2 eggs hatched, grant your champions +3|+3 and Tough.
 Her Oldest Sons: When a Drake kills an enemy, grant your champions +1|+1 and it +1|+1.
-Give It Back: Round Start: Grant your champions +3|+3 and Overwhelm. When an ally dies, grant your champions +2|+1 and deal 2 to the enemy Nexus.
+Give It Back: Round Start: Grant all allies +2|+2 and your champions Overwhelm. When an ally dies, grant your champions +2|+1 and deal 2 to the enemy Nexus.
 + Grieving Broodmother | unit 7 7|8 [Eggbound] | When an ally dies, I get +2|+2. | an enormous scarred mother dragon curled around broken eggshells with burning eyes
 ~ dragon wings closing over glowing eggs
 >3 Dragon's Garden | landmarks | Water twice. Keep warm. Do not stand downwind.
@@ -384,7 +384,7 @@ Forge Soup: Round End: Heal your Nexus 1 for each ally (up to 5).
 Fitted While You Wait: When you equip an ally, grant all allies +1|+1.
 Bulk Discount: Every 4 equips, recruit 2 costing 2 or less and create a Drakescale Mail.
 Apprentices: When you summon a Smith, grant all allies +0|+1 and it Scaled.
-Not One Bare Head: Round Start: Recruit 1 costing 2 or less and grant all allies Tough and +1|+1. When an ally dies, grant all allies +1|+0.
+Not One Bare Head: Round Start: Recruit 1 costing 2 or less and grant all allies Tough and +1|+1. When an ally dies, grant all allies +1|+0 this round.
 + Quartermaster of Scales | unit 4 3|5 [Scaled] | When summoned: Recruit 1 costing 3 or less. Create a Drakescale Mail. | a stout smith handing tiny scale helmets to a queue of excited dragon hatchlings
 ~ glowing scales raining into helmets
 >3 The Hammer Is Also a Weapon | assault | She made you a beautiful breastplate. She knows exactly where it is thin.
@@ -537,7 +537,7 @@ Donated Blood: Round End: Heal all allies 1 and your Nexus 1.
 Same Time Tomorrow: When you summon an ally, grant it +0|+2 and heal your weakest ally 2.
 Backstreet Franchise: Every 7 installs, recruit 1 costing 2 or less and grant all allies +1|+1.
 Grateful Patients: When you summon a Cyborg, grant all allies +1|+0 this round and it +1|+1.
-Nobody Left in the Queue: Round Start: Recruit 1 costing 2 or less, install and grant all allies +1|+1. When an ally strikes the enemy Nexus, grant all allies +1|+0.
+Nobody Left in the Queue: Round Start: Recruit 1 costing 2 or less, install and grant all allies +1|+1. When an ally strikes the enemy Nexus, grant all allies +1|+0 this round.
 + Waiting-Room Regulars | unit 4 3|5 [Install] | When summoned: Recruit 1 costing 3 or less. | a crowded neon back-alley clinic waiting room full of patched-up cyborgs comparing new arms
 ~ neon stitches running along a row of arms
 >3 Elective Surgery | removal | You did not ask for it. She has thrown it in for free.

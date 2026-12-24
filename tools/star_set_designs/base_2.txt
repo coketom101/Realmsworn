@@ -85,7 +85,7 @@ Soft Focus: Round Start: Your weakest ally gets Barrier and SpellShield this rou
 Silvered Glass: When you summon an ally, add 1 Refraction (twice a round) and grant that ally +1|+1.
 Every Angle at Once: Every 6 Refractions, summon 2 Wisps and grant all allies Elusive.
 Double Exposure: When a Mage attacks, grant it Quick Attack and +2|+0 this round.
-Infinite Corridor: When you cast a spell, grant all allies +1|+1. Every 6th time you cast a spell, Rally.
+Infinite Corridor: When you cast a spell, grant all allies +1|+1 this round. Every 6th time you cast a spell, Rally.
 + Mirrorwalker | unit 4 3|4 [Afterimage] | When you cast a spell, I get +1|+1. | a mage stepping out of a tall cracked mirror while his reflection steps the other way
 ~ rainbow light splitting through a broken mirror
 >3 The White Beam | assault | No tricks and no copies, only one ray held steady until something melts.
@@ -103,9 +103,9 @@ Total Internal Light: When you cast a spell, deal 2 to the enemy Nexus for every
 Prize Thistle: Round Start: Grant your strongest ally +2|+2 and add 1 Thistlings called.
 Mulch: When a Thistling dies, grant your strongest ally +2|+2 and heal your Nexus 1.
 Deep Taproot: Round Start: Your strongest ally gets Regeneration and Tough.
-Overgrown: Every 4 Thistlings called, grant your champions +3|+3 and Overwhelm.
+Overgrown: Every 3 Thistlings called, summon 2 Thistlings and grant your champions +3|+3 and Overwhelm.
 Thorny Handshake: Round Start: Give your champions 2 Thorns and your Thistlings Challenger.
-The Hedge Has a Heart: Round Start: Grant your champions +1|+1 for every 2 Thistlings and Rampage. When a Thistling dies, deal 2 to the strongest enemy.
+The Hedge Has a Heart: Round Start: Grant all allies +1|+1 for every 2 Thistlings (up to 3). When a Thistling dies, deal 2 to the strongest enemy.
 + Bramble Behemoth | unit 6 5|7 [Overwhelm] | When you summon a Thistling, I get +1|+1. | a towering shambling beast of brambles and purple thistle flowers
 ~ thorned brambles knotting upward around a purple bloom
 >3 The Burrow Feast | healing | A full burrow, a warm pot, and nobody goes home hungry or alone.
@@ -213,8 +213,8 @@ Pebbles First: Round Start: Deal 1 to all enemies. When you play a unit that cos
 Catching His Breath: When an enemy dies, heal your Nexus 1 and refill 1 mana (twice a round).
 Boot Heel: When an ally with 5 or more Power attacks, kill the weakest enemy (once a round).
 Valley Reshaped: When you play a unit that costs 6 or more, Rally (once a round) and deal 3 to the enemy Nexus.
-Heavy Sigh: Round Start: Your Giants get Rampage and +2|+1.
-The Mountain Sits Down: Round Start: Deal 1 to all enemies for every 3 mana gems and grant your champions +3|+3.
+Heavy Sigh: Round Start: Grant your Giants Rampage and +2|+2.
+The Mountain Sits Down: Round Start: Deal 1 to all enemies for every 3 mana gems and grant all allies +3|+3.
 + Tumbledown Ettin | unit 7 8|7 [Overwhelm] | When summoned: Deal 3 to all enemies. | a two-headed stone ettin hurling boulders down a snowy slope
 ~ falling boulders and grey dust crashing outward
 
@@ -285,7 +285,7 @@ Pocket Lining: When you create a card, refill 1 mana (once a round) and heal you
 Matching Set: When you create a unit or you create an equipment, grant all allies +1|+1.
 Cutting Table: Every 6th time you create a card, summon 2 Lab Drones and draw 1.
 Pins and Needles: When an ally attacks, grant it +1|+0 and Challenger this round.
-Every Doll Awake: Round Start: Grant all allies +1|+1 for every 3 allies and Augment.
+Every Doll Awake: Round Start: Grant all allies +1|+1 this round for every 3 allies and Augment.
 + Seamstress Automaton | unit 4 3|5 [Augment] | When you create a card, grant all allies +1|+0. | a porcelain clockwork seamstress with needle fingers sewing a doll
 ~ glowing threads stitching little doll shapes together
 >3 The Loom of Knives | removal | Thread pulled tight enough will cut anything.
@@ -313,7 +313,7 @@ Wrong Bottle: When you heal, deal 1 to the weakest enemy. Round Start: Heal your
 Clean Hands: Round Start: Cleanse all allies and heal them 2. Create a Poultice in hand (once a round).
 Three Drops a Day: Round Start: Give the strongest enemy 2 Wither. Add 1 Mended.
 Overdose: Every 5 Mended, deal 3 to all enemies and give all enemies 1 Wither.
-Smelling Salts: When you heal your Nexus past full, deal 2 to the strongest enemy and grant your champions +1|+1.
+Smelling Salts: When you heal your Nexus past full, deal 2 to the strongest enemy (3 times a round) and grant your champions +1|+1.
 The Only Cure: When an enemy dies, heal your Nexus 2 and heal all allies 2. Round Start: Give all enemies 1 Wither and deal 1 to all enemies.
 + Nightshade Apothecary | unit 3 3|4 | When you heal, give a random enemy 1 Wither (once a round). | a veiled apothecary holding a smoking green vial among poison flowers
 ~ dripping emerald poison with small white healing petals
@@ -353,7 +353,7 @@ Lead Boots: Round Start: Toss 1 and steal the top card of the enemy deck.
 Air Hose: When you steal a card, draw 1 (once a round) and heal your Nexus 1.
 Wreck Lights: When you steal a card, grant all allies +1|+0 and Toss 1.
 Pried Open: Every 3rd time you steal a card, deal 3 to all enemies and refill 2 mana.
-Diving Partners: Round Start: Grant your champions +2|+2 and SpellShield.
-The Sunken Vault: Round Start: Steal 2 cards from the enemy deck. When you play a card, grant your champions +1|+1 and deal 1 to the enemy Nexus.
+Diving Partners: Round Start: Grant all allies +1|+1 and your champions SpellShield.
+The Sunken Vault: Round Start: Steal 2 cards from the enemy deck. When you play a card, grant all allies +1|+1 and deal 1 to the enemy Nexus.
 + Wreckpicker | unit 3 3|4 [Deep] | When summoned: Toss 1 and steal the top card of the enemy deck. | a brass-helmeted diver prying open a sunken chest with green light inside
 ~ a sunken chest opening with green underwater light

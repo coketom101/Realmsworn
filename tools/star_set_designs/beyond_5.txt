@@ -17,7 +17,7 @@ Idle Cycles: Round End: Heal your Nexus 1 for each ally (up to 5).
 It Has Your Voice: When you summon an ally, grant it +0|+1 and infect a random enemy.
 Self-Replicating: Every 6 infections, recruit 2 costing 2 or less.
 Forked Process: When you summon a Netrunner, grant all allies +1|+0 this round and it Elusive this round.
-The City Is Running It: Round Start: Recruit 1 costing 2 or less and infect all enemies. When an enemy with Virus dies, grant all allies +1|+1.
+The City Is Running It: Round Start: Recruit 1 costing 2 or less and infect all enemies. When an enemy with Virus dies, grant all allies +1|+1 this round.
 + Worm Colony | unit 4 3|4 [Payload] | When summoned: Recruit 1 costing 2 or less. | a mass of glowing green digital worms forming a grinning face across city billboards
 ~ glowing green code worms spreading
 
@@ -206,7 +206,7 @@ Berry Stains: Round End: Heal your Nexus 1 for each ally (up to 5).
 You Can Be a Knight: When you summon an ally, grant it +1|+1.
 Six Thousand and One: Every 7 growth spurts, recruit 2 costing 2 or less.
 Titan Playdate: When you summon a Titan, grant all allies +1|+0 this round and it +1|+1.
-Everybody Gets Bigger: Round Start: Recruit 1 costing 2 or less and grant all allies Growth Spurt. When an ally strikes the enemy Nexus, grant all allies +1|+0.
+Everybody Gets Bigger: Round Start: Recruit 1 costing 2 or less and grant all allies Growth Spurt. When an ally strikes the enemy Nexus, grant all allies +1|+0 this round.
 + Tiko's Snail Cavalry | unit 3 2|4 [Growth Spurt] | When summoned: Recruit 1 costing 2 or less. | tiny forest creatures wearing acorn helmets riding snails in a proud line past a giant child's foot
 ~ acorn helmets and snails glowing in moss
 >3 The Tantrum | assault | No nap. No warning. No more bridge.
@@ -228,14 +228,14 @@ Lunch on the Scaffold: Round End: Heal your Nexus 1 for each ally (up to 5).
 Passed Hand to Hand: When you summon an ally, grant it +1|+0 and your strongest ally +0|+1.
 Everyone Lift: Every 6 parts, recruit 1 costing 2 or less and grant all allies +1|+1.
 Smiths on Every Rung: When you summon a Smith, add 1 part and grant all allies +1|+0 this round.
-The Second Verse: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+1. When an ally strikes the enemy Nexus, add 1 part and grant all allies +1|+0.
+The Second Verse: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+1. When an ally strikes the enemy Nexus, add 1 part and grant all allies +1|+0 this round.
 + Scaffold Gang | unit 4 3|5 [Assemble] | When summoned: Recruit 1 costing 3 or less. Grant your strongest ally +1|+1. | dozens of dusty stonecutters singing on wooden scaffolding around a half-finished giant statue
 ~ hammers striking in time on glowing stone
 >3 Hollow Colossus | landmarks | There is a door in the heel. She did not mention it to the king.
 Secret Stair: Round Start: Grant your strongest ally +2|+1. When an ally dies, add 1 part.
-Candles in the Ribcage: Round End: Heal your strongest ally 3 and your Nexus 1.
+Candles in the Ribcage: Round End: Heal your strongest ally 3 and your Nexus 1. When an ally dies, grant your strongest ally +1|+1.
 Men in the Knee: When a Titan dies, recruit 2 costing 4 or less.
-Hatch in the Heel: Every 4 parts, summon a Stone Colossus.
+Hatch in the Heel: Every 3 parts, summon a Stone Colossus and grant your strongest ally +2|+2.
 Keyholders: When you summon a Smith, grant your strongest ally +1|+1 and SpellShield.
 The Eyes Open From Inside: Round Start: Grant your strongest ally +3|+3. When a Titan strikes the enemy Nexus, summon a Stone Colossus (once a round) and grant all allies +1|+1.
 + Trojan Titan | unit 6 6|6 [Assemble] | Last Breath: Recruit 2 costing 4 or less. | a giant stone statue with soldiers climbing out of a hidden door in its heel at night

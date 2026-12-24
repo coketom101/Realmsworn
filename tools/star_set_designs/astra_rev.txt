@@ -5,7 +5,7 @@ Shared Bread: Round End: Heal your Nexus 1 for each ally (up to 5). Awakening 1.
 Footsore, Still Singing: When you summon an ally, Awakening 1 and grant it +0|+1.
 A Mile of Candles: Every 5th time you summon an ally, grant all allies +2|+2 and Awakening 4.
 Banner-Bearers: When you summon a Herald, grant your weakest ally +2|+2 and Tough.
-The Procession Arrives: Round Start: Recruit 1 costing 2 or less and Awakening 4. When an ally strikes the enemy Nexus, grant all allies +1|+1.
+The Procession Arrives: Round Start: Recruit 1 costing 2 or less and Awakening 4. When an ally strikes the enemy Nexus, grant all allies +1|+1 this round.
 + Torchlit Marcher | unit 3 3|4 | When summoned: Recruit 1 costing 2 or less. | an endless line of robed pilgrims with torches crossing a grey desert under a cracked sky
 ~ a long line of torches flaring one after another
 >3 Seven Seals | spells | He is behind the seventh door. Please stop knocking on the sixth.
@@ -30,12 +30,12 @@ Nothing Left to Hold: Round Start: Grant all allies Elusive this round and +1|+1
 + Drifting Penitent | unit 2 2|3 [Elusive] | Nexus Strike: The costliest card in your hand costs 1 less. | a barefoot robed pilgrim floating above a road littered with dropped armour and coins
 ~ grey ash and dropped coins drifting upward
 >3 The Heap of Crowns | discard | Everyone who came before him left something. He is throwing it at you.
-Clear the Shelf: Round Start: Discard 1 at random and draw 1. When you discard a card, deal 2 to a random enemy.
+Clear the Shelf: Round Start: Discard 1 at random and draw 1. When you discard a card, deal 2 to the strongest enemy and grant all allies +1|+0.
 Someone Else's Coat: When you discard a card, heal your Nexus 2 and grant your weakest ally +1|+1.
-Thrown Sceptre: When you discard a card, grant your champions +1|+1 and deal 1 to the enemy Nexus.
-Pile Grows: Every 5th time you discard a card, deal 3 to all enemies and draw 1.
+Thrown Sceptre: When you discard a card, grant your champions +2|+2 and deal 1 to the enemy Nexus.
+Pile Grows: Every 3rd time you discard a card, recruit 1 costing 4 or less, deal 2 to all enemies and draw 1.
 Relic Bearers: When you summon a Herald, discard 1 at random and draw 1 (once a round). Grant it +2|+1.
-Avalanche of Gold: Round Start: Discard 1 at random and draw 2. When you discard a card, deal 2 to all enemies.
+Avalanche of Gold: Round Start: Discard 1 at random and draw 2. When you discard a card, deal 2 to all enemies and grant all allies +1|+1.
 + Tossed Regalia | spell 2 burst | Discard 1 at random, then draw 2. Deal 2 to a random enemy. | crowns sceptres and golden robes tumbling down a hill in a glittering avalanche
 ~ crowns and sceptres tumbling in a golden avalanche
 
@@ -113,7 +113,7 @@ Nesting Hum: Round End: Heal your Nexus 1 for each ally (up to 4).
 They All Hatch: When you summon an ally with Gestate, grant all allies +1|+1.
 Every Crack at Once: Every 8 gestate, summon 2 Star-Seeds and grant all allies +1|+0.
 Voidborn Wet-Nurses: When you summon a Voidborn, the newest card in your hand gets +2|+2.
-Sky Full of Shells: Round Start: Summon 2 Star-Seeds and grant them +2|+2. When an ally strikes the enemy Nexus, grant all allies +1|+0.
+Sky Full of Shells: Round Start: Summon 2 Star-Seeds and grant them +2|+2. When an ally strikes the enemy Nexus, grant all allies +1|+0 this round.
 + Egg-Cluster Matron | unit 4 3|5 [Gestate] | When summoned: Summon 2 Star-Seeds. | an alien mother creature curled around dozens of glowing translucent star-filled eggs
 ~ glowing eggs cracking open one after another
 >3 Born Hungry | death | The first thing it ate was the shell. The second was the midwife.
@@ -135,16 +135,16 @@ Marble Patience: Round Start: Grant your weakest ally +0|+3 and Tough. When an a
 Fountain Among Statues: Round End: Heal your Nexus 1 for each enemy (up to 4).
 Cold Pedestal: When an ally survives damage, petrify the weakest enemy follower (once a round).
 A Row of Faces: Every 3 statues, grant all allies +1|+2 and Barrier.
-Guardians of the Path: When you summon a Herald, grant all allies +0|+2.
-Gallery Closed: Round Start: Grant all allies +1|+3 and Tough. When an enemy dies, grant your champions +2|+1 and deal 1 to the enemy Nexus.
+Guardians of the Path: When you summon a Herald, grant all allies +1|+2.
+Gallery Closed: Round Start: Grant all allies +2|+3 and Tough. When an enemy dies, grant your champions +2|+1 and deal 1 to the enemy Nexus.
 + Garden Caryatid | unit 4 3|6 [Tough] | Block: Petrify the weakest enemy follower. | a stone caryatid woman holding up a garden arch surrounded by grey ash statues
 ~ grey stone creeping over outstretched hands
 >3 Shatterer of Kings | assault | Turning them to ash was mercy. This part is for him.
 Hammer to Marble: When an ally attacks, grant it +1|+0 and deal 1 to the weakest enemy.
 Grit in the Wine: When an enemy dies, heal your Nexus 2 and refill 1 mana (once a round).
-Kick the Plinth: When an ally attacks, petrify the weakest enemy follower (once a round) and grant all allies +1|+0 this round.
+Kick the Plinth: When an ally attacks, petrify the weakest enemy follower (once a round) and grant all allies +1|+0.
 Rubble Barrage: Every 4 statues, Rally and deal 2 to all enemies.
-Trumpets Too Close: When a Herald attacks, grant it +2|+0 this round and Overwhelm this round.
+Trumpets Too Close: When a Herald attacks, grant it +2|+1 and Overwhelm.
 Kingdom of Dust: Round Start: Petrify the weakest enemy follower and grant all allies +2|+0. When an enemy dies, deal 3 to the enemy Nexus.
 + Statue-Breaker | unit 5 6|4 [Overwhelm] | When I kill a unit, deal 2 to the enemy Nexus. | a winged armoured herald smashing a grey stone king statue with a burning hammer
 ~ a stone king statue exploding into ash
@@ -152,11 +152,11 @@ Kingdom of Dust: Round Start: Petrify the weakest enemy follower and grant all a
 @astra_rev:champ_vaeth
 = doom hour: doom_hour
 >2 Twelve Strokes | landmarks | Every clock he passes stops. Except the big one.
-Mainspring Wound: Round Start: Grant your allies with Doom +1|+1 and advance your landmarks 1.
+Mainspring Wound: Round Start: Grant all allies +1|+1 and advance your landmarks 1.
 Between Tick and Tock: Round Start: Heal your Nexus 1 for every 2 rounds (up to 4) and Foresee 1.
 Pendulum Stroke: Round Start: Deal 1 to the strongest enemy for every 2 rounds (up to 5).
-On the Quarter: Every 4th time an ally with Doom attacks, deal 4 to the enemy Nexus and grant all allies +1|+1.
-Belfry Heralds: When you summon a Herald, grant it Doom and +0|+2.
+On the Quarter: Every 3rd time an ally with Doom attacks, deal 4 to the enemy Nexus and grant all allies +2|+1.
+Belfry Heralds: When you summon a Herald, grant it Doom and +2|+2.
 Midnight Always Comes: Round Start: Grant all allies +1|+1 for every 3 rounds (up to 4). Round End: Deal 3 to all enemies.
 + Belfry of the Twelfth | unit 5 3|7 [Doom, Tough] | Round End: Deal 2 to the enemy Nexus. | a living bell tower giant with a glowing clock face for a chest looming in fog
 ~ a giant clock hand sweeping to twelve
@@ -183,11 +183,11 @@ Full Moon Inside Out: Round Start: Grant all allies +0|+3 and Tough. When you in
 + Mirror-Moon Warden | unit 4 1|8 [Invert] | When I survive damage, I get +2|+0. | a pale knight whose tall shield is a perfect mirror reflecting an upside-down moon
 ~ a silver moon flipping like a coin
 >3 The Room Upside Down | removal | Your giants have very small hearts. She checked by turning them over.
-Pockets Emptied: Round Start: Give the strongest enemy -0|-2. When you invert a unit, deal 1 to the weakest enemy.
+Pockets Emptied: Round Start: Give the strongest enemy -2|-2. When you invert a unit, deal 1 to all enemies.
 Falling Upward: When an enemy dies, draw 1 (once a round) and heal your Nexus 1.
 Floor Becomes Ceiling: When you cast a spell, invert the strongest enemy and deal 1 to it.
-Gravity Apologises: Every 5 inverts, deal 3 to all enemies.
-Stars Dropped From Pockets: When a Voidborn attacks, deal 2 to the strongest enemy.
+Gravity Apologises: Every 3 inverts, deal 3 to all enemies and recruit 1 costing 4 or less.
+Stars Dropped From Pockets: When you summon a Voidborn, grant it +2|+2 and deal 2 to the strongest enemy.
 Everything Lets Go: Round Start: Invert all enemies and give all enemies -1|-1. When an enemy dies, deal 2 to the enemy Nexus.
 + Topple the Horizon | spell 4 fast | Invert an enemy, then deal 3 to it. Draw 1. | a palace hall turned upside down with knights falling towards a starry ceiling
 ~ a hall of pillars rotating upside down

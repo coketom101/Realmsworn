@@ -139,7 +139,7 @@ Windfall Apples: Round End: Heal your Nexus 1 for each ally (up to 5).
 Eleven Kinds: When you summon an ally, grant it +1|+1.
 Row Upon Row: Every 3 grafts, recruit 2 costing 3 or less.
 Treants With Baskets: When you summon a Treant, grant all allies +1|+0 this round and heal your Nexus 1.
-The Twelfth Kind: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+1. When you graft, grant all allies +2|+1.
+The Twelfth Kind: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+1. When you graft, grant all allies +2|+1 this round.
 + Biting Fruit Tree | unit 5 5|5 [] | When summoned: Recruit 1 costing 4 or less. | a tree bearing eleven kinds of fruit and one snapping toothy pear beside a laughing gardener
 ~ fruit and leaves bursting from a branch
 >3 Thorn in the Grain | removal | She prunes. That is what she calls it.
@@ -168,9 +168,9 @@ Even the Ones Who Did Not: Round Start: Raise a ghost and grant all allies +1|+1
 Lance Practice: When an ally attacks, deal 1 to the strongest enemy.
 Loot in the Saddlebags: When an enemy dies, heal your Nexus 1 and draw 1 (once a round).
 Hooves on Shields: When one of your champions attacks, deal 2 to all enemies.
-Gap in the Wall: Every 2 gallops, kill the weakest enemy and grant all allies +1|+0.
+Gap in the Wall: Every 2 gallops, kill the weakest enemy and grant all allies +1|+1.
 Net and Hoof: When you summon a Gladiator, give the strongest enemy -1|-1.
-Where She Is Going: Round Start: Deal 2 to all enemies and grant all allies +1|+0. When an enemy dies, deal 2 to the enemy Nexus.
+Where She Is Going: Round Start: Deal 2 to all enemies and grant all allies +2|+1. When an enemy dies, deal 2 to the enemy Nexus.
 + Line-Breaker Charge | spell 4 slow | Deal 2 to all enemies. Grant your allies +1|+0 this round. | armoured horses smashing through a wall of shields seen from the front rank
 ~ shattering shields under hooves
 
@@ -192,7 +192,7 @@ Round on the House: Round End: Heal your Nexus 1 for each ally (up to 5).
 Pile On: When an ally kills an enemy, grant all allies +1|+1.
 Bigger Poster, Bigger Crew: Every 3 bounties, recruit 2 costing 3 or less.
 Rival Hunters: When you summon a Hunter, grant all allies +1|+0 this round and it Quick Attack this round.
-Nobody Gets a Share: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+1. When an ally kills an enemy, deal 2 to the enemy Nexus and grant all allies +1|+0.
+Nobody Gets a Share: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+1. When an ally kills an enemy, deal 2 to the enemy Nexus and grant all allies +1|+0 this round.
 + Squabbling Bounty Crew | unit 5 4|5 [Challenger] | When summoned: Recruit 2 costing 3 or less. | nine armed bounty hunters arguing over a single tiny tied-up thief on a dock
 ~ nine blades crossing over a coin
 
@@ -258,7 +258,7 @@ Tea Cosies: Round End: Heal your Nexus 1 for each ally (up to 5).
 All the Same Blue: When a Talisman lands on an ally, grant all allies +1|+1.
 Family Portrait: Every 4 threads, recruit 2 costing 2 or less and use a Talisman.
 Knitting Circle: When you summon a Witch, use a Talisman and grant all allies +0|+1.
-Everybody Got Matching: Round Start: Use a Talisman and recruit 1 costing 2 or less. When you summon an ally, grant all allies +1|+1.
+Everybody Got Matching: Round Start: Use a Talisman and recruit 1 costing 2 or less. When you summon an ally, grant all allies +1|+1 this round.
 + Knitting Circle of Hollowfen | unit 4 3|5 [] | When summoned: Recruit 1 costing 3 or less. Use a Talisman. | witches in identical blue jumpers knitting one enormous scarf in a foggy cottage
 ~ blue wool threads weaving into runes
 
@@ -297,12 +297,12 @@ Put the Stone Down: Round Start: Grant all allies +2|+2 and Barrier. When an all
 + Stained-Glass Bastion | unit 5 3|8 [Barrier] | Round Start: Grant your weakest ally Barrier. | a towering guardian made of stained glass panes glowing with sunrise colours
 ~ panes of coloured glass locking together
 >3 Smile in the Shop Window | thievery | You looked in. Something looked out. It is wearing your coat.
-Nose Against the Glass: Round Start: Your weakest ally casts its Reflection. When you play a card, grant a random ally +1|+0.
+Nose Against the Glass: Round Start: Your weakest ally casts its Reflection. When you play a card, grant a random ally +1|+1.
 Polishing Cloth: When you steal a card, heal your Nexus 2.
-Handed Through the Pane: When a reflection shatters, steal a card from the enemy deck (once a round) and grant all allies +1|+0.
+Handed Through the Pane: When a reflection shatters, steal a card from the enemy deck (once a round) and grant all allies +1|+1.
 Shopping Spree: Every 2 shattered reflections, steal a card from the enemy hand and draw 1.
 Mages on Both Sides: When you summon a Mage, steal a card from the enemy deck (once a round). Grant it +1|+1.
-It Is Wearing Your Coat: Round Start: Steal a card from the enemy deck and your strongest ally casts its Reflection. When you steal a card, grant all allies +1|+1 and deal 1 to the enemy Nexus.
+It Is Wearing Your Coat: Round Start: Steal a card from the enemy deck and your strongest ally casts its Reflection. When you steal a card, grant all allies +2|+1 and deal 1 to the enemy Nexus.
 + Window-Shopping Thief | unit 3 3|3 [Reflect] | When summoned: Steal a card from the enemy deck. | a grinning reflection climbing out of a shop window in a stolen coat while its owner gapes
 ~ a hand reaching out of a shop window
 
@@ -338,10 +338,10 @@ She Left It Open: Round Start: Make a Gambit that draws 1 and Stun the strongest
 + Beautifully Laid Trap | spell 4 slow | Stun an enemy. Deal 2 to all enemies. | a smiling commander at a map table while an army walks through a suspiciously open gate
 ~ a pike wall springing out of a hedge
 >3 Officer Material | empower | She promoted the cook. The cook has taken two towns.
-Field Promotion: Round Start: Grant your weakest ally +2|+1.
-Officers' Mess: Round End: Heal all allies 1 and your Nexus 1.
+Field Promotion: Round Start: Grant your weakest ally +3|+2.
+Officers' Mess: Round End: Grant all allies +0|+1 and heal your Nexus 1.
 Cook Takes a Town: When one of your Gambits comes true, grant all allies +1|+1.
-Medals All Round: Every 3 insight, grant all allies +2|+2.
+Medals All Round: Every 2 insight, recruit 1 costing 3 or less and grant all allies +2|+1.
 Second Lieutenants: When you summon a Knight, grant it +1|+1 and your weakest ally +1|+1.
 Two Towns Before Lunch: Round Start: Make a Gambit that draws 1 and grant all allies +2|+1. When an ally strikes the enemy Nexus, grant all allies +1|+1.
 + General Cook | unit 4 4|4 [] | Round Start: Grant your weakest ally +2|+1. | an army cook with a ladle and a general's hat leading a charge out of a kitchen tent
@@ -397,10 +397,10 @@ Very Polite of You: Round Start: Kill the weakest enemy and your strongest ally 
 >2 Slow March | bulwark | One beat. One step. Nobody in the way any more.
 Deep Drum: Round Start: Grant all allies +0|+1. When you play a card on the beat, grant your weakest ally +1|+2.
 Water Between Verses: Round End: Heal all allies 1 and your Nexus 1.
-Shields in Time: When an ally blocks, grant it +1|+1 and deal 1 to the strongest enemy.
-One Step: Every 4 beats, grant all allies +1|+3.
+Shields in Time: When an ally blocks, grant it +2|+2 and deal 2 to the strongest enemy.
+One Step: Every 3 beats, recruit 1 costing 3 or less and grant all allies +1|+2.
 Pit Veterans in Step: When you summon a Gladiator, grant it Tough and +1|+1.
-Nobody in the Way: Round Start: Grant all allies +1|+2 and Tough. When a drumroll sounds, grant all allies +2|+2 and deal 2 to all enemies.
+Nobody in the Way: Round Start: Grant all allies +2|+2 and Tough. When a drumroll sounds, grant all allies +2|+2 and deal 2 to all enemies.
 + Tower-Shield Drummer | unit 4 3|6 [Tough] | Block: Grant your allies +0|+1. | an enormous gladiator beating a tower shield like a drum in a slow marching line
 ~ slow rings pulsing off a struck shield
 >3 The Whole Crowd Stamps | swarm | He started it. He cannot stop it. He would not if he could.
@@ -409,7 +409,7 @@ Oranges for the Crowd: Round End: Heal your Nexus 1 for each ally (up to 5).
 Four Thousand Feet: When you play a card on the beat, grant all allies +1|+0 and your weakest ally +0|+2.
 Down From the Stands: Every 7 beats, recruit 2 costing 2 or less.
 Pit Chorus: When you summon a Gladiator, grant all allies +1|+0 this round and it +0|+1.
-He Would Not If He Could: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+1. When you play a card on the beat, grant all allies +1|+1.
+He Would Not If He Could: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+1. When you play a card on the beat, grant all allies +1|+1 this round.
 + Stamping Stands | unit 5 4|5 [] | When summoned: Recruit 2 costing 3 or less. | an arena crowd pouring over the wall to join the fight still stamping in rhythm
 ~ thousands of feet stamping up red dust
 

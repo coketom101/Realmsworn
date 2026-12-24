@@ -82,7 +82,7 @@ Stirrup Cup: Round End: Heal your Nexus 1 for each ally (up to 5).
 In Full Cry: When you summon an ally, grant it +1|+1.
 Second Horn: Every 3 trophies, summon 2 Hunting Stags and grant all allies +1|+0.
 The Whole County: When you summon a Fiend, grant it +1|+1 and summon a Hunting Stag (once a round).
-Even the Dog Has a Horse: Round Start: Summon 2 Hunting Stags and grant all allies +1|+1. When an enemy dies, grant all allies +1|+0.
+Even the Dog Has a Horse: Round Start: Summon 2 Hunting Stags and grant all allies +1|+1. When an enemy dies, grant all allies +1|+0 this round.
 + Meet at Midnight | spell 4 slow | Summon 2 Hunting Stags. Grant your allies +1|+1. | a wild moonlit hunt of horned riders spectral stags and hounds pouring over a hill
 ~ hunting horns and hooves in moonlight
 
@@ -249,7 +249,7 @@ Marrow for the Small Ones: Round End: Heal your Nexus 1 for each ally (up to 5).
 Inherited Teeth: When you summon an ally, grant it +1|+1.
 And Hungry: Every 4 mutations, summon 2 Broodlings and grant all allies +1|+1.
 Pack Memory: When you summon a Brood, grant all allies +1|+0 this round and it +0|+1.
-Hers Now: Round Start: Summon 2 Broodlings and grant all allies +1|+1. When an ally kills an enemy, grant all allies +1|+0.
+Hers Now: Round Start: Summon 2 Broodlings and grant all allies +1|+1. When an ally kills an enemy, grant all allies +1|+0 this round.
 + Teething Pack | unit 5 4|4 [Fury] | When summoned: Summon 2 Broodlings. | a huge chitin predator mother surrounded by dozens of small snapping hatchlings on a red moon
 ~ rows of small teeth snapping
 >3 The Perfect Organism | giants | It lost a leg on Monday. It has nine now. It counted.

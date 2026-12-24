@@ -12,10 +12,10 @@ Nobody Leaves the Bank: Round Start: Stun the strongest enemy and give all enemi
 ~ pale hands breaking the surface of black water
 >3 Better Than You | empower | She made another you. It has been to the gym.
 Flattering Light: Round Start: Grant all allies +1|+0. When you summon an Ephemeral ally, grant it +2|+1.
-Borrowed Blood: When an ally strikes the enemy Nexus, heal your Nexus 2 and your champions 1.
+Borrowed Blood: When an ally strikes the enemy Nexus, heal your Nexus 2 and grant your champions +1|+1.
 Improved Likeness: When an ally kills an enemy, grant it +1|+1 and grant your champions +1|+1.
-You, But Taller: Every 3 copies, grant all allies +2|+2.
-Vain Sisters: When a Witch attacks, grant it +2|+0 and Overwhelm this round.
+You, But Taller: Every 2 copies, grant all allies +2|+2.
+Vain Sisters: When you summon a Witch, grant it +2|+2 and Overwhelm.
 The Original Retires: Round End: Summon a Distorted copy of the strongest enemy. Round Start: Grant all allies +2|+2 and Quick Attack this round.
 + Flattering Mirror | spell 3 burst | Grant an ally +2|+2 and Quick Attack. Draw 1. | an ornate silver hand mirror in which an old soldier sees a taller stronger golden version of himself
 ~ a silver mirror flashing gold
@@ -46,12 +46,12 @@ Everything the Light Touches: Round Start: Claim the Regalia, refill 1 mana and 
 = harmony: harmonized
 = harmonies: harmonized
 >2 The Sirens' Understudy | lockdown | The song says come closer. The rocks say thank you.
-Humming Nets: Round Start: Give a random enemy -1|-0. When you summon a Pirate, give the weakest enemy -1|-0.
+Humming Nets: Round Start: Give the strongest enemy -2|-0. When you summon a Pirate, grant all allies +1|+0.
 Rum for the Larynx: Round Start: Heal your Nexus 1 for each Pirate (up to 3).
 Irresistible Chorus: When an ally strikes the enemy Nexus, Stun the strongest enemy (once a round).
 Shipwreck Key: Every 2 harmonies, Stun all enemies and deal 2 to all enemies.
-Barnacle Baritones: When you summon a Pirate, grant it +1|+2.
-Everyone Leans Over the Rail: Round Start: Summon a Cabin Tenor and Stun the strongest enemy. When you summon a Pirate, deal 1 to all enemies.
+Barnacle Baritones: When you summon a Pirate, grant it +2|+2.
+Everyone Leans Over the Rail: Round Start: Summon a Cabin Tenor and Stun the strongest enemy. When you summon a Pirate, grant all allies +1|+1 and deal 1 to all enemies.
 + Reef-Side Serenade | spell 4 slow | Stun an enemy. Summon 2 Cabin Tenors. | a pirate singing by lantern on a jagged reef as enchanted ships drift towards the rocks
 ~ sheet music ribbons curling around a wrecked bow
 >3 Grog and Fists | assault | The second verse is mostly punching.
@@ -132,21 +132,21 @@ Retire the Belt: Round Start: Grant your champions +3|+3 and Overwhelm. When one
 @expansion1:champ_hrodna
 = rampage damage: rampage_damage
 >2 Meat for the Pit | death | The bones make a nice floor.
-Thrown In First: Round Start: Deal 1 to all units. When an ally dies, grant your champions +2|+1.
+Thrown In First: Round Start: Deal 1 to all enemies and summon a Broodling. When an ally dies, grant your champions +2|+1.
 Marrow Broth: When a unit dies, heal your Nexus 1.
 Slippery Underfoot: When an ally survives damage, grant it +2|+1.
-Floor of Bones: Every 6 rampage damage, deal 2 to all enemies and grant your champions +2|+2.
+Floor of Bones: Every 5 rampage damage, deal 2 to all enemies, revive 1 and grant your champions +2|+2.
 Old Pit Dogs: When a Gladiator dies, deal 3 to the strongest enemy and grant all allies +1|+0.
-Nobody Climbs Out: Round Start: Deal 2 to all enemies and 1 to all allies. When a unit dies, grant your champions +1|+1 and deal 1 to the enemy Nexus.
+Nobody Climbs Out: Round Start: Deal 2 to all enemies and grant all allies +1|+1. When a unit dies, grant your champions +1|+1 and deal 1 to the enemy Nexus.
 + Pit of No Ladders | spell 4 slow | Deal 2 to all units. Grant your champions +3|+3. | a deep circular arena pit littered with bones seen from above with one huge figure looking up
 ~ bones scattering in arena sand
 >3 The Bigger Rock | equipment | She has tried swords. They keep ending.
-Improvised: Round Start: Grant your strongest ally +2|+1. When an ally attacks, grant it Overwhelm this round.
+Improvised: Round Start: Grant your strongest ally +2|+2. When an ally attacks, grant it Overwhelm this round.
 Knuckle Tape: Round End: Heal your strongest ally 3 and your Nexus 1.
 Through the Gate: When an ally with 5 or more Power attacks, deal 2 to the enemy Nexus.
-Still Holding the Handle: Every 8 rampage damage, grant all allies +2|+2.
+Still Holding the Handle: Every 5 rampage damage, recruit 1 costing 3 or less and grant all allies +2|+1.
 Gladiators' Junkyard: When you summon a Gladiator, grant it +2|+0 and your strongest ally +0|+1.
-That Was the Building: Round Start: Grant all allies +2|+1 and Overwhelm. When an ally with 5 or more Power attacks, deal 2 to all enemies.
+That Was the Building: Round Start: Grant all allies +2|+2 and Overwhelm. When an ally with 5 or more Power attacks, deal 2 to all enemies.
 + Column-Swinging Brute | unit 6 8|5 [Rampage, Overwhelm] | Attack: Deal 1 to all enemies. | a giant gladiatrix swinging a whole marble column like a club through an arena gate
 ~ a marble column swinging through dust
 
@@ -187,10 +187,10 @@ It Is Still Standing: Round Start: Revive 1 and grant all allies +1|+1. When an 
 >3 Parade Rest | bulwark | Not one of them moved. The cannonball went round.
 Polished Buttons: Round Start: Grant all allies +0|+1. When an ally blocks, grant it +1|+1.
 Inspection Passed: Round End: Heal all allies 1. If you have 4 or more allies, draw 1.
-Eyes Front: When an ally survives damage, grant all allies +1|+0 this round and it Tough.
-Drill Square: Every 5 orders, grant all allies +1|+2 and Barrier.
+Eyes Front: When an ally survives damage, grant all allies +1|+0 and it Tough.
+Drill Square: Every 4 orders, recruit 1 costing 3 or less and grant all allies +1|+2 and Barrier.
 Ranks Closed: When you summon a Soldier, grant it Tough and +0|+2.
-The Cannonball Went Round: Round Start: Grant all allies +1|+3 and your champions Barrier. When an ally survives damage, deal 2 to the strongest enemy and 1 to the enemy Nexus.
+The Cannonball Went Round: Round Start: Grant all allies +2|+3 and your champions Barrier. When an ally survives damage, deal 2 to the strongest enemy and 1 to the enemy Nexus.
 + Immaculate Regiment | unit 5 3|7 [Allegiance, Tough] | When summoned: Grant your other allies +0|+2 and Tough. | rows of perfectly still soldiers in gleaming armour as a cannonball flies past
 ~ rows of polished helmets flashing in unison
 

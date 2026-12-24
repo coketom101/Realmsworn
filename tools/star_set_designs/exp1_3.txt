@@ -95,7 +95,7 @@ Soot and Sandwiches: Round End: Heal your Nexus 1 for each ally (up to 5).
 In Tune: When you play a Surged card, grant all allies +1|+1.
 Whole Shift Clocks In: Every 3 surges, recruit 2 costing 2 or less.
 Brass-Buttoned Knights: When you summon a Knight, grant all allies +1|+0 this round and gain 1 spell mana.
-The Engine Is Singing: Round Start: Recruit 1 costing 2 or less and refill 1 mana. When you play a Surged card, grant all allies +2|+1 and deal 1 to all enemies.
+The Engine Is Singing: Round Start: Recruit 1 costing 2 or less and refill 1 mana. When you play a Surged card, grant all allies +2|+1 this round and deal 1 to all enemies.
 + Stokers' Shift | unit 5 4|5 [] | When summoned: Recruit 2 costing 3 or less. | soot-faced stokers singing in harmony while shovelling coal into a glowing engine
 ~ glowing coal and musical steam whistles
 >3 The Spare Boiler | giants | One was enough. He welded on the other one anyway.
@@ -126,7 +126,7 @@ Wagons of Meat: Round End: Heal your Nexus 1 for each ally (up to 5).
 Chanting His Name: When you summon an ally, grant your champions +1|+0 and it +0|+1.
 Whole Towns Convert: Every 3 ruin kills, recruit 2 costing 3 or less.
 Smaller Gods: When you summon a Giant, grant all allies +1|+0 this round and it +1|+1.
-Praise Be to the Foot: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+1. When an enemy dies, grant all allies +1|+0 and deal 1 to the enemy Nexus.
+Praise Be to the Foot: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+1. When an enemy dies, grant all allies +1|+0 this round and deal 1 to the enemy Nexus.
 + Wagon Procession | unit 5 4|5 [] | When summoned: Recruit 2 costing 3 or less. | red-robed worshippers pulling wagons of offerings toward two colossal feet
 ~ red banners waving round a giant footprint
 
@@ -148,7 +148,7 @@ Milk and Biscuits: Round End: Heal your Nexus 1 for each ally (up to 5).
 The Animals Could Talk: When a countdown ends, recruit 1 costing 2 or less and grant all allies +0|+1.
 Another Story, Please: Every 2 finished chronicles, grant all allies +2|+2 and create a random Chronicle.
 Readers on the Rug: When you summon a Mage, grant all allies +1|+0 this round and ripen (once a round).
-Happily Ever After: Round Start: Ripen and recruit 1 costing 2 or less. When a countdown ends, grant all allies +2|+2.
+Happily Ever After: Round Start: Ripen and recruit 1 costing 2 or less. When a countdown ends, grant all allies +2|+2 this round.
 + Storybook Parade | unit 5 4|5 [Ripen] | When summoned: Recruit 2 costing 2 or less. | painted storybook animals in little coats marching out of a giant open book at bedtime
 ~ paper animals leaping from an open book
 
@@ -191,7 +191,7 @@ Borrowed Coat: Round Start: Create a random Veiled card and heal your Nexus 1. W
 Forged Papers: When you steal a card, heal your Nexus 2.
 Underneath Was You: When an ally unveils, steal a card from the enemy deck (once a round) and grant all allies +1|+0.
 Whole Crew of Admirals: Every 2 unveilings, steal a card from the enemy hand and create a random Veiled card.
-Pickpockets on Parade: When you summon a Pirate, it gets Elusive this round and give the strongest enemy -1|-0.
+Pickpockets on Parade: When you summon a Pirate, grant it Elusive and +1|+1.
 Nobody Was Ever Maelis: Round Start: Create a random Veiled card and grant all allies +1|+1. When you steal a card, deal 1 to the enemy Nexus and grant all allies +1|+1.
 + Wallet Behind the Mask | spell 3 fast | Steal a card from the enemy hand. Create a random Veiled card. | a gloved hand lifting an admiral's mask away to reveal a grinning thief holding a purse
 ~ masks peeling away into fog
@@ -202,10 +202,10 @@ Nobody Was Ever Maelis: Round Start: Create a random Veiled card and grant all a
 >2 Mother Bear Rules | bulwark | Do not go near the den. That is the only rule. It is also the last one.
 Den Mouth: Round Start: Grant your weakest ally +0|+3. When an ally blocks, grant it +1|+1.
 Honey on Bread: Round End: Heal all allies 1 and your Nexus 1.
-Hackles Up: When an ally survives damage, grant it +2|+1.
-Sleeping in a Pile: Every 2 wakings, grant all allies +1|+3 and Tough.
-Little Guards: When you summon a Beast, grant your weakest ally +1|+1 and it +0|+1.
-That Was the Only Rule: Round Start: Grant all allies +1|+2 and create a Dozing Fawn. When an ally blocks, deal 3 to the strongest enemy.
+Hackles Up: When an ally survives damage, grant it +2|+2 and deal 1 to the strongest enemy.
+Sleeping in a Pile: Every 2 wakings, recruit 1 costing 3 or less and grant all allies +1|+3.
+Little Guards: When you summon a Beast, grant it +2|+2 and your weakest ally +1|+1.
+That Was the Only Rule: Round Start: Grant all allies +2|+2 and create a Dozing Fawn. When an ally blocks, deal 3 to the strongest enemy.
 + One-Eye-Open Bear | unit 5 4|7 [Tough] | When I survive damage, I get +2|+1. | a huge gentle bear wrapped around a heap of sleeping forest babies with one eye open
 ~ big paws curling round a warm glow
 >3 Wide Awake | assault | They had sugar.
@@ -249,7 +249,7 @@ Fire for Twelve: Round End: Heal your Nexus 1 for each ally (up to 5).
 Howl Passed Along: When you cast a spell, grant all allies +1|+0 and your weakest ally +0|+1.
 Eleventh Wolf: When you cast a spell, recruit 1 costing 2 or less (once a round) and grant all allies +0|+1.
 Kin of the Long Snow: When you summon a Rimeborn, grant all allies +1|+0 this round and it +1|+1.
-He Was Never Alone: Round Start: Call a Spirit and recruit 1 costing 2 or less. When you cast a spell, grant all allies +1|+1 and deal 1 to the enemy Nexus.
+He Was Never Alone: Round Start: Call a Spirit and recruit 1 costing 2 or less. When you cast a spell, grant all allies +1|+1 this round and deal 1 to the enemy Nexus.
 + Prints Beside His | unit 4 3|5 [] | When summoned: Recruit 1 costing 3 or less. Call a Spirit. | a lone wanderer crossing moonlit snow with glowing ghost animals walking beside him
 ~ glowing paw prints crossing snow
 >3 The Bear He Refused | giants | There is a fifth spirit. He said no once. It is still asking.
@@ -271,7 +271,7 @@ Tasting Spoon: When an ally dies, heal your Nexus 2.
 Growing Boys: When you summon an ally, grant it +1|+1.
 Lid Comes Off: Every 7th time you summon an ally, summon 2 Vat Rats and grant all allies +1|+1.
 Lab Assistants, Plural: When you summon an Inventor, recruit 1 costing 2 or less (once a round) and grant all allies +1|+0 this round.
-Serves Everyone: Round Start: Summon 2 Vat Rats and grant all allies +1|+0. When an ally dies, grant all allies +1|+1.
+Serves Everyone: Round Start: Summon 2 Vat Rats and grant all allies +1|+0. When an ally dies, grant all allies +1|+1 this round.
 + Bubbling Batch | spell 5 slow | Summon 2 Vat Rats. Grant your allies +1|+1. | an overflowing glass vat with a dozen cheerful mutant rats climbing down a ladder
 ~ green bubbles bursting into little shapes
 >3 Acid Test | removal | It dissolves anything. They are still looking for the bucket.
@@ -313,8 +313,8 @@ The Swords Are Perfect: Round Start: Create a Fleeting Imre and refill 1 mana. W
 Wet Brush: Round Start: Rewrite a card. When you cast a spell, deal 1 to a random enemy.
 Turpentine Tea: When you Rewrite a card, heal your Nexus 2.
 Painted Out: When you cast a spell, give the strongest enemy -1|-1.
-Black Square: Every 3 rewrites, kill the weakest enemy and draw 1.
-Gallery of Wanted Men: When you summon a Mage, give all enemies -1|-0 and Rewrite a card (once a round).
+Black Square: Every 2 rewrites, kill the weakest enemy and recruit 1 costing 3 or less.
+Gallery of Wanted Men: When you summon a Mage, grant it +2|+2 and Rewrite a card (once a round).
 The Moustache Was Real: Round Start: Rewrite a card and deal 2 to all enemies. When you cast a spell, deal 2 to the strongest enemy and 1 to the enemy Nexus.
 + Painted-Out General | spell 4 fast | Give an enemy -4|-3. Rewrite a card in your hand. | a giggling painter blacking out half a general's portrait while the real general vanishes
 ~ a wide black brushstroke wiping across
@@ -324,7 +324,7 @@ Lunch Painted On: Round End: Heal your Nexus 1 for each ally (up to 5).
 Every Face Different: When you Rewrite a card, grant all allies +1|+1.
 Started on the Wall: Every 4 rewrites, recruit 2 costing 2 or less.
 Painters' Ladder: When you summon a Mage, grant all allies +1|+0 this round and Rewrite a card (once a round).
-Nine Hundred and One: Round Start: Recruit 1 costing 2 or less and Rewrite a card. When you summon an ally, grant all allies +1|+0 and deal 1 to the enemy Nexus.
+Nine Hundred and One: Round Start: Recruit 1 costing 2 or less and Rewrite a card. When you summon an ally, grant all allies +1|+0 this round and deal 1 to the enemy Nexus.
 + Figures From the Fresco | unit 5 4|5 [Rewrite] | When summoned: Recruit 2 costing 2 or less. | painted townsfolk stepping down off a huge fresco still dripping with colour
 ~ painted figures peeling off a wall
 

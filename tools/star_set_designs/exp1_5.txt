@@ -95,7 +95,7 @@ Wake for the Loser: When an ally kills an enemy, heal your Nexus 2.
 All the Corrowmarks: When you summon an ally, grant it +1|+1.
 They Brought Cousins: Every 4 rivals defeated, recruit 2 costing 3 or less.
 Second Sons: When you summon a Knight, grant all allies +1|+0 this round and it Barrier.
-How Did It Start: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+1. When an ally kills an enemy, grant all allies +1|+1.
+How Did It Start: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+1. When an ally kills an enemy, grant all allies +1|+1 this round.
 + Cousins With Axes | unit 5 4|5 [Rivalry] | When summoned: Recruit 2 costing 3 or less. | two huge angry families in matching tartan charging across a bridge at each other
 ~ two clan banners crashing together
 >3 Old Enemies | healing | They fought for forty years. Now they fish on Sundays.
@@ -138,7 +138,7 @@ Turned on Its Side: Round Start: Grant your weakest ally +0|+3 and Oathbound.
 Ale and Splinters: Round End: Heal all allies 1 and your Nexus 1.
 Elbows In: When an ally with Oathbound blocks, grant it +1|+1 and deal 1 to the strongest enemy.
 Twelve Chairs: Every 3 oaths, grant all allies +1|+3 and Tough.
-Knights at Breakfast: When you summon a Knight, grant all allies +0|+1 and it Tough.
+Knights at Breakfast: When you summon a Knight, grant all allies +1|+1 and it Tough.
 Third Cavalry Charge: Round Start: Grant all allies +1|+3 and Oathbound. When an ally survives damage, deal 2 to the enemy Nexus and 1 to a random enemy.
 + Oathsworn Table | unit 5 2|10 [Tough] | Block: Grant your other allies +1|+1. | twelve knights braced behind an overturned giant oak feasting table as cavalry crashes into it
 ~ an oak table splintering lances

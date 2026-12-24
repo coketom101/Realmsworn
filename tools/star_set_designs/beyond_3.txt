@@ -7,7 +7,7 @@ Sweeping the Sand: Round End: Heal your Nexus 1 for each ally (up to 4) and Fore
 All at the Same Time: When you summon an ally, grant all allies +1|+0 this round and it +1|+1.
 The Bell Under the Dune: Every 8 hours, recruit 1 costing 2 or less and grant all allies +1|+1.
 Watchmen in Linen: When you summon a Mummy, grant it Sandglass and +1|+2.
-The Whole Tomb Wakes: Round Start: Recruit 1 costing 3 or less and grant all allies Sandglass. When an ally strikes the enemy Nexus, grant all allies +1|+1.
+The Whole Tomb Wakes: Round Start: Recruit 1 costing 3 or less and grant all allies Sandglass. When an ally strikes the enemy Nexus, grant all allies +1|+1 this round.
 + Tomb of Small Clocks | unit 4 3|5 [Sandglass] | When summoned: Grant your other allies Sandglass and +1|+0. | a tomb chamber full of tiny golden hourglasses all turning over at once around a mummy guard
 ~ dozens of small hourglasses flipping over together
 >3 He Who Outlived the Sun | bulwark | He does not win. He waits until winning has happened.
@@ -277,7 +277,7 @@ Dates in a Silver Bowl: Round End: Heal your Nexus 1 for each ally (up to 5).
 Courtly Manners: When you summon an ally, grant it +1|+1 and heal your weakest ally 1.
 Nobody Dismissed: Every 6 refusals, recruit 1 costing 2 or less and grant all allies +1|+1.
 Ladies in Linen: When you summon a Mummy, grant all allies +1|+0 this round and it +1|+1.
-The Court Sits: Round Start: Recruit 1 costing 2 or less and grant all allies Deathless. When an ally refuses to die, grant all allies +1|+0.
+The Court Sits: Round Start: Recruit 1 costing 2 or less and grant all allies Deathless. When an ally refuses to die, grant all allies +1|+0 this round.
 + Handmaid of the Afterlife | unit 3 3|3 [Embalm, Deathless] | When summoned: Recruit 1 costing 2 or less. | a wrapped handmaiden carrying a golden tray at the head of a line of servants in a torchlit tomb
 ~ golden bandages unrolling into a line of figures
 >3 The Curse on the Door | removal | It said do not open in nine languages. They opened it.
@@ -343,7 +343,7 @@ Leftovers for Everyone: Round End: Heal your Nexus 1 for each ally (up to 4). If
 Fighting Over Scraps: When you summon an ally, grant it +1|+1 and your weakest ally +0|+1.
 Growth Spurt: Every 5 mana eaten, grant all allies +2|+2.
 Cousins From Orbit: When you summon an Alien, grant it Tough and +1|+1.
-Dinner Is You: Round Start: Summon 2 Void Larvae and grant all allies +1|+1. When an ally kills an enemy, grant all allies +1|+0.
+Dinner Is You: Round Start: Summon 2 Void Larvae and grant all allies +1|+1. When an ally kills an enemy, grant all allies +1|+0 this round.
 + Den of Little Mouths | unit 5 4|5 [Hunger] | When summoned: Summon 2 Void Larvae. | a burrow full of tiny round alien pups with glowing eyes and too many teeth around a big sleeping one
 ~ dozens of glowing eyes and small teeth in the dark
 >3 Eat the Rich | thievery | He has tried the menu. Now he would like to try yours.
@@ -431,7 +431,7 @@ Thin Air: Round End: Heal your Nexus 1 for each ally (up to 5).
 Pulled Up Together: When you summon an ally, grant your weakest ally +1|+1 and it +1|+0.
 Starlit Ladder: Every 3 ascensions, recruit 1 costing 2 or less and grant all allies +1|+1.
 Travellers in Light: When you summon an Alien, grant all allies +1|+0 this round and it Elusive this round.
-No One Left Below: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+1. When an ally strikes the enemy Nexus, grant all allies +1|+0.
+No One Left Below: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+1. When an ally strikes the enemy Nexus, grant all allies +1|+0 this round.
 + Lifted Pilgrims | unit 4 3|4 | When summoned: Recruit 2 costing 2 or less. | a glowing starlit being lifting several small travellers by the hand towards a bright constellation
 ~ hands of starlight reaching down
 >3 Falling, on Purpose | removal | A star is most impressive on the way down.
@@ -479,11 +479,11 @@ The Ground Keeps Time: Round Start: Grant all allies 1 Drumbeat and +0|+3. When 
 + Great Taiko Bearer | unit 5 3|8 [Drumbeat, Tough] | Block: Grant all allies +1|+1. | a massive samurai carrying an enormous war drum on his back up a snowy mountain
 ~ slow rings rolling out from a huge drum
 >3 Faster | assault | Your heart is trying to keep up. It should not.
-Double Sticks: When you play a card, grant a random ally 1 Drumbeat and +1|+0.
+Double Sticks: When you play a card, grant a random ally 1 Drumbeat and +1|+1.
 Sweat and Sake: Round Start: Refill 1 mana. When you play the 3rd card of a round, draw 1 (once a round).
 Off the Skin, Off the Rim: When you play the 2nd card of a round, grant all allies +1|+0 and deal 1 to the enemy Nexus.
-No Rest Bar: Every 9 drumbeats, Rally and refill 2 mana.
-Runners With Banners: When you summon a Samurai, grant it 1 Drumbeat and it gets Quick Attack this round.
+No Rest Bar: Every 7 drumbeats, Rally and grant all allies +1|+1.
+Runners With Banners: When you summon a Samurai, grant it 1 Drumbeat, Quick Attack and +1|+1.
 Hands You Cannot See: Round Start: Refill 2 mana and grant all allies 1 Drumbeat. When you play a card, deal 1 to all enemies and grant your champions +1|+0.
 + Blur of Drumsticks | spell 2 burst | Grant your allies 1 Drumbeat. Refill 1 mana. | a drummer's hands and red sticks blurring into dozens above a rattling drumhead
 ~ a blur of red drumsticks and sparks
@@ -520,7 +520,7 @@ Red Bean Rice: Round End: Heal your Nexus 1 for each ally (up to 5).
 Sun Shower: When you summon an ally, grant it +1|+0 and light 1 Foxfire on a random enemy.
 Nine Generations: Every 9 foxfire, recruit 1 costing 2 or less and grant all allies +1|+1.
 Cousins in Kimono: When you summon a Yokai, grant all allies +1|+0 this round and it +0|+2.
-You Are Family Now: Round Start: Summon 2 Fox Kits and grant all allies +1|+1. When an ally strikes the enemy Nexus, grant all allies +1|+0.
+You Are Family Now: Round Start: Summon 2 Fox Kits and grant all allies +1|+1. When an ally strikes the enemy Nexus, grant all allies +1|+0 this round.
 + Bride Under Rain | unit 4 3|4 | When summoned: Summon 2 Fox Kits. | a fox-masked bride leading a lantern procession of foxes in kimono through a sunlit rain
 ~ a row of blue paper lanterns bobbing in rain
 >3 Someone You Trust | thievery | Your captain gave the order. Your captain is asleep in his tent.

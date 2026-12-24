@@ -90,12 +90,12 @@ He Remembers This One: Round Start: Forge your champions 3 and grant them Tough.
 = ingot: ingots
 = ingots: ingots
 >2 Plate Everyone | bulwark | She measured the whole village. Even the goose has a helmet.
-Goose Helmet: Round Start: Grant your weakest ally +1|+3. When you equip an ally, grant it Tough.
+Goose Helmet: Round Start: Grant your weakest ally +2|+3. When you equip an ally, grant it Tough and deal 1 to all enemies.
 Oven Mitts: Round End: Heal all allies 1 and your Nexus 1.
 Rivet Party: When you equip an ally, grant all allies +0|+1 and it +1|+1.
-Village of Steel: Every 3 ingots, grant all allies +1|+3 and Barrier.
+Village of Steel: Every 2 ingots, recruit 1 costing 3 or less and grant all allies +1|+2.
 Smiths in Their Own Work: When you summon a Smith, create an Ingot and grant it +0|+2.
-Nothing Fits Better: Round Start: Create an Ingot and grant all allies +1|+2. When an ally survives damage, deal 2 to the strongest enemy.
+Nothing Fits Better: Round Start: Create an Ingot and grant all allies +2|+2. When an ally survives damage, deal 2 to the strongest enemy.
 + Village Plate | spell 4 slow | Grant your allies +1|+2 and Tough. Create an Ingot. | an entire village including a proud goose wearing gleaming hand-made plate armour
 ~ steel plates clanking into place
 >3 Scrap Thief | thievery | That was their sword. It is a spoon now.
@@ -126,7 +126,7 @@ Gift Shop: Round End: Heal your Nexus 1 for each ally (up to 5).
 Taxidermy With Opinions: When you play a unit, grant all allies +1|+0 this round and it +0|+1.
 After Closing Time: Every 6 different cards, recruit 1 costing 2 or less and grant all allies +1|+1.
 Stagehands of History: When you summon an Inventor, recruit 1 costing 2 or less (once a round).
-The Whole Museum Walked Out: Round Start: Conjure a unit costing 3 or less and recruit 1 costing 2 or less. When you summon an ally, grant all allies +1|+1.
+The Whole Museum Walked Out: Round Start: Conjure a unit costing 3 or less and recruit 1 costing 2 or less. When you summon an ally, grant all allies +1|+1 this round.
 + Waving Mammoth | unit 5 4|6 [Exhibit] | When summoned: Recruit 1 costing 3 or less. | a museum mammoth skeleton waving its trunk at a delighted child in moonlit galleries
 ~ museum statues stepping off their stands
 
@@ -139,7 +139,7 @@ Oil Can Lunch: Round End: Heal your Nexus 1 for each ally (up to 5).
 Same But More: When you summon an ally, grant all allies +0|+1 and it +1|+0.
 Night Shift Robots: Every 6 iterations, recruit 2 costing 2 or less.
 Interns With Wrenches: When you summon an Inventor, Iterate.
-Version Forty: Round Start: Recruit 1 costing 2 or less and Iterate. When an ally strikes the enemy Nexus, grant all allies +1|+1.
+Version Forty: Round Start: Recruit 1 costing 2 or less and Iterate. When an ally strikes the enemy Nexus, grant all allies +1|+1 this round.
 + Conveyor Crew | unit 4 3|4 [Prototype] | When summoned: Recruit 1 costing 3 or less. | rows of small brass robots marching off a conveyor belt under a chalkboard full of sketches
 ~ brass robots rolling off a conveyor belt
 >3 Recalled for Safety | removal | It worked perfectly. That was the problem.
@@ -200,10 +200,10 @@ Field of Tall Things: Round Start: Gain 2 spell mana and grant all allies +1|+0 
 = celestial: celestials
 = celestials: celestials
 >2 Falling Stars | removal | Make a wish. Then make some distance.
-Loose Stitching: Round Start: Deal 1 to a random enemy. When you play a Celestial, deal 3 to the strongest enemy.
+Loose Stitching: Round Start: Deal 2 to the strongest enemy. When you play a Celestial, grant it +2|+2 and deal 3 to the strongest enemy.
 Night Air: When you play a card that costs 5 or more, heal your Nexus 3.
-Crater Lake: When you summon a Celestial, deal 1 to all enemies.
-Thursday, Mostly Meteors: Every 3 celestials, deal 4 to all enemies.
+Crater Lake: When you summon a Celestial, grant all allies +1|+1 and deal 1 to all enemies.
+Thursday, Mostly Meteors: Every 2 celestials, deal 3 to all enemies and recruit 1 costing 3 or less.
 Telescope Crew: When you summon a Mage, deal 2 to the weakest enemy and conjure a Celestial (once a round).
 The Sky Is Mostly Ammunition: Round Start: Conjure a Celestial and deal 2 to all enemies. When you play a Celestial, deal 3 to the enemy Nexus.
 + Wish Upon Impact | spell 6 slow | Deal 4 to all enemies. Conjure a Celestial. | a beautiful shooting star seen from the crater rim moments before a second one lands
@@ -212,8 +212,8 @@ The Sky Is Mostly Ammunition: Round Start: Conjure a Celestial and deal 2 to all
 Paper Stars: Round Start: Gain 1 spell mana. When you play a unit, the costliest card in your hand costs 1 less.
 Cocoa on the Roof: Round End: Heal your Nexus 2. If you have 5 or more cards in hand, refill 1 mana.
 Join the Dots: When you play a Celestial, draw 1 (once a round). When you play a Celestial, refill 1 mana.
-New Constellation: Every 3 celestials, draw 2 and grant all allies +2|+1.
-Night School: When you summon a Mage, the units in your hand get +1|+1.
+New Constellation: Every 2 celestials, draw 1 and grant all allies +2|+1.
+Night School: When you summon a Mage, grant it +1|+2 and the units in your hand get +1|+1.
 There Was Room for One More: Round Start: Conjure a Celestial and refill 2 mana. When you play a Celestial, grant all allies +2|+2.
 + Star-Chart Maker | unit 3 2|4 [Constellate] | When summoned: Conjure a Celestial. | a girl on a rooftop drawing glowing lines between stars with a cup of cocoa beside her
 ~ glowing lines joining stars
@@ -253,12 +253,12 @@ Every Ring a Winter: Round Start: Revive 1 and grant all allies +1|+1. When an a
 + Fallen Giant, New Green | unit 6 5|5 [] | Last Breath: Recruit 2 costing 4 or less. | a fallen moss-covered tree giant with bright saplings sprouting along its back
 ~ golden leaves rotting into new shoots
 >3 The Walking Forest | assault | It was behind them on Tuesday. It is beside them now.
-Roots Come Loose: When an ally attacks, grant it +1|+1.
+Roots Come Loose: When an ally attacks, grant it +2|+1.
 Rain on the March: When an ally strikes the enemy Nexus, heal your Nexus 2.
 Branches at the Window: When an ally that costs 5 or more attacks, deal 2 to all enemies.
-Tree Line Moves Up: Every 3 gems, Rally and grant all allies +2|+1.
-Marching Oaks: When you summon a Treant, it gets Quick Attack this round and +1|+1.
-They Are Inside the Walls: Round Start: Grant all allies +2|+2 and Overwhelm this round. When an ally attacks, deal 1 to the enemy Nexus and 1 to a random enemy.
+Tree Line Moves Up: Every 2 gems, Rally and grant all allies +2|+1.
+Marching Oaks: When you summon a Treant, grant it Quick Attack and +2|+1.
+They Are Inside the Walls: Round Start: Grant all allies +2|+2 and Overwhelm. When an ally attacks, deal 1 to the enemy Nexus and 1 to a random enemy.
 + Vanguard Oak | unit 5 5|6 [Overwhelm] | Attack: Grant your other allies +1|+0. | an enormous oak striding over a castle wall at dawn with a forest marching behind
 ~ roots tearing out of soil in stride
 
@@ -323,8 +323,8 @@ Neat White Lines: Round Start: Grant your weakest ally +0|+2 and advance your ne
 Lavender and Bones: Round End: Heal your Nexus 2 and all allies 1.
 Gate That Whispers: When an ally blocks, grant it +1|+1 and advance your nearest landmark 1 (once a round).
 Garden in Full Bloom: Every 4 rite steps, grant all allies +2|+2 and draw 1.
-Gardeners After Dark: When you summon a Witch, grant all allies +0|+1 and create a Black Candle (once a round).
-What Is Buried Stays Polite: Round Start: Advance your landmarks 1 and grant all allies +1|+2. When a countdown ends, deal 3 to all enemies and the enemy Nexus.
+Gardeners After Dark: When you summon a Witch, grant all allies +1|+1 and create a Black Candle (once a round).
+What Is Buried Stays Polite: Round Start: Advance your landmarks 1 and grant all allies +2|+2. When a countdown ends, deal 3 to all enemies and the enemy Nexus.
 + Salt-Circle Keeper | unit 4 3|6 [Rite] | Block: Advance your landmarks 1. | an old witch raking salt into perfect circles in a moonlit garden of whispering statues
 ~ white salt lines glowing in moonlight
 
@@ -346,7 +346,7 @@ Blotting Paper: When an ally dies, heal your Nexus 1 and add 1 ink.
 It Has Read the Files: When you cast a spell, summon a Broodling (once a round) and grant all allies +0|+1.
 Spill Spreads: Every 8 ink written, summon 2 Broodlings and grant all allies +2|+1.
 Clerks of the Lower Desk: When you summon a Mage, grant all allies +1|+0 this round and add 1 ink.
-It Introduced Itself: Round Start: Summon 2 Broodlings and grant all allies +1|+1. When you cast a spell, grant all allies +1|+0 and deal 1 to the enemy Nexus.
+It Introduced Itself: Round Start: Summon 2 Broodlings and grant all allies +1|+1. When you cast a spell, grant all allies +1|+0 this round and deal 1 to the enemy Nexus.
 + Ink Golem | unit 5 4|5 [Redact] | When you cast a spell, I get +1|+1. | a hulking golem of living black ink reaching out of an overturned inkwell on a clerk's desk
 ~ living ink splashing into clawed shapes
 
@@ -425,7 +425,7 @@ Soup in the Great Hall: Round End: Heal your Nexus 1 for each ally (up to 5).
 Room at the Table: When you summon an ally, grant it +1|+1 and heal your Nexus 1.
 Another Floor Added: Every 4 nexus blows, recruit 2 costing 2 or less and your Nexus gets +1 Power.
 Stone Lodgers: When you summon a Construct, grant all allies +0|+2.
-The Whole Valley Moved In: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+1. When your Nexus strikes a unit, grant all allies +1|+1.
+The Whole Valley Moved In: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+1. When your Nexus strikes a unit, grant all allies +1|+1 this round.
 + Refugees at the Gate | unit 5 3|6 [] | When summoned: Recruit 2 costing 3 or less. Heal your Nexus 2. | a long lantern-lit line of families entering the warm gate of a living stone castle in the snow
 ~ a castle gate opening with warm light
 >3 The Marching Castle | assault | They were ready for a siege. They were not ready for it to come to them.
@@ -445,7 +445,7 @@ We Brought the Walls: Round Start: Your Nexus gets +1 Power and your Nexus strik
 Bubbles: Game Start: Set a Leech Pit. When an enemy dies, grant your champions +1|+1.
 Turf on the Fire: When a unit dies, heal your Nexus 1.
 Hands in the Mud: When a snare springs, revive 1 (once a round) and grant all allies +1|+0.
-Attendance: Every 3 snares sprung, raise 2 ghosts and grant all allies +1|+1.
+Attendance: Every 2 snares sprung, raise 2 ghosts and grant all allies +1|+1.
 Bog Aunts: When you summon a Witch, set a Leech Pit (once a round) and grant it +1|+1.
 Present, Present, Present: Round Start: Set a Leech Pit and revive 1. When an ally dies, deal 2 to the strongest enemy and 1 to the enemy Nexus.
 + Roll Call of the Bog | spell 5 slow | Revive 2. Set a Leech Pit. | pale lantern-eyed figures raising their hands from a moonlit bog as a witch reads from a list
@@ -478,7 +478,7 @@ Tea on the Steps: Round End: Heal your Nexus 1 for each ally (up to 5).
 Carried Far: When a chime rings, grant your weakest ally +1|+2.
 Ten Thousand: Every 6 chimes rung, recruit 1 costing 2 or less and grant all allies +1|+1.
 Novices on the Ridge: When you summon a Monk, grant all allies +1|+0 this round and ring a Chime (once a round).
-The Mountain Answered: Round Start: Ring a Chime and recruit 1 costing 2 or less. When a chime rings, grant all allies +1|+1.
+The Mountain Answered: Round Start: Ring a Chime and recruit 1 costing 2 or less. When a chime rings, grant all allies +1|+1 this round.
 + Prayer-Flag Pilgrims | unit 4 3|4 [Resonant] | When summoned: Recruit 1 costing 3 or less. Ring a Chime. | cheerful pilgrims stringing thousands of bright paper prayer flags between mountain peaks
 ~ bright paper flags streaming in wind
 
@@ -500,7 +500,7 @@ Sunday Lunch: Round End: Heal your Nexus 1 for each ally (up to 5).
 Welcome to the Family: When you summon an ally, grant it +1|+1 and put 1 gold in your purse.
 Second Cousins: Every 3 bribes, recruit 1 costing 2 or less and grant all allies +1|+1.
 Uncles at the Dock: When you summon a Pirate, grant all allies +1|+0 this round and put 2 gold in your purse.
-The Whole Town Stands Up: Round Start: Recruit 1 costing 2 or less and put 4 gold in your purse. When you pay a Bribe, grant all allies +2|+2.
+The Whole Town Stands Up: Round Start: Recruit 1 costing 2 or less and put 4 gold in your purse. When you pay a Bribe, grant all allies +2|+2 this round.
 + Cousins From Everywhere | unit 5 4|5 [] | When summoned: Recruit 2 costing 3 or less. | a long candlelit dinner table where every guest has the same crooked smile
 ~ wine glasses raised in candlelight
 
@@ -539,12 +539,12 @@ The Whole Deck Is Aces: Round Start: Steal a card from the enemy deck and the ca
 + Ace From Nowhere | spell 2 fast | Deal 2 to an enemy. Steal a card from the enemy deck. | a grinning duellist fanning out a hand of razor-edged cards with a fifth ace glinting
 ~ razor-edged cards fanning out
 >3 Death by a Thousand Cuts | assault | None of them hurt. He is very sorry about the total.
-Paper Cut: When you play a card, deal 1 to a random enemy.
+Paper Cut: When you play a card, deal 1 to a random enemy and grant your weakest ally +1|+1.
 Sticking Plaster: When an enemy dies, heal your Nexus 1 and your champions 2.
 Nine Hundred to Go: When an ally attacks, grant it +1|+0 this round and deal 1 to the strongest enemy.
-And the Total Is: Every 4 edge plays, deal 2 to all enemies and Rally.
+And the Total Is: Every 3 edge plays, deal 2 to all enemies, grant all allies +1|+1 and Rally.
 Knife Jugglers: When a Gladiator attacks, deal 1 to all enemies.
-Very Sorry: Round Start: Grant all allies +1|+1 and Quick Attack this round. When you play a card, deal 1 to all enemies.
+Very Sorry: Round Start: Grant all allies +2|+1 and Quick Attack. When you play a card, deal 1 to all enemies.
 + Knife Rain | spell 4 slow | Deal 1 to all enemies. Deal 1 to all enemies. Draw 1. | hundreds of thin throwing knives falling like rain over an arena as a man takes a bow
 ~ thin knives falling like rain
 

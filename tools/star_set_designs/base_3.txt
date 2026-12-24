@@ -30,10 +30,10 @@ A Town in Armour: Round Start: Forge all allies 1. If you have 5 or more allies,
 ~ a burst of orange sparks and small ringing hammers
 >3 One Perfect Blade | equipment | A lifetime of work, folded into a single edge.
 Fold the Steel: Round Start: Forge your strongest ally 2 and it strikes the weakest enemy.
-Quench: When you equip an ally, heal it 3 and grant it Barrier this round.
-Ten Thousand Folds: Every 5 forges, grant your strongest ally Double Attack this round and +2|+2.
+Quench: When you equip an ally, heal it 3 and grant it +1|+1 and Barrier this round.
+Ten Thousand Folds: Every 4 forges, grant your strongest ally Double Attack and +2|+2.
 Edge Test: When an equipped ally attacks, deal damage equal to its Power to the weakest enemy (once a round). Round End: Forge your equipped allies 1.
-Signature in the Tang: When you Forge an ally, grant your champions +1|+1.
+Signature in the Tang: When you Forge an ally, grant all allies +1|+0.
 Her Name on the Blade: Round Start: Grant your equipped allies +2|+2 and Quick Attack this round. When an equipped ally kills an enemy, deal 3 to the enemy Nexus.
 + Folded-Steel Duelist | unit 4 4|4 [Quick Attack] | Attack: Forge me 2. | a duelist holding a long blade with flowing watered steel patterns glowing faintly orange
 ~ a single white-hot sword edge flashing through sparks
@@ -89,12 +89,12 @@ No Dawn for Them: Round Start: Frostbite 2 random enemies and deal 2 to each Fro
 + Gate-Ice Warden | unit 4 3|6 [Tough] | When summoned: Frostbite the strongest enemy. Block: Frostbite a random enemy. | a warden in frost-crusted plate standing in a gateway sealed by blue ice
 ~ a wall of blue ice shards rising with frozen breath
 >3 The Dead Who Stayed | death | She never relieved the first watch. They never asked.
-Unrelieved: When an ally dies, grant your strongest ally +1|+2. Round Start: Grant your weakest ally Deathless.
+Unrelieved: When an ally dies, grant all allies +1|+1. Round Start: Grant your weakest ally Deathless.
 Names on the Wall: When an ally dies, heal your Nexus 2 and draw 1 (once a round).
 Old Orders: Every 2nd time an ally dies, revive an ally.
 Gloomlight Patrol: Round Start: Give your champions Deathless. When an ally refuses to die, deal 3 to the strongest enemy.
-Frozen Salute: When you summon a Rimeborn, grant it Tough and +1|+1.
-Watch Without End: Round End: Revive an ally. When an ally blocks, deal 1 to the enemy Nexus for every 2 dead allies (up to 4).
+Frozen Salute: When you summon a Rimeborn, grant it Tough and +2|+2.
+Watch Without End: Round End: Revive an ally. Round Start: Grant all allies +1|+2 and deal 1 to the enemy Nexus for every 2 dead allies (up to 4).
 + Sentinel of the First Watch | unit 5 4|6 [Deathless] | When an ally dies, I get +1|+1. | a spectral frozen soldier still holding a rusted halberd on snowy ramparts
 ~ pale blue spectral soldiers saluting in swirling snow
 
@@ -129,23 +129,23 @@ Too Big for the Gate: When an ally with 5 or more Power attacks, deal 2 to all e
 + Heap Golem | unit 6 6|6 [Overwhelm] | When you discard a card, I get +1|+1. | a lumbering golem built from scrap plates, gears and a glowing boiler
 ~ flying gears and rusted plates slamming together with steam
 >3 Fire Sale | removal | Everything must go. Mostly through a window.
-Loose Fuse: When you discard a card, deal 2 to a random enemy. Round Start: Create a Fleeting Spark.
+Loose Fuse: When you discard a card, deal 2 to a random enemy and grant your strongest ally +1|+1. Round Start: Create a Fleeting Spark.
 Refund: When an enemy dies, refill 1 mana and draw 1 (once a round).
 Junk Barrage: When you discard a card, deal damage equal to its cost to the strongest enemy.
-Clearance: Every 4 discards, deal 3 to all enemies and create a Spark.
-Two for the Price of None: When you cast a spell, discard 1 (once a round) and deal 1 to the enemy Nexus.
-Everything Explodes: Round Start: Discard 1 at random and draw 2. When you discard a card, deal 1 to all enemies and 1 to the enemy Nexus.
+Clearance: Every 3 discards, recruit 1 costing 3 or less, deal 2 to all enemies and create a Spark.
+Two for the Price of None: When you cast a spell, discard 1 (once a round) and grant all allies +1|+0.
+Everything Explodes: Round Start: Discard 1 at random and draw 2. When you discard a card, deal 1 to all enemies and grant all allies +1|+1.
 + Shelf-Clearer | spell 2 fast | Discard 1. Deal 4 to an enemy and 1 to all enemies. | a scrap cannon firing kettles, gears and burning junk across a workshop
 ~ an exploding pile of junk with sparks and springs flying
 
 @base:champ_oren
 >2 The Stag Mask | assault | Antlers down. The forest only knows one direction.
-Lowered Antlers: Round Start: Grant your strongest ally Overwhelm and +2|+0 this round. When an ally attacks, grant it +1|+0.
+Lowered Antlers: Round Start: Grant your strongest ally Overwhelm and +2|+1. When an ally attacks, grant it +1|+0.
 Thicket Trail: Round Start: If you attacked this round, refill 1 mana. When an ally attacks, heal your Nexus 1.
 Trampled Fern: When an ally attacks, deal 1 to the weakest enemy. Every 5th time an ally attacks, Rally.
-Rut Season: When one of your champions attacks, grant your Beasts +1|+1 and Overwhelm this round.
+Rut Season: When one of your champions attacks, grant all allies +1|+1 and your Beasts Overwhelm.
 Hooves Behind Him: When a Beast attacks, grant it +2|+0 this round and add 1 mask worn.
-King of the Antlered Wood: Round Start: Grant all allies +1|+0 for every 2 masks worn (up to 4) and Overwhelm. When an ally attacks, deal 2 to the enemy Nexus.
+King of the Antlered Wood: Round Start: Grant all allies +1|+1 for every 2 masks worn (up to 4) and Overwhelm. When an ally attacks, deal 2 to the enemy Nexus.
 = mask worn: masks_worn
 = masks worn: masks_worn
 + Antler-Crowned Charger | unit 4 5|3 [Overwhelm] | Attack: Other allies get +1|+0 this round. | a great stag with glowing carved wooden antlers charging through dark ferns

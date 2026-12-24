@@ -21,21 +21,21 @@ The Crown Bleeds Last: Round Start: Grant your champions Deathless and give all 
 
 @base:champ_orla
 >2 The Hollow Hammer | bulwark | Plate every ally in heavy armor and let the enemy break on it.
-Shieldwright: When you equip an ally, grant it +0|+4 and Barrier this round.
+Shieldwright: Round Start: Forge your strongest ally 1. When you equip an ally, grant it +1|+4 and Barrier this round.
 Warm Iron: Round End: Heal all allies 2 and grant your equipped allies +0|+1.
 Anvil Stance: When an ally blocks, grant it +2|+2. If it is equipped, deal 2 to all enemies.
-Plate upon Plate: When you equip an ally, grant it Formidable. Every 4th time you equip an ally, grant all allies +0|+3.
-Wardens' Watch: Round Start: Your equipped allies get Tough and Barrier this round.
-The Walking Fortress: Round Start: Grant your equipped allies +0|+4 and Titanic. When an equipped ally blocks, Stun the strongest enemy (once a round).
+Plate upon Plate: When you equip an ally, grant it Formidable. Every 2nd time you equip an ally, grant all allies +1|+3.
+Wardens' Watch: Round Start: Grant your equipped allies Tough and +1|+1, and they get Barrier this round.
+The Walking Fortress: Round Start: Grant all allies +1|+3 and your equipped allies Titanic. When an ally blocks, Stun the strongest enemy (once a round).
 + Bulwark Smith | unit 4 3|7 [Tough] | When summoned: Create an Oathbound Plate. Block: I get +0|+2. | a broad smith crouched behind a glowing half-forged tower shield
 ~ a heavy glowing shield slamming down and throwing forge sparks
 >3 Cinder and Song | assault | Light blades, first strikes and a forge that never stops for breath.
-Quick Temper: Round Start: Grant your strongest ally +2|+1 and Quick Attack this round. When you equip an ally, grant it Impact.
+Quick Temper: Round Start: Forge your strongest ally 1 and grant it Quick Attack this round. When you equip an ally, grant it +1|+1 and Impact.
 Hand-off: When an equipped ally attacks, grant it +2|+0 and give it 2 Ember.
 Blade Relay: When an equipped ally strikes the enemy Nexus, create an Iron Edge in hand (once a round) and deal 2 to the weakest enemy.
-Hot Off the Anvil: When you equip an ally, deal 2 to a random enemy. Every 3rd time you equip an ally, Rally.
-Ring of Blows: When an equipped ally kills a unit, grant all your equipped allies +1|+1.
-Song of a Hundred Edges: Round Start: If you have 2 or more equipped allies, grant them Double Attack this round. When an equipped ally attacks, deal 1 to all enemies.
+Hot Off the Anvil: When you equip an ally, deal 2 to a random enemy. Every 2nd time you equip an ally, Rally and grant all allies +1|+1.
+Ring of Blows: When an equipped ally kills a unit, grant all allies +1|+1.
+Song of a Hundred Edges: Round Start: Grant all allies +1|+1 and your equipped allies Double Attack this round. When an equipped ally attacks, deal 1 to all enemies.
 + Emberdance Fencer | unit 3 4|3 [Quick Attack] | When you equip an ally, I get +1|+0 and Scout this round. | a swift fencer trailing sparks from two glowing orange blades
 ~ crossed blades of orange sparks sweeping in a fast arc
 
@@ -53,8 +53,8 @@ Lord of the Kennels: Round Start: Grant all allies +1|+1. If you have 5 or more 
 Spotlight: Round Start: Grant your champions +3|+2. If you have exactly 1 ally, grant them +2|+2.
 Wave to the Crowd: When a champion kills a unit, heal your Nexus 3 and draw 1 (once a round).
 Signature Finish: When a champion attacks, grant it +2|+0 and Rampage this round.
-Bow Twice: Every 2nd time a champion kills a unit, heal your champions fully and Rally.
-House Favorite: Round Start: Your champions get SpellShield and Barrier this round.
+Bow Twice: Every 2nd time a champion kills a unit, heal your champions fully and Rally. Round Start: Grant your champions Quick Attack.
+House Favorite: Round Start: Grant your champions SpellShield and +2|+2, and they get Barrier this round.
 Name on Every Wall: When a champion strikes the enemy Nexus, deal 4 to all enemies. Round End: Grant your champions +1|+1 for every 2 kills (up to 6).
 + Pit Announcer | unit 3 2|4 | Round Start: Grant your strongest ally +2|+1. | a flamboyant arena announcer with a brass speaking horn under spotlights
 ~ golden arena spotlight beams crossing over scattered red rose petals
@@ -64,8 +64,8 @@ Name on Every Wall: When a champion strikes the enemy Nexus, deal 4 to all enemi
 Seeds of Ice: Game Start: Create a Frost Obelisk in hand. Round Start: Advance your landmarks 1 and heal your Nexus 1.
 Ice Gardener: When you play a landmark, draw 1 (once a round) and heal your Nexus 2.
 Thaw Bloom: When an allied countdown ends, grant all allies +2|+2.
-Hall of Mirrors: Every 3rd time an allied countdown ends, summon a Rimebound Colossus. Round End: Heal your Nexus 1 for each landmark.
-Rooted Cold: Round Start: If you have a landmark, grant your champions +1|+2 and Barrier this round.
+Hall of Mirrors: Every 2nd time an allied countdown ends, summon a Rimebound Colossus. Round End: Heal your Nexus 1 for each landmark.
+Rooted Cold: Round Start: If you have a landmark, grant all allies +1|+2 and your champions Barrier this round.
 The Garden Wakes: When an allied countdown ends, summon a Rimebound Colossus and advance your landmarks 1 (twice a round). Round Start: Grant your strongest ally Overwhelm.
 + Frostwork Gardener | unit 3 2|5 | Round Start: Advance your landmarks 1. When a countdown ends, I get +2|+1. | a robed gardener pruning a rosebush made of clear blue ice
 ~ blue ice crystals blooming outward like a frozen flower
@@ -90,11 +90,11 @@ March of the Tin Legion: Round Start: If you have 4 or more Constructs, Rally. W
 + Clockwork Drummer | unit 3 3|3 | When you cast a spell, grant your Constructs +1|+0. | a brass toy drummer boy with a turning key in its back
 ~ spinning brass gears and tiny marching toy soldier silhouettes
 >3 The Long Fuse | landmarks | Bury ticking shards everywhere and set them all off at once.
-Set the Hour: Game Start: Create a Ticking Shard in hand. When an allied countdown ends, deal 2 to all enemies.
+Set the Hour: Round Start: Create a Ticking Shard. When an allied countdown ends, deal 2 to all enemies.
 Borrowed Seconds: Round End: Advance your landmarks 1 and gain 1 spell mana.
 Second Hand: When you cast a spell, advance your nearest landmark 1 and grant your champions +1|+0.
-Wheels within Wheels: Every 2nd time an allied countdown ends, refill 2 mana and deal 3 to the enemy Nexus.
-Full Tension: Round Start: Grant your champions +1|+1 for each landmark.
+Wheels within Wheels: Every 2nd time an allied countdown ends, summon 2 Lab Drones, refill 2 mana and deal 3 to the enemy Nexus.
+Full Tension: Round Start: Grant all allies +1|+1 for each landmark (up to 3).
 Midnight: When an allied countdown ends, deal 3 to the strongest enemy and 3 to the enemy Nexus. Every 6th time you cast a spell, summon 3 Ticking Shards.
 + Shardwinder | unit 4 3|5 | Round Start: Create a Ticking Shard. When a countdown ends, I get +1|+1. | a goggled tinkerer winding a glowing glass shard with a brass key
 ~ a cracked clock face bursting with green ticking light
@@ -195,7 +195,7 @@ Marsh Milk: When a Morsel dies, add 1 Morsels eaten and heal your Nexus 1.
 Little Teeth: When you summon a Morsel, grant it +2|+1 and Fearsome.
 Bursting Bellies: When a Morsel dies, deal 1 to all enemies. Every 5th time a Morsel dies, summon 3 Morsels.
 Mother's Warmth: Round End: Grant your Morsels +1|+2.
-Ten Thousand Mouths: Round Start: Grant all allies +1|+1 for every 2 allies. When a Morsel attacks, grant it Impact and Lifesteal.
+Ten Thousand Mouths: Round Start: Grant all allies +1|+1 this round for every 2 allies. When a Morsel attacks, grant it Impact and Lifesteal.
 + Marsh Broodmother | unit 5 4|6 | When I survive damage, summon a Morsel. Round Start: Summon a Morsel. | a bloated swamp toad matriarch with glowing egg sacs on her back
 ~ dozens of tiny glowing swamp eyes and little teeth swirling
 
@@ -235,7 +235,7 @@ Recovered Parts: When a Construct dies, refill 1 mana and heal your Nexus 1.
 Hive Firmware: When you summon a Construct, grant all allies +1|+0.
 Runaway Growth: Every 7 Assimilated, summon 2 Lab Drones and grant your Constructs +1|+2.
 Shared Nervous System: Round Start: Your Constructs share their keywords and they get +1|+1.
-Grey Tide: Round Start: Grant your Constructs +1|+1 for every 2 Constructs. When a Construct dies, deal 2 to all enemies.
+Grey Tide: Round Start: Grant your Constructs +1|+1 this round for every 2 Constructs. When a Construct dies, deal 2 to all enemies.
 + Replicator Vat | unit 4 2|6 | Round End: Summon a Lab Drone. | a wheeled brass vat machine printing small metal drones
 ~ a honeycomb of green glowing cells dividing rapidly
 
@@ -244,9 +244,9 @@ Grey Tide: Round Start: Grant your Constructs +1|+1 for every 2 Constructs. When
 First to Swing: When an ally attacks, grant it +2|+0. When a champion attacks, add 1 Rage.
 Taste of Iron: When a champion kills a unit, heal it fully and add 1 Rage.
 See Red: Round Start: If your Nexus is at half Health or less, grant all allies +2|+0; grant your champions +2|+1.
-Cannot Be Called Back: Every 4 Rage, Rally. When an ally attacks, deal 1 to all enemies.
+Cannot Be Called Back: Every 3 Rage, Rally. When an ally attacks, deal 1 to all enemies.
 Warband Howl: When a Bloodsworn ally attacks, grant it Impact and +1|+1.
-Slaughter Song: Round Start: Your champions get Double Attack this round. Every 7 Rage, deal 4 to all enemies and 4 to the enemy Nexus.
+Slaughter Song: Round Start: Grant all allies +1|+1 and your champions Double Attack this round. Every 5 Rage, deal 4 to all enemies and 4 to the enemy Nexus.
 + Skullsplitter Vahn | unit 4 6|3 [Overwhelm] | Attack: Deal 1 to all allies and add 1 Rage. | a howling axe-wielder covered in red war paint leaping forward
 ~ a spray of red mist torn by two axe slashes
 >3 The Blood Price | healing | Every wound he takes is a drink for the next one.

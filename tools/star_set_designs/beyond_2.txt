@@ -107,7 +107,7 @@ Boarding House: Round End: Heal your Nexus 1 for each ally (up to 5).
 Pan and Shovel: Every 3 nuggets, recruit 1 costing 2 or less and grant all allies +1|+0.
 Share and Share Alike: When you play a Gold Nugget, grant all allies +0|+1 and a random ally +1|+0.
 Boots With a Contract: When you summon an Outlaw, create a Gold Nugget (once a round) and grant it +1|+1.
-Boom Town: Round Start: Recruit 1 costing 3 or less and create a Gold Nugget. When you play a Gold Nugget, grant all allies +1|+0.
+Boom Town: Round Start: Recruit 1 costing 3 or less and create a Gold Nugget. When you play a Gold Nugget, grant all allies +1|+0 this round.
 + Camp Newcomers | unit 3 3|3 [Prospect] | When summoned: Recruit 1 costing 2 or less. | a muddy crowd of hopeful prospectors pitching tents by a glittering river
 ~ golden river water splashing with pans and shovels
 >3 The Cursed Vein | removal | There is a reason nobody dug here twice.
@@ -230,7 +230,7 @@ Kettle Always On: Round End: Heal your Nexus 1 for each ally (up to 4).
 Comparing Notes: When you summon an ally, grant it +1|+1 and Foresee 1 (once a round).
 Shoe Leather: Every 4 clues, grant all allies +1|+1 and draw 1.
 Hunters' Retainer: When you summon a Hunter, grant it Clue and +2|+1.
-Eyes on Every Street: Round Start: Recruit 1 costing 2 or less and grant all allies Clue. When an ally strikes the enemy Nexus, grant all allies +1|+0.
+Eyes on Every Street: Round Start: Recruit 1 costing 2 or less and grant all allies Clue. When an ally strikes the enemy Nexus, grant all allies +1|+0 this round.
 + Gaslamp Informant | unit 2 2|3 [Clue, Elusive] | Nexus Strike: Draw 1 (once a round). | a ragged street boy with a notebook watching a foggy street from under a gas lamp
 ~ footprints lighting up one by one under gaslight fog
 >3 The Locked Room | lockdown | Nobody leaves. One of us did it.
@@ -292,7 +292,7 @@ Broth After Vigil: Round End: Heal all allies 2.
 Walk Beside Me: Round Start: Recruit 1 costing 2 or less. When an ally blocks, grant it Tough this round.
 Seven Bells: Every 4 silences, recruit 1 costing 3 or less and grant all allies +1|+1.
 Hunters' Mass: When you summon a Hunter, grant all allies +1|+0 this round and sanctify the weakest enemy.
-The Whole Parish: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+1. When you heal your Nexus past full, grant all allies +1|+0 (twice a round).
+The Whole Parish: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+1. When you heal your Nexus past full, grant all allies +1|+0 this round (twice a round).
 + Parish Lamplighter | unit 3 3|4 [Sanctify] | When summoned: Heal your Nexus 2 and grant your other allies +0|+1. | a weary hunter-priest passing small lanterns to villagers at a chapel door in fog
 ~ dozens of small lanterns lighting in the fog
 >3 The Inquisition | removal | He tried asking nicely. In his defence, he did try.

@@ -49,7 +49,7 @@ Feast Day: Round End: Heal your Nexus 1 for each ally (up to 5). When an ally di
 Shepherd of Knives: When an ally dies, grant all allies +1|+0. When you summon an ally with 3 or more Power, heal your Nexus 1.
 Overflowing Trough: Every 4 offerings, summon 2 Lambs of the Altar.
 Acolytes in Rows: When you summon an Acolyte, grant it +1|+1 and summon a Lamb of the Altar (once a round).
-The Flock Turns on the Wolf: Round Start: Grant all allies +1|+1 for every 2 allies (up to 3). When an ally dies, deal 1 to all enemies.
+The Flock Turns on the Wolf: Round Start: Grant all allies +1|+1 this round for every 2 allies (up to 3). When an ally dies, deal 1 to all enemies.
 + Pen-Keeper Acolyte | unit 4 3|4 | When summoned: Summon a Lamb of the Altar. Last Breath: Draw 1. | a masked acolyte opening a wooden pen gate as pale glowing-eyed lambs pour out
 ~ a flood of pale glowing-eyed lambs in red candle smoke
 >3 The God in the Pit | giants | It has been fed for a hundred years. It is still a baby.
@@ -86,8 +86,8 @@ Everyone Pays the Doctor: Round Start: Drain 1 from all enemies and give the str
 >2 The Lone Nightmare | giants | One shape at the end of the corridor. It is always closer.
 Longer in the Dark: Round Start: Grant your champions +2|+2. If you have 2 or fewer allies, grant your champions Overwhelm.
 Sleepless: When one of your champions strikes the enemy Nexus, heal your Nexus 3 and draw 1 (once a round).
-Under the Bed: When one of your champions attacks, deal 3 to the weakest enemy.
-Teeth Behind Teeth: Every 4 nexus strikes, grant your champions +3|+3 and Double Attack this round.
+Under the Bed: When one of your champions attacks, deal 3 to the strongest enemy.
+Teeth Behind Teeth: Every 2 nexus strikes, grant your champions +3|+3 and Double Attack.
 Fear Has a Shape: When you summon a Beast, grant your champions +1|+1.
 Nobody Wakes Up: Round Start: Grant your champions +2|+2 and SpellShield. When one of your champions attacks, give all enemies -1|-0.
 + Corridor Thing | unit 6 7|5 [Terror] | Nexus Strike: I get +2|+2. | a long-limbed shadow creature with too many teeth filling the end of a dark hallway
@@ -164,12 +164,12 @@ The Last Name: Round Start: Your strongest ally duels the strongest enemy. When 
 
 @astra_torment:champ_grizelda
 >2 The Cauldron Club | empower | Thirteen witches, one pot, and nobody wrote down the recipe.
-Pinch of Everything: Round Start: Grant a random ally +1|+1 and a random ally +1|+1. When a Hex goes off, grant your Witches +1|+1.
+Pinch of Everything: Round Start: Grant a random ally +2|+1 and a random ally +1|+2. When a Hex goes off, grant your Witches +1|+1.
 Stir Three Times: When you cast a spell, heal your Nexus 1 and grant a random ally +1|+0.
 Bubbling Over: Every 3 hexes, grant all allies +2|+2 and refill 1 mana.
 Taste Test: Round Start: One at random: [grant all allies +2|+0 this round], [grant all allies +0|+2] or [grant your champions Regeneration and SpellShield].
 Sisterhood of the Ladle: When you summon a Witch, grant your Witches +1|+1 and plant a Hex in the enemy deck.
-The Pot Boils Itself: Round Start: Grant your Witches +2|+2 and plant 2 Hexes in the enemy deck. When a Hex goes off, grant all allies +1|+1.
+The Pot Boils Itself: Round Start: Grant all allies +2|+2 and plant 2 Hexes in the enemy deck. When a Hex goes off, grant all allies +1|+1.
 + Thirteenth Sister | unit 4 3|4 [Hex] | Round End: Grant your weakest ally +1|+1. | a cackling old witch riding the rim of a giant bubbling cauldron in a swamp hut
 ~ a bubbling green cauldron overflowing with glowing stars and toads
 >3 Seven Years' Bad Luck | lockdown | Nothing went wrong. That is what worried them.

@@ -747,6 +747,8 @@ func _deck_pile(box, side):
 	# enemy's: their counters would tell you about cards you cannot see.
 	if side == ui.ME:
 		_pile_line(row, col, Main.PlaystyleCounters.parts(ui.game, side), Color(0.62, 0.82, 1.0), "Tracker%d" % side, "Your champions")
+	for l in col.get_children():   # (a label whose wrapping was just turned off reports 1 px until told: the upright tracker beside the deck got 34 px too many)
+		l.update_minimum_size()
 	row.set_meta("pile_words", col)
 	row.name = "DeckPile%d" % side
 	row.mouse_filter = Control.MOUSE_FILTER_STOP

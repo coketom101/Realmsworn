@@ -83,6 +83,8 @@ extends SceneTree
 # "engage" prints, per stop type, how close battles came (your Nexus low point as a share of the start, battles that
 # took you under half or a quarter, gross Nexus damage taken) and how many real choices you had (priority steps with
 # two or more different cards to play); tools/engagement_check.py reads these lines.
+# "rate" prints a line per run for tools/champion_ratings.py: "RATE <champion> <seed> <won> <battles won> <battles lost>
+# <average share of your Nexus left after a battle, percent>".
 # "dark=0|1|2" plays the road as the Encroaching Dark holds it at Dusk, Night or Midnight (src/progression/encroaching_dark.gd;
 # its curses change with the seed, or dark_curse=<power id> after it for just that one). "dawn=1|2" gives each champion the perk of its own land at that rank.
 # "keep=1..5" plays with every room of the stronghold (src/progression/stronghold.gd) at that level; keep_nexus=,
@@ -484,6 +486,7 @@ func _initialize():
 					run.state["dark"]["curses"] = [a.substr(11)]
 				elif a.begins_with("dawn="):   # with the dawn perk of the champion's own land, at this rank
 					_add_dawn(run, int(a.substr(5)))
+			var rate = [0, 0, 0.0]   # "rate": battles won, battles lost, shares of your Nexus left added up
 			var guard = 0
 			while not run.is_over() and guard < (400 if kind == "endless" else 200):
 				guard += 1
@@ -656,6 +659,8 @@ func _initialize():
 							if g.monster["state"] == "slain":
 								ms[2 + int(g.monster["by"])] += 1
 							monster_stats[g.monster["id"]] = ms
+						rate[0 if g.winner == 0 else 1] += 1
+						rate[2] += clampf(float(g.players[0]["nexus"]) / max(1, start_nexus), 0.0, 1.0)
 						if g.phase != "over":
 							printerr("Battle stalled: seed %d %s" % [seed_value, g.error])
 							run.finish_combat(1, 0)
@@ -848,6 +853,8 @@ func _initialize():
 				hunt["escaped"] += 1
 			if args.has("growthlog"):   # what the run gathered that grows the enemy (supports, items) per win
 				print("GROWTH pct %d wins %d supports %d items %d start_items %d power_offers %d" % [int(run.enemy_scaling_percent()), int(run.state.get("stats", {}).get("wins", 0)), run.state.get("supports", []).size(), run.run_items(), items_at_start, int(run.state.get("stats", {}).get("power_offers", 0))])
+			if args.has("rate"):
+				print("RATE %s %d %d %d %d %d" % [deck, seed_value, 1 if run.state["status"] == "won" else 0, rate[0], rate[1], roundi(100.0 * rate[2] / max(1, rate[0] + rate[1]))])
 			if run.state["status"] == "won":
 				for a in args:
 					if a.begins_with("echo_out="):

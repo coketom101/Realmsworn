@@ -1,0 +1,7 @@
+{
+  "about": "What .github/workflows/champion-ratings.yml plays: pushing a change to this file on a branch starts the runs (tools/champion_ratings.py says what to do with the results). sets: the star sets to rate; runs: roads per champion and test; only: champion ids to rate again, [] = all.",
+  "sets": [1],
+  "runs": 12,
+  "only": [],
+  "why": "First ratings of all 297 champions (24 Dec 2026)"
+}

@@ -68,7 +68,7 @@ static func _spot(ui, names: Array, fallback = null) -> Dictionary:
 	var tree = ui.get_tree()
 	for i in range(3):   # the redraw, a restored scroll position, then the layout under it
 		await tree.process_frame
-	if not is_instance_valid(ui):
+	if not is_instance_valid(ui) or not ui.is_inside_tree():
 		return {}
 	var root = ui.screen_root if is_instance_valid(ui.screen_root) else ui
 	for n in names:
@@ -84,7 +84,7 @@ static func _spot(ui, names: Array, fallback = null) -> Dictionary:
 
 # A control swells and settles with a flash of light (its pivot is its middle).
 static func pop(c, mul = 1.12, flash = Color(1.5, 1.35, 1.0)):
-	if not (c is Control) or not is_instance_valid(c) or UITheme.reduced_motion:
+	if not is_instance_valid(c) or not (c is Control) or UITheme.reduced_motion:   # (validity first: asking a freed control what it is breaks)
 		return
 	c.pivot_offset = c.size / 2
 	var t = c.create_tween()
@@ -277,9 +277,10 @@ static func page_turns(ui, content, order: Array, was: String, now: String, room
 		return
 	_note("leaf")
 	if room.size == Vector2.ZERO:
+		var tree = ui.get_tree()   # (kept: the page may be gone after the first frame)
 		for i in range(2):
-			await ui.get_tree().process_frame
-		if not is_instance_valid(ui) or not is_instance_valid(content) or not content.is_inside_tree():
+			await tree.process_frame
+		if not is_instance_valid(ui) or not ui.is_inside_tree() or not is_instance_valid(content) or not content.is_inside_tree():
 			return
 		room = content.get_global_rect()
 	Weight.turn(ui, layer(ui), room.intersection(ui.get_viewport_rect()), order.find(now) < order.find(was))

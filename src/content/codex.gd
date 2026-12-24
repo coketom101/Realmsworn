@@ -52,6 +52,11 @@ func _init(card_db, lore_path = LORE_PATH):
 		_index()
 		_save_index()
 
+# The same content under another table: an index built from a snapshot reads the live one from then on.
+func use_db(card_db):
+	db = card_db
+	lib.db = card_db
+
 static func _read_json(path) -> Dictionary:
 	var f = FileAccess.open(path, FileAccess.READ)
 	if f == null:

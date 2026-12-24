@@ -44,3 +44,22 @@ func _find(n, name) -> Variant:
 		if f != null:
 			return f
 	return null
+
+# A battle that started while the index was being built made derived cards, and the walk over the card table on the
+# other thread ran off its end: the whole game closed (test bot, 2026-12-24). The build reads a copy of the tables.
+func test_the_codex_build_reads_tables_of_its_own():
+	var ui = make_ui(6)
+	var still = ui.db.snapshot()
+	check(still.cards.size() == ui.db.cards.size() and still.content_key == ui.db.content_key, "the copy holds the same content")
+	check(not is_same(still.cards, ui.db.cards) and not is_same(still.powers, ui.db.powers) and not is_same(still.relics, ui.db.relics), "in tables of its own")
+	var id = ui.db.content_card_ids()[0]
+	check(is_same(still.cards[id], ui.db.cards[id]), "with the same entries (nothing is copied twice)")
+	ui.db.cards["base:made_later@x"] = ui.db.cards[id]
+	check(not still.cards.has("base:made_later@x"), "a card made in a battle never reaches the copy")
+	ui.db.cards.erase("base:made_later@x")
+	var cs = CodexScreen.new(ui)
+	cs.prewarm()
+	cs.finish_warm()
+	check(is_same(cs.codex.db, ui.db) and is_same(cs.codex.lib.db, ui.db), "the finished index then reads the live content")
+	check(cs.codex.entries("champions").size() == ui.db.champions.size(), "and lists it")
+	completed = true

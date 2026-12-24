@@ -255,6 +255,17 @@ const MAX_ITEMS = 3
 const FREE_ITEM_ARCHETYPES = ["star_signature", "bonus_star", "gilded", "rewrite", "recruit", "fused"]   # gilded: the foil of a Gilded copy (src/adventure/gilded.gd); rewrite: the ink of a rewritten card (card_rewrite.gd); recruit: a recruited elite's power (src/adventure/recruits.gd); fused: fusion.gd
 const MAX_FREE_ITEMS = 5
 
+# A copy another thread can read while the game goes on: tables of its own (derived cards join the real ones as they are
+# made, and walking a table that grows under you ends the game), the entries themselves shared, caches empty.
+func snapshot():
+	var out = get_script().new()
+	for p in get_property_list():
+		var key = str(p["name"])
+		if int(p["usage"]) & PROPERTY_USAGE_SCRIPT_VARIABLE and not key.begins_with("_"):
+			var v = get(key)
+			out.set(key, v.duplicate() if v is Dictionary or v is Array else v)
+	return out
+
 # Content card ids only (no derived cards with items), for pickers and lists.
 # Kept while the card table keeps its size (derived cards join it as they are made, which changes the size).
 func content_card_ids():

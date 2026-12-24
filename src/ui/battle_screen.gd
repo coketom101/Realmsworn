@@ -66,7 +66,7 @@ func _build_left(box):
 		mine.custom_minimum_size.y = clampf(room_mine, HERO_PHONE_H, foe_h)
 
 const PHONE_BAR_H = 44.0       # the same on a sideways phone
-const PILE_H = 66.0            # a deck's stack of cards
+const PILE_H = 66.0            # a card of a deck's stack
 const ULT_LEAST = 64.0         # the least your Ultimate's button shrinks to there
 const HERO_MAX_H = 300.0
 const GUARD_Y = 33.0           # the guard bar, just under the name plate
@@ -690,7 +690,7 @@ static func pile_height(col) -> float:
 	var h = 0.0
 	for l in col.get_children():
 		h += l.get_theme_font("font").get_height(l.get_theme_font_size("font_size")) + col.get_theme_constant("separation")
-	return maxf(PILE_H, h)
+	return maxf(PILE_H + Main.DeckStack.ROOM.y, h)
 
 # One side's attack-token moon and its mana (count, gem pips, spell-mana orbs).
 func _mana_row(side):

@@ -118,8 +118,8 @@ ch.alone3 = True
 ch.sig = ("The Two-Ended Brush", 2, 2, ["elusive"])
 ch.sig_text = "+2|+2 and Elusive. Attack: Rewrite a card at random."
 ch.sig_abilities = [ab("on_attack", op("rewrite", rewrite="any"))]
-ch.relic = ("Tin of Honest Red", "When you Rewrite a card: Draw 1. Round Start: Smudge an enemy card.",
-            [did(draw(1)), rs(SMUDGE)])
+ch.relic = ("Tin of Honest Red", "When you Rewrite a card: Draw 1 if you have room. Round Start: Smudge an enemy card.",
+            [did(draw(1), cond=[cmp({"count": "hand"}, "<", 10)]), rs(SMUDGE)])
 ch.mark3 = ("Mark of the Wandering Brush", "It said NO. Now it says NOW.",
             "When you Rewrite a card: Refill 1 mana.", [did(op("refill_mana", amount=1))])
 ch.mark6 = ("Mark of the Unwritten Sign", "He left one blank. It worries people.",

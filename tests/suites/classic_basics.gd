@@ -136,8 +136,30 @@ func test_effect_loop_is_stopped():
 	var u = runner.put(g, 0, "test:looper")
 	g.players[0]["hand"] = ["base:spark"]
 	g.apply({"type": "play", "player": 0, "index": 0, "target": u["uid"]})
-	check(g.error.begins_with("Effect loop"), "loop detected")
+	check(g.chains_cut == 1 and g.events.is_empty(), "a chain that never ends is cut off")
+	check(g.error == "" and g.phase != "over", "and the battle goes on")
+	check(g.apply({"type": "pass", "player": 0}), "the next move works")
 	db.cards.erase("test:looper")
+	completed = true
+
+# Feaster of Names used to offer itself (or a second Feaster) and revive it, without end (2026-12-24).
+func test_feasters_of_names_stop_eating():
+	var d = runner.bundled_db()
+	var g = Combat.new(d, 7)
+	var filler = []
+	for i in range(30):
+		filler.append("base:recruit")
+	g.setup({"rules": Combat.RULES, "player": {"cards": filler}, "enemy": {"cards": filler}})
+	for p in range(2):
+		g.apply({"type": "mulligan", "player": p, "indices": []})
+	for id in ["base:troll", "astra_torment:feaster_of_names", "astra_torment:feaster_of_names"]:
+		g.players[0]["hand"] = [id]
+		g.players[0]["mana"] = 10
+		g.priority = 0
+		check(g.apply({"type": "play", "player": 0, "index": 0, "target": -1}), "%s is played: %s" % [id, g.error])
+	check(g.chains_cut == 0 and g.error == "", "the feast ends by itself")
+	check(int(g.players[0]["counters"].get("offerings", 0)) == 2, "one Offering each: %d" % int(g.players[0]["counters"].get("offerings", 0)))
+	check(g.players[0]["board"].size() == 3, "and the troll is back: %d units" % g.players[0]["board"].size())
 	completed = true
 
 func test_deck_out_loses():

@@ -5,7 +5,7 @@
       "id": "expansion1:relic_tin_of_honest_red",
       "name": "Tin of Honest Red",
       "rarity": "epic",
-      "text": "Osbert only. When you Rewrite a card: Draw 1. Round Start: Smudge an enemy card.",
+      "text": "Osbert only. When you Rewrite a card: Draw 1 if you have room. Round Start: Smudge an enemy card.",
       "abilities": [
         {
           "trigger": "card_rewritten",
@@ -13,6 +13,16 @@
             {
               "op": "draw",
               "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": "<",
+              "right": 10
             }
           ]
         },

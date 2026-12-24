@@ -661,6 +661,8 @@ func _initialize():
 							monster_stats[g.monster["id"]] = ms
 						rate[0 if g.winner == 0 else 1] += 1
 						rate[2] += clampf(float(g.players[0]["nexus"]) / max(1, start_nexus), 0.0, 1.0)
+						if g.chains_cut > 0:
+							printerr("Chain cut off: %s seed %d at %s (%d times)" % [deck, seed_value, run.state["node"], g.chains_cut])
 						if g.phase != "over":
 							printerr("Battle stalled: seed %d %s" % [seed_value, g.error])
 							run.finish_combat(1, 0)

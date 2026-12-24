@@ -640,6 +640,7 @@
             "weakest_enemy_follower",
             "random_enemy_follower",
             "weakest_ally_follower",
+            "weakest_other_follower",
             "strongest_ally_follower",
             "neighbours",
             "event_neighbours",

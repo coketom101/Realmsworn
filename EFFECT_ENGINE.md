@@ -166,7 +166,7 @@ A pack keyword can carry abilities. Every unit with that keyword runs them like 
 `damage`, `heal`, `drain` and `forge` amounts and `buff`/`buff_hand` Power and Health go through `Combat.effect_amount(player, n, ctx)`, which applies the side's Power Fantasy `effects` multiplier (and `power_effects` when the ability comes from a power or relic). Other numbers (draws, mana, counts, mill) are never scaled. Summoned units, level-ups and transforms use `Combat.stat_mult`. See src/engine/power_fantasy.gd and CONTENT_SCHEMA.md.
 
 ## Safety
-More than `max_effect_steps` (500) chained triggers stops resolution and sets `error`. Expressions and nesting are depth-limited (8).
+More than `max_effect_steps` (2500) chained triggers from one move: the rest fades away, `chains_cut` counts it and the battle goes on (until 2026-12-24 it set `error`, which froze the battle for the player). A deck holds at most `CHIME_ROOM` (200) Chimes from rules 8. Expressions and nesting are depth-limited (8).
 Unknown ops, targets, conditions or expressions set `error` instead of crashing. The schema and validator reject them before play.
 
 ## Everywhere (2026-12-07)
@@ -264,7 +264,7 @@ Any stolen loot card is remembered in the thief's persist `loot_stolen`, and an 
 Words added for the fifteen court champions of the Torment, Eternal Light and Revelation packs (tests/suites/court_engine.gd):
 - `discard` and `shuffle_into_deck` take `side: "enemy"`: your opponent discards (counter `enemy_discards` for you, trigger `enemy_discards`), or the cards go into their deck. `shuffle_into_deck` `within: N` puts each card among the top N.
 - `steal_unit` with `until: "round_end"` borrows a unit: it fights for you and goes home at Round End (`Combat.return_borrowed`; a unit with no room at home is lost). Counter `units_borrowed`. `mark`: a keyword the unit wears this round (Puppet).
-- Follower targets: `strongest_enemy_follower`, `weakest_enemy_follower`, `random_enemy_follower`, `weakest_ally_follower`, `strongest_ally_follower` (never champions).
+- Follower targets: `strongest_enemy_follower`, `weakest_enemy_follower`, `random_enemy_follower`, `weakest_ally_follower`, `weakest_other_follower` (not the source, nor a copy of its card), `strongest_ally_follower` (never champions).
 - `nexus_damaged` fires for the side whose Nexus took damage, with `{"event_amount": true}` = the damage. Counters `nexus_hits` and `nexus_hits_round`.
 - Healing a Nexus past full counts `nexus_overhealed` and fires `nexus_overheals` with the extra as `event_amount`.
 - `you_heal` carries the healing done as `event_amount` (event unit -1 when it was your Nexus).

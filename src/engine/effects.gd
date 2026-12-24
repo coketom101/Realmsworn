@@ -424,6 +424,11 @@ static func targets(c, spec, ctx):
 			return _random_one(c, _followers(c, 1 - p))
 		"weakest_ally_follower":
 			return _extreme(c, _followers(c, p), false)
+		"weakest_other_follower":
+			# never the source, nor another copy of its card: two that offer and revive each other would never stop
+			var me = c.find_unit(ctx.get("source", -1))
+			var mine = "" if me == null else c.db.base_of(me["card"])
+			return _extreme(c, _followers(c, p).filter(func(uid): return c.db.base_of(c.find_unit(uid)["card"]) != mine), false)
 		"strongest_ally_follower":
 			return _extreme(c, _followers(c, p), true)
 		"own_nexus":
@@ -805,7 +810,10 @@ static func _run(c, effect, ctx, depth = 0):
 			var into_side = 1 - p if effect.get("side", "own") == "enemy" else p
 			# together: the copies go in as one stack at one place (Celandine's Chimes: draw one, the rest ring too).
 			var spot = -1
-			for i in range(max(1, value(c, effect.get("count", 1), ctx))):
+			var copies = max(1, value(c, effect.get("count", 1), ctx))
+			if c.rules_at_least(c.CHIME_RULES) and c.card(effect["card"]).get("chime", false):
+				copies = min(copies, c.CHIME_ROOM - c.chimes_in_deck(into_side))
+			for i in range(copies):
 				var deck = c.players[into_side]["deck"]
 				var span = deck.size() + 1
 				if effect.has("within"):

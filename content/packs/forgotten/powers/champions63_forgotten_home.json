@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_jarek",
-      "text": "Game Start: Add 2 Shield toward my level-up. When you summon an ally, lay an Underlay under it and grant it Barrier this round.",
+      "text": "Game Start: Add 2 Shields toward my level-up. When you summon an ally, lay an Underlay under it and grant it Barrier this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -197,7 +197,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_juleth",
-      "text": "Game Start: Add 2 Spot toward my level-up. Mark a Wet Floor on the enemy's next empty spot.",
+      "text": "Game Start: Add 2 Spots toward my level-up. Mark a Wet Floor on the enemy's next empty spot.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -779,7 +779,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_drystan",
-      "text": "Game Start: Add 2 Lesson toward my level-up. When you teach a Lesson, grant Evelune +2|+2.",
+      "text": "Game Start: Add 2 Lessons toward my level-up. When you teach a Lesson, grant Evelune +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",

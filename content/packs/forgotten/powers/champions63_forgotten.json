@@ -462,7 +462,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_tad",
-      "text": "Game Start: Add 2 Gizmo toward my level-up. Round End: Grant your Gizmos Everywhere +0|+2.",
+      "text": "Game Start: Add 2 Gizmos toward my level-up. Round End: Grant your Gizmos Everywhere +0|+2.",
       "abilities": [
         {
           "trigger": "game_start",

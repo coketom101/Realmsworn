@@ -79,7 +79,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_mae",
-      "text": "When an ally with Quickdraw attacks, it fires again: deal 2 to the strongest enemy and grant it +2|+0.",
+      "text": "When an ally with Quickdraw attacks, it fires again: it gets +2|+0 and you deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "ally_attacks",

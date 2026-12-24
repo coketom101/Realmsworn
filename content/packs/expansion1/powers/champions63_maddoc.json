@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_maddoc",
-      "text": "Game Start: Add 2 climb toward my level-up. When a beast bursts out: Grant your strongest ally +3|+2.",
+      "text": "Game Start: Add 2 climbs toward my level-up. When a beast bursts out: Grant your strongest ally +3|+2.",
       "abilities": [
         {
           "trigger": "game_start",

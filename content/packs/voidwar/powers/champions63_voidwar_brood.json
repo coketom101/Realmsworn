@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_vorath",
-      "text": "Game Start: Add 2 mutation toward my level-up. When you summon a Gorge ally, give it a random mutation.",
+      "text": "Game Start: Add 2 mutations toward my level-up. When you summon a Gorge ally, give it a random mutation.",
       "abilities": [
         {
           "trigger": "game_start",

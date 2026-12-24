@@ -100,7 +100,8 @@ def _head_start(text, ab, goals):
     if len(hits) != 1 or n + 1 >= goals[hits[0]["counter"]]:
         return text, False
     hits[0]["amount"] = n + 1
-    return text[:m.start(1)] + str(n + 1) + text[m.end(1):], True
+    more = "s" if n == 1 and not m[2].endswith("s") else ""   # "Add 1 climb" becomes "Add 2 climbs"
+    return text[:m.start(1)] + str(n + 1) + " " + m[2] + more + text[m.end(2):], True
 
 
 def _sooner(text, ab):

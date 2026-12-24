@@ -113,7 +113,7 @@ STARS = {
              A("ally_survives_damage", buff("event_unit", 1, 1), cond=has_kw(E + "fireproof"))),
     },
     E + "champ_garn": {
-        1: P("When you equip an ally, sparks fly: deal 1 to a random enemy and it gets +1|+0.", A("ally_equipped", dmg("random_enemy", 1), buff("event_unit", 1, 0))),
+        1: P("When you equip an ally, sparks fly: it gets +1|+0 and you deal 1 to a random enemy.", A("ally_equipped", dmg("random_enemy", 1), buff("event_unit", 1, 0))),
         3: P("Every 4th Forge vents steam: deal 1 to all enemies and draw 1.", M("ally_forged", "garn_steam", 4, dmg("all_enemies", 1), draw(1))),
         4: P("Every 3rd Quench, choose the edge.",
              M("spell_cast", "garn_edge", 3,

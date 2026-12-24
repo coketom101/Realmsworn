@@ -399,7 +399,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_brakka",
-   "text": "When an ally with Overclock attacks, it vents steam: deal 2 to the strongest enemy and grant it +2|+0 for good.",
+   "text": "When an ally with Overclock attacks, it vents steam: it gets +2|+0 for good and you deal 2 to the strongest enemy.",
    "abilities": [
     {
      "trigger": "ally_attacks",

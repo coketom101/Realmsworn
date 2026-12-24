@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_osbert",
-      "text": "Game Start: Add 2 Rewrite toward my level-up. When you Rewrite a card: Grant a random ally +3|+0 and heal your Nexus 2.",
+      "text": "Game Start: Add 2 Rewrites toward my level-up. When you Rewrite a card: Grant a random ally +3|+0 and heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "game_start",

@@ -6,6 +6,7 @@ extends RefCounted
 # there); main's constants and preloads are read as Main.<NAME>. The board, lanes and hand are src/ui/battle_board.gd.
 const Main = preload("res://src/ui/main.gd")
 const Grudges = preload("res://src/adventure/grudges.gd")
+const Echoes = preload("res://src/adventure/echoes.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
 const Battlefield = preload("res://src/engine/battlefield.gd")
 const BattlefieldView = preload("res://src/ui/battlefield_view.gd")
@@ -104,7 +105,7 @@ func _hero(box, side, height, wide = Main.LEFT_W) -> Control:
 		var m = _ult_meter(side, 50.0)   # a boss's Ultimate, charging on its painting's shoulder
 		if m != null:
 			h.add_child(m)
-			m.position = Vector2(wide - 54, 34 + (14 if ui.game.players[side].has("guard") else 0))
+			m.position = Vector2(wide - 54, 34 + (14 if ui.game.players[side].has("guard") else 20 if not _echo().is_empty() else 0))   # clear of the guard bar, or the Echo's band
 	_guard(h, side, wide)
 	if side == ui.FOE:
 		_grudge_title(h, wide)
@@ -114,26 +115,34 @@ func _hero(box, side, height, wide = Main.LEFT_W) -> Control:
 
 # The grudge of the foe in this battle (src/adventure/grudges.gd), {} at every other stop.
 func _grudge() -> Dictionary:
+	return _of_foe("grudge")
+
+# The Echo in this battle, your own old deck (src/adventure/echoes.gd), {} at every other stop.
+func _echo() -> Dictionary:
+	return _of_foe("echo")
+
+func _of_foe(key: String) -> Dictionary:
 	var node = ui.run.current_node() if ui.run != null and ui.run.state.get("status", "") == "combat" and ui.battle_name == str(ui.run.current_node().get("name", "")) else null
-	var held = node.get("grudge") if node != null else null
+	var held = node.get(key) if node != null else null
 	return held if typeof(held) == TYPE_DICTIONARY else {}
 
 # A grudge foe's earned title ("Bane of Veyra") in red under its name plate, or under the guard bar of a boss (short of
-# its Ultimate's dial there).
+# its Ultimate's dial there). An Echo says which road its deck won, in its own colour.
 func _grudge_title(h, wide):
 	var held = _grudge()
-	if held.is_empty():
+	var echo = _echo()
+	if held.is_empty() and echo.is_empty():
 		return
 	var band = Label.new()
-	band.name = "GrudgeTitle"
-	band.text = Grudges.title(ui.db, held).trim_prefix(str(held.get("name", ""))).trim_prefix(", ").to_upper()
+	band.name = "GrudgeTitle" if echo.is_empty() else "EchoTitle"
+	band.text = Grudges.title(ui.db, held).trim_prefix(str(held.get("name", ""))).trim_prefix(", ").to_upper() if echo.is_empty() else Echoes.title(echo)
 	band.add_theme_font_override("font", Main.UITheme.ui_font(700, 1))
 	band.add_theme_font_size_override("font_size", Main.UITheme.fs(11))
-	band.add_theme_color_override("font_color", Grudges.COLOR)
+	band.add_theme_color_override("font_color", Grudges.COLOR if echo.is_empty() else Echoes.COLOR)
 	band.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	band.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	var back = StyleBoxFlat.new()
-	back.bg_color = Color("#2a0a08", 0.88)
+	back.bg_color = Color("#2a0a08" if echo.is_empty() else "#06222a", 0.88)
 	back.set_corner_radius_all(4)
 	back.content_margin_left = 4
 	back.content_margin_right = 4
@@ -142,7 +151,7 @@ func _grudge_title(h, wide):
 	var guarded = ui.game.players[ui.FOE].has("guard")
 	band.position = Vector2(4, GUARD_Y + (GuardUI.BAR_H + 3.0 if guarded else 0.0))
 	band.size = Vector2(wide - (62.0 if guarded and not Main.UITheme.upright else 8.0), 18)
-	band.tooltip_text = Grudges.brief(ui.db, held)
+	band.tooltip_text = Grudges.brief(ui.db, held) if echo.is_empty() else Echoes.brief(ui.db, echo)
 	band.mouse_filter = Control.MOUSE_FILTER_PASS
 	band.mouse_entered.connect(ui._on_inspect.bind(band.tooltip_text))
 	band.set_meta("tap_tip", true)
@@ -878,7 +887,7 @@ func _boss_setup():
 	ui.boss_bubble = {}
 	ui.hero_bubble = {}
 	var node = ui.run.current_node() if ui.run != null else null
-	var grudge = node != null and typeof(node.get("grudge")) == TYPE_DICTIONARY   # grudge foes talk too (src/adventure/grudges.gd)
+	var grudge = node != null and (node.has("grudge") or node.has("echo"))   # grudge foes and Echoes talk too
 	if node == null or (str(node.get("type", "")) != "boss" and not grudge and not node.get("rival", false)) or ui.run.state.has("guided"):
 		return
 	ui.battle_boss = ui.battle_name
@@ -934,6 +943,8 @@ func _grudge_line(moment) -> String:
 		return Main.RoadRival.line(ui.run, moment, ui.seed_used)
 	if not BountyUI.in_battle(ui).is_empty():   # a hunted monster growls (src/progression/bounties.gd)
 		return Main.Bounties.speech(ui.run, ui.run.current_node(), moment)
+	if not _echo().is_empty():
+		return Echoes.line(ui.db, _echo(), moment, str(ui.run.state.get("champion_id", "")), ui.seed_used)
 	var held = _grudge()
 	if held.is_empty():
 		return ""
@@ -2554,7 +2565,7 @@ func _show_intro(info):
 	v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	v.play()
 	var kind = str(info.get("sides", [{}, {}])[1].get("kind", "")) if info.get("sides", []).size() > 1 else ""
-	if kind == "rival":   # their duel is an elite's fight (src/adventure/road_rival.gd)
+	if kind in ["rival", "echo"]:   # their duel is an elite's fight (src/adventure/road_rival.gd), and so is an Echo's
 		kind = "elite"
 	if kind in ["boss", "elite"] and ui.effects_level() == "full":
 		var half = v.get_global_rect()

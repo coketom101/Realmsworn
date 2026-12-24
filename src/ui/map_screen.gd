@@ -6,6 +6,7 @@ extends RefCounted
 # token_walking, last_walk ...), `ui` the running main.gd; AdventureScreens' constants are read as Host.<NAME>.
 const Host = preload("res://src/ui/adventure_screens.gd")
 const Grudges = preload("res://src/adventure/grudges.gd")
+const Echoes = preload("res://src/adventure/echoes.gd")
 const BountyUI = preload("res://src/ui/bounty_ui.gd")
 const Bounties = preload("res://src/progression/bounties.gd")
 const Giants = preload("res://src/adventure/giants.gd")
@@ -175,6 +176,7 @@ func show_map():
 		b.tier = host.run().stop_tier(n)
 		b.golden = state != "done" and Host.Gilded.is_golden(host.run(), n)   # a golden foe (src/adventure/gilded.gd)
 		b.grudge = typeof(n.get("grudge")) == TYPE_DICTIONARY and state != "done"   # a red claw mark (grudge foes)
+		b.echo = n.has("echo") and state != "done"   # your own old deck (src/adventure/echoes.gd)
 		if state == "open" and host.run().trial_for(n) != "":
 			b.trial = "taken" if host.run().trial_taken(n) else "offered"   # an amber trial badge (battle trials)
 		if state != "done" and host.run().portent_for(n) != "":
@@ -317,6 +319,8 @@ func node_label(n):
 		return HeistUI.label(host.run(), n)
 	if typeof(n.get("grudge")) == TYPE_DICTIONARY:   # src/adventure/grudges.gd
 		return "Grudge boss" if n["type"] == "boss" else "Grudge"
+	if n.has("echo"):
+		return "Your echo"
 	if n.get("hunter", false):
 		return "On your trail"
 	if not Giants.of_enemy(n.get("enemy")).is_empty():
@@ -338,6 +342,8 @@ func node_details(n, drawn = false):
 		lines.append(n["description"])
 	if typeof(n.get("grudge")) == TYPE_DICTIONARY and not drawn:
 		lines.append(Grudges.brief(host.db(), n["grudge"]))
+	if n.has("echo") and not drawn:
+		lines.append(Echoes.brief(host.db(), n["echo"]))
 	if n["type"] in ["encounter", "elite", "boss"]:
 		var foe = host.run().foes().playable(n["enemy"])
 		var deck_name = host.db().decks[foe["deck"]]["name"] if foe.has("deck") and host.db().decks.has(foe["deck"]) else "custom deck"

@@ -136,7 +136,7 @@ static func pick_foe(run, adv) -> String:
 static func make_stop(run, adv) -> Dictionary:
 	var enemy = {}
 	var elites = adv.get("nodes", []).filter(func(n): return str(n.get("type", "")) == "elite" and typeof(n.get("enemy")) == TYPE_DICTIONARY and not n.has("secret"))
-	var own = elites.filter(func(n): return not n.has("grudge"))   # a grudge foe (src/adventure/grudges.gd) has extra Nexus of its own
+	var own = elites.filter(func(n): return not n.has("grudge") and not n.has("echo"))   # grudge foes and Echoes have a Nexus of their own
 	for n in own if not own.is_empty() else elites:
 		if enemy.is_empty() or int(n["enemy"].get("nexus", 20)) > int(enemy.get("nexus", 20)):
 			enemy = run.foes().playable(n["enemy"])

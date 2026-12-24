@@ -53,7 +53,7 @@ static func for_stop(run, n) -> Dictionary:
 		return config(run.db, adv, enemy, str(named.get("kind", "")), named)
 	if named != null:
 		return config(run.db, adv, enemy, str(named))
-	if ["secret", "grudge", "hunter", "rival"].any(func(k): return n.has(k)) or Gilded.is_golden(run, n):
+	if ["secret", "grudge", "echo", "hunter", "rival"].any(func(k): return n.has(k)) or Gilded.is_golden(run, n):
 		return {}
 	if ["portent", "battlefield", "giant", "monster"].any(func(k): return str(n["enemy"].get(k, NONE)) != NONE):   # it names a twist of its own
 		return {}

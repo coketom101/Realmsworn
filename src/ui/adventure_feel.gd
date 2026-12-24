@@ -6,6 +6,7 @@ extends RefCounted
 const Gilded = preload("res://src/adventure/gilded.gd")   # golden foes
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const Grudges = preload("res://src/adventure/grudges.gd")
+const Echoes = preload("res://src/adventure/echoes.gd")
 const RelicForge = preload("res://src/progression/relic_forge.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
 const Bounties = preload("res://src/progression/bounties.gd")
@@ -318,6 +319,8 @@ static func stop_preview(screens, n, can_go) -> Control:
 		grudge.add_theme_font_size_override("font_size", UITheme.fs(15))
 		grudge.add_theme_color_override("font_color", Grudges.COLOR)
 		inside.add_child(grudge)
+	if not Echoes.of_stop(n).is_empty():   # your own winning deck (src/adventure/echoes.gd)
+		tinted_line(inside, "StopEcho", Echoes.brief(screens.db(), n["echo"]), Echoes.COLOR, 15)
 	# the stakes at a glance (UI pass 55, from the engagement thread: a route choice must read before you pick it):
 	# how hard this fight is against a plain one, and what a win pays
 	var st = stakes(screens.run(), n, screens.ui.heroics_on()).filter(func(x): return x[1] != "BOSS FIGHT")   # (its name says so)

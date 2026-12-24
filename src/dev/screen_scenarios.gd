@@ -630,6 +630,53 @@ func _grudge_shot(scenario):
 		ui.run.state["xp_seen"] = true
 		ui.show_run()
 
+# A deck Tamsin won with stands on Veyra's road (src/adventure/echoes.gd): on the map, in the stop preview, in battle,
+# its powers as the extra reward, the end of the run.
+func _echo_shot(scenario):
+	ui.echoes_live = true
+	ui.heroics_live = true
+	ui.saves.delete_run(ui.PROFILE)
+	ui.profile["echoes"] = []
+	ui.start_adventure("base:adv_ashen_road", "base:champ_tamsin", 81)
+	for id in ui.db.powers:   # what that run was won with
+		if str(ui.db.powers[id].get("rarity", "")) == "epic" and Main.Echoes._carries(ui.db.powers[id]) and ui.run.state["powers"].size() < int(ui.run.state.get("start_powers", 0)) + 3:
+			ui.run.state["powers"].append(id)
+	ui.run.state["stats"]["wins"] = 8
+	ui.run.state["status"] = "won"
+	Main.Echoes.record(ui.profile, ui.db, ui.run.state, ui.run.adventure(), 100)
+	ui.saves.delete_run(ui.PROFILE)
+	ui.run = null
+	ui.profile["echo_wait"] = 9   # surely comes
+	ui.start_adventure("base:adv_ashen_road", "base:champ_veyra", 91)
+	var stop = ui.run.adventure()["nodes"].filter(func(n): return n.has("echo"))[0]["id"]
+	for n in ui.run.adventure()["nodes"]:   # one stop before it, so it is in view
+		if (n.get("next", []) as Array).has(stop):
+			ui.run.state["position"] = n["id"]
+	ui.run.state["status"] = "map"
+	if scenario == "echo_battle":
+		ui.run.enter(stop)
+		ui.start_run_battle()
+		if ui.intro_node != null and is_instance_valid(ui.intro_node):   # (the shot skips the VS intro)
+			ui.intro_node.queue_free()
+			ui.intro_node = null
+		for p in [ui.ME, ui.FOE]:
+			if ui.game.phase == "mulligan":
+				ui.game.apply({"type": "mulligan", "player": p, "indices": []})
+		ui._refresh()
+		return
+	if scenario == "echo_reward" or scenario == "echo_settled":
+		_grudge_fight(stop, 0)
+		if scenario == "echo_reward":
+			for i in range(8):
+				if ui.run.state["status"] == "reward" and str(ui.run.state["offer"].get("pool", "")) != Main.Echoes.POOL:
+					ui.run.choose_reward(0)
+		else:
+			ui.run.state["status"] = "won"
+			ui.run.state["xp_seen"] = true
+	ui.show_run()
+	if scenario == "echo_preview":
+		ui.adventure_ui.open_stop_preview(stop)
+
 # The battle at a stop ends at once: winner 0 = you, 1 = the foe.
 func _grudge_fight(stop, winner):
 	ui.run.state["node"] = stop
@@ -696,6 +743,9 @@ func screenshot_setup(scenario):
 		return
 	if scenario.begins_with("grudge_"):
 		_grudge_shot(scenario)
+		return
+	if scenario.begins_with("echo_"):
+		_echo_shot(scenario)
 		return
 	if scenario == "ultimate_grows":   # after a mid-boss: what your Ultimate gains (src/engine/heroics.gd upgrades)
 		ui.saves.delete_run(ui.PROFILE)

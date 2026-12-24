@@ -13,6 +13,7 @@ const RED = Color("#ff5a48")
 const GOLD = Color("#ffd267")
 const GREEN = Color("#a9e27c")
 const PALE = Color("#a9b8ff")
+const CYAN = Color("#74e6f0")
 const MOST = 6          # figures at stops, at most (the nearest ones: every one is drawn again as it walks)
 const STEP = 0.06       # seconds between two drawings of a figure that moves
 # [until this part of the round, walks to this part of its span (-1 .. 1)]: what a figure does while it waits
@@ -29,6 +30,8 @@ static func haunts(run, nodes: Array, centers: Dictionary, hidden := {}) -> Arra
 			continue
 		if n.get("grudge") is Dictionary:
 			out.append({"stop": id, "kind": "brute", "colour": RED})
+		elif n.has("echo"):   # your own old deck (src/adventure/echoes.gd)
+			out.append({"stop": id, "kind": "shade", "colour": CYAN})
 		elif not Bounties.of_enemy(n["enemy"]).is_empty():   # the monster you hunt (src/progression/bounties.gd)
 			out.append({"stop": id, "kind": "beast", "colour": GREEN})
 		elif Gilded.is_golden(run, n):

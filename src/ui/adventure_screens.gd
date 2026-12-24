@@ -6,6 +6,7 @@ const RunCodePanel = preload("res://src/ui/run_code_panel.gd")
 const Bounties = preload("res://src/progression/bounties.gd")
 const BOUNTY_GREEN = Color("#a9e27c")
 const Grudges = preload("res://src/adventure/grudges.gd")
+const Echoes = preload("res://src/adventure/echoes.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
 const HeistUI = preload("res://src/ui/heist_ui.gd")
 const MapFog = preload("res://src/adventure/map_fog.gd")
@@ -1773,6 +1774,13 @@ func result_lines(result, state, won) -> Array:
 	if typeof(result.get("grudge_settled")) == TYPE_DICTIONARY:
 		var gs = result["grudge_settled"]
 		out.append(["GRUDGE SETTLED", "You beat %s. Its trophy is yours: %s." % [gs.get("title", ""), db().relics.get(str(gs.get("trophy", "")), {}).get("name", "a trophy relic")], Grudges.COLOR])
+	# Echoes (src/adventure/echoes.gd): one you met, and the deck you just won with
+	if typeof(result.get("echo")) == TYPE_DICTIONARY:
+		var ec = result["echo"]
+		out.append(["ECHO BEATEN", "You outplayed your own deck. The Echo of %s fades." % ec["name"], Echoes.COLOR] if ec["won"] else
+			["ECHO", "The Echo of %s beat you with your own deck. It is still out there." % ec["name"], Echoes.COLOR])
+	if result.get("echo_kept", false) and ui.feature_open("echoes"):
+		out.append(["ECHO", "This deck leaves an Echo. It may stand in your way on a later road.", Echoes.COLOR])
 	if typeof(result.get("rival")) == TYPE_DICTIONARY:   # the duel with the road rival (src/adventure/road_rival.gd)
 		var rv = result["rival"]
 		out.append(["RIVAL BEATEN" if rv["won"] else "RIVAL WON", "%s. Your duels so far: %d won, %d lost." % [str(rv.get("name", "")), int(rv["beat"]), int(rv["lost"])], RoadRival.SOFT])

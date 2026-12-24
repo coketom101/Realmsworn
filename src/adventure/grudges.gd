@@ -44,6 +44,8 @@ static func candidate(run, n) -> Dictionary:
 		return {}
 	if n.get("hunter", false) or n.get("rival", false):   # the map Hunter and the road rival (map_hunter.gd, road_rival.gd) keep their own stories
 		return {}
+	if n.has("echo"):   # your own old deck (src/adventure/echoes.gd) keeps count by itself
+		return {}
 	if n.get("enemy", {}).has("bounty"):   # a bounty monster (src/progression/bounties.gd) waits on its own poster
 		return {}
 	if n.get("enemy", {}).has("giant"):   # a giant (src/adventure/giants.gd) stays on its road: it is too big to follow you home
@@ -241,7 +243,7 @@ static func place(run, g, trophy) -> String:
 static func home_stop(nodes, g) -> int:
 	for i in range(nodes.size()):
 		var n = nodes[i]
-		if STOP_TYPES.has(str(n.get("type", ""))) and not n.has("secret") and typeof(n.get("enemy", null)) == TYPE_DICTIONARY \
+		if STOP_TYPES.has(str(n.get("type", ""))) and not n.has("secret") and not n.has("echo") and typeof(n.get("enemy", null)) == TYPE_DICTIONARY \
 				and str(n.get("name", "")).split(",")[0].strip_edges() == str(g.get("name", "")):
 			return i
 	return -1

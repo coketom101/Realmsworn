@@ -10,7 +10,7 @@ extends RefCounted
 #
 # Not the Hunter (src/adventure/map_hunter.gd): that one follows behind you and punishes rest, this one runs ahead and
 # makes you choose what to give away. A road never has both: where a rival races, the Hunter stays away
-# (AdventureRun._cast_chasers). A rival never sets their eye on a grudge foe's stop, a secret stop or the last boss, nor
+# (AdventureRun._cast_chasers). A rival never sets their eye on a grudge foe's stop, an Echo's, a secret stop or the last boss, nor
 # on a stop you could still reach another way.
 #
 # The duel is an elite battle at a stop that is not on the map: AdventureRun.node(ID) returns state["rival"]["stop"].
@@ -133,7 +133,7 @@ static func _deck_of(db, champ) -> String:
 static func _elite_nexus(adv) -> int:
 	var best = 0
 	for n in adv.get("nodes", []):
-		if str(n.get("type", "")) == "elite" and typeof(n.get("enemy")) == TYPE_DICTIONARY and not n.has("secret") and not n.has("grudge"):
+		if str(n.get("type", "")) == "elite" and typeof(n.get("enemy")) == TYPE_DICTIONARY and not n.has("secret") and not n.has("grudge") and not n.has("echo"):
 			best = max(best, int(n["enemy"].get("nexus", 20)))
 	return best
 
@@ -161,7 +161,7 @@ static func look_ahead(run):
 	state["rival"]["eye"] = str(got) if got != null else ""
 
 static func _wants(run, n) -> bool:
-	return not n.has("secret") and not n.has("grudge") and not n.get("next", []).is_empty() and WANTS.has(str(n.get("type", "")))
+	return not n.has("secret") and not n.has("grudge") and not n.has("echo") and not n.get("next", []).is_empty() and WANTS.has(str(n.get("type", "")))
 
 static func _leads_to(run, from, to) -> bool:
 	var seen = {}

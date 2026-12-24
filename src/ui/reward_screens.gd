@@ -55,6 +55,8 @@ func show_reward():
 		prompts["champion"] = "Their card and signature cards join your deck, armed with items."
 	if offer.get("pool", "") == Host.RoadRival.POOL:
 		prompts["power"] = "Take one of your rival's powers for the rest of this adventure."
+	if offer.get("pool", "") == Host.Echoes.POOL:
+		prompts["power"] = "Your Echo fades. Take back one of the powers that run was won with."
 	# Full-screen rewards (PoC feel, part 6): the choices have the whole page, big and centred, under a large title,
 	# with Reroll and Skip under them; the run panel waits behind the DECK button.
 	var above = Control.new()

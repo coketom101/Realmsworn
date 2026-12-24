@@ -47,6 +47,7 @@ const ArtFolder = preload("res://src/content/art_folder.gd")
 const HudWidgets = preload("res://src/ui/hud_widgets.gd")
 const BossLines = preload("res://src/content/boss_lines.gd")
 const Grudges = preload("res://src/adventure/grudges.gd")
+const Echoes = preload("res://src/adventure/echoes.gd")
 const Bounties = preload("res://src/progression/bounties.gd")
 const BountyUI = preload("res://src/ui/bounty_ui.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
@@ -582,6 +583,7 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 		run.start(adventure_id, who, seed_value)
 	run.set_stories(stories_on() if pending_code.is_empty() else bool(pending_code.get("stories", false)))   # story events (src/adventure/stories.gd); a shared run keeps the sharer's
 	_place_grudge()
+	_place_echo()
 	run.set_portents(portents_on() if pending_code.is_empty() else bool(pending_code.get("portents", false)))   # portents (src/adventure/portents.gd); a shared run keeps the sharer's
 	run.set_living_ground(ground_on() if pending_code.is_empty() else bool(pending_code.get("living_ground", false)))   # lanes that burn, freeze or flood (src/adventure/living_ground.gd)
 	run.set_missions(missions_on() if pending_code.is_empty() else bool(pending_code.get("missions", false)))   # battles with a mission (src/adventure/missions.gd)
@@ -789,6 +791,7 @@ func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):
 		_note_intro()
 	run.set_stories(stories_on() if pending_code.is_empty() else bool(pending_code.get("stories", false)))   # story events (src/adventure/stories.gd); a shared run keeps the sharer's
 	_place_grudge()
+	_place_echo()
 	run.set_portents(portents_on() if pending_code.is_empty() else bool(pending_code.get("portents", false)))   # portents (src/adventure/portents.gd); a shared run keeps the sharer's
 	run.set_living_ground(ground_on() if pending_code.is_empty() else bool(pending_code.get("living_ground", false)))   # lanes that burn, freeze or flood (src/adventure/living_ground.gd)
 	run.set_missions(missions_on() if pending_code.is_empty() else bool(pending_code.get("missions", false)))   # battles with a mission (src/adventure/missions.gd)
@@ -1071,7 +1074,7 @@ func _run_intro(cfg: Dictionary) -> Dictionary:
 	var foe_cards = cfg["enemy"]["cards"] if cfg["enemy"].has("cards") else db.deck_list(str(cfg["enemy"].get("deck", "")))
 	var theirs = {"name": battle_name, "cards": foe_cards, "label": str(cfg.get("description", ""))}
 	if run.current_node() != null:
-		theirs["kind"] = "rival" if run.current_node().get("rival", false) else str(run.current_node().get("type", ""))   # a boss or elite comes in with painted smoke and sigils
+		theirs["kind"] = "rival" if run.current_node().get("rival", false) else "echo" if run.current_node().has("echo") else str(run.current_node().get("type", ""))   # a boss or elite comes in with painted smoke and sigils
 	if backgrounds != null:
 		theirs["picture"] = EncroachingDark.painting(run.state) if EncroachingDark.painting(run.state) != "" else str(backgrounds.pick(backdrop_context()).get("path", ""))
 	var giant = str(cfg["enemy"].get("giant", {}).get("id", ""))
@@ -1162,6 +1165,11 @@ func _apply_run_result():
 	var settled = Grudges.settle(profile, run.state, local_now())   # a grudge beaten in this run (src/adventure/grudges.gd)
 	if not settled.is_empty():
 		run.state["result"]["grudge_settled"] = settled
+	var echo = Echoes.settle(profile, run.state, run.current_node())   # your old deck: beaten, or it beat you (src/adventure/echoes.gd)
+	if not echo.is_empty():
+		run.state["result"]["echo"] = echo
+	if keeps_echoes() and not Echoes.record(profile, db, run.state, run.adventure(), local_now()).is_empty():
+		run.state["result"]["echo_kept"] = true
 	var hunted = Bounties.settle(profile, run.state, local_now())   # a monster slain, or a hunt lost (src/progression/bounties.gd)
 	if not hunted.is_empty():
 		run.state["result"]["bounty"] = hunted
@@ -1638,6 +1646,22 @@ func grudges_on() -> bool:
 func _place_grudge():
 	if run != null and pending_code.is_empty() and grudges_on():   # a shared run code never meets your grudges
 		Grudges.at_start(profile, run, func(id): return progression.owned(id) > 0)
+
+# Echoes (src/adventure/echoes.gd, setting "echoes"): decks you won with come back as elite foes. The real game (or a
+# test/tool that sets echoes_live) keeps every winning deck, so some are waiting by the time a new player meets them.
+var echoes_live = null
+func echoes_on() -> bool:
+	return keeps_echoes() and feature_open("echoes")
+
+func keeps_echoes() -> bool:
+	if not (owns_window() if echoes_live == null else bool(echoes_live)):
+		return false
+	return profile != null and not profile.get("sandbox", false) and bool(SettingsModel.value(profile.get("settings", {}), "echoes"))
+
+func _place_echo():
+	if run != null and pending_code.is_empty() and echoes_on():   # a shared run code never meets your Echoes
+		Echoes.from_history(profile, db, run_history.runs if run_history != null else [])
+		Echoes.at_start(profile, run)
 
 func girlfriend_on() -> bool:
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "girlfriend_mode"))

@@ -47,7 +47,7 @@ Forgotten on Purpose: Round Start: Your strongest ally captures the strongest en
 Open the Pens: Round Start: Summon a Lamb of the Altar. When an ally dies, grant your weakest ally +1|+1.
 Feast Day: Round End: Heal your Nexus 1 for each ally (up to 5). When an ally dies, refill 1 mana (once a round).
 Shepherd of Knives: When an ally dies, grant all allies +1|+0. When you summon an ally with 3 or more Power, heal your Nexus 1.
-Overflowing Trough: Every 3 offerings, summon 2 Lambs of the Altar.
+Overflowing Trough: Every 4 offerings, summon 2 Lambs of the Altar.
 Acolytes in Rows: When you summon an Acolyte, grant it +1|+1 and summon a Lamb of the Altar (once a round).
 The Flock Turns on the Wolf: Round Start: Grant all allies +1|+1 for every 2 allies (up to 3). When an ally dies, deal 1 to all enemies.
 + Pen-Keeper Acolyte | unit 4 3|4 | When summoned: Summon a Lamb of the Altar. Last Breath: Draw 1. | a masked acolyte opening a wooden pen gate as pale glowing-eyed lambs pour out
@@ -67,7 +67,7 @@ It Climbs Out: When an ally dies, your strongest ally strikes the weakest enemy 
 Scratching in the Walls: Round Start: Summon a Rat Herald. When an ally dies, give a random enemy Contagion.
 Grain Barge: When you summon an ally, heal your Nexus 1. Round End: If you have 4 or more allies, draw 1.
 Bite and Run: When an ally with 3 or less Power attacks, deal 1 to a random enemy and give it Contagion.
-A Hundred Tails: Every 4th time you summon an ally, summon a Plague Rat and grant all allies +1|+0.
+A Hundred Tails: Every 6th time you summon an ally, summon a Plague Rat and grant all allies +1|+0.
 Court of Whiskers: Round Start: Your Vermin get +1|+1 and Fearsome.
 The City Belongs to Us: When you summon an ally, deal 1 to the enemy Nexus. Round Start: Summon 2 Plague Rats and grant all allies +1|+1.
 + Rat-Crowned Herald | unit 3 2|4 | When summoned: Summon 2 Plague Rats. | a giant rat in a tattered velvet cloak wearing a crown made of twisted cutlery
@@ -93,12 +93,12 @@ Nobody Wakes Up: Round Start: Grant your champions +2|+2 and SpellShield. When o
 + Corridor Thing | unit 6 7|5 [Terror] | Nexus Strike: I get +2|+2. | a long-limbed shadow creature with too many teeth filling the end of a dark hallway
 ~ rows of pale teeth opening in total darkness
 >3 The Long Hunt | removal | It does not chase you. It follows you.
-Blood on the Snow: Round Start: Give the weakest enemy Vulnerable and deal 1 to it. When an ally kills an enemy, grant it +1|+1.
+Blood on the Snow: Round Start: Your strongest ally strikes the weakest enemy. When an ally kills an enemy, grant it +2|+2.
 Marrow: When an enemy dies, heal your Nexus 2 and refill 1 mana (once a round).
-Hamstring: When an ally attacks, give the strongest enemy -1|-1.
+Hamstring: When an ally attacks, grant it +1|+1 and give the strongest enemy -1|-1.
 Cornered Prey: Every 3rd time an ally kills an enemy, grant all allies +2|+0 and draw 1.
 Pack in the Fog: When a Beast attacks, grant it Challenger and +1|+1.
-The Hunt Ends Here: Round Start: Your strongest ally strikes the weakest enemy. When an enemy dies, deal 2 to the enemy Nexus and grant all allies +1|+0.
+The Hunt Ends Here: Round Start: Grant all allies +2|+2 and Challenger this round. When an enemy dies, deal 2 to the enemy Nexus and grant all allies +1|+0.
 + Fog Stalker | unit 4 5|3 [Challenger, Quick Attack] | When I kill a unit: Grant me +1|+1 and Terror. | a lean smoke-black wolf-like beast with glowing red eyes stepping out of fog
 ~ red eyes and claw slashes tearing through fog
 

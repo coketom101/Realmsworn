@@ -5,9 +5,9 @@
 Many Small Glasses: Round Start: Recruit 1 costing 2 or less and grant it Sandglass and +0|+1.
 Sweeping the Sand: Round End: Heal your Nexus 1 for each ally (up to 4) and Foresee 1.
 All at the Same Time: When you summon an ally, grant all allies +1|+0 this round and it +1|+1.
-The Bell Under the Dune: Every 6 hours, recruit 2 costing 3 or less and grant all allies +1|+1.
+The Bell Under the Dune: Every 8 hours, recruit 1 costing 2 or less and grant all allies +1|+1.
 Watchmen in Linen: When you summon a Mummy, grant it Sandglass and +1|+2.
-The Whole Tomb Wakes: Round Start: Recruit 1 costing 4 or less and grant all allies Sandglass. When an ally strikes the enemy Nexus, grant all allies +1|+1.
+The Whole Tomb Wakes: Round Start: Recruit 1 costing 3 or less and grant all allies Sandglass. When an ally strikes the enemy Nexus, grant all allies +1|+1.
 + Tomb of Small Clocks | unit 4 3|5 [Sandglass] | When summoned: Grant your other allies Sandglass and +1|+0. | a tomb chamber full of tiny golden hourglasses all turning over at once around a mummy guard
 ~ dozens of small hourglasses flipping over together
 >3 He Who Outlived the Sun | bulwark | He does not win. He waits until winning has happened.
@@ -275,9 +275,9 @@ All of It: Round Start: Steal a card from the enemy hand and the cards in the en
 Servants Below: Round Start: Recruit 1 costing 2 or less and grant it Deathless.
 Dates in a Silver Bowl: Round End: Heal your Nexus 1 for each ally (up to 5).
 Courtly Manners: When you summon an ally, grant it +1|+1 and heal your weakest ally 1.
-Nobody Dismissed: Every 4 refusals, recruit 2 costing 3 or less and grant all allies +1|+1.
-Ladies in Linen: When you summon a Mummy, grant all allies +1|+0 and it +1|+1.
-The Court Sits: Round Start: Recruit 1 costing 3 or less and grant all allies Deathless. When an ally refuses to die, grant all allies +1|+0.
+Nobody Dismissed: Every 6 refusals, recruit 1 costing 2 or less and grant all allies +1|+1.
+Ladies in Linen: When you summon a Mummy, grant all allies +1|+0 this round and it +1|+1.
+The Court Sits: Round Start: Recruit 1 costing 2 or less and grant all allies Deathless. When an ally refuses to die, grant all allies +1|+0.
 + Handmaid of the Afterlife | unit 3 3|3 [Embalm, Deathless] | When summoned: Recruit 1 costing 2 or less. | a wrapped handmaiden carrying a golden tray at the head of a line of servants in a torchlit tomb
 ~ golden bandages unrolling into a line of figures
 >3 The Curse on the Door | removal | It said do not open in nine languages. They opened it.
@@ -429,9 +429,9 @@ The Hum Gets Louder: Round Start: Summon 2 Leech Drones. When an ally attacks, g
 Outstretched Hand: Round Start: Recruit 1 costing 2 or less and grant it +2|+0.
 Thin Air: Round End: Heal your Nexus 1 for each ally (up to 5).
 Pulled Up Together: When you summon an ally, grant your weakest ally +1|+1 and it +1|+0.
-Starlit Ladder: Every 2 ascensions, recruit 2 costing 3 or less and grant all allies +1|+1.
-Travellers in Light: When you summon an Alien, grant all allies +1|+0 and it Elusive this round.
-No One Left Below: Round Start: Recruit 1 costing 3 or less and grant all allies +1|+1. When an ally strikes the enemy Nexus, grant all allies +1|+0.
+Starlit Ladder: Every 3 ascensions, recruit 1 costing 2 or less and grant all allies +1|+1.
+Travellers in Light: When you summon an Alien, grant all allies +1|+0 this round and it Elusive this round.
+No One Left Below: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+1. When an ally strikes the enemy Nexus, grant all allies +1|+0.
 + Lifted Pilgrims | unit 4 3|4 | When summoned: Recruit 2 costing 2 or less. | a glowing starlit being lifting several small travellers by the hand towards a bright constellation
 ~ hands of starlight reaching down
 >3 Falling, on Purpose | removal | A star is most impressive on the way down.
@@ -518,8 +518,8 @@ The Air Itself: Round Start: Deal 2 to all enemies and gust the weakest enemy. W
 Lantern Bearers: Round Start: Summon a Fox Kit and grant it +1|+1. Light 1 Foxfire on the weakest enemy.
 Red Bean Rice: Round End: Heal your Nexus 1 for each ally (up to 5).
 Sun Shower: When you summon an ally, grant it +1|+0 and light 1 Foxfire on a random enemy.
-Nine Generations: Every 7 foxfire, recruit 1 costing 3 or less and grant all allies +1|+1.
-Cousins in Kimono: When you summon a Yokai, grant all allies +1|+0 and it +0|+2.
+Nine Generations: Every 9 foxfire, recruit 1 costing 2 or less and grant all allies +1|+1.
+Cousins in Kimono: When you summon a Yokai, grant all allies +1|+0 this round and it +0|+2.
 You Are Family Now: Round Start: Summon 2 Fox Kits and grant all allies +1|+1. When an ally strikes the enemy Nexus, grant all allies +1|+0.
 + Bride Under Rain | unit 4 3|4 | When summoned: Summon 2 Fox Kits. | a fox-masked bride leading a lantern procession of foxes in kimono through a sunlit rain
 ~ a row of blue paper lanterns bobbing in rain
@@ -563,9 +563,9 @@ Nearly Right: Round End: Heal your Nexus 5 and grant all allies +1|+2. When you 
 Seedlings: Round Start: Summon a Wisp and prune your weakest ally.
 Watering Can: Round End: Heal all allies 1 and your Nexus 1.
 Room to Spread: When you summon an ally, grant it +1|+1 and your weakest ally +0|+1.
-Thicket: Every 5 prunes, recruit 2 costing 3 or less and grant all allies +1|+1.
+Thicket: Every 7 prunes, recruit 1 costing 2 or less and grant all allies +1|+1.
 Groundskeepers: When you summon a Samurai, grant all allies +0|+1 and prune it.
-Cannot See the Swords for the Trees: Round Start: Recruit 1 costing 3 or less and grant all allies +1|+1. When an ally survives damage, grant it +1|+0.
+Cannot See the Swords for the Trees: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+1. When an ally survives damage, grant it +1|+0.
 + Nursery Bed | unit 3 2|5 [Prune] | When summoned: Summon 2 Wisps and grant your weakest ally +1|+1. | rows of tiny glowing bonsai trees in clay pots on a wooden veranda at dusk
 ~ tiny glowing trees sprouting in rows
 >3 Shears | removal | The tree does not mind. He has stopped asking other people.

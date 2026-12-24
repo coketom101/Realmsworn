@@ -112,9 +112,9 @@ One Bright Giant: Round Start: Grant your strongest ally +3|+3 and SpellShield. 
 Bread for the Door: When you summon an ally, grant it +1|+1 and add 1 anoint.
 Crowded Chapel: Round End: Heal your Nexus 1 for each ally (up to 5).
 Hand Me Downs: When you summon an ally, the newest card in your hand gets +1|+1. Every 4th time you summon an ally, draw 1.
-Small Hands, Much Work: Every 6 anoints, recruit 1 costing 3 or less and grant all allies +1|+1.
+Small Hands, Much Work: Every 8 anoints, recruit 1 costing 2 or less and grant all allies +1|+1.
 Choir of Templars: Round Start: Your Templars get +1|+1. When you summon an ally, heal your weakest ally 2.
-A House Full of Saints: Round Start: Recruit 1 costing 3 or less. When you summon an ally, grant all allies +1|+1 (twice a round).
+A House Full of Saints: Round Start: Recruit 1 costing 2 or less. When you summon an ally, grant all allies +1|+1 (twice a round).
 + Foundling Procession | unit 3 2|3 [Anoint] | When summoned: Recruit 1 costing 2 or less. | a line of children in white robes with candles following a gentle nun at dawn
 ~ many small candle flames joining into one warm glow
 
@@ -132,7 +132,7 @@ No Quarter Asked: Round Start: Your strongest ally strikes the strongest enemy. 
 Shield for the Next in Line: When you summon an ally, grant it Barrier this round and +1|+0.
 Tent Hospital: Round End: Heal all allies 2. Round Start: If you have 4 or more allies, draw 1.
 Shieldbearers Two by Two: Round Start: Recruit 1 costing 2 or less and grant it Aegis.
-Overlapping Rims: Every 5 broken barriers, grant all allies +2|+1 and recruit 1 costing 3 or less.
+Overlapping Rims: Every 7 broken barriers, grant all allies +2|+1 and recruit 1 costing 2 or less.
 Order of the White Rim: When you summon a Templar, grant your weakest ally Barrier and +1|+1.
 A Hundred Shields Turn: Round Start: Grant all allies Barrier this round and +1|+1. When an ally's Barrier breaks, deal 2 to the enemy Nexus.
 + Rim-to-Rim Recruit | unit 2 2|3 [Aegis, Barrier] | When summoned: Grant your weakest ally Barrier. | a nervous young shieldbearer locking a round white shield with others beside them
@@ -189,11 +189,11 @@ Then They Were One: Round Start: If your Nexus is at half health or less, grant 
 + Pass-Holder Veteran | unit 5 5|6 [Tough, Valor] | When your Nexus takes damage, I get +1|+1. | a scarred grey-bearded templar bracing a splintered shield in a snowy mountain pass
 ~ a battered golden shield flaring under impact with snow
 >3 Banner High | swarm | If the flag is up, somebody is still standing under it.
-Raise It Again: Round Start: Recruit 1 costing 3 or less and grant it Valor.
+Raise It Again: Round Start: Recruit 1 costing 2 or less and grant it Valor.
 Stand Beside Me: When you summon an ally, grant it +1|+1 and heal your Nexus 1.
 Rally on the Flag: Every 5th time an ally attacks, grant all allies +2|+0 and draw 1.
 Charge of the Household: When an ally attacks, grant your weakest ally +1|+1.
 Templars of the Banner: When you summon a Templar, grant it Overwhelm and +2|+0.
-The Flag Never Touched the Ground: Round Start: Recruit 1 costing 3 or less and grant all allies +1|+1. When your Nexus takes damage, Rally (once a round).
+The Flag Never Touched the Ground: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+1. When your Nexus takes damage, Rally (once a round).
 + Standard of the Hundred | unit 3 3|3 [Valor] | When summoned: Recruit 1 costing 3 or less. | a young squire planting a huge golden battle standard on a windy hilltop at dusk
 ~ a huge golden battle standard unfurling in wind

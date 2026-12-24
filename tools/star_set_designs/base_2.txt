@@ -42,19 +42,19 @@ Every Moth in the Valley: Round Start: Summon 3 Flicker Moths and grant all alli
 >2 The Walking Hills | giants | Stack the stones high enough and they get up.
 Foundation Stones: Game Start: Create a Waymarker Stone in hand. When you play a landmark, grant your champions +2|+2.
 Dry Wall: Round End: Heal your Nexus 2 for each landmark (up to 3).
-Stone Remembers: When an ally with 5 or more Power attacks, add 1 Cornerstone and grant it Overwhelm.
-Earthwork Giant: Every 3 Cornerstones, draw 1, refill 2 mana and grant your strongest ally +3|+3.
+Stone Remembers: When an ally attacks, add 1 Cornerstone and grant it Overwhelm and +1|+1.
+Earthwork Giant: Every 3 Cornerstones, draw 1, refill 2 mana and grant all allies +2|+2.
 Quarryman's Back: Round Start: Grant your champions Tough and +1|+1 for each landmark.
 The Hill Gets Up: When you play a landmark, grant all allies +2|+2 and deal 2 to all enemies. Round Start: Your champions get Titanic and Rampage.
 + Cairn Giant | unit 6 6|8 [Tough] | When you play a landmark, I get +2|+2. | a mossy giant made of stacked standing stones lifting itself from a hill
 ~ standing stones rising in a circle with green light in the cracks
 >3 The Long Road | engine | Mile after mile of markers, and each one leads you to the next card.
-Milepost: Game Start: Create a Waymarker Stone in hand. When you play a landmark, draw 1 (once a round) and refill 1 mana.
+Milepost: Game Start: Create a Waymarker Stone in hand. When you play a landmark, draw 1 (once a round) and grant all allies +1|+1.
 Roadside Shrine: When you play a landmark, heal all allies 2 and heal your Nexus 2.
-Signposts: Round Start: Foresee 2. The costliest card in your hand costs 1 less.
-Toll Gate: When your opponent plays a card, deal 1 to the enemy Nexus for each landmark (up to 3).
+Signposts: Round Start: Grant all allies +1|+1 for each landmark (up to 2). The costliest card in your hand costs 1 less.
+Toll Gate: When your opponent plays a card, deal 1 to all enemies and 1 to the enemy Nexus for each landmark (up to 3).
 Crossroads: Round Start: Choose Gate [grant all allies +0|+2], Wagon [draw 1] or Ambush [deal 2 to all enemies].
-All Roads Lead Here: Round Start: Summon a Waymarker Stone. Every 6 Cornerstones, Rally and grant all allies +3|+3.
+All Roads Lead Here: Round Start: Summon a Waymarker Stone and grant all allies +2|+2. Every 4 Cornerstones, Rally and grant all allies +3|+3.
 + Lantern Road Peddler | unit 4 3|5 | When you play a landmark, draw 1 (once a round) and grant me +1|+1. | a hunched peddler with an overloaded pack walking a road of glowing stones
 ~ a winding road of glowing stepping stones spiraling into light
 
@@ -83,7 +83,7 @@ Everything Returns: When you discard a card, revive 1 ally (twice a round). Roun
 Split Beam: When you cast a spell, summon a Wisp (once a round) and grant all allies +1|+0.
 Soft Focus: Round Start: Your weakest ally gets Barrier and SpellShield this round. When you cast a spell, heal your Nexus 1.
 Silvered Glass: When you summon an ally, add 1 Refraction (twice a round) and grant that ally +1|+1.
-Every Angle at Once: Every 4 Refractions, summon 2 Wisps and grant all allies Elusive.
+Every Angle at Once: Every 6 Refractions, summon 2 Wisps and grant all allies Elusive.
 Double Exposure: When a Mage attacks, grant it Quick Attack and +2|+0 this round.
 Infinite Corridor: When you cast a spell, grant all allies +1|+1. Every 6th time you cast a spell, Rally.
 + Mirrorwalker | unit 4 3|4 [Afterimage] | When you cast a spell, I get +1|+1. | a mage stepping out of a tall cracked mirror while his reflection steps the other way
@@ -269,12 +269,12 @@ Her Harbor Now: Round Start: Steal 2 cards from the enemy deck. When you steal a
 + Quartermaster Pell | unit 4 4|5 [Pickpocket] | When you steal a card, I get +1|+1 and add 1 Hoard (once a round). | a sharp-eyed quartermaster counting stolen crates by lantern light
 ~ stolen gold and jewels spilling through a dark trapdoor
 >3 The Empty Pocket | assault | Spend it all, swing it all, and sail home light.
-Easy Come: When you play a card, grant your champions +1|+1 this round and heal your Nexus 1.
+Easy Come: When you play a card, grant a random ally +1|+1 and heal your Nexus 1.
 Easy Go: Round End: If you have 2 or fewer cards in hand, draw 2.
 Broadside: When you play a card, deal 1 to a random enemy.
-Nothing to Lose: Round Start: If you have 3 or fewer cards in hand, grant all allies +2|+2; add 1 Hoard.
+Nothing to Lose: Round Start: Grant all allies +1|+1. If you have 3 or fewer cards in hand, grant all allies +1|+1; add 1 Hoard.
 Boarding Pay: When a Pirate strikes the enemy Nexus, draw 1 (once a round) and grant it +2|+0.
-Burn the Harbor: Every 5th time you play a card, Rally and deal 3 to all enemies. Round Start: Grant your champions +2|+2 and Overwhelm.
+Burn the Harbor: Every 5th time you play a card, Rally and deal 3 to all enemies. Round Start: Grant all allies +2|+2 and Overwhelm.
 + Spendthrift Corsair | unit 3 4|3 [Quick Attack] | When you play a card, I get +1|+0 this round. Nexus Strike: Draw 1 (once a round). | a laughing pirate throwing handfuls of gold off a burning ship
 ~ gold coins exploding outward with cannon smoke
 
@@ -283,7 +283,7 @@ Burn the Harbor: Every 5th time you play a card, Rally and deal 3 to all enemies
 Button Eyes: Round Start: Summon a Lab Drone. When you create a card, grant your weakest ally +1|+1.
 Pocket Lining: When you create a card, refill 1 mana (once a round) and heal your Nexus 1.
 Matching Set: When you create a unit or you create an equipment, grant all allies +1|+1.
-Cutting Table: Every 4th time you create a card, summon 2 Lab Drones and draw 1.
+Cutting Table: Every 6th time you create a card, summon 2 Lab Drones and draw 1.
 Pins and Needles: When an ally attacks, grant it +1|+0 and Challenger this round.
 Every Doll Awake: Round Start: Grant all allies +1|+1 for every 3 allies and Augment.
 + Seamstress Automaton | unit 4 3|5 [Augment] | When you create a card, grant all allies +1|+0. | a porcelain clockwork seamstress with needle fingers sewing a doll

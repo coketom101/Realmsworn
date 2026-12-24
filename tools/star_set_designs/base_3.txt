@@ -23,7 +23,7 @@ A Word with No Vowels: Round Start: Give the strongest enemy Corrupted and Silen
 Tools for Everyone: When you summon an ally, Forge it 1. Round Start: Forge your weakest ally 1.
 Handcart Bellows: Round Start: If you have 4 or more allies, heal your Nexus 3 and refill 1 mana.
 Apprentice Row: Round Start: Summon a Legion Soldier and Forge it 1.
-Every Hand a Hammer: Every 4 forges, grant all allies +1|+1 and summon a Legion Soldier.
+Every Hand a Hammer: Every 6 forges, grant all allies +1|+1 and summon a Legion Soldier.
 Guild Colours: When you Forge an ally, grant your weakest ally +1|+2.
 A Town in Armour: Round Start: Forge all allies 1. If you have 5 or more allies, grant all allies Tough and Overwhelm this round.
 + Journeyman Striker | unit 3 3|3 | When summoned: Forge all allies 1. | a young smith with rolled sleeves swinging a red-hot hammer beside a market forge cart

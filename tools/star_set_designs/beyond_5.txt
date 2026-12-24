@@ -15,9 +15,9 @@ Nothing Left to Load: Round Start: Your opponent discards 1 at random and infect
 Hello, World: Round Start: Recruit 1 costing 2 or less and grant it +1|+0. When an enemy with Virus dies, grant a random ally +1|+1.
 Idle Cycles: Round End: Heal your Nexus 1 for each ally (up to 5).
 It Has Your Voice: When you summon an ally, grant it +0|+1 and infect a random enemy.
-Self-Replicating: Every 4 infections, recruit 2 costing 3 or less.
-Forked Process: When you summon a Netrunner, grant all allies +1|+0 and it Elusive this round.
-The City Is Running It: Round Start: Recruit 1 costing 3 or less and infect all enemies. When an enemy with Virus dies, grant all allies +1|+1.
+Self-Replicating: Every 6 infections, recruit 2 costing 2 or less.
+Forked Process: When you summon a Netrunner, grant all allies +1|+0 this round and it Elusive this round.
+The City Is Running It: Round Start: Recruit 1 costing 2 or less and infect all enemies. When an enemy with Virus dies, grant all allies +1|+1.
 + Worm Colony | unit 4 3|4 [Payload] | When summoned: Recruit 1 costing 2 or less. | a mass of glowing green digital worms forming a grinning face across city billboards
 ~ glowing green code worms spreading
 
@@ -59,9 +59,9 @@ Standing in the Storm: Round Start: Stun the strongest enemy and the weakest ene
 Iron Kites: Round Start: Recruit 1 costing 2 or less and grant it Footfall.
 Stew in a Gale: Round End: Heal your Nexus 1 for each ally (up to 5).
 Wind at the Shoulder: When you summon an ally, grant it +1|+0 and your champions +0|+1.
-Whole Clan Hears It: Every 6 footfalls, recruit 2 costing 3 or less and grant all allies +1|+1.
-Titan Cousins: When you summon a Titan, grant all allies +1|+0 and it Footfall.
-Forty Kites, One Bolt: Round Start: Recruit 1 costing 3 or less and grant all allies Footfall. When an ally attacks, grant it +1|+1.
+Whole Clan Hears It: Every 8 footfalls, recruit 1 costing 2 or less and grant all allies +1|+1.
+Titan Cousins: When you summon a Titan, grant all allies +1|+0 this round and it Footfall.
+Forty Kites, One Bolt: Round Start: Recruit 1 costing 2 or less and grant all allies Footfall. When an ally attacks, grant it +1|+1.
 + Kite-Flying Stormling | unit 3 3|3 [Footfall, Quick Attack] | When summoned: Recruit 1 costing 2 or less. | a laughing young giant flying an iron kite struck by lightning on a cliff
 ~ iron kites crackling in a storm
 
@@ -103,9 +103,9 @@ What the Mountain Said: Round Start: Stun the strongest enemy and give all enemi
 Ladder Crew: Round Start: Recruit 1 costing 2 or less and grant it +1|+1.
 Bread the Size of a Cart: Round End: Heal your Nexus 1 for each ally (up to 5).
 Riding on Shoulders: When you summon an ally, grant your strongest ally +1|+1 and your weakest ally +1|+0.
-Festival of Feet: Every 3 titans, recruit 2 costing 4 or less and grant all allies +1|+1.
-Choir in the Foothills: When you summon an Acolyte, grant all allies +1|+0 and draw 1 (once a round).
-Everyone Climbs On: Round Start: Recruit 1 costing 3 or less and grant all allies +1|+1. When an ally attacks, grant it +1|+0 this round for each ally (up to 5).
+Festival of Feet: Every 4 titans, recruit 1 costing 3 or less and grant all allies +1|+1.
+Choir in the Foothills: When you summon an Acolyte, grant all allies +1|+0 this round and draw 1 (once a round).
+Everyone Climbs On: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+1. When an ally attacks, grant it +1|+0 this round for each ally (up to 5).
 + Ear-Scratching Party | unit 4 3|4 [Titanborn] | When summoned: Recruit 2 costing 2 or less. | a cheerful team of villagers on ropes scratching a delighted titan behind its enormous ear
 ~ ropes and ladders swinging from a giant ear
 
@@ -160,9 +160,9 @@ Clean Across the Lake: Round Start: Create 2 Fleeting Boulders. When you cast a 
 Smelling Water: Round Start: Recruit 1 costing 2 or less and grant it Trample.
 Grass on the Other Side: When an ally strikes the enemy Nexus, heal your Nexus 1 and draw 1 (once a round).
 Hoof Beside Hoof: When an ally attacks, grant it +1|+0 this round for each attacking ally.
-Dust to the Horizon: Every 4 tramples, recruit 2 costing 3 or less.
-Young Titans in the Middle: When you summon a Titan, grant all allies +1|+0 and it +1|+1.
-Fences Were Here: Round Start: Recruit 1 costing 3 or less and grant all allies Overwhelm. When an ally attacks, grant all allies +1|+0 this round.
+Dust to the Horizon: Every 6 tramples, recruit 2 costing 2 or less.
+Young Titans in the Middle: When you summon a Titan, grant all allies +1|+0 this round and it +1|+1.
+Fences Were Here: Round Start: Recruit 1 costing 2 or less and grant all allies Overwhelm. When an ally attacks, grant all allies +1|+0 this round.
 + Migrating Herd | unit 5 5|5 [Trample] | When summoned: Recruit 2 costing 2 or less. | an endless herd of armoured horned beasts crossing a river gorge in golden dust
 ~ a wall of hooves and golden dust
 >3 Immovable | bulwark | They tried a wall. He was the wall's idea of a bad dream.
@@ -204,9 +204,9 @@ He Clears His Throat: Round Start: Grant your champions +3|+3 and Overwhelm. Whe
 Hello, Bug: Round Start: Recruit 1 costing 2 or less and grant it Growth Spurt.
 Berry Stains: Round End: Heal your Nexus 1 for each ally (up to 5).
 You Can Be a Knight: When you summon an ally, grant it +1|+1.
-Six Thousand and One: Every 5 growth spurts, recruit 2 costing 3 or less.
-Titan Playdate: When you summon a Titan, grant all allies +1|+0 and it +1|+1.
-Everybody Gets Bigger: Round Start: Recruit 1 costing 3 or less and grant all allies Growth Spurt. When an ally strikes the enemy Nexus, grant all allies +1|+0.
+Six Thousand and One: Every 7 growth spurts, recruit 2 costing 2 or less.
+Titan Playdate: When you summon a Titan, grant all allies +1|+0 this round and it +1|+1.
+Everybody Gets Bigger: Round Start: Recruit 1 costing 2 or less and grant all allies Growth Spurt. When an ally strikes the enemy Nexus, grant all allies +1|+0.
 + Tiko's Snail Cavalry | unit 3 2|4 [Growth Spurt] | When summoned: Recruit 1 costing 2 or less. | tiny forest creatures wearing acorn helmets riding snails in a proud line past a giant child's foot
 ~ acorn helmets and snails glowing in moss
 >3 The Tantrum | assault | No nap. No warning. No more bridge.
@@ -226,9 +226,9 @@ Lying Down and Screaming: Round Start: Grant your champions +2|+2 and deal 2 to 
 First Hammer at Dawn: Round Start: Recruit 1 costing 2 or less and add 1 part.
 Lunch on the Scaffold: Round End: Heal your Nexus 1 for each ally (up to 5).
 Passed Hand to Hand: When you summon an ally, grant it +1|+0 and your strongest ally +0|+1.
-Everyone Lift: Every 4 parts, recruit 2 costing 3 or less and grant all allies +1|+1.
-Smiths on Every Rung: When you summon a Smith, add 1 part and grant all allies +1|+0.
-The Second Verse: Round Start: Recruit 1 costing 3 or less and grant all allies +1|+1. When an ally strikes the enemy Nexus, add 1 part and grant all allies +1|+0.
+Everyone Lift: Every 6 parts, recruit 1 costing 2 or less and grant all allies +1|+1.
+Smiths on Every Rung: When you summon a Smith, add 1 part and grant all allies +1|+0 this round.
+The Second Verse: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+1. When an ally strikes the enemy Nexus, add 1 part and grant all allies +1|+0.
 + Scaffold Gang | unit 4 3|5 [Assemble] | When summoned: Recruit 1 costing 3 or less. Grant your strongest ally +1|+1. | dozens of dusty stonecutters singing on wooden scaffolding around a half-finished giant statue
 ~ hammers striking in time on glowing stone
 >3 Hollow Colossus | landmarks | There is a door in the heel. She did not mention it to the king.

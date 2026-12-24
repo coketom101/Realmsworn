@@ -80,7 +80,7 @@ You Will Come Past: Round Start: Grant all allies +1|+3. When an enemy attacks, 
 Stable Doors Open: Round Start: Summon a Hunting Stag. When you summon an ally, it gets +1|+0 this round.
 Stirrup Cup: Round End: Heal your Nexus 1 for each ally (up to 5).
 In Full Cry: When you summon an ally, grant it +1|+1.
-Second Horn: Every 2 trophies, summon 2 Hunting Stags and grant all allies +1|+0.
+Second Horn: Every 3 trophies, summon 2 Hunting Stags and grant all allies +1|+0.
 The Whole County: When you summon a Fiend, grant it +1|+1 and summon a Hunting Stag (once a round).
 Even the Dog Has a Horse: Round Start: Summon 2 Hunting Stags and grant all allies +1|+1. When an enemy dies, grant all allies +1|+0.
 + Meet at Midnight | spell 4 slow | Summon 2 Hunting Stags. Grant your allies +1|+1. | a wild moonlit hunt of horned riders spectral stags and hounds pouring over a hill
@@ -247,8 +247,8 @@ Not Over Yet: Round Start: Stun the strongest enemy and deal 1 to all enemies. W
 Litter of Six: Round Start: Summon a Broodling. When you summon an ally, it gets +1|+0 this round.
 Marrow for the Small Ones: Round End: Heal your Nexus 1 for each ally (up to 5).
 Inherited Teeth: When you summon an ally, grant it +1|+1.
-And Hungry: Every 3 mutations, summon 2 Broodlings and grant all allies +1|+1.
-Pack Memory: When you summon a Brood, grant all allies +1|+0 and it +0|+1.
+And Hungry: Every 4 mutations, summon 2 Broodlings and grant all allies +1|+1.
+Pack Memory: When you summon a Brood, grant all allies +1|+0 this round and it +0|+1.
 Hers Now: Round Start: Summon 2 Broodlings and grant all allies +1|+1. When an ally kills an enemy, grant all allies +1|+0.
 + Teething Pack | unit 5 4|4 [Fury] | When summoned: Summon 2 Broodlings. | a huge chitin predator mother surrounded by dozens of small snapping hatchlings on a red moon
 ~ rows of small teeth snapping
@@ -269,8 +269,8 @@ It Stopped Changing: Round Start: Grant your strongest ally +4|+4. When an ally 
 First Caps: Round Start: Summon a Puffball Mite. When you summon an ally, grant it +0|+1.
 Rain Overnight: Round End: Heal your Nexus 1 for each ally (up to 5).
 Soft Underfoot: When you summon an ally, grant a random ally +1|+1.
-Ring of Caps: Every 5 Spores, summon 2 Puffball Mites and grant all allies +1|+1.
-Gardeners With Mandibles: When you summon a Brood, grant all allies +1|+0.
+Ring of Caps: Every 7 Spores, summon 2 Puffball Mites and grant all allies +1|+1.
+Gardeners With Mandibles: When you summon a Brood, grant all allies +1|+0 this round.
 It Was a Battalion: Round Start: Summon 2 Puffball Mites and grant all allies +1|+1. When an enemy dies, summon a Puffball Mite (twice a round).
 + Meadow of Helmets | spell 4 slow | Summon 2 Puffball Mites. Grant your allies +1|+1. | a pale glowing mushroom meadow growing through rows of abandoned helmets under twin moons
 ~ glowing mushroom caps opening in a ring
@@ -400,8 +400,8 @@ Which One Is Real: Round Start: Summon 2 Phantom Decoys and grant all allies +1|
 Belt Starts: Round Start: Summon a Scrap Drone. When you summon an ally, grant it +0|+1.
 Oil Can: Round End: Heal your Nexus 1 for each ally (up to 5).
 Every Nine Seconds: When you summon an ally, it gets +1|+0 this round and grant a random ally +1|+1.
-Lights Never Off: Every 4 Grafts, summon 2 Scrap Drones and grant all allies +1|+1.
-Floor Managers: When you summon an Iron Covenant, grant all allies +1|+0 and it +0|+1.
+Lights Never Off: Every 6 Grafts, summon 2 Scrap Drones and grant all allies +1|+1.
+Floor Managers: When you summon an Iron Covenant, grant all allies +1|+0 this round and it +0|+1.
 Nobody Can Find the Lever: Round Start: Summon 2 Scrap Drones and grant all allies +1|+1. When you summon an ally, deal 1 to the enemy Nexus (twice a round).
 + Off the Belt | spell 4 slow | Summon 2 Scrap Drones. Grant your allies +1|+1. | an endless factory conveyor of small cheerful scrap robots marching off into battle
 ~ sparks and small robots on a moving belt

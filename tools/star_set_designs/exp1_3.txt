@@ -2,12 +2,12 @@
 = key counted: halja_three
 = key shard count: halja_four
 >2 The Doors Stay Shut | bulwark | Five keys. Five doors. She has decided against all of them.
-Iron Bolts: Round Start: Grant your weakest ally +0|+3. When you cast a spell, grant your champions +0|+2.
+Iron Bolts: Round Start: Grant your weakest ally +1|+3 and Tough. When you cast a spell, grant all allies +0|+1.
 Travel Rations: Round End: Heal your Nexus 2. If you have 5 or more cards in hand, draw 1.
 Shoulder to the Hinge: When an ally blocks, grant it +1|+1 and draw a Key Shard (once a round).
-Nobody Knocks Twice: When an ally survives damage, grant all allies +0|+1 and deal 1 to the strongest enemy.
+Nobody Knocks Twice: When an ally survives damage, grant all allies +1|+1 and deal 1 to the strongest enemy.
 Threshold Kin: When you summon a Rimeborn, grant it Tough and +1|+2.
-There Was Something Behind the Fifth: Round Start: Grant all allies +1|+3 and draw a Key Shard. When an ally blocks, deal 2 to all enemies.
+There Was Something Behind the Fifth: Round Start: Grant all allies +2|+3 and draw a Key Shard. When an ally blocks, deal 2 to all enemies.
 + Warden of the Fifth Door | unit 5 3|8 [Key Shard, Tough] | Block: Create a random Key Shard. | a frost-bearded giant leaning against a huge glowing door that something is pushing from the other side
 ~ a huge door straining with light round its edges
 >3 The Traveller's Luck | assault | Wrong mountain. Right mammoth. Very wrong mammoth.
@@ -80,9 +80,9 @@ He Made Tea: Round Start: Grant all allies +1|+3 and Tough. When an ally survive
 First Bow: Round Start: Recruit 1 costing 2 or less. When you summon an ally, grant it +1|+0.
 Rice for Forty: Round End: Heal your Nexus 1 for each ally (up to 5).
 Copy the Master: When your champion uses its Signature Move, grant all allies +1|+2.
-Top of the Class: Every 2 moves, recruit 2 costing 3 or less and grant all allies +1|+0.
-Belts of Every Colour: When you summon a Monk, grant all allies +1|+0 and it +1|+1.
-Forty Palms at Once: Round Start: Recruit 1 costing 3 or less and grant all allies +1|+1. When an ally attacks, deal 1 to the weakest enemy and 1 to the enemy Nexus.
+Top of the Class: Every 3 moves, recruit 1 costing 2 or less and grant all allies +1|+0.
+Belts of Every Colour: When you summon a Monk, grant all allies +1|+0 this round and it +1|+1.
+Forty Palms at Once: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+1. When an ally attacks, deal 1 to the weakest enemy and 1 to the enemy Nexus.
 + Lined-Up Students | unit 5 4|5 [] | When summoned: Recruit 2 costing 2 or less. | rows of young monks in a courtyard striking the same palm pose at sunrise
 ~ one large glowing golden palm print striking the air, golden rings and gold dust bursting out of it
 
@@ -93,9 +93,9 @@ Forty Palms at Once: Round Start: Recruit 1 costing 3 or less and grant all alli
 Hands on Deck: Round Start: Recruit 1 costing 2 or less and grant it +1|+1.
 Soot and Sandwiches: Round End: Heal your Nexus 1 for each ally (up to 5).
 In Tune: When you play a Surged card, grant all allies +1|+1.
-Whole Shift Clocks In: Every 2 surges, recruit 2 costing 3 or less.
-Brass-Buttoned Knights: When you summon a Knight, grant all allies +1|+0 and gain 1 spell mana.
-The Engine Is Singing: Round Start: Recruit 1 costing 3 or less and refill 1 mana. When you play a Surged card, grant all allies +2|+1 and deal 1 to all enemies.
+Whole Shift Clocks In: Every 3 surges, recruit 2 costing 2 or less.
+Brass-Buttoned Knights: When you summon a Knight, grant all allies +1|+0 this round and gain 1 spell mana.
+The Engine Is Singing: Round Start: Recruit 1 costing 2 or less and refill 1 mana. When you play a Surged card, grant all allies +2|+1 and deal 1 to all enemies.
 + Stokers' Shift | unit 5 4|5 [] | When summoned: Recruit 2 costing 3 or less. | soot-faced stokers singing in harmony while shovelling coal into a glowing engine
 ~ glowing coal and musical steam whistles
 >3 The Spare Boiler | giants | One was enough. He welded on the other one anyway.
@@ -124,9 +124,9 @@ He Does Not Talk About Dinner: Round Start: Grant your champions +4|+4 and Regen
 Kneeling Room: Round Start: Recruit 1 costing 2 or less and grant it +1|+1.
 Wagons of Meat: Round End: Heal your Nexus 1 for each ally (up to 5).
 Chanting His Name: When you summon an ally, grant your champions +1|+0 and it +0|+1.
-Whole Towns Convert: Every 2 ruin kills, recruit 2 costing 4 or less.
-Smaller Gods: When you summon a Giant, grant all allies +1|+0 and it +1|+1.
-Praise Be to the Foot: Round Start: Recruit 1 costing 3 or less and grant all allies +1|+1. When an enemy dies, grant all allies +1|+0 and deal 1 to the enemy Nexus.
+Whole Towns Convert: Every 3 ruin kills, recruit 2 costing 3 or less.
+Smaller Gods: When you summon a Giant, grant all allies +1|+0 this round and it +1|+1.
+Praise Be to the Foot: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+1. When an enemy dies, grant all allies +1|+0 and deal 1 to the enemy Nexus.
 + Wagon Procession | unit 5 4|5 [] | When summoned: Recruit 2 costing 3 or less. | red-robed worshippers pulling wagons of offerings toward two colossal feet
 ~ red banners waving round a giant footprint
 
@@ -145,10 +145,10 @@ Notes From the Dead: Round Start: Ripen and deal 2 to all enemies. When an enemy
 >3 Children's Hour | swarm | Everyone lives happily ever after. She checked twice.
 Once Upon a Time: Round Start: Recruit 1 costing 2 or less and grant it +1|+1.
 Milk and Biscuits: Round End: Heal your Nexus 1 for each ally (up to 5).
-The Animals Could Talk: When a countdown ends, recruit 1 costing 3 or less and grant all allies +0|+1.
+The Animals Could Talk: When a countdown ends, recruit 1 costing 2 or less and grant all allies +0|+1.
 Another Story, Please: Every 2 finished chronicles, grant all allies +2|+2 and create a random Chronicle.
-Readers on the Rug: When you summon a Mage, grant all allies +1|+0 and ripen (once a round).
-Happily Ever After: Round Start: Ripen and recruit 1 costing 3 or less. When a countdown ends, grant all allies +2|+2.
+Readers on the Rug: When you summon a Mage, grant all allies +1|+0 this round and ripen (once a round).
+Happily Ever After: Round Start: Ripen and recruit 1 costing 2 or less. When a countdown ends, grant all allies +2|+2.
 + Storybook Parade | unit 5 4|5 [Ripen] | When summoned: Recruit 2 costing 2 or less. | painted storybook animals in little coats marching out of a giant open book at bedtime
 ~ paper animals leaping from an open book
 
@@ -247,9 +247,9 @@ He Held Hands With Himself: Round Start: Grant your champions +4|+4 and shuffle 
 Second Set of Prints: Round Start: Recruit 1 costing 2 or less. When you summon a Beast, grant it +1|+1.
 Fire for Twelve: Round End: Heal your Nexus 1 for each ally (up to 5).
 Howl Passed Along: When you cast a spell, grant all allies +1|+0 and your weakest ally +0|+1.
-Eleventh Wolf: When you cast a spell, recruit 1 costing 3 or less (once a round) and grant all allies +0|+1.
-Kin of the Long Snow: When you summon a Rimeborn, grant all allies +1|+0 and it +1|+1.
-He Was Never Alone: Round Start: Call a Spirit and recruit 1 costing 3 or less. When you cast a spell, grant all allies +1|+1 and deal 1 to the enemy Nexus.
+Eleventh Wolf: When you cast a spell, recruit 1 costing 2 or less (once a round) and grant all allies +0|+1.
+Kin of the Long Snow: When you summon a Rimeborn, grant all allies +1|+0 this round and it +1|+1.
+He Was Never Alone: Round Start: Call a Spirit and recruit 1 costing 2 or less. When you cast a spell, grant all allies +1|+1 and deal 1 to the enemy Nexus.
 + Prints Beside His | unit 4 3|5 [] | When summoned: Recruit 1 costing 3 or less. Call a Spirit. | a lone wanderer crossing moonlit snow with glowing ghost animals walking beside him
 ~ glowing paw prints crossing snow
 >3 The Bear He Refused | giants | There is a fifth spirit. He said no once. It is still asking.
@@ -269,8 +269,8 @@ Yes: Round Start: Grant your champions +4|+4 and Regeneration. When one of your 
 Rolling Boil: Round Start: Recruit 1 costing 2 or less. When an ally dies, summon a Vat Rat (once a round).
 Tasting Spoon: When an ally dies, heal your Nexus 2.
 Growing Boys: When you summon an ally, grant it +1|+1.
-Lid Comes Off: Every 5th time you summon an ally, summon 2 Vat Rats and grant all allies +1|+1.
-Lab Assistants, Plural: When you summon an Inventor, recruit 1 costing 2 or less (once a round) and grant all allies +1|+0.
+Lid Comes Off: Every 7th time you summon an ally, summon 2 Vat Rats and grant all allies +1|+1.
+Lab Assistants, Plural: When you summon an Inventor, recruit 1 costing 2 or less (once a round) and grant all allies +1|+0 this round.
 Serves Everyone: Round Start: Summon 2 Vat Rats and grant all allies +1|+0. When an ally dies, grant all allies +1|+1.
 + Bubbling Batch | spell 5 slow | Summon 2 Vat Rats. Grant your allies +1|+1. | an overflowing glass vat with a dozen cheerful mutant rats climbing down a ladder
 ~ green bubbles bursting into little shapes
@@ -322,9 +322,9 @@ The Moustache Was Real: Round Start: Rewrite a card and deal 2 to all enemies. W
 Quick Sketches: Round Start: Recruit 1 costing 2 or less. When you summon an ally, grant it +1|+0.
 Lunch Painted On: Round End: Heal your Nexus 1 for each ally (up to 5).
 Every Face Different: When you Rewrite a card, grant all allies +1|+1.
-Started on the Wall: Every 3 rewrites, recruit 2 costing 3 or less.
-Painters' Ladder: When you summon a Mage, grant all allies +1|+0 and Rewrite a card (once a round).
-Nine Hundred and One: Round Start: Recruit 1 costing 3 or less and Rewrite a card. When you summon an ally, grant all allies +1|+0 and deal 1 to the enemy Nexus.
+Started on the Wall: Every 4 rewrites, recruit 2 costing 2 or less.
+Painters' Ladder: When you summon a Mage, grant all allies +1|+0 this round and Rewrite a card (once a round).
+Nine Hundred and One: Round Start: Recruit 1 costing 2 or less and Rewrite a card. When you summon an ally, grant all allies +1|+0 and deal 1 to the enemy Nexus.
 + Figures From the Fresco | unit 5 4|5 [Rewrite] | When summoned: Recruit 2 costing 2 or less. | painted townsfolk stepping down off a huge fresco still dripping with colour
 ~ painted figures peeling off a wall
 

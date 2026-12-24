@@ -4,7 +4,7 @@ Little Receivers: When a countdown ends, summon a Wisp and grant it +2|+2. Round
 Shared Battery: Round End: Heal your Nexus 1 for each ally (up to 4). When a countdown ends, refill 1 mana (once a round).
 Echo Pattern: Every 4th time you summon an ally, create a Signal Spire and grant all allies +1|+0.
 Ask the Next One: When you summon an ally, advance your landmarks 1 (3 times a round).
-Hive Harmonics: When you summon a Drone, grant all allies +1|+0 and it +1|+1.
+Hive Harmonics: When you summon a Drone, grant all allies +1|+0 this round and it +1|+1.
 Every Voice at Once: When a countdown ends, grant all allies +2|+1. Round Start: Summon 2 Wisps and advance your landmarks 1.
 + Choir Drone | unit 3 2|4 [Signal] | When summoned: Advance your landmarks 1. When a countdown ends, I get +2|+1. | a small hovering alien drone with a glowing coral throat singing rings of light
 ~ pulsing teal rings of light from many tiny drones
@@ -22,10 +22,10 @@ The Answer Arrives: Round Start: Advance your landmarks 2. When a countdown ends
 >2 The Menagerie | swarm | Nothing in the collection is dead. It is merely sorted.
 Open Enclosures: When you capture an enemy, summon a Wisp and grant it +2|+2. Round Start: Your strongest ally captures the weakest enemy follower.
 Feeding Schedule: Round End: Heal all allies 1 and your Nexus 2.
-Bred in Orbit: Every 3 captures, recruit 2 costing 4 or less.
+Bred in Orbit: Every 3 captures, recruit 2 costing 3 or less.
 Keeper of Small Things: When you summon an ally, grant it +1|+1 and Tough this round.
 Tagged and Released: When you summon an Alien, grant your weakest ally +2|+2.
-Every Cage at Once: Round Start: Recruit 1 costing 5 or less and grant all allies +1|+1. When you capture an enemy, grant all allies +1|+1.
+Every Cage at Once: Round Start: Recruit 1 costing 4 or less and grant all allies +1|+1. When you capture an enemy, grant all allies +1|+1.
 + Menagerie Handler | unit 4 3|5 | When summoned: Recruit 1 costing 3 or less. | a slender alien keeper leading strange glowing creatures on light leashes through a ship
 ~ glass domes opening with glowing alien creatures leaping out
 >3 Cold Storage | lockdown | Do not struggle. It smudges the glass.
@@ -107,7 +107,7 @@ Rice Balls and Rope: Round End: If you attacked this round, heal your Nexus 2 an
 All From the Rafters: Every 4 ambushes, grant all allies +1|+1 and deal 2 to the weakest enemy.
 Smoke After Smoke: When an ally strikes the enemy Nexus, recruit 1 costing 2 or less (once a round) and grant all allies +1|+0 this round.
 Students of the Black Feather: When you summon a Samurai, grant it Ambush and +1|+1.
-The Whole Roof Moves: Round Start: Recruit 1 costing 3 or less and grant all allies Elusive this round. When an ally strikes the enemy Nexus, grant it +1|+1.
+The Whole Roof Moves: Round Start: Recruit 1 costing 2 or less and grant all allies Elusive this round. When an ally strikes the enemy Nexus, grant it +1|+1.
 + Rafter Apprentice | unit 2 2|2 [Ambush, Elusive] | Nexus Strike: Grant all allies +1|+0. | a young masked ninja hanging upside down from temple rafters holding two short blades
 ~ black feathers and shadowy figures dropping from above
 >3 One Black Feather | giants | He sends one feather ahead. It is only polite.
@@ -125,7 +125,7 @@ Already Behind You: Round Start: Your strongest ally strikes the strongest enemy
 Folded Familiar: Round Start: Summon a Wisp and grant it +1|+1. When you create a card, grant your weakest ally +1|+1.
 Ink and Incense: When you create a card, heal your Nexus 1 and refill 1 mana (once a round).
 Paper Escort: When you play a card, grant a random ally +1|+0.
-Names in Bundles: Every 3 seals, summon 3 Wisps and grant all allies +1|+1.
+Names in Bundles: Every 4 seals, summon 3 Wisps and grant all allies +1|+1.
 Class Charms: When you summon a Student, grant it +1|+1 and SpellShield.
 Festival of Spirits: Round Start: Grant all allies +1|+1 for every 3 allies (up to 3). When an ally kills an enemy, summon a Wisp and grant it +2|+2 (twice a round).
 + Shikigami Fox | unit 3 3|3 [Seal] | When summoned: Summon a Wisp. | a white paper fox spirit unfolding from an inked talisman with small blue flames
@@ -204,9 +204,9 @@ Photo Finish: When you play a card, deal 2 to the enemy Nexus and grant all alli
 >2 The Hangar Crew | swarm | Six mechanics, one wrench, and a robot who has started to learn their names.
 Spare Parts Bin: When you equip an ally, summon a Wisp and grant it +1|+1. Round Start: Grant your weakest ally +1|+1.
 Coffee at Four: Round End: Heal all allies 2 and your Nexus 1.
-Crew Chief: Every 3rd time you equip an ally, recruit 1 costing 3 or less and draw 1.
+Crew Chief: Every 3rd time you equip an ally, recruit 1 costing 2 or less and draw 1.
 Oil on Everyone: When you summon an ally, grant it Pilot and +1|+0 (once a round).
-Hangar Doors: When you summon a Mecha, grant all allies +1|+0 and it +1|+1.
+Hangar Doors: When you summon a Mecha, grant all allies +1|+0 this round and it +1|+1.
 All Units, Scramble: Round Start: Grant all allies +1|+1 and create a Training Frame. When you equip an ally, grant all allies +1|+0.
 + Hangar Prodigy | unit 3 2|3 [Pilot] | When summoned: Create a Training Frame. | a small grinning mechanic girl on top of a huge robot head with a wrench
 ~ hangar doors opening with sparks and launch lights

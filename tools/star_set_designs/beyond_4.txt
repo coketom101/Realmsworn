@@ -80,9 +80,9 @@ Through the Tent Wall: Round Start: Grant all allies +2|+1. When one of your cha
 Up You Get: Round Start: Recruit 1 costing 2 or less and grant it +0|+2.
 Popcorn All Round: Round End: Heal your Nexus 1 for each ally (up to 5).
 Second Tier: When you summon an ally, grant your weakest ally +0|+2 and it +1|+1.
-Third Tier: Every 6 lifts, recruit 2 costing 3 or less and grant all allies +1|+1.
+Third Tier: Every 8 lifts, recruit 1 costing 2 or less and grant all allies +1|+1.
 Little Acrobats: When you summon a Performer, grant all allies +0|+1 and it +1|+0.
-Nobody Breathe: Round Start: Recruit 1 costing 3 or less and grant all allies Tough and +1|+1. When an ally blocks, grant all allies +0|+1.
+Nobody Breathe: Round Start: Recruit 1 costing 2 or less and grant all allies Tough and +1|+1. When an ally blocks, grant all allies +0|+1.
 + Pyramid Base | unit 4 1|7 [Strongman, Tough] | When summoned: Recruit 1 costing 2 or less. | a broad strongman holding up a wobbling pyramid of grinning acrobats
 ~ a stack of acrobats silhouetted under lights
 
@@ -90,12 +90,12 @@ Nobody Breathe: Round Start: Recruit 1 costing 3 or less and grant all allies To
 = knife: knives
 = knives: knives
 >2 Assistant on the Wheel | evasion | She has never hit the assistant. She has never explained why.
-Spinning Board: When you cast a spell, grant a random ally +1|+0 and Elusive this round.
+Spinning Board: Round Start: Grant all allies +1|+1. When you cast a spell, grant a random ally +1|+1 and Elusive this round.
 Velvet Gloves: When an ally strikes the enemy Nexus, draw 1 (once a round) and heal your Nexus 1.
 Behind the Outline: When an ally strikes the enemy Nexus, deal 2 to the weakest enemy.
-Blindfold On: Every 4 knives, grant all allies Elusive this round and +2|+0.
+Blindfold On: Every 3 knives, grant all allies Elusive this round and +2|+2.
 Curtain Call Killers: When you summon a Performer, grant it Quick Attack and +1|+0.
-Wheel Never Stops: Round Start: Grant all allies Elusive this round and +1|+1. When you cast a spell, deal 1 to the enemy Nexus and grant your champions +1|+0.
+Wheel Never Stops: Round Start: Grant all allies Elusive this round and +2|+2. When you cast a spell, deal 1 to all enemies and 1 to the enemy Nexus.
 + Wheel-Bound Assistant | unit 3 3|3 [Knives, Elusive] | Nexus Strike: Create a Thrown Knife. | a sequinned assistant smiling while strapped to a spinning target wheel outlined by knives
 ~ a spinning target wheel ringed with knives
 >3 The Long Blade | giants | She got tired of the small ones. This one has its own wagon.
@@ -116,7 +116,7 @@ Cut the Moon Down: Round Start: Grant your champions +3|+2 and Quick Attack. Whe
 Tin Drummers: Round Start: Summon a Wind-up Toy and grant it +1|+2.
 Polish and Oil: Round End: Heal your Nexus 1 for each ally (up to 5).
 Tick, Tock, Together: When you summon a Toy, grant your Toys +1|+1.
-Again, From the Top: Every 3 toys, summon 2 Wind-up Toys and grant all allies +1|+1.
+Again, From the Top: Every 4 toys, summon 2 Wind-up Toys and grant all allies +1|+1.
 Marching Band: When a Toy attacks, grant all allies +1|+0 this round.
 Down Every Street: Round Start: Summon 2 Wind-up Toys and grant all allies +1|+1. When a Toy dies, deal 1 to all enemies.
 + Drum-Major Automaton | unit 4 3|4 | When summoned: Summon 2 Wind-up Toys. Attack: Grant your Toys +1|+0. | a tall grinning clockwork drum major leading a parade of tin soldiers down a night street
@@ -138,9 +138,9 @@ The Shop Is Laughing: Round Start: Wind the weakest enemy and grant all allies +
 Hup: Round Start: Recruit 1 costing 2 or less and grant it Leap.
 Bandages and Toffee: When an ally attacks, heal it 1 and heal your Nexus 1.
 Catch My Hands: When you summon an ally, grant it +1|+1 and your weakest ally +1|+0.
-Eleven High: Every 5 jumps, recruit 2 costing 2 or less and grant all allies +1|+1.
+Eleven High: Every 7 jumps, recruit 1 costing 2 or less and grant all allies +1|+1.
 Cousins in Tights: When you summon a Performer, grant it Leap and +1|+1.
-The Whole Family Flies: Round Start: Recruit 1 costing 3 or less and grant all allies +1|+1. When an ally attacks, grant all allies +1|+0 this round.
+The Whole Family Flies: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+1. When an ally attacks, grant all allies +1|+0 this round.
 + Tumble Triplets | unit 3 2|3 [Leap] | When summoned: Recruit 1 costing 2 or less. | three small identical acrobats in striped tights somersaulting in a chain through the air
 ~ a chain of somersaulting silhouettes
 >3 Without a Net | death | The insurance people come to every show. They sit near the front.
@@ -160,9 +160,9 @@ Gravity's Favourite Girl: Round Start: Revive 1 and grant your champions +2|+1. 
 Bag of Carrots: Round Start: Summon a Wisp and grant it +1|+1. Advance your landmarks 1.
 Warm Straw: Round End: Heal your Nexus 1 for each ally (up to 5).
 Everybody Stroke Something: When you summon an ally, grant it +1|+1 and your weakest ally +0|+1.
-Gate Left Open: When a countdown ends, recruit 2 costing 3 or less.
-Little Hooves: When you summon a Beast, grant all allies +1|+0 and it +1|+1.
-Stampede of the Adorable: Round Start: Recruit 1 costing 3 or less and grant all allies +1|+1. When an ally attacks, grant it +1|+0 this round for each attacking ally.
+Gate Left Open: When a countdown ends, recruit 2 costing 2 or less.
+Little Hooves: When you summon a Beast, grant all allies +1|+0 this round and it +1|+1.
+Stampede of the Adorable: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+1. When an ally attacks, grant it +1|+0 this round for each attacking ally.
 + Goat Herd at Large | unit 4 4|3 [Tamer] | When summoned: Recruit 2 costing 2 or less. | a stampede of small fluffy goats lambs and ponies knocking over a carnival fence
 ~ small hooves and carrots flying in dust
 >3 Head in the Mouth | removal | Two shows nightly. He has never once been bitten twice.
@@ -259,9 +259,9 @@ Riderless Charge: Round Start: Summon a Fledgling Rider and grant all allies +1|
 Short Straw: Round Start: Recruit 1 costing 2 or less and grant it Quick Attack.
 Shared Canteen: Round End: Heal your Nexus 1 for each ally (up to 5).
 Wingtip to Wingtip: When you summon an ally, grant it +1|+0 and grant all allies +0|+1.
-Horns From Three Valleys: Every 3 mounts, recruit 2 costing 3 or less.
+Horns From Three Valleys: Every 4 mounts, recruit 2 costing 2 or less.
 Drake Stable: When you summon a Drake, grant it +1|+1 and Quick Attack.
-The Sky Fills Up: Round Start: Recruit 1 costing 3 or less and grant all allies +1|+0. When an ally attacks, grant all allies +1|+0 this round.
+The Sky Fills Up: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+0. When an ally attacks, grant all allies +1|+0 this round.
 + Three-Valley Muster | unit 5 4|4 | When summoned: Recruit 2 costing 3 or less. | hundreds of dragon riders rising in formation out of three misty mountain valleys at dawn
 ~ a formation of dragon riders crossing the sun
 
@@ -382,9 +382,9 @@ Bigger Than the Wind: Round Start: Grant your champions +3|+2 and Elusive this r
 Offcuts: Round Start: Recruit 1 costing 2 or less and grant it +0|+2.
 Forge Soup: Round End: Heal your Nexus 1 for each ally (up to 5).
 Fitted While You Wait: When you equip an ally, grant all allies +1|+1.
-Bulk Discount: Every 3 equips, recruit 2 costing 3 or less and create a Drakescale Mail.
+Bulk Discount: Every 4 equips, recruit 2 costing 2 or less and create a Drakescale Mail.
 Apprentices: When you summon a Smith, grant all allies +0|+1 and it Scaled.
-Not One Bare Head: Round Start: Recruit 1 costing 3 or less and grant all allies Tough and +1|+1. When an ally dies, grant all allies +1|+0.
+Not One Bare Head: Round Start: Recruit 1 costing 2 or less and grant all allies Tough and +1|+1. When an ally dies, grant all allies +1|+0.
 + Quartermaster of Scales | unit 4 3|5 [Scaled] | When summoned: Recruit 1 costing 3 or less. Create a Drakescale Mail. | a stout smith handing tiny scale helmets to a queue of excited dragon hatchlings
 ~ glowing scales raining into helmets
 >3 The Hammer Is Also a Weapon | assault | She made you a beautiful breastplate. She knows exactly where it is thin.
@@ -426,9 +426,9 @@ Ride On My Back Now: Round Start: Grant your champions +3|+3. When one of your c
 Husks in the Grass: When an ally dies, summon a Wisp and grant it +1|+2 (twice a round).
 Warm Shed: When an ally dies, heal your Nexus 2 and draw 1 (once a round).
 Do Not Count the Bodies: When you summon an ally, grant it +1|+0 and your weakest ally +0|+1.
-A Dozen of Him: Every 3 molts, recruit 2 costing 4 or less and grant all allies +1|+1.
-Nestlings in Old Scales: When you summon a Drake, grant all allies +1|+0 and it Tough.
-Which One Is Alive: Round Start: Recruit 1 costing 3 or less and grant all allies +1|+1. When an ally dies, summon a Wisp and grant it +2|+2 (twice a round).
+A Dozen of Him: Every 4 molts, recruit 1 costing 3 or less and grant all allies +1|+1.
+Nestlings in Old Scales: When you summon a Drake, grant all allies +1|+0 this round and it Tough.
+Which One Is Alive: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+1. When an ally dies, summon a Wisp and grant it +2|+2 (twice a round).
 + Walking Husk | unit 4 4|4 [Molt] | Last Breath: Summon 2 Wisps. | an empty translucent dragon skin standing up and walking by itself through moonlit grass
 ~ a translucent dragon skin splitting down the back
 >3 Rawhide | assault | New skin itches. Fighting helps.
@@ -535,9 +535,9 @@ All of Her Learned It: Round Start: Deal 1 to all enemies for every 2 allies (up
 Walk-In Clinic: Round Start: Recruit 1 costing 2 or less and grant it +1|+1.
 Donated Blood: Round End: Heal all allies 1 and your Nexus 1.
 Same Time Tomorrow: When you summon an ally, grant it +0|+2 and heal your weakest ally 2.
-Backstreet Franchise: Every 5 installs, recruit 2 costing 3 or less and grant all allies +1|+1.
-Grateful Patients: When you summon a Cyborg, grant all allies +1|+0 and it +1|+1.
-Nobody Left in the Queue: Round Start: Recruit 1 costing 3 or less, install and grant all allies +1|+1. When an ally strikes the enemy Nexus, grant all allies +1|+0.
+Backstreet Franchise: Every 7 installs, recruit 1 costing 2 or less and grant all allies +1|+1.
+Grateful Patients: When you summon a Cyborg, grant all allies +1|+0 this round and it +1|+1.
+Nobody Left in the Queue: Round Start: Recruit 1 costing 2 or less, install and grant all allies +1|+1. When an ally strikes the enemy Nexus, grant all allies +1|+0.
 + Waiting-Room Regulars | unit 4 3|5 [Install] | When summoned: Recruit 1 costing 3 or less. | a crowded neon back-alley clinic waiting room full of patched-up cyborgs comparing new arms
 ~ neon stitches running along a row of arms
 >3 Elective Surgery | removal | You did not ask for it. She has thrown it in for free.
@@ -645,7 +645,7 @@ Turn It Up: Round Start: Deal 2 to all enemies. When you play a card, deal 1 to 
 Standard Issue: Round Start: Summon a Patrol Bot. When you summon an ally with Sentry, grant it +0|+1.
 Coffee Drone: Round End: Heal your Nexus 1 for each ally (up to 5).
 Every Lamp Post: When you summon an ally, grant it Sentry and +1|+0.
-Escalation Tier Two: Every 6 shots, summon a Patrol Bot and grant all allies +1|+1.
+Escalation Tier Two: Every 8 shots, summon a Patrol Bot and grant all allies +1|+1.
 Precinct Constructs: When you summon a Construct, grant all allies +0|+1 and it +1|+1.
 Curfew Forever: Round Start: Summon a Patrol Bot and grant all allies +1|+1. When your opponent plays a card, deal 1 to all enemies.
 + Precinct on Legs | unit 5 3|6 [Sentry, Tough] | When summoned: Summon a Patrol Bot. Grant your allies Sentry. | a walking police station on four mechanical legs releasing small patrol robots onto a neon street

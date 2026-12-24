@@ -101,9 +101,9 @@ Between Him and the Van: Round Start: Grant all allies +2|+1 and Barrier this ro
 Free Tea: Round Start: Recruit 1 costing 2 or less and lay a Hearth Rug under it.
 Closing Sale: Round End: Heal your Nexus 1 for each ally (up to 5).
 Feel That Pile: When you summon an ally, grant it +1|+1 and lay an Underlay under it.
-Whole Coach Party: Every 3 shields, recruit 2 costing 3 or less.
-Staff Discount: When you summon a Household, grant all allies +1|+0 and it Barrier.
-Nobody Has Left the Showroom: Round Start: Recruit 1 costing 3 or less and grant all allies Barrier this round. When an ally's Barrier breaks, grant all allies +1|+1.
+Whole Coach Party: Every 4 shields, recruit 2 costing 2 or less.
+Staff Discount: When you summon a Household, grant all allies +1|+0 this round and it Barrier.
+Nobody Has Left the Showroom: Round Start: Recruit 1 costing 2 or less and grant all allies Barrier this round. When an ally's Barrier breaks, grant all allies +1|+1.
 + Customers for Life | unit 5 4|5 [] | When summoned: Recruit 2 costing 3 or less. | a bright carpet showroom full of blissful adventurers lying on enormous soft rugs
 ~ rolled rugs unfurling in rows
 
@@ -145,8 +145,8 @@ Results Were Conclusive: Round Start: Study all enemies and deal 2 to all enemie
 Induction Week: Round Start: Recruit 1 costing 2 or less. When you summon an ally, grant it +0|+1.
 One Kettle: Round End: Heal your Nexus 1 for each ally (up to 5).
 Peer Review: When you summon an ally, grant it +1|+1.
-Funding Approved: Every 3 studied keywords, summon 2 Lab Assistants.
-Family on the Payroll: When you summon a Household, grant all allies +1|+0 and draw 1 (once a round).
+Funding Approved: Every 4 studied keywords, summon 2 Lab Assistants.
+Family on the Payroll: When you summon a Household, grant all allies +1|+0 this round and draw 1 (once a round).
 Three Nemeses, Resigned: Round Start: Summon a Lab Assistant and grant all allies +1|+1. When an ally strikes the enemy Nexus, study all enemies and grant all allies +1|+0.
 + Queue for the Kettle | spell 5 slow | Summon 2 Lab Assistants. Grant your allies +1|+1. | a long line of exhausted lab assistants in white coats waiting for one steaming kettle
 ~ white coats and a whistling kettle
@@ -158,9 +158,9 @@ Three Nemeses, Resigned: Round Start: Summon a Lab Assistant and grant all allie
 Packed Lunches: Round Start: Recruit 1 costing 2 or less. When you summon an ally, grant it +0|+1.
 Sing on the Bus: Round End: Heal your Nexus 1 for each ally (up to 5).
 Buddy System: When you summon an ally, grant all allies +1|+0 this round and it +1|+0.
-Head Count: Every 3 lessons, recruit 2 costing 3 or less and grant all allies +1|+1.
+Head Count: Every 4 lessons, recruit 1 costing 2 or less and grant all allies +1|+1.
 Everyone's Cousin Came: When you summon a Kin, grant it +1|+1 and your weakest ally +1|+1.
-Who Has the Goat: Round Start: Recruit 1 costing 3 or less and grant all allies +1|+1. When you play a Lesson, grant all allies +1|+1.
+Who Has the Goat: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+1. When you play a Lesson, grant all allies +1|+1.
 + The Goat | unit 3 4|3 [Overwhelm] | When summoned: Recruit 1 costing 2 or less. | a delighted goat in a school hat dragging a line of children and one teacher across a meadow
 ~ a goat bell and flying school caps
 >3 She Saw You Fight | giants | He wanted to teach her to be kind. She wanted to see the sword.
@@ -201,7 +201,7 @@ Nobody Has Asked How: Round Start: Conjure a Hellforged Arm and grant your champ
 Lamp in the Window: Round Start: Summon an Ink Moth Swarm. When you foresee, grant a random ally +1|+0.
 Dust on the Sill: Round End: Heal your Nexus 1 for each ally (up to 5).
 Wings on the Glass: When you summon a Familiar, grant it +1|+1.
-From All Over: Every 4 hours, summon 2 Ink Moth Swarms and grant all allies +1|+1.
+From All Over: Every 6 hours, summon 2 Ink Moth Swarms and grant all allies +1|+1.
 Night Porters: When you summon a Hunter, summon an Ink Moth Swarm (once a round) and add 1 hour.
 One Lamp On: Round Start: Foresee 1 and summon 2 Ink Moth Swarms. When you foresee, grant all allies +1|+1.
 + Moths at the Lamp | spell 4 fast | Summon 3 Ink Moth Swarms. Foresee 1. | thousands of ink-black moths spiralling around a single lit window of a dark mansion
@@ -254,8 +254,8 @@ She Brought a Chair: Round Start: Stun the strongest enemy and deal 1 to all ene
 Ready, Reload: Round Start: Recruit 1 costing 2 or less and grant it +1|+0.
 Tailgate Barbecue: Round End: Heal your Nexus 1 for each ally (up to 5).
 Hand Her the Big One: When you equip an ally, grant all allies +1|+1.
-Truck Full of Cousins: Every 3 guns equipped, recruit 2 costing 3 or less.
-Loaders and Lookouts: When you summon a Hunter, grant all allies +1|+0 and deal 1 to the weakest enemy.
-Nine Pairs of Hands: Round Start: Recruit 1 costing 3 or less and create a Fleeting Twinbore Pistols. When you equip an ally, grant all allies +1|+1.
+Truck Full of Cousins: Every 4 guns equipped, recruit 2 costing 2 or less.
+Loaders and Lookouts: When you summon a Hunter, grant all allies +1|+0 this round and deal 1 to the weakest enemy.
+Nine Pairs of Hands: Round Start: Recruit 1 costing 2 or less and create a Fleeting Twinbore Pistols. When you equip an ally, grant all allies +1|+1.
 + Truck Bed Crew | unit 5 4|5 [Sharpshot] | When summoned: Recruit 1 costing 3 or less. Create a Twinbore Pistols. | a pickup truck full of cheerful monster hunters passing guns to a woman standing on the roof
 ~ shell casings raining round headlights

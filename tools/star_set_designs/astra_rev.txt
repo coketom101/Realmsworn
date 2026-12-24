@@ -5,7 +5,7 @@ Shared Bread: Round End: Heal your Nexus 1 for each ally (up to 5). Awakening 1.
 Footsore, Still Singing: When you summon an ally, Awakening 1 and grant it +0|+1.
 A Mile of Candles: Every 5th time you summon an ally, grant all allies +2|+2 and Awakening 4.
 Banner-Bearers: When you summon a Herald, grant your weakest ally +2|+2 and Tough.
-The Procession Arrives: Round Start: Recruit 1 costing 3 or less and Awakening 4. When an ally strikes the enemy Nexus, grant all allies +1|+1.
+The Procession Arrives: Round Start: Recruit 1 costing 2 or less and Awakening 4. When an ally strikes the enemy Nexus, grant all allies +1|+1.
 + Torchlit Marcher | unit 3 3|4 | When summoned: Recruit 1 costing 2 or less. | an endless line of robed pilgrims with torches crossing a grey desert under a cracked sky
 ~ a long line of torches flaring one after another
 >3 Seven Seals | spells | He is behind the seventh door. Please stop knocking on the sixth.
@@ -111,7 +111,7 @@ Heart Found Wanting: Round Start: Heal your Nexus 4. When you heal your Nexus pa
 Warm Shells: Round Start: Create a Star-Seed. When you summon an ally with Gestate, grant it +1|+1 and Tough.
 Nesting Hum: Round End: Heal your Nexus 1 for each ally (up to 4).
 They All Hatch: When you summon an ally with Gestate, grant all allies +1|+1.
-Every Crack at Once: Every 6 gestate, summon 2 Star-Seeds and grant all allies +1|+0.
+Every Crack at Once: Every 8 gestate, summon 2 Star-Seeds and grant all allies +1|+0.
 Voidborn Wet-Nurses: When you summon a Voidborn, the newest card in your hand gets +2|+2.
 Sky Full of Shells: Round Start: Summon 2 Star-Seeds and grant them +2|+2. When an ally strikes the enemy Nexus, grant all allies +1|+0.
 + Egg-Cluster Matron | unit 4 3|5 [Gestate] | When summoned: Summon 2 Star-Seeds. | an alien mother creature curled around dozens of glowing translucent star-filled eggs
@@ -199,8 +199,8 @@ Kept From the Clock: Round Start: Recruit 1 costing 2 or less and grant it Endur
 Ember Rationing: Round End: Heal your Nexus 1 for each ally (up to 5).
 Cold Company: When you summon an ally, grant it +1|+1 and give the weakest enemy -0|-1.
 Outlasting: Every 8 entropy, grant all allies +2|+2.
-Brood of the Stillness: When you summon a Voidborn, grant all allies +1|+0 and it Endure.
-Last Ones Standing: Round Start: Recruit 1 costing 3 or less and grant all allies Endure. Round End: Grant all allies +1|+1 and deal 1 to all enemies.
+Brood of the Stillness: When you summon a Voidborn, grant all allies +1|+0 this round and it Endure.
+Last Ones Standing: Round Start: Recruit 1 costing 2 or less and grant all allies Endure. Round End: Grant all allies +1|+1 and deal 1 to all enemies.
 + Stillborn Choir | unit 4 3|4 [Endure] | When summoned: Grant your other allies Endure and +1|+1. | a ring of motionless grey void children singing around the last candle in a frozen hall
 ~ a ring of pale figures around one last candle flame
 >3 Rust Tithe | thievery | What time takes from you has to go somewhere.

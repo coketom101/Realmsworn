@@ -4,10 +4,10 @@
 >2 The Disciplinary Committee | swarm | One prefect is a nuisance. Nine prefects are a government.
 Armbands Issued: When you summon an ally, grant it +1|+1 and put the weakest enemy in Detention (once a round).
 Lunch Duty: Round End: Heal your Nexus 1 for each ally (up to 4).
-Corridor Sweep: Every 3 detentions, recruit 2 costing 3 or less.
+Corridor Sweep: Every 3 detentions, recruit 2 costing 2 or less.
 Patrol in Pairs: When an ally attacks, give the strongest enemy -1|-0 and grant your weakest ally +1|+1.
 Perfect Attendance: When you summon a Student, grant all allies +1|+0 this round and grant it Challenger.
-The Whole School Stands: Round Start: Recruit 1 costing 3 or less and grant all allies +1|+1. When an ally strikes the enemy Nexus, put a random enemy in Detention.
+The Whole School Stands: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+1. When an ally strikes the enemy Nexus, put a random enemy in Detention.
 + Armband Prefect | unit 3 3|4 [Challenger] | When summoned: Give the strongest enemy Detention. | a stern student prefect with a red armband pointing down a long school corridor
 ~ red armbands and slamming corridor doors
 >3 The Headmistress's Cane | assault | She has stopped writing names down. She has started walking towards them.
@@ -65,9 +65,9 @@ Permanent Session: Round Start: Grant your champions +2|+2, Overwhelm and Quick 
 Raise Your Right Hand: Round Start: Recruit 1 costing 2 or less and grant it +1|+1.
 Stew and Coffee: Round End: Heal your Nexus 1 and all allies 1. If you have 4 or more allies, draw 1.
 Tin Stars: When you summon an ally, grant it +1|+0 and Challenger this round.
-Wanted in Three Counties: Every 3 captures, recruit 2 costing 4 or less and grant all allies +1|+1.
+Wanted in Three Counties: Every 4 captures, recruit 1 costing 3 or less and grant all allies +1|+1.
 Deputised: When you summon a Lawman, grant it +1|+1 and Tough.
-The Town Rides: Round Start: Recruit 1 costing 4 or less. When an ally attacks, grant all allies +1|+0 this round.
+The Town Rides: Round Start: Recruit 1 costing 3 or less. When an ally attacks, grant all allies +1|+0 this round.
 + Piano-Player Deputy | unit 3 2|4 [Lockup] | When summoned: Recruit 1 costing 2 or less. | a saloon pianist with a crooked tin star pinned to his vest raising a lantern
 ~ a crowd of silhouettes raising glowing tin stars
 >3 The Hanging Judge | removal | Fair trial at noon. Everything else at one.
@@ -94,7 +94,7 @@ Move the Whole Mountain: Round Start: Grant your strongest ally +3|+3 and Overwh
 Firecracker String: Round Start: Summon a Wisp and grant it Fuse 1 and +1|+0.
 Ear Plugs: When an ally dies, heal your Nexus 1 and refill 1 mana (once a round).
 Pocketful of Matches: When you summon an ally, deal 1 to a random enemy.
-Chain Popping: Every 3rd time an ally dies, summon 2 Wisps and deal 1 to all enemies.
+Chain Popping: Every 4th time an ally dies, summon 2 Wisps and deal 1 to all enemies.
 Kids With Sparklers: When an Outlaw attacks, deal 1 to all enemies.
 Fourth of Everything: Round Start: Summon 3 Wisps. When an ally dies, deal 2 to a random enemy and 1 to the enemy Nexus.
 + Sparkler Gang | unit 3 3|2 | When summoned: Summon 2 Wisps. Last Breath: Deal 2 to a random enemy. | a laughing gang of frontier kids running at dusk with handfuls of lit sparklers
@@ -104,10 +104,10 @@ Fourth of Everything: Round Start: Summon 3 Wisps. When an ally dies, deal 2 to 
 >2 The Claim Jumpers | swarm | Word got out about the river. So did everybody with a pan.
 Rush Season: When you cast a spell, summon a Wisp and grant it +1|+1 (once a round). Round Start: Grant your weakest ally +1|+1.
 Boarding House: Round End: Heal your Nexus 1 for each ally (up to 5).
-Pan and Shovel: Every 3 nuggets, recruit 1 costing 3 or less and grant all allies +1|+0.
+Pan and Shovel: Every 3 nuggets, recruit 1 costing 2 or less and grant all allies +1|+0.
 Share and Share Alike: When you play a Gold Nugget, grant all allies +0|+1 and a random ally +1|+0.
 Boots With a Contract: When you summon an Outlaw, create a Gold Nugget (once a round) and grant it +1|+1.
-Boom Town: Round Start: Recruit 1 costing 4 or less and create a Gold Nugget. When you play a Gold Nugget, grant all allies +1|+0.
+Boom Town: Round Start: Recruit 1 costing 3 or less and create a Gold Nugget. When you play a Gold Nugget, grant all allies +1|+0.
 + Camp Newcomers | unit 3 3|3 [Prospect] | When summoned: Recruit 1 costing 2 or less. | a muddy crowd of hopeful prospectors pitching tents by a glittering river
 ~ golden river water splashing with pans and shovels
 >3 The Cursed Vein | removal | There is a reason nobody dug here twice.
@@ -167,8 +167,8 @@ Nobody Moves the Herd: When an ally blocks, deal 2 to the enemy Nexus and grant 
 Open the Basket: Round Start: Summon a Wisp and grant it +1|+1. When you summon an ally, envenom a random enemy 1.
 Warm Rocks: Round End: Heal all allies 1. When you summon a Beast, heal your Nexus 2.
 Shed Skin: When a Beast survives damage, grant it +1|+2.
-Nest Under the Porch: Every 6 venom, summon 2 Rattlers and grant all allies +1|+0.
-Hiss in Unison: When you summon a Beast, grant all allies +1|+0 and it +1|+1.
+Nest Under the Porch: Every 8 venom, summon 2 Rattlers and grant all allies +1|+0.
+Hiss in Unison: When you summon a Beast, grant all allies +1|+0 this round and it +1|+1.
 Congregation of Coils: Round Start: Summon a Rattler and grant your Beasts +2|+1. When a Beast attacks, envenom the strongest enemy 1.
 + Basket Charmer | unit 4 3|4 | When summoned: Summon a Rattler. When you summon a Beast, I get +1|+1. | a travelling preacher woman lifting two rattlesnakes from a woven basket by firelight
 ~ rattlesnakes uncoiling from a woven basket in firelight
@@ -230,7 +230,7 @@ Kettle Always On: Round End: Heal your Nexus 1 for each ally (up to 4).
 Comparing Notes: When you summon an ally, grant it +1|+1 and Foresee 1 (once a round).
 Shoe Leather: Every 4 clues, grant all allies +1|+1 and draw 1.
 Hunters' Retainer: When you summon a Hunter, grant it Clue and +2|+1.
-Eyes on Every Street: Round Start: Recruit 1 costing 3 or less and grant all allies Clue. When an ally strikes the enemy Nexus, grant all allies +1|+0.
+Eyes on Every Street: Round Start: Recruit 1 costing 2 or less and grant all allies Clue. When an ally strikes the enemy Nexus, grant all allies +1|+0.
 + Gaslamp Informant | unit 2 2|3 [Clue, Elusive] | Nexus Strike: Draw 1 (once a round). | a ragged street boy with a notebook watching a foggy street from under a gas lamp
 ~ footprints lighting up one by one under gaslight fog
 >3 The Locked Room | lockdown | Nobody leaves. One of us did it.
@@ -247,10 +247,10 @@ It Was You: Round Start: Stun the strongest enemy and deal 2 to it for every 3 c
 >2 The Pack in the Fog | swarm | He bit one man. The man had brothers.
 Shared Curse: When you summon an ally, grant it Feral and +0|+1. Round Start: Deal 1 to a random enemy.
 Butcher's Leavings: When an ally survives damage, heal your Nexus 1 and heal it 1.
-Answering Howl: Every 4 frenzy, recruit 1 costing 3 or less and grant all allies +1|+0.
+Answering Howl: Every 4 frenzy, recruit 1 costing 2 or less and grant all allies +1|+0.
 Running Together: When an ally attacks, grant it +1|+0 this round for each attacking ally.
-Brothers in Grey: When you summon a Beast, grant all allies +1|+0 and it +1|+1.
-The City Has Teeth: Round Start: Recruit 1 costing 4 or less and grant all allies +1|+1. When a Beast attacks, grant it Overwhelm and +1|+0.
+Brothers in Grey: When you summon a Beast, grant all allies +1|+0 this round and it +1|+1.
+The City Has Teeth: Round Start: Recruit 1 costing 3 or less and grant all allies +1|+1. When a Beast attacks, grant it Overwhelm and +1|+0.
 + Alley Pack | unit 3 3|3 [Feral] | When summoned: Recruit 1 costing 2 or less. Attack: Other allies get +1|+0 this round. | a pack of grey wolves with torn waistcoats and top hats prowling a foggy alley
 ~ grey wolves with glowing eyes rushing out of fog
 >3 The Gentleman's Restraint | bulwark | He keeps the chain. He keeps the key. He does not keep the chair.
@@ -289,10 +289,10 @@ The Moor Answers: Round Start: Grant your champions +1|+1 for every 2 dead allie
 >2 The Night Congregation | swarm | Nobody goes out alone. That was always the whole trick.
 Lanterns in Every Hand: When you summon an ally, grant it +1|+1 and heal your Nexus 1.
 Broth After Vigil: Round End: Heal all allies 2.
-Walk Beside Me: Round Start: Recruit 1 costing 3 or less. When an ally blocks, grant it Tough this round.
-Seven Bells: Every 3 silences, recruit 1 costing 4 or less and grant all allies +1|+1.
-Hunters' Mass: When you summon a Hunter, grant all allies +1|+0 and sanctify the weakest enemy.
-The Whole Parish: Round Start: Recruit 1 costing 3 or less and grant all allies +1|+1. When you heal your Nexus past full, grant all allies +1|+0 (twice a round).
+Walk Beside Me: Round Start: Recruit 1 costing 2 or less. When an ally blocks, grant it Tough this round.
+Seven Bells: Every 4 silences, recruit 1 costing 3 or less and grant all allies +1|+1.
+Hunters' Mass: When you summon a Hunter, grant all allies +1|+0 this round and sanctify the weakest enemy.
+The Whole Parish: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+1. When you heal your Nexus past full, grant all allies +1|+0 (twice a round).
 + Parish Lamplighter | unit 3 3|4 [Sanctify] | When summoned: Heal your Nexus 2 and grant your other allies +0|+1. | a weary hunter-priest passing small lanterns to villagers at a chapel door in fog
 ~ dozens of small lanterns lighting in the fog
 >3 The Inquisition | removal | He tried asking nicely. In his defence, he did try.
@@ -330,8 +330,8 @@ The Whole House Emptied: Round Start: Steal a card from the enemy hand and summo
 Dust Shaken Off: Round Start: Summon a Stone Imp. When an ally blocks, grant it +1|+1.
 Rain in the Gutters: Round End: Heal all allies 1 and your Nexus 1.
 Wings of Slate: When you summon an ally, grant it +1|+0 and Elusive this round.
-Forty on the Roof: Every 3 vigils, summon 2 Stone Imps and grant all allies +0|+1.
-Kin of the Cathedral: When you summon a Sentinel, grant all allies +1|+0 and it +1|+1.
+Forty on the Roof: Every 4 vigils, summon 2 Stone Imps and grant all allies +0|+1.
+Kin of the Cathedral: When you summon a Sentinel, grant all allies +1|+0 this round and it +1|+1.
 Every Ledge Empty: Round Start: Grant all allies +1|+1 and Elusive this round. When you summon an ally, deal 1 to the enemy Nexus.
 + Slate-Winged Brood | unit 4 3|4 [Vigil] | When summoned: Summon 2 Stone Imps. | three small stone gargoyles cracking free of a cathedral ledge in the rain
 ~ stone gargoyles bursting from a ledge in cracked slate

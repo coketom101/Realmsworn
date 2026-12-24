@@ -33,12 +33,12 @@ Long Live the Uncrowned: Round Start: Claim the Regalia and grant all allies +1|
 + Oathwall Knight | unit 4 3|6 [Fealty, Tough] | When summoned: Grant your weakest ally +0|+3. | a knight in dented steel standing with a tower shield before an empty carved oak chair draped in a faded banner
 ~ iron shields locking before a throne
 >3 Taxed to the Teeth | engine | The crown is heavy because it is full of other people's money.
-Royal Seal: Game Start: Create a Seize the Crown. Round Start: If you hold the Regalia, refill 1 mana and grant your champions +1|+0.
+Royal Seal: Game Start: Create a Seize the Crown. Round Start: If you hold the Regalia, refill 1 mana and grant all allies +1|+1.
 Tribute in Kind: When you claim the Regalia, heal your Nexus 3 and refill 1 mana.
-By Decree: When you play the 2nd card of a round, grant all allies +1|+1.
+By Decree: When you play the 2nd card of a round, grant all allies +1|+1 and recruit 1 costing 3 or less.
 Third Year of the Reign: Every 2 rounds crowned, draw 1 and grant all allies +2|+1.
 Landed Gentry: When you summon a Knight, the costliest card in your hand costs 1 less.
-Everything the Light Touches: Round Start: Claim the Regalia, refill 2 mana and grant your champions +2|+1. When you play a card, deal 1 to the enemy Nexus.
+Everything the Light Touches: Round Start: Claim the Regalia, refill 1 mana and grant all allies +2|+2. When you play a card, deal 1 to the enemy Nexus.
 + Writ of Tribute | spell 2 burst | Claim the Regalia. Refill 1 mana. | a parchment with a dripping golden wax seal pinned to a palace door by a dagger
 ~ a golden wax seal stamped with sparks
 
@@ -202,9 +202,9 @@ The Cannonball Went Round: Round Start: Grant all allies +1|+3 and your champion
 First Coin Free: Game Start: Add 3 treasury. Round Start: Recruit 1 costing 2 or less and grant it +1|+1.
 Payday: Round End: Heal your Nexus 1 for each ally (up to 4) and add 1 treasury.
 Contract Clause Nine: When you summon an ally, grant it +1|+0 and add 1 treasury (once a round).
-Bulk Recruitment: Every 5 coins banked, recruit 2 costing 3 or less and grant all allies +1|+1.
-Career Soldiers: When you summon a Soldier, grant all allies +1|+0 and it +0|+2.
-An Army on Retainer: Round Start: Recruit 1 costing 4 or less and grant all allies +1|+1. When an ally strikes the enemy Nexus, add 2 treasury.
+Bulk Recruitment: Every 7 coins banked, recruit 1 costing 2 or less and grant all allies +1|+1.
+Career Soldiers: When you summon a Soldier, grant all allies +1|+0 this round and it +0|+2.
+An Army on Retainer: Round Start: Recruit 1 costing 3 or less and grant all allies +1|+1. When an ally strikes the enemy Nexus, add 2 treasury.
 + Mercenary Captain-of-Accounts | unit 5 5|5 [Levy] | When summoned: Recruit 2 costing 3 or less. | a mercenary captain counting coins on a drumhead while a line of sellswords signs a ledger
 ~ gold coins poured across a drum
 >3 Foreclosure | removal | She owns the bridge you are standing on. She would like it back.
@@ -332,9 +332,9 @@ The Stone Reads You: Round Start: Create a random Rune and deal 2 to the stronge
 Noses Out of the Snow: Round Start: Recruit 1 costing 2 or less and grant it Slumber.
 Salmon Run: Round End: Heal your Nexus 1 for each ally (up to 5).
 Tumbling Over Each Other: When you summon an ally, grant it +1|+1 and Frostbite a random enemy (once a round).
-Icicles Drip at Noon: Every 4 slumbers, recruit 2 costing 3 or less and grant all allies +1|+1.
+Icicles Drip at Noon: Every 6 slumbers, recruit 1 costing 2 or less and grant all allies +1|+1.
 Littermates: When you summon a Beast, grant your Beasts +1|+0 and it +0|+2.
-The Den Empties: Round Start: Recruit 1 costing 3 or less and grant all allies +1|+1. When a Beast attacks, grant all allies +1|+0 this round.
+The Den Empties: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+1. When a Beast attacks, grant all allies +1|+0 this round.
 + Tumble of Cubs | unit 3 3|3 [Slumber] | When summoned: Recruit 1 costing 3 or less. | playful bear cubs spilling out of a snowy den into bright spring light
 ~ snow puffing around tumbling cubs
 >3 Never Wake Her | assault | There is one rule in the valley. Somebody dropped a pan.

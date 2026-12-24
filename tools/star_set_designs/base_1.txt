@@ -84,7 +84,7 @@ Absolute Zero: Round Start: Frostbite all enemies. Every 5th enemy that dies, Ob
 Key and Spring: Round Start: Summon a Lab Drone. When you summon a Construct, grant it +1|+1.
 Saved Springs: When a Construct dies, create a Spark in hand (once a round) and heal your Nexus 2.
 Parade Step: When a Construct attacks, grant it +2|+0 and Impact this round.
-Conveyor Belt: Every 3rd time you cast a spell, summon 2 Lab Drones. When you summon a Construct, deal 1 to the enemy Nexus.
+Conveyor Belt: Every 4th time you cast a spell, summon 2 Lab Drones. When you summon a Construct, deal 1 to the enemy Nexus.
 Synchronized: Round Start: Your Constructs get +1|+1 for every 3 allies.
 March of the Tin Legion: Round Start: If you have 4 or more Constructs, Rally. When a Construct dies, deal 2 to all enemies.
 + Clockwork Drummer | unit 3 3|3 | When you cast a spell, grant your Constructs +1|+0. | a brass toy drummer boy with a turning key in its back
@@ -111,11 +111,11 @@ The Far Bank: When an ally dies, drain 2 from the enemy Nexus. Every 8th enemy t
 ~ ghostly green river lanterns drifting upward from dark water
 >3 The Patient Shepherd | empower | Few souls, well tended: each one lost makes the rest stronger.
 Hand on the Crook: When an ally dies, grant your allies +1|+1.
-Dug Deep: When you summon an ally that costs 4 or more, grant it +2|+2 and Deathless.
+Dug Deep: When you summon an ally, grant it +1|+1 and Deathless.
 Knell over the Fen: When an ally dies, draw 1 (once a round) and deal 2 to the weakest enemy.
-Names in the Ledger: Round Start: Grant your champions +1|+1 for every 3 allies that died this battle (up to 4).
+Names in the Ledger: Round Start: Grant all allies +1|+1 for every 3 allies that died this battle (up to 4).
 Grave Flowers: Round End: Grant your weakest ally Deathless and +1|+2.
-None Forgotten: Round Start: Revive 1 ally and grant all allies +1|+1. Every 6th time an ally dies, Rally and grant all allies Overwhelm.
+None Forgotten: Round Start: Revive 2 allies and grant all allies +2|+2. Every 6th time an ally dies, Rally and grant all allies Overwhelm.
 + Marrow Shepherd | unit 5 5|5 | When an ally dies, grant all allies +1|+1. | a stooped shepherd with a bone crook leading pale spirit sheep through fog
 ~ white grave flowers blooming in a spiral of soft fog
 
@@ -233,7 +233,7 @@ Final Iteration: Every 6 Assimilated, grant your champions +4|+4, Overwhelm and 
 Batch Order: Round Start: Summon a Lab Drone. When you summon a Construct, add 1 Assimilated.
 Recovered Parts: When a Construct dies, refill 1 mana and heal your Nexus 1.
 Hive Firmware: When you summon a Construct, grant all allies +1|+0.
-Runaway Growth: Every 5 Assimilated, summon 2 Lab Drones and grant your Constructs +1|+2.
+Runaway Growth: Every 7 Assimilated, summon 2 Lab Drones and grant your Constructs +1|+2.
 Shared Nervous System: Round Start: Your Constructs share their keywords and they get +1|+1.
 Grey Tide: Round Start: Grant your Constructs +1|+1 for every 2 Constructs. When a Construct dies, deal 2 to all enemies.
 + Replicator Vat | unit 4 2|6 | Round End: Summon a Lab Drone. | a wheeled brass vat machine printing small metal drones

@@ -46,21 +46,21 @@ Forty Broken Jugs: Round Start: Summon 2 Clay Golems. When an ally dies, deal 1 
 = eruption: eruption
 = eruptions: eruption
 >2 New Land | landmarks | Give her a thousand years. It will be a lovely island.
-Warm Beach: Round Start: Grant your weakest ally Fireproof and +0|+2. Round End: Grant all allies +0|+1.
+Warm Beach: Round Start: Grant your weakest ally Fireproof and +1|+2. Round End: Grant all allies +1|+1.
 Steam Bath: Round End: Heal all allies 1 and your Nexus 2.
-Black Glass Shore: When an ally survives damage, grant it +2|+2.
+Black Glass Shore: When an ally survives damage, grant it +2|+2 and deal 1 to all enemies.
 Coastline Grows: Every 2 eruptions, grant all allies +1|+3 and Fireproof.
 Children of the Vent: When you summon an Elemental, grant all allies +0|+1 and it Fireproof.
-First Palm Tree: Round Start: Grant all allies +2|+2 and Fireproof. When an ally survives damage, deal 1 to the enemy Nexus and heal your Nexus 1.
+First Palm Tree: Round Start: Grant all allies +2|+3 and Fireproof. When an ally survives damage, deal 2 to the enemy Nexus and heal your Nexus 1.
 + Island in the Making | unit 6 4|9 [Fireproof] | Round Start: Grant your allies +0|+2. | a new black volcanic island steaming out of the ocean at sunrise with one tiny green sprout
 ~ lava meeting the sea in billowing steam
 >3 The Pressure Dome | assault | It has been quiet for a week. Everyone is packing.
-Ground Swelling: Round Start: Grant your champions +2|+1. When one of your champions attacks, deal 1 to all enemies.
+Ground Swelling: Round Start: Grant all allies +1|+1. When one of your champions attacks, deal 1 to all enemies.
 Hot Springs: Round End: Heal your champions 3 and your Nexus 1.
-Lava Bombs: When an ally with Fireproof attacks, deal 2 to the strongest enemy.
+Lava Bombs: When an ally attacks, grant it Fireproof and deal 2 to the strongest enemy.
 Cap Rock Gives: Every 2 eruptions, Rally and grant all allies +2|+0.
 Running Down the Slope: When an Elemental attacks, grant it +2|+0 and Overwhelm this round.
-The Mountain Is Gone: Round Start: Grant all allies +2|+1 and Fireproof. When an ally attacks, deal 1 to all enemies and 1 to the enemy Nexus.
+The Mountain Is Gone: Round Start: Grant all allies +3|+3 and Fireproof. When an ally attacks, deal 1 to all enemies and 1 to the enemy Nexus.
 + Pyroclastic Charge | spell 5 slow | Grant your allies +2|+0 this round and Overwhelm this round. Deal 2 to all enemies. | glowing ash clouds shaped like charging beasts roaring down a volcano
 ~ a rolling ash cloud with glowing embers
 
@@ -124,9 +124,9 @@ Somebody Touched It: Round Start: Conjure a spell costing 3 or less and deal 2 t
 It Moved: Round Start: Conjure a unit that costs 2 or less. When you summon an ally, grant it +1|+0.
 Gift Shop: Round End: Heal your Nexus 1 for each ally (up to 5).
 Taxidermy With Opinions: When you play a unit, grant all allies +1|+0 this round and it +0|+1.
-After Closing Time: Every 4 different cards, recruit 2 costing 3 or less and grant all allies +1|+1.
+After Closing Time: Every 6 different cards, recruit 1 costing 2 or less and grant all allies +1|+1.
 Stagehands of History: When you summon an Inventor, recruit 1 costing 2 or less (once a round).
-The Whole Museum Walked Out: Round Start: Conjure a unit costing 3 or less and recruit 1 costing 3 or less. When you summon an ally, grant all allies +1|+1.
+The Whole Museum Walked Out: Round Start: Conjure a unit costing 3 or less and recruit 1 costing 2 or less. When you summon an ally, grant all allies +1|+1.
 + Waving Mammoth | unit 5 4|6 [Exhibit] | When summoned: Recruit 1 costing 3 or less. | a museum mammoth skeleton waving its trunk at a delighted child in moonlit galleries
 ~ museum statues stepping off their stands
 
@@ -137,9 +137,9 @@ The Whole Museum Walked Out: Round Start: Conjure a unit costing 3 or less and r
 Conveyor: Round Start: Recruit 1 costing 2 or less. When you play a unit, Iterate (once a round).
 Oil Can Lunch: Round End: Heal your Nexus 1 for each ally (up to 5).
 Same But More: When you summon an ally, grant all allies +0|+1 and it +1|+0.
-Night Shift Robots: Every 4 iterations, recruit 2 costing 3 or less.
+Night Shift Robots: Every 6 iterations, recruit 2 costing 2 or less.
 Interns With Wrenches: When you summon an Inventor, Iterate.
-Version Forty: Round Start: Recruit 1 costing 3 or less and Iterate. When an ally strikes the enemy Nexus, grant all allies +1|+1.
+Version Forty: Round Start: Recruit 1 costing 2 or less and Iterate. When an ally strikes the enemy Nexus, grant all allies +1|+1.
 + Conveyor Crew | unit 4 3|4 [Prototype] | When summoned: Recruit 1 costing 3 or less. | rows of small brass robots marching off a conveyor belt under a chalkboard full of sketches
 ~ brass robots rolling off a conveyor belt
 >3 Recalled for Safety | removal | It worked perfectly. That was the problem.
@@ -344,8 +344,8 @@ He Owns Tuesday: Round Start: Steal a card from the enemy deck and add 2 ink. Wh
 Puddle With Eyes: Round Start: Summon a Broodling and grant it +2|+1. When you cast a spell, grant a random ally +1|+0.
 Blotting Paper: When an ally dies, heal your Nexus 1 and add 1 ink.
 It Has Read the Files: When you cast a spell, summon a Broodling (once a round) and grant all allies +0|+1.
-Spill Spreads: Every 6 ink written, summon 2 Broodlings and grant all allies +2|+1.
-Clerks of the Lower Desk: When you summon a Mage, grant all allies +1|+0 and add 1 ink.
+Spill Spreads: Every 8 ink written, summon 2 Broodlings and grant all allies +2|+1.
+Clerks of the Lower Desk: When you summon a Mage, grant all allies +1|+0 this round and add 1 ink.
 It Introduced Itself: Round Start: Summon 2 Broodlings and grant all allies +1|+1. When you cast a spell, grant all allies +1|+0 and deal 1 to the enemy Nexus.
 + Ink Golem | unit 5 4|5 [Redact] | When you cast a spell, I get +1|+1. | a hulking golem of living black ink reaching out of an overturned inkwell on a clerk's desk
 ~ living ink splashing into clawed shapes
@@ -423,9 +423,9 @@ Up, the Lot of You: Round Start: Melt 2 and grant all allies +2|+2. When an ally
 Gate Ajar: Round Start: Recruit 1 costing 2 or less and grant it +0|+2. Game Start: Your Nexus gets +2 Power.
 Soup in the Great Hall: Round End: Heal your Nexus 1 for each ally (up to 5).
 Room at the Table: When you summon an ally, grant it +1|+1 and heal your Nexus 1.
-Another Floor Added: Every 3 nexus blows, recruit 2 costing 3 or less and your Nexus gets +1 Power.
+Another Floor Added: Every 4 nexus blows, recruit 2 costing 2 or less and your Nexus gets +1 Power.
 Stone Lodgers: When you summon a Construct, grant all allies +0|+2.
-The Whole Valley Moved In: Round Start: Recruit 1 costing 3 or less and grant all allies +1|+1. When your Nexus strikes a unit, grant all allies +1|+1.
+The Whole Valley Moved In: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+1. When your Nexus strikes a unit, grant all allies +1|+1.
 + Refugees at the Gate | unit 5 3|6 [] | When summoned: Recruit 2 costing 3 or less. Heal your Nexus 2. | a long lantern-lit line of families entering the warm gate of a living stone castle in the snow
 ~ a castle gate opening with warm light
 >3 The Marching Castle | assault | They were ready for a siege. They were not ready for it to come to them.
@@ -476,9 +476,9 @@ The Valley Fell Over: Round Start: Ring 2 Chimes and deal 1 to all enemies. When
 Folded at Dawn: Game Start: Shuffle 3 Chimes into your deck. Round Start: Recruit 1 costing 2 or less.
 Tea on the Steps: Round End: Heal your Nexus 1 for each ally (up to 5).
 Carried Far: When a chime rings, grant your weakest ally +1|+2.
-Ten Thousand: Every 4 chimes rung, recruit 2 costing 3 or less and grant all allies +1|+1.
-Novices on the Ridge: When you summon a Monk, grant all allies +1|+0 and ring a Chime (once a round).
-The Mountain Answered: Round Start: Ring a Chime and recruit 1 costing 3 or less. When a chime rings, grant all allies +1|+1.
+Ten Thousand: Every 6 chimes rung, recruit 1 costing 2 or less and grant all allies +1|+1.
+Novices on the Ridge: When you summon a Monk, grant all allies +1|+0 this round and ring a Chime (once a round).
+The Mountain Answered: Round Start: Ring a Chime and recruit 1 costing 2 or less. When a chime rings, grant all allies +1|+1.
 + Prayer-Flag Pilgrims | unit 4 3|4 [Resonant] | When summoned: Recruit 1 costing 3 or less. Ring a Chime. | cheerful pilgrims stringing thousands of bright paper prayer flags between mountain peaks
 ~ bright paper flags streaming in wind
 
@@ -498,9 +498,9 @@ He Did Describe Them: Round Start: Put 4 gold in your purse and deal 2 to all en
 Cousin Nico: Game Start: Put 8 gold in your purse. Round Start: Recruit 1 costing 2 or less.
 Sunday Lunch: Round End: Heal your Nexus 1 for each ally (up to 5).
 Welcome to the Family: When you summon an ally, grant it +1|+1 and put 1 gold in your purse.
-Second Cousins: Every 2 bribes, recruit 2 costing 3 or less and grant all allies +1|+1.
-Uncles at the Dock: When you summon a Pirate, grant all allies +1|+0 and put 2 gold in your purse.
-The Whole Town Stands Up: Round Start: Recruit 1 costing 3 or less and put 4 gold in your purse. When you pay a Bribe, grant all allies +2|+2.
+Second Cousins: Every 3 bribes, recruit 1 costing 2 or less and grant all allies +1|+1.
+Uncles at the Dock: When you summon a Pirate, grant all allies +1|+0 this round and put 2 gold in your purse.
+The Whole Town Stands Up: Round Start: Recruit 1 costing 2 or less and put 4 gold in your purse. When you pay a Bribe, grant all allies +2|+2.
 + Cousins From Everywhere | unit 5 4|5 [] | When summoned: Recruit 2 costing 3 or less. | a long candlelit dinner table where every guest has the same crooked smile
 ~ wine glasses raised in candlelight
 
@@ -517,10 +517,10 @@ So Was the Trial: Round Start: Deal 2 to all enemies and create a Fleeting Snip 
 + One-Word Verdict | spell 5 fast | Kill an enemy. Create a Snip the Thread. | a veiled judge pointing one finger as a gavel of light falls on a huge armoured figure
 ~ a gavel of white light falling
 >3 The Rewritten Law | empower | It is legal now. She checked. She wrote it.
-Amendment One: Round Start: Grant your weakest ally +1|+2. When you cast a spell, grant a random ally +1|+1.
+Amendment One: Round Start: Grant all allies +1|+1. When you cast a spell, grant a random ally +1|+1.
 Public Holiday: When you cast a spell, heal your champions 2 and your Nexus 1.
-In Force Immediately: When you play the 2nd card of a round, grant all allies +1|+1.
-Constitutional Reform: Every 2 unweaves, grant all allies +2|+2 and SpellShield.
+In Force Immediately: When you play the 2nd card of a round, grant all allies +1|+1 and recruit 1 costing 3 or less.
+Constitutional Reform: Every 2 unweaves, grant all allies +2|+2 and deal 2 to all enemies.
 Clerks of the Chamber: When you summon a Mage, grant all allies +1|+0 and draw 1 (once a round).
 She Wrote It: Round Start: Grant all allies +2|+2 and SpellShield. When you cast a spell, grant your champions +1|+1 and deal 1 to the enemy Nexus.
 + Statute of Swords | spell 3 burst | Grant your allies +1|+1 and SpellShield this round. Draw 1. | glowing legal script wrapping itself around soldiers as living armour in a marble court
@@ -552,12 +552,12 @@ Very Sorry: Round Start: Grant all allies +1|+1 and Quick Attack this round. Whe
 = domino: tumbles
 = dominoes: tumbles
 >2 The Long Row | engine | Nine miles. One push. He has been saving it for you.
-Careful Placement: Round Start: Create a Fleeting Standing Tile and refill 1 mana.
+Careful Placement: Round Start: Create a Fleeting Standing Tile. When a card tumbles, grant a random ally +1|+1.
 Do Not Breathe: Round End: Heal your Nexus 2. If you have 5 or more cards in hand, heal your Nexus 1.
 Click, Click, Click: When a card tumbles, the costliest card in your hand costs 1 less (twice a round).
-Mile Seven: Every 5 dominoes, draw 2 and refill 2 mana.
+Mile Seven: Every 5 dominoes, draw 1, recruit 1 costing 3 or less and grant all allies +1|+1.
 Steady-Handed Mages: When you summon a Mage, create a Standing Tile (once a round) and grant it +1|+1.
-One Push: Round Start: Create 2 Fleeting Standing Tiles and refill 2 mana. When a card tumbles, deal 1 to the enemy Nexus and grant a random ally +1|+1.
+One Push: Round Start: Create 2 Fleeting Standing Tiles and grant all allies +1|+1. When a card tumbles, deal 1 to the enemy Nexus and 1 to all enemies.
 + Nine Miles of Tiles | spell 3 burst | Create a Standing Tile. Draw 2. | a line of enormous standing stones winding over hills to the horizon with one man about to push
 ~ a winding row of tiles tipping over
 >3 Collapse | giants | First the table. Then the wall. Then the mountain, probably.

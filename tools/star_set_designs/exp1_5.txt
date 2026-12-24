@@ -93,9 +93,9 @@ Nothing Left on the Branch: Round Start: Give all enemies 1 Wither and deal 1 to
 Uncle on the Left: Round Start: Recruit 1 costing 2 or less and grant it Challenger.
 Wake for the Loser: When an ally kills an enemy, heal your Nexus 2.
 All the Corrowmarks: When you summon an ally, grant it +1|+1.
-They Brought Cousins: Every 3 rivals defeated, recruit 2 costing 4 or less.
-Second Sons: When you summon a Knight, grant all allies +1|+0 and it Barrier.
-How Did It Start: Round Start: Recruit 1 costing 3 or less and grant all allies +1|+1. When an ally kills an enemy, grant all allies +1|+1.
+They Brought Cousins: Every 4 rivals defeated, recruit 2 costing 3 or less.
+Second Sons: When you summon a Knight, grant all allies +1|+0 this round and it Barrier.
+How Did It Start: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+1. When an ally kills an enemy, grant all allies +1|+1.
 + Cousins With Axes | unit 5 4|5 [Rivalry] | When summoned: Recruit 2 costing 3 or less. | two huge angry families in matching tartan charging across a bridge at each other
 ~ two clan banners crashing together
 >3 Old Enemies | healing | They fought for forty years. Now they fish on Sundays.
@@ -156,12 +156,12 @@ Every Name Answers: Round Start: Revive 1 and grant all allies +1|+1. When an al
 = recruit: recruited
 = recruits: recruited
 >2 Market Day | engine | Two apples for a bow. Three for the archer.
-Best Price in Greywall: Round Start: Refill 1 mana. When you summon an ally, the newest card in your hand costs 1 less (once a round).
+Best Price in Greywall: Round Start: Refill 1 mana. When you summon an ally, the newest card in your hand costs 1 less (once a round) and grant it +1|+1.
 Pie Stall: Round End: Heal your Nexus 2. If you have 4 or more allies, heal your Nexus 2.
-Three for the Archer: When you play the 2nd card of a round, draw 1 (once a round).
+Three for the Archer: When you play the 2nd card of a round, draw 1 (once a round) and grant all allies +1|+1.
 By the Cartload: Every 5 recruits, draw 2 and grant all allies +1|+1.
 Off-Duty Soldiers: When you summon a Soldier, refill 1 mana (once a round) and grant it +1|+1.
-Everything Must Go: Round Start: Draw 1 and refill 1 mana. When you play a card, grant all allies +1|+0 and deal 1 to the enemy Nexus.
+Everything Must Go: Round Start: Recruit 1 costing 3 or less and grant all allies +1|+1. When you play a card, grant all allies +1|+0 and deal 1 to the enemy Nexus.
 + Apples for an Archer | spell 3 burst | Recruit 1 costing 3 or less. Draw 1. | a stout market woman trading a basket of apples for a very confused archer
 ~ red apples and copper coins tumbling
 >3 Nobody Leaves the Wall | bulwark | The baker has the north tower. God help them.

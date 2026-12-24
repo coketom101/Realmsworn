@@ -336,7 +336,7 @@ def keyword_names():
 DONE_FILE = os.path.join(ROOT, "tests", "star_unique_done.json")
 
 
-def designs():
+def designs(dynamic=True):
     out = {}
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     for m in MODULES:
@@ -363,6 +363,9 @@ def designs():
     star_openers.apply(out)
     import star_tools  # direction 4 of the uniqueness report: 2-stars that come back and improve instead of stacking
     star_tools.apply(out)
+    if dynamic:
+        import star_dynamic  # every star stronger, and the plain ones redesigned (2026-12-24)
+        star_dynamic.apply(out)
     return out
 
 

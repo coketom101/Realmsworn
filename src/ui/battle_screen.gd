@@ -952,11 +952,13 @@ func _choice_panel(overlay):
 	shade.position = Vector2(-ui.edge_margins[0], -ui.edge_margins[1])
 	shade.size = Vector2(_content_w() + ui.edge_margins[0] + ui.edge_margins[2], max(800.0, ui.size.y))
 	overlay.add_child(shade)
-	var titles = {"top": "FORESEE", "create": "CONJURE", "path": "LEVEL UP: CHOOSE A PATH", "gambit": "GAMBIT", "rewrite": "REWRITE A CARD"}
+	var titles = {"top": "FORESEE", "create": "CONJURE", "path": "LEVEL UP: CHOOSE A PATH", "gambit": "GAMBIT", "rewrite": "REWRITE A CARD",
+		"mode": _mode_title(ch)}
 	var hints = {"top": "Pick the card to put on top of your deck.", "create": "Pick one to create in your hand.",
 		"gambit": "Secretly call what the enemy does before Round End. If you are right, the Gambit pays.",
 		"path": "Your champion is ready to level up. Pick the form it becomes.",
-		"rewrite": "Pick the new wording. The card in your hand changes to it."}
+		"rewrite": "Pick the new wording. The card in your hand changes to it.",
+		"mode": "Choose one. It happens at once."}
 	var n = ch["options"].size()
 	var lay = choice_layout(n, _content_w())
 	var card_size = lay["card"]
@@ -987,7 +989,9 @@ func _choice_panel(overlay):
 		holder.size = card_size
 		overlay.add_child(holder)
 		var id = ch["options"][i]
-		var w = ui._card_widget(holder, ui._card_info(id), "playable", card_size, false, _on_choose.bind(i), Main.CardView.details(ui.game, ui.ME, id))
+		var mode = ch["kind"] == "mode"
+		var w = ui._card_widget(holder, _mode_info(ch, i) if mode else ui._card_info(id), "playable", card_size, false, _on_choose.bind(i),
+			str(id) if mode else Main.CardView.details(ui.game, ui.ME, id))
 		w.pivot_offset = card_size / 2.0
 		ui.choice_widgets.append(w)
 		if ch["kind"] == "path":
@@ -1032,6 +1036,28 @@ func _start_choice_rise():
 		Main.Motion.prop(t, w, "position", Vector2(0, Main.CHOICE_RISE), Vector2.ZERO, Main.CHOICE_IN, Main.Motion.CHOICE, delay)
 		Main.Motion.prop(t, w, "scale", Vector2(0.9, 0.9), Vector2.ONE, Main.CHOICE_IN, Main.Motion.CHOICE, delay)
 		t.tween_property(w, "modulate:a", 1.0, Main.CHOICE_IN * 0.6).set_delay(delay)
+
+# Choose one (op choose_one): the name of the star or power that asks is the title...
+func _mode_title(ch):
+	var src = ui.db.ability_source(ch.get("power", "")) if str(ch.get("power", "")) != "" else null
+	return str(src["name"]).to_upper() if src != null and str(src.get("name", "")) != "" else "CHOOSE ONE"
+
+# ...and each option is a card face with its name, its rules and that star's picture.
+func _mode_info(ch, i):
+	var label = str(ch["options"][i])
+	var cut = label.find(": ")
+	var info = {"id": "", "name": label.substr(0, cut) if cut > 0 else label, "kind": "spell", "type": "spell",
+		"keywords": [], "keyword_ids": [], "text": label.substr(cut + 2) if cut > 0 else "", "subtitle": "Choose one"}
+	var src = ui.db.ability_source(ch.get("power", "")) if str(ch.get("power", "")) != "" else null
+	if src != null:
+		var file = Main.ArtFolder.find("powers", str(src["id"]).get_slice("^", 0))
+		if file != "":
+			info["art_file"] = file
+		var champ = ui.db.champions.get(str(src.get("champion", "")), {})
+		if champ.has("region"):
+			info["region"] = champ["region"]
+		info["rarity"] = src.get("rarity", "epic")
+	return info
 
 # The name of a level-up path offered in a choice (from the champion card's level_paths).
 func _path_label(ch, i):

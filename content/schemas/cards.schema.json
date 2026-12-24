@@ -516,6 +516,7 @@
             "repeat",
             "sequence",
             "choose_random",
+            "choose_one",
             "win_game",
             "mill",
             "reduce_cost",
@@ -742,6 +743,10 @@
           }
         },
         "reason": {
+          "type": "string"
+        },
+        "labels": {
+          "description": "choose_one: one line per option, \"Name: rules text\"",
           "type": "string"
         },
         "side": {
@@ -1256,7 +1261,10 @@
           "if": {
             "properties": {
               "op": {
-                "const": "choose_random"
+                "enum": [
+                  "choose_random",
+                  "choose_one"
+                ]
               }
             }
           },

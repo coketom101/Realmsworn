@@ -2771,6 +2771,15 @@ func volley(p, card_id, count, bonus = 0):
 			_broadcast(p, "ally_attacks", {"event_unit": uid})
 			_broadcast(1 - p, "enemy_attacks", {"event_unit": uid})
 
+# Choose one (op choose_one): the player picks one of several lists of effects. `labels` ("Name: rules text") are what
+# the choice shows; `power` names the star, relic or power that asks, whose picture the options wear.
+func ask_mode(p, lists, labels, ctx):
+	var names = []
+	for i in range(lists.size()):
+		names.append(str(labels[i]) if i < labels.size() else "Option %d" % (i + 1))
+	choices.append({"player": p, "kind": "mode", "options": names, "then": [], "resume": -1, "open": true,
+		"lists": lists, "ctx": ctx.duplicate(), "power": str(ctx.get("power", ""))})
+
 func _ask(p, kind, options):
 	choices.append({"player": p, "kind": kind, "options": options, "then": [], "resume": -1, "open": true})
 
@@ -2815,6 +2824,9 @@ func _choose(p, index):
 			list.append({"call": picked, "pay": ch.get("pay", []), "source": ch.get("source", -1), "snap": _gambit_snapshot(1 - p)})
 			players[p]["gambits"] = list
 			_log("P%d: makes a Gambit" % p)
+		"mode":
+			_log("P%d: chose %s" % [p, str(picked).get_slice(":", 0)])
+			ch["then"].push_front({"effects": ch["lists"][index], "ctx": ch["ctx"]})
 		"rewrite":
 			SmallLands.put_rewritten(self, p, ch["from"][index], picked, p)
 		"path":

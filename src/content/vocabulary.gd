@@ -195,6 +195,7 @@ const OPS = {
 	"repeat": {"params": {"times": "value", "effects": "effects"}, "required": ["effects"], "text": "{times} times: {effects}"},
 	"sequence": {"params": {"effects": "effects"}, "required": ["effects"], "text": "{effects}"},
 	"choose_random": {"params": {"options": "options", "only_valid": "bool"}, "required": ["options"], "text": "One at random: {options}"},
+	"choose_one": {"params": {"options": "options", "labels": "string"}, "required": ["options"], "text": "Choose one: {options}"},
 	"win_game": {"params": {"reason": "string"}, "required": [], "text": "You win the game"},
 	"tax": {"params": {"cards": "hand", "amount": "value"}, "required": ["amount"], "text": "Enemy {cards} cost {amount} more"},
 	"shatter_gem": {"params": {"amount": "value"}, "required": ["amount"], "text": "Shatter {amount} enemy mana gem(s)"},

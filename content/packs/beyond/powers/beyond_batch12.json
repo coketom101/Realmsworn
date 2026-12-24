@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ezra",
-      "text": "Game Start: Add 2 captures toward my level-up. When you capture an enemy, deal 2 to the enemy Nexus.",
+      "text": "Game Start: Add 2 captures toward my level-up. When you capture an enemy, deal 3 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -25,7 +25,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 2
+              "amount": 3
             }
           ]
         }
@@ -37,7 +37,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ezra",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Iron Bars, or your Iron Bars in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Iron Bars, or your Iron Bars in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -54,7 +54,7 @@
             {
               "op": "create",
               "card": "beyond:iron_bars",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -66,7 +66,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ezra",
-      "text": "Round End: Grant your Lawman allies Everywhere +1|+1 for every enemy you have captured (up to 3).",
+      "text": "Round End: Grant your Lawman allies +1|+1 for every enemy you have captured (up to 3). Every 4th prisoner breaks rocks: gain 2 adventure gold and deal 2 to all enemies.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -91,8 +91,42 @@
                 ]
               },
               "duration": "permanent",
-              "with_subtype": "lawman",
-              "everywhere": true
+              "with_subtype": "lawman"
+            }
+          ]
+        },
+        {
+          "trigger": "you_capture",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ezra_rocks",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "gain_gold",
+              "amount": 2
+            },
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "ezra_rocks",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -104,7 +138,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ezra",
-      "text": "When you summon a Lawman ally, it captures the weakest enemy.",
+      "text": "When you summon a Lawman ally, it captures the weakest enemy. The jailer keeps the keys: that ally gets +1|+1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -129,6 +163,24 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "lawman"
+            }
+          ]
         }
       ]
     },
@@ -138,7 +190,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ezra",
-      "text": "Ezra carries Jailer's Keys (+1|+1, Tough). When you capture an enemy, grant your Lawman allies +1|+1.",
+      "text": "Ezra carries Jailer's Keys (+2|+2, Tough). When you capture an enemy, grant your Lawman allies +2|+2.",
       "abilities": [
         {
           "trigger": "you_capture",
@@ -146,8 +198,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent",
               "with_subtype": "lawman"
             }
@@ -161,7 +213,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ezra",
-      "text": "Round Start: Your strongest ally captures the weakest enemy. When you have captured 9 enemies, you win.",
+      "text": "Round Start: Your strongest ally captures the weakest enemy. When you have captured 7 enemies, you win.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -195,7 +247,7 @@
             {
               "type": "counter_at_least",
               "counter": "units_captured",
-              "value": 9
+              "value": 7
             }
           ]
         }
@@ -207,7 +259,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_grady",
-      "text": "Game Start: Add 1 blast toward my level-up. Round Start: Grant your weakest other ally Fuse 1 and +2|+0. When an ally with Fuse explodes, draw 1 (draw once a round).",
+      "text": "Game Start: Add 1 blast toward my level-up. Round Start: Grant your weakest other ally Fuse 1 and +3|+0. When an ally with Fuse explodes, draw 1 (draw once a round).",
       "abilities": [
         {
           "trigger": "game_start",
@@ -231,7 +283,7 @@
             {
               "op": "buff",
               "target": "weakest_other_ally",
-              "power": 2,
+              "power": 3,
               "health": 0,
               "duration": "permanent"
             }
@@ -263,7 +315,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_grady",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Powder Monkey, or your Powder Monkey in hand gets +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Powder Monkey, or your Powder Monkey in hand gets +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -280,8 +332,8 @@
             {
               "op": "create",
               "card": "beyond:powder_monkey",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -293,7 +345,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_grady",
-      "text": "When an ally with Fuse dies, deal 2 to all enemies and light the next one: your weakest other ally gets Fuse 1.",
+      "text": "When an ally with Fuse dies, deal 3 to all enemies and light the next one: your weakest other ally gets Fuse 1.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -301,7 +353,7 @@
             {
               "op": "damage",
               "target": "all_enemies",
-              "amount": 2
+              "amount": 3
             },
             {
               "op": "add_stacks",
@@ -325,7 +377,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_grady",
-      "text": "Round Start: Your allies with Fuse get +2|+0 Everywhere, so they blow up bigger.",
+      "text": "Round Start: Your allies with Fuse get +3|+0 Everywhere, so they blow up bigger.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -333,7 +385,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 2,
+              "power": 3,
               "health": 0,
               "duration": "permanent",
               "with_keyword": "beyond:fuse",
@@ -349,7 +401,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_grady",
-      "text": "Grady carries Blasting Cap (+2|+0, Overwhelm). When an ally with Fuse attacks, it gets +2|+0 this round.",
+      "text": "Grady carries Blasting Cap (+3|+1, Overwhelm). When an ally with Fuse attacks, it gets +3|+0 this round.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -357,7 +409,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
+              "power": 3,
               "health": 0,
               "duration": "round"
             }
@@ -377,7 +429,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_grady",
-      "text": "Round Start: Deal 1 to all enemies and the enemy Nexus for every 2 allies that have exploded.",
+      "text": "Round Start: Deal 1 to all enemies and the enemy Nexus for every 2 allies that have exploded. When an ally dies in the blast, the fire spreads: your other allies get +1|+0.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -414,6 +466,18 @@
               "value": 2
             }
           ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -423,7 +487,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_jed",
-      "text": "Game Start: Add 2 Gold Nuggets toward my level-up. When you play a Gold Nugget, grant your weakest ally +1|+1 and your strongest +1|+0.",
+      "text": "Game Start: Add 3 Gold Nuggets toward my level-up. When you play a Gold Nugget, grant your weakest ally +2|+2 and your strongest +2|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -431,7 +495,7 @@
             {
               "op": "add_counter",
               "counter": "nuggets",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -441,14 +505,14 @@
             {
               "op": "buff",
               "target": "weakest_ally",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             },
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -468,7 +532,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_jed",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Claim Staker, or your Claim Staker in hand gets +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Claim Staker, or your Claim Staker in hand gets +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -485,8 +549,8 @@
             {
               "op": "create",
               "card": "beyond:claim_staker",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -498,7 +562,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_jed",
-      "text": "When you play a Gold Nugget, gain 1 adventure gold and refill 1 mana.",
+      "text": "When you play a Gold Nugget, gain 1 adventure gold and refill 1 mana. Every 5th Nugget, spend it in town.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -518,6 +582,66 @@
               "card": "beyond:gold_nugget"
             }
           ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "jed_town",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "beyond:gold_nugget"
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "heal",
+                    "target": "own_nexus",
+                    "amount": 5
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "all_allies",
+                    "power": 2,
+                    "health": 1,
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "draw",
+                    "amount": 2
+                  }
+                ]
+              ],
+              "labels": "Saloon: Heal your Nexus 5.\nGunsmith: Grant all allies +2|+1.\nRailroad: Draw 2."
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "jed_town",
+                "every": 5
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -527,7 +651,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_jed",
-      "text": "Every ally you summon has Prospect.",
+      "text": "Every ally you summon has Prospect. With 8 or more mana, the seam runs deep: they also get +2|+2.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -539,6 +663,28 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "gems"
+              },
+              "op": ">=",
+              "right": 8
+            }
+          ]
         }
       ]
     },
@@ -548,7 +694,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_jed",
-      "text": "Jed carries Lucky Pan (+1|+1, Regeneration). When you play a Gold Nugget, grant your Outlaw allies +1|+0 this round.",
+      "text": "Jed carries Lucky Pan (+2|+2, Regeneration). When you play a Gold Nugget, grant your Outlaw allies +2|+0 this round.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -556,7 +702,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round",
               "with_subtype": "outlaw"
@@ -577,7 +723,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_jed",
-      "text": "When you play a Gold Nugget, deal 1 to the enemy Nexus. When you've dug up 20 Gold Nuggets, you win.",
+      "text": "When you play a Gold Nugget, deal 2 to the enemy Nexus. When you've dug up 20 Gold Nuggets, you win.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -585,7 +731,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [

@@ -6,7 +6,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_elight_aurelian",
-      "text": "Game Start: Add 4 cards drawn toward my level-up. When an ally with Judgement attacks, heal your Nexus 2 and grant it +1|+0 this round.",
+      "text": "Game Start: Add 5 cards drawn toward my level-up. When an ally with Judgement attacks, heal your Nexus 3 and grant it +2|+0 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -14,7 +14,7 @@
             {
               "op": "add_counter",
               "counter": "cards_drawn",
-              "amount": 4
+              "amount": 5
             }
           ]
         },
@@ -24,12 +24,12 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 2
+              "amount": 3
             },
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round"
             }
@@ -49,7 +49,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_elight_aurelian",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Mark of Judgement, or your Mark of Judgement in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Mark of Judgement, or your Mark of Judgement in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -66,7 +66,7 @@
             {
               "op": "create",
               "card": "astra_elight:elight_mark",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -78,7 +78,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_elight_aurelian",
-      "text": "When you draw a card, grant a random ally Judgement.",
+      "text": "When you draw a card, grant a random ally Judgement. Every 5th card you draw calls the court to order: your allies with Judgement get +1|+1.",
       "abilities": [
         {
           "trigger": "card_drawn",
@@ -100,6 +100,40 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "card_drawn",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "aurelian_court",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "astra_elight:judgement_keyword"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "aurelian_court",
+                "every": 5
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -109,7 +143,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_elight_aurelian",
-      "text": "Judgement strikes twice: when an ally with Judgement attacks, deal 1 more to the enemy Nexus.",
+      "text": "Judgement strikes twice: when an ally with Judgement attacks, deal 2 more to the enemy Nexus. Every 6th verdict is final: Obliterate the weakest enemy.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -117,6 +151,22 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "astra_elight:judgement_keyword"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "aurelian_verdict",
               "amount": 1
             }
           ],
@@ -124,6 +174,36 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "astra_elight:judgement_keyword"
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "obliterate",
+              "target": "weakest_enemy",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "enemies"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "aurelian_verdict",
+                "every": 6
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -135,7 +215,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_elight_aurelian",
-      "text": "Aurelian carries Sunlit Halo (+1|+1, Lifesteal). Your Templar allies have Judgement.",
+      "text": "Aurelian carries Sunlit Halo (+2|+2, Lifesteal). Your Templar allies have Judgement.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -157,7 +237,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_elight_aurelian",
-      "text": "Every ally you summon has Judgement. Round Start: Heal all allies and your Nexus 1.",
+      "text": "Every ally you summon has Judgement. Round Start: Heal all allies and your Nexus 2. When your Nexus is full, the light turns outward: Round Start: deal 2 to all enemies.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -176,12 +256,42 @@
             {
               "op": "heal",
               "target": "all_allies",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 1
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "nexus": "own"
+              },
+              "op": ">=",
+              "right": {
+                "nexus_max": "own"
+              }
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

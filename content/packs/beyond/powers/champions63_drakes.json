@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vashka",
-      "text": "Game Start: Add 2 hatched Eggs toward my level-up and lay a Drake Egg. When you summon a drake, grant it +1|+1.",
+      "text": "Game Start: Add 2 hatched Eggs toward my level-up and lay a Drake Egg. When you summon a drake, grant it +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -29,8 +29,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -49,7 +49,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vashka",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Clutch of Eggs, or your Clutch of Eggs in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Clutch of Eggs, or your Clutch of Eggs in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -66,7 +66,7 @@
             {
               "op": "create",
               "card": "beyond:clutch_of_eggs",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -78,7 +78,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vashka",
-      "text": "When you summon a drake, give your weakest ally Eggbound.",
+      "text": "When you summon a drake, give your weakest ally Eggbound. Every 3rd Egg, the clutch hums: grant your drakes +2|+1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -99,6 +99,30 @@
               "type": "event_is_other"
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "drake"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "eggs_hatched",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -108,7 +132,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vashka",
-      "text": "Round Start: Advance your landmarks 1.",
+      "text": "Round Start: Advance your landmarks 1. If none are left, lay a Drake Egg.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -117,6 +141,25 @@
               "op": "advance_countdown",
               "target": "all_ally_landmarks",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:drake_egg"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "landmarks"
+              },
+              "op": "==",
+              "right": 0
             }
           ]
         }
@@ -128,7 +171,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vashka",
-      "text": "Vashka carries Brood Crown (+1|+2, Tough). Your drakes have Eggbound.",
+      "text": "Vashka carries Brood Crown (+2|+3, Tough). Your drakes have Eggbound.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -155,7 +198,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vashka",
-      "text": "When an allied countdown ends, summon an Ember Whelp and grant your drakes Everywhere +1|+1.",
+      "text": "When an allied countdown ends, summon an Ember Whelp and grant your drakes Everywhere +2|+2.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",
@@ -167,8 +210,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent",
               "with_subtype": "drake",
               "everywhere": true
@@ -183,7 +226,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kestrel",
-      "text": "Game Start: Add 2 mounts toward my level-up. When you mount an ally, it charges: grant it +1|+1, and +2|+0 and Quick Attack this round.",
+      "text": "Game Start: Add 2 mounts toward my level-up. When you mount an ally, it charges: grant it +2|+2, and +3|+0 and Quick Attack this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -201,14 +244,14 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             },
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
+              "power": 3,
               "health": 0,
               "duration": "round"
             },
@@ -228,7 +271,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kestrel",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Fledgling Rider, or your Fledgling Rider in hand gets +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Fledgling Rider, or your Fledgling Rider in hand gets +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -245,8 +288,8 @@
             {
               "op": "create",
               "card": "beyond:fledgling_rider",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -258,7 +301,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kestrel",
-      "text": "When you mount an ally, draw 1 (once a round).",
+      "text": "When you mount an ally, draw 1 (once a round). Every 3rd mount, call the formation.",
       "abilities": [
         {
           "trigger": "ally_grafted",
@@ -271,6 +314,73 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "ally_grafted",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "kestrel_formation",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "buff",
+                    "target": "all_allies",
+                    "power": 2,
+                    "health": 0,
+                    "duration": "permanent"
+                  },
+                  {
+                    "op": "grant_keyword",
+                    "target": "all_allies",
+                    "keyword": "quick_attack",
+                    "duration": "round"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "all_allies",
+                    "power": 0,
+                    "health": 3,
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "damage",
+                    "target": "strongest_enemy",
+                    "amount": 3
+                  },
+                  {
+                    "op": "stun",
+                    "target": "strongest_enemy"
+                  }
+                ]
+              ],
+              "labels": "Arrowhead: Grant all allies +2|+0 and Quick Attack this round.\nShield Wall: Grant all allies +0|+3.\nDive: Deal 3 to the strongest enemy and Stun it."
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "kestrel_formation",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -280,7 +390,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kestrel",
-      "text": "When a mounted ally dies, summon a Fledgling Rider.",
+      "text": "When a mounted ally dies, summon a Fledgling Rider. The rider remembers: your champions get +1|+1.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -296,6 +406,24 @@
               "subtype": "drake"
             }
           ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:mount"
+            }
+          ]
         }
       ]
     },
@@ -305,7 +433,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kestrel",
-      "text": "Kestrel carries Ashwing Harness (+1|+1, Overwhelm). Your riders have Quick Attack.",
+      "text": "Kestrel carries Ashwing Harness (+2|+2, Overwhelm). Your riders have Quick Attack.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -332,7 +460,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kestrel",
-      "text": "Round Start: Summon a Fledgling Rider. When a mounted ally attacks, grant all attackers +1|+1 this round.",
+      "text": "Round Start: Summon a Fledgling Rider. When a mounted ally attacks, grant all attackers +2|+2 this round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -349,8 +477,8 @@
             {
               "op": "buff",
               "target": "attacking_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "round"
             }
           ],
@@ -369,7 +497,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_thorvaxis",
-      "text": "Game Start: Add 2 Wyrmcalls toward my level-up. The costliest unit in your hand costs 2 less.",
+      "text": "Game Start: Add 3 Wyrmcalls toward my level-up. The costliest unit in your hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -377,7 +505,7 @@
             {
               "op": "add_counter",
               "counter": "wyrmcalls",
-              "amount": 2
+              "amount": 3
             },
             {
               "op": "reduce_cost",
@@ -394,7 +522,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_thorvaxis",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Wake the Ancients, or your Wake the Ancients in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Wake the Ancients, or your Wake the Ancients in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -411,7 +539,7 @@
             {
               "op": "create",
               "card": "beyond:wake_the_ancients",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -423,7 +551,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_thorvaxis",
-      "text": "When you summon a drake costing 5 or more, deal 2 to the strongest enemy.",
+      "text": "When you summon a drake costing 5 or more, deal 3 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -431,7 +559,7 @@
             {
               "op": "damage",
               "target": "strongest_enemy",
-              "amount": 2
+              "amount": 3
             }
           ],
           "conditions": [
@@ -465,7 +593,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_thorvaxis",
-      "text": "When you summon an ally with Wyrmcall, the costliest unit in your hand costs 1 less again.",
+      "text": "When you summon an ally with Wyrmcall, the costliest unit in your hand costs 1 less again. Every 4th call, one comes early: refill 3 mana.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -482,6 +610,26 @@
               "keyword": "beyond:wyrmcall"
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "refill_mana",
+              "amount": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "wyrmcalls",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -491,7 +639,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_thorvaxis",
-      "text": "Thorvaxis carries Elder Crown (+2|+2, Tough). When you summon a drake costing 6 or more, grant it +2|+2 and Overwhelm.",
+      "text": "Thorvaxis carries Elder Crown (+3|+3, Tough). When you summon a drake costing 6 or more, grant it +3|+3 and Overwhelm.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -499,8 +647,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 2,
+              "power": 3,
+              "health": 3,
               "duration": "permanent"
             },
             {
@@ -534,7 +682,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_thorvaxis",
-      "text": "When you summon a drake costing 7 or more, deal 3 to all enemies and grant your other drakes +2|+2.",
+      "text": "When you summon a drake costing 7 or more, deal 4 to all enemies and grant your other drakes +3|+3.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -542,13 +690,13 @@
             {
               "op": "damage",
               "target": "all_enemies",
-              "amount": 3
+              "amount": 4
             },
             {
               "op": "buff",
               "target": "other_allies",
-              "power": 2,
-              "health": 2,
+              "power": 3,
+              "health": 3,
               "duration": "permanent",
               "with_subtype": "drake"
             }
@@ -577,7 +725,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_rangva",
-      "text": "Game Start: Add 2 drakes toward my level-up. When you summon a drake, grant it +1|+1 for each other drake you have (at least +1|+1, up to +3|+3).",
+      "text": "Game Start: Add 2 drakes toward my level-up. When you summon a drake, grant it +1|+1 for each other drake you have (at least +1|+1, up to +3|+3). When one dies, the clan answers: your drakes get +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -642,6 +790,25 @@
               "subtype": "drake"
             }
           ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "drake"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "drake"
+            }
+          ]
         }
       ]
     },
@@ -651,7 +818,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_rangva",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Clan Whelp, or your Clan Whelp in hand gets +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Clan Whelp, or your Clan Whelp in hand gets +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -668,8 +835,8 @@
             {
               "op": "create",
               "card": "beyond:clan_whelp",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -681,7 +848,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_rangva",
-      "text": "When you summon a drake with Clanbond, draw 1 (once a round).",
+      "text": "When you summon a drake with Clanbond, draw 1 (once a round). Every 5th drake, the elders vote for war: Rally.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -707,6 +874,41 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "rangva_vote",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "drake"
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "rally"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "rangva_vote",
+                "every": 5
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -716,7 +918,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_rangva",
-      "text": "When you summon a drake, grant your other drakes +1|+0 this round.",
+      "text": "When you summon a drake, grant your other drakes +2|+0 this round.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -724,7 +926,7 @@
             {
               "op": "buff",
               "target": "other_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round",
               "with_subtype": "drake"
@@ -745,7 +947,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_rangva",
-      "text": "Rangva carries Chieftain's Torc (+1|+1, Quick Attack). When you summon a drake without Clanbond, grant it +1|+1 for each other drake you have (up to +2).",
+      "text": "Rangva carries Chieftain's Torc (+2|+2, Quick Attack). When you summon a drake without Clanbond, grant it +1|+1 for each other drake you have (up to +2).",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -804,7 +1006,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_rangva",
-      "text": "Round Start: If you have 4 or more drakes, grant them Everywhere +2|+2 and Overwhelm.",
+      "text": "Round Start: If you have 4 or more drakes, grant them Everywhere +3|+3 and Overwhelm.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -812,8 +1014,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 2,
-              "health": 2,
+              "power": 3,
+              "health": 3,
               "duration": "permanent",
               "with_subtype": "drake",
               "everywhere": true
@@ -846,7 +1048,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_glimmerscale",
-      "text": "Game Start: Add 2 spent coins toward my level-up and create 2 Hoard Coins in hand. When you spend a Hoard Coin, grant your strongest ally +1|+1.",
+      "text": "Game Start: Add 3 spent coins toward my level-up and create 2 Hoard Coins in hand. When you spend a Hoard Coin, grant your strongest ally +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -854,7 +1056,7 @@
             {
               "op": "add_counter",
               "counter": "coins_spent",
-              "amount": 2
+              "amount": 3
             },
             {
               "op": "create",
@@ -869,8 +1071,8 @@
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -889,7 +1091,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_glimmerscale",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Gold Rush, or your Gold Rush in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Gold Rush, or your Gold Rush in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -906,7 +1108,7 @@
             {
               "op": "create",
               "card": "beyond:gold_rush",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -918,7 +1120,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_glimmerscale",
-      "text": "When you spend a Hoard Coin, draw 1 (once a round).",
+      "text": "When you spend a Hoard Coin, draw 1 (once a round). Every 5th coin, buy something nice.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -937,6 +1139,53 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "buff",
+                    "target": "ally_champions",
+                    "power": 3,
+                    "health": 3,
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "all_allies",
+                    "power": 2,
+                    "health": 1,
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "heal",
+                    "target": "own_nexus",
+                    "amount": 6
+                  }
+                ]
+              ],
+              "labels": "A Crown: Your champions get +3|+3.\nMercenaries: Grant all allies +2|+1.\nLoyalty: Heal your Nexus 6."
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "coins_spent",
+                "every": 5
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -946,7 +1195,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_glimmerscale",
-      "text": "Your Hoard Coins refill 1 more mana.",
+      "text": "Your Hoard Coins refill 1 more mana. Round Start: With 3 or fewer cards in hand, mint one: create a Hoard Coin.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -962,6 +1211,25 @@
               "subtype": "hoard"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "beyond:hoard_coin"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "hand"
+              },
+              "op": "<=",
+              "right": 3
+            }
+          ]
         }
       ]
     },
@@ -971,7 +1239,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_glimmerscale",
-      "text": "Glimmerscale carries Glimmering Scales (+1|+2, Tough). Your drakes have Glint.",
+      "text": "Glimmerscale carries Glimmering Scales (+2|+3, Tough). Your drakes have Glint.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -998,7 +1266,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_glimmerscale",
-      "text": "Round Start: Grant your drakes Everywhere +1|+1 for each 2 Hoard Coins in your hand.",
+      "text": "Round Start: Grant your drakes Everywhere +1|+1 for each 2 Hoard Coins in your hand. With 8 coins spent, the hoard burns bright: deal 2 to all enemies.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1040,6 +1308,31 @@
               "right": 2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "coins_spent",
+              "value": 8
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -1049,7 +1342,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ysra",
-      "text": "Game Start: Add 2 Breaths toward my level-up. When an ally with Breath attacks, grant it +2|+1 this round and scorch the strongest enemy for 1.",
+      "text": "Game Start: Add 2 Breaths toward my level-up. When an ally with Breath attacks, grant it +3|+2 this round and scorch the strongest enemy for 1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1067,8 +1360,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 1,
+              "power": 3,
+              "health": 2,
               "duration": "round"
             },
             {
@@ -1092,7 +1385,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ysra",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Kindle the Flame, or your Kindle the Flame in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Kindle the Flame, or your Kindle the Flame in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1109,7 +1402,7 @@
             {
               "op": "create",
               "card": "beyond:kindle_the_flame",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -1121,7 +1414,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ysra",
-      "text": "When you summon a Rider ally, grant it Breath and +1|+0.",
+      "text": "When you summon a Rider ally, grant it Breath and +2|+0.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1135,7 +1428,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -1158,7 +1451,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ysra",
-      "text": "Round Start: Deal 1 to all enemies.",
+      "text": "Round Start: Deal 2 to all enemies.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1166,7 +1459,7 @@
             {
               "op": "damage",
               "target": "all_enemies",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -1178,7 +1471,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ysra",
-      "text": "Ysra carries Flamecaller's Brand (+1|+1, Overwhelm). Your drakes have Breath.",
+      "text": "Ysra carries Flamecaller's Brand (+2|+2, Overwhelm). Your drakes have Breath.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1205,7 +1498,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ysra",
-      "text": "When an ally with Breath attacks, deal 1 more to all enemies.",
+      "text": "When an ally with Breath attacks, deal 2 more to all enemies.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -1213,7 +1506,7 @@
             {
               "op": "damage",
               "target": "all_enemies",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -1231,7 +1524,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tavi",
-      "text": "Game Start: Add 2 Wingbornes toward my level-up. Each Nexus strike lifts the clan: the striker gets +1|+1 and your units in hand +1|+0.",
+      "text": "Game Start: Add 3 Wingbornes toward my level-up. Each Nexus strike lifts the clan: the striker gets +2|+2 and your units in hand +2|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1239,7 +1532,7 @@
             {
               "op": "add_counter",
               "counter": "wingborne",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -1249,14 +1542,14 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             },
             {
               "op": "buff_hand",
               "cards": "hand_units",
-              "power": 1,
+              "power": 2,
               "health": 0
             }
           ]
@@ -1269,7 +1562,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tavi",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Sky Lift, or your Sky Lift in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Sky Lift, or your Sky Lift in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1286,7 +1579,7 @@
             {
               "op": "create",
               "card": "beyond:sky_lift",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -1298,7 +1591,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tavi",
-      "text": "When you summon a drake, grant it Elusive this round and +1|+0.",
+      "text": "When you summon a drake, grant it Elusive this round and +2|+0.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1312,7 +1605,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -1335,7 +1628,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tavi",
-      "text": "When you summon an ally that costs 1 or less, grant it +1|+1.",
+      "text": "When you summon an ally that costs 1 or less, grant it +2|+2.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1343,8 +1636,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -1368,7 +1661,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tavi",
-      "text": "Tavi carries Skyclaw Feathers (+1|+1, Quick Attack). Your drakes have Elusive.",
+      "text": "Tavi carries Skyclaw Feathers (+2|+2, Quick Attack). Your drakes have Elusive.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1395,7 +1688,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tavi",
-      "text": "Round Start: Your units in hand cost 1 less and your Elusive allies get +1|+1 Everywhere.",
+      "text": "Round Start: Your units in hand cost 1 less and your Elusive allies get +2|+2 Everywhere.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1408,8 +1701,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent",
               "with_keyword": "elusive",
               "everywhere": true
@@ -1424,7 +1717,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_durga",
-      "text": "Game Start: Add 2 equips toward my level-up and create a Drakescale Mail in hand. When an allied drake dies, grant your equipped allies +1|+1.",
+      "text": "Game Start: Add 2 equips toward my level-up and create a Drakescale Mail in hand. When an allied drake dies, grant your equipped allies +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1446,8 +1739,8 @@
             {
               "op": "buff",
               "target": "all_equipped_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -1466,7 +1759,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_durga",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Wyrmfang Spear, or your Wyrmfang Spear in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Wyrmfang Spear, or your Wyrmfang Spear in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1483,7 +1776,7 @@
             {
               "op": "create",
               "card": "beyond:wyrmfang_spear",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -1495,7 +1788,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_durga",
-      "text": "When an ally with Scaled blocks, it hardens: +2|+2 this round, and your equipped allies get +0|+1.",
+      "text": "When an ally with Scaled blocks, it hardens: +3|+3 this round, and your equipped allies get +0|+2.",
       "abilities": [
         {
           "trigger": "ally_blocks",
@@ -1503,15 +1796,15 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 2,
+              "power": 3,
+              "health": 3,
               "duration": "round"
             },
             {
               "op": "buff",
               "target": "all_equipped_allies",
               "power": 0,
-              "health": 1,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -1530,7 +1823,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_durga",
-      "text": "Your drakes have Scaled.",
+      "text": "Your drakes have Scaled. Every 3rd equip, a scale is left over: grant all allies +1|+2.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1548,6 +1841,39 @@
               "subtype": "drake"
             }
           ]
+        },
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "durga_scale",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "durga_scale",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -1557,7 +1883,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_durga",
-      "text": "Durga carries Scale-Smith's Hammer (+2|+1, Overwhelm). When you equip an ally, grant it Overwhelm.",
+      "text": "Durga carries Scale-Smith's Hammer (+3|+2, Overwhelm). When you equip an ally, grant it Overwhelm.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -1578,7 +1904,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_durga",
-      "text": "Round Start: Grant your equipped allies +2|+2.",
+      "text": "Round Start: Grant your equipped allies +3|+3.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1586,8 +1912,8 @@
             {
               "op": "buff",
               "target": "all_equipped_allies",
-              "power": 2,
-              "health": 2,
+              "power": 3,
+              "health": 3,
               "duration": "permanent"
             }
           ]
@@ -1600,7 +1926,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_pip_and_cinder",
-      "text": "Game Start: Add 2 Imprints toward my level-up. Round End: Grant your drakes Everywhere +1|+0 and your weakest ally +1|+1.",
+      "text": "Game Start: Add 2 Imprints toward my level-up. Round End: Grant your drakes Everywhere +2|+0 and your weakest ally +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1618,7 +1944,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent",
               "with_subtype": "drake",
@@ -1627,8 +1953,8 @@
             {
               "op": "buff",
               "target": "weakest_ally",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -1641,7 +1967,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_pip_and_cinder",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Mimic Hatchling, or your Mimic Hatchling in hand gets +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Mimic Hatchling, or your Mimic Hatchling in hand gets +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1658,8 +1984,8 @@
             {
               "op": "create",
               "card": "beyond:mimic_hatchling",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -1671,7 +1997,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_pip_and_cinder",
-      "text": "When you summon an ally with Imprint, grant it and your strongest other drake +1|+1.",
+      "text": "When you summon an ally with Imprint, grant it and your strongest other drake +2|+2.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1679,15 +2005,15 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             },
             {
               "op": "buff",
               "target": "strongest_other_ally",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -1706,7 +2032,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_pip_and_cinder",
-      "text": "When you summon a drake, grant your Imprint allies +1|+1.",
+      "text": "When you summon a drake, grant your Imprint allies +2|+2.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1714,8 +2040,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent",
               "with_keyword": "beyond:imprint"
             }
@@ -1735,7 +2061,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_pip_and_cinder",
-      "text": "Cinder carries Cinder's Little Crown (+1|+2, Quick Attack). When you summon a drake costing 2 or less, it copies the Power, Health and keywords of your strongest other drake.",
+      "text": "Cinder carries Cinder's Little Crown (+2|+3, Quick Attack). When you summon a drake costing 2 or less, it copies the Power, Health and keywords of your strongest other drake.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1770,7 +2096,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_pip_and_cinder",
-      "text": "Round Start: Your drakes copy the Power, Health and keywords of your strongest drake.",
+      "text": "Round Start: Your drakes copy the Power, Health and keywords of your strongest drake. Then the strongest shows off: +2|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1779,6 +2105,18 @@
               "op": "mirror_strongest",
               "target": "all_allies",
               "with_subtype": "drake"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
             }
           ]
         }
@@ -1790,7 +2128,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vyrrith",
-      "text": "Game Start: Add 2 Molts toward my level-up. Drakes you summon shed their skin: +2|+2 and Molt.",
+      "text": "Game Start: Add 2 Molts toward my level-up. Drakes you summon shed their skin: +3|+3 and Molt.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1808,8 +2146,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 2,
+              "power": 3,
+              "health": 3,
               "duration": "permanent"
             },
             {
@@ -1834,7 +2172,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vyrrith",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Shed the Skin, or your Shed the Skin in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Shed the Skin, or your Shed the Skin in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1851,7 +2189,7 @@
             {
               "op": "create",
               "card": "beyond:shed_the_skin",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -1863,7 +2201,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vyrrith",
-      "text": "When an allied drake dies, heal your Nexus 2 and grant your Molt allies +1|+0.",
+      "text": "When an allied drake dies, heal your Nexus 3 and grant your Molt allies +2|+0.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -1871,12 +2209,12 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 2
+              "amount": 3
             },
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent",
               "with_keyword": "beyond:molt"
@@ -1897,7 +2235,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vyrrith",
-      "text": "Game Start: Your Last Breath effects go off twice for the rest of the battle.",
+      "text": "Game Start: Your Last Breath effects go off twice for the rest of the battle. Every 4th drake to die leaves its strength: your drakes get +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1906,6 +2244,46 @@
               "op": "echo",
               "trigger": "on_death",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "vyrrith_shed",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "drake"
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent",
+              "with_subtype": "drake"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "vyrrith_shed",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -1917,7 +2295,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vyrrith",
-      "text": "Vyrrith carries Shed Crown (+1|+2, Regeneration). Your drakes have Molt.",
+      "text": "Vyrrith carries Shed Crown (+2|+3, Regeneration). Your drakes have Molt.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1944,7 +2322,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vyrrith",
-      "text": "Round Start: Summon a drake costing 4 or less from your deck, or a Shedding Drake once your deck is down to 4 cards.",
+      "text": "Round Start: Summon a drake costing 4 or less from your deck, or a Shedding Drake once your deck is down to 4 cards. The old one bites on the way out: when a drake dies, deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1982,6 +2360,30 @@
               },
               "op": "<=",
               "right": 4
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "drake"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

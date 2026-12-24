@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_ilyth",
-      "text": "Game Start: Add 4 Gestate growths toward my level-up. Round Start: Grant the newest card in your hand +2|+2.",
+      "text": "Game Start: Add 5 Gestate growths toward my level-up. Round Start: Grant the newest card in your hand +3|+3.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "gestated",
-              "amount": 4
+              "amount": 5
             }
           ]
         },
@@ -25,8 +25,8 @@
             {
               "op": "buff_hand",
               "cards": "newest_hand_card",
-              "power": 2,
-              "health": 2
+              "power": 3,
+              "health": 3
             }
           ]
         }
@@ -38,7 +38,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_ilyth",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Star-Seed, or your Star-Seed in hand gets +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Star-Seed, or your Star-Seed in hand gets +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -55,8 +55,8 @@
             {
               "op": "create",
               "card": "astra_rev:star_seed",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -68,7 +68,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_ilyth",
-      "text": "When you summon an ally with Gestate or with 5 or more Power, draw 1 (once a round).",
+      "text": "When you summon an ally with Gestate or with 5 or more Power, draw 1 (once a round). Every 4th hatching the brood is loud: grant all allies +2|+2.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -104,6 +104,50 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ilyth_brood",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "stat": "power",
+                "of": "event_unit"
+              },
+              "op": ">=",
+              "right": 5
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "ilyth_brood",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -113,7 +157,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_ilyth",
-      "text": "When you summon an ally with Gestate, grant the units in your hand +1|+0.",
+      "text": "When you summon an ally with Gestate, grant the units in your hand +2|+0.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -121,7 +165,7 @@
             {
               "op": "buff_hand",
               "cards": "hand_units",
-              "power": 1,
+              "power": 2,
               "health": 0
             }
           ],
@@ -140,7 +184,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_ilyth",
-      "text": "Ilyth carries Void Cradle (+1|+2, Regeneration). When you summon a Voidborn ally, grant it Overwhelm.",
+      "text": "Ilyth carries Void Cradle (+2|+3, Regeneration). When you summon a Voidborn ally, grant it Overwhelm.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -167,7 +211,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_ilyth",
-      "text": "Round Start: Grant the units in your hand +1|+1. When you summon an ally with 8 or more Power, deal 2 to all enemies.",
+      "text": "Round Start: Grant the units in your hand +2|+2. When you summon an ally with 8 or more Power, deal 3 to all enemies.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -175,8 +219,8 @@
             {
               "op": "buff_hand",
               "cards": "hand_units",
-              "power": 1,
-              "health": 1
+              "power": 2,
+              "health": 2
             }
           ]
         },
@@ -186,7 +230,7 @@
             {
               "op": "damage",
               "target": "all_enemies",
-              "amount": 2
+              "amount": 3
             }
           ],
           "conditions": [
@@ -209,7 +253,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_azrakel",
-      "text": "Game Start: Add 2 Ash Statues toward my level-up. Round Start: Give the weakest enemy follower -1|-1. When an Ash Statue dies, heal your Nexus 2.",
+      "text": "Game Start: Add 2 Ash Statues toward my level-up. Round Start: Give the weakest enemy follower -1|-1. When an Ash Statue dies, heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -249,7 +293,7 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 2
+              "amount": 3
             }
           ],
           "conditions": [
@@ -267,7 +311,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_azrakel",
-      "text": "Game Start: Gain 1 mana gem. When an enemy dies, heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem. When an enemy dies, heal your Nexus 2. Its dust settles on your weakest ally: +0|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -284,7 +328,19 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 1
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
             }
           ]
         }
@@ -296,7 +352,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_azrakel",
-      "text": "When an enemy dies, grant your Herald allies +1|+1. If it was an Ash Statue, they get Tough too.",
+      "text": "When an enemy dies, grant your Herald allies +2|+2. If it was an Ash Statue, they get Tough too.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -304,8 +360,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent",
               "with_subtype": "herald"
             }
@@ -337,7 +393,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_azrakel",
-      "text": "When you summon a Herald ally, Petrify the weakest enemy follower.",
+      "text": "When you summon a Herald ally, Petrify the weakest enemy follower. Every 4th statue, the court applauds: your Heralds get +2|+2 and Overwhelm.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -370,6 +426,37 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent",
+              "with_subtype": "herald"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "overwhelm",
+              "duration": "permanent",
+              "with_subtype": "herald"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "petrified",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -379,7 +466,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_azrakel",
-      "text": "Azrakel carries Ashen Diadem (+1|+1, Fearsome). When you summon a Herald ally, grant it Tough.",
+      "text": "Azrakel carries Ashen Diadem (+2|+2, Fearsome). When you summon a Herald ally, grant it Tough.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -406,7 +493,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_azrakel",
-      "text": "Round Start: Petrify the strongest enemy follower.",
+      "text": "Round Start: Petrify the strongest enemy follower. The statues crumble in time: Round End: deal 1 to all enemies.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -432,6 +519,26 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -441,7 +548,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_vaeth",
-      "text": "Round Start: Grant all your allies +1|+1 and your allies with Doom Everywhere +1|+0 more.",
+      "text": "Round Start: Grant all your allies +2|+2 and your allies with Doom Everywhere +2|+0 more.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -449,14 +556,14 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             },
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent",
               "with_keyword": "astra_rev:doom",
@@ -472,7 +579,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_vaeth",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Hourwatch Sentinel, or grant your Hourwatch Sentinel on the board +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Hourwatch Sentinel, or grant your Hourwatch Sentinel on the board +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -489,8 +596,8 @@
             {
               "op": "summon",
               "card": "astra_rev:hourwatch_sentinel",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -502,7 +609,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_vaeth",
-      "text": "Round Start: Draw 1 and grant your strongest Herald ally +1|+1.",
+      "text": "Round Start: Draw 1 and grant your strongest Herald ally +2|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -514,8 +621,8 @@
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent",
               "with_subtype": "herald"
             }
@@ -529,7 +636,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_vaeth",
-      "text": "Doom ticks every round: Round Start: Your allies with Doom get +1|+0 Everywhere.",
+      "text": "Doom ticks every round: Round Start: Your allies with Doom get +2|+0. From Round 6 the hour is late: Doom also gives them +0|+2 and Overwhelm.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -537,11 +644,36 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent",
-              "with_keyword": "astra_rev:doom",
-              "everywhere": true
+              "with_keyword": "astra_rev:doom"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent",
+              "with_keyword": "astra_rev:doom"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "overwhelm",
+              "duration": "permanent",
+              "with_keyword": "astra_rev:doom"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 6
             }
           ]
         }
@@ -553,7 +685,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_vaeth",
-      "text": "Vaeth carries Sundial Pendant (+0|+2, Tough). When you summon a Herald ally, grant it Doom.",
+      "text": "Vaeth carries Sundial Pendant (+1|+3, Tough). When you summon a Herald ally, grant it Doom.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -587,7 +719,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_vaeth",
-      "text": "Round Start: Deal damage equal to half the round number to the enemy Nexus.",
+      "text": "Round Start: Deal damage equal to half the round number to the enemy Nexus and all enemies. From Round 8, the full number.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -602,7 +734,63 @@
                   },
                   2
                 ]
-              }
+              },
+              "conditions": [
+                {
+                  "type": "not",
+                  "condition": {
+                    "type": "round_at_least",
+                    "value": 8
+                  }
+                }
+              ]
+            },
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": {
+                "div": [
+                  {
+                    "round": true
+                  },
+                  2
+                ]
+              },
+              "conditions": [
+                {
+                  "type": "not",
+                  "condition": {
+                    "type": "round_at_least",
+                    "value": 8
+                  }
+                }
+              ]
+            },
+            {
+              "op": "damage",
+              "target": "enemy_nexus",
+              "amount": {
+                "round": true
+              },
+              "conditions": [
+                {
+                  "type": "round_at_least",
+                  "value": 8
+                }
+              ]
+            },
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": {
+                "round": true
+              },
+              "conditions": [
+                {
+                  "type": "round_at_least",
+                  "value": 8
+                }
+              ]
             }
           ]
         }
@@ -614,7 +802,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_thessilune",
-      "text": "Game Start: Add 2 Inverts toward my level-up. When you swap an ally's Power and Health, grant it +1|+2.",
+      "text": "Game Start: Add 3 Inverts toward my level-up. When you swap an ally's Power and Health, grant it +2|+3.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -622,7 +810,7 @@
             {
               "op": "add_counter",
               "counter": "inverts",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -632,8 +820,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 2,
+              "power": 2,
+              "health": 3,
               "duration": "permanent"
             }
           ],
@@ -651,7 +839,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_thessilune",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Turn the Sky, or your Turn the Sky in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Turn the Sky, or your Turn the Sky in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -668,7 +856,7 @@
             {
               "op": "create",
               "card": "astra_rev:turn_the_sky",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -680,7 +868,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_thessilune",
-      "text": "When you swap an ally's Power and Health, deal 1 to the strongest enemy.",
+      "text": "When you swap an ally's Power and Health, deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "you_invert",
@@ -688,7 +876,7 @@
             {
               "op": "damage",
               "target": "strongest_enemy",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -713,7 +901,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_thessilune",
-      "text": "When you swap an enemy's Power and Health, Stun it.",
+      "text": "When you swap an enemy's Power and Health, Stun it. Every 5th Invert, choose which way is up.",
       "abilities": [
         {
           "trigger": "you_invert",
@@ -731,6 +919,58 @@
               }
             }
           ]
+        },
+        {
+          "trigger": "you_invert",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "thessilune_sky",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "damage",
+                    "target": "all_enemies",
+                    "amount": 3
+                  },
+                  {
+                    "op": "stun",
+                    "target": "strongest_enemy"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "all_allies",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent"
+                  }
+                ]
+              ],
+              "labels": "The Sky Falls: Deal 3 to all enemies and Stun the strongest.\nThe Sky Holds: Grant all allies +2|+2."
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "thessilune_sky",
+                "every": 5
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -740,7 +980,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_thessilune",
-      "text": "Thessilune carries Mirror Veil (+1|+1, SpellShield). Your Voidborn allies have Invert.",
+      "text": "Thessilune carries Mirror Veil (+2|+2, SpellShield). Your Voidborn allies have Invert.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -762,7 +1002,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_thessilune",
-      "text": "Round Start: Swap the Power and Health of every enemy and deal 1 to each.",
+      "text": "Round Start: Swap the Power and Health of every enemy and deal 2 to each.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -774,7 +1014,7 @@
             {
               "op": "damage",
               "target": "all_enemies",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -786,7 +1026,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_morvath",
-      "text": "Game Start: Add 4 worn-down units toward my level-up. Round Start: Grant your weakest and your strongest ally Endure.",
+      "text": "Game Start: Add 5 worn-down units toward my level-up. Round Start: Grant your weakest and your strongest ally Endure.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -794,7 +1034,7 @@
             {
               "op": "add_counter",
               "counter": "entropy",
-              "amount": 4
+              "amount": 5
             }
           ]
         },
@@ -823,7 +1063,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_morvath",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Stillness Warden, or grant your Stillness Warden on the board +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Stillness Warden, or grant your Stillness Warden on the board +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -840,8 +1080,8 @@
             {
               "op": "summon",
               "card": "astra_rev:stillness_warden",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -853,7 +1093,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_morvath",
-      "text": "Round End: Grant your allies with Endure Everywhere +0|+2. Then Entropy bites deeper: deal 1 to every enemy without Endure.",
+      "text": "Round End: Grant your allies with Endure Everywhere +0|+3. Then Entropy bites deeper: deal 2 to every enemy without Endure.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -862,7 +1102,7 @@
               "op": "buff",
               "target": "all_allies",
               "power": 0,
-              "health": 2,
+              "health": 3,
               "duration": "permanent",
               "with_keyword": "astra_rev:endure",
               "everywhere": true
@@ -870,7 +1110,7 @@
             {
               "op": "damage",
               "target": "all_enemies",
-              "amount": 1,
+              "amount": 2,
               "without_keyword": "astra_rev:endure"
             }
           ]
@@ -883,7 +1123,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_morvath",
-      "text": "Round End: Every enemy without Endure gets -1|-0 more.",
+      "text": "Round End: Every enemy without Endure gets -1|-0 more. What the cold takes, the still keep: your Endure allies get +1|+1 Everywhere.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -897,6 +1137,20 @@
               "without_keyword": "astra_rev:endure"
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "astra_rev:endure",
+              "everywhere": true
+            }
+          ]
         }
       ]
     },
@@ -906,7 +1160,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_morvath",
-      "text": "Morvath carries Still Heart (+1|+2, Tough). Your Voidborn allies have Endure.",
+      "text": "Morvath carries Still Heart (+2|+3, Tough). Your Voidborn allies have Endure.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -928,7 +1182,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_morvath",
-      "text": "Round End: Every enemy without Endure gets -1|-1 again. Deal 1 to the enemy Nexus for each enemy.",
+      "text": "Round End: Every enemy without Endure gets -1|-1 again. Deal 1 to the enemy Nexus for each enemy. At 20 worn down, nothing moves: enemies are also Stunned.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -947,6 +1201,22 @@
               "amount": {
                 "count": "enemies"
               }
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "all_enemies"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "entropy",
+              "value": 20
             }
           ]
         }

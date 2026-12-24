@@ -282,7 +282,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_severine",
-      "text": "Game Start: Create a random Pact in hand and add 1 Oath toward my level-up. Round Start: If you owe a Debt, gain 1 spell mana and grant your champions +1|+1 this round.",
+      "text": "Game Start: Create a random Pact in hand and add 1 Oath toward my level-up. Round Start: If you owe a Debt, gain 1 spell mana and grant your champions +2|+2 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -327,8 +327,8 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "round"
             }
           ],
@@ -361,7 +361,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_severine",
-      "text": "Round End: Grant your strongest ally +1|+1 for each Debt you owe.",
+      "text": "Round End: Grant your strongest ally +1|+1 for each Debt you owe. If you owe nothing, collect instead: drain 3 from the enemy Nexus.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -398,6 +398,42 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "drain",
+              "target": "enemy_nexus",
+              "amount": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "owes_blood"
+              },
+              "op": "==",
+              "right": 0
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "owes_hunger"
+              },
+              "op": "==",
+              "right": 0
+            },
+            {
+              "type": "compare",
+              "left": {
+                "counter": "owes_stone"
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
         }
       ]
     },
@@ -407,7 +443,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_severine",
-      "text": "Round End: If you owe all three Debts, deal 7 to the enemy Nexus and grant your allies +2|+2.",
+      "text": "Round End: If you owe all three Debts, deal 9 to the enemy Nexus and grant your allies +3|+3.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -415,13 +451,13 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 7
+              "amount": 9
             },
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 2,
-              "health": 2,
+              "power": 3,
+              "health": 3,
               "duration": "permanent"
             }
           ],
@@ -454,7 +490,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_nim",
-      "text": "Game Start: Nim learns Tough, Quick Attack and Overwhelm. When an enemy dies, grant your champions +1|+0.",
+      "text": "Game Start: Nim learns Tough, Quick Attack and Overwhelm. When an enemy dies, grant your champions +2|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -566,7 +602,7 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -580,7 +616,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_nim",
-      "text": "When an enemy dies, your strongest ally takes its keywords.",
+      "text": "When an enemy dies, your strongest ally takes its keywords. Every 3rd enemy is a hard lesson: it gets +3|+3.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -588,6 +624,39 @@
             {
               "op": "inherit",
               "target": "strongest_ally"
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "nim_hard",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 3,
+              "health": 3,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "nim_hard",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -599,7 +668,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_nim",
-      "text": "Round Start: Your allies get every keyword Nim has learned this round.",
+      "text": "Round Start: Your allies get every keyword Nim has learned this round. Nim takes notes: your champions get +1|+2 Everywhere.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -775,6 +844,19 @@
               ]
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent",
+              "everywhere": true
+            }
+          ]
         }
       ]
     },
@@ -784,7 +866,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sola",
-      "text": "Game Start: Create a Grafting Knife in hand and add 2 Grafts. When you Graft, grant the receiver +1|+1.",
+      "text": "Game Start: Create a Grafting Knife in hand and add 2 Grafts. When you Graft, grant the receiver +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -806,8 +888,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -820,7 +902,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sola",
-      "text": "Round End: Graft your weakest follower into your strongest other ally.",
+      "text": "Round End: Graft your weakest follower into your strongest other ally. Every 3rd Graft flowers: heal your Nexus 3 and draw 1.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -829,6 +911,41 @@
               "op": "graft",
               "target": "weakest_ally_follower",
               "into": "strongest_other_ally"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_grafted",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "sola_flower",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "sola_flower",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -840,7 +957,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sola",
-      "text": "When you Graft, grant all allies +1|+1 and draw 1 (draw once a round).",
+      "text": "When you Graft, grant all allies +2|+2 and draw 1 (draw once a round).",
       "abilities": [
         {
           "trigger": "ally_grafted",
@@ -848,8 +965,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]

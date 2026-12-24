@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_mabyn",
-      "text": "Game Start: Create an Epic of the First Dawn in hand and count 1 Chronicle toward Mabyn's level-up.",
+      "text": "Game Start: Create an Epic of the First Dawn in hand and count 1 Chronicle toward Mabyn's level-up. When a landmark's countdown ends, turn the page: draw 1 (once a round).",
       "abilities": [
         {
           "trigger": "game_start",
@@ -22,6 +22,18 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },
@@ -31,7 +43,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_mabyn",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Turn the Page, or your Turn the Page in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Turn the Page, or your Turn the Page in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -48,7 +60,7 @@
             {
               "op": "create",
               "card": "expansion1:turn_the_page",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -60,7 +72,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_mabyn",
-      "text": "When a Chronicle of yours ends: Create a random Chronicle.",
+      "text": "When a Chronicle of yours ends: Create a random Chronicle. Every 2nd ending is a happy one: grant all allies +2|+1.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",
@@ -95,6 +107,39 @@
               "subtype": "chronicle"
             }
           ]
+        },
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "mabyn_endings",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "mabyn_endings",
+                "every": 2
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -104,7 +149,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_mabyn",
-      "text": "Round Start: Ripen.",
+      "text": "Round Start: Ripen. With 2 or more landmarks, the harvest is shared: grant your allies +1|+1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -112,6 +157,28 @@
             {
               "op": "ripen",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "landmarks"
+              },
+              "op": ">=",
+              "right": 2
             }
           ]
         }
@@ -123,7 +190,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_mabyn",
-      "text": "Mabyn carries Starlit Quill (+1|+2, Barrier). When a Chronicle of yours ends: Grant your strongest ally +2|+2.",
+      "text": "Mabyn carries Starlit Quill (+2|+3, Barrier). When a Chronicle of yours ends: Grant your strongest ally +3|+3.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",
@@ -131,8 +198,8 @@
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 2,
-              "health": 2,
+              "power": 3,
+              "health": 3,
               "duration": "permanent"
             }
           ],
@@ -151,7 +218,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_mabyn",
-      "text": "When your fifth Chronicle ends: You win.",
+      "text": "When your fifth Chronicle ends: You win. Every one before it: deal 2 to all enemies.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",
@@ -173,6 +240,16 @@
               },
               "op": ">=",
               "right": 5
+            }
+          ]
+        },
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
             }
           ]
         }

@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_vorath",
-      "text": "Game Start: Add 1 mutation toward my level-up. When you summon a Gorge ally, give it a random mutation.",
+      "text": "Game Start: Add 2 mutation toward my level-up. When you summon a Gorge ally, give it a random mutation.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "mutations",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -101,7 +101,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_vorath",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Feeding Frenzy, or your Feeding Frenzy in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Feeding Frenzy, or your Feeding Frenzy in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -118,7 +118,7 @@
             {
               "op": "create",
               "card": "voidwar:feeding_frenzy",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -130,7 +130,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_vorath",
-      "text": "Round Start: Grant your strongest ally Gorge.",
+      "text": "Round Start: Grant your strongest ally Gorge. Every 3rd kill is a feast: heal your Nexus 4 and that ally gets +2|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -142,6 +142,44 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "ally_kills",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "vorath_feast",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            },
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "vorath_feast",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -151,7 +189,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_vorath",
-      "text": "Round Start: Grant your allies with Gorge Everywhere Quick Attack.",
+      "text": "Round Start: Grant your allies with Gorge Everywhere Quick Attack. At 6 mutations they hunt together: +2|+0 this round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -165,6 +203,26 @@
               "everywhere": true
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 0,
+              "duration": "round",
+              "with_keyword": "voidwar:gorge"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "mutations",
+              "value": 6
+            }
+          ]
         }
       ]
     },
@@ -174,7 +232,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_vorath",
-      "text": "Vorath carries Red-Veined Mandibles (+2|+1, Regeneration). When you summon an ally, grant it Gorge.",
+      "text": "Vorath carries Red-Veined Mandibles (+3|+2, Regeneration). When you summon an ally, grant it Gorge.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -195,7 +253,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_vorath",
-      "text": "When an ally kills a unit, it gets +2|+2 and a random mutation.",
+      "text": "When an ally kills a unit, it gets +3|+3 and a random mutation.",
       "abilities": [
         {
           "trigger": "ally_kills",
@@ -203,8 +261,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 2,
+              "power": 3,
+              "health": 3,
               "duration": "permanent"
             },
             {
@@ -280,7 +338,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_xyra",
-      "text": "Game Start: Add 3 Spores toward my level-up. When an ally dies, give a random enemy 1 Spores.",
+      "text": "Game Start: Add 3 Spores toward my level-up. When an ally dies, give a random enemy 1 Spores. What rots, feeds: your weakest ally gets +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -313,6 +371,18 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -322,7 +392,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_xyra",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Spore Cloud, or your Spore Cloud in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Spore Cloud, or your Spore Cloud in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -339,7 +409,7 @@
             {
               "op": "create",
               "card": "voidwar:spore_cloud",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -351,7 +421,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_xyra",
-      "text": "Round End: Give the strongest enemy 2 Spores.",
+      "text": "Round End: Give the strongest enemy 2 Spores. Every 3rd round the cloud settles: Stun the strongest enemy and deal 3 to it.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -384,6 +454,41 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "xyra_cloud",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "xyra_cloud",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -393,7 +498,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_xyra",
-      "text": "Round Start: Enemies with Spores are Vulnerable.",
+      "text": "Round Start: Enemies with Spores are Vulnerable. When one dies, your Brood grows: +1|+1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -406,6 +511,25 @@
               "with_keyword": "voidwar:spores"
             }
           ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "brood"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "voidwar:spores"
+            }
+          ]
         }
       ]
     },
@@ -415,7 +539,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_xyra",
-      "text": "Xyra carries Crown of Glowing Caps (+0|+3, SpellShield, Regeneration). When you summon an ally, give a random enemy 1 Spores.",
+      "text": "Xyra carries Crown of Glowing Caps (+1|+4, SpellShield, Regeneration). When you summon an ally, give a random enemy 1 Spores.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -447,7 +571,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_xyra",
-      "text": "Round Start: Give every enemy 2 Spores.",
+      "text": "Round Start: Give every enemy 2 Spores. From Round 6, the weakest simply stops: kill it.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -480,6 +604,29 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "kill",
+              "target": "weakest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 6
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -489,7 +636,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_gorvax",
-      "text": "Game Start: Add 2 Carapace shed toward my level-up. Round End: Give your weakest ally 2 Carapace.",
+      "text": "Game Start: Add 2 Carapace shed toward my level-up. Round End: Give your weakest ally 2 Carapace. When a blocker of yours survives, it hardens: +0|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -511,6 +658,18 @@
               "amount": 2
             }
           ]
+        },
+        {
+          "trigger": "ally_survives_damage",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -520,7 +679,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_gorvax",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Harden Shell, or your Harden Shell in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Harden Shell, or your Harden Shell in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -537,7 +696,7 @@
             {
               "op": "create",
               "card": "voidwar:harden_shell",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -549,7 +708,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_gorvax",
-      "text": "Round End: Summon a Volatile Husk.",
+      "text": "Round End: Summon a Volatile Husk. Every 4th Husk to burst takes a bite: your strongest ally gets +3|+3.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -557,6 +716,45 @@
             {
               "op": "summon",
               "card": "voidwar:volatile_husk"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "gorvax_burst",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "husk"
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 3,
+              "health": 3,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "gorvax_burst",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -568,7 +766,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_gorvax",
-      "text": "Round Start: Give every ally 1 Carapace.",
+      "text": "Round Start: Give every ally 1 Carapace. Every 5 shed, what lies beneath is faster: grant all allies +2|+0.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -580,6 +778,29 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "carapace_shed",
+                "every": 5
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -589,7 +810,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_gorvax",
-      "text": "Gorvax carries Grey-Green Bulwark Plate (+0|+4, Tough, Regeneration). When you summon a Husk, grant it +2|+0.",
+      "text": "Gorvax carries Grey-Green Bulwark Plate (+1|+5, Tough, Regeneration). When you summon a Husk, grant it +3|+0.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -597,7 +818,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
+              "power": 3,
               "health": 0,
               "duration": "permanent"
             }
@@ -617,7 +838,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_gorvax",
-      "text": "When a Husk dies, deal 1 to every enemy.",
+      "text": "When a Husk dies, deal 2 to every enemy.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -625,7 +846,7 @@
             {
               "op": "damage",
               "target": "all_enemies",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -643,7 +864,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_nethryx",
-      "text": "Game Start: Add 1 Assimilation toward my level-up. When you take a unit, grant it +1|+1.",
+      "text": "Game Start: Add 1 Assimilation toward my level-up. When you take a unit, grant it +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -661,8 +882,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -675,7 +896,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_nethryx",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Mind Tendril, or your Mind Tendril in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Mind Tendril, or your Mind Tendril in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -692,7 +913,7 @@
             {
               "op": "create",
               "card": "voidwar:mind_tendril",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -704,7 +925,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_nethryx",
-      "text": "When you take a unit, grant your other allies +1|+0 this round.",
+      "text": "When you take a unit, grant your other allies +2|+0 this round.",
       "abilities": [
         {
           "trigger": "you_steal",
@@ -712,7 +933,7 @@
             {
               "op": "buff",
               "target": "other_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round"
             }
@@ -726,7 +947,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_nethryx",
-      "text": "When you take a unit, it gets Quick Attack and Challenger this round.",
+      "text": "When you take a unit, it gets Quick Attack and Challenger this round. Every 4th mind, give it a purpose.",
       "abilities": [
         {
           "trigger": "you_steal",
@@ -744,6 +965,59 @@
               "duration": "round"
             }
           ]
+        },
+        {
+          "trigger": "you_steal",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "nethryx_purpose",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "stun",
+                    "target": "all_enemies"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "all_allies",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "draw",
+                    "amount": 2
+                  }
+                ]
+              ],
+              "labels": "Obey: Stun all enemies.\nServe: Grant all allies +2|+2.\nConfess: Draw 2."
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "nethryx_purpose",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -753,7 +1027,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_nethryx",
-      "text": "Nethryx carries Violet Neural Crown (+1|+2, SpellShield). When you summon a champion, summon a Neural Specialist.",
+      "text": "Nethryx carries Violet Neural Crown (+2|+3, SpellShield). When you summon a champion, summon a Neural Specialist.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -777,7 +1051,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_nethryx",
-      "text": "Round Start: Assimilate every enemy with 2 or less Power this round.",
+      "text": "Round Start: Assimilate every enemy with 2 or less Power this round. What it can't take, it wears down: enemies get -1|-0 for good.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -800,6 +1074,28 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_enemies",
+              "power": -1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -809,7 +1105,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_sythrix",
-      "text": "Game Start: Add 1 toward each of my Trials. When the enemy plays a unit, grant your champions +1|+0.",
+      "text": "Game Start: Add 1 toward each of my Trials. When the enemy plays a unit, grant your champions +2|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -837,7 +1133,7 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -857,7 +1153,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_sythrix",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Mimic Shell, or your Mimic Shell in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Mimic Shell, or your Mimic Shell in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -874,7 +1170,7 @@
             {
               "op": "create",
               "card": "voidwar:mimic_shell",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -886,7 +1182,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_sythrix",
-      "text": "Round Start: Your strongest ally gets Reactive, and SpellShield this round.",
+      "text": "Round Start: Your strongest ally gets Reactive, and SpellShield this round. If it survives damage, the thorns grow: +2|+1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -904,6 +1200,24 @@
               "duration": "round"
             }
           ]
+        },
+        {
+          "trigger": "ally_survives_damage",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "voidwar:reactive"
+            }
+          ]
         }
       ]
     },
@@ -913,7 +1227,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_sythrix",
-      "text": "Round Start: Grant your allies Reactive.",
+      "text": "Round Start: Grant your allies Reactive. Every 4th card they play, adapt.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -925,6 +1239,63 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "enemy_plays",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "sythrix_adapt",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "buff",
+                    "target": "all_allies",
+                    "power": 0,
+                    "health": 3,
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "all_allies",
+                    "power": 2,
+                    "health": 0,
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "damage",
+                    "target": "strongest_enemy",
+                    "amount": 3
+                  }
+                ]
+              ],
+              "labels": "Carapace: Grant all allies +0|+3.\nClaws: Grant all allies +2|+0.\nSpit: Deal 3 to the strongest enemy."
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "sythrix_adapt",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -934,7 +1305,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_sythrix",
-      "text": "Sythrix carries Iridescent Gene Spine (+1|+1, Tough, SpellShield). When an ally survives damage, grant your champions +1|+1.",
+      "text": "Sythrix carries Iridescent Gene Spine (+2|+2, Tough, SpellShield). When an ally survives damage, grant your champions +2|+2.",
       "abilities": [
         {
           "trigger": "ally_survives_damage",
@@ -942,8 +1313,8 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -956,7 +1327,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_sythrix",
-      "text": "Round Start: Grant your champions SpellShield, Tough and Quick Attack this round.",
+      "text": "Round Start: Grant your champions SpellShield, Tough and Quick Attack this round. With 3 adaptations, it stays grown: +3|+3 for good.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -978,6 +1349,25 @@
               "target": "ally_champions",
               "keyword": "quick_attack",
               "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 3,
+              "health": 3,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "adaptations",
+              "value": 3
             }
           ]
         }

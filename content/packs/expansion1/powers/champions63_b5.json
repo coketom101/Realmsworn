@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ilvane",
-      "text": "Game Start: Add 6 spells cast toward my level-up. Create 2 Storm Sparks in hand. When you cast a Storm Spark, it arcs: deal 1 to the weakest enemy too.",
+      "text": "Game Start: Add 6 spells cast toward my level-up. Create 2 Storm Sparks in hand. When you cast a Storm Spark, it arcs: deal 2 to the weakest enemy too.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -30,7 +30,7 @@
             {
               "op": "damage",
               "target": "weakest_enemy",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -56,7 +56,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ilvane",
-      "text": "Game Start: Gain 1 mana gem and 2 spell mana.",
+      "text": "Game Start: Gain 1 mana gem and 2 spell mana. Round Start: Gain 1 more.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -70,6 +70,15 @@
               "amount": 2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "gain_spell_mana",
+              "amount": 1
+            }
+          ]
         }
       ]
     },
@@ -79,7 +88,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ilvane",
-      "text": "When you cast your first spell in a round, gain 1 spell mana.",
+      "text": "When you cast your first spell in a round, gain 1 spell mana. If you cast nothing in a round, the charge jumps: Round End: deal 3 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -99,6 +108,34 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast_round"
+              },
+              "op": "==",
+              "right": 0
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -108,13 +145,33 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ilvane",
-      "text": "When you cast your 3rd spell each round, gain 2 spell mana.",
+      "text": "When you cast your 3rd spell each round, gain 2 spell mana. Then lightning strikes: deal 2 to all enemies.",
       "abilities": [
         {
           "trigger": "spell_cast",
           "effects": [
             {
               "op": "gain_spell_mana",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast_round"
+              },
+              "op": "==",
+              "right": 3
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
               "amount": 2
             }
           ],
@@ -137,7 +194,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ilvane",
-      "text": "Ilvane carries Stormvigil Staff (+1|+1, SpellShield). When you cast your 2nd or later spell each round, grant all allies +1|+0 this round.",
+      "text": "Ilvane carries Stormvigil Staff (+2|+2, SpellShield). When you cast your 2nd or later spell each round, grant all allies +2|+0 this round.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -145,7 +202,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round"
             }
@@ -169,7 +226,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ilvane",
-      "text": "When you cast your 5th spell in a round, you win.",
+      "text": "When you cast your 4th spell in a round, you win.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -186,7 +243,7 @@
                 "counter": "spells_cast_round"
               },
               "op": ">=",
-              "right": 5
+              "right": 4
             }
           ]
         }
@@ -198,7 +255,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_selka",
-      "text": "Game Start: Add 2 Celestials toward my level-up. Conjure 2 Celestials.",
+      "text": "Game Start: Add 2 Celestials toward my level-up. Conjure 2 Celestials. When you play a Celestial, heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -219,6 +276,22 @@
               "subtype": "celestial"
             }
           ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "celestial"
+            }
+          ]
         }
       ]
     },
@@ -228,7 +301,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_selka",
-      "text": "Game Start: Gain 1 mana gem. The Celestials in your hand cost 1 less.",
+      "text": "Game Start: Gain 1 mana gem. The Celestials in your hand cost 1 less. Round Start: Gain 1 spell mana.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -243,6 +316,15 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "gain_spell_mana",
+              "amount": 1
+            }
+          ]
         }
       ]
     },
@@ -252,7 +334,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_selka",
-      "text": "Round Start: If you have 2 or more Celestial allies, draw 1.",
+      "text": "Round Start: If you have 2 or more Celestial allies, draw 1. With fewer, the sky answers: conjure a Celestial.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -273,6 +355,29 @@
               "right": 2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "conjure",
+              "subtype": "celestial"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "subtype_count": "celestial",
+                "in": "board"
+              },
+              "op": "<=",
+              "right": 0
+            }
+          ],
+          "restriction": {
+            "per_round": 1
+          }
         }
       ]
     },
@@ -282,7 +387,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_selka",
-      "text": "Round Start: The Celestials in your hand cost 1 less.",
+      "text": "Round Start: The Celestials in your hand cost 1 less. Every 3rd Celestial aligns: grant all allies +2|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -291,6 +396,45 @@
               "op": "reduce_cost",
               "cards": "hand_subtype:celestial",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "selka_align",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "celestial"
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "selka_align",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -302,7 +446,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_selka",
-      "text": "Selka carries Starwright's Shawl (+1|+2, Elusive). When you play a Celestial, grant all allies +1|+0.",
+      "text": "Selka carries Starwright's Shawl (+2|+3, Elusive). When you play a Celestial, grant all allies +2|+0.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -310,7 +454,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -330,7 +474,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_selka",
-      "text": "When you play a Celestial, summon an Ephemeral copy of it.",
+      "text": "When you play a Celestial, summon an Ephemeral copy of it. The pair burns bright: your Celestials get +1|+1.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -338,6 +482,25 @@
             {
               "op": "summon_copy",
               "ephemeral": true
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "celestial"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "celestial"
             }
           ],
           "conditions": [
@@ -355,7 +518,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_teodric",
-      "text": "Game Start: Add 3 Rebukes toward my level-up. Create 2 Mirror Novices in hand. When you cast a spell, grant your allies +1|+0.",
+      "text": "Game Start: Add 3 Rebukes toward my level-up. Create 2 Mirror Novices in hand. When you cast a spell, grant your allies +2|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -378,7 +541,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -392,7 +555,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_teodric",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Silver Glimpse, or your Silver Glimpse in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Silver Glimpse, or your Silver Glimpse in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -409,7 +572,7 @@
             {
               "op": "create",
               "card": "expansion1:silver_glimpse",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -421,7 +584,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_teodric",
-      "text": "When the enemy casts a spell, heal your allies 1.",
+      "text": "When the enemy casts a spell, heal your allies 2.",
       "abilities": [
         {
           "trigger": "enemy_plays",
@@ -429,7 +592,7 @@
             {
               "op": "heal",
               "target": "all_allies",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -447,7 +610,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_teodric",
-      "text": "When the enemy casts a spell, grant your allies +1|+1.",
+      "text": "When the enemy casts a spell, grant your allies +2|+2.",
       "abilities": [
         {
           "trigger": "enemy_plays",
@@ -455,8 +618,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -475,7 +638,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_teodric",
-      "text": "Teodric carries Silver Hand Mirror (+0|+2, SpellShield). When you summon an ally with Rebuke, grant it Spellshield.",
+      "text": "Teodric carries Silver Hand Mirror (+1|+3, SpellShield). When you summon an ally with Rebuke, grant it Spellshield.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -502,7 +665,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_teodric",
-      "text": "When the enemy casts a spell, create a copy of it in hand that costs 2 less.",
+      "text": "When the enemy casts a spell, create a copy of it in hand that costs 2 less. Every 3rd answer is a verdict: Stun the strongest enemy and deal 3 to it.",
       "abilities": [
         {
           "trigger": "enemy_plays",
@@ -516,6 +679,47 @@
             {
               "type": "event_card_type",
               "card_type": "spell"
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_plays",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "teodric_verdict",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "spell"
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "teodric_verdict",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

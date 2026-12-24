@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_sumi",
-      "text": "Game Start: Add 3 Ink growths toward my level-up. Each spell you cast feeds the brush: your Inked allies get +1|+1.",
+      "text": "Game Start: Add 4 Ink growths toward my level-up. Each spell you cast feeds the brush: your Inked allies get +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "ink_grown",
-              "amount": 3
+              "amount": 4
             }
           ]
         },
@@ -25,8 +25,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent",
               "with_keyword": "beyond:inked"
             }
@@ -40,7 +40,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_sumi",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Splash of Ink, or your Splash of Ink in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Splash of Ink, or your Splash of Ink in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -57,7 +57,7 @@
             {
               "op": "create",
               "card": "beyond:splash_of_ink",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -69,7 +69,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_sumi",
-      "text": "When you cast a spell that costs 2 or less, your Inked allies get Elusive this round.",
+      "text": "When you cast a spell that costs 2 or less, your Inked allies get Elusive this round. Every 4th spell the ink spills over: deal 2 to all enemies.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -92,6 +92,37 @@
               "right": 2
             }
           ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "sumi_spill",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "sumi_spill",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -101,7 +132,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_sumi",
-      "text": "Every ally you summon is Inked.",
+      "text": "Every ally you summon is Inked. At 12 growths the paper can't hold them: Inked allies also get Overwhelm.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -113,6 +144,25 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "overwhelm",
+              "duration": "permanent",
+              "with_keyword": "beyond:inked"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "ink_grown",
+              "value": 12
+            }
+          ]
         }
       ]
     },
@@ -122,7 +172,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_sumi",
-      "text": "Sumi carries Inkstone (+1|+1, Elusive). When you cast a spell, your Yokai allies get +1|+0 this round.",
+      "text": "Sumi carries Inkstone (+2|+2, Elusive). When you cast a spell, your Yokai allies get +2|+0 this round.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -130,7 +180,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round",
               "with_subtype": "yokai"
@@ -145,7 +195,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_sumi",
-      "text": "When you cast a spell that costs 3 or more, summon an Ink Tiger and grant your Inked allies +1|+1.",
+      "text": "When you cast a spell that costs 3 or more, summon an Ink Tiger and grant your Inked allies +2|+2.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -157,8 +207,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent",
               "with_keyword": "beyond:inked"
             }
@@ -182,7 +232,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_daigo",
-      "text": "Game Start: Add 3 spent Drumbeats toward my level-up. When you summon a Samurai ally, Beat 2 on it.",
+      "text": "Game Start: Add 4 spent Drumbeats toward my level-up. When you summon a Samurai ally, Beat 2 on it.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -190,7 +240,7 @@
             {
               "op": "add_counter",
               "counter": "beats_spent",
-              "amount": 3
+              "amount": 4
             }
           ]
         },
@@ -219,7 +269,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_daigo",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Rolling Thunder, or your Rolling Thunder in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Rolling Thunder, or your Rolling Thunder in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -236,7 +286,7 @@
             {
               "op": "create",
               "card": "beyond:rolling_thunder",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -248,7 +298,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_daigo",
-      "text": "Round End: Beat 1 on every ally.",
+      "text": "Round End: Beat 1 on every ally. If you attacked this round, make it 2 on your Samurai and heal them 1.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -260,6 +310,32 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "all_allies",
+              "keyword": "beyond:drumbeat",
+              "amount": 1
+            },
+            {
+              "op": "heal",
+              "target": "all_allies",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "attacks_round"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -269,7 +345,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_daigo",
-      "text": "Each time you Beat, add 1 more Drumbeat.",
+      "text": "Each time you Beat, add 1 more Drumbeat. Every 12 Drumbeats spent, the drums shake the field: Stun all enemies.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -281,6 +357,26 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "all_enemies"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "beats_spent",
+                "every": 12
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -290,7 +386,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_daigo",
-      "text": "Daigo carries War Drum Sash (+1|+1, Overwhelm). When an ally attacks, Beat 1 on it for next time.",
+      "text": "Daigo carries War Drum Sash (+2|+2, Overwhelm). When an ally attacks, Beat 1 on it for next time.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -311,7 +407,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_daigo",
-      "text": "Round End: Deal 1 to the enemy Nexus for every 4 Drumbeats your allies have spent.",
+      "text": "Round End: Deal 1 to the enemy Nexus for every 3 Drumbeats your allies have spent.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -333,7 +429,7 @@
             {
               "type": "counter_at_least",
               "counter": "beats_spent",
-              "value": 4
+              "value": 3
             }
           ]
         }
@@ -345,7 +441,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hisoka",
-      "text": "Game Start: Add 2 Gusts toward my level-up. Round Start: Your Elusive allies get +1|+1 this round.",
+      "text": "Game Start: Add 3 Gusts toward my level-up. Round Start: Your Elusive allies get +2|+2 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -353,7 +449,7 @@
             {
               "op": "add_counter",
               "counter": "gusted",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -363,8 +459,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "round",
               "with_keyword": "elusive"
             }
@@ -378,7 +474,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hisoka",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Updraft, or your Updraft in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Updraft, or your Updraft in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -395,7 +491,7 @@
             {
               "op": "create",
               "card": "beyond:updraft",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -407,7 +503,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hisoka",
-      "text": "When you summon an Elusive ally, deal 1 to the weakest enemy.",
+      "text": "When you summon an Elusive ally, deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -415,7 +511,7 @@
             {
               "op": "damage",
               "target": "weakest_enemy",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -441,7 +537,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hisoka",
-      "text": "When you summon a Yokai ally, Gust: the weakest enemy is blown back to hand.",
+      "text": "When you summon a Yokai ally, Gust: the weakest enemy is blown back to hand. Every 4th Gust, choose the wind.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -470,6 +566,53 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "buff",
+                    "target": "all_allies",
+                    "power": 2,
+                    "health": 1,
+                    "duration": "permanent",
+                    "with_keyword": "elusive"
+                  }
+                ],
+                [
+                  {
+                    "op": "damage",
+                    "target": "strongest_enemy",
+                    "amount": 3
+                  }
+                ],
+                [
+                  {
+                    "op": "grant_keyword",
+                    "target": "all_allies",
+                    "keyword": "elusive",
+                    "duration": "round"
+                  }
+                ]
+              ],
+              "labels": "Tailwind: Grant your Elusive allies +2|+1.\nCrosswind: Deal 3 to the strongest enemy.\nUpdraft: Your allies get Elusive this round."
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "gusted",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -479,7 +622,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hisoka",
-      "text": "Hisoka carries Kite String (+1|+1, Quick Attack). Your Yokai allies have Elusive.",
+      "text": "Hisoka carries Kite String (+2|+2, Quick Attack). Your Yokai allies have Elusive.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -501,7 +644,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hisoka",
-      "text": "Round Start: Gust the weakest enemy and the strongest enemy follower.",
+      "text": "Round Start: Gust the weakest enemy and the strongest enemy follower. What the wind returns costs them: every card in their hand costs 1 more.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -528,6 +671,22 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "tax",
+              "cards": "hand",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 3
             }
           ]
         }

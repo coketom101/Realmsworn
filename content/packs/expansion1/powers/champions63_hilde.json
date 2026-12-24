@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hilde",
-      "text": "Game Start: Create a Raise the Engines in hand and count 1 crewed engine toward Hilde's level-up.",
+      "text": "Game Start: Create a Raise the Engines in hand and count 1 crewed engine toward Hilde's level-up. When you summon a construct, bolt on a plate: +0|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -22,6 +22,24 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "construct"
+            }
+          ]
         }
       ]
     },
@@ -31,7 +49,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hilde",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Deck Crewman, or your Deck Crewman in hand gets +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Deck Crewman, or your Deck Crewman in hand gets +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -48,8 +66,8 @@
             {
               "op": "create",
               "card": "expansion1:deck_crewman",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -61,7 +79,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hilde",
-      "text": "When you summon a construct: Take 1 Crew off it and grant it +1|+1.",
+      "text": "When you summon a construct: Take 1 Crew off it and grant it +2|+2.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -75,8 +93,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -95,7 +113,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hilde",
-      "text": "Round Start: Take 1 Crew off your allies.",
+      "text": "Round Start: Take 1 Crew off your allies. With 4 or more allies, also fire: deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -107,6 +125,34 @@
               "amount": -1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 4
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -116,7 +162,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hilde",
-      "text": "Hilde carries Gantry Wrench (+2|+2, Tough). When you summon an ally: Grant your constructs +1|+0.",
+      "text": "Hilde carries Gantry Wrench (+3|+3, Tough). When you summon an ally: Grant your constructs +2|+0.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -124,7 +170,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent",
               "with_subtype": "construct"
@@ -139,7 +185,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hilde",
-      "text": "Round Start: Summon a Siege Tower and take all Crew off your allies.",
+      "text": "Round Start: Summon a Siege Tower and take all Crew off your allies. When a construct attacks, the wall shakes: deal 1 to all enemies.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -153,6 +199,22 @@
               "target": "all_allies",
               "keyword": "expansion1:crew",
               "amount": -9
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "construct"
             }
           ]
         }

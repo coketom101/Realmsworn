@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_aurick",
-      "text": "Game Start: Summon a Bosun Baritone. Aurick counts 1 Harmonize toward his level-up.",
+      "text": "Game Start: Summon a Bosun Baritone. Aurick counts 1 Harmonize toward his level-up. Every 3rd ally you summon joins in: your weakest ally gets +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -22,6 +22,39 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "aurick_verse",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "aurick_verse",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -31,7 +64,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_aurick",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Lantern Alto, or your Lantern Alto in hand gets +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Lantern Alto, or your Lantern Alto in hand gets +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -48,8 +81,8 @@
             {
               "op": "create",
               "card": "expansion1:lantern_alto",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -61,7 +94,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_aurick",
-      "text": "Round Start: If you have 4 or more allies, Harmonize 4 into a Sea Chorus and draw 1.",
+      "text": "Round Start: If you have 4 or more allies, Harmonize 4 into a Sea Chorus and draw 1. With 3 or fewer, summon a Cabin Tenor instead.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -96,6 +129,25 @@
               ]
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:cabin_tenor"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "<=",
+              "right": 3
+            }
+          ]
         }
       ]
     },
@@ -105,7 +157,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_aurick",
-      "text": "Round End: Grant your deepkin Everywhere +1|+1.",
+      "text": "Round End: Grant your deepkin Everywhere +2|+2.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -113,8 +165,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent",
               "with_subtype": "deepkin",
               "everywhere": true
@@ -129,7 +181,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_aurick",
-      "text": "Aurick carries Fish-Bone Baton (+2|+2, Elusive). When you summon an ally: Grant it +1|+0.",
+      "text": "Aurick carries Fish-Bone Baton (+3|+3, Elusive). When you summon an ally: Grant it +2|+0.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -137,7 +189,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -156,7 +208,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_aurick",
-      "text": "Round Start: Summon 3 Cabin Tenors, then Harmonize 3 into a Leviathan Choir.",
+      "text": "Round Start: Summon 3 Cabin Tenors, then Harmonize 3 into a Leviathan Choir. When a deepkin ally attacks, it gets Overwhelm this round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -170,6 +222,23 @@
               "op": "harmonize",
               "total": 3,
               "card": "expansion1:leviathan_choir"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "overwhelm",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "deepkin"
             }
           ]
         }

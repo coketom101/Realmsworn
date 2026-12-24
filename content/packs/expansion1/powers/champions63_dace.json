@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dace",
-      "text": "Game Start: Create a Flick of the Wrist in hand. Dace counts 2 edge plays toward his level-up.",
+      "text": "Game Start: Create a Flick of the Wrist in hand. Dace counts 2 edge plays toward his level-up. When you play a card from an edge, your champions get +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -22,6 +22,23 @@
               "amount": 2
             }
           ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "played_from_edge"
+            }
+          ]
         }
       ]
     },
@@ -31,7 +48,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dace",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Pit Dealer, or your Pit Dealer in hand gets +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Pit Dealer, or your Pit Dealer in hand gets +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -48,8 +65,8 @@
             {
               "op": "create",
               "card": "expansion1:pit_dealer",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -61,7 +78,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dace",
-      "text": "When you play a card from an edge of your hand: Grant the cards at the edges of your hand +1|+1.",
+      "text": "When you play a card from an edge of your hand: Grant the cards at the edges of your hand +2|+2.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -69,8 +86,8 @@
             {
               "op": "buff_hand",
               "cards": "hand_edges",
-              "power": 1,
-              "health": 1
+              "power": 2,
+              "health": 2
             }
           ],
           "conditions": [
@@ -87,7 +104,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dace",
-      "text": "Round Start: The cards at the edges of your hand cost 1 less.",
+      "text": "Round Start: The cards at the edges of your hand cost 1 less. Every 5th edge play, cut the deck: draw 2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -96,6 +113,41 @@
               "op": "reduce_cost",
               "cards": "hand_edges",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "dace_cut",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "played_from_edge"
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "dace_cut",
+                "every": 5
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -107,7 +159,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dace",
-      "text": "Dace carries Dealer's Stiletto (+2|+1, Quick Attack). When you play a card from an edge of your hand: Grant your strongest ally +1|+0.",
+      "text": "Dace carries Dealer's Stiletto (+3|+2, Quick Attack). When you play a card from an edge of your hand: Grant your strongest ally +2|+0.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -115,7 +167,7 @@
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -134,7 +186,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dace",
-      "text": "When you play a card from an edge of your hand: Deal 1 to all enemies.",
+      "text": "When you play a card from an edge of your hand: Deal 2 to all enemies.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -142,7 +194,7 @@
             {
               "op": "damage",
               "target": "all_enemies",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [

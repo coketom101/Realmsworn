@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_maddoc",
-      "text": "Game Start: Add 1 climb toward my level-up. When a beast bursts out: Grant your strongest ally +2|+1.",
+      "text": "Game Start: Add 2 climb toward my level-up. When a beast bursts out: Grant your strongest ally +3|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "climbs",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -25,8 +25,8 @@
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 2,
-              "health": 1,
+              "power": 3,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -39,7 +39,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_maddoc",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Fresh Tracks, or your Fresh Tracks in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Fresh Tracks, or your Fresh Tracks in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -56,7 +56,7 @@
             {
               "op": "create",
               "card": "expansion1:fresh_tracks",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -68,7 +68,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_maddoc",
-      "text": "Game Start: Your beasts climb 2 further every time.",
+      "text": "Game Start: Your beasts climb 2 further every time. When a beast bursts out, it lands running: that unit gets +1|+1 and Overwhelm.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -77,6 +77,24 @@
               "op": "add_counter",
               "counter": "climb_more",
               "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "beast_bursts",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "overwhelm",
+              "duration": "permanent"
             }
           ]
         }
@@ -88,7 +106,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_maddoc",
-      "text": "When a beast bursts out: Deal 3 to the strongest enemy.",
+      "text": "When a beast bursts out: Deal 4 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "beast_bursts",
@@ -96,7 +114,7 @@
             {
               "op": "damage",
               "target": "strongest_enemy",
-              "amount": 3
+              "amount": 4
             }
           ]
         }
@@ -108,7 +126,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_maddoc",
-      "text": "Maddoc carries Great Curved Horn (+2|+3, Overwhelm). When a beast bursts out: Grant your champions +2|+2 and heal your Nexus 2.",
+      "text": "Maddoc carries Great Curved Horn (+3|+4, Overwhelm). When a beast bursts out: Grant your champions +3|+3 and heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "beast_bursts",
@@ -116,14 +134,14 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 2,
-              "health": 2,
+              "power": 3,
+              "health": 3,
               "duration": "permanent"
             },
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 2
+              "amount": 3
             }
           ]
         }
@@ -135,7 +153,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_maddoc",
-      "text": "When a beast bursts out: Rally.",
+      "text": "When a beast bursts out: Rally. Every 4th beast is the whole horizon: Stun all enemies and grant your allies +2|+2.",
       "abilities": [
         {
           "trigger": "beast_bursts",
@@ -147,6 +165,43 @@
           "restriction": {
             "per_game": 3
           }
+        },
+        {
+          "trigger": "beast_bursts",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "maddoc_horizon",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "all_enemies"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "maddoc_horizon",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },

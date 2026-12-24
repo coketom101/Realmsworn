@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_sorrowyn",
-      "text": "Game Start: Add 2 enemy discards toward my level-up. When your opponent discards, grant your strongest ally +1|+1.",
+      "text": "Game Start: Add 3 enemy discards toward my level-up. When your opponent discards, grant your strongest ally +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "enemy_discards",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -25,8 +25,8 @@
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -39,7 +39,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_sorrowyn",
-      "text": "Game Start: Gain 1 mana gem. When your opponent discards, deal 1 to the enemy Nexus.",
+      "text": "Game Start: Gain 1 mana gem. When your opponent discards, deal 2 to the enemy Nexus. Their grief is your comfort: heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -56,6 +56,16 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_discards",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
               "amount": 1
             }
           ]
@@ -68,7 +78,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_sorrowyn",
-      "text": "When your opponent discards, deal 1 to their strongest unit.",
+      "text": "When your opponent discards, deal 2 to their strongest unit.",
       "abilities": [
         {
           "trigger": "enemy_discards",
@@ -76,7 +86,7 @@
             {
               "op": "damage",
               "target": "strongest_enemy",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -98,7 +108,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_sorrowyn",
-      "text": "When you summon a Tormentor ally, your opponent discards a random card.",
+      "text": "When you summon a Tormentor ally, your opponent discards a random card. Every 4th discard, the sorrow turns on them: their strongest unit gets -3|-3.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -119,6 +129,49 @@
               "type": "event_is_other"
             }
           ]
+        },
+        {
+          "trigger": "enemy_discards",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "sorrowyn_grief",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_enemy",
+              "power": -3,
+              "health": -3,
+              "duration": "permanent",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "enemies"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "sorrowyn_grief",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -128,7 +181,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_sorrowyn",
-      "text": "Lady carries Mourning Brooch (+1|+1, Elusive). When your opponent discards, a random card in their hand costs 1 more.",
+      "text": "Lady carries Mourning Brooch (+2|+2, Elusive). When your opponent discards, a random card in their hand costs 1 more.",
       "abilities": [
         {
           "trigger": "enemy_discards",
@@ -148,7 +201,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_sorrowyn",
-      "text": "Round Start: Your opponent discards a random card. Round End: If their hand is empty, deal 4 to the enemy Nexus.",
+      "text": "Round Start: Your opponent discards a random card. Round End: If their hand is empty, deal 6 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -167,7 +220,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 4
+              "amount": 6
             }
           ],
           "conditions": [
@@ -189,7 +242,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_casimir",
-      "text": "Game Start: Add 2 taken units toward my level-up. When you take an enemy unit, grant it +1|+0 and Challenger this round.",
+      "text": "Game Start: Add 3 taken units toward my level-up. When you take an enemy unit, grant it +2|+0 and Challenger this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -197,7 +250,7 @@
             {
               "op": "add_counter",
               "counter": "units_borrowed",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -207,7 +260,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round"
             },
@@ -227,7 +280,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_casimir",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Marionette, or your Marionette in hand gets +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Marionette, or your Marionette in hand gets +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -244,8 +297,8 @@
             {
               "op": "create",
               "card": "astra_torment:marionette",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -257,7 +310,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_casimir",
-      "text": "When you take an enemy unit, grant your Tormentor allies +1|+0 this round.",
+      "text": "When you take an enemy unit, grant your Tormentor allies +2|+0 this round.",
       "abilities": [
         {
           "trigger": "you_steal",
@@ -265,7 +318,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round",
               "with_subtype": "tormentor"
@@ -280,7 +333,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_casimir",
-      "text": "When a Puppet dies on your side, deal 2 to the enemy Nexus and grant your champions +1|+0.",
+      "text": "When a Puppet dies on your side, deal 3 to the enemy Nexus and grant your champions +2|+0. Every 3rd unit to fall there, choose the next act.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -288,12 +341,12 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 2
+              "amount": 3
             },
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -302,6 +355,66 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "astra_torment:puppet"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "casimir_acts",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "astra_torment:puppet"
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "damage",
+                    "target": "all_enemies",
+                    "amount": 3
+                  }
+                ],
+                [
+                  {
+                    "op": "stun",
+                    "target": "all_enemies"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "all_allies",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent"
+                  }
+                ]
+              ],
+              "labels": "Tragedy: Deal 3 to all enemies.\nFarce: Stun all enemies.\nRomance: Grant all allies +2|+2."
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "casimir_acts",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -313,7 +426,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_casimir",
-      "text": "Casimir carries Gilded Strings (+1|+1, Quick Attack). When you summon a Tormentor ally, take the weakest enemy follower until Round End.",
+      "text": "Casimir carries Gilded Strings (+2|+2, Quick Attack). When you summon a Tormentor ally, take the weakest enemy follower until Round End.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -348,7 +461,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_casimir",
-      "text": "Round Start: Take the weakest enemy follower until Round End. Your Puppets get +2|+0 and Overwhelm this round.",
+      "text": "Round Start: Take the weakest enemy follower until Round End. Your Puppets get +3|+0 and Overwhelm this round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -362,7 +475,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 2,
+              "power": 3,
               "health": 0,
               "duration": "round",
               "with_keyword": "astra_torment:puppet"
@@ -384,7 +497,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_ysgarde",
-      "text": "Game Start: Add 2 Nexus hits toward my level-up. When your Nexus takes damage, grant your weakest ally +1|+1.",
+      "text": "Game Start: Add 3 Nexus hits toward my level-up. When your Nexus takes damage, grant your weakest ally +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -392,7 +505,7 @@
             {
               "op": "add_counter",
               "counter": "nexus_hits",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -402,8 +515,8 @@
             {
               "op": "buff",
               "target": "weakest_ally",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -416,7 +529,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_ysgarde",
-      "text": "Game Start: Gain 1 mana gem. Your champions have Lifesteal.",
+      "text": "Game Start: Gain 1 mana gem. Your champions have Lifesteal. Round Start: At half health, they get +2|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -442,6 +555,35 @@
               "type": "event_unit_is_champion"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "nexus": "own"
+              },
+              "op": "<=",
+              "right": {
+                "div": [
+                  {
+                    "nexus_max": "own"
+                  },
+                  2
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -451,7 +593,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_ysgarde",
-      "text": "Round End: If your Nexus took damage this round, grant your allies +1|+1.",
+      "text": "Round End: If your Nexus took damage this round, grant your allies +2|+2.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -459,8 +601,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -480,7 +622,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_ysgarde",
-      "text": "Round Start: Deal 1 to your Nexus and grant your allies +1|+0 this round.",
+      "text": "Round Start: Deal 2 to your Nexus and grant your allies +2|+0 this round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -488,12 +630,12 @@
             {
               "op": "damage",
               "target": "own_nexus",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round"
             }
@@ -507,7 +649,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_ysgarde",
-      "text": "Ysgarde carries Thorned Pauldron (+1|+2, Regeneration). Your Tormentor allies have Spite.",
+      "text": "Ysgarde carries Thorned Pauldron (+2|+3, Regeneration). Your Tormentor allies have Spite.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -529,7 +671,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_ysgarde",
-      "text": "Round End: Deal to the enemy Nexus as much damage as your Nexus took this round.",
+      "text": "Round End: Deal to the enemy Nexus as much damage as your Nexus took this round. Every scar counts: when your Nexus is hit, your champions get +1|+1.",
       "abilities": [
         {
           "trigger": "nexus_damaged",
@@ -566,6 +708,18 @@
               }
             }
           ]
+        },
+        {
+          "trigger": "nexus_damaged",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -575,7 +729,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_grizelda",
-      "text": "Game Start: Add 2 burst Hexes toward my level-up. When a Hex goes off, grant your weakest ally +1|+1 and Stun the strongest enemy.",
+      "text": "Game Start: Add 2 burst Hexes toward my level-up. When a Hex goes off, grant your weakest ally +2|+2 and Stun the strongest enemy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -593,8 +747,8 @@
             {
               "op": "buff",
               "target": "weakest_ally",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             },
             {
@@ -611,7 +765,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_grizelda",
-      "text": "Game Start: Gain 1 mana gem and plant 2 Hexes in your opponent's deck.",
+      "text": "Game Start: Gain 1 mana gem and plant 3 Hexes in your opponent's deck. Round Start: Plant 1 more.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -622,9 +776,21 @@
             },
             {
               "op": "shuffle_into_deck",
-              "side": "enemy",
               "card": "astra_torment:hex",
-              "count": 2,
+              "count": 3,
+              "side": "enemy",
+              "within": 8
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "astra_torment:hex",
+              "count": 1,
+              "side": "enemy",
               "within": 6
             }
           ]
@@ -637,7 +803,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_grizelda",
-      "text": "When a Hex goes off, draw 1 (once a round).",
+      "text": "When a Hex goes off, draw 1 (once a round). It costs them: a random card in their hand costs 2 more.",
       "abilities": [
         {
           "trigger": "hex_bursts",
@@ -650,6 +816,16 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "hex_bursts",
+          "effects": [
+            {
+              "op": "tax",
+              "cards": "random_hand_card",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -659,7 +835,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_grizelda",
-      "text": "When a Hex goes off, plant another among the top 6 cards of your opponent's deck.",
+      "text": "When a Hex goes off, plant another among the top 6 cards of your opponent's deck. Every 4th Hex to go off, choose the curse: Toad, Fog or Rot.",
       "abilities": [
         {
           "trigger": "hex_bursts",
@@ -672,6 +848,65 @@
               "within": 6
             }
           ]
+        },
+        {
+          "trigger": "hex_bursts",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "grizelda_curse",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "silence",
+                    "target": "strongest_enemy"
+                  },
+                  {
+                    "op": "set_stats",
+                    "target": "strongest_enemy",
+                    "power": 1,
+                    "health": 1
+                  }
+                ],
+                [
+                  {
+                    "op": "stun",
+                    "target": "all_enemies"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "all_enemies",
+                    "power": -1,
+                    "health": -2,
+                    "duration": "permanent"
+                  }
+                ]
+              ],
+              "labels": "Toad: The strongest enemy becomes 1|1 and loses its words.\nFog: Stun all enemies.\nRot: Grant all enemies -1|-2."
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "grizelda_curse",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -681,7 +916,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_grizelda",
-      "text": "Grizelda carries Hag's Charm (+1|+1, SpellShield). When a Hex goes off, grant your Witch allies +1|+1.",
+      "text": "Grizelda carries Hag's Charm (+2|+2, SpellShield). When a Hex goes off, grant your Witch allies +2|+2.",
       "abilities": [
         {
           "trigger": "hex_bursts",
@@ -689,8 +924,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent",
               "with_subtype": "witch"
             }
@@ -704,7 +939,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_grizelda",
-      "text": "When a Hex goes off, deal 2 to all enemies and 1 to the enemy Nexus.",
+      "text": "When a Hex goes off, deal 2 to all enemies and 1 to the enemy Nexus. With 8 burst, the coven dances: your Witches get +2|+2 Everywhere each Round Start.",
       "abilities": [
         {
           "trigger": "hex_bursts",
@@ -720,6 +955,27 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent",
+              "with_subtype": "witch",
+              "everywhere": true
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "hexes_burst",
+              "value": 8
+            }
+          ]
         }
       ]
     },
@@ -729,7 +985,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_brask",
-      "text": "Game Start: Add 1 execution toward my level-up. Round Start: Deal 1 to the weakest and the strongest enemy; a kill counts as an execution.",
+      "text": "Game Start: Add 1 execution toward my level-up. Round Start: Deal 2 to the weakest and the strongest enemy; a kill counts as an execution.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -747,13 +1003,13 @@
             {
               "op": "damage",
               "target": "weakest_enemy",
-              "amount": 1,
+              "amount": 2,
               "count_as": "executions"
             },
             {
               "op": "damage",
               "target": "strongest_enemy",
-              "amount": 1,
+              "amount": 2,
               "count_as": "executions"
             }
           ],
@@ -776,7 +1032,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_brask",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Headsman's Guard, or grant your Headsman's Guard on the board +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Headsman's Guard, or grant your Headsman's Guard on the board +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -793,8 +1049,8 @@
             {
               "op": "summon",
               "card": "astra_torment:headsmans_guard",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -806,7 +1062,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_brask",
-      "text": "When an enemy dies, grant your weakest ally Execute.",
+      "text": "When an enemy dies, grant your weakest ally Execute. Every 3rd head is a trophy: it gets +3|+3.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -818,6 +1074,39 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "brask_trophies",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 3,
+              "health": 3,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "brask_trophies",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -827,14 +1116,28 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_brask",
-      "text": "Round End: Execute every enemy with 2 Health or less.",
+      "text": "Round End: Execute every enemy with 3 Health or less. The axe drinks: each grants your champions +1|+1.",
       "abilities": [
         {
           "trigger": "round_end",
           "effects": [
             {
               "op": "execute",
-              "amount": 2
+              "amount": 3,
+              "per_kill": [
+                {
+                  "op": "add_counter",
+                  "counter": "executions",
+                  "amount": 1
+                },
+                {
+                  "op": "buff",
+                  "target": "ally_champions",
+                  "power": 1,
+                  "health": 1,
+                  "duration": "permanent"
+                }
+              ]
             }
           ]
         }
@@ -846,7 +1149,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_brask",
-      "text": "Brask carries Headsman's Hood (+1|+1, Quick Attack). When an enemy dies, grant your champions +1|+0.",
+      "text": "Brask carries Headsman's Hood (+2|+2, Quick Attack). When an enemy dies, grant your champions +2|+0.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -854,7 +1157,7 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -868,7 +1171,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_brask",
-      "text": "Round End: Execute every enemy with 3 Health or less. Each one deals 1 to the enemy Nexus.",
+      "text": "Round End: Execute every enemy with 3 Health or less. Each one deals 2 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -880,7 +1183,7 @@
                 {
                   "op": "damage",
                   "target": "enemy_nexus",
-                  "amount": 1
+                  "amount": 2
                 }
               ]
             }

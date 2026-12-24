@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ottoline",
-      "text": "Game Start: Shuffle 3 random charges from Ottoline's arsenal into the top 10 cards of your deck and count 1 countdown toward Ottoline's level-up.",
+      "text": "Game Start: Shuffle 3 random charges from Ottoline's arsenal into the top 10 cards of your deck and count 1 countdown toward Ottoline's level-up. When a countdown of yours ends, catch the scraps: heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -99,6 +99,16 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
         }
       ]
     },
@@ -108,7 +118,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ottoline",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Short Wick, or your Short Wick in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Short Wick, or your Short Wick in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -125,7 +135,7 @@
             {
               "op": "create",
               "card": "expansion1:short_wick",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -137,7 +147,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ottoline",
-      "text": "Round Start: Plant a Shrapnel Charge.",
+      "text": "Round Start: Plant a Shrapnel Charge. Every 5th blast knocks them flat: Stun all enemies.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -145,6 +155,36 @@
             {
               "op": "summon",
               "card": "expansion1:shrapnel_charge"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ottoline_flat",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "all_enemies"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "ottoline_flat",
+                "every": 5
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -156,7 +196,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ottoline",
-      "text": "Game Start: Add 1 Blast. When you draw an Armed card with no room on your board, it goes off at once.",
+      "text": "Game Start: Add 1 Blast. When you draw an Armed card with no room on your board, it goes off at once. When 2 end in one round, grant all allies +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -172,6 +212,28 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "countdowns_round"
+              },
+              "op": "==",
+              "right": 2
+            }
+          ]
         }
       ]
     },
@@ -181,7 +243,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ottoline",
-      "text": "Ottoline carries Sapper's Goggles (+1|+1, Tough). When one of your countdowns ends: Grant all allies +1|+0.",
+      "text": "Ottoline carries Sapper's Goggles (+2|+2, Tough). When one of your countdowns ends: Grant all allies +2|+0.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",
@@ -189,7 +251,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -203,7 +265,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ottoline",
-      "text": "Game Start: Add 2 Blast. The first time 3 of your countdowns end in one round, all your other landmarks' countdowns end too.",
+      "text": "Game Start: Add 2 Blast. The first time 3 of your countdowns end in one round, all your other landmarks' countdowns end too. From Round 6 the whole town hears it: Round Start: deal 2 to all enemies.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -262,6 +324,30 @@
               },
               "op": "<=",
               "right": 0
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 6
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

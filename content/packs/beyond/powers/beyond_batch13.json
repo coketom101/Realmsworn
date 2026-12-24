@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_mae",
-      "text": "Game Start: Add 2 shots toward my level-up. When you summon an ally with Quickdraw, grant it +1|+1 and deal 1 to the weakest enemy.",
+      "text": "Game Start: Add 3 shots toward my level-up. When you summon an ally with Quickdraw, grant it +2|+2 and deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "shots",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -25,14 +25,14 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             },
             {
               "op": "damage",
               "target": "weakest_enemy",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -50,7 +50,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_mae",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Rapid Fire, or your Rapid Fire in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Rapid Fire, or your Rapid Fire in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -67,7 +67,7 @@
             {
               "op": "create",
               "card": "beyond:rapid_fire",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -79,7 +79,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_mae",
-      "text": "When an ally with Quickdraw attacks, it fires again: deal 1 to the strongest enemy and grant it +1|+0.",
+      "text": "When an ally with Quickdraw attacks, it fires again: deal 2 to the strongest enemy and grant it +2|+0.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -87,12 +87,12 @@
             {
               "op": "damage",
               "target": "strongest_enemy",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -120,7 +120,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_mae",
-      "text": "Allies without Quickdraw shoot too: when you summon one, deal 1 to the weakest enemy.",
+      "text": "Allies without Quickdraw shoot too: when you summon one, deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -128,7 +128,7 @@
             {
               "op": "damage",
               "target": "weakest_enemy",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "add_counter",
@@ -162,7 +162,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_mae",
-      "text": "Mae carries Pearl-Handled Revolver (+1|+1, Quick Attack). Your Outlaw allies have Quick Attack.",
+      "text": "Mae carries Pearl-Handled Revolver (+2|+2, Quick Attack). Your Outlaw allies have Quick Attack.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -184,7 +184,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_mae",
-      "text": "Round Start: Deal 1 to all enemies and the enemy Nexus for every 4 Quickdraw shots fired.",
+      "text": "Round Start: Deal 1 to all enemies and the enemy Nexus for every 3 Quickdraw shots fired.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -218,7 +218,7 @@
             {
               "type": "counter_at_least",
               "counter": "shots",
-              "value": 4
+              "value": 3
             }
           ]
         }
@@ -230,7 +230,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_wren",
-      "text": "Game Start: Add 2 Stampede charges toward my level-up. When an ally with Overwhelm attacks, it leads the herd: your attacking allies get +1|+0 this round and it gets +1|+1.",
+      "text": "Game Start: Add 2 Stampede charges toward my level-up. When an ally with Overwhelm attacks, it leads the herd: your attacking allies get +2|+0 this round and it gets +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -248,15 +248,15 @@
             {
               "op": "buff",
               "target": "attacking_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round"
             },
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "round"
             }
           ],
@@ -275,7 +275,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_wren",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Spur On, or your Spur On in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Spur On, or your Spur On in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -292,7 +292,7 @@
             {
               "op": "create",
               "card": "beyond:spur_on",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -304,7 +304,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_wren",
-      "text": "When an ally with Overwhelm strikes the enemy Nexus, draw 1 (once a round).",
+      "text": "When an ally with Overwhelm strikes the enemy Nexus, draw 1 (once a round). Every 4th hit tramples the fence: your Beasts get +1|+1.",
       "abilities": [
         {
           "trigger": "ally_strikes_nexus",
@@ -323,6 +323,40 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "wren_fence",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "beast"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "wren_fence",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -332,7 +366,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_wren",
-      "text": "Your Beast allies have Stampede.",
+      "text": "Your Beast allies have Stampede. With 4 or more attackers, the ground gives way: deal 1 to all enemies.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -345,6 +379,26 @@
               "with_subtype": "beast"
             }
           ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "attackers"
+              },
+              "op": "==",
+              "right": 4
+            }
+          ]
         }
       ]
     },
@@ -354,7 +408,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_wren",
-      "text": "Wren carries Lasso (+1|+1, Quick Attack). When a Beast ally attacks, grant it Overwhelm this round.",
+      "text": "Wren carries Lasso (+2|+2, Quick Attack). When a Beast ally attacks, grant it Overwhelm this round.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -381,7 +435,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_wren",
-      "text": "When an ally attacks, it gets +1|+1 and deals 1 to the enemy Nexus.",
+      "text": "When an ally attacks, it gets +2|+2 and deals 2 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -389,14 +443,14 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             },
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -408,7 +462,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_odessa",
-      "text": "Game Start: Add 3 Venom toward my level-up. Round Start: Give the strongest enemy 2 Venom and a random enemy 1 more.",
+      "text": "Game Start: Add 4 Venom toward my level-up. Round Start: Give the strongest enemy 2 Venom and a random enemy 1 more.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -416,7 +470,7 @@
             {
               "op": "add_counter",
               "counter": "envenomed",
-              "amount": 3
+              "amount": 4
             }
           ]
         },
@@ -460,7 +514,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_odessa",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Rattler, or grant your Rattler on the board +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Rattler, or grant your Rattler on the board +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -477,8 +531,8 @@
             {
               "op": "summon",
               "card": "beyond:rattler",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -490,7 +544,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_odessa",
-      "text": "When an enemy with Venom dies, heal your Nexus 2 and grant your Beast allies +1|+0.",
+      "text": "When an enemy with Venom dies, heal your Nexus 3 and grant your Beast allies +2|+0.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -498,12 +552,12 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 2
+              "amount": 3
             },
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent",
               "with_subtype": "beast"
@@ -524,7 +578,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_odessa",
-      "text": "Round End: Deal 1 to every enemy with Venom.",
+      "text": "Round End: Deal 2 to every enemy with Venom.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -532,7 +586,7 @@
             {
               "op": "damage",
               "target": "all_enemies",
-              "amount": 1,
+              "amount": 2,
               "with_keyword": "beyond:venom"
             }
           ]
@@ -545,7 +599,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_odessa",
-      "text": "Odessa carries Fang Necklace (+1|+1, Lifesteal). When you summon a Beast ally, give the strongest enemy 1 Venom.",
+      "text": "Odessa carries Fang Necklace (+2|+2, Lifesteal). When you summon a Beast ally, give the strongest enemy 1 Venom.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -585,7 +639,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_odessa",
-      "text": "Round Start: Enemies with Venom can't block this round. When an enemy with Venom dies, give every enemy 1 Venom.",
+      "text": "Round Start: Enemies with Venom can't block this round. When an enemy with Venom dies, give every enemy 1 Venom. At 15 Venom given, one bite is enough: Round End: kill the weakest enemy.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -615,6 +669,30 @@
               "keyword": "beyond:venom"
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "kill",
+              "target": "weakest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "envenomed",
+              "value": 15
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -624,7 +702,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hosea",
-      "text": "Game Start: Add 2 track toward my level-up. Round Start: The costliest unit in your hand costs 1 less and gets +1|+1.",
+      "text": "Game Start: Add 3 track toward my level-up. Round Start: The costliest unit in your hand costs 1 less and gets +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -632,7 +710,7 @@
             {
               "op": "add_counter",
               "counter": "track",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -647,8 +725,8 @@
             {
               "op": "buff_hand",
               "cards": "costliest_hand_unit",
-              "power": 1,
-              "health": 1
+              "power": 2,
+              "health": 2
             }
           ]
         }
@@ -660,7 +738,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hosea",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Golden Spike, or your Golden Spike in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Golden Spike, or your Golden Spike in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -677,7 +755,7 @@
             {
               "op": "create",
               "card": "beyond:golden_spike",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -689,7 +767,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hosea",
-      "text": "When you play a unit that costs 5 or more, draw 1 and refill 1 mana (once a round).",
+      "text": "When you play a unit that costs 5 or more, draw 1 and refill 1 mana (once a round). Every 3rd whistle, the whole train moves: grant all allies +2|+2.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -720,6 +798,53 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hosea_train",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_type",
+              "card_type": "unit"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "event_cost": true
+              },
+              "op": ">=",
+              "right": 5
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "hosea_train",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -729,7 +854,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hosea",
-      "text": "When you play a card that costs 5 or more, grant your allies +1|+1.",
+      "text": "When you play a card that costs 5 or more, grant your allies +2|+2.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -737,8 +862,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -761,7 +886,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hosea",
-      "text": "Hosea carries Conductor's Lantern (+1|+2, Tough). Round Start: Grant the costliest unit in your hand +2|+2.",
+      "text": "Hosea carries Conductor's Lantern (+2|+3, Tough). Round Start: Grant the costliest unit in your hand +3|+3.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -769,8 +894,8 @@
             {
               "op": "buff_hand",
               "cards": "costliest_hand_unit",
-              "power": 2,
-              "health": 2
+              "power": 3,
+              "health": 3
             }
           ]
         }
@@ -782,7 +907,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hosea",
-      "text": "When you play a card that costs 6 or more, deal 3 to all enemies and the enemy Nexus.",
+      "text": "When you play a card that costs 6 or more, deal 4 to all enemies and the enemy Nexus.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -790,12 +915,12 @@
             {
               "op": "damage",
               "target": "all_enemies",
-              "amount": 3
+              "amount": 4
             },
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 3
+              "amount": 4
             }
           ],
           "conditions": [

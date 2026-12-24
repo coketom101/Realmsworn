@@ -10,9 +10,9 @@
       ],
       "champion": "astra_torment:champ_brask",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack. When I kill a unit: Heal me fully and drain 1 from the enemy Nexus.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and Quick Attack. When I kill a unit: Heal me fully and drain 1 from the enemy Nexus.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "quick_attack"
       ],
@@ -43,9 +43,9 @@
       ],
       "champion": "astra_torment:champ_casimir",
       "archetype": "star_signature",
-      "text": "+1|+1 and Quick Attack. When I kill a unit: Take the strongest enemy follower until Round End.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and Quick Attack. When I kill a unit: Take the strongest enemy follower until Round End.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "quick_attack"
       ],
@@ -82,9 +82,9 @@
       ],
       "champion": "astra_torment:champ_dreadmaw",
       "archetype": "star_signature",
-      "text": "+2|+1 and Overwhelm. Attack: Enemies with 2 Power or less can't block this round.",
-      "power": 2,
-      "health": 1,
+      "text": "+3|+2 and Overwhelm. Attack: Enemies with 2 Power or less can't block this round.",
+      "power": 3,
+      "health": 2,
       "keywords": [
         "overwhelm"
       ],
@@ -112,9 +112,9 @@
       ],
       "champion": "astra_torment:champ_grizelda",
       "archetype": "star_signature",
-      "text": "+1|+1 and SpellShield. Attack: Plant a Hex among the top 3 cards of your opponent's deck.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and SpellShield. Attack: Plant a Hex among the top 3 cards of your opponent's deck.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "spellshield"
       ],
@@ -143,8 +143,8 @@
       "champion": "astra_torment:champ_hollowmaw",
       "archetype": "star_signature",
       "text": "+1|+1. Last Breath: Draw 1. Attack: Grant your allies with Last Breath +1|+0 this round.",
-      "power": 1,
-      "health": 1,
+      "power": 2,
+      "health": 2,
       "keywords": [
         "last_breath"
       ],
@@ -182,9 +182,9 @@
       ],
       "champion": "astra_torment:champ_seratha",
       "archetype": "star_signature",
-      "text": "+1|+1 and Lifesteal. Strike: Give the strongest enemy Contagion.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and Lifesteal. Strike: Give the strongest enemy Contagion.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "lifesteal"
       ],
@@ -226,9 +226,9 @@
       ],
       "champion": "astra_torment:champ_sorrowyn",
       "archetype": "star_signature",
-      "text": "+1|+1 and Elusive. When summoned: Your opponent discards a random card.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and Elusive. When summoned: Your opponent discards a random card.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "elusive"
       ],
@@ -255,9 +255,9 @@
       ],
       "champion": "astra_torment:champ_torment_king",
       "archetype": "star_signature",
-      "text": "+1|+1 and Lifesteal. Nexus Strike: Grant your Tormentor allies +1|+1.",
-      "power": 1,
-      "health": 1,
+      "text": "+2|+2 and Lifesteal. Nexus Strike: Grant your Tormentor allies +1|+1.",
+      "power": 2,
+      "health": 2,
       "keywords": [
         "lifesteal"
       ],
@@ -286,9 +286,9 @@
       ],
       "champion": "astra_torment:champ_vexis",
       "archetype": "star_signature",
-      "text": "+1|+2 and Tough. Attack: Shackle the strongest enemy.",
-      "power": 1,
-      "health": 2,
+      "text": "+2|+3 and Tough. Attack: Shackle the strongest enemy.",
+      "power": 2,
+      "health": 3,
       "keywords": [
         "tough"
       ],
@@ -336,9 +336,9 @@
       ],
       "champion": "astra_torment:champ_ysgarde",
       "archetype": "star_signature",
-      "text": "+1|+2 and Regeneration. Attack: Deal 1 to your Nexus and I get +2|+2.",
-      "power": 1,
-      "health": 2,
+      "text": "+2|+3 and Regeneration. Attack: Deal 1 to your Nexus and I get +2|+2.",
+      "power": 2,
+      "health": 3,
       "keywords": [
         "regeneration"
       ],

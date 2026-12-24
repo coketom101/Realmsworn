@@ -6,7 +6,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_rev_eternus",
-      "text": "Game Start: Awakening 12. Round Start: Awakening 4.",
+      "text": "Game Start: Awakening 15. Round Start: Awakening 5.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -16,7 +16,7 @@
               "card": "astra_rev:rev_eternus",
               "cards": "hand",
               "deck": true,
-              "amount": 12
+              "amount": 15
             }
           ]
         },
@@ -28,7 +28,7 @@
               "card": "astra_rev:rev_eternus",
               "cards": "hand",
               "deck": true,
-              "amount": 4
+              "amount": 5
             }
           ]
         }
@@ -40,7 +40,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_rev_eternus",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Ancient Prayer, or your Ancient Prayer in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Ancient Prayer, or your Ancient Prayer in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -57,7 +57,7 @@
             {
               "op": "create",
               "card": "astra_rev:rev_prayer",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -69,7 +69,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_rev_eternus",
-      "text": "When you cast a spell, Awakening 1.",
+      "text": "When you cast a spell, Awakening 2. Every 4th spell is a sign: choose which one.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -79,7 +79,67 @@
               "card": "astra_rev:rev_eternus",
               "cards": "hand",
               "deck": true,
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "eternus_signs",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "reduce_cost",
+                    "card": "astra_rev:rev_eternus",
+                    "cards": "hand",
+                    "deck": true,
+                    "amount": 6
+                  }
+                ],
+                [
+                  {
+                    "op": "damage",
+                    "target": "all_enemies",
+                    "amount": 3
+                  }
+                ],
+                [
+                  {
+                    "op": "heal",
+                    "target": "own_nexus",
+                    "amount": 5
+                  },
+                  {
+                    "op": "heal",
+                    "target": "all_allies",
+                    "amount": 99
+                  }
+                ]
+              ],
+              "labels": "Trumpets: Awakening 6.\nFalling Stars: Deal 3 to all enemies.\nOpen Heavens: Heal your Nexus 5 and all allies fully."
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "eternus_signs",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -91,7 +151,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_rev_eternus",
-      "text": "When an ally dies, Awakening 2.",
+      "text": "When an ally dies, Awakening 3. Every 5th martyr calls the rest: grant all allies +2|+2.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -101,7 +161,40 @@
               "card": "astra_rev:rev_eternus",
               "cards": "hand",
               "deck": true,
-              "amount": 2
+              "amount": 3
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "eternus_martyrs",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "eternus_martyrs",
+                "every": 5
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -113,7 +206,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_rev_eternus",
-      "text": "Eternus carries Seal of Ending (+1|+1, Lifesteal). When you summon a Herald ally, Awakening 2.",
+      "text": "Eternus carries Seal of Ending (+2|+2, Lifesteal). When you summon a Herald ally, Awakening 2.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -136,28 +229,44 @@
       ]
     },
     {
+      "id": "astra_rev:star_eternus_6",
+      "name": "The Hour Approaches",
+      "rarity": "legendary",
+      "kind": "star_power",
+      "champion": "astra_rev:champ_rev_eternus",
+      "text": "Round Start: Awakening equal to the round number. From Round 5 the sky splits: also deal 2 to all enemies.",
       "abilities": [
         {
+          "trigger": "round_start",
           "effects": [
             {
-              "amount": {
-                "round": true
-              },
+              "op": "reduce_cost",
               "card": "astra_rev:rev_eternus",
               "cards": "hand",
               "deck": true,
-              "op": "reduce_cost"
+              "amount": {
+                "round": true
+              }
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
             }
           ],
-          "trigger": "round_start"
+          "conditions": [
+            {
+              "type": "round_at_least",
+              "value": 5
+            }
+          ]
         }
-      ],
-      "champion": "astra_rev:champ_rev_eternus",
-      "id": "astra_rev:star_eternus_6",
-      "kind": "star_power",
-      "name": "The Hour Approaches",
-      "rarity": "legendary",
-      "text": "Round Start: Awakening equal to the round number."
+      ]
     }
   ],
   "schema_version": 1

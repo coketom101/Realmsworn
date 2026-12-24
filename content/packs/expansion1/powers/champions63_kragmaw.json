@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_kragmaw",
-      "text": "Game Start: Create a Taste of Ruin in hand and count 2 enemies toward Kragmaw's level-up.",
+      "text": "Game Start: Create a Taste of Ruin in hand and count 2 enemies toward Kragmaw's level-up. When an enemy dies, the earth keeps some: your strongest ally gets +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -22,6 +22,18 @@
               "amount": 2
             }
           ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -31,7 +43,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_kragmaw",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Ruinsworn Cultist, or your Ruinsworn Cultist in hand gets +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Ruinsworn Cultist, or your Ruinsworn Cultist in hand gets +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -48,8 +60,8 @@
             {
               "op": "create",
               "card": "expansion1:ruinsworn_cultist",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -61,7 +73,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_kragmaw",
-      "text": "When an ally with Ruin attacks: Give it 1 more Ruin and +2|+0 this round.",
+      "text": "When an ally with Ruin attacks: Give it 1 more Ruin and +3|+0 this round.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -75,7 +87,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
+              "power": 3,
               "health": 0,
               "duration": "round"
             }
@@ -96,7 +108,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_kragmaw",
-      "text": "Round Start: Give your allies with Ruin Everywhere 1 more Ruin.",
+      "text": "Round Start: Give your allies with Ruin Everywhere 1 more Ruin. Every 4th enemy to die opens a fissure: deal 2 to all enemies.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -110,6 +122,37 @@
               "everywhere": true
             }
           ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "kragmaw_fissure",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "kragmaw_fissure",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -119,7 +162,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_kragmaw",
-      "text": "Kragmaw carries Maw-Tooth Torc (+2|+1, Quick Attack). When an enemy dies: Grant your strongest ally +1|+1.",
+      "text": "Kragmaw carries Maw-Tooth Torc (+3|+2, Quick Attack). When an enemy dies: Grant your strongest ally +2|+2.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -127,8 +170,8 @@
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -141,7 +184,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_kragmaw",
-      "text": "Round Start: Give all allies 1 Ruin.",
+      "text": "Round Start: Give all allies 1 Ruin. With 8 enemies ruined, nothing hides: they also get Overwhelm and +2|+0.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -151,6 +194,31 @@
               "target": "all_allies",
               "keyword": "expansion1:ruin",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "ruined",
+              "value": 8
             }
           ]
         }

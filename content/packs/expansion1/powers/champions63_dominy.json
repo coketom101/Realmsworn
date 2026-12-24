@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dominy",
-      "text": "Game Start: Add 1 fallen Domino toward my level-up. When a Domino falls again: Grant your weakest ally +1|+1.",
+      "text": "Game Start: Add 2 fallen Domino toward my level-up. When a Domino falls again: Grant your weakest ally +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "tumbles",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -25,8 +25,8 @@
             {
               "op": "buff",
               "target": "weakest_ally",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -39,7 +39,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dominy",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Standing Tile.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Standing Tile. When a Domino falls again, heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -58,6 +58,16 @@
               "card": "expansion1:standing_tile"
             }
           ]
+        },
+        {
+          "trigger": "card_tumbles",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
         }
       ]
     },
@@ -67,7 +77,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dominy",
-      "text": "When you play your second card in a round: Every Domino in the row falls again.",
+      "text": "When you play your second card in a round: Every Domino in the row falls again. Every 4th fallen tile clicks into place: refill 1 mana and grant your champions +1|+1.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -87,6 +97,43 @@
               "right": 2
             }
           ]
+        },
+        {
+          "trigger": "card_tumbles",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "dominy_click",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "refill_mana",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "dominy_click",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -96,7 +143,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dominy",
-      "text": "Round End: Deal 1 to all enemies for every 2 cards you played this round.",
+      "text": "Round End: Deal 1 to all enemies for every 2 cards you played this round. If you played 5 or more, the weakest enemy goes down with them: kill it.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -114,6 +161,33 @@
               }
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "kill",
+              "target": "weakest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "cards_played_round"
+              },
+              "op": ">=",
+              "right": 5
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -123,7 +197,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dominy",
-      "text": "Dominy carries Pocket Waystone (+2|+3, SpellShield). When a Domino falls again: Grant your champions +2|+1.",
+      "text": "Dominy carries Pocket Waystone (+3|+4, SpellShield). When a Domino falls again: Grant your champions +3|+2.",
       "abilities": [
         {
           "trigger": "card_tumbles",
@@ -131,8 +205,8 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 2,
-              "health": 1,
+              "power": 3,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -145,7 +219,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dominy",
-      "text": "When you play your fourth card in a round: Every Domino falls again and you Rally.",
+      "text": "When you play your fourth card in a round: Every Domino falls again and you Rally. Every 10th fallen Domino, the pattern shows: grant all allies +3|+3.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -166,6 +240,39 @@
               },
               "op": "==",
               "right": 4
+            }
+          ]
+        },
+        {
+          "trigger": "card_tumbles",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "dominy_pattern",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 3,
+              "health": 3,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "dominy_pattern",
+                "every": 10
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

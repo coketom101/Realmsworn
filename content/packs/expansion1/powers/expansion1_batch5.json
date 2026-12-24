@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_agathe",
-      "text": "Game Start: Add 2 crossings toward my level-up and create a Marsh Lantern in hand. When a unit crosses over to you, grant your allies +1|+1.",
+      "text": "Game Start: Add 2 crossings toward my level-up and create a Marsh Lantern in hand. When a unit crosses over to you, grant your allies +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -29,8 +29,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -43,7 +43,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_agathe",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Bog Gift, or your Bog Gift in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Bog Gift, or your Bog Gift in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -60,7 +60,7 @@
             {
               "op": "create",
               "card": "expansion1:bog_gift",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -72,7 +72,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_agathe",
-      "text": "When a unit crosses over to you, deal 2 to the enemy Nexus. The first time each round, also draw 1.",
+      "text": "When a unit crosses over to you, deal 3 to the enemy Nexus. The first time each round, also draw 1.",
       "abilities": [
         {
           "trigger": "ally_joins",
@@ -80,7 +80,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -104,7 +104,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_agathe",
-      "text": "Round Start: Grant the strongest enemy follower Fickle. Enemies with Fickle are Vulnerable this round.",
+      "text": "Round Start: Grant the strongest enemy follower Fickle. Enemies with Fickle are Vulnerable this round. Every 3rd crossing, the marsh takes its toll: deal 3 to all enemies.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -138,6 +138,37 @@
               "with_keyword": "fickle"
             }
           ]
+        },
+        {
+          "trigger": "ally_joins",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "agathe_toll",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "agathe_toll",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -147,7 +178,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_agathe",
-      "text": "Agathe carries Wickmere Shawl (+1|+1, Fearsome). Your Wraith allies have Elusive.",
+      "text": "Agathe carries Wickmere Shawl (+2|+2, Fearsome). Your Wraith allies have Elusive.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -169,7 +200,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_agathe",
-      "text": "Round Start: If the enemy has as many units as you or more, take their weakest unit.",
+      "text": "Round Start: If the enemy has as many units as you or more, take their weakest unit. If they have fewer, your allies get +1|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -199,6 +230,30 @@
               }
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": "<",
+              "right": {
+                "count": "allies"
+              }
+            }
+          ]
         }
       ]
     },
@@ -208,7 +263,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dorrit",
-      "text": "Game Start: Create a Silvered Footman in hand and add 2 shattered Reflections toward my level-up. When one of your Reflections shatters, grant your allies +1|+1.",
+      "text": "Game Start: Create a Silvered Footman in hand and add 2 shattered Reflections toward my level-up. When one of your Reflections shatters, grant your allies +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -230,8 +285,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -244,7 +299,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dorrit",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Glass Gaze, or your Glass Gaze in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Glass Gaze, or your Glass Gaze in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -261,7 +316,7 @@
             {
               "op": "create",
               "card": "expansion1:glass_gaze",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -273,7 +328,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dorrit",
-      "text": "When one of your Reflections shatters, heal your Nexus 2. The first time each round, also draw 1.",
+      "text": "When one of your Reflections shatters, heal your Nexus 3. The first time each round, also draw 1.",
       "abilities": [
         {
           "trigger": "reflection_shatters",
@@ -281,7 +336,7 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -305,7 +360,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dorrit",
-      "text": "Your \"when a Reflection shatters\" effects go off twice. When one of your Reflections shatters, deal 1 to the strongest enemy.",
+      "text": "Your \"when a Reflection shatters\" effects go off twice. When one of your Reflections shatters, deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -323,7 +378,7 @@
             {
               "op": "damage",
               "target": "strongest_enemy",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -345,7 +400,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dorrit",
-      "text": "Dorrit carries Silvered Lens (+1|+1, Tough). When you summon a Mage ally, it casts its Reflection.",
+      "text": "Dorrit carries Silvered Lens (+2|+2, Tough). When you summon a Mage ally, it casts its Reflection.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -370,7 +425,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dorrit",
-      "text": "Round Start: Every ally casts its Reflection. When one of your Reflections shatters, shuffle a Silvered Footman into your deck.",
+      "text": "Round Start: Every ally casts its Reflection. When one of your Reflections shatters, shuffle a Silvered Footman into your deck. Every 4th Reflection to shatter, choose the shard you keep.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -387,6 +442,61 @@
             {
               "op": "shuffle_into_deck",
               "card": "expansion1:silvered_footman"
+            }
+          ]
+        },
+        {
+          "trigger": "reflection_shatters",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "dorrit_shard",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "damage",
+                    "target": "all_enemies",
+                    "amount": 2
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "ally_champions",
+                    "power": 3,
+                    "health": 3,
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "heal",
+                    "target": "own_nexus",
+                    "amount": 5
+                  }
+                ]
+              ],
+              "labels": "Edge: Deal 2 to all enemies.\nFace: Your champions get +3|+3.\nLight: Heal your Nexus 5."
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "dorrit_shard",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

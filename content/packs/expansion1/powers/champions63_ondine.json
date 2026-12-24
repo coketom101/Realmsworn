@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ondine",
-      "text": "Game Start: Create an Into the Vat in hand. Ondine counts 1 Amalgam toward her level-up.",
+      "text": "Game Start: Create an Into the Vat in hand. Ondine counts 1 Amalgam toward her level-up. When an ally dies, save the good parts: your strongest ally gets +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -22,6 +22,18 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -31,7 +43,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ondine",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Willing Subject, or your Willing Subject in hand gets +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Willing Subject, or your Willing Subject in hand gets +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -48,8 +60,8 @@
             {
               "op": "create",
               "card": "expansion1:willing_subject",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -61,7 +73,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ondine",
-      "text": "Round End: Grant your constructs Everywhere +1|+1. If 2 or more allies have died, draw 1.",
+      "text": "Round End: Grant your constructs Everywhere +2|+2. If 2 or more allies have died, draw 1.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -69,8 +81,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent",
               "with_subtype": "construct",
               "everywhere": true
@@ -99,7 +111,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ondine",
-      "text": "When an ally dies: Amalgam 3.",
+      "text": "When an ally dies: Amalgam 3. Every 3rd body, the vat boils over: deal 2 to all enemies.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -108,6 +120,37 @@
               "op": "amalgam",
               "count": 3,
               "card": "expansion1:vat_amalgam"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "ondine_vat",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "ondine_vat",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -119,7 +162,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ondine",
-      "text": "Ondine carries Brass Stirring Paddle (+2|+2, Regeneration). When you summon a construct: Grant it +1|+1.",
+      "text": "Ondine carries Brass Stirring Paddle (+3|+3, Regeneration). When you summon a construct: Grant it +2|+2.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -127,8 +170,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -147,7 +190,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ondine",
-      "text": "Round Start: Amalgam 2. Your constructs have Overwhelm and +2|+0.",
+      "text": "Round Start: Amalgam 2. Your constructs have Overwhelm and +3|+0.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -167,7 +210,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 2,
+              "power": 3,
               "health": 0,
               "duration": "permanent",
               "with_subtype": "construct"

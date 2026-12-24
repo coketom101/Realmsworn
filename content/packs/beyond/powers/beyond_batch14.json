@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_linnet",
-      "text": "Game Start: Add 2 Curse strikes toward my level-up. Round End: Give the enemy two Cursed Dolls.",
+      "text": "Game Start: Add 3 Curse strikes toward my level-up. Round End: Give the enemy two Cursed Dolls.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "curses",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -43,7 +43,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_linnet",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Midnight Seamstress, or your Midnight Seamstress in hand gets +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Midnight Seamstress, or your Midnight Seamstress in hand gets +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -60,8 +60,8 @@
             {
               "op": "create",
               "card": "beyond:seamstress",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -73,7 +73,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_linnet",
-      "text": "When a Cursed enemy dies, heal your Nexus 2. Draw 1 the first time each round.",
+      "text": "When a Cursed enemy dies, heal your Nexus 3. Draw 1 the first time each round.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -81,7 +81,7 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 2
+              "amount": 3
             }
           ],
           "conditions": [
@@ -117,7 +117,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_linnet",
-      "text": "Round Start: Give the strongest enemy Cursed.",
+      "text": "Round Start: Give the strongest enemy Cursed. Every 2nd Curse strike pulls a thread: the strongest enemy gets -2|-0 for good.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -139,6 +139,37 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_enemy",
+              "power": -2,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "curses",
+                "every": 2
+              },
+              "op": ">=",
+              "right": 1
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -148,7 +179,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_linnet",
-      "text": "Linnet carries Pincushion Heart (+1|+1, SpellShield). When you summon a Phantom ally, give the enemy a Cursed Doll.",
+      "text": "Linnet carries Pincushion Heart (+2|+2, SpellShield). When you summon a Phantom ally, give the enemy a Cursed Doll.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -180,7 +211,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_linnet",
-      "text": "Round End: Every enemy gets Cursed.",
+      "text": "Round End: Every enemy gets Cursed. At 10 Curse strikes, the house wakes: Round Start: deal 2 to all enemies.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -192,6 +223,31 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "curses",
+              "value": 10
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -201,7 +257,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_thale",
-      "text": "Game Start: Add 2 Clues toward my level-up. Round Start: Grant your strongest and weakest other allies Clue.",
+      "text": "Game Start: Add 2 Clues toward my level-up. Round Start: Grant your strongest and weakest other allies Clue. When an enemy dies, the notebook fills: your strongest ally gets +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -229,6 +285,18 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -238,7 +306,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_thale",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Magnifying Glass, or your Magnifying Glass in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Magnifying Glass, or your Magnifying Glass in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -255,7 +323,7 @@
             {
               "op": "create",
               "card": "beyond:magnifying_glass",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -267,7 +335,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_thale",
-      "text": "When an ally with Clue attacks, the strongest enemy becomes Vulnerable this round and your attacker gets +1|+1.",
+      "text": "When an ally with Clue attacks, the strongest enemy becomes Vulnerable this round and your attacker gets +2|+2.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -281,8 +349,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "round"
             }
           ],
@@ -309,7 +377,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_thale",
-      "text": "Every ally you summon has Clue.",
+      "text": "Every ally you summon has Clue. Every 4th Clue, name a suspect.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -321,6 +389,57 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "buff",
+                    "target": "strongest_enemy",
+                    "power": -3,
+                    "health": -3,
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "kill",
+                    "target": "weakest_enemy"
+                  }
+                ],
+                [
+                  {
+                    "op": "draw",
+                    "amount": 2
+                  }
+                ]
+              ],
+              "labels": "The Brute: The strongest enemy gets -3|-3.\nThe Accomplice: Kill the weakest enemy.\nThe Butler: Draw 2."
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "clues",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -330,7 +449,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_thale",
-      "text": "Ambrose carries Deerstalker (+1|+1, Quick Attack). When you summon a Hunter ally, deal 1 to the strongest enemy.",
+      "text": "Ambrose carries Deerstalker (+2|+2, Quick Attack). When you summon a Hunter ally, deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -338,7 +457,7 @@
             {
               "op": "damage",
               "target": "strongest_enemy",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -356,7 +475,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_thale",
-      "text": "Round Start: Deal 1 to the strongest enemy and the enemy Nexus for every 3 Clues gathered.",
+      "text": "Round Start: Deal 1 to the strongest enemy and the enemy Nexus for every 3 Clues gathered. With 9, the proof is plain: that enemy is Silenced and Vulnerable too.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -393,6 +512,36 @@
               "value": 3
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "silence",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "strongest_enemy",
+              "keyword": "vulnerable",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "clues",
+              "value": 9
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -402,7 +551,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_edmund",
-      "text": "Game Start: Add 2 Feral growths toward my level-up. Round Start: Grant your allies with Feral Everywhere +1|+2, then deal 1 to them.",
+      "text": "Game Start: Add 3 Feral growths toward my level-up. Round Start: Grant your allies with Feral Everywhere +2|+3, then deal 2 to them.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -410,7 +559,7 @@
             {
               "op": "add_counter",
               "counter": "frenzy",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -420,8 +569,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 2,
+              "power": 2,
+              "health": 3,
               "duration": "permanent",
               "with_keyword": "beyond:feral",
               "everywhere": true
@@ -429,7 +578,7 @@
             {
               "op": "damage",
               "target": "all_allies",
-              "amount": 1,
+              "amount": 2,
               "with_keyword": "beyond:feral"
             }
           ]
@@ -442,7 +591,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_edmund",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Silver Scratch, or your Silver Scratch in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Silver Scratch, or your Silver Scratch in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -459,7 +608,7 @@
             {
               "op": "create",
               "card": "beyond:silver_scratch",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -471,7 +620,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_edmund",
-      "text": "When an ally with Feral survives damage, heal your Nexus 2.",
+      "text": "When an ally with Feral survives damage, heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "ally_survives_damage",
@@ -479,7 +628,7 @@
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 2
+              "amount": 3
             }
           ],
           "conditions": [
@@ -497,7 +646,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_edmund",
-      "text": "Your Beast allies have Feral.",
+      "text": "Your Beast allies have Feral. Every 5th growth, the moon calls: Rally.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -510,6 +659,25 @@
               "with_subtype": "beast"
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "rally"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "frenzy",
+                "every": 5
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -519,7 +687,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_edmund",
-      "text": "Edmund carries Silver Collar (+1|+2, Regeneration). When an ally with Feral survives damage, grant your champions +1|+0.",
+      "text": "Edmund carries Silver Collar (+2|+3, Regeneration). When an ally with Feral survives damage, grant your champions +2|+0.",
       "abilities": [
         {
           "trigger": "ally_survives_damage",
@@ -527,7 +695,7 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -547,7 +715,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_edmund",
-      "text": "When an ally with Feral survives damage, it gets Overwhelm and deals 1 to the enemy Nexus.",
+      "text": "When an ally with Feral survives damage, it gets Overwhelm and deals 2 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "ally_survives_damage",
@@ -561,7 +729,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [

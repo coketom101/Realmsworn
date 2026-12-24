@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sabeth",
-      "text": "Game Start: Add 3 Rite steps toward my level-up. Create 2 Black Candles in hand.",
+      "text": "Game Start: Add 4 Rite steps toward my level-up. Create 2 Black Candles in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "rite",
-              "amount": 3
+              "amount": 4
             },
             {
               "op": "create",
@@ -32,7 +32,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sabeth",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Circle of Salt, or your Circle of Salt in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Circle of Salt, or your Circle of Salt in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -49,7 +49,7 @@
             {
               "op": "create",
               "card": "expansion1:circle_of_salt",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -61,7 +61,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sabeth",
-      "text": "Round End: If you have a landmark, grant your Witch allies Everywhere +1|+1.",
+      "text": "Round End: If you have a landmark, grant your Witch allies Everywhere +2|+2.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -69,8 +69,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent",
               "with_subtype": "witch",
               "everywhere": true
@@ -95,7 +95,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sabeth",
-      "text": "When you play an ally with Rite, advance your landmarks 1 more.",
+      "text": "When you play an ally with Rite, advance your landmarks 1 more. When a Rite or candle ends, deal 2 to all enemies.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -117,6 +117,16 @@
               "keyword": "expansion1:rite"
             }
           ]
+        },
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -126,7 +136,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sabeth",
-      "text": "Sabeth carries Nine-Candle Candelabra (+0|+2, SpellShield). When you summon an ally with Rite, grant it +1|+1.",
+      "text": "Sabeth carries Nine-Candle Candelabra (+1|+3, SpellShield). When you summon an ally with Rite, grant it +2|+2.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -134,8 +144,8 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -154,7 +164,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sabeth",
-      "text": "Game Start: Place a Lesser Rite (Countdown 7: you win). Round Start: Advance your landmarks 1.",
+      "text": "Game Start: Place a Lesser Rite (Countdown 7: you win). Round Start: Advance your landmarks 1. Every 4th round a voice joins in: choose what it asks.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -179,6 +189,61 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "sabeth_voice",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "advance_countdown",
+                    "target": "all_ally_landmarks",
+                    "amount": 2
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "all_allies",
+                    "power": 2,
+                    "health": 4,
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "damage",
+                    "target": "all_enemies",
+                    "amount": 4
+                  }
+                ]
+              ],
+              "labels": "Haste: Advance your landmarks 2.\nShelter: Grant all allies +2|+4.\nRuin: Deal 4 to all enemies."
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "sabeth_voice",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -188,7 +253,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_mordecai",
-      "text": "Game Start: Add 4 Ink. Create 2 Blots in hand.",
+      "text": "Game Start: Add 4 Ink. Create 2 Blots in hand. When you cast a spell, a drop runs: the strongest enemy gets -1|-0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -209,6 +274,28 @@
               "count": 2
             }
           ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_enemy",
+              "power": -1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -218,7 +305,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_mordecai",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Marginalia, or your Marginalia in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Marginalia, or your Marginalia in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -235,7 +322,7 @@
             {
               "op": "create",
               "card": "expansion1:marginalia",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -247,7 +334,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_mordecai",
-      "text": "Round End: If you have 6 or more Ink, draw 1.",
+      "text": "Round End: If you have 5 or more Ink, draw 1.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -261,7 +348,7 @@
             {
               "type": "counter_at_least",
               "counter": "ink",
-              "value": 6
+              "value": 5
             }
           ]
         }
@@ -273,7 +360,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_mordecai",
-      "text": "When you cast a spell, add 1 more Ink. A spell that costs 3 or more also grants your strongest ally +1|+0.",
+      "text": "When you cast a spell, add 1 more Ink. A spell that costs 3 or more also grants your strongest ally +2|+0.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -296,7 +383,7 @@
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -328,7 +415,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_mordecai",
-      "text": "Mordecai carries Oblivion Quill (+1|+1, SpellShield). When you cast a spell, grant your allies with Redact +1|+0.",
+      "text": "Mordecai carries Oblivion Quill (+2|+2, SpellShield). When you cast a spell, grant your allies with Redact +2|+0.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -336,7 +423,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent",
               "with_keyword": "expansion1:redact"
@@ -351,7 +438,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_mordecai",
-      "text": "Round Start: The enemy discards the top card of their deck for every 2 Ink you have.",
+      "text": "Round Start: The enemy discards the top card of their deck for every 2 Ink you have. With 10 Ink, also strike out the weakest enemy: Obliterate it.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -369,6 +456,30 @@
               "side": "enemy"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "obliterate",
+              "target": "weakest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "ink",
+              "value": 10
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -378,7 +489,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_marisol",
-      "text": "Game Start: Add 2 Swells toward my level-up. Create 2 Tide Pools in hand.",
+      "text": "Game Start: Add 3 Swells toward my level-up. Create 2 Tide Pools in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -386,7 +497,7 @@
             {
               "op": "add_counter",
               "counter": "swells",
-              "amount": 2
+              "amount": 3
             },
             {
               "op": "create",
@@ -403,7 +514,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_marisol",
-      "text": "Game Start: Gain 1 mana gem. Raise your Nexus and its maximum by 2.",
+      "text": "Game Start: Gain 1 mana gem. Raise your Nexus and its maximum by 2. Round Start: Heal it 1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -417,6 +528,16 @@
               "amount": 2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
         }
       ]
     },
@@ -426,7 +547,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_marisol",
-      "text": "When you heal your Nexus past full, draw 1 (once a round).",
+      "text": "When you heal your Nexus past full, draw 1 (once a round). Every 3rd flood breaks the shore: deal 3 to all enemies.",
       "abilities": [
         {
           "trigger": "nexus_overheals",
@@ -439,6 +560,37 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "nexus_overheals",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "marisol_flood",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "marisol_flood",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -448,7 +600,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_marisol",
-      "text": "When your Nexus is healed past full, grant your champions +1|+1.",
+      "text": "When your Nexus is healed past full, grant your champions +2|+2.",
       "abilities": [
         {
           "trigger": "nexus_overheals",
@@ -456,8 +608,8 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -470,7 +622,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_marisol",
-      "text": "Marisol carries Tidewarden's Trident (+1|+2, Lifesteal). When you heal, grant all allies +0|+1.",
+      "text": "Marisol carries Tidewarden's Trident (+2|+3, Lifesteal). When you heal, grant all allies +0|+2.",
       "abilities": [
         {
           "trigger": "you_heal",
@@ -479,7 +631,7 @@
               "op": "buff",
               "target": "all_allies",
               "power": 0,
-              "health": 1,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -492,7 +644,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_marisol",
-      "text": "Round End: If your Nexus has Swelled 12 in total, you win.",
+      "text": "Round End: If your Nexus has Swelled 10 in total, you win.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -509,7 +661,7 @@
                 "counter": "swelled"
               },
               "op": ">=",
-              "right": 12
+              "right": 10
             }
           ]
         }
@@ -521,7 +673,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wrack",
-      "text": "Game Start: Add 2 washed-up units toward my level-up. Create 2 Salvages in hand.",
+      "text": "Game Start: Add 3 washed-up units toward my level-up. Create 2 Salvages in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -529,7 +681,7 @@
             {
               "op": "add_counter",
               "counter": "washed_up",
-              "amount": 2
+              "amount": 3
             },
             {
               "op": "create",
@@ -546,7 +698,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wrack",
-      "text": "Game Start: Gain 1 mana gem. The enemy discards the top 2 cards of their deck.",
+      "text": "Game Start: Gain 1 mana gem. The enemy discards the top 2 cards of their deck. When an Ephemeral ally dies, heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -561,6 +713,22 @@
               "side": "enemy"
             }
           ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "ephemeral"
+            }
+          ]
         }
       ]
     },
@@ -570,7 +738,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wrack",
-      "text": "When an Ephemeral ally dies, draw 1 (once a round).",
+      "text": "When an Ephemeral ally dies, draw 1 (once a round). Every 4th wreck, the best plank floats: your strongest ally gets +3|+3.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -589,6 +757,39 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "wrack_plank",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 3,
+              "health": 3,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "wrack_plank",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -598,7 +799,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wrack",
-      "text": "Round Start: The enemy discards the top card of their deck (units wash up).",
+      "text": "Round Start: The enemy discards the top card of their deck (units wash up). What washes up is angry: Ephemeral allies you summon get +2|+0.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -610,6 +811,24 @@
               "wash_up": true
             }
           ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "ephemeral"
+            }
+          ]
         }
       ]
     },
@@ -619,7 +838,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wrack",
-      "text": "Wrack carries Drowned Bell Clapper (+2|+1, Tough). Round End: Grant your Ephemeral allies Everywhere +1|+0.",
+      "text": "Wrack carries Drowned Bell Clapper (+3|+2, Tough). Round End: Grant your Ephemeral allies Everywhere +2|+0.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -627,7 +846,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent",
               "with_keyword": "ephemeral",
@@ -643,7 +862,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wrack",
-      "text": "Round Start: The enemy discards the top card of their deck for each ally you have (units wash up).",
+      "text": "Round Start: The enemy discards the top card of their deck for each ally you have (units wash up). When their deck runs low, the bell drowns them: with 10 washed up, all enemies get -2|-2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -655,6 +874,33 @@
               },
               "side": "enemy",
               "wash_up": true
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_enemies",
+              "power": -2,
+              "health": -2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "washed_up",
+              "value": 10
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

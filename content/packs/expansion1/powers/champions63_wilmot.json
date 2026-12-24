@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wilmot",
-      "text": "Game Start: Bide a Slow Ember for 1 round. Wilmot counts 1 Bide toward his level-up.",
+      "text": "Game Start: Bide a Slow Ember for 1 round. Wilmot counts 1 Bide toward his level-up. If you cast no spell in a round, time ticks for you: heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -23,6 +23,26 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "spells_cast_round"
+              },
+              "op": "==",
+              "right": 0
+            }
+          ]
         }
       ]
     },
@@ -32,7 +52,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wilmot",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Long Fuse, or your Long Fuse in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Long Fuse, or your Long Fuse in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -49,7 +69,7 @@
             {
               "op": "create",
               "card": "expansion1:light_the_fuse",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -61,7 +81,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wilmot",
-      "text": "Round Start: Grant all allies +1|+0 and Bide a Kindling Whelp for 1 round.",
+      "text": "Round Start: Grant all allies +2|+0 and Bide a Kindling Whelp for 1 round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -69,7 +89,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             },
@@ -88,7 +108,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wilmot",
-      "text": "Game Start: Bide a Slumbering Golem for 3 rounds.",
+      "text": "Game Start: Bide a Slumbering Golem for 3 rounds. With 6 Bide cards gone off, waiting is a weapon: your allies get +2|+2 each Round Start.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -97,6 +117,25 @@
               "op": "bide",
               "card": "expansion1:slumbering_golem",
               "rounds": 3
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "bided",
+              "value": 6
             }
           ]
         }
@@ -108,7 +147,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wilmot",
-      "text": "Wilmot carries Smouldering Teacup (+2|+2, Tough). When you cast a spell: Grant your weakest ally +1|+1.",
+      "text": "Wilmot carries Smouldering Teacup (+3|+3, Tough). When you cast a spell: Grant your weakest ally +2|+2.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -116,8 +155,8 @@
             {
               "op": "buff",
               "target": "weakest_ally",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -130,7 +169,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wilmot",
-      "text": "Round Start: Bide a Patient Inferno for 2 rounds.",
+      "text": "Round Start: Bide a Patient Inferno for 2 rounds. Every 3rd round, choose what was worth waiting for.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -139,6 +178,58 @@
               "op": "bide",
               "card": "expansion1:patient_inferno",
               "rounds": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "wilmot_wait",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "damage",
+                    "target": "all_enemies",
+                    "amount": 4
+                  }
+                ],
+                [
+                  {
+                    "op": "draw",
+                    "amount": 3
+                  }
+                ],
+                [
+                  {
+                    "op": "bide",
+                    "card": "expansion1:slumbering_golem",
+                    "rounds": 1
+                  }
+                ]
+              ],
+              "labels": "A Storm: Deal 4 to all enemies.\nAn Idea: Draw 3.\nA Friend: Bide a Slumbering Golem for 1 round."
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "wilmot_wait",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

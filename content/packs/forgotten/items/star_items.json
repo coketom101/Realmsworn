@@ -10,9 +10,9 @@
       ],
       "champion": "forgotten:champ_drystan",
       "archetype": "star_signature",
-      "text": "+1|+2, Challenger and Regeneration.",
-      "power": 1,
-      "health": 2,
+      "text": "+2|+3, Challenger and Regeneration.",
+      "power": 2,
+      "health": 3,
       "keywords": [
         "challenger",
         "regeneration"
@@ -27,9 +27,9 @@
       ],
       "champion": "forgotten:champ_emberlyn",
       "archetype": "star_signature",
-      "text": "+1|+2, Tough and Regeneration.",
-      "power": 1,
-      "health": 2,
+      "text": "+2|+3, Tough and Regeneration.",
+      "power": 2,
+      "health": 3,
       "keywords": [
         "tough",
         "regeneration"
@@ -44,9 +44,9 @@
       ],
       "champion": "forgotten:champ_jalena",
       "archetype": "star_signature",
-      "text": "+2|+2, SpellShield and Tough.",
-      "power": 2,
-      "health": 2,
+      "text": "+3|+3, SpellShield and Tough.",
+      "power": 3,
+      "health": 3,
       "keywords": [
         "spellshield",
         "tough"
@@ -61,9 +61,9 @@
       ],
       "champion": "forgotten:champ_jarek",
       "archetype": "star_signature",
-      "text": "+2|+2, Tough and Regeneration.",
-      "power": 2,
-      "health": 2,
+      "text": "+3|+3, Tough and Regeneration.",
+      "power": 3,
+      "health": 3,
       "keywords": [
         "tough",
         "regeneration"
@@ -78,9 +78,9 @@
       ],
       "champion": "forgotten:champ_juleth",
       "archetype": "star_signature",
-      "text": "+1|+3, SpellShield and Tough.",
-      "power": 1,
-      "health": 3,
+      "text": "+2|+4, SpellShield and Tough.",
+      "power": 2,
+      "health": 4,
       "keywords": [
         "spellshield",
         "tough"
@@ -95,9 +95,9 @@
       ],
       "champion": "forgotten:champ_professor",
       "archetype": "star_signature",
-      "text": "+1|+2, SpellShield and Regeneration.",
-      "power": 1,
-      "health": 2,
+      "text": "+2|+3, SpellShield and Regeneration.",
+      "power": 2,
+      "health": 3,
       "keywords": [
         "spellshield",
         "regeneration"
@@ -112,9 +112,9 @@
       ],
       "champion": "forgotten:champ_tad",
       "archetype": "star_signature",
-      "text": "+2|+1, Quick Attack and Fury.",
-      "power": 2,
-      "health": 1,
+      "text": "+3|+2, Quick Attack and Fury.",
+      "power": 3,
+      "health": 2,
       "keywords": [
         "quick_attack",
         "fury"
@@ -129,9 +129,9 @@
       ],
       "champion": "forgotten:champ_tamlin",
       "archetype": "star_signature",
-      "text": "+2|+1, Overwhelm and Regeneration.",
-      "power": 2,
-      "health": 1,
+      "text": "+3|+2, Overwhelm and Regeneration.",
+      "power": 3,
+      "health": 2,
       "keywords": [
         "overwhelm",
         "regeneration"

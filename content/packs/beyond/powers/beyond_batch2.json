@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_seskra",
-      "text": "Game Start: Add 2 hatchings toward my level-up. Round Start: Infest the strongest and the weakest enemy.",
+      "text": "Game Start: Add 3 hatchings toward my level-up. Round Start: Infest the strongest and the weakest enemy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -15,7 +15,7 @@
             {
               "op": "add_counter",
               "counter": "hatchings",
-              "amount": 2
+              "amount": 3
             }
           ]
         },
@@ -54,7 +54,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_seskra",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Spore Lance, or your Spore Lance in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Spore Lance, or your Spore Lance in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -71,7 +71,7 @@
             {
               "op": "create",
               "card": "beyond:spore_lance",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -83,7 +83,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_seskra",
-      "text": "When an infested enemy dies, grant your Alien allies +1|+1.",
+      "text": "When an infested enemy dies, grant your Alien allies +2|+2.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -91,8 +91,8 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent",
               "with_subtype": "alien"
             }
@@ -112,7 +112,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_seskra",
-      "text": "When an infested enemy dies, summon one more Skitterling.",
+      "text": "When an infested enemy dies, summon one more Skitterling. Every 5th hatching, the hive decides.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -128,6 +128,54 @@
               "keyword": "beyond:infest"
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "choose_one",
+              "options": [
+                [
+                  {
+                    "op": "summon",
+                    "card": "beyond:skitterling",
+                    "count": 2
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "all_enemies",
+                    "power": -1,
+                    "health": -1,
+                    "duration": "permanent"
+                  }
+                ],
+                [
+                  {
+                    "op": "buff",
+                    "target": "all_allies",
+                    "power": 2,
+                    "health": 2,
+                    "duration": "permanent",
+                    "with_subtype": "broodling"
+                  }
+                ]
+              ],
+              "labels": "Swarm: Summon 2 Skitterlings.\nSpread: All enemies get -1|-1.\nFeed: Grant your Broodlings +2|+2."
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "hatchings",
+                "every": 5
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -137,7 +185,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_seskra",
-      "text": "Seskra carries Spore Gland (+1|+1, Regeneration). When you summon an Alien ally, Infest the weakest enemy.",
+      "text": "Seskra carries Spore Gland (+2|+2, Regeneration). When you summon an Alien ally, Infest the weakest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -172,7 +220,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_seskra",
-      "text": "Round Start: Deal 1 to every infested enemy and grant your Broodling allies Everywhere +1|+1.",
+      "text": "Round Start: Deal 2 to every infested enemy and grant your Broodling allies Everywhere +2|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -180,14 +228,14 @@
             {
               "op": "damage",
               "target": "all_enemies",
-              "amount": 1,
+              "amount": 2,
               "with_keyword": "beyond:infest"
             },
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent",
               "with_subtype": "broodling",
               "everywhere": true
@@ -202,7 +250,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tomoe",
-      "text": "Game Start: Add 2 won duels toward my level-up. When an ally wins a duel, heal it and grant it +2|+0.",
+      "text": "Game Start: Add 2 won duels toward my level-up. When an ally wins a duel, heal it and grant it +3|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -225,7 +273,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
+              "power": 3,
               "health": 0,
               "duration": "permanent"
             }
@@ -239,7 +287,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tomoe",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Thrown Gauntlet, or your Thrown Gauntlet in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Thrown Gauntlet, or your Thrown Gauntlet in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -256,7 +304,7 @@
             {
               "op": "create",
               "card": "beyond:thrown_gauntlet",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -268,7 +316,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tomoe",
-      "text": "When you summon a Samurai ally, it duels the weakest enemy.",
+      "text": "When you summon a Samurai ally, it duels the weakest enemy. Every 3rd duel won, name the next one: the strongest enemy gets -3|-0 for good.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -296,6 +344,49 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "ally_wins_duel",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "tomoe_name",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_enemy",
+              "power": -3,
+              "health": 0,
+              "duration": "permanent",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "enemies"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "tomoe_name",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -305,7 +396,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tomoe",
-      "text": "Every ally you summon has Duel.",
+      "text": "Every ally you summon has Duel. A lone duellist fights harder: with 3 or fewer allies, it also gets +2|+2.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -317,6 +408,28 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "<=",
+              "right": 3
+            }
+          ]
         }
       ]
     },
@@ -326,7 +439,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tomoe",
-      "text": "Tomoe carries Crane-Feather Blade (+1|+1, Tough). When an ally wins a duel, grant your Samurai allies +1|+0.",
+      "text": "Tomoe carries Crane-Feather Blade (+2|+2, Tough). When an ally wins a duel, grant your Samurai allies +2|+0.",
       "abilities": [
         {
           "trigger": "ally_wins_duel",
@@ -334,7 +447,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent",
               "with_subtype": "samurai"
@@ -349,7 +462,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tomoe",
-      "text": "When an ally wins a duel, grant your champions +1|+1. When your allies have won 10 duels, you win.",
+      "text": "When an ally wins a duel, grant your champions +2|+2. When your allies have won 10 duels, you win.",
       "abilities": [
         {
           "trigger": "ally_wins_duel",
@@ -357,8 +470,8 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -387,7 +500,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_rin",
-      "text": "Game Start: Add 2 promotions toward my level-up. Round Start: Grant your strongest and weakest other allies Promote, and Elusive this round.",
+      "text": "Game Start: Add 2 promotions toward my level-up. Round Start: Grant your strongest and weakest other allies Promote, and Elusive this round. When an ally strikes the enemy Nexus, the king moves up: your champions get +1|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -427,6 +540,18 @@
               "duration": "round"
             }
           ]
+        },
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "ally_champions",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -436,7 +561,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_rin",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Knight's Leap, or your Knight's Leap in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Knight's Leap, or your Knight's Leap in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -453,7 +578,7 @@
             {
               "op": "create",
               "card": "beyond:knights_leap",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -465,7 +590,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_rin",
-      "text": "When an ally strikes the enemy Nexus, grant your weakest ally Promote.",
+      "text": "When an ally strikes the enemy Nexus, grant your weakest ally Promote. Every 4th promotion crowns a queen: your strongest ally gets +3|+3.",
       "abilities": [
         {
           "trigger": "ally_strikes_nexus",
@@ -477,6 +602,29 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 3,
+              "health": 3,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "promotions",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -486,7 +634,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_rin",
-      "text": "When an ally strikes the enemy Nexus, it gets Promote again.",
+      "text": "When an ally strikes the enemy Nexus, it gets Promote again. It also takes a pawn: deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "ally_strikes_nexus",
@@ -498,6 +646,26 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -507,7 +675,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_rin",
-      "text": "Rin carries Chess Club Pin (+1|+1, SpellShield). Your Student allies have Promote.",
+      "text": "Rin carries Chess Club Pin (+2|+2, SpellShield). Your Student allies have Promote.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -529,7 +697,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_rin",
-      "text": "When an ally strikes the enemy Nexus, deal 1 more to it. When your units have promoted 8 times, you win.",
+      "text": "When an ally strikes the enemy Nexus, deal 2 more to it. When your units have promoted 8 times, you win.",
       "abilities": [
         {
           "trigger": "ally_strikes_nexus",
@@ -537,7 +705,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 1
+              "amount": 2
             }
           ]
         },

@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_mudge",
-      "text": "Game Start: Shuffle 2 Dollops into your deck. When one goes in: Grant your weakest ally +1|+1.",
+      "text": "Game Start: Shuffle 2 Dollops into your deck. When one goes in: Grant your weakest ally +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -31,8 +31,8 @@
             {
               "op": "buff",
               "target": "weakest_ally",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -51,7 +51,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_mudge",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Something in the Boots, or your Something in the Boots in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Something in the Boots, or your Something in the Boots in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -68,7 +68,7 @@
             {
               "op": "create",
               "card": "expansion1:something_in_the_boots",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -80,7 +80,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_mudge",
-      "text": "When you draw a Dollop: Draw 1 and shuffle another into your deck.",
+      "text": "When you draw a Dollop: Draw 1 and shuffle another into your deck. Every 5th Dollop drawn sticks: your strongest ally gets +3|+3.",
       "abilities": [
         {
           "trigger": "card_drawn",
@@ -107,6 +107,45 @@
               "card": "expansion1:dollop"
             }
           ]
+        },
+        {
+          "trigger": "card_drawn",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "mudge_sticks",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "expansion1:dollop"
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 3,
+              "health": 3,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "mudge_sticks",
+                "every": 5
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -116,7 +155,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_mudge",
-      "text": "Round Start: If 5 or more Dollops are in your deck, give all enemies -2|-0 and stun the weakest.",
+      "text": "Round Start: If 5 or more Dollops are in your deck, give all enemies -2|-0 and stun the weakest. With 10 or more, they sink to the knees: they can't block this round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -153,6 +192,32 @@
               ]
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_enemies",
+              "keyword": "cant_block",
+              "duration": "round"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "dollops",
+              "value": 10
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -162,7 +227,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_mudge",
-      "text": "Mudge carries A Boot, Slightly Digested (+1|+3, Regeneration). When a Dollop goes into your deck: Grant your champions +2|+1.",
+      "text": "Mudge carries A Boot, Slightly Digested (+2|+4, Regeneration). When a Dollop goes into your deck: Grant your champions +3|+2.",
       "abilities": [
         {
           "trigger": "card_shuffled_in",
@@ -170,8 +235,8 @@
             {
               "op": "buff",
               "target": "ally_champions",
-              "power": 2,
-              "health": 1,
+              "power": 3,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -190,7 +255,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_mudge",
-      "text": "Round End: Deal damage to all enemies equal to half the Dollops in your deck.",
+      "text": "Round End: Deal damage to all enemies equal to half the Dollops in your deck. What it swallows, it keeps: when an enemy dies, shuffle a Dollop into your deck.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -206,6 +271,16 @@
                   2
                 ]
               }
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:dollop",
+              "count": 1
             }
           ]
         }

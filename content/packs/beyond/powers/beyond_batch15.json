@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_aisling",
-      "text": "Game Start: Add 2 Wails toward my level-up. Round Start: Your weakest ally gets Wail, and so does one ally at random.",
+      "text": "Game Start: Add 2 Wails toward my level-up. Round Start: Your weakest ally gets Wail, and so does one ally at random. When an ally with Wail dies, the living listen: your weakest ally gets +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -35,6 +35,24 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "beyond:wail"
+            }
+          ]
         }
       ]
     },
@@ -44,7 +62,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_aisling",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Final Lament, or your Final Lament in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Final Lament, or your Final Lament in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -61,7 +79,7 @@
             {
               "op": "create",
               "card": "beyond:final_lament",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -73,7 +91,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_aisling",
-      "text": "Round End: Heal your Nexus 1 for each ally that has died (up to 4).",
+      "text": "Round End: Heal your Nexus 1 for each ally that has died (up to 4). Every 4th mourner joins the choir: Stun the strongest enemy and grant all allies +1|+1.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -101,6 +119,43 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "aisling_choir",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "aisling_choir",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -110,7 +165,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_aisling",
-      "text": "Wail hits twice: when an ally with Wail dies, deal 1 more to all enemies.",
+      "text": "Wail hits twice: when an ally with Wail dies, deal 2 more to all enemies.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -118,7 +173,7 @@
             {
               "op": "damage",
               "target": "all_enemies",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -136,7 +191,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_aisling",
-      "text": "Aisling carries Mourning Veil (+1|+1, Elusive). Your Phantom allies have Wail.",
+      "text": "Aisling carries Mourning Veil (+2|+2, Elusive). Your Phantom allies have Wail.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -158,7 +213,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_aisling",
-      "text": "When an ally with Wail dies, deal 2 to the enemy Nexus and give all enemies -1|-0 for good.",
+      "text": "When an ally with Wail dies, deal 3 to the enemy Nexus and give all enemies -1|-0 for good.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -166,7 +221,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 2
+              "amount": 3
             },
             {
               "op": "buff",
@@ -191,7 +246,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_lucan",
-      "text": "Game Start: Add 2 Silences toward my level-up. Round Start: Silence the weakest enemy and give it -1|-0.",
+      "text": "Game Start: Add 2 Silences toward my level-up. Round Start: Silence the weakest enemy and give it -1|-0. If your Nexus is full, the prayer turns to steel: your weakest ally gets +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -233,6 +288,30 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "weakest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "nexus": "own"
+              },
+              "op": ">=",
+              "right": {
+                "nexus_max": "own"
+              }
+            }
+          ]
         }
       ]
     },
@@ -242,7 +321,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_lucan",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Holy Water, or your Holy Water in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Holy Water, or your Holy Water in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -259,7 +338,7 @@
             {
               "op": "create",
               "card": "beyond:holy_water",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -271,7 +350,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_lucan",
-      "text": "When you summon a Hunter ally, heal your allies 2 and grant it +1|+1.",
+      "text": "When you summon a Hunter ally, heal your allies 3 and grant it +2|+2.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -279,13 +358,13 @@
             {
               "op": "heal",
               "target": "all_allies",
-              "amount": 2
+              "amount": 3
             },
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 2,
+              "health": 2,
               "duration": "permanent"
             }
           ],
@@ -307,7 +386,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_lucan",
-      "text": "When you summon a Hunter ally, Silence the weakest enemy.",
+      "text": "When you summon a Hunter ally, Silence the weakest enemy. Every 4th one Silenced, light the lamps: heal your Nexus 4 and grant all allies Tough.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -336,6 +415,33 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "tough",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "sanctified",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -345,7 +451,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_lucan",
-      "text": "Lucan carries Silver Censer (+1|+1, Lifesteal). Your Hunter allies have Challenger.",
+      "text": "Lucan carries Silver Censer (+2|+2, Lifesteal). Your Hunter allies have Challenger.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -367,7 +473,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_lucan",
-      "text": "Round Start: Silence the strongest enemy and deal 2 to it.",
+      "text": "Round Start: Silence the strongest enemy and deal 3 to it.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -379,7 +485,7 @@
             {
               "op": "damage",
               "target": "strongest_enemy",
-              "amount": 2
+              "amount": 3
             },
             {
               "op": "add_counter",
@@ -406,7 +512,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nell",
-      "text": "Game Start: Add 3 feasts toward my level-up. Round Start: Grant your weakest ally Carrion and +1|+0.",
+      "text": "Game Start: Add 4 feasts toward my level-up. Round Start: Grant your weakest ally Carrion and +2|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -414,7 +520,7 @@
             {
               "op": "add_counter",
               "counter": "feasts",
-              "amount": 3
+              "amount": 4
             }
           ]
         },
@@ -430,7 +536,7 @@
             {
               "op": "buff",
               "target": "weakest_ally",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -444,7 +550,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nell",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Peck, or your Peck in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Peck, or your Peck in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -461,7 +567,7 @@
             {
               "op": "create",
               "card": "beyond:peck_the_eyes",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -473,7 +579,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nell",
-      "text": "Round Start: Your allies with Carrion get Elusive this round.",
+      "text": "Round Start: Your allies with Carrion get Elusive this round. Every 5th feast, the flock turns black: they get +1|+1 and you draw 1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -486,6 +592,34 @@
               "with_keyword": "beyond:carrion"
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "beyond:carrion"
+            },
+            {
+              "op": "draw",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "feasts",
+                "every": 5
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -495,7 +629,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nell",
-      "text": "When an enemy dies, your allies with Carrion get +0|+1 too.",
+      "text": "When an enemy dies, your allies with Carrion get +0|+2 too.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -504,7 +638,7 @@
               "op": "buff",
               "target": "all_allies",
               "power": 0,
-              "health": 1,
+              "health": 2,
               "duration": "permanent",
               "with_keyword": "beyond:carrion"
             }
@@ -518,7 +652,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nell",
-      "text": "Nell carries Crow Feather Cloak (+1|+1, Quick Attack). Your Beast allies have Carrion.",
+      "text": "Nell carries Crow Feather Cloak (+2|+2, Quick Attack). Your Beast allies have Carrion.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -540,7 +674,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nell",
-      "text": "When an enemy dies, deal 1 to the weakest enemy and the enemy Nexus.",
+      "text": "When an enemy dies, deal 2 to the weakest enemy and the enemy Nexus.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -548,12 +682,12 @@
             {
               "op": "damage",
               "target": "weakest_enemy",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -565,7 +699,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_grimwald",
-      "text": "Game Start: Add 2 Vigil blocks toward my level-up. When an ally blocks, grant it +2|+0 this round. A blocker with Vigil also gets +0|+2 for good.",
+      "text": "Game Start: Add 2 Vigil blocks toward my level-up. When an ally blocks, grant it +3|+0 this round. A blocker with Vigil also gets +0|+3 for good.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -583,7 +717,7 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
+              "power": 3,
               "health": 0,
               "duration": "round"
             }
@@ -596,7 +730,7 @@
               "op": "buff",
               "target": "event_unit",
               "power": 0,
-              "health": 2,
+              "health": 3,
               "duration": "permanent"
             }
           ],
@@ -615,7 +749,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_grimwald",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Stone Imp, or grant your Stone Imp on the board +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Stone Imp, or grant your Stone Imp on the board +2|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -632,8 +766,8 @@
             {
               "op": "summon",
               "card": "beyond:stone_imp",
-              "improve_power": 1,
-              "improve_health": 1
+              "improve_power": 2,
+              "improve_health": 2
             }
           ]
         }
@@ -645,7 +779,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_grimwald",
-      "text": "Round Start: If you don't have the attack token, grant your allies +0|+2 this round and your allies with Vigil Everywhere +1|+0 for good.",
+      "text": "Round Start: If you don't have the attack token, grant your allies +0|+3 this round and your allies with Vigil Everywhere +2|+0 for good.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -654,13 +788,13 @@
               "op": "buff",
               "target": "all_allies",
               "power": 0,
-              "health": 2,
+              "health": 3,
               "duration": "round"
             },
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent",
               "with_keyword": "beyond:vigil",
@@ -686,7 +820,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_grimwald",
-      "text": "Every ally you summon has Vigil.",
+      "text": "Every ally you summon has Vigil. Every 4th block, a gargoyle opens its eyes: summon a Stone Imp.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -698,6 +832,36 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "ally_blocks",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "grimwald_eyes",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:stone_imp"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "grimwald_eyes",
+                "every": 4
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -707,7 +871,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_grimwald",
-      "text": "Grimwald carries Watchman's Lantern (+0|+3, Tough). When an ally blocks, deal 1 to the enemy Nexus.",
+      "text": "Grimwald carries Watchman's Lantern (+1|+4, Tough). When an ally blocks, deal 2 to the enemy Nexus.",
       "abilities": [
         {
           "trigger": "ally_blocks",
@@ -715,7 +879,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 1
+              "amount": 2
             }
           ]
         }
@@ -727,7 +891,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_grimwald",
-      "text": "Round End: Deal 1 to all enemies for each time an ally blocked this round.",
+      "text": "Round End: Deal 1 to all enemies for each time an ally blocked this round. If nobody attacked, the statues grow instead: grant all allies +1|+2.",
       "abilities": [
         {
           "trigger": "ally_blocks",
@@ -760,6 +924,28 @@
                   -1
                 ]
               }
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter": "watch_round"
+              },
+              "op": "==",
+              "right": 0
             }
           ]
         }

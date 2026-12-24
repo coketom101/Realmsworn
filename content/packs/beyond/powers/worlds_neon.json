@@ -7,7 +7,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_juno",
-   "text": "Game Start: Add 2 Hacks toward my level-up. Round Start: Hack the weakest and the strongest enemy.",
+   "text": "Game Start: Add 3 Hacks toward my level-up. Round Start: Hack the weakest and the strongest enemy.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -15,7 +15,7 @@
       {
        "op": "add_counter",
        "counter": "hacks",
-       "amount": 2
+       "amount": 3
       }
      ]
     },
@@ -76,7 +76,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_juno",
-   "text": "Game Start: Gain 1 mana gem. Round Start: Create a Zero-Day, or your Zero-Day in hand costs 1 less.",
+   "text": "Game Start: Gain 1 mana gem. Round Start: Create a Zero-Day, or your Zero-Day in hand costs 2 less.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -93,7 +93,7 @@
       {
        "op": "create",
        "card": "beyond:zero_day",
-       "improve_cost": -1
+       "improve_cost": -2
       }
      ]
     }
@@ -105,7 +105,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_juno",
-   "text": "When you summon an ally, Hack the weakest enemy.",
+   "text": "When you summon an ally, Hack the weakest enemy. Every 5th Hack opens a door.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -138,6 +138,47 @@
        "right": 1
       }
      ]
+    },
+    {
+     "trigger": "counter_added",
+     "effects": [
+      {
+       "op": "choose_one",
+       "options": [
+        [
+         {
+          "op": "drain",
+          "target": "enemy_nexus",
+          "amount": 4
+         }
+        ],
+        [
+         {
+          "op": "stun",
+          "target": "all_enemies"
+         }
+        ],
+        [
+         {
+          "op": "draw",
+          "amount": 2
+         }
+        ]
+       ],
+       "labels": "Drain: Drain 4 from the enemy Nexus.\nCrash: Stun all enemies.\nLeak: Draw 2."
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter_steps": "hacks",
+        "every": 5
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
     }
    ]
   },
@@ -147,7 +188,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_juno",
-   "text": "When an ally with Backdoor attacks, Hack the weakest enemy too.",
+   "text": "When an ally with Backdoor attacks, Hack the weakest enemy too. It slips through the gap: +1|+1.",
    "abilities": [
     {
      "trigger": "ally_attacks",
@@ -184,6 +225,24 @@
        "right": 1
       }
      ]
+    },
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:backdoor"
+      }
+     ]
     }
    ]
   },
@@ -193,7 +252,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_juno",
-   "text": "Juno carries Ghost Deck (+2|+0, Quick Attack). Your Netrunner allies have Backdoor.",
+   "text": "Juno carries Ghost Deck (+3|+1, Quick Attack). Your Netrunner allies have Backdoor.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -215,7 +274,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_juno",
-   "text": "Round Start: If you've Hacked 10 or more times, Hack all enemies.",
+   "text": "Round Start: If you've Hacked 8 or more times, Hack all enemies.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -244,7 +303,7 @@
       {
        "type": "counter_at_least",
        "counter": "hacks",
-       "value": 10
+       "value": 8
       },
       {
        "type": "compare",
@@ -264,7 +323,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_brakka",
-   "text": "Game Start: Add 2 Overclocks toward my level-up. Round Start: Overclock your weakest ally, then one more ally at random.",
+   "text": "Game Start: Add 3 Overclocks toward my level-up. Round Start: Overclock your weakest ally, then one more ally at random.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -272,7 +331,7 @@
       {
        "op": "add_counter",
        "counter": "overclocks",
-       "amount": 2
+       "amount": 3
       }
      ]
     },
@@ -311,7 +370,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_brakka",
-   "text": "Game Start: Gain 1 mana gem. Round Start: Create a Coolant Shot, or your Coolant Shot in hand costs 1 less.",
+   "text": "Game Start: Gain 1 mana gem. Round Start: Create a Coolant Shot, or your Coolant Shot in hand costs 2 less.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -328,7 +387,7 @@
       {
        "op": "create",
        "card": "beyond:coolant_shot",
-       "improve_cost": -1
+       "improve_cost": -2
       }
      ]
     }
@@ -340,7 +399,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_brakka",
-   "text": "When an ally with Overclock attacks, it vents steam: deal 1 to the strongest enemy and grant it +1|+0 for good.",
+   "text": "When an ally with Overclock attacks, it vents steam: deal 2 to the strongest enemy and grant it +2|+0 for good.",
    "abilities": [
     {
      "trigger": "ally_attacks",
@@ -348,7 +407,7 @@
       {
        "op": "buff",
        "target": "event_unit",
-       "power": 1,
+       "power": 2,
        "health": 0,
        "duration": "permanent"
       }
@@ -366,7 +425,7 @@
       {
        "op": "damage",
        "target": "strongest_enemy",
-       "amount": 1
+       "amount": 2
       }
      ],
      "conditions": [
@@ -392,7 +451,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_brakka",
-   "text": "When an ally with Overclock attacks, grant it Quick Attack this round.",
+   "text": "When an ally with Overclock attacks, grant it Quick Attack this round. Every 5th Overclock blows a fuse: deal 3 to all enemies.",
    "abilities": [
     {
      "trigger": "ally_attacks",
@@ -410,6 +469,27 @@
        "keyword": "beyond:overclock"
       }
      ]
+    },
+    {
+     "trigger": "counter_added",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 3
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter_steps": "overclocks",
+        "every": 5
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
     }
    ]
   },
@@ -419,7 +499,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_brakka",
-   "text": "Brakka carries Piston Fist (+2|+0, Regeneration). Your Cyborg allies have Overclock.",
+   "text": "Brakka carries Piston Fist (+3|+1, Regeneration). Your Cyborg allies have Overclock.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -441,7 +521,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_brakka",
-   "text": "When an ally survives damage, deal 1 to the enemy Nexus and grant it +1|+0.",
+   "text": "When an ally survives damage, deal 2 to the enemy Nexus and grant it +2|+0.",
    "abilities": [
     {
      "trigger": "ally_survives_damage",
@@ -449,12 +529,12 @@
       {
        "op": "damage",
        "target": "enemy_nexus",
-       "amount": 1
+       "amount": 2
       },
       {
        "op": "buff",
        "target": "event_unit",
-       "power": 1,
+       "power": 2,
        "health": 0,
        "duration": "permanent"
       }
@@ -468,7 +548,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_nyx",
-   "text": "Game Start: Add 2 Syncs toward my level-up. Round Start: Grant your strongest ally +1|+1 and your allies with Sync Everywhere +1|+0.",
+   "text": "Game Start: Add 3 Syncs toward my level-up. Round Start: Grant your strongest ally +2|+2 and your allies with Sync Everywhere +2|+0.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -476,7 +556,7 @@
       {
        "op": "add_counter",
        "counter": "syncs",
-       "amount": 2
+       "amount": 3
       }
      ]
     },
@@ -486,14 +566,14 @@
       {
        "op": "buff",
        "target": "strongest_ally",
-       "power": 1,
-       "health": 1,
+       "power": 2,
+       "health": 2,
        "duration": "permanent"
       },
       {
        "op": "buff",
        "target": "all_allies",
-       "power": 1,
+       "power": 2,
        "health": 0,
        "duration": "permanent",
        "with_keyword": "beyond:sync",
@@ -519,7 +599,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_nyx",
-   "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Sync Node, or grant your Sync Node on the board +1|+1.",
+   "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Sync Node, or grant your Sync Node on the board +2|+2.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -536,8 +616,8 @@
       {
        "op": "summon",
        "card": "beyond:sync_node",
-       "improve_power": 1,
-       "improve_health": 1
+       "improve_power": 2,
+       "improve_health": 2
       }
      ]
     }
@@ -549,7 +629,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_nyx",
-   "text": "When you summon an ally with Sync, draw 1 (once a round).",
+   "text": "When you summon an ally with Sync, draw 1 (once a round). Every 5th Sync, the reflection thinks for itself: summon a Sync Node.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -571,6 +651,26 @@
      "restriction": {
       "per_round": 1
      }
+    },
+    {
+     "trigger": "counter_added",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:sync_node"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter_steps": "syncs",
+        "every": 5
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
     }
    ]
   },
@@ -580,7 +680,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_nyx",
-   "text": "When you summon an ally with Sync, it Syncs at once.",
+   "text": "When you summon an ally with Sync, it Syncs at once. The net hardens: all allies with Sync get +0|+1.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -602,6 +702,25 @@
        "keyword": "beyond:sync"
       }
      ]
+    },
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 0,
+       "health": 1,
+       "duration": "permanent",
+       "with_keyword": "beyond:sync"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:sync"
+      }
+     ]
     }
    ]
   },
@@ -611,7 +730,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_nyx",
-   "text": "Nyx-7 carries Core Shard (+1|+1, SpellShield). Your Synth allies have Sync.",
+   "text": "Nyx-7 carries Core Shard (+2|+2, SpellShield). Your Synth allies have Sync.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -633,7 +752,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_nyx",
-   "text": "Round End: All your allies Sync, with or without Sync.",
+   "text": "Round End: All your allies Sync, with or without Sync. With 12 Syncs, the mind reaches theirs: enemies get -1|-1.",
    "abilities": [
     {
      "trigger": "round_end",
@@ -648,6 +767,33 @@
        "amount": 1
       }
      ]
+    },
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_enemies",
+       "power": -1,
+       "health": -1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "counter_at_least",
+       "counter": "syncs",
+       "value": 12
+      },
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
     }
    ]
   },
@@ -657,7 +803,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_ines",
-   "text": "Game Start: Add 2 Installs toward my level-up. Round Start: Upgrade the costliest unit in your hand with +2|+2.",
+   "text": "Game Start: Add 3 Installs toward my level-up. Round Start: Upgrade the costliest unit in your hand with +3|+3.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -665,7 +811,7 @@
       {
        "op": "add_counter",
        "counter": "installs",
-       "amount": 2
+       "amount": 3
       }
      ]
     },
@@ -675,8 +821,8 @@
       {
        "op": "buff_hand",
        "cards": "costliest_hand_unit",
-       "power": 2,
-       "health": 2
+       "power": 3,
+       "health": 3
       }
      ]
     }
@@ -688,7 +834,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_ines",
-   "text": "Game Start: Gain 1 mana gem and Install.",
+   "text": "Game Start: Gain 1 mana gem and Install. Round Start: The costliest unit in your hand gets +1|+1.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -736,6 +882,17 @@
        "amount": 1
       }
      ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff_hand",
+       "cards": "costliest_hand_unit",
+       "power": 1,
+       "health": 1
+      }
+     ]
     }
    ]
   },
@@ -745,7 +902,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_ines",
-   "text": "Round End: Heal your Cyborg allies fully.",
+   "text": "Round End: Heal your Cyborg allies fully. Every 3rd round, operate.",
    "abilities": [
     {
      "trigger": "round_end",
@@ -757,6 +914,70 @@
        "with_subtype": "cyborg"
       }
      ]
+    },
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "ines_operate",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "counter_added",
+     "effects": [
+      {
+       "op": "choose_one",
+       "options": [
+        [
+         {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "quick_attack",
+          "duration": "permanent",
+          "with_subtype": "cyborg"
+         }
+        ],
+        [
+         {
+          "op": "grant_keyword",
+          "target": "all_allies",
+          "keyword": "tough",
+          "duration": "permanent",
+          "with_subtype": "cyborg"
+         },
+         {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 0,
+          "health": 2,
+          "duration": "permanent",
+          "with_subtype": "cyborg"
+         }
+        ],
+        [
+         {
+          "op": "refill_mana",
+          "amount": 3
+         }
+        ]
+       ],
+       "labels": "Reflex: Your Cyborgs get Quick Attack.\nPlating: Your Cyborgs get Tough and +0|+2.\nAdrenaline: Refill 3 mana."
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter_steps": "ines_operate",
+        "every": 3
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
     }
    ]
   },
@@ -766,7 +987,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_ines",
-   "text": "When you play a unit that costs 4 or more, Install.",
+   "text": "When you play a unit that costs 4 or more, Install. The patient walks out smiling: that unit gets +1|+1.",
    "abilities": [
     {
      "trigger": "card_played",
@@ -824,6 +1045,29 @@
        "right": 4
       }
      ]
+    },
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "stat": "cost",
+        "of": "event_unit"
+       },
+       "op": ">=",
+       "right": 4
+      }
+     ]
     }
    ]
   },
@@ -833,7 +1077,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_ines",
-   "text": "Ines carries Surgeon's Loupe (+0|+2, Regeneration). Your Cyborg allies have Regeneration.",
+   "text": "Ines carries Surgeon's Loupe (+1|+3, Regeneration). Your Cyborg allies have Regeneration.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -855,7 +1099,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_ines",
-   "text": "Round Start: The units in your hand all get the same random Cyberware.",
+   "text": "Round Start: The units in your hand all get the same random Cyberware. With 8 Installs, they come off the table at once: the costliest costs 2 less.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -899,6 +1143,23 @@
        "amount": 1
       }
      ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "reduce_cost",
+       "cards": "costliest_hand_card",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "counter_at_least",
+       "counter": "installs",
+       "value": 8
+      }
+     ]
     }
    ]
   },
@@ -908,7 +1169,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_halden",
-   "text": "Game Start: Add 2 upgrades toward my level-up. Round Start: Grant your allies with Patch +1|+1 this round.",
+   "text": "Game Start: Add 3 upgrades toward my level-up. Round Start: Grant your allies with Patch +2|+2 this round.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -916,7 +1177,7 @@
       {
        "op": "add_counter",
        "counter": "patches",
-       "amount": 2
+       "amount": 3
       }
      ]
     },
@@ -926,8 +1187,8 @@
       {
        "op": "buff",
        "target": "all_allies",
-       "power": 1,
-       "health": 1,
+       "power": 2,
+       "health": 2,
        "duration": "round",
        "with_keyword": "beyond:patch"
       }
@@ -941,7 +1202,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_halden",
-   "text": "Game Start: Gain 1 mana gem. Round Start: Create a Beta Test, or your Beta Test in hand costs 1 less.",
+   "text": "Game Start: Gain 1 mana gem. Round Start: Create a Beta Test, or your Beta Test in hand costs 2 less.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -958,7 +1219,7 @@
       {
        "op": "create",
        "card": "beyond:beta_test",
-       "improve_cost": -1
+       "improve_cost": -2
       }
      ]
     }
@@ -970,7 +1231,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_halden",
-   "text": "Round End: Your allies with Patch heal fully and get +1|+1 Everywhere for the next model.",
+   "text": "Round End: Your allies with Patch heal fully and get +2|+2 Everywhere for the next model.",
    "abilities": [
     {
      "trigger": "round_end",
@@ -984,8 +1245,8 @@
       {
        "op": "buff",
        "target": "all_allies",
-       "power": 1,
-       "health": 1,
+       "power": 2,
+       "health": 2,
        "duration": "permanent",
        "with_keyword": "beyond:patch",
        "everywhere": true
@@ -1000,7 +1261,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_halden",
-   "text": "When an ally with Patch dies, draw 1 (once a round).",
+   "text": "When an ally with Patch dies, draw 1 (once a round). Every 3rd return, ship the fix: your allies with Patch get +2|+2.",
    "abilities": [
     {
      "trigger": "ally_dies",
@@ -1019,6 +1280,46 @@
      "restriction": {
       "per_round": 1
      }
+    },
+    {
+     "trigger": "ally_dies",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "halden_fix",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_unit_has_keyword",
+       "keyword": "beyond:patch"
+      }
+     ]
+    },
+    {
+     "trigger": "counter_added",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent",
+       "with_keyword": "beyond:patch"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter_steps": "halden_fix",
+        "every": 3
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
     }
    ]
   },
@@ -1028,7 +1329,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_halden",
-   "text": "Halden carries Platinum Pen (+1|+2, Tough). Your Construct allies have Tough.",
+   "text": "Halden carries Platinum Pen (+2|+3, Tough). Your Construct allies have Tough.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -1050,7 +1351,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_halden",
-   "text": "Round Start: If you have 4 or more allies, give the weakest enemy follower Patch and steal it.",
+   "text": "Round Start: If you have 3 or more allies, give the weakest enemy follower Patch and steal it.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -1073,7 +1374,7 @@
         "count": "allies"
        },
        "op": ">=",
-       "right": 4
+       "right": 3
       },
       {
        "type": "compare",
@@ -1093,7 +1394,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_ozzie",
-   "text": "Game Start: Add 2 Drones toward my level-up. Round Start: Grant your Drones +1|+1 this round.",
+   "text": "Game Start: Add 3 Drones toward my level-up. Round Start: Grant your Drones +2|+2 this round.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1101,7 +1402,7 @@
       {
        "op": "add_counter",
        "counter": "drones",
-       "amount": 2
+       "amount": 3
       }
      ]
     },
@@ -1111,8 +1412,8 @@
       {
        "op": "buff",
        "target": "all_allies",
-       "power": 1,
-       "health": 1,
+       "power": 2,
+       "health": 2,
        "duration": "round",
        "with_subtype": "drone"
       }
@@ -1126,7 +1427,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_ozzie",
-   "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Buzzer Drone, or grant your Buzzer Drone on the board +1|+1.",
+   "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Buzzer Drone, or grant your Buzzer Drone on the board +2|+2.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1143,8 +1444,8 @@
       {
        "op": "summon",
        "card": "beyond:buzzer_drone",
-       "improve_power": 1,
-       "improve_health": 1
+       "improve_power": 2,
+       "improve_health": 2
       }
      ]
     }
@@ -1156,7 +1457,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_ozzie",
-   "text": "Round End: Summon a Scout Drone.",
+   "text": "Round End: Summon a Scout Drone. Every 5th Drone, give the order.",
    "abilities": [
     {
      "trigger": "round_end",
@@ -1164,6 +1465,53 @@
       {
        "op": "summon",
        "card": "beyond:scout_drone"
+      }
+     ]
+    },
+    {
+     "trigger": "counter_added",
+     "effects": [
+      {
+       "op": "choose_one",
+       "options": [
+        [
+         {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 2,
+          "health": 1,
+          "duration": "permanent",
+          "with_subtype": "drone"
+         }
+        ],
+        [
+         {
+          "op": "grant_keyword",
+          "target": "all_enemies",
+          "keyword": "cant_block",
+          "duration": "round"
+         }
+        ],
+        [
+         {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 2
+         }
+        ]
+       ],
+       "labels": "Swarm: Your Drones get +2|+1.\nJam: Enemies can't block this round.\nStrafe: Deal 2 to all enemies."
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter_steps": "drones",
+        "every": 5
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }
@@ -1175,7 +1523,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_ozzie",
-   "text": "When a Drone ally dies, grant your other Drones +1|+0.",
+   "text": "When a Drone ally dies, grant your other Drones +2|+0.",
    "abilities": [
     {
      "trigger": "ally_dies",
@@ -1183,7 +1531,7 @@
       {
        "op": "buff",
        "target": "all_allies",
-       "power": 1,
+       "power": 2,
        "health": 0,
        "duration": "permanent",
        "with_subtype": "drone"
@@ -1204,7 +1552,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_ozzie",
-   "text": "Ozzie carries Pilot's Visor (+1|+1, Quick Attack). Your Drone allies have Uplink.",
+   "text": "Ozzie carries Pilot's Visor (+2|+2, Quick Attack). Your Drone allies have Uplink.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -1226,7 +1574,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_ozzie",
-   "text": "When you summon a Drone, deal 1 to the enemy Nexus for each Drone you have and grant your Drones +1|+0.",
+   "text": "When you summon a Drone, deal 1 to the enemy Nexus for each Drone you have and grant your Drones +2|+0.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -1241,7 +1589,7 @@
       {
        "op": "buff",
        "target": "all_allies",
-       "power": 1,
+       "power": 2,
        "health": 0,
        "duration": "permanent",
        "with_subtype": "drone"
@@ -1262,7 +1610,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_kaz",
-   "text": "Game Start: Add 2 Getaways toward my level-up. Round Start: Your weakest ally slips away (Elusive this round), and so does one random ally.",
+   "text": "Game Start: Add 2 Getaways toward my level-up. Round Start: Your weakest ally slips away (Elusive this round), and so does one random ally. When an ally strikes the enemy Nexus, shift up: it gets +1|+1.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1300,6 +1648,18 @@
        "right": 1
       }
      ]
+    },
+    {
+     "trigger": "ally_strikes_nexus",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
     }
    ]
   },
@@ -1309,7 +1669,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_kaz",
-   "text": "Game Start: Gain 1 mana gem. Round Start: Create a Nitro Boost, or your Nitro Boost in hand costs 1 less.",
+   "text": "Game Start: Gain 1 mana gem. Round Start: Create a Nitro Boost, or your Nitro Boost in hand costs 2 less.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1326,7 +1686,7 @@
       {
        "op": "create",
        "card": "beyond:nitro_boost",
-       "improve_cost": -1
+       "improve_cost": -2
       }
      ]
     }
@@ -1338,7 +1698,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_kaz",
-   "text": "When an ally with Getaway strikes the enemy Nexus, refill 1 mana.",
+   "text": "When an ally with Getaway strikes the enemy Nexus, refill 1 mana. Every 3rd Getaway pays out: draw 1 and gain 1 adventure gold.",
    "abilities": [
     {
      "trigger": "ally_strikes_nexus",
@@ -1354,6 +1714,30 @@
        "keyword": "beyond:getaway"
       }
      ]
+    },
+    {
+     "trigger": "counter_added",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      },
+      {
+       "op": "gain_gold",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter_steps": "getaways",
+        "every": 3
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
     }
    ]
   },
@@ -1363,7 +1747,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_kaz",
-   "text": "When an ally with Getaway strikes the enemy Nexus, deal 1 more to the enemy Nexus.",
+   "text": "When an ally with Getaway strikes the enemy Nexus, deal 2 more to the enemy Nexus.",
    "abilities": [
     {
      "trigger": "ally_strikes_nexus",
@@ -1371,7 +1755,7 @@
       {
        "op": "damage",
        "target": "enemy_nexus",
-       "amount": 1
+       "amount": 2
       }
      ],
      "conditions": [
@@ -1389,7 +1773,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_kaz",
-   "text": "Kaz carries Lucky Dice (+1|+0, Quick Attack). When you play a unit that costs 2 or less, grant it +1|+0 this round.",
+   "text": "Kaz carries Lucky Dice (+2|+1, Quick Attack). When you play a unit that costs 2 or less, grant it +2|+0 this round.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -1397,7 +1781,7 @@
       {
        "op": "buff",
        "target": "event_unit",
-       "power": 1,
+       "power": 2,
        "health": 0,
        "duration": "round"
       }
@@ -1422,7 +1806,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_kaz",
-   "text": "When an ally strikes the enemy Nexus, Rally (once a round).",
+   "text": "When an ally strikes the enemy Nexus, Rally (once a round). Every 6th hit, the whole street watches: grant all allies +2|+2.",
    "abilities": [
     {
      "trigger": "ally_strikes_nexus",
@@ -1434,6 +1818,39 @@
      "restriction": {
       "per_round": 1
      }
+    },
+    {
+     "trigger": "ally_strikes_nexus",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "kaz_street",
+       "amount": 1
+      }
+     ]
+    },
+    {
+     "trigger": "counter_added",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter_steps": "kaz_street",
+        "every": 6
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
     }
    ]
   },
@@ -1443,7 +1860,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_lumen",
-   "text": "Game Start: Add 2 Hype payouts toward my level-up. Round Start: Give your allies with Hype Everywhere 2 Hype.",
+   "text": "Game Start: Add 2 Hype payouts toward my level-up. Round Start: Give your allies with Hype Everywhere 2 Hype. When Hype pays out, the lights warm you: heal your Nexus 2.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1467,6 +1884,27 @@
        "everywhere": true
       }
      ]
+    },
+    {
+     "trigger": "counter_added",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter_steps": "shows",
+        "every": 1
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
     }
    ]
   },
@@ -1476,7 +1914,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_lumen",
-   "text": "Game Start: Gain 1 mana gem. Round Start: Create an Encore!, or your Encore! in hand costs 1 less.",
+   "text": "Game Start: Gain 1 mana gem. Round Start: Create an Encore!, or your Encore! in hand costs 2 less.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1493,7 +1931,7 @@
       {
        "op": "create",
        "card": "beyond:encore",
-       "improve_cost": -1
+       "improve_cost": -2
       }
      ]
     }
@@ -1505,7 +1943,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_lumen",
-   "text": "When you play your third card in a round, give your allies 2 Hype.",
+   "text": "When you play your third card in a round, give your allies 2 Hype. Every 3rd show, take the requests.",
    "abilities": [
     {
      "trigger": "card_played",
@@ -1527,6 +1965,53 @@
        "right": 3
       }
      ]
+    },
+    {
+     "trigger": "counter_added",
+     "effects": [
+      {
+       "op": "choose_one",
+       "options": [
+        [
+         {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 0,
+          "health": 4,
+          "duration": "permanent"
+         }
+        ],
+        [
+         {
+          "op": "buff",
+          "target": "all_allies",
+          "power": 2,
+          "health": 1,
+          "duration": "permanent"
+         }
+        ],
+        [
+         {
+          "op": "damage",
+          "target": "all_enemies",
+          "amount": 3
+         }
+        ]
+       ],
+       "labels": "Ballad: Grant all allies +0|+4.\nAnthem: Grant all allies +2|+1.\nDrop: Deal 3 to all enemies."
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter_steps": "shows",
+        "every": 3
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
     }
    ]
   },
@@ -1536,7 +2021,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_lumen",
-   "text": "When you summon an ally, give it 2 Hype. Whenever an ally gains Hype, it gains 1 more.",
+   "text": "When you summon an ally, give it 2 Hype. Whenever an ally gains Hype, it gains 1 more. From your 3rd card each round, refill 1 mana as well.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -1559,6 +2044,25 @@
        "amount": 1
       }
      ]
+    },
+    {
+     "trigger": "card_played",
+     "effects": [
+      {
+       "op": "refill_mana",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter": "cards_played_round"
+       },
+       "op": "==",
+       "right": 3
+      }
+     ]
     }
    ]
   },
@@ -1568,7 +2072,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_lumen",
-   "text": "Lumen carries Stage Glow (+1|+1, SpellShield). Your Synth allies have Hype.",
+   "text": "Lumen carries Stage Glow (+2|+2, SpellShield). Your Synth allies have Hype.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -1590,7 +2094,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_lumen",
-   "text": "When you play your 4th card in a round, grant your allies +2|+2.",
+   "text": "When you play your 4th card in a round, grant your allies +3|+3.",
    "abilities": [
     {
      "trigger": "card_played",
@@ -1598,8 +2102,8 @@
       {
        "op": "buff",
        "target": "all_allies",
-       "power": 2,
-       "health": 2,
+       "power": 3,
+       "health": 3,
        "duration": "permanent"
       }
      ],
@@ -1622,7 +2126,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_warden",
-   "text": "Game Start: Add 2 shots toward my level-up. Round Start: Post a Sentry on your weakest ally and on one random ally.",
+   "text": "Game Start: Add 3 shots toward my level-up. Round Start: Post a Sentry on your weakest ally and on one random ally.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1630,7 +2134,7 @@
       {
        "op": "add_counter",
        "counter": "shots",
-       "amount": 2
+       "amount": 3
       }
      ]
     },
@@ -1669,7 +2173,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_warden",
-   "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Patrol Bot, or grant your Patrol Bot on the board +1|+1.",
+   "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Patrol Bot, or grant your Patrol Bot on the board +2|+2.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1686,8 +2190,8 @@
       {
        "op": "summon",
        "card": "beyond:patrol_bot",
-       "improve_power": 1,
-       "improve_health": 1
+       "improve_power": 2,
+       "improve_health": 2
       }
      ]
     }
@@ -1699,7 +2203,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_warden",
-   "text": "When your opponent plays a unit, grant your Construct allies +1|+0.",
+   "text": "When your opponent plays a unit, grant your Construct allies +2|+0.",
    "abilities": [
     {
      "trigger": "enemy_plays",
@@ -1707,7 +2211,7 @@
       {
        "op": "buff",
        "target": "all_allies",
-       "power": 1,
+       "power": 2,
        "health": 0,
        "duration": "permanent",
        "with_subtype": "construct"
@@ -1728,7 +2232,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_warden",
-   "text": "When your opponent casts a spell, deal 1 to the strongest enemy.",
+   "text": "When your opponent casts a spell, deal 2 to the strongest enemy.",
    "abilities": [
     {
      "trigger": "enemy_plays",
@@ -1736,7 +2240,7 @@
       {
        "op": "damage",
        "target": "strongest_enemy",
-       "amount": 1
+       "amount": 2
       }
      ],
      "conditions": [
@@ -1762,7 +2266,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_warden",
-   "text": "Warden-77 carries Targeting Lens (+1|+2, Challenger). Your Construct allies have Sentry.",
+   "text": "Warden-77 carries Targeting Lens (+2|+3, Challenger). Your Construct allies have Sentry.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -1784,7 +2288,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_warden",
-   "text": "When your opponent plays a unit, it gets Vulnerable and -1|-0.",
+   "text": "When your opponent plays a unit, it gets Vulnerable and -1|-0. Every 4th one on camera is met at the door: deal 4 to the strongest enemy.",
    "abilities": [
     {
      "trigger": "enemy_plays",
@@ -1809,6 +2313,53 @@
        "card_type": "unit"
       }
      ]
+    },
+    {
+     "trigger": "enemy_plays",
+     "effects": [
+      {
+       "op": "add_counter",
+       "counter": "warden_camera",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_type",
+       "card_type": "unit"
+      }
+     ]
+    },
+    {
+     "trigger": "counter_added",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 4,
+       "conditions": [
+        {
+         "type": "compare",
+         "left": {
+          "count": "enemies"
+         },
+         "op": ">=",
+         "right": 1
+        }
+       ]
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter_steps": "warden_camera",
+        "every": 4
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
     }
    ]
   },
@@ -1818,7 +2369,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_sev",
-   "text": "Game Start: Add 2 infections toward my level-up. Round Start: Give the weakest and the strongest enemy Virus.",
+   "text": "Game Start: Add 3 infections toward my level-up. Round Start: Give the weakest and the strongest enemy Virus.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1826,7 +2377,7 @@
       {
        "op": "add_counter",
        "counter": "infections",
-       "amount": 2
+       "amount": 3
       }
      ]
     },
@@ -1875,7 +2426,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_sev",
-   "text": "Game Start: Gain 1 mana gem. Round Start: Create a Code Injection, or your Code Injection in hand costs 1 less.",
+   "text": "Game Start: Gain 1 mana gem. Round Start: Create a Code Injection, or your Code Injection in hand costs 2 less.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1892,7 +2443,7 @@
       {
        "op": "create",
        "card": "beyond:code_injection",
-       "improve_cost": -1
+       "improve_cost": -2
       }
      ]
     }
@@ -1904,7 +2455,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_sev",
-   "text": "When an enemy with Virus dies, give the weakest enemy Virus and deal 1 to it.",
+   "text": "When an enemy with Virus dies, give the weakest enemy Virus and deal 2 to it.",
    "abilities": [
     {
      "trigger": "enemy_dies",
@@ -1918,7 +2469,7 @@
       {
        "op": "damage",
        "target": "weakest_enemy",
-       "amount": 1
+       "amount": 2
       },
       {
        "op": "add_counter",
@@ -1949,7 +2500,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_sev",
-   "text": "When an enemy with Virus dies, grant your strongest ally +1|+1.",
+   "text": "When an enemy with Virus dies, grant your strongest ally +2|+2.",
    "abilities": [
     {
      "trigger": "enemy_dies",
@@ -1957,8 +2508,8 @@
       {
        "op": "buff",
        "target": "strongest_ally",
-       "power": 1,
-       "health": 1,
+       "power": 2,
+       "health": 2,
        "duration": "permanent"
       }
      ],
@@ -1985,7 +2536,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_sev",
-   "text": "Sev carries Infected Drive (+1|+1, Elusive). Your Netrunner allies have Payload.",
+   "text": "Sev carries Infected Drive (+2|+2, Elusive). Your Netrunner allies have Payload.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -2007,7 +2558,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_sev",
-   "text": "Round End: Enemies with Virus get -1|-1.",
+   "text": "Round End: Enemies with Virus get -1|-1. At 10 infections it jumps the wall: drain 3 from the enemy Nexus.",
    "abilities": [
     {
      "trigger": "round_end",
@@ -2019,6 +2570,23 @@
        "health": -1,
        "duration": "permanent",
        "with_keyword": "beyond:virus"
+      }
+     ]
+    },
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "drain",
+       "target": "enemy_nexus",
+       "amount": 3
+      }
+     ],
+     "conditions": [
+      {
+       "type": "counter_at_least",
+       "counter": "infections",
+       "value": 10
       }
      ]
     }

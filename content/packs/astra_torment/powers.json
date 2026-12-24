@@ -98,7 +98,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_torment_king",
-      "text": "Game Start: Add 3 enemy cards played toward my level-up. When your opponent plays a card, grant your strongest ally +1|+0.",
+      "text": "Game Start: Add 4 enemy cards played toward my level-up. When your opponent plays a card, grant your strongest ally +2|+0.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -106,7 +106,7 @@
             {
               "op": "add_counter",
               "counter": "enemy_cards_played",
-              "amount": 3
+              "amount": 4
             }
           ]
         },
@@ -116,7 +116,7 @@
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "permanent"
             }
@@ -130,7 +130,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_torment_king",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Blood Toll, or your Blood Toll in hand costs 1 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Blood Toll, or your Blood Toll in hand costs 2 less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -147,7 +147,7 @@
             {
               "op": "create",
               "card": "astra_torment:torment_toll",
-              "improve_cost": -1
+              "improve_cost": -2
             }
           ]
         }
@@ -159,7 +159,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_torment_king",
-      "text": "When your opponent plays their second card in a round, Stun their strongest unit.",
+      "text": "When your opponent plays their second card in a round, Stun their strongest unit. Every 5th card they play tightens it further: drain 3 from their Nexus.",
       "abilities": [
         {
           "trigger": "enemy_plays",
@@ -187,6 +187,37 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "enemy_plays",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "torment_grip",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "drain",
+              "target": "enemy_nexus",
+              "amount": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "torment_grip",
+                "every": 5
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -196,7 +227,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_torment_king",
-      "text": "When your opponent draws a card, deal 1 to their strongest unit.",
+      "text": "When your opponent draws a card, deal 2 to their strongest unit. Every 4th card they draw breaks the strongest: it gets -3|-0 for good.",
       "abilities": [
         {
           "trigger": "enemy_draws",
@@ -204,7 +235,7 @@
             {
               "op": "damage",
               "target": "strongest_enemy",
-              "amount": 1
+              "amount": 2
             }
           ],
           "conditions": [
@@ -212,6 +243,49 @@
               "type": "compare",
               "left": {
                 "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_draws",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "torment_rack",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_enemy",
+              "power": -3,
+              "health": 0,
+              "duration": "permanent",
+              "conditions": [
+                {
+                  "type": "compare",
+                  "left": {
+                    "count": "enemies"
+                  },
+                  "op": ">=",
+                  "right": 1
+                }
+              ]
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "torment_rack",
+                "every": 4
               },
               "op": ">=",
               "right": 1
@@ -226,7 +300,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_torment_king",
-      "text": "Malachar carries Crown of Thorns (+1|+1, Lifesteal). When your opponent draws a card, your Tormentor allies get +1|+0 this round.",
+      "text": "Malachar carries Crown of Thorns (+2|+2, Lifesteal). When your opponent draws a card, your Tormentor allies get +2|+0 this round.",
       "abilities": [
         {
           "trigger": "enemy_draws",
@@ -234,7 +308,7 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 0,
               "duration": "round",
               "with_subtype": "tormentor"
@@ -249,7 +323,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_torment_king",
-      "text": "When your opponent draws, deal 1 to their Nexus. When they play their third card in a round, drain 3 from it.",
+      "text": "When your opponent draws, deal 2 to their Nexus. When they play their third card in a round, drain 4 from it.",
       "abilities": [
         {
           "trigger": "enemy_draws",
@@ -257,7 +331,7 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
-              "amount": 1
+              "amount": 2
             }
           ]
         },
@@ -267,7 +341,7 @@
             {
               "op": "drain",
               "target": "enemy_nexus",
-              "amount": 3
+              "amount": 4
             }
           ],
           "conditions": [

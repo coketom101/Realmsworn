@@ -2043,6 +2043,8 @@ func name_room() -> float:
 	return size.x * (0.80 if windowed() else 0.86)
 
 func _pill_label() -> String:
+	if info.has("pill"):   # a face that is not a card of its type (an option of "choose one")
+		return str(info["pill"])
 	match _type():
 		"spell":
 			return speed().to_upper()

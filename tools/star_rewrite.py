@@ -35,6 +35,7 @@ not rewritten yet, and this script puts the new ones back.
     python tools/star_rewrite.py --check    # exit 1 if the content differs from the designs here
     python tools/star_rewrite.py --list     # print every rewritten champion's six stars
 """
+import copy
 import glob
 import importlib
 import json
@@ -348,7 +349,7 @@ def designs(dynamic=True):
             raise
         for c in mod.CHAMPIONS:
             assert c.cid not in out, "two designs for " + c.cid
-            out[c.cid] = c
+            out[c.cid] = copy.deepcopy(c)   # the passes below change the designs, and designs() is called more than once
     for m in UNIQUE_MODULES:
         try:
             mod = importlib.import_module(m)

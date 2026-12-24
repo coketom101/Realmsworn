@@ -1047,7 +1047,7 @@ func _mode_info(ch, i):
 	var label = str(ch["options"][i])
 	var cut = label.find(": ")
 	var info = {"id": "", "name": label.substr(0, cut) if cut > 0 else label, "kind": "spell", "type": "spell",
-		"keywords": [], "keyword_ids": [], "text": label.substr(cut + 2) if cut > 0 else "", "subtitle": "Choose one"}
+		"keywords": [], "keyword_ids": [], "text": label.substr(cut + 2) if cut > 0 else "", "subtitle": "Choose one", "pill": "CHOOSE"}
 	var src = ui.db.ability_source(ch.get("power", "")) if str(ch.get("power", "")) != "" else null
 	if src != null:
 		var file = Main.ArtFolder.find("powers", str(src["id"]).get_slice("^", 0))
@@ -2326,7 +2326,7 @@ func _prompt():
 	if ui.game.phase == "mulligan":
 		return "Swap any cards you don't want, then press the dial."
 	if _my_choice():
-		return "Choose one of the cards."
+		return "Choose one." if ui.game.choices[0]["kind"] == "mode" else "Choose one of the cards."
 	if ui.game.priority != ui.ME:
 		return "Waiting for the enemy."
 	if ui.selected_hand != -1:

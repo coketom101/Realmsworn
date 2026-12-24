@@ -46,7 +46,8 @@ var first_attacker = 0  # who has the attack token in round 1 (0 you, 1 the enem
 var fx = []              # what happened, for the UI's animations: {t: play|cast|strike, ...}; not game state
 var tale = null         # what the battle's story needs (battle_tale.gd), for the run's end page; null on look-ahead copies
 var error = ""
-var max_effect_steps = 500
+var max_effect_steps = 2500   # triggers one move may set off; what is left of a longer chain fades away
+var chains_cut = 0            # how often that happened (tools report it: a card that never stops is a content bug)
 var _resolving = false
 var sandbox = false      # allows "sandbox" actions (testing tools); set from the battle config
 # Pending choices (Foresee, Conjure): [{player, kind, options, then: [{effects, ctx}], resume, open}].
@@ -80,11 +81,15 @@ const VOLLEY_CARD = "base:volley_blade"
 # Rules 7 (2026-12-10, Thomas: smooth first fights): a side config "spare_deck": n (AdventureRun gives your side 10 in
 # every adventure battle) refills the deck once with n cards of the starting deck the first time it runs dry, like
 # the Balanced dial's deck_refill (the larger of the two counts). A battle saved under rules 6 replays without it.
-const RULES = 7
+# Rules 8 (2026-12-24): a deck holds at most CHIME_ROOM Chimes. With six stars Celandine's grew into the thousands, and
+# ringing them all ran into the limit on one move's triggers, which stopped the battle for good.
+const RULES = 8
 const KW_RULES = 4
 const ONE_RULES = 5
 const SPILL_RULES = 6
 const SPARE_RULES = 7
+const CHIME_RULES = 8
+const CHIME_ROOM = 200
 var rules = RULES
 const CHAMPION_ECHO = "base:champion_echo"   # what a spare copy becomes when its champion has no champion spell yet
 const REFLECTION_CARD = "base:reflection"   # Reflect: the copy a unit casts onto the enemy's board
@@ -141,7 +146,7 @@ func kw_buffs_on() -> bool:
 # A copy of the whole battle for AI look-ahead. Changes to the copy never touch this battle.
 # The copy has no history or log; its random numbers continue from the same state.
 const CLONE_FIELDS = ["players", "round_num", "priority", "phase", "winner", "attacks", "attacking_player", "stack", "passes",
-	"next_uid", "events", "choices", "sandbox", "max_effect_steps", "error", "first_attacker", "din", "season", "rules", "regalia", "round_limit",
+	"next_uid", "events", "choices", "sandbox", "max_effect_steps", "chains_cut", "error", "first_attacker", "din", "season", "rules", "regalia", "round_limit",
 	"flee_round", "fled", "field", "stand_side", "mission", "monster"]
 
 func clone():
@@ -485,6 +490,9 @@ func _card_keywords(u, c, keep_stacks = false):
 func honed(u, r):
 	_count(u["owner"], "hones", 1)
 	_broadcast(u["owner"], "ally_honed", {"event_unit": u["uid"], "rarity": r})
+
+func chimes_in_deck(p) -> int:
+	return players[p]["deck"].filter(func(id): return card(id).get("chime", false)).size()
 
 # A Chime rings (drawn, or taken from the deck by op ring): its effects run for p, counters chimes_rung and
 # chimes_rung_round, trigger chime_rung (event_card = the Chime).
@@ -3515,7 +3523,10 @@ func _resolve_events():
 	while not events.is_empty() and error == "" and phase != "over":
 		steps += 1
 		if steps > max_effect_steps:
-			fail("Effect loop: more than %d chained triggers" % max_effect_steps)
+			# The battle goes on: an error here would leave the player with a table that answers nothing.
+			_log("A chain of more than %d effects fades away" % max_effect_steps)
+			chains_cut += 1
+			events.clear()
 			break
 		var ev = events.pop_front()
 		var ability = ev["ability"]

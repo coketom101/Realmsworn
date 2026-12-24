@@ -179,3 +179,21 @@ func test_the_screen_keeps_up_with_every_champion():
 				break
 		check(steps >= 5 and ui.last_fx_plan is Array, "%s plays on the real battle screen: %d moves" % [name, steps])
 	completed = true
+
+# His signature relic used to draw into a full hand: the cards burned, and with six stars his deck was gone by round 3.
+func test_osberts_relic_stops_at_a_full_hand():
+	var gm = rich(game())
+	gm.players[0]["powers"] = [X + "relic_tin_of_honest_red"]
+	gm.players[0]["hand"] = ["base:spark", "base:spark"]
+	var rewrite = [{"op": "rewrite", "rewrite": "any"}]
+	var deck = gm.players[0]["deck"].size()
+	gm.Effects.run_list(gm, rewrite, {"player": 0, "source": -1}, 1)
+	gm._settle()
+	check(gm.players[0]["deck"].size() == deck - 1 and gm.players[0]["hand"].size() == 3, "a Rewrite draws 1: %d in hand" % gm.players[0]["hand"].size())
+	while gm.players[0]["hand"].size() < 10:
+		gm.players[0]["hand"].append("base:recruit")
+	deck = gm.players[0]["deck"].size()
+	gm.Effects.run_list(gm, rewrite, {"player": 0, "source": -1}, 1)
+	gm._settle()
+	check(gm.players[0]["deck"].size() == deck, "a full hand draws none, so nothing burns")
+	completed = true

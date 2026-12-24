@@ -334,6 +334,9 @@ func open_setup(adv_id, mode_id, champ, second):
 # A champion's gameplan in a few lines (hover or long-press on the adventure champion choice).
 func champion_summary(champ) -> String:
 	var lines = []
+	var rated = Host.RatingParts.rows(host, champ)
+	if not rated.is_empty():
+		lines.append("Power %s (%s)   Stars %s (%s)   Difficulty %s" % [rated[0][2], rated[0][4], rated[1][2], rated[1][4], rated[2][2]])
 	var style = Host.ChampionFilters.playstyle(host.db(), champ)
 	if style != "":
 		lines.append("%s: %s" % [Host.ChampionFilters.label_of(style), Host.ChampionFilters.hint_of(style)])

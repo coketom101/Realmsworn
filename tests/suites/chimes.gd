@@ -197,3 +197,25 @@ func test_a_drawn_chime_pulls_another_from_anywhere():
 	gm._resolve_events()
 	check(ctr(gm, "chimes_rung") == 3, "op ring does not pull (%d)" % ctr(gm, "chimes_rung"))
 	completed = true
+
+# With six stars her Chimes grew into the thousands and ringing them all stopped the battle for good (2026-12-24).
+func test_a_deck_holds_so_many_chimes_and_ringing_them_all_goes_on():
+	var d = bdb()
+	var gm = game(d)
+	gm.players[0]["powers"] = [X + "star_celandine_3", X + "star_celandine_4", X + "star_celandine_5", X + "star_celandine_6"]
+	runner.put(gm, 0, X + "celandine")
+	var ctx = {"player": 0, "source": -1}
+	Effects.run_list(gm, [{"op": "shuffle_into_deck", "card": CHIME, "count": 40}], ctx, 1)
+	check(gm.chimes_in_deck(0) == 40, "40 go in")
+	Effects.run_list(gm, [{"op": "shuffle_into_deck", "card": CHIME, "count": 4000}], ctx, 1)
+	check(gm.chimes_in_deck(0) == gm.CHIME_ROOM, "and no more than the deck has room for: %d" % gm.chimes_in_deck(0))
+	Effects.run_list(gm, [{"op": "shuffle_into_deck", "card": CHIME, "count": 1}], ctx, 1)
+	check(gm.chimes_in_deck(0) == gm.CHIME_ROOM, "a full deck takes none")
+	Effects.run_list(gm, [{"op": "ring", "all": true}], ctx, 1)
+	gm._settle()
+	check(gm.chimes_in_deck(0) < 5 and gm.error == "" and gm.chains_cut == 0, "all of them ring to the end: %s, %d cut" % [gm.error, gm.chains_cut])
+	var old = game(d)
+	old.rules = 7
+	Effects.run_list(old, [{"op": "shuffle_into_deck", "card": CHIME, "count": 300}], ctx, 1)
+	check(old.chimes_in_deck(0) == 300, "a battle saved before this keeps its Chimes")
+	completed = true

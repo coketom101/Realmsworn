@@ -1652,7 +1652,7 @@
             },
             {
               "op": "kill",
-              "target": "weakest_ally_follower"
+              "target": "weakest_other_follower"
             },
             {
               "op": "add_counter",
@@ -1676,7 +1676,7 @@
           ]
         }
       ],
-      "text": "When summoned: Offer your weakest other follower, then revive it. I get +1|+1.",
+      "text": "When summoned: Offer your weakest follower of another name, then revive it. I get +1|+1.",
       "rarity": "epic",
       "subtypes": [
         "acolyte"

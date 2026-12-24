@@ -1,0 +1,48 @@
+name: Champion ratings
+
+# Plays the runs the champion ratings are worked out from (tools/champion_ratings.py; what to play is in
+# tools/champion_ratings_plan.json). Push a changed plan on a branch, or start it by hand. The results come back as
+# notices, which `python tools/champion_ratings.py fetch <run id> <file>` reads.
+on:
+  push:
+    branches-ignore: [main]
+    paths: [tools/champion_ratings_plan.json]
+  workflow_dispatch:
+
+env:
+  GODOT_VERSION: 4.7.2
+
+jobs:
+  play:
+    name: Ratings (part ${{ matrix.part }} of 40)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 13   # leaves room for the tests of other branches
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+               21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache Godot
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-${{ env.GODOT_VERSION }}-linux
+      - name: Download Godot
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/godot
+          curl -sSLf -o /tmp/godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q /tmp/godot.zip -d ~/godot
+          mv ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 ~/godot/godot
+      - name: Import project
+        run: ~/godot/godot --headless --path . --import || true
+      - name: Play
+        run: GODOT=~/godot/godot python3 tools/champion_ratings.py play ${{ matrix.part }}/40 out=ratings.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ratings_${{ matrix.part }}
+          path: ratings.json

@@ -238,8 +238,8 @@ B.landmark("ossuary_door", "Ossuary Door", 1, "When played: Draw 1. When an ally
            [ab("on_play", draw(1)), ab("ally_dies", perm("ally_champions", 1, 0))], "rare",
            "a heavy door studded with skulls, light leaking round its edge", support=True)
 B.unit("feaster_of_names", "Feaster of Names", 4, 4, 4, [OF],
-       "When summoned: Offer your weakest other follower, then revive it. Grant me +1|+1.",
-       [ab("on_summon", perm("self", 1, 1), offer("weakest_ally_follower"), op("revive", count=1), cond=MANY)],
+       "When summoned: Offer your weakest follower of another name, then revive it. I get +1|+1.",
+       [ab("on_summon", perm("self", 1, 1), offer("weakest_other_follower"), op("revive", count=1), cond=MANY)],
        "epic", "a tall thin priest unrolling a scroll of names that writhe like worms", support=True)
 B.unit("grave_candle", "Grave Candle", 1, 1, 2, ["last_breath"], "Last Breath: Heal your Nexus 3.",
        [ab("on_death", heal("own_nexus", 3))], "common", "a fat black candle on a gravestone, its flame burning violet",

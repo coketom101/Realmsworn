@@ -51,7 +51,7 @@ TARGET_CLASS = {
     "self": "self", "all_allies": "allies", "other_allies": "allies", "attacking_allies": "allies",
     "ally_champions": "champions", "all_equipped_allies": "allies", "all_ally_landmarks": "landmarks",
     "strongest_ally": "ally", "weakest_ally": "ally", "weakest_other_ally": "ally", "strongest_other_ally": "ally",
-    "weakest_ally_follower": "ally", "random_ally": "ally", "centre_ally": "ally", "leftmost_ally": "ally",
+    "weakest_ally_follower": "ally", "weakest_other_follower": "ally", "random_ally": "ally", "centre_ally": "ally", "leftmost_ally": "ally",
     "rightmost_ally": "ally", "neighbours": "allies", "chosen_neighbours": "allies",
     "all_enemies": "enemies", "frostbitten_enemies": "enemies", "stunned_enemies": "enemies",
     "strongest_enemy": "enemy", "weakest_enemy": "enemy", "random_enemy": "enemy", "weakest_enemy_follower": "enemy",

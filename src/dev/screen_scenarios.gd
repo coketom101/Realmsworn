@@ -1603,6 +1603,13 @@ func screenshot_setup(scenario):
 			ui.menus.champion_tab = "gameplan"
 			ui.menus.show_champions("base:champ_veyra")
 			ui.menus._scroll_to(ui.menus.detail_scroll, ui.screen_root.find_child("GameplanBody", true, false))
+		"champion_ratings":   # the Overview from its top: the three ratings and what they were measured from
+			ui.menus.champion_tab = "gameplan"
+			ui.menus.show_champions("base:champ_veyra")
+		"roster_ratings":   # the champion list, the strongest first
+			ui.menus.champion_sort = "power"
+			ui.menus.filters_open = true
+			ui.menus.show_roster()
 		"champion_record":
 			# the Record tab with a few adventures won and lost (run history in memory only)
 			var advs = ui.db.adventures.keys().filter(func(x): return not ui.db.adventures[x].get("hidden", false))

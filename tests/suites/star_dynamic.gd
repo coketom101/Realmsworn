@@ -5,6 +5,7 @@ const Effects = preload("res://src/engine/effects.gd")
 const GuestStars = preload("res://src/adventure/guest_stars.gd")
 const PlaystyleCounters = preload("res://src/content/playstyle_counters.gd")
 const Prestige = preload("res://src/progression/prestige.gd")
+const AdventureRun = preload("res://src/adventure/adventure_run.gd")
 
 func put(g, p, id):
 	return runner.put(g, p, id)
@@ -165,4 +166,27 @@ func test_a_star_that_hurts_you_keeps_its_price():
 	var u = put(g, 0, "base:troll")
 	run_effect(g, {"op": "damage", "target": "chosen", "amount": 1}, {"target": u["uid"]})
 	check(int(g.players[0]["counters"].get("bled_round", 0)) == 1, "her 6-star still counts survivals")
+	completed = true
+
+# The enemies grow with the stars your champion has lit; your own side never changes (AdventureRun.STARS_ANSWER).
+func test_enemies_answer_the_stars():
+	var kept = AdventureRun.STARS_ANSWER
+	for setting in kept:
+		for row in kept[setting].values():
+			check(row["nexus"] >= 0 and row["power"] >= 0, "enemies only ever gain (%s)" % setting)
+	AdventureRun.STARS_ANSWER = {"boosted": {"normal": {"nexus": 60, "power": 12}, "nightmare": {"nexus": 0, "power": 0}},
+		"balanced": {"normal": {"nexus": 60, "power": 12}, "nightmare": {"nexus": 0, "power": 0}}}
+	var stars = range(1, 7).map(func(n): return "base:star_veyra_%d" % n)
+	var answers = []
+	for lit in [0, 3, 6]:
+		var run = AdventureRun.new(db)
+		run.start("base:adv_ashen_road", "base:champ_veyra", 5, {})
+		run.state["powers"] = stars.slice(0, lit)
+		answers.append(run.stars_answer())
+		if lit == 6:
+			run.state["status"] = "combat"
+			run.state["combat"] = {"seed": 1, "history": [], "enemy_tuning": AdventureRun.STARS_TUNING - 1}
+			check(run.stars_answer() == {"nexus": 0, "power": 0}, "a battle saved before keeps its enemy")
+	check(answers == [{"nexus": 0, "power": 0}, {"nexus": 30, "power": 6}, {"nexus": 60, "power": 12}], "by the stars that are lit: " + str(answers))
+	AdventureRun.STARS_ANSWER = kept
 	completed = true

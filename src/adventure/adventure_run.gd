@@ -1659,8 +1659,8 @@ func keep_answer() -> Dictionary:
 # (docs/balance/dynamic_stars_2026-12-24.md).
 const STARS_TUNING = 18
 static var STARS_ANSWER = {
-	"boosted": {"normal": {"nexus": 0, "power": 0}, "nightmare": {"nexus": 0, "power": 0}},
-	"balanced": {"normal": {"nexus": 0, "power": 0}, "nightmare": {"nexus": 0, "power": 0}}}
+	"boosted": {"normal": {"nexus": 60, "power": 0}, "nightmare": {"nexus": 60, "power": 0}},
+	"balanced": {"normal": {"nexus": 50, "power": 0}, "nightmare": {"nexus": 60, "power": 0}}}
 
 func stars_answer() -> Dictionary:
 	var out = {"nexus": 0, "power": 0}

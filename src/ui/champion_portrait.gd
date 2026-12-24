@@ -9,6 +9,7 @@ const RegionIcon = preload("res://src/ui/region_icon.gd")
 const PrestigeLook = preload("res://src/ui/prestige_look.gd")
 const PrestigeBadge = preload("res://src/ui/prestige_badge.gd")
 const WinSeal = preload("res://src/ui/win_seal.gd")
+const RatingParts = preload("res://src/ui/rating_parts.gd")
 const SIZE = Vector2(132, 184)
 const STAR_MAX = 6
 
@@ -23,6 +24,7 @@ var prestige_tier = 0   # after a prestige: pips in the tier's colours, a tier f
 var win_best = {}   # the hardest adventure won (WinMarks.champion_best): a seal with its difficulty, bottom right
 var win_text = ""   # added under the tooltip
 var is_new = false   # unlocked since you last opened its page (Progression.new_champions): a NEW ribbon, top left
+var rating = ""   # the letter of its overall power (champion_ratings.gd), under the star pips on the left
 var bare = false   # the picture and frame only, for a place that shows the name, level and stars beside it
 var _tex = null   # held here: the shared picture cache may drop it while this portrait still draws it
 
@@ -121,6 +123,8 @@ func _draw():
 	# the region's crest, under the star pips on the right
 	if region != "":
 		RegionIcon.draw_crest(self, Vector2(inner.end.x - 13, inner.position.y + 32), 10.5, region)
+	if rating != "":
+		RatingParts.draw_tier(self, Vector2(inner.position.x + 14, inner.position.y + (52 if is_new and not locked else 32)), 10.0, rating)
 	# level badge, or a lock
 	var bc = Vector2(inner.position.x + 17, inner.end.y - 46)
 	draw_circle(bc, 15, Color("#070a1a"))

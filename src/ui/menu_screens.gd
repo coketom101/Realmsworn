@@ -15,6 +15,8 @@ const GameInfo = preload("res://src/game_info.gd")
 const Updater = preload("res://src/update/updater.gd")
 const LOGO_WORDMARK = "res://assets/logo/wordmark.png"
 const ChampionFilters = preload("res://src/content/champion_filters.gd")
+const ChampionRatings = preload("res://src/content/champion_ratings.gd")
+const RatingParts = preload("res://src/ui/rating_parts.gd")
 const LazyList = preload("res://src/ui/lazy_list.gd")
 const EntryFilter = preload("res://src/content/entry_filter.gd")
 # Screens loaded the first time they open, so start-up does not compile them (see main.gd STUDIO_SCREEN).
@@ -1421,10 +1423,12 @@ var champion_query = ""    # search text
 var champion_region = ""   # "" = every region
 var champion_style = ""    # "" = every playstyle; a category ("aggro"), or "category/theme" (ChampionFilters)
 var champion_level = ""    # "" = every skill level (ChampionFilters.DIFFICULTIES)
+var champion_sort = ""     # the order they are shown in (ChampionRatings.SORTS)
 
 # The champions of `ids` that pass the search and filters, in the same order.
 func shown_champions(ids):
-	return ChampionFilters.filter(db(), ids, champion_query, champion_region, champion_style, champion_level)
+	return ChampionRatings.sorted(db(), ChampionFilters.filter(db(), ids, champion_query, champion_region, champion_style, champion_level),
+		champion_sort, prog().active_constellation)
 
 func set_champion_filters(query = null, region = null, style = null, level = null):
 	if query != null:
@@ -1445,6 +1449,7 @@ func _filter_pick(bar, narrow, width):
 	pick.custom_minimum_size.x = 0 if narrow else width
 	pick.fit_to_longest_item = false
 	pick.clip_text = true
+	pick.size_flags_horizontal = Control.SIZE_EXPAND_FILL if narrow else Control.SIZE_FILL
 	bar.add_child(pick)
 	return pick
 
@@ -1476,6 +1481,7 @@ func _champion_filter_bar(parent, ids, refill, narrow = false):
 	search.tooltip_text = "Search by name, region, playstyle, skill level or card text"
 	bar.add_child(search)
 	var picks_box = bar
+	var picks = bar
 	if narrow and UITheme.phone_pages:
 		# phones: the three lists and Clear fold away behind FILTERS (they took the roster's whole height there)
 		bar.remove_child(search)
@@ -1487,31 +1493,40 @@ func _champion_filter_bar(parent, ids, refill, narrow = false):
 		picks_box = VBoxContainer.new()
 		picks_box.name = "FilterPicks"
 		picks_box.add_theme_constant_override("separation", 6)
-		var any = champion_region != "" or champion_style != "" or champion_level != ""
+		var any = champion_region != "" or champion_style != "" or champion_level != "" or champion_sort != ""
 		picks_box.visible = filters_open or any
 		var tog = ui._add_button(top, "Filters" + (" *" if any else ""), func():
 			filters_open = not picks_box.visible
 			picks_box.visible = filters_open)
 		tog.name = "FiltersToggle"
-		tog.tooltip_text = "Region, playstyle and skill level"
+		tog.tooltip_text = "Region, playstyle, skill level and order"
 		bar.add_child(picks_box)
-	var region = _filter_pick(picks_box, narrow, 210)
+		picks = GridContainer.new()   # two beside each other on a phone held sideways: four rows left no room for the champions
+		picks.columns = 1 if UITheme.upright else 2
+		picks.add_theme_constant_override("h_separation", 6)
+		picks.add_theme_constant_override("v_separation", 6)
+		picks_box.add_child(picks)
+	var region = _filter_pick(picks, narrow, 210)
 	region.name = "RegionFilter"
 	RegionIcon.size_icons(region, UITheme.fs(20))
 	_pick_item(region, "All regions", "")
 	for r in ChampionFilters.regions(db(), ids):
 		_pick_item(region, r, r, "", false, RegionIcon.texture(r))
-	var style = _filter_pick(picks_box, narrow, 210)
+	var style = _filter_pick(picks, narrow, 210)
 	_pick_item(style, "All playstyles", "")
 	for ch in ChampionFilters.style_choices(db(), ids):
 		var theme = ch[0].get_slice("/", 1)
 		_pick_item(style, ("      " + ch[1]) if ch[2] == 1 else ch[1].to_upper(), ch[0],
 			ChampionFilters.hint_of(theme if ch[2] == 1 else ch[0]))
-	var level = _filter_pick(picks_box, narrow, 170)
+	var level = _filter_pick(picks, narrow, 170)
 	_pick_item(level, "All skill levels", "")
 	for d in ChampionFilters.DIFFICULTIES:
 		_pick_item(level, d[1], d[0], d[2])
-	for pick in [[region, champion_region], [style, champion_style], [level, champion_level]]:
+	var order = _filter_pick(picks, narrow, 200)
+	order.name = "ChampionSort"
+	for e in ChampionRatings.SORTS:
+		_pick_item(order, e[1], e[0], e[2])
+	for pick in [[region, champion_region], [style, champion_style], [level, champion_level], [order, champion_sort]]:
 		var at = 0
 		for i in range(pick[0].item_count):
 			if pick[0].get_item_metadata(i) == pick[1]:
@@ -1526,6 +1541,8 @@ func _champion_filter_bar(parent, ids, refill, narrow = false):
 	count.autowrap_mode = TextServer.AUTOWRAP_OFF
 	var clear = ui._add_button(row, "Clear", func():
 		set_champion_filters("", "", "", "")
+		champion_sort = ""
+		order.select(0)
 		search.text = ""
 		region.select(0)
 		style.select(0)
@@ -1543,6 +1560,9 @@ func _champion_filter_bar(parent, ids, refill, narrow = false):
 		refill.call())
 	level.item_selected.connect(func(i):
 		set_champion_filters(null, null, null, level.get_item_metadata(i))
+		refill.call())
+	order.item_selected.connect(func(i):
+		champion_sort = str(order.get_item_metadata(i))
 		refill.call())
 	return count
 
@@ -1630,7 +1650,7 @@ func _overview_section(body, id):
 	var boxes = GridContainer.new() if UITheme.upright else HBoxContainer.new()
 	boxes.name = "OverviewBoxes"
 	if boxes is GridContainer:
-		boxes.columns = 3
+		boxes.columns = 3 if RatingParts.rating(self, id).is_empty() else 2
 		boxes.add_theme_constant_override("h_separation", 8)
 	else:
 		boxes.add_theme_constant_override("separation", 12)
@@ -1644,10 +1664,13 @@ func _overview_section(body, id):
 	var prestige_big = Prestige.tier_name(ptier) if ptier > 0 else ("Ready" if lit >= 6 else "%d / 6 stars" % lit)
 	var prestige_note = "Prestige" if ptier > 0 else ("Prestige on the Constellation" if lit >= 6 else "Prestige at six stars")
 	var prestige_tone = PrestigeLook.colour(ptier) if ptier > 0 else (UITheme.GOLD_BRIGHT if lit >= 6 else UITheme.DIM)
-	for b in [[ChampionFilters.label_of(style), "Playstyle", Color("#e2785a"), ChampionFilters.hint_of(style), "sword"],
+	var facts = [[ChampionFilters.label_of(style), "Playstyle", Color("#e2785a"), ChampionFilters.hint_of(style), "sword"],
 			[ChampionFilters.label_of(lvl), "Difficulty", LEVEL_COLOURS.get(lvl, UITheme.GOLD), ChampionFilters.hint_of(lvl), "star"],
 			[prestige_big, prestige_note, prestige_tone,
-				"Prestige tiers (Bronze to Diamond) power up stars, bonus stars and Marks. Prestige from the Constellation once all six stars are lit.", "gem"]]:
+				"Prestige tiers (Bronze to Diamond) power up stars, bonus stars and Marks. Prestige from the Constellation once all six stars are lit.", "gem"]]
+	if RatingParts.panel(self, body, id) != null:
+		facts.remove_at(1)   # (the ratings say how hard it is to play)
+	for b in facts:
 		var p = PanelContainer.new()
 		p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		p.add_theme_stylebox_override("panel", UITheme.glass(false, 10))

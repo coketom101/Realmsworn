@@ -13,6 +13,7 @@ const StatIcon = preload("res://src/ui/stat_icon.gd")
 const PrestigeLook = preload("res://src/ui/prestige_look.gd")
 const ChampionLines = preload("res://src/content/champion_lines.gd")
 const MarkMedallion = preload("res://src/ui/mark_medallion.gd")
+const RatingParts = preload("res://src/ui/rating_parts.gd")
 
 const GAP = 18.0
 const MAX_FORMS = 6
@@ -248,18 +249,28 @@ static func name_size(words: String, most: int, room: float) -> int:
 
 # A short window with a long name or line: the words give way until the buttons under them are on the screen.
 func _fit_words(col, step = 0):
-	if step > 2 or not is_instance_valid(col) or not col.is_inside_tree():
+	if step > 3 or not is_instance_valid(col) or not col.is_inside_tree():
 		return
 	if col.get_combined_minimum_size().y <= ui.size.y - col.global_position.y - ui.edge_margins[3] - ui.shell_inset[3] + 0.5:
 		return
 	var words = col.find_child("ShowroomStoryWords", true, false)
 	match step:
-		0: _quote.max_lines_visible = 1
-		1:
+		0: _one_line(_quote)
+		1: _quote.hide()
+		2:
 			if words != null:
-				words.max_lines_visible = 1
-		2: _quote.hide()
+				_one_line(words)
+		3:   # (a name of two lines: the story's title still opens it)
+			if words != null:
+				words.hide()
 	_fit_words.call_deferred(col, step + 1)   # (after the column has measured itself again)
+
+# (a label that wraps keeps the height it measured before until its text is laid out again)
+func _one_line(l: Label):
+	l.max_lines_visible = 1
+	var said = l.text
+	l.text = ""
+	l.text = said
 
 func _identity(parent, id):
 	var c = db().champions[id]
@@ -294,6 +305,7 @@ func _identity(parent, id):
 	_quote.text_overrun_behavior = TextServer.OVERRUN_TRIM_WORD_ELLIPSIS
 	host.champion_stars_row(parent, id)
 	host._level_line(parent, id)
+	RatingParts.strip(host, parent, id, host._on_champion_tab.bind(id, "gameplan"))
 	if phone:   # the level beside the stars instead of on a line of its own
 		var lv = parent.get_node("ChampionLevel")
 		var srow = parent.get_child(_quote.get_index() + 1)

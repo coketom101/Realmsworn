@@ -40,6 +40,11 @@ const POOL = "echo"          # named reward pool (AdventureRun._pool)
 # signature relic comes first, then its best powers.
 const CARRIES = [[2, 1], [5, 2], [99, 3]]
 static var nexus_percent := 100   # of the elite's own Nexus (sims try others with echo_nexus=)
+# A finished player deck with its items is far stronger card for card than an elite's, so its units and effects get this
+# percent of the strength the road gives an elite (docs/balance/echoes_2026-12-24.md; sims try others with echo_power=).
+# By the road's tier: [up to this tier, percent].
+const STRENGTH = [[3, 80], [99, 65]]
+static var strength_percent := 0   # above 0: a sim's own number
 const NOT_KEPT = ["gilded", "recruit", "fused", "rewrite", "burden"]   # item archetypes that stay with their run
 const PERSONALITY = {"aggro": "aggressive", "tempo": "aggressive", "midrange": "midrange", "control": "control", "combo": "combo", "ramp": "midrange"}
 const RARITY_RANK = {"common": 0, "rare": 1, "epic": 2, "legendary": 3}
@@ -268,12 +273,21 @@ static func become(run, n: Dictionary, e: Dictionary) -> void:
 
 # What it brings besides its deck on this road.
 static func carried(run, e: Dictionary) -> Array:
-	var most = 0
-	for row in CARRIES:
+	return ([str(e.get("relic", ""))] + e.get("powers", [])).filter(func(id): return id != "" and run.db.ability_source(id) != null).slice(0, by_tier(run, CARRIES))
+
+# The enemy side's strength (battle config "power_mult") as an Echo gets it.
+static func eased(run, mult: Dictionary) -> Dictionary:
+	var percent = strength_percent if strength_percent > 0 else by_tier(run, STRENGTH)
+	var out = {}
+	for k in ["unit_stats", "champion_stats", "effects"]:
+		out[k] = float(mult.get(k, 1.0)) * percent / 100.0
+	return out
+
+static func by_tier(run, rows: Array) -> int:
+	for row in rows:
 		if Foes.tier_of(run.adventure()) <= int(row[0]):
-			most = int(row[1])
-			break
-	return ([str(e.get("relic", ""))] + e.get("powers", [])).filter(func(id): return id != "" and run.db.ability_source(id) != null).slice(0, most)
+			return int(row[1])
+	return 0
 
 static func of_stop(n) -> Dictionary:
 	return n["echo"] if n != null and typeof(n.get("echo")) == TYPE_DICTIONARY else {}

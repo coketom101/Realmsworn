@@ -1220,6 +1220,8 @@ func encounter_config():
 		for k in ["unit_stats", "champion_stats", "effects"]:
 			pm2[k] = float(pm2.get(k, 1.0)) * (1.0 + power_pct / 100.0)
 		enemy["power_mult"] = pm2
+	if n.has("echo") and not is_fight:   # a finished deck needs less of the road's strength (src/adventure/echoes.gd)
+		enemy["power_mult"] = Echoes.eased(self, enemy.get("power_mult", {}))
 	# Enemy pressure (src/adventure/run_pressure.gd, enemy rules 8): smarter elites/bosses, growth past the threat top.
 	RunPressure.apply(self, enemy, "encounter" if is_fight else ("rival" if n.get("rival", false) else str(n.get("type", "encounter"))))
 	Heist.dress_enemy(self, enemy)   # and what its stages bring: a guard, a gem

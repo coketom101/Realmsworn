@@ -128,6 +128,11 @@ func test_it_stands_at_an_elite_stop_and_its_battle_builds():
 	run.state["combat"] = {"seed": 1, "history": [], "heroics": true}
 	var cfg = run.encounter_config()
 	check(cfg["enemy"].get("ultimate", {}) == Heroics.ultimate_for(db.champions[TAMSIN]), "it has Tamsin's own Ultimate: " + str(cfg["enemy"].get("ultimate", {}).get("name", "")))
+	n.erase("echo")   # the same stop without the mark: what the road gives any elite
+	var plain = run.encounter_config()["enemy"].get("power_mult", {})
+	n["echo"] = {"champion": TAMSIN, "name": "Tamsin", "road": "The Ashen Road", "at": 100, "powers": [], "wins": 0}
+	for k in cfg["enemy"]["power_mult"]:
+		check(is_equal_approx(cfg["enemy"]["power_mult"][k], float(plain.get(k, 1.0)) * Echoes.by_tier(run, Echoes.STRENGTH) / 100.0), "a finished deck gets less of the road's strength: " + k)
 	var game = Combat.new(db, 4)
 	game.setup(cfg)
 	check(game.players.size() == 2 and game.players[1]["deck"].size() + game.players[1]["hand"].size() == n["enemy"]["cards"].size(), "the battle sets up with its deck")

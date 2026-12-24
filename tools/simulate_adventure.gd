@@ -49,7 +49,7 @@ extends SceneTree
 # as stop type "grudge" in the "rounds" and "lost kind" lines, so they compare with the normal elites and bosses.
 # "echo" puts an Echo (src/adventure/echoes.gd, the game's default setting) on the road as often as the game does: a deck
 # another bot run won with, out of tools/echo_decks.json; echo=sure one on every road that has a stop for it, echo=off none with "live". Its battles
-# count as stop type "echo". echo_nexus= tries its Nexus (percent of the elite's). echo_out=<file> adds the Echo of every run
+# count as stop type "echo". echo_nexus= and echo_power= try its Nexus and strength (percent of the elite's). echo_out=<file> adds the Echo of every run
 # won to a file, one per line (tools/echo_decks.py builds echo_decks.json from those: after big card changes, not after each).
 # "live" plays with everything the real game has on by default (LIVE: add a new feature there): Ultimates, Chains, Portents,
 # the Hunter, giant bosses, recruited elites, card fusion, perfect timing, day and night, wild monsters, stories, gilded cards and golden foes ("gilded"
@@ -1028,6 +1028,8 @@ func _add_echo(run, args):
 	for a in args:
 		if a.begins_with("echo_nexus="):
 			Echoes.nexus_percent = int(a.substr(11))
+		if a.begins_with("echo_power="):
+			Echoes.strength_percent = int(a.substr(11))
 	var profile = {"echoes": echo_decks, "echo_wait": Echoes.SURE_AFTER if args.has("echo=sure") else 0}
 	Echoes.at_start(profile, run)
 

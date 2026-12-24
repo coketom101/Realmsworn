@@ -46,7 +46,8 @@ func prewarm():
 		return
 	var d = ui.db
 	_warm_db = d
-	_warm_task = WorkerThreadPool.add_task(func(): _warm_codex = Codex.new(d), false, "codex index")
+	var still = d.snapshot()   # (a battle may start meanwhile and make cards: 2026-12-24 that ended the game)
+	_warm_task = WorkerThreadPool.add_task(func(): _warm_codex = Codex.new(still), false, "codex index")
 	_collect_warm_later()
 
 # Every WorkerThreadPool task must be waited on once: a task left unwaited crashed the game as it closed (2.5 checks:
@@ -70,6 +71,7 @@ func _take_warm():
 	_warm_task = -1
 	if _warm_db == ui.db and _warm_codex != null:
 		codex = _warm_codex
+		codex.use_db(ui.db)
 		_db_seen = ui.db
 		_add_pack_names()
 	_warm_codex = null

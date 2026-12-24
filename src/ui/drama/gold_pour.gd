@@ -22,9 +22,10 @@ static func path(from: Vector2, to: Vector2, throw: Vector2, k: float) -> Vector
 static func pour(ui, count, gold: int):
 	if not Drama.on() or UITheme.reduced_motion or not ui.is_inside_tree() or gold <= 0:
 		return
-	await ui.get_tree().process_frame
-	await ui.get_tree().process_frame
-	if not is_instance_valid(count) or not count.is_inside_tree():
+	var tree = ui.get_tree()   # (kept: the page may be gone after the first frame)
+	await tree.process_frame
+	await tree.process_frame
+	if not is_instance_valid(ui) or not ui.is_inside_tree() or not is_instance_valid(count) or not count.is_inside_tree():
 		return
 	var page = ui.screen_root
 	var chest = page.find_child("RewardChest", true, false)

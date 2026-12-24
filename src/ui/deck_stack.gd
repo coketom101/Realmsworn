@@ -5,12 +5,13 @@ extends Control
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const BOB = 5.0
 const GLOW = 5.0
+const ROOM = Vector2(16, 18)   # around the cards, for the tilt and the floating
 var count = 0
 var holder = null
 
 func setup(cards: int, card_size: Vector2 = Vector2(48, 66), tilt_deg: float = -8.0):
 	count = cards
-	custom_minimum_size = card_size + Vector2(16, 18)
+	custom_minimum_size = card_size + ROOM
 	size = custom_minimum_size
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if cards > 0:

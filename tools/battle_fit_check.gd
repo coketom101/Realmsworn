@@ -11,7 +11,7 @@ var ui
 var frames = 0
 var state = 0
 var failures = 0
-const STATES = ["your turn", "attackers chosen", "picking a Challenger target", "a long message"]
+const STATES = ["your turn", "attackers chosen", "picking a Challenger target", "a long message", "the enemy attacks"]
 
 func _initialize():
 	var args = OS.get_cmdline_user_args()
@@ -33,8 +33,14 @@ func _put(i):
 	ui.message = ""
 	ui.attack_group = {}
 	ui.selected_unit = -1
-	if i >= 1:
+	if i in [1, 2, 3]:
 		ui._on_select_all()
+	if i == 4:   # you choose blockers: a three-line prompt with your Ultimate full size under it (617 px of 600, 2026-12-24)
+		var foes = ui.game.players[ui.FOE]["board"]
+		ui.game.attacks = foes.slice(0, 2).map(func(u): return {"attacker": u["uid"], "blocker": -1, "was_blocked": false})
+		ui.game.attacking_player = ui.FOE
+		ui.game.phase = "block"
+		ui.game.priority = ui.ME
 	if i == 2:
 		ui.message = ui.CHALLENGE_HINT
 	if i == 3:

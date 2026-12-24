@@ -2,6 +2,8 @@ extends "res://tests/suite.gd"
 # The 3.0 features at phone size (2026-12-24): Ultimates, tips on a tap, the stronghold's list and the map's light.
 # Tap timing's own part is in perfect_timing.gd.
 const BattleScreen = preload("res://src/ui/battle_screen.gd")
+const DeckStack = preload("res://src/ui/deck_stack.gd")
+const MenuFx = preload("res://src/ui/menu_fx.gd")
 const MapLand = preload("res://src/ui/map_land.gd")
 const MapPan = preload("res://src/ui/map_pan.gd")
 const Stronghold = preload("res://src/progression/stronghold.gd")
@@ -45,7 +47,10 @@ func test_a_decks_row_is_counted_at_its_real_height():
 		l.add_theme_font_size_override("font_size", fs)
 		col.add_child(l)
 	var h = BattleScreen.pile_height(col)
-	check(h >= BattleScreen.PILE_H and h < 90.0, "two lines beside the pile: %s" % h)
+	check(h < 90.0, "two lines beside the pile: %s" % h)
+	var pile = DeckStack.new().setup(20, Vector2(48, BattleScreen.PILE_H))
+	check(h >= pile.custom_minimum_size.y, "never less than the pile itself asks for: %s of %s" % [h, pile.custom_minimum_size.y])
+	pile.free()
 	col.free()
 	completed = true
 
@@ -94,4 +99,13 @@ func test_dark_grounds_are_lit_and_the_map_goes_on_behind_its_notes():
 	var pan = MapPan.new()
 	check(pan.show_over == 0.0, "the plain map keeps its window")
 	pan.free()
+	completed = true
+
+# The page can be redrawn while an effect waits for it (test bots, 2026-12-24).
+func test_an_effect_whose_page_is_gone_does_nothing():
+	var c = Control.new()
+	c.free()
+	MenuFx.pop(c)
+	MenuFx.pop(null)
+	check(true, "a freed control is left alone")
 	completed = true

@@ -47,6 +47,10 @@ extends SceneTree
 # this road that ended `wins` runs before (default 1), holding an epic universal power for each win (at most two). It
 # stands in for a normal battle, as on another road; home = the final boss itself carries the grudge. Its battles count
 # as stop type "grudge" in the "rounds" and "lost kind" lines, so they compare with the normal elites and bosses.
+# "echo" puts an Echo (src/adventure/echoes.gd, the game's default setting) on the road as often as the game does: a deck
+# another bot run won with, out of tools/echo_decks.json; echo=sure one on every road that has a stop for it, echo=off none with "live". Its battles
+# count as stop type "echo". echo_nexus= and echo_power= try its Nexus and strength (percent of the elite's). echo_out=<file> adds the Echo of every run
+# won to a file, one per line (tools/echo_decks.py builds echo_decks.json from those: after big card changes, not after each).
 # "live" plays with everything the real game has on by default (LIVE: add a new feature there): Ultimates, Chains, Portents,
 # the Hunter, giant bosses, recruited elites, card fusion, perfect timing, day and night, wild monsters, stories, gilded cards and golden foes ("gilded"
 # alone turns just those on), Deck Bonds, and a grudge foe (an elite that won once) in half of the runs. Use it for every
@@ -97,6 +101,7 @@ const RunExtras = preload("res://src/adventure/run_extras.gd")
 const DeckBonds = preload("res://src/content/deck_bonds.gd")
 const Ascent = preload("res://src/adventure/ascent.gd")
 const Grudges = preload("res://src/adventure/grudges.gd")
+const Echoes = preload("res://src/adventure/echoes.gd")
 const Bounties = preload("res://src/progression/bounties.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
 const Heroics = preload("res://src/engine/heroics.gd")
@@ -143,7 +148,7 @@ func _taps(g, args) -> Array:
 		return 2 if roll < odds[0] else 1 if roll < odds[0] + odds[1] else 0)
 
 # What "live" stands for (the grudge foe is added per run, _add_grudge).
-const LIVE = ["heroics", "portents", "rival", "hunter", "stories", "gilded", "ground", "bonds", "giants", "recruit", "fuse", "timing", "laststand", "missions", "night", "monsters"]
+const LIVE = ["heroics", "portents", "rival", "hunter", "stories", "gilded", "ground", "bonds", "giants", "recruit", "fuse", "timing", "laststand", "missions", "night", "monsters", "echo"]
 
 func _initialize():
 	var args = OS.get_cmdline_user_args()
@@ -434,6 +439,7 @@ func _initialize():
 			for a in args:
 				if a.begins_with("grudge="):
 					_add_grudge(run, a.substr(7))
+			_add_echo(run, args)
 			run.set_recruiting(args.has("recruit"))   # src/adventure/recruits.gd
 			if args.has("giants") or args.has("giants=sure"):
 				run.set_giants(args.has("giants"))   # giant bosses (src/adventure/giants.gd)
@@ -837,6 +843,9 @@ func _initialize():
 			if args.has("growthlog"):   # what the run gathered that grows the enemy (supports, items) per win
 				print("GROWTH pct %d wins %d supports %d items %d start_items %d power_offers %d" % [int(run.enemy_scaling_percent()), int(run.state.get("stats", {}).get("wins", 0)), run.state.get("supports", []).size(), run.run_items(), items_at_start, int(run.state.get("stats", {}).get("power_offers", 0))])
 			if run.state["status"] == "won":
+				for a in args:
+					if a.begins_with("echo_out="):
+						_write_echo(run, a.substr(9))
 				won += 1
 				nexus_total += run.state["nexus"]
 			else:
@@ -970,7 +979,7 @@ func _passive_action(g, p) -> Dictionary:
 
 # The stop type a battle counts as: grudge stops are elites, counted on their own.
 func _kind_of(n) -> String:
-	return "grudge" if n.has("grudge") else ("rival" if n.get("rival", false) else ("giant" if n.get("enemy", {}).has("giant") else str(n.get("type", "?"))))
+	return "grudge" if n.has("grudge") else "echo" if n.has("echo") else ("rival" if n.get("rival", false) else ("giant" if n.get("enemy", {}).has("giant") else str(n.get("type", "?"))))
 
 # grudge=elite|boss|home[:wins]: one of this road's own elites (or its final boss) comes back as a grudge foe.
 # missions=<kind|mix>: every normal and elite battle of the map gets that mission (mix: a different one per stop).
@@ -1008,6 +1017,29 @@ func _add_grudge(run, spec: String):
 	for i in range(min(wins, Grudges.MAX_STOLEN)):
 		g["stolen"].append(pool[abs(hash("%d|sim_stolen|%d" % [salt, i])) % pool.size()])
 	Grudges.place(run, g, "")
+
+# "echo", echo=sure: an elite of this road gives way to a deck another bot run won with.
+var echo_decks = null
+func _add_echo(run, args):
+	if not args.has("echo=sure") and (args.has("echo=off") or not args.has("echo")):
+		return
+	if echo_decks == null:
+		echo_decks = JSON.parse_string(FileAccess.get_file_as_string("res://tools/echo_decks.json"))
+	for a in args:
+		if a.begins_with("echo_nexus="):
+			Echoes.nexus_percent = int(a.substr(11))
+		if a.begins_with("echo_power="):
+			Echoes.strength_percent = int(a.substr(11))
+	var profile = {"echoes": echo_decks, "echo_wait": Echoes.SURE_AFTER if args.has("echo=sure") else 0}
+	Echoes.at_start(profile, run)
+
+func _write_echo(run, path: String):
+	var e = Echoes.record({}, run.db, run.state, run.adventure())
+	if e.is_empty():
+		return
+	var f = FileAccess.open(path, FileAccess.READ_WRITE if FileAccess.file_exists(path) else FileAccess.WRITE)
+	f.seek_end()
+	f.store_line(JSON.stringify(e))
 
 # A bounty hunt (base:mode_hunt): puts a monster on the board with two clues and packs the tool for it.
 func _bounty(profile, args, n):

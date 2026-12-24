@@ -37,6 +37,8 @@ var golden = false   # a golden foe waits here (src/adventure/gilded.gd): gold r
 const GOLDEN = Color("#ffd264")
 var grudge = false   # a grudge foe waits here (src/adventure/grudges.gd): a red double ring and three claw marks
 const GRUDGE_COLOR = Color("#ff7a6a")
+var echo = false   # an Echo of a deck you won with (src/adventure/echoes.gd): its orb repeats itself, fainter each time
+const ECHO_COLOR = Color("#74e6f0")
 var monster = false   # a wild monster joins this battle (src/ui/monster_ui.gd)
 var giant = false   # a giant boss (src/adventure/giants.gd): a ring of eight stones round the orb
 const GIANT_COLOR = Color("#ff9a5a")
@@ -164,6 +166,11 @@ func _draw():
 		for k in range(3):
 			var x = (k - 1) * 3.6
 			draw_line(cat + Vector2(x - 2.0, -5.0), cat + Vector2(x + 2.0, 5.0), Color(GRUDGE_COLOR, a), 1.6, true)
+	if echo:
+		var a = 0.95 if state != "locked" else 0.6
+		for k in range(3):   # the same half ring three times on either side
+			for side in [0.0, PI]:
+				draw_arc(c, r + 4.0 + k * 5.0, side - 0.75 + k * 0.1, side + 0.75 - k * 0.1, 20, Color(ECHO_COLOR, a * (1.0 - k * 0.3)), 2.2 - k * 0.5, true)
 	if picture == null:
 		_glyph(c, r * 0.5, ink)
 	if show["tracks"]:

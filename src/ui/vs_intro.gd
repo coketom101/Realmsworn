@@ -15,7 +15,7 @@ const Motion = preload("res://src/ui/astral_motion.gd")
 
 # A ranked foe's half gets a stamp over its name that slams down after the diamond (game feel round 7, from the
 # engagement thread: elites got tougher and their arrival looked like any battle's).
-const RANKS = {"elite": ["ELITE", Color("#ffb85a")], "boss": ["BOSS", Color("#ff6a5a")], "giant": ["GIANT", Color("#ff8a4a")], "monster": ["BOUNTY", Color("#a9e27c")], "rival": ["RIVAL", Color("#a9c2ff")]}
+const RANKS = {"elite": ["ELITE", Color("#ffb85a")], "boss": ["BOSS", Color("#ff6a5a")], "giant": ["GIANT", Color("#ff8a4a")], "monster": ["BOUNTY", Color("#a9e27c")], "rival": ["RIVAL", Color("#a9c2ff")], "echo": ["ECHO", Color("#74e6f0")]}
 const STAMP_AT = 1.0      # seconds into the intro the stamp lands (the cards have risen by then)
 const STAMP_FALL = 0.2
 const HOLD = 5.0          # astralab starts leaving after about five seconds

@@ -29,6 +29,7 @@ const Stories = preload("res://src/adventure/stories.gd")
 const Fusion = preload("res://src/engine/fusion.gd")   # cards fused at the camp (src/adventure/camp_fusion.gd)
 const Gilded = preload("res://src/adventure/gilded.gd")   # gilded cards and golden foes
 const Grudges = preload("res://src/adventure/grudges.gd")
+const Echoes = preload("res://src/adventure/echoes.gd")
 const RunStory = preload("res://src/progression/run_story.gd")   # moments for the run's end page: RunStory.note
 const GirlfriendMode = preload("res://src/progression/girlfriend_mode.gd")
 const RelicRanks = preload("res://src/progression/relic_ranks.gd")
@@ -1219,6 +1220,8 @@ func encounter_config():
 		for k in ["unit_stats", "champion_stats", "effects"]:
 			pm2[k] = float(pm2.get(k, 1.0)) * (1.0 + power_pct / 100.0)
 		enemy["power_mult"] = pm2
+	if n.has("echo") and not is_fight:   # a finished deck needs less of the road's strength (src/adventure/echoes.gd)
+		enemy["power_mult"] = Echoes.eased(self, enemy.get("power_mult", {}))
 	# Enemy pressure (src/adventure/run_pressure.gd, enemy rules 8): smarter elites/bosses, growth past the threat top.
 	RunPressure.apply(self, enemy, "encounter" if is_fight else ("rival" if n.get("rival", false) else str(n.get("type", "encounter"))))
 	Heist.dress_enemy(self, enemy)   # and what its stages bring: a guard, a gem
@@ -1259,6 +1262,8 @@ func encounter_config():
 		enemy["chains"] = Heroics.chains()
 		if n.get("rival", false):   # a champion like you: their own Ultimate, but no boss guard
 			enemy["ultimate"] = Heroics.ultimate_for(db.champions.get(str(state["rival"]["champion"]), {}))
+		if n.has("echo") and not is_fight:   # so has an Echo of your winning deck (src/adventure/echoes.gd)
+			enemy["ultimate"] = Heroics.ultimate_for(db.champions.get(str(n["echo"]["champion"]), {}))
 		if str(n.get("type", "")) == "boss" and not is_fight:
 			enemy["ultimate"] = Heroics.ultimate_of_enemy(db, enemy, str(n.get("name", "")), str(adv.get("region", "")))
 			enemy["guard"] = BossGuard.config(Heroics.data().get("guard", {}), not is_midboss(n))   # break the boss
@@ -1924,6 +1929,8 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 	if Grudges.won(self, won_node):
 		_log("Grudge settled: " + str(won_node.get("name", "")))
 		RunStory.note(state, "grudge")
+	if Echoes.won(self, won_node):
+		_log("Echo beaten: " + str(won_node.get("name", "")))
 	if typeof(state.get("fight")) != TYPE_DICTIONARY:
 		RelicForge.after_win(self, won_node)   # bosses carry materials for the Relic Forge
 	Bounties.won(self, won_node)   # the monster of a hunt got away, or it is slain
@@ -2005,6 +2012,8 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 	# Oaths: after an elite or a boss that is not the last stop, you may swear one (or skip).
 	if not event_fight and Oaths.offer_here(self, current_node()):
 		reward = _with_tail(reward, {"choose": "power", "pool": Oaths.POOL, "count": Oaths.OFFER})
+	if not event_fight and not Echoes.prize(self, current_node()).is_empty():   # one of the powers your old run was won with
+		reward = _with_tail(reward, Echoes.prize(self, current_node()))
 	# Your Ultimate grows after a mid-boss: one of two upgrades (src/engine/heroics.gd).
 	if not event_fight and is_midboss(current_node()) and heroic:
 		reward = _with_tail(reward, {"choose": "ultimate", "count": 2})
@@ -2418,6 +2427,8 @@ func _pool(kind, pool_name):
 		return Oaths.pool(self)
 	if kind == "power" and pool_name == RoadRival.POOL:
 		return RoadRival.pool(self)
+	if kind == "power" and pool_name == Echoes.POOL:
+		return Echoes.pool(self, current_node())
 	if kind == "power" and pool_name == GuestStars.POOL:
 		return GuestStars.pool(self)
 	if kind == "power" and pool_name == "" and adventure().get("universal_powers", true):

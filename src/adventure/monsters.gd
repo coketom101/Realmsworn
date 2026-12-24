@@ -65,7 +65,7 @@ static func for_stop(run, n) -> String:
 	if enemy.has("monster"):
 		var named = find(enemy["monster"])
 		return "" if named.is_empty() else str(named["id"])
-	if n.has("secret") or n.has("grudge") or n.has("hunter") or n.has("rival") or str(enemy.get("giant", NONE)) != NONE:
+	if n.has("secret") or n.has("grudge") or n.has("echo") or n.has("hunter") or n.has("rival") or str(enemy.get("giant", NONE)) != NONE:
 		return ""
 	if not IntroFeatures.open_in(state, "monsters"):   # a new player's first roads stay simple
 		return ""

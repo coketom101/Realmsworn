@@ -6135,3 +6135,12 @@ Every screen (238 set-ups) was photographed on PC, phone sideways and phone upri
 - Then the enemies: drag one onto your Challenger (or a Vulnerable enemy onto any attacker). Enemies that can be chosen glow after the attack is lined up; dragging across changes them over, dragging back up lets go. Tapping works as before.
 - Code: src/ui/attack_plan.gd; tests/suites/attack_plan.gd; tools/drag_check.gd does all of it with real mouse and finger events.
 - Not yet tried on a real phone.
+
+## Echoes: your winning decks come back (2026-12-24, Thomas: "decks you've won with come back as elite enemies")
+- Every adventure you win leaves an Echo: the deck as it stood at the end with the items at least half of a card's copies wore, the relic, and the best universal powers of the run. At most twelve are kept, one per champion (the newest win, unless the old one came from a harder road). Won runs the run history still remembers (3.0 on) become Echoes too, once. Rules in src/adventure/echoes.gd; no UI there.
+- In about four of ten later runs (surely after two without) an Echo that fits the road takes one of its later elite stops, with any champion. It plays your deck with your champion's Ultimate; on 1-2 star roads it also carries your relic, up to 5 stars your relic and best power, beyond that two powers. No other twist (Portent, mission, monster, trial, ground) joins that battle. Because a finished deck beats an elite card for card, it gets only 80% of the strength the road gives an elite (65% above 3 stars; Echoes.STRENGTH).
+- Beat it: the elite's own reward, then one of the powers that run was won with, and the Echo fades for good. Lose to it: it stays and remembers, and no grudge foe comes of it.
+- Its look: cyan half rings and a shade on the map ("YOUR ECHO"), its own line in the stop preview, "WON <ROAD>" on its painting, lines of its own, a scene in the run's story, a line on the end page, a tile on the Record tab. No new art.
+- Opens after five adventures won (wins count and leave Echoes before that). Setting "Echoes" (Gameplay, on). None in run codes, the guided adventure, heists, bounty hunts and chained worlds.
+- Goals: two achievements and a weekly quest (tools/feature_goals.py).
+- Shots: echo_map, echo_preview, echo_battle, echo_reward, echo_settled. Tests: tests/suites/echoes.gd. Sims: `echo`, `echo=sure`, `echo=off`, decks in tools/echo_decks.json (tools/echo_decks.py), docs/balance/echoes_2026-12-24.md.

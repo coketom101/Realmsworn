@@ -260,6 +260,21 @@
    "tint": "#ffd264"
   },
   {
+   "id": "echoes",
+   "name": "Echoes",
+   "wins": 5,
+   "group": "road",
+   "setting": "echoes",
+   "text": "decks you won with can come back as elite foes",
+   "how": [
+    "An elite stop on this road holds an Echo: a deck you won an earlier adventure with, items and all, now played against you. The map marks it in pale blue.",
+    "Beat it to take back one of the powers that run was won with, on top of the elite's reward. Then the Echo fades."
+   ],
+   "pic": "scenes:base--story_frost_ice_mirror",
+   "icon": "unit",
+   "tint": "#74e6f0"
+  },
+  {
    "id": "missions",
    "name": "Battles with a mission",
    "wins": 6,

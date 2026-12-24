@@ -146,7 +146,7 @@ static func sleep(run):
 # ---------- the night's foes ----------
 static func can_meet(run, n) -> bool:
 	var e = n.get("enemy")
-	if not FOE_CHANCE.has(str(n.get("type", ""))) or typeof(e) != TYPE_DICTIONARY or n.has("secret") or n.has("grudge"):
+	if not FOE_CHANCE.has(str(n.get("type", ""))) or typeof(e) != TYPE_DICTIONARY or n.has("secret") or n.has("grudge") or n.has("echo"):
 		return false
 	return run.adventure().get("foes", true) and not e.get("fixed", false) and (not e.has("foe") or e.get("foe_rolled", false))
 

@@ -643,6 +643,8 @@ func _build_champion_index():
 	var spells = cards.keys()
 	spells.sort()
 	for sid in spells:
+		if str(sid).find(ITEM_SEP) != -1 or str(sid).find(MOD_SEP) != -1:
+			continue   # a card built on the way (a fusion carries the spell inside it): never a champion's own spell
 		var of = str(cards[sid].get("champion_spell_of", ""))
 		if of != "" and not _champion_spells.has(champion_root(of)):
 			_champion_spells[champion_root(of)] = sid

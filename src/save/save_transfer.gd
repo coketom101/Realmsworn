@@ -27,8 +27,8 @@ const RUN_STATUSES = ["map", "combat", "reward", "shop", "healer", "event", "def
 const PROFILE_DICTS = ["adventures", "champions", "relics", "loadouts", "relic_builds", "forged", "settings", "currencies",
 	"constellations", "active_constellation", "duplicates", "heat", "journeys", "modes", "relic_ranks", "secrets",
 	"signature_off", "tournament", "tutorials", "goals", "marks", "cosmetics", "vault", "prestige", "treasure_levels", "treasure_pick",
-	"level_currencies", "gilded", "rivals", "dark", "expeditions", "stronghold", "bounties", "intro", "timing_taps"]
-const PROFILE_LISTS = ["treasury", "new_champions", "unlock_kept", "seen_stops", "grudges", "grudge_trophies"]
+	"level_currencies", "gilded", "rivals", "dark", "expeditions", "stronghold", "bounties", "intro", "timing_taps", "echoes_beaten"]
+const PROFILE_LISTS = ["treasury", "new_champions", "unlock_kept", "seen_stops", "grudges", "grudge_trophies", "echoes"]
 
 # ---------- export ----------
 # Everything saved for one profile, ready for to_text()/to_code(). Returns {} when the profile has no save.

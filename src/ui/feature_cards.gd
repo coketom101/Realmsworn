@@ -32,7 +32,7 @@ const PACE = 2            # stops between a card and one about something that ca
 const AWAY = -1           # not here
 # What each page of a run may explain; every other page explains the feature it is named after.
 const PAGES = {
-	"map": ["heroics", "timing", "last_stand", "day_night", "trials", "grudges", "bonds", "portents", "bounties", "giants", "gilded", "missions", "rival", "ground", "monsters", "hunter", "seasons"],
+	"map": ["heroics", "timing", "last_stand", "day_night", "trials", "grudges", "bonds", "portents", "bounties", "giants", "gilded", "echoes", "missions", "rival", "ground", "monsters", "hunter", "seasons"],
 	"healer": ["fusion"],
 	"reward": ["oaths", "recruits", "gilded"],
 }
@@ -113,6 +113,7 @@ func distance(page, id, stops := {}) -> int:
 		"day_night": return 0 if DayNight.now(run) or (DayNight.on(run.state) and DayNight.stops_left(run) in [1, 2]) else AWAY
 		"trials": return _nearest(stops, func(n): return run.trial_for(n) != "")
 		"grudges": return _nearest(stops, func(n): return n.has("grudge"))
+		"echoes": return _nearest(stops, func(n): return n.has("echo"))
 		"bonds": return 0 if ui.bonds_on() and not DeckBonds.bonus_powers(run.db, run.state["deck"]).is_empty() else AWAY
 		"portents": return _nearest(stops, func(n): return run.portent_for(n) != "")
 		"bounties": return _nearest(stops, func(n): return Bounties.tracks_at(run.state, n["id"]) != "")

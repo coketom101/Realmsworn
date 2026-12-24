@@ -6167,3 +6167,4 @@ Thomas: "have a look at all the star powers for champions and make them more pow
 - Bonus stars (tools/bonus_stars_pass.py): Blessing puts an item on two key cards instead of one, Bounty gives 2 rerolls and two run perks instead of 1 and one, and every Discovery, Wonder and Legend number went up.
 - Found on the way: a redesign that forgot to raise its own counter (Veyra's 6-star) would have read 0 for ever; tests/test_star_dynamic.py now looks for that on every star.
 - No new pictures were needed. Tests: tests/suites/star_dynamic.gd, tests/test_star_dynamic.py; screenshot scenario star_choice.
+- Enemies answer the stars (AdventureRun.STARS_ANSWER, enemy rules 18): up to +60% Nexus on Power Fantasy and +50 to +100% on Balanced with six stars lit, none without stars; the hardest Balanced Nightmares also get 5% strength. Max-star runs had gone up by 3 to 13 in 100; every max-star road is back in its range (docs/balance/dynamic_stars_2026-12-24.md).

@@ -8,16 +8,21 @@ const RefuseFx = preload("res://src/ui/refuse_fx.gd")
 const MonsterUI = preload("res://src/ui/monster_ui.gd")
 const Battlefield = preload("res://src/engine/battlefield.gd")
 const BattlefieldView = preload("res://src/ui/battlefield_view.gd")
+const AttackPlan = preload("res://src/ui/attack_plan.gd")
 const LANE_PAIR_GAP = 8   # between the two fights of one living lane
 
 var ui
+var plan   # the attack you are lining up: what keeps it, dragging everyone at once, enemies onto Challengers
 
 func _init(host):
 	ui = host
+	plan = AttackPlan.new(host)
 
 # A back row: the side's units that are not in the fight, and its landmarks. Cards shrink to fit a full row.
 func _fill_board(row, side, pairs = []):
 	ui.board_rows[side] = row
+	if side == ui.ME:
+		row.get_parent().gui_input.connect(plan.on_row_input.bind(false, row.get_parent()))
 	var pl = ui.game.players[side]
 	var in_lane = _lane_units(side, pairs)
 	var units = pl["board"].filter(func(u): return not in_lane.has(u["uid"]))
@@ -120,6 +125,8 @@ func _unit_slot(parent, u, side, card_size, compact, lane = false, ground = ""):
 	ui.target_widgets[u["uid"]] = w
 	if side == ui.ME:
 		w.gui_input.connect(_on_unit_input.bind(u["uid"], side, w))
+	else:
+		w.gui_input.connect(plan.on_foe_input.bind(u["uid"], w))
 	if Main.SpotMarks.is_maker(ui.db, u["card"]):
 		w.mouse_entered.connect(link_spots.bind(side, true, u["card"]))
 		w.mouse_exited.connect(link_spots.bind(side, false, u["card"]))
@@ -169,13 +176,17 @@ func _on_unit_input(event, uid, side, w):
 		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed:
-			ui.unit_drag = {"uid": uid, "side": side, "w": w, "at": event.global_position, "dragging": false}
+			ui.unit_drag = {"uid": uid, "side": side, "at": event.global_position, "dragging": false, "held": {}}
 		elif ui.unit_drag.get("dragging", false) and ui.unit_drag.get("uid") == uid:
 			w.accept_event()   # a drop is not also a click
 			_note_drop()
 			var at = event.global_position
+			var uids = ui.unit_drag["held"].keys()
 			ui.unit_drag = {}
-			_drop_unit(uid, at)
+			if uids.size() > 1:
+				plan.drop_many(uids, at.y < _back_top())
+			else:
+				_drop_unit(uid, at)
 		else:
 			ui.unit_drag = {}
 	elif event is InputEventMouseMotion and ui.unit_drag.get("uid", -1) == uid:
@@ -184,13 +195,11 @@ func _on_unit_input(event, uid, side, w):
 			if pos.distance_to(ui.unit_drag["at"]) < Main.UNIT_DRAG_START or not _unit_draggable(uid):
 				return
 			ui.unit_drag["dragging"] = true
-			ui.unit_drag["grab"] = pos - w.global_position
 			ui._hide_inspect()
-			w.held = true
-			w.z_index = 30
-			w.scale = Vector2(1.05, 1.05)
+			plan.pick_up(uid, pos)
 			_show_drop_zone(uid)
-		w.global_position = pos - ui.unit_drag["grab"]
+		plan.sweep(pos)
+		plan.carry(pos)
 		_light_lane(pos)
 
 # A press while the battle holds a redraw (main.tap_refresh: after a drop or a picking tap, while the board finishes
@@ -224,8 +233,9 @@ func _held_input(event, kind, key, w):
 				w.accept_event()
 				# the old page stays up for a frame under the new one (battle_screen._drop_stale): let go of the old
 				# widget now, without a click
-				w.disabled = true
-				w.hide()
+				if w is BaseButton:
+					w.disabled = true
+					w.hide()
 			ui.flush_held_refresh()
 			_hand_press_over(press)
 
@@ -239,15 +249,11 @@ func _hand_press_over(press):
 	await ui.get_tree().process_frame   # the new board lays out first
 	if ui.game == null or ui.screen != "combat" or not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		return   # let go already: too short to be a drag
-	var w = null
-	if press["kind"] == "unit":
-		w = ui.unit_widgets.get(press["key"])
-	elif int(press["key"]) < ui.hand_widgets.size():
-		w = ui.hand_widgets[int(press["key"])]
+	var w = _pressed_widget(press["kind"], press["key"])
 	if w == null or not is_instance_valid(w) or not w.is_visible_in_tree():
 		return
 	var rect = w.get_global_rect()
-	var at = press["at"] if rect.has_point(press["at"]) else rect.get_center()
+	var at = press["at"] if rect.has_point(press["at"]) or press["kind"] in ["row", "lane"] else rect.get_center()
 	_handed = {"kind": press["kind"], "key": press["key"], "w": w}
 	var down = InputEventMouseButton.new()
 	down.button_index = MOUSE_BUTTON_LEFT
@@ -263,23 +269,37 @@ func _hand_press_over(press):
 	on.relative = press["now"] - at
 	feed_handed(on)
 
+# What a press is on, on the board as it is drawn now: a unit, a hand card, or the empty table of your row or lane.
+func _pressed_widget(kind, key) -> Variant:
+	match kind:
+		"unit":
+			return ui.unit_widgets.get(key)
+		"hand":
+			return ui.hand_widgets[int(key)] if int(key) < ui.hand_widgets.size() else null
+	var row = (ui.lane_rows if kind == "lane" else ui.board_rows)[key]
+	return row.get_parent() if is_instance_valid(row) else null
+
 # main._input: true when the event went to a handed-over press (the GUI must not also get it).
 func feed_handed(event) -> bool:
 	if _handed.is_empty() or not (event is InputEventMouse):
 		return false
 	var w = _handed["w"]
-	var current = ui.unit_widgets.get(_handed["key"]) if _handed["kind"] == "unit" else \
-		(ui.hand_widgets[int(_handed["key"])] if int(_handed["key"]) < ui.hand_widgets.size() else null)
+	var current = _pressed_widget(_handed["kind"], _handed["key"])
 	if not is_instance_valid(w) or not is_same(current, w) or ui.screen != "combat":
 		_handed = {}   # the board was drawn again since: that widget is going
 		return false
 	if event is InputEventMouseButton and event.button_index != MOUSE_BUTTON_LEFT:
 		return false
 	var done = event is InputEventMouseButton and not event.pressed
-	if _handed["kind"] == "unit":
-		_on_unit_input(event, _handed["key"], ui.ME, w)
-	else:
+	var kind = _handed["kind"]
+	if kind in ["row", "lane"]:
+		plan.on_row_input(event, kind == "lane", w)
+	elif kind == "hand":
 		_on_hand_input(event, int(_handed["key"]), w)
+	elif ui.game.board_ids(ui.FOE).has(_handed["key"]):
+		plan.on_foe_input(event, _handed["key"], w)
+	else:
+		_on_unit_input(event, _handed["key"], ui.ME, w)
 	if done:
 		_handed = {}
 	return true
@@ -304,6 +324,7 @@ func _show_drop_zone(uid):
 	box.set_corner_radius_all(10)
 	zone.add_theme_stylebox_override("panel", box)
 	var label = Label.new()
+	label.name = "Words"
 	label.text = drop_zone_text(uid)
 	label.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	label.offset_top = 6
@@ -363,20 +384,23 @@ func _light_lane(at):
 # red: drop it on one to challenge it. The glow goes with the next refresh (a drop always refreshes).
 func _glow_challenge_targets(uid):
 	for e in challenge_targets(uid):
-		var w = ui.unit_widgets.get(e)
-		if not is_instance_valid(w):
-			continue
-		var glow = Panel.new()
-		glow.name = "ChallengeGlow"
-		glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		glow.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		var box = StyleBoxFlat.new()
-		box.bg_color = Color(0.9, 0.15, 0.1, 0.12)
-		box.border_color = Color(1.0, 0.35, 0.25, 0.95)
-		box.set_border_width_all(3)
-		box.set_corner_radius_all(8)
-		glow.add_theme_stylebox_override("panel", box)
-		w.add_child(glow)
+		add_glow(ui.unit_widgets.get(e), Color(1.0, 0.35, 0.25))
+
+# A lit rim on a unit you can drop the dragged card on.
+func add_glow(w, colour):
+	if not is_instance_valid(w):
+		return
+	var glow = Panel.new()
+	glow.name = "ChallengeGlow"
+	glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	glow.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var box = StyleBoxFlat.new()
+	box.bg_color = Color(colour, 0.12)
+	box.border_color = Color(colour, 0.95)
+	box.set_border_width_all(3)
+	box.set_corner_radius_all(8)
+	glow.add_theme_stylebox_override("panel", box)
+	w.add_child(glow)
 
 # What the lighted lane says while you drag unit uid.
 func drop_zone_text(uid):
@@ -514,8 +538,7 @@ func drop_unit_on(uid, into_lanes, foe, attacker, lane = -1):
 		if into_lanes and (foe == -1 or joined) and put_in_lane(uid, lane):
 			changed = true
 		if into_lanes and foe != -1 and ui.attack_group.has(uid):
-			if _can_challenge(uid, foe):
-				ui.attack_group[uid] = foe
+			if plan.pair(uid, foe):   # (an enemy another attacker holds changes over)
 				changed = true
 				ui.message = "%s challenges %s." % [_unit_name(uid), _unit_name(foe)]
 			elif foe != ui.attack_group[uid]:
@@ -627,6 +650,8 @@ func lane_card_size(n, in_column = false):
 # An empty lane shows a faint hint while you can attack or must block.
 func _fill_lane(row, side, pairs):
 	ui.lane_rows[side] = row
+	if side == ui.ME:
+		row.get_parent().gui_input.connect(plan.on_row_input.bind(true, row.get_parent()))
 	var living = not ui.game.field.is_empty() and ui.game.phase != "mulligan"   # (the last blow too: its pairs keep their lanes)
 	if pairs.is_empty():
 		if living and side == ui.FOE and ui.game.phase != "over":
@@ -667,10 +692,10 @@ func _fill_lane(row, side, pairs):
 				text = "UNBLOCKED" if not ui.game.attacks.is_empty() else "OPEN"
 				if side == ui.ME and ui._defending():
 					text = "BLOCK HERE"
-				elif side == ui.FOE and ui.game.attacks.is_empty() and p["side"] == ui.ME and not challenge_targets(p["a"]).is_empty():
+				elif side == ui.FOE and ui.game.attacks.is_empty() and p["side"] == ui.ME and ui.game.priority == ui.ME and not challenge_targets(p["a"]).is_empty():
 					# across from an attacker that can challenge: pick its enemy from here
 					challenger = p["a"]
-					text = "NOW TAP AN ENEMY TO CHALLENGE" if ui.selected_unit == challenger else "TAP HERE TO CHALLENGE AN ENEMY"
+					text = "NOW TAP AN ENEMY TO CHALLENGE" if ui.selected_unit == challenger else "DRAG AN ENEMY HERE TO FIGHT IT"
 			var slot = _open_slot(size, text)
 			if challenger != -1:
 				_challenge_slot(slot, challenger)
@@ -1091,7 +1116,7 @@ func _unit_mark(u, side):
 	if ui.game.can_attack(ui.ME):
 		if side == ui.ME:
 			return "playable" if ui.game.can_be_attacker(u) else "none"
-		if ui.selected_unit != -1 and _can_challenge(ui.selected_unit, uid):
+		if _can_challenge(ui.selected_unit, uid) if ui.selected_unit != -1 else plan.wanted(uid):
 			return "target"
 	return "none"
 
@@ -1120,14 +1145,7 @@ func _can_challenge(attacker_uid, enemy_uid):
 # Whether your unit could pull enemy_uid into blocking (it has Challenger or the enemy is Vulnerable, the enemy is
 # not Titanic and no other attacker of yours has already picked it). The unit need not be in the attack yet.
 func can_pull(attacker_uid, enemy_uid):
-	var a = ui.game.find_unit(attacker_uid)
-	var d = ui.game.find_unit(enemy_uid)
-	if a == null or d == null or a["owner"] != ui.ME or d["owner"] != ui.FOE or not ui.game.can_be_pulled(d):
-		return false
-	for key in ui.attack_group:
-		if key != attacker_uid and ui.attack_group[key] == enemy_uid:
-			return false
-	return ui.game.has_kw(a, "challenger") or ui.game.has_kw(d, "vulnerable")
+	return plan.holder(enemy_uid) in [-1, attacker_uid] and plan.may_pull(attacker_uid, enemy_uid)
 
 # The enemies your unit could pull into blocking right now.
 func challenge_targets(attacker_uid):
@@ -1441,8 +1459,7 @@ func _click_attacking(uid, side):
 		if ui.attack_group.get(ui.selected_unit, -1) == uid:
 			ui.attack_group[ui.selected_unit] = -1
 			ui.message = "%s no longer challenges %s." % [_unit_name(ui.selected_unit), _unit_name(uid)]
-		elif _can_challenge(ui.selected_unit, uid):
-			ui.attack_group[ui.selected_unit] = uid
+		elif plan.pair(ui.selected_unit, uid):
 			ui.message = "%s challenges %s." % [_unit_name(ui.selected_unit), _unit_name(uid)]
 			ui.selected_unit = -1
 		else:
@@ -1470,18 +1487,18 @@ func _on_pass():
 	ui._do({"type": "pass", "player": ui.ME})
 
 func _on_select_all():
-	for u in ui.game.players[ui.ME]["board"]:
-		if ui.game.can_be_attacker(u) and not ui.attack_group.has(u["uid"]):
-			ui.attack_group[u["uid"]] = -1
-	if not ui.game.field.is_empty():   # everyone at once: each goes where it does best (the enemy picks its lanes the same way)
-		for e in Main.AIPlayer.new()._on_ground(ui.game, ui.ME, attack_entries()):
-			ui.attack_lanes[e["attacker"]] = e["lane"]
+	plan.join(ui.game.players[ui.ME]["board"].map(func(u): return u["uid"]))
+	ui.selected_unit = -1
 	ui.message = ""
 	ui.tap_refresh()
 
 func _on_clear():
-	ui.selected_hand = -1
 	ui.picked_targets = []
+	if ui.selected_hand != -1:   # putting back the card you were aiming: what you lined up stays
+		ui.selected_hand = -1
+		ui.message = ""
+		ui.tap_refresh()
+		return
 	ui.selected_unit = -1
 	ui.attack_group = {}
 	ui.attack_lanes = {}

@@ -88,7 +88,9 @@ func move(pos, rel):
 
 # Drags from a to b in a few steps over several frames (returns the frames it needs).
 var path = []
-func drag(a, b, steps = 8):
+var snap = ""   # the name of a picture taken just before the drop
+func drag(a, b, steps = 8, picture = ""):
+	snap = picture
 	path = [["press", a]]
 	for i in range(hold):
 		path.append(["wait", a])
@@ -107,6 +109,8 @@ func _run_path():
 		root.get_texture().get_image().save_png(out.get_basename() + "_mid.png")
 	if path.size() == 1 and out != "" and step == 5:   # mid-drag of the Challenger: the enemies it can challenge glow
 		root.get_texture().get_image().save_png(out.get_basename() + "_glow.png")
+	if path.is_empty() and out != "" and snap != "":
+		root.get_texture().get_image().save_png(out.get_basename() + snap + ".png")
 	match p[0]:
 		"press":
 			press(p[1], true)
@@ -133,8 +137,11 @@ func _process(_delta):
 		return false
 	if _run_path():
 		return false
-	if ui.refresh_held:
+	if ui.refresh_held or not ui.held_move.is_empty():
 		return false   # a tap or drop while the board animates redraws a moment later (main.tap_refresh)
+	if step >= 16 and ui.fx_left() > 0.0:
+		wait_until = frame + 10
+		return false   # the places to press are read from a board at rest
 	match step:
 		0:
 			ui.profile["settings"]["enemy_pace"] = "instant"
@@ -206,11 +213,11 @@ func _process(_delta):
 			check(ui.attack_group.get(duel["uid"], -2) == foe2["uid"], "%s: a Challenger dragged onto an enemy challenges it" % mode)
 			if out != "":
 				root.get_texture().get_image().save_png(out.get_basename() + "_challenge.png")
-			if ui.game.field.is_empty():
-				return _finish()
 			ui.attack_group = {}
 			ui.attack_lanes = {}
 			ui._refresh()
+			if ui.game.field.is_empty():
+				step = 15
 		10, 12:   # living ground: from the back row into the left lane, then from there to the right one
 			var w = ui.unit_widgets[units[0]["uid"]]
 			drag(w.get_global_rect().get_center(), _in_lane(0 if step == 10 else 2))
@@ -226,9 +233,60 @@ func _process(_delta):
 			check(ui.attack_lanes.get(units[0]["uid"], -1) == 1, "%s: a tap on a lane moves the picked attacker there (%s)" % [mode, str(ui.attack_lanes)])
 			if out != "":
 				root.get_texture().get_image().save_png(out.get_basename() + "_lanes.png")
+			ui.attack_group = {}
+			ui.attack_lanes = {}
+			ui._refresh()
+		16:   # everyone at once: the empty table beside the units, swiped up (src/ui/attack_plan.gd)
+			var r = ui.board_rows[ui.ME].get_parent().get_global_rect()
+			var from = Vector2(r.position.x + 12, r.end.y - 8 if ui.UITheme.upright else r.get_center().y)   # (upright the units fill the row's width, not its height)
+			drag(from, Vector2(r.position.x + 60, _lane_point().y), 8, "_all")
+		17:
+			check(ui.attack_group.size() == 4, "%s: a drag of the empty table sends all four units in (%d)" % [mode, ui.attack_group.size()])
+			var r = ui.lane_rows[ui.ME].get_parent().get_global_rect()
+			var back = ui.board_rows[ui.ME].get_parent().get_global_rect()
+			drag(Vector2(r.position.x + 6, r.get_center().y), Vector2(r.position.x + 30, back.end.y - 12))
+		18:
+			check(ui.attack_group.is_empty(), "%s: the empty lane dragged down brings them all home (%d)" % [mode, ui.attack_group.size()])
+			# sweeping one unit over its neighbours picks them up
+			var a = ui.unit_widgets[units[0]["uid"]].get_global_rect().get_center()
+			var b = ui.unit_widgets[units[2]["uid"]].get_global_rect().get_center()
+			drag(a, b, 12)
+			path.pop_back()
+			for i in range(1, 7):
+				path.append(["move", b.lerp(_lane_point(), i / 6.0)])
+			path.append(["release", _lane_point()])
+		19:
+			check(ui.attack_group.size() == 3 and not ui.attack_group.has(duel["uid"]), "%s: one unit swept over two others takes them along (%s)" % [mode, str(ui.attack_group)])
+			ui._on_select_all()
+		20:   # the second step: an enemy dragged onto the Challenger
+			var from = ui.unit_widgets[foe["uid"]].get_global_rect().get_center()
+			drag(from, ui.unit_widgets[duel["uid"]].get_global_rect().get_center(), 8, "_foe")
+		21:
+			check(ui.attack_group.get(duel["uid"], -2) == foe["uid"], "%s: an enemy dragged onto the Challenger fights it" % mode)
+			drag(ui.unit_widgets[foe2["uid"]].get_global_rect().get_center(), ui.unit_widgets[units[1]["uid"]].get_global_rect().get_center())
+		22:
+			check(ui.attack_group.get(units[1]["uid"], -2) == -1 and ui.attack_group.size() == 4, "%s: a unit without Challenger can't take one" % mode)
+			if out != "":
+				root.get_texture().get_image().save_png(out.get_basename() + "_pairs.png")
+			# a buff cast by hand on an attacker: the line-up stays
+			ui.game.players[0]["hand"] = ["base:gene_splice"]
+			ui.game.players[0]["mana"] = 10
+			ui._refresh()
+		23:
+			drag(ui.hand_widgets[0].get_global_rect().get_center() if mode == "mouse" else ui.hand_widgets[0].get_global_rect().position + Vector2(40, 40), ui.unit_widgets[units[0]["uid"]].get_global_rect().get_center())
+		24:
+			check(ui.game.players[0]["hand"].is_empty(), "%s: the buff was cast" % mode)
+			check(ui.attack_group.size() == 4 and ui.attack_group.get(duel["uid"], -2) == foe["uid"], "%s: and the attack stands as it was lined up (%s)" % [mode, str(ui.attack_group)])
+			if out != "":
+				root.get_texture().get_image().save_png(out.get_basename() + "_buffed.png")
+			# the enemy dragged back to its row is let go
+			var back = ui.board_rows[ui.FOE].get_parent().get_global_rect()
+			drag(ui.unit_widgets[foe["uid"]].get_global_rect().get_center(), back.get_center())
+		25:
+			check(ui.attack_group.get(duel["uid"], -2) == -1, "%s: dragged back up, the enemy is let go" % mode)
 			return _finish()
 	step += 1
-	wait_until = frame + 4
+	wait_until = frame + (12 if step > 16 else 4)
 	return false
 
 func _finish():

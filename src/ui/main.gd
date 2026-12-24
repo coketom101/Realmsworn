@@ -2105,6 +2105,15 @@ func _reset_selection():
 	attack_lanes = {}
 	blocks = {}
 
+# The end of a move: the card and unit you had picked are let go; your line-up goes too unless the move keeps it.
+func _end_selection(keep_plan):
+	var held = [attack_group, attack_lanes, blocks]
+	_reset_selection()
+	if keep_plan:
+		attack_group = held[0]
+		attack_lanes = held[1]
+		blocks = held[2]
+
 func _ai_must_act():
 	if not ai_enabled or game.phase == "over" or game.error != "":
 		return false
@@ -2338,6 +2347,7 @@ func _advance():
 	if run != null:
 		run.record_combat(game.history)
 		save_run()
+	_board_part().plan.tidy()
 	_refresh()
 	if ai_due:
 		get_tree().create_timer(enemy_wait()).timeout.connect(_ai_step.bind(ai_token))
@@ -2694,9 +2704,10 @@ func redo():
 		return
 	var action = redo_stack.pop_back()
 	undo_mark = UndoGuard.mark(game, ME)
+	var keeps = _board_part().plan.survives(action)
 	if game.apply(action):
 		message = ""
-		_reset_selection()
+		_end_selection(keeps)
 	else:
 		redo_stack = []
 		message = "That move can't be redone now."
@@ -2715,7 +2726,7 @@ func _rebuild(actions):
 			break
 	ai_token += 1
 	ai_busy = false
-	_reset_selection()
+	_end_selection(true)   # taking back a spell keeps the attack you had lined up
 
 func auto_pass_on():
 	return SettingsModel.value(profile.get("settings", {}), "auto_pass")
@@ -2987,9 +2998,10 @@ func _do(action, held = false):
 		var hi = int(action.get("index", -1))
 		if hi >= 0 and hi < hand_widgets.size() and is_instance_valid(hand_widgets[hi]) and hi < game.players[ME]["hand"].size():
 			play_origin = {"card": game.players[ME]["hand"][hi], "rect": hand_widgets[hi].get_global_rect()}
+	var keeps = _board_part().plan.survives(action)   # a buff leaves the attack you are lining up as it is (attack_plan.gd)
 	if _apply_with_sound(action):
 		message = ""
-		_reset_selection()
+		_end_selection(keeps)
 	else:
 		message = "That action is not legal right now."
 		selected_hand = -1
@@ -3422,7 +3434,7 @@ var monster_widget = null   # a wild monster's plate (src/ui/monster_ui.gd)
 var giant_widgets = {}   # a giant boss's painting and plates (src/ui/giant_ui.gd)
 var board_rows = [null, null]   # each side's back row (units not in the fight)
 var lane_rows = [null, null]    # each side's attack lane, meeting at the centre line
-var unit_drag = {}      # a board unit being dragged into or out of the lane: {uid, side, w, at, grab, dragging}
+var unit_drag = {}      # a board unit being dragged into or out of the lane: {uid, side, at, dragging, held: uid -> {w, grab}}; attack_plan.gd
 var fx_before = {}      # BattleFx.snapshot at the previous render
 var result_banner = null  # the VICTORY/DEFEAT words while a battle is over (the finishing blow holds them back)
 var danger_edges = null   # the red heartbeat at the screen edges while your Nexus is low (BattleJuice.Danger)
@@ -4160,7 +4172,7 @@ const PHONE_HAND_CARD = Vector2(120, 168)       # the phone board's hand (on the
 const PHONE_MULLIGAN_CARD = Vector2(140, 196)
 const PHONE_HAND_STRIP = 62
 
-const CHALLENGE_HINT = "Pick who it challenges: tap a glowing enemy (or drag your attacker onto it). Tap your attacker again to take it out."
+const CHALLENGE_HINT = "Pick who it challenges: drag a glowing enemy onto it, or tap that enemy. Tap your unit again to take it out."
 
 # What a hand card would do if played now (on target uid, or -1 for none): CombatPreview.predict_play, cached
 # per card and target until the battle changes. Drawn by aim_layer.gd while you aim or drag the card.

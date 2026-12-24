@@ -1289,8 +1289,8 @@ func _on_toggle_log():
 	_refresh()
 
 func _show_inspect(text, w, info = {}):
-	if is_instance_valid(ui.aim) and ui.aim.dragging:
-		return   # no hover panels while a card is being dragged
+	if (is_instance_valid(ui.aim) and ui.aim.dragging) or ui.unit_drag.get("dragging", false):
+		return   # no hover panels while a card is being dragged, from the hand or on the table
 	# 2.6 playtest (Thomas, phone): a finger landing on a reward, shop or power card "hovered" it and the big card
 	# stayed over the page (a finger never leaves), so the choices could not be picked. Off the battle board a tap
 	# only picks; holding the finger shows the card, and letting go opens the full card view.
@@ -2441,7 +2441,12 @@ func _prompt():
 	var tip = GiantUI.hint(ui) + MonsterUI.hint(ui)   # (a battle has one of them at most)
 	if tip != "":
 		return tip
+	var plan = ui._board_part().plan
+	if not ui.attack_group.is_empty() and plan.can_pair():
+		return "Drag a glowing enemy onto your unit that should fight it, or attack now."
 	if ui.game.can_attack(ui.ME):
+		if plan.row_units(false).size() > 1 and ui.attack_group.is_empty():
+			return "Your turn: drag units up to attack (swipe up on the empty table to grab them all), play a card, or pass."
 		return "Your turn: drag units up to attack, play a green card, or pass."
 	return "Your turn: play a green card, or pass."
 

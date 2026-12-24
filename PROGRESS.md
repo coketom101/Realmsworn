@@ -6144,3 +6144,8 @@ Every screen (238 set-ups) was photographed on PC, phone sideways and phone upri
 - Opens after five adventures won (wins count and leave Echoes before that). Setting "Echoes" (Gameplay, on). None in run codes, the guided adventure, heists, bounty hunts and chained worlds.
 - Goals: two achievements and a weekly quest (tools/feature_goals.py).
 - Shots: echo_map, echo_preview, echo_battle, echo_reward, echo_settled. Tests: tests/suites/echoes.gd. Sims: `echo`, `echo=sure`, `echo=off`, decks in tools/echo_decks.json (tools/echo_decks.py), docs/balance/echoes_2026-12-24.md.
+
+## Four small bugs from the test bots (2026-12-24)
+- Sideways phone, an enemy attack with a three-line prompt: the battle page was 617 px tall in 600. BattleScreen.pile_height left out the room round a deck's stack (DeckStack.ROOM), so your Ultimate did not shrink enough. tools/battle_fit_check.gd has the state "the enemy attacks" (run it with `heroics`).
+- MenuFx.pop asked a freed control what it is; GoldPour.pour and MenuFx.page_turns asked a page that was gone for its tree between two frames. Keep the tree in a variable before the first `await`, and check is_instance_valid before `is`.
+- The Codex index is built on a worker thread. A battle started meanwhile adds derived cards to db.cards, and walking that table on the other thread ended the whole game. Anything that reads the card database on a thread takes `db.snapshot()` first.

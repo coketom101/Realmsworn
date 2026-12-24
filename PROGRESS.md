@@ -6168,3 +6168,7 @@ Thomas: "have a look at all the star powers for champions and make them more pow
 - Found on the way: a redesign that forgot to raise its own counter (Veyra's 6-star) would have read 0 for ever; tests/test_star_dynamic.py now looks for that on every star.
 - No new pictures were needed. Tests: tests/suites/star_dynamic.gd, tests/test_star_dynamic.py; screenshot scenario star_choice.
 - Enemies answer the stars (AdventureRun.STARS_ANSWER, enemy rules 18): up to +60% Nexus on Power Fantasy and +50 to +100% on Balanced with six stars lit, none without stars; the hardest Balanced Nightmares also get 5% strength. Max-star runs had gone up by 3 to 13 in 100; every max-star road is back in its range (docs/balance/dynamic_stars_2026-12-24.md).
+
+## Release 3.1 (2026-12-24)
+- main.VERSION and project.godot config/version 3.1, notes in docs/releases/3.1.md. Holds everything merged since 3.0.1: Echoes (PR 517), stronger star powers and bonus stars (518), the 3.0 features on phones (519), attack controls (520), four small bugs (521) and written banter with boss taunts (522). Thomas, asked whether to release all of it as one update: "Yes please do".
+- No picture, sound or phone size changed since 3.0.1, so phones keep the card art and music they have.

@@ -28,6 +28,7 @@ func test_a_strike_is_its_units_hit():
 
 func test_effects_say_who_they_are():
 	var g = make_game()
+	g.players[1]["nexus"] = 60   # room for all three hits: one is only as big as the Health it takes
 	runner.run_effect(g, {"op": "damage", "amount": 7, "target": "enemy_nexus"}, {"power": "base:power_test#2"})
 	check(g.tale.best[0].get("from", "") == "power:base:power_test", "a power, without its copy's number: " + str(g.tale.best[0]))
 	runner.run_effect(g, {"op": "damage", "amount": 9, "target": "enemy_nexus"}, {"sheet_card": "base:bolt"})

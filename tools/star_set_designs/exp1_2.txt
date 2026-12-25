@@ -255,7 +255,7 @@ Every Ring a Winter: Round Start: Revive 1 and grant all allies +1|+1. When an a
 >3 The Walking Forest | assault | It was behind them on Tuesday. It is beside them now.
 Roots Come Loose: When an ally attacks, grant it +2|+1.
 Rain on the March: When an ally strikes the enemy Nexus, heal your Nexus 2.
-Branches at the Window: When an ally that costs 5 or more attacks, deal 2 to all enemies.
+Branches at the Window: Round Start: Recruit 1 costing 3 or less. When an ally that costs 5 or more attacks, deal 2 to all enemies.
 Tree Line Moves Up: Every 2 gems, Rally and grant all allies +2|+1.
 Marching Oaks: When you summon a Treant, grant it Quick Attack and +2|+1.
 They Are Inside the Walls: Round Start: Grant all allies +2|+2 and Overwhelm. When an ally attacks, deal 1 to the enemy Nexus and 1 to a random enemy.
@@ -541,7 +541,7 @@ The Whole Deck Is Aces: Round Start: Steal a card from the enemy deck and the ca
 >3 Death by a Thousand Cuts | assault | None of them hurt. He is very sorry about the total.
 Paper Cut: When you play a card, deal 1 to a random enemy and grant your weakest ally +1|+1.
 Sticking Plaster: When an enemy dies, heal your Nexus 1 and your champions 2.
-Nine Hundred to Go: When an ally attacks, grant it +1|+0 this round and deal 1 to the strongest enemy.
+Nine Hundred to Go: Round Start: Recruit 1 costing 3 or less. When an ally attacks, grant it +1|+1 and deal 1 to the strongest enemy.
 And the Total Is: Every 3 edge plays, deal 2 to all enemies, grant all allies +1|+1 and Rally.
 Knife Jugglers: When a Gladiator attacks, deal 1 to all enemies.
 Very Sorry: Round Start: Grant all allies +2|+1 and Quick Attack. When you play a card, deal 1 to all enemies.

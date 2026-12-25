@@ -13,7 +13,7 @@ Nobody Leaves the Bank: Round Start: Stun the strongest enemy and give all enemi
 >3 Better Than You | empower | She made another you. It has been to the gym.
 Flattering Light: Round Start: Grant all allies +1|+0. When you summon an Ephemeral ally, grant it +2|+1.
 Borrowed Blood: When an ally strikes the enemy Nexus, heal your Nexus 2 and grant your champions +1|+1.
-Improved Likeness: When an ally kills an enemy, grant it +1|+1 and grant your champions +1|+1.
+Improved Likeness: Round Start: Recruit 1 costing 3 or less. When an ally kills an enemy, grant it +1|+1 and grant your champions +1|+1.
 You, But Taller: Every 2 copies, grant all allies +2|+2.
 Vain Sisters: When you summon a Witch, grant it +2|+2 and Overwhelm.
 The Original Retires: Round End: Summon a Distorted copy of the strongest enemy. Round Start: Grant all allies +2|+2 and Quick Attack this round.
@@ -36,8 +36,8 @@ Long Live the Uncrowned: Round Start: Claim the Regalia and grant all allies +1|
 Royal Seal: Game Start: Create a Seize the Crown. Round Start: If you hold the Regalia, refill 1 mana and grant all allies +1|+1.
 Tribute in Kind: When you claim the Regalia, heal your Nexus 3 and refill 1 mana.
 By Decree: When you play the 2nd card of a round, grant all allies +1|+1 and recruit 1 costing 3 or less.
-Third Year of the Reign: Every 2 rounds crowned, draw 1 and grant all allies +2|+1.
-Landed Gentry: When you summon a Knight, the costliest card in your hand costs 1 less.
+Third Year of the Reign: Round Start: Recruit 1 costing 3 or less. Every 2 rounds crowned, grant all allies +2|+2.
+Landed Gentry: When you summon a Knight, grant it +2|+2 and the costliest card in your hand costs 1 less.
 Everything the Light Touches: Round Start: Claim the Regalia, refill 1 mana and grant all allies +2|+2. When you play a card, deal 1 to the enemy Nexus.
 + Writ of Tribute | spell 2 burst | Claim the Regalia. Refill 1 mana. | a parchment with a dripping golden wax seal pinned to a palace door by a dagger
 ~ a golden wax seal stamped with sparks
@@ -185,7 +185,7 @@ It Is Still Standing: Round Start: Revive 1 and grant all allies +1|+1. When an 
 + Bearer of the Torn Flag | unit 3 2|4 [Allegiance] | Last Breath: Grant your allies +1|+1. | a young bloodied soldier lifting a torn iron-grey banner over a smoking trench
 ~ a torn banner rising through smoke
 >3 Parade Rest | bulwark | Not one of them moved. The cannonball went round.
-Polished Buttons: Round Start: Grant all allies +0|+1. When an ally blocks, grant it +1|+1.
+Polished Buttons: Round Start: Recruit 1 costing 2 or less and grant all allies +0|+1. When an ally blocks, grant it +1|+1.
 Inspection Passed: Round End: Heal all allies 1. If you have 4 or more allies, draw 1.
 Eyes Front: When an ally survives damage, grant all allies +1|+0 and it Tough.
 Drill Square: Every 4 orders, recruit 1 costing 3 or less and grant all allies +1|+2 and Barrier.

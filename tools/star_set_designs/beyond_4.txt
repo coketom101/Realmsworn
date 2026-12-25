@@ -366,7 +366,7 @@ Weather of Stones: Round Start: Deal 2 to all enemies and grant all allies +2|+1
 + Boulder Drop | spell 4 fast | Deal 4 to an enemy. Grant your Elusive allies +1|+0. | a grinning young rider on a small drake letting go of a boulder far above a fortress
 ~ a boulder plunging through clouds
 >3 The Last Updraft | giants | One wind carries leaves. He found the one that carries whales.
-Spread Wider: Round Start: Grant your champions +2|+1. When an ally strikes the enemy Nexus, grant your champions +1|+1.
+Spread Wider: Round Start: Recruit 1 costing 2 or less. When an ally strikes the enemy Nexus, grant your champions +2|+1.
 Sun on the Back: Round End: Heal your champions 3 and your Nexus 1.
 Stoop: When one of your champions attacks, grant it +3|+0 this round and Overwhelm this round.
 Above the Clouds: Every 4 landings, grant all allies +2|+2.

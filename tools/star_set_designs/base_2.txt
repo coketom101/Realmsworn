@@ -102,7 +102,7 @@ Total Internal Light: When you cast a spell, deal 2 to the enemy Nexus for every
 >2 The Bramble King | giants | Plant one thistle, water it with the rest, and stand well back.
 Prize Thistle: Round Start: Grant your strongest ally +2|+2 and add 1 Thistlings called.
 Mulch: When a Thistling dies, grant your strongest ally +2|+2 and heal your Nexus 1.
-Deep Taproot: Round Start: Your strongest ally gets Regeneration and Tough.
+Deep Taproot: Round Start: Recruit 1 costing 3 or less and your strongest ally gets Regeneration and Tough.
 Overgrown: Every 3 Thistlings called, summon 2 Thistlings and grant your champions +3|+3 and Overwhelm.
 Thorny Handshake: Round Start: Give your champions 2 Thorns and your Thistlings Challenger.
 The Hedge Has a Heart: Round Start: Grant all allies +1|+1 for every 2 Thistlings (up to 3). When a Thistling dies, deal 2 to the strongest enemy.

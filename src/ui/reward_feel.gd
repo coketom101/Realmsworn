@@ -319,7 +319,8 @@ class PowerMedallion extends Button:
 			draw_style_box(plate, Rect2(Vector2(2 * s, c.y + r * 0.45), Vector2(box.x - 4 * s, box.y - c.y - r * 0.45 - 2 * s)))
 		# glow behind the disc
 		for i in range(6):
-			draw_circle(c, r + (16 - i * 2.5) * s, Color(rc, (0.05 if not hot else 0.09) + i * 0.012))
+			# (face down it is gold for every rarity: only the reveal's own glow may tell)
+			draw_circle(c, r + (16 - i * 2.5) * s, Color(UITheme.GOLD if face_down else rc, (0.05 if not hot else 0.09) + i * 0.012))
 		if face_down:
 			draw_circle(c, r, Color("#0b1330"))
 			draw_circle(c, r * 0.78, Color("#101b44"))

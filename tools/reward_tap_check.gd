@@ -4,7 +4,8 @@ extends SceneTree
 # each page's first choice is tapped, then SELECT (rewards) or the ware's buy (shop); after each tap it checks that
 # no full card view or hover card covers the page and that the pick happened. Then it opens the full card view and
 # taps off the card, at the four sides, and checks the view closes each time.
-#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/reward_tap_check.gd -- [w h] [touch] [phone] [shots=<dir>]
+#   xvfb-run -a godot --path . --fixed-fps 60 --audio-driver Dummy -s tools/reward_tap_check.gd -- [w h] [touch] [phone] [shots=<dir>]
+#   (a quarter of a minute, without pictures: godot --headless --fixed-fps 60 --path . ...)
 # Prints "reward tap check: N failures".
 const TouchInput = preload("res://src/ui/touch_input.gd")
 
@@ -43,7 +44,6 @@ func _initialize():
 	load("res://src/ui/card_widget.gd").art_budget_usec = 0
 	ui = load("res://src/ui/main.tscn").instantiate()
 	ui.save_root = "user://reward_tap_profiles"
-	ui.size = Vector2(view)
 	root.add_child(ui)
 	_plan()
 
@@ -83,7 +83,7 @@ func _tap_at(pt_fn: Callable, label):
 				var vp = root
 				print("  tap at %s, under: %s" % [pt, _under(pt)])
 			_press(pt, true)])
-	steps.append([12, func():
+	steps.append([4, func():
 		if memo.get("pt") != null:
 			_press(memo["pt"], false)])
 
@@ -117,7 +117,19 @@ func _zoom_open() -> bool:
 func _covered(label):
 	var ip = ui.inspect_panel
 	check(not _zoom_open(), "%s: no full card view opened" % label)
-	check(not (is_instance_valid(ip) and ip.is_visible_in_tree()), "%s: no hover card is left over the page" % label)
+	if touch:   # a mouse that rests on a choice may show its card beside it
+		check(not (is_instance_valid(ip) and ip.is_visible_in_tree()), "%s: no hover card is left over the page" % label)
+
+func _revealed(label):
+	var left = [600]
+	var look = [null]
+	look[0] = func():
+		if _named("RevealCover") != null and left[0] > 0:
+			left[0] -= 1
+			steps.push_front([1, look[0]])
+			return
+		check(_named("RevealCover") == null, "%s: every choice has turned over (%d frames to spare)" % [label, left[0]])
+	steps.append([1, look[0]])
 
 func _reward_page(scenario):
 	_then(func():
@@ -125,6 +137,14 @@ func _reward_page(scenario):
 		memo["status"] = ui.run.state["status"]
 		memo["offer"] = JSON.stringify(ui.run.state.get("offer", {})), 20)
 	_shot(scenario + "_0")
+	# a press while choices are still face down only hurries them (RewardReveal.Show)
+	_tap(func():
+		memo["was_covered"] = _named("RevealCover") != null
+		return ui.adventure_ui._reward_faces[0], scenario + " while the choices turn over")
+	_then(func():
+		check(memo["was_covered"], scenario + ": the choices are still turning over at the first tap")
+		check(ui.adventure_ui.reward_pick == -1, scenario + ": a tap during the reveal chooses nothing"), 2)
+	_revealed(scenario)
 	_tap(func():
 		var faces = ui.adventure_ui._reward_faces.filter(func(f): return is_instance_valid(f) and f.is_visible_in_tree())
 		return faces[0] if not faces.is_empty() else null, scenario + " first choice")

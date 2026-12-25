@@ -499,7 +499,8 @@ func _reveal_rewards(offer, faces):
 		return
 	var rarities = []
 	for id in offer["options"]:
-		rarities.append(reward_rarity(offer["kind"], id))
+		var gild = offer["kind"] == "card" and Host.Gilded.offer_item(host.run(), id) != ""
+		rarities.append("legendary" if gild else reward_rarity(offer["kind"], id))   # (a gold-foil card glows gold)
 	host.last_reveal_plan = Host.RewardReveal.plan(rarities, ui.effects_level())
 	if host.last_reveal_plan.is_empty() or not ui.is_inside_tree():
 		host.revealed_offer = key
@@ -507,7 +508,7 @@ func _reveal_rewards(offer, faces):
 	host.revealed_offer = key
 	Host.RewardReveal.hold(faces, host.last_reveal_plan)
 	var plan = host.last_reveal_plan
-	var reveal = func(): Host.RewardReveal.play(faces, plan, ui.sfx)
+	var reveal = func(): Host.RewardReveal.play(faces, plan, ui)
 	if _in_chest(offer):
 		Chest.show_over(ui, "Boss treasure" if offer["kind"] == "loot" else "Treasure", reveal)
 	else:
@@ -524,8 +525,8 @@ func _in_chest(offer) -> bool:
 	_chest_at = stop
 	return true
 
-# How rare an offered reward is: powers, relics and items carry a rarity; champions are legendary; a champion's
-# card is epic and other cards common.
+# How rare an offered reward is: cards, powers, relics and items carry a rarity; support champions and boss treasures
+# are legendary, a champion's own card is epic at least.
 func reward_rarity(kind, id):
 	match kind:
 		"item", "upgrade":
@@ -533,7 +534,11 @@ func reward_rarity(kind, id):
 		"champion":
 			return "legendary"
 		"card":
-			return "epic" if host.db().cards.get(id, {}).get("champion", false) else ("legendary" if host.db().cards.get(id, {}).get("loot", false) else "common")
+			var card = host.db().cards.get(id, {})
+			var printed = str(card.get("rarity", "common"))
+			if card.get("loot", false):
+				return "legendary"
+			return "epic" if card.get("champion", false) and printed != "legendary" else printed
 		"loot":
 			return "legendary"
 		"ultimate":

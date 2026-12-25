@@ -5,6 +5,7 @@ const UITheme = preload("res://src/ui/ui_theme.gd")
 const StatIcon = preload("res://src/ui/stat_icon.gd")
 const Chest = preload("res://src/ui/drama/reward_chest.gd")
 const XpResults = preload("res://src/ui/xp_results.gd")
+const RewardReveal = preload("res://src/ui/reward_reveal.gd")
 const TILE_GAP = 12
 const TILE_MIN_W = 300.0   # a tier tile; fewer columns below it (two at least, so six tiers make three rows)
 const EMBER = Color("#ff9a4a")
@@ -13,6 +14,7 @@ const EMBER_WORDS = {"battles_won": "Battle won", "elites_won": "Elite beaten", 
 
 var ui
 var menus
+var _just_opened = false
 var last_opened = {}   # what the last Open paid (shown once, read by tests)
 
 func _init(main_ui, menu_screens):
@@ -217,13 +219,19 @@ func _relic_pick(box, v, options):
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 22)
 	box.add_child(row)
+	var faces = []
 	for i in range(options.size()):
 		var id = options[i]
 		var info = ui.adventure_ui.power_info(id) if ui.adventure_ui != null else {"id": id, "name": id, "kind": "spell", "type": "power", "text": ""}
 		var face = ui._card_widget(row, info, "playable", Vector2(170, 238), false, _on_pick.bind(i), ui.db.relics[id]["text"])
 		face.name = "RelicPick%d" % i
+		faces.append(face)
 		if ui.progression.owned(id) > 0:
 			face.tooltip_text = "You own this relic: it would turn into " + _bundle(ui.progression.duplicate_value(id)) + "."
+	if _just_opened and ui.is_inside_tree():   # straight out of the chest: they turn over like an adventure's rewards
+		var steps = RewardReveal.plan(options.map(func(id): return str(ui.db.relics[id].get("rarity", "common"))), ui.effects_level())
+		RewardReveal.hold(faces, steps)
+		RewardReveal.play(faces, steps, ui)
 
 func _on_open(i):
 	if ui.chest_on():
@@ -235,7 +243,9 @@ func _on_open(i):
 func _open(i):
 	last_opened = ui.vault().open_sealed(i)
 	ui.save_profile()
+	_just_opened = true
 	show()
+	_just_opened = false
 
 func _on_pick(i):
 	ui.sfx("gem")

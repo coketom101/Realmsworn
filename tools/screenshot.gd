@@ -1,6 +1,6 @@
 extends SceneTree
 # Dev tool: godot --path . -s tools/screenshot.gd -- <scenario> <out.png>
-# Needs a display (use xvfb-run on Linux). Scenarios: menu, combat, map, reward, shop.
+# Needs a display (use xvfb-run on Linux). Scenarios: menu, combat, map, reward, shop, reveal_<kind> (with frames=N: a reward page turning over).
 # A third argument WxH lays the game out at that size (1733x800 is a 19.5:9 phone, as the game stretches to 800 high).
 # Add "fog" to draw map fog as the real game does. Add "pc" to lay the PC game out at exactly WxH (the real window path), or "phone" (with a real phone size such as 2400x1080) for the phone layout, set up as tools/pet_place_shot.gd does.
 var ui

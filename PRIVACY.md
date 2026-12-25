@@ -1,6 +1,6 @@
 # Realmsworn Privacy Policy
 
-Last updated: 6 December 2026
+Last updated: 25 December 2026
 
 Realmsworn is a single-player card game published by Last Bit Of Cola Productions. This policy covers the Windows
 version (Microsoft Store and direct download) and the Android version.
@@ -51,6 +51,10 @@ by removing the game's save folder or uninstalling the game:
 - Android: the app's private storage, removed when you uninstall the app.
 
 If you import a content pack or export one, the game reads or writes only the file you choose.
+
+When you press Save picture after a won run, the game puts that one picture in your Pictures folder or your phone's
+gallery. It never reads the pictures you already have. Share, on Android, hands that one picture to the app you pick in
+your phone's own share menu; the game itself sends it nowhere.
 
 ## Android permissions
 

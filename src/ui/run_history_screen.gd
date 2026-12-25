@@ -7,6 +7,8 @@ const RelicForge = preload("res://src/progression/relic_forge.gd")
 const RunRecords = preload("res://src/progression/run_records.gd")
 const RunHistory = preload("res://src/progression/run_history.gd")
 const StoryPage = preload("res://src/ui/story_page.gd")
+const ShareWin = preload("res://src/ui/share_win.gd")
+const VictoryPicture = preload("res://src/ui/victory_picture.gd")
 const RunCodePanel = preload("res://src/ui/run_code_panel.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 
@@ -233,6 +235,12 @@ func _recap(v, r):
 		right.add_child(flow)
 		for e in sec[1]:
 			_piece(flow, e[0], e[1], e[2])
+	if VictoryPicture.can_show(r):   # a picture of the win to keep or send (share_win.gd)
+		var show = ui._add_button(v, "Share this win", func(): ShareWin.open(ui, r))
+		show.name = "RunShareWin"
+		show.custom_minimum_size = Vector2(200, 56 if UITheme.phone_pages else 42)
+		show.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		show.tooltip_text = "Save or send a picture of your champion, your best hit and your deck."
 	if str(r.get("code", "")) != "":   # play it again, or send it to a friend (src/adventure/run_code.gd)
 		RunCodePanel.code_row(ui, v, r["code"])
 

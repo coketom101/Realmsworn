@@ -31,6 +31,7 @@ MISSION = re.compile(r"^\s*MISSION (\S+) (\S+) (\d+) (\d) (\S+)")
 HUNTER = re.compile(r"^\s+\S+ hunter caught (\d+) early (\d+) escaped (\d+) \(no hunt (\d+)\), caught after ([\d.]+) stops, runs lost to it (\d+)")
 STAND = re.compile(r"^LASTSTAND (\S+) \d+ ([01]) (\d+) \d+ (\d+)")
 STANDS = re.compile(r"^\s+\S+ last stands (\d+) won (\d+) in (\d+) runs")
+RISKS = re.compile(r"^\s+\S+ risks (\d+) won (\d+) in (\d+) runs")
 RECRUITS = re.compile(r"^\s+\S+ recruits (\d+) in (\d+) runs, played in (\d+) of (\d+) battles")
 GIANT = re.compile(r"^giant (\S+) met (\d+) won (\d+) parts (\d+)")
 BOUNTY = re.compile(r"^bounty (\S+) met (\d+) won (\d+) lair (\d+)")
@@ -95,6 +96,7 @@ def add_up(outs):
     stands = [0, 0, 0]   # last stands fought, won, runs
     stand_left = [[], []]   # the enemy Nexus (percent) as each lost / won final round began
     missions = {}
+    risks = [0, 0, 0]   # rewards put on the line, won, runs with one
     recruits = [0, 0, 0, 0]   # elites that joined, runs, battles one was played in, battles with one in the deck
     for out in outs:
         for line in out.splitlines():
@@ -106,6 +108,9 @@ def add_up(outs):
             if m:
                 stands = [a + int(b) for a, b in zip(stands, m.groups())]
                 continue
+            m = RISKS.match(line)
+            if m:
+                risks = [a + int(b) for a, b in zip(risks, m.groups())]
             m = RECRUITS.match(line)
             if m:
                 recruits = [a + int(b) for a, b in zip(recruits, m.groups())]
@@ -179,7 +184,7 @@ def add_up(outs):
                 r["lost"] += int(m.group(8))
     return {"missions": missions, "won": won, "played": played, "champs": champs, "forms": forms, "rounds": rounds, "lost": lost,
             "decked": decked, "fast": fast, "decked_at": decked_at,
-            "lost_kinds": lost_kinds, "lost_stops": lost_stops, "bonds": bonds, "hunts": hunts, "recruits": recruits, "giants": giants, "monsters": monsters, "bounties": bounties,
+            "lost_kinds": lost_kinds, "lost_stops": lost_stops, "bonds": bonds, "hunts": hunts, "recruits": recruits, "risks": risks, "giants": giants, "monsters": monsters, "bounties": bounties,
             "stands": stands, "stand_left": stand_left}
 
 
@@ -203,6 +208,8 @@ def report(adv, extra, res, dump=None):
         print("  %d last stands, %d won, in %d runs" % tuple(stands))
         for i, word in enumerate(["lost", "won"]):
             print("    enemy Nexus left (percent) as the %s ones began: %s" % (word, " ".join(map(str, sorted(res["stand_left"][i]))) or "-"))
+    if sum(res.get("risks", [])):   # "risk" argument (src/adventure/risk_it.gd)
+        print("  risks: %d fought, %d won (%d runs)" % tuple(res["risks"]))
     recruits = res.get("recruits", [])
     if sum(recruits):   # "recruit" argument (src/adventure/recruits.gd)
         print("  %d elites recruited in %d runs, played in %d of %d battles" % tuple(recruits))

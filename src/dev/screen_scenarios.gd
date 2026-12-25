@@ -16,6 +16,7 @@ const Monster = preload("res://src/engine/monster.gd")
 const GildedBook = preload("res://src/progression/gilded_book.gd")
 const Main = preload("res://src/ui/main.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
+const RiskIt = preload("res://src/adventure/risk_it.gd")
 
 var ui
 
@@ -1496,6 +1497,28 @@ func screenshot_setup(scenario):
 				var quiet = ui.run.available_nodes().filter(func(id): return not ui.run.node(id)["type"] in ["encounter", "elite", "boss"])
 				if not quiet.is_empty():
 					ui.adventure_ui.open_stop_popup(quiet[0])
+		"risk_reward", "risk_reward_power", "risk_page", "risk_page_card", "risk_battle", "risk_doubled", "risk_lost":
+			# Risk it for more (src/adventure/risk_it.gd): the reward page with its button, the page it opens (an elite's
+			# power, a battle's card), the battle, the doubled reward and the map after a lost one
+			ui.saves.delete_run(ui.PROFILE)
+			ui.run = Main.AdventureRun.new(ui.db)
+			ui.run.start("base:adv_crown_of_ash", "base:champ_veyra", 42)
+			ui.run.set_risk(true)
+			var power = scenario in ["risk_reward_power", "risk_page"]
+			var won = ui.run.adventure()["nodes"].filter(func(n): return n["type"] == ("elite" if power else "encounter") and not n.has("secret") and n["reward"].get("choose", "") == ("power" if power else "card"))[0]
+			ui.run.state["position"] = ui.run.adventure()["nodes"].filter(func(n): return n.get("next", []).has(won["id"]))[0]["id"] if ui.run.adventure()["nodes"].any(func(n): return n.get("next", []).has(won["id"])) else ""
+			ui.run.state["node"] = won["id"]
+			ui.run.state["status"] = "combat"
+			ui.run.state["combat"] = {"seed": 1, "history": []}
+			ui.run.finish_combat(0, 24)
+			ui.adventure_ui.risking = scenario.begins_with("risk_page")
+			if scenario in ["risk_battle", "risk_doubled", "risk_lost"]:
+				RiskIt.take(ui.run)
+			if scenario in ["risk_doubled", "risk_lost"]:
+				ui.run.finish_combat(0 if scenario == "risk_doubled" else 1, 18)
+			ui.show_run()
+			if scenario == "risk_battle":
+				ui._on_confirm_mulligan()
 		"recruit_choice", "recruit_choice_relic", "recruit_choice_grudge", "recruit_preview", "recruit_battle", "recruit_deck":
 			# Recruit your enemies (src/adventure/recruits.gd): the choice after a beaten elite (with a relic as its loot; a
 			# grudge foe with a long power), an elite's preview, its captain in battle, and in the run viewer's deck

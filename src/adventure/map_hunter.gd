@@ -180,7 +180,7 @@ static func on_move(state, n) -> bool:
 	return lead(state) <= 0
 
 static func on_win(state, n):
-	if active(state) and n != null and not is_rest(n) and not n.get("hunter", false):   # (a fight at an event costs nothing more)
+	if active(state) and n != null and not is_rest(n) and not n.get("hunter", false) and not n.has("risk"):   # (a fight at an event costs nothing more)
 		state["hunter"]["lead"] = lead_after(lead(state), int(state["hunter"]["start"]), n)
 
 # Sets the fight up; `then` is the stop it caught you at ("" when you turned on it).

@@ -121,6 +121,7 @@ var drawer_mode = false     # the page being shown keeps its run panel in the dr
 var drawer_open = false     # the drawer is open (kept from page to page)
 const DRAWER_TOP = 68       # the drawer starts under the title bar
 var stop_preview = null     # the map's open stop preview (AdventureFeel.stop_preview)
+var risking = false         # the page of "Risk it for more" is open over the reward (src/ui/risk_ui.gd)
 var reward_pick = -1        # the reward choice tapped once (PoC: tap to choose, then SELECT; a second tap takes it too)
 var reward_select = null    # the SELECT button
 var detail_scroll
@@ -1354,6 +1355,7 @@ func take_selected_reward():
 func _on_reward(i):
 	if i >= 0:
 		ui.sfx("reward")
+	risking = false
 	# the chosen reward lifts off the page and flies into your run (RewardFeel.take_away/fly_home)
 	var picked = RewardFeel.take_away(ui, _reward_faces[i]) if i >= 0 and i < _reward_faces.size() else null
 	run().choose_reward(i)

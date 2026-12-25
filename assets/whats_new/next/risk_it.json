@@ -1,0 +1,10 @@
+{
+ "title": "Double or nothing",
+ "text": "Just won a battle? Press RISK IT on its reward page and fight a tougher foe at once. Win and you get two rewards and the gold again. Lose and the reward and half your Nexus are gone.",
+ "shot": "risk",
+ "go": "world_map",
+ "try": "PLAY AN ADVENTURE",
+ "feature": "risk",
+ "tint": "#ff9a5c",
+ "order": 10
+}

@@ -44,6 +44,8 @@ const KINDS = {
 	"bounty": {"tag": "BOUNTY HUNTED DOWN", "title": "{name}", "text": "{how}", "weight": 80, "icon": "sword", "tint": "#a9e27c"},
 	"tracks": {"tag": "FRESH TRACKS", "title": "{name}", "text": "You found a clue about it on this road.", "weight": 40, "icon": "spark", "tint": "#a9e27c"},
 	"recruit": {"tag": "AN ENEMY JOINS", "title": "{name}", "text": "Beaten by you, then won over: it left its captain to fight for you.", "weight": 62, "icon": "unit", "tint": "#8fe0a8"},
+	"risk": {"tag": "DOUBLE OR NOTHING", "title": "{foe}", "text": "You put your reward on the line, and walked away with two.", "weight": 63, "icon": "coin", "tint": "#ff9a5c"},
+	"risk_lost": {"tag": "DOUBLE OR NOTHING", "title": "{foe}", "text": "You put your reward on the line, and walked away with none.", "weight": 52, "icon": "coin", "tint": "#ff8a5c"},
 	"last_stand": {"tag": "LAST STAND", "title": "{foe}", "text": "It had you beaten. You had one round left, and won it.", "weight": 72, "icon": "heart", "tint": GOLD},
 	"mission": {"tag": "MISSION DONE", "title": "{foe}", "text": "{how}", "weight": 57, "icon": "star", "tint": "#8fd4c0"},
 	"rival": {"tag": "RIVAL BEATEN", "title": "{foe}", "text": "{how}", "weight": 68, "icon": "sword", "tint": "#a9c2ff"},

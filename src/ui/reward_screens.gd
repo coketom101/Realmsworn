@@ -9,9 +9,11 @@ const ManaCurve = preload("res://src/ui/mana_curve.gd")
 const UltimateUI = preload("res://src/ui/ultimate_ui.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
 const RECRUIT_SCREEN = "res://src/ui/recruit_screen.gd"
+const RiskUI = preload("res://src/ui/risk_ui.gd")
 const HAUL_SCREEN = "res://src/ui/haul_screen.gd"
 
 var ui
+var risk_page = null   # the page of "Risk it for more", kept while it shows for the same reason as the next one
 var haul_page = null   # a heist's loot page (it answers its own buttons, so it is kept while it shows)
 var host:
 	get: return ui.adventure_ui
@@ -32,12 +34,20 @@ func show_reward():
 		haul_page = load(HAUL_SCREEN).new(host)
 		haul_page.show()
 		return
+	if host.risking and RiskUI.RiskIt.can(host.run()):   # "Risk it for more": the page before the harder battle
+		risk_page = RiskUI.new(host)
+		risk_page.show()
+		return
+	host.risking = false
 	host.reward_pick = -1
 	var kinds = {"card": "Choose a card", "power": "Choose a power", "item": "Choose an item", "upgrade": "Choose an upgrade", "relic": "Choose a relic",
 		"champion": "Choose a support champion", "loot": "Boss loot", "ultimate": "Your Ultimate grows"}
 	# sideways phones (pass 61): the page is short, so what to do goes in the title bar and the gold sits on the
 	# prompt's line; the big title and the gold line were 56 px the cards had to give up
 	var side_phone = Host.UITheme.phone_pages and not Host.UITheme.upright
+	var twice = RiskUI.doubled_text(offer)   # a risk that paid off (src/adventure/risk_it.gd)
+	if twice != "":
+		kinds[offer["kind"]] = "%s. %s" % [twice, kinds.get(offer["kind"], "Choose a reward")]
 	var parts = host._layout(kinds.get(offer["kind"], "Reward") if side_phone else "Reward", true)
 	var main = parts[0]
 	var is_card = offer["kind"] in ["card", "loot"]
@@ -167,6 +177,7 @@ func show_reward():
 	rb.disabled = host.run().why_cannot_reroll() != ""
 	rb.visible = offer["kind"] != "ultimate"
 	rb.tooltip_text = "Spend a reroll for new choices. Champion levels give rerolls."
+	var risk = RiskUI.button(host, skip_row)
 	var sk = ui._add_button(skip_row, "Skip", host._on_reward.bind(-1))
 	sk.custom_minimum_size.x = 120
 	sk.flat = true
@@ -175,6 +186,10 @@ func show_reward():
 		sel.custom_minimum_size.x = 170
 		rb.custom_minimum_size.x = 130
 		sk.custom_minimum_size.x = 80
+		if risk != null:   # four of them
+			sel.custom_minimum_size.x = 130
+			risk.custom_minimum_size.x = 100
+			sk.custom_minimum_size.x = 60
 	if ui.girlfriend_on() and not offer["options"].is_empty():   # Girlfriend mode: Posy picks for you
 		var pick = ui._add_button(skip_row, "Pick for me ♥", pick_for_me)
 		pick.name = "PickForMe"

@@ -13,6 +13,7 @@ const Timing = preload("res://src/engine/timing.gd")
 const Battlefield = preload("res://src/engine/battlefield.gd")
 const Monster = preload("res://src/engine/monster.gd")
 const BattleTale = preload("res://src/engine/battle_tale.gd")
+const GoalWatch = preload("res://src/engine/goal_watch.gd")
 const Mission = preload("res://src/engine/mission.gd")
 const EnemyPlans = preload("res://src/engine/enemy_plans.gd")
 const TurnTide = preload("res://src/engine/turn_tide.gd")
@@ -48,6 +49,7 @@ var log_lines = []
 var first_attacker = 0  # who has the attack token in round 1 (0 you, 1 the enemy); it alternates after
 var fx = []              # what happened, for the UI's animations: {t: play|cast|strike, ...}; not game state
 var tale = null         # what the battle's story needs (battle_tale.gd), for the run's end page; null on look-ahead copies
+var aim = null          # what the run's personal goal counts (goal_watch.gd); null without one and on look-ahead copies
 var error = ""
 var max_effect_steps = 2500   # triggers one move may set off; what is left of a longer chain fades away
 var chains_cut = 0            # how often that happened (tools report it: a card that never stops is a content bug)
@@ -165,6 +167,7 @@ func clone():
 func setup(config):
 	players = []
 	tale = BattleTale.new()
+	aim = null
 	for side in ["player", "enemy"]:
 		var s = config[side]
 		var deck = s["cards"].duplicate() if s.has("cards") else db.deck_list(s["deck"])
@@ -264,6 +267,9 @@ func setup(config):
 			if s.get("open_play", false):
 				_playable_opening(p, max(1, int(s.get("gems", 1))) + int(s.get("more_gems", 0)))
 	Mission.setup(self, config.get("mission", {}))
+	if config["player"].has("goal"):
+		aim = GoalWatch.new()
+		aim.setup(self, 0, config["player"]["goal"])
 	events = []   # a starting board does not trigger Summon abilities
 
 # Side config "open_play" (AdventureRun, RunPacing.playable_open, engagement round 13): an opening hand with nothing
@@ -1708,6 +1714,8 @@ func summon(p, card_id) -> Variant:
 		players[p]["spell_mana"] = min(MAX_SPELL_MANA, players[p]["spell_mana"] + (2 if rules >= KW_RULES else 1))
 		fx.append({"t": "keyword", "uid": u["uid"], "kw": "attune"})
 	_queue_unit(u, "on_summon", {})
+	if aim != null:
+		aim.summoned(self, u)
 	_broadcast(p, "ally_summoned", {"event_unit": u["uid"]})
 	return u
 
@@ -3324,6 +3332,8 @@ func _count(p, key, n):
 	players[p]["counters"][key] = players[p]["counters"].get(key, 0) + n
 	if tale != null and BattleTale.COUNTS.has(key):
 		tale.count(self, p, key, n)
+	if aim != null:
+		aim.count(self, p, key, n)
 	if n > 0 and _hears_counts(p):
 		var to = int(players[p]["counters"][key])
 		_broadcast(p, "count_raised", {"event_counter": key, "amount": n, "event_from": to - n, "event_to": to})
@@ -3646,6 +3656,8 @@ func _settle():
 	_resolve_events()
 	EnemyPlans.look(self)
 	TurnTide.look(self)
+	if aim != null:
+		aim.look(self)
 	_check_evolve()
 	for p in range(2):
 		for u in players[p]["board"]:

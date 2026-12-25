@@ -117,8 +117,11 @@ static func find(kind, id) -> String:
 # The spare star sets (src/progression/star_sets.gd) show the pictures the champion has: a spare star
 # ("base:star_veyra_set2_4") that of the same star of its own set ("base:star_veyra_4"), a set's card
 # ("base:set_veyra_2") the champion's, as long as it has no picture of its own. "" for every other id.
+# A personal goal's gift ("base:gift_veyra", its II version too) wears the seal of the champion's 6-star Mark.
 static func first_of(kind, id) -> String:
 	var name = str(id)
+	if kind == "powers" and name.contains(":gift_"):
+		return "base:power_hearth_promise" if name.contains(":gift_any") else name.get_slice("^", 0).replace(":gift_", ":power_mark_") + "_6"
 	if kind == "powers":
 		var at = name.rfind("_set")
 		return name.left(at) + name.substr(at + 5) if at > 0 and name.contains(":star_") and name.length() == at + 7 else ""

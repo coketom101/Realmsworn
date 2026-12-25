@@ -379,6 +379,21 @@
    "tint": "#a9c2ff"
   },
   {
+   "id": "personal_goals",
+   "name": "Personal goals",
+   "wins": 6,
+   "group": "road",
+   "setting": "personal_goals",
+   "text": "your champion sets you a goal on every road, and gives you something for it",
+   "how": [
+    "At the start of every road your champion offers two goals of its own. Take one, or none: missing it costs nothing.",
+    "Reach it and you get a gift only this champion gives, for the rest of the road. The star on the map and in battle shows how far you are."
+   ],
+   "pic": "champion",
+   "icon": "star",
+   "tint": "#7fe0c4"
+  },
+  {
    "id": "ground",
    "name": "Living battlefields",
    "wins": 7,

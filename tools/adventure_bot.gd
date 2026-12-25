@@ -356,9 +356,14 @@ func _ended():
 		_problem("STUCK", "the finished run paid nothing (its result page never opened)")
 	ui.end_run()
 
+# What a player could press: behind an open panel (ConfirmPanel's shade) nothing.
 func _buttons() -> Array:
 	var out = []
-	_walk(ui, out)
+	var open = ui.find_children("*", "ColorRect", true, false).filter(func(c): return c.has_meta("modal") and c.is_visible_in_tree() and not c.is_queued_for_deletion())
+	if not open.is_empty():
+		_walk(open[-1], out)
+	if out.is_empty():
+		_walk(ui, out)
 	return out
 
 func _walk(n, out):

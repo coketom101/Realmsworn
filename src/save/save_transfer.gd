@@ -27,7 +27,7 @@ const RUN_STATUSES = ["map", "combat", "reward", "shop", "healer", "event", "def
 const PROFILE_DICTS = ["adventures", "champions", "relics", "loadouts", "relic_builds", "forged", "settings", "currencies",
 	"constellations", "active_constellation", "duplicates", "heat", "journeys", "modes", "relic_ranks", "secrets",
 	"signature_off", "tournament", "tutorials", "goals", "marks", "cosmetics", "vault", "prestige", "treasure_levels", "treasure_pick",
-	"level_currencies", "gilded", "rivals", "dark", "expeditions", "stronghold", "bounties", "intro", "echoes_beaten", "boss_meets", "road_extras", "teams"]
+	"level_currencies", "gilded", "rivals", "dark", "expeditions", "stronghold", "bounties", "intro", "echoes_beaten", "boss_meets", "road_extras", "teams", "personal_goals"]
 const PROFILE_LISTS = ["treasury", "new_champions", "unlock_kept", "seen_stops", "grudges", "grudge_trophies", "echoes", "favourites"]
 
 # ---------- export ----------

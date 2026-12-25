@@ -1799,6 +1799,8 @@ func result_lines(result, state, won) -> Array:
 		out.append(["DARK ROAD", "+%d%% XP and rewards" % int(result["dark_bonus"]), ui.dark_ui().VIOLET])
 	if int(result.get("surprise_bonus", 0)) > 0:
 		out.append(["SURPRISE ME", "+%d%% XP for playing what was picked" % int(result["surprise_bonus"]), Color("#ffb3c1")])
+	if ["teaching", "purse", "forge"].has(str(result.get("boss_prize", ""))):   # the prize of the final boss you chose (the others were picked on their own page)
+		out.append(["BOSS PRIZE", str(state.get("boss_prize_text", "")), Color("#ffd98a")])
 	if int(result.get("stone", 0)) > 0:   # your keep (src/ui/stronghold_screen.gd)
 		out.append(["STONE", "+%d for your stronghold%s" % [int(result["stone"]), ". There is enough to build!" if not Stronghold.ready(ui.profile).is_empty() else ""], Color("#c9d0e0")])
 	for l in Bounties.result_lines(db(), state):   # a monster slain or lost, clues found (src/progression/bounties.gd)

@@ -761,6 +761,9 @@ func screenshot_setup(scenario):
 	if scenario.begins_with("quick_"):
 		_quick_length(scenario)
 		return
+	if scenario.begins_with("boss_choice"):
+		_boss_choice_shot(scenario)
+		return
 	if scenario.begins_with("busy_"):   # everything switched on at once (busy_scenarios.gd)
 		load("res://src/dev/busy_scenarios.gd").new(ui).shot(scenario)
 		return
@@ -2939,6 +2942,53 @@ func _banter_shot(scenario):
 	g.summon(ui.ME, str(ui.db.champions[pair[0]]["card"]))
 	g.fx.append({"t": "play", "p": ui.ME, "card": str(ui.db.champions[pair[0]]["card"]), "type": "unit"})
 	ui._refresh()
+
+# Two final bosses to choose from (src/adventure/boss_choice.gd): boss_choice_map (the last stop, both faces),
+# boss_choice (the page when you stand before them), boss_choice_far (looked at from further back), boss_choice_details
+# (one of them), boss_choice_duel (a road rival bars the way), boss_choice_long (long words), boss_choice_end (results).
+# `road=<adventure id>` and `seed=<n>` pick another road.
+func _boss_choice_shot(scenario):
+	var road = "base:adv_crown_of_ash" if scenario in ["boss_choice_long", "boss_choice_duel"] else "base:adv_ashen_road"
+	var seed_value = 21
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("road="):
+			road = a.substr(5)
+		elif a.begins_with("seed="):
+			seed_value = int(a.substr(5))
+	ui.saves.delete_run(ui.PROFILE)
+	ui.profile["adventures"]["won"] = 30
+	ui.boss_choice_live = true
+	ui.heroics_live = true
+	ui.rival_live = scenario == "boss_choice_duel"
+	if ui.rival_live:
+		ui.profile.erase("road_extras")
+	ui.start_adventure(road, "base:champ_veyra", seed_value)
+	var run = ui.run
+	var at = run.state["boss_choice"]["at"]
+	if scenario == "boss_choice_duel":
+		run.set_rival(true)
+	if scenario != "boss_choice_far":
+		for n in run.adventure()["nodes"]:
+			if (n.get("next", []) as Array).has(at) and not n.has("secret"):
+				run.state["position"] = n["id"]
+				run.state["completed"] = [n["id"]]
+	run.state["status"] = "map"
+	if scenario == "boss_choice_end":
+		run.state["boss_choice"]["other"]["prize"] = "teaching"
+		load("res://src/adventure/boss_choice.gd").pick(run, 1)
+		run.enter(at)
+		run.finish_combat(0, 20)
+		while run.state["status"] == "reward":
+			run.choose_reward(0)
+		ui.show_run()
+		return
+	ui.show_run()
+	if scenario == "boss_choice_map":
+		return
+	ui.get_tree().create_timer(0.3).timeout.connect(func():   # once the map has settled in its window
+		ui.adventure_ui.open_stop_preview(at)
+		if scenario == "boss_choice_details":
+			ui.adventure_ui.stop_preview.find_child("BossDetails1", true, false).pressed.emit())
 
 # The quick length of an adventure (src/adventure/short_road.gd): the choice on the world map's panel, in the setup
 # page's footer (quick_setup_prestige: beside the prestige tiers) and under the pictures, and a quick road's map.

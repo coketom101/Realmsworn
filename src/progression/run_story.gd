@@ -50,6 +50,7 @@ const KINDS = {
 	"mission": {"tag": "MISSION DONE", "title": "{foe}", "text": "{how}", "weight": 57, "icon": "star", "tint": "#8fd4c0"},
 	"rival": {"tag": "RIVAL BEATEN", "title": "{foe}", "text": "{how}", "weight": 68, "icon": "sword", "tint": "#a9c2ff"},
 	"revive": {"tag": "BACK FROM DEFEAT", "title": "{foe}", "text": "It beat you once. You got up and went again.", "weight": 66, "icon": "revive", "tint": "#f08ab8"},
+	"challenger": {"tag": "THE BOSS YOU CHOSE", "title": "{foe}", "text": "You could have fought {other}. You called this one out instead, all the way from {road}.", "weight": 63, "icon": "sword", "tint": "#ff9a7a"},
 	"hunter": {"tag": "THE HUNTER", "title": "{foe}", "text": "{how}", "weight": 64, "icon": "sword", "tint": "#e08a5a"},
 	"treasure": {"tag": "TREASURE WON", "title": "{name}", "text": "Yours for good, in the Treasure Vault.", "weight": 58, "icon": "gem", "tint": GOLD},
 	"monster": {"tag": "MONSTER SLAIN", "title": "{name}", "text": "It came for both sides. You landed the last hit and took {power}.", "weight": 54, "icon": "sword", "tint": "#9be86a"},

@@ -45,6 +45,8 @@ extends SceneTree
 # every battle and elite that has no other special rule. Prints "monster <id> met N won W player P
 # enemy E": battles, battles won, slain by you, slain by the enemy.
 # "spotlight" gives every battle one extra at most, as the game does (src/adventure/spotlight.gd).
+# "bosses" has the choice of final boss (in "live"; the bot takes the road's own), "bosses=other" always takes the other
+# one (src/adventure/boss_choice.gd).
 # "short" plays normal adventures at their quick length (src/adventure/short_road.gd); short_nexus= and
 # short_power= try what the enemies of a quick Nightmare get.
 # "portents" turns Portents on (the game's default setting; src/adventure/portents.gd).
@@ -123,6 +125,7 @@ const MapHunter = preload("res://src/adventure/map_hunter.gd")
 const Giants = preload("res://src/adventure/giants.gd")
 const Plans = preload("res://src/adventure/plans.gd")
 const TeamUlt = preload("res://src/engine/team_ult.gd")
+const BossChoice = preload("res://src/adventure/boss_choice.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
 const RoadExtras = preload("res://src/adventure/road_extras.gd")
 const LivingGround = preload("res://src/adventure/living_ground.gd")
@@ -154,7 +157,7 @@ static func _heist_plan(args) -> Dictionary:
 	return {"noise": 1, "wins": 9, "calm": true}
 
 # What "live" stands for (the grudge foe is added per run, _add_grudge).
-const LIVE = ["heroics", "team", "portents", "rival", "hunter", "stories", "gilded", "ground", "bonds", "giants", "recruit", "fuse", "laststand", "missions", "night", "monsters", "echo", "spotlight", "plans", "tide", "risk"]
+const LIVE = ["heroics", "team", "portents", "rival", "hunter", "stories", "gilded", "ground", "bonds", "giants", "recruit", "fuse", "laststand", "missions", "night", "monsters", "echo", "spotlight", "plans", "tide", "risk", "bosses"]
 
 func _initialize():
 	var args = OS.get_cmdline_user_args()
@@ -462,6 +465,8 @@ func _initialize():
 				if a.begins_with("missions="):
 					run.set_missions(true)
 					_give_missions(run, a.substr(9))
+			if args.has("bosses") or args.has("bosses=other"):
+				run.set_boss_choice(true)   # two final bosses (src/adventure/boss_choice.gd): the road's own, unless "bosses=other"
 			if args.has("spotlight"):
 				run.set_spotlight(true)   # one extra per battle (src/adventure/spotlight.gd)
 			if args.has("gilded"):
@@ -544,6 +549,8 @@ func _initialize():
 						else:
 							if args.has("trials") and run.take_trial(pick):
 								trials_taken += 1
+							if args.has("bosses=other") and BossChoice.open_at(run, pick):
+								BossChoice.pick(run, 1)
 							run.enter(pick)
 							if str(run.state.get("node", "")) == MapHunter.ID:
 								hunt["caught_at"] += run.state["completed"].size() + 1

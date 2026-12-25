@@ -8,12 +8,23 @@ PKG=com.example.picturecheck
 mkdir -p "$OUT"
 adb install -r "$APK" || exit 1
 adb logcat -c
-adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 > /dev/null
+# started by name and waited for ("monkey" also sends a random touch, and right after the emulator's start the home
+# screen came back over the app: 2026-12-25)
+APP=$(adb shell cmd package resolve-activity --brief -c android.intent.category.LAUNCHER $PKG | tail -1 | tr -d '\r')
+for i in $(seq 1 30); do   # the home screen first, or it opens on top of the app
+	adb shell dumpsys activity activities | grep -i "ResumedActivity" | grep -qi "launcher" && break
+	sleep 2
+done
+adb shell am start -W -n "$APP"
 for i in $(seq 1 45); do
 	adb logcat -d > "$OUT/logcat.txt"
 	grep -q "PICTURE_CHECK done" "$OUT/logcat.txt" && break
 	sleep 2
 done
+if ! grep -q "PICTURE_CHECK done" "$OUT/logcat.txt"; then
+	echo "The app never finished. What the phone says about it:"
+	grep -E "AndroidRuntime|FATAL|ActivityTaskManager|ActivityManager.*$PKG|DEBUG   :|lowmemorykiller|godot" "$OUT/logcat.txt" | tail -80
+fi
 sleep 6
 adb exec-out screencap -p > "$OUT/screen.png"
 adb logcat -d > "$OUT/logcat.txt"

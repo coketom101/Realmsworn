@@ -14,10 +14,9 @@ func test_a_strike_is_its_units_hit():
 	var g = make_game()
 	var u = runner.put(g, 0, "base:shieldbearer")
 	u["power_mod"] = int(u.get("power_mod", 0)) + 9
-	var hits = g.unit_power(u) if g.has_method("unit_power") else 0
 	g._strike_nexus(u, 1)
 	var best = g.tale.best[0]
-	check(best.get("from", "") == "card:base:shieldbearer" and int(best.get("dmg", 0)) == int(g.players[1]["biggest_hit"]) and hits >= 0, "the unit that struck: " + str(best))
+	check(best.get("from", "") == "card:base:shieldbearer" and int(best.get("dmg", 0)) == int(g.players[1]["biggest_hit"]), "the unit that struck: " + str(best))
 	check(int(best.get("round", 0)) == int(g.round_num), "and the round")
 	g.damage_nexus(1, 1)
 	check(g.tale.best[0] == best, "a smaller hit changes nothing")
@@ -202,10 +201,11 @@ class Java extends RefCounted:
 			return "java.io.IOException"
 	func _did(what, more = null) -> Variant:
 		log.append(what if more == null else "%s %s" % [what, more])
+		var answer: Variant = self
 		if what == fail:
 			thrown = Thrown.new()
-			return null
-		return self
+			answer = null
+		return answer
 	func get_exception() -> Variant:
 		var t = thrown
 		thrown = null

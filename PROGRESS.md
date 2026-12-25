@@ -6219,3 +6219,10 @@ Thomas said yes to four small extras; these are two of them.
 - "Surprise me": a button beside PLAY on the home and in the world map's title bar (not upright, where the title needs the room). Three cards turn over: a champion you own, one of its three star sets and an adventure that suits its stars (Nightmares only with six stars and level 30). PICK AGAIN is free; SET OUT starts it with 50 extra gold and 25% more champion XP at the end, won or lost. The star set counts for that run only.
 - It shows once a first adventure has been started and there are at least three champions and three roads to pick from, and not while an adventure is going.
 - Rules src/progression/favourites.gd and surprise.gd (no UI), the heart src/ui/fav_heart.gd, the panel src/ui/surprise_panel.gd, main.start_surprise; the bonus is the reward profile's `surprise` {gold, xp_percent}. Tests: tests/suites/favourites_surprise.gd; screenshot scenarios favourites, surprise, surprise_home, surprise_map.
+
+## Short settings pages (2026-12-25, Thomas)
+- Settings > Gameplay, Power, Display and Controls show their everyday settings; the rest waits under an ADVANCED bar at the end of the page (`SettingsScreen._advanced`), which says what is in it and how many of those settings you changed. It stays open until you close it or the game. Nothing was removed and no key changed, so every saved value counts as before.
+- `SettingsModel.EVERYDAY` names what stays in sight; any other key of `TAB_KEYS` is an advanced one. Controls splits by device: a phone sees touch options first, a mouse-only PC the keyboard. Sound, Accessibility, Updates and Saves were short already and show everything.
+- The season tile on the world map opens Gameplay with ADVANCED open (`open_advanced`). Restore defaults still puts the whole page back, hidden settings too.
+- Fixed on the way: the chosen power preset was gold letters on solid gold.
+- Tests tests/suites/settings_advanced.gd (every setting has exactly one row); shots `tools/scroll_check.gd ... settings_<tab>_advanced`.

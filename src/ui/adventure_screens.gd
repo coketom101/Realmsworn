@@ -603,7 +603,7 @@ func _bonds_section(side, s):
 	var on = list.filter(func(e): return e["tier"] > 0).size()
 	side.add_child(UITheme.SectionTitle.new("Deck Bonds", ("%d on" % on) if on > 0 else ""))
 	if not bonds_live():
-		ui._add_label(side, "(off in Settings > Gameplay)", 12, ui.DIM_COLOR)
+		ui._add_label(side, "(off in Settings > Gameplay > Advanced)", 12, ui.DIM_COLOR)
 	for e in list.slice(0, BOND_ROWS):
 		side.add_child(bond_row(e))
 

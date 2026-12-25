@@ -25,6 +25,7 @@ const Spotlight = preload("res://src/adventure/spotlight.gd")
 const RunPressure = preload("res://src/adventure/run_pressure.gd")
 const StatIcon = preload("res://src/ui/stat_icon.gd")
 const BattlefieldView = preload("res://src/ui/battlefield_view.gd")
+const BossChoice = preload("res://src/adventure/boss_choice.gd")
 const Plans = preload("res://src/adventure/plans.gd")
 const MissionUI = preload("res://src/ui/mission_ui.gd")
 const MonsterUI = preload("res://src/ui/monster_ui.gd")
@@ -770,6 +771,8 @@ static func stakes(run, n, heroic = false, planning = false) -> Array:
 		step = step.get("then")
 	if heroic and t == "boss" and not n.get("next", []).is_empty():
 		out.append(["star", "Your Ultimate grows", PAYS])
+	if run != null and BossChoice.prize_of(n) != "":   # what only this final boss pays
+		out.append([BossChoice.prize(run, n)["icon"], BossChoice.prize(run, n)["name"], PAYS])
 	if run != null and Oaths.offer_here(run, n):
 		out.append(["star", "Oath", PAYS])
 	return out

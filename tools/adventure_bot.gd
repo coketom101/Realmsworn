@@ -319,7 +319,7 @@ func _press_something():
 	if all.is_empty():
 		return
 	if ui.run.state["status"] == "map" and rng.randf() < 0.75:   # on the map, mostly go somewhere
-		var go = all.filter(func(x): return x.name in ["StopGo", "StopTravel", "Embark"])
+		var go = all.filter(func(x): return x.name in ["StopGo", "StopTravel", "Embark", "BossFace0", "BossFace1"])
 		var open = ui.run.available_nodes().map(func(id): return "Stop_" + str(id))
 		if go.is_empty():
 			go = all.filter(func(x): return open.has(str(x.name)))

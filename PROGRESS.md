@@ -6407,3 +6407,13 @@ One of the ten additions Thomas approved: "when two of your champions are on the
 - Both sides start the battle with 2 mana gems more (new side setting `more_gems`), so it is over sooner than an elite.
 - It opens after three wins like the other newer features (card, Guide, settings switch "Risk it for more"), has a scene in the run's story, two achievements and a daily quest. No new art, sounds or voices.
 - Rules src/adventure/risk_it.gd, page src/ui/risk_ui.gd, tests tests/suites/risk_it.gd, balance docs/balance/risk_it_2026-12-25.md.
+
+## A choice of final boss (2026-12-25)
+Thomas said yes to "Boss choices: near the end of an adventure, pick one of two final bosses, each with a different prize".
+- Two bosses hold the last stop of a normal adventure: its own, and a challenger who ends another road about as hard (at most one star apart, Nightmares among themselves). The stop on the map shows both faces; a tap opens a page with the two side by side: picture, powers, second phase, deck, prize, DETAILS and FACE. You can compare them from the first stop on and choose when you get there.
+- The challenger brings its own deck, powers, second phase, plans, lines and battle music. The stop keeps its place and its enemy Nexus, and pays what the end of the road always pays (its materials for the forge are those of the boss you beat).
+- On top each boss has a prize of its own. One is something to keep: one more treasure to choose, one more relic (epic or better), or forge materials with a Crown Shard. The other makes the whole adventure pay 50% more champion XP, or 50% more of every currency. Quick runs have the two that pay by length.
+- Opens with the fourth win. Setting "Choice of final boss" (Settings > Gameplay, Advanced). Shared run codes carry it. A scene in the run's story, one line on the results page, two achievements, a weekly quest.
+- Not in: secret bosses (they stay secret and are never offered), generated roads and modes, hunts, the guided adventure, adventures made in the studio. No new art, sound or voice: every picture and boss was already in the game.
+- Neither boss is the hard one: 34 champions in ten settings, each once against the road's own boss and once against the challenger (680 runs). Power Fantasy 95.9 against 96.5% won, Balanced with maxed champions 75.7 against 75.7% (the largest gap on one road, 6 points, is within chance). Bots played eight adventures through the real pages without a problem.
+- Rules src/adventure/boss_choice.gd, page src/ui/boss_choice_ui.gd. Tests tests/suites/boss_choice.gd; screenshot scenarios boss_choice, boss_choice_map, boss_choice_far, boss_choice_details, boss_choice_duel, boss_choice_long, boss_choice_end.

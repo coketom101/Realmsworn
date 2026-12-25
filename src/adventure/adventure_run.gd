@@ -53,6 +53,7 @@ const RiskIt = preload("res://src/adventure/risk_it.gd")
 const Heist = preload("res://src/adventure/heist.gd")
 const DayNight = preload("res://src/adventure/day_night.gd")
 const ShortRoad = preload("res://src/adventure/short_road.gd")   # the quick length of an adventure
+const BossChoice = preload("res://src/adventure/boss_choice.gd")   # two final bosses to choose from
 const VERSION = 1
 const COMBAT_TYPES = ["encounter", "elite", "boss"]
 const NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion",
@@ -87,6 +88,7 @@ func _init(card_db, saved = null):
 		# that change an adventure's stops can't break this run.
 		if not state.has("generated") and not state.has("map_nodes") and db.adventures.has(state.get("adventure", "")):
 			state["map_nodes"] = db.adventures[state["adventure"]].get("nodes", [])
+		BossChoice.mend(self)
 
 # Stop tiers, traders and richer events (src/adventure/wayfarers.gd). Made on demand so no reference cycle is kept.
 func wayfarers():
@@ -460,6 +462,14 @@ func set_gilded(on):
 		state["gilded"] = true
 	else:
 		state.erase("gilded")
+
+# A choice of final boss (src/adventure/boss_choice.gd): main turns it on from the "boss_choice" setting right after
+# start(), before anything else is cast on the map.
+func set_boss_choice(on):
+	if on:
+		BossChoice.cast(self)
+	else:
+		state.erase("boss_choice")
 
 # Giant bosses (src/adventure/giants.gd): main turns them on from the "giant_bosses" setting right after start(), once
 # a grudge foe has taken its place.
@@ -858,6 +868,7 @@ func _fight_off_map(id):
 
 # Opens a stop you have moved to (enter() has checked it is open).
 func _open_stop(node_id):
+	BossChoice.settle(self, node_id)
 	var n = node(node_id)
 	state["node"] = node_id
 	state["offer"] = {}
@@ -2035,6 +2046,7 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 		_log("Echo beaten: " + str(won_node.get("name", "")))
 	if typeof(state.get("fight")) != TYPE_DICTIONARY:
 		RelicForge.after_win(self, won_node)   # bosses carry materials for the Relic Forge
+		BossChoice.won(self, won_node)   # the prize of the final boss you chose
 	Bounties.won(self, won_node)   # the monster of a hunt got away, or it is slain
 	MapHunter.on_win(state, won_node)   # an elite or boss win gains you a stop on the Hunter
 	Heist.on_win(self, won_node)   # a heist's alarm goes up
@@ -2111,6 +2123,8 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 		reward = _with_loot_choice(reward)
 	if not event_fight and legendary_relic_stop(current_node()):
 		reward = _with_tail(reward, {"choose": "relic", "min_rarity": "legendary", "count": LEGENDARY_OFFER})
+	if not event_fight and not BossChoice.tail(current_node()).is_empty():
+		reward = _with_tail(reward, BossChoice.tail(current_node()))
 	# Oaths: after an elite or a boss that is not the last stop, you may swear one (or skip).
 	if not event_fight and Oaths.offer_here(self, current_node()):
 		reward = _with_tail(reward, {"choose": "power", "pool": Oaths.POOL, "count": Oaths.OFFER})

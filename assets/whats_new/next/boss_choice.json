@@ -1,0 +1,10 @@
+{
+ "title": "Choose your final boss",
+ "text": "Two bosses now wait at the end of an adventure, each with a prize of its own: a treasure, a relic, forge materials, or more XP and rewards for the whole run. Tap the last stop on the map to compare them.",
+ "shot": "boss_choice",
+ "go": "world_map",
+ "try": "PLAY AN ADVENTURE",
+ "feature": "boss_choice",
+ "tint": "#ff9a7a",
+ "order": 10
+}

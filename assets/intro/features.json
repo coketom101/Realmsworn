@@ -259,6 +259,21 @@
    "tint": "#a9e27c"
   },
   {
+   "id": "boss_choice",
+   "name": "A choice of final boss",
+   "wins": 4,
+   "group": "road",
+   "setting": "boss_choice",
+   "text": "two bosses wait at the end of a road, and you pick the one you fight",
+   "how": [
+    "Two bosses hold the last stop of this road: its own, and one from another road. Tap the stop at any time to compare them.",
+    "You choose when you get there. Each pays a prize of its own on top of the usual reward."
+   ],
+   "pic": "scenes:base--story_crossroads_shrine",
+   "icon": "sword",
+   "tint": "#ff9a7a"
+  },
+  {
    "id": "giants",
    "name": "Giant bosses",
    "wins": 5,

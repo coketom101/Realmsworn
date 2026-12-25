@@ -25,6 +25,7 @@ const Spotlight = preload("res://src/adventure/spotlight.gd")
 const RunPressure = preload("res://src/adventure/run_pressure.gd")
 const StatIcon = preload("res://src/ui/stat_icon.gd")
 const BattlefieldView = preload("res://src/ui/battlefield_view.gd")
+const Plans = preload("res://src/adventure/plans.gd")
 const MissionUI = preload("res://src/ui/mission_ui.gd")
 const MonsterUI = preload("res://src/ui/monster_ui.gd")
 
@@ -325,7 +326,7 @@ static func stop_preview(screens, n, can_go) -> Control:
 		tinted_line(inside, "StopEcho", Echoes.brief(screens.db(), n["echo"]), Echoes.COLOR, 15)
 	# the stakes at a glance (UI pass 55, from the engagement thread: a route choice must read before you pick it):
 	# how hard this fight is against a plain one, and what a win pays
-	var st = stakes(screens.run(), n, screens.ui.heroics_on()).filter(func(x): return x[1] != "BOSS FIGHT")   # (its name says so)
+	var st = stakes(screens.run(), n, screens.ui.heroics_on(), screens.ui.plans_on()).filter(func(x): return x[1] != "BOSS FIGHT")   # (its name says so)
 	var spoils = RelicForge.words(RelicForge.drop_of(screens.run(), n))   # what a boss leaves for the Relic Forge
 	if spoils != "":
 		st.append(["stone", spoils, PAYS])
@@ -714,7 +715,7 @@ const PAYS = Color("#9fd89a")
 static func guard_pips(run, n) -> int:
 	return int(BossGuard.config(Heroics.data()["guard"], n.get("next", []).is_empty(), run == null or Spotlight.chains(run, n)).get("pips", 0))
 
-static func stakes(run, n, heroic = false) -> Array:
+static func stakes(run, n, heroic = false, planning = false) -> Array:
 	var out = NightUI.stakes(run, n)
 	var t = str(n.get("type", ""))
 	for h in HeistUI.stakes(run, n):   # a heist: what it does to the alarm, and what you may lift there
@@ -728,6 +729,8 @@ static func stakes(run, n, heroic = false) -> Array:
 		out.append(["sword", "BOSS FIGHT" if parts == 0 else "GIANT: %d PARTS TO BREAK" % parts, RISK])
 		if heroic:   # its guard bar (src/engine/boss_guard.gd)
 			out.append(["shield", "GUARD %d: BREAK IT" % guard_pips(run, n), RISK])
+		if planning and run != null and not Plans.for_stop(run, n).is_empty():   # its big moves (src/adventure/plans.gd)
+			out.append(["bell", "PLANS: STOP ITS BIG MOVES", RISK])
 		if run != null and run.is_scouted(n):
 			out.append(["heart", "SCOUTED: %d%% LESS HEALTH" % run.SCOUT_PERCENT, PAYS])
 	var r = n.get("reward", {})

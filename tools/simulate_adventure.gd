@@ -644,9 +644,9 @@ func _initialize():
 						if args.has("guardlog") and g.players[1].has("guard"):   # GUARD <mid|final> <breaks> <rounds> <won>: how often bosses are broken
 							print("GUARD %s %d %d %d" % ["mid" if run.is_midboss(run.current_node()) else "final", int(g.players[1]["guard"]["breaks"]), g.round_num, 1 if g.winner == 0 else 0])
 						if args.has("planlog") and str(run.current_node()["type"]) == "boss" and typeof(run.state.get("fight")) != TYPE_DICTIONARY:   # PLANS <mid|final> <rounds> <won> <plans>; PLAN <id> <move> <answer> <how>
-							var ends = g.players[1].get("plans", {}).get("ends", [])
-							print("PLANS %s %d %d %d" % ["mid" if run.is_midboss(run.current_node()) else "final", g.round_num, 1 if g.winner == 0 else 0, ends.size()])
-							for e in ends:
+							var plan_ends = g.players[1].get("plans", {}).get("ends", [])
+							print("PLANS %s %d %d %d" % ["mid" if run.is_midboss(run.current_node()) else "final", g.round_num, 1 if g.winner == 0 else 0, plan_ends.size()])
+							for e in plan_ends:
 								print("PLAN %s %s %s %s" % [e[0], Plans.plan(e[0])["move"], e[1], e[2]])
 						if run.state.has("missions") and run.current_node()["type"] in ["encounter", "elite"]:
 							print("MISSION %s %s %d %d %s" % [g.mission.get("kind", "-"), run.current_node()["type"], g.round_num, 1 if g.winner == 0 else 0, g.mission.get("state", "-")])

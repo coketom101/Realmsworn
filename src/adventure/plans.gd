@@ -69,10 +69,21 @@ static func config(run, n, enemy) -> Dictionary:
 	var list = for_stop(run, n)
 	if list.is_empty():
 		return {}
+	var first = data()["numbers"]["first"]
+	var out = setup_of(list, Missions.tier(run.adventure()))
+	out["first"] = int(first[str(n.get("id", "")).md5_text().substr(0, 5).hex_to_int() % first.size()])
+	var waves = {}
+	for id in Missions.followers(run.db, enemy):
+		waves[id] = true
+	out["waves"] = waves.keys()
+	out["waves"].sort()
+	out["giant"] = Recruits.captain(run.db, enemy)
+	return out
+
+# These plans with the numbers of tier `t` (0 easiest .. 3 a Nightmare), the first announced in Round 2.
+static func setup_of(list: Array, t: int) -> Dictionary:
 	var num = data()["numbers"]
-	var t = Missions.tier(run.adventure())
-	var first = num["first"]
-	var out = {"first": int(first[str(n.get("id", "")).md5_text().substr(0, 5).hex_to_int() % first.size()]), "list": []}
+	var out = {"first": 2, "list": []}
 	for k in ["every", "vulnerable", "slack"]:
 		out[k] = int(num[k])
 	for p in list:
@@ -81,12 +92,6 @@ static func config(run, n, enemy) -> Dictionary:
 		for a in num["answers"]:
 			e["asks"][a] = _tiered(num["answers"][a], t)
 		out["list"].append(e)
-	var waves = {}
-	for id in Missions.followers(run.db, enemy):
-		waves[id] = true
-	out["waves"] = waves.keys()
-	out["waves"].sort()
-	out["giant"] = Recruits.captain(run.db, enemy)
 	return out
 
 static func _tiered(row: Dictionary, t: int) -> Dictionary:

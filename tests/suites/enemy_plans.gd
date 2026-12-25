@@ -6,6 +6,8 @@ const Plans = preload("res://src/adventure/plans.gd")
 const AIMission = preload("res://src/ai/ai_mission.gd")
 const AdventureRun = preload("res://src/adventure/adventure_run.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
+const PlanUI = preload("res://src/ui/plan_ui.gd")
+const FeatureStats = preload("res://src/progression/feature_stats.gd")
 
 const ASKS = {"nexus": {"percent": 10, "least": 3}, "kill": {"n": 2}, "board": {"n": 4}, "cards": {"n": 2}}
 
@@ -201,7 +203,7 @@ func test_every_move_and_answer_has_words():
 		check(not now.is_empty(), "%s is announced" % move)
 		if now.is_empty():
 			continue
-		for text in [EnemyPlans.move_words(gm, now), EnemyPlans.answer_words(gm, now)]:
+		for text in [EnemyPlans.move_words(gm, now), EnemyPlans.answer_words(now)]:
 			check(text.length() > 8 and text.length() < 70 and not text.contains("%"), "%s: %s" % [move, text])
 		var twin = gm.clone()
 		next_round(gm)
@@ -269,4 +271,58 @@ func test_the_ai_reads_it():
 		if gm.phase == "over" or gm.round_num > 8:
 			break
 		check(gm.apply(AIPlayer.new().choose(gm, gm.priority)), "a legal move")
+	completed = true
+
+# ---------- on the screen ----------
+func test_the_strip_says_it_all():
+	var ui = make_ui(3)
+	for shot in [["boss_plan", "NEXT ROUND: FIRESTORM", "coming"], ["boss_plan_half", "NEXT ROUND: FIRESTORM", "coming"], ["boss_plan_mark", "NEXT ROUND: MARKED PREY", "coming"], ["boss_plan_stopped", "BOSS VULNERABLE", "stopped"]]:
+		ui.screenshot_setup(shot[0])
+		var strip = ui.plan_widget
+		check(is_instance_valid(strip) and strip.title == shot[1] and strip.state == shot[2], "%s: %s" % [shot[0], strip.title if is_instance_valid(strip) else "no strip"])
+		if not is_instance_valid(strip):
+			continue
+		check(strip.half == (shot[0] == "boss_plan_half"), "half way there it says so")
+		check(strip.tooltip_text.contains("Vulnerable") and strip.has_meta("tap_tip"), "a tap tells the whole plan")
+		for w in [640.0, 480.0, 236.0]:   # what stops it is on the strip at every width
+			strip.size = Vector2(w, 40)
+			var beside = strip._ask_w() > 0.0
+			check(beside or strip._wide(strip.ask, 500, strip._small()) <= w - strip._left() - 10.0 or w < 300.0, "%s at %d" % [shot[0], w])
+		check(ui.unit_widgets.values().any(func(w): return w.get_parent() != null and w.get_parent().get_node_or_null("PlanMark") != null) == (shot[0] == "boss_plan_mark"), "only a hunted unit is marked")
+	completed = true
+
+func test_its_moments():
+	var out = PlanUI.steps([{"t": "plan", "how": "coming", "name": "Firestorm", "words": "4 damage", "move": "storm"}, {"t": "zap"}, {"t": "plan", "how": "full", "name": "Firestorm", "words": "4 damage", "move": "storm"}], [{"anim": "hit", "at": 1.0}], true)
+	check(out.map(func(s): return s["anim"]) == ["hit", "plan_coming", "plan_full"], "a step for each")
+	check(out[1]["at"] > 1.0 and out[2]["at"] == 0.0, "announced after the rest, landing before it")
+	completed = true
+
+func test_the_setting_and_the_count():
+	var ui = make_ui(9)
+	ui.profile["settings"]["enemy_plans"] = true
+	check(not ui.plans_on(), "tests and tools play without plans")
+	ui.plans_live = true
+	check(ui.plans_on(), "on")
+	ui.profile["settings"]["enemy_plans"] = false
+	check(not ui.plans_on(), "the setting turns them off")
+	ui.profile["settings"]["enemy_plans"] = true
+	ui.run = boss_run()
+	var boss = ui.run.adventure()["nodes"].filter(func(n): return n["type"] == "boss" and not Plans.for_stop(ui.run, n).is_empty())[0]
+	ui.run.state["node"] = boss["id"]
+	ui.run.state["status"] = "combat"
+	ui.run.state["combat"] = {"seed": 3, "history": []}
+	ui.start_run_battle()
+	check(ui.run.state["combat"]["plans"] and ui.game.players[1].has("plans"), "a boss battle freezes them on")
+	ui.plans_live = false
+	check(ui.run.encounter_config()["enemy"].has("plans"), "and keeps them")
+	ui.plans_live = null
+	ui.saves.delete_run(ui.PROFILE)
+	var gm = battle([one("storm", ["nexus"], {"percent": 50, "least": 1})])
+	to_round(gm, 3, 1)
+	gm.damage_nexus(1, 30)
+	var told = {"plans": gm.tale.total(0, "plans")}
+	check(told["plans"] == 1, "a stopped plan is counted")
+	var state = {}
+	FeatureStats.add_battle(state, told)
+	check(FeatureStats.of_run(state)["plans_stopped"] == 1, "for the quests")
 	completed = true

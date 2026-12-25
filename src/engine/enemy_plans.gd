@@ -12,7 +12,7 @@ extends RefCounted
 #   "n", "asks": {answer: {"percent", "least", "n"}}}.
 # players[FOE].plans = that plus {"at" (whose turn in the list), "due" (round of the next one), "now": {} or the plan
 #   that is coming, "last": {"id", "name", "how"} (how the last one ended: "stopped", "half", "full" or "gone"), "ends": [[id, answer, how], ...]
-#   (all of them), "open_until": last round it is Vulnerable}.
+#   (all of them), "open_until": last round it is Vulnerable (-1: never yet)}.
 # now = {"id", "name", "art", "move", "n", "m" (a giant's Health), "card", "uid" (who is marked), "round" (when it lands),
 #   "answer", "need", "got", "from" (your Nexus damage so far when it was announced), "fought", "state": "coming" |
 #   "stopped"}.
@@ -33,7 +33,7 @@ static func setup(pl: Dictionary, side: Dictionary):
 	s["now"] = {}
 	s["last"] = {}
 	s["ends"] = []
-	s["open_until"] = 0
+	s["open_until"] = -1
 	pl["plans"] = s
 
 static func on(c) -> bool:
@@ -393,7 +393,7 @@ static func move_words(c, now: Dictionary) -> String:
 			return "Frostbites your strongest unit" if now.get("half", false) else "Frostbites all your units"
 	return "You have %d less mana" % n
 
-static func answer_words(c, now: Dictionary) -> String:
+static func answer_words(now: Dictionary) -> String:
 	var n = int(now["need"])
 	match str(now["answer"]):
 		"nexus":
@@ -406,7 +406,7 @@ static func answer_words(c, now: Dictionary) -> String:
 			return "Play %d cards" % n
 		"shield":
 			return "Take no Nexus damage"
-	return "Give %s Barrier, or keep it out of the fight" % _name(c, now)
+	return "Give it Barrier, or keep it out of the fight"   # (the move names it, and its card is marked)
 
 # What half an answer brings, "" when this plan has no half.
 static func half_words(c, now: Dictionary) -> String:

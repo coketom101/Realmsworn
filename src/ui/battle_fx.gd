@@ -11,6 +11,7 @@ const UltimateUI = preload("res://src/ui/ultimate_ui.gd")
 const GuardUI = preload("res://src/ui/guard_ui.gd")
 const LastStandUI = preload("res://src/ui/last_stand_ui.gd")
 const MissionUI = preload("res://src/ui/mission_ui.gd")
+const PlanUI = preload("res://src/ui/plan_ui.gd")
 const SmallLandsUI = preload("res://src/ui/small_lands_ui.gd")
 const GiantUI = preload("res://src/ui/giant_ui.gd")
 const MonsterUI = preload("res://src/ui/monster_ui.gd")
@@ -500,6 +501,7 @@ static func plan(before, after, events, level):
 	out = SmallLandsUI.steps(events, out)
 	out = BattlefieldView.steps(events, out, full)   # living battlefields: lanes that change, burn or crack
 	out = MissionUI.steps(events, out, full)
+	out = PlanUI.steps(events, out, full)
 	out = Reactions.steps(before, after, all, out, full)
 	# a boss crossing into its next phase (its Nexus first at half, with a power waiting for it): painted cracks,
 	# a dark corona and a wall of smoke over its Nexus, once the blow that did it has landed
@@ -1068,6 +1070,10 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 				var mw = more.get("mission_words", {}).duplicate()
 				mw["units"] = widgets
 				MissionUI.play(layer, s, more.get("mission"), center, mw)
+			"plan_coming", "plan_step", "plan_stopped", "plan_full", "plan_half", "plan_gone":
+				PlanUI.play(layer, s, more.get("plan"), center)
+				if a == "plan_full" and s["full"]:
+					_quake(layer.get_parent(), 12.0, at + 0.1)
 			"ult_ready":
 				var um = more.get("ult", [null, null])[s["side"]]
 				if is_instance_valid(um):

@@ -6,6 +6,7 @@ extends RefCounted
 const Heroics = preload("res://src/engine/heroics.gd")
 const RelicForge = preload("res://src/progression/relic_forge.gd")
 const Battlefield = preload("res://src/engine/battlefield.gd")
+const EnemyPlans = preload("res://src/engine/enemy_plans.gd")
 const BossGuard = preload("res://src/engine/boss_guard.gd")
 const Giants = preload("res://src/adventure/giants.gd")
 const GiantUI = preload("res://src/ui/giant_ui.gd")
@@ -1112,6 +1113,31 @@ func screenshot_setup(scenario):
 				ui.ai_enabled = false
 				ui.game.priority = ui.FOE
 				ui._do({"type": "ultimate", "player": ui.FOE})
+		"boss_plan", "boss_plan_half", "boss_plan_mark", "boss_plan_stopped":   # a boss's plan for next round (src/engine/enemy_plans.gd): announced, half way stopped, after your champion, stopped
+			ui.heroics_live = true
+			var Plans = load("res://src/adventure/plans.gd")
+			var want = Plans.plan("marked_prey" if scenario == "boss_plan_mark" else "firestorm")
+			var pc = {"rules": Main.Combat.RULES, "name": "The Ashen Judge", "player": {"deck": "base:starter_veyra"},
+				"enemy": {"deck": "base:starter_orla", "personality": "control", "guard": BossGuard.config(Heroics.data()["guard"], true), "nexus": 60, "plans": Plans.setup_of([want], 3)}}
+			for side in ["player", "enemy"]:
+				pc[side]["ultimate"] = Heroics.ultimate_of_deck(ui.db, pc[side])
+				pc[side]["chains"] = Heroics.chains()
+			ui.profile["settings"]["enemy_pace"] = "instant"
+			ui.start_config(pc, 21)
+			for p in range(2):
+				ui.game.apply({"type": "mulligan", "player": p, "indices": []})
+			for id in ["base:veyra", "base:recruit", "base:recruit"]:
+				ui.game.summon(ui.ME, id)
+				ui.game.summon(ui.FOE, "base:recruit")
+			ui.game.events.clear()
+			ui.game.round_num = int(ui.game.players[ui.FOE]["plans"]["due"])
+			EnemyPlans.announce(ui.game)
+			var lands = ui.game.players[ui.FOE]["plans"]["now"]
+			if scenario in ["boss_plan_half", "boss_plan_stopped"]:
+				ui.game.damage_nexus(ui.FOE, ceili(int(lands["need"]) / 2.0) if scenario == "boss_plan_half" else int(lands["need"]))
+			ui.game.priority = ui.ME
+			ui.fx_seen = ui.game.fx.size()
+			ui._refresh()
 		"last_stand", "last_stand_falls":   # the final round of a last stand; "_falls" stops before the blow (tools/anim_frames.gd lands it)
 			ui.heroics_live = true
 			var sc = {"rules": Main.Combat.RULES, "name": "The Ashen Judge", "player": {"deck": "base:starter_veyra", "last_stand": Heroics.data()["last_stand"].duplicate(), "lead": ["base:veyra"]},

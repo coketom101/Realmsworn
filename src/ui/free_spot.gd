@@ -94,7 +94,7 @@ static func reserved(ui) -> Array:
 			if c != null and is_instance_valid(c) and c is Control and c.is_inside_tree():
 				out.append(c.get_global_rect())
 	# A mission's or a monster's strip spans the page upright, so solids() takes it for floor too.
-	for strip in [ui.get("mission_widget"), ui.get("monster_widget")]:
+	for strip in [ui.get("mission_widget"), ui.get("plan_widget"), ui.get("monster_widget")]:
 		if strip != null and is_instance_valid(strip) and strip is Control and strip.is_inside_tree():
 			out.append(strip.get_global_rect())
 	# The battle prompt grows to its most lines later in the battle (UI review 2026-12-11: the pet stood on "Your

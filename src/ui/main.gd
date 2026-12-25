@@ -1039,15 +1039,17 @@ func start_run_battle():
 		run.state["combat"]["bonds"] = bonds_on() and run.state["combat"].get("history", []).is_empty()
 	if not run.state["combat"].has("heroics"):   # Ultimates and chains (src/engine/heroics.gd), frozen the same way
 		run.state["combat"]["heroics"] = heroics_on() and not run.state.has("guided") and run.state["combat"].get("history", []).is_empty()
+	if not run.state["combat"].has("team"):   # Team Ultimates (src/engine/team_ult.gd), frozen the same way
+		run.state["combat"]["team"] = team_on() and run.state["combat"]["heroics"] and run.state["combat"].get("history", []).is_empty()
 	if not run.state["combat"].has("plans"):   # a boss's plans (src/engine/enemy_plans.gd), frozen the same way
 		run.state["combat"]["plans"] = plans_on() and not run.state.has("guided") and run.state["combat"].get("history", []).is_empty()
 	if not run.state["combat"].has("last_stand"):   # a last stand (src/engine/last_stand.gd), once a run, frozen the same way
 		run.state["combat"]["last_stand"] = last_stand_on() and run.can_last_stand() and run.state["combat"].get("history", []).is_empty()
 	if not run.state["combat"].has("tide"):   # a comeback goal when you are badly behind (src/engine/turn_tide.gd), frozen the same way
 		run.state["combat"]["tide"] = tide_on() and not run.state.has("guided") and run.state["combat"].get("history", []).is_empty()
-	for id in ["heroics", "plans"]:   # opened during a first run (src/progression/intro_features.gd): they stay
+	for id in ["heroics", "team", "plans"]:   # opened during a first run (src/progression/intro_features.gd): they stay
 		if run.state["combat"][id]:
-			IntroFeatures.keep_open(profile, progression.intro_wins(), id)
+			IntroFeatures.keep_open(profile, progression.intro_wins(), "team_ults" if id == "team" else id)
 	# Rules version (Combat.RULES): a battle saved part-way before versioning was played under rules 1.
 	if not run.state["combat"].has("rules"):
 		run.state["combat"]["rules"] = 1 if not run.state["combat"].get("history", []).is_empty() else Combat.RULES
@@ -1647,6 +1649,14 @@ func heroics_on() -> bool:
 	if not (owns_window() if heroics_live == null else bool(heroics_live)):
 		return false
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "heroics")) and feature_open("heroics")
+
+# Two champions combine for one move (setting "team_ultimates", src/engine/team_ult.gd): part of Ultimates, so off
+# without them.
+var team_live = null
+func team_on() -> bool:
+	if not (owns_window() if team_live == null else bool(team_live)):
+		return false
+	return heroics_on() and bool(SettingsModel.value(profile.get("settings", {}), "team_ultimates")) and feature_open("team_ults")
 
 # A boss's plans (setting "enemy_plans", src/adventure/plans.gd): the same rule, frozen per battle.
 var plans_live = null

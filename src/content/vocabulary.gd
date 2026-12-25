@@ -61,7 +61,7 @@ const TRIGGERS = {
 const TARGETS = {
 	"chosen": "the chosen target", "chosen2": "the second chosen target", "chosen3": "the third chosen target", "all_chosen": "every chosen target", "self": "me", "event_unit": "that unit", "all_allies": "all allies", "other_allies": "other allies",
 	"all_enemies": "all enemies", "all_units": "all units", "all_equipped_allies": "equipped allies", "random_ally": "a random ally",
-	"random_enemy": "a random enemy", "ally_champions": "your champions", "strongest_ally": "your strongest ally", "weakest_ally": "your weakest ally",
+	"random_enemy": "a random enemy", "ally_champions": "your champions", "team_champions": "both champions of a Team Ultimate", "strongest_ally": "your strongest ally", "weakest_ally": "your weakest ally",
 	"strongest_other_ally": "your strongest other ally", "weakest_other_ally": "your weakest other ally",
 	"strongest_enemy": "the strongest enemy", "copied_enemy": "the enemy I was copied from", "weakest_enemy": "the weakest enemy", "own_nexus": "your Nexus",
 	"frostbitten_enemies": "each Frostbitten enemy", "stunned_enemies": "each Stunned enemy",
@@ -138,6 +138,7 @@ const OPS = {
 	"herd": {"params": {"card": "unit_card", "count": "value", "same": "bool"}, "required": [], "text": "Put {count} {card} at the bottom of your deck"},
 	"boil_over": {"params": {"target": "target"}, "required": [], "text": "{target} boils over (it counts as a level-up)"},
 	"arm_nexus": {"params": {"power": "value", "keyword": "keyword"}, "required": [], "text": "Your Nexus gains +{power} Power {keyword}"},
+	"strike_together": {"params": {"target": "target"}, "required": [], "text": "Both champions of a Team Ultimate strike {target}"},
 	"nexus_strike": {"params": {"target": "target"}, "required": [], "text": "Your Nexus strikes {target}"},
 	"damage": {"params": {"target": "target", "max_power": "value", "amount": "value", "with_keyword": "keyword", "with_subtype": "subtype", "without_subtype": "subtype", "without_keyword": "keyword", "count_as": "counter", "spare_allies": "bool"}, "required": ["target", "amount"], "text": "Deal {amount} to {target}"},
 	"heal": {"params": {"target": "target", "max_power": "value", "amount": "value", "with_keyword": "keyword", "with_subtype": "subtype", "without_subtype": "subtype"}, "required": ["target", "amount"], "text": "Heal {target} {amount}"},

@@ -160,7 +160,7 @@ FLAT = {
     "regalia": 4.0, "coalesce": 2.0, "reprise": 3.5,
     # the eight small lands (src/engine/small_lands.gd)
     "tumble": 2.5, "overcharge": 3.0, "steal_power": 5.0, "second_throne": 4.0, "change_throne": 1.0, "rewrite": 2.5,
-    "climb": 2.0, "herd": 2.5, "boil_over": 2.0, "nexus_strike": 3.0,
+    "climb": 2.0, "herd": 2.5, "boil_over": 2.0, "nexus_strike": 3.0, "strike_together": 6.0,
 }
 PER_AMOUNT = {
     "draw": 2.0, "recruit": 4.5, "refill_mana": 1.0, "gain_spell_mana": 1.0, "reduce_cost": 1.0, "foresee": 0.6,

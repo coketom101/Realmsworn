@@ -36,6 +36,7 @@ extends RefCounted
 # a trade a cheap trick would turn around is worth less, in the attack heuristic, in blocks and, on copies, in
 # _attack_value); blocks weigh the Nexus damage they stop by what the rest of the attack leaves (every level).
 const SmallLands = preload("res://src/engine/small_lands.gd")
+const TeamUlt = preload("res://src/engine/team_ult.gd")
 const Effects = preload("res://src/engine/effects.gd")
 const Personality = preload("res://src/ai/ai_personality.gd")
 const CMath = preload("res://src/ai/ai_combat_math.gd")
@@ -65,7 +66,7 @@ const GOAL_CANDIDATES = 3   # plays normal tries on a copy for goal progress
 # picks by position and status the scoring reads through the engine (they never roll).
 const SAFE_SPECS = ["attacking_allies", "neighbours", "chosen_neighbours", "leftmost_ally", "rightmost_ally", "centre_ally",
 	"strongest_other_ally", "weakest_other_ally", "frostbitten_allies", "stunned_allies", "frostbitten_enemies",
-	"stunned_enemies", "weakest_ally_follower", "weakest_other_follower", "strongest_ally_follower", "all_ally_masks", "enemy_reflections", "copied_enemy"]
+	"stunned_enemies", "weakest_ally_follower", "weakest_other_follower", "strongest_ally_follower", "all_ally_masks", "enemy_reflections", "copied_enemy", "team_champions"]
 const STAND_IN = -2      # uid of a unit card being scored from hand, put on the board for the scoring only
 var _granted = {}        # side -> keywords an earlier effect of the card being scored gives all its units
 var _rallying = false    # the card being scored Rallies: its this-round attack buffs pay off now
@@ -123,10 +124,11 @@ func _decide(c, p):
 func _last_stand(c, p):
 	if Giant.can_aim(c, p, Giant.CORE):   # (only a giant's core ends the battle)
 		return {"type": "aim", "player": p, "part": Giant.CORE}
-	var ult = {"type": "ultimate", "player": p}
-	var rallies = c.can_ultimate(p) and c.players[p]["ult"]["effects"].any(func(e): return e["op"] == "rally")
-	if c.can_ultimate(p) and not (rallies and c.players[p]["attack_token"]):
-		return ult
+	if c.can_ultimate(p):
+		var ways = _ultimates(c, p)
+		var rallies = ways[-1]["effects"].any(func(e): return e["op"] == "rally")
+		if not (rallies and c.players[p]["attack_token"]):
+			return ways[-1]["action"]
 	var best = _best_play(c, p)
 	if best != null and best["score"] > 0.0:
 		return best["action"]
@@ -895,7 +897,7 @@ func _mulligan(c, p):
 
 # ---------- heuristic play scoring ----------
 # Targets that are your own side (for effects whose target is a group rather than the chosen unit).
-const ALLY_SPECS = ["self", "all_allies", "other_allies", "random_ally", "ally_champions", "strongest_ally", "weakest_ally", "all_equipped_allies", "attacking_allies", "strongest_other_ally", "weakest_other_ally", "neighbours", "leftmost_ally", "rightmost_ally", "centre_ally", "chosen_neighbours", "frostbitten_allies", "stunned_allies"]
+const ALLY_SPECS = ["self", "all_allies", "other_allies", "random_ally", "ally_champions", "team_champions", "strongest_ally", "weakest_ally", "all_equipped_allies", "attacking_allies", "strongest_other_ally", "weakest_other_ally", "neighbours", "leftmost_ally", "rightmost_ally", "centre_ally", "chosen_neighbours", "frostbitten_allies", "stunned_allies"]
 const ENEMY_SPECS = ["all_enemies", "random_enemy", "strongest_enemy", "weakest_enemy", "frostbitten_enemies", "stunned_enemies"]
 const MULTI_PICKS = {"chosen": 0, "chosen2": 1, "chosen3": 2, "all_chosen": -1}
 
@@ -953,10 +955,39 @@ func _throne_option(c, p) -> Variant:
 # wait. It comes once a battle, so it is kept until it does real work, and a Rally in it is kept until the attack is
 # spent.
 const ULTIMATE_MIN = 3.5
+# A Team Ultimate (src/engine/team_ult.gd) this close to ready is worth holding the plain one back for, for as long as
+# both champions stand.
+const TEAM_NEAR = 0.7
 func _ultimate_option(c, p) -> Variant:
 	if not c.can_ultimate(p):
 		return null
-	var effects = c.players[p]["ult"]["effects"]
+	var best = null
+	for way in _ultimates(c, p):
+		if not way["action"].has("with") and _team_soon(c, p):
+			continue
+		var v = _ultimate_score(c, p, way["effects"])
+		if v != null and (best == null or v > best["score"]):
+			best = {"action": way["action"], "score": v, "rank": v}
+	return best
+
+# What it can let go now: its champion's own Ultimate and one with every charged partner, [{action, effects}]; the plain
+# one first.
+func _ultimates(c, p) -> Array:
+	var out = [{"action": {"type": "ultimate", "player": p}, "effects": c.players[p]["ult"]["effects"]}]
+	for with in TeamUlt.ready(c, p):
+		out.append({"action": {"type": "ultimate", "player": p, "with": with}, "effects": c.players[p]["team"]["partners"][with]["move"]["effects"]})
+	return out
+
+func _team_soon(c, p) -> bool:
+	var t = c.players[p].get("team", {})
+	if difficulty == "easy" or t.is_empty() or int(c.players[p]["nexus"]) <= 6 or TeamUlt.on_board(c, p, t["lead"]) == null:
+		return false
+	return t["partners"].keys().any(func(kind):
+		var a = t["partners"][kind]
+		return int(a["points"]) < int(a["need"]) and int(a["points"]) >= int(a["need"]) * TEAM_NEAR and TeamUlt.on_board(c, p, kind) != null)
+
+# What letting these effects go now is worth, null while they should wait.
+func _ultimate_score(c, p, effects) -> Variant:
 	if effects.any(func(e): return e["op"] == "rally"):
 		if c.players[p]["attack_token"] or not c.players[p]["board"].any(func(u): return c.can_be_attacker(u)):
 			return null
@@ -966,7 +997,7 @@ func _ultimate_option(c, p) -> Variant:
 	v -= 0.4 * SmallLands.ultimate_toll(c, p)
 	if v < ULTIMATE_MIN and c.players[p]["nexus"] > 6:
 		return null
-	return {"action": {"type": "ultimate", "player": p}, "score": v, "rank": v}
+	return v
 
 # A play's heuristic score; a replace play pays for the unit or landmark it obliterates.
 func _score_action(c, p, info, a):
@@ -2118,6 +2149,16 @@ func _score_op(c, p, e, target, depth, source):
 			return 1.2 * _amount(c, p, e, target, "power") + (1.5 if e.has("keyword") else 0.0)
 		"nexus_strike":
 			return 0.8 * SmallLands.keep_power(c, p)
+		"strike_together":
+			var worth = 0.0
+			for uid in Effects.targets(c, "team_champions", {"player": p, "source": source}):
+				var hit = c.power_of(c.find_unit(uid))
+				if e.get("target", "") == "enemy_nexus":
+					worth += (100.0 if hit >= c.players[1 - p]["nexus"] else 0.9 * hit)
+					continue
+				for h in _affected(c, p, e, target, source):
+					worth += h["share"] * _damage_delta(c, p, h["u"], hit, true)
+			return worth
 	return 0.5
 
 # Removal on a small target is worth less to a patient style that saves it for threats.

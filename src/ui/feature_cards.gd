@@ -34,7 +34,7 @@ const PACE = 2            # stops between a card and one about something that ca
 const AWAY = -1           # not here
 # What each page of a run may explain; every other page explains the feature it is named after.
 const PAGES = {
-	"map": ["heroics", "plans", "last_stand", "tide", "day_night", "trials", "grudges", "bonds", "portents", "bounties", "giants", "gilded", "echoes", "missions", "rival", "ground", "monsters", "hunter", "seasons"],
+	"map": ["heroics", "team_ults", "plans", "last_stand", "tide", "day_night", "trials", "grudges", "bonds", "portents", "bounties", "giants", "gilded", "echoes", "missions", "rival", "ground", "monsters", "hunter", "seasons"],
 	"healer": ["fusion"],
 	"reward": ["oaths", "recruits", "gilded"],
 }
@@ -110,6 +110,7 @@ func distance(page, id, stops := {}) -> int:
 		return AWAY
 	match id:
 		"heroics": return 0 if ui.heroics_on() else AWAY
+		"team_ults": return 0 if ui.team_on() and not run.my_team().is_empty() else AWAY   # (a second champion has joined)
 		"plans": return _nearest(stops, func(n): return not Plans.for_stop(run, n).is_empty()) if ui.plans_on() else AWAY
 		"last_stand": return _nearest(stops, func(n): return ["elite", "boss"].has(str(n.get("type", "")))) if ui.last_stand_on() and run.can_last_stand() else AWAY
 		"tide": return _nearest(stops, func(n): return ["encounter", "elite", "boss"].has(str(n.get("type", ""))) and Tides.fits(run, n)) if ui.tide_on() else AWAY

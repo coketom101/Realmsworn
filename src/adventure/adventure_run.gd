@@ -13,6 +13,7 @@ const Wayfarers = preload("res://src/adventure/wayfarers.gd")
 const RelicSets = preload("res://src/content/relic_sets.gd")
 const DeckBonds = preload("res://src/content/deck_bonds.gd")
 const Heroics = preload("res://src/engine/heroics.gd")
+const TeamUlt = preload("res://src/engine/team_ult.gd")
 const BossGuard = preload("res://src/engine/boss_guard.gd")
 const RunExtras = preload("res://src/adventure/run_extras.gd")
 const Ascent = preload("res://src/adventure/ascent.gd")
@@ -1289,6 +1290,10 @@ func encounter_config():
 	# "heroics"). You have both; the enemy chains its cards where you can, and bosses have an Ultimate of their own.
 	if bool(cmb.get("heroics", false)):
 		player_extra = {"ultimate": my_ultimate()}
+		if bool(cmb.get("team", false)):   # a second champion can combine with it (src/engine/team_ult.gd)
+			var team = my_team()
+			if not team.is_empty():
+				player_extra["team"] = team
 		var chained = Spotlight.chains(self, n, is_fight)   # (one extra per battle, src/adventure/spotlight.gd)
 		if chained:
 			player_extra["chains"] = Heroics.chains()
@@ -1567,6 +1572,10 @@ func champion_entry() -> Dictionary:
 # The run's Ultimate with every upgrade it has gathered.
 func my_ultimate() -> Dictionary:
 	return Heroics.grown(Heroics.ultimate_for(champion_entry()), state.get("ult_ups", []))
+
+# The Team Ultimates the run's deck can make: {} until a second champion has joined it.
+func my_team() -> Dictionary:
+	return TeamUlt.config(db, champion_entry(), state["deck"], state.get("ult_ups", []))
 
 # A boss stop with more stops after it is a mid-boss (the last boss ends the adventure).
 func is_midboss(n):

@@ -28,6 +28,7 @@ const Giants = preload("res://src/adventure/giants.gd")
 const Plans = preload("res://src/adventure/plans.gd")
 const Tides = preload("res://src/adventure/tides.gd")
 const BossChoice = preload("res://src/adventure/boss_choice.gd")
+const Goals = preload("res://src/adventure/personal_goals.gd")
 const Oaths = preload("res://src/adventure/oaths.gd")
 
 const NODE = "FeatureCard"
@@ -36,7 +37,7 @@ const PACE = 2            # stops between a card and one about something that ca
 const AWAY = -1           # not here
 # What each page of a run may explain; every other page explains the feature it is named after.
 const PAGES = {
-	"map": ["heroics", "team_ults", "plans", "last_stand", "tide", "day_night", "trials", "grudges", "bonds", "portents", "bounties", "giants", "gilded", "echoes", "missions", "boss_choice", "rival", "ground", "monsters", "hunter", "seasons"],
+	"map": ["heroics", "team_ults", "plans", "last_stand", "tide", "day_night", "trials", "personal_goals", "grudges", "bonds", "portents", "bounties", "giants", "gilded", "echoes", "missions", "boss_choice", "rival", "ground", "monsters", "hunter", "seasons"],
 	"healer": ["fusion"],
 	"reward": ["oaths", "recruits", "risk", "gilded"],
 }
@@ -118,6 +119,7 @@ func distance(page, id, stops := {}) -> int:
 		"tide": return _nearest(stops, func(n): return ["encounter", "elite", "boss"].has(str(n.get("type", ""))) and Tides.fits(run, n)) if ui.tide_on() else AWAY
 		"day_night": return 0 if DayNight.now(run) or (DayNight.on(run.state) and DayNight.stops_left(run) in [1, 2]) else AWAY
 		"trials": return _nearest(stops, func(n): return run.trial_for(n) != "")
+		"personal_goals": return 0 if Goals.active(run.state) else AWAY
 		"grudges": return _nearest(stops, func(n): return n.has("grudge"))
 		"echoes": return _nearest(stops, func(n): return n.has("echo"))
 		"bonds": return 0 if ui.bonds_on() and not DeckBonds.bonus_powers(run.db, run.state["deck"]).is_empty() else AWAY

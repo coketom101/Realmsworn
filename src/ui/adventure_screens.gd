@@ -9,6 +9,7 @@ const Grudges = preload("res://src/adventure/grudges.gd")
 const Echoes = preload("res://src/adventure/echoes.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
 const HeistUI = preload("res://src/ui/heist_ui.gd")
+const GoalUI = preload("res://src/ui/goal_ui.gd")
 const MapFog = preload("res://src/adventure/map_fog.gd")
 const RunPacing = preload("res://src/adventure/run_pacing.gd")
 const RunRecords = preload("res://src/progression/run_records.gd")
@@ -584,6 +585,7 @@ func _build_sidebar(side):
 		sl.name = "SetBonus_" + pw.replace(":", "_")
 		_refs(sl, pw)
 		sl.add_theme_color_override("font_color", UITheme.GOLD)
+	GoalUI.section(self, side, s)
 	_bonds_section(side, s)
 	side.add_child(UITheme.SectionTitle.new("Deck", str(s["deck"].size())))
 	var rows = VBoxContainer.new()
@@ -1778,6 +1780,8 @@ func result_lines(result, state, won) -> Array:
 	if typeof(result.get("grudge_settled")) == TYPE_DICTIONARY:
 		var gs = result["grudge_settled"]
 		out.append(["GRUDGE SETTLED", "You beat %s. Its trophy is yours: %s." % [gs.get("title", ""), db().relics.get(str(gs.get("trophy", "")), {}).get("name", "a trophy relic")], Grudges.COLOR])
+	if not result.get("goal", {}).is_empty():   # a personal goal reached for the first time (src/adventure/personal_goals.gd)
+		out.append(["PERSONAL GOAL", "Reached for the first time: %s. +%s." % [state["goal"]["text"], _bundle_text(result["goal"])], GoalUI.tone(state["goal"]["id"])])
 	# Echoes (src/adventure/echoes.gd): one you met, and the deck you just won with
 	if typeof(result.get("echo")) == TYPE_DICTIONARY:
 		var ec = result["echo"]

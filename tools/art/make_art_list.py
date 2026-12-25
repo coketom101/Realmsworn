@@ -895,7 +895,8 @@ def mark_prompt(power):
 
 def load(dir_path, kind):
     """<kind>.json, then every <kind>/*.json fragment in name order (the same files the game loads). Without the spare
-    star sets: their stars wear the pictures of the champion's own stars, their cards come from star_set_art.py."""
+    star sets: their stars wear the pictures of the champion's own stars, their cards come from star_set_art.py; and
+    without the gifts of personal goals, which wear the champion's Mark (ArtFolder.first_of)."""
     paths = [os.path.join(dir_path, kind + ".json")]
     sub = os.path.join(dir_path, kind)
     if os.path.isdir(sub):
@@ -904,7 +905,7 @@ def load(dir_path, kind):
     for path in paths:
         if os.path.exists(path):
             data = json.load(open(path, encoding="utf-8"))
-            out += [e for e in data.get(kind, []) if not e.get("star_set")] if isinstance(data, dict) else []
+            out += [e for e in data.get(kind, []) if not e.get("star_set") and not e.get("gift")] if isinstance(data, dict) else []
     return out
 
 

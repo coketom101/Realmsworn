@@ -19,6 +19,7 @@ const RunExtras = preload("res://src/adventure/run_extras.gd")
 const Ascent = preload("res://src/adventure/ascent.gd")
 const Synergies = preload("res://src/content/synergies.gd")
 const StarSets = preload("res://src/progression/star_sets.gd")
+const PersonalGoals = preload("res://src/adventure/personal_goals.gd")
 const CombatRules = preload("res://src/engine/combat.gd")
 const Foes = preload("res://src/adventure/foes.gd")
 const RunPacing = preload("res://src/adventure/run_pacing.gd")
@@ -399,12 +400,14 @@ func pet_powers() -> Array:
 
 # The powers a run plays under without holding them, for you or for every enemy: the rule season's
 # (src/adventure/seasons.gd), your lasting perks (state["lasting"]: the dawn perks of src/progression/encroaching_dark.gd)
+# the gift of a personal goal (src/adventure/personal_goals.gd)
 # and the curses of a road the Dark holds. They never count as powers held.
 func season_powers(side = "player_powers") -> Array:
 	var s = state.get("season", {})
 	var ids = s.get(side, []).filter(func(p): return db.powers.has(p)) if typeof(s) == TYPE_DICTIONARY else []
 	var more = state.get("lasting", []) if side == "player_powers" else dark().get("curses", [])
-	return ids + (more.filter(func(p): return db.ability_source(p) != null) if typeof(more) == TYPE_ARRAY else [])
+	var gift = PersonalGoals.powers(state) if side == "player_powers" else []   # what your champion gave for its goal
+	return ids + ((more if typeof(more) == TYPE_ARRAY else []) + gift).filter(func(p): return db.ability_source(p) != null)
 
 # The Dark on this road ({} on every other): {place, level, curses, nexus, pay, run} (EncroachingDark.terms).
 func dark() -> Dictionary:
@@ -1220,6 +1223,7 @@ func encounter_config():
 		for k in answer:
 			answer[k] = int(round((100.0 + answer[k]) * (100.0 - ease[k]) * (100.0 + dark[k]) * (100.0 + brief[k]) * (100.0 + risk[k]) / 100000000.0)) - 100
 		answer["nexus"] = int(round((100.0 + answer["nexus"]) * (100.0 + Plans.harder(self, n)) / 100.0)) - 100   # a boss whose plans you can stop
+		answer["nexus"] = int(round((100.0 + answer["nexus"]) * (100.0 + PersonalGoals.harder(self)) / 100.0)) - 100   # and with a gift for a goal
 	if answer["nexus"] != 0:
 		nexus_pct = int(round((1.0 + nexus_pct / 100.0) * (1.0 + answer["nexus"] / 100.0) * 100.0)) - 100
 	if nexus_pct != 0:
@@ -1369,6 +1373,8 @@ func encounter_config():
 	if not is_fight:
 		Bounties.arm(self, n, out)   # a bounty hunt: your tool, and the hide it takes away
 		RiskIt.dress(n, out)   # a reward at stake: more mana for both sides
+	if PersonalGoals.running(state):   # what the champion's goal counts (src/engine/goal_watch.gd)
+		out["player"]["goal"] = PersonalGoals.watch(db, str(state.get("champion_id", "")))
 	out["player"]["purse"] = max(0, int(state["gold"]))   # what Bribes are paid from (src/engine/small_lands.gd)
 	return out
 

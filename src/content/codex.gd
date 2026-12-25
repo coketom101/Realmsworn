@@ -286,6 +286,8 @@ func _power_caption(p) -> String:
 		return "Dark curse"
 	if p.get("dawn", false):
 		return "Dawn perk"
+	if p.get("gift", false):
+		return "Personal goal gift"
 	if p.has("bounty"):
 		return "Monster power" if p["bounty"].has("monster") else "Hunting kit"
 	if p.has("monster_power"):
@@ -657,6 +659,8 @@ func _power_detail(id) -> Dictionary:
 		out.append("The Encroaching Dark: enemies have it on the roads of a place the Dark holds.")
 	if p.get("dawn", false):
 		out.append("The Encroaching Dark: yours for good once you free its place on the world map.")
+	if p.get("gift", false):
+		out.append("Yours for the rest of an adventure once you reach the personal goal your champion set. A feat gives a stronger version.")
 	if p.has("bounty"):
 		var hunted = str(Bounties.monster(p["bounty"].get("monster", "")).get("name", ""))
 		out.append("Belongs to %s, a monster of the bounty board (Quests)." % hunted if hunted != "" else "Yours while you hunt a monster of the bounty board with this tool.")
@@ -674,7 +678,7 @@ func _power_detail(id) -> Dictionary:
 		if db.champions.has(c):
 			champs.append(c)
 	for c in champs:
-		out.append(("Star power of " if p.get("kind", "") == "star_power" else "Only offered with ") + _name("champion", c))
+		out.append(("Star power of " if p.get("kind", "") == "star_power" else "A gift of " if p.get("gift", false) else "Only offered with ") + _name("champion", c))
 	out.append_array(_lines(_where_groups(id)))
 	if out.is_empty():
 		out.append("Used by encounters and other content that names it.")

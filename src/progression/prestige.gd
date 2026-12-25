@@ -161,7 +161,7 @@ static func star_slot(db, power_id) -> int:
 static func build_power(power, tier, rules, slot = 0, champ_card = "", level_form = "") -> Dictionary:
 	var p = power.duplicate(true)
 	var changes = []
-	_all_helps = power.get("dawn", false)   # a dawn perk only ever names your own units, so all its numbers grow
+	_all_helps = power.get("dawn", false) or power.get("gift", false)   # a dawn perk only ever names your own units, so all its numbers grow
 	var abilities = _tier_abilities(p.get("abilities", []), tier, rules, changes)
 	_all_helps = false
 	var extras = slot_extras(slot, tier, champ_card, level_form)
@@ -176,7 +176,7 @@ static func build_power(power, tier, rules, slot = 0, champ_card = "", level_for
 	p["prestige"] = int(tier)
 	p["name"] = "%s (%s)" % [power.get("name", power["id"]), tier_name(tier)]
 	# Adventure powers only reach tier 1, as their escalating "II" version (AdventureRun.power_ii).
-	if power.get("universal", false) and tier == 1:
+	if (power.get("universal", false) or power.get("gift", false)) and tier == 1:   # (gift: a personal goal's, for a feat)
 		p["name"] = "%s II" % power.get("name", power["id"])
 		p["power_ii"] = true
 	# A dawn perk's second rank (src/progression/encroaching_dark.gd) is this version too.

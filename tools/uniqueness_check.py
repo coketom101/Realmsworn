@@ -139,7 +139,8 @@ def offered_powers(powers):
         for k, v in a.get("pools", {}).items():
             if "power" in k:
                 ids.update(v)
-    return {i for i in ids if i in powers and not powers[i].get("kind") and "^" not in i and powers[i].get("weight") != 0
+    gifts = {i for i, p in powers.items() if p.get("gift")}   # what a champion gives for its personal goal (tools/personal_goals.py)
+    return gifts | {i for i in ids if i in powers and not powers[i].get("kind") and "^" not in i and powers[i].get("weight") != 0
             and not powers[i]["id"].split(":", 1)[-1].startswith(uncap_pass.ENEMY_PREFIXES)
             and not str(powers[i].get("text", "")).startswith(uncap_pass.ENEMY_TEXT)}
 

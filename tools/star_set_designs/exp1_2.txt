@@ -319,9 +319,9 @@ All Nine, All at Once: Round Start: Deal 2 to all enemies and advance your landm
 + The Fourth Candle | spell 5 fast | Kill an enemy. Advance your landmarks 1. | a row of nine black candles, the fourth one dripping wax in the shape of a screaming face
 ~ black candles flaring in a row
 >3 The Salt Garden | landmarks | It keeps things out. It also keeps things in.
-Neat White Lines: Round Start: Grant your weakest ally +0|+2 and advance your nearest landmark 1.
+Neat White Lines: Round Start: Recruit 1 costing 2 or less and advance your nearest landmark 1. When an ally blocks, grant it +1|+1.
 Lavender and Bones: Round End: Heal your Nexus 2 and all allies 1.
-Gate That Whispers: When an ally blocks, grant it +1|+1 and advance your nearest landmark 1 (once a round).
+Gate That Whispers: When an ally survives damage, grant it +1|+1 and advance your nearest landmark 1 (once a round).
 Garden in Full Bloom: Every 4 rite steps, grant all allies +2|+2 and draw 1.
 Gardeners After Dark: When you summon a Witch, grant all allies +1|+1 and create a Black Candle (once a round).
 What Is Buried Stays Polite: Round Start: Advance your landmarks 1 and grant all allies +2|+2. When a countdown ends, deal 3 to all enemies and the enemy Nexus.
@@ -378,7 +378,7 @@ Breath for Everyone: Round Start: Heal your Nexus 3 and grant all allies +2|+2. 
 >2 Dead Men Row | assault | They do not get tired. They do not get paid either.
 Stroke, Stroke: Round Start: Your opponent discards their top card. When an ally attacks, grant it +1|+0.
 Rum Ration, Untouched: When an ally dies, heal your Nexus 2.
-Ramming Speed: When an ally attacks, grant all allies +1|+0 this round and deal 1 to the enemy Nexus.
+Ramming Speed: Round Start: Recruit 1 costing 3 or less. When an ally attacks, grant it +1|+1 and deal 1 to the enemy Nexus.
 Bell for the Living: Every 3 wash-ups, Rally and grant all allies +2|+1.
 Pirates at the Oars: When you summon a Pirate, grant it +2|+1 and deal 2 to the weakest enemy.
 No Port Will Have Us: Round Start: Your opponent discards their top 2 cards and grant all allies +2|+1. When an ally dies, deal 2 to the enemy Nexus.

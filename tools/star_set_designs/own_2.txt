@@ -121,7 +121,7 @@ He Opted: Round Start: Grant all allies +2|+2 and Overwhelm. When an ally strike
 + Express, Non-Stop | unit 6 8|5 [Overwhelm] | Attack: Deal 1 to all enemies. | a demonic black locomotive with a screaming face smashing through a station wall
 ~ a locomotive headlamp through sparks
 >3 Night Service | death | Last call. Mind the step. There is no step.
-Tickets From the Dead: When an ally dies, grant your champions +1|+1. Round Start: Summon a Passenger Fiend.
+Tickets From the Dead: Round Start: Summon a Passenger Fiend. When an ally dies, grant all allies +1|+1.
 Buffet Trolley: When an ally dies, heal your Nexus 1.
 Lost Property: Every 3rd time an ally dies, revive 1 and grant all allies +1|+1.
 All Change: Every 3 Grafts, revive 2.

@@ -1669,7 +1669,7 @@ static var STARS_ANSWER = {
 # On top of that for a run with one of a champion's two spare star sets (state["star_set"]), whose decks and cards are
 # built around their stars: percent more enemy Power and Health with all six lit. More Nexus changed nothing here
 # (docs/balance/star_sets_2026-12-24.md).
-static var SPARE_SET_ANSWER = {"boosted": {"normal": 0, "nightmare": 4}, "balanced": {"normal": 0, "nightmare": 16}}
+static var SPARE_SET_ANSWER = {"boosted": {"normal": 0, "nightmare": 6}, "balanced": {"normal": 0, "nightmare": 16}}
 
 func stars_answer() -> Dictionary:
 	var out = {"nexus": 0, "power": 0}

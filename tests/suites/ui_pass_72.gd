@@ -47,7 +47,7 @@ func test_upright_item_reward_plates():
 		check(ui.adventure_ui.reward_select != null and not ui.adventure_ui.reward_select.disabled, "a tap on the second plate chooses it (SELECT is on)")
 	UITheme.upright = false
 	ui.show_run()
-	check(_last_all(ui, "ItemOfferPlate").is_empty(), "sideways: the words beside the card as before")
+	check(_last_all(ui, "ItemOfferPlate").size() == n, "sideways: a plate beside each card too (2026-12-25)")
 	UITheme.upright = false
 	ui.profile["settings"].erase("ui_layout")
 	ui.apply_settings()

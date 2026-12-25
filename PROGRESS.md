@@ -6456,3 +6456,11 @@ Thomas asked for an overhaul of the design in all areas, then made it clear: "I 
 - Menu pages that had only the night sky stand before one of the painted backgrounds (main.PAGE_PAINTINGS), dimmed for reading.
 - The deck pile's tracker line no longer widens a sideways phone's battle page.
 - No new art, sound or voice. Tests tests/suites/design_overhaul.gd; screenshot scenarios victory, defeat, menu.
+
+## A better version of the design, part 2: shop and rewards (2026-12-25)
+- Shop: a sideways phone's shelf holds whole cards up to 1.3x the size, every ware has a price tag as wide as itself (tap the card or the tag), an item's words stand beside its card there and under it elsewhere, both versions of an upgrade share one tag, and the stop's name stands over the shelf with one line on what to do. A price you can't pay is grey and says so on the card's details.
+- Item rewards: the item's picture, rarity, name and words on a plate, beside the card on phones and under it on PC (and on a sideways phone with four choices, whose cards had shrunk to stamps).
+- Upgrade rewards: the upgraded cards themselves are the choice, grown to the page, with the upgrade's name and words under each. The loose icon over each card is gone (the card's own hexagon shows it).
+- Support champions: a painting cut so the face shows, wide over the column on PC, down its side on phones; a long card name takes smaller letters before it is cut.
+- A choice under the mouse gets a gold ring instead of a blue glow (CardWidget mark "offer"), and the reward pages' background is a little brighter.
+- No new art, sound or voice. Tests tests/suites/design_shop_rewards.gd; scroll_check over 18 shop and reward scenarios in PC, sideways and upright, and 10 on 16:9 phones: 0 problems (a heist's shop upright still widens to 611 for its two extra numbers, as before).

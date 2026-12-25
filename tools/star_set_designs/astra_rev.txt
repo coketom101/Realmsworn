@@ -30,12 +30,12 @@ Nothing Left to Hold: Round Start: Grant all allies Elusive this round and +1|+1
 + Drifting Penitent | unit 2 2|3 [Elusive] | Nexus Strike: The costliest card in your hand costs 1 less. | a barefoot robed pilgrim floating above a road littered with dropped armour and coins
 ~ grey ash and dropped coins drifting upward
 >3 The Heap of Crowns | discard | Everyone who came before him left something. He is throwing it at you.
-Clear the Shelf: Round Start: Discard 1 at random and draw 1. When you discard a card, deal 2 to the strongest enemy and grant all allies +1|+0.
-Someone Else's Coat: When you discard a card, heal your Nexus 2 and grant your weakest ally +1|+1.
+Clear the Shelf: Round Start: Discard 1 at random and recruit 1 costing 3 or less. When you discard a card, deal 2 to the strongest enemy.
+Someone Else's Coat: When you discard a card, heal your Nexus 1 and shuffle a Tossed Regalia into your deck.
 Thrown Sceptre: When you discard a card, grant your champions +2|+2 and deal 1 to the enemy Nexus.
-Pile Grows: Every 3rd time you discard a card, recruit 1 costing 4 or less, deal 2 to all enemies and draw 1.
-Relic Bearers: When you summon a Herald, grant it +2|+2. Round Start: Recruit 1 costing 3 or less.
-Avalanche of Gold: Round Start: Discard 1 at random and draw 2. When you discard a card, deal 2 to all enemies and grant all allies +1|+1.
+Pile Grows: Every 3rd time you discard a card, recruit 1 costing 4 or less and deal 2 to all enemies.
+Relic Bearers: When you summon a Herald, grant it +2|+2 and discard 1 at random (once a round).
+Avalanche of Gold: Round Start: Discard 1 at random and draw 1. When you discard a card, deal 2 to all enemies and grant all allies +1|+1.
 + Tossed Regalia | spell 2 burst | Discard 1 at random, then draw 2. Deal 2 to a random enemy. | crowns sceptres and golden robes tumbling down a hill in a glittering avalanche
 ~ crowns and sceptres tumbling in a golden avalanche
 

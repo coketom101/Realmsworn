@@ -90,10 +90,10 @@ March of the Tin Legion: Round Start: If you have 4 or more Constructs, Rally. W
 + Clockwork Drummer | unit 3 3|3 | When you cast a spell, grant your Constructs +1|+0. | a brass toy drummer boy with a turning key in its back
 ~ spinning brass gears and tiny marching toy soldier silhouettes
 >3 The Long Fuse | landmarks | Bury ticking shards everywhere and set them all off at once.
-Set the Hour: Round Start: Create a Ticking Shard. When an allied countdown ends, deal 2 to all enemies.
+Set the Hour: Round Start: Summon a Ticking Shard. When an allied countdown ends, deal 2 to all enemies.
 Borrowed Seconds: Round End: Advance your landmarks 1 and gain 1 spell mana.
 Second Hand: When you cast a spell, advance your nearest landmark 1 and grant your champions +1|+0.
-Wheels within Wheels: Round Start: Summon a Lab Drone. Every 2nd time an allied countdown ends, refill 2 mana and deal 3 to the enemy Nexus.
+Wheels within Wheels: Round Start: Recruit 1 costing 3 or less. Every 2nd time an allied countdown ends, refill 2 mana and deal 3 to the enemy Nexus.
 Full Tension: Round Start: Grant all allies +1|+1 for each landmark (up to 3).
 Midnight: When an allied countdown ends, deal 3 to the strongest enemy and 3 to the enemy Nexus. Every 6th time you cast a spell, summon 3 Ticking Shards.
 + Shardwinder | unit 4 3|5 | Round Start: Create a Ticking Shard. When a countdown ends, I get +1|+1. | a goggled tinkerer winding a glowing glass shard with a brass key

@@ -220,11 +220,11 @@ You Will Wish You Had Not: Round Start: Foresee 2 and Stun the strongest enemy. 
 = swap: equip_swaps
 = swaps: equip_swaps
 >2 Crash Test | death | It is not a landing if you walk away. It is a review.
-No Helmet: When an ally survives damage, grant it +1|+0 and deal 1 to a random enemy. Round Start: Deal 1 to all allies.
+No Helmet: Round Start: Recruit 1 costing 3 or less and deal 1 to all allies. When an ally survives damage, grant it +1|+1.
 Ice Pack: Round End: Heal your champions 3 and your Nexus 1.
 Through the Billboard: When an ally dies, deal 2 to all enemies.
 One Star, Would Crash Again: Every 2 swaps, revive 1 and grant all allies +2|+1.
-Stunt Doubles: When a Hunter dies, grant your champions +2|+1 and draw 1 (once a round).
+Stunt Doubles: When you summon a Hunter, grant it +2|+1. When a Hunter dies, grant your champions +2|+1.
 Read the Review: Round Start: Deal 1 to all units and grant all allies +2|+2. When an ally survives damage, deal 2 to the enemy Nexus.
 + Unplanned Dismount | unit 4 6|2 [Hotblood] | Last Breath: Deal 2 to all enemies. | a wild young hunter flying off an exploding motorbike with a huge grin over a demon crowd
 ~ a motorbike wheel spinning out of a fireball

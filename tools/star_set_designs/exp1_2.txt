@@ -200,7 +200,7 @@ Field of Tall Things: Round Start: Gain 2 spell mana and grant all allies +1|+0 
 = celestial: celestials
 = celestials: celestials
 >2 Falling Stars | removal | Make a wish. Then make some distance.
-Loose Stitching: Round Start: Deal 2 to the strongest enemy. When you play a Celestial, grant it +2|+2 and deal 3 to the strongest enemy.
+Loose Stitching: Round Start: Recruit 1 costing 3 or less. When you play a Celestial, grant it +2|+2 and deal 3 to the strongest enemy.
 Night Air: When you play a card that costs 5 or more, heal your Nexus 3.
 Crater Lake: When you summon a Celestial, grant all allies +1|+1 and deal 1 to all enemies.
 Thursday, Mostly Meteors: Every 2 celestials, deal 3 to all enemies and recruit 1 costing 3 or less.

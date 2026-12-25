@@ -122,12 +122,12 @@ Down Every Street: Round Start: Summon 2 Wind-up Toys and grant all allies +1|+1
 + Drum-Major Automaton | unit 4 3|4 | When summoned: Summon 2 Wind-up Toys. Attack: Grant your Toys +1|+0. | a tall grinning clockwork drum major leading a parade of tin soldiers down a night street
 ~ tin soldiers marching with a brass key turning
 >3 Overwound | assault | You turn the key until it clicks. He turns it until it screams.
-One More Turn: When an ally attacks, grant it +2|+0 this round. Round Start: Grant your weakest ally +1|+1.
+One More Turn: Round Start: Recruit 1 costing 2 or less. When an ally attacks, grant it +2|+0 this round.
 Drawer of Springs: When an ally dies, heal your Nexus 1 and draw 1 (once a round).
 Teeth on the Gears: When a Toy attacks, deal 2 to a random enemy.
 Something Snaps: Every 3 toys, Rally and grant all allies +2|+0.
-Jack Without a Box: When you summon a Toy, it gets Quick Attack and +1|+0.
-The Shop Is Laughing: Round Start: Wind the weakest enemy and grant all allies +2|+1. When an ally strikes the enemy Nexus, deal 1 to all enemies.
+Jack Without a Box: When you summon a Toy, grant it Quick Attack and +1|+1.
+The Shop Is Laughing: Round Start: Wind the weakest enemy and grant all allies +2|+2. When an ally strikes the enemy Nexus, deal 1 to all enemies.
 + Overwound Jack | unit 3 5|2 [Quick Attack] | Last Breath: Deal 2 to a random enemy. | a jack-in-the-box bursting out on a red-hot spring with sparks and a wild grin
 ~ a red-hot spring bursting from a painted box
 
@@ -269,12 +269,12 @@ The Sky Fills Up: Round Start: Recruit 1 costing 2 or less and grant all allies 
 = call: wyrmcalls
 = calls: wyrmcalls
 >2 The Roof of the World | bulwark | Villages have been built on him. He has been very polite about it.
-Slow to Anger: Round Start: Grant all allies +0|+2. When an ally survives damage, grant it +1|+0.
+Slow to Anger: Round Start: Recruit 1 costing 3 or less and grant all allies +0|+1. When an ally survives damage, grant it +1|+0.
 Geysers: Round End: Heal all allies 2 and your Nexus 1.
 Snow Slides Off: When an ally blocks, deal 2 to the strongest enemy and heal your Nexus 1.
 Another Thousand Years: Every 3 calls, grant all allies +1|+3 and Tough.
-Foothill Drakes: When a Drake blocks, grant it +2|+2.
-And Then He Rose: Round Start: Grant all allies +1|+3 and Barrier. When an ally survives damage, deal 2 to all enemies.
+Foothill Drakes: When you summon a Drake, grant it +2|+2.
+And Then He Rose: Round Start: Grant all allies +2|+3 and Barrier. When an ally survives damage, deal 2 to all enemies.
 + Village-Backed Drake | unit 7 5|10 [Wyrmcall, Tough] | When I survive damage, deal 2 to all enemies. | an ancient colossal dragon with a snowy village and pine forest on its sleeping back
 ~ snow and rock sliding off dragon scales
 >3 Shadow Overhead | removal | He has not attacked yet. That was only his shadow, landing.
@@ -357,20 +357,20 @@ Whoosh: Round Start: Refill 2 mana and grant all allies Breath. When you play a 
 = landing: wingborne
 = landings: wingborne
 >2 Dropped From Height | removal | He never learned to fight. He learned to let go at the right moment.
-Loose Rocks: When an ally strikes the enemy Nexus, deal 2 to a random enemy. Round Start: Deal 1 to the weakest enemy.
+Loose Rocks: Round Start: Recruit 1 costing 3 or less. When an ally strikes the enemy Nexus, deal 2 to a random enemy.
 Cloud Water: When an enemy dies, heal your Nexus 1 and draw 1 (once a round).
 Barrel Over the Side: When you summon an Elusive ally, deal 2 to the strongest enemy.
 Bombing Run: Every 4 landings, deal 3 to all enemies.
-Drakes With Heavy Feet: When a Drake strikes the enemy Nexus, grant it +1|+1 and deal 1 to all enemies.
-Weather of Stones: Round Start: Deal 2 to all enemies and grant all allies +1|+0. When an ally strikes the enemy Nexus, deal 2 to the strongest enemy.
+Drakes With Heavy Feet: When you summon a Drake, grant it +1|+1 and deal 1 to all enemies.
+Weather of Stones: Round Start: Deal 2 to all enemies and grant all allies +2|+1. When an ally strikes the enemy Nexus, deal 2 to the strongest enemy.
 + Boulder Drop | spell 4 fast | Deal 4 to an enemy. Grant your Elusive allies +1|+0. | a grinning young rider on a small drake letting go of a boulder far above a fortress
 ~ a boulder plunging through clouds
 >3 The Last Updraft | giants | One wind carries leaves. He found the one that carries whales.
 Spread Wider: Round Start: Grant your champions +2|+1. When an ally strikes the enemy Nexus, grant your champions +1|+1.
 Sun on the Back: Round End: Heal your champions 3 and your Nexus 1.
 Stoop: When one of your champions attacks, grant it +3|+0 this round and Overwhelm this round.
-Above the Clouds: Every 5 landings, grant your champions +3|+3.
-Wing Mothers: When you summon a Drake, grant your champions +1|+1 and it Elusive this round.
+Above the Clouds: Every 4 landings, grant all allies +2|+2.
+Wing Mothers: When you summon a Drake, grant your champions +1|+1 and it +1|+1.
 Bigger Than the Wind: Round Start: Grant your champions +3|+2 and Elusive this round. When one of your champions strikes the enemy Nexus, deal 2 to all enemies.
 + Sky Whale Drake | unit 6 6|6 [Elusive] | When summoned: Grant your Elusive allies +1|+1. | a vast gentle winged drake the size of a whale gliding above a sea of golden clouds
 ~ enormous wings gliding over golden clouds

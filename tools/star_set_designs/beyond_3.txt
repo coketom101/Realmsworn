@@ -78,12 +78,12 @@ Nobody Reached the Door: Round Start: Grant all allies +0|+3 and your champions 
 + Keeper of the Top Step | unit 5 4|7 [Duel, Tough] | When I survive damage, I get +2|+0. | a calm swordswoman on the top step of a long temple stairway littered with broken swords
 ~ broken swords scattering down stone steps
 >3 Iai: One Draw | assault | The blade was out and back before you finished being brave.
-Thumb on the Guard: When you play a card, grant your champions +1|+0. Round Start: Grant your strongest ally Quick Attack this round.
+Thumb on the Guard: Round Start: Recruit 1 costing 3 or less. When you play a card, grant your champions +1|+0.
 Breath Held: Round Start: Refill 1 mana. When an ally wins a duel, refill 1 mana (once a round).
 Second Heartbeat: When you play the 2nd card of a round, deal 2 to the strongest enemy.
 Petal Cut in Half: Every 3 duels won, Rally and grant your champions +1|+1.
-Students of the Draw: When you summon a Samurai, it gets +2|+0 and Quick Attack this round.
-Already Sheathed: Round Start: Grant all allies +1|+0 and Quick Attack this round. When an ally wins a duel, grant your champions +2|+1 and deal 2 to the enemy Nexus.
+Students of the Draw: When you summon a Samurai, grant it +2|+1 and Quick Attack.
+Already Sheathed: Round Start: Grant all allies +2|+1 and Quick Attack. When an ally wins a duel, grant your champions +2|+1 and deal 2 to the enemy Nexus.
 + Sheathed Lightning | spell 3 fast | Deal 4 to an enemy. Grant your champions +1|+0. | a single silver sword stroke frozen in moonlight with a cherry petal split in two
 ~ a single silver crescent slash and a split petal
 

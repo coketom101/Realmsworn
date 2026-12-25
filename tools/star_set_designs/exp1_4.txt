@@ -46,7 +46,7 @@ One Coin Left: Round Start: Grant all allies +2|+1 and Quick Attack this round. 
 = hunt: hunt
 = guard: guard
 >2 Ilka Goes First | assault | He is still putting his boots on. She has the bridge.
-Window, Not Door: When an ally attacks, grant it +1|+0. Round Start: Add 1 hunt.
+Window, Not Door: Round Start: Recruit 1 costing 2 or less and add 1 hunt. When an ally attacks, grant it +1|+0.
 Stolen Pears: When an ally strikes the enemy Nexus, heal your Nexus 1 and your champions 2.
 Over the Wall: When one of your champions attacks, grant all allies +1|+0 and add 1 hunt.
 She Has the Bridge: Every 4 hunt, Rally and grant all allies +2|+1.

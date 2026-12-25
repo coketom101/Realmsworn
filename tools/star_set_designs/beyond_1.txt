@@ -64,7 +64,7 @@ Nothing Left to Improve: Round Start: Grant your champions +3|+3, Quick Attack a
 >2 Walking in Rain | evasion | You felt one drop. That was the whole fight.
 First Drop: When an ally attacks, grant it Quick Attack this round. Round Start: Grant your strongest ally +1|+1 and Elusive.
 Umbrella Shelter: When an ally strikes the enemy Nexus, heal your Nexus 2 and draw 1 (once a round).
-Between the Drops: When an ally attacks, deal 2 to the weakest enemy.
+Between the Drops: Round Start: Recruit 1 costing 3 or less. When an ally attacks, deal 2 to the weakest enemy.
 Gone Before the Puddle Stills: Every 2nd time an ally strikes the enemy Nexus, grant all allies +2|+1 and Elusive this round.
 Masterless March: When you summon a Samurai, grant it +2|+2 and Iai.
 The Storm Passes Through: Round Start: Grant all allies +2|+1 and Quick Attack, and your champions Elusive. When an ally kills an enemy, deal 3 to the enemy Nexus.
@@ -202,12 +202,12 @@ Photo Finish: When you play a card, deal 2 to the enemy Nexus and grant all alli
 
 @beyond:champ_takumi
 >2 The Hangar Crew | swarm | Six mechanics, one wrench, and a robot who has started to learn their names.
-Spare Parts Bin: When you equip an ally, summon a Wisp and grant it +1|+1. Round Start: Grant your weakest ally +1|+1.
-Coffee at Four: Round End: Heal all allies 2 and your Nexus 1.
-Crew Chief: Every 3rd time you equip an ally, recruit 1 costing 2 or less and draw 1.
+Spare Parts Bin: Round Start: Summon a Wisp and grant it +1|+1. When you equip an ally, grant your weakest ally +1|+1.
+Coffee at Four: Round Start: Recruit 1 costing 3 or less. Round End: Heal your Nexus 1.
+Crew Chief: Every 3rd time you equip an ally, recruit 1 costing 3 or less and grant all allies +1|+1.
 Oil on Everyone: When you summon an ally, grant it Pilot and +1|+0 (once a round).
 Hangar Doors: When you summon a Mecha, grant all allies +1|+0 this round and it +1|+1.
-All Units, Scramble: Round Start: Grant all allies +1|+1 and create a Training Frame. When you equip an ally, grant all allies +1|+0 this round.
+All Units, Scramble: Round Start: Grant all allies +2|+1 and create a Training Frame. When you equip an ally, grant all allies +1|+0.
 + Hangar Prodigy | unit 3 2|3 [Pilot] | When summoned: Create a Training Frame. | a small grinning mechanic girl on top of a huge robot head with a wrench
 ~ hangar doors opening with sparks and launch lights
 >3 Red-Line Pilot | assault | The gauge has a red part. The red part is where it gets good.

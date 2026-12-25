@@ -31,9 +31,9 @@ const LONG_ROAD = 18          # stops of a road with one more chance
 const COLOR = Color("#ff9a5c")
 const TWISTS = ["mission", "monster", "portent", "battlefield", "trial"]
 
-# What the foe gets on top of an elite's strength (percent). With these the bot wins about seven of ten risks, with new
+# What the foe gets on top of an elite's strength (percent). The bot wins about four of five risks it takes healthy, with new
 # champions and with finished ones (docs/balance/risk_it_2026-12-25.md); ordinary battles are won far more often.
-static var HARDER = {"boosted": {"nexus": 95, "power": 60}, "balanced": {"nexus": 75, "power": 50}}
+static var HARDER = {"boosted": {"nexus": 120, "power": 75}, "balanced": {"nexus": 75, "power": 50}}
 
 static func on(state) -> bool:
 	return typeof(state.get("risk")) == TYPE_DICTIONARY and not state.has("guided")

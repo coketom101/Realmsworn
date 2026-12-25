@@ -201,7 +201,9 @@ func test_setting_and_start():
 	check(not ui.hunt_on(), "unless the setting is off")
 	ui.profile["settings"]["map_hunter"] = true
 	ui.saves.delete_run(ui.PROFILE)   # (another suite may have left one in progress)
-	ui.start_mode("base:mode_random", CHAMP, 77)
+	ui.profile["adventures"]["won"] = 9
+	ui.profile.erase("road_extras")
+	ui.start_mode("base:mode_starfall", CHAMP, 77)   # (five stars)
 	check(ui.run != null and ui.run.state.get("hunt", false), "a new run takes the setting: " + ui.message)
 	ui.saves.delete_run(ui.PROFILE)
 	ui.free()

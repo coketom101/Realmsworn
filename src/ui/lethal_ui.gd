@@ -2,18 +2,23 @@ extends RefCounted
 # What the battle screen shows of the lethal watch (lethal_watch.gd):
 # - a ribbon on your hero, under its name: red when the enemy's next attack defeats you even if you block well
 #   ("LETHAL NEXT ROUND"), amber when only blocking saves you ("BLOCK NEXT ROUND"); a hover or tap says why
-# - the empty lane's Attack with all button says WINNING ATTACK when an attack of yours wins whatever the enemy blocks;
-#   it lines that attack up, and sending it stays your move
+# - a gold ribbon on the enemy's hero ("YOU CAN WIN") when an attack of yours wins whatever the enemy blocks, and what is
+#   left to do for it beside the dial, until that attack is lined up. It is words only: attacking stays your own hands'
+#   work, with no button for it (Thomas, 2026-12-25)
 # - an attack you lined up yourself reads LETHAL over the enemy's Nexus, without "if unblocked", when blocks can't stop it
 # The sums play whole fights out, so they are done once a move, a step a frame after the redraw, and then put on the
 # page that is there (`dress`); a redraw in the same moment of the battle shows them at once.
 const LethalWatch = preload("res://src/ui/lethal_watch.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const HeroPanel = preload("res://src/ui/hero_panel.gd")
+const Battlefield = preload("res://src/engine/battlefield.gd")
+const UltimateUI = preload("res://src/ui/ultimate_ui.gd")
 
 const RED = Color("#ff5a4a")
 const AMBER = Color("#ffb84d")
+const INK = Color("#2a1604")
 const RIBBON_H = 24.0
+const LOW_HERO = 130.0   # an upright phone's enemy panel
 
 var ui
 var _seen = {}      # {"key", "threat", "win", "holds"}: what was worked out for this moment of the battle
@@ -74,10 +79,9 @@ func _work(key, step: int):
 		_seen = {"threat": LethalWatch.threat(ui.game, ui.ME)}
 		_said = {"game": ui.game.get_instance_id(), "round": ui.game.round_num, "threat": _seen["threat"]}
 		return
-	if key[-1].is_empty():
+	_seen["holds"] = not key[-1].is_empty() and ui.preview.get("lethal", false) and LethalWatch.holds(ui.game, ui.ME, key[-1])
+	if not _seen["holds"]:   # nothing lined up yet, or not all that it takes
 		_seen["win"] = LethalWatch.win(ui.game, ui.ME)
-	else:
-		_seen["holds"] = ui.preview.get("lethal", false) and LethalWatch.holds(ui.game, ui.ME, key[-1])
 	_seen["key"] = key
 
 func threat() -> Dictionary:
@@ -92,27 +96,50 @@ func win() -> Dictionary:
 
 # Puts what is known on the page that is there.
 func dress():
-	_ribbon()
+	_ribbons()
 	if _seen.get("holds", false) and not ui.preview.is_empty():
 		ui.preview["sure"] = true
 		if is_instance_valid(ui.aim):
 			ui.aim.queue_redraw()
-	if win().is_empty():
-		return
-	var row = ui.lane_rows[ui.ME] if ui.lane_rows.size() > ui.ME else null
-	var all = row.get_node_or_null("AttackAll") if is_instance_valid(row) else null
-	if all != null and not all.has_meta("winning"):
-		all.set_meta("winning", true)
-		all.text = "\u2694  Winning attack"
-		all.tooltip_text = "This attack wins even if the enemy blocks.\n" + answers()
-		for c in all.pressed.get_connections():
-			all.pressed.disconnect(c["callable"])
-		all.pressed.connect(line_up)
-	if ui.message == "" and is_instance_valid(ui.prompt_label) and not ui.prompt_label.has_meta("winning"):
+	var steps = next_steps()
+	if not steps.is_empty() and ui.message == "" and is_instance_valid(ui.prompt_label) and not ui.prompt_label.has_meta("winning"):
 		var label = ui.prompt_label
 		label.set_meta("winning", true)
-		label.text = "You can win now! Press Winning attack, then the dial."
+		label.text = "You can win now! %s." % steps[0]
 		label.add_theme_color_override("font_color", UITheme.GOLD_BRIGHT)
+
+# What is left to do for the winning attack, in order: send the units, put them in their lanes (living ground), pull the
+# blockers away.
+func next_steps() -> Array:
+	var out = []
+	var plan = win().get("entries", [])
+	var missing = plan.filter(func(e): return not ui.attack_group.has(e["attacker"]))
+	if missing.size() > 1:
+		out.append("Swipe up on the table to attack with everyone")
+	elif missing.size() == 1:
+		out.append("Drag %s up to attack" % _named(missing[0]["attacker"]))
+	for e in plan:
+		if e.has("lane") and int(ui.attack_lanes.get(e["attacker"], e["lane"])) != int(e["lane"]):
+			out.append("Move %s to the %s lane" % [_named(e["attacker"]), Battlefield.PLACES[int(e["lane"])]])
+	for e in plan:
+		var foe = int(e.get("challenge", -1))
+		if foe != -1 and int(ui.attack_group.get(e["attacker"], -1)) != foe:
+			out.append("Drag the enemy %s onto %s" % [_named(foe), _named(e["attacker"])])
+	if out.is_empty() and not plan.is_empty():
+		out.append("Press the dial")
+	return out
+
+func _named(uid) -> String:
+	return ui._board_part()._unit_name(uid)
+
+func win_words() -> String:
+	var steps = next_steps()
+	var text = "You have an attack that wins, even if the enemy blocks.\n"
+	for i in range(steps.size()):
+		text += "\n%d. %s." % [i + 1, steps[i]]
+	if steps[-1] != "Press the dial":
+		text += "\n%d. Press the dial." % (steps.size() + 1)
+	return text + "\n\n" + answers()
 
 # What could still stop it, as far as anyone can see: how many cards the enemy holds, never which.
 func answers() -> String:
@@ -122,21 +149,7 @@ func answers() -> String:
 		return "The enemy has no card it could answer with."
 	return "Only a card from its hand could stop it (it holds %d)." % cards
 
-func line_up():
-	var plan = win()
-	if plan.is_empty():
-		return
-	ui.attack_group = {}
-	ui.attack_lanes = {}
-	for e in plan["entries"]:
-		ui.attack_group[e["attacker"]] = int(e.get("challenge", -1))
-		if e.has("lane"):
-			ui.attack_lanes[e["attacker"]] = e["lane"]
-	ui.selected_unit = -1
-	ui.message = ""
-	ui.tap_refresh()
-
-# ---------- the ribbon ----------
+# ---------- the ribbons ----------
 static func title(t: Dictionary) -> String:
 	if t.is_empty():
 		return ""
@@ -157,30 +170,35 @@ func words(t: Dictionary) -> String:
 	text += "Blocking alone won't save you: add blockers, heal, or take some of them out." if t["level"] == "sure" else "Blocking can still save you: keep your blockers alive."
 	return text + "\n\nOnly the table is counted, not the cards in its hand."
 
-func _ribbon():
-	var hero = ui.hero_widgets[ui.ME]
+func _ribbons():
+	var t = threat()
+	var sure = t.get("level") == "sure"
+	_ribbon(ui.ME, "LethalRibbon", title(t), words(t) if not t.is_empty() else "", Color.WHITE if sure else AMBER,
+		Color(0.62, 0.05, 0.05, 0.95) if sure else Color(0.16, 0.09, 0.02, 0.93), RED if sure else AMBER)
+	var can = not win().is_empty()
+	_ribbon(ui.FOE, "WinRibbon", "YOU CAN WIN" if can else "", win_words() if can else "", INK, UITheme.GOLD_BRIGHT, Color.WHITE)
+
+# A side's ribbon says `text` ("" takes it away); a hover or tap opens `why`.
+func _ribbon(side: int, id: String, text: String, why: String, ink: Color, ground: Color, rim: Color):
+	var hero = ui.hero_widgets[side]
 	if not is_instance_valid(hero):
 		return
-	var old = hero.get_node_or_null("LethalRibbon")
-	var t = threat()
+	var old = hero.get_node_or_null(id)
 	if old != null:
-		if old.get_meta("threat") == t:
+		if old.text == text and old.tooltip_text == why:
 			return
 		hero.remove_child(old)
 		old.queue_free()
-	if t.is_empty():
+	if text == "":
 		return
-	var sure = t["level"] == "sure"
 	var b = Button.new()
-	b.name = "LethalRibbon"
-	b.text = title(t)
+	b.name = id
+	b.text = text
 	b.focus_mode = Control.FOCUS_NONE
-	b.set_meta("threat", t)
 	b.set_meta("tap_tip", true)
 	b.set_meta("compact", true)
-	var ink = Color.WHITE if sure else AMBER
 	for st in ["normal", "hover", "pressed", "hover_pressed"]:
-		var box = UITheme.box(Color(0.62, 0.05, 0.05, 0.95) if sure else Color(0.16, 0.09, 0.02, 0.93), RED if sure else AMBER, 2, 8)
+		var box = UITheme.box(ground, rim, 2, 8)
 		for m in ["content_margin_left", "content_margin_right"]:
 			box.set(m, 4)
 		for m in ["content_margin_top", "content_margin_bottom"]:
@@ -192,17 +210,24 @@ func _ribbon():
 	if font != null:
 		b.add_theme_font_override("font", font)
 	b.add_theme_font_size_override("font_size", 12)
-	var text = words(t)
-	b.tooltip_text = text
-	b.mouse_entered.connect(ui._on_inspect.bind(text))
-	b.pressed.connect(ui._on_inspect.bind(text))
+	b.tooltip_text = why
+	b.mouse_entered.connect(ui._on_inspect.bind(why))
+	b.pressed.connect(ui._on_inspect.bind(why))
 	hero.add_child(b)
 	b.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	b.offset_left = 3
 	b.offset_right = -3
 	b.offset_top = HeroPanel.PLATE_H + 6.0
-	for c in hero.get_children():   # a throne or a keep on this shoulder (small_lands_ui.gd): under it
-		if str(c.name).begins_with("ThroneBadge") or str(c.name).begins_with("KeepBadge"):
+	# under what already hangs on this shoulder: a throne or a keep (small_lands_ui.gd), a boss's guard, a foe's title
+	for c in hero.get_children():
+		if ["ThroneBadge", "KeepBadge", "GuardBar", "GrudgeTitle", "EchoTitle"].any(func(n): return str(c.name).begins_with(n)):
 			if c.position.y < hero.custom_minimum_size.y / 2.0:
 				b.offset_top = maxf(b.offset_top, c.position.y + c.size.y + 4.0)
+	for c in hero.get_children():   # beside the dial of a boss's Ultimate
+		if c is UltimateUI.Meter and c.position.y < b.offset_top + RIBBON_H:
+			b.offset_right = c.position.x - hero.custom_minimum_size.x - 3.0
+	if side == ui.FOE and b.offset_top > HeroPanel.PLATE_H + 6.0 and hero.custom_minimum_size.y < LOW_HERO:
+		b.anchor_top = 1.0
+		b.anchor_bottom = 1.0
+		b.offset_top = 19.0   # no room over the gem on an upright phone: under the panel, and under its LETHAL
 	b.offset_bottom = b.offset_top + RIBBON_H

@@ -50,13 +50,14 @@ extends SceneTree
 # this road that ended `wins` runs before (default 1), holding an epic universal power for each win (at most two). It
 # stands in for a normal battle, as on another road; home = the final boss itself carries the grudge. Its battles count
 # as stop type "grudge" in the "rounds" and "lost kind" lines, so they compare with the normal elites and bosses.
-# "echo" puts an Echo (src/adventure/echoes.gd, the game's default setting) on the road as often as the game does: a deck
-# another bot run won with, out of tools/echo_decks.json; echo=sure one on every road that has a stop for it, echo=off none with "live". Its battles
+# "echo" (or echo=sure, also beside "live") puts an Echo (src/adventure/echoes.gd) on every road that has a stop for it: a
+# deck another bot run won with, out of tools/echo_decks.json; echo=off none with "live". Its battles
 # count as stop type "echo". echo_nexus= and echo_power= try its Nexus and strength (percent of the elite's). echo_out=<file> adds the Echo of every run
 # won to a file, one per line (tools/echo_decks.py builds echo_decks.json from those: after big card changes, not after each).
 # "live" plays with everything the real game has on by default (LIVE: add a new feature there): Ultimates, Chains, Portents,
 # the Hunter, giant bosses, recruited elites, card fusion, perfect timing, day and night, wild monsters, stories, gilded cards and golden foes ("gilded"
-# alone turns just those on), Deck Bonds, and a grudge foe (an elite that won once) in half of the runs. Use it for every
+# alone turns just those on), Deck Bonds, and one or two of the rival, the Hunter, a grudge foe (an elite that won once) and an
+# Echo as the game deals them (src/adventure/road_extras.gd). Use it for every
 # "how hard is the game now" question (tools/balance_recheck.py); leave it out to compare one feature with none.
 # "spread" gives every champion its own run seeds (maps, foes and rolls differ per champion; see run_seed).
 # route=safe|greedy|smart walks the map by stop type instead of at random (does the route matter?).
@@ -69,14 +70,12 @@ extends SceneTree
 # copy of src/ai with the other side held still).
 # "giants" turns giant bosses on (src/adventure/giants.gd, the game's default setting); giants=sure puts one on every
 # fitting road. Their battles count as stop type "giant"; "giant <id> met N won W parts P" says how far each was broken.
-# "hunter" turns the map Hunter on (src/adventure/map_hunter.gd, the game's default setting on 3-star roads and
-# harder); hunter=fight also turns on it at the first chance. Prints "hunter caught C early E escaped S" (runs
+# "hunter" puts the map Hunter (src/adventure/map_hunter.gd) on every road of 3 stars and harder; hunter=fight also turns on it at the first chance. Prints "hunter caught C early E escaped S" (runs
 # it caught, runs that fought it early, runs it never caught), the stop count where it caught runs and losses to it.
 # "recruit" takes every beaten elite's captain in place of its loot (src/adventure/recruits.gd); without it the choice is
 # never offered. Prints "recruits N in M runs, on the board in B of C battles that had one".
-# "rival" turns road rivals on (src/adventure/road_rival.gd, the game's default setting: about half of the roads of 2
-# stars and more; with "hunter" too, a road has one of them). rival=all puts one on every
-# road, rival=race also always goes to the stop the rival wants. The duel counts as stop type "rival".
+# "rival" puts a road rival (src/adventure/road_rival.gd) on every road of 2 stars and more, with "hunter" too on half
+# of them and the Hunter on the others. rival=all the same (also with "live"), rival=race also always goes to the stop the rival wants. The duel counts as stop type "rival".
 # heist=<noise>,<wins>[,calm]: how the bot robs a heist mode (src/adventure/heist.gd): it lifts the piece of that noise
 # (0 to 2, -1 = nothing), runs for it after that many wins (9 = never before the way out) and with "calm" lies low and
 # bribes whenever it can. Default 1,9,calm. Prints "heist runs N out O clean C worth W alarm A" and battles by alarm stage.
@@ -114,6 +113,7 @@ const Heroics = preload("res://src/engine/heroics.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
 const Giants = preload("res://src/adventure/giants.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
+const RoadExtras = preload("res://src/adventure/road_extras.gd")
 const LivingGround = preload("res://src/adventure/living_ground.gd")
 const Monsters = preload("res://src/adventure/monsters.gd")
 const DayNight = preload("res://src/adventure/day_night.gd")
@@ -450,8 +450,9 @@ func _initialize():
 					_give_missions(run, a.substr(9))
 			if args.has("gilded"):
 				run.set_gilded(true)   # gilded cards and golden foes (src/adventure/gilded.gd)
-			if args.has("live") and ("%d|sim_live" % int(run.state.get("seed", 0))).md5_text().substr(0, 7).hex_to_int() % 2 == 0:
-				_add_grudge(run, "elite")   # a grudge foe comes back in about half of the runs that can meet one
+			var came = _deal_extras(run, args)
+			if came.has("grudge"):
+				_add_grudge(run, "elite")
 			if args.has("monsters"):
 				run.set_wild_monsters(true)   # a monster that attacks both sides (src/adventure/monsters.gd)
 				for a in args:
@@ -460,7 +461,8 @@ func _initialize():
 			for a in args:
 				if a.begins_with("grudge="):
 					_add_grudge(run, a.substr(7))
-			_add_echo(run, args)
+			if came.has("echo") or args.has("echo=sure"):
+				_add_echo(run, args)
 			run.set_recruiting(args.has("recruit"))   # src/adventure/recruits.gd
 			if args.has("giants") or args.has("giants=sure"):
 				run.set_giants(args.has("giants"))   # giant bosses (src/adventure/giants.gd)
@@ -477,13 +479,10 @@ func _initialize():
 						for t in DayNight.FOE_CHANCE:
 							DayNight.FOE_CHANCE[t] = int(a.get_slice("=", 1))
 				run.set_day_night(true)   # day and night (src/adventure/day_night.gd)
-			if args.has("rival"):
-				run.set_rival(true)   # the road rival (src/adventure/road_rival.gd)
-			elif (args.has("rival=all") or args.has("rival=race")) and RoadRival.fits(run):
-				run.state["race"] = true
-				RoadRival.begin(run)
-			if args.has("hunter") or args.has("hunter=fight"):
-				run.set_hunter(true)   # the map Hunter (src/adventure/map_hunter.gd)
+			if args.has("rival=all") or args.has("rival=race"):
+				run.set_chasers(true, false)
+			else:
+				run.set_chasers(came.has("rival"), came.has("hunter"))   # src/adventure/road_rival.gd, map_hunter.gd
 			if args.has("noloot"):
 				run.state["boss_loot"] = false
 			if seed_value == 1 and run.heat() > 0 and deck == champs[0]:
@@ -1061,20 +1060,38 @@ func _add_grudge(run, spec: String):
 		g["stolen"].append(pool[abs(hash("%d|sim_stolen|%d" % [salt, i])) % pool.size()])
 	Grudges.place(run, g, "")
 
+# Who turns up on this road: with "live" as the game deals it (src/adventure/road_extras.gd) to a player whose every
+# feature is open, who holds a grudge and has an Echo out there; else whatever the arguments ask for.
+func _deal_extras(run, args) -> Array:
+	if not args.has("live"):
+		var asked = {"echo": args.has("echo"), "rival": args.has("rival"), "hunter": args.has("hunter") or args.has("hunter=fight")}
+		return asked.keys().filter(func(id): return asked[id])
+	var ready = ["grudge"]
+	if not args.has("echo=off") and Echoes.ready(_echo_profile(), run):
+		ready.append("echo")
+	if RoadExtras.chases(run, RoadRival.fits(run)):
+		ready.append("rival")
+	if RoadExtras.chases(run, MapHunter.fits(run)):
+		ready.append("hunter")
+	var waited = {}   # how long each has stayed away: any point of a player's months of play
+	for id in RoadExtras.KINDS:
+		waited[id] = ("%d|sim_waited|%s" % [int(run.state.get("seed", 0)), id]).md5_text().substr(0, 7).hex_to_int() % (RoadExtras.MOST_WAIT + 1)
+	return RoadExtras.deal(run, ready, {"road_extras": waited})
+
 # "echo", echo=sure: an elite of this road gives way to a deck another bot run won with.
 var echo_decks = null
-func _add_echo(run, args):
-	if not args.has("echo=sure") and (args.has("echo=off") or not args.has("echo")):
-		return
+func _echo_profile() -> Dictionary:
 	if echo_decks == null:
 		echo_decks = JSON.parse_string(FileAccess.get_file_as_string("res://tools/echo_decks.json"))
+	return {"echoes": echo_decks}
+
+func _add_echo(run, args):
 	for a in args:
 		if a.begins_with("echo_nexus="):
 			Echoes.nexus_percent = int(a.substr(11))
 		if a.begins_with("echo_power="):
 			Echoes.strength_percent = int(a.substr(11))
-	var profile = {"echoes": echo_decks, "echo_wait": Echoes.SURE_AFTER if args.has("echo=sure") else 0}
-	Echoes.at_start(profile, run)
+	Echoes.at_start(_echo_profile(), run)
 
 func _write_echo(run, path: String):
 	var e = Echoes.record({}, run.db, run.state, run.adventure())

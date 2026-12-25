@@ -594,7 +594,7 @@ func _grudge_shot(scenario):
 		return
 	ui.saves.delete_run(ui.PROFILE)
 	ui.run = null
-	ui.profile["grudges"][0]["waited"] = 9   # surely comes back
+	ui.profile.erase("road_extras")   # surely comes back
 	if scenario == "grudge_boss":   # on its own road: the final boss carries the grudge
 		ui.heroics_live = true   # with its guard and Ultimate
 		ui.profile["grudges"][0]["name"] = str(ui.db.adventures["base:adv_ashen_road"]["nodes"].filter(func(n): return n["type"] == "boss" and n.get("next", []).is_empty() and not n.has("secret"))[0]["name"]).get_slice(",", 0)
@@ -646,7 +646,7 @@ func _echo_shot(scenario):
 	Main.Echoes.record(ui.profile, ui.db, ui.run.state, ui.run.adventure(), 100)
 	ui.saves.delete_run(ui.PROFILE)
 	ui.run = null
-	ui.profile["echo_wait"] = 9   # surely comes
+	ui.profile.erase("road_extras")   # surely comes
 	ui.start_adventure("base:adv_ashen_road", "base:champ_veyra", 91)
 	var stop = ui.run.adventure()["nodes"].filter(func(n): return n.has("echo"))[0]["id"]
 	for n in ui.run.adventure()["nodes"]:   # one stop before it, so it is in view
@@ -1236,19 +1236,28 @@ func screenshot_setup(scenario):
 			ui.game.priority = ui.FOE
 			ui.ai_enabled = false
 			ui._refresh()
-		"lethal_sure", "lethal_block", "lethal_win", "lethal_line", "lethal_defend":   # the lethal watch (src/ui/lethal_ui.gd)
+		"lethal_sure", "lethal_block", "lethal_win", "lethal_line", "lethal_pull", "lethal_boss", "lethal_defend":   # the lethal watch (src/ui/lethal_ui.gd)
 			ui.profile["settings"]["enemy_pace"] = "instant"
-			ui.start_config({"name": "The Ashen Judge", "player": {"deck": "base:starter_veyra", "nexus": 24}, "enemy": {"deck": "base:starter_orla"}}, 21)
+			var lc = {"name": "The Ashen Judge", "player": {"deck": "base:starter_veyra", "nexus": 24}, "enemy": {"deck": "base:starter_orla"}}
+			if scenario == "lethal_boss":   # its guard and its Ultimate share the painting with the ribbon
+				lc["enemy"]["guard"] = BossGuard.config(Heroics.data()["guard"], true)
+				lc["enemy"]["ultimate"] = Heroics.ultimate_of_deck(ui.db, lc["enemy"])
+			ui.start_config(lc, 21)
 			for p in range(2):
 				ui.game.apply({"type": "mulligan", "player": p, "indices": []})
 			ui.ai_enabled = scenario != "lethal_defend"
-			var win = scenario in ["lethal_win", "lethal_line"]
+			var win = scenario in ["lethal_win", "lethal_line", "lethal_pull", "lethal_boss"]
 			for i in range(3):
 				ui.game.summon(ui.FOE, "base:recruit")["power"] = 1 if win else 7
 			for id in ["base:veyra", "base:recruit"] + (["base:recruit", "base:recruit"] if win else []):
 				ui.game.summon(ui.ME, id)["power"] = 6
 			if scenario == "lethal_sure":
 				ui.game.players[ui.ME]["board"].pop_back()
+			if scenario == "lethal_pull":   # the only blocker has to be pulled away first
+				for p in range(2):
+					ui.game.players[p]["board"].resize(2 if p == ui.ME else 1)
+				ui.game.players[ui.ME]["board"][1]["power"] = 1
+				ui.game.players[ui.ME]["board"][1]["keywords"].append("challenger")
 			ui.game.events.clear()
 			ui.game.priority = ui.ME
 			ui.game.players[ui.ME]["nexus"] = 24 if win else 13
@@ -1260,7 +1269,7 @@ func screenshot_setup(scenario):
 			ui.fx_seen = ui.game.fx.size()
 			ui.profile["settings"]["effects"] = "off"
 			ui._refresh()
-			if scenario == "lethal_line":
+			if scenario in ["lethal_line", "lethal_pull"]:
 				ui._board_part()._on_select_all()
 		"respond":
 			# the answer window: the enemy's bolt waits on the stack and you hold a spell that can answer it

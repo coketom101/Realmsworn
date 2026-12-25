@@ -170,26 +170,45 @@ func test_ribbon_on_your_hero():
 	ui.free()
 	completed = true
 
-func test_winning_attack_button_lines_it_up():
+func test_a_winning_attack_is_told_on_the_enemys_hero():
 	var ui = _ui()
 	ui.game.players[1]["nexus"] = 10
 	var a = _unit(ui.game, 0, 6)
-	_unit(ui.game, 0, 3)
+	var b = _unit(ui.game, 0, 3)
 	ui._refresh()
-	var all = ui.lane_rows[ui.ME].get_node_or_null("AttackAll")
-	check(all != null and all.text.contains("Attack"), "the lane's button")
-	check(all != null and not all.has_meta("winning"), "9 damage against 10 is no win")
+	check(ui.hero_widgets[ui.FOE].get_node_or_null("WinRibbon") == null, "9 damage against 10 is no win")
 	a["power"] = 8
 	ui._refresh()
-	all = ui.lane_rows[ui.ME].get_node_or_null("AttackAll")
-	check(all != null and all.text.contains("Winning attack"), "the button says that the attack wins")
-	check(ui.prompt_label.text.contains("You can win now"), "and so do the words by the dial")
-	all.pressed.emit()
-	check(ui.attack_group.size() == 2 and ui.game.phase == "main", "pressing it lines the attack up and sends nothing")
+	var r = ui.hero_widgets[ui.FOE].get_node_or_null("WinRibbon")
+	check(r != null and r.text == "YOU CAN WIN" and r.has_meta("tap_tip"), "a ribbon on the enemy's hero says so")
+	check(ui.prompt_label.text.contains("You can win now! Swipe up"), "the words by the dial say how")
+	r.pressed.emit()
+	check(ui.attack_group.is_empty() and ui.game.phase == "main", "the ribbon only explains: it moves nobody")
+	ui.attack_group = {a["uid"]: -1}
+	ui._refresh()
+	check(ui.prompt_label.text.contains("Drag %s up" % ui._board_part()._unit_name(b["uid"])), "half lined up, it names the one still missing")
+	ui.attack_group = {a["uid"]: -1, b["uid"]: -1}
+	ui._refresh()
 	check(ui.preview.get("sure", false), "lined up it reads LETHAL, whatever is blocked")
+	check(ui.hero_widgets[ui.FOE].get_node_or_null("WinRibbon") == null and not ui.prompt_label.text.contains("You can win now"), "and the hint is done")
 	_unit(ui.game, 1, 1)
 	ui._refresh()
 	check(ui.preview.get("lethal", false) and not ui.preview.get("sure", false), "a blocker arrives: lethal only if unblocked")
+	ui.free()
+	completed = true
+
+func test_the_hint_names_the_blocker_to_pull_away():
+	var ui = _ui()
+	ui.game.players[1]["nexus"] = 6
+	var big = _unit(ui.game, 0, 8)
+	var puller = _unit(ui.game, 0, 1, 5, ["challenger"])
+	var guard = _unit(ui.game, 1, 1)
+	ui.attack_group = {big["uid"]: -1, puller["uid"]: -1}
+	ui._refresh()
+	check(ui.prompt_label.text.contains("Drag the enemy"), "everyone is in, the blocker is still free")
+	ui.attack_group[puller["uid"]] = guard["uid"]
+	ui._refresh()
+	check(ui.preview.get("sure", false) and not ui.prompt_label.text.contains("Drag the enemy"), "pulled away, the attack wins")
 	ui.free()
 	completed = true
 

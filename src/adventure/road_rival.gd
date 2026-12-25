@@ -10,14 +10,14 @@ extends RefCounted
 #
 # Not the Hunter (src/adventure/map_hunter.gd): that one follows behind you and punishes rest, this one runs ahead and
 # makes you choose what to give away. A road never has both: where a rival races, the Hunter stays away
-# (AdventureRun._cast_chasers). A rival never sets their eye on a grudge foe's stop, an Echo's, a secret stop or the last boss, nor
+# (AdventureRun.set_chasers). How often one comes is src/adventure/road_extras.gd. A rival never sets their eye on a grudge foe's stop, an Echo's, a secret stop or the last boss, nor
 # on a stop you could still reach another way.
 #
 # The duel is an elite battle at a stop that is not on the map: AdventureRun.node(ID) returns state["rival"]["stop"].
 # Every roll is an MD5 hash of the run seed, floor and place, never the run's random stream, so seeds and run codes stay
 # as they were. Setting "road_rival" (on by default) and main.rival_on(): only the real game (or a test/tool that sets
 # main.rival_live) turns it on; sims take "rival".
-# Run state: "race" (true: on for this run), "rival" {champion, name, stop, base, eye, haul [find], gone {stop id: words},
+# Run state: "race" (true: one comes in this run), "rival" {champion, name, stop, base, eye, haul [find], gone {stop id: words},
 # gold, nexus, left {stop, options}, met, beaten}. A find: {kind, id, on (an item's card), from (stop id), words}.
 const Foes = preload("res://src/adventure/foes.gd")
 const IntroFeatures = preload("res://src/progression/intro_features.gd")
@@ -31,7 +31,7 @@ const POOL = "rival_haul"      # named reward pool: the powers they carry (Adven
 const MIN_STARS = 2            # 2-star roads and harder (Nightmares always)
 const MIN_ROAD = 8             # stops on the shortest walk to the end, as for the Hunter
 const NO_MODES = ["ladder", "boss_rush", "heist"]
-const CHANCE = 50              # percent of fitting roads
+const CHANCE = 50              # percent, on a road where the Hunter could come instead (runs and codes from before road_extras.gd)
 const MAX_COST = 10            # their champion card must be playable in a normal battle
 const REGION_WEIGHT = 3        # champions of the road's own region come up this many times as often
 # How much they want each kind of stop. Elites are low: racing for each of them was a harder road than most runs can take.
@@ -90,7 +90,7 @@ static func _weighted(r, list: Array, weigh: Callable) -> Variant:
 # Starts a race on the run's current map (a fresh run, an endless floor, a world chapter). Drops any old one.
 static func cast(run):
 	run.state.erase("rival")
-	if not fits(run) or _dice(run, "comes").next_int(100) >= CHANCE:
+	if not fits(run) or (run.state.get("hunt", false) and _dice(run, "comes").next_int(100) >= CHANCE):
 		return
 	begin(run)
 

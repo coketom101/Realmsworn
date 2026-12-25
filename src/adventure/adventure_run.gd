@@ -463,7 +463,15 @@ func set_day_night(on):
 		state.erase("day_night")
 		state.erase("night")
 
-# The Hunter (src/adventure/map_hunter.gd): main turns it on from the "map_hunter" setting right after start().
+# Who chases or races you on this road, as src/adventure/road_extras.gd dealt it (main, right after start()). With both
+# on (a run or a run code from before that file) the rival's own roll picks one of them.
+func set_chasers(rival, hunter):
+	if hunter:
+		state["hunt"] = true
+	set_rival(rival)
+	set_hunter(hunter)
+
+# The Hunter (src/adventure/map_hunter.gd).
 func set_hunter(on):
 	if on:
 		state["hunt"] = true
@@ -471,7 +479,7 @@ func set_hunter(on):
 		state.erase("hunt")
 	_cast_hunter()
 
-# The road rival (src/adventure/road_rival.gd): main turns it on from the "road_rival" setting, before the Hunter.
+# The road rival (src/adventure/road_rival.gd).
 func set_rival(on):
 	if on:
 		state["race"] = true
@@ -498,8 +506,7 @@ func set_recruiting(on):
 func _cast_chasers():
 	if state.get("day_night", false):
 		DayNight.cast(self)
-	set_rival(state.get("race", false))
-	_cast_hunter()
+	set_chasers(state.get("race", false), state.get("hunt", false))
 
 func set_girlfriend(on):
 	if on:

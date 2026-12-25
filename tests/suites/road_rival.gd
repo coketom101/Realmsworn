@@ -76,8 +76,7 @@ func test_which_roads_have_one():
 	var none = 0
 	for s in range(1, 41):
 		var run = _start(s)
-		run.set_rival(true)
-		run.set_hunter(true)
+		run.set_chasers(true, true)   # as in runs from before road_extras.gd
 		var race = RoadRival.active(run.state)
 		with += int(race)
 		both += int(race and MapHunter.active(run.state))

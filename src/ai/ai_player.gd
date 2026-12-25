@@ -976,10 +976,16 @@ func _score_action(c, p, info, a):
 	return v
 
 # ---------- full board ----------
+# Past MAX_PLAYS cards in one round it is going round in circles (a free unit and a free recall, cast for each other
+# without end): it plays no more this round, so it attacks or passes and the battle goes on.
+const MAX_PLAYS = 100
+
 # The plays legal_actions lists, plus (on a full board) unit and landmark plays that obliterate one of its two
 # least valuable units or landmarks to make room. Only cards clearly better than what they replace are tried.
 func _play_actions(c, p):
 	var out = []
+	if int(c.players[p]["counters"].get("cards_played_round", 0)) >= MAX_PLAYS:
+		return out
 	for a in c.legal_actions(p):
 		if a["type"] == "play":
 			out.append(a)

@@ -677,7 +677,7 @@ func _initialize():
 						if g.chains_cut > 0:
 							printerr("Chain cut off: %s seed %d at %s (%d times)" % [deck, seed_value, run.state["node"], g.chains_cut])
 						if g.phase != "over":
-							printerr("Battle stalled: seed %d %s" % [seed_value, g.error])
+							printerr("Battle stalled: %s seed %d at %s, round %d, %d steps: %s" % [deck, seed_value, run.state["node"], g.round_num, steps, g.error])
 							run.finish_combat(1, 0)
 						else:
 							if g.winner != 0:

@@ -8,6 +8,7 @@ extends RefCounted
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const Entrance = preload("res://src/ui/card_entrance.gd")
 const UltimateUI = preload("res://src/ui/ultimate_ui.gd")
+const TeamUI = preload("res://src/ui/team_ui.gd")
 const GuardUI = preload("res://src/ui/guard_ui.gd")
 const LastStandUI = preload("res://src/ui/last_stand_ui.gd")
 const MissionUI = preload("res://src/ui/mission_ui.gd")
@@ -1098,9 +1099,12 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 					Painted.play(layer, "level_up", _center_of(w), lat, {"scale": 1.0 if s.get("big", true) else 0.7})
 					Painted.champion_burst(layer, str(s.get("root", "")), _center_of(w), lat + 0.08, 1.0 if s.get("big", true) else 0.7)
 			"ultimate":
-				UltimateUI.cut_in(layer, str(more.get("ult_faces", ["", ""])[s["side"]]), s, at, _tween)
-				if s["full"]:
-					_quake(layer.get_parent(), 9.0, at + UltimateUI.LEAD)
+				if s.has("with"):   # two champions come together
+					_team_ultimate(layer, s, at, widgets, more)
+				else:
+					UltimateUI.cut_in(layer, str(more.get("ult_faces", ["", ""])[s["side"]]), s, at, _tween)
+					if s["full"]:
+						_quake(layer.get_parent(), 9.0, at + UltimateUI.LEAD)
 			"land_note":
 				SmallLandsUI.play(layer, s, more.get("heroes", [null, null])[s["side"]], center)
 			"stand_holds", "last_stand":
@@ -1133,8 +1137,22 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 					_quake(layer.get_parent(), 12.0, at + 0.1)
 			"tide_set", "tide_step", "tide_done":
 				TideUI.play(layer, s, more.get("plan"), more.get("heroes", [null, null])[0], center)
+			"team_ready":
+				var tone = UltimateUI.FULL if s["side"] == 0 else UltimateUI.FOE
+				for uid in s["pair"]:
+					var w = widgets.get(uid)
+					if is_instance_valid(w):
+						Juice.ring(layer, _center_of(w), tone, at, 1.6)
+				var hub = more.get("ult", [null, null])[s["side"]]
+				if is_instance_valid(hub):
+					Juice.ring(layer, _center_of(hub), tone, at + 0.1, 2.0)
+				var home = orbs[s["side"]] if s["side"] < orbs.size() else null
+				var spot = Vector2(center.x, _center_of(home).y) if is_instance_valid(home) and not UITheme.upright else center + Vector2(0, 150.0 if s["side"] == 0 else -150.0)
+				Juice.callout(layer, "TEAM UP!" if s["side"] == 0 else "THEY TEAM UP!", spot, at, tone, 36, s["full"], str(s["name"]), 0.8)
 			"ult_ready":
 				var um = more.get("ult", [null, null])[s["side"]]
+				if s.has("partner"):
+					um = more.get("mates", {}).get("%d:%s" % [s["side"], s["partner"]])
 				if is_instance_valid(um):
 					Painted.play(layer, "mana_refill", _center_of(um), at, {"scale": 0.7})
 					Juice.ring(layer, _center_of(um), UltimateUI.FULL if s["side"] == 0 else UltimateUI.FOE, at, 1.6)
@@ -2413,6 +2431,22 @@ static func _round_banner(layer, round_num, side, at, slide, center):
 
 # Boss phases (2026-12-10): the round banner's look in crimson, held a little longer so the new rule can be read.
 const PHASE_BANNER = 2.4
+# A Team Ultimate (team_ui.gd): the two paintings slam together, then both champions blaze up on the table as what they
+# do lands. more["team"] = {"names", "faces" by the partner's card, "roots" by unit}.
+static func _team_ultimate(layer, s, at, widgets, more):
+	var team = more.get("team", {"names": {}, "faces": {}, "roots": {}})
+	var shot = s.duplicate()
+	shot["who"] = str(team["names"].get(s["with"], ""))
+	TeamUI.cut_in(layer, shot, [str(more.get("ult_faces", ["", ""])[s["side"]]), str(team["faces"].get(s["with"], ""))], at, _tween)
+	for uid in s["pair"]:
+		var w = widgets.get(uid)
+		if is_instance_valid(w):
+			Painted.champion_burst(layer, str(team["roots"].get(uid, "")), _center_of(w), at + TeamUI.LEAD - 0.2, 0.9)
+			Juice.ring(layer, _center_of(w), UltimateUI.FULL if s["side"] == 0 else UltimateUI.FOE, at + TeamUI.LEAD - 0.1, 1.8)
+	if s["full"]:
+		_quake(layer.get_parent(), 12.0, at + TeamUI.MEET * TeamUI.SHOW)
+		_quake(layer.get_parent(), 12.0, at + TeamUI.LEAD)
+
 static func _phase_banner(layer, power_name, at, center):
 	var b = Banner.new()
 	b.name = "PhaseBanner"

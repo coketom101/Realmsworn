@@ -1044,6 +1044,9 @@ func apply(action):
 	if ok:
 		history.append(action.duplicate(true))
 		_settle()
+		for side in range(2):
+			if players[side].has("team"):
+				TeamUlt.tell(self, side)
 	return ok
 
 func _mulligan(p, indices):

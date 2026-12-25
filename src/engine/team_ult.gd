@@ -9,10 +9,11 @@ extends RefCounted
 #    spends both charges, so it is the same once a battle (twice with Encore).
 #  - The move: one of the 21 pairs of playstyles, a twist from each champion's region (both of one land: its twist and
 #    the "kin" bonus) and what the run's Ultimate upgrades add. A named duo (content kind duos) gives it its own name.
-# Data: assets/heroics/team_ultimates.json. Combat only knows what a side's config brings, "team": {"guard",
+# Data: assets/heroics/team_ultimates.json. Combat only knows what a side's config brings, "team": {"lead",
 # "partners": {<champion kind>: {"name", "card", "need", "charge", "how", "move"}}}, so a saved battle replays as it
 # was; no "team" (or no "ultimate"), no Team Ultimates.
-# players[p].team = {"lead": <champion kind>, "guard", "partners": the same entries plus "points"}.
+# players[p].team = {"lead": <champion kind>, "partners": the same entries plus "points", "told": the pairs that were
+# ready after the last move (so the table says it once)}.
 const Heroics = preload("res://src/engine/heroics.gd")
 const PATH = "res://assets/heroics/team_ultimates.json"
 
@@ -90,7 +91,7 @@ static func config(db, lead: Dictionary, deck: Array, held := []) -> Dictionary:
 		if move.is_empty():
 			continue
 		var style = Heroics.data()["cores"][Heroics.style_of(entry)]
-		partners[kind] = {"name": entry["name"], "card": entry["card"], "need": int(data().get("need", 60)),
+		partners[kind] = {"name": str(entry["name"]).get_slice(",", 0), "card": entry["card"], "need": int(data().get("need", 60)),
 			"charge": Heroics.ultimate_for(entry)["charge"], "how": style["how"], "move": move}
 	return {} if partners.is_empty() else {"lead": own, "partners": partners}
 
@@ -111,6 +112,7 @@ static func setup(pl: Dictionary, side: Dictionary):
 	if not pl.has("ult") or typeof(t) != TYPE_DICTIONARY or t.get("partners", {}).is_empty():
 		return
 	pl["team"] = t.duplicate(true)
+	pl["team"]["told"] = []
 	for kind in pl["team"]["partners"]:
 		pl["team"]["partners"][kind]["points"] = 0
 
@@ -151,6 +153,16 @@ static func ready(c, p: int) -> Array:
 	return t["partners"].keys().filter(func(kind):
 		var a = t["partners"][kind]
 		return int(a["points"]) >= int(a["need"]) and on_board(c, p, kind) != null)
+
+# After every move: a pair that has just become ready is called out.
+static func tell(c, p: int):
+	var t = c.players[p]["team"]
+	var now = ready(c, p)
+	for kind in now:
+		if not t["told"].has(kind):
+			c.fx.append({"t": "team_ready", "p": p, "with": t["partners"][kind]["card"], "name": t["partners"][kind]["move"]["name"],
+				"pair": [on_board(c, p, t["lead"])["uid"], on_board(c, p, kind)["uid"]]})
+	t["told"] = now
 
 static func unleash(c, p: int, kind: String):
 	var t = c.players[p]["team"]

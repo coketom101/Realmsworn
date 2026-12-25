@@ -116,7 +116,7 @@ static func steps(events: Array, out: Array, full: bool) -> Array:
 					if e["why"] == "part" and st["anim"] == "part_break":   # a giant's part breaking off (giant_ui.gd)
 						at = max(at, float(st["at"]) + 0.25)
 					if (e["why"] == "hit" and st["anim"] == "nexus_hit" and int(st.get("side", -1)) == int(e["p"])) or st["anim"] == e["why"]:
-						at = max(at, float(st["at"]) + (0.05 if e["why"] == "hit" else (0.95 if e["why"] == "ultimate" else 0.25)))
+						at = max(at, float(st["at"]) + (0.05 if e["why"] == "hit" else (float(st.get("lead", 0.95)) if e["why"] == "ultimate" else 0.25)))
 				last = max(last, at)
 				more.append({"anim": "guard", "at": at, "side": int(e["p"]), "left": int(e["left"]), "off": int(e["off"]), "full": full})
 			"guard_break":

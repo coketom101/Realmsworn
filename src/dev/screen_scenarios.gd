@@ -48,8 +48,9 @@ func fx_demo_step(n):
 				ui._do({"type": "block", "player": 1 - side, "blocks": {}})
 			while g.phase == "combat_response":
 				ui._do({"type": "pass", "player": g.priority})
-		50:   # your Ultimate (heroics_ready scenario)
-			ui._do({"type": "ultimate", "player": ui.ME})
+		50:   # your Ultimate (heroics_ready scenario), or the pair's (team_ready)
+			var with = Main.Combat.TeamUlt.ready(ui.game, ui.ME)
+			ui._do({"type": "ultimate", "player": ui.ME} if with.is_empty() else {"type": "ultimate", "player": ui.ME, "with": with[0]})
 		51:   # the card that makes a chain of three
 			for a in ui.game.legal_actions(ui.ME):
 				if a["type"] == "play":
@@ -1137,6 +1138,44 @@ func screenshot_setup(scenario):
 				ui.ai_enabled = false
 				ui.game.priority = ui.FOE
 				ui._do({"type": "ultimate", "player": ui.FOE})
+		"team", "team_ready", "team_card", "team_three", "team_foe":   # Team Ultimates (src/engine/team_ult.gd): half charged, both ready, its card open, three partners, the enemy's
+			ui.heroics_live = true
+			ui.team_live = true
+			var TeamUlt = load("res://src/engine/team_ult.gd")
+			var with = ["base:tamsin", "base:kaito", "base:corvin"] if scenario == "team_three" else ["base:tamsin"]
+			var tc = {"rules": Main.Combat.RULES, "name": "The Ashen Judge"}
+			for side in ["player", "enemy"]:
+				var cards = ["base:veyra"] + with
+				for i in range(24):
+					cards.append("base:recruit")
+				tc[side] = {"cards": cards, "ultimate": Heroics.ultimate_for(ui.db.champions["base:champ_veyra"]),
+					"team": TeamUlt.config(ui.db, ui.db.champions["base:champ_veyra"], cards)}
+			tc["enemy"]["personality"] = "control"
+			ui.profile["settings"]["enemy_pace"] = "instant"
+			ui.start_config(tc, 21)
+			for p in range(2):
+				ui.game.apply({"type": "mulligan", "player": p, "indices": []})
+			for id in ["base:veyra", "base:recruit"] + with.slice(0, 2):
+				ui.game.summon(ui.ME, id)
+				ui.game.summon(ui.FOE, id if scenario == "team_foe" else "base:recruit")
+			ui.game.events.clear()
+			for p in range(2):
+				ui.game.players[p]["ult"]["points"] = 62 if scenario in ["team", "team_three"] else 100
+				var at = 0
+				for kind in ui.game.players[p]["team"]["partners"]:
+					var a = ui.game.players[p]["team"]["partners"][kind]
+					a["points"] = int(a["need"]) if scenario not in ["team", "team_three"] else int(int(a["need"]) * [0.5, 1.0, 0.2][at])
+					at += 1
+				TeamUlt.tell(ui.game, p)
+			ui.game.priority = ui.ME
+			ui.fx_seen = ui.game.fx.size()
+			ui._refresh()
+			if scenario == "team_card":
+				ui.ult_widgets[ui.ME].pressed.emit()
+			if scenario == "team_foe":
+				ui.ai_enabled = false
+				ui.game.priority = ui.FOE
+				ui._do({"type": "ultimate", "player": ui.FOE, "with": ui.game.players[ui.FOE]["team"]["partners"].keys()[0]})
 		"boss_plan", "boss_plan_half", "boss_plan_mark", "boss_plan_stopped":   # a boss's plan for next round (src/engine/enemy_plans.gd): announced, half way stopped, after your champion, stopped
 			ui.heroics_live = true
 			var Plans = load("res://src/adventure/plans.gd")

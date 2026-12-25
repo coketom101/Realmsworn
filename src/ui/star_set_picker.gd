@@ -1,7 +1,7 @@
 extends RefCounted
 # Choosing one of a champion's star sets (2026-12-24, src/progression/star_sets.gd): the button that names the set in play
 # (on the champion page and the star map) and the panel it opens. The panel shows one set at a time, all of it: how it
-# plays, the cards it puts into the starting deck and takes out, and its six stars and bonus stars in full words, so sets
+# plays, how the sets are rated, the cards it puts into the starting deck and takes out, and its six stars and bonus stars in full words, so sets
 # can be compared before one is chosen. Nothing changes until PLAY THIS SET is pressed, and nothing can change while an
 # adventure is under way.
 #   button(host, parent, champ_id, after)   the button; `after` runs when another set was chosen
@@ -11,6 +11,7 @@ const ConfirmPanel = preload("res://src/ui/confirm_panel.gd")
 const StarSets = preload("res://src/progression/star_sets.gd")
 const Synergies = preload("res://src/content/synergies.gd")
 const CardView = preload("res://src/ui/card_view.gd")
+const RatingParts = preload("res://src/ui/rating_parts.gd")
 
 const NODE = "StarSetPanel"
 const LOCKED = "Finish or abandon your adventure to change the star set."
@@ -138,7 +139,7 @@ static func fill(host, col, champ_id, after, const_id, close):
 	body.add_theme_constant_override("separation", 22)
 	scroll.add_child(body)
 	var left = _side(body)
-	_plan(host, left, const_id)
+	_plan(host, left, champ_id, const_id)
 	var right = _side(body)
 	right.size_flags_stretch_ratio = 1.55
 	_stars(host, right, const_id)
@@ -180,11 +181,12 @@ static func _words(ui, parent, text, size, color) -> Label:
 	return l
 
 # How the set plays and what it does to the starting deck.
-static func _plan(host, parent, const_id):
+static func _plan(host, parent, champ_id, const_id):
 	var ui = host.ui
 	var db = host.db()
 	UITheme.caption(ui._add_label(parent, "How it plays", 13))
 	_words(ui, parent, blurb(db, const_id), 16, UITheme.TEXT).name = "StarSetBlurb"
+	RatingParts.sets(host, parent, champ_id, const_id)
 	var into = StarSets.moved(db, const_id, "in")
 	if into.is_empty():
 		if StarSets.number(db, const_id) == 1:

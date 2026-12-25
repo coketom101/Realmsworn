@@ -6,6 +6,7 @@ extends "res://src/progression/progression_rewards.gd"
 # the champion test bench). A lower layer never calls a function of a higher one.
 const ShortRoad = preload("res://src/adventure/short_road.gd")   # the quick length of an adventure
 const Heist = preload("res://src/adventure/heist.gd")
+const BossChoice = preload("res://src/adventure/boss_choice.gd")   # the prize of the final boss you chose
 const Surprise = preload("res://src/progression/surprise.gd")
 const PairRun = preload("res://src/adventure/pair_run.gd")   # two champions in one run
 
@@ -51,6 +52,11 @@ func apply_run(run_state):
 	if luck > 0:
 		result["xp"] = int(round(result["xp"] * (100 + luck) / 100.0))
 		result["surprise_bonus"] = luck
+	var lesson = BossChoice.percent(run_state, "teaching")   # the prize of the final boss you chose (src/adventure/boss_choice.gd)
+	if lesson > 0:
+		result["xp"] = int(round(result["xp"] * (100 + lesson) / 100.0))
+	if won and BossChoice.PRIZES.has(str(run_state.get("boss_prize", ""))):
+		result["boss_prize"] = str(run_state["boss_prize"])
 	var halves = PairRun.split(result["xp"]) if PairRun.on(run_state) else []
 	if not halves.is_empty():   # a pair shares it: half each
 		result["shared_xp"] = result["xp"]
@@ -92,6 +98,7 @@ func apply_run(run_state):
 		# Prestige adventures pay more (economy "prestige" reward_mult) and a won prestige Nightmare adds nova crystals.
 		var ptier = clamp(int(run_state.get("prestige", 0)), 0, Prestige.MAX_TIER)
 		var pmult = float(Prestige.pick(prestige_rules(), "reward_mult", ptier)) * ShortRoad.share(run_state)   # the quick length pays its part
+		pmult *= (100 + BossChoice.percent(run_state, "purse")) / 100.0
 		if ptier > 0:
 			result["prestige"] = ptier
 			if won and db.adventures.get(run_state["adventure"], {}).get("nightmare", false):

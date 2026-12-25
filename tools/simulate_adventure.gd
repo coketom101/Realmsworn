@@ -49,6 +49,8 @@ extends SceneTree
 # every battle and elite that has no other special rule. Prints "monster <id> met N won W player P
 # enemy E": battles, battles won, slain by you, slain by the enemy.
 # "spotlight" gives every battle one extra at most, as the game does (src/adventure/spotlight.gd).
+# "bosses" has the choice of final boss (in "live"; the bot takes the road's own), "bosses=other" always takes the other
+# one (src/adventure/boss_choice.gd).
 # "short" plays normal adventures at their quick length (src/adventure/short_road.gd); short_nexus= and
 # short_power= try what the enemies of a quick Nightmare get.
 # "portents" turns Portents on (the game's default setting; src/adventure/portents.gd).
@@ -81,6 +83,8 @@ extends SceneTree
 # fitting road. Their battles count as stop type "giant"; "giant <id> met N won W parts P" says how far each was broken.
 # "hunter" puts the map Hunter (src/adventure/map_hunter.gd) on every road of 3 stars and harder; hunter=fight also turns on it at the first chance. Prints "hunter caught C early E escaped S" (runs
 # it caught, runs that fought it early, runs it never caught), the stop count where it caught runs and losses to it.
+# "risk" puts won rewards on the line (src/adventure/risk_it.gd) while the Nexus is at 60% or more, "risk=always" whenever
+# it may; risk_nexus=N, risk_power=N, risk_gems=N try numbers, "risklog" prints a line for each. Prints "risks N won M in R runs".
 # "recruit" takes every beaten elite's captain in place of its loot (src/adventure/recruits.gd); without it the choice is
 # never offered. Prints "recruits N in M runs, on the board in B of C battles that had one".
 # "rival" puts a road rival (src/adventure/road_rival.gd) on every road of 2 stars and more, with "hunter" too on half
@@ -118,11 +122,14 @@ const Grudges = preload("res://src/adventure/grudges.gd")
 const Echoes = preload("res://src/adventure/echoes.gd")
 const Bounties = preload("res://src/progression/bounties.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
+const RiskIt = preload("res://src/adventure/risk_it.gd")
+const RunPressure = preload("res://src/adventure/run_pressure.gd")
 const Heroics = preload("res://src/engine/heroics.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
 const Giants = preload("res://src/adventure/giants.gd")
 const Plans = preload("res://src/adventure/plans.gd")
 const TeamUlt = preload("res://src/engine/team_ult.gd")
+const BossChoice = preload("res://src/adventure/boss_choice.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
 const RoadExtras = preload("res://src/adventure/road_extras.gd")
 const LivingGround = preload("res://src/adventure/living_ground.gd")
@@ -156,7 +163,7 @@ static func _heist_plan(args) -> Dictionary:
 	return {"noise": 1, "wins": 9, "calm": true}
 
 # What "live" stands for (the grudge foe is added per run, _add_grudge).
-const LIVE = ["heroics", "team", "portents", "rival", "hunter", "stories", "gilded", "ground", "bonds", "giants", "recruit", "fuse", "laststand", "missions", "night", "monsters", "echo", "spotlight", "plans", "tide"]
+const LIVE = ["heroics", "team", "portents", "rival", "hunter", "stories", "gilded", "ground", "bonds", "giants", "recruit", "fuse", "laststand", "missions", "night", "monsters", "echo", "spotlight", "plans", "tide", "risk", "bosses"]
 
 func _initialize():
 	var args = OS.get_cmdline_user_args()
@@ -164,6 +171,13 @@ func _initialize():
 		for f in LIVE:
 			if not args.has(f) and not args.has("no_" + f):   # "live no_portents": everything but Portents
 				args.append(f)
+	for a in args:   # "risk" numbers to try
+		if a.begins_with("risk_gems="):
+			RiskIt.GEMS = int(a.get_slice("=", 1))
+		for k in ["nexus", "power"]:
+			if a.begins_with("risk_%s=" % k):
+				for row in RiskIt.HARDER:
+					RiskIt.HARDER[row][k] = int(a.get_slice("=", 1))
 	var runs = int(args[0]) if args.size() > 0 else 20
 	var db = CardDB.new()
 	db.load_pack("res://content/base")
@@ -330,6 +344,7 @@ func _initialize():
 		var stands = [0, 0]      # "laststand": last stands fought and won
 		var recruited = 0        # "recruit": elites that joined, battles with one in the deck, and with one played
 		var recruit_battles = 0
+		var risks = [0, 0, 0]    # "risk": fought, won, rounds they took
 		var recruit_played = 0
 		var hunt = {"caught": 0, "early": 0, "escaped": 0, "caught_at": 0, "lost_to": 0, "none": 0}
 		for seed_value in range(1, runs + 1):
@@ -471,6 +486,8 @@ func _initialize():
 				if a.begins_with("missions="):
 					run.set_missions(true)
 					_give_missions(run, a.substr(9))
+			if args.has("bosses") or args.has("bosses=other"):
+				run.set_boss_choice(true)   # two final bosses (src/adventure/boss_choice.gd): the road's own, unless "bosses=other"
 			if args.has("spotlight"):
 				run.set_spotlight(true)   # one extra per battle (src/adventure/spotlight.gd)
 			if args.has("gilded"):
@@ -489,6 +506,7 @@ func _initialize():
 			if came.has("echo") or args.has("echo=sure"):
 				_add_echo(run, args)
 			run.set_recruiting(args.has("recruit"))   # src/adventure/recruits.gd
+			run.set_risk(args.has("risk") or args.has("risk=always"))   # src/adventure/risk_it.gd
 			if args.has("giants") or args.has("giants=sure"):
 				run.set_giants(args.has("giants"))   # giant bosses (src/adventure/giants.gd)
 				if args.has("giants=sure"):
@@ -552,6 +570,8 @@ func _initialize():
 						else:
 							if args.has("trials") and run.take_trial(pick):
 								trials_taken += 1
+							if args.has("bosses=other") and BossChoice.open_at(run, pick):
+								BossChoice.pick(run, 1)
 							run.enter(pick)
 							if str(run.state.get("node", "")) == MapHunter.ID:
 								hunt["caught_at"] += run.state["completed"].size() + 1
@@ -784,6 +804,10 @@ func _initialize():
 								var hs = heist_stats["stages"].get(Heist.stage(run.state)["id"], [0, 0])
 								heist_stats["stages"][Heist.stage(run.state)["id"]] = [hs[0] + 1, hs[1] + (1 if g.winner == 0 else 0)]
 								run.state["combat"]["rounds"] = g.round_num
+							if RiskIt.fighting(run):
+								if args.has("risklog"):   # RISK <won> <powers counted> <battles won before> <rounds> <foe> <champion>
+									print("RISK %d %.1f %d %d %s %s" % [1 if g.winner == 0 else 0, RunPressure.counted_powers(run), int(run.state["stats"]["wins"]), g.round_num, run.current_node()["enemy"].get("foe", "-"), deck])
+								risks = [risks[0] + 1, risks[1] + (1 if g.winner == 0 else 0), risks[2] + g.round_num]
 							run.finish_combat(g.winner, g.base_nexus(0))
 							if args.has("starfires"):
 								_count_star_fires(g, star_fires)
@@ -829,6 +853,8 @@ func _initialize():
 							print("OFFER %s %d %s %s" % [deck, seed_value, str(run.state["offer"].get("kind", "")), ",".join(ids)])
 						if not Recruits.offered(run).is_empty() and run.recruit_elite():
 							recruited += 1
+						elif RiskIt.can(run) and (args.has("risk=always") or run.state["nexus"] >= run.state["max_nexus"] * 0.6):
+							RiskIt.take(run)
 						else:
 							run.choose_reward(-1 if oath_offer and not args.has("oaths") else pick_at)
 					"defeated":
@@ -936,6 +962,8 @@ func _initialize():
 				ends[at] = ends.get(at, 0) + 1
 		if args.has("laststand"):
 			print("  %s last stands %d won %d in %d runs" % [deck, stands[0], stands[1], runs])
+		if risks[0] > 0:
+			print("  %s risks %d won %d in %d runs, %.1f rounds each" % [deck, risks[0], risks[1], runs, float(risks[2]) / risks[0]])
 		if args.has("recruit"):
 			print("  %s recruits %d in %d runs, played in %d of %d battles" % [deck, recruited, runs, recruit_played, recruit_battles])
 		if args.has("hunter") or args.has("hunter=fight"):

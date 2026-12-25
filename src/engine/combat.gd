@@ -245,6 +245,7 @@ func setup(config):
 		var pl = players[p]
 		if s.has("gems"):
 			pl["gems"] = clamp(int(s["gems"]) - 1, 0, MAX_GEMS - 1)
+		pl["gems"] = clamp(pl["gems"] + int(s.get("more_gems", 0)), 0, MAX_GEMS - 1)   # on top of whatever it starts with
 		pl["spell_mana"] = clamp(int(s.get("spell_mana", 0)), 0, MAX_SPELL_MANA)
 		for id in s.get("hand", []):
 			if db.materialize(id) and pl["hand"].size() < MAX_HAND:
@@ -261,7 +262,7 @@ func setup(config):
 			for i in range(max(0, clamp(int(s.get("open_cards", 4)), 1, 4) - pl["hand"].size())):
 				draw_card(p, true)
 			if s.get("open_play", false):
-				_playable_opening(p, max(1, int(s.get("gems", 1))))
+				_playable_opening(p, max(1, int(s.get("gems", 1))) + int(s.get("more_gems", 0)))
 			if not s.get("open_champion", []).is_empty():
 				pl["open_champion"] = _lead_kinds(s["open_champion"])
 				_champion_opening(p)

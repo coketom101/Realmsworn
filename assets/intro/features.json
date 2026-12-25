@@ -184,19 +184,19 @@
    "tint": "#9fd0ff"
   },
   {
-   "id": "pairs",
-   "name": "Two champions together",
+   "id": "risk",
+   "name": "Risk it for more",
    "wins": 3,
-   "group": "home",
-   "setting": "",
-   "text": "take a second champion on an adventure, with both decks and star powers",
+   "group": "road",
+   "setting": "risk_battles",
+   "text": "after a win you can fight a tougher foe to double the reward",
    "how": [
-    "Press + Partner beside your champion on the world map. Both bring their whole deck, relics and star powers, and one of them is always in your opening hand.",
-    "They split the adventure's XP, no support champions join on the road, and the enemies are tougher. The letter on each partner says how well the two go together."
+    "You won a reward. Take it, or press RISK IT and put it on the line against a tougher foe that steps up at once.",
+    "Win and you choose twice, with the gold paid again. Lose and the reward and half your Nexus health are gone, but the adventure goes on."
    ],
-   "pic": "champion",
-   "icon": "power",
-   "tint": "#ffd76a"
+   "pic": "scenes:base--story_card_sharp",
+   "icon": "coin",
+   "tint": "#ff9a5c"
   },
   {
    "id": "forge",
@@ -259,6 +259,21 @@
    "tint": "#a9e27c"
   },
   {
+   "id": "boss_choice",
+   "name": "A choice of final boss",
+   "wins": 4,
+   "group": "road",
+   "setting": "boss_choice",
+   "text": "two bosses wait at the end of a road, and you pick the one you fight",
+   "how": [
+    "Two bosses hold the last stop of this road: its own, and one from another road. Tap the stop at any time to compare them.",
+    "You choose when you get there. Each pays a prize of its own on top of the usual reward."
+   ],
+   "pic": "scenes:base--story_crossroads_shrine",
+   "icon": "sword",
+   "tint": "#ff9a7a"
+  },
+  {
    "id": "giants",
    "name": "Giant bosses",
    "wins": 5,
@@ -317,6 +332,21 @@
    "pic": "scenes:base--story_frost_ice_mirror",
    "icon": "unit",
    "tint": "#74e6f0"
+  },
+  {
+   "id": "pairs",
+   "name": "Two champions together",
+   "wins": 6,
+   "group": "home",
+   "setting": "",
+   "text": "take a second champion on an adventure, with both decks and star powers",
+   "how": [
+    "Press + Partner beside your champion on the world map. Both bring their whole deck, relics and star powers, and one of them is always in your opening hand.",
+    "They split the adventure's XP, no support champions join on the road, and the enemies are tougher. The letter on each partner says how well the two go together."
+   ],
+   "pic": "champion",
+   "icon": "power",
+   "tint": "#ffd76a"
   },
   {
    "id": "missions",

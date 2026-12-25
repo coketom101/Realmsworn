@@ -18,6 +18,8 @@ const CardView = preload("res://src/ui/card_view.gd")
 const Heist = preload("res://src/adventure/heist.gd")
 const HeistUI = preload("res://src/ui/heist_ui.gd")
 const DayNight = preload("res://src/adventure/day_night.gd")
+const BossChoice = preload("res://src/adventure/boss_choice.gd")
+const BossChoiceUI = preload("res://src/ui/boss_choice_ui.gd")
 const HunterUI = preload("res://src/ui/hunter_ui.gd")
 const RivalUI = preload("res://src/ui/rival_ui.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
@@ -192,13 +194,16 @@ func show_map():
 			var face = AdventureFeel.enemy_art(host.db(), n)
 			if face != "":
 				b.picture = ui.CardWidget.card_texture(face, 128, false)
+		var two = state != "done" and BossChoice.open_at(host.run(), n["id"])   # the last stop holds two bosses until you choose
+		if two:
+			BossChoiceUI.dress(host, b)
 		b.tracks = Bounties.tracks_at(host.run().state, n["id"]) != ""   # a green paw: fresh tracks (src/progression/bounties.gd)
 		b.claimed = gone.has(str(n["id"]))   # the rival took this stop: their pennant (src/adventure/road_rival.gd)
 		b.position = centers[n["id"]] - b.center()
 		if state == "open":
 			b.set_meta("primary", 2)   # the keyboard starts on the next stop to take (KeyNav; over DECK & POWERS)
 		b.pressed.connect(host._on_stop.bind(n["id"]))
-		host._hover(b, host.node_details(n))
+		host._hover(b, host.node_details(n) if not two else BossChoiceUI.hover_text(host.run()))
 		if AdventureFeel.previews(n) and state != "done":
 			b.set_meta("preview_stop", str(n["id"]))   # hold (phone) or right-click (PC): its preview, open or not
 		view.add_child(b)
@@ -467,7 +472,9 @@ func _on_stop(id):
 	if Heist.on(host.run().state) and str(id) == Heist.EXIT and Heist.why_not_leave(host.run()) == "":
 		HeistUI.open_sheet(host, true)   # the way out: what you carry and what waits there
 		return
-	if n != null and AdventureFeel.previews(n) and (not host.run().available_nodes().has(id) or host.preview_battles()):
+	if n != null and BossChoice.open_at(host.run(), id):
+		host.open_stop_preview(id)   # two bosses: always asked, whatever the preview setting says
+	elif n != null and AdventureFeel.previews(n) and (not host.run().available_nodes().has(id) or host.preview_battles()):
 		host.open_stop_preview(id)
 	elif n != null and host.run().available_nodes().has(id) and not host.run().state.has("guided") and host.preview_battles() and not host.token_walking:
 		host.open_stop_popup(id)
@@ -642,6 +649,9 @@ func open_stop_preview(id):
 	host.close_stop_preview()
 	var n = host.run().node(id)
 	if n == null:
+		return
+	if BossChoice.open_at(host.run(), id):
+		BossChoiceUI.open(host)
 		return
 	if str(id) == MapHunter.ID:   # it shows what turning on it pays
 		n = n.duplicate(true)

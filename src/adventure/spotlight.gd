@@ -22,7 +22,7 @@ const PORTENT = "portent"
 const GROUND = "ground"
 const MIN_STRETCH = 2       # battle stops (columns of the map) each stretch has at least
 const BATTLES = ["encounter", "elite"]
-const GUESTS = ["secret", "grudge", "echo", "hunter", "rival"]
+const GUESTS = ["secret", "grudge", "echo", "hunter", "rival", "risk"]
 # Percent of the battles after the first stretch that a wild monster joins. (Monsters.numbers "chance" is of the few
 # stops that the other extras used to leave free.)
 static var MONSTERS = 20

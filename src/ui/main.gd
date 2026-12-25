@@ -595,6 +595,7 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 	else:
 		run.start(adventure_id, who, seed_value)
 	run.set_stories(stories_on() if pending_code.is_empty() else bool(pending_code.get("stories", false)))   # story events (src/adventure/stories.gd); a shared run keeps the sharer's
+	run.set_boss_choice(boss_choice_on() if pending_code.is_empty() else bool(pending_code.get("boss_choice", false)))   # two final bosses to choose from (src/adventure/boss_choice.gd)
 	var extras_dealt = _deal_extras()   # the rival, the Hunter, a grudge foe, an Echo: one or two of them (src/adventure/road_extras.gd)
 	run.set_portents(portents_on() if pending_code.is_empty() else bool(pending_code.get("portents", false)))   # portents (src/adventure/portents.gd); a shared run keeps the sharer's
 	run.set_living_ground(ground_on() if pending_code.is_empty() else bool(pending_code.get("living_ground", false)))   # lanes that burn, freeze or flood (src/adventure/living_ground.gd)
@@ -606,6 +607,7 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 	run.set_day_night(night_on() if pending_code.is_empty() else bool(pending_code.get("day_night", false)))   # day and night (src/adventure/day_night.gd), once grudge foes and giants stand
 	run.set_chasers(extras_dealt.has("rival"), extras_dealt.has("hunter"))   # the road rival or the map Hunter (src/adventure/road_rival.gd, map_hunter.gd)
 	run.set_recruiting(recruits_on())   # beaten elites may join you (src/adventure/recruits.gd)
+	run.set_risk(risk_on())   # a won reward may be put on the line (src/adventure/risk_it.gd)
 	if profile.has("dark"):
 		dark_ui().at_start()   # the Encroaching Dark on this road, and the perks of the places you freed
 	for who_plays in PairRun.players(run.state):
@@ -868,6 +870,7 @@ func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):
 	run.set_day_night(night_on() if pending_code.is_empty() else bool(pending_code.get("day_night", false)))   # day and night (src/adventure/day_night.gd), once grudge foes and giants stand
 	run.set_chasers(extras_dealt.has("rival"), extras_dealt.has("hunter"))   # the road rival or the map Hunter (src/adventure/road_rival.gd, map_hunter.gd)
 	run.set_recruiting(recruits_on())   # beaten elites may join you (src/adventure/recruits.gd)
+	run.set_risk(risk_on())   # a won reward may be put on the line (src/adventure/risk_it.gd)
 	if profile.has("dark"):
 		dark_ui().at_start()   # the Encroaching Dark on this road, and the perks of the places you freed
 	for who_plays in PairRun.players(run.state):
@@ -1151,7 +1154,7 @@ func _run_intro(cfg: Dictionary) -> Dictionary:
 	var foe_cards = cfg["enemy"]["cards"] if cfg["enemy"].has("cards") else db.deck_list(str(cfg["enemy"].get("deck", "")))
 	var theirs = {"name": battle_name, "cards": foe_cards, "label": str(cfg.get("description", ""))}
 	if run.current_node() != null:
-		theirs["kind"] = "rival" if run.current_node().get("rival", false) else "echo" if run.current_node().has("echo") else str(run.current_node().get("type", ""))   # a boss or elite comes in with painted smoke and sigils
+		theirs["kind"] = "rival" if run.current_node().get("rival", false) else "risk" if run.current_node().has("risk") else "echo" if run.current_node().has("echo") else str(run.current_node().get("type", ""))   # a boss or elite comes in with painted smoke and sigils
 	if backgrounds != null:
 		theirs["picture"] = EncroachingDark.painting(run.state) if EncroachingDark.painting(run.state) != "" else str(backgrounds.pick(backdrop_context()).get("path", ""))
 	var giant = str(cfg["enemy"].get("giant", {}).get("id", ""))
@@ -1638,6 +1641,14 @@ func recruits_on() -> bool:
 		return false
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "recruit_elites")) and feature_open("recruits")
 
+# Risk it for more (src/adventure/risk_it.gd, setting risk_battles): the same rule, for new runs.
+var risk_live = null
+
+func risk_on() -> bool:
+	if not (owns_window() if risk_live == null else bool(risk_live)):
+		return false
+	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "risk_battles")) and feature_open("risk")
+
 # The Encroaching Dark (src/progression/encroaching_dark.gd, setting encroaching_dark): the same rule; it spreads, is fought
 # and shows only while it is on. Its look, story and hooks are src/ui/dark_ui.gd.
 var dark_live = null
@@ -1660,6 +1671,14 @@ func giants_on() -> bool:
 	if not (owns_window() if giants_live == null else bool(giants_live)):
 		return false
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "giant_bosses")) and feature_open("giants")
+
+# A choice of final boss (src/adventure/boss_choice.gd, setting boss_choice): the same rule, for new runs.
+var boss_choice_live = null
+
+func boss_choice_on() -> bool:
+	if not (owns_window() if boss_choice_live == null else bool(boss_choice_live)):
+		return false
+	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "boss_choice")) and feature_open("boss_choice")
 
 # The road rival (src/adventure/road_rival.gd, setting road_rival): the same rule, for new runs.
 var rival_live = null

@@ -50,9 +50,11 @@ const Giants = preload("res://src/adventure/giants.gd")
 const Plans = preload("res://src/adventure/plans.gd")
 const Bounties = preload("res://src/progression/bounties.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
+const RiskIt = preload("res://src/adventure/risk_it.gd")
 const Heist = preload("res://src/adventure/heist.gd")
 const DayNight = preload("res://src/adventure/day_night.gd")
 const ShortRoad = preload("res://src/adventure/short_road.gd")   # the quick length of an adventure
+const BossChoice = preload("res://src/adventure/boss_choice.gd")   # two final bosses to choose from
 const VERSION = 1
 const COMBAT_TYPES = ["encounter", "elite", "boss"]
 const NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion",
@@ -87,6 +89,7 @@ func _init(card_db, saved = null):
 		# that change an adventure's stops can't break this run.
 		if not state.has("generated") and not state.has("map_nodes") and db.adventures.has(state.get("adventure", "")):
 			state["map_nodes"] = db.adventures[state["adventure"]].get("nodes", [])
+		BossChoice.mend(self)
 
 # Stop tiers, traders and richer events (src/adventure/wayfarers.gd). Made on demand so no reference cycle is kept.
 func wayfarers():
@@ -472,6 +475,14 @@ func set_gilded(on):
 	else:
 		state.erase("gilded")
 
+# A choice of final boss (src/adventure/boss_choice.gd): main turns it on from the "boss_choice" setting right after
+# start(), before anything else is cast on the map.
+func set_boss_choice(on):
+	if on:
+		BossChoice.cast(self)
+	else:
+		state.erase("boss_choice")
+
 # Giant bosses (src/adventure/giants.gd): main turns them on from the "giant_bosses" setting right after start(), once
 # a grudge foe has taken its place.
 func set_giants(on):
@@ -529,6 +540,13 @@ func set_recruiting(on):
 		state["recruiting"] = true
 	else:
 		state.erase("recruiting")
+
+# Risk it for more (src/adventure/risk_it.gd): main turns it on from the "risk_battles" setting after start().
+func set_risk(on):
+	if on:
+		state["risk"] = {"used": 0, "map": ""}
+	else:
+		state.erase("risk")
 
 # A new map (an endless floor, a world chapter) starts a new day and a new race or a new hunt.
 func _cast_chasers():
@@ -728,6 +746,8 @@ func node(node_id) -> Variant:
 		return state["hunter"]["stop"] if typeof(state.get("hunter")) == TYPE_DICTIONARY and state["hunter"].has("stop") else null
 	if str(node_id) == RoadRival.ID:   # so is the rival's duel (src/adventure/road_rival.gd)
 		return state["rival"]["stop"] if typeof(state.get("rival")) == TYPE_DICTIONARY else null
+	if str(node_id) == RiskIt.ID:   # and the battle you risk a reward for (src/adventure/risk_it.gd)
+		return state["risk"].get("stop") if typeof(state.get("risk")) == TYPE_DICTIONARY else null
 	for n in adventure()["nodes"]:
 		if n["id"] == node_id:
 			return n
@@ -848,7 +868,7 @@ func _hunter_fight(then):
 	MapHunter.begin_fight(self, then)
 	_fight_off_map(MapHunter.ID)
 
-# A battle at a stop that is not on the map (the Hunter's, the rival's).
+# A battle at a stop that is not on the map (the Hunter's, the rival's, the one you risk a reward for).
 func _fight_off_map(id):
 	state["node"] = id
 	state["offer"] = {}
@@ -860,6 +880,7 @@ func _fight_off_map(id):
 
 # Opens a stop you have moved to (enter() has checked it is open).
 func _open_stop(node_id):
+	BossChoice.settle(self, node_id)
 	var n = node(node_id)
 	state["node"] = node_id
 	state["offer"] = {}
@@ -931,10 +952,11 @@ func _grant(reward):
 		var target = reward.get("target", "")
 		_versions = int(reward.get("versions", UPGRADE_VERSIONS))
 		var count = int(reward.get("count", 3))
-		if run_rule("reward_options") != 0 and count >= 2:
+		var rolled = bool(reward.get("rolled", false))   # a second one of an offer that has these already (RiskIt.win)
+		if run_rule("reward_options") != 0 and count >= 2 and not rolled:
 			count = max(2, count + run_rule("reward_options"))   # curse Narrow Roads, powers such as Wide Roads
-		count += perk({"card": "card_options", "power": "power_options", "item": "item_options", "champion": "support_options"}.get(choose, ""))
-		var options = _roll_choices(choose, count, reward.get("pool", ""), [], reward.get("min_rarity", ""), target)
+		count += 0 if rolled else perk({"card": "card_options", "power": "power_options", "item": "item_options", "champion": "support_options"}.get(choose, ""))
+		var options = _roll_choices(choose, count, reward.get("pool", ""), reward.get("without", []), reward.get("min_rarity", ""), target)
 		# Guest stars: now and then the last slot of a normal power offer is another champion's star power.
 		if choose == "power" and reward.get("pool", "") == "" and reward.get("min_rarity", "") == "" \
 				and not options.is_empty() and not state.has("comeback_rarity"):
@@ -956,10 +978,12 @@ func _grant(reward):
 			if choose == "card":
 				state["offer"]["gilded"] = Gilded.roll_offer(self, options, "reward")
 			if choose == "champion":
-				state["offer"]["items_per_card"] = int(reward.get("support_items", SUPPORT_ITEMS)) + perk("support_item_bonus")
+				state["offer"]["items_per_card"] = int(reward.get("support_items", SUPPORT_ITEMS)) + (0 if rolled else perk("support_item_bonus"))
 				state["offer"]["support_items"] = _roll_support_items(options, state["offer"]["items_per_card"])
 			if typeof(reward.get("then")) == TYPE_DICTIONARY:
 				state["offer"]["then"] = reward["then"].duplicate(true)
+			if reward.has("doubled"):
+				state["offer"]["doubled"] = reward["doubled"]
 			_sync_rng()
 			return
 	if typeof(reward.get("then")) == TYPE_DICTIONARY:
@@ -1001,6 +1025,10 @@ func _finish_node():
 		state["combat"] = {}
 		state["status"] = "map"
 		RoadRival.finish(self)
+		_sync_rng()
+		return
+	if id == RiskIt.ID:   # the risk paid off: the reward opens again, and one more like it
+		RiskIt.win(self)
 		_sync_rng()
 		return
 	if not state["completed"].has(id):
@@ -1208,8 +1236,9 @@ func encounter_config():
 		var ease = LivingGround.ease(self, n)
 		var dark = DayNight.harder(self, n)   # and tougher ones at night (src/adventure/day_night.gd)
 		var brief = ShortRoad.harder(self)   # and on a quick Nightmare
+		var risk = RiskIt.harder(self, n)   # and when a reward is at stake (src/adventure/risk_it.gd)
 		for k in answer:
-			answer[k] = int(round((100.0 + answer[k]) * (100.0 - ease[k]) * (100.0 + dark[k]) * (100.0 + brief[k]) / 1000000.0)) - 100
+			answer[k] = int(round((100.0 + answer[k]) * (100.0 - ease[k]) * (100.0 + dark[k]) * (100.0 + brief[k]) * (100.0 + risk[k]) / 100000000.0)) - 100
 		answer["nexus"] = int(round((100.0 + answer["nexus"]) * (100.0 + Plans.harder(self, n)) / 100.0)) - 100   # a boss whose plans you can stop
 	if answer["nexus"] != 0:
 		nexus_pct = int(round((1.0 + nexus_pct / 100.0) * (1.0 + answer["nexus"] / 100.0) * 100.0)) - 100
@@ -1361,6 +1390,7 @@ func encounter_config():
 	Gilded.golden_config(self, n, out, fight)   # a golden foe flees after Round 3 (src/adventure/gilded.gd)
 	if not is_fight:
 		Bounties.arm(self, n, out)   # a bounty hunt: your tool, and the hide it takes away
+		RiskIt.dress(n, out)   # a reward at stake: more mana for both sides
 	out["player"]["purse"] = max(0, int(state["gold"]))   # what Bribes are paid from (src/engine/small_lands.gd)
 	return out
 
@@ -1977,6 +2007,10 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 		_log("Last stand at %s: %s" % [state["last_stand"]["name"], "won" if winner == 0 else "fell"])
 	state["persist"].erase("purse_left")
 	state["persist"].erase("powers_stolen")
+	if winner != 0 and RiskIt.fighting(self):   # only the reward at stake is lost, never the run (src/adventure/risk_it.gd)
+		RiskIt.lose(self)
+		_sync_rng()
+		return true
 	if winner != 0:
 		state["combat"] = {}
 		# Grudge foes (src/adventure/grudges.gd): an elite or boss that ends the run keeps a grudge (main records it).
@@ -2034,6 +2068,7 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 		_log("Echo beaten: " + str(won_node.get("name", "")))
 	if typeof(state.get("fight")) != TYPE_DICTIONARY:
 		RelicForge.after_win(self, won_node)   # bosses carry materials for the Relic Forge
+		BossChoice.won(self, won_node)   # the prize of the final boss you chose
 	Bounties.won(self, won_node)   # the monster of a hunt got away, or it is slain
 	MapHunter.on_win(state, won_node)   # an elite or boss win gains you a stop on the Hunter
 	Heist.on_win(self, won_node)   # a heist's alarm goes up
@@ -2110,6 +2145,8 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 		reward = _with_loot_choice(reward)
 	if not event_fight and legendary_relic_stop(current_node()):
 		reward = _with_tail(reward, {"choose": "relic", "min_rarity": "legendary", "count": LEGENDARY_OFFER})
+	if not event_fight and not BossChoice.tail(current_node()).is_empty():
+		reward = _with_tail(reward, BossChoice.tail(current_node()))
 	# Oaths: after an elite or a boss that is not the last stop, you may swear one (or skip).
 	if not event_fight and Oaths.offer_here(self, current_node()):
 		reward = _with_tail(reward, {"choose": "power", "pool": Oaths.POOL, "count": Oaths.OFFER})
@@ -2140,6 +2177,8 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 			state["stats"]["gold_earned"] += extra
 			won_gold += extra
 			_log("Power settings bonus: %d gold" % extra)
+	won_gold += RiskIt.pay(self)   # a risk that paid off: the first win's gold once more
+	RiskIt.attach(self, won_node if not event_fight else null, reward)
 	if won_gold > 0 and typeof(state.get("offer")) == TYPE_DICTIONARY and not state["offer"].is_empty():
 		state["offer"]["gold_won"] = won_gold
 	return true
@@ -2314,7 +2353,7 @@ func use_revive():
 
 # A last stand (src/engine/last_stand.gd) is left: one an adventure, none in the guided one.
 func can_last_stand() -> bool:
-	return not state.has("last_stand") and not state.has("guided")
+	return not state.has("last_stand") and not state.has("guided") and not RiskIt.fighting(self)
 
 func give_up():
 	if state["status"] != "defeated":

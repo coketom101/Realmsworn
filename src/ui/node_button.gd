@@ -18,6 +18,7 @@ var pulse = 0.0
 var mark = ""   # a third line, such as the enemy effect of a battle stop; draws a small rune on the orb too
 const MARK_COLOR = Color(0.82, 0.6, 1.0)
 var picture = null   # a Texture2D drawn inside the orb instead of the glyph (star powers with a picture)
+var picture_2 = null   # a second face that shares the orb: two final bosses to choose from (src/adventure/boss_choice.gd)
 var trial = ""   # "offered" or "taken": a battle trial badge on the upper left (AdventureRun.trial_for)
 const PORTENT_COLOUR = Color("#7fd6ff")
 var ground = []   # the badge of a living battlefield, in the same place: what its lanes do ("fire", "ice", "flood")
@@ -258,10 +259,19 @@ func words_width() -> float:
 
 # The picture cut to a disc (a polygon with UVs, so no shader or clipping node), dimmed while locked.
 func _picture_disc(c, r):
+	if picture_2 == null:
+		_disc_part(c, r, picture, 0.0, TAU)
+		return
+	_disc_part(c, r, picture, PI * 0.6, PI)
+	_disc_part(c, r, picture_2, -PI * 0.4, PI)
+	var cut = Vector2.from_angle(PI * 0.6) * r
+	draw_line(c + cut, c - cut, Color(UITheme.GOLD_BRIGHT, 0.9), 2.0, true)
+
+func _disc_part(c, r, tex, from, sweep):
 	var pts = PackedVector2Array()
 	var uvs = PackedVector2Array()
-	for i in range(40):
-		var ang = TAU * i / 40.0
+	for i in range(41 if sweep < TAU else 40):
+		var ang = from + sweep * i / 40.0
 		var d = Vector2(cos(ang), sin(ang))
 		pts.append(c + d * r)
 		uvs.append(Vector2(0.5, 0.5) + d * 0.5)
@@ -269,7 +279,7 @@ func _picture_disc(c, r):
 	var cols = PackedColorArray()
 	cols.resize(pts.size())
 	cols.fill(tint)
-	draw_polygon(pts, cols, uvs, picture)
+	draw_polygon(pts, cols, uvs, tex)
 
 func _text_center(font, s, at, fs, col, plated = true):
 	var w = font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x

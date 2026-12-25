@@ -99,6 +99,7 @@ const HeistUI = preload("res://src/ui/heist_ui.gd")
 const MonsterUI = preload("res://src/ui/monster_ui.gd")
 const Monster = preload("res://src/engine/monster.gd")
 const LethalUI = preload("res://src/ui/lethal_ui.gd")
+const RiskUI = preload("res://src/ui/risk_ui.gd")
 var lethal   # its warnings (LethalUI)
 
 # A side's hero (hero_panel.gd): painting, name plate, Nexus gem.
@@ -1006,6 +1007,8 @@ func _build_overlays():
 		# the result over the table: a veil, a crest and VICTORY or DEFEAT across it (TableMoments.ResultScreen)
 		# over the whole screen, with the way on as its own buttons (Thomas, 0.40: the old one covered only the table)
 		var result = Main.TableMoments.result_of(ui.game, ui.ME)
+		if ui.run != null and not ui.watching and RiskUI.RiskIt.fighting(ui.run):   # double or nothing
+			result["line"] = RiskUI.result_line(result["win"])
 		for f in result["feats"]:
 			if f["text"] == "FLAWLESS":
 				f["sub"] = _flawless_text()
@@ -1924,6 +1927,7 @@ func _top_bar(box):
 	_intent_chip(rest)
 	_night_chip(rest)
 	_trial_chip(rest)
+	_risk_chip(rest)
 	_portent_chip(rest)
 	HeistUI.battle_chip(ui, rest)
 	_battlefield_chip(rest)
@@ -1958,7 +1962,7 @@ func _top_bar(box):
 # Rules that hold for this whole battle (clean-up 2026-12-23): two or more of them stand in one pill, "BATTLE RULES 3",
 # with a small gem in each one's colour; a hover or tap lists them all. Up to five wordy chips stood side by side, and
 # they never change during the battle. What does change (the enemy's next move, a golden foe's last round) keeps its own.
-const RULE_CHIPS = ["EffectChip", "NightChip", "TrialChip", "PortentChip", "BattlefieldChip", "AlarmChip"]
+const RULE_CHIPS = ["EffectChip", "NightChip", "TrialChip", "RiskChip", "PortentChip", "BattlefieldChip", "AlarmChip"]
 func _merge_rules(rest) -> Variant:
 	var rules = rest.get_children().filter(func(c): return RULE_CHIPS.has(str(c.name)) and not c.get_meta("urgent", false))
 	if rules.size() < 2:
@@ -2074,7 +2078,7 @@ func _bar_strip(parent, place: int, strip, kind, text: String) -> Control:
 # of "ENEMY EFFECT: ..."). When they don't fit, several fold into "BATTLE INFO", and when that is still too wide the
 # chip says only "INFO"; a tap or hover lists every text. Chips that act (Signature Move, Surge) never fold.
 const FOE_PLATE_LEAST = 190.0
-const INFO_CHIPS = ["RulesPill", "EffectChip", "IntentChip", "NightChip", "TrialChip", "PortentChip", "BattlefieldChip", "MonsterChip", "GoldenChip", "DinChip", "SnareChip", "AlarmChip"]
+const INFO_CHIPS = ["RulesPill", "EffectChip", "IntentChip", "NightChip", "TrialChip", "RiskChip", "PortentChip", "BattlefieldChip", "MonsterChip", "GoldenChip", "DinChip", "SnareChip", "AlarmChip"]
 func _fold_info_chips(bar, rest_box, rest):
 	var info = []
 	var need = 0.0
@@ -2366,6 +2370,24 @@ func _trial_chip(bar) -> Variant:
 	bar.add_child(chip)
 	return chip
 
+# A battle for a reward at stake (src/adventure/risk_it.gd).
+func _risk_chip(bar) -> Variant:
+	if ui.run == null or not RiskUI.RiskIt.fighting(ui.run):
+		return null
+	var chip = Button.new()
+	chip.name = "RiskChip"
+	chip.text = "DOUBLE OR NOTHING"
+	chip.focus_mode = Control.FOCUS_NONE
+	Main.UITheme.chip(chip, false)
+	chip.add_theme_color_override("font_color", RiskUI.RiskIt.COLOR)
+	var text = RiskUI.chip_text(ui.run)
+	chip.tooltip_text = text
+	chip.mouse_entered.connect(ui._on_inspect.bind(text))
+	chip.pressed.connect(ui._on_inspect.bind(text))
+	chip.set_meta("tap_tip", true)
+	bar.add_child(chip)
+	return chip
+
 # A battle at night (src/adventure/day_night.gd): the effect the dark gives the enemy.
 func _night_chip(bar) -> Variant:
 	if ui.battle_night == "":
@@ -2564,7 +2586,7 @@ func _primary():
 		return ["WATCHING", null, false]
 	if ui.game.phase == "over":
 		if ui.run != null:
-			return ["CONTINUE" if ui.game.winner == ui.ME else "RESULTS", ui._on_battle_done, true]
+			return ["CONTINUE" if ui.game.winner == ui.ME or RiskUI.RiskIt.fighting(ui.run) else "RESULTS", ui._on_battle_done, true]
 		if ui.battle_config.get("source", "") == "tournament":
 			return ["BRACKET", ui.show_tournament, true]
 		if ui.battle_config.has("puzzle"):

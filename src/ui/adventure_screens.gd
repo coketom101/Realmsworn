@@ -123,6 +123,7 @@ var drawer_mode = false     # the page being shown keeps its run panel in the dr
 var drawer_open = false     # the drawer is open (kept from page to page)
 const DRAWER_TOP = 68       # the drawer starts under the title bar
 var stop_preview = null     # the map's open stop preview (AdventureFeel.stop_preview)
+var risking = false         # the page of "Risk it for more" is open over the reward (src/ui/risk_ui.gd)
 var reward_pick = -1        # the reward choice tapped once (PoC: tap to choose, then SELECT; a second tap takes it too)
 var reward_select = null    # the SELECT button
 var detail_scroll
@@ -1359,6 +1360,7 @@ func take_selected_reward():
 func _on_reward(i):
 	if i >= 0:
 		ui.sfx("reward")
+	risking = false
 	# the chosen reward lifts off the page and flies into your run (RewardFeel.take_away/fly_home)
 	var picked = RewardFeel.take_away(ui, _reward_faces[i]) if i >= 0 and i < _reward_faces.size() else null
 	run().choose_reward(i)
@@ -1802,6 +1804,8 @@ func result_lines(result, state, won) -> Array:
 		out.append(["DARK ROAD", "+%d%% XP and rewards" % int(result["dark_bonus"]), ui.dark_ui().VIOLET])
 	if int(result.get("surprise_bonus", 0)) > 0:
 		out.append(["SURPRISE ME", "+%d%% XP for playing what was picked" % int(result["surprise_bonus"]), Color("#ffb3c1")])
+	if ["teaching", "purse", "forge"].has(str(result.get("boss_prize", ""))):   # the prize of the final boss you chose (the others were picked on their own page)
+		out.append(["BOSS PRIZE", str(state.get("boss_prize_text", "")), Color("#ffd98a")])
 	if int(result.get("stone", 0)) > 0:   # your keep (src/ui/stronghold_screen.gd)
 		out.append(["STONE", "+%d for your stronghold%s" % [int(result["stone"]), ". There is enough to build!" if not Stronghold.ready(ui.profile).is_empty() else ""], Color("#c9d0e0")])
 	for l in Bounties.result_lines(db(), state):   # a monster slain or lost, clues found (src/progression/bounties.gd)

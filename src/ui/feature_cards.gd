@@ -20,12 +20,14 @@ const RoadRival = preload("res://src/adventure/road_rival.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
 const Gilded = preload("res://src/adventure/gilded.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
+const RiskIt = preload("res://src/adventure/risk_it.gd")
 const CampFusion = preload("res://src/adventure/camp_fusion.gd")
 const DeckBonds = preload("res://src/content/deck_bonds.gd")
 const Bounties = preload("res://src/progression/bounties.gd")
 const Giants = preload("res://src/adventure/giants.gd")
 const Plans = preload("res://src/adventure/plans.gd")
 const Tides = preload("res://src/adventure/tides.gd")
+const BossChoice = preload("res://src/adventure/boss_choice.gd")
 const Oaths = preload("res://src/adventure/oaths.gd")
 
 const NODE = "FeatureCard"
@@ -34,9 +36,9 @@ const PACE = 2            # stops between a card and one about something that ca
 const AWAY = -1           # not here
 # What each page of a run may explain; every other page explains the feature it is named after.
 const PAGES = {
-	"map": ["heroics", "team_ults", "plans", "last_stand", "tide", "day_night", "trials", "grudges", "bonds", "portents", "bounties", "giants", "gilded", "echoes", "missions", "rival", "ground", "monsters", "hunter", "seasons"],
+	"map": ["heroics", "team_ults", "plans", "last_stand", "tide", "day_night", "trials", "grudges", "bonds", "portents", "bounties", "giants", "gilded", "echoes", "missions", "boss_choice", "rival", "ground", "monsters", "hunter", "seasons"],
 	"healer": ["fusion"],
-	"reward": ["oaths", "recruits", "gilded"],
+	"reward": ["oaths", "recruits", "risk", "gilded"],
 }
 
 var ui
@@ -125,12 +127,14 @@ func distance(page, id, stops := {}) -> int:
 		"missions": return _nearest(stops, func(n): return not run.mission_for(n).is_empty())
 		"ground": return _nearest(stops, func(n): return run.battlefield_for(n) != "")
 		"monsters": return _nearest(stops, func(n): return run.monster_for(n) != "")
+		"boss_choice": return _nearest(stops, func(n): return BossChoice.open_at(run, n["id"]))
 		"rival": return 0 if RoadRival.active(run.state) else AWAY
 		"hunter": return 0 if MapHunter.active(run.state) else AWAY
 		"seasons": return 0 if not run.state.get("season", {}).is_empty() else AWAY
 		"fusion": return 0 if CampFusion.can(run) else AWAY
 		"oaths": return 0 if str(run.state.get("offer", {}).get("pool", "")) == Oaths.POOL else AWAY
 		"recruits": return 0 if not Recruits.offered(run).is_empty() else AWAY
+		"risk": return 0 if RiskIt.can(run) else AWAY
 		"gilded":
 			if page == "reward":
 				return 0 if not run.state.get("offer", {}).get("gilded", {}).is_empty() else AWAY

@@ -295,6 +295,10 @@ def check():
     bad = ["%s has no rating: add it to `only` in tools/champion_ratings_plan.json and push the branch" % c
            for c in sorted(db.champions) if c not in data["champions"]]
     bad += ["%s is rated but is no champion" % c for c in data["champions"] if c not in db.champions]
+    for con in db.constellations.values():
+        c = con.get("champion")
+        if con.get("set") and c in data["champions"] and str(con["set"]) not in data["champions"][c]["power"]:
+            bad.append("%s has no rating for star set %s: name it in `sets` and `only` of tools/champion_ratings_plan.json" % (c, con["set"]))
     for c, r in data["champions"].items():
         low, high = BANDS.get(db.champions.get(c, {}).get("difficulty"), (1, 10))
         if not low <= r["play"] <= high:

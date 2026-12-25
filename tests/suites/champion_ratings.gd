@@ -31,6 +31,23 @@ func test_every_champion_the_game_ships_is_rated():
 	check(letters.size() == 5, "every letter is used, S to D: %s" % [letters])
 	completed = true
 
+func test_every_star_set_is_rated():
+	var ui = make_ui(12)
+	for id in ui.db.champions:
+		for con in ui.progression.constellations_for(id):
+			if Ratings.set_key(ui.db, con) != "" and Ratings.of(ui.db, id, con).is_empty():
+				check(false, "%s has a rating" % con)
+	var con = ui.progression.active_constellation(VEYRA)
+	var box = VBoxContainer.new()
+	var grid = RatingParts.sets(ui.menus, box, VEYRA, con + "_set2")
+	check(grid != null and grid.get_child_count() == 12, "the set page compares all three: a line of words and three sets")
+	for n in ["1", "2", "3"]:
+		var words = grid.find_children("*", "Label", true, false).map(func(l): return l.text)
+		var r = Ratings.of(ui.db, VEYRA, con + ("" if n == "1" else "_set" + n))
+		check(words.has("Set " + n) and words.has("%.1f" % r["power"]) and words.has("%.1f" % r["stars"]), "set %s: %s" % [n, words])
+	box.free()
+	completed = true
+
 func test_letters_and_star_sets():
 	check(Ratings.tier(10) == "S" and Ratings.tier(0) == "D", "the ends of the scale")
 	var fake = {"constellations": {"own": {"default": true}, "spare": {"set": 2}, "mine": {}}, "champions": db.champions}

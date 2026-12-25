@@ -89,8 +89,24 @@ class Hero extends Control:
 	var moves = false
 	var pic = Picture.new()
 	var veil = Veil.new()
+	var figure = null    # the champion who stands before it (champion_stage.gd Figure)
 	var _t = 0.0
 	var _lean = Vector2.ZERO
+	func stand(who, file, upright):
+		figure = who
+		figure.art_file = file
+		figure.upright = upright
+		figure.melt_top = upright
+		add_child(figure)
+		move_child(figure, veil.get_index())
+		_fit()
+	# Where the champion stands: at the right of a wide window, across the top of a tall one.
+	static func spot(room: Vector2, upright: bool) -> Rect2:
+		if upright:
+			var w = max(room.x, room.y * 0.62 * 0.778)
+			return Rect2((room.x - w) / 2.0, room.y * 0.082, w, w / 0.778)
+		var w = room.y * 0.86
+		return Rect2(room.x * 0.69 - w / 2.0, 0.0, w, w / 0.778)
 	func _init():
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 		clip_contents = true
@@ -106,12 +122,19 @@ class Hero extends Control:
 		pic.size = size + m * 2.0
 		pic.position = -m
 		veil.size = size
+		if figure != null:
+			var r = spot(size, figure.upright)
+			figure.size = r.size
+			figure.position = r.position
+			figure.queue_redraw()
 		pic.queue_redraw()
 		veil.queue_redraw()
 	func _process(delta):
 		_t += delta
 		_lean = _lean.lerp(load("res://src/ui/home_parts.gd").pointer_lean(self) * -LEAN, 1.0 - exp(-4.0 * delta))
 		pic.position = Vector2(sin(TAU * _t / LAP), cos(TAU * _t / LAP * 0.7)) * DRIFT + _lean - Vector2.ONE * (DRIFT + LEAN)
+		if figure != null:   # nearer than the land behind it
+			figure.position = spot(size, figure.upright).position + _lean * 1.7 + Vector2(0, sin(_t * 0.5) * 5.0)
 
 class Picture extends Control:
 	var art_file = ""
@@ -309,15 +332,6 @@ class PictureTile extends Button:
 static func gold_button(b):
 	b.set_meta("primary", true)   # the page's main button: where the keyboard starts (KeyNav)
 	for st in ["normal", "hover", "pressed", "disabled"]:
-		var box = StyleBoxFlat.new()
-		box.bg_color = {"normal": UITheme.GOLD, "hover": Color("#f6cf74"), "pressed": Color("#a77d2c"), "disabled": Color("#5a4a2a")}[st]
-		box.border_color = Color("#ffe9b0")
-		box.border_width_top = 2   # a lit upper edge
-		box.set_corner_radius_all(12)
-		box.shadow_color = Color(UITheme.GOLD, 0.35 if st == "hover" else 0.18)
-		box.shadow_size = 10 if st == "hover" else 5
-		box.content_margin_left = 24
-		box.content_margin_right = 24
-		b.add_theme_stylebox_override(st, box)
+		b.add_theme_stylebox_override(st, UITheme.gold_plate(st, 14).margins(24, 6))
 	for k in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 		b.add_theme_color_override(k, Color("#1a1206"))

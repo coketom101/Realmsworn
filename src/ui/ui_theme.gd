@@ -23,6 +23,7 @@ const FIELD_FILL = Color("#070a1e")
 const READY = Color("#5fd39a")                  # the green "Ready" dot
 const GOOD = Color(0.45, 0.95, 0.60)
 const BAD = Color(1.0, 0.45, 0.45)
+const Plate = preload("res://src/ui/plate.gd")
 const FONT_PATH = "res://assets/fonts/Cinzel.ttf"
 const UI_FONT_PATHS = {400: "res://assets/fonts/Oswald-400.ttf", 500: "res://assets/fonts/Oswald-500.ttf",
 	600: "res://assets/fonts/Oswald-600.ttf", 700: "res://assets/fonts/Oswald-700.ttf"}
@@ -203,12 +204,15 @@ static func _with_symbols(font):
 		list.append(sym)
 		font.fallbacks = list
 
+const CUT_MOST = 12   # corners up to this radius are cut straight (plate.gd); bigger ones are pills and stay round
 static func box(bg, border, width = 1, radius = 8):
 	var s = StyleBoxFlat.new()
 	s.bg_color = bg
 	s.border_color = border
 	s.set_border_width_all(width)
 	s.set_corner_radius_all(radius)
+	if radius <= CUT_MOST:
+		s.corner_detail = 1   # a straight cut in place of a round corner, as the plates have
 	s.content_margin_left = 12
 	s.content_margin_right = 12
 	s.content_margin_top = 6
@@ -223,15 +227,37 @@ static func glow_box(bg, border, glow, width = 1, radius = 8, glow_size = 8):
 	return s
 
 static func panel_box(radius = 8):
-	var s = box(SURFACE, HAIR, 1, max(radius, 12))
+	var s = plate(Color(0.070, 0.090, 0.205, 0.95), Color(0.027, 0.037, 0.098, 0.95), Color(GOLD, 0.16), Color(GOLD, 0.62), max(radius, 12))
 	s.shadow_color = Color(0, 0, 0, 0.45)
-	s.shadow_size = 16
+	s.shadow_size = 14
 	s.shadow_offset = Vector2(0, 4)
-	s.content_margin_left = 16
-	s.content_margin_right = 16
-	s.content_margin_top = 14
-	s.content_margin_bottom = 14
+	return s.margins(16, 14)
+
+# A cut-corner surface: the fill at its top and foot, the rim along its sides and at its corners (plate.gd).
+static func plate(top, foot, rim, corner, cut = 8) -> Plate:
+	var s = Plate.new()
+	s.top = top
+	s.foot = foot
+	s.rim = rim
+	s.corner = corner
+	s.cut = cut
 	return s
+
+# A quiet button's plate in each state.
+static func button_plate(state) -> Plate:
+	var s = null
+	match state:
+		"hover", "hover_pressed":
+			s = plate(Color("#3b4890"), Color("#202a5c"), Color(GOLD, 0.8), GOLD_BRIGHT)
+			s.shadow_color = Color(GOLD, 0.20)
+			s.shadow_size = 8
+		"pressed":
+			s = plate(Color("#3a3350"), Color("#2a2540"), GOLD, GOLD_BRIGHT)
+		"disabled":
+			s = plate(Color(0.09, 0.11, 0.23, 0.5), Color(0.06, 0.075, 0.16, 0.5), Color(1, 1, 1, 0.04), Color(1, 1, 1, 0.08))
+		_:
+			s = plate(Color("#29346e"), Color("#171e47"), Color(0.72, 0.78, 1.0, 0.16), Color(0.86, 0.80, 0.62, 0.55))
+	return s.margins(14, 6)
 
 static func build():
 	var t = Theme.new()
@@ -252,11 +278,8 @@ static func build():
 	t.set_font_size("font_size", "Button", fs(15))
 	t.set_font_size("font_size", "OptionButton", fs(14))
 	t.set_default_font_size(fs(16))
-	t.set_stylebox("normal", "Button", box(SURFACE_3, HAIR_BRIGHT, 1, 8))
-	t.set_stylebox("hover", "Button", glow_box(Color("#2b3672"), GOLD, Color(GOLD, 0.20), 1, 8, 8))
-	t.set_stylebox("pressed", "Button", box(Color("#3a3350"), GOLD, 1, 8))
-	t.set_stylebox("hover_pressed", "Button", box(Color("#3a3350"), GOLD_BRIGHT, 1, 8))
-	t.set_stylebox("disabled", "Button", box(Color(0.07, 0.09, 0.19, 0.55), Color(1, 1, 1, 0.04), 1, 8))
+	for st in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
+		t.set_stylebox(st, "Button", button_plate(st))
 	t.set_stylebox("panel", "PanelContainer", panel_box())
 	# Drop-downs (astralab's select): a pale rim on a navy fill, room on the left, a gold chevron on the right.
 	t.set_stylebox("normal", "OptionButton", select_box(HAIR_BRIGHT))
@@ -431,20 +454,14 @@ static func title_bar() -> StyleBoxFlat:
 	return s
 
 # A glass panel: dark, see-through, with a thin pale rim (gold and warmer when chosen).
-static func glass(chosen = false, radius = 10) -> StyleBoxFlat:
-	var s = StyleBoxFlat.new()
-	s.bg_color = Color(0.16, 0.14, 0.17, 0.95) if chosen else SURFACE_2
-	s.border_color = GOLD if chosen else HAIR
-	s.set_border_width_all(2 if chosen else 1)
-	s.set_corner_radius_all(max(radius, 10))
+static func glass(chosen = false, radius = 10) -> Plate:
+	var s = plate(Color(0.225, 0.185, 0.190, 0.96), Color(0.125, 0.105, 0.150, 0.96), GOLD, GOLD_BRIGHT, max(radius, 10)) if chosen \
+		else plate(Color(0.106, 0.135, 0.285, 0.94), Color(0.058, 0.076, 0.176, 0.94), Color(0.72, 0.78, 1.0, 0.10), Color(0.86, 0.80, 0.62, 0.36), max(radius, 10))
+	if chosen:
+		s.rim_w = 1.6
 	s.shadow_color = Color(0, 0, 0, 0.35)
 	s.shadow_size = 6
-	s.content_margin_left = 16
-	s.content_margin_right = 16
-	s.content_margin_top = 12
-	s.content_margin_bottom = 12
-	s.anti_aliasing = true
-	return s
+	return s.margins(16, 12)
 
 # A section title: small gold caps with an optional count, and a fine line running on to the right.
 class SectionTitle extends HBoxContainer:
@@ -590,17 +607,27 @@ static func side_chevron(color: Color, right = false) -> ImageTexture:
 
 # The page's main button (START, EMBARK, CLAIM): solid gold with dark letters, so what to press next is plain at a
 # glance; a lit upper edge, brighter under the pointer, quiet when it can't be pressed yet.
+static func gold_plate(state, cut = 10) -> Plate:
+	var n = null
+	match state:
+		"disabled":
+			n = plate(Color(0.20, 0.20, 0.27, 0.62), Color(0.11, 0.115, 0.17, 0.62), Color(GOLD, 0.14), Color(GOLD, 0.34), cut)
+			return n.margins(20, 6)
+		"pressed":
+			n = plate(Color("#d3a349"), Color("#9c7026"), Color("#f3d48a"), Color("#fff0c4"), cut)
+		"hover", "hover_pressed":
+			n = plate(Color("#ffe6a4"), Color("#d79f3c"), Color("#fff0c4"), Color("#fffaf0"), cut)
+		_:
+			n = plate(Color("#f7d88c"), Color("#c08a30"), Color("#f9e0a0"), Color("#fff3d0"), cut)
+	n.line = Color(0.33, 0.20, 0.03, 0.42)
+	n.studs = Color("#fff3d0")
+	n.shadow_color = Color(GOLD, 0.40 if state.begins_with("hover") else 0.18)
+	n.shadow_size = 14 if state.begins_with("hover") else 8
+	return n.margins(20, 6)
+
 static func primary(b):
 	for st in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
-		var hot = st == "hover" or st == "hover_pressed"
-		var n = box({"normal": GOLD, "pressed": Color("#c4963d"), "disabled": Color(0.30, 0.29, 0.33, 0.45)}.get(st, Color("#f6cf74")), Color("#ffe9b0"), 0, 10)
-		if st != "disabled":
-			n.border_width_top = 1
-			n.shadow_color = Color(GOLD, 0.34 if hot else 0.14)
-			n.shadow_size = 14 if hot else 7
-		n.content_margin_left = 20
-		n.content_margin_right = 20
-		b.add_theme_stylebox_override(st, n)
+		b.add_theme_stylebox_override(st, gold_plate(st))
 	for c in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color", "font_focus_color"]:
 		b.add_theme_color_override(c, INK)
 	b.add_theme_color_override("font_disabled_color", Color("#8b8c9c"))

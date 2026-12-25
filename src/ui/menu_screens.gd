@@ -323,9 +323,9 @@ class Rule extends Control:
 
 # ---------- main menu ----------
 # The home screen (rebuilt 2026-12-22, Thomas: "feel like a total new game to play"): one painting fills the whole
-# window behind the navigation bar (src/ui/shell.gd), the region of the day's champion, or the road of the saved
-# run. It drifts slowly and leans with the pointer; the champion's cards float over it, the words and PLAY stand at
-# the lower left, your level and currencies at the top right and NEXT UP at the lower right.
+# window behind the navigation bar (src/ui/shell.gd), your champion's region, or the road of the saved run. It drifts
+# slowly and leans with the pointer; your champion stands before it (2026-12-25; before that three of its cards), the
+# words and PLAY stand at the lower left, your level and currencies at the top right and NEXT UP at the lower right.
 func show_menu():
 	_warm_codex_later()
 	ui.screen = "menu"
@@ -409,18 +409,9 @@ func show_menu():
 		stage.offset_left = side
 		stage.offset_top = 62 if phone else 90
 		stage.offset_right = -side + (0 if phone else 12)
-	_card_fan(stage)
-	var fan = stage.get_node_or_null("CardFan")
-	if fan != null:
-		fan.centre_x = 0.72
-		fan.centre_y = 0.38 if phone else 0.40
-		fan.tall = 0.70 if phone else 0.66
-		fan.lean = hero.moves
-		if upright:
-			fan.centre_x = 0.5
-			fan.wide = 0.36
-			fan.centre_y = 0.36
-		fan.lay_out()
+	var champ = home_champion(saved)
+	if champ != "":
+		hero.stand(load("res://src/ui/champion_stage.gd").Figure.new(), db().art_file(home_form(champ)), upright)
 	_hero_words(stage, plan, saved, go)
 	if saved == null and wants_tutorial_offer():
 		_tutorial_offer(page)
@@ -445,13 +436,9 @@ func show_menu():
 			corner.custom_minimum_size.x = 430
 			corner.offset_top = -190
 			corner.offset_bottom = corner.offset_top
-	_next_goals(stage, upright, corner == null or corner.get_child_count() == 0, saved)
-	if upright and fan != null:   # (a 16:9 phone: NEXT UP covered the top of the fan, UI pass 74)
-		fan.keep_clear(stage.get_node_or_null("NextGoals"), stage.get_node_or_null("HeroText"))
-	if fan != null and corner != null and corner.get_child_count() > 0:
-		fan.keep_above(corner)   # UX round 6: NEW HERE? (and the download offers) covered the fan's lower half
-	if fan != null and not upright and stage.get_node_or_null("NextGoals") != null:
-		fan.keep_above(stage.get_node("NextGoals"))   # ...and NEXT UP its cards' feet
+	var goals = _next_goals(stage, upright, corner == null or corner.get_child_count() == 0, saved)
+	if champ != "":
+		_home_plate(stage, champ, saved, stage.get_node("HeroText") if upright else null, goals if goals != null else corner)
 	ui.render_count += 1
 	# Every visit to the main menu asks quietly whether a newer version is out (when one is due): a phone keeps
 	# the game open for days, so asking only at start-up would miss releases.
@@ -461,16 +448,11 @@ func show_menu():
 # The home picture: the saved run's road, else a painting of the featured champion's region (another each day).
 func _home_picture(saved, fallback) -> String:
 	if saved == null:
-		var ids = home_fan_cards()
-		var champ = ids[1] if ids.size() > 1 else (ids[0] if not ids.is_empty() else "")
-		if champ != "":
-			var region = str(db().cards[champ].get("region", ""))
-			for id in db().champions:
-				if str(db().champions[id].get("card", "")) == champ:
-					region = str(db().champions[id].get("region", region))
-			var pic = preload("res://src/content/region_art.gd").find(region, 1 + int(ui.local_now() / 86400.0) % 4)
-			if pic != "":
-				return pic
+		var champ = home_champion(null)
+		var region = str(db().champions[champ].get("region", "")) if champ != "" else ""
+		var pic = preload("res://src/content/region_art.gd").find(region, 1 + int(ui.local_now() / 86400.0) % 4)
+		if pic != "":
+			return pic
 	return fallback
 
 # PLAY in the navigation bar: on with the saved run, else the world map.
@@ -528,9 +510,9 @@ func resources(parent) -> Control:
 
 # NEXT UP (src/ui/next_goals.gd, UI pass 57): bottom right of the picture panel (top on upright phones), where the
 # corner notices sit too, so it waits while one is showing.
-func _next_goals(hero, upright, corner_free, saved = null):
-	if not upright and not corner_free:
-		return
+func _next_goals(hero, upright, corner_free, saved = null) -> Variant:
+	if not corner_free:
+		return null
 	var NextGoals = load("res://src/ui/next_goals.gd")
 	var champ = NextGoals.champion_of(ui, saved)
 	var go = {"claim": show_quests, "quest": show_quests, "cache": show_cache,
@@ -541,10 +523,14 @@ func _next_goals(hero, upright, corner_free, saved = null):
 	var phone = UITheme.phone_pages
 	var box = NextGoals.draw(ui, hero, go, champ, 0.0 if upright else (360.0 if phone else 420.0))
 	if box == null:
-		return
-	if upright:
+		return null
+	if upright:   # over the words
 		box.anchor_right = 1.0
-		return
+		box.anchor_top = 1.0
+		box.anchor_bottom = 1.0
+		box.grow_vertical = Control.GROW_DIRECTION_BEGIN
+		_keep_over(box, hero.get_node("HeroText"), 14.0)
+		return box
 	box.anchor_left = 1.0
 	box.anchor_right = 1.0
 	box.anchor_top = 1.0
@@ -553,6 +539,75 @@ func _next_goals(hero, upright, corner_free, saved = null):
 	box.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	box.offset_right = 0
 	box.offset_bottom = -(6 if phone else 26)
+	return box
+
+# Keeps `c` (pinned to the foot of its parent, growing up) over the box `under`, however tall that gets.
+func _keep_over(c, under, gap):
+	var place = func():
+		if is_instance_valid(c) and is_instance_valid(under) and c.get_parent() != null:
+			var foot = under.get_global_rect().position.y - c.get_parent().get_global_rect().end.y - gap
+			c.offset_bottom = foot
+			c.offset_top = foot
+	under.resized.connect(place)
+	place.call_deferred()
+
+# The plate at the champion's feet: its name, its stars and level, a way into its own page.
+func _home_plate(stage, champ, saved, under_words, under):
+	var phone = UITheme.phone_pages
+	var c = db().champions[champ]
+	var b = Button.new()
+	b.name = "HomeChampion"
+	b.tooltip_text = "Open %s's page" % c["name"]
+	for st in ["normal", "hover", "pressed", "hover_pressed", "focus"]:
+		b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+	stage.add_child(b)
+	var v = VBoxContainer.new()
+	v.name = "HomeChampionWords"
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_theme_constant_override("separation", 2)
+	b.add_child(v)
+	v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var mine = saved != null or load("res://src/ui/next_goals.gd").champion_of(ui, saved) == champ
+	var k = ui._add_label(v, "YOUR CHAMPION" if mine else "CHAMPION OF THE DAY", 13)
+	UITheme.heading(k, 13, UITheme.GOLD, 3, 600)
+	var n = ui._add_label(v, str(c["name"]).to_upper(), 24)
+	UITheme.heading(n, 24 if phone else 28, Color("#fff3d6"), 2, 800)
+	n.add_theme_constant_override("line_spacing", -4)
+	var row = HBoxContainer.new()
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_theme_constant_override("separation", 14)
+	v.add_child(row)
+	row.add_child(StarRow.for_champion(prog(), champ))
+	var l = ui._add_label(row, "Level %d" % prog().level(champ), 15, UITheme.TEXT)
+	l.autowrap_mode = TextServer.AUTOWRAP_OFF
+	for x in [k, n, l]:
+		x.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
+		x.add_theme_constant_override("shadow_offset_y", 2)
+	if under_words == null:   # (sideways and PC: at the right, over NEXT UP or the notices)
+		row.alignment = BoxContainer.ALIGNMENT_END
+		for x in [k, n]:
+			x.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	b.pressed.connect(show_champions.bind(champ))
+	b.pressed.connect(ui._click)
+	var wide = 360.0 if phone else 420.0
+	b.anchor_left = 0.0 if under_words != null else 1.0
+	b.anchor_right = b.anchor_left
+	b.anchor_top = 1.0
+	b.anchor_bottom = 1.0
+	b.offset_left = 0.0 if under_words != null else -wide
+	b.offset_right = b.offset_left + wide
+	b.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	b.custom_minimum_size = Vector2(wide, 0)
+	var fit = func(): b.custom_minimum_size.y = v.get_combined_minimum_size().y
+	v.minimum_size_changed.connect(fit)
+	fit.call()
+	var box = under
+	if box == null:
+		box = under_words
+	if box != null:
+		_keep_over(b, box, 12.0)
+	else:
+		b.offset_bottom = -(6 if phone else 26)
 
 const SURPRISE_TIP = "A champion, a star set and an adventure picked for you, with a small bonus for playing them."
 
@@ -703,138 +758,27 @@ func _play_art(saved, adv_id) -> String:
 			return m
 	return ArtFolder.find("adventures", adv_id) if adv_id != "" else ""
 
-# Three cards floating on the right of the home screen, as astralab shows them: the featured champion in the
-# middle, its champion spell tilted on the left and its levelled form tilted on the right, each drifting slowly
-# (9 s loops, 3 s apart). Pure looks: the cards take no clicks.
-func home_fan_cards() -> Array:
-	var champ = ""
-	var saved = ui.saves.load_run(ui.PROFILE)
-	if saved != null and db().cards.has(str(saved.get("champion", ""))):
-		champ = str(saved["champion"])
-	else:
-		var ids = []
-		for id in db().champions:
-			var card = str(db().champions[id].get("card", ""))
-			if db().cards.has(card) and prog().is_unlocked(id) and ui.db.art_file(card) != "":
-				ids.append(card)
-		ids.sort()
-		if not ids.is_empty():
-			# a different champion each day keeps the home screen fresh
-			champ = ids[int(ui.local_now() / 86400.0) % ids.size()]
-	if champ == "":
-		return []
-	var spell = ""
-	for id in db().cards:
-		if str(db().cards[id].get("champion_spell_of", "")) == champ:
-			spell = id
-			break
-	var forms = preload("res://src/content/card_forms.gd").chain(db(), champ)
-	var level2 = forms[1]["id"] if forms.size() > 1 else ""
-	var out = []
-	for id in [spell, champ, level2]:
-		if id != "" and db().cards.has(id):
-			out.append(id)
-	return out
+# The champion who stands on the home screen: the saved run's, else the one you play (NEXT UP speaks of the same),
+# else, before you have played any, another one each day. "" with no pictures.
+func home_champion(saved) -> String:
+	var own = load("res://src/ui/next_goals.gd").champion_of(ui, saved)
+	if db().champions.has(own) and db().art_file(str(db().champions[own]["card"])) != "":
+		return own
+	var ids = []
+	for id in db().champions:
+		if prog().is_unlocked(id) and db().art_file(str(db().champions[id].get("card", ""))) != "":
+			ids.append(id)
+	ids.sort()
+	return ids[int(ui.local_now() / 86400.0) % ids.size()] if not ids.is_empty() else ""
 
-func _card_fan(page):
-	var ids = home_fan_cards()
-	if ids.is_empty():
-		return
-	var fan = CardFan.new()
-	fan.name = "CardFan"
-	fan.set_anchors_preset(Control.PRESET_FULL_RECT)
-	fan.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	fan.drift = ui.is_inside_tree() and ui.effects_level() != "off"
-	page.add_child(fan)
-	for i in range(ids.size()):
-		var w = ui.CardWidget.new()
-		w.setup(ui._card_info(ids[i]))
-		w.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		w.set_meta("fan_slot", i - (ids.size() - 1) / 2.0)   # -1 left, 0 middle, 1 right
-		fan.add_child(w)
-	# the middle card on top
-	if ids.size() == 3:
-		fan.move_child(fan.get_child(1), 2)
-	fan.lay_out()
-
-class CardFan extends Control:
-	const DRIFT_S = 9.0
-	var drift = false
-	var centre_y = 0.50   # the fan's middle, as a share of its height (the phone home lifts it above the notices)
-	var tall = 0.46       # card height as a share of the fan's height
-	var centre_x = 0.68   # ...and its middle across (the words stand at the left)
-	var wide = 0.20       # a card's width as a share of the fan's width at most
-	var above = null   # upright (UI pass 74): the fan stays between the NEXT UP box above and the words below
-	var below = null
-	var notices = []   # boxes in the fan's lower right (offers, NEXT UP): the fan ends above their tops
-	var _t = 0.0
-	var lean = false     # the cards lean with the pointer, nearer than the picture behind them
-	var _off = Vector2.ZERO
-	func keep_above(node):
-		notices.append(node)
-		node.resized.connect(lay_out)
-		lay_out.call_deferred()
-	func keep_clear(top_node, bottom_node):
-		above = top_node
-		below = bottom_node
-		for n in [above, below]:
-			if n != null:
-				n.resized.connect(lay_out)
-		lay_out()
-		lay_out.call_deferred()
-	# The free band between `above` and `below` once they are laid out: [top, bottom] in the fan's own pixels.
-	func _band() -> Array:
-		var top = 0.0
-		var bottom = size.y
-		if is_instance_valid(above) and above.size.y > 0.0:
-			top = above.position.y + above.size.y + 10.0
-		if is_instance_valid(below) and below.size.y > 0.0:
-			bottom = below.position.y - 8.0
-		for n in notices:
-			if is_instance_valid(n) and n.visible and n.size.y > 0.0 and is_inside_tree():
-				bottom = min(bottom, n.global_position.y - global_position.y - 10.0)
-		return [top, bottom]
-	func _ready():
-		resized.connect(lay_out)
-		set_process(drift)
-	func lay_out():
-		var cards = get_children()
-		var n = cards.size()
-		if n == 0 or size.y <= 0:
-			return
-		var h = min(size.y * tall, size.x * wide * 1.4)
-		var centre = Vector2(size.x * centre_x, size.y * centre_y)
-		if above != null or below != null or not notices.is_empty():
-			var band = _band()
-			var free = max(80.0, band[1] - band[0])
-			h = min(h, free * 0.92)
-			centre.y = band[0] + free / 2.0
-		var w = h / 1.4
-		for i in range(n):
-			var c = cards[i]
-			var side = float(c.get_meta("fan_slot", 0.0))
-			var scale_by = 1.0 if side == 0 else 0.86
-			var cs = Vector2(w, h) * scale_by
-			c.custom_minimum_size = cs
-			c.size = cs
-			c.pivot_offset = cs / 2.0
-			c.set_meta("home_pos", centre + Vector2(side * w * 0.80, abs(side) * h * 0.06) - cs / 2.0)
-			c.set_meta("home_rot", deg_to_rad(side * 13.0))
-			c.position = c.get_meta("home_pos")
-			c.rotation = c.get_meta("home_rot")
-	func _process(delta):
-		_t += delta
-		if lean:
-			_off = _off.lerp(preload("res://src/ui/home_parts.gd").pointer_lean(self) * -16.0, 1.0 - exp(-6.0 * delta))
-		var i = 0
-		for c in get_children():
-			if not c.has_meta("home_pos"):
-				continue
-			var k = c.get_meta("home_rot")
-			var phase = TAU * (_t / DRIFT_S) + (float(c.get_meta("fan_slot", 0.0)) + 1.0) * TAU / 3.0
-			c.position = c.get_meta("home_pos") + Vector2(0, sin(phase) * 7.0) + _off * (1.0 if float(c.get_meta("fan_slot", 0.0)) == 0.0 else 0.6)
-			c.rotation = c.get_meta("home_rot") + deg_to_rad(sin(phase + 0.8) * 1.2)
-			i += 1
+# The form it shows there: levelled up once it has three stars.
+func home_form(champ) -> String:
+	var card = str(db().champions[champ]["card"])
+	if prog().stars(champ) >= 3:
+		var forms = preload("res://src/content/card_forms.gd").chain(db(), card)
+		if forms.size() > 1 and db().art_file(forms[1]["id"]) != "":
+			return forms[1]["id"]
+	return card
 
 # Sits a footer control on the bottom edge of its parent, however tall the screen is (phones keep the bottom
 # edge clear of rounded corners, so the page is shorter there).

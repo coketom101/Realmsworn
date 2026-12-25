@@ -861,12 +861,14 @@ static func hold_banner(banner, delay, punch):
 		if old != null and old.is_valid():
 			old.kill()
 	banner.modulate.a = 0.0
-	banner.scale = Vector2(1.18, 1.18) if punch else Vector2.ONE   # the result fills the screen: a small punch
+	banner.scale = Vector2(1.12, 1.12) if punch else Vector2.ONE   # the result fills the screen: a small punch
 	var t = _tw(banner)
 	t.tween_interval(delay)
 	t.set_parallel(true)
 	t.chain().tween_property(banner, "modulate:a", 1.0, 0.2)
-	t.tween_property(banner, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.tween_property(banner, "scale", Vector2.ONE, 0.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	if banner.has_method("arrive_in"):
+		banner.arrive_in(t)
 
 # The red heartbeat at the screen edges while your Nexus is low. strength from danger(); beat: pulse (full effects).
 class Danger extends Control:

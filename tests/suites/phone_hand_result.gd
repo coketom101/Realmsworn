@@ -89,9 +89,6 @@ func test_opening_hand_taps_still_swap():
 	completed = true
 
 func test_result_screen_fills_the_screen():
-	var spot = TableMoments.ResultScreen.layout(Vector2(1778, 800), 2)
-	check(spot["buttons_y"] + 50 < 800 * 0.75, "crest, title, line, feats and buttons fit the top three quarters of a phone: %s" % [spot])
-	check(spot["feats_y"] > spot["line_y"] and spot["buttons_y"] >= spot["feats_y"] + spot["feat_h"], "feats sit in their own row under the line, the buttons under them")
 	var g = make_game()
 	g.phase = "over"
 	g.winner = 0

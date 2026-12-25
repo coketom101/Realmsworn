@@ -6417,3 +6417,12 @@ Thomas said yes to "Boss choices: near the end of an adventure, pick one of two 
 - Not in: secret bosses (they stay secret and are never offered), generated roads and modes, hunts, the guided adventure, adventures made in the studio. No new art, sound or voice: every picture and boss was already in the game.
 - Neither boss is the hard one: 34 champions in ten settings, each once against the road's own boss and once against the challenger (680 runs). Power Fantasy 95.9 against 96.5% won, Balanced with maxed champions 75.7 against 75.7% (the largest gap on one road, 6 points, is within chance). Bots played eight adventures through the real pages without a problem.
 - Rules src/adventure/boss_choice.gd, page src/ui/boss_choice_ui.gd. Tests tests/suites/boss_choice.gd; screenshot scenarios boss_choice, boss_choice_map, boss_choice_far, boss_choice_details, boss_choice_duel, boss_choice_long, boss_choice_end.
+
+## A better version of the design, part 1 (2026-12-25)
+Thomas asked for an overhaul of the design in all areas, then made it clear: "I want even better in current design in every way possible". So the look stays what it is and every screen gets a better version of it, in several small parts.
+- Buttons and panels: cut corners with a fine metal rim, drawn by src/ui/plate.gd (a StyleBox; one saved mesh per size, no pictures). UITheme.button_plate, gold_plate, panel_box, plate and glass hand them out, so every page that used the theme has them.
+- The end of a battle (src/ui/result_screen.gd): your champion's painting fills the window in its region's light, with VICTORY or DEFEAT in metal letters (src/ui/gold_word.gd), who fell, the feats, four numbers that count up, and SEE THE BOARD. Two champions are shown when the run has two. The table under it is not drawn once it is covered, so the page costs a phone a third less than before (43 against 66 ms on the software renderer, four runs in turn; the battle itself is level).
+- Home: the champion you play stands in the painting with a name plate that opens their page; the loose fan of cards is gone. src/ui/champion_stage.gd is the stage the champion page, the home screen and the result share.
+- Menu pages that had only the night sky stand before one of the painted backgrounds (main.PAGE_PAINTINGS), dimmed for reading.
+- The deck pile's tracker line no longer widens a sideways phone's battle page.
+- No new art, sound or voice. Tests tests/suites/design_overhaul.gd; screenshot scenarios victory, defeat, menu.

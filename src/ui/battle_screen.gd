@@ -897,7 +897,13 @@ func _pile_line(row, col, parts, colour, label_name, what):
 	l.autowrap_mode = TextServer.AUTOWRAP_OFF
 	l.name = label_name
 	var size = l.get_theme_font_size("font_size")
-	l.text = fit_parts(parts, l.get_theme_font("font"), size, Main.PILE_TEXT_W * max(1.0, size / 11.0))   # phone letters are bigger, and so is its column
+	var room = Main.PILE_TEXT_W * max(1.0, size / 11.0)   # phone letters are bigger, and so is its column
+	if Main.UITheme.phone_battle and not Main.UITheme.upright:   # (sideways it never makes the column wider than the lines above it: six units need the table's room)
+		room = 0.0
+		for other in col.get_children():
+			if other != l:
+				room = maxf(room, other.get_theme_font("font").get_string_size(other.text, HORIZONTAL_ALIGNMENT_LEFT, -1, other.get_theme_font_size("font_size")).x)
+	l.text = fit_parts(parts, l.get_theme_font("font"), size, room)
 	row.tooltip_text += "\n%s: %s." % [what, ", ".join(PackedStringArray(parts))]
 
 # The first parts that fit `width` side by side (at least one, cut short with "..." if even that is too long).
@@ -1004,14 +1010,21 @@ func _build_overlays():
 		if Main.UITheme.upright:
 			full = ui.size if ui.is_inside_tree() and ui.size.x > 0 else Vector2(600, 1067)   # (upright: 600 wide)
 		var area = Rect2(Vector2(-ui.edge_margins[0], -ui.edge_margins[1]), full)
+		result["over"] = _result_over(result)
+		result["stats"] = Main.TableMoments.stats_of(ui.game, ui.ME)
+		result["art"] = _result_art()
+		result["under"] = ui.screen_root.get_children().filter(func(c): return c is Control and c != overlay and c.visible) + [ui.backdrop]
+		result["colour"] = Main.RegionIcon.colour(_region_of_card(hero_face(ui.ME)))
+		result["moves"] = ui.is_inside_tree() and ui.effects_level() != "off" and not Main.UITheme.reduced_motion
 		var banner = Main.TableMoments.ResultScreen.new().setup(result, area, result_actions())
 		banner.on_feat = note_feat
 		overlay.add_child(banner)
 		if ui.effects_level() != "off":
-			banner.scale = Vector2(0.92, 0.92) if ui.effects_level() == "full" else Vector2.ONE
+			banner.scale = Vector2(1.05, 1.05) if ui.effects_level() == "full" else Vector2.ONE
 			banner.modulate.a = 0.0
 			var t = banner.create_tween().set_parallel(true)
-			t.tween_property(banner, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+			banner.arrive_in(t)
+			t.tween_property(banner, "scale", Vector2.ONE, 0.5).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 			t.tween_property(banner, "modulate:a", 1.0, 0.3)
 			banner.set_meta("tween", t)   # the finishing blow (battle_juice.gd) holds it back until it has played
 		ui.result_banner = banner
@@ -2602,6 +2615,21 @@ func note_feat(text, sub = ""):
 		if f["text"] == text:
 			return
 	ui.end_feats.append({"text": text, "sub": sub})
+
+# The words over VICTORY or DEFEAT: who you fought.
+func _result_over(result) -> String:
+	var who = str(ui.battle_name).strip_edges()
+	if who == "" or result.has("fled"):
+		return who
+	return "Against " + who
+
+# The paintings on the result screen: your champion as it stood at the end, and a run's second champion.
+func _result_art() -> Array:
+	var out = [hero_art(ui.ME)]
+	var second = str(ui.run.state.get("second_champion", "")) if ui.run != null else ""
+	if ui.db.champions.has(second):
+		out.append(ui.db.art_file(str(ui.db.champions[second]["card"])))
+	return out.filter(func(f): return f != "")
 
 # The result screen's buttons, [caption, callback, primary]: the ring's action, then Back to studio / Main menu.
 func result_actions() -> Array:

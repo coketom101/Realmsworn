@@ -17,7 +17,7 @@ EXTENSIONS = (".gd", ".tscn", ".json", ".cfg", ".py", ".gdshader", ".gdshaderinc
 ENGINE_CALLBACKS = {
     "_ready", "_process", "_physics_process", "_draw", "_input", "_gui_input", "_unhandled_input",
     "_unhandled_key_input", "_shortcut_input", "_init", "_notification", "_enter_tree", "_exit_tree",
-    "_get_minimum_size", "_can_drop_data", "_drop_data", "_get_drag_data", "_to_string", "_make_custom_tooltip",
+    "_get_minimum_size", "_can_drop_data", "_drop_data", "_get_drag_data", "_to_string", "_make_custom_tooltip", "_get_draw_rect",
     "_has_point", "_get_tooltip", "_structured_text_parser", "_get", "_set", "_get_property_list", "_clips_input",
 }
 # name -> why it stays although nothing reads it

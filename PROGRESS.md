@@ -6212,3 +6212,10 @@ Thomas said yes to "a rival, a hunter, a grudge foe and an Echo can all turn up;
 - An endless run or a world keeps its chaser on every floor or chapter.
 - Monthly quests for rivals and Hunters ask for two instead of four and three, because each comes less often.
 - Tests: tests/suites/road_extras.gd.
+
+## Favourites and "Surprise me" (2026-12-25)
+Thomas said yes to four small extras; these are two of them.
+- Favourite champions: a heart on every portrait of the champion list (on PC it shows while the mouse is over the portrait) and on the champion's page. Favourites stand first in every list a champion is chosen from: the champion list (with headings of their own), the champion choice of adventures and modes, duo partners and the arrows from champion to champion. Search, filters and sorting work as before inside both parts. They travel with an exported save.
+- "Surprise me": a button beside PLAY on the home and in the world map's title bar (not upright, where the title needs the room). Three cards turn over: a champion you own, one of its three star sets and an adventure that suits its stars (Nightmares only with six stars and level 30). PICK AGAIN is free; SET OUT starts it with 50 extra gold and 25% more champion XP at the end, won or lost. The star set counts for that run only.
+- It shows once a first adventure has been started and there are at least three champions and three roads to pick from, and not while an adventure is going.
+- Rules src/progression/favourites.gd and surprise.gd (no UI), the heart src/ui/fav_heart.gd, the panel src/ui/surprise_panel.gd, main.start_surprise; the bonus is the reward profile's `surprise` {gold, xp_percent}. Tests: tests/suites/favourites_surprise.gd; screenshot scenarios favourites, surprise, surprise_home, surprise_map.

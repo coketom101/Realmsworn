@@ -291,6 +291,7 @@ func _identity(parent, id):
 	line.autowrap_mode = TextServer.AUTOWRAP_OFF
 	line.clip_text = true
 	line.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	host.favourite_heart(top, id)
 	_name = ui._add_label(parent, str(c["name"]).to_upper(), 36)
 	_name.name = "ChampionName"
 	_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

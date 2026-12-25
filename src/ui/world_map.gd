@@ -102,9 +102,11 @@ func show():
 		strip.add_child(srow)
 		_map_tabs(srow, shown)
 		# RUN CODE goes up into the title bar, beside ADVENTURES: in the strip it was cut off at the right edge
+		_surprise_button(page.get_node("TitleBar").get_child(0))
 		_run_code_button(page.get_node("TitleBar").get_child(0))
 	else:
 		_map_tabs(page.get_node("TitleBar").get_child(0), shown)
+		_surprise_button(page.get_node("TitleBar").get_child(0))
 		_run_code_button(page.get_node("TitleBar").get_child(0))
 	var area = Control.new()
 	area.name = "WorldMapArea"
@@ -214,6 +216,17 @@ func _map_tabs(bar, shown):
 		b.name = "MapTab_" + mid
 		b.custom_minimum_size = Vector2(0, 48 if UITheme.phone_pages else 38)
 		b.set_meta("chip", true)
+
+# A champion, a star set and an adventure picked for you (src/ui/surprise_panel.gd).
+func _surprise_button(bar):
+	if UITheme.upright or not menus.Surprise.ready(db(), prog()):   # (no room beside the title upright: home has it)
+		return
+	var b = ui._add_button(bar, "SURPRISE ME", ui.open_surprise)
+	b.name = "SurpriseOpen"
+	b.custom_minimum_size = Vector2(0, 48 if UITheme.phone_pages else 38)
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	b.set_meta("chip", true)
+	b.tooltip_text = menus.SURPRISE_TIP
 
 # Play a friend's shared run (src/ui/run_code_panel.gd).
 func _run_code_button(bar):

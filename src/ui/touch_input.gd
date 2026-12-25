@@ -179,6 +179,8 @@ func adapt(n):
 		n.action_mode = BaseButton.ACTION_MODE_BUTTON_RELEASE   # opens on lift, so a drag that starts on it can scroll
 	if n.mouse_filter != Control.MOUSE_FILTER_STOP:
 		return
+	if n is BaseButton and n.get_parent() is BaseButton:
+		return   # a button on a button (the heart on a portrait) keeps its press: passed on, both would be pressed
 	if (n is BaseButton or n is PanelContainer or n is Panel) and in_scroll(n):
 		n.mouse_filter = Control.MOUSE_FILTER_PASS
 

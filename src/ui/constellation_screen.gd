@@ -361,6 +361,8 @@ func prestige_portrait(w, champ_id):
 		w.is_new = host.prog().new_champions().has(champ_id)
 	if "rating" in w:   # the letter of its overall power (src/content/champion_ratings.gd)
 		w.rating = str(Host.RatingParts.rating(host, champ_id).get("tier", ""))
+	if "favourite" in w:
+		w.favourite = Host.Favourites.has(ui.profile, champ_id)
 	var tier = host.prog().prestige_tier(champ_id)
 	if tier > 0:
 		w.set_prestige(tier, host.prog().prestige_stars(champ_id), str(host.db().champions[champ_id].get("region", "")))

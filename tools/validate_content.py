@@ -1291,6 +1291,9 @@ def validate_economy_extras(economy):
         cu = eco.get("curses", {})
         errs += [f"{eid}: curses unknown field {k}" for k in cu if k not in CURSE_PAY]
         errs += [f"{eid}: curses {k} must be 0 to 1000" for k, v in cu.items() if not isinstance(v, int) or not 0 <= v <= 1000]
+        su = eco.get("surprise", {})
+        errs += [f"{eid}: surprise unknown field {k}" for k in su if k not in ("gold", "xp_percent")]
+        errs += [f"{eid}: surprise {k} must be 0 to 1000" for k, v in su.items() if not isinstance(v, int) or not 0 <= v <= 1000]
         cb = eco.get("comeback", {})
         errs += [f"{eid}: comeback unknown field {k}" for k in cb if k not in ("max_wins", "count", "rarity", "rerolls")]
         if cb.get("rarity", "common") not in RARITIES:

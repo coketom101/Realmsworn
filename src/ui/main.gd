@@ -96,6 +96,7 @@ const BattleSounds = preload("res://src/ui/battle_sounds.gd")
 const PressFeel = preload("res://src/ui/press_feel.gd")
 const SoundMap = preload("res://src/ui/sound_map.gd")
 const GirlfriendMode = preload("res://src/progression/girlfriend_mode.gd")
+const Surprise = preload("res://src/progression/surprise.gd")
 const EnemyIntent = preload("res://src/ui/enemy_intent.gd")
 const Puzzles = preload("res://src/content/puzzles.gd")
 const Cheerleader = preload("res://src/ui/cheerleader.gd")
@@ -624,6 +625,37 @@ func open_run_code(text = ""):
 	if run_code_panel == null:
 		run_code_panel = load("res://src/ui/run_code_panel.gd").new(self)
 	run_code_panel.open(text)
+
+# "Surprise me" (src/progression/surprise.gd): the panel with its three cards, and the run they start.
+var surprise_panel = null
+
+func open_surprise():
+	if surprise_panel == null:
+		surprise_panel = load("res://src/ui/surprise_panel.gd").new(self)
+	surprise_panel.open()
+
+# Sets out on a pick {champion, set, adventure} with the bonus for playing it. The star set counts for this run only.
+func start_surprise(pick) -> bool:
+	if run_in_progress_stop():
+		return false
+	var champ = pick["champion"]
+	var leg = menus.adventure_setup().leg_for_adventure(champ, pick["adventure"])
+	var chosen = profile["active_constellation"].duplicate()
+	var before = run
+	progression.set_active_constellation(champ, pick["set"])
+	if leg >= 0:
+		start_journey(champ, leg)
+	else:
+		start_adventure(pick["adventure"], champ)
+	profile["active_constellation"] = chosen
+	if run == null or run == before:   # (the message says why)
+		return false
+	profile["last_champion"] = champ
+	Surprise.mark(run.state, Surprise.pay(progression.economy()))
+	saves.save(PROFILE, profile)
+	save_run()
+	show_run()
+	return true
 
 # The code of the run that just started, kept on the run (the run panel and the end page show it).
 func _stamp_run_code():

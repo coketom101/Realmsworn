@@ -9,6 +9,8 @@ const MonsterUI = preload("res://src/ui/monster_ui.gd")
 const Battlefield = preload("res://src/engine/battlefield.gd")
 const BattlefieldView = preload("res://src/ui/battlefield_view.gd")
 const AttackPlan = preload("res://src/ui/attack_plan.gd")
+const EnemyPlans = preload("res://src/engine/enemy_plans.gd")
+const PlanUI = preload("res://src/ui/plan_ui.gd")
 const LANE_PAIR_GAP = 8   # between the two fights of one living lane
 
 var ui
@@ -127,6 +129,8 @@ func _unit_slot(parent, u, side, card_size, compact, lane = false, ground = ""):
 		w.gui_input.connect(_on_unit_input.bind(u["uid"], side, w))
 	else:
 		w.gui_input.connect(plan.on_foe_input.bind(u["uid"], w))
+	if side == EnemyPlans.HERO and EnemyPlans.open(ui.game).get("uid", -1) == u["uid"]:   # a boss's plan is after it
+		slot.add_child(PlanUI.Mark.new().setup(card_size))
 	if Main.SpotMarks.is_maker(ui.db, u["card"]):
 		w.mouse_entered.connect(link_spots.bind(side, true, u["card"]))
 		w.mouse_exited.connect(link_spots.bind(side, false, u["card"]))

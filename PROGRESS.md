@@ -6235,3 +6235,13 @@ Thomas agreed to "help for the weakest champions": the ones whose own star set r
 - Ratings are marked on a kept scale (tools/champion_ratings_scale.json, the roster as measured on 24 December), so a champion that gets better climbs and nobody else moves. Before, somebody always had to be last. `build <files> rescale` marks everybody afresh after a balance change of the whole game.
 - The letters in the game are still those of 24 December: everybody is rated again once the battle changes of 25 December are merged.
 - Tests: tests/suites/weak_champion_lifts.gd, tests/test_star_dynamic.py, tests/test_champion_ratings.py. Report docs/balance/weakest_champions_2026-12-25.md.
+
+## Enemy plans (2026-12-25)
+Thomas: "How would enemy plans work", then "Ok" to the description.
+- Every few rounds a boss or mid-boss announces a big move that lands next round. A strip beside its portrait shows the picture, "NEXT ROUND: FIRESTORM", what it does, what stops it and how far you are; a tap tells the whole plan. A unit it hunts is marked on the table.
+- Stop it and nothing happens, and the boss is Vulnerable: its Nexus takes 50% more damage until the end of the next round. Get half way and the move lands at half strength. A move never takes your last point of Nexus health.
+- 40 plans (three for each of ten groups of regions, ten for any boss; tools/enemy_plans.py), ten moves and six answers, stronger and harder to stop on harder roads. Every boss uses three, two of them from its region, dealt from the run's seed. Pictures are powers' pictures the game already had.
+- One thing at a time: a boss with a Portent, living ground or a wild monster, a giant, an Echo, the rival and the Hunter have no plans. The chip about the enemy's next power steps aside while a plan is coming and is told with it.
+- The computer player reads plans too, so the bots answer them. Setting Enemy plans (Gameplay), opens after 2 wins, an explanation card, two achievements and a weekly quest, a scene in the run's story.
+- Balance, with and without plans (bots, every ninth champion, 26 to 34 runs a road): Power Fantasy 1-, 2- and 5-star roads and Nightmare 8 unchanged, 3-star 88 -> 85%; Balanced 88 -> 91%, 85 -> 88%, Nightmare 8 85 -> 82%, hardest Nightmare 65 -> 59%. Each change is one run or two, both ways, so bosses get no extra Nexus (Plans.ANSWER 0). The bots stop about 55% of the plans; a person who stops more has it easier.
+- Rules src/engine/enemy_plans.gd, who has them src/adventure/plans.gd, look src/ui/plan_ui.gd. Tests tests/suites/enemy_plans.gd, tests/test_enemy_plans.py; screenshot scenarios boss_plan, boss_plan_half, boss_plan_mark, boss_plan_stopped; `plan` in tools/battle_fit_check.gd.

@@ -477,7 +477,7 @@ func _draw_preview(pv):
 		var y = orb.position.y - 12
 		var hero = host.hero_widgets[side] if side < host.hero_widgets.size() else null
 		if hero != null and is_instance_valid(hero) and y - hero.get_global_rect().position.y < 50.0:
-			y = hero.get_global_rect().end.y + 5
+			y = hero.get_global_rect().end.y + (-10 if side == 1 and is_instance_valid(host.plan_widget) else 5)   # (a boss's plan stands right under it)
 		_pill(Vector2(orb.position.x + 44, y) - global_position, text, COL_DIE, font, true)
 
 # The icons for one unit's outcome, top to bottom: ["skull"] or [kind, text, colour].

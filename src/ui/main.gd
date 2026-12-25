@@ -1033,11 +1033,13 @@ func start_run_battle():
 		run.state["combat"]["bonds"] = bonds_on() and run.state["combat"].get("history", []).is_empty()
 	if not run.state["combat"].has("heroics"):   # Ultimates and chains (src/engine/heroics.gd), frozen the same way
 		run.state["combat"]["heroics"] = heroics_on() and not run.state.has("guided") and run.state["combat"].get("history", []).is_empty()
+	if not run.state["combat"].has("plans"):   # a boss's plans (src/engine/enemy_plans.gd), frozen the same way
+		run.state["combat"]["plans"] = plans_on() and not run.state.has("guided") and run.state["combat"].get("history", []).is_empty()
 	if not run.state["combat"].has("last_stand"):   # a last stand (src/engine/last_stand.gd), once a run, frozen the same way
 		run.state["combat"]["last_stand"] = last_stand_on() and run.can_last_stand() and run.state["combat"].get("history", []).is_empty()
 	if not run.state["combat"].has("timing"):   # perfect timing (src/engine/timing.gd), frozen the same way
 		run.state["combat"]["timing"] = timing_on() and not run.state.has("guided") and run.state["combat"].get("history", []).is_empty()
-	for id in ["heroics", "timing"]:   # opened during a first run (src/progression/intro_features.gd): they stay
+	for id in ["heroics", "timing", "plans"]:   # opened during a first run (src/progression/intro_features.gd): they stay
 		if run.state["combat"][id]:
 			IntroFeatures.keep_open(profile, progression.intro_wins(), id)
 	# Rules version (Combat.RULES): a battle saved part-way before versioning was played under rules 1.
@@ -1630,6 +1632,13 @@ func heroics_on() -> bool:
 	if not (owns_window() if heroics_live == null else bool(heroics_live)):
 		return false
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "heroics")) and feature_open("heroics")
+
+# A boss's plans (setting "enemy_plans", src/adventure/plans.gd): the same rule, frozen per battle.
+var plans_live = null
+func plans_on() -> bool:
+	if not (owns_window() if plans_live == null else bool(plans_live)):
+		return false
+	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "enemy_plans")) and feature_open("plans")
 
 # The last stand (setting "last_stand", src/engine/last_stand.gd): once a run, the blow that would beat you gives you
 # one final round instead. Like Ultimates, on in the real game or for a test or tool that sets last_stand_live, and
@@ -3507,6 +3516,7 @@ var ult_widgets = [null, null]   # the Ultimate buttons (src/ui/ultimate_ui.gd)
 var run_road = null               # the road on the run bar (RunBar): notices slide in over it
 var battle_bar = null             # the row of buttons and chips over the table
 var hero_widgets = [null, null]   # both heroes' paintings (hero_panel.gd)
+var plan_widget = null             # the strip of a boss's plan (src/ui/plan_ui.gd), null while none is coming
 var mission_widget = null          # the mission's strip (src/ui/mission_ui.gd), null in a battle without one
 var guard_widgets = [null, null]   # a boss's guard bar (src/ui/guard_ui.gd)
 var monster_widget = null   # a wild monster's plate (src/ui/monster_ui.gd)

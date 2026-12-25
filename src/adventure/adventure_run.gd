@@ -44,6 +44,7 @@ const Monsters = preload("res://src/adventure/monsters.gd")
 const Battlefield = preload("res://src/engine/battlefield.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
 const Giants = preload("res://src/adventure/giants.gd")
+const Plans = preload("res://src/adventure/plans.gd")
 const Bounties = preload("res://src/progression/bounties.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
 const Heist = preload("res://src/adventure/heist.gd")
@@ -1180,6 +1181,7 @@ func encounter_config():
 		var dark = DayNight.harder(self, n)   # and tougher ones at night (src/adventure/day_night.gd)
 		for k in answer:
 			answer[k] = int(round((100.0 + answer[k]) * (100.0 - ease[k]) * (100.0 + dark[k]) / 10000.0)) - 100
+		answer["nexus"] = int(round((100.0 + answer["nexus"]) * (100.0 + Plans.harder(self, n)) / 100.0)) - 100   # a boss whose plans you can stop
 	if answer["nexus"] != 0:
 		nexus_pct = int(round((1.0 + nexus_pct / 100.0) * (1.0 + answer["nexus"] / 100.0) * 100.0)) - 100
 	if nexus_pct != 0:
@@ -1290,6 +1292,10 @@ func encounter_config():
 		if str(n.get("type", "")) == "boss" and not is_fight:
 			enemy["ultimate"] = Heroics.ultimate_of_enemy(db, enemy, str(n.get("name", "")), str(adv.get("region", "")))
 			enemy["guard"] = BossGuard.config(Heroics.data().get("guard", {}), not is_midboss(n), chained)   # break the boss
+	if Plans.on(self) and not is_fight:   # a boss announces its big moves (src/adventure/plans.gd)
+		var plans = Plans.config(self, n, foe)
+		if not plans.is_empty():
+			enemy["plans"] = plans
 	if bool(cmb.get("last_stand", false)):   # one final round instead of losing (src/engine/last_stand.gd)
 		player_extra["last_stand"] = Heroics.data().get("last_stand", {}).duplicate()
 	var giant = Giants.of_enemy(foe)

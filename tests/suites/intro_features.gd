@@ -54,7 +54,7 @@ func test_the_results_name_a_feature_once():
 	check(prog.apply_run(st.duplicate(true)).get("features", []) == ["oaths", "bonds", "risk", "forge"], "the third win names what it opens only")
 	st["status"] = "lost"
 	check(not prog.apply_run(st.duplicate(true)).has("features"), "one defeat opens nothing")
-	check(prog.apply_run(st.duplicate(true)).get("features", []) == ["fusion", "portents", "bounties"], "two defeats count as one win")
+	check(prog.apply_run(st.duplicate(true)).get("features", []) == ["fusion", "portents", "bounties", "boss_choice"], "two defeats count as one win")
 	prog.profile["unlock_ladder"] = "old"
 	check(prog.intro_wins() == -1, "older profiles have every feature")
 	completed = true

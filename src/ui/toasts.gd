@@ -159,6 +159,8 @@ func _spot(i) -> Vector2:
 		return Vector2(clampf(_road_middle() - w / 2.0, 12.0, size.x - w - 12.0), _road_top())
 	var x = (size.x - w) / 2.0 if UITheme.upright else size.x - w - max(14.0, m[2])
 	var y = max(10.0, m[1]) + (74.0 if not UITheme.upright else 84.0)   # under the title bar
+	if UITheme.upright and ui.screen == "menu":   # clear of the currencies and of your champion's face
+		y = size.y * 0.4
 	for k in range(i):
 		y += shown[k].size.y + GAP
 	return Vector2(x, y)

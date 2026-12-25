@@ -23,6 +23,11 @@ adb shell ls -la /sdcard/Pictures/Realmsworn | tee -a "$OUT/gallery.txt"
 adb pull /sdcard/Pictures/Realmsworn "$OUT/pictures" || true
 grep "PICTURE_CHECK" "$OUT/logcat.txt"
 cat "$OUT/gallery.txt"
+# what stands on the share sheet, in words: its title or text, a preview of the picture, apps to send it with
+adb shell uiautomator dump /sdcard/sheet.xml > /dev/null
+adb pull /sdcard/sheet.xml "$OUT/sheet.xml" > /dev/null
+echo "On the sheet:"
+grep -oE '(text|resource-id|content-desc)="[^"]+"' "$OUT/sheet.xml" | sort | uniq -c | sort -rn | head -60
 grep -iE "ResumedActivity" "$OUT/activities.txt" | head -5
 bad=0
 for want in "save ok=true" "again ok=true" "share ok=true"; do

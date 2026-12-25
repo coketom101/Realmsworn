@@ -57,7 +57,7 @@ relics 320, items and powers 256 at quality 55, whole-screen paintings 960-2048 
 pack images become lossy with a 640 px limit), which needs Pillow (`pip install pillow`). The widths follow how big the
 game draws each kind on a 1080p phone (`tools/phone_art_sizes.gd` lists pictures drawn bigger than their file). They make
 a phone art pack of about 291 MB (Thomas chose sharp pictures over a small download, 2026-12-23; it was 91 MB in 3.0);
-the build prints a warning when the pack passes ART_PACK_WARN_MB (330). The game finds imported pictures with ResourceLoader
+the build prints a warning when the pack passes ART_PACK_WARN_MB (420). The game finds imported pictures with ResourceLoader
 (ArtFolder.is_imported). 0.31 packed them as plain "keep" files instead and a real phone showed no art at all. Pass `--full-art` to
 stage_project.py to keep the full pictures.
 

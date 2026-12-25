@@ -10,6 +10,7 @@ const Main = preload("res://src/ui/main.gd")
 const Banter = preload("res://src/content/banter.gd")
 const BossLines = preload("res://src/content/boss_lines.gd")
 const BountyUI = preload("res://src/ui/bounty_ui.gd")
+const Faces = preload("res://src/ui/drama/faces.gd")
 const Echoes = preload("res://src/adventure/echoes.gd")
 const Grudges = preload("res://src/adventure/grudges.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
@@ -104,7 +105,7 @@ func _boss_speaks(m, now):
 	if m == "intro" and _boss_and_you(line, own, now):
 		return
 	if line != "":
-		ui.boss_bubble = _bubble(line, ui.battle_boss, screen.hero_art(ui.FOE), now)
+		ui.boss_bubble = _bubble(line, ui.battle_boss, _boss_face({"win": "happy", "defeat": "hurt"}.get(m, "")), now)
 
 # A grudge foe's line for the moment: it remembers the champion and the power it took ("" at other stops).
 func _grudge_line(moment) -> String:
@@ -256,7 +257,7 @@ func _hero_speech(now):
 		if line != "":
 			if int(ui.boss_bubble.get("from", 0)) > now:
 				ui.boss_bubble = {}   # an answer still to come: the talk was cut short
-			ui.hero_bubble = _bubble(line, str(info.get("name", "")), ui.db.art_file(card), now)
+			ui.hero_bubble = _bubble(line, str(info.get("name", "")), Faces.files(ui.db.base_of(card)).get("happy", ui.db.art_file(card)), now)
 
 # ---------- taunts ----------
 # A boss crows about what has just happened on the table: each kind once a battle, one a round, never over other talk.
@@ -272,7 +273,12 @@ func _taunt(now):
 		return
 	ui.boss_said[about["moment"]] = true
 	_taunt_round = ui.game.round_num
-	ui.boss_bubble = _bubble(line, ui.battle_boss, screen.hero_art(ui.FOE), now + TAUNT_WAIT)
+	ui.boss_bubble = _bubble(line, ui.battle_boss, _boss_face("worried" if about["moment"] == "guard" else "happy"), now + TAUNT_WAIT)
+
+# The foe's painted face for what it says (src/ui/drama/faces.gd), else its painting.
+func _boss_face(mood: String) -> String:
+	var art = screen.hero_art(ui.FOE)
+	return Faces.files(screen.hero_face(ui.FOE)).get(mood, art) if art == ui.db.art_file(screen.hero_face(ui.FOE)) else art
 
 func _taunt_about() -> Dictionary:
 	if _fresh.any(func(e): return e.get("t", "") == "guard_break" and int(e.get("p", -1)) == ui.FOE):

@@ -5910,6 +5910,15 @@ level-up counter, keyword and token stays and nothing is taken away (each form o
 - Films: tools/drama_showcase.gd acts land:<region>, turn, ult, partners, hurt, any legendary card id, foe:<card id> (the enemy plays it). Tests: tests/suites/game_drama2.gd.
 - Not tried on a real phone: how strong the weather and the camera feel there, and the sounds on phone speakers.
 
+## Champions that react (2026-12-25)
+Thomas (from the list of game feel ideas): portraits that cheer, wince or look worried as the battle changes, with painted faces; he chose a face for every look, level-ups too.
+- Every champion card (918: the card you play and everything it levels into) has three painted faces, happy, hurt and worried: art/faces/<card>_<mood>.webp, 320x440, 79 MB in all. The two hero panels of a battle turn to them: a wince when the Nexus is hit, a grin for a good hit or a level-up, relief, dread when the other side levels up, uses its Ultimate or brings out a colossus, and a face that stays for as long as the battle is nearly won or nearly lost.
+- The portraits breathe, tremble when worried and glow when winning; on phones the face stands beside the Nexus gem instead of under it. Bosses and your champion wear the face that fits in their speech bubbles.
+- Follows Settings > Display "Battle drama" (full, light, off = the old still portrait). A champion made in the studio has no faces and keeps its picture.
+- Code: src/ui/drama/faces.gd (which face, how long), portraits.gd (the reactions), src/ui/hero_panel.gd (drawing). A hero panel costs about 0.5 ms a draw on the build machine, at most 30 draws a second while worried.
+- Pictures: tools/art/champion_faces.py, one OpenAI edit of the champion's own painting per look with all three faces side by side ($39.50 for 942 sheets, 24 of them painted again because the sheet showed the rider and not the dragon: the WHO table names who to paint). Every face was looked at beside its card. Sheets: /mnt/project-files/art/faces/sheets.
+- Tests: tests/suites/champion_faces.gd, tests/test_champion_faces.py; screenshot scenarios hero_faces, hero_faces_danger.
+
 ## The Encroaching Dark (2026-12-22, Thomas: "ya i go with encroaching dark as well")
 - A slow campaign on the painted world map. After 5 adventures won the Dark wakes and takes two places; every third run it
   takes one more (at most 6), creeping to a place near those it holds. The first two lands (Iron Dominion, Thornwild) are

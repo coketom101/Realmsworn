@@ -1081,6 +1081,13 @@ func screenshot_setup(scenario):
 		"combat":
 			ui.start_game("base:enc_hours", 21)
 			ui._on_confirm_mulligan()
+		"hero_faces", "hero_faces_danger":   # the champions' painted faces (src/ui/drama/faces.gd): nearly won, nearly beaten
+			ui.start_config({"name": "Koharu", "player": {"deck": "base:starter_kael"}, "enemy": {"deck": "beyond:starter_koharu"}}, 21)
+			for p in range(2):
+				ui.game.apply({"type": "mulligan", "player": p, "indices": []})
+				ui.game.players[p]["nexus"] = 4 if (p == ui.FOE) == (scenario == "hero_faces") else 20
+			ui.fx_before = {}
+			ui._refresh()
 		"heroics", "heroics_ready", "heroics_armed", "heroics_foe_card", "heroics_boss", "guard", "guard_last", "guard_broken":   # Ultimates and chains on a table with units on both sides
 			ui.heroics_live = true
 			var hc = {"name": "The Ashen Judge", "player": {"deck": "base:starter_veyra"}, "enemy": {"deck": "base:starter_orla", "personality": "control"}}

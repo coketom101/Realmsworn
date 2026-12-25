@@ -108,7 +108,9 @@ func _hero(box, side, height, wide = Main.LEFT_W) -> Control:
 	h.name = "Hero%d" % side
 	var pl = ui.game.players[side]
 	h.wear = Main.BattleFx.Portraits.wear_of(pl["nexus"], pl.get("max_nexus", pl["nexus"]))
-	Main.BattleFx.Portraits.rest(h, ui.game.phase == "over" and ui.game.winner >= 0, ui.game.winner == side)
+	var over = ui.game.phase == "over" and ui.game.winner >= 0
+	Main.BattleFx.Portraits.rest(h, over, ui.game.winner == side)
+	_hero_face(h, side, over)
 	h.custom_minimum_size = Vector2(wide, height)
 	box.add_child(h)
 	_side_plate(h, side)
@@ -127,6 +129,18 @@ func _hero(box, side, height, wide = Main.LEFT_W) -> Control:
 	SmallLandsUI.badges(ui, h, side)
 	ui.hero_widgets[side] = h
 	return h
+
+# The painted faces a hero can make (src/ui/drama/faces.gd), and the one it wears now. A painting of its own (a giant, a
+# bounty's monster) has none.
+func _hero_face(h, side, over):
+	var Faces = Main.BattleFx.Portraits.Faces
+	var card = hero_face(side)
+	var wear = range(2).map(func(s): return Main.BattleFx.Portraits.wear_of(ui.game.players[s]["nexus"], ui.game.players[s].get("max_nexus", ui.game.players[s]["nexus"])))
+	h.wear_faces(Faces.files(card) if h.art_file == ui.db.art_file(card) else {}, Faces.calm(wear[side], wear[1 - side]) if not over else "happy" if ui.game.winner == side else "hurt")
+	if over:
+		h.set_process(false)
+	else:
+		h.tree_entered.connect(func(): Faces.carry_on(h, side), CONNECT_ONE_SHOT)
 
 # The grudge of the foe in this battle (src/adventure/grudges.gd), {} at every other stop.
 func _grudge() -> Dictionary:

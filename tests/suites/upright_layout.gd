@@ -63,10 +63,11 @@ func test_the_upright_battle_board():
 	ui._refresh()
 	# with no fight on, the lanes fold: the hand cards grow and the back rows take part of the height (UI pass 11)
 	var t = ui.UPRIGHT_TABLE
-	var hand_gain = ui.PHONE_HAND_CARD.y * (ui.UPRIGHT_FOLD_HAND - 1.0)
-	check(ui.lanes_folded and ui.BACK_H > t["back"] and ui.LANE_H < t["lane"] and ui.LANE_H >= ui.PHONE_FOLDED_LANE, "the upright table's bands fold: %d / %d" % [ui.BACK_H, ui.LANE_H])
-	check(abs(2.0 * (ui.BACK_H + ui.LANE_H) + hand_gain - 2.0 * (t["back"] + t["lane"])) <= 2.0, "and the page keeps its height")
-	check(ui._board_part().phone_hand_card() == (ui.PHONE_HAND_CARD * ui.UPRIGHT_FOLD_HAND).round(), "the hand cards grow")
+	var b = ui.BANDS
+	var hand_gain = ui.PHONE_HAND_CARD.y * (ui.hand_scale - 1.0)
+	check(ui.lanes_folded and b["my_back"] > t["back"] and b["my_lane"] < t["lane"], "the upright table's bands fold: %s" % [b])
+	check(abs(ui.ENEMY_HAND_H + b["foe_back"] + b["foe_lane"] + b["my_lane"] + b["my_back"] + hand_gain - t["enemy_hand"] - 2.0 * (t["back"] + t["lane"])) <= 2.0, "and the page keeps its height")
+	check(ui.hand_scale > 1.0 and ui._board_part().phone_hand_card().x > ui.PHONE_HAND_CARD.x, "the hand cards grow")
 	for n in ["UprightFoe", "UprightTable", "UprightMine"]:
 		check(_last(ui, n) != null, "the upright board has " + n)
 	var mine = _last(ui, "UprightMine")
@@ -75,7 +76,7 @@ func test_the_upright_battle_board():
 	check(ui._hand_lift() == ui.UPRIGHT_HAND_LIFT, "a lifted hand card stays inside the hand strip")
 	UITheme.upright = false
 	ui._refresh()
-	check(_last(ui, "UprightMine") == null and ui.BACK_H == ui.PHONE_TABLE["back"], "sideways again: the phone board as before")
+	check(_last(ui, "UprightMine") == null and ui.BANDS["my_back"] < b["my_back"], "sideways again: the phone board as before")
 	_reset(ui)
 	ui.free()
 	completed = true

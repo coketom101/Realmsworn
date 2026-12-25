@@ -6257,3 +6257,12 @@ Thomas: yes to "clear warnings: show when the enemy could defeat you next turn, 
 - Off in lessons, puzzles, replays and battles between two people.
 - Checked over 56 bot battles of base starting decks: each of the 21 battles lost to an attack had shown the ribbon at the last decision, and all 14 winning attacks won when the enemy could not answer with a card. Red shows in about 1 round in 10, amber in 1 in 5. The sums take about 4 ms a move (one in twenty over 10 to 30), done after the redraw.
 - Rules src/ui/lethal_watch.gd, screen src/ui/lethal_ui.gd; tests tests/suites/lethal_watch.gd; screenshot scenarios lethal_sure, lethal_block, lethal_win, lethal_line, lethal_pull, lethal_boss, lethal_plan, lethal_plan_win, lethal_defend.
+
+## Bigger cards and one badge per unit on phones (2026-12-25)
+Thomas agreed to seven ideas for clearer battles; these are "bigger cards on phones: more space for your units and hand, with less around the edges" and "group small icons on a unit into one badge you can tap to read".
+- The phone boards give their height to what is on them (src/ui/phone_table.gd, pure sums). With no fight on, the empty lanes fold to strips and the units and hand cards grow; when units line up, the row they left folds and the lanes grow. Sideways on a 20:9 phone units are about 150 x 110 (were 126 x 92), attackers about 230 x 142 (were 156 x 96), hand cards 135 wide (were 120); upright, units use their whole width and are nearly twice as tall. The PC table is unchanged.
+- On phones a unit wears one round badge (src/ui/effect_badge.gd) in place of the strip of icons: the thing that matters most, "+2" for the rest, a red rim when something on it is bad for it. A tap opens a list of all of it with names and rules words; the next tap closes it. It works while the enemy thinks and is never a move.
+- The badge compares a unit with what its card comes into play with, not with the printed numbers: the enemy strength setting made every enemy look weakened.
+- A swipe up in your empty lane takes all units along as well as one from your row, which units now fill on an upright phone.
+- Checked with real touches: tools/touch_check.gd -- <out dir> phone (badge taps), tools/drag_check.gd, tools/battle_fit_check.gd in all four phone shapes (0 failures); redraw time and memory are level with before. Not seen on a real phone.
+- Tests: tests/suites/phone_table.gd, effect_badge.gd. Shots: phone_crowd, phone_quiet, phone_effects.

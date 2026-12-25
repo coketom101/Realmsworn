@@ -238,8 +238,12 @@ func _process(_delta):
 			ui._refresh()
 		16:   # everyone at once: the empty table beside the units, swiped up (src/ui/attack_plan.gd)
 			var r = ui.board_rows[ui.ME].get_parent().get_global_rect()
-			var from = Vector2(r.position.x + 12, r.end.y - 8 if ui.UITheme.upright else r.get_center().y)   # (upright the units fill the row's width, not its height)
-			drag(from, Vector2(r.position.x + 60, _lane_point().y), 8, "_all")
+			var from = Vector2(r.position.x + 12, r.get_center().y)
+			var to = Vector2(r.position.x + 60, _lane_point().y)
+			if ui.UITheme.upright:   # there the units fill their row: the swipe starts in the empty lane over it
+				from = Vector2(r.position.x + 40, _lane_point().y + 14)
+				to = from - Vector2(0, 44)
+			drag(from, to, 8, "_all")
 		17:
 			check(ui.attack_group.size() == 4, "%s: a drag of the empty table sends all four units in (%d)" % [mode, ui.attack_group.size()])
 			var r = ui.lane_rows[ui.ME].get_parent().get_global_rect()

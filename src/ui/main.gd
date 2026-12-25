@@ -3755,10 +3755,13 @@ const PC_TABLE = {"enemy_hand": 30, "back": 141, "lane": 147, "gap": 6, "sep": 4
 # the redraw 1-2 ms)
 const PHONE_TABLE = {"enemy_hand": 18, "back": 106, "lane": 104, "gap": 3, "sep": 0,
 		"board_card": Vector2(126, 92), "lane_card": Vector2(156, 96)}
-# Sideways phone board (UI pass 9): while no fight is on, the two lanes fold to this height and the hand strip below
-# gets what they give up, so the resting hand shows its cards instead of a strip of names (battle_screen._fold_lanes)
-const PHONE_FOLDED_LANE = 52
+# The phone boards give their height to what is on them (phone_table.gd): with no fight on the empty lanes fold and the
+# hand and back rows grow, in a fight an empty back row folds for the lanes.
+const PhoneTable = preload("res://src/ui/phone_table.gd")
 var lanes_folded = false
+var BANDS = {}        # each band's height: foe_back, foe_lane, my_lane, my_back (main._table_dims)
+var hand_scale = 1.0  # how much the phone's resting hand cards have grown
+var hand_strip = 62.0   # the sideways phone's hand strip now
 const PHONE_RING = 112.0     # the phone board's round button (132 on the PC table)
 const PHONE_PROMPT_H = 58    # ...and three prompt lines under it instead of four
 
@@ -4255,8 +4258,6 @@ var _peek_serial = 0
 # How much taller the top and bottom margins are than the Automatic edge space gives (Settings > Display "Screen
 # edge space" Medium or Large, or a phone's own safe area): the battle page takes it out of the hand strip.
 const HAND_STRIP_MIN = 40
-const UPRIGHT_FOLD_HAND = 1.3   # upright: the hand card grows this much while the lanes are folded
-const UPRIGHT_FOLD_BACK = 36.0   # ...and each back row grows by at most this
 const PHONE_HAND_CARD = Vector2(120, 168)       # the phone board's hand (on the 600 canvas: 160x224 on the PC scale)
 const PHONE_MULLIGAN_CARD = Vector2(140, 196)
 const PHONE_HAND_STRIP = 62

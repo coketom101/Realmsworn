@@ -39,6 +39,7 @@ const Missions = preload("res://src/adventure/missions.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
 const RelicForge = preload("res://src/progression/relic_forge.gd")
 const LivingGround = preload("res://src/adventure/living_ground.gd")
+const Spotlight = preload("res://src/adventure/spotlight.gd")
 const Monsters = preload("res://src/adventure/monsters.gd")
 const Battlefield = preload("res://src/engine/battlefield.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
@@ -436,6 +437,14 @@ func set_wild_monsters(on):
 		state["wild_monsters"] = true
 	else:
 		state.erase("wild_monsters")
+
+# One extra per battle (src/adventure/spotlight.gd): main turns it on for every new run after start(). `chains`: the
+# setting "Ultimates and Chains" is on.
+func set_spotlight(on, chains = true):
+	if on and not state.has("guided"):
+		state["spotlight"] = {"chains": chains}
+	else:
+		state.erase("spotlight")
 
 # Gilded cards and golden foes (src/adventure/gilded.gd): main turns them on from the "gilded" setting after start().
 func set_gilded(on):
@@ -1267,18 +1276,20 @@ func encounter_config():
 	var rules_now = int(cmb.get("rules", 1 if not cmb.get("history", []).is_empty() else CombatRules.RULES))
 	var player_extra = {}
 	# Ultimates and chains (src/engine/heroics.gd): only in a battle that froze them on (main.start_run_battle, setting
-	# "heroics"). You have both; every enemy chains its cards, and bosses have an Ultimate of their own.
+	# "heroics"). You have both; the enemy chains its cards where you can, and bosses have an Ultimate of their own.
 	if bool(cmb.get("heroics", false)):
-		player_extra = {"ultimate": my_ultimate(),
-			"chains": Heroics.chains()}
-		enemy["chains"] = Heroics.chains()
+		player_extra = {"ultimate": my_ultimate()}
+		var chained = Spotlight.chains(self, n, is_fight)   # (one extra per battle, src/adventure/spotlight.gd)
+		if chained:
+			player_extra["chains"] = Heroics.chains()
+			enemy["chains"] = Heroics.chains()
 		if n.get("rival", false):   # a champion like you: their own Ultimate, but no boss guard
 			enemy["ultimate"] = Heroics.ultimate_for(db.champions.get(str(state["rival"]["champion"]), {}))
 		if n.has("echo") and not is_fight:   # so has an Echo of your winning deck (src/adventure/echoes.gd)
 			enemy["ultimate"] = Heroics.ultimate_for(db.champions.get(str(n["echo"]["champion"]), {}))
 		if str(n.get("type", "")) == "boss" and not is_fight:
 			enemy["ultimate"] = Heroics.ultimate_of_enemy(db, enemy, str(n.get("name", "")), str(adv.get("region", "")))
-			enemy["guard"] = BossGuard.config(Heroics.data().get("guard", {}), not is_midboss(n))   # break the boss
+			enemy["guard"] = BossGuard.config(Heroics.data().get("guard", {}), not is_midboss(n), chained)   # break the boss
 	if bool(cmb.get("last_stand", false)):   # one final round instead of losing (src/engine/last_stand.gd)
 		player_extra["last_stand"] = Heroics.data().get("last_stand", {}).duplicate()
 	var giant = Giants.of_enemy(foe)

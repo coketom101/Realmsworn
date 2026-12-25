@@ -13,6 +13,7 @@ const BountyUI = preload("res://src/ui/bounty_ui.gd")
 const Echoes = preload("res://src/adventure/echoes.gd")
 const Grudges = preload("res://src/adventure/grudges.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
+const Spotlight = preload("res://src/adventure/spotlight.gd")
 
 const BIG_HIT = 0.2       # of your whole Nexus, lost at one go: the boss crows about it
 const TAUNT_WAIT = 1200   # msec: a taunt comes once the blow it is about has landed on the screen
@@ -56,8 +57,15 @@ func _after_intro():
 	if ui.screen == "combat" and ui.game != null and boss_moment() == "intro" and not ui.boss_said.has("intro"):
 		ui._refresh.call_deferred()
 
+# On a road with one extra per battle (src/adventure/spotlight.gd) people speak only where nothing else is going on.
+func _talks_here() -> bool:
+	if ui.run == null or not Spotlight.on(ui.run):
+		return true
+	var fight = ui.run.state.get("fight")
+	return Spotlight.talks(ui.run, ui.run.current_node(), typeof(fight) == TYPE_DICTIONARY and fight.has("enemy"))
+
 func _quiet() -> bool:
-	return ui.watching or ui.profile == null or not bool(Main.SettingsModel.value(ui.profile.get("settings", {}), "speech_bubbles"))
+	return not _talks_here() or ui.watching or ui.profile == null or not bool(Main.SettingsModel.value(ui.profile.get("settings", {}), "speech_bubbles"))
 
 # The moment the boss speaks for now ("" none): the latest of intro, phase and the result.
 func boss_moment() -> String:

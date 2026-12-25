@@ -8,9 +8,11 @@ extends RefCounted
 # real game or main.ground_live), so tests, tools and sims stay as they were unless they ask (simulate_adventure.gd
 # `ground`). Never in guided runs, event fights, against giant bosses, at the bosses of 1- and 2-star roads or in
 # adventures with "battlefields": false; a stop can name its own with enemy "battlefield" (a battlefield id, or "none").
+# On a road with one extra per battle (src/adventure/spotlight.gd) every battle of its own stretch has one, no other does.
 const Rng = preload("res://src/engine/rng.gd")
 const Battlefield = preload("res://src/engine/battlefield.gd")
 const Portents = preload("res://src/adventure/portents.gd")
+const Spotlight = preload("res://src/adventure/spotlight.gd")
 const RunPressure = preload("res://src/adventure/run_pressure.gd")
 static var CHANCE = 38     # percent of the battle stops without a portent (about a quarter of all with portents on)
 const REGION_SHARE = 65    # percent of those that take one of the road's own region when it has any
@@ -51,7 +53,8 @@ static func for_stop(run, n) -> String:
 	var key = "ground|%d|%d|%s|%s" % [int(state.get("seed", 0)), int(state.get("floor", 1)), str(state.get("adventure", "")), str(n.get("id", ""))]
 	var roll = Rng.new(key.md5_text().substr(0, 7).hex_to_int() | 1)
 	roll.next_int(7)
-	if roll.next_int(100) >= CHANCE:
+	var lucky = roll.next_int(100) < CHANCE
+	if not (Spotlight.has(run, n, Spotlight.GROUND) if Spotlight.on(run) else lucky):
 		return ""
 	var region = Portents.region_of(adv)
 	var local = Battlefield.all().filter(func(b): return b["regions"].has(region))

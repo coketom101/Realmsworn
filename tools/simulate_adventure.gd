@@ -42,6 +42,7 @@ extends SceneTree
 # "monsters" turns wild monsters on (the game's default setting; src/adventure/monsters.gd). monsters_chance=100 puts one in
 # every battle and elite that has no other special rule. Prints "monster <id> met N won W player P
 # enemy E": battles, battles won, slain by you, slain by the enemy.
+# "spotlight" gives every battle one extra at most, as the game does (src/adventure/spotlight.gd).
 # "portents" turns Portents on (the game's default setting; src/adventure/portents.gd).
 # "missions" turns battles with a mission on (the game's default setting; src/adventure/missions.gd); missions=hold|
 # escort|ritual|gate|mix gives every normal and elite battle one (mix = by stop). With either, each of those battles
@@ -155,13 +156,13 @@ func _taps(g, args) -> Array:
 		return 2 if roll < odds[0] else 1 if roll < odds[0] + odds[1] else 0)
 
 # What "live" stands for (the grudge foe is added per run, _add_grudge).
-const LIVE = ["heroics", "portents", "rival", "hunter", "stories", "gilded", "ground", "bonds", "giants", "recruit", "fuse", "timing", "laststand", "missions", "night", "monsters", "echo"]
+const LIVE = ["heroics", "portents", "rival", "hunter", "stories", "gilded", "ground", "bonds", "giants", "recruit", "fuse", "timing", "laststand", "missions", "night", "monsters", "echo", "spotlight"]
 
 func _initialize():
 	var args = OS.get_cmdline_user_args()
 	if args.has("live"):
 		for f in LIVE:
-			if not args.has(f):
+			if not args.has(f) and not args.has("no_" + f):   # "live no_portents": everything but Portents
 				args.append(f)
 	var runs = int(args[0]) if args.size() > 0 else 20
 	var db = CardDB.new()
@@ -448,6 +449,8 @@ func _initialize():
 				if a.begins_with("missions="):
 					run.set_missions(true)
 					_give_missions(run, a.substr(9))
+			if args.has("spotlight"):
+				run.set_spotlight(true)   # one extra per battle (src/adventure/spotlight.gd)
 			if args.has("gilded"):
 				run.set_gilded(true)   # gilded cards and golden foes (src/adventure/gilded.gd)
 			var came = _deal_extras(run, args)

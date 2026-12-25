@@ -7,13 +7,15 @@ extends RefCounted
 # brings, "guard": {"pips", "hit_percent", "hit_min", "ultimate", "more"}, so a saved battle keeps its numbers.
 # players[p].guard = {"max", "left", "hit", "ultimate", "more", "breaks", "broken_round"}; not there without a guard.
 
-static func config(numbers: Dictionary, final_boss: bool) -> Dictionary:
+# `chained`: the other side can chain cards. Without that way to wear it down the guard is shorter ("alone").
+static func config(numbers: Dictionary, final_boss: bool, chained := true) -> Dictionary:
 	if numbers.is_empty():
 		return {}
 	var out = numbers.duplicate()
-	out["pips"] = int(numbers.get("boss" if final_boss else "midboss", 0))
+	out["pips"] = int((numbers if chained else numbers.get("alone", numbers)).get("boss" if final_boss else "midboss", 0))
 	out.erase("boss")
 	out.erase("midboss")
+	out.erase("alone")
 	return out if out["pips"] > 0 else {}
 
 static func setup(pl: Dictionary, side: Dictionary):

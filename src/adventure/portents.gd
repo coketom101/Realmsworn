@@ -8,8 +8,10 @@ extends RefCounted
 # A run gets them only when it started with state["portents"] (main.start_adventure, setting "portents", the real
 # game or main.portents_live), so tests, tools and sims stay as they were unless they ask (simulate_adventure.gd
 # `portents`). Never in guided runs, event fights or adventures with "portents": false; a stop can name its own
-# with enemy "portent" (a power id, or "none").
+# with enemy "portent" (a power id, or "none"). On a road with one extra per battle (src/adventure/spotlight.gd) every
+# battle of the Portents' own stretch has one and no other does.
 const Rng = preload("res://src/engine/rng.gd")
+const Spotlight = preload("res://src/adventure/spotlight.gd")
 const CHANCE = 34          # percent of battle stops that roll a portent
 const REGION_SHARE = 60    # percent of those that take a regional portent when the road's region has any
 const NONE = "none"
@@ -79,7 +81,8 @@ static func for_stop(run, n) -> String:
 	var key = "portent|%d|%d|%s|%s" % [int(state.get("seed", 0)), int(state.get("floor", 1)), str(state.get("adventure", "")), str(n.get("id", ""))]
 	var roll = Rng.new(key.md5_text().substr(0, 7).hex_to_int() | 1)
 	roll.next_int(7)
-	if roll.next_int(100) >= CHANCE:
+	var lucky = roll.next_int(100) < CHANCE
+	if not (Spotlight.has(run, n, Spotlight.PORTENT) if Spotlight.on(run) else lucky):
 		return ""
 	var all = pools(db)
 	var local = all.get(region_of(adv), [])

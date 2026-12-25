@@ -21,9 +21,9 @@ const EVENT_CARD = ["on_kill", "on_death", "spell_cast", "card_drawn", "card_dis
 	"card_tumbles", "card_rewritten", "beast_bursts", "card_shuffled_in", "nexus_strikes_unit"]
 # Targets that a "When an ally ..." trigger most likely meant as "that unit".
 const GROUP_TARGETS = ["ally_champions", "all_allies", "other_allies", "strongest_ally", "weakest_ally", "random_ally",
-	"strongest_other_ally", "weakest_other_ally", "all_equipped_allies", "attacking_allies", "summoned"]
+	"strongest_other_ally", "weakest_other_ally", "all_equipped_allies", "attacking_allies", "summoned", "reached"]
 const UNIT_CONDITIONS = ["event_unit_is_champion", "event_unit_has_keyword", "event_is_other", "event_unit_survives",
-	"event_unit_is_ally", "event_unit_has_stacks"]
+	"event_unit_is_ally", "event_unit_has_stacks", "event_unit_subtype"]
 const CARD_CONDITIONS = ["event_card_is", "event_card_type", "event_card_subtype", "event_card_is_champion"]
 
 static func has_unit(trigger) -> bool:

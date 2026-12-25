@@ -466,7 +466,7 @@ func _bought_stars(champ):
 	var const_id = prog.active_constellation(champ)
 	if const_id == "" or not db.constellations.has(const_id):
 		return 0
-	var owned = profile.get("constellations", {}).get(const_id, [])
+	var owned = prog.lit_nodes(const_id)
 	var best = 0
 	for n in db.constellations[const_id].get("nodes", []):
 		if n.get("kind", "") == "star" and owned.has(n["id"]):

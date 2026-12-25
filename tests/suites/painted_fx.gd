@@ -33,19 +33,19 @@ func test_layers_are_stable_and_follow_quality():
 	completed = true
 
 func test_painted_elements_have_prompts_and_fit():
-	# a painted element is a small webp next to its stand-in; sheets keep their grid
+	# a painted element is a small webp next to its stand-in; sheets keep their grid (7 MB of them are the star sets')
 	var dir = DirAccess.open("res://assets/vfx/elements")
 	var total = 0
 	if dir != null:
 		for f in dir.get_files():
 			if f.ends_with(".webp"):
 				var id = f.get_basename()
-				var generated = id.begins_with("lvl_") or id.begins_with("kwp_") or id.begins_with("fxp_") or id.begins_with("spotp_")
+				var generated = id.begins_with("lvl_") or id.begins_with("kwp_") or id.begins_with("fxp_") or id.begins_with("spotp_") or id.begins_with("set_")
 				check(generated or Painted.library()["elements"].has(id), "%s is listed in vfx.json" % id)
 				total += FileAccess.get_file_as_bytes("res://assets/vfx/elements/" + f).size()
 				var imp = FileAccess.get_file_as_string("res://assets/vfx/elements/" + f + ".import")
 				check(imp.contains("compress/mode=1"), "%s is imported lossy (small in the APK)" % id)
-	check(total < 16 * 1024 * 1024, "painted elements stay small for the phone build (%d KB)" % (total / 1024))
+	check(total < 24 * 1024 * 1024, "painted elements stay small for the phone build (%d KB)" % (total / 1024))
 	completed = true
 
 func test_play_outside_the_tree_is_a_no_op():

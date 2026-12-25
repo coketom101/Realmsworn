@@ -1,0 +1,242 @@
+@beyond:champ_sev
+! infect (.+) => give $1 Virus; add 1 infection
+= infection: infections
+= infections: infections
+>2 Delete Key | discard | He read your diary. Now nobody can.
+Corrupted Backup: Round Start: Your opponent discards their top 2 cards. Infect the weakest enemy.
+Noodles at Four A.M.: Round End: Heal your Nexus 2. When an enemy dies, draw 1 (once a round).
+Bad Sectors: When an enemy with Virus dies, your opponent discards 1 at random and deal 1 to the enemy Nexus.
+Wiped Clean: Every 5 infections, your opponent discards their top 4 cards and deal 2 to all enemies.
+Leaked Memos: When you summon a Netrunner, your opponent discards their top card and grant it +1|+1.
+Nothing Left to Load: Round Start: Your opponent discards 1 at random and infect all enemies. When your opponent discards a card, deal 2 to the enemy Nexus.
++ Format Drive | spell 3 slow | Your opponent discards 1 at random and your opponent discards their top 3 cards. | a hand pressing a huge glowing red delete key as city lights go dark behind
+~ a red delete key and vanishing blocks of light
+>3 Living Code | swarm | It copied itself once to see if it could. It could.
+Hello, World: Round Start: Recruit 1 costing 2 or less and grant it +1|+0. When an enemy with Virus dies, grant a random ally +1|+1.
+Idle Cycles: Round End: Heal your Nexus 1 for each ally (up to 5).
+It Has Your Voice: When you summon an ally, grant it +0|+1 and infect a random enemy.
+Self-Replicating: Every 6 infections, recruit 2 costing 2 or less.
+Forked Process: When you summon a Netrunner, grant all allies +1|+0 this round and it Elusive this round.
+The City Is Running It: Round Start: Recruit 1 costing 2 or less and infect all enemies. When an enemy with Virus dies, grant all allies +1|+1 this round.
++ Worm Colony | unit 4 3|4 [Payload] | When summoned: Recruit 1 costing 2 or less. | a mass of glowing green digital worms forming a grinning face across city billboards
+~ glowing green code worms spreading
+
+@beyond:champ_ommu
+= waking: wakes
+= wakings: wakes
+>2 The Restless Hills | assault | He slept for nine thousand years. He would like his morning run.
+First Stretch: Round Start: Recruit 1 costing 3 or less. When an ally attacks, grant it +2|+0.
+Drinking a Lake: Round End: Heal all allies 2 and your Nexus 1.
+Downhill Momentum: When you summon an ally with Dormant, grant it Overwhelm and deal 1 to all enemies.
+Range on the March: Every 3 wakings, Rally and grant all allies +1|+1.
+Titans Without Slippers: When a Titan attacks, grant it Overwhelm this round and deal 1 to the enemy Nexus.
+The Map Is Wrong Now: Round Start: Grant all allies +2|+2 and Overwhelm. When an ally strikes the enemy Nexus, deal 2 to all enemies.
++ Hill on the Move | unit 6 6|6 [Dormant, Overwhelm] | Attack: Grant your other allies +1|+1. | a grassy hill with trees and a tiny shepherd's hut standing up on two stone legs and striding away
+~ a grassy hill tearing loose from the ground
+>3 The Dreaming Mountain | healing | The snow is his blanket. The avalanche is him turning the pillow.
+Lichen and Quiet: Round Start: Heal your weakest ally 3 and grant it +0|+2.
+Meltwater: Round End: Heal your Nexus 3.
+Good Dreams: When you heal your Nexus past full, grant all allies +1|+2.
+Sleepwalking: Every 2 wakings, heal your Nexus 4 and grant your champions +2|+2.
+Moss on Titans: When you summon a Titan, heal your Nexus 2 and grant it Regeneration.
+He Dreamed of Spring: Round Start: Heal your Nexus 5 and grant all allies +2|+2. When you heal your Nexus past full, deal 3 to the enemy Nexus.
++ Slumbering Alp | unit 7 5|10 [Dormant, Regeneration] | Round End: Heal your Nexus 3. | a snowy mountain with a peaceful sleeping face carved by nature under the northern lights
+~ northern lights drifting over a sleeping stone face
+
+@beyond:champ_hrafa
+= footfall: footfalls
+= footfalls: footfalls
+>2 The Eye Wall | lockdown | Counting between the flash and the bang only helps if you live far away.
+Counting One: Round Start: Stun the weakest enemy. When one of your champions attacks, give the strongest enemy -1|-0.
+Rain Barrel: Round End: Heal your Nexus 2. If you have the attack token, draw 1.
+Ears Ringing: When an ally attacks, deal 2 to each Stunned enemy.
+Counting None: Every 5 footfalls, Stun all enemies and grant all allies +1|+0.
+Static Between Titans: When you summon a Titan, grant it +1|+1 and Stun a random enemy.
+Standing in the Storm: Round Start: Stun the strongest enemy and the weakest enemy. When an ally attacks, deal 1 to all enemies and grant all allies +1|+0 this round.
++ Thunderhead Anvil | spell 4 slow | Stun an enemy. Deal 2 to all enemies. | an anvil-shaped storm cloud slamming down onto a mountain pass with white lightning
+~ an anvil-shaped cloud crashing down
+>3 Stormchaser Clan | swarm | Everyone else runs from it. They bring kites.
+Iron Kites: Round Start: Recruit 1 costing 2 or less and grant it Footfall.
+Stew in a Gale: Round End: Heal your Nexus 1 for each ally (up to 5).
+Wind at the Shoulder: When you summon an ally, grant it +1|+0 and your champions +0|+1.
+Whole Clan Hears It: Every 8 footfalls, recruit 1 costing 2 or less and grant all allies +1|+1.
+Titan Cousins: When you summon a Titan, grant all allies +1|+0 this round and it Footfall.
+Forty Kites, One Bolt: Round Start: Recruit 1 costing 2 or less and grant all allies Footfall. When an ally attacks, grant it +1|+1.
++ Kite-Flying Stormling | unit 3 3|3 [Footfall, Quick Attack] | When summoned: Recruit 1 costing 2 or less. | a laughing young giant flying an iron kite struck by lightning on a cliff
+~ iron kites crackling in a storm
+
+@beyond:champ_grenna
+= splinter: splinters
+= splinters: splinters
+>2 Put Back Together | giants | Every piece remembers where it goes. She has a few extra pieces now.
+Mortar and Spit: Round Start: Grant your strongest ally +2|+2. When an ally dies, grant your champions +1|+0.
+Warm Gravel Bed: Round End: Heal your champions 3 and your Nexus 1.
+Fits If You Push: When an ally dies, grant your strongest ally +1|+2.
+Taller Than Before: Every 3 splinters, grant your champions +3|+3 and Overwhelm.
+Elemental Fillings: When you summon an Elemental, grant your champions +1|+0 (3 times a round).
+No Cracks Showing: Round Start: Grant your champions +3|+3 and Tough. When an ally dies, deal 2 to the enemy Nexus and grant your champions +1|+1.
++ Mended Megalith | unit 6 5|8 [Splinter, Tough] | When an ally dies, I get +1|+1. | a huge stone titan pieced together from mismatched boulders with glowing golden seams
+~ golden seams closing over cracked stone
+>3 Rockslide | assault | One stone rolls. The others have been waiting for somebody to go first.
+Loose Footing: Round Start: Summon a Stone Shard. When a Stone Shard attacks, grant it +1|+0.
+Dust Settles: When an ally dies, heal your Nexus 1 and draw 1 (once a round).
+Faster at the Bottom: When an ally attacks, grant all allies +1|+0 this round.
+The Whole Slope: Every 4 splinters, Rally and grant all allies +1|+0.
+Small Stones Leading: When you summon an Elemental, it gets Quick Attack this round and +1|+0.
+Valley Filled In: Round Start: Summon 2 Stone Shards and grant all allies +2|+0. When an ally attacks, deal 1 to the enemy Nexus and 1 to a random enemy.
++ Tumbling Scree | spell 3 burst | Summon 3 Stone Shards. Grant your allies +1|+0 this round. | a roaring rockslide pouring down a cliff with tiny angry faces on the boulders
+~ boulders bouncing down a slope
+
+@beyond:champ_kethra
+= titan: titans
+= titans: titans
+>2 The Mountain's Interpreter | lockdown | It said hello. That was the earthquake.
+Loose Translation: Round Start: Give the strongest enemy -1|-0. When you summon a Titan, Stun a random enemy.
+Honey for the Throat: Round End: Heal your Nexus 2 and your weakest ally 2.
+They Mean It Kindly: When you summon a Titan, give all enemies -1|-0 and grant your champions +1|+1.
+Raised Voice: Every 3 titans, Stun all enemies and deal 2 to all enemies.
+Acolytes With Ear Wax: When you summon an Acolyte, grant it +1|+1 and Stun the weakest enemy.
+What the Mountain Said: Round Start: Stun the strongest enemy and give all enemies -1|-0. When you summon a Titan, deal 3 to the strongest enemy and 2 to the enemy Nexus.
++ Rumbled Reply | spell 4 slow | Stun an enemy and give all enemies -1|-0. Draw 1. | a tiny priestess cupping her ear before a colossal stone face whose open mouth shakes the valley
+~ a stone mouth opening with shock rings
+>3 Small Friends of Large Things | swarm | Somebody has to scratch behind their ears.
+Ladder Crew: Round Start: Recruit 1 costing 2 or less and grant it +1|+1.
+Bread the Size of a Cart: Round End: Heal your Nexus 1 for each ally (up to 5).
+Riding on Shoulders: When you summon an ally, grant your strongest ally +1|+1 and your weakest ally +1|+0.
+Festival of Feet: Every 4 titans, recruit 1 costing 3 or less and grant all allies +1|+1.
+Choir in the Foothills: When you summon an Acolyte, grant all allies +1|+0 this round and draw 1 (once a round).
+Everyone Climbs On: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+1. When an ally attacks, grant it +1|+0 this round for each ally (up to 5).
++ Ear-Scratching Party | unit 4 3|4 [Titanborn] | When summoned: Recruit 2 costing 2 or less. | a cheerful team of villagers on ropes scratching a delighted titan behind its enormous ear
+~ ropes and ladders swinging from a giant ear
+
+@beyond:champ_uvvu
+= engulf: engulfs
+= engulfs: engulfs
+>2 The Whole Village, Inside | thievery | There is a market in there. The rent is reasonable.
+Tasted You: When you capture an enemy, steal a card from the enemy deck. Round Start: Give the weakest enemy -1|-0.
+Street Lamps in the Dark: Round End: Heal your Nexus 2. If you have 5 or more cards in hand, draw 1.
+Washed Down: When you steal a card, grant your champions +1|+1 and it costs 1 less.
+New Neighbours: Every 2 engulfs, steal a card from the enemy hand and draw 1.
+Beasts With Pockets: When you summon a Beast, steal a card from the enemy deck (once a round). Grant it +1|+1.
+Population Four Hundred: Round Start: Take the weakest enemy for good. When you steal a card, heal your Nexus 1 and deal 1 to the enemy Nexus.
++ Stomach Bazaar | unit 5 4|6 [Engulf] | Round Start: Steal a card from the enemy deck. | a lantern-lit market street inside the ribs of an enormous swallowed cave creature
+~ lanterns swinging inside giant ribs
+>3 Worm in the Deep | removal | The ground is not shaking. The ground is chewing.
+Soft Spot: Round Start: Deal 2 to the weakest enemy. When an enemy dies, grant your champions +1|+1.
+Bones for Later: When an enemy dies, heal your Nexus 2 and your champions 1.
+Up Through the Floor: When one of your champions attacks, deal damage equal to its Power to the weakest enemy.
+Second Swallow: Every 2 engulfs, kill the weakest enemy and grant your champions +2|+1.
+Burrowing Kin: When a Beast attacks, deal 2 to the weakest enemy.
+Sinkhole Season: Round Start: Kill the weakest enemy and deal 1 to all enemies. When an enemy dies, grant your champions +2|+1 and deal 2 to the enemy Nexus.
++ Ground With Teeth | spell 5 fast | Deal 6 to an enemy. Grant your champions +1|+1. | a ring of colossal teeth erupting around a camp from beneath the sand
+~ a ring of huge teeth closing from below
+
+@beyond:champ_ragna
+= throw: hurls
+= throws: hurls
+>2 The Quarry Wall | bulwark | She stopped throwing them and started stacking. Nobody has got in since.
+Dry Stone: Round Start: Grant your weakest ally +0|+3. When an ally blocks, grant it +1|+0.
+Hot Stones, Cold Feet: Round End: Heal all allies 1 and your Nexus 2.
+Dropped From the Top: When an ally blocks, deal 2 to the strongest enemy.
+Another Course: Every 5 throws, grant all allies +1|+2 and Tough.
+Wall Titans: When a Titan blocks, grant it +1|+2 and create a Fleeting Boulder.
+Taller Than the Siege: Round Start: Grant all allies +1|+3 and Barrier. When an ally survives damage, deal 2 to a random enemy and 1 to the enemy Nexus.
++ Cyclopean Rampart | unit 5 2|9 [Tough] | Block: Create a Boulder. | a horned giantess stacking house-sized stones into a towering wall against an army
+~ huge stones stacking with dust and sparks
+>3 Skipping Stones | assault | Three bounces is good. She once got nine, across an army.
+Flat Ones: Round Start: Create a Fleeting Boulder and refill 1 mana.
+Puddle Break: When you cast a spell, heal your Nexus 1 and your weakest ally 1.
+Bounce: When you cast a spell, deal 1 to the strongest enemy and 1 to the weakest enemy.
+Nine Skips: Every 4 throws, create a Boulder and refill 2 mana.
+Loud Splash: When a Titan attacks, grant it +1|+0 and deal 2 to the weakest enemy.
+Clean Across the Lake: Round Start: Create 2 Fleeting Boulders. When you cast a spell, deal 2 to a random enemy and 1 to the enemy Nexus and grant your champions +1|+0.
++ Nine-Skip Throw | spell 4 fast | Deal 3 to an enemy and 1 to all enemies. | a flat boulder skipping across a mountain lake through a line of warships
+~ a stone skipping with huge splashes
+
+@beyond:champ_brunhar
+= trample: tramples
+= tramples: tramples
+>2 The Long Migration | swarm | He is not leading them. They are simply all going the same way, fast.
+Smelling Water: Round Start: Recruit 1 costing 2 or less and grant it Trample.
+Grass on the Other Side: When an ally strikes the enemy Nexus, heal your Nexus 1 and draw 1 (once a round).
+Hoof Beside Hoof: When an ally attacks, grant it +1|+0 this round for each attacking ally.
+Dust to the Horizon: Every 6 tramples, recruit 2 costing 2 or less.
+Young Titans in the Middle: When you summon a Titan, grant all allies +1|+0 this round and it +1|+1.
+Fences Were Here: Round Start: Recruit 1 costing 2 or less and grant all allies Overwhelm. When an ally attacks, grant all allies +1|+0 this round.
++ Migrating Herd | unit 5 5|5 [Trample] | When summoned: Recruit 2 costing 2 or less. | an endless herd of armoured horned beasts crossing a river gorge in golden dust
+~ a wall of hooves and golden dust
+>3 Immovable | bulwark | They tried a wall. He was the wall's idea of a bad dream.
+Planted: Round Start: Grant your champions +0|+3 and Tough. When an ally blocks, grant it +1|+1.
+Chewing Slowly: Round End: Heal your champions 4 and your Nexus 1.
+Horns Down, Hooves Set: When an ally blocks, deal 2 to the strongest enemy and grant your champions +1|+0.
+Lean Into It: Every 2 tramples, recruit 1 costing 3 or less and grant all allies +1|+3.
+Shoulder Titans: When you summon a Titan, grant it +2|+2 and Tough.
+Now Push: Round Start: Grant all allies +2|+3. When an ally survives damage, deal 1 to all enemies and 1 to the enemy Nexus.
++ Oxbow Bulwark | unit 6 4|9 [Trample, Tough] | When I survive damage, I get +2|+0. | a colossal armoured ox titan standing sideways across a bridge as arrows bounce off
+~ arrows splintering on iron-shod hide
+
+@beyond:champ_gaurok
+= bellow: roars
+= bellows: roars
+>2 The Echo Valley | removal | He shouted once in spring. It is still going round.
+Icicles Trembling: Round Start: Deal 1 to a random enemy. When you summon an ally with Roar, deal 1 to a random enemy.
+Throat Honey: When an enemy dies, heal your Nexus 1 and draw 1 (once a round).
+Coming Back Louder: When one of your champions attacks, deal 2 to all enemies.
+Avalanche Pitch: Every 5 bellows, deal 3 to all enemies and Stun the strongest enemy.
+Titans in Harmony: When a Titan attacks, deal 2 to the strongest enemy.
+Windows Broke in Three Kingdoms: Round Start: Deal 2 to all enemies. When an enemy dies, grant all allies +1|+0 and deal 2 to the enemy Nexus.
++ Avalanche Call | spell 5 slow | Deal 3 to all enemies. Grant your allies +1|+0 this round. | a horned titan roaring at a snowy peak as an avalanche breaks loose above an army
+~ rings of sound shaking snow loose
+>3 The Old Chief | giants | He does not shout any more. He clears his throat, and people leave.
+Grey in the Mane: Round Start: Grant your champions +2|+2. When you summon an ally with Roar, grant your champions +1|+0.
+Best Seat by the Fire: Round End: Heal your champions 3 and your Nexus 1.
+One Look: When one of your champions attacks, give all enemies -1|-0.
+Told Them Twice: Every 4 bellows, grant your champions +3|+3 and SpellShield.
+Listening Titans: When you summon a Titan, grant your champions +1|+1.
+He Clears His Throat: Round Start: Grant your champions +3|+3 and Overwhelm. When one of your champions strikes the enemy Nexus, Stun all enemies.
++ Grey-Maned Elder | unit 6 6|7 [Roar] | Round Start: Give the strongest enemy -1|-0. | an ancient grey-maned lion titan on a stone throne silencing a hall with one raised paw
+~ a raised stone paw and sudden stillness
+
+@beyond:champ_tiko
+= growth spurt: spurts
+= growth spurts: spurts
+>2 Everyone Is Tiko's Friend | swarm | He gave them all names. The ants too. He is up to six thousand.
+Hello, Bug: Round Start: Recruit 1 costing 2 or less and grant it Growth Spurt.
+Berry Stains: Round End: Heal your Nexus 1 for each ally (up to 5).
+You Can Be a Knight: When you summon an ally, grant it +1|+1.
+Six Thousand and One: Every 7 growth spurts, recruit 2 costing 2 or less.
+Titan Playdate: When you summon a Titan, grant all allies +1|+0 this round and it +1|+1.
+Everybody Gets Bigger: Round Start: Recruit 1 costing 2 or less and grant all allies Growth Spurt. When an ally strikes the enemy Nexus, grant all allies +1|+0 this round.
++ Tiko's Snail Cavalry | unit 3 2|4 [Growth Spurt] | When summoned: Recruit 1 costing 2 or less. | tiny forest creatures wearing acorn helmets riding snails in a proud line past a giant child's foot
+~ acorn helmets and snails glowing in moss
+>3 The Tantrum | assault | No nap. No warning. No more bridge.
+Bottom Lip Out: When an ally survives damage, grant it +2|+0. Round Start: Grant your champions +1|+1.
+Blanket Fort: Round End: Heal your champions 4.
+Kicking the Hill: When one of your champions attacks, deal 1 to all enemies and grant it +1|+0 this round.
+Will Not, Will Not: Every 4 growth spurts, Rally and grant your champions +2|+1.
+Titans Joining In: When a Titan attacks, grant it +2|+0 and Overwhelm this round.
+Lying Down and Screaming: Round Start: Grant your champions +2|+2 and deal 2 to all enemies. When one of your champions attacks, deal 3 to the enemy Nexus.
++ Kicked-Over Bridge | spell 4 fast | Deal 4 to an enemy. Grant your champions +2|+1. | a crying giant toddler kicking a stone bridge to pieces as tiny knights leap away
+~ a stone bridge kicked to pieces
+
+@beyond:champ_vellka
+= part: parts
+= parts: parts
+>2 The Workshop Never Closes | swarm | Forty chisels. One song. Nobody knows the second verse.
+First Hammer at Dawn: Round Start: Recruit 1 costing 2 or less and add 1 part.
+Lunch on the Scaffold: Round End: Heal your Nexus 1 for each ally (up to 5).
+Passed Hand to Hand: When you summon an ally, grant it +1|+0 and your strongest ally +0|+1.
+Everyone Lift: Every 6 parts, recruit 1 costing 2 or less and grant all allies +1|+1.
+Smiths on Every Rung: When you summon a Smith, add 1 part and grant all allies +1|+0 this round.
+The Second Verse: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+1. When an ally strikes the enemy Nexus, add 1 part and grant all allies +1|+0 this round.
++ Scaffold Gang | unit 4 3|5 [Assemble] | When summoned: Recruit 1 costing 3 or less. Grant your strongest ally +1|+1. | dozens of dusty stonecutters singing on wooden scaffolding around a half-finished giant statue
+~ hammers striking in time on glowing stone
+>3 Hollow Colossus | landmarks | There is a door in the heel. She did not mention it to the king.
+Secret Stair: Round Start: Grant your strongest ally +2|+1. When an ally dies, add 1 part.
+Candles in the Ribcage: Round End: Heal your strongest ally 3 and your Nexus 1. When an ally dies, grant your strongest ally +1|+1.
+Men in the Knee: When a Titan dies, recruit 2 costing 4 or less.
+Hatch in the Heel: Every 3 parts, summon a Stone Colossus and grant your strongest ally +2|+2.
+Keyholders: When you summon a Smith, grant your strongest ally +1|+1 and SpellShield.
+The Eyes Open From Inside: Round Start: Grant your strongest ally +3|+3. When a Titan strikes the enemy Nexus, summon a Stone Colossus (once a round) and grant all allies +1|+1.
++ Trojan Titan | unit 6 6|6 [Assemble] | Last Breath: Recruit 2 costing 4 or less. | a giant stone statue with soldiers climbing out of a hidden door in its heel at night
+~ a hidden stone door opening in a giant heel

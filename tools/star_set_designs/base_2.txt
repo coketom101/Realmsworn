@@ -1,0 +1,359 @@
+@base:champ_idris
+>2 The Living Library | swarm | The pages stand up and walk, and every unwritten line is a new soldier.
+Folded Birds: Round Start: Summon a Wisp and grant it +1|+1. When your opponent discards a card, grant your weakest ally +1|+0.
+Reading Lamp: When you create a card, heal your Nexus 1 and refill 1 mana (once a round).
+Paper Guard: When you summon an ally, your opponent discards their top card and grant that ally +1|+1.
+Dog-Eared Army: Every 3rd time you summon an ally, create a copy of that card in hand. Round End: Heal all allies 2.
+Illuminated Margins: Round Start: Grant your champions +1|+1 for every 2 cards in your hand.
+The Book Reads Back: Round Start: Grant all allies +1|+1 and your opponent discards their top 3 cards. When a Mage attacks, grant it Overwhelm.
++ Origami Lancer | unit 3 3|3 [Elusive] | When summoned: Your opponent discards their top 2 cards. | an elegant knight folded entirely out of inked parchment riding a paper crane
+~ a whirl of glowing folded paper birds and torn pages
+>3 The Censor | removal | Strike a name out of the story and the person goes with it.
+Red Ink: Round Start: Deal 2 to the strongest enemy and your opponent discards their top card.
+Marginal Note: When an enemy dies, draw 1 (once a round). Round End: Heal your Nexus 1 for each card in your hand (up to 4).
+Struck Through: When you cast a spell, deal 1 to the strongest enemy and Silence it (once a round).
+Banned Shelf: When your opponent plays a card, your opponent discards their top 2 cards. Every 4th time your opponent plays a card, deal 3 to all enemies.
+Final Draft: Round Start: The cards in the enemy hand cost 1 more and grant your champions +2|+1.
+Out of Print: Round End: Obliterate the weakest enemy and your opponent discards 1 at random. Round Start: Deal 4 to the strongest enemy.
++ Red-Pen Inquisitor | unit 4 4|4 | When summoned: Silence the strongest enemy. Round End: Discard the top enemy card. | a stern robed inquisitor wielding a giant quill dripping red ink
+~ slashing strokes of glowing red ink crossing out in an X
+
+@base:champ_sefa
+>2 The Eternal Flame | empower | One lantern that will not go out, however often they try.
+Trimmed Wick: Round Start: Grant your champions +2|+1 and Deathless.
+Warm Hands: When an ally refuses to die, heal your Nexus 4 and draw 1 (once a round).
+Out of the Ashes: When an ally refuses to die, grant it +3|+3 and add 1 Rekindled.
+Smoulder: Round Start: Give your champions 2 Ember for each dead ally (up to 4). Every 3 Rekindled, deal 2 to all enemies.
+Hearth Kin: Round Start: Your Elementals get Regeneration and +1|+1.
+Beacon for the Lost: Round End: Revive 1 ally; add 1 Rekindled. Every 5 Rekindled, grant all allies +3|+3 and Deathless.
++ Phoenix Lamplighter | unit 5 5|5 [Deathless] | Last Breath: Grant your champions +2|+2 and add 1 Rekindled. | a woman in ember robes lighting tall lamps with wings of flame unfolding
+~ a golden lantern flame flaring into phoenix wings
+>3 The Moth Swarm | assault | A thousand small wings, all flying straight at the light.
+Porch Light: Round Start: Summon a Flicker Moth. When you summon an Ephemeral ally or an ally with 2 or less Power attacks, grant it +2|+0.
+Dust from the Wings: When an ally dies, heal your Nexus 1. Round End: Create a Flicker Moth in hand (once a round).
+Singe: When an ally dies, deal 1 to a random enemy and grant your champions +1|+0.
+Drawn to the Fire: Every 4th time an ally dies, summon 3 Flicker Moths and add 1 Rekindled.
+Wingbeat: When a Flicker Moth attacks, grant it Elusive and +2|+1.
+Every Moth in the Valley: Round Start: Summon 3 Flicker Moths and grant all allies +1|+1 for every 3 Rekindled (up to 4).
++ Mothwing Dancer | unit 3 3|3 [Elusive] | When summoned: Summon 2 Flicker Moths. When an ally dies, I get +1|+0. | a dancer with huge glowing moth wings circling a paper lantern
+~ a spiral cloud of glowing orange moths
+
+@base:champ_hollis
+>2 The Walking Hills | giants | Stack the stones high enough and they get up.
+Foundation Stones: Round Start: Create a Waymarker Stone in hand. When you play a landmark, grant your champions +2|+2.
+Dry Wall: Round End: Heal your Nexus 2 for each landmark (up to 3).
+Stone Remembers: When an ally attacks, add 1 Cornerstone and grant it Overwhelm and +1|+1.
+Earthwork Giant: Round Start: Recruit 1 costing 3 or less. Every 3 Cornerstones, refill 2 mana and grant all allies +2|+2.
+Quarryman's Back: Round Start: Grant all allies +1|+1 for each landmark (up to 3).
+The Hill Gets Up: When you play a landmark, grant all allies +2|+2 and deal 2 to all enemies. Round Start: Your champions get Titanic and Rampage.
++ Cairn Giant | unit 6 6|8 [Tough] | When you play a landmark, I get +2|+2. | a mossy giant made of stacked standing stones lifting itself from a hill
+~ standing stones rising in a circle with green light in the cracks
+>3 The Long Road | engine | Mile after mile of markers, and each one leads you to the next card.
+Milepost: Round Start: Create a Waymarker Stone in hand. When you play a landmark, grant all allies +2|+1.
+Roadside Shrine: When you play a landmark, heal all allies 2 and heal your Nexus 2.
+Signposts: Round Start: Grant all allies +1|+1 for each landmark (up to 2). The costliest card in your hand costs 1 less.
+Toll Gate: When your opponent plays a card, deal 1 to all enemies and 1 to the enemy Nexus for each landmark (up to 3).
+Crossroads: Round Start: Choose Gate [grant all allies +0|+2], Wagon [draw 1] or Ambush [deal 2 to all enemies].
+All Roads Lead Here: Round Start: Recruit 1 costing 3 or less and grant all allies +2|+2. Every 4 Cornerstones, Rally and grant all allies +3|+3.
++ Lantern Road Peddler | unit 4 3|5 | When you play a landmark, draw 1 (once a round) and grant me +1|+1. | a hunched peddler with an overloaded pack walking a road of glowing stones
+~ a winding road of glowing stepping stones spiraling into light
+
+@base:champ_vesna
+>2 The Kiln Mother | empower | Every page she burns goes into the shape of something stronger.
+Fed to the Kiln: When you discard a card, grant your champions +1|+1 and Regeneration.
+Clay and Cinder: Round Start: Discard 1 and draw 1. When you discard a unit, heal your Nexus 3.
+Glazed Skin: When you discard a card, your champions get Barrier this round. Round Start: Grant your champions +1|+1.
+Fired Twice: Every 4th time you discard a card, grant all allies +2|+2 and draw 1.
+White Heat: Round Start: Grant your Elementals +2|+0 and Impact.
+Vessel of the First Fire: Round Start: Grant your champions +1|+1 for every 2 discards (up to 5) and Overwhelm.
++ Kiln-Born Colossus | unit 6 6|6 [Tough] | When you discard a card, I get +1|+1. | a cracked clay giant glowing from within like a furnace
+~ a glowing pottery kiln erupting with white-hot fire
+>3 The Paper Trail | death | What she burns does not stay gone.
+Ash Shapes: When you discard a unit, summon an Ephemeral copy of it.
+Soot Ledger: When an ally dies, heal your Nexus 1 and grant your champions +1|+1.
+Last Letter: When an ally dies, deal 1 to all enemies. Round Start: Discard 1 and draw 1.
+Unburied Names: Round End: Revive 1 ally. Every 3rd time an ally dies, grant all allies +1|+1 and deal 4 to the enemy Nexus.
+Smoke Signals: When you summon an Ephemeral ally, grant it +3|+1 and Elusive this round.
+Everything Returns: When you discard a card, revive 1 ally (twice a round). Round Start: Grant all allies +2|+2.
++ Ashbound Archivist | unit 4 4|4 | When summoned: Discard 1, then draw 2. Last Breath: Deal 2 to all enemies. | a pale archivist made of drifting ash clutching a burning ledger
+~ grey ash swirling into the shape of open hands
+
+@base:champ_caius
+>2 The Hall of Mirrors | swarm | Split the light, split the man, and let them guess which one is real.
+Split Beam: When you cast a spell, summon a Wisp (once a round) and grant all allies +1|+0.
+Soft Focus: Round Start: Your weakest ally gets Barrier and SpellShield this round. When you cast a spell, heal your Nexus 1.
+Silvered Glass: When you summon an ally, add 1 Refraction (twice a round) and grant that ally +1|+1.
+Every Angle at Once: Every 6 Refractions, summon 2 Wisps and grant all allies Elusive.
+Double Exposure: When a Mage attacks, grant it Quick Attack and +2|+0 this round.
+Infinite Corridor: When you cast a spell, grant all allies +1|+1 this round. Every 6th time you cast a spell, Rally.
++ Mirrorwalker | unit 4 3|4 [Afterimage] | When you cast a spell, I get +1|+1. | a mage stepping out of a tall cracked mirror while his reflection steps the other way
+~ rainbow light splitting through a broken mirror
+>3 The White Beam | assault | No tricks and no copies, only one ray held steady until something melts.
+Collimated: Round Start: Create a Glint Dart in hand. When you cast a spell, deal 1 to the enemy Nexus and grant your champions +1|+0.
+Afterglow: When a champion strikes the enemy Nexus, refill 2 mana and heal your Nexus 2.
+Burn Line: When you cast a spell, deal 2 to the strongest enemy.
+Focal Point: Every 3rd time you cast a spell, your champions get Double Attack this round and add 1 Refraction.
+Lens of Dawn: When a champion attacks, deal 1 to all enemies and grant it +1|+1.
+Total Internal Light: When you cast a spell, deal 2 to the enemy Nexus for every 3 Refractions (up to 3). Round Start: Grant your champions Elusive and +3|+0.
++ Solar Lensmith | unit 5 4|6 | When you cast a spell, deal 2 to the strongest enemy and 1 to the enemy Nexus. | a scholar aiming sunlight through an enormous crystal lens on a tripod
+~ one blinding white ray splitting the dark with prismatic edges
+
+@base:champ_tibbet
+>2 The Bramble King | giants | Plant one thistle, water it with the rest, and stand well back.
+Prize Thistle: Round Start: Grant your strongest ally +2|+2 and add 1 Thistlings called.
+Mulch: When a Thistling dies, grant your strongest ally +2|+2 and heal your Nexus 1.
+Deep Taproot: Round Start: Recruit 1 costing 3 or less and your strongest ally gets Regeneration and Tough.
+Overgrown: Every 3 Thistlings called, summon 2 Thistlings and grant your champions +3|+3 and Overwhelm.
+Thorny Handshake: Round Start: Give your champions 2 Thorns and your Thistlings Challenger.
+The Hedge Has a Heart: Round Start: Grant all allies +1|+1 for every 2 Thistlings (up to 3). When a Thistling dies, deal 2 to the strongest enemy.
++ Bramble Behemoth | unit 6 5|7 [Overwhelm] | When you summon a Thistling, I get +1|+1. | a towering shambling beast of brambles and purple thistle flowers
+~ thorned brambles knotting upward around a purple bloom
+>3 The Burrow Feast | healing | A full burrow, a warm pot, and nobody goes home hungry or alone.
+Bowls for Everyone: Round Start: Summon a Thistling and heal your Nexus 1 for each ally (up to 5).
+Seconds, Please: When you heal your Nexus past full, summon a Thistling and grant it +2|+2 (once a round).
+Sing for Your Supper: When you heal, grant your Thistlings +0|+1 (once a round). Round End: Heal all allies 2.
+Pot Never Empties: When you heal your Nexus past full, grant all allies +1|+1. Every 6 Thistlings called, draw 2.
+Kitchen Militia: When a Thistling attacks, grant it +2|+0 and Lifesteal.
+Moor-Wide Banquet: Round Start: Summon 2 Thistlings and heal all allies fully. If your Nexus is at full health, grant all allies +2|+2 and Impact.
++ Burrow Cook | unit 3 2|5 | Round Start: Summon a Thistling and heal your Nexus 2. | a cheerful mole woman in an apron stirring stew in a candlelit burrow
+~ warm golden steam curling with small thistle seeds floating
+
+@base:champ_rosalind
+>2 The Requiem | spells | A cold solo where every word cuts somebody down.
+Opening Verse: When you cast a spell, deal 1 to all enemies and add 1 Harmony.
+Breath Between Bars: Round Start: Gain 2 spell mana. When you cast a spell, heal your Nexus 1.
+Minor Key: When you cast a spell, grant the strongest enemy -1|-1. Every 3rd time you cast a spell, draw 1.
+Crescendo: Every 5 Harmony, deal 3 to all enemies and 3 to the enemy Nexus.
+Ghostly Accompaniment: When you cast a spell, grant your champions +1|+1 and Fearsome this round.
+The Song That Ends Songs: When you cast a spell, drain 1 from the enemy Nexus. Every 7th time you cast a spell, kill the strongest enemy and draw 2.
++ Pale Soprano | unit 4 3|6 | When you cast a spell, deal 1 to all enemies and add 1 Harmony. | a ghostly opera singer in a white gown with mist pouring from her open mouth
+~ pale blue sound waves rippling as torn sheet music
+>3 The Marching Anthem | assault | Drums up front, flags behind, and the whole graveyard keeping time.
+First Drum: When you play a unit, add 1 Harmony and grant it +1|+1. When an ally attacks, grant it +1|+0.
+Bugle Call: When you play a unit, refill 1 mana (twice a round). Round Start: Heal all allies 2.
+In Step: When an ally attacks, grant your weakest ally +1|+1.
+Forte: Every 6 Harmony, Rally and grant all allies +2|+1.
+Tattered Colours: Round Start: If you have 3 or more allies, they get Challenger and +1|+1 this round.
+Anthem of the Fallen: When an ally dies, grant all allies +1|+1 and add 1 Harmony. When an ally attacks, grant it Overwhelm and Quick Attack.
++ Drum Major of the Dead | unit 5 5|5 | Attack: Grant all allies +1|+1 and add 1 Harmony. | a skeletal drum major in a tattered parade uniform leading ghost soldiers
+~ red and gold sound rings bursting from a war drum
+
+@base:champ_hesper
+>2 The Lightning Rod | empower | Stop throwing the storm away and wear it instead.
+Copper Bones: When you cast a spell, grant your champions +1|+1 and add 1 Charge.
+Static Skin: Round Start: Your champions get Barrier this round. When an ally's Barrier breaks, add 2 Charge and heal your Nexus 2.
+Grounded Stance: When a champion strikes the enemy Nexus, add 2 Charge and draw 1 (once a round).
+Overcurrent: Every 5 Charge, grant your champions +2|+2 and Rampage.
+Ball Lightning: When a champion attacks, deal 2 to a random enemy, twice.
+Storm Incarnate: Round Start: Grant your champions +1|+1 for every 3 Charge (up to 5) and Double Attack this round.
++ Galvanic Wrecker | unit 5 6|4 [Overwhelm] | Attack: Add 2 Charge and deal 1 to all enemies. | a diver in a brass suit crackling with blue lightning from both fists
+~ blue lightning coiling around a clenched shape like armor
+>3 The Drowned Observatory | lockdown | Calm water, cold light, and a storm that keeps them exactly where they are.
+Dead Calm: Round Start: Stun the strongest enemy and add 1 Charge.
+Barometer: Round Start: Foresee 2. When you cast a spell, heal your Nexus 2.
+Breath Held Under Glass: When you cast a spell, Stun the weakest enemy (once a round) and add 1 Charge.
+The Needle Stands Still: Every 8 Charge, Stun all enemies, deal 2 to all enemies and draw 1.
+Storm Warning Flags: Round Start: The cards in the enemy hand cost 1 more. Deal 2 to each Stunned enemy.
+Pressure Drop: Round End: Deal 3 to all enemies and 1 to the enemy Nexus for every 2 Charge (up to 6). Round Start: Stun 2 random enemies.
++ Stormglass Keeper | unit 4 3|6 | Round Start: Stun the weakest enemy and add 1 Charge. | an old astronomer in an underwater dome holding a glass globe with a storm inside
+~ a swirling grey storm eye trapped inside a glass sphere
+
+@base:champ_garrow
+>2 The Mountain's Family | swarm | He held the pass alone. This time, nobody makes him.
+Called Down from the Hills: Round Start: Summon a Cairn Echo (once a round) and grant your champions +1|+1.
+Shared Fire: Round End: Heal all allies 2 and heal your Nexus 1 for each ally (up to 5).
+Backs to the Wind: Round Start: Grant all allies +0|+1 and your champions +1|+1 for every 2 allies.
+Watch Relieved: When an ally blocks, grant all allies +1|+1 (twice a round).
+Kin of the Cairn: Round Start: Grant your Rimeborn Tough and +1|+0.
+A Pass Full of Voices: Round Start: Grant all allies +1|+1. If you have 4 or more allies, they get Barrier and Overwhelm this round.
++ Daughter of the Pass | unit 4 4|4 | When summoned: Summon a Cairn Echo. Block: I get +1|+2. | a young shield maiden standing beside a ghostly stone guardian in snow
+~ warm campfire light with ghostly shield shapes in falling snow
+>3 The Avalanche | removal | He is done waiting at the pass. He is coming down it.
+Loose Snow: When a champion attacks, deal 2 to all enemies and add 1 Vigil.
+Digging Out: When an enemy dies, heal your champions 3 and heal your Nexus 1.
+Rolling Boulders: When a champion kills a unit, deal 2 to the enemy Nexus and grant it +2|+1.
+No Way Around: Every 3 Vigil, Rally and grant your champions Rampage.
+Cold Iron: Round Start: Grant your champions +2|+0 and Challenger. Give the strongest enemy Vulnerable.
+Bury the Valley: When a champion attacks, deal 4 to all enemies. Round Start: Grant your champions +3|+3 and Quick Attack.
++ Icefall Ram | unit 6 6|6 [Overwhelm] | Attack: Deal 2 to all enemies. | a colossal horned ram made of ice and rock charging down a mountainside
+~ a crashing wave of snow and boulders bursting forward
+
+@base:champ_ilse
+>2 The Vesper Bell | healing | The last hour of the day belongs to those who rest.
+Evening Prayer: Round End: Heal all allies 2 and add 1 Dawn. Grant your champions +1|+1.
+Quiet Hours: Round End: If you have unspent mana, draw 1; heal your Nexus 2.
+Candles Lit: When you heal, grant your weakest ally +1|+1 (twice a round).
+The Day Is Counted: Round End: Heal your Nexus 1 for each unspent mana (up to 5). Every 4 Dawns, grant all allies +2|+2.
+Choir at Dusk: Round Start: Your Monks get Lifesteal and +1|+1.
+Last Candle Burning: Round Start: Your champions get Barrier and Tough. When you heal your Nexus past full, deal 3 to all enemies (twice a round).
++ Sister of the Ninth Hour | unit 3 3|4 | Round End: Heal all allies 2 and heal your Nexus 2. | a nun ringing a small silver bell in a chapel at dusk
+~ soft violet dusk light rings from a ringing silver bell
+>3 The Dawn Charge | assault | First light, first blow, first through the gate.
+Up Before the Birds: When you play a card, grant your strongest ally +2|+0 this round. Round Start: Add 1 Dawn.
+Cold Water, Quick Feet: When an ally strikes the enemy Nexus, draw 1 (once a round) and refill 1 mana.
+Sunlit Blades: When an ally attacks, grant it +1|+1 and Impact this round.
+Over the Horizon: Every 3 Dawns, Rally.
+Rooster's Challenge: Round Start: Your strongest ally gets Challenger and Quick Attack. Deal 1 to all enemies.
+Day Breaks Them: When you play a card, deal 2 to a random enemy. When an ally attacks, grant all allies +1|+0 and Overwhelm.
++ Lark Lancer | unit 3 4|3 [Scout] | Attack: Grant your strongest ally +1|+1 and add 1 Dawn. | a lancer riding a giant songbird against a blazing sunrise
+~ golden sunrise rays bursting up behind a bird silhouette
+
+@base:champ_kettu
+>2 The Winter Larder | healing | He has all the time in the world and enough stored to prove it.
+Salted and Stacked: Round Start: Heal your Nexus 2 and grant your champions +1|+2.
+Second Breakfast: When you play an ally that costs 5 or more, draw 1 (once a round); heal your Nexus 3.
+Thick Coat: Round Start: Grant your champions Regeneration and your strongest ally +1|+1.
+Hibernation: Round End: If you did not attack this round, gain 1 mana gem and heal your Nexus 4. Every 3rd time you heal your Nexus past full, grant all allies +3|+3.
+Friendly Headlock: When a Giant blocks, grant it +2|+2 and Stun the strongest enemy (once a round).
+Spring Never Hurries: When you heal your Nexus past full, deal 2 to all enemies. Round Start: Grant your champions +2|+4 and Formidable.
++ Larder Keeper Osk | unit 5 4|7 [Tough] | Round Start: Heal your Nexus 3. If you have 7 or more mana gems, draw 1. | an enormous bearded giant hanging hams in a snowy storehouse
+~ warm firelight glowing through drifting snow around a hearth
+>3 The Landslide | removal | He sighs, he stands up, and the valley is a different shape.
+Pebbles First: Round Start: Deal 1 to all enemies. When you play a unit that costs 5 or more, deal 2 to all enemies.
+Catching His Breath: When an enemy dies, heal your Nexus 1 and refill 1 mana (twice a round).
+Boot Heel: When an ally with 5 or more Power attacks, kill the weakest enemy (once a round).
+Valley Reshaped: When you play a unit that costs 6 or more, Rally (once a round) and deal 3 to the enemy Nexus.
+Heavy Sigh: Round Start: Grant your Giants Rampage and +2|+2.
+The Mountain Sits Down: Round Start: Deal 1 to all enemies for every 3 mana gems and grant all allies +3|+3.
++ Tumbledown Ettin | unit 7 8|7 [Overwhelm] | When summoned: Deal 3 to all enemies. | a two-headed stone ettin hurling boulders down a snowy slope
+~ falling boulders and grey dust crashing outward
+
+@base:champ_aldous
+>2 The Honest Broker | thievery | He never takes more than he is owed. He decides what he is owed.
+The Small Letters: Round Start: Steal the top card of the enemy deck. When you steal a card, grant your champions +1|+1.
+Held Against the Debt: When you steal a card, heal your Nexus 3 and it costs 1 less.
+Called-In Favour: When your opponent plays a card, deal 1 to the enemy Nexus and add 1 Toll.
+Interest on the Interest: Every 5 Toll, steal a card from the enemy hand and grant all allies +2|+1.
+Firm Handshake: Round Start: Your Bloodsworn get Lifesteal. The cards in the enemy hand cost 1 more.
+Foreclosure: Round Start: Take the weakest enemy follower for good. When you steal a card, drain 2 from the enemy Nexus.
++ Bailiff of the Black River | unit 4 4|5 | When summoned: Steal a card from the enemy hand. | a gaunt bailiff in a black coat stamping a seal onto a glowing contract
+~ a black wax seal pressing down with silver chains and coins
+>3 The Drowning Man | assault | At one health he is the most dangerous person in the room.
+Water to the Knees: Round Start: Deal 1 to your Nexus and grant your champions +2|+1. Add 1 Toll.
+Gasp: When your Nexus takes damage, refill 1 mana and draw 1 (once a round).
+Water to the Chest: When an ally with Gloom attacks, grant it +2|+0 and Quick Attack.
+Dragged Under Together: When your Nexus takes damage, deal 1 to all enemies. Every 6 Toll, Rally and heal your Nexus 4.
+Hold Your Breath: Round Start: Grant all allies Gloom. If your Nexus is at half Health or less, they get +1|+1.
+Water over His Head: When your Nexus first falls to half, grant all allies +4|+4 and Rally. Round Start: Your champions get Double Attack and Lifesteal.
++ Undertow Boatman | unit 5 6|4 [Gloom, Lifesteal] | When your Nexus takes damage, I get +1|+1. | a drowned oarsman rising from black water with burning green eyes
+~ dark water closing overhead with green light rising
+
+@base:champ_mordaunt
+>2 The Fog Hunt | assault | You hear the hounds first, and by then the fog has already closed.
+Hounds in the Mist: Round Start: Summon a Wisp and grant it Fearsome. When an ally with Fearsome attacks, grant it +1|+1.
+Cold Trail: When an enemy dies, heal your Nexus 2 and add 1 Dread.
+Run to Ground: When a Fearsome ally attacks, deal 1 to the weakest enemy.
+No Lantern Left: Every 4 Dread, Rally and grant all allies Fearsome.
+Riding Pale: Round Start: Grant your champions +2|+1 and Quick Attack this round.
+The Hunt Rides Home: When an ally with Fearsome strikes the enemy Nexus, grant all allies +1|+1 and add 1 Dread. Round Start: Give all enemies -1|-0.
++ Mist Huntsman | unit 4 5|4 [Fearsome] | Attack: Summon a Wisp and add 1 Dread. | a spectral huntsman on a pale horse with ghostly hounds in fog
+~ ghost hounds made of white fog leaping outward
+>3 The Long Sleep | removal | He does not kill them. He only makes sure they do not wake.
+Heavy Eyelids: Round Start: Stun the weakest enemy and grant it -1|-1. Add 1 Dread.
+Counting Sheep: Round End: Heal your Nexus 1 for each enemy (up to 4). Create a Fog Lullaby in hand (once a round).
+What the Dark Shows: Round Start: Deal 2 to each Stunned enemy and grant your champions +1|+1.
+Smothering Dark: Every 5 Dread, kill the strongest enemy and heal your Nexus 3.
+Pillow of Stones: Round Start: Give each Stunned enemy 2 Wither. Your Wraiths get Tough.
+Never Wake: Round Start: Stun the strongest enemy and 2 random enemies. When an enemy dies, deal 2 to the enemy Nexus and add 1 Dread.
++ Sandman of Hollowfen | unit 5 4|6 | Round Start: Stun the strongest enemy, then give it 1 Wither. | a tall hooded figure pouring glowing sand over sleeping soldiers
+~ glowing pale sand spiraling downward with closed eyes
+
+@base:champ_corra
+>2 The Smuggler Queen | thievery | Her hoard is large because nobody else's is.
+Someone Else's Crates: Round Start: Steal the top card of the enemy deck. Grant your strongest ally +1|+1.
+False Bottom: Round Start: The newest card in your hand costs 2 less. Heal your Nexus 2.
+Fence the Goods: When you steal a card, add 1 Hoard (once a round), refill 1 mana and grant your champions +1|+1.
+Night Cargo: Every 4 Hoard, steal a card from the enemy hand and grant all allies +2|+2.
+Bribed Harbor Watch: Round Start: Stun the strongest enemy. Your Pirates get Elusive this round.
+Her Harbor Now: Round Start: Steal 2 cards from the enemy deck. When you steal a card, deal 2 to all enemies.
++ Quartermaster Pell | unit 4 4|5 [Pickpocket] | When you steal a card, I get +1|+1 and add 1 Hoard (once a round). | a sharp-eyed quartermaster counting stolen crates by lantern light
+~ stolen gold and jewels spilling through a dark trapdoor
+>3 The Empty Pocket | assault | Spend it all, swing it all, and sail home light.
+Easy Come: When you play a card, grant a random ally +1|+1 and heal your Nexus 1.
+Easy Go: Round End: If you have 2 or fewer cards in hand, draw 2.
+Broadside: When you play a card, deal 1 to a random enemy.
+Nothing to Lose: Round Start: Recruit 1 costing 3 or less and grant all allies +1|+1. If you have 3 or fewer cards in hand, add 1 Hoard.
+Boarding Pay: When a Pirate strikes the enemy Nexus, draw 1 (once a round) and grant it +2|+0.
+Burn the Harbor: Every 5th time you play a card, Rally and deal 3 to all enemies. Round Start: Grant all allies +2|+2 and Overwhelm.
++ Spendthrift Corsair | unit 3 4|3 [Quick Attack] | When you play a card, I get +1|+0 this round. Nexus Strike: Draw 1 (once a round). | a laughing pirate throwing handfuls of gold off a burning ship
+~ gold coins exploding outward with cannon smoke
+
+@base:champ_liesl
+>2 The Doll Shop | swarm | She stitches them small, she stitches them many, and they all remember her name.
+Button Eyes: Round Start: Summon a Lab Drone. When you create a card, grant your weakest ally +1|+1.
+Pocket Lining: When you create a card, refill 1 mana (once a round) and heal your Nexus 1.
+Matching Set: When you create a unit or you create an equipment, grant all allies +1|+1.
+Cutting Table: Every 6th time you create a card, summon 2 Lab Drones and draw 1.
+Pins and Needles: When an ally attacks, grant it +1|+0 and Challenger this round.
+Every Doll Awake: Round Start: Grant all allies +1|+1 this round for every 3 allies and Augment.
++ Seamstress Automaton | unit 4 3|5 [Augment] | When you create a card, grant all allies +1|+0. | a porcelain clockwork seamstress with needle fingers sewing a doll
+~ glowing threads stitching little doll shapes together
+>3 The Loom of Knives | removal | Thread pulled tight enough will cut anything.
+Snip: When you create a card, deal 1 to the strongest enemy. Round Start: Create a Loose Thread in hand.
+Bandage and Bobbin: When an enemy dies, heal your Nexus 2 and Conjure a spell that costs 2 or less (once a round).
+Garrote: When you cast a spell, deal 2 to the weakest enemy and grant your champions +1|+0.
+Razor Weave: Every 5th time you create a card, deal 4 to all enemies.
+Tangled Up: Round Start: Stun the weakest enemy and grant your champions +1|+2.
+Cut from the Pattern: When you create a card, kill the weakest enemy (once a round) and deal 1 to the enemy Nexus. Round Start: Conjure a spell that costs 3 or less.
++ Razor Tailor | unit 4 4|4 [Quick Attack] | When you create a card, deal 1 to the weakest enemy. | a lean tailor with giant gleaming scissors amid taut silver threads
+~ taut silver threads slicing outward like a web of blades
+
+@base:champ_maren
+>2 The Mangrove Mother | giants | Pour enough water on anything and it becomes a forest.
+Rain on Roots: Round Start: Heal all allies 1 and grant your strongest ally +2|+2.
+Silt and Seed: When you heal an ally, add 1 Mended (once a round) and grant your champions +1|+1.
+Old Growth: When you summon an ally that costs 4 or more, grant it +1|+3 and Regeneration.
+Flood Season: Every 6 Mended, grant all allies +3|+3.
+Bark Skin: Round Start: Grant your Acolytes Tough and your champions Formidable.
+The Delta Rises: Round Start: Grant your champions +2|+4 and heal your Nexus 4. When you heal your Nexus past full, grant all allies +1|+1 and Overwhelm.
++ Mangrove Titan | unit 6 5|8 [Regeneration] | When you heal, I get +1|+1. | a colossal mangrove tree walking on roots through flooded water
+~ green roots and water surging upward together
+>3 The Bitter Dose | removal | The same herbs, a different measure.
+Wrong Bottle: When you heal, deal 1 to the weakest enemy. Round Start: Heal your Nexus 1.
+Clean Hands: Round Start: Cleanse all allies and heal them 2. Create a Poultice in hand (once a round).
+Three Drops a Day: Round Start: Give the strongest enemy 2 Wither. Add 1 Mended.
+Overdose: Every 5 Mended, deal 3 to all enemies and give all enemies 1 Wither.
+Smelling Salts: When you heal your Nexus past full, deal 2 to the strongest enemy (3 times a round) and grant your champions +1|+1.
+The Only Cure: When an enemy dies, heal your Nexus 2 and heal all allies 2. Round Start: Give all enemies 1 Wither and deal 1 to all enemies.
++ Nightshade Apothecary | unit 3 3|4 | When you heal, give a random enemy 1 Wither (once a round). | a veiled apothecary holding a smoking green vial among poison flowers
+~ dripping emerald poison with small white healing petals
+
+@base:champ_anselm
+>2 The Flagship | giants | One great ship, refitted every time she comes back to port.
+Dry Dock: Round Start: Grant your champions +2|+2. When you play a spell, add 1 Return (once a round).
+Harbor Dues: Round End: Heal your Nexus 2 and the costliest unit in your hand costs 1 less.
+New Sails: Round Start: The units in your hand get +1|+1.
+Refit and Rearm: Every 3 Returns, grant your champions +3|+3 and Overwhelm.
+Man the Guns: When a champion attacks, deal 2 to all enemies.
+The Line of Battle: When you summon an ally that costs 4 or more, grant it +2|+2 and Scout and deal 2 to the enemy Nexus. Round Start: Grant your champions +2|+2.
++ Man-of-War Tidebreaker | unit 6 6|6 [Overwhelm] | When summoned: The units in your hand get +1|+1. Attack: Deal 1 to all enemies. | a towering warship figurehead come alive breaking through a storm wave
+~ a ship's prow of golden light breaking through dark waves
+>3 The Press Gang | lockdown | Everybody goes back where they came from, except his crew.
+Sent Packing: Round Start: Recall the weakest enemy. Grant your weakest ally +1|+1.
+Empty Berths: When you summon an ally, heal your Nexus 1. Round Start: If the enemy has no units, draw 1.
+Cast Adrift: When you summon an ally, Stun the weakest enemy (once a round) and add 1 Return.
+Heavy Harbor Tax: Round Start: The cards in the enemy hand cost 1 more. Every 4 Returns, Recall the strongest enemy.
+Shore Party: When a Pirate attacks, grant it +2|+0 and Quick Attack this round.
+Port Closed: Round Start: Recall the strongest enemy and deal 1 to the enemy Nexus for each card in the enemy hand. When you summon an ally, grant it +2|+2.
++ Harbor Marshal | unit 4 4|4 | When summoned: Recall the strongest enemy follower and add 1 Return. | a stern harbor officer raising a chain across a stormy port gate
+~ a heavy harbor chain snapping tight through sea spray
+
+@base:champ_oswin
+>2 The Abyssal Choir | swarm | Something down there heard the bell, and it brought its family.
+First Toll of the Bell: Round Start: Summon an Abyss Lurker (once a round) and Toss 1.
+Brackish Hymn: When you summon an ally, Toss 1. When an ally with Deep attacks, heal your Nexus 1.
+Rising Shapes: When a Deepkin dies, summon an Abyss Lurker (once a round) and grant all allies +0|+1.
+Full Fathom Chorus: Round Start: Grant all allies +1|+1 for every 8 cards tossed (up to 4).
+Barnacled Kin: Round Start: Your Deepkin get Tough and Fearsome.
+What Answered: Round Start: Summon an Abyss Lurker and grant all allies +1|+1. If you have 15 or fewer cards in your deck, Rally (once a round).
++ Choir of the Trench | unit 5 4|6 [Deep] | When summoned: Toss 2 and summon an Abyss Lurker. | a many-mouthed deep sea creature singing with rows of glowing lures
+~ rising bubbles and glowing anglerfish lights in black water
+>3 The Salvage Diver | thievery | The wrecks are full of other people's treasure, and nobody is using it.
+Lead Boots: Round Start: Toss 1 and steal the top card of the enemy deck.
+Air Hose: When you steal a card, draw 1 (once a round) and heal your Nexus 1.
+Wreck Lights: When you steal a card, grant all allies +1|+0 and Toss 1.
+Pried Open: Every 3rd time you steal a card, deal 3 to all enemies and refill 2 mana.
+Diving Partners: Round Start: Grant all allies +1|+1 and your champions SpellShield.
+The Sunken Vault: Round Start: Steal 2 cards from the enemy deck. When you play a card, grant all allies +1|+1 and deal 1 to the enemy Nexus.
++ Wreckpicker | unit 3 3|4 [Deep] | When summoned: Toss 1 and steal the top card of the enemy deck. | a brass-helmeted diver prying open a sunken chest with green light inside
+~ a sunken chest opening with green underwater light

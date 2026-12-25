@@ -294,6 +294,11 @@ def validate_constellation(con, cards, power_ids, relic_ids, champ_ids):
     errs = []
     if con.get("champion") not in champ_ids:
         errs.append(f"{cid}: unknown champion {con.get('champion')}")
+    for side, moved in con.get("deck", {}).items():   # a spare star set (src/progression/star_sets.gd)
+        if side not in ("in", "out"):
+            errs.append(f"{cid}: deck holds only in and out")
+        errs += [f"{cid}: deck {side}: unknown card {i}" for i in moved if i not in cards]
+        errs += [f"{cid}: deck {side}: copies of {i} must be 1 or more" for i, k in moved.items() if int(k) < 1]
     nodes = {}
     for n in con.get("nodes", []):
         if n["id"] in nodes:

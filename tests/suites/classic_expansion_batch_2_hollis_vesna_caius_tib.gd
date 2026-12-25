@@ -14,7 +14,7 @@ func test_batch6_roster_is_complete():
 		check(db.cards.has(card["level_up"]["into"]) and card.has("art"), key + " levels up and has art")
 		for adv in db.adventures.values():
 			check(adv["champions"].has(champ["id"]), key + " can start " + adv["id"])
-		var stars = db.powers.values().filter(func(p): return p.get("kind", "") == "star_power" and p.get("champion", "") == champ["id"])
+		var stars = db.powers.values().filter(func(p): return p.get("kind", "") == "star_power" and not p.has("star_set") and p.get("champion", "") == champ["id"])
 		check(stars.size() == 6, key + " has 6 star powers")
 		check(db.constellations.has("base:const_" + key), key + " has a constellation")
 	completed = true

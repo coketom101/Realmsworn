@@ -42,7 +42,7 @@ func test_drake_clans_roster_and_set():
 		check(ch.get("region", "") == DC, key + " is from The Drake Clans")
 		check(d.deck_list(ch.get("starter_deck", "")).size() == 20, key + " has a 20-card starting deck")
 		check(d.relics.has(ch.get("signature_relic", "")), key + " signature relic")
-		var stars = d.powers.values().filter(func(pw): return pw.get("champion", "") == cid and pw.get("kind", "") == "star_power")
+		var stars = d.powers.values().filter(func(pw): return pw.get("champion", "") == cid and pw.get("kind", "") == "star_power" and not pw.has("star_set"))
 		check(stars.size() == 6, key + " has six star powers")
 		var support = d.cards.values().filter(func(c): return c.get("support_of", "") == cid and not c.get("own_big_unit", false))
 		check(support.size() == 8, key + " has eight support cards: " + str(support.size()))

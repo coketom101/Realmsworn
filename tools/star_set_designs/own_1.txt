@@ -1,0 +1,261 @@
+@forgotten:champ_emberlyn
+= devotion: devotion
+>2 The Quiet Corner | healing | Blanket. Two warm backs. Nobody has to say anything.
+Blanket Drawn Up: Round Start: Heal your weakest ally 2 and grant it 1 Devoted.
+Tea Going Cold: Round End: Heal your Nexus 3.
+Chin on Her Knee: When you heal, grant your champions +0|+1 and your weakest ally +1|+0.
+Two Warm Backs: Every 5 devotion, heal all allies fully and grant them +1|+2.
+Everyone in the Kitchen: When you summon a Kin, heal your Nexus 2 and grant it +0|+2.
+Nobody Has to Say Anything: Round Start: Heal your Nexus 4 and grant all allies +2|+2. When you heal your Nexus past full, deal 2 to all enemies.
++ Weighted Blanket | spell 3 burst | Heal all allies fully. Grant your allies +0|+2. | a cosy corner with a shy woman under a patchwork blanket and two dogs asleep on her feet
+~ patchwork squares glowing softly
+>3 Dogs Off the Lead | assault | They have seen a squirrel. The squirrel had an army with it.
+Ears Up: Round Start: Grant your strongest ally +2|+0 and 1 Devoted.
+Muddy Towel: When an ally strikes the enemy Nexus, heal your Nexus 2.
+Zoomies: When a Dog attacks, grant it +1|+1 and Overwhelm this round.
+Through the Hedge: Every 5 devotion, Rally and grant all allies +1|+1.
+New Best Friends: When you summon a Kin, it gets Quick Attack this round and +1|+1.
+The Squirrel Had an Army: Round Start: Summon a Shadow and grant all allies +2|+1. When an ally attacks, deal 1 to all enemies.
++ Lead Slipped | spell 3 fast | Grant your allies +2|+0 this round and Overwhelm this round. Draw 1. | two joyful dogs bursting through a hedge at full speed with a snapped lead trailing
+~ paw prints and flying hedge leaves
+
+@forgotten:champ_tamlin
+= snap: tam_snaps
+= snaps: tam_snaps
+>2 Count to Ten | bulwark | He gets to six, mostly.
+One: Round Start: Grant your champions +0|+2. When your opponent plays a card, grant your weakest ally +0|+1.
+Two, Three: Round End: Heal your champions 3 and your Nexus 1.
+Four, Through the Nose: When an ally survives damage, grant it +1|+1 and heal your Nexus 1.
+Five, Slowly: Every 3rd time an ally survives damage, grant your champions +3|+3 and Tough.
+Six: When you summon a Kin, grant it Tough and your champions +1|+1.
+Ten, Actually Ten: Round Start: Grant all allies +1|+3 and SpellShield. When your opponent plays a card, deal 2 to the strongest enemy and grant all allies +0|+1.
++ Breathing Exercise | spell 3 burst | Grant your allies +1|+2. Heal your champions fully. | a big bearded man with eyes shut breathing very carefully while a storm shakes the house
+~ a slow breath of blue light
+>3 Out of the Way | removal | He asked nicely. That was the nice part done.
+Vein in the Temple: Round Start: Deal 1 to the strongest enemy. When your opponent plays a card, deal 1 to a random enemy.
+Walk Round the Block: When an enemy dies, heal your Nexus 2 and your champions 2.
+Table Goes First: When one of your champions attacks, deal 2 to all enemies.
+Then the Wall: When your opponent plays a card that costs 3 or more, deal 3 to the strongest enemy.
+House on His Side: When you summon a Household, deal 2 to the weakest enemy and grant your champions +1|+0.
+The Nice Part Is Done: Round Start: Deal 2 to all enemies and grant your champions +2|+2. When an enemy dies, deal 2 to the enemy Nexus.
++ Flipped Table | spell 5 slow | Deal 3 to all enemies. Grant your champions +1|+1. | a board game table exploding upward with dice and miniatures flying everywhere
+~ dice and tokens bursting off a table
+
+@forgotten:champ_tad
+= gizmo: gizmos
+= gizmos: gizmos
+>2 Mission Control | removal | He has a countdown. He has a red button. He has a bedtime.
+Safety Goggles: Round Start: Deal 1 to a random enemy. When you summon a Gizmo, deal 1 to a random enemy.
+Juice Break: When an enemy dies, heal your Nexus 2.
+Three, Two: When a Gizmo attacks, deal 2 to the strongest enemy.
+Red Button: Every 5 gizmos, deal 3 to all enemies.
+Grown-Ups Behind the Line: When you summon a Household, build a random Gizmo (once a round).
+Bedtime Can Wait: Round Start: Summon a Bottle Rocket and deal 2 to all enemies. When an ally dies, deal 1 to all enemies and 1 to the enemy Nexus.
++ The Red Button | spell 4 slow | Deal 2 to all enemies. Summon a Bottle Rocket. | a small boy in huge goggles slamming a shiny red button in a cardboard mission control
+~ bottle rockets launching in a fan
+>3 The Big One | giants | It is taller than the shed. It used to be the shed.
+Measure Once: Round Start: Grant your strongest ally +1|+2.
+Sellotape: Round End: Heal your strongest ally 3 and your Nexus 1.
+Used to Be the Shed: When you summon a Gizmo, grant your strongest ally +1|+1.
+Upstairs Window Height: Every 5 gizmos, grant your strongest ally +4|+4 and Overwhelm.
+Dad Holds the Ladder: When you summon a Household, grant your strongest ally +1|+1 and it +0|+2.
+Taller Than the Street: Round Start: Grant your strongest ally +4|+3. When an ally with 5 or more Power attacks, deal 2 to all enemies.
++ Shed-Bot | unit 6 7|6 [Overwhelm] | When summoned: Build a random Gizmo. | a towering cardboard and garden shed robot with a boy waving from its head
+~ cardboard armour plates taped together
+
+@forgotten:champ_jalena
+= insisted enemy: insists
+= insisted enemies: insists
+>2 The Seating Plan | lockdown | She moved your chair. You will thank her.
+Name Cards: Round Start: Stun the weakest enemy. When you equip an ally, give the strongest enemy -1|-0.
+Second Pot of Coffee: Round End: Heal your Nexus 2 and your champions 1.
+Not Next to Him: When an enemy attacks, give it -1|-0 and deal 1 to it.
+Everybody Sit: Every 2 insisted enemies, Stun all enemies and deal 1 to all enemies.
+Family at Her Table: When you summon a Household, Stun a random enemy and grant all allies +0|+1.
+You Will Thank Her: Round Start: Stun the strongest enemy and give all enemies 1 Insisted. When an enemy dies, grant your champions +1|+1 and deal 2 to the enemy Nexus.
++ Place Card, Corner Table | spell 4 slow | Stun an enemy. Give all enemies -1|-0. Draw 1. | an elegant woman rearranging name cards at a grand dinner table as nervous knights hold their chairs
+~ gold place cards snapping into position
+>3 Only the Best | empower | She found the shop. She found the manager. She found the back room.
+Good Shoes: Round Start: Recruit 1 costing 3 or less and grant your weakest ally +1|+1. When you equip an ally, grant it +1|+1.
+Box of Chocolates: When you equip an ally, heal your Nexus 2.
+Tailored: When one of your champions attacks, grant all allies +1|+1.
+Back Room: Every 2 insisted enemies, draw 1 and grant all allies +2|+2.
+Dressed for Dinner: When you summon a Household, grant it +2|+2.
+She Found the Vault: Round Start: Grant all allies +2|+2 and SpellShield. When you equip an ally, grant all allies +1|+0 and deal 1 to the enemy Nexus.
++ Something in Your Size | spell 3 burst | Grant an ally +2|+2. Grant your allies +1|+0. Draw 1. | a glamorous woman holding a golden coat up against an astonished muddy soldier in a mirror
+~ gold thread wrapping into a coat
+
+@forgotten:champ_jarek
+= shield: shields
+= shields: shields
+>2 Moving Day | assault | He is carrying the sofa. You are between him and the van.
+Mind Your Fingers: Round Start: Recruit 1 costing 3 or less. When an ally attacks, grant it +1|+0.
+Flask on the Step: Round End: Heal your champions 3 and your Nexus 1.
+Coming Through: When one of your champions attacks, deal 2 to the strongest enemy and 1 to the enemy Nexus.
+One More Load: Every 2 shields, Rally and grant all allies +1|+1.
+Everyone Grab a Corner: When you summon a Household, grant it +1|+1 and your champions +1|+0.
+Between Him and the Van: Round Start: Grant all allies +2|+2 and Barrier this round. When an ally attacks, deal 1 to all enemies.
++ Sofa Charge | unit 6 7|6 [Overwhelm] | Attack: Grant your other allies +1|+0. | a mighty man charging downhill with a whole sofa on his shoulder as soldiers scatter
+~ a sofa crashing through shields
+>3 The Showroom | swarm | Lie down on it. Everyone lies down on it. That is how it starts.
+Free Tea: Round Start: Recruit 1 costing 2 or less and lay a Hearth Rug under it.
+Closing Sale: Round End: Heal your Nexus 1 for each ally (up to 5).
+Feel That Pile: When you summon an ally, grant it +1|+1 and lay an Underlay under it.
+Whole Coach Party: Every 4 shields, recruit 2 costing 2 or less.
+Staff Discount: When you summon a Household, grant all allies +1|+0 this round and it Barrier.
+Nobody Has Left the Showroom: Round Start: Recruit 1 costing 2 or less and grant all allies Barrier this round. When an ally's Barrier breaks, grant all allies +1|+1 this round.
++ Customers for Life | unit 5 4|5 [] | When summoned: Recruit 2 costing 3 or less. | a bright carpet showroom full of blissful adventurers lying on enormous soft rugs
+~ rolled rugs unfurling in rows
+
+@forgotten:champ_juleth
+= spot sprung: spots_sprung
+= spots sprung: spots_sprung
+>2 Everything in Its Place | removal | You were not on the list. She has checked the list.
+Labelled Boxes: Round Start: Deal 1 to the weakest enemy. When an enemy attacks, deal 1 to it.
+Lemon Polish: When an enemy dies, heal your Nexus 2.
+Under the Sink: When a spot springs, deal 3 to the strongest enemy.
+Bin Day: Every 4 spots sprung, kill the weakest enemy and deal 1 to all enemies.
+Extra Hands, Clean Ones: When you summon a Household, deal 1 to all enemies and grant it +1|+1.
+Not on the List: Round Start: Mark a Bleach and deal 2 to all enemies. When an enemy dies, deal 2 to the enemy Nexus.
++ Skip Hire | spell 5 fast | Kill an enemy. Mark a Wet Floor. | a determined woman in rubber gloves tipping a startled knight into a huge yellow skip
+~ rubber gloves and a lid slamming
+>3 Sunday Best | empower | Shoes off. Shoulders back. Now, look at you.
+Hair Combed: Round Start: Grant your weakest ally +1|+2. When a spot springs, grant all allies +1|+0.
+Roast at One: Round End: Heal your Nexus 2 and all allies 1.
+Ironed Capes: When an ally attacks, grant it +1|+1.
+Look at You: Every 4 spots sprung, grant all allies +2|+2.
+Family Photograph: When you summon a Household, grant all allies +1|+1.
+You Could Meet the Queen: Round Start: Grant all allies +2|+2 and mark a Polish. When an ally strikes the enemy Nexus, grant all allies +1|+0 and heal your Nexus 2.
++ Pressed and Polished | spell 4 slow | Grant your allies +2|+1. Mark a Polish. | a squad of soldiers in dazzlingly ironed uniforms being inspected by a proud woman with a duster
+~ sparkling polish sweeping over armour
+
+@forgotten:champ_professor
+= studied keyword: studied
+= studied keywords: studied
+>2 Field Notes | removal | Hypothesis: it will explode. Method: stand back. Result: see hat.
+Small Sample: Round Start: Deal 1 to a random enemy and study all enemies.
+Sandwich in the Lab: When an enemy dies, heal your Nexus 2.
+Stand Back: When you play a card that costs 3 or more, deal 2 to the strongest enemy.
+See Hat: Every 3 studied keywords, deal 3 to all enemies.
+Volunteers in Goggles: When you summon a Household, grant it +1|+1 and deal 2 to the weakest enemy.
+Results Were Conclusive: Round Start: Study all enemies and deal 2 to all enemies. When an enemy dies, draw 1 (once a round) and deal 2 to the enemy Nexus.
++ Conclusive Result | spell 5 slow | Deal 3 to all enemies. Draw 1. | a professor with a smoking hat writing calmly in a notebook beside a perfectly round crater
+~ a round blast ring with floating notes
+>3 The Whole Department | swarm | Forty assistants. One kettle. Three nemeses.
+Induction Week: Round Start: Recruit 1 costing 2 or less. When you summon an ally, grant it +0|+1.
+One Kettle: Round End: Heal your Nexus 1 for each ally (up to 5).
+Peer Review: When you summon an ally, grant it +1|+1.
+Funding Approved: Every 4 studied keywords, summon 2 Lab Assistants.
+Family on the Payroll: When you summon a Household, grant all allies +1|+0 this round and draw 1 (once a round).
+Three Nemeses, Resigned: Round Start: Summon a Lab Assistant and grant all allies +1|+1. When an ally strikes the enemy Nexus, study all enemies and grant all allies +1|+0 this round.
++ Queue for the Kettle | spell 5 slow | Summon 2 Lab Assistants. Grant your allies +1|+1. | a long line of exhausted lab assistants in white coats waiting for one steaming kettle
+~ white coats and a whistling kettle
+
+@forgotten:champ_drystan
+= lesson: lessons
+= lessons: lessons
+>2 School Trip | swarm | Hold hands. Stay together. Who has the goat?
+Packed Lunches: Round Start: Recruit 1 costing 2 or less. When you summon an ally, grant it +0|+1.
+Sing on the Bus: Round End: Heal your Nexus 1 for each ally (up to 5).
+Buddy System: When you summon an ally, grant all allies +1|+0 this round and it +1|+0.
+Head Count: Every 4 lessons, recruit 1 costing 2 or less and grant all allies +1|+1.
+Everyone's Cousin Came: When you summon a Kin, grant it +1|+1 and your weakest ally +1|+1.
+Who Has the Goat: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+1. When you play a Lesson, grant all allies +1|+1 this round.
++ The Goat | unit 3 4|3 [Overwhelm] | When summoned: Recruit 1 costing 2 or less. | a delighted goat in a school hat dragging a line of children and one teacher across a meadow
+~ a goat bell and flying school caps
+>3 She Saw You Fight | giants | He wanted to teach her to be kind. She wanted to see the sword.
+Not in Front of the Child: Round Start: Grant your champions +1|+2.
+Plaster With Stars: Round End: Heal your champions 3 and your Nexus 1.
+All Right, Once: When one of your champions attacks, grant it +2|+1 and deal 2 to the strongest enemy.
+Her Eyes Went Wide: Every 3 lessons, grant your champions +3|+3 and Quick Attack.
+Aunts With Opinions: When you summon a Kin, grant your champions +1|+1.
+Show Her Again: Round Start: Grant your champions +3|+3 and Overwhelm. When one of your champions kills an enemy, grant all allies +1|+1 and deal 2 to the enemy Nexus.
++ Papa's Old Sword | spell 3 burst | Grant your champions +2|+2 and Quick Attack. Draw 1. | a kind father kneeling to show a wide-eyed little girl an old glowing sword by lamplight
+~ an old sword glowing in lamplight
+
+@hellbreak:champ_sol
+= flair: flair
+>2 The Encore Nobody Asked For | removal | The crowd was dead. He took that as a challenge.
+Mic Check: Round Start: Deal 1 to a random enemy. When an ally kills an enemy, add 1 flair.
+Free Bar: When an enemy dies, heal your Nexus 2.
+Drum Solo: When one of your champions attacks, deal 1 to all enemies and add 1 flair.
+Tough Crowd: Every 4 flair, deal 3 to all enemies.
+Roadies With Shotguns: When a Hunter attacks, deal 2 to the weakest enemy.
+He Took It as a Challenge: Round Start: Deal 2 to all enemies and conjure a Hellforged Arm. When an enemy dies, grant your champions +1|+1 and deal 2 to the enemy Nexus.
++ Pyrotechnics Budget | spell 5 slow | Deal 3 to all enemies. Add 1 flair. | a grinning demon hunter on a ruined stage as huge columns of hellfire erupt behind him
+~ stage flames erupting in columns
+>3 One Arm Too Many | giants | He is holding six weapons. Nobody has asked how.
+Third Holster: Round Start: Grant your strongest ally +2|+1. When you equip an ally, add 1 flair.
+Pizza on the Bonnet: Round End: Heal your strongest ally 3 and your Nexus 1.
+Holding It With His Teeth: When you equip an ally, grant it +1|+1 and Overwhelm this round.
+Sixth Weapon: Every 4 flair, grant your champions +3|+3.
+Partners Who Carry: When you summon a Hunter, conjure a Hellforged Arm (once a round) and grant your champions +1|+0.
+Nobody Has Asked How: Round Start: Conjure a Hellforged Arm and grant your champions +2|+2. When you equip an ally, grant all allies +1|+1 and deal 1 to all enemies.
++ Walking Armoury | unit 5 5|5 [Flourish] | When you equip an ally, I get +2|+1. | a swaggering hunter bristling with a ridiculous number of glowing weapons in a neon alley
+~ six glowing weapons spinning in a ring
+
+@hellbreak:champ_ambrose
+= hour: hour
+= hours: hour
+>2 The Moth House | swarm | He leaves one lamp on. They come from all over.
+Lamp in the Window: Round Start: Summon an Ink Moth Swarm. When you foresee, grant a random ally +1|+0.
+Dust on the Sill: Round End: Heal your Nexus 1 for each ally (up to 5).
+Wings on the Glass: When you summon a Familiar, grant it +1|+1.
+From All Over: Every 6 hours, summon 2 Ink Moth Swarms and grant all allies +1|+1.
+Night Porters: When you summon a Hunter, summon an Ink Moth Swarm (once a round) and add 1 hour.
+One Lamp On: Round Start: Foresee 1 and summon 2 Ink Moth Swarms. When you foresee, grant all allies +1|+1 this round.
++ Moths at the Lamp | spell 4 fast | Summon 3 Ink Moth Swarms. Foresee 1. | thousands of ink-black moths spiralling around a single lit window of a dark mansion
+~ black moths spiralling round a lamp
+>3 He Already Knows | lockdown | You will reach for the knife. You will wish you had not.
+Do Sit Down: Round Start: Foresee 1. When you foresee, give the strongest enemy -1|-0.
+Tea Poured Early: When you foresee, heal your Nexus 2.
+Left Hand, Then Right: When an enemy attacks, deal 2 to it and Stun the weakest enemy.
+Ten Seconds From Now: Round Start: Recruit 1 costing 3 or less. Every 4 hours, Stun all enemies and draw 1.
+Colleagues in Step: When you summon a Hunter, foresee 1 and grant it +2|+2.
+You Will Wish You Had Not: Round Start: Foresee 2 and Stun the strongest enemy. When you foresee, grant all allies +1|+1 and deal 1 to all enemies.
++ The Knife You Reach For | spell 3 fast | Stun an enemy and deal 2 to an enemy. Foresee 1. | a calm gentleman hunter already holding the wrist of an assassin who has not moved yet
+~ clock hands stopping a blade mid-air
+
+@hellbreak:champ_teo
+= swap: equip_swaps
+= swaps: equip_swaps
+>2 Crash Test | death | It is not a landing if you walk away. It is a review.
+No Helmet: Round Start: Recruit 1 costing 3 or less and deal 1 to all allies. When an ally survives damage, grant it +1|+1.
+Ice Pack: Round End: Heal your champions 3 and your Nexus 1.
+Through the Billboard: When an ally dies, deal 2 to all enemies.
+One Star, Would Crash Again: Every 2 swaps, revive 1 and grant all allies +2|+1.
+Stunt Doubles: When you summon a Hunter, grant it +2|+1. When a Hunter dies, grant your champions +2|+1.
+Read the Review: Round Start: Deal 1 to all units and grant all allies +2|+2. When an ally survives damage, deal 2 to the enemy Nexus.
++ Unplanned Dismount | unit 4 6|2 [Hotblood] | Last Breath: Deal 2 to all enemies. | a wild young hunter flying off an exploding motorbike with a huge grin over a demon crowd
+~ a motorbike wheel spinning out of a fireball
+>3 Arm's Length | removal | The hook goes out. Something comes back. He never checks what first.
+Long Reach: Round Start: Deal 1 to the strongest enemy. When you equip an ally, deal 1 to the weakest enemy.
+Leftover Noodles: When an enemy dies, heal your Nexus 2.
+Yanked: When one of your champions attacks, give the strongest enemy -2|-2.
+Something Comes Back: Every 2 swaps, kill the weakest enemy and add 1 flair.
+Hook Team: When a Hunter attacks, give the strongest enemy -1|-1.
+He Never Checks First: Round Start: Kill the weakest enemy and grant your champions +1|+1. When an enemy dies, add 1 flair and deal 2 to the enemy Nexus.
++ Catch of the Night | spell 4 fast | Deal 4 to an enemy. Add 1 flair. Draw 1. | a mechanical hook arm reeling a very surprised demon across a rainy rooftop
+~ a chain hook snapping through rain
+
+@hellbreak:champ_bridget
+= gun equipped: guns_equipped
+= guns equipped: guns_equipped
+>2 The Overpass | lockdown | Nobody crosses. She brought a chair.
+Folding Chair: Round Start: Give the strongest enemy -1|-0. When an enemy attacks, deal 1 to it.
+Flask of Black Coffee: Round End: Heal your Nexus 2 and your champions 2.
+Kneecaps: When you equip an ally, grant it +0|+2 and Stun the strongest enemy.
+Road Closed: Every 3 guns equipped, Stun all enemies and deal 1 to all enemies.
+Second Shift: When you summon a Hunter, give the strongest enemy -1|-0 and deal 1 to it.
+She Brought a Chair: Round Start: Stun the strongest enemy and deal 1 to all enemies. When an enemy attacks, deal 3 to it.
++ Warning Shot, Technically | spell 3 fast | Stun an enemy and deal 2 to an enemy. Draw 1. | a woman in a folding chair on a foggy overpass with a smoking rifle across her knees
+~ a muzzle flash in thick fog
+>3 The Reloaders | swarm | One of her shoots. Nine of them hand her things.
+Ready, Reload: Round Start: Recruit 1 costing 2 or less and grant it +1|+0.
+Tailgate Barbecue: Round End: Heal your Nexus 1 for each ally (up to 5).
+Hand Her the Big One: When you equip an ally, grant all allies +1|+1.
+Truck Full of Cousins: Every 4 guns equipped, recruit 2 costing 2 or less.
+Loaders and Lookouts: When you summon a Hunter, grant all allies +1|+0 this round and deal 1 to the weakest enemy.
+Nine Pairs of Hands: Round Start: Recruit 1 costing 2 or less and create a Fleeting Twinbore Pistols. When you equip an ally, grant all allies +1|+1 this round.
++ Truck Bed Crew | unit 5 4|5 [Sharpshot] | When summoned: Recruit 1 costing 3 or less. Create a Twinbore Pistols. | a pickup truck full of cheerful monster hunters passing guns to a woman standing on the roof
+~ shell casings raining round headlights

@@ -18,8 +18,8 @@ func test_locked_star_picture_shrinks_on_short_window():
 	check(ui.progression.why_cannot_unlock(const_id, "s4") != "", "s4 can't be unlocked yet")
 	var pic = _live(ui, "StarPicture")
 	check(pic != null and pic.custom_minimum_size.y == Screen.SHORT_PICTURE, "a locked star's picture is the short size (%s)" % (pic.custom_minimum_size if pic != null else "none"))
-	var pick = _live(ui, "ConstellationVariant")
-	check(pick != null and pick.clip_text and not pick.fit_to_longest_item, "a long variant name is clipped")
+	var pick = _live(ui, "StarSetButton")
+	check(pick != null and pick.clip_text, "a long star set name is clipped")
 	ui.free()
 	completed = true
 

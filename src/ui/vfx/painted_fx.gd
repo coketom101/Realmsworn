@@ -666,7 +666,11 @@ static func _particles(layer, origin, l, at, mul) -> CPUParticles2D:
 
 # The painting of a champion (its first form's card id, CardDB.champion_root): assets/vfx/elements/lvl_<id>.webp
 # with ":" as "--" (tools/art/vfx_art.py paints its emblem motif in its region's colour). "" when it has none.
+# A champion playing a spare star set wears that set's own painting in battle (`worn`, main.start_run_battle).
+static var worn = {}   # root -> element
 static func champion_element(root) -> String:
+	if worn.has(root) and painted(worn[root]):
+		return worn[root]
 	var id = "lvl_" + str(root).replace(":", "--")
 	return id if str(root) != "" and painted(id) else ""
 

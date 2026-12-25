@@ -156,6 +156,10 @@ func start_bonuses(champ_id, fixed = {}):
 	if not fixed.has("stars"):   # what you built at home (src/progression/stronghold.gd)
 		sources.append_array(Stronghold.bonuses(profile))
 	var b = combine_bonuses(sources, int(template(champ_id).get("base_relic_slots", 1)))
+	# The star set the champion plays (src/progression/star_sets.gd): its deck changes and what it plays towards.
+	var set = StarSets.for_run(db, active_constellation(champ_id))
+	if not set.is_empty():
+		b["star_set"] = set
 	# The treasure the champion carries (one per adventure); trials with fixed stars leave it out like marks.
 	var tr = chosen_treasure(champ_id) if not fixed.has("stars") else ""
 	if tr != "":

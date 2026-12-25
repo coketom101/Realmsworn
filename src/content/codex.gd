@@ -389,6 +389,7 @@ func _index():
 				_scan(src[field], {"kind": d[0], "id": id, "field": field}, ids, id)
 	for id in db.constellations:
 		_scan(db.constellations[id].get("nodes", []), {"kind": "constellation", "id": id, "field": "nodes"}, ids)
+		_scan(db.constellations[id].get("deck", {}).get("in", {}), {"kind": "constellation", "id": id, "field": "deck"}, ids)
 	for id in db.relic_sets:
 		_scan(db.relic_sets[id], {"kind": "relic_set", "id": id, "field": "relics"}, ids)
 	for aid in db.adventures:
@@ -594,7 +595,7 @@ func _where_groups(id) -> Dictionary:
 			"item":
 				_group(g, "Made by the item", _name("item", src["id"]))
 			"constellation":
-				_group(g, "Constellation star of", _name("constellation", src["id"]))
+				_group(g, "In a star set's deck of" if src["field"] == "deck" else "Constellation star of", _name("constellation", src["id"]))
 			"relic_set":
 				_group(g, "Part of the relic set", _name("relic_set", src["id"]))
 			"foe":

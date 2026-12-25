@@ -38,7 +38,7 @@ DESIGNS = [
       [ab("on_attack", [grant("ally_champions", "challenger", "round"), temp("ally_champions", 3, 0)])]),
     # pool: gladiators and bloodsworn
     c("champion_of_the_sands", None, "When an allied Gladiator kills a unit, grant your Gladiators +1|+1.",
-      [ab("ally_kills", [perm("all_allies", 1, 1, with_subtype="gladiator")], [subtype("gladiator")])]),
+      [ab("ally_kills", [perm("all_allies", 1, 1, with_subtype="gladiator")], [{"type": "event_unit_subtype", "subtype": "gladiator"}])]),
     c("hemomancer_exalt", None, "Round End: Deal 1 to your Bloodsworn, then grant them +2|+1.",
       [ab("round_end", [dmg("all_allies", 1, with_subtype="bloodsworn"),
                         perm("all_allies", 2, 1, with_subtype="bloodsworn")])]),

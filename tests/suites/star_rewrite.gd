@@ -439,7 +439,7 @@ func test_astra_all_six_stars_run_without_errors():
 	for champ in champs:
 		var powers = []
 		for c in d.constellations:
-			if d.constellations[c].get("champion", "") != champ:
+			if d.constellations[c].get("champion", "") != champ or d.constellations[c].has("set"):
 				continue
 			for nd in d.constellations[c]["nodes"]:
 				if nd["kind"] == "star":

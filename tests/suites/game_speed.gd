@@ -1,6 +1,7 @@
 extends "res://tests/suite.gd"
 # Whole-game speed sweep (2026-12-05, Thomas: "sweep optimisation throughout the game"), after the faster lists
 # (list_speed.gd). Each shortcut must give the same answers as the slow way it replaced.
+const StarSets = preload("res://src/progression/star_sets.gd")
 const Codex = preload("res://src/content/codex.gd")
 const CardLibrary = preload("res://src/content/card_library.gd")
 const Progression = preload("res://src/progression/progression.gd")
@@ -68,8 +69,7 @@ func test_constellation_index_by_champion():
 		for id in db.constellations:
 			if db.constellations[id]["champion"] == champ:
 				slow.append(id)
-		slow.sort()
-		check(pr.constellations_for(champ) == slow, "constellations of " + champ)
+		check(pr.constellations_for(champ) == StarSets.in_order(db, slow), "constellations of " + champ)
 	var champ = db.champions.keys()[0]
 	pr.constellations_for(champ).append("x")
 	check(not pr.constellations_for(champ).has("x"), "callers get a copy")

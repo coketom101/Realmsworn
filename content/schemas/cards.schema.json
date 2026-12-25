@@ -112,6 +112,7 @@
             "event_card_is",
             "event_card_type",
             "event_card_subtype",
+            "event_unit_subtype",
             "event_unit_survives",
             "source_is_champion",
             "champion_on_board",
@@ -377,7 +378,10 @@
           "if": {
             "properties": {
               "type": {
-                "const": "event_card_subtype"
+                "enum": [
+                  "event_card_subtype",
+                  "event_unit_subtype"
+                ]
               }
             }
           },
@@ -635,6 +639,7 @@
             "weakest_other_ally",
             "enemy_reflections",
             "summoned",
+            "reached",
             "all_ally_masks",
             "strongest_enemy_follower",
             "weakest_enemy_follower",
@@ -1427,6 +1432,7 @@
             "hex_bursts",
             "chime_rung",
             "counter_added",
+            "count_raised",
             "balloon_pops",
             "on_spot",
             "spot_springs",
@@ -1592,6 +1598,9 @@
         "reward_pool": {
           "type": "boolean",
           "description": "Joins every adventure's default card pool (rewards and shops) while its pack is on, like universal powers"
+        },
+        "star_set": {
+          "type": "string"
         },
         "support_of": {
           "$ref": "#/$defs/id",
@@ -2152,7 +2161,8 @@
               "enum": [
                 "power",
                 "health",
-                "cost"
+                "cost",
+                "equipped"
               ]
             },
             "of": {
@@ -2160,6 +2170,7 @@
                 "chosen",
                 "self",
                 "event_unit",
+                "reached",
                 "strongest_ally",
                 "weakest_ally",
                 "strongest_enemy",

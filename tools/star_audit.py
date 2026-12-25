@@ -38,7 +38,7 @@ ALLOW = {
 SMALL_OPS = {"buff", "damage", "heal", "drain", "create", "summon", "grant_keyword", "draw", "foresee",
              "advance_countdown", "reduce_cost", "add_stacks", "frostbite", "gain_spell_mana", "refill_mana"}
 SINGLE_TARGETS = {"strongest_ally", "weakest_ally", "strongest_enemy", "weakest_enemy", "random_ally", "random_enemy",
-                  "event_unit", "self", "own_nexus", "enemy_nexus", "summoned", "strongest_other_ally",
+                  "event_unit", "self", "own_nexus", "enemy_nexus", "summoned", "reached", "strongest_other_ally",
                   "weakest_other_ally", None}
 
 

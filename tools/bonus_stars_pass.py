@@ -501,6 +501,8 @@ def run(write=True):
         ascii_only = "\\u" in raw
         dirty = False
         for con in doc.get("constellations", []):
+            if con.get("set"):
+                continue   # a spare star set gets its bonus stars from tools/star_sets.py
             champ = champs.get(con.get("champion"))
             if champ is None:
                 missing.append(con["id"])

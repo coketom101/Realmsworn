@@ -25,7 +25,7 @@ const GENERIC_TRIGGERS = ["game_start", "round_start", "round_end", "ally_summon
 	"ally_dies", "ally_kills", "ally_strikes_nexus", "ally_survives_damage", "ally_equipped", "ally_barrier_breaks",
 	"ally_countdown_completes", "enemy_dies", "enemy_plays", "enemy_draws", "enemy_frostbitten", "card_played",
 	"card_drawn", "card_created", "card_discarded", "spell_cast", "you_heal", "nexus_damaged", "landmark_destroyed",
-	"counter_added"]   # counter_added: the "every nth time" meters of tools/star_dynamic, on counters of their own
+	"counter_added", "count_raised"]   # counter_added: the "every nth time" meters of tools/star_dynamic, on counters of their own
 const OWNER_CONDITIONS = ["champion_on_board", "event_card_is", "holds_regalia", "surged", "played_from_edge", "took_path",
 	"bribed", "on_throne"]
 # Ops that only mean something inside one champion's own system (or end the game on its terms).
@@ -62,7 +62,7 @@ static func is_portable_id(db, id) -> bool:
 
 static func is_portable(db, id, champ_cards = null) -> bool:
 	var p = db.powers.get(id, {})
-	if str(id).contains("^") or p.get("kind", "") != "star_power":
+	if str(id).contains("^") or p.get("kind", "") != "star_power" or p.has("star_set"):   # (a spare set's stars stay with it)
 		return false
 	var text = str(p.get("text", ""))
 	var self_words = RegEx.create_from_string("(?i)\\b(I|I'm|I've|me|my|myself)\\b|level.?up")

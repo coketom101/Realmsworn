@@ -17,6 +17,7 @@ const BossGuard = preload("res://src/engine/boss_guard.gd")
 const RunExtras = preload("res://src/adventure/run_extras.gd")
 const Ascent = preload("res://src/adventure/ascent.gd")
 const Synergies = preload("res://src/content/synergies.gd")
+const StarSets = preload("res://src/progression/star_sets.gd")
 const CombatRules = preload("res://src/engine/combat.gd")
 const Foes = preload("res://src/adventure/foes.gd")
 const RunPacing = preload("res://src/adventure/run_pacing.gd")
@@ -130,7 +131,8 @@ func start(adventure_id, who, seed_value, bonuses = {}, relics = [], mode = "", 
 	var champion_id = who if db.champions.has(who) else ""
 	var deck_id = db.champions[who]["starter_deck"] if champion_id != "" else who
 	var nexus = max(1, int(begin.get("nexus", 20)) + int(bonuses.get("max_nexus", 0)))
-	var deck = db.deck_list(deck_id)
+	var set = bonuses.get("star_set", {})
+	var deck = StarSets.deck_list(db, champion_id, str(set["id"])) if champion_id != "" and not set.is_empty() else db.deck_list(deck_id)
 	var champ_card = db.decks[deck_id].get("champion", "")
 	var partner = str(mode_opts.get("second", ""))
 	if mode == "double" or (partner != "" and db.champions.has(partner) and partner != champion_id):
@@ -185,6 +187,8 @@ func start(adventure_id, who, seed_value, bonuses = {}, relics = [], mode = "", 
 		"powers_gained": 0, "damage_taken": 0}}
 	if treasure != "":
 		state["treasure"] = treasure
+	if champion_id != "" and not set.is_empty():
+		state["star_set"] = set.duplicate()
 	# The pet you wore when the run started (src/progression/pets.gd) and its small perk, frozen for the whole run.
 	var pet_power = str(bonuses.get("pet_power", ""))
 	if pet_power != "" and db.powers.has(pet_power) and db.powers[pet_power].get("pet", false):
@@ -1662,6 +1666,11 @@ static var STARS_ANSWER = {
 	"boosted": {"normal": {"nexus": 60, "power": 0}, "nightmare": {"nexus": 60, "power": 0}},
 	"balanced": {"normal": {"nexus": 50, "power": 0}, "nightmare": {"nexus": 60, "power": 0}, "nightmare_top": {"nexus": 100, "power": 5}}}
 
+# On top of that for a run with one of a champion's two spare star sets (state["star_set"]), whose decks and cards are
+# built around their stars: percent more enemy Power and Health with all six lit. More Nexus changed nothing here
+# (docs/balance/star_sets_2026-12-24.md).
+static var SPARE_SET_ANSWER = {"boosted": {"normal": 0, "nightmare": 6}, "balanced": {"normal": 0, "nightmare": 16}}
+
 func stars_answer() -> Dictionary:
 	var out = {"nexus": 0, "power": 0}
 	if enemy_tuning() < STARS_TUNING:
@@ -1672,8 +1681,12 @@ func stars_answer() -> Dictionary:
 			lit += 1
 	var rows = STARS_ANSWER["boosted" if RunPressure.boosted(self) else "balanced"]
 	var row = rows.get(answer_row(), rows["nightmare" if adventure().get("nightmare", false) else "normal"])
+	var share = clampf(lit / 6.0, 0.0, 1.0)
 	for k in out:
-		out[k] = int(round(row[k] * clampf(lit / 6.0, 0.0, 1.0)))
+		out[k] = int(round(row[k] * share))
+	if not state.get("star_set", {}).is_empty():
+		var spare = SPARE_SET_ANSWER["boosted" if RunPressure.boosted(self) else "balanced"]
+		out["power"] += int(round(spare["nightmare" if adventure().get("nightmare", false) else "normal"] * share))
 	return out
 
 func enemy_scaling():
@@ -3046,9 +3059,14 @@ func _favour_regions(shuffled, count):
 	return out
 
 # ---------- synergy buckets ----------
+# What the run's star set plays towards ("" for a champion's own set): it leads the run's buckets.
+func set_focus() -> String:
+	var focus = str(state.get("star_set", {}).get("focus", ""))
+	return focus if db.synergies.has(focus) else ""
+
 # The synergy buckets of the run's champion (and the double-mode second champion), main bucket first.
 func run_synergies():
-	var out = []
+	var out = [set_focus()] if set_focus() != "" else []
 	for cid in [state.get("champion_id", ""), state.get("second_champion", "")]:
 		if cid != "" and db.champions.has(cid):
 			for sid in Synergies.of_champion(db, cid):
@@ -3058,8 +3076,8 @@ func run_synergies():
 
 # The main (first) bucket of the run's champion and of the double-mode second champion.
 func run_main_synergies():
-	var out = []
-	for cid in [state.get("champion_id", ""), state.get("second_champion", "")]:
+	var out = [set_focus()] if set_focus() != "" else []
+	for cid in [state.get("champion_id", "") if out.is_empty() else "", state.get("second_champion", "")]:
 		if cid != "" and db.champions.has(cid):
 			var own = Synergies.of_champion(db, cid)
 			if not own.is_empty() and not out.has(own[0]):

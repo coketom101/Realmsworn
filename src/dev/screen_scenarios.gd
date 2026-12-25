@@ -1984,6 +1984,8 @@ func screenshot_setup(scenario):
 			for n in ["s1", "s2", "s3", "b_blessing"]:
 				ui.progression.unlock_node("base:const_veyra", n)
 			ui.menus.show_constellation("base:champ_veyra")
+		"star_set", "star_set_first", "star_set_run", "star_set_showroom", "star_set_map":   # the spare star sets (src/ui/star_set_picker.gd)
+			star_set_shot(scenario)
 		"constellation_locked":   # a champion not yet unlocked, a later star picked: the price wraps and the reason shows
 			ui.saves.delete_run(ui.PROFILE)
 			ui.profile["sandbox"] = false
@@ -2553,6 +2555,27 @@ func trips_shot(scenario):
 			page.show("keepsakes")
 
 # The stronghold: half built, never seen, a room just built, everything built.
+# Star sets: the panel on a spare set, on the champion's own, while a run is under way, and a spare set in play.
+func star_set_shot(scenario):
+	var champ = "base:champ_veyra"
+	var own = "base:const_veyra"
+	ui.saves.delete_run(ui.PROFILE)
+	ui.profile["constellations"] = {}
+	ui.progression.add_currency("fragments:" + champ, 400)
+	ui.progression.add_currency("star_crystals", 20)
+	for n in ["s1", "s2", "s3", "b_blessing"]:
+		ui.progression.unlock_node(own, n)
+	ui.progression.set_active_constellation(champ, own if scenario in ["star_set", "star_set_first"] else own + "_set2")
+	if scenario == "star_set_run":
+		ui.start_adventure("base:adv_crown_of_ash" if ui.progression.why_adventure_locked("base:adv_crown_of_ash") == "" else ui.db.adventures.keys()[0], champ, 42)
+	ui.menus.champion_tab = "showroom"
+	if scenario == "star_set_showroom":
+		ui.menus.show_champions(champ)
+		return
+	ui.menus.show_constellation(champ)
+	if scenario != "star_set_map":
+		load("res://src/ui/star_set_picker.gd").open(ui.menus, champ, func(): pass, own if scenario == "star_set_first" else own + "_set2")
+
 func keep_shot(scenario):
 	ui.clock_override = 1766400000
 	ui.profile.erase("stronghold")

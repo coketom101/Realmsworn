@@ -1,0 +1,260 @@
+# Base game, champions 1-22. See tools/star_sets.py for the format.
+@base:champ_veyra
+>2 The Red Physician | healing | Bleed on purpose, then heal past full to grow without end.
+Scarlet Remedy: Round Start: Heal all allies 2 and grant your champions +2|+1.
+Open Vein: When you heal your Nexus past full, grant your strongest ally +2|+2.
+Lifeblood Tithe: When an ally survives damage, heal it fully and heal your Nexus 1.
+Transfusion: When you heal your Nexus past full, deal 2 to all enemies. Every 5th time an ally survives damage, grant all allies Lifesteal.
+Red Rounds: Round End: Heal your Nexus 1 for each ally that survived damage this round (up to 6).
+Queen of Leeches: Round Start: Drain 4 from the enemy Nexus. If your Nexus is at full health, your champions get Double Attack this round; grant all allies +2|+2.
++ Crimson Leechwife | unit 4 4|5 [Lifesteal] | Round Start: Deal 1 to all allies and heal your Nexus 3. | a pale nurse in a red apron holding a jar of glowing crimson leeches
+~ a ring of crimson blood droplets rising and closing like a healing wound
+>3 The Oath of Thorns | bulwark | Stand in front, take every blow and make it hurt the one who struck.
+Barbed Vow: Round Start: Give your champions 2 Thorns. When an ally blocks, grant it +1|+2.
+Scars Like Armor: When an ally survives damage, grant it Tough. If it is a champion, heal your Nexus 2.
+Briar Wall: When an ally blocks, give it 2 Thorns and heal it 2.
+Blood on the Briar: When an enemy attacks, deal 1 to all enemies. Every 4th time an ally blocks, Stun the strongest enemy.
+Never Kneel: Round Start: Your champions get Barrier this round. When an ally's Barrier breaks, grant it +2|+1.
+The Crown Bleeds Last: Round Start: Grant your champions Deathless and give all allies 1 Thorns. Every 7th time an ally survives damage, Rally and grant all allies +3|+0.
++ Thornbound Penitent | unit 5 4|7 [Challenger, Thorns 2] | When I survive damage, grant your champions +1|+1. | a kneeling armored penitent wrapped in living red briars
+~ crimson briar vines bursting outward in a spiky wreath
+
+@base:champ_orla
+>2 The Hollow Hammer | bulwark | Plate every ally in heavy armor and let the enemy break on it.
+Shieldwright: Round Start: Forge your strongest ally 1. When you equip an ally, grant it +1|+4 and Barrier this round.
+Warm Iron: Round End: Heal all allies 2 and grant your equipped allies +0|+1.
+Anvil Stance: When an ally blocks, grant it +2|+2. If it is equipped, deal 2 to all enemies.
+Plate upon Plate: When you equip an ally, grant it Formidable. Every 2nd time you equip an ally, grant all allies +1|+3.
+Wardens' Watch: Round Start: Recruit 1 costing 3 or less and grant your equipped allies Tough and +1|+1.
+The Walking Fortress: Round Start: Grant all allies +1|+3 and your equipped allies Titanic. When an ally blocks, Stun the strongest enemy (once a round).
++ Bulwark Smith | unit 4 3|7 [Tough] | When summoned: Create an Oathbound Plate. Block: I get +0|+2. | a broad smith crouched behind a glowing half-forged tower shield
+~ a heavy glowing shield slamming down and throwing forge sparks
+>3 Cinder and Song | assault | Light blades, first strikes and a forge that never stops for breath.
+Quick Temper: Round Start: Recruit 1 costing 3 or less and Forge your strongest ally 1. When you equip an ally, grant it +1|+1 and Impact.
+Hand-off: When an ally attacks, grant it +1|+0. When an equipped ally attacks, give it 2 Ember.
+Blade Relay: When an equipped ally strikes the enemy Nexus, create an Iron Edge in hand (once a round) and deal 2 to the weakest enemy.
+Hot Off the Anvil: When you equip an ally, deal 2 to a random enemy. Every 2nd time you equip an ally, Rally and grant all allies +1|+1.
+Ring of Blows: When an equipped ally kills a unit, grant all allies +1|+1.
+Song of a Hundred Edges: Round Start: Grant all allies +1|+1 and your equipped allies Double Attack this round. When an equipped ally attacks, deal 1 to all enemies.
++ Emberdance Fencer | unit 3 4|3 [Quick Attack] | When you equip an ally, I get +1|+0 and Scout this round. | a swift fencer trailing sparks from two glowing orange blades
+~ crossed blades of orange sparks sweeping in a fast arc
+
+@base:champ_kael
+>2 The Beast Trainer | swarm | Fill the pit with chained fighters and win by numbers.
+Unlatch the Cages: Round Start: Summon a Broodling and grant it +1|+1.
+Meat and Mercy: When you summon an ally, heal your Nexus 1. When an ally dies, grant your champions +1|+1.
+Pack Tactics: When an ally with 3 or less Power attacks, grant it +2|+0 and Challenger this round.
+Scraps for the Pack: When an ally kills a unit, summon a Broodling (twice a round). Every 4th enemy that dies, grant all allies +2|+2.
+Whip Hand: When an ally attacks, grant it +1|+1 for every 3 allies.
+Lord of the Kennels: Round Start: Grant all allies +1|+1. If you have 5 or more allies, Rally and grant all allies Overwhelm this round.
++ Kennel Master | unit 4 4|4 | When summoned: Summon 2 Broodlings. When an ally kills a unit, I get +1|+1. | a scarred trainer holding back two snarling pit hounds on chains
+~ snarling dust-red hound silhouettes lunging outward
+>3 The Showman | empower | One star, one spotlight, and a fight nobody forgets.
+Spotlight: Round Start: Grant your champions +3|+2. If you have exactly 1 ally, grant them +2|+2.
+Wave to the Crowd: When a champion kills a unit, heal your Nexus 3 and draw 1 (once a round).
+Signature Finish: When a champion attacks, grant it +2|+0 and Rampage this round.
+Bow Twice: Every 2nd time a champion kills a unit, heal your champions fully and Rally. Round Start: Grant your champions Quick Attack.
+House Favorite: Round Start: Grant your champions SpellShield and +2|+2, and they get Barrier this round.
+Name on Every Wall: When a champion strikes the enemy Nexus, deal 4 to all enemies. Round End: Grant your champions +1|+1 for every 2 kills (up to 6).
++ Pit Announcer | unit 3 2|4 | Round Start: Grant your strongest ally +2|+1. | a flamboyant arena announcer with a brass speaking horn under spotlights
+~ golden arena spotlight beams crossing over scattered red rose petals
+
+@base:champ_ysolde
+>2 The Winter Garden | landmarks | Plant frozen monuments, hurry their clocks and let giants thaw out of them.
+Seeds of Ice: Game Start: Create a Frost Obelisk in hand. Round Start: Advance your landmarks 1 and heal your Nexus 1.
+Ice Gardener: When you play a landmark, draw 1 (once a round) and heal your Nexus 2.
+Thaw Bloom: Round Start: Recruit 1 costing 2 or less. When an allied countdown ends, grant all allies +2|+2.
+Hall of Mirrors: Every 2nd time an allied countdown ends, summon a Rimebound Colossus. Round End: Heal your Nexus 1 for each landmark.
+Rooted Cold: Round Start: If you have a landmark, grant all allies +1|+2 and your champions Barrier this round.
+The Garden Wakes: When an allied countdown ends, summon a Rimebound Colossus and advance your landmarks 1 (twice a round). Round Start: Grant your strongest ally Overwhelm.
++ Frostwork Gardener | unit 3 2|5 | Round Start: Advance your landmarks 1. When a countdown ends, I get +2|+1. | a robed gardener pruning a rosebush made of clear blue ice
+~ blue ice crystals blooming outward like a frozen flower
+>3 The Killing Cold | removal | No statues, no patience: freeze the strongest and break it.
+Black Ice: Round Start: Frostbite the strongest enemy and deal 2 to it.
+Cold Read: When you Frostbite an enemy, heal your Nexus 1. Every 4th time you Frostbite an enemy, draw 1.
+Winterkill: Round End: Kill the weakest enemy. If the enemy has no units, deal 3 to the enemy Nexus.
+Glass Bones: Round Start: Give each Frostbitten enemy 2 Wither and grant your champions +1|+0 for each enemy.
+Breath of the Glacier: When an ally attacks, Frostbite a random enemy.
+Absolute Zero: Round Start: Frostbite all enemies. Every 5th enemy that dies, Obliterate the strongest enemy and deal 5 to the enemy Nexus.
++ Rimeglass Executioner | unit 5 5|5 [Challenger] | When summoned: Frostbite the strongest enemy. When I kill a unit, deal 2 to all enemies. | a hooded executioner raising a translucent blade of black ice
+~ a jagged spear of black ice shattering into cold shards
+
+@base:champ_tamsin
+>2 The Toy Army | swarm | Wind up a crowd of clockwork soldiers and march them over the enemy.
+Key and Spring: Round Start: Summon a Lab Drone. When you summon a Construct, grant it +1|+1.
+Saved Springs: When a Construct dies, create a Spark in hand (once a round) and heal your Nexus 2.
+Parade Step: When a Construct attacks, grant it +2|+0 and Impact this round.
+Conveyor Belt: Every 4th time you cast a spell, summon 2 Lab Drones. When you summon a Construct, deal 1 to the enemy Nexus.
+Synchronized: Round Start: Your Constructs get +1|+1 for every 3 allies.
+March of the Tin Legion: Round Start: If you have 4 or more Constructs, Rally. When a Construct dies, deal 2 to all enemies.
++ Clockwork Drummer | unit 3 3|3 | When you cast a spell, grant your Constructs +1|+0. | a brass toy drummer boy with a turning key in its back
+~ spinning brass gears and tiny marching toy soldier silhouettes
+>3 The Long Fuse | landmarks | Bury ticking shards everywhere and set them all off at once.
+Set the Hour: Round Start: Summon a Ticking Shard. When an allied countdown ends, deal 2 to all enemies.
+Borrowed Seconds: Round End: Advance your landmarks 1 and gain 1 spell mana.
+Second Hand: When you cast a spell, advance your nearest landmark 1 and grant your champions +1|+0.
+Wheels within Wheels: Round Start: Recruit 1 costing 3 or less. Every 2nd time an allied countdown ends, refill 2 mana and deal 3 to the enemy Nexus.
+Full Tension: Round Start: Grant all allies +1|+1 for each landmark (up to 3).
+Midnight: When an allied countdown ends, deal 3 to the strongest enemy and 3 to the enemy Nexus. Every 6th time you cast a spell, summon 3 Ticking Shards.
++ Shardwinder | unit 4 3|5 | Round Start: Create a Ticking Shard. When a countdown ends, I get +1|+1. | a goggled tinkerer winding a glowing glass shard with a brass key
+~ a cracked clock face bursting with green ticking light
+
+@base:champ_corvin
+>2 The Ferryman's Fleet | healing | Every crossing pays a toll, and the toll keeps you alive.
+Coins for the Eyes: When an ally dies or an enemy dies, heal your Nexus 1 and grant your champions +1|+0.
+Safe Passage: When an ally dies, heal all allies 2.
+Fog Crossing: Round Start: Your weakest ally gets Elusive and Lifesteal this round.
+Toll Paid Twice: When you heal your Nexus past full, revive 1 ally (once a round) and deal 2 to the strongest enemy.
+River Lanterns: Round End: Heal your Nexus 1 for each dead ally (up to 6).
+The Far Bank: When an ally dies, drain 2 from the enemy Nexus. Every 8th enemy that dies, revive 4 allies and grant all allies +3|+3.
++ Toll-Taker | unit 4 3|6 [Lifesteal] | When an ally dies, heal your Nexus 1 and I get +1|+0. | a cloaked ferryman holding out a hand full of green-lit coins
+~ ghostly green river lanterns drifting upward from dark water
+>3 The Patient Shepherd | empower | Few souls, well tended: each one lost makes the rest stronger.
+Hand on the Crook: When an ally dies, grant your allies +1|+1.
+Dug Deep: When you summon an ally, grant it +1|+1 and Deathless.
+Knell over the Fen: When an ally dies, draw 1 (once a round) and deal 2 to the weakest enemy.
+Names in the Ledger: Round Start: Recruit 1 costing 3 or less and grant all allies +1|+1 for every 3 allies that died this battle (up to 4).
+Grave Flowers: Round End: Grant your weakest ally Deathless and +1|+2.
+None Forgotten: Round Start: Revive 2 allies and grant all allies +2|+2. Every 6th time an ally dies, Rally and grant all allies Overwhelm.
++ Marrow Shepherd | unit 5 5|5 | When an ally dies, grant all allies +1|+1. | a stooped shepherd with a bone crook leading pale spirit sheep through fog
+~ white grave flowers blooming in a spiral of soft fog
+
+@base:champ_nerra
+>2 Queen of the Black Flag | thievery | Board them, rob them and beat them with their own cards.
+Boarding Hooks: When an ally strikes the enemy Nexus, grant it +2|+1 and steal the top card of the enemy deck (once a round).
+Plundered Rum: When you steal a card, heal your Nexus 2 and grant your champions +1|+1.
+Nimble Boarding: When you steal a card, it costs 1 less and your opponent discards 1 at random (once a round).
+Salt the Powder: Round Start: Shatter an enemy mana gem. Every 3rd time you steal a card, draw 1 and deal 3 to the enemy Nexus.
+Crew's Share: When a Pirate attacks, grant it +2|+0 and Pickpocket.
+No Quarter: When you steal a card, deal 3 to all enemies (twice a round). Round Start: Steal the top card of the enemy deck and grant all allies +1|+1.
++ Powder-Deck Reaver | unit 4 5|3 [Elusive] | Nexus Strike: Steal the top card of the enemy deck and heal your Nexus 2. | a grinning pirate swinging on a rope with a stolen treasure chest under one arm
+~ a black pirate flag tearing open into a burst of gold coins
+>3 The Moon Behind the Tide | lockdown | Pull the sea back, drag them under, and strike while they gasp.
+Undertow's Pull: Round Start: Stun the strongest enemy. If you have the attack token, grant your champions +3|+0 this round.
+Slack Water: Round End: If the enemy has more units than you, Recall the weakest enemy; heal your Nexus 2.
+Breaking Swell: When an ally attacks, deal 1 to all enemies and grant it Impact this round.
+Moonpull: Every 3rd time an ally strikes the enemy Nexus, Stun all enemies and Rally.
+Foam and Fury: When an Elusive ally attacks, grant it Quick Attack and +1|+1.
+High Tide at Midnight: Round Start: Recall the strongest enemy and grant all allies +2|+1. When an ally strikes the enemy Nexus, drain 2 from the enemy Nexus.
++ Tidepull Siren | unit 5 4|6 [Elusive] | Attack: Recall the weakest enemy. | a pale siren commanding a towering moonlit wave with raised hands
+~ a moonlit crescent wave curling and crashing in silver foam
+
+@base:champ_kaito
+>2 The Open Palm | healing | Win without hurry: mend, breathe, and let calm turn into strength.
+Unmoving Pond: Round Start: Heal all allies 2 and add 1 Ascension.
+Deep Breath: When you heal your Nexus past full, add 1 Ascension and draw 1 (once a round).
+Mending Forms: When you heal, grant your champions +1|+1 (twice a round).
+Cup That Overflows: When you heal your Nexus past full, grant all allies +1|+2 and add 1 Ascension.
+Shared Meditation: Round End: If you have 3 or more allies, heal all allies fully and grant them +0|+1.
+Enlightenment: Every 6 Ascension, grant all allies +3|+3 and heal your Nexus 6. Round Start: If your Nexus is at full health, your champions get SpellShield and Overwhelm.
++ Tea-House Elder | unit 3 2|5 | Round Start: Heal your Nexus 2 and add 1 Ascension. | a serene old monk pouring glowing tea under a cherry tree at night
+~ calm rings of blue-green light rippling outward from a lotus
+>3 A Hundred Fists | assault | One strike is a question. The next ninety-nine are the answer.
+Opening Flurry: When a champion attacks, add 1 Ascension and grant it +2|+1.
+Footwork: When a champion kills a unit, grant it Barrier this round and refill 1 mana.
+Chain Strike: When an ally strikes the enemy Nexus, add 1 Ascension and deal 1 to all enemies.
+Follow Through: Every 5 Ascension, Rally and grant your champions Quick Attack.
+Dojo Rivals: When a Monk attacks, grant it +2|+0 and Scout this round.
+The Hundredth Fist: Round Start: Grant your champions Double Attack this round. Every 12 Ascension, deal 8 to the enemy Nexus and 3 to all enemies.
++ Drunken Master Ro | unit 4 5|4 [Scout] | Attack: Add 1 Ascension and deal 1 to all enemies. | a swaying bearded brawler monk mid-kick with a wine gourd at the hip
+~ a flurry of glowing blue fists striking outward
+
+@base:champ_varek
+>2 The Duelist's Code | bulwark | Refuse no challenge, give no ground, and let honor turn the blade.
+Salute: Round Start: Your champions get Barrier this round. When a champion attacks, add 1 Pride and heal your Nexus 1.
+Riposte: When an ally's Barrier breaks, grant it +2|+2 and deal 2 to the strongest enemy.
+Measured Steps: When a champion blocks, grant it +2|+3 and add 1 Pride.
+First Cut: When a champion kills a unit, grant it Tough and heal it fully. Every 5 Pride, Rally.
+Knightly Oath: When a Knight attacks or a Knight blocks, grant it +1|+1.
+Never Bested: Round Start: Grant your champions Deathless and +2|+2. Every 8 Pride, your strongest ally duels the strongest enemy and grant all allies +2|+2.
++ Second at Dawn | unit 4 4|5 [Barrier] | Round Start: Grant your strongest ally Barrier this round. | a caped knight presenting a rapier in salute at misty sunrise
+~ a flashing silver rapier drawing a perfect circle of light
+>3 The Ash Marshal | swarm | Pride is heavier when a whole order rides behind it.
+Banner of Ash: Round Start: Grant all allies +1|+0 and add 1 Pride.
+Squires' Drill: When you summon a Knight, grant it +2|+1 and Challenger.
+Ride Together: When an ally attacks, grant your champions +1|+0. If you have 4 or more allies, add 1 Pride.
+Dishonored Foes: Round Start: Recruit 1 costing 3 or less and grant the strongest enemy Vulnerable. When an enemy dies, grant all allies +1|+0.
+Double Column Charge: Your "when an ally attacks" effects go off twice.
+Order of the Cinder Crown: Every 4 Pride, grant all allies +2|+2 and Overwhelm. When an ally kills a unit, deal 2 to the enemy Nexus.
++ Cinder Standard-Bearer | unit 5 4|6 | Attack: Grant all allies +1|+1 and add 1 Pride. | a mounted knight carrying a burning war banner through falling ash
+~ a burning war banner unfurling into grey ash and embers
+
+@base:champ_gorm
+>2 The Bottomless Belly | empower | One enormous body that grows with every bite.
+Another Plateful: Round Start: Grant your champions +1|+2. When an enemy dies, add 1 Morsels eaten and grant your champions +1|+1.
+Chew Slowly: When a champion kills a unit, heal it fully and heal your Nexus 3.
+Down in One Gulp: When a champion attacks, kill the weakest enemy (once a round).
+Grow Fat: Every 3 Morsels eaten, grant your champions +3|+3 and Regeneration.
+Three Fingers of Blubber: Round Start: Your champions get Barrier and Titanic.
+Eat the World: When an enemy dies, your champions take its keywords. Round Start: Grant your champions +4|+4 and Rampage.
++ Bog Cook Hulla | unit 4 3|6 | Round Start: Kill your weakest follower and grant your champions +2|+2. | a hulking swamp cook stirring a bubbling cauldron with a paddle
+~ huge jagged jaws made of green swamp slime snapping shut
+>3 The Swamp Nursery | swarm | Feed them, count them, and send the little ones out in waves.
+Wriggling Brood: Round Start: Summon 2 Morsels and grant all allies +1|+0.
+Marsh Milk: When a Morsel dies, add 1 Morsels eaten and heal your Nexus 1.
+Little Teeth: When you summon a Morsel, grant it +2|+1 and Fearsome.
+Bursting Bellies: When a Morsel dies, deal 1 to all enemies. Every 5th time a Morsel dies, summon 3 Morsels.
+Mother's Warmth: Round End: Grant your Morsels +1|+2.
+Ten Thousand Mouths: Round Start: Grant all allies +1|+1 this round for every 2 allies. When a Morsel attacks, grant it Impact and Lifesteal.
++ Marsh Broodmother | unit 5 4|6 | When I survive damage, summon a Morsel. Round Start: Summon a Morsel. | a bloated swamp toad matriarch with glowing egg sacs on her back
+~ dozens of tiny glowing swamp eyes and little teeth swirling
+
+@base:champ_sorvane
+>2 The Iron Phalanx | bulwark | Shields locked, step by step, until there is nowhere left to stand.
+Lock Shields: Round Start: Grant your Soldiers +0|+2. When a Soldier blocks, grant it +2|+0.
+Field Rations: Round End: Heal all allies fully and heal your Nexus 1 for each Soldier (up to 5).
+Hold Formation: Round Start: If you have 3 or more Soldiers, they get Barrier this round.
+Tortoise and Spear: When an ally's Barrier breaks, deal 2 to the strongest enemy. Every 4th time an ally blocks, grant your Soldiers Challenger.
+Veterans of the Wall: When a Soldier survives damage, grant it +2|+2.
+Not One Step Back: Round Start: Grant your Soldiers Tough and +1|+1 for every 2 Soldiers. When a Soldier dies, heal your Nexus 2.
++ Tower Shield Centurion | unit 4 3|6 [Tough] | Round Start: Grant your Soldiers +0|+1. Block: I get +2|+0. | an armored centurion bracing a huge iron tower shield in a shield wall
+~ interlocked iron shields slamming together in a ring
+>3 Crown of Conquest | assault | She walks at the front, and the legion only exists to clear her road.
+Her Own Hand: When a champion attacks, grant it +2|+2. Round Start: Your champions get Quick Attack this round.
+Tribute: When an ally strikes the enemy Nexus, draw 1 (once a round) and grant your champions +1|+1.
+Clear the Road: When a Soldier dies, deal 2 to the weakest enemy and grant your champions +1|+0.
+Triumph: When a champion kills a unit, summon a Legion Soldier. Every 3rd time a champion attacks, Rally.
+Bow or Burn: Round Start: Give all enemies -1|-0 and grant your champions Fearsome.
+Empress of Ruins: Round Start: Kill your weakest follower, deal 3 to all enemies and grant your champions +3|+3. When an ally dies, drain 1 from the enemy Nexus.
++ Imperial Chariot | unit 6 7|6 [Overwhelm] | Attack: Grant your champions +2|+2 and deal 1 to all enemies. | a black iron war chariot pulled by armored horses with a red banner
+~ a jagged crimson crown rising over sharp iron spears
+
+@base:champ_specimen_v
+>2 The Perfect Organism | bulwark | It does not die. It learns what killed it.
+Adaptive Tissue: When an ally survives damage, grant it +1|+1 and add 1 Assimilated.
+Fluid Exchange: When a champion survives damage, heal your Nexus 3 and draw 1 (once a round).
+Plated Growth: Round Start: One at random: [grant your champions Tough], [grant your champions Lifesteal] or [grant your champions Quick Attack].
+Rejection Response: When an ally survives damage, deal 2 to a random enemy. Every 4 Assimilated, grant your champions +2|+3.
+Sterile Field: Round Start: Heal all allies fully and your champions get Barrier this round.
+Final Iteration: Every 6 Assimilated, grant your champions +4|+4, Overwhelm and Double Attack. Round Start: Grant your champions Deathless.
++ Culture Tank Horror | unit 5 5|6 [Regeneration] | When I survive damage, add 1 Assimilated and I get +2|+0. | a many-eyed flesh creature pressing against cracked green glass
+~ green lab fluid splashing outward with writhing tendrils
+>3 The Replication Program | swarm | One subject became two. Nobody has stopped counting since.
+Batch Order: Round Start: Summon a Lab Drone. When you summon a Construct, add 1 Assimilated.
+Recovered Parts: When a Construct dies, refill 1 mana and heal your Nexus 1.
+Hive Firmware: When you summon a Construct, grant all allies +1|+0.
+Runaway Growth: Every 7 Assimilated, summon 2 Lab Drones and grant your Constructs +1|+2.
+Shared Nervous System: Round Start: Your Constructs share their keywords and they get +1|+1.
+Grey Tide: Round Start: Grant your Constructs +1|+1 this round for every 2 Constructs. When a Construct dies, deal 2 to all enemies.
++ Replicator Vat | unit 4 2|6 | Round End: Summon a Lab Drone. | a wheeled brass vat machine printing small metal drones
+~ a honeycomb of green glowing cells dividing rapidly
+
+@base:champ_grask
+>2 The Red Mist | assault | Do not block. Do not think. Hit until something stops moving.
+First to Swing: When an ally attacks, grant it +2|+0. When a champion attacks, add 1 Rage.
+Taste of Iron: When a champion kills a unit, heal it fully and add 1 Rage.
+See Red: Round Start: If your Nexus is at half Health or less, grant all allies +2|+0; grant your champions +2|+1.
+Cannot Be Called Back: Every 3 Rage, Rally. When an ally attacks, deal 1 to all enemies.
+Warband Howl: When a Bloodsworn ally attacks, grant it Impact and +1|+1.
+Slaughter Song: Round Start: Grant all allies +1|+1 and your champions Double Attack this round. Every 5 Rage, deal 4 to all enemies and 4 to the enemy Nexus.
++ Skullsplitter Vahn | unit 4 6|3 [Overwhelm] | Attack: Deal 1 to all allies and add 1 Rage. | a howling axe-wielder covered in red war paint leaping forward
+~ a spray of red mist torn by two axe slashes
+>3 The Blood Price | healing | Every wound he takes is a drink for the next one.
+Drink Deep: Round Start: Deal 1 to all allies and heal your Nexus 3. Grant your champions Lifesteal.
+Salt in the Wound: When an ally survives damage, heal your Nexus 1 and deal 1 to the weakest enemy.
+Bone Broth: When you heal your Nexus past full, add 1 Rage and grant your champions +1|+1.
+Debt Collected: When an enemy dies, heal all allies 2 and add 1 Rage. Every 6 Rage, drain 5 from the enemy Nexus.
+Red Communion: Round Start: Grant your Bloodsworn allies Lifesteal and +1|+1.
+One Heart Left: Round Start: Grant your champions Deathless and +2|+2. When your Nexus takes damage, grant all allies +2|+0 (twice a round).
++ Chalice Bearer | unit 3 3|4 [Lifesteal] | Round Start: Deal 1 to all allies and add 1 Rage. | a tattooed warrior drinking from a skull chalice by firelight
+~ a tipped golden chalice pouring glowing blood

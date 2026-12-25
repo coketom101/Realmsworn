@@ -105,10 +105,24 @@ static func find(kind, id) -> String:
 				break
 		if hit != "":
 			break
+	if hit == "" and kind in ["powers", "cards"]:
+		var first = first_of(kind, id)
+		if first != "":
+			hit = find(kind, first)
 	if hit == "" and pack_pictures.has(key) and FileAccess.file_exists(pack_pictures[key]):
 		hit = pack_pictures[key]
 	_found[key] = hit
 	return hit
+
+# The spare star sets (src/progression/star_sets.gd) show the pictures the champion has: a spare star
+# ("base:star_veyra_set2_4") that of the same star of its own set ("base:star_veyra_4"), a set's card
+# ("base:set_veyra_2") the champion's, as long as it has no picture of its own. "" for every other id.
+static func first_of(kind, id) -> String:
+	var name = str(id)
+	if kind == "powers":
+		var at = name.rfind("_set")
+		return name.left(at) + name.substr(at + 5) if at > 0 and name.contains(":star_") and name.length() == at + 7 else ""
+	return name.left(name.length() - 2).replace(":set_", ":") if name.contains(":set_") else ""
 
 # A keyword's icon (art/keywords/base--sunder.png), or "". Base keywords have plain ids; pack keywords are "pack:id".
 static func keyword_icon(kw_id) -> String:

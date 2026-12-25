@@ -96,7 +96,7 @@ static func _walk(db, x, out):
 		want[t] = true
 	var what = str(x.get("type", ""))
 	match what:
-		"event_card_subtype": want["sub:" + str(x.get("subtype", ""))] = true
+		"event_card_subtype", "event_unit_subtype": want["sub:" + str(x.get("subtype", ""))] = true
 		"event_unit_has_keyword", "event_unit_has_stacks": want["kw:" + _bare(x.get("keyword", ""))] = true
 		"event_card_type":
 			if str(x.get("card_type", "")) != "unit":

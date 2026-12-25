@@ -104,7 +104,7 @@ GENERIC_OPS = {"add_counter", "buff", "grant_keyword", "damage", "draw", "create
                "gain_gem", "keyword_rule", "echo"}
 GENERIC_CONDS = {"compare", "not", "any", "all", "event_is_other", "event_unit_is_ally", "champion_on_board",
                  "event_card_is_champion", "event_unit_is_champion", "counter_at_least", "event_card_is",
-                 "event_unit_has_keyword", "event_card_subtype", "event_card_type", "chance", "round_at_least"}
+                 "event_unit_has_keyword", "event_unit_subtype", "event_card_subtype", "event_card_type", "chance", "round_at_least"}
 # Board counts every champion reads (other counts, like unspent mana or the enemy deck, are part of a plan).
 GENERIC_COUNTS = {"enemies", "allies", "attackers", "attack_token"}
 # A trigger that answers one of the plan's ops: "when you Forge" fits a champion that Forges.

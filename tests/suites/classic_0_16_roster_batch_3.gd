@@ -110,6 +110,6 @@ func test_batch3_roster_is_complete():
 		var card = db.cards[champ["card"]]
 		check(db.cards.has(card["level_up"]["into"]) and card.has("art"), key + " levels up and has art")
 		check(db.adventures["base:adv_ashen_road"]["champions"].has(champ["id"]), key + " can start the adventure")
-		var stars = db.powers.values().filter(func(p): return p.get("kind", "") == "star_power" and p.get("champion", "") == champ["id"])
+		var stars = db.powers.values().filter(func(p): return p.get("kind", "") == "star_power" and not p.has("star_set") and p.get("champion", "") == champ["id"])
 		check(stars.size() == 6, key + " has 6 star powers")
 	completed = true

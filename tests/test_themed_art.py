@@ -16,7 +16,7 @@ ART_TOOLS = os.path.join(ROOT, "tools", "art")
 def _entries(pattern, kind):
     out = []
     for path in sorted(glob.glob(os.path.join(ROOT, pattern))):
-        out += json.load(open(path, encoding="utf-8")).get(kind, [])
+        out += [e for e in json.load(open(path, encoding="utf-8")).get(kind, []) if not e.get("star_set")]   # (tests/test_star_sets.py)
     return out
 
 

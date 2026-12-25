@@ -1,0 +1,181 @@
+@base:champ_velzhar
+>2 The Hungry Rift | giants | The rift does not kill for sport. It eats, and what it feeds grows.
+Fed by the Tear: When a Corrupted enemy dies, grant your champions +2|+2. Round Start: Give the weakest enemy Corrupted.
+Roots in Two Worlds: Round Start: Heal your champions 3 and your Nexus 1.
+Swollen Shadow: When an ally with 5 or more Power attacks, grant it +1|+1 and give the strongest enemy Corrupted.
+Maw of the Marsh: When an enemy dies, grant your strongest ally +2|+2. Every 4 Corruption, grant your champions Overwhelm.
+Coven of Teeth: When one of your champions attacks, deal damage equal to its Power to the weakest enemy.
+The Marsh Stands Up: Round Start: Give all enemies Corrupted and grant your champions +1|+1 for each enemy (up to 6). When you play a champion, Rally.
++ Riftfed Colossus | unit 7 7|7 [Overwhelm] | When a Corrupted enemy dies, I get +2|+2. | a towering swamp giant with a violet rift torn open across its chest
+~ a violet rift tearing open with black tendrils and swamp mist
+>3 Whispering Coven | spells | Three voices, one curse, and no one hears the end of the sentence.
+Muttered Name: When you cast a spell, give a random enemy Corrupted and deal 1 to it.
+Candle of Marrow: Round Start: Refill 1 mana. When a Corrupted enemy dies, the costliest card in your hand costs 1 less.
+Chorus of the Unseen: Every 3rd time you cast a spell, give all enemies Corrupted and draw 1.
+Hexwoven Veil: Round Start: Recruit 1 costing 3 or less. When you cast a spell, grant all allies +1|+1.
+Crooked Fingers: When you cast a spell, deal 2 to the enemy Nexus and give the strongest enemy -1|-1.
+A Word with No Vowels: Round Start: Give the strongest enemy Corrupted and Silence it. Every 3rd time you cast a spell, deal 4 to all enemies.
++ Tongue of the Rift | spell 3 fast | Give an enemy Corrupted and deal 3 to it. Draw 1. | a glowing violet rune shaped like an open mouth spoken by a hooded swamp witch
+~ spiralling violet runes and whispering smoke mouths
+
+@base:champ_hessa
+>2 The Travelling Forge | swarm | She does not wait for heroes. She arms whoever is standing there.
+Tools for Everyone: When you summon an ally, Forge it 1. Round Start: Forge your weakest ally 1.
+Handcart Bellows: Round Start: If you have 4 or more allies, heal your Nexus 3 and refill 1 mana.
+Apprentice Row: Round Start: Summon a Legion Soldier and Forge it 1.
+Every Hand a Hammer: Every 6 forges, grant all allies +1|+1 and summon a Legion Soldier.
+Guild Colours: When you Forge an ally, grant your weakest ally +1|+2.
+A Town in Armour: Round Start: Forge all allies 1. If you have 5 or more allies, grant all allies Tough and Overwhelm this round.
++ Journeyman Striker | unit 3 3|3 | When summoned: Forge all allies 1. | a young smith with rolled sleeves swinging a red-hot hammer beside a market forge cart
+~ a burst of orange sparks and small ringing hammers
+>3 One Perfect Blade | equipment | A lifetime of work, folded into a single edge.
+Fold the Steel: Round Start: Forge your strongest ally 2 and it strikes the weakest enemy.
+Quench: When you equip an ally, heal it 3 and grant it +1|+1 and Barrier this round.
+Ten Thousand Folds: Every 4 forges, grant your strongest ally Double Attack and +2|+2.
+Edge Test: When an equipped ally attacks, deal damage equal to its Power to the weakest enemy (once a round). Round End: Forge your equipped allies 1.
+Signature in the Tang: When you Forge an ally, grant all allies +1|+0.
+Her Name on the Blade: Round Start: Grant your equipped allies +2|+2 and Quick Attack this round. When an equipped ally kills an enemy, deal 3 to the enemy Nexus.
++ Folded-Steel Duelist | unit 4 4|4 [Quick Attack] | Attack: Forge me 2. | a duelist holding a long blade with flowing watered steel patterns glowing faintly orange
+~ a single white-hot sword edge flashing through sparks
+
+@base:champ_mirela
+>2 Falling Stars | removal | She reads what will fall, and then who should be standing under it.
+Loose Meteor: When you Foresee, deal 2 to a random enemy and 1 to the enemy Nexus.
+Cinder Almanac: Round Start: If you cast no spell this round, Foresee 1. When an enemy dies, heal your Nexus 2.
+Impact Chart: Every 4 foresees, deal 3 to all enemies.
+Tail of the Comet: When you cast a spell, deal 2 to the strongest enemy. Round End: Deal 1 to a random enemy, 3 times.
+Low Orbit: When a Celestial attacks, deal 2 to the weakest enemy.
+The Tenth Star: Round Start: Foresee 2 and deal 1 to all enemies for every 3 foresees (up to 4).
++ Meteor Shepherd | unit 5 4|5 | When you Foresee, deal 2 to a random enemy. | a robed shepherd guiding small burning meteors with a crook across a night sky
+~ a shower of burning star fragments falling with bright tails
+>3 The Constellation Walks | empower | The figures in the sky have waited long enough to be asked down.
+Named in Light: When you Foresee, grant a random ally +1|+1 and SpellShield.
+Night Lamp: Round Start: Foresee 1 and heal your weakest ally 3.
+Lines Between Stars: When you Foresee, grant your Celestials +1|+1. Round Start: If you have 3 or more Celestials, draw 1.
+Zodiac Turning: Round Start: Choose Hunter [grant your strongest ally Quick Attack and +2|+0], Shield-Maid [grant all allies +0|+2] or Heron [grant your weakest ally Elusive and +2|+2].
+Star-Clad: When you summon a Celestial, Foresee 1 and grant it +2|+1.
+The Sky Comes Down: Every 6 foresees, grant all allies +3|+3 and Overwhelm. Round Start: Grant your champions +2|+2.
++ Heron of the Tenth House | unit 4 3|5 [Elusive] | When summoned: Foresee 3. When you Foresee, I get +1|+0. | a huge heron made of connected stars and pale lines striding through dark water
+~ connected constellation lines drawing a glowing figure of stars
+
+@base:champ_lio
+>2 The Street Choir | swarm | Say it once and it is a word. Say it with a crowd and it is a storm.
+Call and Response: When you cast a spell, summon a Wisp and grant it +1|+0 (twice a round). Round Start: Create a Spark.
+Borrowed Breath: When an ally dies, refill 1 mana (once a round). Round End: Heal your Nexus 1 for each ally you have.
+Rooftop Verses: Every 3rd time you cast a spell, grant all allies +1|+1 and draw 1.
+Everybody Knows the Words: When you cast a spell, grant all allies +1|+0 this round. When you summon an ally, deal 1 to the enemy Nexus.
+Singing It Back: When you summon an ally, grant your champions +1|+0 this round.
+The Whole Street Sings: Round Start: Summon 2 Wisps and create a Spark. When you cast a spell, deal 1 to the enemy Nexus for every 2 allies.
++ Chorus of Urchins | unit 3 2|3 | When you cast a spell, summon a Wisp. | a crowd of street children singing on a rooftop with glowing words rising from their mouths
+~ glowing sound waves and lettered ribbons bursting outward
+>3 One Long Word | giants | The whole poem, held in, until it breaks the windows.
+Held Breath: Round End: Grant your champions +1|+1 for each spell you cast this round (up to 4).
+Rests Between Notes: Round Start: Gain 1 spell mana and heal your champions 3.
+Swallowed Thunder: When you cast a spell, grant your champions +1|+2 and Tough this round.
+Syllable of Weight: When one of your champions attacks, deal damage equal to its Power to the weakest enemy. Every 6th time you cast a spell, grant your champions Overwhelm.
+Ringing in the Ribs: When one of your champions strikes the enemy Nexus, draw 1 (once a round) and create a Spark.
+The Word That Broke the Hill: Round Start: Grant your champions +1|+1 for every 2 spells cast (up to 6). When you play a champion, it strikes the strongest enemy.
++ Bronze-Lunged Orator | unit 5 5|5 [Overwhelm] | When you cast a spell, I get +2|+1. | a giant bronze-skinned orator shouting a visible shockwave of golden letters
+~ a massive golden shockwave of a shouted word shattering stone
+
+@base:champ_rhoswen
+>2 The Frozen Line | lockdown | Nothing crosses. Nothing even moves.
+Rime on the Gate: When an ally blocks, Frostbite the strongest enemy. Round Start: Frostbite a random enemy.
+Watchfire Embers: Round End: Heal your weakest ally 3 and your Nexus 1.
+Brittle Steel: When you Frostbite an enemy, deal 1 to it. When an ally blocks, grant it +1|+1.
+The Cold Holds the Door: Round Start: Stun the strongest enemy. Every 4 blocks, Frostbite all enemies.
+Winter Muster: When you Frostbite an enemy, grant your Rimeborn +1|+0 this round.
+No Dawn for Them: Round Start: Frostbite 2 random enemies and deal 2 to each Frostbitten enemy. When an ally blocks, Stun the weakest enemy.
++ Gate-Ice Warden | unit 4 3|6 [Tough] | When summoned: Frostbite the strongest enemy. Block: Frostbite a random enemy. | a warden in frost-crusted plate standing in a gateway sealed by blue ice
+~ a wall of blue ice shards rising with frozen breath
+>3 The Dead Who Stayed | death | She never relieved the first watch. They never asked.
+Unrelieved: When an ally dies, grant all allies +1|+1. Round Start: Grant your weakest ally Deathless.
+Names on the Wall: When an ally dies, heal your Nexus 2 and draw 1 (once a round).
+Old Orders: Round Start: Recruit 1 costing 2 or less. Every 2nd time an ally dies, revive an ally.
+Gloomlight Patrol: Round Start: Give your champions Deathless. When an ally refuses to die, deal 3 to the strongest enemy.
+Frozen Salute: When you summon a Rimeborn, grant it Tough and +2|+2.
+Watch Without End: Round End: Revive an ally. Round Start: Grant all allies +1|+2 and deal 1 to the enemy Nexus for every 2 dead allies (up to 4).
++ Sentinel of the First Watch | unit 5 4|6 [Deathless] | When an ally dies, I get +1|+1. | a spectral frozen soldier still holding a rusted halberd on snowy ramparts
+~ pale blue spectral soldiers saluting in swirling snow
+
+@base:champ_tova
+>2 Skirmish Drums | evasion | In at the reeds, out at the river, gone before the horn.
+Reed Runners: When you summon an ally with 3 or less Power, grant it +1|+0 and Elusive this round.
+Eel Stew by the River: Round End: If you attacked this round, heal your Nexus 3.
+Strike and Fade: When an ally strikes the enemy Nexus, grant it +1|+1 and add 1 Command.
+Second Crossing: Every 4 Command, recruit 1 costing 3 or less and Rally. When an ally attacks, grant it Quick Attack this round.
+Marsh Light Company: When you summon a Soldier, grant it +1|+1 and Quick Attack.
+Three Raids Before Breakfast: Round Start: Grant all allies +1|+1 and Elusive this round. When an ally strikes the enemy Nexus, deal 1 to all enemies.
++ Reedmarsh Scout | unit 2 3|2 [Scout] | Nexus Strike: Summon a Legion Soldier. | a light scout with mud-streaked armour bursting out of tall river reeds
+~ war drums beating among flying reeds and water spray
+>3 The Iron Square | bulwark | Hold. Hold. Now take one step forward.
+Edge to Edge: Round Start: Grant all allies +0|+1 and add 1 Command. When an ally blocks, grant it +2|+0.
+Standard Bearer's Rest: Round End: Heal all allies 2.
+Step Forward: Every 3 Command, grant all allies +1|+2.
+Pikes Out: Round Start: Recruit 1 costing 3 or less and add 1 Command. When an ally blocks, deal 2 to the strongest enemy.
+Veterans of the Square: When you summon a Soldier, grant it Tough and +1|+2.
+The Square Advances: Round Start: If you have 4 or more allies, grant all allies +2|+2 and Barrier this round. When an ally survives damage, deal 2 to the enemy Nexus.
++ Iron-Square Pikeman | unit 4 3|6 [Tough, Support] | Support: Grant the supported ally Tough and +1|+1 this round. | a soldier in heavy iron plate levelling a long pike behind a locked tower shield
+~ a square of iron shields slamming together with sparks
+
+@base:champ_skarn
+>2 The Walking Heap | giants | One pile, one engine, one very bad idea on legs.
+Bolt It On: When you discard a card, grant your champions +1|+2. Round Start: Discard 1 and draw 1.
+Grease and Rivets: When you discard a card, heal your Nexus 1 and heal your champions 2.
+Crane Arm: When you discard a card, your strongest ally strikes the weakest enemy (once a round). Round Start: Grant your strongest ally +2|+1.
+Boiler Heart: Every 5 discards, grant your strongest ally +3|+3 and Double Attack this round.
+Scrapyard Kin: When one of your champions attacks, grant your Inventors +2|+2.
+Too Big for the Gate: When an ally with 5 or more Power attacks, deal 2 to all enemies. Round Start: Grant your strongest ally +1|+1 for every 2 discards (up to 6).
++ Heap Golem | unit 6 6|6 [Overwhelm] | When you discard a card, I get +1|+1. | a lumbering golem built from scrap plates, gears and a glowing boiler
+~ flying gears and rusted plates slamming together with steam
+>3 Fire Sale | removal | Everything must go. Mostly through a window.
+Loose Fuse: When you discard a card, deal 2 to a random enemy and grant your strongest ally +1|+1. Round Start: Create a Fleeting Spark.
+Refund: When an enemy dies, refill 1 mana and draw 1 (once a round).
+Junk Barrage: When you discard a card, deal damage equal to its cost to the strongest enemy.
+Clearance: Every 3 discards, recruit 1 costing 3 or less, deal 2 to all enemies and create a Spark.
+Two for the Price of None: When you cast a spell, discard 1 (once a round) and grant all allies +1|+0.
+Everything Explodes: Round Start: Discard 1 at random and draw 2. When you discard a card, deal 1 to all enemies and grant all allies +1|+1.
++ Shelf-Clearer | spell 2 fast | Discard 1. Deal 4 to an enemy and 1 to all enemies. | a scrap cannon firing kettles, gears and burning junk across a workshop
+~ an exploding pile of junk with sparks and springs flying
+
+@base:champ_oren
+>2 The Stag Mask | assault | Antlers down. The forest only knows one direction.
+Lowered Antlers: Round Start: Grant your strongest ally Overwhelm and +2|+1. When an ally attacks, grant it +1|+0.
+Thicket Trail: Round Start: If you attacked this round, refill 1 mana. When an ally attacks, heal your Nexus 1.
+Trampled Fern: Round Start: Recruit 1 costing 2 or less. When an ally attacks, deal 1 to the weakest enemy.
+Rut Season: When one of your champions attacks, grant all allies +1|+1 and your Beasts Overwhelm.
+Hooves Behind Him: When you summon a Beast, grant it +2|+1 and add 1 mask worn.
+King of the Antlered Wood: Round Start: Grant all allies +1|+1 for every 2 masks worn (up to 4) and Overwhelm. When an ally attacks, deal 2 to the enemy Nexus.
+= mask worn: masks_worn
+= masks worn: masks_worn
++ Antler-Crowned Charger | unit 4 5|3 [Overwhelm] | Attack: Other allies get +1|+0 this round. | a great stag with glowing carved wooden antlers charging through dark ferns
+~ glowing green antlers charging through splintering branches
+>3 The Bear Mask | bulwark | Sleep under it one winter and you wake up hard to move.
+Winter Fat: Round Start: Grant your champions +0|+3 and Tough. When an ally blocks, grant it +1|+1.
+Honey and Snow: Round End: Heal your champions 4 and your Nexus 2.
+Paw on the Threshold: When an ally survives damage, grant it +2|+1.
+Den Mother: Round Start: Your allies with 3 or less Power get Barrier this round. Every 4th time an ally survives damage, summon a copy of it.
+Thick Hides: Round Start: Your Beasts get Challenger and +0|+2.
+Woken Too Early: When an ally survives damage, it strikes the strongest enemy. Round Start: Grant all allies +0|+3.
++ Slumbering Ashbear | unit 5 4|8 [Tough] | When I survive damage, I get +3|+1. | an enormous ash-grey bear wearing a cracked wooden mask waking in the snow
+~ a huge ashen bear paw slamming down in snow and splinters
+
+@base:champ_brisa
+>2 The Orchard Wakes | giants | She has been watering these trees for sixty years. Today they get up.
+Deep Watering: When you cast a spell on an ally, grant it +1|+2. Round Start: Add 1 Bond.
+Compost Heap: Round Start: Heal your weakest ally 3 and gain 1 spell mana.
+Bough and Root: Every 3 Bond, grant your strongest ally +3|+3.
+Windfall: When an ally with 5 or more Power attacks, heal your Nexus 3 and create a copy of it in hand (once a round).
+Rings in the Wood: Round Start: Your Treants get Overwhelm and +1|+1.
+The Orchard Marches: Round Start: Grant all allies +1|+1 for every 2 Bond (up to 5). When an ally with 5 or more Power attacks, deal 3 to all enemies.
++ Applewood Titan | unit 7 6|8 [Overwhelm, Regeneration] | When summoned: Grant your champions +2|+2. | a colossal walking apple tree with a kind bark face and lanterns in its branches
+~ golden leaves and apple blossom bursting from thick roots
+>3 Thorn Hedge | removal | A good neighbour. A better fence.
+Mind the Brambles: When an ally blocks, deal 2 to the strongest enemy. When you cast a spell, grant a random ally Thorns 1.
+Poultice and Pepper: When you heal an ally, deal 1 to a random enemy. Round Start: Heal all allies 1.
+Knotted Gate: Round Start: Grant your weakest ally +0|+3 and Challenger. When an ally survives damage, heal your Nexus 1.
+Off My Lawn: Every 4th time you cast a spell, Stun the strongest enemy and deal 3 to it. Round End: Deal 1 to all enemies.
+Quarrelsome Roots: When you cast a spell, your strongest ally strikes the weakest enemy (once a round).
+Nobody Leaves the Garden: Round Start: Deal 3 to the strongest enemy and grant all allies Thorns 1. When an enemy dies, heal all allies 2.
++ Bramble Knot | spell 3 fast | Stun an enemy and deal 3 to it. Grant your allies +0|+1. | thick thorny brambles bursting out of a garden path and seizing an intruder's legs
+~ thorny brambles whipping out with green sparks

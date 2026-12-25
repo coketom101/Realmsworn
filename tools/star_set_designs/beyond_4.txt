@@ -1,0 +1,661 @@
+@beyond:champ_moxie
+= pop: pops
+= pops: pops
+>2 The Bouncy Castle | bulwark | You cannot hurt a thing that is mostly air. You can only make it squeak.
+Extra Rubber: When you summon a Balloon, grant it +0|+2. Round Start: Summon a Balloon.
+Lemon Ices: When a Balloon pops, heal your Nexus 1 and your weakest ally 1.
+Boing: When an ally survives damage, grant it +1|+1 and give a random enemy -1|-0.
+Knot Tied Twice: Every 4 pops, summon 2 Balloons and grant all allies +0|+2.
+Padded Performers: When you summon a Performer, grant it +1|+2.
+Castle Under Siege: Round Start: Summon 2 Balloons and grant all allies +1|+2. When a Balloon pops, deal 2 to the enemy Nexus.
++ Inflatable Fortress | unit 5 2|9 [Tough] | When summoned: Summon 2 Balloons. | a giant striped inflatable castle with a goofy face filling a carnival tent
+~ a striped rubber castle inflating with squeaks
+>3 The Whoopee Bomb | removal | She is so sorry. She has eleven more.
+Under the Cushion: When a Balloon pops, deal 1 to a random enemy. Round Start: Summon a Balloon.
+Apology Biscuits: When an enemy dies, heal your Nexus 2 and refill 1 mana (once a round).
+Louder Than Expected: When you summon a Performer, deal 2 to the weakest enemy.
+Chain of Bangs: Every 5 pops, deal 3 to all enemies.
+Pin in the Hat: When an ally attacks, grant it +1|+0 this round and deal 1 to a random enemy.
+Eleven More: Round Start: Summon 2 Balloons and deal 1 to all enemies. When a Balloon pops, deal 2 to the strongest enemy and 1 to the enemy Nexus.
++ Confetti Mine | spell 3 fast | Deal 2 to all enemies. Summon a Balloon. | a gift box bursting open with an explosion of confetti and rubber balloons on a chair
+~ confetti exploding from a gift box
+
+@beyond:champ_corvo
+= pop: pops
+= pops: pops
+>2 The Lion's Share | giants | Every act needs one star. The rest of you may hold hoops.
+Best Boots: Round Start: Grant your champions +2|+2. When a Balloon pops, grant your champions +1|+0.
+Dressing Room: Round End: Heal your champions 3 and your Nexus 1.
+Centre Stage Only: When one of your champions attacks, grant it +2|+0 and Overwhelm this round.
+Name in Lights: Every 5 pops, grant your champions +3|+3.
+Supporting Cast: When you summon a Performer, grant your champions +1|+1.
+The Only Act: Round Start: Grant your champions +3|+3 and SpellShield. When one of your champions strikes the enemy Nexus, summon 2 Balloons and grant them +2|+2.
++ Headline Beast | unit 6 7|6 [Spotlight, Overwhelm] | When summoned: Summon a Balloon. | a gigantic lion with a red velvet cape standing on a podium under a single burning spotlight
+~ one blazing spotlight falling on a velvet cape
+>3 Pickpockets in the Gods | thievery | The best seats in the house are behind somebody with a fat purse.
+Look Up There: Round Start: Summon a Balloon and steal a card from the enemy deck.
+Coat Check: When you steal a card, heal your Nexus 2 and it costs 1 less.
+Gasps Cover Everything: When a Balloon pops, give a random enemy -1|-0 and grant your weakest ally +1|+1.
+Passed Hat: Every 5 pops, steal a card from the enemy hand and gain 1 gold.
+Ushers With Quick Hands: When you summon a Performer, it gets Elusive this round and +1|+1.
+House Lights Down: Round Start: Take the weakest enemy until Round End and summon 2 Balloons. When you steal a card, grant your champions +2|+1 and deal 1 to the enemy Nexus.
++ Purse-Cutter Clown | unit 3 3|2 [Elusive] | Nexus Strike: Steal a card from the enemy deck. | a grinning clown with long gloved fingers lifting a coin purse from a gasping spectator
+~ gloved fingers plucking coins under circus lights
+
+@beyond:champ_zell
+= fortune: hexes_burst
+= fortunes: hexes_burst
+>2 The Kind Reading | healing | She sees a long life for you. She did not say it was yours.
+Warm Palm: Round Start: Heal your Nexus 2 and plant a random Fortune in the enemy deck.
+Silver Crossed: When a Fortune comes true, heal your Nexus 3 and draw 1 (once a round).
+The Star, Upright: When you heal your Nexus past full, grant all allies +1|+1.
+Good News Comes in Threes: Every 3 fortunes, heal your Nexus 3 and grant your champions +3|+3.
+Second Sight Sisters: When you summon a Performer, heal your weakest ally 2 and your Nexus 1.
+Everything You Hoped For: Round Start: Heal your Nexus 4 and grant all allies +1|+2. When a Fortune comes true, drain 3 from the enemy Nexus.
++ The Star, Upright and Shining | spell 3 burst | Heal your Nexus 4. Grant your allies +1|+1. | a glowing tarot card showing a woman pouring starlight into a pool
+~ a tarot card pouring out starlight
+>3 The Tower | removal | It fell because you looked up. Everybody looks up.
+Cards Laid Face Down: Round Start: Deal 1 to a random enemy and plant a random Fortune in the enemy deck.
+Crystal Dusted: When a Fortune comes true, refill 1 mana and heal your Nexus 1.
+Bricks First: When a Fortune comes true, deal 1 to all enemies.
+Then the Roof: Every 3 fortunes, kill the weakest enemy and deal 2 to the strongest enemy.
+Fire-Eaters Below: When you summon a Performer, deal 2 to a random enemy.
+Then You: Round Start: Deal 2 to all enemies. When your opponent draws a card, deal 1 to the enemy Nexus. When a Fortune comes true, deal 3 to the strongest enemy.
++ Lightning-Struck Tower | spell 5 slow | Deal 3 to all enemies and 2 to the enemy Nexus. | a tall stone tower splitting under purple lightning with figures falling like loose cards
+~ purple lightning splitting a stone tower
+
+@beyond:champ_otto
+= lift: lifts
+= lifts: lifts
+>2 The Human Cannonball | assault | They found a cannon his size. They had to build it round him.
+Powder on the Palms: When an ally attacks, grant it +1|+1. Round Start: Grant your champions +1|+0.
+Raw Egg and Mustard: Round End: Heal your champions 3 and your Nexus 1.
+Lit Fuse: When one of your champions attacks, deal 2 to the enemy Nexus and grant it Overwhelm this round.
+Net Optional: Every 5 lifts, Rally and grant all allies +1|+0.
+Catch: When a Performer attacks, grant it +0|+2 and grant all allies +1|+0 this round.
+Through the Tent Wall: Round Start: Grant all allies +2|+1. When one of your champions strikes the enemy Nexus, deal 2 to all enemies and grant your champions +2|+2.
++ Loaded Cannon | unit 5 5|5 [Strongman, Overwhelm] | Attack: Deal 2 to the enemy Nexus. | a huge moustached strongman squeezed into a star-painted circus cannon with a lit fuse
+~ a star-painted cannon firing a glowing figure
+>3 The Pyramid | swarm | Everybody stands on Otto. Otto stands on the ground. The ground is worried.
+Up You Get: Round Start: Recruit 1 costing 2 or less and grant it +0|+2.
+Popcorn All Round: Round End: Heal your Nexus 1 for each ally (up to 5).
+Second Tier: When you summon an ally, grant your weakest ally +0|+2 and it +1|+1.
+Third Tier: Every 8 lifts, recruit 1 costing 2 or less and grant all allies +1|+1.
+Little Acrobats: When you summon a Performer, grant all allies +0|+1 and it +1|+0.
+Nobody Breathe: Round Start: Recruit 1 costing 2 or less and grant all allies Tough and +1|+1. When an ally blocks, grant all allies +0|+1 this round.
++ Pyramid Base | unit 4 1|7 [Strongman, Tough] | When summoned: Recruit 1 costing 2 or less. | a broad strongman holding up a wobbling pyramid of grinning acrobats
+~ a stack of acrobats silhouetted under lights
+
+@beyond:champ_vesper
+= knife: knives
+= knives: knives
+>2 Assistant on the Wheel | evasion | She has never hit the assistant. She has never explained why.
+Spinning Board: Round Start: Grant all allies +1|+1. When you cast a spell, grant a random ally +1|+1 and Elusive this round.
+Velvet Gloves: When an ally strikes the enemy Nexus, draw 1 (once a round) and heal your Nexus 1.
+Behind the Outline: When an ally strikes the enemy Nexus, deal 2 to the weakest enemy.
+Blindfold On: Every 3 knives, recruit 1 costing 3 or less and grant all allies Elusive this round and +2|+2.
+Curtain Call Killers: When you summon a Performer, grant it Quick Attack and +2|+1.
+Wheel Never Stops: Round Start: Grant all allies Elusive this round and +2|+2. When you cast a spell, deal 1 to all enemies and 1 to the enemy Nexus.
++ Wheel-Bound Assistant | unit 3 3|3 [Knives, Elusive] | Nexus Strike: Create a Thrown Knife. | a sequinned assistant smiling while strapped to a spinning target wheel outlined by knives
+~ a spinning target wheel ringed with knives
+>3 The Long Blade | giants | She got tired of the small ones. This one has its own wagon.
+Two Hands: Round Start: Grant your champions +2|+1. When you cast a spell, grant your champions +1|+0.
+Whetstone Hum: Round Start: Gain 1 spell mana. Round End: Heal your champions 2.
+Pinned to the Tent Pole: When one of your champions attacks, deal 3 to the strongest enemy.
+Counterbalance: Every 3 knives, grant your champions +2|+2 and Overwhelm.
+Stagehands to Carry It: When you summon a Performer, grant your champions +1|+1.
+Cut the Moon Down: Round Start: Grant your champions +3|+2 and Quick Attack. When you cast a spell, deal 2 to the strongest enemy and the enemy Nexus.
++ Wagon-Length Sabre | spell 4 fast | Deal 5 to an enemy. Grant your champions +1|+1. | a colossal silver throwing sabre being pulled off its own painted circus wagon
+~ a giant silver sabre spinning end over end
+
+@beyond:champ_mirthmaker
+! wind (.+) => transform $1 into a Wind-up Toy; add 1 toy
+= toy: toys
+= toys: toys
+>2 The Parade | swarm | Left foot. Right foot. Left foot. Nobody has told them about the cliff.
+Tin Drummers: Round Start: Summon a Wind-up Toy and grant it +1|+2.
+Polish and Oil: Round End: Heal your Nexus 1 for each ally (up to 5).
+Tick, Tock, Together: When you summon a Toy, grant your Toys +1|+1.
+Again, From the Top: Every 4 toys, summon 2 Wind-up Toys and grant all allies +1|+1.
+Marching Band: When a Toy attacks, grant all allies +1|+0 this round.
+Down Every Street: Round Start: Summon 2 Wind-up Toys and grant all allies +1|+1. When a Toy dies, deal 1 to all enemies.
++ Drum-Major Automaton | unit 4 3|4 | When summoned: Summon 2 Wind-up Toys. Attack: Grant your Toys +1|+0. | a tall grinning clockwork drum major leading a parade of tin soldiers down a night street
+~ tin soldiers marching with a brass key turning
+>3 Overwound | assault | You turn the key until it clicks. He turns it until it screams.
+One More Turn: Round Start: Recruit 1 costing 2 or less. When an ally attacks, grant it +2|+0 this round.
+Drawer of Springs: When an ally dies, heal your Nexus 1 and draw 1 (once a round).
+Teeth on the Gears: When a Toy attacks, deal 2 to a random enemy.
+Something Snaps: Every 3 toys, Rally and grant all allies +2|+0.
+Jack Without a Box: When you summon a Toy, grant it Quick Attack and +1|+1.
+The Shop Is Laughing: Round Start: Wind the weakest enemy and grant all allies +2|+2. When an ally strikes the enemy Nexus, deal 1 to all enemies.
++ Overwound Jack | unit 3 5|2 [Quick Attack] | Last Breath: Deal 2 to a random enemy. | a jack-in-the-box bursting out on a red-hot spring with sparks and a wild grin
+~ a red-hot spring bursting from a painted box
+
+@beyond:champ_tilda
+= jump: leaps
+= jumps: leaps
+>2 The Family Act | swarm | There are eleven Tumbles. The smallest one goes on top.
+Hup: Round Start: Recruit 1 costing 2 or less and grant it Leap.
+Bandages and Toffee: When an ally attacks, heal it 1 and heal your Nexus 1.
+Catch My Hands: When you summon an ally, grant it +1|+1 and your weakest ally +1|+0.
+Eleven High: Every 7 jumps, recruit 1 costing 2 or less and grant all allies +1|+1.
+Cousins in Tights: When you summon a Performer, grant it Leap and +1|+1.
+The Whole Family Flies: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+1. When an ally attacks, grant all allies +1|+0 this round.
++ Tumble Triplets | unit 3 2|3 [Leap] | When summoned: Recruit 1 costing 2 or less. | three small identical acrobats in striped tights somersaulting in a chain through the air
+~ a chain of somersaulting silhouettes
+>3 Without a Net | death | The insurance people come to every show. They sit near the front.
+Higher Rope: When an ally attacks, grant it +2|+0. Deal 1 to it.
+Last Rites and Lemonade: When an ally dies, draw 1 (once a round) and heal your Nexus 2.
+The Fall Is the Trick: When an ally dies, deal 2 to the strongest enemy and grant your champions +1|+1.
+Drumroll, Silence: Every 4 jumps, Rally and grant your champions +2|+0.
+Daredevils: When a Performer attacks, grant it +1|+0. When a Performer dies, grant all allies +1|+1.
+Gravity's Favourite Girl: Round Start: Revive 1 and grant your champions +2|+1. When an ally dies, deal 2 to the enemy Nexus and 1 to all enemies.
++ Netless Diver | unit 4 6|2 [Leap, Overwhelm] | Last Breath: Deal 3 to the enemy Nexus. | a young acrobat diving headfirst from a broken trapeze high above a gasping crowd
+~ a snapped trapeze rope with falling sequins
+
+@beyond:champ_barnaby
+= beast freed: countdowns_completed
+= beasts freed: countdowns_completed
+>2 The Petting Zoo | swarm | Small, soft, and there are four hundred of them.
+Bag of Carrots: Round Start: Summon a Wisp and grant it +1|+1. Advance your landmarks 1.
+Warm Straw: Round End: Heal your Nexus 1 for each ally (up to 5).
+Everybody Stroke Something: When you summon an ally, grant it +1|+1 and your weakest ally +0|+1.
+Gate Left Open: When a countdown ends, recruit 2 costing 2 or less.
+Little Hooves: When you summon a Beast, grant all allies +1|+0 this round and it +1|+1.
+Stampede of the Adorable: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+1. When an ally attacks, grant it +1|+0 this round for each attacking ally.
++ Goat Herd at Large | unit 4 4|3 [Tamer] | When summoned: Recruit 2 costing 2 or less. | a stampede of small fluffy goats lambs and ponies knocking over a carnival fence
+~ small hooves and carrots flying in dust
+>3 Head in the Mouth | removal | Two shows nightly. He has never once been bitten twice.
+Say Aah: Round Start: Your strongest ally duels the weakest enemy. When an enemy dies, grant your strongest ally +1|+1.
+Raw Steak: When an enemy dies, heal your champions 2 and your Nexus 2.
+Whip Crack: When a Beast attacks, deal 2 to the weakest enemy.
+Dinner Bell: When a countdown ends, deal 3 to the strongest enemy and 1 to all enemies.
+Hungry Eyes: When you summon a Beast, grant it Challenger and +1|+0.
+The Lions Vote: Round Start: Kill the weakest enemy and advance your landmarks 1. When an enemy dies, grant your Beasts +2|+2.
++ Unfed Lion | unit 5 6|4 [Challenger, Overwhelm] | When I kill a unit, heal your Nexus 3. | a starving maned lion lunging out of an iron cage with a snapped chain
+~ lion jaws closing with a snapped chain
+
+@beyond:champ_calliope
+! lull (.+) => give $1 Asleep; Stun $1; add 1 sleeper
+= sleeper: lulled
+= sleepers: lulled
+>2 Nightmares, Assorted | removal | Sleep well. She has picked something out for you.
+Teeth Under the Bed: Round Start: Lull the weakest enemy. Deal 2 to each Stunned enemy.
+Warm Milk: Round End: Heal your Nexus 2. When an enemy dies, draw 1 (once a round).
+Falling Dream: When you cast a spell, give the strongest enemy -1|-1 and deal 1 to it.
+Can't Run, Can't Scream: Every 4 sleepers, deal 4 to each Stunned enemy.
+Clowns in the Dark: When a Performer attacks, deal 2 to each Stunned enemy.
+You Do Not Wake Up: Round Start: Lull all enemies and deal 2 to all enemies. When an enemy dies, deal 2 to the enemy Nexus and grant your champions +1|+1.
++ The Thing in the Wardrobe | unit 5 4|5 [Lullaby] | Round Start: Deal 2 to each Stunned enemy. | a nursery wardrobe door creaking open with long shadowy fingers and button eyes inside
+~ shadow fingers curling round a wardrobe door
+>3 The Music Box | engine | It plays one tune. It plays it faster each time you look away.
+Tiny Handle: When you play a card, grant a random ally +1|+0. Round Start: Lull a random enemy.
+Rosin Dust: Round Start: Refill 1 mana. If the enemy has 2 or more units, draw 1.
+Ballerina Turns: When you play the 2nd card of a round, grant all allies +1|+1.
+Faster Than the Dancers: Every 3 sleepers, Rally and refill 1 mana.
+Pas de Deux: When you summon a Performer, refill 1 mana (once a round) and grant it +1|+1.
+The Lid Will Not Close: Round Start: Refill 2 mana and lull the strongest enemy. When you play a card, grant your champions +1|+1 and deal 1 to the enemy Nexus.
++ Porcelain Ballerina | unit 3 3|3 [Lullaby, Quick Attack] | Attack: Grant your other allies +1|+0 this round. | a small porcelain ballerina spinning on an open silver music box with stars around her
+~ a silver music box dancer spinning stars
+
+@beyond:champ_gutterlamp
+= flame: swallowed
+= flames: swallowed
+>2 Dragon Lessons | removal | A dragon does this with a gland. He does it with lamp oil and spite.
+Lungs Full of Lamp Oil: When you cast a spell, deal 1 to a random enemy. Round Start: Grant your strongest ally 1 Swallow.
+Ice Water: When an enemy dies, heal your Nexus 2 and refill 1 mana (once a round).
+Lean Back: When you cast a spell that costs 3 or more, deal 2 to all enemies.
+Front Row Regrets: Every 6 flames, deal 4 to the strongest enemy and 2 to the weakest enemy.
+Singed Assistants: When a Performer attacks, deal 1 to all enemies.
+Tent on Fire: Round Start: Deal 2 to all enemies. When you cast a spell, deal 1 to all enemies and grant your champions 1 Swallow.
++ Roar of Lamp Oil | spell 5 slow | Deal 4 to an enemy and 2 to all enemies. | a fire-eater leaning back and breathing a dragon-shaped jet of flame over a screaming crowd
+~ a dragon-shaped jet of flame
+>3 Ember Belly | bulwark | He has been keeping some of it down. It keeps him warm.
+Banked Coals: Round Start: Grant your champions +0|+3. When you cast a spell, grant your champions +0|+1.
+Oil on the Tongue: When you cast a spell, heal your weakest ally 2 and your Nexus 1.
+Hot to the Touch: When an ally survives damage, deal 2 to a random enemy.
+Low and Steady Heat: Every 7 flames, grant all allies +2|+3 and 1 Swallow.
+Asbestos Tights: When you summon a Performer, grant it Tough and 1 Swallow.
+Furnace With Legs: Round Start: Grant your champions +2|+3 and 2 Swallow. When an ally survives damage, deal 2 to all enemies.
++ Glowing Glutton | unit 5 3|7 [Swallow 2, Tough] | When you cast a spell, I get +1|+1. | a round-bellied fire-eater whose stomach glows like a furnace through his striped shirt
+~ glowing coals behind a striped shirt
+
+@beyond:champ_vashka
+! lay an Egg => summon a Drake Egg
+= egg hatched: eggs_hatched
+= eggs hatched: eggs_hatched
+>2 The Last Mother | giants | They took one egg. She has not sat down since.
+Counting Them: Round Start: Grant your champions +2|+1. When you summon a Drake, grant your champions +0|+1.
+Nest Heat: Round End: Heal your champions 3 and your Nexus 1.
+Do Not Touch: When one of your champions attacks, grant it Overwhelm and deal 2 to all enemies.
+Scales Like Doors: Round Start: Recruit 1 costing 3 or less. Every 2 eggs hatched, grant your champions +3|+3 and Tough.
+Her Oldest Sons: When a Drake kills an enemy, grant your champions +1|+1 and it +1|+1.
+Give It Back: Round Start: Grant all allies +2|+2 and your champions Overwhelm. When an ally dies, grant your champions +2|+1 and deal 2 to the enemy Nexus.
++ Grieving Broodmother | unit 7 7|8 [Eggbound] | When an ally dies, I get +2|+2. | an enormous scarred mother dragon curled around broken eggshells with burning eyes
+~ dragon wings closing over glowing eggs
+>3 Dragon's Garden | landmarks | Water twice. Keep warm. Do not stand downwind.
+Rows and Rows: Round Start: Lay an Egg. When one of your landmarks goes off, grant your weakest ally +1|+1.
+Ash for the Roses: When one of your landmarks goes off, heal your Nexus 2 and draw 1 (once a round).
+Turned Every Hour: Round End: Advance your landmarks 1 and grant your Drakes +1|+0.
+Everything at Once: Every 3 eggs hatched, lay an Egg and grant your Drakes +2|+2.
+Weeding: When a Drake attacks, deal 1 to a random enemy and advance your nearest landmark 1.
+Harvest of Wings: Round Start: Lay an Egg, twice. When one of your landmarks goes off, grant all allies +1|+1 and deal 2 to the enemy Nexus.
++ Hothouse Nest | spell 4 burst | Summon 2 Drake Eggs. | a glass greenhouse full of steaming nests with speckled dragon eggs between ember flowers
+~ speckled eggs cracking among ember flowers
+
+@beyond:champ_kestrel
+= mount: grafts
+= mounts: grafts
+>2 The Empty Saddle Song | death | A riderless drake knows exactly where the enemy is.
+Reins Cut: When an ally dies, grant your strongest ally +1|+1. Round Start: Grant your weakest ally +1|+0.
+Poured on the Ground: When an ally dies, heal your Nexus 2 and draw 1 (once a round).
+Carries On Alone: When an ally dies, grant all allies +1|+0 and Quick Attack this round.
+Names on the Saddle: Every 3 mounts, revive 1 and grant it +2|+2.
+Drakes Remember: When a Drake dies, deal 2 to the enemy Nexus and grant your champions +1|+1.
+Riderless Charge: Round Start: Summon a Fledgling Rider and grant all allies +1|+1. When an ally dies, deal 2 to all enemies.
++ Riderless Drake | unit 4 5|3 [Overwhelm] | When an ally dies, I get +2|+0. | a saddled dragon with no rider and trailing reins diving through smoke with furious eyes
+~ trailing reins and embers behind a diving drake
+>3 Clan on the Wing | swarm | One rider is a scout. Fifty is weather.
+Short Straw: Round Start: Recruit 1 costing 2 or less and grant it Quick Attack.
+Shared Canteen: Round End: Heal your Nexus 1 for each ally (up to 5).
+Wingtip to Wingtip: When you summon an ally, grant it +1|+0 and grant all allies +0|+1.
+Horns From Three Valleys: Every 4 mounts, recruit 2 costing 2 or less.
+Drake Stable: When you summon a Drake, grant it +1|+1 and Quick Attack.
+The Sky Fills Up: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+0. When an ally attacks, grant all allies +1|+0 this round.
++ Three-Valley Muster | unit 5 4|4 | When summoned: Recruit 2 costing 3 or less. | hundreds of dragon riders rising in formation out of three misty mountain valleys at dawn
+~ a formation of dragon riders crossing the sun
+
+@beyond:champ_thorvaxis
+= call: wyrmcalls
+= calls: wyrmcalls
+>2 The Roof of the World | bulwark | Villages have been built on him. He has been very polite about it.
+Slow to Anger: Round Start: Recruit 1 costing 3 or less and grant all allies +0|+1. When an ally survives damage, grant it +1|+0.
+Geysers: Round End: Heal all allies 2 and your Nexus 1.
+Snow Slides Off: When an ally blocks, deal 2 to the strongest enemy and heal your Nexus 1.
+Another Thousand Years: Every 3 calls, grant all allies +1|+3 and Tough.
+Foothill Drakes: When you summon a Drake, grant it +2|+2.
+And Then He Rose: Round Start: Grant all allies +2|+3 and Barrier. When an ally survives damage, deal 2 to all enemies.
++ Village-Backed Drake | unit 7 5|10 [Wyrmcall, Tough] | When I survive damage, deal 2 to all enemies. | an ancient colossal dragon with a snowy village and pine forest on its sleeping back
+~ snow and rock sliding off dragon scales
+>3 Shadow Overhead | removal | He has not attacked yet. That was only his shadow, landing.
+Sun Goes Out: Round Start: Give all enemies -1|-0. When you summon a Drake, deal 1 to all enemies.
+Bones of the Last Army: When an enemy dies, heal your Nexus 2 and the costliest card in your hand costs 1 less.
+Downdraft: When you play a card that costs 5 or more, deal 3 to all enemies.
+He Banks Left: Every 4 calls, deal 4 to the strongest enemy and refill 2 mana.
+Talons: When a Drake attacks, deal damage equal to its Power to the weakest enemy.
+And Lands: Round Start: Deal 2 to all enemies and the costliest card in your hand costs 2 less. When an enemy dies, deal 2 to the enemy Nexus.
++ Eclipse of Wings | spell 6 slow | Deal 4 to all enemies. The costliest card in your hand costs 2 less. | a dragon so large that its wings cover the sun above a tiny panicking army
+~ colossal wings covering the sun
+
+@beyond:champ_rangva
+= clan drake: drakes_summoned
+= clan drakes: drakes_summoned
+>2 Scar Songs | death | Every scale she lost has a name. She will sing you all of them.
+The Oldest Scar: Round Start: Deal 1 to your weakest ally and grant it +2|+1. When an ally dies, grant your champions +1|+1.
+Mead for the Fallen: When an ally dies, heal your Nexus 2 and draw 1 (once a round).
+Chorus of Teeth: When an ally survives damage, grant it +2|+0.
+Name Added to the Song: Every 4 clan drakes, revive 1 and grant all allies +1|+1.
+Drakes Who Fell Well: When a Drake dies, deal 2 to the strongest enemy and grant all allies +1|+0.
+Sung to the End: Round Start: Revive 1 and grant all allies +1|+1. When an ally dies, deal 2 to the enemy Nexus and grant your champions +1|+1.
++ Skald of Old Wounds | unit 4 4|4 [Clanbond] | When an ally dies, grant your allies +1|+0. | a scarred dragonkin skald singing over a row of burning funeral boats
+~ red scars glowing like song runes
+>3 The Alpha | giants | The clan agreed on a leader. It was a short, loud discussion.
+Biggest Horns: Round Start: Grant your champions +2|+2. When you summon a Drake, grant your champions +1|+0.
+First at the Carcass: When an enemy dies, heal your champions 2 and your Nexus 1.
+Challenge Accepted: When one of your champions attacks, your strongest ally duels the weakest enemy.
+No More Discussion: Every 3 clan drakes, grant your champions +2|+2 and Challenger.
+Lesser Horns: When you summon a Drake, it gets Tough and your champions get +0|+1.
+Last One Roaring: Round Start: Grant your champions +3|+2 and Overwhelm. When one of your champions kills an enemy, grant all allies +1|+1 and deal 2 to the enemy Nexus.
++ Horned Rival | unit 6 6|6 [Challenger, Overwhelm] | When I kill a unit, grant your champions +2|+2. | two huge horned dragons locking horns on a cliff edge above a roaring clan
+~ two pairs of horns crashing together
+
+@beyond:champ_glimmerscale
+= coin spent: coins_spent
+= coins spent: coins_spent
+>2 The Loan Shark | removal | Interest is due weekly. Kneecaps are also due weekly.
+Final Demand: When you play a Hoard Coin, deal 1 to a random enemy. Round Start: Create a Fleeting Hoard Coin.
+Gold Tooth: When an enemy dies, heal your Nexus 2 and refill 1 mana (once a round).
+Held as Security: When you play a Hoard Coin, give the strongest enemy -1|-1.
+Interest Upon Interest: Every 5 coins spent, deal 3 to all enemies and draw 1.
+Drakes in Good Suits: When a Drake attacks, deal 2 to the weakest enemy.
+Everything You Own: Round Start: Create a Hoard Coin and give all enemies -1|-0. When you play a Hoard Coin, deal 2 to the strongest enemy and 1 to the enemy Nexus.
++ Debt Collector Drake | unit 5 5|5 [Glint, Challenger] | When I kill a unit, create a Hoard Coin. | a well-dressed dragon with gold spectacles reading a long unpaid bill to a trembling knight
+~ claws stamping a wax seal on a burning contract
+>3 Swimming in It | bulwark | Forty feet of coins. He does the backstroke.
+Bed of Gold: Round Start: Grant your champions +0|+3 and create a Fleeting Hoard Coin.
+Coins Behind Every Scale: When you play a Hoard Coin, heal your Nexus 2 and your weakest ally 1.
+Gilded Hide: When you play a Hoard Coin, grant your weakest ally +1|+2.
+Too Rich to Bleed: Every 4 coins spent, grant all allies +1|+2 and Barrier.
+Drakes on Retainer: When you summon a Drake, grant it Tough and +0|+2.
+The Vault Closes Round Him: Round Start: Grant all allies +1|+3 and create a Hoard Coin. When an ally survives damage, deal 2 to the enemy Nexus.
++ Coin-Armoured Wyrm | unit 6 5|8 [Glint, Tough] | Round Start: Create a Fleeting Hoard Coin. | a plump dragon with thousands of gold coins fused to its scales like armour rising from treasure
+~ gold coins flying together into scales
+
+@beyond:champ_ysra
+= breath: breaths
+= breaths: breaths
+>2 Hearthkeeper | healing | Same fire. She holds it differently for you.
+Low Flame: Round Start: Heal your weakest ally 2 and your Nexus 2. When you summon a Drake, grant it +0|+2.
+Blankets by the Fire: Round End: Heal all allies 1 and your Nexus 1.
+Ember Tea: When you heal your Nexus past full, grant all allies +1|+0 and deal 1 to a random enemy.
+Kept Alight: Every 3 breaths, heal your Nexus 4 and grant all allies +1|+2.
+Riders Home: When you summon a Rider, heal your Nexus 2 and grant it Regeneration.
+The Long Winter Ends: Round Start: Heal your Nexus 4 and grant all allies +1|+1 and Breath. When you heal your Nexus past full, deal 2 to all enemies.
++ Hearth Drake | unit 4 3|6 [Breath, Lifesteal] | Round End: Heal your Nexus 2. | a small warm orange dragon curled around a stone hearth while children sleep against it
+~ gentle orange flames curling in a hearth
+>3 Backdraft | assault | She closed the door on it. She is about to open the door.
+Smoke Under the Door: When you play a card, deal 1 to a random enemy. Round Start: Refill 1 mana.
+Quick Embers: When an ally with Breath attacks, refill 1 mana (once a round) and grant it +1|+0.
+Door Handle Is Hot: When you play the 2nd card of a round, deal 2 to all enemies.
+Open It: Every 3 breaths, Rally and refill 2 mana.
+Riders Through Smoke: When you summon a Rider, it gets Quick Attack and Breath.
+Whoosh: Round Start: Refill 2 mana and grant all allies Breath. When you play a card, deal 1 to the enemy Nexus and grant your champions +1|+0.
++ Doorway of Fire | spell 3 burst | Deal 1 to all enemies. Refill 1 mana. Draw 1. | a wooden door being pulled open as a wall of fire rushes out of the dark room behind it
+~ fire bursting through an opening door
+
+@beyond:champ_tavi
+= landing: wingborne
+= landings: wingborne
+>2 Dropped From Height | removal | He never learned to fight. He learned to let go at the right moment.
+Loose Rocks: Round Start: Recruit 1 costing 3 or less. When an ally strikes the enemy Nexus, deal 2 to a random enemy.
+Cloud Water: When an enemy dies, heal your Nexus 1 and draw 1 (once a round).
+Barrel Over the Side: When you summon an Elusive ally, deal 2 to the strongest enemy.
+Bombing Run: Every 4 landings, deal 3 to all enemies.
+Drakes With Heavy Feet: When you summon a Drake, grant it +1|+1 and deal 1 to all enemies.
+Weather of Stones: Round Start: Deal 2 to all enemies and grant all allies +2|+1. When an ally strikes the enemy Nexus, deal 2 to the strongest enemy.
++ Boulder Drop | spell 4 fast | Deal 4 to an enemy. Grant your Elusive allies +1|+0. | a grinning young rider on a small drake letting go of a boulder far above a fortress
+~ a boulder plunging through clouds
+>3 The Last Updraft | giants | One wind carries leaves. He found the one that carries whales.
+Spread Wider: Round Start: Recruit 1 costing 2 or less. When an ally strikes the enemy Nexus, grant your champions +2|+1.
+Sun on the Back: Round End: Heal your champions 3 and your Nexus 1.
+Stoop: When one of your champions attacks, grant it +3|+0 this round and Overwhelm this round.
+Above the Clouds: Every 4 landings, grant all allies +2|+2.
+Wing Mothers: When you summon a Drake, grant your champions +1|+1 and it +1|+1.
+Bigger Than the Wind: Round Start: Grant your champions +3|+2 and Elusive this round. When one of your champions strikes the enemy Nexus, deal 2 to all enemies.
++ Sky Whale Drake | unit 6 6|6 [Elusive] | When summoned: Grant your Elusive allies +1|+1. | a vast gentle winged drake the size of a whale gliding above a sea of golden clouds
+~ enormous wings gliding over golden clouds
+
+@beyond:champ_durga
+= equip: allies_equipped
+= equips: allies_equipped
+>2 Armour for Everyone | swarm | Small sizes. Very small sizes. She has made boots for a hatchling.
+Offcuts: Round Start: Recruit 1 costing 2 or less and grant it +0|+2.
+Forge Soup: Round End: Heal your Nexus 1 for each ally (up to 5).
+Fitted While You Wait: When you equip an ally, grant all allies +1|+1.
+Bulk Discount: Every 4 equips, recruit 2 costing 2 or less and create a Drakescale Mail.
+Apprentices: When you summon a Smith, grant all allies +0|+1 and it Scaled.
+Not One Bare Head: Round Start: Recruit 1 costing 2 or less and grant all allies Tough and +1|+1. When an ally dies, grant all allies +1|+0 this round.
++ Quartermaster of Scales | unit 4 3|5 [Scaled] | When summoned: Recruit 1 costing 3 or less. Create a Drakescale Mail. | a stout smith handing tiny scale helmets to a queue of excited dragon hatchlings
+~ glowing scales raining into helmets
+>3 The Hammer Is Also a Weapon | assault | She made you a beautiful breastplate. She knows exactly where it is thin.
+Hot From the Anvil: When you equip an ally, grant it +2|+0 and Quick Attack this round. Round Start: Grant your champions +1|+0.
+Quench and Drink: When an ally kills an enemy, heal your Nexus 2 and draw 1 (once a round).
+Knows the Thin Spot: When an ally attacks, grant it +1|+0 this round and deal 1 to the strongest enemy.
+Sparks Everywhere: Every 3 equips, Rally and grant your equipped allies +2|+0.
+Smiths at War: When a Smith attacks, grant it +2|+0 and deal 1 to the enemy Nexus.
+Strike While It Screams: Round Start: Create a Drakescale Mail and grant all allies +2|+0. When an equipped ally attacks, deal 2 to all enemies.
++ Anvil-Swinging Matron | unit 5 6|4 [Scaled, Overwhelm] | Attack: Deal 2 to the strongest enemy. | a furious dragonscale smith swinging a glowing anvil on a chain through enemy shields
+~ a glowing anvil on a chain smashing shields
+
+@beyond:champ_pip_and_cinder
+= bond: imprints
+= bonds: imprints
+>2 Hide and Seek | evasion | Pip counts to ten. Cinder cheats.
+Under the Wagon: Round Start: Grant your weakest ally Elusive this round and +1|+1. When you summon a Drake, grant it +1|+0.
+Stolen Pies: When an ally strikes the enemy Nexus, heal your Nexus 2 and refill 1 mana (once a round).
+Found You: When an ally strikes the enemy Nexus, grant it +1|+1 and grant your champions +1|+0.
+Again, Again: Every 3 bonds, grant all allies Elusive this round and +1|+1.
+Small Quiet Paws: When you summon a Drake, it gets Elusive this round and grant your weakest ally +1|+1.
+Nobody Can Find Them: Round Start: Grant all allies Elusive this round and +1|+1. When an ally strikes the enemy Nexus, deal 1 to all enemies and grant your champions +1|+1.
++ Smoke-Ring Hideout | unit 3 2|3 [Imprint, Elusive] | When summoned: Grant your other allies Elusive this round. | a giggling boy and a small red dragon hiding inside a ring of smoke behind a hay cart
+~ smoke rings hiding two pairs of bright eyes
+>3 Growth Spurt, Both | giants | Pip needed new boots. Cinder ate the old ones. And the shop.
+Two Bowls Each: Round Start: Grant your strongest ally +2|+2 and your weakest ally +1|+1.
+Belly Rubs: Round End: Heal your champions 3 and your Nexus 1.
+Does Not Fit in the Barn: When one of your champions attacks, grant it Overwhelm this round and +2|+1.
+Notches on the Door: Every 2 bonds, grant your champions +2|+2.
+Drakes Who Used to Be Small: When you summon a Drake, grant it +2|+2.
+Ride On My Back Now: Round Start: Grant your champions +3|+3. When one of your champions strikes the enemy Nexus, grant all allies +2|+2 and draw 1 (once a round).
++ Barn-Sized Cinder | unit 6 6|7 [Imprint] | When summoned: Grant your champions +2|+2. | a huge happy red dragon wearing a barn roof as a hat with a laughing boy on its head
+~ barn planks bursting around a happy dragon
+
+@beyond:champ_vyrrith
+= molt: molts
+= molts: molts
+>2 The Skin He Left | swarm | You killed him last week. That was a coat.
+Husks in the Grass: When an ally dies, summon a Wisp and grant it +1|+2 (twice a round).
+Warm Shed: When an ally dies, heal your Nexus 2 and draw 1 (once a round).
+Do Not Count the Bodies: When you summon an ally, grant it +1|+0 and your weakest ally +0|+1.
+A Dozen of Him: Every 4 molts, recruit 1 costing 3 or less and grant all allies +1|+1.
+Nestlings in Old Scales: When you summon a Drake, grant all allies +1|+0 this round and it Tough.
+Which One Is Alive: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+1. When an ally dies, summon a Wisp and grant it +2|+2 (twice a round).
++ Walking Husk | unit 4 4|4 [Molt] | Last Breath: Summon 2 Wisps. | an empty translucent dragon skin standing up and walking by itself through moonlit grass
+~ a translucent dragon skin splitting down the back
+>3 Rawhide | assault | New skin itches. Fighting helps.
+Itching for It: When an ally attacks, grant it +1|+1. Round Start: Grant your weakest ally +1|+0.
+Mud Bath: When an ally kills an enemy, heal it 2 and heal your Nexus 2.
+Claws First: When a Drake attacks, deal 2 to the weakest enemy and 1 to the enemy Nexus.
+Torn Free: Every 4 molts, Rally and grant all allies +2|+0.
+Still Wet: When you summon a Drake, it gets Quick Attack this round and +1|+1.
+Nothing Holds Him: Round Start: Grant all allies +2|+1 and Overwhelm this round. When an ally dies, grant all allies +1|+0 and deal 2 to all enemies.
++ Freshly Molted Tyrant | unit 6 7|5 [Molt, Quick Attack] | Attack: Deal 2 to the weakest enemy. | a glistening crimson dragon ripping free of its old grey skin mid-charge
+~ crimson claws ripping through grey skin
+
+@beyond:champ_hinako
+>2 The Girl Who Stayed | healing | Heaven kept the seat warm. She sent a postcard.
+School Shoes: Round Start: Heal your weakest ally 3 and your Nexus 1. When you summon a Student, grant it +1|+1.
+Shared Umbrella: Round End: Heal your Nexus 1 for each ally (up to 5).
+Hand on Your Shoulder: When you heal your Nexus past full, grant your champions +1|+1 and your weakest ally +1|+1.
+Rooftop at Sunset: Every 3rd time an ally survives damage, heal all allies 3 and grant all allies +1|+1.
+Class Three Forever: When a Student survives damage, grant it +1|+2.
+Ordinary Miracle: Round Start: Heal your Nexus 4 and grant all allies +1|+2. When you heal your Nexus past full, deal 2 to all enemies.
++ Umbrella Over Everyone | unit 4 2|6 [Lifesteal, Tough] | Round Start: Grant your weakest ally +1|+1. | a silver-haired schoolgirl holding a glowing umbrella over a crowd of soaked classmates
+~ a glowing umbrella shedding golden rain
+>3 Thunder at Her Heels | assault | She stopped asking permission around the third thunderbolt.
+Skipped Steps: When one of your champions attacks, grant it +2|+0. Round Start: Grant your champions Quick Attack this round.
+Warm Can of Coffee: When an ally kills an enemy, heal your champions 3 and your Nexus 1.
+Footprints of Lightning: When one of your champions attacks, deal 2 to a random enemy and 1 to the enemy Nexus.
+Third Thunderbolt: Every 3rd time one of your champions attacks, Rally and grant your champions +1|+1.
+Running After Her: When a Student attacks, grant it +1|+0 and Quick Attack this round.
+Do Not Look Directly: Round Start: Grant your champions +2|+2 and Overwhelm. When one of your champions strikes the enemy Nexus, deal 2 to all enemies.
++ Skyline Sprint | spell 3 fast | Grant your champions +2|+0. Deal 3 to an enemy. | a silver-braided girl running along power lines at night with lightning in her footsteps
+~ lightning footprints racing across a dark skyline
+
+@beyond:champ_juno
+! hack (.+) => give $1 Hacked this round; add 1 hack
+= hack: hacks
+= hacks: hacks
+>2 Your Files, Her Folder | thievery | She did not break in. Your password was your birthday.
+Remembered Login: Round Start: Steal a card from the enemy deck. When you steal a card, hack the weakest enemy.
+Bandwidth: When you steal a card, heal your Nexus 1 and it costs 1 less.
+Drag and Drop: When an ally strikes the enemy Nexus, steal a card from the enemy deck (once a round). Grant it +1|+1.
+Admin Rights: Every 5 hacks, take the weakest enemy until Round End and draw 1.
+Shared Drives: When you summon a Netrunner, the newest card in your hand costs 1 less.
+Root Access: Round Start: Take the strongest enemy until Round End and steal a card from the enemy hand. When you steal a card, grant all allies +1|+0.
++ Phantom Credentials | spell 3 burst | Steal a card from the enemy hand. Draw 1. | a hooded woman's reflection in a glitching login screen with floating stolen folders
+~ glitching windows peeling off a dark screen
+>3 Brute Force | removal | Subtlety is for people with time.
+Overheated Fans: Round Start: Hack the strongest enemy and deal 1 to it.
+Energy Drinks: When an enemy dies, heal your Nexus 1 and refill 1 mana (once a round).
+Smoke From the Vents: When an ally attacks, grant it +1|+0 this round and deal 1 to the strongest enemy.
+Every Password at Once: Every 5 hacks, deal 3 to all enemies.
+Script Kids: When a Netrunner attacks, hack the weakest enemy and deal 2 to it.
+Pulled the Plug: Round Start: Hack all enemies and deal 2 to all enemies. When an enemy dies, grant your champions +1|+1 and deal 2 to the enemy Nexus.
++ Server Farm Meltdown | spell 5 slow | Deal 3 to all enemies. | rows of black server towers melting in blue and magenta fire with sparks and warning lights
+~ melting server towers in magenta fire
+
+@beyond:champ_brakka
+= overclock: overclocks
+= overclocks: overclocks
+>2 Built Like a Bank | bulwark | They shot the arm. The arm has filed a complaint.
+Bolted On: Round Start: Recruit 1 costing 2 or less and grant all allies +0|+1. When an ally survives damage, grant it +1|+1.
+Pain Editor: Round End: Heal all allies 2.
+Return Policy: When an ally survives damage, deal 2 to a random enemy.
+Ablative Everything: Every 3 overclocks, recruit 1 costing 3 or less and grant all allies +1|+2 and Barrier.
+Factory Seconds: When you summon a Cyborg, grant it Tough and +2|+1.
+The Bank Walks: Round Start: Grant all allies +2|+3 and Regeneration. When an ally survives damage, deal 1 to all enemies and 1 to the enemy Nexus.
++ Vault-Door Bouncer | unit 5 4|7 [Overclock, Tough] | When I survive damage, I get +1|+1. | a huge cyborg woman with a bank vault door for a shield arm blocking a neon doorway
+~ a steel vault door slamming with sparks
+>3 Warranty Void | death | The manual says never past ten. The dial goes to thirty.
+Red Needle: Round Start: Deal 1 to your weakest ally. When an ally dies, grant your champions +2|+1.
+Whatever Still Turns: When an ally dies, heal your Nexus 2 and draw 1 (once a round).
+Meltdown Imminent: When an ally dies, deal 2 to a random enemy and 1 to the enemy Nexus.
+Dial Goes to Thirty: Every 5 overclocks, deal 3 to all enemies and grant your champions +2|+0.
+Expired Licences: When a Cyborg dies, deal 2 to the strongest enemy.
+Push the Button Anyway: Round Start: Revive 1 and grant all allies +2|+0. When an ally dies, deal 2 to all enemies.
++ Unlicensed Reactor | unit 4 6|3 [Overclock] | Last Breath: Deal 3 to all enemies. | a street fighter with a cracked glowing reactor in her chest leaking orange light
+~ a cracked reactor core flaring orange
+
+@beyond:champ_nyx
+= link: syncs
+= links: syncs
+>2 One Mind, Better Armour | bulwark | Each of her took a small part of the hit. None of them minded.
+Load Balancing: Round Start: Grant your strongest ally +1|+3. When an ally blocks, grant it +0|+2.
+Cooling Cycle: Round End: Heal all allies 1 and your Nexus 1.
+Distributed Pain: When an ally survives damage, grant all allies +0|+1 and it +1|+0.
+Redundant Backups: Every 4 links, recruit 1 costing 3 or less and grant all allies Barrier and +1|+1.
+Mirrored Shields: When a Synth blocks, grant it Tough and +1|+1.
+Failover: Round Start: Grant all allies +2|+3. When an ally dies, summon a Sync Node and grant all allies +1|+1.
++ Firewall Choir | unit 4 3|6 [Sync, Tough] | When I survive damage, grant your other allies +0|+1. | a line of identical chrome women joining hands behind a hexagonal light shield
+~ hexagonal light shields locking together
+>3 Bad Copy | removal | One of them learned something she was not supposed to.
+Corrupted Smile: Round Start: Deal 1 to the strongest enemy. When a Synth attacks, deal 1 to a random enemy.
+Cached Warmth: When an enemy dies, heal your Nexus 1 and draw 1 (once a round).
+Spreads by Eye Contact: When an ally with Sync attacks, give the strongest enemy -1|-1.
+Version Conflict: Every 5 links, recruit 1 costing 3 or less and deal 3 to all enemies.
+Rogue Instances: When you summon a Synth, grant it +2|+2 and deal 2 to the weakest enemy.
+All of Her Learned It: Round Start: Deal 2 to all enemies and grant all allies +1|+1. When an enemy dies, grant all allies +1|+0 and deal 1 to the enemy Nexus.
++ Corrupted Duplicate | unit 5 5|5 [Sync, Quick Attack] | When summoned: Give the strongest enemy -2|-2. | a cracked chrome android with half its face glitching into a wide wrong smile
+~ a chrome face glitching into red static
+
+@beyond:champ_ines
+= install: installs
+= installs: installs
+>2 Assembly Line Mercy | swarm | Next. Sit. Bite this. Next.
+Walk-In Clinic: Round Start: Recruit 1 costing 2 or less and grant it +1|+1.
+Donated Blood: Round End: Heal all allies 1 and your Nexus 1.
+Same Time Tomorrow: When you summon an ally, grant it +0|+2 and heal your weakest ally 2.
+Backstreet Franchise: Every 7 installs, recruit 1 costing 2 or less and grant all allies +1|+1.
+Grateful Patients: When you summon a Cyborg, grant all allies +1|+0 this round and it +1|+1.
+Nobody Left in the Queue: Round Start: Recruit 1 costing 2 or less, install and grant all allies +1|+1. When an ally strikes the enemy Nexus, grant all allies +1|+0 this round.
++ Waiting-Room Regulars | unit 4 3|5 [Install] | When summoned: Recruit 1 costing 3 or less. | a crowded neon back-alley clinic waiting room full of patched-up cyborgs comparing new arms
+~ neon stitches running along a row of arms
+>3 Elective Surgery | removal | You did not ask for it. She has thrown it in for free.
+Steady Hands: Round Start: Deal 1 to the strongest enemy and install.
+Clamp and Swab: When an enemy dies, heal your Nexus 2 and your champions 2.
+Organ Recipient: When an enemy dies, the units in your hand get +1|+1.
+Remove the Bad Part: Every 4 installs, kill the weakest enemy and grant your champions +1|+2.
+Orderlies With Bone Saws: When a Cyborg attacks, deal 2 to the weakest enemy.
+All of It Was Bad: Round Start: Deal 2 to all enemies and install. When an enemy dies, grant all allies +1|+1 and deal 1 to the enemy Nexus.
++ Bone-Saw Consult | spell 3 fast | Deal 4 to an enemy. The costliest unit in your hand gets +2|+2. | a masked surgeon with six thin chrome arms raising a whirring bone saw under pink light
+~ a whirring chrome saw throwing pink sparks
+
+@beyond:champ_halden
+= upgrade: patches
+= upgrades: patches
+>2 Free Trial | engine | Try it for thirty days. On day thirty-one it tries you.
+Sign Here: When you play a card, grant your weakest ally +1|+1. Round Start: Refill 1 mana.
+Auto-Renewal: Round Start: If you have 3 or more allies, draw 1 and heal your Nexus 1.
+Limited Time Offer: When you play the 2nd card of a round, summon a Courier Bot Mk II and grant all allies +1|+0.
+Subscribers Only: Every 3 upgrades, recruit 1 costing 4 or less and grant all allies +2|+2.
+Express Constructs: When you summon a Construct, grant it +2|+2 and Quick Attack.
+Terms Have Changed: Round Start: Refill 2 mana and summon a Courier Bot Mk II. When you play a card, grant all allies +1|+1 and deal 1 to the enemy Nexus.
++ Pop-Up Advertisement | spell 2 burst | Summon a Courier Bot Mk I. Refill 1 mana. | a dozen neon holographic adverts of smiling robots popping up over a rainy street
+~ neon advert panels popping up
+>3 Planned Obsolescence | death | It was designed to fail. It was designed to fail on you.
+Weak Hinge: Round Start: Summon a Courier Bot Mk I. When a Construct dies, deal 1 to a random enemy.
+Trade-In Value: When a Construct dies, heal your Nexus 1 and draw 1 (once a round).
+Exploding Battery: When a Construct dies, deal 2 to the strongest enemy and 1 to the enemy Nexus.
+Class Action: Every 5th time an ally dies, summon a Guard Unit Mk II and grant all allies +1|+1.
+Refurbished: When you summon a Construct, grant it +1|+1 and Tough this round.
+Recall Notice: Round Start: Summon a Courier Bot Mk II and grant it +2|+2. When an ally dies, deal 1 to all enemies and grant your champions +1|+1.
++ Faulty Batch | unit 4 4|3 [Launch] | Last Breath: Deal 2 to all enemies. | a conveyor belt of smoking robots with swelling glowing batteries and a cheerful logo
+~ swelling batteries bursting on a conveyor
+
+@beyond:champ_ozzie
+= drone: drones
+= drones: drones
+>2 Mother Drone | giants | He soldered forty small ones into one that will not fit through the door.
+More Rotors: Round Start: Grant your strongest ally +2|+1. When you summon a Drone, grant your champions +0|+1.
+Charging Cradle: Round End: Heal your champions 3 and your Nexus 1.
+Payload Bay: When one of your champions attacks, deal 2 to the strongest enemy and summon a Scout Drone.
+Forty Into One: Every 6 drones, grant your champions +3|+3 and Overwhelm.
+Docking Clamps: When you summon a Drone, grant your strongest ally +1|+0.
+Blocks Out the Neon: Round Start: Grant your champions +3|+3 and Elusive this round. When one of your champions strikes the enemy Nexus, summon 2 Buzzer Drones.
++ Carrier-Class Drone | unit 6 5|7 [Uplink] | When summoned: Summon 2 Scout Drones. | an enormous dark drone carrier hovering between skyscrapers releasing swarms of tiny drones
+~ a huge drone shadow with blinking red lights
+>3 Hunter-Killer | removal | They used to deliver noodles. He changed one line of code.
+Face Recognition: Round Start: Summon a Scout Drone and deal 1 to the weakest enemy.
+Noodles Still Included: When an enemy dies, heal your Nexus 2 and refill 1 mana (once a round).
+Locked On: When a Drone attacks, deal 1 to the strongest enemy.
+Red Lights in Formation: Every 5 drones, deal 2 to all enemies and 2 to the enemy Nexus.
+Kamikaze Protocol: When a Drone dies, deal 2 to a random enemy.
+Nowhere Without Signal: Round Start: Summon 2 Scout Drones and deal 1 to all enemies. When you summon a Drone, deal 1 to the strongest enemy.
++ Noodle-Box Assassin | unit 3 3|2 [Uplink, Quick Attack] | Attack: Deal 1 to the weakest enemy. | a noodle delivery drone with a sniper lens and red laser peeking over a rooftop
+~ red laser dots converging in the rain
+
+@beyond:champ_kaz
+= getaway: getaways
+= getaways: getaways
+>2 Demolition Derby | assault | The getaway part was always the boring part.
+Foot Down: When an ally attacks, grant it +2|+0 this round. Round Start: Grant your weakest ally Quick Attack.
+Cigarette at the Lights: When an ally kills an enemy, heal your Nexus 2 and draw 1 (once a round).
+Sideswipe: When an ally attacks, deal 1 to the weakest enemy.
+Handbrake Turn: Every 3 getaways, Rally and grant all allies +1|+0.
+Chrome Bumpers: When a Cyborg attacks, grant it +1|+1 and Overwhelm this round.
+No Brakes, No Problem: Round Start: Grant all allies +2|+0 and Overwhelm this round. When an ally strikes the enemy Nexus, deal 2 to all enemies.
++ Armoured Interceptor | unit 5 6|4 [Overwhelm, Quick Attack] | Attack: Deal 2 to the weakest enemy. | a matte black muscle car with a ram bumper smashing through a police barricade in neon rain
+~ a car ram smashing through barricades with neon streaks
+>3 The Fence | thievery | Everything in the boot is for sale. Some of it is still ringing.
+Boot Already Open: Round Start: Steal a card from the enemy deck. When you steal a card, grant a random ally +1|+0.
+Cash, No Names: When you steal a card, heal your Nexus 1 and refill 1 mana (once a round).
+Snatched at Speed: When an ally strikes the enemy Nexus, steal a card from the enemy hand (once a round). Grant it +1|+1.
+Third Car This Week: Every 4 getaways, take the weakest enemy for good.
+Passengers Who Owe Him: When you summon a Cyborg, it gets Elusive this round and the newest card in your hand costs 1 less.
+Every Plate Is Fake: Round Start: Take the strongest enemy until Round End and steal a card from the enemy deck. When you steal a card, deal 2 to the enemy Nexus.
++ Hot-Wired Convertible | unit 4 4|3 [Getaway, Elusive] | When summoned: Steal a card from the enemy hand. | a stolen pink convertible with dangling wires speeding away with a back seat full of loot
+~ dangling sparking wires and flying banknotes
+
+@beyond:champ_lumen
+= show: shows
+= shows: shows
+>2 Unplugged | healing | No lights. No dancers. Eleven thousand people crying in the good way.
+Just a Stool: Round Start: Heal your Nexus 2 and grant your weakest ally +1|+1.
+Lozenge: When you cast a spell, heal your Nexus 1 and your champions 1.
+Quiet Verse: When you heal your Nexus past full, grant all allies +1|+0 and your champions +0|+1.
+Lighters Up: Every 3 shows, heal your Nexus 4 and grant all allies +1|+2.
+Harmony Units: When you summon a Synth, heal your Nexus 2 and grant it Hype.
+Everyone Knows the Words: Round Start: Heal your Nexus 3 and grant all allies +1|+1. When you heal your Nexus past full, deal 3 to the enemy Nexus and 1 to all enemies.
++ Acoustic Encore | spell 3 burst | Heal your Nexus 3. Grant your allies +1|+1. | an android singer alone on a stool with an old guitar in one soft warm light
+~ thousands of tiny phone lights swaying
+>3 Feedback Loop | removal | She turned the speakers round. They were never for the crowd.
+Mic Drop: When you cast a spell, deal 1 to the strongest enemy. Round Start: Grant your champions Hype.
+Backstage Rider: When an enemy dies, heal your Nexus 1 and gain 1 spell mana.
+Bass You Feel in Your Teeth: When you cast a spell that costs 3 or more, deal 2 to all enemies.
+Wall of Speakers: Every 3 shows, deal 4 to all enemies.
+Noise Synths: When a Synth attacks, deal 2 to a random enemy.
+Turn It Up: Round Start: Deal 2 to all enemies. When you play a card, deal 1 to the enemy Nexus and 1 to the strongest enemy.
++ Shattering High Note | spell 4 fast | Deal 3 to an enemy and 1 to all enemies. | a neon pop star singing a note that shatters a wall of glass towers around her
+~ sound rings shattering neon glass
+
+@beyond:champ_warden
+= shot: shots
+= shots: shots
+>2 Neighbourhood Watch | swarm | One Warden is a guard. A street full is a policy.
+Standard Issue: Round Start: Summon a Patrol Bot. When you summon an ally with Sentry, grant it +0|+1.
+Coffee Drone: Round End: Heal your Nexus 1 for each ally (up to 5).
+Every Lamp Post: When you summon an ally, grant it Sentry and +1|+0.
+Escalation Tier Two: Every 8 shots, summon a Patrol Bot and grant all allies +1|+1.
+Precinct Constructs: When you summon a Construct, grant all allies +0|+1 and it +1|+1.
+Curfew Forever: Round Start: Summon a Patrol Bot and grant all allies +1|+1. When your opponent plays a card, deal 1 to all enemies.
++ Precinct on Legs | unit 5 3|6 [Sentry, Tough] | When summoned: Summon a Patrol Bot. Grant your allies Sentry. | a walking police station on four mechanical legs releasing small patrol robots onto a neon street
+~ rows of blue siren lights switching on
+>3 Stand Your Ground Protocol | giants | It has one post. It has been upgraded eleven times. It has not moved.
+Deeper Foundations: Round Start: Grant your champions +1|+3. When your opponent plays a card, grant your champions +1|+0.
+Self-Repair: Round End: Heal your champions 4.
+Bigger Gun, Same Post: When your opponent plays a unit, deal 2 to the strongest enemy.
+Eleventh Upgrade: Every 5 shots, grant your champions +2|+3 and Barrier.
+Plates From the Fallen: When a Construct dies, grant your champions +2|+2.
+Final Warning Was Last Week: Round Start: Grant your champions +3|+3 and Tough. When your opponent plays a card, deal 2 to the enemy Nexus and 1 to all enemies.
++ Emplacement Omega | unit 6 4|9 [Sentry, Tough] | When your opponent plays a unit, I get +2|+0. | a colossal armoured gun turret robot fused to a crossroads with warning lights glowing
+~ huge gun barrels rotating with warning lights

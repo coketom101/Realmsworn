@@ -65,6 +65,7 @@ const RunHistory = preload("res://src/progression/run_history.gd")
 const RunRecap = preload("res://src/progression/run_recap.gd")
 const FeatureStats = preload("res://src/progression/feature_stats.gd")
 const DeckBonds = preload("res://src/content/deck_bonds.gd")
+const StarSets = preload("res://src/progression/star_sets.gd")
 const IntroFeatures = preload("res://src/progression/intro_features.gd")
 const RunStory = preload("res://src/progression/run_story.gd")
 const Cosmetics = preload("res://src/progression/cosmetics.gd")
@@ -1034,6 +1035,7 @@ func start_run_battle():
 			game.setup(cfg)
 			break
 	BattleFreeze.keep(run, db, cfg)   # a battle saved half way before this keeps its content from now on
+	BattleFx.Painted.worn = StarSets.worn(db, run.state)   # a spare star set's own battle effect
 	ai = enemy_ai(cfg["enemy"])
 	ai_token += 1
 	if run.state.has("guided"):   # the guided adventure coaches its battles like lessons
@@ -1060,6 +1062,7 @@ func start_run_battle():
 
 # Back to the real database once a battle that played on its own kept content is off the screen.
 func leave_battle_db():
+	BattleFx.Painted.worn = {}
 	if live_db != null:
 		db = live_db
 		live_db = null

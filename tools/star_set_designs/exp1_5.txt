@@ -1,0 +1,175 @@
+@expansion1:champ_tansy
+= stolen card: cards_stolen
+= stolen cards: cards_stolen
+>2 The Getaway | assault | She has the crown. Now everybody run.
+Three Streets Ahead: Round Start: Grant your weakest ally +1|+0 and Elusive this round. When you steal a card, grant a random ally +1|+1.
+Hidden in the Hay: When an ally strikes the enemy Nexus, heal your Nexus 2.
+Over the Fishmonger's: When an ally with Elusive attacks, grant it +2|+0 and deal 1 to the enemy Nexus.
+Nobody Look Back: Every 3 stolen cards, Rally and grant all allies +1|+1.
+Pirates Holding the Boat: When you summon a Pirate, it gets Quick Attack this round and +1|+0.
+Now Everybody Run: Round Start: Steal a card from the enemy deck and grant all allies +1|+0 and Elusive this round. When an ally strikes the enemy Nexus, grant all allies +1|+0.
++ Crown Under the Coat | unit 3 4|2 [Elusive] | Nexus Strike: Steal a card from the enemy deck. | a laughing thief sprinting over market rooftops with a crown stuffed under her coat
+~ a crown and a cloak streaking over rooftops
+>3 Fence and Sons | engine | It fell off a cart. It has fallen off several carts.
+Open for Business: Round Start: Steal a card from the enemy deck and it costs 1 less.
+Thank You for Shopping: When you play a card, heal your Nexus 1 (twice a round).
+Second-Hand, One Owner: When you steal a card, refill 1 mana (once a round) and grant all allies +0|+1.
+Buy Six, Steal Four: Every 3 stolen cards, draw 2 and the cards in your hand cost 1 less.
+Counter Staff: When you summon a Pirate, draw 1 (once a round) and grant your champions +1|+0.
+It Fell Off a Cart: Round Start: Steal a card from the enemy hand and refill 1 mana. When you play a card, grant a random ally +1|+1 and deal 1 to the enemy Nexus.
++ Several Carts | spell 3 burst | Steal 2 cards from the enemy deck. Refill 1 mana. | a crooked market stall piled with suspiciously royal goods beside an overturned royal cart
+~ stolen goblets tumbling off a cart
+
+@expansion1:champ_seren
+= blade: volley_units
+= blades: volley_units
+>2 The Unmoved Lake | bulwark | You may throw anything at her. She will put it back where it came from.
+Still Surface: Round Start: Grant your champions +0|+2 and Tough. When an enemy attacks, summon a Spectral Blade (once a round).
+Lotus Tea: Round End: Heal your champions 3 and your Nexus 1.
+Returned to Sender: When an ally survives damage, deal 2 to the strongest enemy.
+Forty Hovering Points: Every 8 blades, grant all allies +1|+3 and Barrier.
+Guard Without a Hand: When a Blade blocks, grant it +1|+2 and grant your champions +0|+1.
+Not One Ripple: Round Start: Grant all allies +1|+3. When an enemy attacks, deal 2 to it and 1 to the enemy Nexus.
++ Hovering Guard | unit 4 3|6 [Tough] | Block: Summon 2 Spectral Blades. | a meditating swordswoman on a mirror-still lake with a ring of floating blades around her
+~ blades hovering point down over still water
+>3 Shattered Edge | death | Every blade breaks. She has never minded sweeping.
+Sharp Sweepings: When an ally dies, deal 1 to a random enemy. Round Start: Summon a Spectral Blade.
+Broken Hilts for Firewood: When an ally dies, heal your Nexus 1.
+Splinter Rain: When an Ephemeral ally dies, grant your champions +1|+1.
+Reforged in Air: Every 6 blades, summon 2 Spectral Blades and grant all allies +2|+0.
+Last Cut: When a Blade dies, deal 2 to the weakest enemy.
+Ten Thousand Pieces: Round Start: Summon 3 Spectral Blades and grant all allies +1|+0. When an ally dies, deal 1 to all enemies and 1 to the enemy Nexus.
++ Shatterstep | spell 2 fast | Summon 2 Spectral Blades. Deal 1 to all enemies. | a swordswoman leaping through a storm of breaking glass-blue blades
+~ blue blades shattering into splinters
+
+@expansion1:champ_brannoc
+= stack: stacks_added
+= stacks: stacks_added
+>2 Wildfire | removal | He turned his back on it for one minute. It has the curtains.
+Embers on the Rug: Round Start: Deal 1 to a random enemy and grant your weakest ally 1 Ember.
+Bucket Chain: When an enemy dies, heal your Nexus 2.
+It Has the Curtains: When an ally attacks, deal 1 to all enemies.
+Whole Street: Every 6 stacks, deal 3 to all enemies.
+Smiths With No Eyebrows: When a Smith attacks, grant it +2|+0 and deal 2 to the strongest enemy.
+One Minute, He Said: Round Start: Deal 2 to all enemies and grant all allies 1 Ember. When an enemy dies, deal 2 to the enemy Nexus.
++ Curtain Fire | spell 5 slow | Deal 3 to all enemies. Grant your allies 1 Ember. | an enormous blacksmith staring guiltily at a burning workshop with a tiny watering can
+~ flames climbing long red curtains
+>3 The Coal Never Dies | healing | His grandmother lit it. Her grandmother told her not to let it out.
+Banked Overnight: Round Start: Heal your weakest ally 2 and grant it 1 Ember.
+Bread in the Ashes: Round End: Heal your Nexus 2 and all allies 1.
+Warm to the Bone: When you heal, grant your champions +1|+1.
+Grandmother's Coal: Every 6 stacks, heal all allies fully and grant them +1|+2.
+Hearth-Kin: When you summon a Smith, heal your Nexus 2 and grant it 2 Ember.
+Never Once Gone Out: Round Start: Heal your Nexus 3 and grant all allies 2 Ember. When you heal your Nexus past full, deal 2 to all enemies.
++ Hearth Older Than the House | unit 5 3|7 [Regeneration] | Round Start: Grant your allies 1 Ember. | generations of blacksmith women sitting around one glowing coal in an ancient stone hearth
+~ one glowing coal breathing in grey ash
+
+@expansion1:champ_oriel
+= stack: stacks_added
+= stacks: stacks_added
+>2 The Greenhouse | giants | The tomatoes reached the roof on Monday. He has raised the roof.
+Good Compost: Round Start: Grant your strongest ally 2 Bloom.
+Misting: Round End: Heal your strongest ally 3 and your Nexus 1.
+Through the Roof: When an ally with 5 or more Power attacks, grant it +1|+2 and Overwhelm this round.
+Raised the Roof: Every 8 stacks, grant your strongest ally +4|+4.
+Prize Marrows: When you summon a Treant, grant your strongest ally 1 Bloom and it +1|+1.
+Monday Again: Round Start: Grant your champions +3|+3. Round End: Grant all allies 1 Bloom. When an ally with 5 or more Power attacks, deal 2 to all enemies.
++ Tomato, Structural | unit 6 5|8 [Regeneration] | Round Start: Grant me 2 Bloom. | a gigantic tomato vine giant bursting through a glass greenhouse roof
+~ green vines cracking glass panes
+>3 Autumn's Bill | removal | It was a lovely summer. Somebody has to pay for it.
+First Brown Leaf: Round Start: Give the strongest enemy 1 Wither. When you summon an ally, give a random enemy 1 Wither.
+Windfall Cider: When an enemy dies, heal your Nexus 2.
+Dry Stalks: When an ally attacks, give the strongest enemy 1 Wither and deal 1 to it.
+Payment in Full: Every 8 stacks, give all enemies 2 Wither.
+Leafless Bailiffs: When you summon a Treant, give the strongest enemy 2 Wither.
+Nothing Left on the Branch: Round Start: Give all enemies 1 Wither and deal 1 to all enemies. When an enemy dies, grant all allies +1|+1 and deal 2 to the enemy Nexus.
++ The Long Brown Afternoon | spell 5 slow | Give all enemies 2 Wither. Draw 1. | an army in a golden field crumbling gently into dry brown leaves in low autumn light
+~ brown leaves crumbling into dust
+
+@expansion1:champ_dain
+= rival defeated: rivals_defeated
+= rivals defeated: rivals_defeated
+>2 The Family Feud | swarm | They have forgotten how it started. They have brought cousins.
+Uncle on the Left: Round Start: Recruit 1 costing 2 or less and grant it Challenger.
+Wake for the Loser: When an ally kills an enemy, heal your Nexus 2.
+All the Corrowmarks: When you summon an ally, grant it +1|+1.
+They Brought Cousins: Every 4 rivals defeated, recruit 2 costing 3 or less.
+Second Sons: When you summon a Knight, grant all allies +1|+0 this round and it Barrier.
+How Did It Start: Round Start: Recruit 1 costing 2 or less and grant all allies +1|+1. When an ally kills an enemy, grant all allies +1|+1 this round.
++ Cousins With Axes | unit 5 4|5 [Rivalry] | When summoned: Recruit 2 costing 3 or less. | two huge angry families in matching tartan charging across a bridge at each other
+~ two clan banners crashing together
+>3 Old Enemies | healing | They fought for forty years. Now they fish on Sundays.
+Hands Shaken, Badly: Round Start: Heal your champions 2 and grant them +1|+0.
+Sunday Fishing: Round End: Heal your Nexus 2 and your champions 2.
+Same Scar, Other Side: When one of your champions survives damage, grant it +1|+2.
+Forty Years, One Bench: When your rival dies, heal your Nexus 4 and grant all allies +1|+1.
+Retired Knights: When you summon a Knight, grant it Lifesteal and heal your Nexus 1.
+One Last Time, Then: Round Start: Grant your champions +3|+3 and Lifesteal. When you heal your Nexus past full, deal 3 to the strongest enemy.
++ Peace, More or Less | spell 4 slow | Heal your Nexus 4. Grant your champions +2|+3. | two scarred old knights fishing side by side with swords propped against the same bench
+~ two old swords crossed over calm water
+
+@expansion1:champ_vessa
+= broodling: broodlings
+= broodlings: broodlings
+>2 The Queen's Feast | removal | Dinner is at six. You are not invited. You are the invitation.
+Appetisers: Round Start: Deal 1 to the weakest enemy. When a Broodling dies, deal 1 to a random enemy.
+Sticky Bibs: When an enemy dies, heal your Nexus 2.
+Six Legs to a Plate: When an ally attacks, deal 1 to the strongest enemy.
+Second Course: Every 5 broodlings, deal 3 to all enemies.
+Waiters on the Ceiling: When you summon a Broodling, give the weakest enemy -1|-0.
+You Are the Invitation: Round Start: Summon a Broodling and deal 2 to all enemies. When an enemy dies, summon a Broodling (twice a round) and deal 1 to the enemy Nexus.
++ Dinner at Six | spell 5 slow | Kill an enemy. Summon 2 Broodlings. | a long candlelit table set in a glowing hive with hundreds of tiny forks raised
+~ hundreds of tiny mandibles in candlelight
+>3 The One Who Ate the Rest | giants | There were four hundred eggs. There is one, now. It is quite full.
+Smaller Siblings: When a Broodling dies, grant your strongest ally +1|+1. Round Start: Summon a Broodling.
+Royal Jelly: Round End: Heal your strongest ally 3 and your Nexus 1.
+Shell Splits: When an ally with 5 or more Power attacks, grant it +2|+2.
+Quite Full: Every 5 broodlings, grant your strongest ally +4|+4 and Overwhelm.
+Nursemaids: When you summon a Broodling, grant your strongest ally +0|+1.
+There Is One, Now: Round Start: Grant your strongest ally +3|+3 and Regeneration. When an ally strikes the enemy Nexus, deal 2 to all enemies.
++ Only Child | unit 6 6|6 [Overwhelm] | When an ally dies, I get +1|+1. | a colossal glossy insect prince napping on a mountain of empty eggshells
+~ a giant shell cracking open in green light
+
+@expansion1:champ_hallam
+= oath: oaths
+= oaths: oaths
+>2 The Oak Table | bulwark | It seats twelve. It has stopped three cavalry charges.
+Turned on Its Side: Round Start: Recruit 1 costing 3 or less and grant your weakest ally +0|+2 and Oathbound.
+Ale and Splinters: Round End: Heal all allies 1 and your Nexus 1.
+Elbows In: When an ally with Oathbound blocks, grant it +1|+1 and deal 1 to the strongest enemy.
+Twelve Chairs: Every 3 oaths, grant all allies +1|+3 and Tough.
+Knights at Breakfast: When you summon a Knight, grant all allies +1|+1 and it Tough.
+Third Cavalry Charge: Round Start: Grant all allies +1|+3 and Oathbound. When an ally survives damage, deal 2 to the enemy Nexus and 1 to a random enemy.
++ Oathsworn Table | unit 5 2|10 [Tough] | Block: Grant your other allies +1|+1. | twelve knights braced behind an overturned giant oak feasting table as cavalry crashes into it
+~ an oak table splintering lances
+>3 Names on the Wall | death | He reads them every morning. The list is longer than breakfast.
+Chisel and Lamp: When an ally dies, grant all allies +1|+0. Round Start: Summon an Oathsworn Page.
+Black Bread, Shared: When an ally dies, heal your Nexus 2.
+Said One by One: When an ally dies, grant your champions +1|+1.
+Longer Than Breakfast: Every 2nd time an ally dies, revive 1 and grant all allies +1|+0.
+Standing In for Him: When a Knight dies, summon an Oathsworn Page and draw 1 (once a round).
+Every Name Answers: Round Start: Revive 1 and grant all allies +1|+1. When an ally dies, deal 2 to the strongest enemy and 1 to the enemy Nexus.
++ The Last Name Carved | unit 5 5|5 [Legacy] | Last Breath: Summon 2 Oathsworn Pages. | an old knight touching freshly carved names on a stone wall by dawn lamplight as ghosts stand behind
+~ names glowing on carved stone
+
+@expansion1:champ_ebba
+= recruit: recruited
+= recruits: recruited
+>2 Market Day | engine | Two apples for a bow. Three for the archer.
+Best Price in Greywall: Round Start: Refill 1 mana. When you summon an ally, the newest card in your hand costs 1 less (once a round) and grant it +1|+1.
+Pie Stall: Round End: Heal your Nexus 2. If you have 4 or more allies, heal your Nexus 2.
+Three for the Archer: When you play the 2nd card of a round, recruit 1 costing 3 or less and grant all allies +1|+1.
+By the Cartload: Every 3 recruits, draw 1 and grant all allies +2|+1.
+Off-Duty Soldiers: When you summon a Soldier, refill 1 mana (once a round) and grant it +1|+1.
+Everything Must Go: Round Start: Recruit 1 costing 3 or less and grant all allies +1|+1. When you play a card, grant all allies +1|+0 and deal 1 to the enemy Nexus.
++ Apples for an Archer | spell 3 burst | Recruit 1 costing 3 or less. Draw 1. | a stout market woman trading a basket of apples for a very confused archer
+~ red apples and copper coins tumbling
+>3 Nobody Leaves the Wall | bulwark | The baker has the north tower. God help them.
+Pitchfork, Rolling Pin: Round Start: Grant your weakest ally +1|+2. When an ally blocks, grant it +1|+1.
+Soup on the Battlements: Round End: Heal all allies 1 and your Nexus 1.
+Boiling Jam: When an enemy attacks, deal 1 to it and 1 to a random enemy.
+Every Trade a Tower: Every 5 recruits, grant all allies +1|+3 and Tough.
+Actual Soldiers, Finally: When you summon a Soldier, grant all allies +0|+1 and it Tough.
+God Help Them: Round Start: Recruit 1 costing 3 or less and grant all allies +1|+2. When an ally blocks, deal 2 to all enemies.
++ The Baker's Tower | unit 5 3|8 [] | Block: Deal 2 to a random enemy. | a furious baker hurling burning loaves from a castle tower with flour everywhere
+~ flour clouds and flying loaves

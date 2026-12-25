@@ -79,8 +79,8 @@ static func value(c, v, ctx, depth = 0) -> int:
 	if v.has("stat"):
 		var ts = targets(c, v.get("of", "event_unit"), ctx)
 		var u = c.find_unit(ts[0]) if not ts.is_empty() else null
-		if u == null:
-			return 0
+		if u == null:   # a unit that just died: whether it carried equipment is still known
+			return 1 if v["stat"] == "equipped" and v.get("of", "event_unit") == "event_unit" and str(ctx.get("event_equip", "")) != "" else 0
 		if v["stat"] == "cost":
 			return int(c.card(u["card"]).get("cost", 0))
 		if v["stat"] == "equipped":
@@ -233,6 +233,8 @@ static func condition(c, cond, ctx):
 		"event_card_subtype":
 			var sid = _event_card(c, ctx)
 			return sid != "" and c.card(sid).get("subtypes", []).has(cond.get("subtype", ""))
+		"event_unit_subtype":   # the unit itself: a kill's event_card is what it killed
+			return ev != null and c.card(ev["card"]).get("subtypes", []).has(cond.get("subtype", ""))
 		"event_unit_survives":
 			return ev != null and c.health_of(ev) > 0
 		"event_unit_is_ally":
@@ -435,6 +437,9 @@ static func targets(c, spec, ctx):
 			return ["nexus%d" % p]
 		"enemy_nexus":
 			return ["nexus%d" % (1 - p)]
+		# "it" in a list of effects: the units the last effect before this one summoned or reached (spare star sets).
+		"reached":
+			return ctx.get("reached", []).filter(func(uid): return c.find_unit(uid) != null)
 		"summoned":
 			var sid = ctx.get("summoned", -1)
 			return [sid] if c.find_unit(sid) != null else []
@@ -629,7 +634,18 @@ static func run(c, effect, ctx, depth = 0):
 	_run(c, effect, ctx, depth)
 	ctx.erase("item")
 
+# Ops that bring units to your side: target "reached" is then who came.
+const ARRIVAL_OPS = {"summon": true, "summon_copy": true, "recruit": true, "revive": true}
+
 static func _run(c, effect, ctx, depth = 0):
+	var there = c.board_ids(ctx["player"]) if ARRIVAL_OPS.has(effect["op"]) else null
+	_run_op(c, effect, ctx, depth)
+	if there != null:
+		var came = c.board_ids(ctx["player"]).filter(func(uid): return not there.has(uid))
+		if not came.is_empty():
+			ctx["reached"] = came
+
+static func _run_op(c, effect, ctx, depth = 0):
 	if depth > MAX_DEPTH:
 		c.fail("Effects nested too deeply")
 		return
@@ -988,7 +1004,7 @@ static func _run(c, effect, ctx, depth = 0):
 				# Trigger counter_added (Null's Void Shards): value {"counter_steps": name, "every": N} reads how many
 				# multiples of N the count just passed.
 				if amount > 0:
-					c.counter_added(cp, str(effect["counter"]), before, amount)
+					c.counter_added(cp, str(effect["counter"]), before, amount, ctx)
 		"repeat":
 			var times = min(MAX_REPEAT, value(c, effect.get("times", 1), ctx))
 			for i in range(times):
@@ -1361,6 +1377,8 @@ static func _run(c, effect, ctx, depth = 0):
 		_:
 			if TARGETED_OPS.has(effect["op"]):
 				var list = targets(c, effect["target"], ctx)
+				if effect["target"] != "reached" and not list.is_empty() and typeof(list[0]) == TYPE_INT:
+					ctx["reached"] = list
 				for t in list:
 					# with_keyword: only the units among the targets that have that keyword.
 					if effect.has("with_keyword") and typeof(t) == TYPE_INT:

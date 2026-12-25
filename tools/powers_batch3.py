@@ -33,7 +33,7 @@ add("bloodsworn_pact", "Bloodsworn Pact", "rare", "bloodsworn", ["bulwark", "ass
     "a dagger laid across an open palm, a thin red oath-line glowing across the skin", **sub_req("bloodsworn"))
 add("pit_roar", "Arena Roar", "rare", "gladiator", ["assault", "removal"],
     "When a Gladiator ally kills a unit, grant it +1|+1 and heal your Nexus 2.",
-    [ab("ally_kills", [perm("event_unit", 1, 1, with_subtype="gladiator"), heal("own_nexus", 2)], [sub_is("gladiator")])],
+    [ab("ally_kills", [perm("event_unit", 1, 1, with_subtype="gladiator"), heal("own_nexus", 2)], [{"type": "event_unit_subtype", "subtype": "gladiator"}])],
     "a dented arena helm on bloody sand, a laurel of iron thorns around it", **sub_req("gladiator"))
 add("drill_sergeant", "Drill Whistle", "common", "soldier", ["swarm", "empower"],
     "When you summon a Soldier, grant your Soldiers +1|+0.",

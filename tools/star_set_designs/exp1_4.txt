@@ -48,19 +48,19 @@ One Coin Left: Round Start: Grant all allies +2|+1 and Quick Attack this round. 
 >2 Ilka Goes First | assault | He is still putting his boots on. She has the bridge.
 Window, Not Door: When an ally attacks, grant it +1|+0. Round Start: Add 1 hunt.
 Stolen Pears: When an ally strikes the enemy Nexus, heal your Nexus 1 and your champions 2.
-Over the Wall: When one of your champions attacks, grant all allies +1|+0 this round and add 1 hunt.
-She Has the Bridge: Every 5 hunt, Rally and grant your champions +2|+1.
-Scouts in Borrowed Armour: When you summon a Knight, it gets Quick Attack this round and +1|+0.
-Second Crown by Sunset: Round Start: Grant your champions +2|+1 and Elusive this round. When an ally strikes the enemy Nexus, deal 2 to the strongest enemy and grant all allies +1|+0.
+Over the Wall: When one of your champions attacks, grant all allies +1|+0 and add 1 hunt.
+She Has the Bridge: Every 4 hunt, Rally and grant all allies +2|+1.
+Scouts in Borrowed Armour: When you summon a Knight, grant it Quick Attack and +2|+1.
+Second Crown by Sunset: Round Start: Grant all allies +2|+1 and your champions Elusive this round. When an ally strikes the enemy Nexus, deal 2 to the strongest enemy and grant all allies +1|+0.
 + Rooftop Princess | unit 3 4|3 [Elusive] | Nexus Strike: Grant your champions +1|+1. | a grinning princess in leather leaping between castle rooftops while guards look the wrong way
 ~ a dagger and a falling tile in moonlight
 >3 Corwen Stays | giants | He has not moved since Tuesday. The army is reconsidering.
 Shield Down, Feet Apart: Round Start: Grant your champions +1|+3. When an ally blocks, grant it +1|+1.
 Somebody Brought Him Soup: Round End: Heal your champions 4 and your Nexus 1.
 Taller Every Morning: When one of your champions survives damage, grant it +2|+2.
-Reconsidering: Every 4 guard, grant your champions +3|+4.
-Knights Who Lean on Him: When you summon a Knight, grant your champions +1|+1 and it Tough.
-Since Tuesday: Round Start: Grant your champions +4|+4 and Tough. When one of your champions blocks, deal 3 to all enemies and 2 to the enemy Nexus.
+Reconsidering: Every 3 guard, recruit 1 costing 3 or less and grant your champions +3|+4.
+Knights Who Lean on Him: When you summon a Knight, grant your champions +1|+1 and it +2|+2.
+Since Tuesday: Round Start: Grant all allies Tough and your champions +4|+4. When an ally blocks, deal 3 to all enemies and 2 to the enemy Nexus.
 + The Immovable Prince | unit 6 4|9 [Tough, Regeneration] | When I survive damage, I get +2|+1. | an enormous calm prince with a tower shield standing in a doorway with birds nesting on his helmet
 ~ a tower shield planted in cracking stone
 
@@ -288,12 +288,12 @@ The Battle Was Yesterday: Round Start: Stun the strongest enemy, Stun the weakes
 = shattered reflection: reflections_shattered
 = shattered reflections: reflections_shattered
 >2 A Thousand Panes | bulwark | She lives in a house of glass. She has seen you pick up that stone.
-Double Glazing: Round Start: Grant your weakest ally Barrier and +2|+2.
-Lemon and Vinegar: Round End: Heal all allies 1 and your Nexus 2.
-Tempered: When an ally's Barrier breaks, deal 2 to the strongest enemy and grant all allies +1|+1.
+Double Glazing: Round Start: Recruit 1 costing 2 or less and grant your weakest ally Barrier and +2|+2.
+Lemon and Vinegar: Round End: Heal your Nexus 2 and shuffle a Silvered Footman into your deck.
+Tempered: When an ally's Barrier breaks, deal 2 to the strongest enemy and 2 to the enemy Nexus.
 Whole Conservatory: Every 2 shattered reflections, grant all allies +2|+2 and Barrier.
 Window Mages: When you summon a Mage, grant it Barrier and +1|+0.
-Put the Stone Down: Round Start: Grant all allies +2|+2 and Barrier. When an ally's Barrier breaks, deal 1 to all enemies and 1 to the enemy Nexus.
+Put the Stone Down: Round Start: Grant all allies +2|+2 and Barrier. When an ally's Barrier breaks, grant all allies +1|+1 and deal 1 to all enemies.
 + Stained-Glass Bastion | unit 5 3|8 [Barrier] | Round Start: Grant your weakest ally Barrier. | a towering guardian made of stained glass panes glowing with sunrise colours
 ~ panes of coloured glass locking together
 >3 Smile in the Shop Window | thievery | You looked in. Something looked out. It is wearing your coat.

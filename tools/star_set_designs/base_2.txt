@@ -40,11 +40,11 @@ Every Moth in the Valley: Round Start: Summon 3 Flicker Moths and grant all alli
 
 @base:champ_hollis
 >2 The Walking Hills | giants | Stack the stones high enough and they get up.
-Foundation Stones: Game Start: Create a Waymarker Stone in hand. When you play a landmark, grant your champions +2|+2.
+Foundation Stones: Round Start: Create a Waymarker Stone in hand. When you play a landmark, grant your champions +2|+2.
 Dry Wall: Round End: Heal your Nexus 2 for each landmark (up to 3).
 Stone Remembers: When an ally attacks, add 1 Cornerstone and grant it Overwhelm and +1|+1.
 Earthwork Giant: Every 3 Cornerstones, draw 1, refill 2 mana and grant all allies +2|+2.
-Quarryman's Back: Round Start: Grant your champions Tough and +1|+1 for each landmark.
+Quarryman's Back: Round Start: Grant all allies +1|+1 for each landmark (up to 3).
 The Hill Gets Up: When you play a landmark, grant all allies +2|+2 and deal 2 to all enemies. Round Start: Your champions get Titanic and Rampage.
 + Cairn Giant | unit 6 6|8 [Tough] | When you play a landmark, I get +2|+2. | a mossy giant made of stacked standing stones lifting itself from a hill
 ~ standing stones rising in a circle with green light in the cracks

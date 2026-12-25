@@ -101,9 +101,9 @@ Red All the Way Down: Round Start: Grant your champions +2|+2 and Lifesteal. Whe
 >3 Raid at Every Hour | assault | They burned the village at noon. Also at one. Also at a quarter past.
 Boots Still Wet: Round Start: Refill 1 mana. When an ally strikes the enemy Nexus, refill 1 mana (once a round).
 Eat While Running: When you play the 2nd card of a round, draw 1 (once a round).
-Torches Already Lit: When you play a card, grant a random ally +1|+0 and Quick Attack this round.
-A Quarter Past: Every 5 breaches, Rally and grant all allies +1|+0.
-Bloodsworn Outriders: When you summon a Bloodsworn, it gets Quick Attack this round and grant your champions +1|+0.
+Torches Already Lit: When you play a card, grant a random ally +1|+1 and Quick Attack.
+A Quarter Past: Every 4 breaches, Rally and grant all allies +2|+1.
+Bloodsworn Outriders: When you summon a Bloodsworn, grant it Quick Attack and +1|+1 and grant your champions +1|+0.
 Dawn Will Not Help You: Round Start: Refill 2 mana and grant all allies +1|+1. When you play a card, deal 1 to a random enemy and 1 to the enemy Nexus.
 + Wheatfield Torchrunner | unit 2 3|2 [Quick Attack] | Nexus Strike: Refill 2 mana. | a grinning raider sprinting through burning wheat at night with a torch in each hand
 ~ torches streaking through burning wheat
@@ -163,12 +163,12 @@ The Line Folds Shut: Round Start: Grant your leftmost ally +2|+2 and your rightm
 + Flanking Lancer | unit 3 3|3 [Flank, Quick Attack] | Attack: Grant your allies +1|+0 this round. | two columns of armoured lancers closing like jaws on an army in a snowy plain
 ~ two lines of lances closing like jaws
 >3 Siege Rations | engine | Amateurs talk tactics. She has a spreadsheet about boots.
-Nine Hundred Boots: Round Start: The units in your hand get +1|+1. When you summon an ally, grant it +0|+1.
+Nine Hundred Boots: Round Start: The units in your hand get +1|+1. When you summon an ally, grant it +1|+2.
 Paperwork by Lamplight: Round Start: If you have 4 or more cards in hand, heal your Nexus 3. If you have 3 or fewer cards in hand, draw 1.
 Second Wave Ready: When you play a card that costs 4 or more, refill 1 mana and grant it +1|+1.
-Depot Reached: Every 6 flanks, draw 2 and the cards in your hand cost 1 less.
-Quartermasters: When you summon a Soldier, the units in your hand get +1|+0 and grant it +0|+1.
-Winter Is Budgeted For: Round Start: Draw 1 and the units in your hand get +2|+2. When you summon an ally, deal 1 to the enemy Nexus and grant all allies +0|+1.
+Depot Reached: Every 4 flanks, recruit 1 costing 4 or less and grant all allies +2|+1.
+Quartermasters: When you summon a Soldier, grant it +1|+2 and the units in your hand get +1|+0.
+Winter Is Budgeted For: Round Start: Draw 1 and the units in your hand get +2|+2. When you summon an ally, deal 1 to all enemies and grant all allies +1|+1.
 + Supply Train | unit 4 2|6 [Flank] | Round Start: The units in your hand get +1|+1. | a long line of armoured supply wagons and mules crossing a frozen bridge under banners
 ~ stacked crates and boots stamped with an iron seal
 

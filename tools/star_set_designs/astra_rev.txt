@@ -156,7 +156,7 @@ Mainspring Wound: Round Start: Grant all allies +1|+1 and advance your landmarks
 Between Tick and Tock: Round Start: Heal your Nexus 1 for every 2 rounds (up to 4) and Foresee 1.
 Pendulum Stroke: Round Start: Deal 1 to the strongest enemy for every 2 rounds (up to 5).
 On the Quarter: Every 3rd time an ally with Doom attacks, deal 4 to the enemy Nexus and grant all allies +2|+1.
-Belfry Heralds: When you summon a Herald, grant it Doom and +2|+2.
+Belfry Heralds: When you summon a Herald, grant it Doom and +2|+2. Round Start: Recruit 1 costing 3 or less.
 Midnight Always Comes: Round Start: Grant all allies +1|+1 for every 3 rounds (up to 4). Round End: Deal 3 to all enemies.
 + Belfry of the Twelfth | unit 5 3|7 [Doom, Tough] | Round End: Deal 2 to the enemy Nexus. | a living bell tower giant with a glowing clock face for a chest looming in fog
 ~ a giant clock hand sweeping to twelve

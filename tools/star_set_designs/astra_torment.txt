@@ -88,8 +88,8 @@ Longer in the Dark: Round Start: Grant your champions +2|+2. If you have 2 or fe
 Sleepless: When one of your champions strikes the enemy Nexus, heal your Nexus 3 and draw 1 (once a round).
 Under the Bed: When one of your champions attacks, deal 3 to the strongest enemy.
 Teeth Behind Teeth: Every 2 nexus strikes, grant your champions +3|+3 and Double Attack.
-Fear Has a Shape: When you summon a Beast, grant your champions +1|+1.
-Nobody Wakes Up: Round Start: Grant your champions +2|+2 and SpellShield. When one of your champions attacks, give all enemies -1|-0.
+Fear Has a Shape: When you summon a Beast, grant your champions +2|+1 and it Fearsome.
+Nobody Wakes Up: Round Start: Grant your champions +3|+3 and SpellShield. When one of your champions attacks, deal 1 to all enemies and 3 to the enemy Nexus.
 + Corridor Thing | unit 6 7|5 [Terror] | Nexus Strike: I get +2|+2. | a long-limbed shadow creature with too many teeth filling the end of a dark hallway
 ~ rows of pale teeth opening in total darkness
 >3 The Long Hunt | removal | It does not chase you. It follows you.

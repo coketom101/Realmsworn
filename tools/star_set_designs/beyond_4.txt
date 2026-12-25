@@ -488,12 +488,12 @@ Pulled the Plug: Round Start: Hack all enemies and deal 2 to all enemies. When a
 = overclock: overclocks
 = overclocks: overclocks
 >2 Built Like a Bank | bulwark | They shot the arm. The arm has filed a complaint.
-Bolted On: Round Start: Grant your champions +0|+3. When an ally survives damage, grant it +0|+1.
+Bolted On: Round Start: Grant all allies +0|+2. When an ally survives damage, grant it +1|+1.
 Pain Editor: Round End: Heal all allies 2.
 Return Policy: When an ally survives damage, deal 2 to a random enemy.
-Ablative Everything: Every 4 overclocks, grant all allies +1|+2 and Barrier.
-Factory Seconds: When a Cyborg survives damage, grant it Tough and +1|+0.
-The Bank Walks: Round Start: Grant all allies +1|+3 and Regeneration. When an ally survives damage, deal 1 to all enemies and 1 to the enemy Nexus.
+Ablative Everything: Every 3 overclocks, recruit 1 costing 3 or less and grant all allies +1|+2 and Barrier.
+Factory Seconds: When you summon a Cyborg, grant it Tough and +2|+1.
+The Bank Walks: Round Start: Grant all allies +2|+3 and Regeneration. When an ally survives damage, deal 1 to all enemies and 1 to the enemy Nexus.
 + Vault-Door Bouncer | unit 5 4|7 [Overclock, Tough] | When I survive damage, I get +1|+1. | a huge cyborg woman with a bank vault door for a shield arm blocking a neon doorway
 ~ a steel vault door slamming with sparks
 >3 Warranty Void | death | The manual says never past ten. The dial goes to thirty.
@@ -554,12 +554,12 @@ All of It Was Bad: Round Start: Deal 2 to all enemies and install. When an enemy
 = upgrade: patches
 = upgrades: patches
 >2 Free Trial | engine | Try it for thirty days. On day thirty-one it tries you.
-Sign Here: When you play a card, grant your weakest ally +1|+0. Round Start: Refill 1 mana.
+Sign Here: When you play a card, grant your weakest ally +1|+1. Round Start: Refill 1 mana.
 Auto-Renewal: Round Start: If you have 3 or more allies, draw 1 and heal your Nexus 1.
-Limited Time Offer: When you play the 2nd card of a round, summon a Courier Bot Mk II.
-Subscribers Only: Every 5 upgrades, refill 2 mana and draw 1.
-Express Constructs: When you summon a Construct, it gets +1|+0 and Quick Attack this round.
-Terms Have Changed: Round Start: Refill 2 mana and summon a Courier Bot Mk II. When you play a card, grant all allies +1|+0 this round and deal 1 to the enemy Nexus.
+Limited Time Offer: When you play the 2nd card of a round, summon a Courier Bot Mk II and grant all allies +1|+0.
+Subscribers Only: Every 3 upgrades, recruit 1 costing 4 or less and grant all allies +2|+2.
+Express Constructs: When you summon a Construct, grant it +2|+2 and Quick Attack.
+Terms Have Changed: Round Start: Refill 2 mana and summon a Courier Bot Mk II. When you play a card, grant all allies +1|+1 and deal 1 to the enemy Nexus.
 + Pop-Up Advertisement | spell 2 burst | Summon a Courier Bot Mk I. Refill 1 mana. | a dozen neon holographic adverts of smiling robots popping up over a rainy street
 ~ neon advert panels popping up
 >3 Planned Obsolescence | death | It was designed to fail. It was designed to fail on you.

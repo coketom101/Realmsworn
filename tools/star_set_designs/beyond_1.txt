@@ -62,12 +62,12 @@ Nothing Left to Improve: Round Start: Grant your champions +3|+3, Quick Attack a
 
 @beyond:champ_hayato
 >2 Walking in Rain | evasion | You felt one drop. That was the whole fight.
-First Drop: When an ally attacks, grant it Quick Attack this round. Round Start: Grant your strongest ally Elusive this round.
+First Drop: When an ally attacks, grant it Quick Attack this round. Round Start: Grant your strongest ally +1|+1 and Elusive.
 Umbrella Shelter: When an ally strikes the enemy Nexus, heal your Nexus 2 and draw 1 (once a round).
 Between the Drops: When an ally attacks, deal 2 to the weakest enemy.
-Gone Before the Puddle Stills: Every 3rd time an ally strikes the enemy Nexus, grant all allies +2|+1 and Elusive this round.
-Masterless March: When a Samurai attacks, grant it +2|+0 and Iai.
-The Storm Passes Through: Round Start: Grant your champions +2|+1, Elusive and Quick Attack this round. When an ally kills an enemy, deal 3 to the enemy Nexus.
+Gone Before the Puddle Stills: Every 2nd time an ally strikes the enemy Nexus, grant all allies +2|+1 and Elusive this round.
+Masterless March: When you summon a Samurai, grant it +2|+2 and Iai.
+The Storm Passes Through: Round Start: Grant all allies +2|+1 and Quick Attack, and your champions Elusive. When an ally kills an enemy, deal 3 to the enemy Nexus.
 + Umbrella Ronin | unit 3 4|2 [Quick Attack, Iai] | Attack: Deal 1 to the weakest enemy. | a masterless swordsman with a black paper umbrella mid-step in heavy rain, sword half drawn
 ~ slanting rain cut by a single silver sword line
 >3 The Unmoved Stone | giants | He practised one cut for forty years. He is still practising.

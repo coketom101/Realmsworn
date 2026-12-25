@@ -902,7 +902,8 @@ class Danger extends Control:
 
 # Sounds for blows after the first: the first hit, death and Nexus boom play straight away (main._sounds_from_changes),
 # later ones play when they land. Returns [[at, name], ...] (at most 8, the same sound never twice within 0.08 s).
-const MISSION_SOUNDS = {"mission_step": "kw_pop", "mission_hit": "hit", "mission_won": "reward", "mission_lost": "tear", "mission_wave": "rise", "mission_beast": "land_3"}
+const MISSION_SOUNDS = {"mission_step": "kw_pop", "mission_hit": "hit", "mission_won": "reward", "mission_lost": "tear", "mission_wave": "rise", "mission_beast": "land_3",
+	"tide_set": "rise", "tide_step": "kw_pop", "tide_done": "reward"}
 static func sound_times(steps) -> Array:
 	var out = []
 	var names = {"hit": "hit", "nexus_hit": "nexus", "death": "death", "clash": "block", "finisher": "nexus", "flawless": "reward", "swift": "kw_pop",

@@ -3,16 +3,16 @@ extends RefCounted
 # owns one per battle (Combat.tale) and only ever writes to it: no rule reads it, so it is not in CLONE_FIELDS and the
 # AI's look-ahead copies carry none (null). A resumed battle replays its moves and so tells the same story again.
 # A new counter worth telling about needs one word in COUNTS (Combat._count reports it here by itself).
-const COUNTS = {"enemies_died": "kills", "ultimates": "ultimates", "guard_breaks": "breaks", "parts_broken": "parts", "plans_stopped": "plans"}
+const COUNTS = {"enemies_died": "kills", "ultimates": "ultimates", "guard_breaks": "breaks", "parts_broken": "parts", "plans_stopped": "plans", "tides_turned": "tides"}
 const MAX_CARDS = 6   # cards remembered per round
 
-var rounds = [{}, {}]   # side -> {round: {"dmg", "kills", "levels", "ultimates", "breaks", "parts", "plans", "cards": [ids], "form"}}
+var rounds = [{}, {}]   # side -> {round: {"dmg", "kills", "levels", "ultimates", "breaks", "parts", "plans", "tides", "cards": [ids], "form"}}
 var low = [-1, -1]      # side -> the lowest its Nexus stood after a hit (-1: never hit)
 
 func _at(c, p: int) -> Dictionary:
 	var r = int(c.round_num)
 	if not rounds[p].has(r):
-		rounds[p][r] = {"dmg": 0, "kills": 0, "levels": 0, "ultimates": 0, "breaks": 0, "parts": 0, "plans": 0, "cards": [], "form": ""}
+		rounds[p][r] = {"dmg": 0, "kills": 0, "levels": 0, "ultimates": 0, "breaks": 0, "parts": 0, "plans": 0, "tides": 0, "cards": [], "form": ""}
 	return rounds[p][r]
 
 # Side p's Nexus lost `dealt`: the other side's round.
@@ -43,7 +43,7 @@ func best_round(c, p: int) -> Dictionary:
 	keys.sort()
 	for r in keys:
 		var x = rounds[p][r]
-		var s = float(x["dmg"]) + 20.0 * min(1.0, float(x["dmg"]) / full) + 3.0 * x["kills"] + 5.0 * x["levels"] + 4.0 * x["ultimates"] + 6.0 * x["breaks"] + 6.0 * x["parts"] + 6.0 * x["plans"]
+		var s = float(x["dmg"]) + 20.0 * min(1.0, float(x["dmg"]) / full) + 3.0 * x["kills"] + 5.0 * x["levels"] + 4.0 * x["ultimates"] + 6.0 * x["breaks"] + 6.0 * x["parts"] + 6.0 * x["plans"] + 6.0 * x["tides"]
 		if s > 0.0 and (best.is_empty() or s > float(best["score"])):
 			best = x.duplicate(true)
 			best["round"] = r

@@ -1,0 +1,10 @@
+{
+ "title": "Turn the tide when you're losing",
+ "text": "Badly behind when a round starts? A small goal can appear for that round. Do it and you draw a card and get 3 mana back at once. Miss it and nothing happens.",
+ "shot": "tide",
+ "go": "world_map",
+ "try": "PLAY AN ADVENTURE",
+ "feature": "tide",
+ "tint": "#5fd6e8",
+ "order": 30
+}

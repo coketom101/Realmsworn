@@ -34,6 +34,21 @@
    "tint": "#ff8f6b"
   },
   {
+   "id": "tide",
+   "name": "Turn the tide",
+   "wins": 1,
+   "group": "battle",
+   "setting": "turn_tide",
+   "text": "when you are badly behind, a small goal can win you a card and mana back",
+   "how": [
+    "When a round starts and you are badly behind, a small goal can appear at the top, such as defeating an enemy unit or playing 3 cards.",
+    "Do it before the round ends and you draw a card and get mana back at once. Miss it and nothing happens."
+   ],
+   "pic": "scenes:base--story_salt_siren_song",
+   "icon": "spark",
+   "tint": "#5fd6e8"
+  },
+  {
    "id": "day_night",
    "name": "Day and night",
    "wins": 1,

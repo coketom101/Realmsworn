@@ -40,6 +40,7 @@ const Recruits = preload("res://src/adventure/recruits.gd")
 const RelicForge = preload("res://src/progression/relic_forge.gd")
 const LivingGround = preload("res://src/adventure/living_ground.gd")
 const Spotlight = preload("res://src/adventure/spotlight.gd")
+const Tides = preload("res://src/adventure/tides.gd")
 const Monsters = preload("res://src/adventure/monsters.gd")
 const Battlefield = preload("res://src/engine/battlefield.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
@@ -1305,6 +1306,8 @@ func encounter_config():
 			enemy["plans"] = plans
 	if bool(cmb.get("last_stand", false)):   # one final round instead of losing (src/engine/last_stand.gd)
 		player_extra["last_stand"] = Heroics.data().get("last_stand", {}).duplicate()
+	if Tides.on(self) and Tides.fits(self, n, is_fight):   # a comeback goal when you are badly behind (src/engine/turn_tide.gd)
+		player_extra["tide"] = Tides.config()
 	var giant = Giants.of_enemy(foe)
 	if not giant.is_empty():
 		enemy["giant"] = Giants.config(giant)

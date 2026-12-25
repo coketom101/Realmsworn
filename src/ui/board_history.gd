@@ -103,6 +103,9 @@ static func entries(db, before: Dictionary, after: Dictionary, events: Array) ->
 					"half": "%s at half strength" % str(e.get("name", "")), "full": "%s struck" % str(e.get("name", "")), "gone": "%s lost its target" % str(e.get("name", ""))}.get(str(e["how"]), "")
 				if tells != "":
 					out.append({"round": rnd, "side": 0 if e["how"] == "stopped" else 1, "card": "", "kind": "ultimate", "text": tells})
+			"tide":
+				if e["how"] != "step":
+					out.append({"round": rnd, "side": 0, "card": "", "kind": "ultimate", "text": {"set": "Turn the tide: %s" % str(e.get("words", "")), "done": "The tide turns: %s" % str(e.get("words", "")).to_lower()}.get(str(e["how"]), "Goal missed")})
 			"guard_break":
 				out.append({"round": rnd, "side": 1 - int(e["p"]), "card": "", "kind": "ultimate", "text": "%s guard broken" % ("The enemy's" if int(e["p"]) == 1 else "Your")})
 			"champion_call":

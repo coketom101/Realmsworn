@@ -14,6 +14,7 @@ const Monster = preload("res://src/engine/monster.gd")
 const BattleTale = preload("res://src/engine/battle_tale.gd")
 const Mission = preload("res://src/engine/mission.gd")
 const EnemyPlans = preload("res://src/engine/enemy_plans.gd")
+const TurnTide = preload("res://src/engine/turn_tide.gd")
 const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
 const PowerDials = preload("res://src/engine/power_dials.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
@@ -200,6 +201,7 @@ func setup(config):
 		Giant.setup(players[-1], s)
 		Timing.setup(players[-1], s)
 		EnemyPlans.setup(players[-1], s)
+		TurnTide.setup(players[-1], s)
 	sandbox = config.get("sandbox", false)
 	round_limit = max(0, int(config.get("round_limit", 0)))
 	flee_round = max(0, int(config.get("flee_round", 0)))
@@ -1184,6 +1186,7 @@ func _note_play(p, id, uid = -1):
 	_recap_play(p, id)
 	SmallLands.note_play(self, p, id)
 	EnemyPlans.card_played(self, p)
+	TurnTide.card_played(self, p)
 	var info = {"event_card": id, "event_unit": uid}
 	_broadcast(p, "card_played", info)
 	_broadcast(1 - p, "enemy_plays", info.duplicate())
@@ -1407,6 +1410,7 @@ func _block(p, blocks):
 			_log("P%d: %s blocks %s" % [p, card(blocker["card"])["name"], card(blocked["card"])["name"]])
 			_count(p, "blocks", 1)
 			EnemyPlans.fights(self, blocker["uid"])
+			TurnTide.blocked(self, p)
 			_queue_unit(blocker, "on_block", {"event_unit": blocked["uid"]})
 			_broadcast(p, "ally_blocks", {"event_unit": blocker["uid"]})
 	if plan.is_empty():
@@ -2965,6 +2969,7 @@ func damage_nexus(p, amount, noncombat = true, by = -1):
 		if tale != null:
 			tale.hit(self, p, dealt)
 		EnemyPlans.nexus_hit(self, p, dealt)
+		TurnTide.nexus_hit(self, p, dealt)
 		# Spite: each hit is an event for the side that took it (counters nexus_hits, nexus_hits_round).
 		_count(p, "nexus_hits", 1)
 		_count(p, "nexus_hits_round", 1)
@@ -3379,6 +3384,7 @@ func _check_deaths():
 				if not mission.is_empty():
 					Mission.unit_died(self, p)
 				EnemyPlans.unit_died(self, p, u["uid"])
+				TurnTide.unit_died(self, p)
 				_count(p, "allies_died", 1)
 				_count(1 - p, "enemies_died", 1)
 				_broadcast(p, "ally_dies", dead_info)
@@ -3617,6 +3623,7 @@ func _settle():
 	_check_deaths()
 	_resolve_events()
 	EnemyPlans.look(self)
+	TurnTide.look(self)
 	_check_evolve()
 	for p in range(2):
 		for u in players[p]["board"]:
@@ -4367,9 +4374,11 @@ func _start_round():
 			advance_countdown(l, 1)
 			_resolve_events()
 	EnemyPlans.announce(self)
+	TurnTide.round_start(self)
 
 func _end_round():
 	EnemyPlans.round_end(self)
+	TurnTide.round_end(self)
 	_store_legacy()
 	_settle_gambits()
 	for p in range(2):

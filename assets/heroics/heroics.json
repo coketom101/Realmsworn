@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "about": "Ultimates and Chains (src/engine/heroics.gd). A champion's Ultimate is the core of its playstyle plus a twist of its region; upgrades: what it can gain after a mid-boss (any champion, or one playstyle). guard: a boss's guard bar (src/engine/boss_guard.gd). last_stand: the final round once an adventure (src/engine/last_stand.gd): might = how many times over your Power and damage count, champion = your champion takes the field, draw = extra cards.",
+ "about": "Ultimates and Chains (src/engine/heroics.gd). A champion's Ultimate is the core of its playstyle plus a twist of its region; upgrades: what it can gain after a mid-boss (any champion, or one playstyle). guard: a boss's guard bar (src/engine/boss_guard.gd). last_stand: the final round once an adventure (src/engine/last_stand.gd): might = how many times over your Power and damage count, champion = your champion takes the field, draw = extra cards. tide: the comeback goal when you are badly behind (src/engine/turn_tide.gd).",
  "need": 100,
  "always": {"round_start": 8, "champion_levels_up": 20},
  "cores": {
@@ -65,6 +65,7 @@
  ],
  "guard": {"boss": 8, "midboss": 6, "alone": {"boss": 5, "midboss": 4}, "hit_percent": 8, "hit_min": 4, "ultimate": 3, "more": 2},
  "last_stand": {"might": 1.5, "champion": true, "draw": 1},
+ "tide": {"from": 2, "every": 3, "most": 2, "draw": 1, "mana": 3, "strike_percent": 40, "behind": {"dire": 45, "low": 70, "gap": 15, "hurt": 90, "army": 160}},
  "upgrades": {
   "any": [
    {"id": "short_fuse", "art": "base:power_loose_sparks", "name": "Short Fuse", "text": "It needs a quarter less charge.", "need_percent": -25},

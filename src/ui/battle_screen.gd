@@ -88,6 +88,7 @@ const UltimateUI = preload("res://src/ui/ultimate_ui.gd")
 const GuardUI = preload("res://src/ui/guard_ui.gd")
 const MissionUI = preload("res://src/ui/mission_ui.gd")
 const PlanUI = preload("res://src/ui/plan_ui.gd")
+const TideUI = preload("res://src/ui/tide_ui.gd")
 const SmallLandsUI = preload("res://src/ui/small_lands_ui.gd")
 const LastStandUI = preload("res://src/ui/last_stand_ui.gd")
 const BountyUI = preload("res://src/ui/bounty_ui.gd")
@@ -1672,6 +1673,8 @@ func _build_upright(layout):
 		_mission_strip(room, 0)
 	elif PlanUI.showing(ui.game):
 		_plan_strip(room, 0)
+	elif TideUI.showing(ui.game):
+		_tide_strip(room, 0)
 	var table = VBoxContainer.new()
 	table.name = "UprightTable"
 	table.add_theme_constant_override("separation", ui.TABLE_SEP)
@@ -1854,6 +1857,8 @@ func _top_bar(box):
 		_mission_strip(bar, menu_row.get_index() + 1)
 	elif PlanUI.showing(ui.game) and not Main.UITheme.upright:
 		_plan_strip(bar, menu_row.get_index() + 1)
+	elif TideUI.showing(ui.game) and not Main.UITheme.upright:
+		_tide_strip(bar, menu_row.get_index() + 1)
 	_fold_info_chips(bar, rest_box, rest)
 
 # Rules that hold for this whole battle (clean-up 2026-12-23): two or more of them stand in one pill, "BATTLE RULES 3",
@@ -1941,6 +1946,11 @@ func _plan_strip(parent, place: int):
 		if not s.is_empty():
 			text += "\n\nIts powers\n" + Main.EnemyIntent.describe(s)
 	ui.plan_widget = _bar_strip(parent, place, PlanUI.make(ui.game, Main.UITheme.upright), PlanUI, text)
+
+# Your comeback goal (src/ui/tide_ui.gd) in the same place: it never comes beside a mission or a plan (turn_tide.gd), so
+# whatever keeps clear of a plan's strip keeps clear of this one.
+func _tide_strip(parent, place: int):
+	ui.plan_widget = _bar_strip(parent, place, TideUI.make(ui.game, Main.UITheme.upright), TideUI, TideUI.words(ui.game))
 
 func _bar_strip(parent, place: int, strip, kind, text: String) -> Control:
 	var upright = Main.UITheme.upright

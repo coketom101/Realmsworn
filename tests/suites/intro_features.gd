@@ -20,7 +20,7 @@ func test_features_open_with_wins():
 	check(not IntroFeatures.open_in({"intro_wins": 0}, "trials"), "a brand-new player meets no trials")
 	check(IntroFeatures.open_in({"intro_wins": 2}, "trials") and not IntroFeatures.open_in({"intro_wins": 2}, "oaths"), "2 wins open trials, not Oaths")
 	check(IntroFeatures.opened(1, 2) == ["plans", "trials", "grudges"] and IntroFeatures.opened(2, 3) == ["oaths", "bonds", "forge"], "each feature opens once")
-	check(IntroFeatures.opened(0, 1) == ["day_night", "stronghold", "heists"], "the ones that open inside the first run are not named again (%s)" % str(IntroFeatures.opened(0, 1)))
+	check(IntroFeatures.opened(0, 1) == ["tide", "day_night", "stronghold", "heists"], "the ones that open inside the first run are not named again (%s)" % str(IntroFeatures.opened(0, 1)))
 	var last = 0
 	for f in IntroFeatures.all():
 		last = max(last, int(f["wins"]))

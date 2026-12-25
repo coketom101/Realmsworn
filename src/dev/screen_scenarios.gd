@@ -7,6 +7,7 @@ const Heroics = preload("res://src/engine/heroics.gd")
 const RelicForge = preload("res://src/progression/relic_forge.gd")
 const Battlefield = preload("res://src/engine/battlefield.gd")
 const EnemyPlans = preload("res://src/engine/enemy_plans.gd")
+const TurnTide = preload("res://src/engine/turn_tide.gd")
 const BossGuard = preload("res://src/engine/boss_guard.gd")
 const Giants = preload("res://src/adventure/giants.gd")
 const GiantUI = preload("res://src/ui/giant_ui.gd")
@@ -67,6 +68,17 @@ func fx_demo_step(n):
 					ui._do({"type": "block", "player": ui.game.priority, "blocks": []})
 				elif ui.game.phase == "combat_response":
 					ui._do({"type": "pass", "player": ui.game.priority})
+		64:   # the attack that does a comeback goal ("tide_goal"): two of theirs block and fall
+			var mine = ui.game.board_ids(ui.ME)
+			var theirs = ui.game.board_ids(ui.FOE)
+			ui.game.apply({"type": "attack", "player": ui.ME, "attackers": mine.map(func(uid): return {"attacker": uid})})
+			for i in range(4):
+				if ui.game.phase == "block":
+					ui.game.apply({"type": "block", "player": ui.game.priority, "blocks": {mine[1]: theirs[0], mine[2]: theirs[1]}})
+				elif ui.game.phase == "combat_response":
+					ui.game.apply({"type": "pass", "player": ui.game.priority})
+			ui.game.priority = ui.ME
+			ui._refresh()
 		52:   # taking aim at a giant's last part (giant_breaks and giant_fall scenarios)
 			GiantUI.press(ui, 2)
 		53:   # your whole table swings at it
@@ -1147,6 +1159,39 @@ func screenshot_setup(scenario):
 				ui.game.damage_nexus(ui.FOE, ceili(int(lands["need"]) / 2.0) if scenario == "boss_plan_half" else int(lands["need"]))
 			ui.game.priority = ui.ME
 			ui.fx_seen = ui.game.fx.size()
+			ui._refresh()
+		"tide_goal", "tide_half", "tide_turned", "tide_strike":   # a comeback goal (src/engine/turn_tide.gd): just set, half done, done, another kind
+			ui.heroics_live = true
+			var tc = {"rules": Main.Combat.RULES, "name": "The Pale Warden", "player": {"deck": "base:starter_veyra", "tide": Heroics.data()["tide"].duplicate(true)},
+				"enemy": {"deck": "base:starter_orla"}}
+			for side in ["player", "enemy"]:
+				tc[side]["ultimate"] = Heroics.ultimate_of_deck(ui.db, tc[side])
+			ui.profile["settings"]["enemy_pace"] = "instant"
+			ui.start_config(tc, 21)
+			for p in range(2):
+				ui.game.apply({"type": "mulligan", "player": p, "indices": []})
+			for id in ["base:veyra", "base:recruit", "base:recruit"]:
+				ui.game.summon(ui.ME, id)
+			for i in range(4):
+				ui.game.summon(ui.FOE, "base:recruit")
+			ui.game.events.clear()
+			var mine = ui.game.players[ui.ME]
+			ui.game.round_num = 4
+			for p in range(2):
+				ui.game.players[p]["gems"] = 4
+				ui.game.players[p]["mana"] = 4
+			mine["mana"] = 1   # some spent, so the mana that comes back shows
+			mine["nexus"] = ceili(mine["max_nexus"] * 0.4)
+			mine["attack_token"] = true
+			ui.game.players[ui.FOE]["attack_token"] = false
+			ui.game.priority = ui.ME
+			ui.fx_seen = ui.game.fx.size()
+			ui._refresh()
+			TurnTide.begin(ui.game, "strike" if scenario == "tide_strike" else "kill")
+			if scenario != "tide_goal" and scenario != "tide_strike":
+				for u in ui.game.players[ui.FOE]["board"].slice(0, 1 if scenario == "tide_half" else 2):
+					u["doomed"] = true
+				ui.game._settle()
 			ui._refresh()
 		"last_stand", "last_stand_falls":   # the final round of a last stand; "_falls" stops before the blow (tools/anim_frames.gd lands it)
 			ui.heroics_live = true

@@ -1217,6 +1217,7 @@
     "base:adv_starweald_observatory"
    ],
    "emblem": "base:phase_written_in_stars",
+   "health": 60,
    "about": "She read how all of this ends, sighed, and put the kettle on.",
    "signature": "lair:star_reader_signature",
    "phase": "lair:star_reader_phase",
@@ -1370,6 +1371,7 @@
     "base:adv_rift_below"
    ],
    "emblem": "base:boss_hollow_king",
+   "health": 60,
    "about": "He rules everyone who ever died below the Rift. The court gets bigger every time a hero visits.",
    "signature": "lair:hollow_king_signature",
    "phase": "lair:hollow_king_phase",
@@ -1524,6 +1526,7 @@
     "base:adv_nightmare_crown"
    ],
    "emblem": "base:boss_ash_tyrant",
+   "health": 60,
    "about": "She burned her own kingdom so that nobody else could have it, and then she sat down to wait for company.",
    "signature": "lair:ash_tyrant_signature",
    "phase": "lair:ash_tyrant_phase",
@@ -4109,7 +4112,7 @@
    "rarity": "legendary",
    "weight": 0,
    "token": true,
-   "text": "Round Start: Seize the weakest enemy for good.",
+   "text": "Round Start: Seize the weakest enemy for good and grant it +2|+2.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -4117,6 +4120,13 @@
       {
        "op": "steal_unit",
        "target": "weakest_enemy"
+      },
+      {
+       "op": "buff",
+       "target": "reached",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
       }
      ]
     }
@@ -5802,40 +5812,10 @@
    "rarity": "legendary",
    "weight": 0,
    "token": true,
-   "text": "The first card you play each round costs 0.",
+   "text": "The first 2 cards you play each round cost 0. Round Start: Draw 1.",
    "abilities": [
     {
      "trigger": "game_start",
-     "effects": [
-      {
-       "op": "keyword_rule",
-       "keyword": "reign",
-       "rule": "free_cards",
-       "amount": 1
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "lair:star_reader_phase",
-   "name": "The Last Page",
-   "rarity": "legendary",
-   "weight": 0,
-   "token": true,
-   "text": "The first 3 cards you play each round cost 0. Round Start: Draw 1.",
-   "abilities": [
-    {
-     "trigger": "nexus_half",
-     "effects": [
-      {
-       "op": "summon",
-       "card": "lair:star_reader_true"
-      }
-     ]
-    },
-    {
-     "trigger": "nexus_half",
      "effects": [
       {
        "op": "keyword_rule",
@@ -5854,6 +5834,50 @@
       }
      ]
     }
+   ]
+  },
+  {
+   "id": "lair:star_reader_phase",
+   "name": "The Last Page",
+   "rarity": "legendary",
+   "weight": 0,
+   "token": true,
+   "text": "The first 5 cards you play each round cost 0. Round Start: Draw 1 and heal your Nexus 2.",
+   "abilities": [
+    {
+     "trigger": "nexus_half",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "lair:star_reader_true"
+      }
+     ]
+    },
+    {
+     "trigger": "nexus_half",
+     "effects": [
+      {
+       "op": "keyword_rule",
+       "keyword": "reign",
+       "rule": "free_cards",
+       "amount": 3
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "draw",
+       "amount": 1
+      },
+      {
+       "op": "heal",
+       "amount": 2,
+       "target": "own_nexus"
+      }
+     ]
+    }
    ],
    "phase": 2
   },
@@ -5863,7 +5887,7 @@
    "rarity": "legendary",
    "weight": 0,
    "token": true,
-   "text": "Game Start: Summon a Celestial Cartographer with +1|+1.",
+   "text": "Game Start: Summon a Celestial Cartographer with +2|+3.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -5875,8 +5899,8 @@
       {
        "op": "buff",
        "target": "summoned",
-       "power": 1,
-       "health": 1,
+       "power": 2,
+       "health": 3,
        "duration": "permanent"
       }
      ]
@@ -6063,7 +6087,7 @@
    "rarity": "legendary",
    "weight": 0,
    "token": true,
-   "text": "Round Start: Summon a Star-Touched Acolyte.",
+   "text": "Round Start: Summon a Star-Touched Acolyte with +2|+2.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -6071,6 +6095,13 @@
       {
        "op": "summon",
        "card": "base:star_touched_acolyte"
+      },
+      {
+       "op": "buff",
+       "target": "summoned",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
       }
      ]
     }
@@ -6413,13 +6444,23 @@
    "rarity": "legendary",
    "weight": 0,
    "token": true,
-   "text": "When an enemy dies, it rises on your side.",
+   "text": "When an enemy dies, it rises on your side. Round Start: Deal 3 to the weakest enemy.",
    "abilities": [
     {
      "trigger": "enemy_dies",
      "effects": [
       {
        "op": "summon_copy"
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "amount": 3,
+       "target": "weakest_enemy"
       }
      ]
     }
@@ -6463,19 +6504,25 @@
   },
   {
    "id": "lair:hollow_king_1_1",
-   "name": "Royal Decree",
+   "name": "Royal Guard",
    "rarity": "legendary",
    "weight": 0,
    "token": true,
-   "text": "Round Start: Deal 2 to the weakest enemy.",
+   "text": "Game Start: Summon a Barrow Wight with +1|+2.",
    "abilities": [
     {
-     "trigger": "round_start",
+     "trigger": "game_start",
      "effects": [
       {
-       "op": "damage",
-       "amount": 2,
-       "target": "weakest_enemy"
+       "op": "summon",
+       "card": "base:barrow_wight"
+      },
+      {
+       "op": "buff",
+       "target": "summoned",
+       "power": 1,
+       "health": 2,
+       "duration": "permanent"
       }
      ]
     }
@@ -6626,7 +6673,7 @@
    "rarity": "legendary",
    "weight": 0,
    "token": true,
-   "text": "Round Start: Summon a Gravelight Wisp.",
+   "text": "Round Start: Summon a Gravelight Wisp with +1|+1.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -6634,6 +6681,13 @@
       {
        "op": "summon",
        "card": "base:gravelight_wisp"
+      },
+      {
+       "op": "buff",
+       "target": "summoned",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
       }
      ]
     }
@@ -6955,7 +7009,7 @@
    "rarity": "legendary",
    "weight": 0,
    "token": true,
-   "text": "Round Start: Deal 1 to all enemies for every 2 rounds.",
+   "text": "Round Start: Deal 1 to all enemies for each round (up to 4).",
    "abilities": [
     {
      "trigger": "round_start",
@@ -6963,11 +7017,11 @@
       {
        "op": "damage",
        "amount": {
-        "div": [
+        "min": [
          {
           "round": true
          },
-         2
+         4
         ]
        },
        "target": "all_enemies"
@@ -9053,7 +9107,7 @@
    "lair:brass_foreman_3_6": "base:phase_eye_of_the_storm",
    "lair:star_reader_signature": "base:phase_written_in_stars",
    "lair:star_reader_phase": "base:eclipse_guardian",
-   "lair:star_reader_1_1": "base:power_star_chart",
+   "lair:star_reader_1_1": "base:power_vanguard",
    "lair:star_reader_1_2": "base:power_star_well",
    "lair:star_reader_1_3": "base:power_mountains_blood",
    "lair:star_reader_1_4": "base:power_rivals_mark",
@@ -9073,7 +9127,7 @@
    "lair:star_reader_3_6": "base:foe_kiln_heart",
    "lair:hollow_king_signature": "base:boss_hollow_king",
    "lair:hollow_king_phase": "base:wraith_lord",
-   "lair:hollow_king_1_1": "base:giant_colossus_eye",
+   "lair:hollow_king_1_1": "base:power_vanguard",
    "lair:hollow_king_1_2": "base:power_mana_well",
    "lair:hollow_king_1_3": "base:foe_restless_bones",
    "lair:hollow_king_1_4": "base:power_thunderclap",

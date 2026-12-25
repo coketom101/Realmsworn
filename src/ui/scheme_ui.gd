@@ -139,7 +139,7 @@ class Board extends Button:
 		UITheme.heading(t, 24, PlanUI.OWN.lightened(0.25), 2, 800)
 		t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		UITheme.back(ui._add_button(top, "Close", func(): _done.call()))
-		var wide = 548.0 if upright else 4 * _cell() + 36.0
+		var wide = 520.0 if upright else 4 * _cell() + 36.0
 		var say = _wrap(ui._add_label(col, _head(game, me), 15, UITheme.DIM), wide)
 		say.name = "SchemeWords"
 		var grid = GridContainer.new()

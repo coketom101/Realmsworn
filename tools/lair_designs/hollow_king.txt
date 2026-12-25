@@ -3,8 +3,9 @@ unlock: base:adv_rift_below
 face: base:drowned_king
 true: base:wraith_lord
 emblem: base:boss_hollow_king
+health: 60
 about: He rules everyone who ever died below the Rift. The court gets bigger every time a hero visits.
-signature: All Kneel in the End | text | When an enemy dies, it rises on your side.
+signature: All Kneel in the End | text | When an enemy dies, it rises on your side. Round Start: Deal 3 to the weakest enemy.
 phase: The Throne Stands Empty | text | Round Start: Revive 1. Grant all allies +2|+2.
 body: The Hollow Crown | 7|7 | lifesteal, fearsome | When summoned: Kill the weakest enemy.
 scheme: Call the Court | swarm | kill board | base:phase_hollow_court
@@ -12,14 +13,14 @@ scheme: Sentence of Death | strike | mark | base:boss_hollow_king
 scheme: Breath of the Rift | storm | nexus kill | base:phase_unlit_king
 scheme: Feast of Souls | mend | nexus | base:phase_hollow_court
 set: The King's Hand | brute | removal giants | He points. Somebody dies. Somebody else gets up.
-1 Royal Decree | Round Start: Deal 2 to the weakest enemy.
+1 Royal Guard | Game Start: Summon a Barrow Wight with +1|+2.
 2 Cold Crown | Game Start: Gain 1 mana gem. When an enemy dies, heal your Nexus 1.
 3 Heavier Than Life | When an enemy dies, grant all allies +1|+0.
 4 Headsman | Every 3rd round, kill the strongest enemy.
 5 Grave Goods | When an ally kills a unit, draw 1 (2 times a round).
 6 Death Is Not Enough | When an enemy dies, deal 3 to the enemy Nexus.
 set: The Hollow Court | army | death swarm | Courtiers, guards and guests, none of them breathing.
-1 Bow Lower | Round Start: Summon a Gravelight Wisp.
+1 Bow Lower | Round Start: Summon a Gravelight Wisp with +1|+1.
 2 No Funerals | Game Start: Gain 1 mana gem. When an ally dies, heal your Nexus 1.
 3 The Dead Are Patient | When an ally dies, grant all allies +1|+0 and deal 1 to a random enemy.
 4 Up Again | Round End: Revive 1.

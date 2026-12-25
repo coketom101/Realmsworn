@@ -3,8 +3,9 @@ unlock: base:adv_crown_of_ash base:adv_nightmare_crown
 face: base:eternal_flamekeeper
 true: base:loot_magma_colossus
 emblem: base:boss_ash_tyrant
+health: 60
 about: She burned her own kingdom so that nobody else could have it, and then she sat down to wait for company.
-signature: The Sky Is Burning | text | Round Start: Deal 1 to all enemies for every 2 rounds.
+signature: The Sky Is Burning | text | Round Start: Deal 1 to all enemies for each round (up to 4).
 phase: Everything Burns | text | Round Start: Deal 1 to all enemies and 1 to the enemy Nexus for each round.
 body: The Crown of Cinders | 10|7 | overwhelm, impact | When summoned: Deal 4 to all enemies.
 scheme: Rain of Cinders | storm | nexus kill | base:phase_crown_of_cinders

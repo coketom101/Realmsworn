@@ -4,7 +4,7 @@ face: base:lantern_revenant
 true: base:grave_tide_reaper
 emblem: base:phase_hunt_begins
 about: He counts his flock every evening. Every evening there is one more.
-signature: One More for the Flock | text | Round Start: Seize the weakest enemy for good.
+signature: One More for the Flock | text | Round Start: Seize the weakest enemy for good and grant it +2|+2.
 phase: The Hunt Begins | text | Round Start: Seize the strongest enemy for good.
 body: The Black Shepherd | 9|8 | fearsome, lifesteal | When summoned: Grant all allies +2|+1 and Fearsome.
 scheme: Release the Hounds | swarm | kill board | base:phase_hunt_begins

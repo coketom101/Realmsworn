@@ -7,6 +7,7 @@ One file per boss:
     face: / true:   the cards whose pictures it wears (its second phase wears `true`)
     emblem:         the power whose picture stands for it
     about:          one or two lines
+    health:         its Nexus (left out: what every boss has, LairRun.TUNE)
     signature: Name | rules | text      `rules`: "text" (read the text), "double", or keyword rules "reign.hit_cap 1"
     phase: Name | rules | text          sentences in {braces} are what the rules do and are not read by star_text
     body: Name | 8|8 | keywords | text  the unit that steps on the board when the second phase begins
@@ -215,6 +216,8 @@ class Tool:
                 for a in b["unlock"]:
                     if a not in self.adventures:
                         self.problem(where, "no adventure " + a)
+            elif key == "health":
+                b["health"] = int(value)
             elif key in ("face", "true", "emblem", "about"):
                 b[key] = value
             elif key in ("signature", "phase"):

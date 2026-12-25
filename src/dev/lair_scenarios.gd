@@ -86,4 +86,8 @@ func _battle(scenario):
 	ui.fx_seen = ui.game.fx.size()
 	ui._refresh()
 	if scenario in ["lair_battle_panel", "lair_battle_bluff"]:
-		ui._screen_part().open_schemes()
+		var open = ui._screen_part().open_schemes
+		if ui.is_inside_tree():
+			ui.get_tree().create_timer(0.3).timeout.connect(open)   # (the first frames fit the page to the window and redraw it)
+		else:
+			open.call()

@@ -139,6 +139,8 @@ func _stage(page, file, tone, clear) -> Control:
 	stage.offset_left = -left
 	stage.offset_right = right
 	stage.offset_top = -ui.edge_margins[1] if ui.screen == "adventure" else (66.0 if UITheme.phone_pages else 58.0)
+	if stage.whole and UITheme.phone_pages and not stage.upright and not ui.run.is_over():
+		stage.drop = 84.0   # a low screen: the painting starts under the bar, or the bar cuts the face
 	stage.offset_bottom = ui.edge_margins[3] + ui.shell_inset[3]
 	stage.show_picture(file)
 	return stage
@@ -281,7 +283,7 @@ func show_boss(id):
 
 func _identity(parent, b, room):
 	_over(parent, str(b["region"]).to_upper(), colour(b).lightened(0.35))
-	_word(parent, b["name"], room, 44 if not UITheme.phone_pages else 36)
+	_word(parent, b["name"], room - 12.0, 44 if not UITheme.phone_pages else 36)
 	_label(parent, str(b["about"]), 16, UITheme.TEXT, room)
 	_power(parent, b["signature"], "SIGNATURE POWER", UITheme.GOLD_BRIGHT, room)
 	_power(parent, b["phase"], "BELOW HALF HEALTH", BLOOD.lightened(0.2), room)
@@ -572,6 +574,12 @@ func _next_hero(page, s, lair):
 	var tone = RegionIcon.colour(str(ui.db.champions[h["champion"]].get("region", "")))
 	var v = _side(page, ui.db.art_file(_face(h)), tone)
 	var last = int(h["fight"]) == LairRun.FIGHTS - 1
+	var foot = v
+	if UITheme.phone_pages and not upright():   # what they bring scrolls on a low screen, the way in never leaves it
+		v = _scroll(v, "LairHeroWords")
+		v.custom_minimum_size.x = w
+		v.alignment = BoxContainer.ALIGNMENT_END
+		v.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_over(v, "THE LAST HERO" if last else "HERO %d OF %d" % [int(h["fight"]) + 1, LairRun.FIGHTS], BLOOD.lightened(0.25) if last else tone.lightened(0.35))
 	_word(v, str(h["name"]).get_slice(",", 0), w, 62 if not UITheme.phone_pages else 46)
 	_label(v, str(h["why"]), 18, UITheme.TEXT, w)
@@ -586,7 +594,7 @@ func _next_hero(page, s, lair):
 		_power(v, h["power"], "WHAT THEY LEARNED", UITheme.GOLD_BRIGHT, w - 20.0)
 	if str(h["last"]) != "":
 		_power(v, h["last"], "THEIR SECOND PHASE", BLOOD.lightened(0.2), w - 20.0)
-	var row = _row(v, 12)
+	var row = _row(foot, 12)
 	var go = UITheme.primary(ui._add_button(row, "FACE THEM", func():
 		if LairRun.face(ui.run):
 			ui.save_run()

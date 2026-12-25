@@ -3,23 +3,24 @@ unlock: base:adv_starweald_observatory
 face: base:astral_guardian
 true: base:eclipse_guardian
 emblem: base:phase_written_in_stars
+health: 60
 about: She read how all of this ends, sighed, and put the kettle on.
-signature: Already Written | reign.free_cards 1 | {The first card you play each round costs 0.}
-phase: The Last Page | reign.free_cards 2 | {The first 3 cards you play each round cost 0.} Round Start: Draw 1.
+signature: Already Written | reign.free_cards 2 | {The first 2 cards you play each round cost 0.} Round Start: Draw 1.
+phase: The Last Page | reign.free_cards 3 | {The first 5 cards you play each round cost 0.} Round Start: Draw 1 and heal your Nexus 2.
 body: The Eclipse | 7|9 | elusive, spellshield | When summoned: Draw 2 and stun the strongest enemy.
 scheme: Falling Star | strike | mark | base:phase_written_in_stars
 scheme: Conjunction | quake | cards nexus | base:boss_star_reader
 scheme: Turn Back the Sky | bind | kill nexus | base:phase_written_in_stars
 scheme: A Sign in the West | giant | board | base:boss_star_reader
 set: The Great Work | brute | giants evasion | Why cast ten small spells when one constellation will do?
-1 Rising Sign | Game Start: Summon a Celestial Cartographer with +1|+1.
+1 Rising Sign | Game Start: Summon a Celestial Cartographer with +2|+3.
 2 Clear Skies | Game Start: Gain 2 mana gems.
 3 Heavenly Bodies | When you play a unit that costs 5 or more, grant it +2|+2 and SpellShield.
 4 Weight of the Heavens | Round Start: Grant your strongest ally +2|+2.
 5 Orbit | Round End: If you have 5 or more cards in hand, summon a Mirror Sprite with +2|+2.
 6 Total Eclipse | Every 3rd round, stun all enemies and Rally.
 set: The Choir of Stars | army | swarm engine | Every star she names comes down to listen.
-1 First Light | Round Start: Summon a Star-Touched Acolyte.
+1 First Light | Round Start: Summon a Star-Touched Acolyte with +2|+2.
 2 Night Classes | Game Start: Gain 1 mana gem. Round Start: Foresee 2.
 3 Constellation | When you summon an ally, grant all allies +0|+1 and your weakest ally +1|+0.
 4 Shared Vision | When you draw a card, grant a random ally +1|+1.

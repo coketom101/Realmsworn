@@ -1624,7 +1624,7 @@ func _build_columns(layout):
 	# (big phone letters beside your deck can make the column wider: six pairs in the lanes ran 6 px off the page)
 	ui.left_extra = 0.0
 	for c in cols.get_children():   # (the sandbox's drawer is a little wider than its TOOLS_W too)
-		if c != table and c != right:
+		if ui.is_inside_tree() and c != table and c != right:   # (outside the scene tree sizes are not real yet)
 			ui.left_extra += maxf(0.0, c.get_combined_minimum_size().x - (Main.LEFT_W if c == left else Main.TOOLS_W))
 	_build_table(table)
 	_build_right(right)

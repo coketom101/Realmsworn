@@ -8,18 +8,25 @@ PKG=com.example.picturecheck
 mkdir -p "$OUT"
 adb install -r "$APK" || exit 1
 adb logcat -c
-# started by name and waited for ("monkey" also sends a random touch, and right after the emulator's start the home
-# screen came back over the app: 2026-12-25)
+# A phone that has only just started still changes its settings (theme, screen turning), and Android then closes and
+# rebuilds a window that is opening: Godot was gone before a line of the check ran (Android 14, 2026-12-25). So let the
+# phone settle, start the app by name, and start it again only if it closed before the check said a word. Once it has
+# said something, a close is a crash of ours and fails.
 APP=$(adb shell cmd package resolve-activity --brief -c android.intent.category.LAUNCHER $PKG | tail -1 | tr -d '\r')
-for i in $(seq 1 30); do   # the home screen first, or it opens on top of the app
-	adb shell dumpsys activity activities | grep -i "ResumedActivity" | grep -qi "launcher" && break
-	sleep 2
-done
-adb shell am start -W -n "$APP"
-for i in $(seq 1 45); do
-	adb logcat -d > "$OUT/logcat.txt"
-	grep -q "PICTURE_CHECK done" "$OUT/logcat.txt" && break
-	sleep 2
+timeout 60 adb shell am wait-for-broadcast-idle > /dev/null 2>&1
+sleep 15
+for try in 1 2 3; do
+	adb shell am start -W -n "$APP"
+	gone=0
+	for i in $(seq 1 45); do
+		sleep 2
+		adb logcat -d > "$OUT/logcat.txt"
+		grep -q "PICTURE_CHECK done" "$OUT/logcat.txt" && break
+		if adb shell pidof $PKG > /dev/null; then gone=0; else gone=$((gone + 1)); fi
+		[ $gone -ge 3 ] && break
+	done
+	grep -q "PICTURE_CHECK" "$OUT/logcat.txt" && break
+	echo "Start $try: the app closed before the check began"
 done
 if ! grep -q "PICTURE_CHECK done" "$OUT/logcat.txt"; then
 	echo "The app never finished. What the phone says about it:"

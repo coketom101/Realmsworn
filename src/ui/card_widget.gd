@@ -709,6 +709,9 @@ func _tile_words(art: Rect2, s: float):
 		if wide and _kind() == "champion" and int(info.get("level", 1)) > 1:
 			edge += 5.0 * s   # and above the level pips over the crest
 	var side = (9.0 if wide else 5.0) * s
+	if has_badge_corner() and not wide:   # these tiles are taller, so their frame is thicker: the name keeps off its band and corners
+		side = 8.0 * s
+		edge = max(edge, 4.0 * s)
 	var width = art.size.x - 2.0 * side - max(0.0, beside - side)
 	if width < 30:
 		return

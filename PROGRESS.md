@@ -6264,5 +6264,6 @@ Thomas agreed to seven ideas for clearer battles; these are "bigger cards on pho
 - On phones a unit wears one round badge (src/ui/effect_badge.gd) in place of the strip of icons: the thing that matters most, "+2" for the rest, a red rim when something on it is bad for it. A tap opens a list of all of it with names and rules words; the next tap closes it. It works while the enemy thinks and is never a move.
 - The badge compares a unit with what its card comes into play with, not with the printed numbers: the enemy strength setting made every enemy look weakened.
 - A swipe up in your empty lane takes all units along as well as one from your row, which units now fill on an upright phone.
+- Beside the ribbons and boss plans merged the same day: the enemy's hero keeps the height its Ultimate's dial needs, names keep off the thicker frames of tall units, and the "Enemy attacks" note stands in the enemy's empty back row (upright) or your lane (sideways) instead of over an attacker.
 - Checked with real touches: tools/touch_check.gd -- <out dir> phone (badge taps), tools/drag_check.gd, tools/battle_fit_check.gd in all four phone shapes (0 failures); redraw time and memory are level with before. Not seen on a real phone.
 - Tests: tests/suites/phone_table.gd, effect_badge.gd. Shots: phone_crowd, phone_quiet, phone_effects.

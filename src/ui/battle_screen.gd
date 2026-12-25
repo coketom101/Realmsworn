@@ -41,6 +41,8 @@ func _build_left(box):
 	box.add_theme_constant_override("separation", 0)
 	var phone = Main.UITheme.phone_battle
 	var room = ui.CENTRE_Y - 6 - _side_lift()
+	if phone and not ui.game.players[ui.FOE].get("ult", {}).is_empty():   # its dial stands over the Nexus number, never on it (folded lanes leave less)
+		room = max(room, HERO_FOE_LEAST)
 	var foe_h = min(room, HERO_MAX_H)
 	_spacer(box, room - foe_h)
 	_hero(box, ui.FOE, foe_h)
@@ -71,6 +73,7 @@ const ULT_LEAST = 64.0         # the least your Ultimate's button shrinks to the
 const HERO_MAX_H = 300.0
 const GUARD_Y = 33.0           # the guard bar, just under the name plate
 const BAR_H = 48.0             # the top bar and the gap under it
+const HERO_FOE_LEAST = 174.0   # the least the enemy's takes there with an Ultimate's dial on it
 const HERO_PHONE_H = 116.0    # the least your hero's painting takes on a sideways phone
 const PhoneTable = preload("res://src/ui/phone_table.gd")   # who gets a phone battle's height
 const HeroPanel = preload("res://src/ui/hero_panel.gd")

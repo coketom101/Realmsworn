@@ -9,6 +9,8 @@ const Progression = preload("res://src/progression/progression.gd")
 const SaveSystem = preload("res://src/save/save_system.gd")
 const RunCode = preload("res://src/adventure/run_code.gd")
 const XpResults = preload("res://src/ui/xp_results.gd")
+const VictoryPicture = preload("res://src/ui/victory_picture.gd")
+const RunRecap = preload("res://src/progression/run_recap.gd")
 const Portraits = preload("res://src/ui/drama/portraits.gd")
 
 const ADV = "base:adv_ashen_road"
@@ -121,6 +123,19 @@ func test_what_each_did():
 	runner.to_first_battle(run)
 	var g = runner.play_run_battle(run)
 	check(g.phase == "over", "a battle with both plays to its end")
+	completed = true
+
+func test_the_picture_of_a_win_shows_both():
+	var run = _pair()
+	run.state["status"] = "won"
+	var entry = RunRecap.history_entry(run.state, db, 0)
+	var f = VictoryPicture.facts(entry, db)
+	check(f["name"] == "Veyra & Grask" and f["art"] != "" and f["art2"] != "" and f["art"] != f["art2"], "both names and both pictures: %s" % f["name"])
+	var alone = AdventureRun.new(db)
+	alone.start(ADV, A, 7, {}, [], "", {})
+	alone.state["status"] = "won"
+	f = VictoryPicture.facts(RunRecap.history_entry(alone.state, db, 0), db)
+	check(f["name"] == "Veyra" and f["art2"] == "", "one champion has the picture alone")
 	completed = true
 
 func test_who_a_card_suits():

@@ -10,6 +10,8 @@ var rounds = [{}, {}]   # side -> {round: {"dmg", "kills", "levels", "ultimates"
 var teams = [[], []]     # side -> its Team Ultimates: [{"id", "name", "lead", "with"}] (src/engine/team_ult.gd)
 var heroes = [{}, {}]    # side -> {champion kind: {"plays", "dmg" (to the Nexus), "kills", "levels", "ults"}}: what each champion did
 var low = [-1, -1]      # side -> the lowest its Nexus stood after a hit (-1: never hit)
+var best = [{}, {}]     # side -> its biggest single hit on the other Nexus: {"dmg", "from", "round"}
+var from = ""           # whose hit the next one is, as a picture ("card:<id>", "power:<id>"): Combat.damage_nexus takes it
 
 func _at(c, p: int) -> Dictionary:
 	var r = int(c.round_num)
@@ -17,11 +19,27 @@ func _at(c, p: int) -> Dictionary:
 		rounds[p][r] = {"dmg": 0, "kills": 0, "levels": 0, "ultimates": 0, "breaks": 0, "parts": 0, "plans": 0, "tides": 0, "cards": [], "form": ""}
 	return rounds[p][r]
 
-# Side p's Nexus lost `dealt`: the other side's round.
-func hit(c, p: int, dealt: int):
+# Side p's Nexus lost `dealt`: the other side's round. `by`: what hit it (see `from`).
+func hit(c, p: int, dealt: int, by := ""):
 	_at(c, 1 - p)["dmg"] += dealt
+	if dealt > int(best[1 - p].get("dmg", 0)):
+		best[1 - p] = {"dmg": dealt, "from": by, "round": int(c.round_num)}
 	var left = max(0, int(c.players[p]["nexus"]))
 	low[p] = left if low[p] < 0 else min(low[p], left)
+
+# An effect is about to hit a Nexus: the unit or landmark it comes from, else the power, else the spell.
+func blame(c, ctx: Dictionary):
+	var src = int(ctx.get("source", -1))
+	var u = c.find_unit(src) if src >= 0 else null
+	if u == null and src >= 0:
+		u = c.find_landmark(src)
+	var card = str(u["card"]) if u != null else ""
+	if card == "" and ctx.has("power"):
+		from = "power:" + str(ctx["power"]).get_slice("#", 0).get_slice("^", 0)   # (a second copy or a prestige tier: the power itself)
+		return
+	if card == "":
+		card = str(ctx.get("sheet_card", ctx.get("event_card", "")))
+	from = "card:" + c.db.base_of(card) if card != "" else ""
 
 func count(c, p: int, key: String, n: int):
 	_at(c, p)[COUNTS[key]] += n

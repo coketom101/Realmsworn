@@ -499,10 +499,17 @@ static func who(state, db) -> String:
 		names.append(str(db.champions[state["second_champion"]]["name"]))
 	return " & ".join(PackedStringArray(names.map(func(n): return first_name(n))))
 
-# "Veyra, the Red Vow" -> "Veyra"; "Old Kettu" and other short names stay whole.
+# "Veyra, the Red Vow" -> "Veyra"; "Old Kettu", other short names and pairs stay whole; a title keeps the name after it
+# ("Marshal Ottavia", not "Marshal").
+const WHOLE = ["Old", "The", "Iron", "Specimen"]
+const TITLES = ["Broodmother", "Brother", "Captain", "Curator", "Domina", "Dr.", "Empress", "Ensign", "Kilnmother", "Lady", "Madame", "Marshal", "Master",
+	"Mother", "Professor", "Queen", "Ringmaster", "Saint", "Ser", "Sergeant", "Sir", "Sister", "Skald", "Smelter", "Treasurer", "Vizier", "Warden", "Warlord"]
 static func first_name(name: String) -> String:
 	var n = name.get_slice(",", 0).get_slice(" the ", 0).strip_edges()
-	return n if n.begins_with("Old ") or n.begins_with("The ") else n.get_slice(" ", 0)
+	var first = n.get_slice(" ", 0)
+	if WHOLE.has(first) or (n.get_slice_count(" ") == 3 and n.contains(" and ")):
+		return n
+	return first + " " + n.get_slice(" ", 1) if TITLES.has(first) and n.contains(" ") else first
 
 # The run history's copy (Battles > Runs draws the same story from it).
 static func keep(entry: Dictionary, state: Dictionary, db) -> Dictionary:

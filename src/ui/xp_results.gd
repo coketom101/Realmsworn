@@ -6,6 +6,7 @@ extends RefCounted
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const RewardFeel = preload("res://src/ui/reward_feel.gd")
 const RunRecap = preload("res://src/progression/run_recap.gd")
+const ShareWin = preload("res://src/ui/share_win.gd")
 const RunCodePanel = preload("res://src/ui/run_code_panel.gd")
 const RunStory = preload("res://src/progression/run_story.gd")
 const StoryPage = preload("res://src/ui/story_page.gd")
@@ -421,7 +422,12 @@ static func _ways_on(ui, page, foot_h):
 		same.custom_minimum_size = Vector2(200 if not phone else 170, h)
 		same.tooltip_text = "The same adventure with the same champion%s" % ("s" if PairRun.on(run.state) else "")
 	var code = str(run.state.get("share_code", ""))
-	if code != "":   # the run's shareable code (src/adventure/run_code.gd)
+	if str(run.state.get("status", "")) == "won":   # a picture of it to keep or send, with the run's code (share_win.gd)
+		var show = ui._add_button(row_box, "Share this win" if not upright else "Share win", func(): ShareWin.open_run(ui, run.state))
+		show.name = "EndRunShare"
+		show.custom_minimum_size = Vector2(200 if not phone else 170, h)
+		show.tooltip_text = "Save or send a picture of your champion, your best hit and your deck."
+	elif code != "":   # the run's shareable code (src/adventure/run_code.gd)
 		var share = ui._add_button(row_box, "Copy run code" if not upright else "Copy code", func(): pass)
 		share.name = "EndRunCopyCode"
 		share.custom_minimum_size = Vector2(200 if not phone else 170, h)

@@ -2434,6 +2434,11 @@ func screenshot_setup(scenario):
 				ui.start_game("base:enc_hours", 7)
 				ui.game.apply({"type": "mulligan", "player": ui.ME, "indices": []})
 				ui._advance()
+		"share_win", "share_win_other":   # the victory picture's panel, in the layout's own shape and in the other one
+			_story_run("run_story_long")
+			var p = load("res://src/ui/share_win.gd").open_run(ui, ui.run.state)
+			if scenario == "share_win_other":
+				p.show_shape("wide" if p.shape == "tall" else "tall")
 		"run_story", "run_story_lost", "run_story_long", "run_story_history":
 			_story_run(scenario)
 		"run_recap", "run_history":
@@ -2731,7 +2736,7 @@ func _story_run(scenario: String):
 		var hurt = left < 17
 		Main.RunRecap.add_battle(st, {"name": n["name"], "type": {"encounter": "normal"}.get(n["type"], n["type"]), "won": not (lost and last), "rounds": 4 + (i * 3) % 6,
 			"dealt": 20 + i * 5, "taken": 20 - left if hurt else 0, "best_hit": 6 + i, "cards": 12, "spells": 3, "kills": 5 + i % 4, "levelups": 1 if i % 2 == 0 else 0,
-			"plays": {mine[0]: 1, mine[3]: 2, mine[6]: 1}, "left": left, "max": 24, "low": max(0, left - (i % 3) * 2) if hurt else -1, "foe_left": 5 if lost and last else 0, "foe_max": 40,
+			"plays": {mine[0]: 1, mine[3]: 2, mine[6]: 1}, "hit": {"dmg": 6 + i, "from": "card:" + mine[(i * 3) % mine.size()], "round": 4 + i % 3}, "left": left, "max": 24, "low": max(0, left - (i % 3) * 2) if hurt else -1, "foe_left": 5 if lost and last else 0, "foe_max": 40,
 			"foe": units[0] if not units.is_empty() else "", "how": "nexus", "breaks": 2 if last and not lost else 0, "ults": 1 if i == 4 else 0, "ult": "Red Tide", "ult_card": "base:open_vein",
 			"form": str(ui.db.cards[mine[0]].get("level_up", {}).get("into", "")) if i % 2 == 0 else "",
 			"turn": {"round": 4 + i % 3, "dmg": 9 + i * 3, "kills": i % 4, "levels": 0, "ultimates": 0, "breaks": 0, "cards": [mine[3], mine[7], mine[10]], "form": "", "score": 10.0 + i * 3}})

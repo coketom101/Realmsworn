@@ -4,6 +4,7 @@ extends RefCounted
 # Battles are summed up from the finished Combat (main._on_battle_done -> add_battle) into run.state["recap"],
 # which is JSON-safe like the rest of AdventureRun.state. Shown on the results screen (adventure_screens.show_end)
 # and in Battles > Runs (src/ui/run_history_screen.gd).
+const PairRun = preload("res://src/adventure/pair_run.gd")
 const MAX_BATTLES = 80
 const MAX_HIGHLIGHTS = 5
 
@@ -30,6 +31,7 @@ static func battle_summary(game, me, name, node_type = "", power = "") -> Dictio
 	if game.tale != null:   # round by round (src/engine/battle_tale.gd)
 		out["low"] = game.tale.low[me]
 		out["turn"] = game.tale.best_round(game, me)
+		out["hit"] = game.tale.best[me].duplicate()   # its biggest single hit and what dealt it (src/ui/victory_picture.gd)
 		out["breaks"] = game.tale.total(me, "breaks")
 		out["ults"] = game.tale.total(me, "ultimates")
 		out["plans"] = game.tale.total(me, "plans")
@@ -105,6 +107,29 @@ static func totals(state) -> Dictionary:
 			t["top_card"] = id
 			t["top_count"] = plays[id]
 	return t
+
+# The run's biggest single hit on an enemy Nexus: {"dmg", "from" (a picture, "card:<id>" or "power:<id>"; "" unknown),
+# "round", "foe"}, or {} when nothing got through.
+static func best_hit(state) -> Dictionary:
+	var out = {}
+	for b in battles(state):
+		var n = int(b.get("best_hit", 0))
+		if n > int(out.get("dmg", 0)):
+			var h = b.get("hit", {})
+			out = {"dmg": n, "from": str(h.get("from", "")), "round": int(h.get("round", 0)), "foe": str(b.get("name", ""))}
+	return out
+
+# The form a run's champion reached: the last one it levelled up into, else its first card.
+static func champion_form(state, db, card: String) -> String:
+	if db == null or not db.cards.has(card):
+		return card
+	var kind = db.champion_kind(card)
+	var list = battles(state)
+	for i in range(list.size() - 1, -1, -1):
+		var form = str(list[i].get("form", ""))
+		if form != "" and db.cards.has(form) and db.champion_kind(form) == kind:
+			return form
+	return card
 
 # The run's best plays, most impressive first: [{"title", "text"}]. `db` names cards (null: ids are shown).
 static func highlights(state, db = null) -> Array:
@@ -184,6 +209,7 @@ static func history_entry(state, db, time, status = "") -> Dictionary:
 		adv_name = str(state["generated"].get("name", ""))
 	elif db != null and db.adventures.has(state.get("adventure", "")):
 		adv_name = str(db.adventures[state["adventure"]].get("name", "")) + (" (Quick)" if state.has("short") else "")
+	var road = state["generated"] if typeof(state.get("generated")) == TYPE_DICTIONARY else (db.adventures.get(str(state.get("adventure", "")), {}) if db != null else {})
 	var champ = str(state.get("champion_id", ""))
 	var champ_name = champ
 	var champ_card = str(state.get("champion", ""))
@@ -204,6 +230,9 @@ static func history_entry(state, db, time, status = "") -> Dictionary:
 		"heat": int(state.get("heat", 0)), "floor": int(state.get("floor", 0)), "nexus": int(state.get("nexus", 0)),
 		"max_nexus": int(state.get("max_nexus", 0)), "stats": state.get("stats", {}).duplicate(true), "totals": totals(state),
 		"highlights": highlights(state, db), "powers": powers_picked(state, db), "relics": relics, "battles": compact,
-		"power": power_names(state),
+		"power": power_names(state), "best_hit": best_hit(state), "form": champion_form(state, db, champ_card),
+		"partner_form": champion_form(state, db, str(db.champions[state["second_champion"]]["card"])) if PairRun.on(state) and db != null and db.champions.has(state.get("second_champion", "")) else "",
+		"difficulty": int(road.get("difficulty", 0)), "nightmare": bool(road.get("nightmare", false)),
+		"ascent": int(state.get("ascent", 0)), "prestige": int(state.get("prestige", 0)),
 		"xp": int(state.get("result", {}).get("xp", state.get("xp", 0))), "code": str(state.get("share_code", "")),
 		"seconds": int(state.get("play_ms", 0)) / 1000}

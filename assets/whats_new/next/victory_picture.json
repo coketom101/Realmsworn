@@ -1,0 +1,9 @@
+{
+ "title": "Share your victories",
+ "text": "After a won run, press Share this win: your champion, your best hit and your final deck in one picture, to save or to send to a friend. Battles > Runs has one for past wins too.",
+ "shot": "victory_picture",
+ "go": "world_map",
+ "try": "PLAY AN ADVENTURE",
+ "tint": "#e2b85a",
+ "order": 45
+}

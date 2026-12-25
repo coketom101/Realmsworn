@@ -771,6 +771,32 @@ func screenshot_setup(scenario):
 						ui.adventure_ui.open_stop_preview(o)
 					return
 		return
+	if scenario in ["chains_preview", "chains_battle"]:   # a battle whose one extra is its chains (src/adventure/spotlight.gd)
+		var kept = [ui.spotlight_live, ui.heroics_live, ui.portents_live]
+		ui.spotlight_live = true
+		ui.heroics_live = true
+		ui.portents_live = true
+		ui.saves.delete_run(ui.PROFILE)
+		ui.start_adventure("base:adv_ashen_road", "base:starter_veyra", 5)
+		var spots = load("res://src/adventure/spotlight.gd")
+		for before in ui.run.adventure()["nodes"]:
+			for to in before.get("next", []):
+				if spots.of(ui.run, ui.run.node(to)) == spots.CHAINS and ui.run.state["status"] != "combat":
+					ui.run.state["position"] = before["id"]
+					ui.run.state["status"] = "map"
+					ui.run.state["offer"] = {}
+					if scenario == "chains_battle":
+						ui.run.enter(to)
+						ui.show_run()
+						ui._on_confirm_mulligan()
+						return
+					ui.show_run()
+					ui.adventure_ui.open_stop_preview(to)
+					return
+		ui.spotlight_live = kept[0]
+		ui.heroics_live = kept[1]
+		ui.portents_live = kept[2]
+		return
 	if scenario in ["portent_map", "portent_preview", "portent_battle"]:   # Portents: the map badge, the preview, the battle's chip
 		var live = ui.portents_live
 		ui.portents_live = true

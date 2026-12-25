@@ -6150,6 +6150,14 @@ Every screen (238 set-ups) was photographed on PC, phone sideways and phone upri
 - MenuFx.pop asked a freed control what it is; GoldPour.pour and MenuFx.page_turns asked a page that was gone for its tree between two frames. Keep the tree in a variable before the first `await`, and check is_instance_valid before `is`.
 - The Codex index is built on a worker thread. A battle started meanwhile adds derived cards to db.cards, and walking that table on the other thread ended the whole game. Anything that reads the card database on a thread takes `db.snapshot()` first.
 
+## One extra a battle (2026-12-25, Thomas agreed to "bring them into an adventure one at a time")
+- Chains (Momentum), Portents, living battlefields, missions, wild monsters and talking champions could all meet in one battle. Now a battle has at most one of them.
+- The battle columns of a road are cut into stretches of two or more: the first is plain (champions and bosses talk, nothing else), then Chains, Portents and living ground take a stretch each, in an order the run's seed shuffles. Short roads fit fewer of them, long ones all. Inside its stretch a Portent or a ground is in every battle that has room for it, so a player gets to know it; elsewhere there is none.
+- Missions (as often as before), wild monsters and golden foes can still take over single battles after the first stretch, and are alone there. Bosses, giants, grudge foes, Echoes, the rival and the Hunter have no extra beside their own rules; only they and the plain battles have speech bubbles.
+- A boss's guard is thinner where nobody chains (5 plays for a boss, 4 for a mid-boss, instead of 8 and 6), because Chains were what broke it quickly.
+- The stop preview says when a battle has Chains and what they pay. Ultimates, the last stand, trials, stop effects and day and night are unchanged. No feature is gone and there is no new setting; runs saved before this keep what they had.
+- Rules src/adventure/spotlight.gd (state["spotlight"], main.spotlight_on()); tests tests/suites/spotlight.gd; shots chains_preview, chains_battle; sims `spotlight`, and `no_<feature>` leaves a feature out of `live`. Win rates: docs/balance/one_extra_a_battle_2026-12-25.md.
+
 ## Written banter and boss taunts (2026-12-24, Thomas: "Can you try written one first")
 - Champions talk to each other. When a champion is played and another stands on the table, friends hail each other and enemies challenge: 238 exchanges between 226 pairs who know each other, and five lines for each of the 297 champions for everyone else. A line or a pair's words are heard once an adventure; after that the champion's own play line comes as before.
 - Your champion answers a boss when the battle opens. The boss that ends the road gets its challenge; a boss that is a champion yours knows shares words with it instead.

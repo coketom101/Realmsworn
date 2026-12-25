@@ -588,6 +588,7 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 	run.set_living_ground(ground_on() if pending_code.is_empty() else bool(pending_code.get("living_ground", false)))   # lanes that burn, freeze or flood (src/adventure/living_ground.gd)
 	run.set_missions(missions_on() if pending_code.is_empty() else bool(pending_code.get("missions", false)))   # battles with a mission (src/adventure/missions.gd)
 	run.set_wild_monsters(monsters_on() if pending_code.is_empty() else bool(pending_code.get("wild_monsters", false)))   # a monster that attacks both sides (src/adventure/monsters.gd)
+	run.set_spotlight(spotlight_on(), bool(SettingsModel.value(profile.get("settings", {}), "heroics")) if profile != null else true)   # one of these per battle (src/adventure/spotlight.gd)
 	run.set_gilded(gilded_on() and pending_code.is_empty())   # gilded cards and golden foes (src/adventure/gilded.gd)
 	run.set_giants(giants_on() if pending_code.is_empty() else bool(pending_code.get("giants", false)))   # giant bosses (src/adventure/giants.gd)
 	run.set_day_night(night_on() if pending_code.is_empty() else bool(pending_code.get("day_night", false)))   # day and night (src/adventure/day_night.gd), once grudge foes and giants stand
@@ -794,6 +795,7 @@ func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):
 	run.set_living_ground(ground_on() if pending_code.is_empty() else bool(pending_code.get("living_ground", false)))   # lanes that burn, freeze or flood (src/adventure/living_ground.gd)
 	run.set_missions(missions_on() if pending_code.is_empty() else bool(pending_code.get("missions", false)))   # battles with a mission (src/adventure/missions.gd)
 	run.set_wild_monsters(monsters_on() if pending_code.is_empty() else bool(pending_code.get("wild_monsters", false)))   # a monster that attacks both sides (src/adventure/monsters.gd)
+	run.set_spotlight(spotlight_on(), bool(SettingsModel.value(profile.get("settings", {}), "heroics")) if profile != null else true)   # one of these per battle (src/adventure/spotlight.gd)
 	run.set_gilded(gilded_on() and pending_code.is_empty())   # gilded cards and golden foes (src/adventure/gilded.gd)
 	run.set_giants(giants_on() if pending_code.is_empty() else bool(pending_code.get("giants", false)))   # giant bosses (src/adventure/giants.gd)
 	run.set_day_night(night_on() if pending_code.is_empty() else bool(pending_code.get("day_night", false)))   # day and night (src/adventure/day_night.gd), once grudge foes and giants stand
@@ -1487,6 +1489,12 @@ func night_on() -> bool:
 	if not (owns_window() if night_live == null else bool(night_live)):
 		return false
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "day_night")) and feature_open("day_night")
+
+# One extra per battle (src/adventure/spotlight.gd): every new run of the real game (or of a test/tool that sets
+# spotlight_live).
+var spotlight_live = null
+func spotlight_on() -> bool:
+	return owns_window() if spotlight_live == null else bool(spotlight_live)
 
 # Wild monsters (src/adventure/monsters.gd, setting "wild_monsters"): the same rule, for new runs.
 var monsters_live = null

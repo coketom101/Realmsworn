@@ -756,6 +756,8 @@ func is_over():
 	return state["status"] in ["won", "lost"]
 
 func available_nodes():
+	if LairRun.on(state):
+		return []   # nobody walks a lair (src/adventure/lair_run.gd)
 	if state["status"] != "map":
 		return []
 	var out = adventure()["start"]["nodes"].duplicate() if state["position"] == "" else node(state["position"])["next"].duplicate()

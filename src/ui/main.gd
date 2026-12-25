@@ -899,6 +899,9 @@ func resume_adventure():
 		show_menu()
 		return
 	run = AdventureRun.new(db, saved)
+	if LairRun.on(run.state):
+		show_run()
+		return
 	run.offer_style = power_offer_style()
 	run.set_girlfriend(girlfriend_on())
 	run.set_power_dials(power_dials())   # run-level power dial levers follow the settings

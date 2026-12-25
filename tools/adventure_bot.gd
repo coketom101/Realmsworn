@@ -4,7 +4,8 @@ extends SceneTree
 # game shows up. tools/monkey.gd presses anything anywhere; this one stays on the road and gets to its end.
 #   godot --headless --path . --fixed-fps 60 --audio-driver Dummy -s tools/adventure_bot.gd -- [seed=1] [runs=3]
 #       [plan=<id>,<id>] [champ=<id>] [level=50] [new] [quick] [phone|upright] [fx] [skip=<feature>,..] [secs=600] [-v]
-# plan: adventure or mode ids, one per run ("modes" = every mode, "roads" = every adventure; default: a random one
+# plan: adventure or mode ids, one per run ("modes" = every mode, "roads" = every adventure, "lairs" = every boss you
+#   can play as, "lair:<boss>" one of them; default: a random one
 #   each). level: every champion's level, with all stars from 30 (default 50). new: a new player instead (nothing
 #   unlocked, features open win by win). Your side is played by the normal AI with odd moves mixed in, and the run
 #   goes on until it is won or lost. fx: full effects (default: off for two of three runs).
@@ -19,6 +20,7 @@ extends SceneTree
 #   LAYOUT   a page taller or wider than the window
 # Ends with "adventure_bot: N problems (M distinct), R runs: ..."; the exit code is the number of distinct problems.
 const Bounties = preload("res://src/progression/bounties.gd")
+const Lairs = preload("res://src/adventure/lairs.gd")
 const AIPlayer = preload("res://src/ai/ai_player.gd")
 const TouchInput = preload("res://src/ui/touch_input.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
@@ -27,7 +29,7 @@ const Live = preload("res://tools/live_features.gd")
 const Monkey = preload("res://tools/monkey.gd")
 
 # Never pressed: they leave the run or the game, or open something outside it.
-const AWAY = ["abandon", "exit", "quit", "leave battle", "save & leave", "restart", "main menu", "browse", "copy", "folder", "settings", "sandbox", "give up", "concede"]
+const AWAY = ["abandon", "exit", "quit", "leave battle", "leave for now", "save & leave", "restart", "main menu", "browse", "copy", "folder", "settings", "sandbox", "give up", "concede"]
 
 var ui
 var view = Vector2i(1280, 800)
@@ -139,9 +141,11 @@ func _prepare():
 		plans = ui.db.modes.keys().filter(func(id): return not ui.db.modes[id].get("kind", "") in ["hunt", "dark_heart"])
 	elif plan == "roads":
 		plans = ui.db.adventures.keys().filter(func(id): return not ui.db.adventures[id].get("hidden", false) and not ui.db.adventures[id].has("guided"))
+	elif plan == "lairs":
+		plans = Lairs.all().map(func(b): return "lair:" + str(b["id"]))
 	elif plan != "":
 		plans = Array(plan.split(","))
-	if plan in ["modes", "roads"]:
+	if plan in ["modes", "roads", "lairs"]:
 		var part = str(args.get("part", "1/1")).split("/")
 		plans = range(plans.size()).filter(func(i): return i % int(part[1]) == int(part[0]) - 1).map(func(i): return plans[i])
 	if not plans.is_empty() and not args.has("runs"):
@@ -195,6 +199,9 @@ func _start_next():
 	ui.apply_settings()
 	mark = ""
 	since = 0
+	if id.begins_with("lair:"):
+		_start_lair(id.trim_prefix("lair:"))
+		return
 	var mode = ui.db.modes.has(id)
 	var pool = ui.mode_champions(id) if mode else ui.db.adventure_champions(ui.db.adventures[id])
 	pool = pool.filter(func(c): return ui.progression.is_unlocked(c))
@@ -222,6 +229,18 @@ func _start_next():
 	if ui.run == null:
 		_problem("STUCK", "the run did not start: " + str(ui.message))
 		return
+	_note("start %s seed %d" % [label, seed_value])
+
+# Playing as a boss: beaten first, with any of its star sets and any number of stars.
+func _start_lair(boss):
+	var c = ui.db.champions.keys()[0]
+	ui.progression.record(c)["adventures"][Lairs.boss(boss)["unlock"][0]] = {"won": 1, "lost": 0}
+	ui.profile["lairs"] = {boss: {"stars": [rng.randi_range(1, 6), rng.randi_range(1, 6), rng.randi_range(1, 6)], "dread": rng.randi_range(0, 9), "rank": rng.randi_range(1, 5)}}
+	var set = rng.randi_range(1, Lairs.SETS)
+	var seed_value = rng.randi_range(1, 1000000)
+	label = "lair:%s set %d" % [boss, set]
+	ui.lair_ui().show_boss(boss)
+	ui.start_lair(boss, set, rng.randi_range(1, 2), seed_value)
 	_note("start %s seed %d" % [label, seed_value])
 
 # ---------- one step ----------
@@ -292,7 +311,7 @@ func _moved_on() -> bool:
 	if ui.run == null:
 		return false
 	var s = ui.run.state
-	var now = "%s|%s|%d|%d|%s|%s" % [s["status"], s.get("node", ""), int(s.get("gold", 0)), s.get("deck", []).size(), str(s.get("offer", {})).md5_text(), s.get("powers", []).size()]
+	var now = "%s|%s|%d|%d|%s|%s" % [s["status"], s.get("node", ""), int(s.get("gold", 0)), s.get("deck", []).size(), (str(s.get("offer", {})) + str(s.get("lair", {}))).md5_text(), s.get("powers", []).size()]
 	if now == mark:
 		return false
 	mark = now

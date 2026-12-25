@@ -462,6 +462,8 @@ func side_name(side) -> String:
 	if not ui.ai_enabled:
 		return "Player %d" % (side + 1)
 	if ui.run != null and ui.run.state.get("status", "") == "combat":
+		if ui.run.state.has("lair"):
+			return str(Lairs.boss(ui.run.state["lair"]["boss"])["name"])
 		var cid = str(ui.run.state.get("champion_id", ""))
 		if ui.db.champions.has(cid):
 			return str(ui.db.champions[cid].get("name", "You"))

@@ -156,6 +156,10 @@ static func how(c, last := "") -> String:
 	return best
 
 # ---------- a battle ----------
+# What an adventure's battle asks the settings for stays out of a lair: the same fight for everybody.
+const PLAIN = {"power_dials": {}, "power_fantasy": "", "enemy_strength": 1.0, "girlfriend": false, "bonds": false, "heroics": false, "team": false,
+	"plans": false, "last_stand": false, "tide": false}
+
 static func can_face(run) -> bool:
 	return run.state["status"] == "map" and run.state["lair"]["step"] == "ready"
 
@@ -165,6 +169,7 @@ static func face(run) -> bool:
 	var s = run.state
 	s["status"] = "combat"
 	s["combat"] = {"seed": 1 + _dice(s, "battle|%d" % int(s["lair"]["beaten"])).next_int(0x7ffffffe), "history": [], "rules": load("res://src/engine/combat.gd").RULES}
+	s["combat"].merge(PLAIN)
 	run._log("%s comes through the door." % s["lair"]["hero"]["name"])
 	return true
 

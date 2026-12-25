@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_silas",
-      "text": "Game Start: Add 4 shots fired toward my level-up. Round Start: Load 2 on your strongest other ally.",
+      "text": "Game Start: Add 4 shots fired toward my level-up. Round Start: Load 2 on your strongest other ally. A hired gun rides in: summon a Deputy Gunhand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -39,6 +39,15 @@
               "right": 2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:deputy_gunhand"
+            }
+          ]
         }
       ]
     },
@@ -48,7 +57,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_silas",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Reload, or your Reload in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Reload, or your Reload in hand costs 2 less. Every 5th shot, they dive for cover: Stun the strongest enemy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -66,6 +75,34 @@
               "op": "create",
               "card": "beyond:reload",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "shots_fired",
+                "every": 5
+              },
+              "op": ">=",
+              "right": 1
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -152,7 +189,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_silas",
-      "text": "Each time you Load Rounds, add 1 more. At 12 shots fired, they punch through: your allies get Overwhelm.",
+      "text": "Each time you Load Rounds, add 1 more. At 12 shots fired, they punch through: your allies get Overwhelm. When an ally blocks, it shoots back: Load 2 on it.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -182,6 +219,17 @@
               "value": 12
             }
           ]
+        },
+        {
+          "trigger": "ally_blocks",
+          "effects": [
+            {
+              "op": "add_stacks",
+              "target": "event_unit",
+              "keyword": "beyond:rounds",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -191,7 +239,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_silas",
-      "text": "Silas carries Gunbelt (+2|+2, Quick Attack). When you summon an Outlaw ally, Load 2 on it.",
+      "text": "Silas carries Gunbelt (+2|+2, Quick Attack). When you summon an Outlaw ally, Load 2 on it. Round Start: Payday: your Outlaws get +2|+2 Everywhere.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -207,6 +255,20 @@
             {
               "type": "event_card_subtype",
               "subtype": "outlaw"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent",
+              "with_subtype": "outlaw",
+              "everywhere": true
             }
           ]
         }
@@ -251,7 +313,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ada",
-      "text": "Game Start: Add 2 Bounties toward my level-up. Round Start: Your strongest ally becomes a Challenger with +2|+0 this round.",
+      "text": "Game Start: Add 2 Bounties toward my level-up. Round Start: Your strongest ally becomes a Challenger with +2|+0 this round. The town sends help: recruit 1 Lawman costing 3 or less.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -278,6 +340,17 @@
               "power": 2,
               "health": 0,
               "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "recruit",
+              "count": 1,
+              "max_cost": 3,
+              "subtype": "lawman"
             }
           ]
         }
@@ -420,7 +493,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ada",
-      "text": "Ada carries Sheriff's Star (+2|+2, Quick Attack). Your Lawman allies have Challenger.",
+      "text": "Ada carries Sheriff's Star (+2|+2, Quick Attack). Your Lawman allies have Challenger. When a Lawman attacks, the badge does the talking: deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -431,6 +504,30 @@
               "keyword": "challenger",
               "duration": "permanent",
               "with_subtype": "lawman"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "lawman"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

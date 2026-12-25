@@ -24,6 +24,7 @@ const CampFusion = preload("res://src/adventure/camp_fusion.gd")
 const DeckBonds = preload("res://src/content/deck_bonds.gd")
 const Bounties = preload("res://src/progression/bounties.gd")
 const Giants = preload("res://src/adventure/giants.gd")
+const Plans = preload("res://src/adventure/plans.gd")
 const Oaths = preload("res://src/adventure/oaths.gd")
 
 const NODE = "FeatureCard"
@@ -32,7 +33,7 @@ const PACE = 2            # stops between a card and one about something that ca
 const AWAY = -1           # not here
 # What each page of a run may explain; every other page explains the feature it is named after.
 const PAGES = {
-	"map": ["heroics", "timing", "last_stand", "day_night", "trials", "grudges", "bonds", "portents", "bounties", "giants", "gilded", "echoes", "missions", "rival", "ground", "monsters", "hunter", "seasons"],
+	"map": ["heroics", "plans", "timing", "last_stand", "day_night", "trials", "grudges", "bonds", "portents", "bounties", "giants", "gilded", "echoes", "missions", "rival", "ground", "monsters", "hunter", "seasons"],
 	"healer": ["fusion"],
 	"reward": ["oaths", "recruits", "gilded"],
 }
@@ -109,6 +110,7 @@ func distance(page, id, stops := {}) -> int:
 	match id:
 		"heroics": return 0 if ui.heroics_on() else AWAY
 		"timing": return 0 if ui.timing_on() else AWAY
+		"plans": return _nearest(stops, func(n): return not Plans.for_stop(run, n).is_empty()) if ui.plans_on() else AWAY
 		"last_stand": return _nearest(stops, func(n): return ["elite", "boss"].has(str(n.get("type", "")))) if ui.last_stand_on() and run.can_last_stand() else AWAY
 		"day_night": return 0 if DayNight.now(run) or (DayNight.on(run.state) and DayNight.stops_left(run) in [1, 2]) else AWAY
 		"trials": return _nearest(stops, func(n): return run.trial_for(n) != "")

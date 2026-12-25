@@ -834,7 +834,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ulla",
-      "text": "Game Start: Add 4 Slumbers. Round Start: Grant your weakest ally +2|+2 and Slumber.",
+      "text": "Game Start: Add 4 Slumbers. Round Start: Grant your weakest ally +2|+2 and Slumber. A cub crawls in beside it: summon a Barrow Cub.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -871,6 +871,15 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:barrow_cub"
             }
           ]
         }
@@ -911,7 +920,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ulla",
-      "text": "When an ally with Slumber blocks, grant it +4|+0 this round.",
+      "text": "When an ally with Slumber blocks, grant it +4|+0 this round. Every 5th Slumber, the den wakes: your allies get +2|+0 and Overwhelm.",
       "abilities": [
         {
           "trigger": "ally_blocks",
@@ -928,6 +937,35 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "expansion1:slumber"
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "overwhelm",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "slumbers",
+                "every": 5
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

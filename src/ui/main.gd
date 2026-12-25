@@ -96,6 +96,7 @@ const BattleSounds = preload("res://src/ui/battle_sounds.gd")
 const PressFeel = preload("res://src/ui/press_feel.gd")
 const SoundMap = preload("res://src/ui/sound_map.gd")
 const GirlfriendMode = preload("res://src/progression/girlfriend_mode.gd")
+const Surprise = preload("res://src/progression/surprise.gd")
 const EnemyIntent = preload("res://src/ui/enemy_intent.gd")
 const Puzzles = preload("res://src/content/puzzles.gd")
 const Cheerleader = preload("res://src/ui/cheerleader.gd")
@@ -588,6 +589,7 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 	run.set_living_ground(ground_on() if pending_code.is_empty() else bool(pending_code.get("living_ground", false)))   # lanes that burn, freeze or flood (src/adventure/living_ground.gd)
 	run.set_missions(missions_on() if pending_code.is_empty() else bool(pending_code.get("missions", false)))   # battles with a mission (src/adventure/missions.gd)
 	run.set_wild_monsters(monsters_on() if pending_code.is_empty() else bool(pending_code.get("wild_monsters", false)))   # a monster that attacks both sides (src/adventure/monsters.gd)
+	run.set_spotlight(spotlight_on(), bool(SettingsModel.value(profile.get("settings", {}), "heroics")) if profile != null else true)   # one of these per battle (src/adventure/spotlight.gd)
 	run.set_gilded(gilded_on() and pending_code.is_empty())   # gilded cards and golden foes (src/adventure/gilded.gd)
 	run.set_giants(giants_on() if pending_code.is_empty() else bool(pending_code.get("giants", false)))   # giant bosses (src/adventure/giants.gd)
 	run.set_day_night(night_on() if pending_code.is_empty() else bool(pending_code.get("day_night", false)))   # day and night (src/adventure/day_night.gd), once grudge foes and giants stand
@@ -623,6 +625,37 @@ func open_run_code(text = ""):
 	if run_code_panel == null:
 		run_code_panel = load("res://src/ui/run_code_panel.gd").new(self)
 	run_code_panel.open(text)
+
+# "Surprise me" (src/progression/surprise.gd): the panel with its three cards, and the run they start.
+var surprise_panel = null
+
+func open_surprise():
+	if surprise_panel == null:
+		surprise_panel = load("res://src/ui/surprise_panel.gd").new(self)
+	surprise_panel.open()
+
+# Sets out on a pick {champion, set, adventure} with the bonus for playing it. The star set counts for this run only.
+func start_surprise(pick) -> bool:
+	if run_in_progress_stop():
+		return false
+	var champ = pick["champion"]
+	var leg = menus.adventure_setup().leg_for_adventure(champ, pick["adventure"])
+	var chosen = profile["active_constellation"].duplicate()
+	var before = run
+	progression.set_active_constellation(champ, pick["set"])
+	if leg >= 0:
+		start_journey(champ, leg)
+	else:
+		start_adventure(pick["adventure"], champ)
+	profile["active_constellation"] = chosen
+	if run == null or run == before:   # (the message says why)
+		return false
+	profile["last_champion"] = champ
+	Surprise.mark(run.state, Surprise.pay(progression.economy()))
+	saves.save(PROFILE, profile)
+	save_run()
+	show_run()
+	return true
 
 # The code of the run that just started, kept on the run (the run panel and the end page show it).
 func _stamp_run_code():
@@ -794,6 +827,7 @@ func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):
 	run.set_living_ground(ground_on() if pending_code.is_empty() else bool(pending_code.get("living_ground", false)))   # lanes that burn, freeze or flood (src/adventure/living_ground.gd)
 	run.set_missions(missions_on() if pending_code.is_empty() else bool(pending_code.get("missions", false)))   # battles with a mission (src/adventure/missions.gd)
 	run.set_wild_monsters(monsters_on() if pending_code.is_empty() else bool(pending_code.get("wild_monsters", false)))   # a monster that attacks both sides (src/adventure/monsters.gd)
+	run.set_spotlight(spotlight_on(), bool(SettingsModel.value(profile.get("settings", {}), "heroics")) if profile != null else true)   # one of these per battle (src/adventure/spotlight.gd)
 	run.set_gilded(gilded_on() and pending_code.is_empty())   # gilded cards and golden foes (src/adventure/gilded.gd)
 	run.set_giants(giants_on() if pending_code.is_empty() else bool(pending_code.get("giants", false)))   # giant bosses (src/adventure/giants.gd)
 	run.set_day_night(night_on() if pending_code.is_empty() else bool(pending_code.get("day_night", false)))   # day and night (src/adventure/day_night.gd), once grudge foes and giants stand
@@ -999,11 +1033,13 @@ func start_run_battle():
 		run.state["combat"]["bonds"] = bonds_on() and run.state["combat"].get("history", []).is_empty()
 	if not run.state["combat"].has("heroics"):   # Ultimates and chains (src/engine/heroics.gd), frozen the same way
 		run.state["combat"]["heroics"] = heroics_on() and not run.state.has("guided") and run.state["combat"].get("history", []).is_empty()
+	if not run.state["combat"].has("plans"):   # a boss's plans (src/engine/enemy_plans.gd), frozen the same way
+		run.state["combat"]["plans"] = plans_on() and not run.state.has("guided") and run.state["combat"].get("history", []).is_empty()
 	if not run.state["combat"].has("last_stand"):   # a last stand (src/engine/last_stand.gd), once a run, frozen the same way
 		run.state["combat"]["last_stand"] = last_stand_on() and run.can_last_stand() and run.state["combat"].get("history", []).is_empty()
 	if not run.state["combat"].has("timing"):   # perfect timing (src/engine/timing.gd), frozen the same way
 		run.state["combat"]["timing"] = timing_on() and not run.state.has("guided") and run.state["combat"].get("history", []).is_empty()
-	for id in ["heroics", "timing"]:   # opened during a first run (src/progression/intro_features.gd): they stay
+	for id in ["heroics", "timing", "plans"]:   # opened during a first run (src/progression/intro_features.gd): they stay
 		if run.state["combat"][id]:
 			IntroFeatures.keep_open(profile, progression.intro_wins(), id)
 	# Rules version (Combat.RULES): a battle saved part-way before versioning was played under rules 1.
@@ -1488,6 +1524,12 @@ func night_on() -> bool:
 		return false
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "day_night")) and feature_open("day_night")
 
+# One extra per battle (src/adventure/spotlight.gd): every new run of the real game (or of a test/tool that sets
+# spotlight_live).
+var spotlight_live = null
+func spotlight_on() -> bool:
+	return owns_window() if spotlight_live == null else bool(spotlight_live)
+
 # Wild monsters (src/adventure/monsters.gd, setting "wild_monsters"): the same rule, for new runs.
 var monsters_live = null
 func monsters_on() -> bool:
@@ -1590,6 +1632,13 @@ func heroics_on() -> bool:
 	if not (owns_window() if heroics_live == null else bool(heroics_live)):
 		return false
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "heroics")) and feature_open("heroics")
+
+# A boss's plans (setting "enemy_plans", src/adventure/plans.gd): the same rule, frozen per battle.
+var plans_live = null
+func plans_on() -> bool:
+	if not (owns_window() if plans_live == null else bool(plans_live)):
+		return false
+	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "enemy_plans")) and feature_open("plans")
 
 # The last stand (setting "last_stand", src/engine/last_stand.gd): once a run, the blow that would beat you gives you
 # one final round instead. Like Ultimates, on in the real game or for a test or tool that sets last_stand_live, and
@@ -3467,6 +3516,7 @@ var ult_widgets = [null, null]   # the Ultimate buttons (src/ui/ultimate_ui.gd)
 var run_road = null               # the road on the run bar (RunBar): notices slide in over it
 var battle_bar = null             # the row of buttons and chips over the table
 var hero_widgets = [null, null]   # both heroes' paintings (hero_panel.gd)
+var plan_widget = null             # the strip of a boss's plan (src/ui/plan_ui.gd), null while none is coming
 var mission_widget = null          # the mission's strip (src/ui/mission_ui.gd), null in a battle without one
 var guard_widgets = [null, null]   # a boss's guard bar (src/ui/guard_ui.gd)
 var monster_widget = null   # a wild monster's plate (src/ui/monster_ui.gd)

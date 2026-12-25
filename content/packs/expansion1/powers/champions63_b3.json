@@ -268,7 +268,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hadda",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Glaze, or your Glaze in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Glaze, or your Glaze in hand costs 2 less. The offcuts get up and walk: summon a Pot-Shard Sprite.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -286,6 +286,15 @@
               "op": "create",
               "card": "expansion1:glaze",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:pot_shard_sprite"
             }
           ]
         }
@@ -426,7 +435,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hadda",
-      "text": "Hadda carries Kilnmother's Apron (+2|+3, Tough). Your Construct allies have Kiln.",
+      "text": "Hadda carries Kilnmother's Apron (+2|+3, Tough). Your Construct allies have Kiln. When a Construct dies, its clay goes back in: your Constructs get +1|+1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -436,6 +445,25 @@
               "target": "event_unit",
               "keyword": "expansion1:kiln",
               "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "construct"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "construct"
             }
           ],
           "conditions": [
@@ -1074,7 +1102,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hulda",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Hot Shrapnel, or your Hot Shrapnel in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Hot Shrapnel, or your Hot Shrapnel in hand costs 2 less. Every 2nd enemy to die, the shift grows: summon a Slag Pit Worker.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1092,6 +1120,36 @@
               "op": "create",
               "card": "expansion1:hot_shrapnel",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_dies",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "hulda_shift",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:slag_pit_worker"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "hulda_shift",
+                "every": 2
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -1130,7 +1188,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hulda",
-      "text": "When an enemy dies, grant your equipped allies +2|+2.",
+      "text": "When an enemy dies, grant your equipped allies +2|+2. Round Start: The furnace spits: deal 3 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -1141,6 +1199,26 @@
               "power": 2,
               "health": 2,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

@@ -874,7 +874,7 @@ STATE_GOAL_STATS = {"champion_level", "stars_unlocked", "champions_unlocked", "l
 # the newer features (src/progression/feature_stats.gd)
 GOAL_STATS |= STATE_GOAL_STATS | {"bounty_clues", "bounties_slain", "monsters_slain", "heists_won", "echoes_beaten",
                                   "rivals_beaten", "hunters_beaten", "enemies_recruited", "cards_fused", "last_stands_won", "missions_done", "golden_foes", "oaths_kept", "trials_won", "giants_felled", "giant_parts", "night_wins",
-                                  "ground_wins", "portent_wins", "bond_wins", "guards_broken", "ultimates", "perfect_taps", "grudges_settled", "places_freed", "hearts_broken", "season_wins", "relics_forged", "expeditions_home"}
+                                  "ground_wins", "portent_wins", "bond_wins", "guards_broken", "ultimates", "perfect_taps", "plans_stopped", "grudges_settled", "places_freed", "hearts_broken", "season_wins", "relics_forged", "expeditions_home"}
 FEATURE_IDS = {f["id"] for f in json.loads((ROOT / "assets/intro/features.json").read_text(encoding="utf-8"))["features"]}
 QUEST_PICKS = {"champion", "region", "adventure"}
 WEEKDAYS = {"mon", "tue", "wed", "thu", "fri", "sat", "sun"}
@@ -1291,6 +1291,9 @@ def validate_economy_extras(economy):
         cu = eco.get("curses", {})
         errs += [f"{eid}: curses unknown field {k}" for k in cu if k not in CURSE_PAY]
         errs += [f"{eid}: curses {k} must be 0 to 1000" for k, v in cu.items() if not isinstance(v, int) or not 0 <= v <= 1000]
+        su = eco.get("surprise", {})
+        errs += [f"{eid}: surprise unknown field {k}" for k in su if k not in ("gold", "xp_percent")]
+        errs += [f"{eid}: surprise {k} must be 0 to 1000" for k, v in su.items() if not isinstance(v, int) or not 0 <= v <= 1000]
         cb = eco.get("comeback", {})
         errs += [f"{eid}: comeback unknown field {k}" for k in cb if k not in ("max_wins", "count", "rarity", "rerolls")]
         if cb.get("rarity", "common") not in RARITIES:

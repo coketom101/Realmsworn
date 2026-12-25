@@ -57,7 +57,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hinako",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Bento for Two, or your Bento for Two in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Bento for Two, or your Bento for Two in hand costs 2 less. Round Start: Someone always walks her home: summon a Shrine Sweeper.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -75,6 +75,15 @@
               "op": "create",
               "card": "beyond:bento_for_two",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:shrine_sweeper"
             }
           ]
         }
@@ -266,7 +275,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hinako",
-      "text": "Hinako carries Shrine Hair Cord (+2|+2, Tough). When you play a Devotion: Grant your other allies +2|+0.",
+      "text": "Hinako carries Shrine Hair Cord (+2|+2, Tough). When you play a Devotion: Grant your other allies +2|+0. When Hinako attacks, her friends cheer: your allies get +2|+1.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -284,6 +293,23 @@
             {
               "type": "event_card_subtype",
               "subtype": "devotion"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_is_champion"
             }
           ]
         }

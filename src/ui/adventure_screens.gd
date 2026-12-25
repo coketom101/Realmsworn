@@ -603,7 +603,7 @@ func _bonds_section(side, s):
 	var on = list.filter(func(e): return e["tier"] > 0).size()
 	side.add_child(UITheme.SectionTitle.new("Deck Bonds", ("%d on" % on) if on > 0 else ""))
 	if not bonds_live():
-		ui._add_label(side, "(off in Settings > Gameplay)", 12, ui.DIM_COLOR)
+		ui._add_label(side, "(off in Settings > Gameplay > Advanced)", 12, ui.DIM_COLOR)
 	for e in list.slice(0, BOND_ROWS):
 		side.add_child(bond_row(e))
 
@@ -1793,6 +1793,8 @@ func result_lines(result, state, won) -> Array:
 		out.append_array(ui.dark_ui().result_lines(result["dark"]))
 	if int(result.get("dark_bonus", 0)) > 0:
 		out.append(["DARK ROAD", "+%d%% XP and rewards" % int(result["dark_bonus"]), ui.dark_ui().VIOLET])
+	if int(result.get("surprise_bonus", 0)) > 0:
+		out.append(["SURPRISE ME", "+%d%% XP for playing what was picked" % int(result["surprise_bonus"]), Color("#ffb3c1")])
 	if int(result.get("stone", 0)) > 0:   # your keep (src/ui/stronghold_screen.gd)
 		out.append(["STONE", "+%d for your stronghold%s" % [int(result["stone"]), ". There is enough to build!" if not Stronghold.ready(ui.profile).is_empty() else ""], Color("#c9d0e0")])
 	for l in Bounties.result_lines(db(), state):   # a monster slain or lost, clues found (src/progression/bounties.gd)

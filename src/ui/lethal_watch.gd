@@ -1,7 +1,8 @@
 extends RefCounted
 # Lethal watch (2026-12-25, Thomas): warns when the enemy's next attack could defeat you, and says so when an attack of
 # yours wins the battle whatever the enemy blocks. No UI: it plays the attack out on a copy of the battle.
-#   threat(game, me) -> {} or {"when": "now" | "next" | "start", "level": "sure" | "block", "damage", "units"}
+#   threat(game, me) -> {} or {"when": "now" | "next" | "start", "level": "sure" | "block", "damage", "units",
+#       "health" (next: what you have left when it attacks), "plan", "without" (a boss's plan, see threat)}
 #       now    the enemy still holds its attack this round;  next  it attacks next round
 #       start  you would fall as the next round begins, before anyone attacks (its powers in play, an empty deck)
 #       sure   not even your best blocks save you;  block  only blocking does
@@ -13,6 +14,7 @@ extends RefCounted
 # enemy holds: it is about the units and powers on the table, and a card from its hand can still change it.
 # What the screen makes of it: lethal_ui.gd.
 const AIPlayer = preload("res://src/ai/ai_player.gd")
+const EnemyPlans = preload("res://src/engine/enemy_plans.gd")
 const CMath = preload("res://src/ai/ai_combat_math.gd")
 const CombatPreview = preload("res://src/ui/combat_preview.gd")
 const BLANK = "base:recruit"   # stands for every card you cannot see
@@ -165,12 +167,25 @@ static func _best_attack(s, p: int, ai) -> Dictionary:
 			break
 	return out
 
+# A boss's announced plan (src/engine/enemy_plans.gd) lands on the way to the next round, so it is counted by itself; the
+# answer then says what stopping it would change: "plan" its name, "without" the level that is left ("" safe).
 static func threat(game, me: int) -> Dictionary:
 	if not readable(game):
 		return {}
+	var s = _fair(game, me)
+	var plan = EnemyPlans.open(s)
+	var out = _threat(s, me)
+	if out.is_empty() or out["when"] == "now" or plan.is_empty() or me != EnemyPlans.HERO:
+		return out
+	var calm = _fair(game, me)
+	calm.players[EnemyPlans.FOE]["plans"]["now"] = {}
+	out["plan"] = str(plan["name"])
+	out["without"] = _threat(calm, me).get("level", "")
+	return out
+
+static func _threat(s, me: int) -> Dictionary:
 	var foe = 1 - me
 	var ai = AIPlayer.new()
-	var s = _fair(game, me)
 	if s.players[foe]["attack_token"]:
 		var now = _said(_best_attack(s, foe, ai), "now", foe)
 		if not now.is_empty():
@@ -186,7 +201,10 @@ static func threat(game, me: int) -> Dictionary:
 		return {"when": "start", "level": "sure", "damage": 0, "units": 0} if s.winner == foe else {}
 	if s.phase != "main" or s.round_num == round_now or not s.players[foe]["attack_token"]:
 		return {}
-	return _said(_best_attack(s, foe, ai), "next", foe)
+	var next = _said(_best_attack(s, foe, ai), "next", foe)
+	if not next.is_empty():
+		next["health"] = int(s.players[me]["nexus"])   # what the way there leaves of it
+	return next
 
 static func _said(best: Dictionary, when: String, p: int) -> Dictionary:
 	if best["level"] == "":

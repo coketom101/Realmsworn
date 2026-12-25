@@ -644,3 +644,16 @@ Ten champions, one rule each. All of it is off until a card or power of theirs t
 - Value `{"stat": "equipped", "of": <target>}`: 1 when that unit carries equipment (a unit that just died: when it did).
 - Condition `event_unit_subtype {subtype}`: the event's unit itself. For `ally_kills` the event card is the unit that was
   killed, so "When a Knight kills an enemy" must ask this one, not `event_card_subtype`.
+
+## Enemy plans (2026-12-25, src/engine/enemy_plans.gd)
+A boss's battle config may carry `plans` (written by src/adventure/plans.gd, frozen with the battle; absent = none):
+`{first, every, vulnerable, slack, list: [{id, name, art, move, answers, percent / least / n, asks}], waves, giant}`.
+- Round `first`, then every `every` rounds, the next plan of the list is announced at the end of Round Start
+  (`players[1].plans.now`) and lands at the start of the next round. A move that would do nothing is passed over.
+- Moves: storm (all your units), strike (one unit), quake (your Nexus, leaves 1), giant, swarm, charge, mend, bind
+  (stun), frost, leak (mana). Numbers are a percent of what stands on the table, with a least.
+- Answers: nexus (damage), kill, board (units you have), cards (played), shield (no Nexus damage this round), mark (the
+  hunted unit has Barrier, or stays out of every fight). The first answer of the plan that is possible is asked.
+- Met: nothing lands, side 0 counts `plans_stopped`, and the enemy Nexus takes `vulnerable` percent more damage until
+  the end of the round the move was meant for. Half met: the move lands at half strength.
+- Fx `{"t": "plan", "how": coming | step | stopped | full | half | gone}`. Public information only.

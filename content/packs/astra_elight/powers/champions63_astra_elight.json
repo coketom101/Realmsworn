@@ -59,7 +59,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_odile",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Last Rites, or your Last Rites in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Last Rites, or your Last Rites in hand costs 2 less. Every 2nd toll, a candle is lit: summon a Candle Bearer.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -77,6 +77,26 @@
               "op": "create",
               "card": "astra_elight:last_rites",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_elight:candle_bearer"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "tolls",
+                "every": 2
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -185,7 +205,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_odile",
-      "text": "Odile carries Odile's Bell Rope (+2|+3, Tough). Your Templars have Hallowed.",
+      "text": "Odile carries Odile's Bell Rope (+2|+3, Tough). Your Templars have Hallowed. Round Start: Your Hallowed allies get +2|+0 Everywhere.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -201,6 +221,20 @@
             {
               "type": "event_card_subtype",
               "subtype": "templar"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent",
+              "with_keyword": "hallowed",
+              "everywhere": true
             }
           ]
         }
@@ -303,7 +337,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_benedikt",
-      "text": "Game Start: Gain 1 mana gem and create a Lightforged Mace in hand. Round Start: The abbey prays: your equipped allies heal 3.",
+      "text": "Game Start: Gain 1 mana gem and create a Lightforged Mace in hand. Round Start: The abbey prays: your equipped allies heal 3. A novice answers the bell: summon a Forge Novice.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -325,6 +359,15 @@
               "op": "heal",
               "target": "all_equipped_allies",
               "amount": 3
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_elight:forge_novice"
             }
           ]
         }
@@ -475,7 +518,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_benedikt",
-      "text": "Round Start: Grant your equipped allies +2|+2 and Barrier this round.",
+      "text": "Round Start: Grant your equipped allies +2|+2 and Barrier this round. When an equipped ally attacks, the saints strike first: deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -492,6 +535,34 @@
               "target": "all_equipped_allies",
               "keyword": "barrier",
               "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "equipped_allies"
+              },
+              "op": ">=",
+              "right": 1
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

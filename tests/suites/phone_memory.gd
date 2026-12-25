@@ -35,7 +35,7 @@ func test_settings_display_tab_has_the_choice():
 	var had = FileAccess.file_exists(GraphicsEngine.PATH)
 	check(not had, "no graphics file left over in the test user folder")
 	ui.menus.show_settings()
-	ui.menus.settings_screen.set_tab("display")
+	ui.menus.settings_screen.open_advanced("display")
 	var light = _newest(ui, "GraphicsEngine_opengl")
 	var standard = _newest(ui, "GraphicsEngine_auto")
 	check(light is Button and standard is Button, "Display shows Standard and Light")

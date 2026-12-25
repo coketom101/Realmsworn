@@ -20,9 +20,12 @@ const MapHunter = preload("res://src/adventure/map_hunter.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
 const Oaths = preload("res://src/adventure/oaths.gd")
 const Heroics = preload("res://src/engine/heroics.gd")
+const BossGuard = preload("res://src/engine/boss_guard.gd")
+const Spotlight = preload("res://src/adventure/spotlight.gd")
 const RunPressure = preload("res://src/adventure/run_pressure.gd")
 const StatIcon = preload("res://src/ui/stat_icon.gd")
 const BattlefieldView = preload("res://src/ui/battlefield_view.gd")
+const Plans = preload("res://src/adventure/plans.gd")
 const MissionUI = preload("res://src/ui/mission_ui.gd")
 const MonsterUI = preload("res://src/ui/monster_ui.gd")
 
@@ -323,7 +326,7 @@ static func stop_preview(screens, n, can_go) -> Control:
 		tinted_line(inside, "StopEcho", Echoes.brief(screens.db(), n["echo"]), Echoes.COLOR, 15)
 	# the stakes at a glance (UI pass 55, from the engagement thread: a route choice must read before you pick it):
 	# how hard this fight is against a plain one, and what a win pays
-	var st = stakes(screens.run(), n, screens.ui.heroics_on()).filter(func(x): return x[1] != "BOSS FIGHT")   # (its name says so)
+	var st = stakes(screens.run(), n, screens.ui.heroics_on(), screens.ui.plans_on()).filter(func(x): return x[1] != "BOSS FIGHT")   # (its name says so)
 	var spoils = RelicForge.words(RelicForge.drop_of(screens.run(), n))   # what a boss leaves for the Relic Forge
 	if spoils != "":
 		st.append(["stone", spoils, PAYS])
@@ -393,6 +396,9 @@ static func stop_preview(screens, n, can_go) -> Control:
 	var ground = screens.run().battlefield_for(n) if screens.run() != null and previews(n) else ""
 	if ground != "":
 		inside.add_child(BattlefieldView.section(ground))
+	# Chains (src/engine/heroics.gd): named here only on a road that brings its extras one at a time.
+	if screens.run() != null and previews(n) and screens.ui.heroics_on() and Spotlight.on(screens.run()) and Spotlight.chains(screens.run(), n):
+		inside.add_child(chains_section())
 	# Wild monsters (src/engine/monster.gd): who joins this fight, and the power its last hit pays.
 	var monster = screens.run().monster_for(n) if screens.run() != null and previews(n) else ""
 	if monster != "":
@@ -563,6 +569,21 @@ static func mission_section(m) -> Control:
 	box.add_child(words)
 	return box
 
+# What the chains of this battle pay (src/adventure/spotlight.gd says which battles have them).
+static func chains_section() -> Control:
+	var box = VBoxContainer.new()
+	box.name = "ChainsSection"
+	box.add_theme_constant_override("separation", 5)
+	var cap = Label.new()
+	cap.text = "CHAINS: PLAY SEVERAL CARDS A ROUND"
+	UITheme.caption(cap)
+	cap.add_theme_color_override("font_color", UITheme.GOLD_BRIGHT)
+	box.add_child(cap)
+	for step in Heroics.chains():
+		tinted_line(box, "Chain%d" % int(step["at"]), "Card %d of a round: %s" % [int(step["at"]), str(step["text"])], UITheme.TEXT, 14)
+	tinted_line(box, "ChainsBoth", "The enemy chains cards too.", UITheme.DIM, 14)
+	return box
+
 # ---------- battle trials ----------
 
 # The trial a battle stop offers, for the preview: {id, name, text, kind "trial", art_file, gold, taken}; {} when none.
@@ -690,7 +711,11 @@ static func deck_line(brief) -> String:
 # and an Oath when one may be sworn after it. Pure (tests/suites/ui_pass_55.gd).
 const RISK = Color("#e88a6a")
 const PAYS = Color("#9fd89a")
-static func stakes(run, n, heroic = false) -> Array:
+# How long the guard of a boss stop is: shorter where your cards don't chain (src/adventure/spotlight.gd).
+static func guard_pips(run, n) -> int:
+	return int(BossGuard.config(Heroics.data()["guard"], n.get("next", []).is_empty(), run == null or Spotlight.chains(run, n)).get("pips", 0))
+
+static func stakes(run, n, heroic = false, planning = false) -> Array:
 	var out = NightUI.stakes(run, n)
 	var t = str(n.get("type", ""))
 	for h in HeistUI.stakes(run, n):   # a heist: what it does to the alarm, and what you may lift there
@@ -703,7 +728,9 @@ static func stakes(run, n, heroic = false) -> Array:
 		var parts = Giants.of_enemy(n.get("enemy")).get("parts", []).size()
 		out.append(["sword", "BOSS FIGHT" if parts == 0 else "GIANT: %d PARTS TO BREAK" % parts, RISK])
 		if heroic:   # its guard bar (src/engine/boss_guard.gd)
-			out.append(["shield", "GUARD %d: BREAK IT" % int(Heroics.data()["guard"]["boss" if n.get("next", []).is_empty() else "midboss"]), RISK])
+			out.append(["shield", "GUARD %d: BREAK IT" % guard_pips(run, n), RISK])
+		if planning and run != null and not Plans.for_stop(run, n).is_empty():   # its big moves (src/adventure/plans.gd)
+			out.append(["bell", "PLANS: STOP ITS BIG MOVES", RISK])
 		if run != null and run.is_scouted(n):
 			out.append(["heart", "SCOUTED: %d%% LESS HEALTH" % run.SCOUT_PERCENT, PAYS])
 	var r = n.get("reward", {})

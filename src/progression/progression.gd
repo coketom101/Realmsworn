@@ -5,6 +5,7 @@ extends "res://src/progression/progression_rewards.gd"
 # start bonuses, relics, treasures, signature slot, builds) <- this file (set-up, adventure results, reward slots,
 # the champion test bench). A lower layer never calls a function of a higher one.
 const Heist = preload("res://src/adventure/heist.gd")
+const Surprise = preload("res://src/progression/surprise.gd")
 
 # ---------- adventure results ----------
 # Applies a finished run to the profile: XP, relics found, records. Returns {xp, levels}.
@@ -44,6 +45,10 @@ func apply_run(run_state):
 		result["xp"] = int(round(result["xp"] * (100 + taught) / 100.0))
 	if run_state.get("girlfriend", false):   # Girlfriend mode doubles champion XP (src/progression/girlfriend_mode.gd)
 		result["xp"] *= GirlfriendMode.XP_MULT
+	var luck = Surprise.xp_percent(run_state)   # "Surprise me" (src/progression/surprise.gd)
+	if luck > 0:
+		result["xp"] = int(round(result["xp"] * (100 + luck) / 100.0))
+		result["surprise_bonus"] = luck
 	if bonus > dark_pay:
 		result["curse_bonus"] = bonus - dark_pay
 	if dark_pay > 0:

@@ -523,7 +523,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_pike",
-      "text": "Game Start: Add 2 Spare Parts. When you summon a Patchwork Horror, grant it +4|+4.",
+      "text": "Game Start: Add 2 Spare Parts. When you summon a Patchwork Horror, grant it +4|+4. Round Start: Help is cheap on this street: summon a Lab Assistant.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -550,6 +550,15 @@
             {
               "type": "event_card_is",
               "card": "beyond:patchwork_horror"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:lab_assistant"
             }
           ]
         }
@@ -690,7 +699,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_pike",
-      "text": "Round Start: With 4 or more Spare Parts, spend 4 to summon a Patchwork Horror. Your Patchwork Horrors have Overwhelm. With fewer, collect: gain 2 Spare Parts.",
+      "text": "Round Start: With 4 or more Spare Parts, spend 4 to summon a Patchwork Horror. Your Patchwork Horrors have Overwhelm. With fewer, collect: gain 2 Spare Parts. Round End: The storm breaks: your Constructs get +2|+2 Everywhere.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -747,6 +756,20 @@
               },
               "op": "<",
               "right": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent",
+              "with_subtype": "construct",
+              "everywhere": true
             }
           ]
         }

@@ -5,7 +5,10 @@ extends RefCounted
 #   escort  the enemy's strikes meet the caravan first: it is what gets attacked and what blocks protect.
 #   ritual  every enemy unit is also a candle: worth more to kill, worth more to keep.
 #   gate    every hit on the enemy Nexus is a plank, however small: attack wide, and block even small attackers.
+# A boss's plan (src/engine/enemy_plans.gd) is read the same way: what stopping it is worth, and a Vulnerable Nexus is
+# that much thinner.
 const Mission = preload("res://src/engine/mission.gd")
+const EnemyPlans = preload("res://src/engine/enemy_plans.gd")
 const WAGON_HEALTH = 0.35   # a point of the caravan's health
 const WAGON_LEAD = 2.0      # ending the round with more units
 
@@ -15,12 +18,18 @@ static func _far(x: float) -> float:
 
 # What stands between a side's attackers and the end of the battle: the caravan while it shields, else the Nexus.
 static func wall(c, side: int) -> int:
-	return int(c.mission["hp"]) if Mission.shields(c, side) else int(c.players[side]["nexus"])
+	if Mission.shields(c, side):
+		return int(c.mission["hp"])
+	var nexus = int(c.players[side]["nexus"])
+	if side == EnemyPlans.FOE and EnemyPlans.vulnerable(c):
+		nexus = ceili(nexus * 100.0 / (100 + int(c.players[side]["plans"].get("vulnerable", 0))))
+	return nexus
 
 # The mission's part of a position, from side p's view.
 static func position(c, p: int) -> float:
 	if not Mission.open(c):
-		return 0.0
+		var plan = _plan_position(c)
+		return plan if p == EnemyPlans.HERO else -plan
 	var v = _far(Mission.progress(c))
 	if c.mission["kind"] == "escort":
 		v += WAGON_HEALTH * int(c.mission["hp"])
@@ -35,12 +44,16 @@ static func _step(c, n: int) -> float:
 
 # What the death of a unit of side `owner` is worth on top of the unit itself.
 static func candle(c, owner: int) -> float:
-	return _step(c, 1) if owner == Mission.FOE and Mission.open(c, "ritual") else 0.0
+	if owner != Mission.FOE:
+		return 0.0
+	return _step(c, 1) if Mission.open(c, "ritual") else _plan_step(c, "kill", 1)
 
 # What a hit of `damage` on side `side`'s Nexus is worth on top of the damage.
 static func planks(c, side: int, damage: int) -> float:
-	if side != Mission.FOE or damage <= 0 or not Mission.open(c, "gate"):
+	if side != Mission.FOE or damage <= 0:
 		return 0.0
+	if not Mission.open(c, "gate"):
+		return _plan_step(c, "nexus", damage)
 	return _step(c, 2 if damage >= int(c.mission["big"]) else 1)
 
 # The weights of side p's personality, bent by the mission.
@@ -68,3 +81,62 @@ static func bend(c, p: int, w: Dictionary) -> Dictionary:
 static func _times(w: Dictionary, by: Dictionary):
 	for k in by:
 		w[k] = float(w[k]) * by[k]
+
+# ---------- a boss's plan ----------
+const PAYOFF = 4.0       # the boss Vulnerable for a round
+const MOST = 22.0
+
+# What the coming move would cost side 0 if it lands in full, with the payoff for stopping it.
+static func _plan_worth(c, now: Dictionary) -> float:
+	var n = float(now["n"])
+	var mine = c.players[EnemyPlans.HERO]["board"]
+	var v = 0.0
+	match str(now["move"]):
+		"storm":
+			for u in mine:
+				v += 0.6 * min(n, c.health_of(u)) + (0.4 * c.power_of(u) if n >= c.health_of(u) else 0.0)
+		"strike":
+			var u = c.find_unit(now["uid"])
+			v = 0.0 if u == null else 0.6 * (c.power_of(u) + c.health_of(u)) + (4.0 if c.is_champion(u) else 0.0)
+		"quake":
+			v = 0.5 * n
+		"giant":
+			v = 0.6 * (n + float(now["m"]))
+		"swarm":
+			v = 4.0 * n
+		"charge":
+			v = 1.5 * n * c.players[EnemyPlans.FOE]["board"].size()
+		"mend":
+			v = 0.3 * n
+		"bind":
+			v = 4.0 * n
+		"frost":
+			v = 1.5 * mine.size()
+		"leak":
+			v = 1.5 * n
+	return min(MOST, v + PAYOFF)
+
+# How much of that the answer has bought so far.
+static func _plan_position(c) -> float:
+	var now = EnemyPlans.coming(c)
+	if now.is_empty():
+		return PAYOFF if EnemyPlans.vulnerable(c) else 0.0
+	var share = 0.0
+	if now["state"] == "stopped":
+		share = 1.0
+	elif now["answer"] == "mark":
+		share = 0.0 if now["fought"] else 0.7
+	elif now["answer"] == "shield":
+		share = 0.7 if EnemyPlans.lost(c, now) == 0 else 0.35 if EnemyPlans.is_half(c, now) else 0.0
+	else:
+		share = 0.5 * float(now["got"]) / float(now["need"])
+	return share * _plan_worth(c, now)
+
+# What `n` more steps of the answer are worth.
+static func _plan_step(c, answer: String, n: int) -> float:
+	var now = EnemyPlans.open(c)
+	if now.get("answer", "") != answer:
+		return 0.0
+	var need = float(now["need"])
+	var got = float(now["got"])
+	return _plan_worth(c, now) * (1.0 - 0.5 * got / need if got + n >= need else 0.5 * n / need)

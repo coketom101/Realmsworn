@@ -21,8 +21,8 @@ static func words(game, side: int) -> String:
 	for s in game.players[1 - side].get("chains", []):
 		if int(s.get("guard", 0)) > 0:
 			steps.append("chain of %d: %d" % [int(s["at"]), int(s["guard"])])
-	return "Guard %d of %d. Wear it down to break the boss: it loses its turn for the rest of the round and you may attack again.\n%s, a hit of %d or more on its Nexus: 1, your Ultimate: %d" % [
-		int(g["left"]), int(g["max"]), ", ".join(PackedStringArray(steps)).capitalize() if not steps.is_empty() else "Chains",
+	return "Guard %d of %d. Wear it down to break the boss: it loses its turn for the rest of the round and you may attack again.\n%sit of %d or more on its Nexus: 1, your Ultimate: %d" % [
+		int(g["left"]), int(g["max"]), (", ".join(PackedStringArray(steps)).capitalize() + ", a h") if not steps.is_empty() else "A h",
 		int(g["hit"]), int(g["ultimate"]) + int(game.players[1 - side].get("ult", {}).get("guard", 0))]
 
 class Bar extends Control:

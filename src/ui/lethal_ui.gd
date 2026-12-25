@@ -159,16 +159,25 @@ static func title(t: Dictionary) -> String:
 
 func words(t: Dictionary) -> String:
 	if t["when"] == "start":
-		return "You will be defeated as the next round begins, unless something changes: an empty deck, or a power or unit on the table, finishes you.\n\nCards you can't see are not counted."
-	var health = int(ui.game.players[ui.ME]["nexus"])
+		return "You will be defeated as the next round begins, unless something changes: an empty deck, or a power or unit on the table, finishes you." + _plan_words(t) + "\n\nCards you can't see are not counted."
+	var now = int(ui.game.players[ui.ME]["nexus"])
+	var health = int(t.get("health", now))
+	var have = "you have %d health" % now if health == now else "you will have %d of your %d health" % [health, now]
 	var text = "The enemy can defeat you %s.\n" % ("this round" if t["when"] == "now" else "next round")
 	var who = "Its unit on the table" if int(t["units"]) == 1 else "Its %d units on the table" % int(t["units"])
 	if int(t["damage"]) >= health:
-		text += "%s can hit for %d and you have %d health. " % [who, int(t["damage"]), health]
+		text += "%s can hit for %d and %s. " % [who, int(t["damage"]), have]
 	else:
 		text += "%s and what they set off are enough to finish you. " % who
 	text += "Blocking alone won't save you: add blockers, heal, or take some of them out." if t["level"] == "sure" else "Blocking can still save you: keep your blockers alive."
-	return text + "\n\nOnly the table is counted, not the cards in its hand."
+	return text + _plan_words(t) + "\n\nOnly the table is counted, not the cards in its hand."
+
+# What a boss's announced plan has to do with it.
+func _plan_words(t: Dictionary) -> String:
+	if not t.has("plan"):
+		return ""
+	var left = {"": "you are safe from this", "block": "blocking can save you"}.get(t["without"], "") if t["without"] != t["level"] else ""
+	return "\n\nIts plan %s is counted. %s" % [t["plan"], "Stopping it alone won't be enough." if left == "" else "Stop it and %s." % left]
 
 func _ribbons():
 	var t = threat()
@@ -227,7 +236,5 @@ func _ribbon(side: int, id: String, text: String, why: String, ink: Color, groun
 		if c is UltimateUI.Meter and c.position.y < b.offset_top + RIBBON_H:
 			b.offset_right = c.position.x - hero.custom_minimum_size.x - 3.0
 	if side == ui.FOE and b.offset_top > HeroPanel.PLATE_H + 6.0 and hero.custom_minimum_size.y < LOW_HERO:
-		b.anchor_top = 1.0
-		b.anchor_bottom = 1.0
-		b.offset_top = 19.0   # no room over the gem on an upright phone: under the panel, and under its LETHAL
+		b.offset_top = 1.0   # no room over the gem on an upright phone, and a boss's plan stands under the panel: on its name
 	b.offset_bottom = b.offset_top + RIBBON_H

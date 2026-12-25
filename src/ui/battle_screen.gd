@@ -76,6 +76,7 @@ const HeroPanel = preload("res://src/ui/hero_panel.gd")
 const UltimateUI = preload("res://src/ui/ultimate_ui.gd")
 const GuardUI = preload("res://src/ui/guard_ui.gd")
 const MissionUI = preload("res://src/ui/mission_ui.gd")
+const PlanUI = preload("res://src/ui/plan_ui.gd")
 const SmallLandsUI = preload("res://src/ui/small_lands_ui.gd")
 const LastStandUI = preload("res://src/ui/last_stand_ui.gd")
 const BountyUI = preload("res://src/ui/bounty_ui.gd")
@@ -1409,6 +1410,7 @@ func _refresh():
 	ui.guard_widgets = [null, null]
 	ui.giant_widgets = {}
 	ui.mission_widget = null
+	ui.plan_widget = null
 	ui.monster_widget = null
 	ui.ult_widgets = [null, null]
 	ui.hand_widgets = []
@@ -1608,6 +1610,8 @@ func _build_upright(layout):
 	layout.add_child(room)
 	if not ui.game.mission.is_empty():
 		_mission_strip(room, 0)
+	elif PlanUI.showing(ui.game):
+		_plan_strip(room, 0)
 	var table = VBoxContainer.new()
 	table.name = "UprightTable"
 	table.add_theme_constant_override("separation", ui.TABLE_SEP)
@@ -1788,6 +1792,8 @@ func _top_bar(box):
 	_merge_rules(rest)
 	if not ui.game.mission.is_empty() and not Main.UITheme.upright:
 		_mission_strip(bar, menu_row.get_index() + 1)
+	elif PlanUI.showing(ui.game) and not Main.UITheme.upright:
+		_plan_strip(bar, menu_row.get_index() + 1)
 	_fold_info_chips(bar, rest_box, rest)
 
 # Rules that hold for this whole battle (clean-up 2026-12-23): two or more of them stand in one pill, "BATTLE RULES 3",
@@ -1864,14 +1870,26 @@ class Gems extends Control:
 # The battle's mission (src/ui/mission_ui.gd): in the top bar beside the menu buttons, as wide as the chips leave it, or
 # upright across the free band over the enemy's hand.
 func _mission_strip(parent, place: int):
+	ui.mission_widget = _bar_strip(parent, place, MissionUI.make(ui.game, Main.UITheme.upright), MissionUI, MissionUI.words(ui.game))
+
+# A boss's plan (src/ui/plan_ui.gd) in the same place: no boss has a mission. What its powers do anyway (the intent
+# chip, away while a plan is coming) is told with it.
+func _plan_strip(parent, place: int):
+	var text = PlanUI.words(ui.game)
+	if ui.ai_enabled and not PlanUI.EnemyPlans.coming(ui.game).is_empty():
+		var s = Main.EnemyIntent.summary(ui.game, ui.FOE)
+		if not s.is_empty():
+			text += "\n\nIts powers\n" + Main.EnemyIntent.describe(s)
+	ui.plan_widget = _bar_strip(parent, place, PlanUI.make(ui.game, Main.UITheme.upright), PlanUI, text)
+
+func _bar_strip(parent, place: int, strip, kind, text: String) -> Control:
 	var upright = Main.UITheme.upright
-	var strip = MissionUI.make(ui.game, upright)
 	parent.add_child(strip)
 	parent.move_child(strip, place)
 	if upright:
 		strip.set_anchors_and_offsets_preset(Control.PRESET_HCENTER_WIDE)
-		strip.offset_top = -MissionUI.TALL / 2.0
-		strip.offset_bottom = MissionUI.TALL / 2.0
+		strip.offset_top = -kind.TALL / 2.0
+		strip.offset_bottom = kind.TALL / 2.0
 	else:
 		var need = 8.0
 		for c in parent.get_children():
@@ -1880,14 +1898,13 @@ func _mission_strip(parent, place: int):
 		for c in parent.get_node("BarRest").get_child(0).get_children():
 			if c is Button:
 				need += c.get_combined_minimum_size().x + 8.0
-		strip.custom_minimum_size = Vector2(clampf(ui._content_w() - need - 8.0, MissionUI.BAR_LEAST, MissionUI.BAR.x), MissionUI.BAR.y)
+		strip.custom_minimum_size = Vector2(clampf(ui._content_w() - need - 8.0, kind.BAR_LEAST, kind.BAR.x), kind.BAR.y)
 		strip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	var text = MissionUI.words(ui.game)
 	strip.tooltip_text = text
 	strip.mouse_entered.connect(ui._on_inspect.bind(text))
 	strip.set_meta("tap_tip", true)
 	strip.gui_input.connect(func(e): if e is InputEventMouseButton and e.pressed: ui._on_inspect(text))
-	ui.mission_widget = strip
+	return strip
 
 # UI pass 19: on a narrow bar (an upright phone) the info chips ran past the clipped box and showed cut off ("ENEMY"
 # of "ENEMY EFFECT: ..."). When they don't fit, several fold into "BATTLE INFO", and when that is still too wide the
@@ -2141,7 +2158,7 @@ func _edgeplay_matters() -> bool:
 # Enemy intent (src/ui/enemy_intent.gd): what the enemy's powers do at this Round End, at the next Round Start and
 # when its Nexus falls to half, as an amber chip in the top bar; hover or tap lists them all.
 func _intent_chip(bar) -> Variant:
-	if ui.game == null or ui.watching or not ui.ai_enabled:
+	if ui.game == null or ui.watching or not ui.ai_enabled or not PlanUI.EnemyPlans.coming(ui.game).is_empty():
 		return null
 	var s = Main.EnemyIntent.summary(ui.game, ui.FOE)
 	if s.is_empty():
@@ -2627,7 +2644,7 @@ func _plan_fx(old_rects, stale = null):
 	var more = {"hand": ui.hand_widgets.duplicate(), "mana": ui.mana_widgets.duplicate(), "token": ui.token_widgets.duplicate(), "deck_nodes": ui.deck_piles.duplicate(),
 		"sfx": ui.sfx, "keyword": _fx_keyword, "banner": ui.result_banner, "flawless_reward": _flawless_text(),
 		"lands": lands, "land_rects": ui._land_rects.duplicate(), "mulligan_out": ui._mulligan_out.duplicate(), "mulligan_keep": ui._mulligan_keep.duplicate(), "foe_hand_node": ui.enemy_hand_strip,
-		"ult": ui.ult_widgets.duplicate(), "heroes": ui.hero_widgets.duplicate(), "worn": range(2).map(func(s): return Main.BattleFx.Portraits.wear_of(ui.fx_before.get("nexus", [0, 0])[s], ui.game.players[s].get("max_nexus", 1))), "guards": ui.guard_widgets.duplicate(), "ground": ui.ground_view, "giants": [{}, {}] if ui.ME != 0 or ui.giant_widgets.is_empty() else [{}, ui.giant_widgets.duplicate()], "monster": ui.monster_widget, "monster_region": _region_of_card(str(ui.game.monster.get("card", ""))), "mission": ui.mission_widget, "mission_words": ui.game.mission, "ult_faces": [hero_art(ui.ME), hero_art(ui.FOE)], "leads": [ui.db.champion_root(hero_face(ui.ME)), ui.db.champion_root(hero_face(ui.FOE))], "table": ui.table_node, "redraw_sounds": ui.redraw_sounds.duplicate(), "stack": ui.stack_view, "new_lands": new_lands}
+		"ult": ui.ult_widgets.duplicate(), "heroes": ui.hero_widgets.duplicate(), "worn": range(2).map(func(s): return Main.BattleFx.Portraits.wear_of(ui.fx_before.get("nexus", [0, 0])[s], ui.game.players[s].get("max_nexus", 1))), "guards": ui.guard_widgets.duplicate(), "ground": ui.ground_view, "giants": [{}, {}] if ui.ME != 0 or ui.giant_widgets.is_empty() else [{}, ui.giant_widgets.duplicate()], "monster": ui.monster_widget, "monster_region": _region_of_card(str(ui.game.monster.get("card", ""))), "mission": ui.mission_widget, "plan": ui.plan_widget, "mission_words": ui.game.mission, "ult_faces": [hero_art(ui.ME), hero_art(ui.FOE)], "leads": [ui.db.champion_root(hero_face(ui.ME)), ui.db.champion_root(hero_face(ui.FOE))], "table": ui.table_node, "redraw_sounds": ui.redraw_sounds.duplicate(), "stack": ui.stack_view, "new_lands": new_lands}
 	if not new_lands.is_empty():
 		var land_end = Main.BattleFx.landmarks_end(ui.last_fx_plan, new_lands)
 		ui.fx_end_ms = max(ui.fx_end_ms, Time.get_ticks_msec() + int(land_end / clamp(Main.BattleFx.speed, 0.25, 8.0) * 1000.0))

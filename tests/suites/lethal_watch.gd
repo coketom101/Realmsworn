@@ -66,6 +66,31 @@ func test_the_round_between_is_counted():
 	check(LethalWatch.threat(g, 0).get("when") == "start", "an empty deck defeats you as the round begins")
 	completed = true
 
+func test_a_bosss_plan_is_counted_and_named():
+	var Plans = load("res://src/adventure/plans.gd")
+	var EnemyPlans = load("res://src/engine/enemy_plans.gd")
+	var g = _game(30)
+	g.rules = g.RULES
+	g.players[0]["attack_token"] = true
+	_unit(g, 0, 1)   # somebody to answer the plan with, too weak to block
+	_unit(g, 1, 12, 5, ["fearsome"])
+	EnemyPlans.setup(g.players[1], {"plans": Plans.setup_of([Plans.plan("siege_ram")], 3)})
+	g.players[1]["plans"]["due"] = g.round_num
+	EnemyPlans.announce(g)
+	var now = EnemyPlans.coming(g)
+	check(not now.is_empty(), "the plan is announced")
+	g.players[0]["nexus"] = 12 + int(now["n"])   # the attack alone leaves you standing
+	var t = LethalWatch.threat(g, 0)
+	check(t.get("level") == "sure" and t.get("health") == 12, "the plan first, then the attack: lethal")
+	check(t.get("plan") == now["name"] and t.get("without") == "", "it names the plan and says that stopping it saves you")
+	g.players[0]["nexus"] = 10
+	t = LethalWatch.threat(g, 0)
+	check(t.get("without") == "sure", "with 10 health the attack alone is enough")
+	g.players[0]["nexus"] = 12 + int(now["n"])
+	EnemyPlans._stop(g)
+	check(LethalWatch.threat(g, 0).is_empty(), "stopped, it is no danger any more")
+	completed = true
+
 func test_challengers_pull_your_blockers():
 	var g = _game(10)
 	_unit(g, 1, 12)

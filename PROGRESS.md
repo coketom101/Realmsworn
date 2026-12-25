@@ -6150,6 +6150,14 @@ Every screen (238 set-ups) was photographed on PC, phone sideways and phone upri
 - MenuFx.pop asked a freed control what it is; GoldPour.pour and MenuFx.page_turns asked a page that was gone for its tree between two frames. Keep the tree in a variable before the first `await`, and check is_instance_valid before `is`.
 - The Codex index is built on a worker thread. A battle started meanwhile adds derived cards to db.cards, and walking that table on the other thread ended the whole game. Anything that reads the card database on a thread takes `db.snapshot()` first.
 
+## One extra a battle (2026-12-25, Thomas agreed to "bring them into an adventure one at a time")
+- Chains (Momentum), Portents, living battlefields, missions, wild monsters and talking champions could all meet in one battle. Now a battle has at most one of them.
+- The battle columns of a road are cut into stretches of two or more: the first is plain (champions and bosses talk, nothing else), then Chains, Portents and living ground take a stretch each, in an order the run's seed shuffles. Short roads fit fewer of them, long ones all. Inside its stretch a Portent or a ground is in every battle that has room for it, so a player gets to know it; elsewhere there is none.
+- Missions (as often as before), wild monsters and golden foes can still take over single battles after the first stretch, and are alone there. Bosses, giants, grudge foes, Echoes, the rival and the Hunter have no extra beside their own rules; only they and the plain battles have speech bubbles.
+- A boss's guard is thinner where nobody chains (5 plays for a boss, 4 for a mid-boss, instead of 8 and 6), because Chains were what broke it quickly.
+- The stop preview says when a battle has Chains and what they pay. Ultimates, the last stand, trials, stop effects and day and night are unchanged. No feature is gone and there is no new setting; runs saved before this keep what they had.
+- Rules src/adventure/spotlight.gd (state["spotlight"], main.spotlight_on()); tests tests/suites/spotlight.gd; shots chains_preview, chains_battle; sims `spotlight`, and `no_<feature>` leaves a feature out of `live`. Win rates: docs/balance/one_extra_a_battle_2026-12-25.md.
+
 ## Written banter and boss taunts (2026-12-24, Thomas: "Can you try written one first")
 - Champions talk to each other. When a champion is played and another stands on the table, friends hail each other and enemies challenge: 238 exchanges between 226 pairs who know each other, and five lines for each of the 297 champions for everyone else. A line or a pair's words are heard once an adventure; after that the champion's own play line comes as before.
 - Your champion answers a boss when the battle opens. The boss that ends the road gets its challenge; a boss that is a champion yours knows shares words with it instead.
@@ -6205,6 +6213,39 @@ Thomas said yes to "a rival, a hunter, a grudge foe and an Echo can all turn up;
 - Monthly quests for rivals and Hunters ask for two instead of four and three, because each comes less often.
 - Tests: tests/suites/road_extras.gd.
 
+## Favourites and "Surprise me" (2026-12-25)
+Thomas said yes to four small extras; these are two of them.
+- Favourite champions: a heart on every portrait of the champion list (on PC it shows while the mouse is over the portrait) and on the champion's page. Favourites stand first in every list a champion is chosen from: the champion list (with headings of their own), the champion choice of adventures and modes, duo partners and the arrows from champion to champion. Search, filters and sorting work as before inside both parts. They travel with an exported save.
+- "Surprise me": a button beside PLAY on the home and in the world map's title bar (not upright, where the title needs the room). Three cards turn over: a champion you own, one of its three star sets and an adventure that suits its stars (Nightmares only with six stars and level 30). PICK AGAIN is free; SET OUT starts it with 50 extra gold and 25% more champion XP at the end, won or lost. The star set counts for that run only.
+- It shows once a first adventure has been started and there are at least three champions and three roads to pick from, and not while an adventure is going.
+- Rules src/progression/favourites.gd and surprise.gd (no UI), the heart src/ui/fav_heart.gd, the panel src/ui/surprise_panel.gd, main.start_surprise; the bonus is the reward profile's `surprise` {gold, xp_percent}. Tests: tests/suites/favourites_surprise.gd; screenshot scenarios favourites, surprise, surprise_home, surprise_map.
+
+## Short settings pages (2026-12-25, Thomas)
+- Settings > Gameplay, Power, Display and Controls show their everyday settings; the rest waits under an ADVANCED bar at the end of the page (`SettingsScreen._advanced`), which says what is in it and how many of those settings you changed. It stays open until you close it or the game. Nothing was removed and no key changed, so every saved value counts as before.
+- `SettingsModel.EVERYDAY` names what stays in sight; any other key of `TAB_KEYS` is an advanced one. Controls splits by device: a phone sees touch options first, a mouse-only PC the keyboard. Sound, Accessibility, Updates and Saves were short already and show everything.
+- The season tile on the world map opens Gameplay with ADVANCED open (`open_advanced`). Restore defaults still puts the whole page back, hidden settings too.
+- Fixed on the way: the chosen power preset was gold letters on solid gold.
+- Tests tests/suites/settings_advanced.gd (every setting has exactly one row); shots `tools/scroll_check.gd ... settings_<tab>_advanced`.
+
+## Help for the weakest champions (2026-12-25)
+Thomas agreed to "help for the weakest champions": the ones whose own star set rated lowest get stronger, nobody gets weaker.
+- The 30 champions rated D (own star set below 4.0; Ulla, Durga and Garrow at the bottom) have more to one to three of their stars: tools/star_dynamic/lifts.py, applied last by star_rewrite.py. Pure additions, each in the champion's own words and with its own kind of unit.
+- Why they lost: an empty or outnumbered board by Round 2 to 6, while their stars made units bigger that were not there. Most lifts bring one of the champion's own units each round or whenever its mechanic works.
+- Four drew their own deck empty while winning (Madame Zell in every run she lost, Quenna in nearly every one, the Unburdened and Livia): their decks refill when they run low. Zell's Fortune "The Empty Chair" chained and burned her deck while her hand was full; it draws only when there is room now.
+- Ratings are marked on a kept scale (tools/champion_ratings_scale.json, the roster as measured on 24 December), so a champion that gets better climbs and nobody else moves. Before, somebody always had to be last. `build <files> rescale` marks everybody afresh after a balance change of the whole game.
+- The letters in the game are still those of 24 December: everybody is rated again once the battle changes of 25 December are merged.
+- Tests: tests/suites/weak_champion_lifts.gd, tests/test_star_dynamic.py, tests/test_champion_ratings.py. Report docs/balance/weakest_champions_2026-12-25.md.
+
+## Enemy plans (2026-12-25)
+Thomas: "How would enemy plans work", then "Ok" to the description.
+- Every few rounds a boss or mid-boss announces a big move that lands next round. A strip beside its portrait shows the picture, "NEXT ROUND: FIRESTORM", what it does, what stops it and how far you are; a tap tells the whole plan. A unit it hunts is marked on the table.
+- Stop it and nothing happens, and the boss is Vulnerable: its Nexus takes 50% more damage until the end of the next round. Get half way and the move lands at half strength. A move never takes your last point of Nexus health.
+- 40 plans (three for each of ten groups of regions, ten for any boss; tools/enemy_plans.py), ten moves and six answers, stronger and harder to stop on harder roads. Every boss uses three, two of them from its region, dealt from the run's seed. Pictures are powers' pictures the game already had.
+- One thing at a time: a boss with a Portent, living ground or a wild monster, a giant, an Echo, the rival and the Hunter have no plans. The chip about the enemy's next power steps aside while a plan is coming and is told with it.
+- The computer player reads plans too, so the bots answer them. Setting Enemy plans (Gameplay), opens after 2 wins, an explanation card, two achievements and a weekly quest, a scene in the run's story.
+- Balance, with and without plans (bots, every ninth champion, 26 to 34 runs a road): Power Fantasy 1-, 2- and 5-star roads and Nightmare 8 unchanged, 3-star 88 -> 85%; Balanced 88 -> 91%, 85 -> 88%, Nightmare 8 85 -> 82%, hardest Nightmare 65 -> 59%. Each change is one run or two, both ways, so bosses get no extra Nexus (Plans.ANSWER 0). The bots stop about 55% of the plans; a person who stops more has it easier.
+- Rules src/engine/enemy_plans.gd, who has them src/adventure/plans.gd, look src/ui/plan_ui.gd. Tests tests/suites/enemy_plans.gd, tests/test_enemy_plans.py; screenshot scenarios boss_plan, boss_plan_half, boss_plan_mark, boss_plan_stopped; `plan` in tools/battle_fit_check.gd.
+
 ## Lethal and winning-attack warnings (2026-12-25)
 Thomas: yes to "clear warnings: show when the enemy could defeat you next turn, or when you have a winning attack".
 - What there was: an attack you had already lined up said "LETHAL if unblocked". Nothing warned about the enemy's next attack, and nothing said that you could win.
@@ -6212,6 +6253,7 @@ Thomas: yes to "clear warnings: show when the enemy could defeat you next turn, 
 - Your attack: a gold YOU CAN WIN ribbon on the enemy's hero when an attack of yours wins whatever the enemy blocks, a Challenger's pulls included, and the words by the dial say what is left to do (swipe up, drag this one onto that one) until it is lined up. There is no button for it: Thomas had the attack-all button taken out. Lined up, it reads LETHAL without "if unblocked".
 - While you block, the prompt and your Nexus say DEFEAT as long as what still gets through would finish you.
 - Only the table counts. The sums run on a copy with blank cards for the enemy's hand and both decks, no enemy Snares, and Masks and Veiled cards read as what they look like, so a warning tells nothing hidden (the outcome preview had shown Snares and Masks through; fixed too). A card from the enemy's hand can therefore still beat a warning.
+- A boss's announced plan (Enemy plans) is counted too, because it lands before the next attack; the ribbon's explanation names it and says whether stopping it would save you.
 - Off in lessons, puzzles, replays and battles between two people.
 - Checked over 56 bot battles of base starting decks: each of the 21 battles lost to an attack had shown the ribbon at the last decision, and all 14 winning attacks won when the enemy could not answer with a card. Red shows in about 1 round in 10, amber in 1 in 5. The sums take about 4 ms a move (one in twenty over 10 to 30), done after the redraw.
-- Rules src/ui/lethal_watch.gd, screen src/ui/lethal_ui.gd; tests tests/suites/lethal_watch.gd; screenshot scenarios lethal_sure, lethal_block, lethal_win, lethal_line, lethal_pull, lethal_boss, lethal_defend.
+- Rules src/ui/lethal_watch.gd, screen src/ui/lethal_ui.gd; tests tests/suites/lethal_watch.gd; screenshot scenarios lethal_sure, lethal_block, lethal_win, lethal_line, lethal_pull, lethal_boss, lethal_plan, lethal_plan_win, lethal_defend.

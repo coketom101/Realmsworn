@@ -44,7 +44,7 @@ const DEFAULTS = {
 	"auto_pass": true, "auto_continue": true, "lane_text": false, "card_motion": "special", "painted_fx": "auto", "battle_drama": "auto",
 	"update_check": true, "hand_tap": "details", "stop_preview": true,
 	"sound_style": "new", "power_offers": "mixed", "ui_layout": "auto", "screen_turn": "sideways", "girlfriend_mode": false, "pet_sounds": true, "painted_pets": true, "living_map": true,
-	"speech_bubbles": true, "rule_seasons": true, "story_events": true, "grudge_foes": true, "echoes": true, "recruit_elites": true, "feature_cards": true, "portents": true, "living_ground": true, "missions": true, "day_night": true, "wild_monsters": true, "gilded": true, "map_fog": true, "map_hunter": true, "monster_bounties": true, "road_rival": true, "giant_bosses": true, "encroaching_dark": true, "deck_bonds": true, "heroics": true, "last_stand": true, "answer_window": "auto", "perfect_timing": "on", "instant_replay": "auto",
+	"speech_bubbles": true, "rule_seasons": true, "story_events": true, "grudge_foes": true, "echoes": true, "recruit_elites": true, "feature_cards": true, "portents": true, "living_ground": true, "missions": true, "day_night": true, "wild_monsters": true, "gilded": true, "map_fog": true, "map_hunter": true, "monster_bounties": true, "road_rival": true, "giant_bosses": true, "encroaching_dark": true, "deck_bonds": true, "heroics": true, "enemy_plans": true, "last_stand": true, "answer_window": "auto", "perfect_timing": "on", "instant_replay": "auto",
 }
 
 # The PC game starts full screen since 0.36 (Thomas asked, 2026-12-05): "borderless" is the default window mode.
@@ -78,10 +78,48 @@ const TAB_KEYS = {
 	"accessibility": ["text_size", "ui_text_size", "colour_mode", "colour_safe", "reduced_motion", "screen_shake", "flashes", "anim_speed"],
 	"controls": ["keys", "touch_layout", "long_press", "vibrate", "hand_tap"],
 	"updates": ["update_check"],
-	"gameplay": ["speed", "ai_difficulty", "enemy_pace", "effects", "auto_pass", "answer_window", "auto_continue", "instant_replay", "undo_in_runs", "take_back", "battle_speed", "lane_text", "stop_preview", "map_fog", "feature_cards", "map_hunter", "monster_bounties", "road_rival", "giant_bosses", "encroaching_dark", "speech_bubbles", "rule_seasons", "story_events", "grudge_foes", "echoes", "recruit_elites", "portents", "living_ground", "missions", "day_night", "wild_monsters", "gilded", "deck_bonds", "heroics", "last_stand", "perfect_timing", "girlfriend_mode"],
+	"gameplay": ["speed", "ai_difficulty", "enemy_pace", "effects", "auto_pass", "answer_window", "auto_continue", "instant_replay", "undo_in_runs", "take_back", "battle_speed", "lane_text", "stop_preview", "map_fog", "feature_cards", "map_hunter", "monster_bounties", "road_rival", "giant_bosses", "encroaching_dark", "speech_bubbles", "rule_seasons", "story_events", "grudge_foes", "echoes", "recruit_elites", "portents", "living_ground", "missions", "day_night", "wild_monsters", "gilded", "deck_bonds", "heroics", "enemy_plans", "last_stand", "perfect_timing", "girlfriend_mode"],
 	# the Power tab (split from Gameplay, UI review 2026-12-11): the dials' choice and the offers' lean
 	"power": ["power_preset", "power_dials", "power_overrides", "power_tiers", "power_fantasy", "enemy_strength", "power_offers"],
 }
+
+# What a tab shows at once; its other settings wait under ADVANCED (settings_screen.gd). A new setting is an advanced
+# one until it is named here. Controls splits by device instead (TOUCH_KEYS), and the short tabs show everything.
+const EVERYDAY = {
+	"gameplay": ["ai_difficulty", "battle_speed", "auto_pass", "auto_continue", "speech_bubbles", "girlfriend_mode"],
+	"display": ["ui_layout", "screen_turn", "window_mode", "window_size", "fullscreen", "edge_margin"],
+	"power": ["power_preset", "power_fantasy", "enemy_strength"],
+}
+const TOUCH_KEYS = ["touch_layout", "long_press", "vibrate", "hand_tap"]
+# Defaults of the settings that are read without value() (they are older than DEFAULTS).
+const OLD_DEFAULTS = {"speed": "normal", "enemy_pace": "normal", "effects": "full", "undo_in_runs": false}
+
+# The settings of a tab that wait under ADVANCED.
+static func advanced_keys(tab) -> Array:
+	if not EVERYDAY.has(tab):
+		return []
+	return TAB_KEYS[tab].filter(func(k): return not EVERYDAY[tab].has(k))
+
+# How many of `keys` the player has set to something else than the default.
+static func changed_of(settings, keys) -> int:
+	var n = 0
+	for key in keys:
+		if not settings.has(key):
+			continue
+		if DEFAULTS.has(key):
+			n += 1 if value(settings, key) != DEFAULTS[key] else 0
+		elif OLD_DEFAULTS.has(key):
+			n += 1 if settings[key] != OLD_DEFAULTS[key] else 0
+		elif not str(key).begins_with("power_"):   # (the dials count as one: see advanced_changed)
+			n += 1
+	return n
+
+static func advanced_changed(settings, tab) -> int:
+	var n = changed_of(settings, advanced_keys(tab))
+	if tab == "power":
+		n += 1 if settings.get("power_preset", "") == PowerDials.CUSTOM else 0
+		n += 1 if settings.get("power_tiers", {}) else 0
+	return n
 
 static func default_of(key) -> Variant:
 	return DEFAULTS.get(key)

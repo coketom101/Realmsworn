@@ -1669,7 +1669,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_kaz",
-   "text": "Game Start: Gain 1 mana gem. Round Start: Create a Nitro Boost, or your Nitro Boost in hand costs 2 less.",
+   "text": "Game Start: Gain 1 mana gem. Round Start: Create a Nitro Boost, or your Nitro Boost in hand costs 2 less. Every 2nd Getaway leaves smoke behind: heal your Nexus 3 and Stun the strongest enemy.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1687,6 +1687,31 @@
        "op": "create",
        "card": "beyond:nitro_boost",
        "improve_cost": -2
+      }
+     ]
+    },
+    {
+     "trigger": "counter_added",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 3
+      },
+      {
+       "op": "stun",
+       "target": "strongest_enemy"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "counter_steps": "getaways",
+        "every": 2
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }
@@ -1747,7 +1772,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_kaz",
-   "text": "When an ally with Getaway strikes the enemy Nexus, deal 2 more to the enemy Nexus.",
+   "text": "When an ally with Getaway strikes the enemy Nexus, deal 2 more to the enemy Nexus. Round Start: The crew picks you up: summon a Bike Courier.",
    "abilities": [
     {
      "trigger": "ally_strikes_nexus",
@@ -1762,6 +1787,15 @@
       {
        "type": "event_unit_has_keyword",
        "keyword": "beyond:getaway"
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:bike_courier"
       }
      ]
     }

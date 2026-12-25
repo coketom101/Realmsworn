@@ -125,6 +125,7 @@ func _run():
 	steps.append(["settings", func(): M.show_settings()])
 	for t in ["gameplay", "display", "sound", "accessibility", "controls", "updates", "saves"]:
 		steps.append(["settings " + t, func(): M.settings_screen.set_tab(t)])
+	steps.append(["settings gameplay advanced", func(): M.settings_screen.open_advanced("gameplay")])
 	steps.append(["credits", func(): M.show_credits()])
 	steps.append(["packs", func(): ui.show_packs()])
 	steps.append(["sandbox", func(): ui.show_sandbox()])

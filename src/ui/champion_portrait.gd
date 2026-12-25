@@ -10,6 +10,7 @@ const PrestigeLook = preload("res://src/ui/prestige_look.gd")
 const PrestigeBadge = preload("res://src/ui/prestige_badge.gd")
 const WinSeal = preload("res://src/ui/win_seal.gd")
 const RatingParts = preload("res://src/ui/rating_parts.gd")
+const FavHeart = preload("res://src/ui/fav_heart.gd")
 const SIZE = Vector2(132, 184)
 const STAR_MAX = 6
 
@@ -25,6 +26,7 @@ var win_best = {}   # the hardest adventure won (WinMarks.champion_best): a seal
 var win_text = ""   # added under the tooltip
 var is_new = false   # unlocked since you last opened its page (Progression.new_champions): a NEW ribbon, top left
 var rating = ""   # the letter of its overall power (champion_ratings.gd), under the star pips on the left
+var favourite = false   # one of your favourites (favourites.gd): a heart under the crest
 var bare = false   # the picture and frame only, for a place that shows the name, level and stars beside it
 var _tex = null   # held here: the shared picture cache may drop it while this portrait still draws it
 
@@ -64,6 +66,10 @@ func set_prestige(tier: int, lit: int, region_name: String) -> Button:
 	add_child(b)
 	queue_redraw()
 	return self
+
+# Where the favourites' heart sits on a portrait of this size: under the region's crest.
+static func heart_at(box: Vector2) -> Vector2:
+	return Vector2(box.x - 16, 60)
 
 # The part of a picture that holds a face: a square from the upper middle (pictures are portrait-shaped cards).
 static func face_rect(tex_size: Vector2, box: Vector2) -> Rect2:
@@ -123,6 +129,8 @@ func _draw():
 	# the region's crest, under the star pips on the right
 	if region != "":
 		RegionIcon.draw_crest(self, Vector2(inner.end.x - 13, inner.position.y + 32), 10.5, region)
+	if favourite:
+		FavHeart.draw_heart(self, heart_at(size), 8.0)
 	if rating != "":
 		RatingParts.draw_tier(self, Vector2(inner.position.x + 14, inner.position.y + (52 if is_new and not locked else 32)), 10.0, rating)
 	# level badge, or a lock

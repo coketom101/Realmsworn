@@ -19,7 +19,7 @@ func test_features_open_with_wins():
 	check(IntroFeatures.open_in({}, "trials"), "runs without intro_wins have every feature")
 	check(not IntroFeatures.open_in({"intro_wins": 0}, "trials"), "a brand-new player meets no trials")
 	check(IntroFeatures.open_in({"intro_wins": 2}, "trials") and not IntroFeatures.open_in({"intro_wins": 2}, "oaths"), "2 wins open trials, not Oaths")
-	check(IntroFeatures.opened(1, 2) == ["trials", "grudges"] and IntroFeatures.opened(2, 3) == ["oaths", "bonds", "forge"], "each feature opens once")
+	check(IntroFeatures.opened(1, 2) == ["plans", "trials", "grudges"] and IntroFeatures.opened(2, 3) == ["oaths", "bonds", "forge"], "each feature opens once")
 	check(IntroFeatures.opened(0, 1) == ["day_night", "stronghold", "heists"], "the ones that open inside the first run are not named again (%s)" % str(IntroFeatures.opened(0, 1)))
 	var last = 0
 	for f in IntroFeatures.all():
@@ -50,7 +50,7 @@ func test_the_results_name_a_feature_once():
 	check(prog.intro_wins() == 1, "a new player's wins")
 	var st = {"status": "won", "adventure": "base:adv_ashen_road", "champion_id": "base:champ_veyra", "stats": {"wins": 3}, "xp": 0}
 	var res = prog.apply_run(st)
-	check(res.get("features", []) == ["trials", "grudges"], "the second win opens battle trials and grudges (%s)" % str(res.get("features", [])))
+	check(res.get("features", []) == ["plans", "trials", "grudges"], "the second win opens enemy plans, battle trials and grudges (%s)" % str(res.get("features", [])))
 	check(prog.apply_run(st.duplicate(true)).get("features", []) == ["oaths", "bonds", "forge"], "the third win names what it opens only")
 	st["status"] = "lost"
 	check(not prog.apply_run(st.duplicate(true)).has("features"), "one defeat opens nothing")

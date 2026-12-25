@@ -550,6 +550,7 @@
           "gemstones": 20
         }
       }, "reward_slots": {"count": 10, "rewards": {"wild_fragments": 3, "gemstones": 15}},
+      "surprise": {"gold": 50, "xp_percent": 25},
       "comeback": {
         "max_wins": 0,
         "count": 3,
@@ -1164,6 +1165,7 @@
           "gemstones": 20
         }
       }, "reward_slots": {"count": 10, "rewards": {"wild_fragments": 3, "gemstones": 15}},
+      "surprise": {"gold": 50, "xp_percent": 25},
       "comeback": {
         "max_wins": 0,
         "count": 3,

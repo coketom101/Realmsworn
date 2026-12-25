@@ -9,6 +9,7 @@ tools/star_rewrite.py applies this last over every design:
   2. Every star (a P star's old part too) gets its numbers raised by tools/star_boost.py.
   3. A 2-star tool that got 1 cheaper each round gets 2 cheaper.
   4. A 5-star's signature item gives 1 Power and 1 Health more.
+  5. The champions whose own set rated lowest gain more clauses (lifts.py, 2026-12-25).
 
 unchanged() lists stars no step reached: there must be none (tests/test_star_dynamic.py).
 
@@ -102,7 +103,22 @@ def apply(designs):
             c.stars[n] = s
             if not changed:
                 left.append((cid, n))
+    lift(designs)
     return left
+
+
+def lift(designs):
+    """The weakest champions' extra clauses (lifts.py), on top of everything else."""
+    import copy
+
+    import star_rewrite
+    from star_dynamic.core import flat
+    from star_dynamic.lifts import LIFTS
+    for cid, mine in LIFTS.items():
+        assert cid in designs, "no star design for " + cid
+        for n, new in mine.items():
+            old = designs[cid].stars[n]
+            designs[cid].stars[n] = star_rewrite.S(old.name, (old.text + " " + new.text).strip(), *(old.abilities + flat(*copy.deepcopy(new.abilities))))
 
 
 def unchanged():

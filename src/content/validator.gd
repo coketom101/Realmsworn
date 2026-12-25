@@ -266,7 +266,7 @@ func _economy(e, extra):
 		_err("default_rewards must be an object")
 	else:
 		_outcomes(d, "default", extra)
-	for key in ["relic_upgrades", "treasure_upgrades", "duplicates", "vault", "first_win", "comeback", "curses", "prestige"]:
+	for key in ["relic_upgrades", "treasure_upgrades", "duplicates", "vault", "first_win", "comeback", "curses", "prestige", "surprise"]:
 		if e.has(key) and typeof(e[key]) != TYPE_DICTIONARY:
 			_err(key + " must be an object")
 	# What curse heat pays (RunExtras.DEFAULT_PAY) and the duo partner's XP share.
@@ -312,6 +312,13 @@ func _economy(e, extra):
 					_bundle(rs[k], "reward_slots rewards", extra, false)
 				else:
 					_err("reward_slots has count and rewards")
+	# What playing a "Surprise me" pick pays (src/progression/surprise.gd).
+	if typeof(e.get("surprise", {})) == TYPE_DICTIONARY:
+		for k in _dict_of(e, "surprise"):
+			if not k in ["gold", "xp_percent"]:
+				_err("surprise has gold and xp_percent")
+			elif not _int_range(e["surprise"][k], 0, 1000):
+				_err("surprise %s must be 0 to 1000" % k)
 	if typeof(e.get("comeback", {})) == TYPE_DICTIONARY:
 		var cb = e.get("comeback", {})
 		for k in cb:
@@ -369,7 +376,7 @@ func _economy(e, extra):
 	for key in e:
 		if not key in ["id", "name", "multiplier", "wild_fragment_substitute", "per_battle_win", "default_rewards", "adventure_rewards",
 				"relic_upgrades", "treasure_upgrades", "duplicates", "vault", "first_win", "comeback", "item_scope", "revive_full_health", "flawless", "curses",
-				"prestige", "reward_slots"]:
+				"prestige", "reward_slots", "surprise"]:
 			_err("unknown field " + str(key))
 
 func _quest(q, extra):

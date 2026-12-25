@@ -28,6 +28,7 @@ GRAND = {"legend_xp": 1500, "nova_crystals": 3}
 ACHIEVEMENTS = [
     ("heroics", "ultimates", [(10, "Unleashed", "Use your Ultimate 10 times.", FIRST), (100, "Force of Nature", "Use your Ultimate 100 times.", BIG)]),
     ("heroics", "guards_broken", [(5, "Wide Open", "Break a boss's guard 5 times.", FIRST), (50, "Guardbreaker", "Break a boss's guard 50 times.", BIG)]),
+    ("plans", "plans_stopped", [(3, "Not On My Watch", "Stop 3 enemy plans.", FIRST), (40, "One Step Ahead", "Stop 40 enemy plans.", BIG)]),
     ("timing", "perfect_taps", [(10, "Sharp Eye", "Land 10 perfect taps in battle.", FIRST), (150, "Perfect Rhythm", "Land 150 perfect taps in battle.", MORE),
                                 (1000, "Clockwork", "Land 1000 perfect taps in battle.", BIG)]),
     ("last_stand", "last_stands_won", [(1, "Not Today", "Win a last stand.", FIRST), (10, "Down to the Wire", "Win 10 last stands.", BIG)]),
@@ -77,6 +78,7 @@ QUESTS_ROW = [
     ("daily", "recruits", "enemies_recruited", 1, "Fresh Recruit", "Have a beaten elite's captain join you."),
     ("daily", "expeditions", "expeditions_home", 1, "Word From the Road", "Welcome an expedition home."),
     ("weekly", "day_night", "night_wins", 8, "Long Nights", "Win 8 battles at night."),
+    ("weekly", "plans", "plans_stopped", 3, "Spoil the Surprise", "Stop 3 enemy plans."),
     ("weekly", "timing", "perfect_taps", 40, "In the Rhythm", "Land 40 perfect taps."),
     ("weekly", "oaths", "oaths_kept", 2, "Good as Your Word", "Keep 2 Oaths."),
     ("weekly", "portents", "portent_wins", 4, "Signs and Wonders", "Win 4 battles under a Portent."),

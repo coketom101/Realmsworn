@@ -279,7 +279,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_hrafa",
-   "text": "Game Start: Gain 1 mana gem. Round Start: Create a Static Charge, or your Static Charge in hand costs 2 less.",
+   "text": "Game Start: Gain 1 mana gem. Round Start: Create a Static Charge, or your Static Charge in hand costs 2 less. If your enemy has more units, the eagle comes: summon a Storm Eagle.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -297,6 +297,27 @@
        "op": "create",
        "card": "beyond:static_charge",
        "improve_cost": -2
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:storm_eagle"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "allies"
+       },
+       "op": "<",
+       "right": {
+        "count": "enemies"
+       }
       }
      ]
     }
@@ -418,7 +439,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_hrafa",
-   "text": "Hrafa carries Stormstride Boots (+3|+2, Quick Attack). Your Titan allies have Footfall.",
+   "text": "Hrafa carries Stormstride Boots (+3|+2, Quick Attack). Your Titan allies have Footfall. When a Titan attacks, the ground lifts it: +2|+2.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -429,6 +450,24 @@
        "keyword": "beyond:footfall",
        "duration": "permanent",
        "with_subtype": "titan"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "titan"
       }
      ]
     }

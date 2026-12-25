@@ -33,7 +33,7 @@ const TWISTS = ["mission", "monster", "portent", "battlefield", "trial"]
 
 # What the foe gets on top of an elite's strength (percent). With these the bot wins about seven of ten risks, with new
 # champions and with finished ones (docs/balance/risk_it_2026-12-25.md); ordinary battles are won far more often.
-static var HARDER = {"boosted": {"nexus": 75, "power": 50}, "balanced": {"nexus": 75, "power": 50}}
+static var HARDER = {"boosted": {"nexus": 95, "power": 60}, "balanced": {"nexus": 75, "power": 50}}
 
 static func on(state) -> bool:
 	return typeof(state.get("risk")) == TYPE_DICTIONARY and not state.has("guided")

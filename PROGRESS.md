@@ -6194,3 +6194,14 @@ Thomas: spare star powers and bonus stars that fit how each champion plays, "thr
 - Star powers wear the champion's own star pictures; the cards and battle effects are new paintings ($35.80).
 - Every star was checked for having really happened in bot adventures (`starfires` in tools/simulate_adventure.gd). Found that way: "when a Knight kills" asked the fallen unit instead of the killer (also in two older texts: Arena Roar, Champion of the Sands), "when an equipped ally dies" never knew about the equipment, "when a Vulnerable enemy dies" listened to the wrong side.
 - Designs tools/star_set_designs/, grammar tools/star_text.py, writer tools/star_sets.py; rules src/progression/star_sets.gd; page src/ui/star_set_picker.gd; tests tests/suites/star_sets.gd, tests/test_star_sets.py. Balance: docs/balance/star_sets_2026-12-24.md.
+
+## Lethal and winning-attack warnings (2026-12-25)
+Thomas: yes to "clear warnings: show when the enemy could defeat you next turn, or when you have a winning attack".
+- What there was: an attack you had already lined up said "LETHAL if unblocked". Nothing warned about the enemy's next attack, and nothing said that you could win.
+- A ribbon on your hero: red LETHAL NEXT ROUND (or THIS ROUND) when the enemy's attack defeats you even behind your best blocks, amber BLOCK NEXT ROUND when only blocking saves you, red DEFEAT NEXT ROUND when you fall before anyone attacks (an empty deck, a burning power). A hover or tap gives the numbers and what helps.
+- Your attack: the lane's "Attack with all" button says "Winning attack" when an attack of yours wins whatever the enemy blocks, a Challenger's pulls included. It lines the attack up; sending it stays your press of the dial. Lined up, it reads LETHAL without "if unblocked".
+- While you block, the prompt and your Nexus say DEFEAT as long as what still gets through would finish you.
+- Only the table counts. The sums run on a copy with blank cards for the enemy's hand and both decks, no enemy Snares, and Masks and Veiled cards read as what they look like, so a warning tells nothing hidden (the outcome preview had shown Snares and Masks through; fixed too). A card from the enemy's hand can therefore still beat a warning.
+- Off in lessons, puzzles, replays and battles between two people.
+- Checked over 56 bot battles of base starting decks: each of the 21 battles lost to an attack had shown the ribbon at the last decision, and all 14 winning attacks won when the enemy could not answer with a card. Red shows in about 1 round in 10, amber in 1 in 5. The sums take about 4 ms a move (one in twenty over 10 to 30), done after the redraw.
+- Rules src/ui/lethal_watch.gd, screen src/ui/lethal_ui.gd; tests tests/suites/lethal_watch.gd; screenshot scenarios lethal_sure, lethal_block, lethal_win, lethal_line, lethal_defend.

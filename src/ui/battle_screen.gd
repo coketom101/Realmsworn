@@ -14,6 +14,7 @@ var ui
 
 func _init(host):
 	ui = host
+	lethal = LethalUI.new(host)
 
 func _effect_chip(bar) -> Variant:
 	var src = ui.db.ability_source(ui.battle_effect) if ui.battle_effect != "" else null
@@ -83,6 +84,8 @@ const GiantUI = preload("res://src/ui/giant_ui.gd")
 const HeistUI = preload("res://src/ui/heist_ui.gd")
 const MonsterUI = preload("res://src/ui/monster_ui.gd")
 const Monster = preload("res://src/engine/monster.gd")
+const LethalUI = preload("res://src/ui/lethal_ui.gd")
+var lethal   # its warnings (LethalUI)
 
 # A side's hero (hero_panel.gd): painting, name plate, Nexus gem.
 func _hero(box, side, height, wide = Main.LEFT_W) -> Control:
@@ -1473,6 +1476,7 @@ func _refresh():
 			_show_intro(ui.intro)
 		ui.intro = {}
 	ui.render_count += 1
+	lethal.watch()   # the enemy's next attack could defeat you, or one of yours wins (lethal_ui.gd)
 
 # Living battlefields (src/engine/battlefield.gd): the lanes' ground right over the table, their words over the lanes.
 func _build_ground():
@@ -2338,6 +2342,8 @@ func _prompt():
 			return "Choose target %d of %d (blue border) for %s." % [ui.picked_targets.size() + 1, picks, chosen["name"]]
 		return "Choose a target (blue border) for %s." % chosen["name"]
 	if _defending():
+		if ui.preview.get("fatal", false):
+			return "This attack defeats you unless you stop more of it: block, or answer with a spell."
 		return "Enemy attack! Drag a unit up across from an attacker to block it, or tap your unit, then the attacker."
 	if not ui.game.stack.is_empty():
 		return "A spell is waiting. Respond with a green card, or let it resolve."

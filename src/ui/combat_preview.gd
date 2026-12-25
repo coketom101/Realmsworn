@@ -8,7 +8,7 @@ extends RefCounted
 #   blocks set (combat_response): the fight as it stands
 #   spells waiting (main phase, stack not empty): what they do if you let them resolve now
 # Returns {} when there is nothing to preview, else {"mode", "units": {uid: {"dmg", "dies", ...}}, "nexus": [loss0, loss1],
-# "lethal"}. predict_play() does the same for one hand card you are about to play (mode "play"); see compare().
+# "lethal" (you win), "fatal" (you are defeated)}. predict_play() does the same for one hand card you are about to play (mode "play"); see compare().
 
 # entries: the attack as it would be sent, with its lanes on living ground (BattleBoard.attack_entries), else made here.
 static func predict(game, me, attack_group, blocks, entries = null):
@@ -16,7 +16,7 @@ static func predict(game, me, attack_group, blocks, entries = null):
 		return {}
 	if not game.choices.is_empty():
 		return {}
-	var sim = game.clone()
+	var sim = hide(game.clone(), 1 - me)
 	var mode = ""
 	if game.phase == "main" and not attack_group.is_empty() and game.can_attack(me):
 		var list = [] if entries == null else entries
@@ -53,7 +53,7 @@ static func predict_play(game, me, action):
 		return {}
 	if not game.choices.is_empty() or not game.can_play(me, action.get("index", -1)):
 		return {}
-	var sim = game.clone()
+	var sim = hide(game.clone(), 1 - me)
 	if not sim.apply(action):
 		return {}
 	if sim.choices.is_empty() and not sim.stack.is_empty() and sim.priority != me and sim.phase != "over":
@@ -62,6 +62,16 @@ static func predict_play(game, me, action):
 	if sim.choices.is_empty() and sim.stack.is_empty() and sim.phase == "combat_response":
 		_run_to_end(sim, me, {})
 	return compare(game, sim, "play", me)
+
+# Takes out of a copy what side p keeps hidden on the table, so that no preview or warning gives it away: its Snares and
+# Gambits, and which of its figures are Masks or Veiled cards.
+static func hide(sim, p):
+	sim.players[p]["snares"] = []
+	sim.players[p]["gambits"] = []
+	for u in sim.players[p]["board"]:
+		u.erase("mask_of")
+		u.erase("veiled_card")
+	return sim
 
 # Before/after for every unit on the board now: {"dmg", "dies"} plus, when they happen, "gone" (left the board
 # without dying: recalled, obliterated), "heal", "buff" [power, health], "stun" and "frost".
@@ -104,7 +114,8 @@ static func compare(game, sim, mode, me):
 			if o["dmg"] > 0 or o.size() > 2:
 				units[u["uid"]] = o
 	var nexus = [max(0, game.players[0]["nexus"] - sim.players[0]["nexus"]), max(0, game.players[1]["nexus"] - sim.players[1]["nexus"])]
-	var out = {"mode": mode, "units": units, "nexus": nexus, "lethal": sim.phase == "over" and sim.winner == me}
+	var out = {"mode": mode, "units": units, "nexus": nexus, "lethal": sim.phase == "over" and sim.winner == me,
+		"fatal": sim.phase == "over" and sim.winner == 1 - me}
 	if game.monster.get("state", "") == "here":   # what a wild monster loses to you (src/ui/monster_ui.gd)
 		out["monster"] = max(0, int(game.monster["hp"]) - int(sim.monster["hp"])) if sim.monster["by"] in [-1, me] else 0
 	return out

@@ -1236,6 +1236,32 @@ func screenshot_setup(scenario):
 			ui.game.priority = ui.FOE
 			ui.ai_enabled = false
 			ui._refresh()
+		"lethal_sure", "lethal_block", "lethal_win", "lethal_line", "lethal_defend":   # the lethal watch (src/ui/lethal_ui.gd)
+			ui.profile["settings"]["enemy_pace"] = "instant"
+			ui.start_config({"name": "The Ashen Judge", "player": {"deck": "base:starter_veyra", "nexus": 24}, "enemy": {"deck": "base:starter_orla"}}, 21)
+			for p in range(2):
+				ui.game.apply({"type": "mulligan", "player": p, "indices": []})
+			ui.ai_enabled = scenario != "lethal_defend"
+			var win = scenario in ["lethal_win", "lethal_line"]
+			for i in range(3):
+				ui.game.summon(ui.FOE, "base:recruit")["power"] = 1 if win else 7
+			for id in ["base:veyra", "base:recruit"] + (["base:recruit", "base:recruit"] if win else []):
+				ui.game.summon(ui.ME, id)["power"] = 6
+			if scenario == "lethal_sure":
+				ui.game.players[ui.ME]["board"].pop_back()
+			ui.game.events.clear()
+			ui.game.priority = ui.ME
+			ui.game.players[ui.ME]["nexus"] = 24 if win else 13
+			ui.game.players[ui.FOE]["nexus"] = 5 if win else 30
+			if scenario == "lethal_defend":
+				ui.game.players[ui.FOE]["attack_token"] = true
+				ui.game.priority = ui.FOE
+				ui.game.apply({"type": "attack", "player": ui.FOE, "attackers": ui.game.players[ui.FOE]["board"].map(func(u): return {"attacker": u["uid"]})})
+			ui.fx_seen = ui.game.fx.size()
+			ui.profile["settings"]["effects"] = "off"
+			ui._refresh()
+			if scenario == "lethal_line":
+				ui._board_part()._on_select_all()
 		"respond":
 			# the answer window: the enemy's bolt waits on the stack and you hold a spell that can answer it
 			ui.profile["settings"]["enemy_pace"] = "instant"

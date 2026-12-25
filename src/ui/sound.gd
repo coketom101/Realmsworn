@@ -491,7 +491,7 @@ static func samples(name) -> PackedFloat32Array:
 				var blast = sin(TAU * (52.0 - 11.0 * t) * t) * exp(-t * 2.1) * 0.6 + rng.randf_range(-1, 1) * exp(-t * 18.0) * 0.42
 				var roll = sin(TAU * 31.0 * t + sin(TAU * 5.0 * t) * 2.5) * exp(-t * 1.5) * 0.26
 				var stones = rng.randf_range(-1, 1) * (0.55 if rng.randf() < 0.012 else 0.05) * exp(-pow((t - 0.8) * 1.5, 2.0))
-				return blast + roll + stones)
+				return (blast + roll + stones) * 0.75)   # together they would go over full scale and crackle
 		# card weight in the hand: picking a card up, quieter than its landing, lower and slower the dearer it is
 		"heft_0":     # a cheap card: a quick papery flick
 			out = _tone(0.09, func(t): return rng.randf_range(-1, 1) * exp(-t * 60.0) * sin(PI * min(1.0, t / 0.09)) * 0.16)

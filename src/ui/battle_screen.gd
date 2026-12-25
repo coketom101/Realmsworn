@@ -45,7 +45,7 @@ func _build_left(box):
 		room = max(room, HERO_FOE_LEAST)
 	var foe_h = min(room, HERO_MAX_H)
 	_spacer(box, room - foe_h)
-	_hero(box, ui.FOE, foe_h)
+	var theirs = _hero(box, ui.FOE, foe_h)
 	_spacer(box, 10)
 	var mine = _hero(box, ui.ME, HERO_PHONE_H if phone else foe_h)
 	if phone:
@@ -66,6 +66,13 @@ func _build_left(box):
 			rest += c.get_combined_minimum_size().y
 		var room_mine = ui.size.y - ui.edge_margins[1] - ui.edge_margins[3] - BAR_H - rest
 		mine.custom_minimum_size.y = clampf(room_mine, HERO_PHONE_H, foe_h)
+	elif phone and ui.is_inside_tree() and ui.size.y > 0:   # on a phone the enemy's (more lines beside your deck ran the page 15 px over)
+		var over = ui.edge_margins[1] + ui.edge_margins[3] + PHONE_BAR_H - ui.size.y
+		for c in box.get_children():
+			over += c.get_combined_minimum_size().y
+		var least = HERO_PHONE_H if ui.game.players[ui.FOE].get("ult", {}).is_empty() else HERO_FOE_LEAST
+		if over > 0.0:
+			theirs.custom_minimum_size.y = maxf(minf(least, foe_h), foe_h - over)
 
 const PHONE_BAR_H = 44.0       # the same on a sideways phone
 const PILE_H = 66.0            # a card of a deck's stack

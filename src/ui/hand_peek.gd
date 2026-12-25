@@ -33,7 +33,24 @@ func setup(card_info: Dictionary, card_size: Vector2, open_w = -1.0, as_spine = 
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	position = Vector2.ZERO
 	size = card_size
+	set_notify_transform(true)
 	return self
+
+# The hand glides up on your move: what the ribbon and the card draw depends on how much of the card is on the screen,
+# so both are drawn again when that changes on the way (a lone keyword stayed away from a card drawn too early).
+var _on_screen = []
+
+func _notification(what):
+	if what != NOTIFICATION_TRANSFORM_CHANGED or spine or not visible or not is_inside_tree():
+		return
+	var card = get_parent()
+	if card == null or not card.has_method("row_is_cut"):
+		return
+	var now = [own_name_shows(), card.row_is_cut()]
+	if now != _on_screen:
+		_on_screen = now
+		queue_redraw()
+		card.queue_redraw()
 
 # The name as drawn and its font size: shrunk to fit the ribbon, else cut with "…".
 static func fit_name(font: Font, text: String, width: float) -> Array:

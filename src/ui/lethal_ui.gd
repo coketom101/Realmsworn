@@ -68,6 +68,8 @@ func watch():
 		return
 	var mine = _serial
 	for step in range(2):
+		if not ui.is_inside_tree():   # the game was closed in between
+			return
 		await ui.get_tree().process_frame
 		if mine != _serial or ui.screen != "combat" or ui.game == null or _key() != key:
 			return

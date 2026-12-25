@@ -231,12 +231,12 @@ Forty Years, One Word: Round Start: Silence all enemies and grant all allies +1|
 + Hush of the Cloister | spell 4 fast | Silence an enemy and Stun an enemy. Draw 1. | rows of monks raising one finger to their lips as a shouting army falls mute
 ~ rings of sound collapsing into silence
 >3 Both Sides of the Mirror | engine | There are two of him. They disagree about breakfast.
-Good Morning, Teodric: Round Start: Conjure a spell costing 2 or less. When you cast a spell, grant your weakest ally +1|+1.
+Good Morning, Teodric: Round Start: Conjure a spell costing 2 or less. When you cast a spell, grant your weakest ally +2|+1.
 Good Evening, Teodric: When you cast a spell, heal your Nexus 1.
 Cast in Stereo: When you play the 2nd card of a round, refill 1 mana and deal 2 to the weakest enemy.
-Third Opinion: Every 2 rebukes, draw 1 and the spells in your hand cost 1 less.
+Third Opinion: Every 2 rebukes, draw 1 and grant all allies +1|+2.
 Reflected Brothers: When you summon a Monk, summon an Ephemeral copy of it (once a round).
-Hall of Himself: Round Start: Conjure a spell costing 3 or less and grant all allies +1|+1. When you cast a spell, deal 1 to all enemies and 1 to the enemy Nexus.
+Hall of Himself: Round Start: Conjure a spell costing 3 or less and grant all allies +2|+2. When you cast a spell, deal 1 to all enemies and 1 to the enemy Nexus.
 + Quarrelling Reflection | unit 4 3|5 [Rebuke] | When you cast a spell, grant your weakest ally +1|+1. | a monk arguing with his own reflection in a tall silver mirror over a bowl of porridge
 ~ a silver mirror doubling a glowing sigil
 
@@ -379,8 +379,8 @@ Breath for Everyone: Round Start: Heal your Nexus 3 and grant all allies +2|+2. 
 Stroke, Stroke: Round Start: Your opponent discards their top card. When an ally attacks, grant it +1|+0.
 Rum Ration, Untouched: When an ally dies, heal your Nexus 2.
 Ramming Speed: When an ally attacks, grant all allies +1|+0 this round and deal 1 to the enemy Nexus.
-Bell for the Living: Every 3 wash-ups, Rally and grant all allies +2|+0.
-Pirates at the Oars: When a Pirate attacks, deal 2 to the weakest enemy.
+Bell for the Living: Every 3 wash-ups, Rally and grant all allies +2|+1.
+Pirates at the Oars: When you summon a Pirate, grant it +2|+1 and deal 2 to the weakest enemy.
 No Port Will Have Us: Round Start: Your opponent discards their top 2 cards and grant all allies +2|+1. When an ally dies, deal 2 to the enemy Nexus.
 + Barnacled Galley Crew | unit 5 5|4 [Flotsam, Overwhelm] | Attack: Grant your other allies +1|+0. | drowned skeletal rowers hauling a barnacled galley straight at a harbour wall in a storm
 ~ skeletal oars striking black water

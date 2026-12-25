@@ -254,11 +254,11 @@ The City Has Teeth: Round Start: Recruit 1 costing 3 or less and grant all allie
 + Alley Pack | unit 3 3|3 [Feral] | When summoned: Recruit 1 costing 2 or less. Attack: Other allies get +1|+0 this round. | a pack of grey wolves with torn waistcoats and top hats prowling a foggy alley
 ~ grey wolves with glowing eyes rushing out of fog
 >3 The Gentleman's Restraint | bulwark | He keeps the chain. He keeps the key. He does not keep the chair.
-Buttoned Collar: Round Start: Grant your champions +0|+3. When an ally survives damage, grant it +1|+0.
+Buttoned Collar: Round Start: Grant your champions +1|+3. When an ally survives damage, grant it +2|+0.
 Laudanum: Round End: Heal your champions 4 and your Nexus 1.
 Splintered Chair: When one of your champions survives damage, deal 3 to the strongest enemy.
-Link by Link: Every 4 frenzy, grant all allies Tough and +1|+2.
-Old Hound: When a Beast blocks, grant it +2|+2.
+Link by Link: Every 3 frenzy, grant all allies Tough and +2|+2.
+Old Hound: When you summon a Beast, grant it +2|+2 and Tough.
 The Chain Gives: Round Start: Grant your champions +2|+3 and Challenger. When an ally survives damage, deal 2 to all enemies.
 + Chained Baronet | unit 5 5|7 [Feral, Tough] | When I survive damage, deal 2 to a random enemy. | a refined gentleman half-turned into a beast straining against wrist chains in a parlour
 ~ iron chains straining and snapping with claw marks
@@ -427,11 +427,11 @@ No Shadow Anywhere: Round Start: Refill 1 mana and deal 2 to all enemies. Every 
 
 @beyond:champ_hekau
 >2 The Library of Sand | spells | Every scroll in here is a question. Most of them are still open.
-Marginal Hieroglyph: When you cast a spell, deal 1 to the strongest enemy and grant a random ally +1|+1.
+Marginal Hieroglyph: When you cast a spell, deal 1 to the strongest enemy and grant all allies +1|+1.
 Lamp and Reed: Round Start: Foresee 1 and gain 1 spell mana.
-Lips Moving: Every 3rd time you cast a spell, draw 1 and deal 2 to all enemies.
-Three Wrong Answers: Every 3 foresees, give the strongest enemy -2|-1 and refill 1 mana.
-Scribes in Stone: When you cast a spell, grant your Sentinels +1|+1.
+Lips Moving: Every 3rd time you cast a spell, recruit 1 costing 3 or less and deal 2 to all enemies.
+Three Wrong Answers: Every 2 foresees, give the strongest enemy -2|-1 and refill 1 mana.
+Scribes in Stone: Round Start: Grant your Sentinels +1|+1. When you cast a spell, grant your Sentinels +1|+1.
 The Unfinished Scroll: Round Start: The spells in your hand cost 1 less. When you cast a spell, create a copy of that card in hand (once a round) and deal 1 to the enemy Nexus.
 + Scroll of Open Questions | spell 2 burst | Foresee 3. Draw 1. Grant your champions +1|+1. | an unrolling papyrus whose glowing hieroglyphs lift off and rearrange in a dark archive
 ~ glowing hieroglyphs lifting off an unrolling papyrus

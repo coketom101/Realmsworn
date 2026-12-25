@@ -320,9 +320,9 @@ Nobody Heard the Army: Round Start: Grant all allies +1|+1 and Elusive this roun
 Pots and Pans: Round Start: The Din rises by 1 and deal 1 to a random enemy.
 Hands Over Ears: Round End: Heal your Nexus 2 and your weakest ally 2.
 Shout Down a Mountain: When you play a card that costs 3 or more, the Din rises by 1 and deal 1 to all enemies.
-Breakfast Time: When the Wyrm wakes on your opponent, deal 3 to all enemies and draw 1 (once a round).
-Village Band: When you summon a Rimeborn, the Din rises by 1 and grant all allies +1|+0.
-That Was the Old Plan: Round Start: The Din rises by 3 and deal 2 to all enemies. When the Wyrm wakes on your opponent, grant all allies +3|+3.
+Breakfast Time: When the Wyrm wakes on your opponent, deal 3 to all enemies and grant all allies +2|+2.
+Village Band: When you summon a Rimeborn, the Din rises by 1 and grant all allies +1|+1.
+That Was the Old Plan: Round Start: The Din rises by 3, deal 2 to all enemies and grant all allies +1|+1. When the Wyrm wakes on your opponent, grant all allies +3|+3.
 + Village Brass Band | unit 5 5|5 [] | When summoned: The Din rises by 3. Deal 1 to all enemies. | a wildly enthusiastic village band marching over snow above a sleeping wyrm's huge eye
 ~ brass horns shaking snow from peaks
 
@@ -362,9 +362,9 @@ She Likes It Better: Round Start: Knot your two cheapest cards and Stun the stro
 >3 Boarding Season | assault | Swing first. Ask whose ship it is while you are in the air.
 Rope in One Hand: When an ally attacks, grant it +1|+0. Round Start: Refill 1 mana.
 Their Rum: When an ally strikes the enemy Nexus, heal your Nexus 2.
-Boots First: When you play a Knot, grant all allies +1|+0 and Overwhelm this round.
+Boots First: When you play a Knot, grant all allies +1|+1 and Overwhelm.
 Whose Ship Is It: Every 2 knots, Rally and grant all allies +1|+1.
-Cutlass Between the Teeth: When a Pirate attacks, deal 1 to the enemy Nexus and 1 to a random enemy.
+Cutlass Between the Teeth: When you summon a Pirate, grant it +2|+2 and deal 1 to the enemy Nexus.
 Still in the Air: Round Start: Knot your two cheapest cards and grant all allies +2|+0. When an ally attacks, deal 1 to all enemies.
 + Swinging Boarder | unit 3 4|3 [Quick Attack] | Attack: Grant your allies +1|+0 this round. | a whooping sailor swinging on a rope between two ships with a cutlass between her teeth
 ~ a rope swing trailing sea spray

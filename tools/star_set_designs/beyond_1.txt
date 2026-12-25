@@ -125,9 +125,9 @@ Already Behind You: Round Start: Your strongest ally strikes the strongest enemy
 Folded Familiar: Round Start: Summon a Wisp and grant it +1|+1. When you create a card, grant your weakest ally +1|+1.
 Ink and Incense: When you create a card, heal your Nexus 1 and refill 1 mana (once a round).
 Paper Escort: When you play a card, grant a random ally +1|+0.
-Names in Bundles: Every 4 seals, summon 3 Wisps and grant all allies +1|+1.
+Names in Bundles: Every 3 seals, summon 3 Wisps and grant all allies +2|+2.
 Class Charms: When you summon a Student, grant it +1|+1 and SpellShield.
-Festival of Spirits: Round Start: Grant all allies +1|+1 this round for every 3 allies (up to 3). When an ally kills an enemy, summon a Wisp and grant it +2|+2 (twice a round).
+Festival of Spirits: Round Start: Grant all allies +1|+1 for every 3 allies (up to 3). When an ally kills an enemy, summon a Wisp and grant it +2|+2 (twice a round).
 + Shikigami Fox | unit 3 3|3 [Seal] | When summoned: Summon a Wisp. | a white paper fox spirit unfolding from an inked talisman with small blue flames
 ~ paper talismans unfolding into glowing fox spirits
 >3 The Closed Circle | lockdown | Seven strokes. The eighth one is the door, and she never draws it.

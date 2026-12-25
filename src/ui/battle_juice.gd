@@ -871,6 +871,7 @@ class Danger extends Control:
 	var strength = 0.5
 	var tint = Color(0.75, 0.02, 0.05)   # a last stand burns gold instead (last_stand_ui.gd)
 	var beat = true
+	var _beat = null
 	var bleed = [0, 0, 0, 0]   # the screen's margins (left, top, right, bottom): the page is a container that keeps this inside them
 
 	func start():
@@ -878,6 +879,7 @@ class Danger extends Control:
 		modulate.a = 0.75
 		if beat:
 			var t = create_tween().set_loops()
+			_beat = t
 			# lub-dub, then a rest; quicker as the Nexus nears zero
 			var gap = lerp(0.9, 0.35, strength)
 			t.tween_property(self, "modulate:a", 1.0, 0.08)
@@ -885,6 +887,17 @@ class Danger extends Control:
 			t.tween_property(self, "modulate:a", 0.95, 0.08)
 			t.tween_property(self, "modulate:a", 0.45, 0.3)
 			t.tween_interval(gap)
+
+	# One beat, `wait` seconds from now: with the music's heart, which is heard then (drama/fight_layers.gd).
+	func pulse(wait: float):
+		if not beat or not is_inside_tree():
+			return
+		if _beat != null and _beat.is_valid():
+			_beat.kill()
+		_beat = create_tween().set_ignore_time_scale(true)
+		_beat.tween_interval(max(0.001, wait))
+		for s in [[1.0, 0.06], [0.55, 0.15], [0.95, 0.06], [0.45, 0.35]]:
+			_beat.tween_property(self, "modulate:a", s[0], s[1])
 
 	func _draw():
 		draw_set_transform(-Vector2(bleed[0], bleed[1]))

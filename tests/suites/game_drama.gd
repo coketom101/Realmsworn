@@ -136,18 +136,18 @@ func test_the_table_keeps_its_marks():
 func test_the_music_follows_the_fight():
 	var calm = {"nexus": 20, "max": 20, "foe": 20, "foe_max": 20, "chain": 0}
 	check(FightMusic.mood(calm)["mood"] == "calm", "calm")
-	var b3 = FightMusic.mood(calm.merged({"chain": 3}, true))
-	var b5 = FightMusic.mood(calm.merged({"chain": 5}, true))
-	check(b3["mood"] == "build" and b5["k"] > b3["k"], "each card of a chain builds it")
+	var b3 = FightMusic.mood(calm.merged({"chain": 4}, true))
+	var b5 = FightMusic.mood(calm.merged({"chain": 6}, true))
+	check(b3["mood"] == "build" and b5["heat"] > b3["heat"], "each card of a chain builds it")
 	check(FightMusic.numbers(b5)["gain"] > FightMusic.numbers(b3)["gain"] and FightMusic.numbers(b3)["gain"] > FightMusic.MIX["calm"]["gain"], "louder as it builds")
 	check(FightMusic.mood(calm.merged({"nexus": 3}, true))["mood"] == "low", "thin when your Nexus is nearly gone")
-	check(FightMusic.mood(calm.merged({"nexus": 3, "lethal": true}, true))["mood"] == "win", "but a win in reach comes first")
+	check(FightMusic.mood(calm.merged({"nexus": 3, "lethal": true}, true))["mood"] == "edge", "with a win in reach as well: heart and drums")
 	check(FightMusic.mood(calm.merged({"over": true}, true))["mood"] == "off", "over: as it is")
 	check(FightMusic.can_win([5, 4, 3], 1, 7) and not FightMusic.can_win([5, 4, 3], 1, 8), "the enemy blocks your strongest attackers")
 	check(not FightMusic.can_win([], 0, 5) and not FightMusic.can_win([9], 3, 5), "no attackers, or all blocked")
 	var game = make_game()
 	var s = FightMusic.read(game, 0)
-	check(s["nexus"] == game.players[0]["nexus"] and FightMusic.MIX.has(FightMusic.mood(s)["mood"]), "reads a real battle")
+	check(s["nexus"] == game.players[0]["nexus"] and FightMusic.mood(s)["mood"] in ["calm", "build"], "reads a real battle")
 	completed = true
 
 func test_vibration_patterns_differ():

@@ -25,6 +25,9 @@ Every keyword's own sound, each region's and Worlds Beyond set's card-play accen
 level-up sting (src/ui/sound_synth.gd from assets/sfx/sound_map.json, written by tools/sfx/sound_map.py), and the
 interface and moment sounds in src/ui/sound.gd are synthesised by the game itself from sine waves and noise.
 
+The drums and the heartbeat over the battle music (assets/sfx/fight/*.wav, 2026-12-25) are synthesised the same way by
+tools/sfx/fight_layers.py: no recordings, no samples of anybody else's.
+
 ## Sound effects made for Realmsworn (2026-12-07)
 
 The files in `ai/` (listed in `ai/ai_sfx.json`) were made for this game with ElevenLabs (text to sound v3) on

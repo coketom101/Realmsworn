@@ -3082,12 +3082,22 @@ func update_music():
 	_music_queued = false
 	if music == null or music_lib == null:
 		return
-	fight_music.mix(music, fight_music.mood(fight_music.read(game, ME)) if screen == "combat" and game != null and instant_replay == null else {"mood": "off", "k": 1.0})
+	fight_music.mix(music, _fight_mood())
 	var req = music_request()
 	music.set_shade(in_the_dark())
 	if req["key"] == music.current_key or (not music.pending.is_empty() and music.pending["key"] == req["key"]):
 		return
 	music.request(req["key"], music_lib.track_for(req["ctx"]), req["wait"])
+
+# How the fight stands, for its music (drama/battle_music.gd); "off" outside battles and with the setting off.
+func _fight_mood() -> Dictionary:
+	if screen != "combat" or game == null or instant_replay != null or not bool(SettingsModel.value(profile.get("settings", {}), "fight_music")):
+		return fight_music.OFF
+	var known = {}
+	var lethal = _screen_part().lethal   # what the warnings on the heroes say, the music says too
+	if lethal.on():
+		known = {"win": not lethal.win().is_empty() or lethal.holds(), "sure": lethal.threat().get("level", "") == "sure"}
+	return fight_music.mood(fight_music.read(game, ME, known))
 
 # ---------- painted backgrounds ----------
 # Like music: screens ask on every redraw and the choice is made at the end of the frame.

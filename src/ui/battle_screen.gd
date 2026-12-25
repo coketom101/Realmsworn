@@ -965,6 +965,8 @@ func _danger_edges():
 	v.size = Vector2(_content_w(), max(800.0, ui.size.y))
 	ui.screen_root.add_child(v)
 	v.start()
+	if v.beat and ui.music != null and ui.music.layers != null:
+		ui.music.layers.heart_beats.connect(v.pulse)
 	ui.danger_edges = v
 
 # Foresee and Conjure ask the player to pick a card; the battle waits until they do.

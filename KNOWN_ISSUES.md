@@ -774,3 +774,7 @@ check the code before relying on one.
   still use it (tools/power_rewrites.py, tools/support_cards_base.py). New effects use `reached`.
 - The spare sets' pictures (594 cards, 594 battle effects) add about 107 MB to the repository, 55 MB to the PC zip, 14 MB
   to the phone's art download and 3 MB to the APK.
+
+## Music that follows the fight (2026-12-25)
+- The balance of drums, heartbeat and track was set by measuring recordings, not by ear on a phone: small speakers lose the lowest drum, so the march and the rim taps carry it there.
+- A track without a steady beat (final_revelation_boss) gets no drums, only the heartbeat.

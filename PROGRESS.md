@@ -6358,3 +6358,14 @@ Thomas said yes to "exciting rewards: rare cards glow before the flip".
 - The relics of an opened Weekly Cache turn over the same way. The ring of bent air of a legendary's burst showed black when three went off at once (support champions, boss loot): only the first has it now.
 - Part of Battle drama (Settings > Display): shorter with fewer sparks on light (phones), the old plain flips when off; reduced effects fade as before. Existing pictures and sounds made in code: no art or sound was bought.
 - Code: src/ui/reward_reveal.gd (plan, Glow, Show). Tests tests/suites/reward_reveal.gd, game_drama.gd. Look: screenshot scenarios reveal_card, reveal_power, reveal_relic, reveal_item, reveal_upgrade, reveal_champion, reveal_loot, reveal_common, reveal_cache with `frames=N`. Not yet felt on a real phone.
+
+## Music that follows the fight (2026-12-25)
+Asked by Thomas (one of ten additions he said yes to): the battle music builds as you near a win and drops to a heartbeat when you are nearly beaten.
+- There already was a quiet version of it in Battle drama: the volume and brightness of the track moved a little. Now drums join the track on its own beat, in three steps, as the enemy falls: a low drum, a march, then every drum with a swell and a crash when you can win (the same check as the YOU CAN WIN ribbon). A long chain of effects drives them too.
+- Nearly beaten (your Nexus low, or the enemy's next attack sure to end you), the track sinks back behind a heartbeat that gets faster the less you have left, and the red edges of the screen beat with it. Both sides nearly down: heart and drums together.
+- The drums know the beat of every battle and boss track (assets/music/beats.json, 83 tracks, worked out by tools/music/beats.py). The Final Revelation's boss music has no steady beat, so it gets the heartbeat and no drums.
+- Drums and heart are made in code (tools/sfx/fight_layers.py, about 150 KB): nothing was bought.
+- Settings > Sound > "Music follows the fight" (on). Off, the music plays as recorded.
+- Measured on recordings of four tracks, with hitches of up to 120 ms thrown in: drums land within about 10 ms of the beat. Loudness from an even fight to a winning one rises about 9 dB, with no clipping. Never heard by a person on a phone's speaker yet.
+- A clip of one battle from an even fight to the win: tools/fight_music_film.gd; single moods on any track: tools/fight_music_demo.gd.
+- Tests: tests/suites/fight_music.gd, tests/test_fight_music.py, game_drama.gd.

@@ -555,6 +555,15 @@ A side's battle set-up may carry `ultimate` {name, text, how, need, charge {trig
   side's Ultimate take pips off. At 0 it is broken until the round ends (no plays, moves, Ultimate or attacks; it still
   blocks), the other side gets the attack token, and next round the guard is back with `more` pips more. State
   `players[p].guard`; fx `guard`, `guard_break`, `guard_back`; counter `guard_breaks` (of the side that broke it).
+- Team Ultimates (2026-12-25, src/engine/team_ult.gd, assets/heroics/team_ultimates.json): a side with an `ultimate` may carry
+  `team` {lead (champion kind), partners: {champion kind: {name, card, need, charge, how, move {id, name, text, effects, guard}}}}
+  (`TeamUlt.config(db, lead champion, deck, upgrades)`; absent = none, so saved battles replay). A partner charges like the
+  Ultimate of its own playstyle, only while it is on the board. When the Ultimate is ready, the partner is full and both stand,
+  the Ultimate's action may carry `"with": <champion kind>`: the pair's move happens instead (`legal_actions` lists both).
+  Moves go by the two playstyles (21, either way round) plus the twist of each region; `need` and the extra guard pips are in
+  the JSON. State `players[p].team` (partners plus `points`); fx `partner_ready`, `team_ready`, and `ultimate` with `with`,
+  `pair`, `move`; counter `team_ultimates`. Target `team_champions` = the two of them; op `strike_together` {target}: both
+  strike each target, or the enemy Nexus with `enemy_nexus`.
 - Wild monsters (src/engine/monster.gd): a battle's config may carry `monster` {id, name, short, card, power, moves, share, min,
   bite, arrives, gold}; Combat.monster adds state ("coming", "here", "slain"), hp, max, hit, rage, turn, hunters, hurt, by.
   Action `{"type": "hunt", "player": p, "on": bool}` is free and not in legal_actions (the AI asks AIMonster). Damage dealt by a

@@ -6388,3 +6388,13 @@ Thomas approved "Better card play": the card pulls towards its target, then land
 - Landmarks now land with a thud, their region's sound and its element; they had none. A spell with a target throws itself: the card leans back and lunges, its bolt is made of its region's element, and the region is heard where it hits. Enemy cards do all of it too.
 - Checked with real mouse and touch input in the three layouts: tools/card_pull_check.gd (0 failures). The sounds were checked by measurement (loudness, clipping, how far apart they are), not by ear, and nothing was tried on a real phone.
 - Tests: tests/suites/card_pull.gd, land_sounds.gd, tests/test_land_peaks.py.
+
+## Team Ultimates (2026-12-25)
+One of the ten additions Thomas approved: "when two of your champions are on the board and both are charged, they combine for one huge move, which gives players a reason to try new pairs".
+- The game already had one Ultimate a side (by playstyle and region) and duo bonuses (a passive for a pair chosen at the start). Team Ultimates build on both: any second champion in your deck counts (a support champion, a duo partner), and a named duo calls its move by its own name.
+- 21 moves, one for each pairing of the six playstyles, plus each region's twist, so 297 champions make many thousands of pairs without a hand-made list (assets/heroics/team_ultimates.json, rules src/engine/team_ult.gd). It takes the place of the Ultimate: once a battle, free, and 3 more pips off a boss's guard.
+- On screen: partners hang as small rings on your Ultimate (src/ui/team_ui.gd), its card offers UNLEASH TOGETHER or the Ultimate alone, and the two champions meet in a cut-in drawn from their own paintings. No new art, sounds or voices ($0).
+- Where a second champion is chosen the pair's move is named (support offers, duo partners, run viewer). Collection > Team Moves (src/ui/team_screen.gd) lists all 21, who used them, and two of your own champions who could make the missing ones. Four achievements, a weekly quest and a card back; a scene in the run's story.
+- Opens with 2 adventures won (assets/intro/features.json `team_ults`), after Ultimates. Setting "Team Ultimates". Frozen with each battle, so a battle saved half way goes on as it was.
+- The AI waits a little for a partner that is nearly there and picks the better of the two (src/ai/ai_player.gd). Enemies in adventures have none: TEAM_NUMBERS
+- Tests: tests/suites/team_ultimates.gd. Shots: team, team_ready, team_card, team_three, team_foe, team_moves, team_support; film `tools/anim_frames.gd -- <dir> full team`; `battle_fit_check` and sims take `team` (`teamlog` prints every battle with a partner, `team_need=N` tries another charge).

@@ -1,0 +1,10 @@
+{
+ "title": "Two champions, one huge move",
+ "text": "Get a second champion on the board and charge them both: they strike together. Every pairing of playstyles has its own move, 21 in all. When you pick a champion you see the move you would get.",
+ "shot": "team",
+ "go": "team_moves",
+ "try": "SEE ALL 21 MOVES",
+ "feature": "team_ults",
+ "tint": "#ffd76a",
+ "order": 20
+}

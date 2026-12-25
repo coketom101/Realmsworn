@@ -51,6 +51,7 @@ Placeholder costs: stars cost 10/25/50/80/120/200 fragments, with crystals from 
 Values are our own placeholders, not official Path of Champions numbers.
 - Nexus health carries over between battles (minimum 1 after a win). Max Nexus 20 at the start.
 - Losing (or drawing) a battle ends the run unless a revive is left (revives arrived in 0.18).
+- Team Ultimates: every other champion in your deck charges a ring of its own beside your Ultimate while it is on the board. When your Ultimate and a partner are both full and both champions stand, you may let them strike together instead: one big move that depends on how the two play (21 of them) with a twist from each region. It uses up the Ultimate. Two sides play by the same rule in local battles; enemies in adventures have none. Setting "Team Ultimates".
 - Last stand: once an adventure, a battle you would lose gives you one final round instead. Your Nexus holds at 1 and can't break, you attack first with full mana, your Ultimate is ready, your champion returns to the board, and your allies' Power and all damage you do to the enemy are half again as high. Win before the round ends or the battle is lost (a revive still works then). Setting "Last stand".
 - Rewards: battles pay gold and may offer a choice of 3 cards or powers (skippable). Powers already owned are not offered.
 - Shop: 3 cards (price 10 + 3 x cost) and 1 power (30/45/60 by rarity); remove one card for 25 gold per shop. The champion cannot be removed.

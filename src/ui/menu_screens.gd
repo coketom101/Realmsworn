@@ -269,6 +269,8 @@ static func upright_pages() -> bool:
 func page_w() -> float:
 	return ui._content_w()
 
+const PURSE_SLACK = 16.0
+
 # The page's sections as tabs in the title's place in its bar: the navigation bar already says where you are. The purse
 # goes where they need its room (Settings), and Back is only its chevron. `content` gets the open section's parts.
 func _tabs_in_title(page, content, entries, section, kid = "") -> Dictionary:
@@ -281,7 +283,9 @@ func _tabs_in_title(page, content, entries, section, kid = "") -> Dictionary:
 	top.add_theme_constant_override("separation", 12)
 	var need = SideNav.tabs_width(entries, section)
 	var purse = top.find_child("Purse", true, false)
-	if purse != null and _bar_room(top) < need:
+	# with a little to spare: the purse's numbers come out a few pixels wider than it asks for here, and a rich
+	# save's Cards page ran off a sideways phone
+	if purse != null and _bar_room(top) < need + PURSE_SLACK:
 		top.remove_child(purse)
 		purse.queue_free()
 	var nav = SideNav.bar(ui, top, page, content, entries, section, kid, _bar_room(top))

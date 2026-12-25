@@ -31,10 +31,10 @@ renderer's times, and each one says so. The table at the end separates the two.
   1.40 GB). About 0.3 GB of that is graphics memory (on a separate graphics card it lives on the card) and about
   0.3 GB is the software Vulkan driver itself, which a real driver mostly does not need. Windows 10 uses about
   2 GB of its own, hence 4 GB minimum.
-- **Disk.** The 3.0 Windows zip is about 890 MB (pictures, music and sounds are inside it since PR 285) and takes
-  about 0.9 GB unpacked (estimate: its pictures and music are already compressed). The in-game updater downloads the
+- **Disk.** The 3.2 Windows zip is about 945 MB (pictures, music and sounds are inside it since PR 285) and takes
+  about 0.95 GB unpacked (estimate: its pictures and music are already compressed). The in-game updater downloads the
   new zip into the game folder and unpacks it beside the old copy before swapping, so an update briefly needs about
-  1.8 GB more. Saves and caches (`%APPDATA%\Realmsworn`) start at about 40 MB and grow with the pictures you look at,
+  1.9 GB more. Saves and caches (`%APPDATA%\Realmsworn`) start at about 40 MB and grow with the pictures you look at,
   up to the picture thumbnail cache's cap: 400 MB on a PC, 200 MB on a phone (trimmed at start, oldest first).
 - **Processor.** On one 2.3 GHz server core the game starts (content loaded, main menu built) in about 2 seconds,
   a battle move including the redraw takes 11-14 ms (90th percentile 25 ms), and a new battle opens in about 0.15 s.
@@ -48,7 +48,7 @@ renderer's times, and each one says so. The table at the end separates the two.
 | Processor | 64-bit ARM (arm64-v8a). **32-bit-only phones can't install it** | 64-bit with 3 or more fast cores (Snapdragon 845 / Exynos 9810 class, 2018) or newer |
 | Memory (RAM) | 3 GB | 4 GB or more |
 | Graphics | OpenGL ES 3.0 (Adreno 306, Mali-T628 or newer) | Vulkan 1.1 (Adreno 505, Mali-G71 or newer) |
-| Storage | 450 MB free | 1 GB free |
+| Storage | 500 MB free | 1 GB free |
 | Screen | Landscape, 16:9 or wider | Landscape, 18:9 to 21:9 |
 
 - **Graphics.** Android uses Godot's Mobile renderer on Vulkan. Godot only picks Vulkan when the phone reports
@@ -68,9 +68,9 @@ renderer's times, and each one says so. The table at the end separates the two.
   Light engine peaked at 0.90 GB over the walk with battles. About 0.3 GB of the Mobile figures is the software
   Vulkan driver, and the runs used the full-size PC pictures, so expect roughly 0.9-1.1 GB on a real phone
   (estimate). Android closes big apps in the background on 2 GB phones, hence 3 GB minimum.
-- **Storage.** APK 78 MB + card art download 291 MB + music download 41 MB (3.0.1 sizes; the art was 91 MB until 3.0,
-  with blurry champions) = about 410 MB, plus saves and the picture cache (up to 200 MB). An update downloads a new APK
-  (about 78 MB) and, when they changed, new packs before the old ones are removed, so keep about 800 MB free; 1 GB or
+- **Storage.** APK 84 MB + card art download 306 MB + music download 41 MB (3.2 sizes; the art was 91 MB until 3.0,
+  with blurry champions) = about 430 MB, plus saves and the picture cache (up to 200 MB). An update downloads a new APK
+  (about 84 MB) and, when they changed, new packs before the old ones are removed, so keep about 800 MB free; 1 GB or
   more leaves room for the cache to grow.
 - **The sharper pictures of 3.0.1 and memory.** The same walk over menus, lists, one battle and a map (Mobile renderer
   in software, 2400x1080) with 3.0 and its art, then 3.0.1 and its art: 700 and 711 MB at the start, 1,175 and 1,301 MB

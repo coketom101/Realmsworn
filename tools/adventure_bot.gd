@@ -482,10 +482,11 @@ func _after_restart():
 	if d != "":
 		_problem("RESUME", "closing the game at %s changed the run: %s" % [before.get("status", "?") + " " + str(before.get("node", "")), d])
 
-# A run's state without what may differ: the play time, and what is only written when a page opens.
+# A run's state without what may differ: the play time, what is only written when a page opens, and the lines already
+# heard (saved with the next move; at worst one is heard again).
 func _kept(state) -> Dictionary:
 	var out = state.duplicate(true)
-	for k in ["play_ms", "played_ms", "time_ms", "save_version"]:
+	for k in ["play_ms", "played_ms", "time_ms", "save_version", "banter"]:
 		out.erase(k)
 	return out
 

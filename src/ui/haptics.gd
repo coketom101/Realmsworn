@@ -77,6 +77,10 @@ static func of_plan(steps, finisher_lands := 0.0) -> Array:
 				if s.get("size", "") == "huge" and not s.has("blow"):
 					out.append([at, "crit"])
 			"chain": out.append([at, "chain"])
+			"combo_run":   # each hit of a long chain buzzes harder, the last one hardest (combo_finish.gd)
+				for b in s["beats"]:
+					var k = float(b["power"])
+					out.append([at + float(b["at"]), "giant" if k >= 1.0 else ("heavy" if k > 0.55 else ("solid" if k > 0.25 else "tap"))])
 			"level_up": out.append([at, "level_up"])
 			"finisher":
 				var lands = finisher_lands if s.get("own", false) else 0.0

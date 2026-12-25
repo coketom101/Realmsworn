@@ -1,0 +1,9 @@
+{
+ "title": "Long combos finish big",
+ "text": "Set off five or more damage effects with one move and they land one by one, each bigger and higher than the last. The final one slams down with the damage of the whole combo.",
+ "shot": "combo_finish",
+ "go": "world_map",
+ "try": "PLAY AN ADVENTURE",
+ "tint": "#ffb040",
+ "order": 40
+}

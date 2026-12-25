@@ -41,6 +41,7 @@ static func score(plan, before, me: int) -> Dictionary:
 	var nexus = 0
 	var levels = 0
 	var ult = ""
+	var chain = 0
 	for s in plan:
 		match s["anim"]:
 			"death":
@@ -56,6 +57,10 @@ static func score(plan, before, me: int) -> Dictionary:
 			"ultimate":
 				if int(s["side"]) == me:
 					ult = str(s.get("name", ""))
+			"combo_run":
+				if int(s["side"]) == me:
+					chain = int(s["total"])
+					worth += 4.0
 			"guard_break":
 				if int(s["side"]) != me:
 					worth += 4.0
@@ -64,6 +69,8 @@ static func score(plan, before, me: int) -> Dictionary:
 	var title = "WHAT A MOVE"
 	if ult != "":
 		title = ult.to_upper()
+	elif chain > 0:
+		title = "%d DAMAGE AT ONCE" % chain
 	elif fallen >= 2:
 		title = ["DOUBLE KILL", "TRIPLE KILL", "FOUR AT ONCE"][mini(fallen, 4) - 2] if fallen <= 4 else "%d FALLEN" % fallen
 	elif levels > 0:

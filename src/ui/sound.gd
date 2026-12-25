@@ -26,8 +26,8 @@ const MOMENT_NAMES = ["pass", "token", "clash", "buff", "debuff", "keyword", "re
 # chapter or support champion won), fanfare_soft, star (a constellation star unlocked), heal_arrive (a healer's
 # glow), defeat_drum (a run's champion falls), curse (a curse or bad omen), xp_tick (experience filling).
 const EXTRA_NAMES = ["deny", "fanfare", "fanfare_soft", "star", "heal_arrive", "defeat_drum", "curse", "xp_tick",
-	"land_0", "land_1", "land_2", "land_3", "heft_0", "heft_1", "heft_2", "heft_3", "boss_crack", "boss_break"]
-const PREBUILT = ["heft_0", "heft_1", "heft_2", "heft_3"]   # EXTRA_NAMES made at start like NAMES (see _process)
+	"land_0", "land_1", "land_2", "land_3", "heft_0", "heft_1", "heft_2", "heft_3", "boss_crack", "boss_break", "combo_hit", "combo_end"]
+const PREBUILT = ["heft_0", "heft_1", "heft_2", "heft_3", "combo_hit", "combo_end"]   # EXTRA_NAMES made at start like NAMES (see _process)
 # land_0..land_3 (card weight, card_weight.gd): a played unit hitting the table, from a light tap for a cheap card
 # to a deep boom with a rumble and falling grit for a 7+ mana card. heft_0..heft_3: picking a hand card up to drag
 # it, from a papery flick for a cheap card to a low stony scrape for a 7+ mana one (made in code only).
@@ -86,7 +86,8 @@ func set_volumes(sfx, music):
 static func _db(v):
 	return -80.0 if v <= 0 else linear_to_db(float(v) / 100.0)
 
-func play(name, pitch := 1.0):
+# db: louder or softer than the sound is (a chain's hits grow, combo_finish.gd).
+func play(name, pitch := 1.0, db := 0.0):
 	heard += 1
 	played.append(name)
 	if played.size() > 50:
@@ -100,13 +101,13 @@ func play(name, pitch := 1.0):
 			_pending[name]["play"] = Time.get_ticks_msec()
 			_pending[name]["pitch"] = pitch
 		return
-	_play_stream(s, pitch)
+	_play_stream(s, pitch, db)
 
-func _play_stream(s, pitch := 1.0):
+func _play_stream(s, pitch := 1.0, db := 0.0):
 	var p = _players[_next_player]
 	_next_player = (_next_player + 1) % _players.size()
 	p.stream = s
-	p.volume_db = _db(sfx_volume)
+	p.volume_db = _db(sfx_volume) + db
 	p.pitch_scale = pitch
 	p.play()
 
@@ -484,6 +485,16 @@ static func samples(name) -> PackedFloat32Array:
 				var roll = sin(TAU * 31.0 * t + sin(TAU * 5.0 * t) * 2.5) * exp(-t * 1.5) * 0.26
 				var stones = rng.randf_range(-1, 1) * (0.55 if rng.randf() < 0.012 else 0.05) * exp(-pow((t - 0.8) * 1.5, 2.0))
 				return (blast + roll + stones) * 0.75)   # together they would go over full scale and crackle
+		# a long chain of damage (combo_finish.gd): one struck note, played higher for every hit, and the slam that ends it
+		"combo_hit":
+			out = _tone(0.34, func(t):
+				var ring = (sin(TAU * 392.0 * t) * 0.3 + sin(TAU * 784.0 * t) * 0.14 + sin(TAU * 1081.0 * t) * 0.07) * exp(-t * 10.0)
+				return (ring + sin(TAU * (120.0 - 110.0 * t) * t) * exp(-t * 17.0) * 0.42 + rng.randf_range(-1, 1) * exp(-t * 85.0) * 0.22) * minf(1.0, t * 700.0))
+		"combo_end":   # the same note, an octave of it at once, over a boom that rolls away
+			out = _tone(1.5, func(t):
+				var boom = sin(TAU * (58.0 - 14.0 * t) * t) * exp(-t * 3.0) * 0.55 + rng.randf_range(-1, 1) * exp(-t * 22.0) * 0.3
+				var ring = (sin(TAU * 196.0 * t) * 0.16 + sin(TAU * 392.0 * t) * 0.12 + sin(TAU * 587.3 * t) * 0.09 + sin(TAU * 784.0 * t) * 0.07) * exp(-t * 3.4)
+				return (boom + ring) * 0.85 * minf(1.0, t * 700.0))
 		# card weight in the hand: picking a card up, quieter than its landing, lower and slower the dearer it is
 		"heft_0":     # a cheap card: a quick papery flick
 			out = _tone(0.09, func(t): return rng.randf_range(-1, 1) * exp(-t * 60.0) * sin(PI * min(1.0, t / 0.09)) * 0.16)

@@ -3060,9 +3060,9 @@ func _do(action, held = false):
 	_advance()
 
 # A sound effect from a screen (adventure stops, rewards, the shop).
-func sfx(name):
+func sfx(name, pitch := 1.0, db := 0.0):
 	if sound != null:
-		sound.play(name)
+		sound.play(name, pitch, db)
 
 # The same, higher or lower (footsteps on the map, relics that click).
 func sound_at(name, pitch: float):

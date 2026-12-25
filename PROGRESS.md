@@ -6369,3 +6369,13 @@ Asked by Thomas (one of ten additions he said yes to): the battle music builds a
 - Measured on recordings of four tracks, with hitches of up to 120 ms thrown in: drums land within about 10 ms of the beat. Loudness from an even fight to a winning one rises about 9 dB, with no clipping. Never heard by a person on a phone's speaker yet.
 - A clip of one battle from an even fight to the win: tools/fight_music_film.gd; single moods on any track: tools/fight_music_demo.gd.
 - Tests: tests/suites/fight_music.gd, tests/test_fight_music.py, game_drama.gd.
+
+## Combo finish (2026-12-25)
+Asked by Thomas (his yes to the ten additions, "Combo finish"): when one move sets off a long chain, each hit looks and sounds bigger than the last, ending in one big hit with the total shown.
+- Before: a chain's bolts were squeezed into a third of a second, a Nexus or unit hit five times showed one summed number, and the board's big words were a kill callout or the count of cards played.
+- Now (src/ui/combo_finish.gd): five or more damage effects one after another in one move, 8 damage or more in all, land one by one, each a little sooner. A number beside the middle of the table counts the damage and the hits; every hit is bigger, louder and a note higher than the last and buzzes harder on a phone. Then a short breath, and the last hit slams into the middle: "31 DAMAGE, 12 HITS - TRIPLE KILL". Units that die fall when the hit that kills them lands. A combo that wins the battle hands over to the finishing blow, and the result page keeps "40 DAMAGE, 12 hits in one go".
+- One spell that burns six units is one effect, not a combo; ordinary blows of a fight are none either, a Volley's blades are. Damage to your own side and hits a Barrier eats are not counted. The enemy's combos on you play the same way in red.
+- How often: measured over 4,800 moves of played runs, 1 move in 50 with a combo champion, 1 in 300 to 1,600 with others. The whole of it takes 0.8 to 1.7 s up to the last hit, less at 2x and 3x; more than twelve effects share twelve beats.
+- Settings: it belongs to Battle drama; off, or with Effects reduced or off, chains play as before. Phones show it too, with fewer sparks.
+- No new art, sounds or voices were bought: the two sounds are made in code, the burst is the game's own.
+- Tests: tests/suites/combo_finish.gd. Film: tools/drama_showcase.gd acts=chain,chain:kill,chain:foe,chain:end (new `frames=<dir>` for phone shapes, which the movie writer cuts). Not tried on a real phone.

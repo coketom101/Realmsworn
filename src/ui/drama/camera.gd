@@ -6,6 +6,7 @@ extends RefCounted
 #                   victory (after a defeat it lets go sooner)
 #   an Ultimate     leans towards the hero that lets it go
 #   a champion or a heavy unit dies: a nudge towards it
+#   a long chain of damage (combo_finish.gd): slowly closer as it builds, a jolt as its last hit lands
 # moments() is pure (tests/suites/game_drama2.gd). A battle redraw swaps the page for a new one: main tells it
 # (on_page), and the new page takes over where the old one was, so nothing jumps.
 const Drama = preload("res://src/ui/drama/drama.gd")
@@ -29,6 +30,7 @@ static func moments(steps) -> Array:
 	if not Drama.on():
 		return []
 	var nudge = {}
+	var combo = {}
 	for s in steps:
 		match s["anim"]:
 			"finisher":
@@ -40,9 +42,13 @@ static func moments(steps) -> Array:
 					return [{"how": "ultimate", "at": float(s["at"]), "side": int(s["side"])}]
 			"signature":   # a legendary: slowly closer while it arrives and stands
 				return [{"how": "legend", "at": float(s["at"]), "side": int(s["side"])}]
+			"combo_run":
+				combo = {"how": "combo", "at": float(s["at"]), "build": maxf(0.1, float(s["beats"][-1]["at"]))}
 			"death":
 				if nudge.is_empty() and Drama.full() and not s.has("how") and (int(s.get("weight", 0)) >= HEAVY or s.get("champ", false)):
 					nudge = {"how": "nudge", "at": float(s["at"]), "uid": s["uid"]}
+	if not combo.is_empty():
+		return [combo]
 	return [] if nudge.is_empty() else [nudge]
 
 # where: Callable(moment) -> the global point it looks at (Vector2.INF: none).
@@ -70,6 +76,11 @@ static func play(steps, where: Callable):
 				_to(t, ULT, 0.4, Tween.TRANS_QUAD, Tween.EASE_OUT)
 				t.tween_interval(0.35)
 				_to(t, 1.0, 0.55, Tween.TRANS_SINE, Tween.EASE_IN_OUT)
+			"combo":
+				var t = _start(p, at)
+				_to(t, NUDGE, m["build"], Tween.TRANS_SINE, Tween.EASE_IN)
+				_to(t, LEAN, 0.08, Tween.TRANS_QUART, Tween.EASE_OUT)
+				_to(t, 1.0, 0.7, Tween.TRANS_SINE, Tween.EASE_IN_OUT)
 			"legend":
 				var t = _start(p, at)
 				_to(t, NUDGE, 0.52, Tween.TRANS_QUAD, Tween.EASE_OUT)

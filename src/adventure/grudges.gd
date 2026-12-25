@@ -8,14 +8,15 @@ extends RefCounted
 # The flow:
 #   candidate(run, n)        - AdventureRun.finish_combat on a loss at an elite or boss: run.state["fell_to"]
 #   record(profile, db, rs)  - main after a lost run (setting grudge_foes): a new grudge, or the old one grows
-#   at_start(profile, run)   - main at a run's start: pick() the grudge, roll whether it comes back, place() it
+#   ready(profile, run)      - main at a run's start: one could come back here (src/adventure/road_extras.gd decides)
+#   at_start(profile, run)   - main, when it does: pick() the grudge and place() it
 #   place(run, g, trophy)    - turns one later normal battle stop of the run's own map copy into the grudge stop (on
 #                              its own road, the stop where it stands anyway)
 #   won(run, n)              - AdventureRun.finish_combat on a win there: the trophy joins relics_found
 #   settle(profile, rs)      - main after the run: the grudge is gone, the trophy log keeps the story
 #
 # A grudge (profile["grudges"], at most MAX): {key, name, type, enemy, stolen [power ids], wins, beat [champion
-# ids], tier, region, adventure, waited, since}. "enemy" is the stop's playable enemy block (deck or cards, AI,
+# ids], tier, region, adventure, since}. "enemy" is the stop's playable enemy block (deck or cards, AI,
 # starting state, its own powers) with nothing tied to its old stop (loot, Nexus, effect, fallback). The Nexus comes
 # from the stop it replaces (an elite there), plus NEXUS_PER_WIN percent for every win after the first.
 # Rolls are hashes of the run seed, never the run's random stream, so seeds and run codes stay as they were (code
@@ -26,8 +27,6 @@ const Prestige = preload("res://src/progression/prestige.gd")
 
 const MAX = 3                  # grudges kept; a new one pushes out the one with the fewest wins (then the oldest)
 const MAX_STOLEN = 2           # powers a grudge can hold, one taken per run it ends
-const SHOW_CHANCE = 50         # percent of fitting runs it comes back in...
-const SURE_AFTER = 2           # ...and surely after this many fitting runs without it
 const TIER_ABOVE = 1           # it comes back on roads at most this many tiers easier than the one it won on
 const NEXUS_PER_WIN = 15       # percent more Nexus for every run it ended after the first
 const STOP_TYPES = ["elite", "boss"]
@@ -106,13 +105,12 @@ static func record(profile, db, run_state, now = 0) -> Dictionary:
 			_take(g, str(c.get("power", "")))
 			if champ != "" and not g["beat"].has(champ):
 				g["beat"].append(champ)
-			g["waited"] = 0
 			return g
 	if not c.has("enemy"):   # it grew from a grudge stop whose grudge is gone (settled elsewhere): nothing to grow
 		return {}
 	var g = {"key": str(c["key"]), "name": str(c["name"]), "type": str(c.get("type", "elite")), "enemy": c["enemy"].duplicate(true),
 		"stolen": [], "wins": 1, "beat": [champ] if champ != "" else [], "tier": int(c.get("tier", 1)),
-		"region": str(c.get("region", "")), "adventure": str(c.get("adventure", "")), "waited": 0, "since": int(now)}
+		"region": str(c.get("region", "")), "adventure": str(c.get("adventure", "")), "since": int(now)}
 	_take(g, str(c.get("power", "")))
 	list.append(g)
 	while list.size() > MAX:
@@ -140,26 +138,25 @@ static func grudges(profile) -> Array:
 static func fits(g, adv) -> bool:
 	return int(g.get("tier", 1)) <= Foes.tier_of(adv) + TIER_ABOVE
 
-# At a new run's start (main, setting grudge_foes): the grudge that comes back, placed on the map with the trophy it
-# pays (`owned` tells which relics the profile has). Returns the stop id, "" when none came back.
-static func at_start(profile, run, owned: Callable) -> String:
+# Can one come back at this new run's start (main, setting grudge_foes)?
+static func ready(profile, run) -> bool:
 	if run.state.has("guided") or run.state.has("world") or run.adventure().has("hunt") or not run.db.champions.has(str(run.state.get("champion_id", ""))):
-		return ""
+		return false
 	if not IntroFeatures.open_in(run.state, "grudges"):   # the first hours stay gentle (src/progression/intro_features.gd)
+		return false
+	var g = pick(profile, run.db, run.adventure())
+	return not g.is_empty() and stop_for(run, g) >= 0
+
+# The grudge that comes back, placed on the map with the trophy it pays (`owned` tells which relics the profile has).
+# Returns the stop id, "" when none can.
+static func at_start(profile, run, owned: Callable) -> String:
+	if not ready(profile, run):
 		return ""
 	var g = pick(profile, run.db, run.adventure())
-	if g.is_empty():
-		return ""
-	var shown = int(g.get("waited", 0)) >= SURE_AFTER or abs(hash("%d|grudge|%s" % [int(run.state.get("seed", 0)), g["key"]])) % 100 < SHOW_CHANCE
-	var stop = place(run, g, trophy_for(run.db, g, owned)) if shown else ""
-	if stop != "":
-		g["waited"] = 0
-	elif not shown:
-		g["waited"] = int(g.get("waited", 0)) + 1
-	return stop
+	return place(run, g, trophy_for(run.db, g, owned))
 
 # The grudge that may come back in a run of `adv`, or {}: the best fitting one (same region first, then the most
-# wins, then the oldest). at_start rolls whether it does.
+# wins, then the oldest).
 static func pick(profile, db, adv) -> Dictionary:
 	var best = {}
 	var best_key = []
@@ -188,21 +185,11 @@ static func playable(db, g) -> bool:
 static func place(run, g, trophy) -> String:
 	if g.is_empty() or run.state.has("guided") or run.state.has("world") or not playable(run.db, g):
 		return ""
-	var adv = run.adventure()
-	var nodes = adv.get("nodes", [])
+	var nodes = run.adventure().get("nodes", [])
 	var home = home_stop(nodes, g)
-	var at = home
+	var at = stop_for(run, g)
 	if at < 0:
-		var opening = Foes.opening_stops(adv, nodes)
-		var spots = []
-		for i in range(nodes.size()):
-			var n = nodes[i]
-			if str(n.get("type", "")) == "encounter" and not n.has("secret") and not opening.has(n.get("id", "")) \
-					and typeof(n.get("enemy", null)) == TYPE_DICTIONARY and not n.get("next", []).is_empty():
-				spots.append(i)
-		if spots.is_empty():
-			return ""
-		at = spots[abs(hash("%d|grudge_stop|%s" % [int(run.state.get("seed", 0)), g["key"]])) % spots.size()]
+		return ""
 	var copy = nodes.duplicate(true)
 	var n = copy[at]
 	var enemy = n["enemy"] if home >= 0 else g["enemy"].duplicate(true)
@@ -238,6 +225,22 @@ static func place(run, g, trophy) -> String:
 		run.state["map_nodes"] = copy
 	run.state["grudge"] = {"key": str(g["key"]), "stop": str(n.get("id", "")), "title": n["name"]}
 	return str(n.get("id", ""))
+
+# The stop it takes on this map (its index), or -1 when there is no room for it.
+static func stop_for(run, g) -> int:
+	var adv = run.adventure()
+	var nodes = adv.get("nodes", [])
+	var home = home_stop(nodes, g)
+	if home >= 0:
+		return home
+	var opening = Foes.opening_stops(adv, nodes)
+	var spots = []
+	for i in range(nodes.size()):
+		var n = nodes[i]
+		if str(n.get("type", "")) == "encounter" and not n.has("secret") and not opening.has(n.get("id", "")) \
+				and typeof(n.get("enemy", null)) == TYPE_DICTIONARY and not n.get("next", []).is_empty():
+			spots.append(i)
+	return spots[abs(hash("%d|grudge_stop|%s" % [int(run.state.get("seed", 0)), g["key"]])) % spots.size()] if not spots.is_empty() else -1
 
 # The grudge foe's own elite or boss stop on this map (its index), or -1. Secret stops don't count: you may never see them.
 static func home_stop(nodes, g) -> int:

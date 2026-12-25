@@ -47,6 +47,7 @@ const ArtFolder = preload("res://src/content/art_folder.gd")
 const HudWidgets = preload("res://src/ui/hud_widgets.gd")
 const Grudges = preload("res://src/adventure/grudges.gd")
 const Echoes = preload("res://src/adventure/echoes.gd")
+const RoadExtras = preload("res://src/adventure/road_extras.gd")
 const Bounties = preload("res://src/progression/bounties.gd")
 const BountyUI = preload("res://src/ui/bounty_ui.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
@@ -582,8 +583,7 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 	else:
 		run.start(adventure_id, who, seed_value)
 	run.set_stories(stories_on() if pending_code.is_empty() else bool(pending_code.get("stories", false)))   # story events (src/adventure/stories.gd); a shared run keeps the sharer's
-	_place_grudge()
-	_place_echo()
+	var extras_dealt = _deal_extras()   # the rival, the Hunter, a grudge foe, an Echo: one or two of them (src/adventure/road_extras.gd)
 	run.set_portents(portents_on() if pending_code.is_empty() else bool(pending_code.get("portents", false)))   # portents (src/adventure/portents.gd); a shared run keeps the sharer's
 	run.set_living_ground(ground_on() if pending_code.is_empty() else bool(pending_code.get("living_ground", false)))   # lanes that burn, freeze or flood (src/adventure/living_ground.gd)
 	run.set_missions(missions_on() if pending_code.is_empty() else bool(pending_code.get("missions", false)))   # battles with a mission (src/adventure/missions.gd)
@@ -591,8 +591,7 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 	run.set_gilded(gilded_on() and pending_code.is_empty())   # gilded cards and golden foes (src/adventure/gilded.gd)
 	run.set_giants(giants_on() if pending_code.is_empty() else bool(pending_code.get("giants", false)))   # giant bosses (src/adventure/giants.gd)
 	run.set_day_night(night_on() if pending_code.is_empty() else bool(pending_code.get("day_night", false)))   # day and night (src/adventure/day_night.gd), once grudge foes and giants stand
-	run.set_rival(rival_on() if pending_code.is_empty() else bool(pending_code.get("rival", false)))   # the road rival (src/adventure/road_rival.gd); before the Hunter: a road has one of them
-	run.set_hunter(hunt_on() if pending_code.is_empty() else bool(pending_code.get("hunter", false)))   # the map Hunter (src/adventure/map_hunter.gd)
+	run.set_chasers(extras_dealt.has("rival"), extras_dealt.has("hunter"))   # the road rival or the map Hunter (src/adventure/road_rival.gd, map_hunter.gd)
 	run.set_recruiting(recruits_on())   # beaten elites may join you (src/adventure/recruits.gd)
 	if profile.has("dark"):
 		dark_ui().at_start()   # the Encroaching Dark on this road, and the perks of the places you freed
@@ -790,8 +789,7 @@ func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):
 	if pending_code.is_empty():
 		_note_intro()
 	run.set_stories(stories_on() if pending_code.is_empty() else bool(pending_code.get("stories", false)))   # story events (src/adventure/stories.gd); a shared run keeps the sharer's
-	_place_grudge()
-	_place_echo()
+	var extras_dealt = _deal_extras()   # the rival, the Hunter, a grudge foe, an Echo: one or two of them (src/adventure/road_extras.gd)
 	run.set_portents(portents_on() if pending_code.is_empty() else bool(pending_code.get("portents", false)))   # portents (src/adventure/portents.gd); a shared run keeps the sharer's
 	run.set_living_ground(ground_on() if pending_code.is_empty() else bool(pending_code.get("living_ground", false)))   # lanes that burn, freeze or flood (src/adventure/living_ground.gd)
 	run.set_missions(missions_on() if pending_code.is_empty() else bool(pending_code.get("missions", false)))   # battles with a mission (src/adventure/missions.gd)
@@ -799,8 +797,7 @@ func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):
 	run.set_gilded(gilded_on() and pending_code.is_empty())   # gilded cards and golden foes (src/adventure/gilded.gd)
 	run.set_giants(giants_on() if pending_code.is_empty() else bool(pending_code.get("giants", false)))   # giant bosses (src/adventure/giants.gd)
 	run.set_day_night(night_on() if pending_code.is_empty() else bool(pending_code.get("day_night", false)))   # day and night (src/adventure/day_night.gd), once grudge foes and giants stand
-	run.set_rival(rival_on() if pending_code.is_empty() else bool(pending_code.get("rival", false)))   # the road rival (src/adventure/road_rival.gd); before the Hunter: a road has one of them
-	run.set_hunter(hunt_on() if pending_code.is_empty() else bool(pending_code.get("hunter", false)))   # the map Hunter (src/adventure/map_hunter.gd)
+	run.set_chasers(extras_dealt.has("rival"), extras_dealt.has("hunter"))   # the road rival or the map Hunter (src/adventure/road_rival.gd, map_hunter.gd)
 	run.set_recruiting(recruits_on())   # beaten elites may join you (src/adventure/recruits.gd)
 	if profile.has("dark"):
 		dark_ui().at_start()   # the Encroaching Dark on this road, and the perks of the places you freed
@@ -1646,9 +1643,29 @@ func grudges_on() -> bool:
 		return false
 	return profile != null and not profile.get("sandbox", false) and bool(SettingsModel.value(profile.get("settings", {}), "grudge_foes")) and feature_open("grudges")
 
-func _place_grudge():
-	if run != null and pending_code.is_empty() and grudges_on():   # a shared run code never meets your grudges
+# Who turns up on the road that starts (src/adventure/road_extras.gd): of the grudge foe, the Echo, the rival and the
+# Hunter, one or two come. The first two take their stops here; the ids of all who come are returned.
+func _deal_extras() -> Array:
+	if not pending_code.is_empty():   # a shared run has the sharer's chaser, and never meets your grudges or Echoes
+		return ["rival", "hunter"].filter(func(id): return bool(pending_code.get(id, false)))
+	if echoes_on():
+		Echoes.from_history(profile, db, run_history.runs if run_history != null else [])
+	var ready = []
+	if grudges_on() and Grudges.ready(profile, run):
+		ready.append("grudge")
+	if echoes_on() and Echoes.ready(profile, run):
+		ready.append("echo")
+	if rival_on() and RoadExtras.chases(run, RoadRival.fits(run)):
+		ready.append("rival")
+	if hunt_on() and RoadExtras.chases(run, RoadExtras.MapHunter.fits(run)):
+		ready.append("hunter")
+	var came = RoadExtras.deal(run, ready, profile)
+	RoadExtras.note(profile, came)
+	if came.has("grudge"):
 		Grudges.at_start(profile, run, func(id): return progression.owned(id) > 0)
+	if came.has("echo"):
+		Echoes.at_start(profile, run)
+	return came
 
 # Echoes (src/adventure/echoes.gd, setting "echoes"): decks you won with come back as elite foes. The real game (or a
 # test/tool that sets echoes_live) keeps every winning deck, so some are waiting by the time a new player meets them.
@@ -1660,11 +1677,6 @@ func keeps_echoes() -> bool:
 	if not (owns_window() if echoes_live == null else bool(echoes_live)):
 		return false
 	return profile != null and not profile.get("sandbox", false) and bool(SettingsModel.value(profile.get("settings", {}), "echoes"))
-
-func _place_echo():
-	if run != null and pending_code.is_empty() and echoes_on():   # a shared run code never meets your Echoes
-		Echoes.from_history(profile, db, run_history.runs if run_history != null else [])
-		Echoes.at_start(profile, run)
 
 func girlfriend_on() -> bool:
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "girlfriend_mode"))

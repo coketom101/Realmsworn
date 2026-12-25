@@ -6310,3 +6310,12 @@ Thomas: "Can you display keyword icons on cards when played and in hand".
 - Tests: tests/suites/keyword_row.gd, effect_badge.gd. Shots: keyword_cards, keyword_hand (eight cards), keyword_opening.
 - With it: a battle page could be a few pixels too wide with six fighting pairs in the lanes, because the lines beside your deck (seeded cards, champions' counters, in the phone's bigger letters) made the left column wider than the table allowed for, and so did the sandbox's drawer. The lanes and the hand now give that width (main.left_extra, set in BattleScreen._build_columns). Check: battle_fit_check `seeded pairs`.
 - Also from the adventure bot (`seed=3 runs=3 quick phone`, now 0 problems): on a sideways phone extra lines beside your deck could make the page 15 px too tall (the enemy's hero gives way now), and closing the game while the lethal watch was thinking gave an error. A hand card redraws its name ribbon and keyword row when they come onto or leave the screen as the hand glides (HandPeek._notification).
+
+## What's new after updates (2026-12-25)
+Asked by Thomas: "a quick picture tour after each update, so you can see what changed and try it".
+- The first time the home screen shows after an update, a panel opens with one page per change: a picture of the real game, a title, a sentence or two and a button that goes straight to the thing (CHOOSE A SET opens your champion's star sets). NEXT, a swipe, the mouse wheel or the keyboard turn the pages.
+- After trying something, the home screen has a small notice to go on with the pages left. Closing the tour ends it; Settings > Guide keeps the tours of the last three versions, Settings > Updates has a button for the newest.
+- A player who skipped a version gets both tours, the newest first. A new player gets none, and a page about a feature that opens with wins says when it opens. With the feature tips turned off only the notice shows.
+- Pages are small files in assets/whats_new (tools/whats_new.py): waiting for the next release are the three star sets and the champion ratings; version 3.1 has four pages to read in the Guide.
+- Seen working: the real game started as a copy that last ran 3.0 opened the tour, and a restart kept it on its page; real clicks, taps, swipes and keys on PC, sideways and upright phone layouts.
+- Tests: tests/suites/whats_new.gd, tests/test_whats_new.py; screenshot scenarios whats_new, whats_new_last, whats_new_long, whats_new_notice, whats_new_guide.

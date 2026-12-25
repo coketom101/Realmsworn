@@ -1,0 +1,10 @@
+{
+ "title": "Your winning decks come back",
+ "text": "Every adventure you win leaves an Echo of its deck. It can stand at an elite stop of a later adventure and play your own deck against you. Beat it to take back one of its powers.",
+ "shot": "echo",
+ "go": "guide:echoes",
+ "try": "HOW ECHOES WORK",
+ "feature": "echoes",
+ "tint": "#7fe3d4",
+ "order": 30
+}

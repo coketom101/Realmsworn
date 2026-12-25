@@ -1,6 +1,6 @@
 extends RefCounted
 # The Field Guide (Settings hub, 2026-12-23): every newer feature with its picture and one line, the ones still to come
-# with what opens them, and "Open everything now" for a new player who doesn't want to wait. A press on a feature
+# with what opens them, the picture tours of the last versions (whats_new.gd), and "Open everything now" for a new player who doesn't want to wait. A press on a feature
 # reads its explanation card again (src/ui/feature_cards.gd). Data and rules: src/progression/intro_features.gd.
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const StatIcon = preload("res://src/ui/stat_icon.gd")
@@ -8,8 +8,11 @@ const CardWidget = preload("res://src/ui/card_widget.gd")
 const ConfirmPanel = preload("res://src/ui/confirm_panel.gd")
 const FeatureCards = preload("res://src/ui/feature_cards.gd")
 const IntroFeatures = preload("res://src/progression/intro_features.gd")
+const RunStory = preload("res://src/progression/run_story.gd")
+const Tours = preload("res://src/update/tours.gd")
 
 const GROUPS = [["battle", "IN BATTLE"], ["road", "ON THE ROAD"], ["home", "BETWEEN ADVENTURES"]]
+const TOURS = 3          # the versions whose tours are kept to read again
 const ENTRY_W = 400.0
 const GAP = 10.0
 
@@ -57,19 +60,45 @@ func show():
 	col.add_theme_constant_override("separation", 10)
 	scroll.add_child(col)
 	var cols = 1 if menus.upright_pages() else clampi(int((menus.page_w() - 16.0 + GAP) / (ENTRY_W + GAP)), 1, 4)
+	var tours = Tours.versions(ui.VERSION).slice(0, TOURS)
+	if not tours.is_empty():
+		var news = _grid(col, "news", "WHAT'S NEW", cols)
+		for v in tours:
+			_tour(news, v)
 	for g in GROUPS:
-		UITheme.caption(ui._add_label(col, g[1], 12))
-		var grid = GridContainer.new()
-		grid.name = "Guide_" + g[0]
-		grid.columns = cols
-		grid.add_theme_constant_override("h_separation", int(GAP))
-		grid.add_theme_constant_override("v_separation", int(GAP))
-		grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		col.add_child(grid)
+		var grid = _grid(col, g[0], g[1], cols)
 		for f in all:
 			if f["group"] == g[0]:
 				_entry(grid, f, open.has(f["id"]))
 	ui.render_count += 1
+
+func _grid(col, id, words, cols) -> GridContainer:
+	UITheme.caption(ui._add_label(col, words, 12))
+	var grid = GridContainer.new()
+	grid.name = "Guide_" + id
+	grid.columns = cols
+	grid.add_theme_constant_override("h_separation", int(GAP))
+	grid.add_theme_constant_override("v_separation", int(GAP))
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	col.add_child(grid)
+	return grid
+
+# The picture tour of a version (src/ui/whats_new.gd), to read again.
+func _tour(grid, v):
+	var t = Tours.tour(v)
+	var e = Entry.new()
+	e.name = "Tour_" + str(v).replace(".", "_")
+	var p = t["pages"][0]
+	e.shot = Tours.shot(p, UITheme.phone_pages)
+	e.art_file = RunStory.picture(ui.db, str(p.get("pic", "")))
+	e.title = "Version %s%s" % [v, ": " + t["title"] if t["title"] != "" else ""]
+	e.tint = UITheme.GOLD
+	e.line = "%s." % ", ".join(t["pages"].map(func(x): return str(x["title"]).trim_suffix("?")))
+	e.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	e.pressed.connect(func():
+		ui.sfx("click")
+		ui.whats_new().read(v))
+	grid.add_child(e)
 
 func _entry(grid, f, is_open):
 	var e = Entry.new()
@@ -102,6 +131,11 @@ func open_all():
 # One feature: its picture, name and line. Its own drawing on a flat button, so the whole panel can be pressed.
 class Entry extends Button:
 	var art_file = ""
+	var shot = "":     # a picture of the real game instead (a tour's)
+		set(v):
+			shot = v
+			_shot = load(v) if v != "" else null
+	var _shot = null   # kept, or it is gone before it is drawn
 	var title = ""
 	var line = ""
 	var tint = Color.WHITE
@@ -123,7 +157,7 @@ class Entry extends Button:
 		return custom_minimum_size.y * 1.35
 	func _draw():
 		var w = _art()
-		var tex = CardWidget.texture_for(self, art_file, w)
+		var tex = _shot if shot != "" else CardWidget.texture_for(self, art_file, w)
 		var box = Rect2(1, 1, w, size.y - 2)
 		FeatureCards.Kit.cover(self, tex, art_file, box, Color(0.30, 0.31, 0.40) if locked else Color.WHITE)
 		draw_rect(Rect2(w, 1, 2, size.y - 2), Color(tint, 0.25 if locked else 0.8))

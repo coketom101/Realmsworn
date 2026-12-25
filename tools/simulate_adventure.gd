@@ -16,6 +16,8 @@ extends SceneTree
 # "guardlog": a line per boss battle with how often its guard broke (with heroics).
 # "fuse": the bot fuses two cards at the camp where it would have trained (healer=train: at every camp).
 # "heroics": Ultimates and chains on, as the game plays (heroics_nexus=, heroics_power= try the enemies' answer to them).
+# "plans": bosses announce big moves (src/adventure/plans.gd, the game's default setting); plans_nexus=<percent> tries
+# the enemies' answer to it (Plans.ANSWER); "planlog" prints a line per plan with how it ended and a line per boss battle.
 # "timing": perfect timing on (src/engine/timing.gd), your blows timed as a middling player would (35% perfect, 40%
 # good); timing=<perfect>,<good> plays another hand (timing=0,0 never taps). timing_nexus=, timing_power= try the
 # enemies' answer to it (AdventureRun.TIMING_ANSWER).
@@ -113,6 +115,7 @@ const Recruits = preload("res://src/adventure/recruits.gd")
 const Heroics = preload("res://src/engine/heroics.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
 const Giants = preload("res://src/adventure/giants.gd")
+const Plans = preload("res://src/adventure/plans.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
 const RoadExtras = preload("res://src/adventure/road_extras.gd")
 const LivingGround = preload("res://src/adventure/living_ground.gd")
@@ -156,7 +159,7 @@ func _taps(g, args) -> Array:
 		return 2 if roll < odds[0] else 1 if roll < odds[0] + odds[1] else 0)
 
 # What "live" stands for (the grudge foe is added per run, _add_grudge).
-const LIVE = ["heroics", "portents", "rival", "hunter", "stories", "gilded", "ground", "bonds", "giants", "recruit", "fuse", "timing", "laststand", "missions", "night", "monsters", "echo", "spotlight"]
+const LIVE = ["heroics", "portents", "rival", "hunter", "stories", "gilded", "ground", "bonds", "giants", "recruit", "fuse", "timing", "laststand", "missions", "night", "monsters", "echo", "spotlight", "plans"]
 
 func _initialize():
 	var args = OS.get_cmdline_user_args()
@@ -546,6 +549,13 @@ func _initialize():
 										for setting in AdventureRun.HEROICS_ANSWER.values():
 											for row in setting.values():
 												row[k] = int(a.get_slice("=", 1))
+						if args.has("plans"):   # a boss announces its big moves (src/adventure/plans.gd)
+							run.state["combat"]["plans"] = true
+							for a in args:
+								if a.begins_with("plans_nexus="):
+									for setting in Plans.ANSWER.values():
+										for k in setting:
+											setting[k] = int(a.get_slice("=", 1))
 						if args.has("laststand"):
 							for a in args:
 								for k in ["might", "draw"]:
@@ -633,6 +643,11 @@ func _initialize():
 								break
 						if args.has("guardlog") and g.players[1].has("guard"):   # GUARD <mid|final> <breaks> <rounds> <won>: how often bosses are broken
 							print("GUARD %s %d %d %d" % ["mid" if run.is_midboss(run.current_node()) else "final", int(g.players[1]["guard"]["breaks"]), g.round_num, 1 if g.winner == 0 else 0])
+						if args.has("planlog") and str(run.current_node()["type"]) == "boss" and typeof(run.state.get("fight")) != TYPE_DICTIONARY:   # PLANS <mid|final> <rounds> <won> <plans>; PLAN <id> <move> <answer> <how>
+							var ends = g.players[1].get("plans", {}).get("ends", [])
+							print("PLANS %s %d %d %d" % ["mid" if run.is_midboss(run.current_node()) else "final", g.round_num, 1 if g.winner == 0 else 0, ends.size()])
+							for e in ends:
+								print("PLAN %s %s %s %s" % [e[0], Plans.plan(e[0])["move"], e[1], e[2]])
 						if run.state.has("missions") and run.current_node()["type"] in ["encounter", "elite"]:
 							print("MISSION %s %s %d %d %s" % [g.mission.get("kind", "-"), run.current_node()["type"], g.round_num, 1 if g.winner == 0 else 0, g.mission.get("state", "-")])
 						if g.mission.get("state", "") == "won":

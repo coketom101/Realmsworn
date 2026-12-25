@@ -1,0 +1,695 @@
+{
+	"schema_version": 1,
+	"about": "Written by tools/enemy_plans.py. Never edit by hand.",
+	"numbers": {
+		"first": [
+			2,
+			3
+		],
+		"every": 3,
+		"vulnerable": 50,
+		"count": 3,
+		"own": 2,
+		"slack": 10,
+		"moves": {
+			"storm": {
+				"percent": [
+					45,
+					55,
+					65,
+					80
+				],
+				"least": [
+					1,
+					2,
+					3,
+					4
+				]
+			},
+			"strike": {
+				"percent": [
+					80,
+					100,
+					110,
+					130
+				],
+				"least": [
+					2,
+					3,
+					4,
+					5
+				]
+			},
+			"quake": {
+				"percent": [
+					10,
+					14,
+					18,
+					22
+				],
+				"least": [
+					2,
+					3,
+					4,
+					5
+				]
+			},
+			"giant": {
+				"percent": [
+					100,
+					115,
+					130,
+					150
+				],
+				"least": [
+					3,
+					5,
+					7,
+					9
+				]
+			},
+			"swarm": {
+				"n": [
+					2,
+					2,
+					3,
+					3
+				]
+			},
+			"charge": {
+				"percent": [
+					30,
+					40,
+					50,
+					60
+				],
+				"least": [
+					1,
+					1,
+					2,
+					3
+				]
+			},
+			"mend": {
+				"percent": [
+					10,
+					12,
+					14,
+					16
+				],
+				"least": [
+					3,
+					4,
+					5,
+					6
+				]
+			},
+			"bind": {
+				"n": [
+					1,
+					2,
+					2,
+					3
+				]
+			},
+			"frost": {},
+			"leak": {
+				"n": [
+					1,
+					2,
+					2,
+					3
+				]
+			}
+		},
+		"answers": {
+			"nexus": {
+				"percent": [
+					8,
+					10,
+					12,
+					14
+				],
+				"least": [
+					3,
+					4,
+					5,
+					6
+				]
+			},
+			"kill": {
+				"n": [
+					1,
+					1,
+					2,
+					2
+				]
+			},
+			"board": {
+				"n": [
+					4,
+					4,
+					5,
+					5
+				]
+			},
+			"cards": {
+				"n": [
+					2,
+					3,
+					3,
+					4
+				]
+			}
+		}
+	},
+	"plans": [
+		{
+			"id": "blood_feast",
+			"name": "Blood Feast",
+			"move": "mend",
+			"answers": [
+				"nexus",
+				"kill"
+			],
+			"art": "base:foe_crimson_tithe",
+			"regions": [
+				"Crimson Reach",
+				"The Hellbreak",
+				"Reign of Torment"
+			]
+		},
+		{
+			"id": "thunder_drums",
+			"name": "Thunder Drums",
+			"move": "charge",
+			"answers": [
+				"shield",
+				"kill"
+			],
+			"art": "base:giant_karghul_drums",
+			"regions": [
+				"Crimson Reach",
+				"The Hellbreak",
+				"Reign of Torment"
+			]
+		},
+		{
+			"id": "pit_champion",
+			"name": "The Pit's Champion",
+			"move": "giant",
+			"answers": [
+				"board"
+			],
+			"art": "base:boss_crimson_champion",
+			"regions": [
+				"Crimson Reach",
+				"The Hellbreak",
+				"Reign of Torment"
+			]
+		},
+		{
+			"id": "full_muster",
+			"name": "Full Muster",
+			"move": "swarm",
+			"answers": [
+				"board",
+				"kill"
+			],
+			"art": "base:foe_iron_legion",
+			"regions": [
+				"Iron Dominion",
+				"The Void War",
+				"Order of the Eternal Light"
+			]
+		},
+		{
+			"id": "ballista_volley",
+			"name": "Ballista Shot",
+			"move": "strike",
+			"answers": [
+				"mark"
+			],
+			"art": "base:giant_ninth_wall_ballista",
+			"regions": [
+				"Iron Dominion",
+				"The Void War",
+				"Order of the Eternal Light"
+			]
+		},
+		{
+			"id": "curfew",
+			"name": "Curfew",
+			"move": "bind",
+			"answers": [
+				"cards"
+			],
+			"art": "base:phase_martial_law",
+			"regions": [
+				"Iron Dominion",
+				"The Void War",
+				"Order of the Eternal Light"
+			]
+		},
+		{
+			"id": "white_silence",
+			"name": "White Silence",
+			"move": "frost",
+			"answers": [
+				"kill",
+				"nexus"
+			],
+			"art": "base:phase_winter_unending",
+			"regions": [
+				"Frostmere"
+			]
+		},
+		{
+			"id": "avalanche",
+			"name": "Avalanche",
+			"move": "storm",
+			"answers": [
+				"nexus",
+				"kill"
+			],
+			"art": "base:giant_hrimnar_crown",
+			"regions": [
+				"Frostmere"
+			]
+		},
+		{
+			"id": "glacier_walker",
+			"name": "Glacier Walker",
+			"move": "giant",
+			"answers": [
+				"board"
+			],
+			"art": "base:giant_hrimnar_fist",
+			"regions": [
+				"Frostmere"
+			]
+		},
+		{
+			"id": "power_drain",
+			"name": "Power Drain",
+			"move": "leak",
+			"answers": [
+				"cards"
+			],
+			"art": "base:foe_grand_mechanism",
+			"regions": [
+				"Gearhaven",
+				"Neon Verge",
+				"The Ashfall Frontier"
+			]
+		},
+		{
+			"id": "boiler_burst",
+			"name": "Boiler Burst",
+			"move": "quake",
+			"answers": [
+				"nexus",
+				"shield"
+			],
+			"art": "base:giant_thunderworks_boiler",
+			"regions": [
+				"Gearhaven",
+				"Neon Verge",
+				"The Ashfall Frontier"
+			]
+		},
+		{
+			"id": "war_engine",
+			"name": "War Engine",
+			"move": "giant",
+			"answers": [
+				"board"
+			],
+			"art": "beyond:miniboss_unfinished_colossus",
+			"regions": [
+				"Gearhaven",
+				"Neon Verge",
+				"The Ashfall Frontier"
+			]
+		},
+		{
+			"id": "firestorm",
+			"name": "Firestorm",
+			"move": "storm",
+			"answers": [
+				"nexus",
+				"kill"
+			],
+			"art": "base:foe_cinder_rain",
+			"regions": [
+				"Cinderholt",
+				"The Drake Clans"
+			]
+		},
+		{
+			"id": "eruption",
+			"name": "Eruption",
+			"move": "quake",
+			"answers": [
+				"nexus",
+				"shield"
+			],
+			"art": "beyond:phase_mountain_erupts",
+			"regions": [
+				"Cinderholt",
+				"The Drake Clans"
+			]
+		},
+		{
+			"id": "dragonfire",
+			"name": "Dragonfire",
+			"move": "strike",
+			"answers": [
+				"mark"
+			],
+			"art": "beyond:boss_wyrmfire",
+			"regions": [
+				"Cinderholt",
+				"The Drake Clans"
+			]
+		},
+		{
+			"id": "grasping_roots",
+			"name": "Grasping Roots",
+			"move": "bind",
+			"answers": [
+				"cards"
+			],
+			"art": "base:giant_mirefather_hand",
+			"regions": [
+				"Hollowfen",
+				"The Gaslit Veil",
+				"The Hollow Carnival",
+				"The Forgotten One"
+			]
+		},
+		{
+			"id": "open_graves",
+			"name": "Open Graves",
+			"move": "swarm",
+			"answers": [
+				"board",
+				"kill"
+			],
+			"art": "base:foe_gravecaller",
+			"regions": [
+				"Hollowfen",
+				"The Gaslit Veil",
+				"The Hollow Carnival",
+				"The Forgotten One"
+			]
+		},
+		{
+			"id": "death_knell",
+			"name": "Death Knell",
+			"move": "strike",
+			"answers": [
+				"mark"
+			],
+			"art": "base:phase_bell_tolls_twice",
+			"regions": [
+				"Hollowfen",
+				"The Gaslit Veil",
+				"The Hollow Carnival",
+				"The Forgotten One"
+			]
+		},
+		{
+			"id": "tidal_wave",
+			"name": "Tidal Wave",
+			"move": "storm",
+			"answers": [
+				"nexus",
+				"kill"
+			],
+			"art": "base:portent_flood_moon",
+			"regions": [
+				"Saltspire",
+				"The Moonward Isles"
+			]
+		},
+		{
+			"id": "undertow",
+			"name": "Undertow",
+			"move": "leak",
+			"answers": [
+				"cards"
+			],
+			"art": "base:giant_reef_siphon",
+			"regions": [
+				"Saltspire",
+				"The Moonward Isles"
+			]
+		},
+		{
+			"id": "boarding_party",
+			"name": "Boarding Party",
+			"move": "swarm",
+			"answers": [
+				"board",
+				"kill"
+			],
+			"art": "base:foe_black_sails",
+			"regions": [
+				"Saltspire",
+				"The Moonward Isles"
+			]
+		},
+		{
+			"id": "falling_star",
+			"name": "Falling Star",
+			"move": "strike",
+			"answers": [
+				"mark"
+			],
+			"art": "base:giant_oromel_sky",
+			"regions": [
+				"Starweald",
+				"The Starfall",
+				"Hikari Academy"
+			]
+		},
+		{
+			"id": "eclipse",
+			"name": "Eclipse",
+			"move": "leak",
+			"answers": [
+				"cards"
+			],
+			"art": "base:phase_pool_darkening_sky",
+			"regions": [
+				"Starweald",
+				"The Starfall",
+				"Hikari Academy"
+			]
+		},
+		{
+			"id": "borrowed_light",
+			"name": "Borrowed Light",
+			"move": "mend",
+			"answers": [
+				"nexus",
+				"kill"
+			],
+			"art": "base:foe_starwoven",
+			"regions": [
+				"Starweald",
+				"The Starfall",
+				"Hikari Academy"
+			]
+		},
+		{
+			"id": "wild_charge",
+			"name": "Wild Charge",
+			"move": "charge",
+			"answers": [
+				"shield",
+				"kill"
+			],
+			"art": "beyond:phase_stampede",
+			"regions": [
+				"Thornwild",
+				"The Worldspine"
+			]
+		},
+		{
+			"id": "deep_roots",
+			"name": "Deep Roots",
+			"move": "mend",
+			"answers": [
+				"nexus",
+				"kill"
+			],
+			"art": "base:portent_regrowth",
+			"regions": [
+				"Thornwild",
+				"The Worldspine"
+			]
+		},
+		{
+			"id": "waking_hill",
+			"name": "The Waking Hill",
+			"move": "giant",
+			"answers": [
+				"board"
+			],
+			"art": "beyond:boss_spine_awakens",
+			"regions": [
+				"Thornwild",
+				"The Worldspine"
+			]
+		},
+		{
+			"id": "tomb_curse",
+			"name": "Tomb Curse",
+			"move": "bind",
+			"answers": [
+				"cards"
+			],
+			"art": "beyond:phase_eternal_tithe",
+			"regions": [
+				"The Gilded Necropolis",
+				"The Final Revelation"
+			]
+		},
+		{
+			"id": "burning_gaze",
+			"name": "Burning Gaze",
+			"move": "storm",
+			"answers": [
+				"nexus",
+				"kill"
+			],
+			"art": "base:giant_colossus_eye",
+			"regions": [
+				"The Gilded Necropolis",
+				"The Final Revelation"
+			]
+		},
+		{
+			"id": "buried_guard",
+			"name": "Buried Guard",
+			"move": "swarm",
+			"answers": [
+				"board",
+				"kill"
+			],
+			"art": "base:foe_restless_bones",
+			"regions": [
+				"The Gilded Necropolis",
+				"The Final Revelation"
+			]
+		},
+		{
+			"id": "rain_of_knives",
+			"name": "Rain of Knives",
+			"move": "storm",
+			"answers": [
+				"nexus",
+				"kill"
+			],
+			"art": "base:foe_tide_of_knives",
+			"regions": []
+		},
+		{
+			"id": "marked_prey",
+			"name": "Marked Prey",
+			"move": "strike",
+			"answers": [
+				"mark"
+			],
+			"art": "base:foe_apex_stalker",
+			"regions": []
+		},
+		{
+			"id": "siege_ram",
+			"name": "Siege Ram",
+			"move": "quake",
+			"answers": [
+				"nexus",
+				"shield"
+			],
+			"art": "base:giant_karghul_ram",
+			"regions": []
+		},
+		{
+			"id": "hired_giant",
+			"name": "Hired Giant",
+			"move": "giant",
+			"answers": [
+				"board"
+			],
+			"art": "base:foe_titans_stride",
+			"regions": []
+		},
+		{
+			"id": "call_the_guard",
+			"name": "Call the Guard",
+			"move": "swarm",
+			"answers": [
+				"board",
+				"kill"
+			],
+			"art": "base:portent_levy_horn",
+			"regions": []
+		},
+		{
+			"id": "horns_of_war",
+			"name": "Horns of War",
+			"move": "charge",
+			"answers": [
+				"shield",
+				"kill"
+			],
+			"art": "base:foe_warren_horns",
+			"regions": []
+		},
+		{
+			"id": "deep_breath",
+			"name": "Deep Breath",
+			"move": "mend",
+			"answers": [
+				"nexus",
+				"kill"
+			],
+			"art": "base:phase_pool_second_wind",
+			"regions": []
+		},
+		{
+			"id": "heavy_chains",
+			"name": "Heavy Chains",
+			"move": "bind",
+			"answers": [
+				"cards"
+			],
+			"art": "base:foe_thrall_keeper",
+			"regions": []
+		},
+		{
+			"id": "killing_frost",
+			"name": "Killing Frost",
+			"move": "frost",
+			"answers": [
+				"kill",
+				"nexus"
+			],
+			"art": "base:foe_biting_wind",
+			"regions": []
+		},
+		{
+			"id": "silent_hour",
+			"name": "Silent Hour",
+			"move": "leak",
+			"answers": [
+				"cards"
+			],
+			"art": "base:foe_silence_keeper",
+			"regions": []
+		}
+	]
+}

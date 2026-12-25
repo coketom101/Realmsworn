@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# On a running emulator: on_emulator.sh <check.apk> <folder for the results>. Fails unless the picture is whole in the
+# gallery and the share sheet is open with it.
+set -uo pipefail
+APK=$1
+OUT=$2
+PKG=com.example.picturecheck
+mkdir -p "$OUT"
+adb install -r "$APK" || exit 1
+adb logcat -c
+adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 > /dev/null
+for i in $(seq 1 45); do
+	adb logcat -d > "$OUT/logcat.txt"
+	grep -q "PICTURE_CHECK done" "$OUT/logcat.txt" && break
+	sleep 2
+done
+sleep 6
+adb exec-out screencap -p > "$OUT/screen.png"
+adb logcat -d > "$OUT/logcat.txt"
+adb shell dumpsys activity activities > "$OUT/activities.txt"
+adb shell content query --uri content://media/external/images/media --projection _display_name:relative_path:_size:is_pending > "$OUT/gallery.txt"
+adb shell ls -la /sdcard/Pictures/Realmsworn | tee -a "$OUT/gallery.txt"
+adb pull /sdcard/Pictures/Realmsworn "$OUT/pictures" || true
+grep "PICTURE_CHECK" "$OUT/logcat.txt"
+cat "$OUT/gallery.txt"
+grep -iE "ResumedActivity" "$OUT/activities.txt" | head -5
+bad=0
+for want in "save ok=true" "again ok=true" "share ok=true"; do
+	grep -q "PICTURE_CHECK $want" "$OUT/logcat.txt" || { echo "::error::missing: $want"; bad=1; }
+done
+grep -iE "ResumedActivity" "$OUT/activities.txt" | grep -qiE "chooser|resolver|share" || { echo "::error::the share sheet is not open"; bad=1; }
+python3 - "$OUT/pictures" <<'P' || bad=1
+import pathlib, sys
+from PIL import Image
+files = sorted(pathlib.Path(sys.argv[1]).rglob("*.jpg"))
+assert len(files) == 2, "expected two pictures, found %s" % files
+for f in files:
+    im = Image.open(f); im.load()
+    assert im.size == (1080, 1350), (f, im.size)
+    print("whole:", f.name, im.size, f.stat().st_size)
+P
+exit $bad

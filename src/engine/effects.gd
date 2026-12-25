@@ -1529,6 +1529,8 @@ static func _on_target(c, effect, t, ctx, amount):
 		var side = 0 if t == "nexus0" else 1
 		if effect["op"] in ["damage", "drain"] and amount > 0:
 			c.fx.append({"t": "zap", "p": p, "src": ctx.get("source", -1), "nexus": side, "amount": amount})   # UI only (battle_fx.gd)
+			if c.tale != null:
+				c.tale.blame(c, ctx)
 		match effect["op"]:
 			"damage":
 				_landed(c, side, c.damage_nexus(side, amount, true, p))

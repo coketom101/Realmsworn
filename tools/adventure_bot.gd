@@ -3,11 +3,12 @@ extends SceneTree
 # it presses the buttons a player would, so a page without a way on, a run that stops, or progress lost by closing the
 # game shows up. tools/monkey.gd presses anything anywhere; this one stays on the road and gets to its end.
 #   godot --headless --path . --fixed-fps 60 --audio-driver Dummy -s tools/adventure_bot.gd -- [seed=1] [runs=3]
-#       [plan=<id>,<id>] [champ=<id>] [level=50] [new] [phone|upright] [fx] [skip=<feature>,..] [secs=600] [-v]
+#       [plan=<id>,<id>] [champ=<id>] [level=50] [new] [quick] [phone|upright] [fx] [skip=<feature>,..] [secs=600] [-v]
 # plan: adventure or mode ids, one per run ("modes" = every mode, "roads" = every adventure; default: a random one
 #   each). level: every champion's level, with all stars from 30 (default 50). new: a new player instead (nothing
 #   unlocked, features open win by win). Your side is played by the normal AI with odd moves mixed in, and the run
 #   goes on until it is won or lost. fx: full effects (default: off for two of three runs).
+# quick: adventures at their quick length (src/adventure/short_road.gd).
 # old=<folder>: instead, the saves of an older version in that folder: its run in progress is resumed, compared and
 #   played on (make them with the older version in a git worktree).
 # While it plays it checks, and prints a "BOT ..." block for:
@@ -217,7 +218,7 @@ func _start_next():
 	if mode:
 		ui.start_mode(id, champ, seed_value, second)
 	else:
-		ui.start_adventure(id, champ, seed_value)
+		ui.start_adventure(id, champ, seed_value, "", [], 0, args.has("quick"))
 	if ui.run == null:
 		_problem("STUCK", "the run did not start: " + str(ui.message))
 		return
@@ -251,7 +252,7 @@ func _battle() -> bool:
 			fixed["over" + key] = true
 			_check_replay()
 		return false
-	if ui.timing_rings != null or ui._ai_must_act() or ui.ai_busy or not ui.held_move.is_empty() or ui.instant_replay != null:
+	if ui._ai_must_act() or ui.ai_busy or not ui.held_move.is_empty() or ui.instant_replay != null:
 		quiet += 1
 		if quiet == 3000:
 			_problem("STUCK", "the battle has waited 3000 frames for the enemy or a moment to end: " + ui.battle_name)
@@ -279,7 +280,7 @@ func _battle() -> bool:
 	return true
 
 func _advanced(g, before):
-	if ui.game == g and g.history.size() == before and ui.timing_rings == null and ui.held_move.is_empty():
+	if ui.game == g and g.history.size() == before and ui.held_move.is_empty():
 		since += 1
 		if since == 80:
 			_problem("STUCK", "80 moves in a row changed nothing in the battle: " + str(ui.message))
@@ -481,10 +482,11 @@ func _after_restart():
 	if d != "":
 		_problem("RESUME", "closing the game at %s changed the run: %s" % [before.get("status", "?") + " " + str(before.get("node", "")), d])
 
-# A run's state without what may differ: the play time, and what is only written when a page opens.
+# A run's state without what may differ: the play time, what is only written when a page opens, and the lines already
+# heard (saved with the next move; at worst one is heard again).
 func _kept(state) -> Dictionary:
 	var out = state.duplicate(true)
-	for k in ["play_ms", "played_ms", "time_ms", "save_version"]:
+	for k in ["play_ms", "played_ms", "time_ms", "save_version", "banter"]:
 		out.erase(k)
 	return out
 

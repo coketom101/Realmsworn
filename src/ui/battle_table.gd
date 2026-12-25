@@ -155,6 +155,8 @@ func _row_empty(band) -> bool:
 # so the empty table reads as a board waiting for units. Up to six style boxes: no texture, no shader.
 const GHOST_TILE = 165.0 / 121.0   # a back-row tile's width over its height (main.BOARD_CARD)
 func _ghost_slots(r: Rect2):
+	if r.size.y < 60.0:   # a phone's folded back row: everyone is in the fight
+		return
 	var h = min(floor(r.size.y * 0.74), slot.y) if slot.y > 0 else floor(r.size.y * 0.74)
 	var w = floor(h * (slot.x / slot.y if slot.y > 0 else GHOST_TILE))
 	var gap = 10.0

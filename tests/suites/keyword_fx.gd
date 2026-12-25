@@ -124,7 +124,7 @@ func test_tile_words_and_attack_all():
 	check(cut.ends_with("…") and cut.length() < long_text.length(), "long text is cut: %s" % cut)
 	check(font.get_multiline_string_size(cut, HORIZONTAL_ALIGNMENT_LEFT, 120, 10).y <= font.get_height(10) * 2 + 1, "the cut text fits two lines")
 	check(not CardWidget._fit_text(font, "A Very Long Champion Name Indeed", 60, 12, 1).is_empty(), "a long name is cut, not dropped")
-	# one button in the empty lane sends every unit that can attack
+	# units sent into the lane all together stand there (a swipe up on the empty table, or key A)
 	var ui = runner.make_studio_ui("attack_all")
 	ui.start_game("base:enc_hours", 7)
 	ui._on_confirm_mulligan()
@@ -139,13 +139,9 @@ func test_tile_words_and_attack_all():
 	gm.priority = 0
 	gm.players[0]["attack_token"] = true
 	ui._refresh()
-	var button = ui.lane_rows[0].find_child("AttackAll", true, false)
-	check(button != null, "the empty lane offers Attack with all")
-	if button != null:
-		button.pressed.emit()
+	ui._on_select_all()
 	check(ui.attack_group.has(a["uid"]) and ui.attack_group.has(b["uid"]), "both units are lined up to attack")
 	check(ui.lane_rows[0].is_ancestor_of(ui.unit_widgets[a["uid"]]), "they stand in the lane")
-	check(ui.lane_rows[0].find_child("AttackAll", true, false) == null, "the button goes once the lane is full")
 	completed = true
 
 func test_icon_strip_counts():

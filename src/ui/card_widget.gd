@@ -36,6 +36,7 @@ const CardShine = preload("res://src/ui/card_shine.gd")
 const Motion = preload("res://src/ui/astral_motion.gd")
 const CardWeight = preload("res://src/ui/card_weight.gd")
 const ItemIcons = preload("res://src/ui/item_icons.gd")
+const KeywordRow = preload("res://src/ui/keyword_row.gd")
 const FusedLook = preload("res://src/ui/fused_look.gd")
 const RegionIcon = preload("res://src/ui/region_icon.gd")
 const HAND_HOVER_SCALE = 1.45   # astralab's hand card grows to about 1.45x as it lifts (0.24 s)
@@ -399,11 +400,18 @@ func hand_hover_time() -> float:
 		return HAND_HOVER_TIME
 	return float(CardWeight.hold(CardWeight.tier_of_info(info))["hover"])
 
+var raised = false   # (a hand card) lifted by the pointer or a finger, so nothing covers it
+
 func _hover(on):
 	if held:
 		return
 	var motion = not UITheme.reduced_motion
 	var peek = get_node_or_null("HandPeek")   # a hand card's name ribbon (hand_peek.gd): the lifted card shows whole
+	if info.has("hand_room") and float(info["hand_room"]) < size.x:
+		raised = on   # the lifted card shows whole: its keyword row takes the whole width
+	if in_hand():
+		_words_under_icons()
+		queue_redraw()
 	if peek != null:
 		peek.visible = not on and not peek.get_meta("hand_up", false)   # the risen hand shows whole cards: no ribbons
 	if lift_home != null:
@@ -490,10 +498,95 @@ func tile_frame() -> Rect2:
 	var r = tile_badge_r()
 	if wide:
 		var stats = r * 0.8
-		var icons = r * 0.62
+		var icons = r * 0.62 if not has_badge_corner() else BADGE_OUT
 		return Rect2(0, stats if stats_top() else icons, size.x, max(8.0, size.y - stats - icons))
 	var e = r * 0.9
+	if has_badge_corner():   # (phones) only the badge stands on the far edge, in its corner: the picture gets that room
+		var far = BADGE_OUT
+		return Rect2(0, e if stats_top() else far, size.x, max(8.0, size.y - e - far))
 	return Rect2(0, e, size.x, max(8.0, size.y - 2.0 * e))
+
+# ---------- the phone board's keyword row and badge ----------
+# On phones a tile wears its keywords as a row of icons on the edge away from its stats, and its statuses, items and
+# changes as one badge in the corner there (effect_badge.gd puts info.badge on it: {} = nothing to say). A tap on either
+# opens the list of it all.
+const BADGE_OUT = 5.0     # how far it stands out over the picture's frame
+const BADGE_REACH = 12.0  # a finger may land this far beside it
+
+func has_badge_corner() -> bool:
+	return tile and info.has("badge")
+
+func badge_rect() -> Rect2:
+	if not has_badge_corner() or info["badge"].get("marks", []).is_empty():
+		return Rect2()
+	var d = clamp(min(size.x * 0.21, size.y * 0.32), 25.0, 38.0)
+	return Rect2(size.x - d + 3.0, size.y - d if stats_top() else 0.0, d, d)
+
+# The keyword row of a phone tile: {"entries", "plan", "room" (the row sits in its middle)} or {} (no keywords).
+const ROW_BIG = 17.0     # an icon's width, times the tile's scale ...
+const ROW_SMALL = 14.0   # ... and the smallest it gets, in layout pixels, before the last place turns into "+n"
+func keyword_row() -> Dictionary:
+	var entries = info["badge"].get("icons", []) if has_badge_corner() else []
+	if entries.is_empty():
+		return {}
+	var s = tile_scale()
+	var left = 3.0 * s
+	var right = size.x - left
+	var b = badge_rect()
+	if b.size.x > 0.0:
+		right = b.position.x - (b.size.x * 0.32 if _badge_says_more() else 1.0)
+	var p = KeywordRow.plan(entries.size(), right - left, clamp(ROW_BIG * s, 17.0, 28.0), ROW_SMALL, 2.0)
+	return {"entries": entries, "plan": p, "room": Rect2(left, size.y - p["d"] - 2.0 if stats_top() else 2.0, right - left, p["d"])}
+
+# Where the row's icons are (the part of the edge a tap opens the list on).
+func keyword_row_rect() -> Rect2:
+	var row = keyword_row()
+	if row.is_empty() or row["plan"]["shown"] == 0:
+		return Rect2()
+	return Rect2(row["room"].get_center().x - row["plan"]["w"] / 2.0, row["room"].position.y, row["plan"]["w"], row["plan"]["d"])
+
+# Whether a tap at a point of the screen is on the badge or on the keyword row.
+func on_badge(at: Vector2) -> bool:
+	var p = get_global_transform().affine_inverse() * at
+	var r = badge_rect()
+	if r.size.x > 0.0 and r.grow(BADGE_REACH).has_point(p):
+		return true
+	r = keyword_row_rect()
+	# a finger may land a little beside the icons and off the card's edge, but not further into the picture: that is the unit
+	return r.size.x > 0.0 and r.grow_individual(4.0, 2.0 if stats_top() else BADGE_REACH, 4.0, BADGE_REACH if stats_top() else 2.0).has_point(p)
+
+func _has_point(p: Vector2) -> bool:
+	return Rect2(Vector2.ZERO, size).has_point(p) or (has_badge_corner() and badge_rect().size.x > 0.0 and badge_rect().grow(BADGE_REACH).has_point(p))
+
+func _draw_badge():
+	var r = badge_rect()
+	if r.size.x <= 0.0:
+		return
+	var b = info["badge"]
+	var c = r.get_center()
+	var rad = r.size.x / 2.0
+	var rim = EFFECT_BAD if b["bad"] else UITheme.GOLD
+	draw_circle(c, rad + 1.5, Color(0, 0, 0, 0.55))
+	draw_circle(c, rad, Color(0.02, 0.03, 0.10, 0.96))
+	var lead = b["marks"][0]
+	draw_effect(self, lead, c, rad * 0.80)
+	draw_arc(c, rad - 0.8, 0, TAU, 40, rim, 2.0, true)
+	var fs = int(round(rad * 0.80))
+	if _badge_says_more():   # on its inner side: how much more there is to read, or how many of a lone item
+		var words = "+%d" % int(b["more"]) if int(b["more"]) > 0 else str(int(lead["count"]))
+		_badge_count(words, c + Vector2(-rad * 0.95, rad * 0.42 * (-1.0 if stats_top() else 1.0)), fs, rim)
+
+func _badge_says_more() -> bool:
+	return int(info["badge"]["more"]) > 0 or int(info["badge"]["marks"][0]["count"]) > 1
+
+func _badge_count(words: String, at: Vector2, fs: int, rim: Color):
+	var f = UITheme.ui_font(700, 0)
+	if f == null:
+		f = get_theme_default_font()
+	var w = max(f.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + fs * 0.55, fs * 1.25)
+	var box = Rect2(at - Vector2(w, fs * 1.25) / 2.0, Vector2(w, fs * 1.25))
+	draw_style_box(_rounded(Color("#0a0f26"), rim, 1, int(box.size.y / 2.0)), box)
+	_center_text(words, at, fs, Color.WHITE, false, f)
 
 func _draw_tile():
 	var frame_r = tile_frame()
@@ -546,7 +639,13 @@ func _draw_tile():
 		var crest = Vector2(frame_r.get_center().x, stat_y + 4.0 * s)
 		_draw_crest(crest, frame)
 		_draw_level_pips(crest + Vector2(0, (11.0 if top else -17.0) * s), s)
-	_draw_icon_strip(Vector2(frame_r.get_center().x, icon_y), s, tile_icon_room(s), size.x - 6.0 * s)
+	if has_badge_corner():
+		var row = keyword_row()
+		if not row.is_empty():
+			KeywordRow.draw(self, row["entries"], row["plan"], row["room"])
+		_draw_badge()
+	else:
+		_draw_icon_strip(Vector2(frame_r.get_center().x, icon_y), s, tile_icon_room(s), size.x - 6.0 * s)
 	# Power and Health sit on the corners of the edge that faces the centre line.
 	if info.has("power"):
 		var pc = Vector2(r + 1.0, stat_y)
@@ -584,7 +683,7 @@ func _draw_tile():
 # How many icons a tile's strip may hold: a small card three (then +n), the wide lane card every one that fits.
 func tile_icon_room(s: float) -> int:
 	if not wide:
-		return 3 if size.x >= 84.0 else 2
+		return 6 if size.x >= 140.0 else (3 if size.x >= 84.0 else 2)   # (the PC table's tiles have room for more)
 	return max(3, int((size.x - 14.0 * s) / (ICON_SIZE_MIN * s + 2.5 * s)))
 
 # The wide lane card's own trim: a bracket in each corner of the picture and a short rule in the middle of each
@@ -634,14 +733,29 @@ func tile_text_lines() -> int:
 func _tile_words(art: Rect2, s: float):
 	var top = stats_top()
 	var edge = 0.0
-	if top and not icon_entries().is_empty():
+	var beside = 0.0   # what the badge in the corner takes of the words' line
+	if has_badge_corner():
+		var b = badge_rect()
+		var row = keyword_row_rect() if top else Rect2()
+		if row.size.x > 0.0:
+			edge = art.end.y - (min(row.position.y, b.position.y + b.size.y * 0.2) if b.size.x > 0.0 else row.position.y) + 1.0   # the name stands over the row
+		elif top and b.size.x > 0.0:
+			beside = art.end.x - b.position.x + b.size.x * (0.38 if _badge_says_more() else 0.12)
+			var small = max(7, int(round((11.5 if wide else 10.0) * s * min(UITheme.text_scale, 1.15) * 0.78)))
+			if size.x < 120.0 or _name_font().get_string_size(str(info.get("name", "")), HORIZONTAL_ALIGNMENT_LEFT, -1, small).x > art.size.x - beside - (11.0 if wide else 9.0) * s:
+				beside = 0.0   # no room beside it: the words stand over it
+				edge = art.end.y - b.position.y + 1.0
+	elif top and not icon_entries().is_empty():
 		edge = ((ICON_SIZE_WIDE * 0.5 + 0.5) if wide else 10.5) * s
 	if not top and (info.has("power") or int(info.get("countdown", -1)) >= 0):
 		edge = tile_badge_r() * 1.1 - 2.0 * s   # above the badges, so the words get the full width
 		if wide and _kind() == "champion" and int(info.get("level", 1)) > 1:
 			edge += 5.0 * s   # and above the level pips over the crest
 	var side = (9.0 if wide else 5.0) * s
-	var width = art.size.x - 2.0 * side
+	if has_badge_corner() and not wide:   # these tiles are taller, so their frame is thicker: the name keeps off its band and corners
+		side = 8.0 * s
+		edge = max(edge, 4.0 * s)
+	var width = art.size.x - 2.0 * side - max(0.0, beside - side)
 	if width < 30:
 		return
 	var lines = tile_text_lines()
@@ -866,9 +980,13 @@ static func art_focus(path, tex, aspect: float) -> float:
 const ICON_SIZE = 15.0        # an icon on a small tile or a full card, times the card's scale
 const ICON_SIZE_WIDE = 17.0   # on the wide lane card
 const ICON_SIZE_MIN = 11.5    # the smallest the lane card makes them to fit every icon in
+const EFFECT_BAD = Color("#ff6a5a")   # the badge of a unit something bad is on
 const STATUS_NAMES = {"frostbite": "Frostbitten", "stun": "Stunned", "silence": "Silenced"}
 
 func icon_entries() -> Array:
+	return entries_of(info)
+
+static func entries_of(info: Dictionary) -> Array:
 	var out = []
 	var ids = info.get("keyword_ids", [])
 	var names = info.get("keywords", [])
@@ -924,8 +1042,8 @@ func _draw_icon_strip(at: Vector2, s: float, max_icons: int, max_w: float = 0.0,
 	var buff_w = 0.0
 	if buff != null:
 		buff_w = UITheme.display(700, 0).get_string_size(buff["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 14.0 * s if UITheme.display(700, 0) != null else 30.0 * s
-	if wide and max_w > 0.0 and entries.size() > 1:
-		# the lane card shows every icon: with many of them they get smaller (down to ICON_SIZE_MIN) before any is left out
+	if tile and max_icons > 3 and max_w > 0.0 and entries.size() > 1:
+		# the lane card and the PC table's tiles show every icon that fits: with many of them they get smaller (down to ICON_SIZE_MIN) before any is left out
 		var fit = (max_w - buff_w - 8.0 * s - (entries.size() - 1) * gap) / entries.size()
 		icon = clamp(fit, min(icon, ICON_SIZE_MIN * s), icon)
 	var shown = icons_shown(entries.size(), max_icons, max_w, buff_w, icon, gap, s)
@@ -940,7 +1058,7 @@ func _draw_icon_strip(at: Vector2, s: float, max_icons: int, max_w: float = 0.0,
 		var e = entries[i]
 		var c = Vector2(box.position.x + 4.0 * s + icon / 2 + i * (icon + gap), at.y)
 		if e["kind"] == "status":
-			_draw_status_icon(e["id"], c, icon * 0.5)
+			draw_status(self, e["id"], c, icon * 0.5)
 			continue
 		if e["kind"] == "item":
 			# items are their round picture in a ring of their rarity's colour, as on the card (item_icons.gd)
@@ -973,33 +1091,58 @@ func _draw_icon_strip(at: Vector2, s: float, max_icons: int, max_w: float = 0.0,
 
 # A status as an icon, drawn here (statuses are not keywords and have no picture): a snowflake for Frostbite,
 # a star in a ring for Stun, a struck-out speech mark for Silence. r is the icon's radius.
-func _draw_status_icon(id: String, c: Vector2, r: float):
+static func draw_status(canvas: CanvasItem, id: String, c: Vector2, r: float):
 	var lw = max(1.2, r * 0.2)
 	match id:
 		"frostbite":
-			draw_circle(c, r, Color("#123a5c"))
-			draw_arc(c, r, 0, TAU, 24, Color("#9fe0ff"), 1.0, true)
+			canvas.draw_circle(c, r, Color("#123a5c"))
+			canvas.draw_arc(c, r, 0, TAU, 24, Color("#9fe0ff"), 1.0, true)
 			for i in range(3):
 				var d = Vector2.from_angle(PI / 2 + i * PI / 3) * r * 0.72
-				draw_line(c - d, c + d, Color("#e6f8ff"), lw, true)
+				canvas.draw_line(c - d, c + d, Color("#e6f8ff"), lw, true)
 				for e in [-1.0, 1.0]:
 					var tip = c + d * e * 0.62
 					var side = d.orthogonal().normalized() * r * 0.22
-					draw_line(tip, tip + d.normalized() * e * r * 0.2 + side, Color("#e6f8ff"), lw * 0.7, true)
-					draw_line(tip, tip + d.normalized() * e * r * 0.2 - side, Color("#e6f8ff"), lw * 0.7, true)
+					canvas.draw_line(tip, tip + d.normalized() * e * r * 0.2 + side, Color("#e6f8ff"), lw * 0.7, true)
+					canvas.draw_line(tip, tip + d.normalized() * e * r * 0.2 - side, Color("#e6f8ff"), lw * 0.7, true)
 		"stun":
-			draw_circle(c, r, Color("#4a3606"))
-			draw_arc(c, r, 0, TAU, 24, Color("#ffd86a"), 1.0, true)
+			canvas.draw_circle(c, r, Color("#4a3606"))
+			canvas.draw_arc(c, r, 0, TAU, 24, Color("#ffd86a"), 1.0, true)
 			var star = PackedVector2Array()
 			for i in range(10):
 				star.append(c + Vector2.from_angle(-PI / 2 + i * TAU / 10.0) * r * (0.72 if i % 2 == 0 else 0.3))
-			draw_colored_polygon(star, Color("#fff0b0"))
+			canvas.draw_colored_polygon(star, Color("#fff0b0"))
 		"silence":
-			draw_circle(c, r, Color("#2c2f3d"))
-			draw_arc(c, r, 0, TAU, 24, Color("#c3c8d8"), 1.0, true)
-			draw_style_box(_rounded(Color("#dfe3ee"), Color(0, 0, 0, 0), 0, int(r * 0.25)), Rect2(c + Vector2(-r * 0.55, -r * 0.42), Vector2(r * 1.1, r * 0.7)))
-			draw_colored_polygon(PackedVector2Array([c + Vector2(-r * 0.3, r * 0.2), c + Vector2(-r * 0.38, r * 0.62), c + Vector2(0.0, r * 0.2)]), Color("#dfe3ee"))
-			draw_line(c + Vector2(-r * 0.62, r * 0.62), c + Vector2(r * 0.62, -r * 0.62), Color("#ff5a5a"), lw * 1.1, true)
+			canvas.draw_circle(c, r, Color("#2c2f3d"))
+			canvas.draw_arc(c, r, 0, TAU, 24, Color("#c3c8d8"), 1.0, true)
+			canvas.draw_style_box(_rounded(Color("#dfe3ee"), Color(0, 0, 0, 0), 0, int(r * 0.25)), Rect2(c + Vector2(-r * 0.55, -r * 0.42), Vector2(r * 1.1, r * 0.7)))
+			canvas.draw_colored_polygon(PackedVector2Array([c + Vector2(-r * 0.3, r * 0.2), c + Vector2(-r * 0.38, r * 0.62), c + Vector2(0.0, r * 0.2)]), Color("#dfe3ee"))
+			canvas.draw_line(c + Vector2(-r * 0.62, r * 0.62), c + Vector2(r * 0.62, -r * 0.62), Color("#ff5a5a"), lw * 1.1, true)
+
+# An icon entry's picture on any canvas, centred at c.
+static func draw_effect(canvas: CanvasItem, e: Dictionary, c: Vector2, r: float):
+	match str(e["kind"]):
+		"status":
+			draw_status(canvas, str(e["id"]), c, r)
+		"item":
+			ItemIcons.draw_icon(canvas, c, r * 1.04, {"id": e["id"], "rarity": e.get("rarity", "common"), "count": 1})
+		"buff":
+			var up = 1.0 if e["up"] else -1.0
+			var col = UITheme.good() if e["up"] else (EFFECT_BAD if e["down"] else UITheme.GOLD_BRIGHT)
+			canvas.draw_colored_polygon(PackedVector2Array([c + Vector2(-0.6, 0.45 * up) * r, c + Vector2(0, -0.6 * up) * r, c + Vector2(0.6, 0.45 * up) * r]), col)
+		_:
+			var tex = texture(ArtFolder.keyword_icon(str(e["id"])))
+			if tex != null:
+				var round_off = PackedVector2Array()   # the pictures are round on black squares: only the round part
+				var uv = PackedVector2Array()
+				for i in range(28):
+					var way = Vector2.from_angle(TAU * i / 28.0)
+					round_off.append(c + way * r)
+					uv.append(Vector2(0.5, 0.5) + way * 0.5)
+				canvas.draw_colored_polygon(round_off, Color.WHITE, uv, tex)
+			else:
+				var g = r * 0.8
+				canvas.draw_colored_polygon(PackedVector2Array([c + Vector2(0, -g), c + Vector2(g, 0), c + Vector2(0, g), c + Vector2(-g, 0)]), Color(UITheme.GOLD, 0.9))
 
 # The name banner: a ribbon with pointed ends across the card at height y.
 func _banner(y, frame, champ):
@@ -2055,7 +2198,54 @@ func _pill_label() -> String:
 	return ""
 
 func _has_pills() -> bool:
-	return windowed() or not pill_entries().is_empty() or not info.get("keywords", []).is_empty()
+	return windowed() or not pill_entries().is_empty() or (not in_hand() and not info.get("keywords", []).is_empty())
+
+# ---------- a hand card's keyword row ----------
+# A card in your hand (info.hand_room: how much of its width the next card leaves open) shows its keywords as a row of
+# icons over its name instead of small in the pill row under it.
+const HAND_ROW_BIG = 0.17    # an icon's width, times the card's
+const HAND_ROW_SMALL = 0.13
+
+func in_hand() -> bool:
+	return info.has("hand_room") and not tile
+
+func hand_keywords() -> Array:
+	return icon_entries().filter(func(e): return e["kind"] == "keyword") if in_hand() else []
+
+# {"entries", "plan", "room", "word", "column"} or {} (no keywords, or not laid out yet). A crowded upright hand leaves
+# too narrow a strip open for a row: there the icons go down the card's left edge under the cost, before its items.
+func hand_row() -> Dictionary:
+	var entries = hand_keywords()
+	if entries.is_empty() or not astral.has("block_top"):
+		return {}
+	var w = size.x
+	var open_w = w if raised else min(w, float(info["hand_room"]))
+	var left = 0.055 * w
+	var room_w = open_w - left - (left if open_w >= w else 2.0)
+	var p = KeywordRow.plan(entries.size(), room_w, HAND_ROW_BIG * w, HAND_ROW_SMALL * w, 0.02 * w)
+	if open_w < 0.7 * w and p["shown"] < entries.size():
+		var edge = left_edge()
+		var top = edge["top"]
+		if windowed() and info.has("power"):
+			top = stat_plate(true).end.y + 0.025 * w
+		var tall = _column_end() - top
+		if not item_entries().is_empty():
+			tall *= 0.6
+		var down = KeywordRow.plan(entries.size(), tall, HAND_ROW_BIG * w, HAND_ROW_SMALL * w, 0.02 * w)
+		if down["shown"] > p["shown"]:
+			return {"entries": entries, "plan": down, "room": Rect2(edge["x"] - down["d"] / 2.0, top, down["d"], down["w"]), "word": "", "column": true}
+	var bottom = astral["block_top"] - 0.012 * w
+	if windowed() and astral.has("panel"):
+		bottom = astral["panel"].position.y + 0.01 * w
+	return {"entries": entries, "plan": p, "room": Rect2(left, bottom - p["d"], room_w, p["d"]), "word": str(entries[0]["name"]).to_upper() if entries.size() == 1 else "", "column": false}
+
+# Whether the row is (partly) under the screen's edge, so the ribbon over the card shows the icons instead (hand_peek.gd).
+func row_is_cut() -> bool:
+	var peek = get_node_or_null("HandPeek")
+	var row = hand_row()
+	if peek == null or not peek.visible or peek.spine or row.is_empty() or not is_inside_tree():
+		return false
+	return (get_global_transform() * Vector2(0, row["room"].end.y)).y > get_viewport_rect().size.y
 
 # The pill row's icons: a full card wears its items down its left edge instead (_draw_item_column), so they are
 # left out here; board tiles have no column and keep them in their strip.
@@ -2063,7 +2253,7 @@ func pill_entries() -> Array:
 	var out = icon_entries()
 	if tile:
 		return out
-	return out.filter(func(e): return e["kind"] != "item")
+	return out.filter(func(e): return e["kind"] != "item" and not (in_hand() and e["kind"] == "keyword"))
 
 const LONG_TEXT_TOP_WIN = 0.30   # the highest a medallion card's text panel may climb for long rules text
 const LONG_TEXT_TOP = 0.26       # the same for full-art cards
@@ -2110,6 +2300,18 @@ func _layout_astral(w, h, s, scale_t):
 	text_label.visible = has_text
 	text_label.position = Vector2(margin, text_top)
 	text_label.size = Vector2(tw, max(8.0, min(bottom, h - 2.0) - text_top + 2.0))
+	astral["has_text"] = has_text
+	_words_under_icons()
+
+# On a card mostly under the next one the column of keyword icons may run down over the cut-off name and rules text:
+# those words step aside then (the name is on the spine), until the card is lifted. True while they do.
+func _words_under_icons() -> bool:
+	if not in_hand():
+		return false
+	var row = hand_row()
+	var under = not row.is_empty() and row["column"] and row["room"].end.y > astral["block_top"]
+	text_label.visible = astral.get("has_text", false) and not under
+	return under
 
 # The pictures of this card's frame and of its rarity's trim: [frame, trim], kept here for as long as the card shows
 # them. False (and the plain rim is drawn) until both are in.
@@ -2147,13 +2349,16 @@ func _draw_astral(rect: Rect2):
 	# the name in big capitals, one line or two
 	var name_col = Color("#fbf3df") if not champ else Color("#fff1c8")
 	var name = str(info.get("name", "")).to_upper()
-	if _name_lines.is_empty():
+	var no_words = _words_under_icons()
+	if no_words:
+		pass
+	elif _name_lines.is_empty():
 		_center_text(name, Vector2(w / 2, astral["name_y"]), _name_size, name_col, true, _name_font())
 	else:
 		var gap = _name_size * 0.53
 		_center_text(str(_name_lines[0]).to_upper(), Vector2(w / 2, astral["name_y"] - gap), _name_size, name_col, true, _name_font())
 		_center_text(str(_name_lines[1]).to_upper(), Vector2(w / 2, astral["name_y"] + gap), _name_size, name_col, true, _name_font())
-	if _has_pills():
+	if _has_pills() and not no_words:
 		_draw_pills(Vector2(w / 2, astral["pill_y"]), s, (astral["panel"].size.x - 8.0 * s) if windowed() else w * 0.86, frame)
 	# cost orb over the top left corner
 	if info.has("cost"):
@@ -2164,6 +2369,9 @@ func _draw_astral(rect: Rect2):
 			cost_col = UITheme.good() if int(info["cost"]) < int(info["base_cost"]) else UITheme.bad()
 		_center_text(str(info["cost"]), o[0], int(round(o[1] * 1.15)), cost_col, true)
 	_draw_item_column()
+	var row = hand_row()
+	if not row.is_empty() and not row_is_cut():
+		KeywordRow.draw(self, row["entries"], row["plan"], row["room"], row["word"], row["column"])
 	# countdown dial, else the region badge, top right
 	if int(info.get("countdown", -1)) >= 0:
 		var cc = Vector2(w - 0.11 * w, 0.11 * w)
@@ -2222,8 +2430,28 @@ func item_entries() -> Array:
 static func _is_fusion(it) -> bool:
 	return str(it.get("id", "") if typeof(it) == TYPE_DICTIONARY else it).begins_with("fused:")
 
-# Where the item column sits: {"x", "top", "room"} in the card's own pixels.
+# Where the item column sits: {"x", "top", "room"} in the card's own pixels. A hand card's keyword icons go first.
 func item_column() -> Dictionary:
+	var edge = left_edge()
+	var row = hand_row()
+	if row.is_empty():
+		return edge
+	var end = edge["top"] + edge["room"]
+	if row["column"]:
+		if row["room"].position.y < end:
+			edge["top"] = row["room"].end.y + 0.02 * size.x
+			end = _column_end()
+	elif row["room"].position.y > edge["top"]:
+		end = min(end, row["room"].position.y - 0.01 * size.x)
+	edge["room"] = max(0.0, end - edge["top"])
+	return edge
+
+# How far down icons may go on a card mostly under the next one (its name runs up the strip, its text can't be read).
+func _column_end() -> float:
+	return size.y * 0.93 if windowed() else size.y - 0.20 * size.x
+
+# The free part of the card's left edge.
+func left_edge() -> Dictionary:
 	var w = size.x
 	var top = (ORB_AT.y + ORB_R) * w + 0.03 * w
 	if windowed():

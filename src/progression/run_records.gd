@@ -97,7 +97,8 @@ static func total_rounds(state: Dictionary) -> int:
 	return n
 
 static func counts(state: Dictionary) -> bool:
-	return not state.has("generated") and not state.has("guided") and not state.has("mode_id") and str(state.get("adventure", "")) != ""
+	return not state.has("generated") and not state.has("guided") and not state.has("mode_id") and not state.has("short") \
+		and str(state.get("adventure", "")) != ""
 
 static func records_of(profile: Dictionary, adv_id: String) -> Dictionary:
 	var all = profile.get("run_records", {})

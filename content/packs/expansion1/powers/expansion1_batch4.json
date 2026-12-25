@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_gilda",
-      "text": "Game Start: Add 3 Hones toward my level-up. When you summon a Soldier ally, Outfit it with a rare item.",
+      "text": "Game Start: Add 3 Hones toward my level-up. When you summon a Soldier ally, Outfit it with a rare item. Round Start: A customer walks in: summon an Apprentice Fitter.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -32,6 +32,15 @@
             {
               "type": "event_card_subtype",
               "subtype": "soldier"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:apprentice_fitter"
             }
           ]
         }
@@ -177,7 +186,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_gilda",
-      "text": "Gilda carries Master Rivet (+2|+2, Overwhelm). Your Soldier allies have Tough.",
+      "text": "Gilda carries Master Rivet (+2|+2, Overwhelm). Your Soldier allies have Tough. When a Soldier attacks, the kit pays off: +2|+0.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -188,6 +197,24 @@
               "keyword": "tough",
               "duration": "permanent",
               "with_subtype": "soldier"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "soldier"
             }
           ]
         }

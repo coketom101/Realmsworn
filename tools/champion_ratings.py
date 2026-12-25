@@ -7,12 +7,17 @@ simulated runs, so a rating is a measurement and not an opinion.
     python tools/champion_ratings.py play <part>/<parts> [out=<file>] [jobs=4]   plays a share of the plan's runs
     python tools/champion_ratings.py fetch <GitHub run id> <file>                collects the results of a workflow run
     python tools/champion_ratings.py build <file> [<file> ...]                   works the ratings out and writes the JSON
+    python tools/champion_ratings.py build rescale                               the same, and marks everybody afresh
     python tools/champion_ratings.py table [sort=power|stars|play]               prints them
     python tools/champion_ratings.py --check                                     every champion rated (in the tests)
 
 How to re-rate: change tools/champion_ratings_plan.json on a branch and push it. .github/workflows/champion-ratings.yml
-plays it on GitHub (an hour or so for everybody), then `fetch` and `build`. `build` keeps the results of earlier files in
+plays it on GitHub (about four hours for everybody with all three sets, 12 jobs at a time), then `fetch` and `build`. `build` keeps the results of earlier files in
 tools/champion_ratings_runs.json and replaces only the champions, sets and tests it was given.
+
+A mark is a champion's place on a fixed scale: the roster as it was measured on 24 Dec 2026
+(tools/champion_ratings_scale.json). So lifting a few champions raises their marks and moves nobody else's. After a
+re-rating of everybody (a balance change of the whole game) `build <files> rescale` takes the new roster as the scale.
 """
 import base64
 import bisect
@@ -34,6 +39,7 @@ import kit_audit as KA  # noqa: E402
 GODOT = os.environ.get("GODOT", "godot")
 PLAN = os.path.join(ROOT, "tools", "champion_ratings_plan.json")
 RUNS = os.path.join(ROOT, "tools", "champion_ratings_runs.json")
+SCALE = os.path.join(ROOT, "tools", "champion_ratings_scale.json")
 OUT = os.path.join(ROOT, "assets", "ratings", "champion_ratings.json")
 RATE = re.compile(r"^RATE (\S+) (\d+) ([01]) (\d+) (\d+) (\d+)")
 
@@ -48,15 +54,24 @@ TESTS = {
     "sloppy": {"adventure": "base:adv_nightmare_ashen_road", "args": ["stars", "ai=easy"], "first_only": True},
 }
 
+# Which star set is best to start with: every set as somebody new to the champion plays it (careless, a low level, the
+# first star or the first three, no treasure and no relics) on two roads they would be on by then.
+EARLY = ["live", "spread", "rate", "enemy_ai=easy", "dials=power_fantasy", "ai=easy"]
+START_TESTS = {
+    "first_star": {"adventure": "base:adv_undercity", "args": ["level=8", "stars=1"], "common": EARLY},
+    "third_star": {"adventure": "base:adv_blood_pits", "args": ["level=14", "stars=3"], "common": EARLY},
+}
+ALL_TESTS = {**TESTS, **START_TESTS}
+
 
 # The lowest rating of each letter.
 TIERS = [["S", 8.5], ["A", 7.0], ["B", 5.5], ["C", 4.0], ["D", 0.0]]
 
 
 def play_one(test, star_set, runs, shard, only):
-    t = TESTS[test]
+    t = ALL_TESTS[test]
     env = dict(os.environ, XDG_DATA_HOME=tempfile.mkdtemp(prefix="rate"))
-    cmd = [GODOT, "--headless", "--path", ROOT, "-s", "tools/simulate_adventure.gd", "--", str(runs), t["adventure"]] + COMMON + t["args"]
+    cmd = [GODOT, "--headless", "--path", ROOT, "-s", "tools/simulate_adventure.gd", "--", str(runs), t["adventure"]] + t.get("common", COMMON) + t["args"]
     cmd += ["shard=" + shard] + (["set=%d" % star_set] if star_set > 1 else []) + (["only=" + ",".join(only)] if only else [])
     done = subprocess.run(cmd, capture_output=True, text=True, env=env)
     # A battle that was cut short is a bug that spoils a rating (Celandine's first one was 1.0 instead of a good one).
@@ -82,8 +97,8 @@ def play(part, parts, out, jobs):
         plan = json.load(f)
     todo = []
     for s in plan["sets"]:
-        for test, t in TESTS.items():
-            if s == 1 or not t.get("first_only"):
+        for test, t in ALL_TESTS.items():
+            if (s == 1 or not t.get("first_only")) and test in (plan.get("tests") or ALL_TESTS):
                 for j in range(jobs):
                     todo.append((test, s, plan["runs"], "%d/%d" % ((part - 1) * jobs + j + 1, parts * jobs), plan["only"]))
     res = {}
@@ -145,16 +160,26 @@ def run_score(row, longest):
     return 0.6 + 0.4 * nexus / 100.0 if won else 0.6 * min(1.0, battles / longest)
 
 
-def averages(runs):
-    """{champion: average score} of one test, drawn towards everybody's average by as much as chance blurs it."""
+def averages(runs, fixed=None):
+    """{champion: average score} of one test, drawn towards everybody's average by as much as chance blurs it.
+    fixed: the test's measures from the scale file, so one champion's new runs move nobody else."""
+    if fixed:
+        means = {c: sum(run_score(r, fixed["longest"]) for r in rows) / len(rows) for c, rows in runs.items()}
+        return {c: fixed["mid"] + fixed["keep"] * (m - fixed["mid"]) for c, m in means.items()}, fixed["keep"]
+    longest, mid, keep = measures(runs)
+    means = {c: sum(run_score(r, longest) for r in rows) / len(rows) for c, rows in runs.items()}
+    return {c: mid + keep * (m - mid) for c, m in means.items()}, keep
+
+
+def measures(runs):
+    """(longest road, everybody's average score, how much of the differences is the champion and not luck) of one test."""
     longest = max([r[1] for rows in runs.values() for r in rows] + [1])
     scores = {c: [run_score(r, longest) for r in rows] for c, rows in runs.items()}
     means = {c: sum(v) / len(v) for c, v in scores.items()}
     mid = sum(means.values()) / len(means)
     noise = sum(sum((x - means[c]) ** 2 for x in v) / max(1, len(v) - 1) / len(v) for c, v in scores.items()) / len(scores)
     spread = sum((m - mid) ** 2 for m in means.values()) / max(1, len(means) - 1)
-    keep = max(0.0, 1.0 - noise / spread) if spread > 0 else 0.0
-    return {c: mid + keep * (m - mid) for c, m in means.items()}, keep
+    return longest, mid, max(0.0, 1.0 - noise / spread) if spread > 0 else 0.0
 
 
 def percent(rows):
@@ -204,19 +229,35 @@ def demands(db, champ):
 BANDS = {"beginner": (1, 3), "intermediate": (4, 7), "expert": (8, 10)}
 
 
-def ratings(runs, db):
-    """{champion: {"power", "stars", "play", "facts"}} of every champion with a full set of runs."""
-    avg = {t: averages(champs)[0] for t, champs in runs.items() if champs}
+def measured(runs, fixed=None):
+    """({test: {champion: average}}, {(champion, set): power}, {(champion, set): what the stars add}) of every champion
+    with a full set of runs."""
+    avg = {t: averages(champs, (fixed or {}).get(t))[0] for t, champs in runs.items() if champs and t.split("/")[0] in TESTS}
     base = [c for c in avg["nightmare/1"] if all(c in avg.get(t + "/1", {}) for t in TESTS)]
-    power, gain, out = {}, {}, {}
+    power, gain = {}, {}
     for s in (1, 2, 3):
         for c in base:
             if c in avg.get("nightmare/%d" % s, {}) and c in avg.get("crown/%d" % s, {}):
                 power[(c, s)] = (avg["nightmare/%d" % s][c] + avg["crown/%d" % s][c]) / 2.0
                 gain[(c, s)] = power[(c, s)] - OWN_SHARE * avg["no_stars/1"][c]
-    # every set is marked beside the champions' own constellations, so a 7 means the same for all three
-    p_roster = sorted(v for k, v in power.items() if k[1] == 1)
-    g_roster = sorted(v for k, v in gain.items() if k[1] == 1)
+    return avg, power, gain
+
+
+def scale_of(runs):
+    """What the scale file keeps: each test's measures and the marks' roster, every champion's own constellation (every
+    set is marked beside those, so a 7 means the same for all three)."""
+    _avg, power, gain = measured(runs)
+    return {"tests": {t: dict(zip(("longest", "mid", "keep"), measures(champs))) for t, champs in sorted(runs.items()) if champs},
+            "power": sorted(v for k, v in power.items() if k[1] == 1),
+            "stars": sorted(v for k, v in gain.items() if k[1] == 1)}
+
+
+def ratings(runs, db, scale=None):
+    """{champion: {"power", "stars", "play", "facts"}} of every champion with a full set of runs."""
+    scale = scale or scale_of(runs)
+    avg, power, gain = measured(runs, scale["tests"])
+    p_roster, g_roster = scale["power"], scale["stars"]
+    base, out = sorted({c for c, _s in power}), {}
     asks = {c: demands(db, db.champions[c]) for c in base}
     drop = {c: avg["nightmare/1"][c] - avg["sloppy/1"][c] for c in base}
     a_mid, a_spread = spread_of(list(asks.values()))
@@ -242,6 +283,34 @@ def ratings(runs, db):
     return out
 
 
+# How the set to start with is chosen: mostly how a newcomer does with it, partly how good it is in the end. A champion's
+# own set is the one everything else about it was made for, so a spare set has to beat it by more than luck.
+START_SHARE = 0.7
+OWN_LEAD = 0.02
+NEAR = 9   # percent: a set that won clearly fewer newcomer runs than the best is never the one to start with
+
+
+def starts(runs, fixed=None):
+    """{champion: {"set", "won"}} of the star set that is best to start with, for champions whose three sets were all played.
+    fixed: the tests of the scale file, so one champion's new runs change no other champion's mark."""
+    avg = {t: averages(champs, (fixed or {}).get(t))[0] for t, champs in runs.items() if champs}
+    need = ["%s/%d" % (t, s) for t in list(START_TESTS) + ["nightmare", "crown"] for s in (1, 2, 3)]
+    if any(t not in avg for t in need):
+        return {}
+    out = {}
+    for c in avg["first_star/1"]:
+        if all(c in avg[t] for t in need):
+            won = {s: percent([r for t in START_TESTS for r in runs["%s/%d" % (t, s)][c]]) for s in (1, 2, 3)}
+            score = {}
+            for s in (1, 2, 3):
+                early = sum(avg["%s/%d" % (t, s)][c] for t in START_TESTS) / len(START_TESTS)
+                late = (avg["nightmare/%d" % s][c] + avg["crown/%d" % s][c]) / 2.0
+                score[s] = START_SHARE * early + (1.0 - START_SHARE) * late + (OWN_LEAD if s == 1 else 0.0)
+            best = max((s for s in score if won[s] >= max(won.values()) - NEAR), key=lambda s: (score[s], -s))
+            out[c] = {"set": best, "won": {str(s): won[s] for s in won}}
+    return out
+
+
 def write(res):
     """One champion a line, so a re-rating shows in a diff as the champions that moved."""
     rows = ["  %s: %s" % (json.dumps(c), json.dumps(r, separators=(",", ":"))) for c, r in res.items()]
@@ -258,7 +327,7 @@ def load_runs():
         return json.load(f)
 
 
-def build(files):
+def build(files, rescale=False):
     runs = load_runs()
     for path in files:
         with open(path, encoding="utf-8") as f:
@@ -268,8 +337,18 @@ def build(files):
     for test, champs in sorted(runs.items()):
         print("%-12s %3d champions, %2d%% won, %d%% of the differences are the champion and not luck" % (
             test, len(champs), percent([r for rows in champs.values() for r in rows]), round(100 * averages(champs)[1])))
-    res = ratings(runs, KA.Db())
+    if rescale or not os.path.exists(SCALE):
+        with open(SCALE, "w", encoding="utf-8", newline="\n") as f:
+            f.write(json.dumps(scale_of(runs), indent=1) + "\n")
+    with open(SCALE, encoding="utf-8") as f:
+        scale = json.load(f)
+    res = ratings(runs, KA.Db(), scale)
+    first = starts(runs, scale["tests"])
+    for c, s in first.items():
+        if c in res:
+            res[c]["start"] = s
     write(res)
+    print("best to start with: " + ", ".join("set %d for %d champions" % (n, sum(s["set"] == n for s in first.values())) for n in (1, 2, 3)))
     print("%d champions rated" % len(res))
 
 
@@ -299,6 +378,9 @@ def check():
         c = con.get("champion")
         if con.get("set") and c in data["champions"] and str(con["set"]) not in data["champions"][c]["power"]:
             bad.append("%s has no rating for star set %s: name it in `sets` and `only` of tools/champion_ratings_plan.json" % (c, con["set"]))
+    if any("start" in r for r in data["champions"].values()):   # (none has one before those two tests were played for everybody)
+        bad += ["%s has no star set to start with: play first_star and third_star for its three sets (tools/champion_ratings_plan.json)" % c
+                for c, r in data["champions"].items() if "start" not in r and sum(con.get("champion") == c and "set" in con for con in db.constellations.values()) == 2]
     for c, r in data["champions"].items():
         low, high = BANDS.get(db.champions.get(c, {}).get("difficulty"), (1, 10))
         if not low <= r["play"] <= high:
@@ -317,7 +399,7 @@ def main():
     elif args and args[0] == "fetch":
         fetch(args[1], args[2])
     elif args and args[0] == "build":
-        build(args[1:])
+        build([a for a in args[1:] if a != "rescale"], "rescale" in args)
     elif args and args[0] == "table":
         table(named.get("sort", "power"))
     elif args and args[0] == "--check":

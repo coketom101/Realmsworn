@@ -534,16 +534,10 @@ Broad ideas from other card games rebuilt under our own names and rules (tools/c
   `power: {"sub": [{"stat": "power", "of": "self"}, 2]}`, Lyss), Dusk (`ally_summoned` with
   `cards_played_round >= 2`, Koharu).
 
-## Perfect timing (2026-12-22, src/engine/timing.gd, numbers in assets/heroics/heroics.json "timing")
-- A side's battle config may carry `timing`: `{"good": [percent, least], "perfect": [percent, least]}` (absent = none, so
-  saved battles replay). Only the player's side gets it.
-- The taps travel with the pass that starts the fight, either side's: `{"type": "pass", "player": p, "timing": [2, 0, 1]}`,
-  one result per pair of `Combat.attacks` (0 none, 1 good, 2 perfect). `Combat.starts_fight(action)` says whether a pass is
-  that one. There is no new action type, so `legal_actions`, the AI and BossGuard need nothing.
-- When the side attacks, a result adds its share to that attacker's `strike_power` for its own pair; when it defends, it
-  takes the share off the enemy attacker's, which still lands for at least 1. Volley blades and Masks can't be timed.
-- A perfect result counts `perfect_timings` for the side. Battle fx: `timing` (uid, result, guard), and `blow` / `blow_end`
-  around each pair's strikes.
+## Taps in old battles (src/engine/timing.gd)
+Perfect timing (3.0 and 3.1) was taken out on 25 Dec 2026. Only for battles saved or recorded with it, a side's config may
+still carry `timing`: `{"good": [percent, least], "perfect": [percent, least]}` and the pass that starts a fight
+`"timing": [2, 0, 1]` (one result per pair of `Combat.attacks`: 0 none, 1 good, 2 perfect). Never give it to a new battle.
 
 ## Ultimates and Chains (2026-12-22, src/engine/heroics.gd, assets/heroics/heroics.json)
 A side's battle set-up may carry `ultimate` {name, text, how, need, charge {trigger: points}, effects, card} and
@@ -644,3 +638,16 @@ Ten champions, one rule each. All of it is off until a card or power of theirs t
 - Value `{"stat": "equipped", "of": <target>}`: 1 when that unit carries equipment (a unit that just died: when it did).
 - Condition `event_unit_subtype {subtype}`: the event's unit itself. For `ally_kills` the event card is the unit that was
   killed, so "When a Knight kills an enemy" must ask this one, not `event_card_subtype`.
+
+## Enemy plans (2026-12-25, src/engine/enemy_plans.gd)
+A boss's battle config may carry `plans` (written by src/adventure/plans.gd, frozen with the battle; absent = none):
+`{first, every, vulnerable, slack, list: [{id, name, art, move, answers, percent / least / n, asks}], waves, giant}`.
+- Round `first`, then every `every` rounds, the next plan of the list is announced at the end of Round Start
+  (`players[1].plans.now`) and lands at the start of the next round. A move that would do nothing is passed over.
+- Moves: storm (all your units), strike (one unit), quake (your Nexus, leaves 1), giant, swarm, charge, mend, bind
+  (stun), frost, leak (mana). Numbers are a percent of what stands on the table, with a least.
+- Answers: nexus (damage), kill, board (units you have), cards (played), shield (no Nexus damage this round), mark (the
+  hunted unit has Barrier, or stays out of every fight). The first answer of the plan that is possible is asked.
+- Met: nothing lands, side 0 counts `plans_stopped`, and the enemy Nexus takes `vulnerable` percent more damage until
+  the end of the round the move was meant for. Half met: the move lands at half strength.
+- Fx `{"t": "plan", "how": coming | step | stopped | full | half | gone}`. Public information only.

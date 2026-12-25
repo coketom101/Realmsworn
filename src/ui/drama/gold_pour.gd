@@ -46,6 +46,7 @@ static func pour(ui, count, gold: int):
 	rng.seed = gold
 	var n = coins(gold)
 	var home = layer.get_global_transform().affine_inverse()
+	var purse = weakref(count)   # (the bar may be made anew while coins are in the air)
 	for i in range(n):
 		var c = StatIcon.make("coin", 22)
 		c.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -62,8 +63,8 @@ static func pour(ui, count, gold: int):
 			c.scale = Vector2(0.35 + 0.65 * abs(cos(k * TAU * turns)), 1.0) * (1.25 - 0.45 * k), 0.0, 1.0, FLY)
 		t.tween_callback(func():
 			c.hide()
-			if is_instance_valid(count):
-				_bump(count)
+			if purse.get_ref() != null:
+				_bump(purse.get_ref())
 			if i % 4 == 0:
 				ui.sfx("coins" if i == 0 else "pick"))
 	var end = layer.create_tween()

@@ -1,0 +1,9 @@
+{
+ "title": "Easier attacks",
+ "text": "Playing a buff no longer sends your attackers home. Swipe up on the empty table to send everyone, then drag an enemy onto a Challenger to make them fight.",
+ "shot": "attack",
+ "go": "world_map",
+ "try": "PLAY AN ADVENTURE",
+ "tint": "#ffb070",
+ "order": 40
+}

@@ -351,8 +351,6 @@ func _draw_aim():
 func _draw_clashes():
 	if host == null or host.game == null or not host.has_method("combat_pairs"):
 		return
-	if host.get("timing_rings") != null:
-		return   # the rings close right there (timing_ui.gd)
 	for p in host.combat_pairs():
 		var a = host.unit_widgets.get(p["a"])
 		var b = host.unit_widgets.get(p["b"])
@@ -471,13 +469,15 @@ func _draw_preview(pv):
 		if pv["mode"] == "attack" and side == 1:
 			text += " if unblocked"
 		if pv.get("lethal", false) and side == 1:
-			text = "LETHAL" + (" if unblocked" if pv["mode"] == "attack" else "")
+			text = "LETHAL" + (" if unblocked" if pv["mode"] == "attack" and not pv.get("sure", false) else "")   # (sure: lethal_ui.gd)
+		if pv.get("fatal", false) and side == 0:
+			text = "DEFEAT"
 		# on its own hero's painting, over the gem (under the enemy's it covered your name plate); a low panel has no room
 		# there, so it hangs on that panel's lower edge
 		var y = orb.position.y - 12
 		var hero = host.hero_widgets[side] if side < host.hero_widgets.size() else null
 		if hero != null and is_instance_valid(hero) and y - hero.get_global_rect().position.y < 50.0:
-			y = hero.get_global_rect().end.y + 5
+			y = hero.get_global_rect().end.y + (-10 if side == 1 and is_instance_valid(host.plan_widget) else 5)   # (a boss's plan stands right under it)
 		_pill(Vector2(orb.position.x + 44, y) - global_position, text, COL_DIE, font, true)
 
 # The icons for one unit's outcome, top to bottom: ["skull"] or [kind, text, colour].

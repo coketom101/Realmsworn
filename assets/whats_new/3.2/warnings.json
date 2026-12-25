@@ -1,0 +1,9 @@
+{
+ "title": "Know when you can win",
+ "text": "A gold ribbon says YOU CAN WIN when an attack of yours wins whatever the enemy blocks. A red one warns you when the enemy's next attack would defeat you. Tap it to see what helps.",
+ "shot": "warning",
+ "go": "world_map",
+ "try": "PLAY AN ADVENTURE",
+ "tint": "#f0c860",
+ "order": 30
+}

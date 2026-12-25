@@ -15,6 +15,9 @@ const GameInfo = preload("res://src/game_info.gd")
 const Updater = preload("res://src/update/updater.gd")
 const LOGO_WORDMARK = "res://assets/logo/wordmark.png"
 const ChampionFilters = preload("res://src/content/champion_filters.gd")
+const Favourites = preload("res://src/progression/favourites.gd")
+const FavHeart = preload("res://src/ui/fav_heart.gd")
+const Surprise = preload("res://src/progression/surprise.gd")
 const ChampionRatings = preload("res://src/content/champion_ratings.gd")
 const RatingParts = preload("res://src/ui/rating_parts.gd")
 const LazyList = preload("res://src/ui/lazy_list.gd")
@@ -266,6 +269,8 @@ static func upright_pages() -> bool:
 func page_w() -> float:
 	return ui._content_w()
 
+const PURSE_SLACK = 16.0
+
 # The page's sections as tabs in the title's place in its bar: the navigation bar already says where you are. The purse
 # goes where they need its room (Settings), and Back is only its chevron. `content` gets the open section's parts.
 func _tabs_in_title(page, content, entries, section, kid = "") -> Dictionary:
@@ -278,7 +283,9 @@ func _tabs_in_title(page, content, entries, section, kid = "") -> Dictionary:
 	top.add_theme_constant_override("separation", 12)
 	var need = SideNav.tabs_width(entries, section)
 	var purse = top.find_child("Purse", true, false)
-	if purse != null and _bar_room(top) < need:
+	# with a little to spare: the purse's numbers come out a few pixels wider than it asks for here, and a rich
+	# save's Cards page ran off a sideways phone
+	if purse != null and _bar_room(top) < need + PURSE_SLACK:
 		top.remove_child(purse)
 		purse.queue_free()
 	var nav = SideNav.bar(ui, top, page, content, entries, section, kid, _bar_room(top))
@@ -422,6 +429,7 @@ func show_menu():
 		_update_offer(page)
 	elif pack_offer_kind() != "":
 		_pack_offer(page, pack_offer_kind())
+	ui.whats_new().on_home(page)
 	var corner = page.get_node_or_null("CornerOffers")
 	if corner != null:
 		corner.offset_right = -(0 if upright else (side if phone else side - 12))
@@ -543,6 +551,8 @@ func _next_goals(hero, upright, corner_free, saved = null):
 	box.offset_right = 0
 	box.offset_bottom = -(6 if phone else 26)
 
+const SURPRISE_TIP = "A champion, a star set and an adventure picked for you, with a small bonus for playing them."
+
 # The words on the big panel, bottom left: what PLAY does, its line, PLAY itself and the run's Abandon.
 func _hero_words(hero, plan, saved, go):
 	var phone = UITheme.phone_pages
@@ -601,6 +611,12 @@ func _hero_words(hero, plan, saved, go):
 	if f != null:
 		play.add_theme_font_override("font", f)
 	play.tooltip_text = plan["line"]
+	if saved == null and Surprise.ready(db(), prog()):
+		var any = ui._add_button(row, "Surprise me", ui.open_surprise)
+		any.name = "SurpriseMe"
+		any.tooltip_text = SURPRISE_TIP
+		any.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		any.custom_minimum_size = Vector2(180, 56 if phone else 52)
 	if saved != null:
 		var ab = ui._add_button(row, "Abandon this run", ui.ask_abandon_run)
 		ab.name = "AbandonRun"
@@ -1170,9 +1186,12 @@ func _champion_side(cols, id) -> Control:
 	card.custom_minimum_size.y = 60
 	for st in ["normal", "hover", "pressed", "focus", "hover_pressed"]:
 		card.add_theme_stylebox_override(st, StyleBoxEmpty.new())
-	var region = str(c.get("region", ""))
-	if region != "":
-		UITheme.caption(ui._add_label(side, CardLibrary.clean_region(region).to_upper(), 13))
+	var top = HBoxContainer.new()
+	side.add_child(top)
+	var land = UITheme.caption(ui._add_label(top, CardLibrary.clean_region(str(c.get("region", ""))).to_upper(), 13))
+	land.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	land.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	favourite_heart(top, id)
 	var name = ui._add_label(side, str(c["name"]).to_upper(), 30)
 	name.name = "ChampionName"
 	UITheme.heading(name, 24 if phone else 30, UITheme.GOLD_BRIGHT, 2, 700)
@@ -1182,6 +1201,10 @@ func _champion_side(cols, id) -> Control:
 	_level_line(side, id)
 	champion_go(side, id)
 	return side
+
+# The heart that makes a champion a favourite, on its page.
+func favourite_heart(parent, id):
+	parent.add_child(FavHeart.new().setup(ui, id, 24.0, 44.0 if UITheme.touch else 34.0))
 
 # The champion's lit stars and its prestige.
 func champion_stars_row(side, id):
@@ -1233,9 +1256,9 @@ func showroom():
 		_showroom = load(SHOWROOM).new(self)
 	return _showroom
 
-# The next (or the one before) of your unlocked champions by name, the open section kept.
+# The next (or the one before) of your unlocked champions as the roster lists them, the open section kept.
 func step_champion(step: int):
-	var ids = roster_order(db().champions.keys()).filter(func(c): return prog().is_unlocked(c))
+	var ids = Favourites.first(ui.profile, roster_order(db().champions.keys()).filter(func(c): return prog().is_unlocked(c)))
 	if ids.is_empty():
 		return
 	var at = ids.find(selected_champion)
@@ -1320,10 +1343,19 @@ func _fill_roster(grid):
 	var ids = shown_champions(roster_order(db().champions.keys()))
 	_count_line(roster_count, ids.size(), db().champions.size())
 	var tile = roster_tile()
-	for id in ids:
-		LazyList.slot(grid, tile + Vector2(0, 22), _roster_card.bind(id, tile))
+	var liked = ids.filter(func(id): return Favourites.has(ui.profile, id)).size()   # (they come first)
+	for i in range(ids.size()):
+		if liked > 0 and (i == 0 or i == liked):
+			_roster_heading(grid, "Your favourites" if i == 0 else "Every other champion", tile)
+		LazyList.slot(grid, tile + Vector2(0, 22), _roster_card.bind(ids[i], tile))
 	if ids.is_empty():
 		ui._add_label(grid, "No champion matches.", 13, UITheme.DIM)
+
+# A line of its own in the grid, as wide as a row of portraits.
+func _roster_heading(grid, text, tile):
+	var l = UITheme.caption(ui._add_label(grid, text.to_upper(), 13))
+	l.autowrap_mode = TextServer.AUTOWRAP_OFF
+	l.custom_minimum_size.x = max(tile.x, page_w() - ROSTER_FRAME)
 
 # One roster entry (built when it scrolls into view, see LazyList): the champion's portrait with its level, stars,
 # region crest, prestige and win seal.
@@ -1342,6 +1374,14 @@ func _roster_card(slot, id, tile = ROSTER_TILE):
 	w.pressed.connect(pick_champion.bind(id))
 	w.custom_minimum_size = tile
 	holder.add_child(w)
+	if why == "":   # the heart under the crest marks a favourite without opening its page
+		w.favourite = false
+		var heart = FavHeart.new().setup(ui, id, 16.0, 44.0 if UITheme.touch else 34.0, func(): _fill_roster.call_deferred(roster_grid))
+		heart.shy = not UITheme.touch
+		heart.set_meta("no_key_focus", true)   # (the arrow keys go from portrait to portrait; the page has its own heart)
+		heart.stand(w.heart_at(tile), tile)
+		w.add_child(heart)
+		w.draw.connect(heart.queue_redraw)
 	if why != "":   # (the level is on the portrait)
 		var lock = ui._add_label(holder, "LOCKED", 11)
 		UITheme.heading(lock, 11, UITheme.FAINT, 2, 600)
@@ -1425,10 +1465,10 @@ var champion_style = ""    # "" = every playstyle; a category ("aggro"), or "cat
 var champion_level = ""    # "" = every skill level (ChampionFilters.DIFFICULTIES)
 var champion_sort = ""     # the order they are shown in (ChampionRatings.SORTS)
 
-# The champions of `ids` that pass the search and filters, in the same order.
+# The champions of `ids` that pass the search and filters, in the same order, your favourites first.
 func shown_champions(ids):
-	return ChampionRatings.sorted(db(), ChampionFilters.filter(db(), ids, champion_query, champion_region, champion_style, champion_level),
-		champion_sort, prog().active_constellation)
+	return Favourites.first(ui.profile, ChampionRatings.sorted(db(), ChampionFilters.filter(db(), ids, champion_query, champion_region, champion_style, champion_level),
+		champion_sort, prog().active_constellation))
 
 func set_champion_filters(query = null, region = null, style = null, level = null):
 	if query != null:

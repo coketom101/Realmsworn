@@ -1,0 +1,9 @@
+{
+ "title": "Favourites and Surprise me",
+ "text": "Tap the heart on a champion to keep it at the top of every list. Can't decide? Surprise me picks a champion, a star set and an adventure, and pays 50 gold and 25% more champion XP.",
+ "shot": "surprise",
+ "go": "surprise",
+ "try": "SURPRISE ME",
+ "tint": "#ff8fb0",
+ "order": 70
+}

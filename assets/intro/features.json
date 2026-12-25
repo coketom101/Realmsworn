@@ -12,27 +12,11 @@
    "text": "your champion charges one huge move, and playing several cards in a round pays a bonus",
    "how": [
     "Your champion now fills an Ultimate by playing its own way. When the bar is full, press it once a battle for a huge move.",
-    "The 3rd and the 5th card you play in one round are a Chain and pay a bonus. Enemies chain cards too, and bosses hide behind a guard that Chains and hits break."
+    "Some battles have Chains too: the 3rd and the 5th card you play in one round pay a bonus, and the enemy can do the same. Bosses hide behind a guard that big hits and your Ultimate break."
    ],
    "pic": "champion",
    "icon": "power",
    "tint": "#f2c14e"
-  },
-  {
-   "id": "timing",
-   "name": "Perfect timing",
-   "wins": 1,
-   "battles": 4,
-   "group": "battle",
-   "setting": "perfect_timing",
-   "text": "tap as a blow lands to hit harder, or to soften the enemy's",
-   "how": [
-    "When a fight starts, a ring closes over each blow. Tap anywhere (or press Space) just as it closes.",
-    "Your own blow hits harder, and an enemy's is softened. A missed tap costs nothing."
-   ],
-   "pic": "scenes:base--story_reach_pit_fighter",
-   "icon": "sword",
-   "tint": "#ffd98a"
   },
   {
    "id": "last_stand",
@@ -93,6 +77,21 @@
    "pic": "background:heist",
    "icon": "sack",
    "tint": "#f2c14e"
+  },
+  {
+   "id": "plans",
+   "name": "Enemy plans",
+   "wins": 2,
+   "group": "battle",
+   "setting": "enemy_plans",
+   "text": "bosses announce a big move a round ahead, and you can stop it",
+   "how": [
+    "Every few rounds a boss tells you the big move it will make next round. The strip at the top shows what it does and what stops it.",
+    "Do that in time and the move never comes: the boss is Vulnerable and its Nexus takes half again as much damage for a round. Get half way and the move is half as strong."
+   ],
+   "pic": "powers:base--foe_cinder_rain",
+   "icon": "bell",
+   "tint": "#ff8a5c"
   },
   {
    "id": "trials",

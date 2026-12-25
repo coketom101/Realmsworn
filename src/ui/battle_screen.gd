@@ -14,6 +14,7 @@ var ui
 
 func _init(host):
 	ui = host
+	lethal = LethalUI.new(host)
 
 func _effect_chip(bar) -> Variant:
 	var src = ui.db.ability_source(ui.battle_effect) if ui.battle_effect != "" else null
@@ -40,9 +41,11 @@ func _build_left(box):
 	box.add_theme_constant_override("separation", 0)
 	var phone = Main.UITheme.phone_battle
 	var room = ui.CENTRE_Y - 6 - _side_lift()
+	if phone and not ui.game.players[ui.FOE].get("ult", {}).is_empty():   # its dial stands over the Nexus number, never on it (folded lanes leave less)
+		room = max(room, HERO_FOE_LEAST)
 	var foe_h = min(room, HERO_MAX_H)
 	_spacer(box, room - foe_h)
-	_hero(box, ui.FOE, foe_h)
+	var theirs = _hero(box, ui.FOE, foe_h)
 	_spacer(box, 10)
 	var mine = _hero(box, ui.ME, HERO_PHONE_H if phone else foe_h)
 	if phone:
@@ -63,6 +66,13 @@ func _build_left(box):
 			rest += c.get_combined_minimum_size().y
 		var room_mine = ui.size.y - ui.edge_margins[1] - ui.edge_margins[3] - BAR_H - rest
 		mine.custom_minimum_size.y = clampf(room_mine, HERO_PHONE_H, foe_h)
+	elif phone and ui.is_inside_tree() and ui.size.y > 0:   # on a phone the enemy's (more lines beside your deck ran the page 15 px over)
+		var over = ui.edge_margins[1] + ui.edge_margins[3] + PHONE_BAR_H - ui.size.y
+		for c in box.get_children():
+			over += c.get_combined_minimum_size().y
+		var least = HERO_PHONE_H if ui.game.players[ui.FOE].get("ult", {}).is_empty() else HERO_FOE_LEAST
+		if over > 0.0:
+			theirs.custom_minimum_size.y = maxf(minf(least, foe_h), foe_h - over)
 
 const PHONE_BAR_H = 44.0       # the same on a sideways phone
 const PILE_H = 66.0            # a card of a deck's stack
@@ -70,11 +80,14 @@ const ULT_LEAST = 64.0         # the least your Ultimate's button shrinks to the
 const HERO_MAX_H = 300.0
 const GUARD_Y = 33.0           # the guard bar, just under the name plate
 const BAR_H = 48.0             # the top bar and the gap under it
+const HERO_FOE_LEAST = 174.0   # the least the enemy's takes there with an Ultimate's dial on it
 const HERO_PHONE_H = 116.0    # the least your hero's painting takes on a sideways phone
+const PhoneTable = preload("res://src/ui/phone_table.gd")   # who gets a phone battle's height
 const HeroPanel = preload("res://src/ui/hero_panel.gd")
 const UltimateUI = preload("res://src/ui/ultimate_ui.gd")
 const GuardUI = preload("res://src/ui/guard_ui.gd")
 const MissionUI = preload("res://src/ui/mission_ui.gd")
+const PlanUI = preload("res://src/ui/plan_ui.gd")
 const SmallLandsUI = preload("res://src/ui/small_lands_ui.gd")
 const LastStandUI = preload("res://src/ui/last_stand_ui.gd")
 const BountyUI = preload("res://src/ui/bounty_ui.gd")
@@ -83,6 +96,8 @@ const GiantUI = preload("res://src/ui/giant_ui.gd")
 const HeistUI = preload("res://src/ui/heist_ui.gd")
 const MonsterUI = preload("res://src/ui/monster_ui.gd")
 const Monster = preload("res://src/engine/monster.gd")
+const LethalUI = preload("res://src/ui/lethal_ui.gd")
+var lethal   # its warnings (LethalUI)
 
 # A side's hero (hero_panel.gd): painting, name plate, Nexus gem.
 func _hero(box, side, height, wide = Main.LEFT_W) -> Control:
@@ -445,17 +460,55 @@ func _table_dims():
 	ui.LANE_CARD = d["lane_card"]
 	ui.HAND_CARD = Vector2(134, 188)
 	ui.lanes_folded = false
-	if Main.UITheme.upright and Main.UITheme.phone_battle:
-		_grow_upright_table()
-		if lanes_can_fold():
-			_fold_upright_lanes()
-	elif not Main.UITheme.phone_battle:
+	ui.hand_scale = 1.0
+	ui.hand_strip = Main.PHONE_HAND_STRIP
+	ui.BANDS = {}
+	if Main.UITheme.phone_battle:
+		if Main.UITheme.upright:
+			_grow_upright_table()
+		_share_phone_table()
+	else:
 		_grow_pc_table()
-	elif lanes_can_fold():
-		ui.LANE_H = Main.PHONE_FOLDED_LANE
-		ui.lanes_folded = true
-	ui.CENTRE_Y = ui.ENEMY_HAND_H + ui.BACK_H + ui.BAND_GAP + ui.LANE_H + 1
-	ui.TABLE_H = ui.CENTRE_Y + 1 + ui.LANE_H + ui.BAND_GAP + ui.BACK_H
+	if ui.BANDS.is_empty():
+		ui.BANDS = {"foe_back": ui.BACK_H, "foe_lane": ui.LANE_H, "my_lane": ui.LANE_H, "my_back": ui.BACK_H}
+	var b = ui.BANDS
+	ui.CENTRE_Y = ui.ENEMY_HAND_H + b["foe_back"] + ui.BAND_GAP + b["foe_lane"] + 1
+	ui.TABLE_H = ui.CENTRE_Y + 1 + b["my_lane"] + ui.BAND_GAP + b["my_back"]
+
+# The phone table gives its height to what is on it (phone_table.gd): empty lanes fold for the hand and the back rows,
+# an empty back row for the lanes. Not while you choose your opening hand (it lies on the open table), nor in a replay
+# or on the board that is left when a battle is over.
+func _share_phone_table():
+	if ui.game == null or ui.game.phase == "mulligan" or ui.watching:
+		return
+	var pairs = ui.combat_pairs()
+	if ui.game.phase == "over" and pairs.is_empty():
+		return
+	var board = ui._board_part()
+	var upright = Main.UITheme.upright
+	var p = PhoneTable.plan({"enemy_hand": ui.ENEMY_HAND_H, "back": ui.BACK_H, "lane": ui.LANE_H}, upright, {
+		"fight": not lanes_can_fold(), "foe_empty": board.back_row_count(ui.FOE, pairs) == 0, "my_empty": board.back_row_count(ui.ME, pairs) == 0,
+		"shared": MonsterUI.shows(ui) or not ui.game.field.is_empty(), "giant": ui.game.players[ui.FOE].has("giant"),
+		"cards": max(board.back_row_count(ui.FOE, pairs), board.back_row_count(ui.ME, pairs)), "room": _table_w() - 24.0,
+		"hand_widest": INF if upright else (_table_w() - 20.0) / max(1, ui.game.players[ui.ME]["hand"].size()) + 8.0},
+		phone_spare())
+	ui.lanes_folded = p["folded"]
+	ui.hand_scale = p["hand"]
+	ui.hand_strip = p["strip"]
+	ui.ENEMY_HAND_H = p["enemy_hand"]
+	ui.BANDS = {"foe_back": p["foe_back"], "foe_lane": p["foe_lane"], "my_lane": p["my_lane"], "my_back": p["my_back"]}
+	ui.BACK_H = max(p["foe_back"], p["my_back"])
+	ui.LANE_H = p["my_lane"]
+	# upright three cards fill the row, sideways six nearly do
+	ui.BOARD_CARD = PhoneTable.card(ui.BACK_H, PhoneTable.BACK_SHAPE, floor((_table_w() - 44) / 3.0) if upright else INF)
+	if not ui.lanes_folded:
+		ui.LANE_CARD = PhoneTable.card(ui.LANE_H, PhoneTable.LANE_SHAPE)
+
+# What a sideways phone's screen has beyond the 600 px its table is made for: 120 on a 16:9 phone, more on a tablet.
+func phone_spare() -> float:
+	if Main.UITheme.upright or not ui.is_inside_tree():
+		return 0.0
+	return max(0.0, ui.size.y - Main.SettingsModel.PHONE_HEIGHT)
 
 # The sideways phone board folds its lanes while they would stand empty: no attack being gathered or fought, no
 # fight just ended still showing, not the opening hand (which is shown on the open table) or the end.
@@ -463,21 +516,6 @@ func lanes_can_fold() -> bool:
 	if ui.game == null or ui.game.phase in ["mulligan", "over"] or ui.watching:
 		return false
 	return ui.game.attacks.is_empty() and ui.attack_group.is_empty() and ui.blocks.is_empty() and ui.combat_pairs().is_empty()
-
-# Upright (UI pass 11): with no fight on, the two empty lanes fold to a thin band; the hand cards grow
-# (BattleBoard.phone_hand_card) and both back rows share the rest, so units and hand read bigger.
-func _fold_upright_lanes():
-	var gain = 2.0 * (ui.LANE_H - Main.PHONE_FOLDED_LANE)
-	var hand = Main.PHONE_HAND_CARD.y * (Main.UPRIGHT_FOLD_HAND - 1.0)
-	if gain < hand + 20.0:
-		return
-	ui.lanes_folded = true
-	# the back rows take up to UPRIGHT_FOLD_BACK each (three units across already fill the width, so a taller row
-	# would stand empty); what is left keeps the lanes a little open
-	var back = min(floor((gain - hand) / 2.0), Main.UPRIGHT_FOLD_BACK)
-	ui.LANE_H = Main.PHONE_FOLDED_LANE + int(floor((gain - hand - 2.0 * back) / 2.0))
-	ui.BOARD_CARD = (ui.BOARD_CARD * (ui.BACK_H + back - 10) / (ui.BACK_H - 10)).floor()
-	ui.BACK_H += int(back)
 
 func _grow_upright_table():
 	if not ui.is_inside_tree() or ui.size.y <= 0:
@@ -526,9 +564,9 @@ func _grow_pc_table():
 func _build_table(box):
 	box.add_theme_constant_override("separation", 0)
 	_enemy_hand(box)
-	var foe_back = _board_zone(box, ui.FOE, ui.BACK_H, true)
+	var foe_back = _board_zone(box, ui.FOE, ui.BANDS["foe_back"], true)
 	_spacer(box, ui.BAND_GAP)
-	var foe_lane = _board_zone(box, ui.FOE, ui.LANE_H, false)
+	var foe_lane = _board_zone(box, ui.FOE, ui.BANDS["foe_lane"], false)
 	# no round number under the opening hand: it peeked out beside the cards there (UX round 1)
 	var line = Main.CentreLine.new().setup(0 if ui.game.phase in ["mulligan", "over"] else ui.game.round_num, not ui.combat_pairs().is_empty())
 	line.last_round = int(ui.game.flee_round) if int(ui.game.flee_round) > 0 else MissionUI.Mission.last_round(ui.game)
@@ -538,9 +576,9 @@ func _build_table(box):
 	if ui.board_look().has("line"):
 		line.tint = Color(str(ui.board_look()["line"]))
 	box.add_child(line)
-	var my_lane = _board_zone(box, ui.ME, ui.LANE_H, false)
+	var my_lane = _board_zone(box, ui.ME, ui.BANDS["my_lane"], false)
 	_spacer(box, ui.BAND_GAP)
-	var my_back = _board_zone(box, ui.ME, ui.BACK_H, true)
+	var my_back = _board_zone(box, ui.ME, ui.BANDS["my_back"], true)
 	ui.lane_rows = [my_lane, foe_lane] if ui.ME == 0 else [foe_lane, my_lane]
 	ui.table_parts = {"foe_back": foe_back.get_parent(), "foe_lane": foe_lane.get_parent(), "my_lane": my_lane.get_parent(),
 		"my_back": my_back.get_parent(), "line": line}
@@ -601,7 +639,11 @@ func _build_right(box):
 	box.add_theme_constant_override("separation", 0)
 	_deck_pile(box, ui.FOE)
 	var ring_d = Main.PHONE_RING if Main.UITheme.phone_battle else 132.0
-	_spacer(box, ui.CENTRE_Y - 66 - ring_d / 2 - 4 - 38 - _side_lift())
+	var line_y = ui.CENTRE_Y
+	if Main.UITheme.phone_battle:   # an empty back row of yours pushes the line down: the dial, with your buttons under it, stays
+		var t = Main.PHONE_TABLE
+		line_y = min(line_y, t["enemy_hand"] + t["back"] + t["gap"] + t["lane"] + 1 + phone_spare() / 2.0)
+	_spacer(box, line_y - 66 - ring_d / 2 - 4 - 38 - _side_lift())
 	box.add_child(_mana_row(ui.FOE))
 	_spacer(box, 4)
 	var p = _primary()
@@ -1220,6 +1262,9 @@ func _show_inspect(text, w, info = {}):
 	# only picks; holding the finger shows the card, and letting go opens the full card view.
 	if Main.UITheme.touch and ui.screen != "combat" and ui.touch_input != null and not ui.touch_input.holding:
 		return
+	# a finger landing on a unit's badge opens its list (battle_board.open_effects), not the hover card; holding still does
+	if Main.UITheme.touch and ui.screen == "combat" and w is Main.CardWidget and ui.touch_input != null and not ui.touch_input.holding and ui.selected_hand == -1 and ui._board_part().pointer_on_badge(w):
+		return
 	ui._on_inspect(text)
 	if not is_instance_valid(ui.inspect_panel) or text == "":
 		return
@@ -1420,6 +1465,7 @@ func _refresh():
 	ui.guard_widgets = [null, null]
 	ui.giant_widgets = {}
 	ui.mission_widget = null
+	ui.plan_widget = null
 	ui.monster_widget = null
 	ui.ult_widgets = [null, null]
 	ui.hand_widgets = []
@@ -1487,6 +1533,7 @@ func _refresh():
 			_show_intro(ui.intro)
 		ui.intro = {}
 	ui.render_count += 1
+	lethal.watch()   # the enemy's next attack could defeat you, or one of yours wins (lethal_ui.gd)
 
 # Living battlefields (src/engine/battlefield.gd): the lanes' ground right over the table, their words over the lanes.
 func _build_ground():
@@ -1588,6 +1635,11 @@ func _build_columns(layout):
 	right.add_theme_constant_override("separation", 6)
 	cols.add_child(right)
 	_build_left(left)
+	# (big phone letters beside your deck can make the column wider: six pairs in the lanes ran 6 px off the page)
+	ui.left_extra = 0.0
+	for c in cols.get_children():   # (the sandbox's drawer is a little wider than its TOOLS_W too)
+		if ui.is_inside_tree() and c != table and c != right:   # (outside the scene tree sizes are not real yet)
+			ui.left_extra += maxf(0.0, c.get_combined_minimum_size().x - (Main.LEFT_W if c == left else Main.TOOLS_W))
 	_build_table(table)
 	_build_right(right)
 
@@ -1618,6 +1670,8 @@ func _build_upright(layout):
 	layout.add_child(room)
 	if not ui.game.mission.is_empty():
 		_mission_strip(room, 0)
+	elif PlanUI.showing(ui.game):
+		_plan_strip(room, 0)
 	var table = VBoxContainer.new()
 	table.name = "UprightTable"
 	table.add_theme_constant_override("separation", ui.TABLE_SEP)
@@ -1676,7 +1730,7 @@ func _pass_ring(ring_d) -> Control:
 		ring.pressed.connect(p[1])
 	return ring
 
-# The prompt for your move, the spells waiting and the small buttons (Select all, Clear...), `width` wide.
+# The prompt for your move, the spells waiting and the small buttons (Clear, Pass instead), `width` wide.
 func _prompt_block(box, width, max_h):
 	var prompt = ui._add_label(box, _prompt(), 13, Main.PROMPT_COLOR)
 	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1705,7 +1759,7 @@ func _content_w():
 func _table_w():
 	if Main.UITheme.upright:
 		return _content_w()
-	return _content_w() - Main.LEFT_W - Main.RIGHT_W - 20 - ((Main.TOOLS_W + 10) if ui.game != null and ui.game.sandbox and ui.show_tools else 0)
+	return _content_w() - Main.LEFT_W - ui.left_extra - Main.RIGHT_W - 20 - ((Main.TOOLS_W + 10) if ui.game != null and ui.game.sandbox and ui.show_tools else 0)
 
 func _bar_button(parent, text, callback):
 	var b = ui._add_button(parent, text, callback)
@@ -1798,6 +1852,8 @@ func _top_bar(box):
 	_merge_rules(rest)
 	if not ui.game.mission.is_empty() and not Main.UITheme.upright:
 		_mission_strip(bar, menu_row.get_index() + 1)
+	elif PlanUI.showing(ui.game) and not Main.UITheme.upright:
+		_plan_strip(bar, menu_row.get_index() + 1)
 	_fold_info_chips(bar, rest_box, rest)
 
 # Rules that hold for this whole battle (clean-up 2026-12-23): two or more of them stand in one pill, "BATTLE RULES 3",
@@ -1874,14 +1930,26 @@ class Gems extends Control:
 # The battle's mission (src/ui/mission_ui.gd): in the top bar beside the menu buttons, as wide as the chips leave it, or
 # upright across the free band over the enemy's hand.
 func _mission_strip(parent, place: int):
+	ui.mission_widget = _bar_strip(parent, place, MissionUI.make(ui.game, Main.UITheme.upright), MissionUI, MissionUI.words(ui.game))
+
+# A boss's plan (src/ui/plan_ui.gd) in the same place: no boss has a mission. What its powers do anyway (the intent
+# chip, away while a plan is coming) is told with it.
+func _plan_strip(parent, place: int):
+	var text = PlanUI.words(ui.game)
+	if ui.ai_enabled and not PlanUI.EnemyPlans.coming(ui.game).is_empty():
+		var s = Main.EnemyIntent.summary(ui.game, ui.FOE)
+		if not s.is_empty():
+			text += "\n\nIts powers\n" + Main.EnemyIntent.describe(s)
+	ui.plan_widget = _bar_strip(parent, place, PlanUI.make(ui.game, Main.UITheme.upright), PlanUI, text)
+
+func _bar_strip(parent, place: int, strip, kind, text: String) -> Control:
 	var upright = Main.UITheme.upright
-	var strip = MissionUI.make(ui.game, upright)
 	parent.add_child(strip)
 	parent.move_child(strip, place)
 	if upright:
 		strip.set_anchors_and_offsets_preset(Control.PRESET_HCENTER_WIDE)
-		strip.offset_top = -MissionUI.TALL / 2.0
-		strip.offset_bottom = MissionUI.TALL / 2.0
+		strip.offset_top = -kind.TALL / 2.0
+		strip.offset_bottom = kind.TALL / 2.0
 	else:
 		var need = 8.0
 		for c in parent.get_children():
@@ -1890,14 +1958,13 @@ func _mission_strip(parent, place: int):
 		for c in parent.get_node("BarRest").get_child(0).get_children():
 			if c is Button:
 				need += c.get_combined_minimum_size().x + 8.0
-		strip.custom_minimum_size = Vector2(clampf(ui._content_w() - need - 8.0, MissionUI.BAR_LEAST, MissionUI.BAR.x), MissionUI.BAR.y)
+		strip.custom_minimum_size = Vector2(clampf(ui._content_w() - need - 8.0, kind.BAR_LEAST, kind.BAR.x), kind.BAR.y)
 		strip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	var text = MissionUI.words(ui.game)
 	strip.tooltip_text = text
 	strip.mouse_entered.connect(ui._on_inspect.bind(text))
 	strip.set_meta("tap_tip", true)
 	strip.gui_input.connect(func(e): if e is InputEventMouseButton and e.pressed: ui._on_inspect(text))
-	ui.mission_widget = strip
+	return strip
 
 # UI pass 19: on a narrow bar (an upright phone) the info chips ran past the clipped box and showed cut off ("ENEMY"
 # of "ENEMY EFFECT: ..."). When they don't fit, several fold into "BATTLE INFO", and when that is still too wide the
@@ -1924,7 +1991,7 @@ func _fold_info_chips(bar, rest_box, rest):
 		for c in bar.get_children():
 			if c.get_index() > rest_box.get_index():
 				after += c.get_combined_minimum_size().x + 8.0
-		var plates_end = Main.LEFT_W + 10.0 + (_table_w() + GiantUI.row_width(ui.game.players[ui.FOE]["giant"]["parts"].size())) / 2.0
+		var plates_end = Main.LEFT_W + ui.left_extra + 10.0 + (_table_w() + GiantUI.row_width(ui.game.players[ui.FOE]["giant"]["parts"].size())) / 2.0
 		room = min(room, ui._content_w() - after - plates_end - 16.0)
 	var plate = bar.get_node_or_null("SidePlate%d" % ui.FOE)
 	if need > room and plate != null and plate.custom_minimum_size.x > FOE_PLATE_LEAST:
@@ -2151,7 +2218,7 @@ func _edgeplay_matters() -> bool:
 # Enemy intent (src/ui/enemy_intent.gd): what the enemy's powers do at this Round End, at the next Round Start and
 # when its Nexus falls to half, as an amber chip in the top bar; hover or tap lists them all.
 func _intent_chip(bar) -> Variant:
-	if ui.game == null or ui.watching or not ui.ai_enabled:
+	if ui.game == null or ui.watching or not ui.ai_enabled or not PlanUI.EnemyPlans.coming(ui.game).is_empty():
 		return null
 	var s = Main.EnemyIntent.summary(ui.game, ui.FOE)
 	if s.is_empty():
@@ -2352,6 +2419,8 @@ func _prompt():
 			return "Choose target %d of %d (blue border) for %s." % [ui.picked_targets.size() + 1, picks, chosen["name"]]
 		return "Choose a target (blue border) for %s." % chosen["name"]
 	if _defending():
+		if ui.preview.get("fatal", false):
+			return "This attack defeats you unless you stop more of it: block, or answer with a spell."
 		return "Enemy attack! Drag a unit up across from an attacker to block it, or tap your unit, then the attacker."
 	if not ui.game.stack.is_empty():
 		return "A spell is waiting. Respond with a green card, or let it resolve."
@@ -2370,7 +2439,7 @@ func _prompt():
 		return "Drag a glowing enemy onto your unit that should fight it, or attack now."
 	if ui.game.can_attack(ui.ME):
 		if plan.row_units(false).size() > 1 and ui.attack_group.is_empty():
-			return "Your turn: drag units up to attack (swipe up on the empty table to grab them all), play a card, or pass."
+			return "Your turn: drag units up to attack (swipe up on the empty table to send them all), play a card, or pass."
 		return "Your turn: drag units up to attack, play a green card, or pass."
 	return "Your turn: play a green card, or pass."
 
@@ -2450,19 +2519,10 @@ func _build_controls(box):
 		return   # (UX round 3: the result screen's own buttons; under the ring they said the same thing again)
 	if ui.game.phase == "mulligan" or ui.game.priority != ui.ME or ui.selected_hand != -1 or _my_choice():
 		return
-	# (with nobody chosen yet the lane's own "Attack with all" button does the same)
-	if not _defending() and not ui.attack_group.is_empty() and ui.game.can_attack(ui.ME) and _more_attackers():
-		var all = _bar_button(box, "Select all", ui._on_select_all)
-		all.tooltip_text = "Choose every unit that can attack"
-	# Clear goes beside Select all: with Pass instead between them each button took a row of its own on phones
 	if not ui.blocks.is_empty() or not ui.attack_group.is_empty():
 		_bar_button(box, "Clear", ui._on_clear)
 	if not _defending() and ui.game.can_attack(ui.ME) and not ui.attack_group.is_empty():
 		_bar_button(box, "Pass instead", _on_clear_and_pass)
-
-# A unit that could still join the attack.
-func _more_attackers() -> bool:
-	return ui.game.players[ui.ME]["board"].any(func(u): return ui.game.can_be_attacker(u) and not ui.attack_group.has(u["uid"]))
 
 func _on_clear_and_pass():
 	ui.attack_group = {}
@@ -2596,11 +2656,9 @@ func _plan_fx(old_rects, stale = null):
 			Main.BattleFx.Painted.warm()   # the first blows' pictures, off the main thread
 	var events = ui.game.fx.slice(ui.fx_seen)
 	ui.fx_seen = ui.game.fx.size()
-	if not ui.timing_seen.is_empty():   # blows the timing rings already showed one by one
-		load("res://src/ui/timing_ui.gd").mark_shown(events, ui.timing_seen)
-		ui.timing_seen = {}
 	events = Main.BattleFx.Signature.mark(events, func(id): return Main.BattleFx.Signature.way_of(ui.db, Main.CardDB.base_of(id)), ui.battle_serial)
-	ui.last_fx_plan = Main.BattleFx.plan(ui.fx_before, Main.BattleFx.snapshot(ui.game), events, ui.effects_level())
+	var after = Main.BattleFx.snapshot(ui.game)
+	ui.last_fx_plan = Main.BattleFx.BossFall.steps(Main.BattleFx.plan(ui.fx_before, after, events, ui.effects_level()), after, _boss_falling())
 	if not ui.watching:
 		Main.InstantReplay.note(ui, ui.last_fx_plan)
 	# a redraw with nothing new to animate (a selection, a hover) keeps the wait of the animations before it, so the
@@ -2635,7 +2693,7 @@ func _plan_fx(old_rects, stale = null):
 	var more = {"hand": ui.hand_widgets.duplicate(), "mana": ui.mana_widgets.duplicate(), "token": ui.token_widgets.duplicate(), "deck_nodes": ui.deck_piles.duplicate(),
 		"sfx": ui.sfx, "keyword": _fx_keyword, "banner": ui.result_banner, "flawless_reward": _flawless_text(),
 		"lands": lands, "land_rects": ui._land_rects.duplicate(), "mulligan_out": ui._mulligan_out.duplicate(), "mulligan_keep": ui._mulligan_keep.duplicate(), "foe_hand_node": ui.enemy_hand_strip,
-		"ult": ui.ult_widgets.duplicate(), "heroes": ui.hero_widgets.duplicate(), "worn": range(2).map(func(s): return Main.BattleFx.Portraits.wear_of(ui.fx_before.get("nexus", [0, 0])[s], ui.game.players[s].get("max_nexus", 1))), "guards": ui.guard_widgets.duplicate(), "ground": ui.ground_view, "giants": [{}, {}] if ui.ME != 0 or ui.giant_widgets.is_empty() else [{}, ui.giant_widgets.duplicate()], "monster": ui.monster_widget, "monster_region": _region_of_card(str(ui.game.monster.get("card", ""))), "mission": ui.mission_widget, "mission_words": ui.game.mission, "ult_faces": [hero_art(ui.ME), hero_art(ui.FOE)], "leads": [ui.db.champion_root(hero_face(ui.ME)), ui.db.champion_root(hero_face(ui.FOE))], "table": ui.table_node, "redraw_sounds": ui.redraw_sounds.duplicate(), "stack": ui.stack_view, "new_lands": new_lands}
+		"ult": ui.ult_widgets.duplicate(), "heroes": ui.hero_widgets.duplicate(), "worn": range(2).map(func(s): return Main.BattleFx.Portraits.wear_of(ui.fx_before.get("nexus", [0, 0])[s], ui.game.players[s].get("max_nexus", 1))), "guards": ui.guard_widgets.duplicate(), "ground": ui.ground_view, "giants": [{}, {}] if ui.ME != 0 or ui.giant_widgets.is_empty() else [{}, ui.giant_widgets.duplicate()], "monster": ui.monster_widget, "monster_region": _region_of_card(str(ui.game.monster.get("card", ""))), "mission": ui.mission_widget, "plan": ui.plan_widget, "mission_words": ui.game.mission, "ult_faces": [hero_art(ui.ME), hero_art(ui.FOE)], "leads": [ui.db.champion_root(hero_face(ui.ME)), ui.db.champion_root(hero_face(ui.FOE))], "boss_region": _boss_land(), "table": ui.table_node, "redraw_sounds": ui.redraw_sounds.duplicate(), "stack": ui.stack_view, "new_lands": new_lands}
 	if not new_lands.is_empty():
 		var land_end = Main.BattleFx.landmarks_end(ui.last_fx_plan, new_lands)
 		ui.fx_end_ms = max(ui.fx_end_ms, Time.get_ticks_msec() + int(land_end / clamp(Main.BattleFx.speed, 0.25, 8.0) * 1000.0))
@@ -2653,13 +2711,31 @@ func _plan_fx(old_rects, stale = null):
 	_run_fx.call_deferred(ui.last_fx_plan, layer, ui.unit_widgets.duplicate(), old_rects, ui.nexus_widgets.duplicate(), ui.play_origin, stale, more)
 	ui.play_origin = {}
 
+# The boss that ends the road, once this battle is won: it gets an ending of its own (drama/boss_fall.gd). {} for every
+# other battle and while a replay is watched.
+func _boss_falling() -> Dictionary:
+	if ui.watching or ui.run == null or ui.game.phase != "over" or ui.game.winner != ui.ME or ui.run.state.get("status", "") != "combat":
+		return {}
+	return {"name": ui.battle_name, "side": ui.FOE} if ui.run.is_final_boss(ui.run.current_node()) else {}
+
+# The land whose element a falling boss breaks in: its champion's, else the battle's.
+func _boss_land() -> String:
+	var own = _region_of_card(hero_face(ui.FOE))
+	if not Main.BattleFx.Painted.region_signature(own).is_empty():
+		return own
+	return Main.BattleFx.Weather.land_named(ui.battle_land())
+
 # A boss crossing into its next phase, or a last stand: the music dips under the slam and swells back (MusicPlayer.duck).
 func _duck_for_phase(plan):
 	if ui.music == null:
 		return
 	for st in plan:
-		if str(st.get("anim", "")) in ["phase", "last_stand"]:
+		if str(st.get("anim", "")) in ["phase", "last_stand", "boss_fall"]:
 			var at = float(st.get("at", 0.0)) / clamp(Main.BattleFx.speed, 0.25, 8.0)
+			if st["anim"] == "boss_fall":   # the victory's music comes in as it breaks
+				var broken = Main.BattleFx.BossFall.broken_at(plan) / clamp(Main.BattleFx.speed, 0.25, 8.0)
+				ui.fall_until = Time.get_ticks_msec() + int(broken * 1000.0)
+				ui.get_tree().create_timer(broken + 0.05).timeout.connect(ui._queue_music)
 			if at <= 0.0:
 				ui.music.duck()
 			else:
@@ -2797,6 +2873,8 @@ func _fx_card(card_id, card_size) -> Variant:
 		info.erase("cost")
 		info["level"] = ui.champion_level(card_id)
 		ui._tile_info(info, ui._fx_sides.get(card_id, ui.ME), null, card_size.x / card_size.y >= 1.48)   # lane cards are 1.6 wide, back-row tiles about 1.36
+	else:
+		info["hand_room"] = card_size.x   # a card on its way keeps the keyword row it had in the hand
 	w.setup(info, "none", board)
 	return w
 

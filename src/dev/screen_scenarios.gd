@@ -6,6 +6,7 @@ extends RefCounted
 const Heroics = preload("res://src/engine/heroics.gd")
 const RelicForge = preload("res://src/progression/relic_forge.gd")
 const Battlefield = preload("res://src/engine/battlefield.gd")
+const EnemyPlans = preload("res://src/engine/enemy_plans.gd")
 const BossGuard = preload("res://src/engine/boss_guard.gd")
 const Giants = preload("res://src/adventure/giants.gd")
 const GiantUI = preload("res://src/ui/giant_ui.gd")
@@ -57,7 +58,7 @@ func fx_demo_step(n):
 		62:   # the blow that starts a last stand ("last_stand_falls")
 			land_fatal_blow()
 			ui._refresh()
-		63:   # ... and the attack that wins it: nobody blocks, and it is just enough
+		63:   # ... and the attack that wins it: nobody blocks, and it is just enough (boss_falls: that beats the final boss)
 			ui.ai_enabled = false
 			ui.game.players[ui.FOE]["nexus"] = 12
 			ui._do({"type": "attack", "player": ui.ME, "attackers": ui.game.board_ids(ui.ME).map(func(uid): return {"attacker": uid})})
@@ -688,7 +689,12 @@ func _grudge_fight(stop, winner):
 func screenshot_setup(scenario):
 	if scenario.begins_with("settings_"):   # settings_display, settings_accessibility, ...: one Settings tab
 		ui.menus.show_settings()
-		ui.menus.settings_screen.set_tab(scenario.trim_prefix("settings_"))
+		var tab = scenario.trim_prefix("settings_").trim_suffix("_advanced")
+		ui.menus.settings_screen.advanced_open.clear()
+		if scenario.ends_with("_advanced"):   # (settings_gameplay_advanced: with its ADVANCED part open)
+			ui.menus.settings_screen.open_advanced(tab)
+		else:
+			ui.menus.settings_screen.set_tab(tab)
 		return
 	if scenario.begins_with("guided_") or scenario.begins_with("codex"):   # guided adventure and Codex shots
 		_guided_codex_shot(scenario)
@@ -738,6 +744,9 @@ func screenshot_setup(scenario):
 	if scenario in ["giant_map", "giant_preview", "giant_vs"]:
 		_giant_road_shot(scenario)
 		return
+	if scenario.begins_with("quick_"):
+		_quick_length(scenario)
+		return
 	if scenario.begins_with("busy_"):   # everything switched on at once (busy_scenarios.gd)
 		load("res://src/dev/busy_scenarios.gd").new(ui).shot(scenario)
 		return
@@ -770,6 +779,32 @@ func screenshot_setup(scenario):
 					if scenario == "trial_preview":
 						ui.adventure_ui.open_stop_preview(o)
 					return
+		return
+	if scenario in ["chains_preview", "chains_battle"]:   # a battle whose one extra is its chains (src/adventure/spotlight.gd)
+		var kept = [ui.spotlight_live, ui.heroics_live, ui.portents_live]
+		ui.spotlight_live = true
+		ui.heroics_live = true
+		ui.portents_live = true
+		ui.saves.delete_run(ui.PROFILE)
+		ui.start_adventure("base:adv_ashen_road", "base:starter_veyra", 5)
+		var spots = load("res://src/adventure/spotlight.gd")
+		for before in ui.run.adventure()["nodes"]:
+			for to in before.get("next", []):
+				if spots.of(ui.run, ui.run.node(to)) == spots.CHAINS and ui.run.state["status"] != "combat":
+					ui.run.state["position"] = before["id"]
+					ui.run.state["status"] = "map"
+					ui.run.state["offer"] = {}
+					if scenario == "chains_battle":
+						ui.run.enter(to)
+						ui.show_run()
+						ui._on_confirm_mulligan()
+						return
+					ui.show_run()
+					ui.adventure_ui.open_stop_preview(to)
+					return
+		ui.spotlight_live = kept[0]
+		ui.heroics_live = kept[1]
+		ui.portents_live = kept[2]
 		return
 	if scenario in ["portent_map", "portent_preview", "portent_battle"]:   # Portents: the map badge, the preview, the battle's chip
 		var live = ui.portents_live
@@ -1088,6 +1123,31 @@ func screenshot_setup(scenario):
 				ui.ai_enabled = false
 				ui.game.priority = ui.FOE
 				ui._do({"type": "ultimate", "player": ui.FOE})
+		"boss_plan", "boss_plan_half", "boss_plan_mark", "boss_plan_stopped":   # a boss's plan for next round (src/engine/enemy_plans.gd): announced, half way stopped, after your champion, stopped
+			ui.heroics_live = true
+			var Plans = load("res://src/adventure/plans.gd")
+			var want = Plans.plan("marked_prey" if scenario == "boss_plan_mark" else "firestorm")
+			var pc = {"rules": Main.Combat.RULES, "name": "The Ashen Judge", "player": {"deck": "base:starter_veyra"},
+				"enemy": {"deck": "base:starter_orla", "personality": "control", "guard": BossGuard.config(Heroics.data()["guard"], true), "nexus": 60, "plans": Plans.setup_of([want], 3)}}
+			for side in ["player", "enemy"]:
+				pc[side]["ultimate"] = Heroics.ultimate_of_deck(ui.db, pc[side])
+				pc[side]["chains"] = Heroics.chains()
+			ui.profile["settings"]["enemy_pace"] = "instant"
+			ui.start_config(pc, 21)
+			for p in range(2):
+				ui.game.apply({"type": "mulligan", "player": p, "indices": []})
+			for id in ["base:veyra", "base:recruit", "base:recruit"]:
+				ui.game.summon(ui.ME, id)
+				ui.game.summon(ui.FOE, "base:recruit")
+			ui.game.events.clear()
+			ui.game.round_num = int(ui.game.players[ui.FOE]["plans"]["due"])
+			EnemyPlans.announce(ui.game)
+			var lands = ui.game.players[ui.FOE]["plans"]["now"]
+			if scenario in ["boss_plan_half", "boss_plan_stopped"]:
+				ui.game.damage_nexus(ui.FOE, ceili(int(lands["need"]) / 2.0) if scenario == "boss_plan_half" else int(lands["need"]))
+			ui.game.priority = ui.ME
+			ui.fx_seen = ui.game.fx.size()
+			ui._refresh()
 		"last_stand", "last_stand_falls":   # the final round of a last stand; "_falls" stops before the blow (tools/anim_frames.gd lands it)
 			ui.heroics_live = true
 			var sc = {"rules": Main.Combat.RULES, "name": "The Ashen Judge", "player": {"deck": "base:starter_veyra", "last_stand": Heroics.data()["last_stand"].duplicate(), "lead": ["base:veyra"]},
@@ -1145,7 +1205,7 @@ func screenshot_setup(scenario):
 			ui.game.priority = ui.ME
 			ui.fx_seen = ui.game.fx.size()
 			ui._refresh()
-		"giant", "giant_aimed", "giant_fight", "giant_broken", "giant_many", "giant_breaks", "giant_fall", "timing_giant":   # a giant boss (src/ui/giant_ui.gd); `giant=<id>` picks which
+		"giant", "giant_aimed", "giant_fight", "giant_broken", "giant_many", "giant_breaks", "giant_fall":   # a giant boss (src/ui/giant_ui.gd); `giant=<id>` picks which
 			var which = "karghul"
 			for a in OS.get_cmdline_user_args():
 				if a.begins_with("giant="):
@@ -1157,16 +1217,13 @@ func screenshot_setup(scenario):
 			for side in ["player", "enemy"]:
 				gc[side]["ultimate"] = Heroics.ultimate_of_deck(ui.db, gc[side])
 				gc[side]["chains"] = Heroics.chains()
-			if scenario == "timing_giant":   # perfect timing (src/ui/timing_ui.gd) on blows at a giant's part
-				ui.timing_live = true
-				gc["player"]["timing"] = Heroics.data()["timing"].duplicate(true)
 			ui.profile["settings"]["enemy_pace"] = "instant"
 			ui.start_config(gc, 21)
 			for p in range(2):
 				ui.game.apply({"type": "mulligan", "player": p, "indices": []})
 			for i in range(6 if scenario == "giant_many" else 3):
 				ui.game.summon(ui.ME, "base:veyra" if i == 0 else "base:recruit")
-				if not scenario in ["giant_breaks", "giant_fall", "timing_giant"]:
+				if not scenario in ["giant_breaks", "giant_fall"]:
 					ui.game.summon(ui.FOE, "base:recruit")
 			ui.game.events.clear()
 			ui.game.priority = ui.ME
@@ -1186,50 +1243,12 @@ func screenshot_setup(scenario):
 				ui.game.apply({"type": "aim", "player": ui.ME, "part": 0})
 				ui.game.damage_nexus(ui.FOE, 6)
 				ui.game.events.clear()
-			if scenario == "timing_giant":   # three open blows: the part breaks on the second, the third goes to the core
-				ui.game.players[ui.FOE]["giant"]["parts"][2]["hp"] = 5
-				ui.game.players[ui.FOE]["hand"].clear()
-				ui.game.players[ui.ME]["attack_token"] = true
-				ui.game.apply({"type": "attack", "player": ui.ME, "attackers": ui.game.players[ui.ME]["board"].map(func(u): return {"attacker": u["uid"]})})
-				while ui.game.priority == ui.ME and ui.game.phase != "block":
-					ui.game.apply({"type": "pass", "player": ui.ME})
-				ui.game.apply({"type": "block", "player": ui.FOE, "blocks": {}})
-				ui.profile["settings"]["enemy_pace"] = "normal"
 			ui.fx_seen = ui.game.fx.size()
 			ui._refresh()
 			if scenario == "giant_fight":
 				ui.ai_enabled = false
 				ui._on_select_all()
 				ui._on_attack()
-		"timing", "timing_guard":
-			# a fight about to start with perfect timing on: your three attackers with two blockers across from them, or
-			# (timing_guard) the enemy's with two of your blockers. Your pass, or the enemy's, starts the rings.
-			ui.timing_live = true
-			var tc = {"name": "The Ashen Judge", "player": {"deck": "base:starter_veyra", "timing": Heroics.data()["timing"].duplicate(true)},
-				"enemy": {"deck": "base:starter_orla", "personality": "control"}}
-			ui.profile["settings"]["enemy_pace"] = "instant"
-			ui.start_config(tc, 21)
-			for p in range(2):
-				ui.game.apply({"type": "mulligan", "player": p, "indices": []})
-			var who = ui.ME if scenario == "timing" else ui.FOE
-			var line = [[], []]
-			for p in range(2):
-				for id in ["base:veyra", "base:recruit", "base:recruit"]:
-					var u = ui.game.summon(p, id)
-					u["power"] += 4 if p == who else 0
-					line[p].append(u["uid"])
-			ui.game.events.clear()
-			ui.game.players[ui.FOE]["hand"].clear()   # no tricks: its pass is next
-			ui.game.priority = who
-			for p in range(2):
-				ui.game.players[p]["attack_token"] = p == who
-			ui.game.apply({"type": "attack", "player": who, "attackers": line[who].map(func(uid): return {"attacker": uid})})
-			while ui.game.priority == who and ui.game.phase != "block":
-				ui.game.apply({"type": "pass", "player": who})
-			ui.game.apply({"type": "block", "player": 1 - who, "blocks": {line[who][0]: line[1 - who][0], line[who][1]: line[1 - who][1]}})
-			ui.fx_seen = ui.game.fx.size()
-			ui.profile["settings"]["enemy_pace"] = "normal"
-			ui._refresh()
 		"stack":
 			# spells waiting on the stack: the enemy's bolt at one of your units, your answer on top of it
 			ui.start_game("base:enc_hours", 21)
@@ -1243,6 +1262,49 @@ func screenshot_setup(scenario):
 			ui.game.priority = ui.FOE
 			ui.ai_enabled = false
 			ui._refresh()
+		"lethal_sure", "lethal_block", "lethal_win", "lethal_line", "lethal_pull", "lethal_boss", "lethal_plan", "lethal_plan_win", "lethal_defend":   # the lethal watch (src/ui/lethal_ui.gd)
+			ui.profile["settings"]["enemy_pace"] = "instant"
+			var lc = {"name": "The Ashen Judge", "player": {"deck": "base:starter_veyra", "nexus": 24}, "enemy": {"deck": "base:starter_orla"}}
+			if scenario in ["lethal_boss", "lethal_plan", "lethal_plan_win"]:   # its guard and its Ultimate share the painting with the ribbon
+				lc["enemy"]["guard"] = BossGuard.config(Heroics.data()["guard"], true)
+				lc["enemy"]["ultimate"] = Heroics.ultimate_of_deck(ui.db, lc["enemy"])
+			if scenario in ["lethal_plan", "lethal_plan_win"]:   # and so may its plan (src/engine/enemy_plans.gd)
+				var Plans = load("res://src/adventure/plans.gd")
+				lc["rules"] = Main.Combat.RULES
+				lc["enemy"]["plans"] = Plans.setup_of([Plans.plan("siege_ram")], 3)
+			ui.start_config(lc, 21)
+			for p in range(2):
+				ui.game.apply({"type": "mulligan", "player": p, "indices": []})
+			ui.ai_enabled = scenario != "lethal_defend"
+			var win = scenario in ["lethal_win", "lethal_line", "lethal_pull", "lethal_boss", "lethal_plan_win"]
+			for i in range(3):
+				ui.game.summon(ui.FOE, "base:recruit")["power"] = 1 if win else 7
+			for id in ["base:veyra", "base:recruit"] + (["base:recruit", "base:recruit"] if win else []):
+				ui.game.summon(ui.ME, id)["power"] = 6
+			if scenario == "lethal_sure":
+				ui.game.players[ui.ME]["board"].pop_back()
+			if scenario == "lethal_pull":   # the only blocker has to be pulled away first
+				for p in range(2):
+					ui.game.players[p]["board"].resize(2 if p == ui.ME else 1)
+				ui.game.players[ui.ME]["board"][1]["power"] = 1
+				ui.game.players[ui.ME]["board"][1]["keywords"].append("challenger")
+			ui.game.events.clear()
+			ui.game.priority = ui.ME
+			ui.game.players[ui.ME]["nexus"] = 24 if win else 13
+			ui.game.players[ui.FOE]["nexus"] = 5 if win else 30
+			if scenario in ["lethal_plan", "lethal_plan_win"]:
+				ui.game.round_num = int(ui.game.players[ui.FOE]["plans"]["due"])
+				ui.game.first_attacker = ui.ME if ui.game.round_num % 2 == 1 else ui.FOE   # the round is yours, the next one the enemy's
+				EnemyPlans.announce(ui.game)
+			if scenario == "lethal_defend":
+				ui.game.players[ui.FOE]["attack_token"] = true
+				ui.game.priority = ui.FOE
+				ui.game.apply({"type": "attack", "player": ui.FOE, "attackers": ui.game.players[ui.FOE]["board"].map(func(u): return {"attacker": u["uid"]})})
+			ui.fx_seen = ui.game.fx.size()
+			ui.profile["settings"]["effects"] = "off"
+			ui._refresh()
+			if scenario in ["lethal_line", "lethal_pull"]:
+				ui._board_part()._on_select_all()
 		"respond":
 			# the answer window: the enemy's bolt waits on the stack and you hold a spell that can answer it
 			ui.profile["settings"]["enemy_pace"] = "instant"
@@ -1459,6 +1521,41 @@ func screenshot_setup(scenario):
 				if not g.stack.is_empty():
 					g.apply({"type": "pass", "player": ui.FOE})
 				ui._refresh()
+		"keyword_opening":   # an opening hand of cards with keywords
+			ui.start_game("base:enc_hours", 21)
+			ui.game.players[ui.ME]["hand"] = ["base:shieldbearer", "base:gorm", "base:oath_plate", "base:knight_errant"]
+			ui._refresh()
+		"phone_crowd", "phone_effects", "phone_quiet", "keyword_cards", "keyword_hand":   # (keyword_cards: with keywords in your hand too; keyword_hand: eight such cards)
+			# full rows of units that carry a lot (the one badge of phone_table.gd's bigger cards), one of them opened
+			ui.start_game("base:enc_hours", 21)
+			ui._on_confirm_mulligan()
+			if ui.game.phase == "mulligan":
+				ui.game.apply({"type": "mulligan", "player": ui.FOE, "indices": []})
+			for p in [ui.ME, ui.FOE]:
+				for id in ["base:brute", "base:recruit", "base:hedgerow_archer", "base:shieldbearer", "base:recruit", "base:brute"]:
+					if ui.game.players[p]["board"].size() < (2 if scenario == "phone_quiet" else 6):
+						ui.game.summon(p, id)
+				for i in range(ui.game.players[p]["board"].size()):
+					var u = ui.game.players[p]["board"][i]
+					u["ready"] = true
+					u["keywords"] += [["barrier", "tough", "overwhelm", "regeneration", "fearsome"], ["quick_attack", "lifesteal"], ["vulnerable", "tough"], [], ["elusive", "barrier", "spellshield", "ephemeral"], ["challenger"]][i]
+					if i in [0, 2]:
+						u["stunned"] = i == 2
+						u["power_temp"] += 2
+			if scenario.begins_with("keyword_"):
+				var held = ["base:shieldbearer", "base:gorm_2", "base:oath_plate", "base:bolt", "base:knight_errant"]
+				if scenario == "keyword_hand":
+					held += ["base:hedgerow_archer", "base:prototype_seven", "base:moor_hound"]
+				ui.game.players[ui.ME]["hand"] = held.filter(func(id): return ui.db.cards.has(id))
+				ui.game.players[ui.ME]["mana"] = 10
+			ui.game.events.clear()
+			ui.game.phase = "main"
+			ui.game.priority = ui.ME
+			ui.game.players[ui.ME]["attack_token"] = true
+			ui.fx_seen = ui.game.fx.size()
+			ui._refresh()
+			if scenario == "phone_effects":
+				ui._board_part().open_effects(ui.game.players[ui.ME]["board"][0]["uid"])
 		"star_choice":
 			# a star power that lets you choose one (op choose_one), with a meter under the deck pile
 			ui.start_game("base:enc_hours", 21)
@@ -1601,6 +1698,8 @@ func screenshot_setup(scenario):
 			intro_shot(scenario)   # the newer features one at a time (src/ui/feature_cards.gd, feature_guide.gd)
 		"keep", "keep_new", "keep_built", "keep_grand", "keep_story":
 			keep_shot(scenario)   # your stronghold (src/ui/stronghold_screen.gd)
+		"whats_new", "whats_new_last", "whats_new_long", "whats_new_notice", "whats_new_guide":
+			whats_new_shot(scenario)   # the picture tour after an update (src/ui/whats_new.gd)
 		"champion_deck", "champion_looks", "champion_marks":
 			ui.progression.add_xp("base:champ_veyra", 2500)
 			ui.menus.champion_tab = scenario.trim_prefix("champion_")
@@ -1613,10 +1712,29 @@ func screenshot_setup(scenario):
 		"champion_ratings":   # the Overview from its top: the three ratings and what they were measured from
 			ui.menus.champion_tab = "gameplan"
 			ui.menus.show_champions("base:champ_veyra")
+		"roster_ratings_all":   # the same with every champion unlocked (the What's new picture)
+			ui.profile["sandbox"] = true
+			ui.profile["settings"]["all_stars"] = true
+			ui.menus.champion_sort = "power"
+			ui.menus.show_roster()
 		"roster_ratings":   # the champion list, the strongest first
 			ui.menus.champion_sort = "power"
 			ui.menus.filters_open = true
 			ui.menus.show_roster()
+		"favourites":   # the champion list with a few favourites on top (src/progression/favourites.gd)
+			ui.profile["favourites"] = ui.db.champions.keys().slice(3, 7)
+			ui.menus.show_roster()
+		"surprise", "surprise_home", "surprise_map":   # "Surprise me": its three cards, and where its button stands
+			ui.saves.delete_run(ui.PROFILE)
+			ui.profile["adventures"]["started"] = 4
+			if scenario == "surprise_map":
+				ui.menus.world_map().open("base:champ_veyra")
+			else:
+				ui.menus.show_menu()
+			if scenario == "surprise":
+				ui.open_surprise()
+				ui.surprise_panel.rng = load("res://src/engine/rng.gd").new(11)
+				ui.surprise_panel.deal()
 		"champion_record":
 			# the Record tab with a few adventures won and lost (run history in memory only)
 			var advs = ui.db.adventures.keys().filter(func(x): return not ui.db.adventures[x].get("hidden", false))
@@ -1908,7 +2026,7 @@ func screenshot_setup(scenario):
 			ui.profile["settings"]["power_preset"] = Main.PowerDials.BALANCED_PRESET
 			Main.PowerDials.set_dial(ui.db, ui.profile["settings"], "base:dial_stars", "strong")
 			ui.menus.show_settings()
-			ui.menus.settings_screen.set_tab("power")
+			ui.menus.settings_screen.open_advanced("power")
 		"studio_champion":   # a bundled champion in the editor: the preview column holds its card, forms and story
 			ui.packs_root = "user://shot_packs"
 			ui.reload_content()
@@ -1991,7 +2109,7 @@ func screenshot_setup(scenario):
 			for n in ["s1", "s2", "s3", "b_blessing"]:
 				ui.progression.unlock_node("base:const_veyra", n)
 			ui.menus.show_constellation("base:champ_veyra")
-		"star_set", "star_set_first", "star_set_run", "star_set_showroom", "star_set_map":   # the spare star sets (src/ui/star_set_picker.gd)
+		"star_set", "star_set_first", "star_set_run", "star_set_showroom", "star_set_map", "star_set_new", "star_set_start":   # the spare star sets (src/ui/star_set_picker.gd)
 			star_set_shot(scenario)
 		"constellation_locked":   # a champion not yet unlocked, a later star picked: the price wraps and the reason shows
 			ui.saves.delete_run(ui.PROFILE)
@@ -2002,11 +2120,11 @@ func screenshot_setup(scenario):
 				ui.progression.add_currency(k, 1234 - ui.progression.currency(k))
 			ui.menus.star_selected["expansion1:champ_annis"] = "s4"
 			ui.menus.show_constellation("expansion1:champ_annis")
-		"map_crown", "boss_phase", "boss_phase_late":
+		"map_crown", "boss_phase", "boss_phase_late", "boss_falls":
 			ui.saves.delete_run(ui.PROFILE)
 			ui.profile["sandbox"] = true
 			ui.start_adventure("base:adv_crown_of_ash", "base:starter_veyra", 42)
-			if scenario in ["boss_phase", "boss_phase_late"]:
+			if scenario in ["boss_phase", "boss_phase_late", "boss_falls"]:
 				# The stop just before the final boss (the road is longer since tools/adventure_length.py).
 				var before = ui.run.adventure()["nodes"].filter(func(n): return n["next"].has("k1") and not n.has("secret"))[0]["id"]
 				ui.run.state["position"] = before
@@ -2016,6 +2134,15 @@ func screenshot_setup(scenario):
 				ui._on_confirm_mulligan()
 				if scenario == "boss_phase":
 					fx_demo_step(30)
+				if scenario == "boss_falls":   # one attack from beating it, with some of its army still standing
+					for p in range(2):
+						for id in ["base:recruit", "base:troll", "base:recruit"] if p == ui.FOE else ["base:recruit", "base:veyra", "base:gorebull"]:
+							ui.game.summon(p, id)
+					ui.game.events.clear()
+					ui.game.priority = ui.ME
+					ui.game.players[ui.ME]["attack_token"] = true
+					ui.fx_seen = ui.game.fx.size()
+					ui._refresh()
 		"support_pick", "revive":
 			ui.saves.delete_run(ui.PROFILE)
 			ui.start_adventure("base:adv_ashen_road", "base:champ_veyra", 42)
@@ -2115,7 +2242,7 @@ func screenshot_setup(scenario):
 			ui.profile["unlock_ladder"] = "on"
 			ui.profile["adventures"]["won"] = 6
 			ui.goals = Main.Goals.new(ui.db, ui.profile, ui.progression)
-			ui.goals.record_event({"giants_felled": 1, "ultimates": 34, "perfect_taps": 61, "night_wins": 5, "rivals_beaten": 1, "cards_fused": 3, "trials_won": 2, "last_stands_won": 1}, ui.local_now())
+			ui.goals.record_event({"giants_felled": 1, "ultimates": 34, "night_wins": 5, "rivals_beaten": 1, "cards_fused": 3, "trials_won": 2, "last_stands_won": 1}, ui.local_now())
 			ui.menus._on_achievement_group("features")
 		"relic_builds":
 			for rid in ["base:relic_whetstone", "base:relic_ember_coal", "base:relic_sturdy_boots"]:
@@ -2568,6 +2695,15 @@ func star_set_shot(scenario):
 	var own = "base:const_veyra"
 	ui.saves.delete_run(ui.PROFILE)
 	ui.profile["constellations"] = {}
+	if scenario in ["star_set_new", "star_set_start"]:   # a champion nobody has lit a star of yet, whose best set isn't the one it starts with
+		var guide = load("res://src/content/star_set_guide.gd")
+		champ = "base:champ_orla"
+		load("res://src/content/champion_ratings.gd").data()["champions"][champ]["start"] = {"set": 2, "won": {"1": 46, "2": 58, "3": 41}}
+		ui.menus.champion_tab = "showroom"
+		ui.menus.show_champions(champ)
+		if scenario == "star_set_start":
+			load("res://src/ui/star_set_picker.gd").open(ui.menus, champ, func(): pass, ui.progression.active_constellation(champ) + "_set%d" % int(guide.start(champ)["set"]))
+		return
 	ui.progression.add_currency("fragments:" + champ, 400)
 	ui.progression.add_currency("star_crystals", 20)
 	for n in ["s1", "s2", "s3", "b_blessing"]:
@@ -2619,6 +2755,33 @@ func intro_shot(scenario):
 			ui.start_adventure("base:adv_undercity", "base:champ_veyra", 4)
 			ui.feature_cards().open({"feature_card": "day_night", "feature_card_battle": "heroics", "feature_card_camp": "ground", "feature_card_monster": "monsters"}[scenario])
 
+# The tour after an update: its first and last page over the home screen, the notice for the pages left, and the Guide's
+# list. The pages of the version to come when there are any, else the last version's.
+func whats_new_shot(scenario):
+	var Tours = Main.Tours
+	ui.saves.delete_run(ui.PROFILE)
+	var next = Tours.tour(Tours.NEXT)["pages"]
+	var pages = next if not next.is_empty() else Tours.tour(Tours.versions(ui.VERSION)[0])["pages"]
+	if scenario == "whats_new_guide":
+		ui.profile["unlock_ladder"] = "old"
+		ui.menus.show_field_guide()
+		return
+	if scenario == "whats_new_notice":
+		var kept = Main.Updater.state_path
+		Main.Updater.state_path = "user://shot_update_state.json"
+		Tours.keep({"from": "0.1", "page": 1, "later": true})
+		ui.profile["tutorial_prompted"] = true
+		ui.whats_new_live = true
+		ui.menus.show_menu()
+		ui.whats_new_live = null
+		Main.Updater.state_path = kept
+		return
+	if scenario == "whats_new_long":   # the longest words tools/whats_new.py lets a page have
+		pages = pages.duplicate(true)
+		pages[0].merge({"title": "Remember champions measured wonders", "try": "SEE THE STRONGEST ONES !!", "text": "Every champion now carries letters and ratings wherever champions are measured, whatever happens elsewhere. Sometimes sentences become somewhat longer than anybody wanted, and everything must still fit in here."}, true)
+	ui.menus.show_menu()
+	ui.whats_new().open(pages, pages.size() - 1 if scenario == "whats_new_last" else 0, "WHAT'S NEW IN THIS VERSION", true)
+
 # Champions who talk (src/ui/battle_talk.gd): banter_allies and banter_foes (two who know each other meet on the table),
 # banter_boss (the boss opens, your champion answers), banter_taunt (your champion has just fallen).
 func _banter_shot(scenario):
@@ -2647,3 +2810,20 @@ func _banter_shot(scenario):
 	g.summon(ui.ME, str(ui.db.champions[pair[0]]["card"]))
 	g.fx.append({"t": "play", "p": ui.ME, "card": str(ui.db.champions[pair[0]]["card"]), "type": "unit"})
 	ui._refresh()
+
+# The quick length of an adventure (src/adventure/short_road.gd): the choice on the world map's panel, in the setup
+# page's footer (quick_setup_prestige: beside the prestige tiers) and under the pictures, and a quick road's map.
+func _quick_length(scenario):
+	ui.saves.delete_run(ui.PROFILE)
+	ui.profile["quick_length"] = true
+	ui.profile["adventures"]["won"] = 30
+	ui.profile["prestige"] = {"base:champ_veyra": {"tier": 4, "lit": []}} if scenario == "quick_setup_prestige" else {}
+	match scenario:
+		"quick_panel":
+			ui.menus.world_map().open("base:champ_veyra")
+			ui.menus.world_map().open_place("crimson_reach")
+		"quick_map":
+			ui.start_adventure("base:adv_crown_of_ash" if ui.progression.why_adventure_locked("base:adv_crown_of_ash") == "" else "base:adv_ashen_road",
+				"base:champ_veyra", 42, "", [], 0, true)
+		_:
+			ui.menus.adventure_setup().open("base:adv_ashen_road", "", "base:champ_veyra", "", [], "champions", "adventure" if scenario == "quick_pictures" else "relics")

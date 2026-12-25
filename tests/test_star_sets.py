@@ -100,3 +100,16 @@ def test_stars_wait_for_cards_the_set_brings():
                     if m["type"] in ("event_card_subtype", "event_unit_subtype") and m["subtype"] not in kinds and "enem" not in a["trigger"]:
                         bad.append((p["id"], m["subtype"]))
     assert not bad, bad
+
+
+def test_every_set_says_how_it_plays():
+    """assets/star_sets/how_they_play.json: one plain, short sentence for each of a champion's three sets, no two alike."""
+    with open(os.path.join(ROOT, "assets", "star_sets", "how_they_play.json"), encoding="utf-8") as f:
+        lines = json.load(f)["champions"]
+    champs = star_sets.sr._load("champions")
+    assert sorted(lines) == sorted(champs), "write the three lines of: %s" % sorted(set(lines) ^ set(champs))
+    said = [(c, t) for c, own in lines.items() for t in own]
+    bad = [(c, t) for c, t in said if len(t) > 70 or not re.match(r"[A-Z].*\.$", t) or "\u2014" in t]
+    bad += [(c, own) for c, own in lines.items() if len(own) != 3]
+    assert not bad, bad
+    assert len({t for _, t in said}) == len(said), "every set plays in its own way"

@@ -96,6 +96,7 @@ const BattleSounds = preload("res://src/ui/battle_sounds.gd")
 const PressFeel = preload("res://src/ui/press_feel.gd")
 const SoundMap = preload("res://src/ui/sound_map.gd")
 const GirlfriendMode = preload("res://src/progression/girlfriend_mode.gd")
+const Surprise = preload("res://src/progression/surprise.gd")
 const EnemyIntent = preload("res://src/ui/enemy_intent.gd")
 const Puzzles = preload("res://src/content/puzzles.gd")
 const Cheerleader = preload("res://src/ui/cheerleader.gd")
@@ -131,12 +132,13 @@ const UpdateService = preload("res://src/update/update_service.gd")
 const PrestigeBadge = preload("res://src/ui/prestige_badge.gd")
 const Seasons = preload("res://src/adventure/seasons.gd")
 const RunCode = preload("res://src/adventure/run_code.gd")
+const ShortRoad = preload("res://src/adventure/short_road.gd")
 const EncroachingDark = preload("res://src/progression/encroaching_dark.gd")
 const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
 var PROFILE = "default"      # "sandbox" while the sandbox profile is in use
-const VERSION = "3.1"
+const VERSION = "3.2"
 var step_delay = 0.4
 var ME = 0     # the side this screen shows at the bottom (swaps in hotseat sandbox battles)
 var FOE = 1
@@ -223,6 +225,7 @@ var backgrounds = null    # Backgrounds: which picture suits each screen, advent
 var _backdrop_queued = false
 var log_seen = 0         # battle log lines already turned into sounds
 var over_sounded = false
+var fall_until = 0       # msec: until then a beaten final boss is still coming down (drama/boss_fall.gd) and its music plays on
 var tutorial = null      # Tutorial in progress (set by start_config when the battle is a lesson)
 var page_tour = null     # PageTour (src/ui/page_tour.gd): a menu page's tour; page_tours() makes it
 var intro = {}           # {names, decks}: a "vs" splash shown once when a local battle starts
@@ -447,7 +450,7 @@ func _start_updater():
 	# keep the saved picture thumbnails within their disk budget (CardWidget.trim_thumbs), away from the main thread
 	var thumb_mb = CardWidget.PHONE_THUMB_MB if TouchInput.is_phone() else CardWidget.PC_THUMB_MB
 	WorkerThreadPool.add_task(func(): CardWidget.trim_thumbs(thumb_mb))
-	var started = false
+	var started = not Tours.updated(before, VERSION).is_empty()   # what's new since then: the home screen shows it (whats_new.gd)
 	if _auto_music_download(MusicPack.status(), MusicPack.auto_update(), before, VERSION) and start_music_download():
 		started = true
 	# PC card art: pictures already there (an older version's zip, or an update that brought new ones) are brought
@@ -455,7 +458,7 @@ func _start_updater():
 	if PcArt.split() and PcArt.status() in ["unchecked", "outdated"] and start_art_download():
 		started = true
 	if started and screen == "menu":
-		show_menu()   # the notice column shows the download's progress
+		show_menu()   # the notice column shows the download's progress, the What's new tour opens
 
 # PC (2026-12-08): the music and sounds pack is fetched without asking when an update made the installed one
 # outdated, or when the player comes from an older version, which had all the audio inside (the first version with
@@ -538,7 +541,8 @@ func show_menu():
 # ---------- adventure flow ----------
 # `who` is a champion id (normal play) or a deck id (tests and sandbox).
 # `second`: a partner champion (duo, src/adventure/run_extras.gd); `curses`: curse ids picked for this run.
-func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [], prestige = 0):
+# `short`: at its quick length (src/adventure/short_road.gd), where no Ascent level counts.
+func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [], prestige = 0, short = false):
 	if seed_value < 0:
 		seed_value = int(Time.get_unix_time_from_system()) & 0x7fffffff
 	if run_in_progress_stop():
@@ -569,7 +573,10 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 	run.set_girlfriend(girlfriend_on())
 	run.set_power_dials(power_dials())   # run-level power dial levers follow the settings
 	if db.champions.has(who):
-		var extras = _run_extras(second, curses, true)
+		short = short and ShortRoad.fits(db.adventures[adventure_id])
+		var extras = _run_extras(second, curses, not short)
+		if short:
+			extras["short"] = true
 		if int(prestige) > 0:
 			extras["prestige"] = int(prestige)   # prestige adventure tier (src/progression/prestige.gd)
 		run.start(adventure_id, who, seed_value, pet_bonus(progression.start_bonuses(who), who), progression.equipped_relics(who), "", extras)
@@ -588,6 +595,7 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 	run.set_living_ground(ground_on() if pending_code.is_empty() else bool(pending_code.get("living_ground", false)))   # lanes that burn, freeze or flood (src/adventure/living_ground.gd)
 	run.set_missions(missions_on() if pending_code.is_empty() else bool(pending_code.get("missions", false)))   # battles with a mission (src/adventure/missions.gd)
 	run.set_wild_monsters(monsters_on() if pending_code.is_empty() else bool(pending_code.get("wild_monsters", false)))   # a monster that attacks both sides (src/adventure/monsters.gd)
+	run.set_spotlight(spotlight_on(), bool(SettingsModel.value(profile.get("settings", {}), "heroics")) if profile != null else true)   # one of these per battle (src/adventure/spotlight.gd)
 	run.set_gilded(gilded_on() and pending_code.is_empty())   # gilded cards and golden foes (src/adventure/gilded.gd)
 	run.set_giants(giants_on() if pending_code.is_empty() else bool(pending_code.get("giants", false)))   # giant bosses (src/adventure/giants.gd)
 	run.set_day_night(night_on() if pending_code.is_empty() else bool(pending_code.get("day_night", false)))   # day and night (src/adventure/day_night.gd), once grudge foes and giants stand
@@ -623,6 +631,37 @@ func open_run_code(text = ""):
 	if run_code_panel == null:
 		run_code_panel = load("res://src/ui/run_code_panel.gd").new(self)
 	run_code_panel.open(text)
+
+# "Surprise me" (src/progression/surprise.gd): the panel with its three cards, and the run they start.
+var surprise_panel = null
+
+func open_surprise():
+	if surprise_panel == null:
+		surprise_panel = load("res://src/ui/surprise_panel.gd").new(self)
+	surprise_panel.open()
+
+# Sets out on a pick {champion, set, adventure} with the bonus for playing it. The star set counts for this run only.
+func start_surprise(pick) -> bool:
+	if run_in_progress_stop():
+		return false
+	var champ = pick["champion"]
+	var leg = menus.adventure_setup().leg_for_adventure(champ, pick["adventure"])
+	var chosen = profile["active_constellation"].duplicate()
+	var before = run
+	progression.set_active_constellation(champ, pick["set"])
+	if leg >= 0:
+		start_journey(champ, leg)
+	else:
+		start_adventure(pick["adventure"], champ)
+	profile["active_constellation"] = chosen
+	if run == null or run == before:   # (the message says why)
+		return false
+	profile["last_champion"] = champ
+	Surprise.mark(run.state, Surprise.pay(progression.economy()))
+	saves.save(PROFILE, profile)
+	save_run()
+	show_run()
+	return true
 
 # The code of the run that just started, kept on the run (the run panel and the end page show it).
 func _stamp_run_code():
@@ -685,12 +724,12 @@ func start_from_code(text) -> bool:
 	if info["kind"] == "mode":
 		start_mode(info["id"], info["champion"], info["seed"], info["second"], info["curses"])
 	else:
-		start_adventure(info["id"], info["champion"], info["seed"], info["second"], info["curses"], info["prestige"])
+		start_adventure(info["id"], info["champion"], info["seed"], info["second"], info["curses"], info["prestige"], info["short"])
 	pending_code = {}
 	return run != null and run.state.get("from_code", "") == info["code"]
 
 # Starts a champion journey leg (src/progression/journeys.gd): its adventure, marked so a win completes the leg.
-func start_journey(champ_id, index, seed_value = -1, second = "", curses = [], prestige = 0):
+func start_journey(champ_id, index, seed_value = -1, second = "", curses = [], prestige = 0, short = false):
 	var leg = Journeys.new(db, progression).leg(champ_id, index)
 	if saves.load_run(PROFILE) != null:
 		start_adventure(leg.get("adventure", ""), champ_id, seed_value)   # says to finish the current one first
@@ -699,7 +738,7 @@ func start_journey(champ_id, index, seed_value = -1, second = "", curses = [], p
 		message = leg.get("why", "No such journey leg.")
 		menus.show_champions(champ_id)
 		return
-	start_adventure(leg["adventure"], champ_id, seed_value, second, curses, prestige)
+	start_adventure(leg["adventure"], champ_id, seed_value, second, curses, prestige, short)
 	if run != null and run.state.get("adventure", "") == leg["adventure"] and not run.state.has("journey"):
 		run.state["journey"] = {"champion": champ_id, "leg": index}
 		run.state["notice"] = "%s: %s" % [leg["name"], leg["intro"]]
@@ -794,6 +833,7 @@ func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):
 	run.set_living_ground(ground_on() if pending_code.is_empty() else bool(pending_code.get("living_ground", false)))   # lanes that burn, freeze or flood (src/adventure/living_ground.gd)
 	run.set_missions(missions_on() if pending_code.is_empty() else bool(pending_code.get("missions", false)))   # battles with a mission (src/adventure/missions.gd)
 	run.set_wild_monsters(monsters_on() if pending_code.is_empty() else bool(pending_code.get("wild_monsters", false)))   # a monster that attacks both sides (src/adventure/monsters.gd)
+	run.set_spotlight(spotlight_on(), bool(SettingsModel.value(profile.get("settings", {}), "heroics")) if profile != null else true)   # one of these per battle (src/adventure/spotlight.gd)
 	run.set_gilded(gilded_on() and pending_code.is_empty())   # gilded cards and golden foes (src/adventure/gilded.gd)
 	run.set_giants(giants_on() if pending_code.is_empty() else bool(pending_code.get("giants", false)))   # giant bosses (src/adventure/giants.gd)
 	run.set_day_night(night_on() if pending_code.is_empty() else bool(pending_code.get("day_night", false)))   # day and night (src/adventure/day_night.gd), once grudge foes and giants stand
@@ -999,11 +1039,11 @@ func start_run_battle():
 		run.state["combat"]["bonds"] = bonds_on() and run.state["combat"].get("history", []).is_empty()
 	if not run.state["combat"].has("heroics"):   # Ultimates and chains (src/engine/heroics.gd), frozen the same way
 		run.state["combat"]["heroics"] = heroics_on() and not run.state.has("guided") and run.state["combat"].get("history", []).is_empty()
+	if not run.state["combat"].has("plans"):   # a boss's plans (src/engine/enemy_plans.gd), frozen the same way
+		run.state["combat"]["plans"] = plans_on() and not run.state.has("guided") and run.state["combat"].get("history", []).is_empty()
 	if not run.state["combat"].has("last_stand"):   # a last stand (src/engine/last_stand.gd), once a run, frozen the same way
 		run.state["combat"]["last_stand"] = last_stand_on() and run.can_last_stand() and run.state["combat"].get("history", []).is_empty()
-	if not run.state["combat"].has("timing"):   # perfect timing (src/engine/timing.gd), frozen the same way
-		run.state["combat"]["timing"] = timing_on() and not run.state.has("guided") and run.state["combat"].get("history", []).is_empty()
-	for id in ["heroics", "timing"]:   # opened during a first run (src/progression/intro_features.gd): they stay
+	for id in ["heroics", "plans"]:   # opened during a first run (src/progression/intro_features.gd): they stay
 		if run.state["combat"][id]:
 			IntroFeatures.keep_open(profile, progression.intro_wins(), id)
 	# Rules version (Combat.RULES): a battle saved part-way before versioning was played under rules 1.
@@ -1432,6 +1472,15 @@ func feature_cards():
 		_feature_cards = load("res://src/ui/feature_cards.gd").new(self)
 	return _feature_cards
 
+# The picture tour after an update (src/ui/whats_new.gd).
+const Tours = preload("res://src/update/tours.gd")
+var whats_new_live = null
+var _whats_new = null
+func whats_new():
+	if _whats_new == null:
+		_whats_new = load("res://src/ui/whats_new.gd").new(self)
+	return _whats_new
+
 func feature_look(page):
 	if profile != null and (owns_window() if feature_cards_live == null else bool(feature_cards_live)) and bool(SettingsModel.value(profile.get("settings", {}), "feature_cards")):
 		if is_inside_tree():
@@ -1487,6 +1536,12 @@ func night_on() -> bool:
 	if not (owns_window() if night_live == null else bool(night_live)):
 		return false
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "day_night")) and feature_open("day_night")
+
+# One extra per battle (src/adventure/spotlight.gd): every new run of the real game (or of a test/tool that sets
+# spotlight_live).
+var spotlight_live = null
+func spotlight_on() -> bool:
+	return owns_window() if spotlight_live == null else bool(spotlight_live)
 
 # Wild monsters (src/adventure/monsters.gd, setting "wild_monsters"): the same rule, for new runs.
 var monsters_live = null
@@ -1591,6 +1646,13 @@ func heroics_on() -> bool:
 		return false
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "heroics")) and feature_open("heroics")
 
+# A boss's plans (setting "enemy_plans", src/adventure/plans.gd): the same rule, frozen per battle.
+var plans_live = null
+func plans_on() -> bool:
+	if not (owns_window() if plans_live == null else bool(plans_live)):
+		return false
+	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "enemy_plans")) and feature_open("plans")
+
 # The last stand (setting "last_stand", src/engine/last_stand.gd): once a run, the blow that would beat you gives you
 # one final round instead. Like Ultimates, on in the real game or for a test or tool that sets last_stand_live, and
 # frozen per battle.
@@ -1599,34 +1661,6 @@ func last_stand_on() -> bool:
 	if not (owns_window() if last_stand_live == null else bool(last_stand_live)):
 		return false
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "last_stand"))
-
-# Perfect timing (setting "perfect_timing", src/engine/timing.gd): the same, frozen per battle. It needs a fight you can
-# watch, so it stays off with battle effects off or an instant enemy.
-var timing_live = null
-func timing_on() -> bool:
-	if not (owns_window() if timing_live == null else bool(timing_live)) or profile == null:
-		return false
-	return str(SettingsModel.value(profile.get("settings", {}), "perfect_timing")) != "off" and feature_open("timing") and effects_level() != "off" and playback_delay() > 0.0
-
-# The rings over the fight that is starting (src/ui/timing_ui.gd), null while there are none.
-var timing_rings = null
-var timing_seen = {}   # the pairs whose blows the rings already showed: the next redraw leaves them out
-
-# When `action` starts a fight whose blows can be timed: the rings close first, then `then` gets the action with the
-# taps' results, to apply. False when it should be applied as it is.
-func timed_fight(action, then: Callable) -> bool:
-	if timing_rings != null or not can_time_fight() or not game.starts_fight(action):
-		return false
-	var r = load("res://src/ui/timing_ui.gd").new()
-	if not r.setup(self, action, then):
-		r.free()
-		return false
-	timing_rings = r
-	add_child(r)
-	return true
-
-func can_time_fight() -> bool:
-	return game != null and game.players[ME].has("timing") and _paced() and not watching and tutorial == null and timing_on()
 
 # Monster bounties (src/progression/bounties.gd, setting "monster_bounties"): the board and the tracks in new runs.
 var bounties_live = null
@@ -2191,6 +2225,7 @@ var ai_token = 0
 var fx_end_ms = 0
 var fx_core_end_ms = 0   # when the move's main action ends (without its after-touches, BattleFx.TAIL_ANIMS)
 const READ_BEAT = 0.35     # seconds after the animations before the enemy moves again (shorter at a higher battle speed)
+const SmallMoments = preload("res://src/ui/small_moments.gd")   # after a move of small things only: its own shorter BEAT
 const FX_WAIT_MAX = 6.0    # never wait longer than this for one move's animations
 
 # Seconds until this move's animations have played out (0 outside the scene tree, so tests never wait).
@@ -2225,7 +2260,7 @@ func enemy_wait() -> float:
 	if left <= 0.0:
 		return playback_delay()
 	var core = min(left, max(0.0, (fx_core_end_ms + BattleFx.lost_ms - Time.get_ticks_msec()) / 1000.0))
-	return max(playback_delay(), core + READ_BEAT / battle_speed())
+	return max(playback_delay(), core + (READ_BEAT if SmallMoments.big(last_fx_plan) else SmallMoments.BEAT) / battle_speed())
 
 func _paced():
 	return is_inside_tree() and ai_enabled and not skip_pending and ENEMY_PACES.get(profile.get("settings", {}).get("enemy_pace", "normal"), 0.6) > 0.0
@@ -2249,13 +2284,6 @@ func _ai_step(token):
 		return
 	var action = ai.choose(game, FOE)
 	_ai_acted = token
-	if timed_fight(action, _ai_apply):
-		ai_busy = true   # the enemy's pass starts the fight: your taps first (Skip still works)
-		return
-	_ai_apply(action)
-
-func _ai_apply(action):
-	ai_busy = false
 	if not _apply_with_sound(action):
 		message = "AI produced an illegal action: " + str(action)
 	elif not game.log_lines.is_empty():
@@ -2323,7 +2351,6 @@ func _advance():
 	var paced = _paced()
 	var ai_due = false      # the enemy moves next: its timer starts once this move's animations are planned (_refresh)
 	var block_due = false   # the same for the pause after the enemy blocks
-	var fight_due = false   # and for the rings of a fight that Auto pass starts (timing_ui.gd)
 	var answer_due = false  # and for the look at an enemy spell you can't answer (answer_window.gd)
 	# The AI acts until it is your move; with Auto pass on, moves where you can do nothing are passed for you.
 	while guard < 120:
@@ -2352,11 +2379,7 @@ func _advance():
 				answer_pause_step = game.history.size()
 				answer_due = true
 				break
-			var pass_move = {"type": "pass", "player": ME}
-			if can_time_fight() and game.starts_fight(pass_move):
-				fight_due = true
-				break
-			if not game.apply(pass_move):
+			if not game.apply({"type": "pass", "player": ME}):
 				break
 			continue
 		break
@@ -2393,8 +2416,6 @@ func _advance():
 		_ai_early_pass(ai_token)
 	if block_due:
 		get_tree().create_timer(max(BLOCK_PAUSE / battle_speed(), fx_left())).timeout.connect(_after_block_pause.bind(game, block_pause_step))
-	if fight_due:
-		get_tree().create_timer(max(0.1, fx_left())).timeout.connect(_auto_fight.bind(game, game.history.size()))
 	if answer_due:
 		get_tree().create_timer(max(AnswerWindow.ANSWER_PAUSE / battle_speed(), fx_left() + READ_BEAT / battle_speed())).timeout.connect(_after_block_pause.bind(game, answer_pause_step))
 	if won_run_battle:
@@ -2434,18 +2455,6 @@ func answer_pause_due():
 		return false
 	return AnswerWindow.state(game, ME).get("kind", "") == "spell"
 
-# Auto pass starts the fight, with your taps when its blows have rings.
-func _auto_fight(for_game, at_step):
-	if not is_same(game, for_game) or screen != "combat" or game.history.size() != at_step or timing_rings != null:
-		return
-	var pass_move = {"type": "pass", "player": ME}
-	if not timed_fight(pass_move, _auto_fight_apply):
-		_auto_fight_apply(pass_move)
-
-func _auto_fight_apply(action):
-	game.apply(action)
-	_advance()
-
 func _after_block_pause(for_game, step):
 	if not is_same(game, for_game) or screen != "combat" or game.history.size() != step:
 		return   # you moved yourself, skipped, or left the battle meanwhile
@@ -2460,7 +2469,8 @@ func auto_continue_on():
 	return SettingsModel.value(profile.get("settings", {}), "auto_continue")
 
 func auto_continue_delay():
-	var fx = min(BattleFx.duration(last_fx_plan), 3.0) if not last_fx_plan.is_empty() and effects_level() != "off" else 0.0
+	var most = 3.0 if BattleFx.BossFall.in_plan(last_fx_plan) == null else 9.0   # (a final boss's fall is watched to its end)
+	var fx = min(BattleFx.duration(last_fx_plan), most) if not last_fx_plan.is_empty() and effects_level() != "off" else 0.0
 	return fx + WIN_PAUSE / battle_speed()
 
 func _queue_auto_continue():
@@ -2579,7 +2589,7 @@ func can_skip():
 		return false
 	if watching:
 		return not replay_queue.is_empty()
-	return timing_rings != null or ai_busy or (_ai_must_act() and game.phase != "over")
+	return ai_busy or (_ai_must_act() and game.phase != "over")
 
 func skip():
 	if not can_skip():
@@ -2597,9 +2607,6 @@ func skip():
 	ai_busy = false
 	ai_token += 1
 	skip_pending = true
-	if timing_rings != null:
-		timing_rings.finish()   # the fight goes on with the taps so far, then the rest is skipped as well
-		return
 	_advance()
 
 # ---------- match history ----------
@@ -3018,11 +3025,7 @@ func _play_held_move(serial = -1):
 func _do(action, held = false):
 	if watching:
 		return
-	if timing_rings != null:
-		return   # the fight is on
 	if not held and _hold_move(action):
-		return
-	if not action.has("timing") and timed_fight(action, func(a): _do(a, true)):
 		return
 	if surge_off and action.get("type", "") == "play" and int(action.get("player", -1)) == ME:
 		action = action.duplicate()
@@ -3206,6 +3209,8 @@ func _music_moment() -> Dictionary:
 	if screen == "combat" and game != null:
 		if game.phase == "over" or instant_replay != null:   # (the victory plays on through a replay)
 			var slot = "victory" if game.winner == ME or instant_replay != null else "defeat"
+			if slot == "victory" and instant_replay == null and Time.get_ticks_msec() < fall_until and music != null and music.current_key == "battle:%d" % battle_serial:
+				return {"key": music.current_key, "ctx": {"slot": "boss", "adventure": adv}, "wait": false}   # the final boss is still coming down
 			return {"key": "%s:%d" % [slot, battle_serial], "ctx": {"slot": slot, "adventure": adv}, "wait": false}
 		var ctx = {"slot": "battle", "adventure": adv}
 		if run != null and run.state.get("status", "") == "combat":
@@ -3467,6 +3472,7 @@ var ult_widgets = [null, null]   # the Ultimate buttons (src/ui/ultimate_ui.gd)
 var run_road = null               # the road on the run bar (RunBar): notices slide in over it
 var battle_bar = null             # the row of buttons and chips over the table
 var hero_widgets = [null, null]   # both heroes' paintings (hero_panel.gd)
+var plan_widget = null             # the strip of a boss's plan (src/ui/plan_ui.gd), null while none is coming
 var mission_widget = null          # the mission's strip (src/ui/mission_ui.gd), null in a battle without one
 var guard_widgets = [null, null]   # a boss's guard bar (src/ui/guard_ui.gd)
 var monster_widget = null   # a wild monster's plate (src/ui/monster_ui.gd)
@@ -3705,10 +3711,14 @@ const PC_TABLE = {"enemy_hand": 30, "back": 141, "lane": 147, "gap": 6, "sep": 4
 # the redraw 1-2 ms)
 const PHONE_TABLE = {"enemy_hand": 18, "back": 106, "lane": 104, "gap": 3, "sep": 0,
 		"board_card": Vector2(126, 92), "lane_card": Vector2(156, 96)}
-# Sideways phone board (UI pass 9): while no fight is on, the two lanes fold to this height and the hand strip below
-# gets what they give up, so the resting hand shows its cards instead of a strip of names (battle_screen._fold_lanes)
-const PHONE_FOLDED_LANE = 52
+# The phone boards give their height to what is on them (phone_table.gd): with no fight on the empty lanes fold and the
+# hand and back rows grow, in a fight an empty back row folds for the lanes.
+const PhoneTable = preload("res://src/ui/phone_table.gd")
 var lanes_folded = false
+var BANDS = {}        # each band's height: foe_back, foe_lane, my_lane, my_back (main._table_dims)
+var hand_scale = 1.0  # how much the phone's resting hand cards have grown
+var hand_strip = 62.0   # the sideways phone's hand strip now
+var left_extra = 0.0   # how much wider than LEFT_W (and TOOLS_W) what stands left of the battle's table is now
 const PHONE_RING = 112.0     # the phone board's round button (132 on the PC table)
 const PHONE_PROMPT_H = 58    # ...and three prompt lines under it instead of four
 
@@ -4053,9 +4063,6 @@ func lane_card_size(n):
 func _fill_lane(row, side, pairs):
 	return _board_part()._fill_lane(row, side, pairs)
 
-func pick_challenger(attacker_uid):
-	return _board_part().pick_challenger(attacker_uid)
-
 func _card_widget(parent, info, mark, card_size, compact, callback, detail):
 	return _board_part()._card_widget(parent, info, mark, card_size, compact, callback, detail)
 
@@ -4205,8 +4212,6 @@ var _peek_serial = 0
 # How much taller the top and bottom margins are than the Automatic edge space gives (Settings > Display "Screen
 # edge space" Medium or Large, or a phone's own safe area): the battle page takes it out of the hand strip.
 const HAND_STRIP_MIN = 40
-const UPRIGHT_FOLD_HAND = 1.3   # upright: the hand card grows this much while the lanes are folded
-const UPRIGHT_FOLD_BACK = 36.0   # ...and each back row grows by at most this
 const PHONE_HAND_CARD = Vector2(120, 168)       # the phone board's hand (on the 600 canvas: 160x224 on the PC scale)
 const PHONE_MULLIGAN_CARD = Vector2(140, 196)
 const PHONE_HAND_STRIP = 62

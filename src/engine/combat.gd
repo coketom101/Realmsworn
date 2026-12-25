@@ -13,6 +13,7 @@ const Battlefield = preload("res://src/engine/battlefield.gd")
 const Monster = preload("res://src/engine/monster.gd")
 const BattleTale = preload("res://src/engine/battle_tale.gd")
 const Mission = preload("res://src/engine/mission.gd")
+const EnemyPlans = preload("res://src/engine/enemy_plans.gd")
 const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
 const PowerDials = preload("res://src/engine/power_dials.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
@@ -112,7 +113,7 @@ var field = {}   # a living battlefield: lanes that burn, freeze or flood (src/e
 var mission = {}   # a battle with a mission (src/engine/mission.gd, config "mission"); {} = none
 var monster = {}   # a wild monster that attacks both sides (src/engine/monster.gd); {} = none
 var regalia = -1   # the Regalia (Aurenne): the player holding the crown, -1 while nobody has claimed it this battle
-var _timed = {}   # the pair striking now had a well-timed tap (timing.gd); only set inside _resolve_combat
+var _timed = {}   # the pair striking now had a well-timed tap, in battles from before 25 Dec 2026 (timing.gd); only set inside _resolve_combat
 var _round_starting = false   # true while Round Start runs (a Volley then does not start a free attack)
 
 func _init(card_db, seed_value = 1):
@@ -198,6 +199,7 @@ func setup(config):
 			players[-1]["purse"] = max(0, int(s["purse"]))
 		Giant.setup(players[-1], s)
 		Timing.setup(players[-1], s)
+		EnemyPlans.setup(players[-1], s)
 	sandbox = config.get("sandbox", false)
 	round_limit = max(0, int(config.get("round_limit", 0)))
 	flee_round = max(0, int(config.get("flee_round", 0)))
@@ -597,7 +599,7 @@ func spell_bonus(p) -> int:
 	return n
 
 # Formidable units strike with their Health instead of their Power.
-# In a fight on living ground the lane changes it (battlefield.gd), then a well-timed tap (timing.gd).
+# In a fight on living ground the lane changes it (battlefield.gd), then a well-timed tap of an old battle (timing.gd).
 func strike_power(u):
 	var n = base_strike(u) if field.is_empty() else Battlefield.strike(base_strike(u), ground_of(u))
 	return Timing.power(self, _timed, n) if not _timed.is_empty() and _timed["uid"] == u["uid"] else n
@@ -1181,6 +1183,7 @@ func _note_play(p, id, uid = -1):
 		_add_din(p, din_of(id))
 	_recap_play(p, id)
 	SmallLands.note_play(self, p, id)
+	EnemyPlans.card_played(self, p)
 	var info = {"event_card": id, "event_unit": uid}
 	_broadcast(p, "card_played", info)
 	_broadcast(1 - p, "enemy_plays", info.duplicate())
@@ -1351,6 +1354,7 @@ func _attack(p, list):
 		SmallLands.nexus_joins(self, p)
 	for i in range(used.size()):
 		var uid = used[i]
+		EnemyPlans.fights(self, uid)
 		_queue_unit(find_unit(uid), "on_attack", {})
 		_broadcast(p, "ally_attacks", {"event_unit": uid})
 		_broadcast(1 - p, "enemy_attacks", {"event_unit": uid})
@@ -1402,6 +1406,7 @@ func _block(p, blocks):
 			var blocked = find_unit(a["attacker"])
 			_log("P%d: %s blocks %s" % [p, card(blocker["card"])["name"], card(blocked["card"])["name"]])
 			_count(p, "blocks", 1)
+			EnemyPlans.fights(self, blocker["uid"])
 			_queue_unit(blocker, "on_block", {"event_unit": blocked["uid"]})
 			_broadcast(p, "ally_blocks", {"event_unit": blocker["uid"]})
 	if plan.is_empty():
@@ -1411,11 +1416,6 @@ func _block(p, blocks):
 	# Rules 3: declaring blocks is the defender's pass, so the fight starts when the attacker passes too.
 	passes = 1 if rules_at_least(3) else 0
 	return true
-
-# Whether this move is the pass that starts the fight in the lanes (it may carry "timing", src/engine/timing.gd).
-func starts_fight(action) -> bool:
-	return action.get("type", "") == "pass" and phase == "combat_response" and choices.is_empty() and stack.is_empty() \
-		and int(action.get("player", -1)) == priority and (passes >= 1 or not rules_at_least(3)) and _fight_left()
 
 func _pass(p, timing = []):
 	if p != priority or phase == "mulligan":
@@ -1483,7 +1483,6 @@ func _resolve_combat(timing = []):
 			continue
 		_antidote_pair(att, find_unit(a["blocker"]))   # Antidote (The Forgotten One) before any strike
 		if not timing.is_empty():
-			fx.append({"t": "blow", "i": pair})   # which strikes belong to which tap (timing_ui.gd shows them one by one)
 			_timed = Timing.of_pair(self, timing, pair, att)
 		var quick = has_kw(att, "quick_attack") or challenger_first(att, a)
 		var twice = has_kw(att, "double_attack")
@@ -1503,8 +1502,6 @@ func _resolve_combat(timing = []):
 			if blk != null:
 				_strike(blk, att, back)
 		_timed = {}
-		if not timing.is_empty():
-			fx.append({"t": "blow_end", "nexus": [players[0]["nexus"], players[1]["nexus"]]})   # with Overwhelm's spill and Impact
 		if not field.is_empty():
 			Battlefield.fought(self, a)
 		_check_deaths()
@@ -2918,6 +2915,8 @@ func damage_nexus(p, amount, noncombat = true, by = -1):
 	if by == 1 - p and amount > 0 and Monster.hunting(self, by):
 		var took = Monster.take(self, by, amount)
 		return took + (damage_nexus(p, amount - took, noncombat) if amount > took else 0)
+	if players[p].has("plans"):   # a boss whose plan was stopped is Vulnerable (enemy_plans.gd)
+		amount = EnemyPlans.raised(self, p, amount)
 	# Keyword rule nexus.tough (standing-rule powers): every hit on this Nexus is that much smaller.
 	var guard = int(players[p].get("kw_rules", NO_RULES)["allies"].get("nexus.tough", 0))
 	if guard > 0 and amount > 0:
@@ -2965,6 +2964,7 @@ func damage_nexus(p, amount, noncombat = true, by = -1):
 		players[p]["biggest_hit"] = max(int(players[p].get("biggest_hit", 0)), dealt)
 		if tale != null:
 			tale.hit(self, p, dealt)
+		EnemyPlans.nexus_hit(self, p, dealt)
 		# Spite: each hit is an event for the side that took it (counters nexus_hits, nexus_hits_round).
 		_count(p, "nexus_hits", 1)
 		_count(p, "nexus_hits_round", 1)
@@ -3378,6 +3378,7 @@ func _check_deaths():
 					"event_equip": u["equip"]}
 				if not mission.is_empty():
 					Mission.unit_died(self, p)
+				EnemyPlans.unit_died(self, p, u["uid"])
 				_count(p, "allies_died", 1)
 				_count(1 - p, "enemies_died", 1)
 				_broadcast(p, "ally_dies", dead_info)
@@ -3615,6 +3616,7 @@ func fail(message):
 func _settle():
 	_check_deaths()
 	_resolve_events()
+	EnemyPlans.look(self)
 	_check_evolve()
 	for p in range(2):
 		for u in players[p]["board"]:
@@ -4346,6 +4348,7 @@ func _start_round():
 		turn_season(1)
 	if not monster.is_empty():
 		Monster.round_start(self)
+	EnemyPlans.land(self)
 	_check_deaths()
 	_call_treasure()
 	for p in [attacker, 1 - attacker]:
@@ -4363,8 +4366,10 @@ func _start_round():
 		for l in players[p]["landmarks"].duplicate():
 			advance_countdown(l, 1)
 			_resolve_events()
+	EnemyPlans.announce(self)
 
 func _end_round():
+	EnemyPlans.round_end(self)
 	_store_legacy()
 	_settle_gambits()
 	for p in range(2):

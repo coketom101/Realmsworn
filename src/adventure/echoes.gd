@@ -50,9 +50,9 @@ const RARITY_RANK = {"common": 0, "rare": 1, "epic": 2, "legendary": 3}
 const COLOR = Color("#74e6f0")   # the Echo's pale cyan on the map, the stop preview and the end page
 
 # ---------- after a won run ----------
-# The Echo of the run that just ended ({} for a lost one, a guided run, a hunt, or a deck too small to remember).
+# The Echo of the run that just ended ({} for a lost one, a guided or quick run, a hunt, or a deck too small to remember).
 static func record(profile, db, run_state, adv, now = 0) -> Dictionary:
-	if str(run_state.get("status", "")) != "won" or run_state.has("guided") or adv.has("hunt") \
+	if str(run_state.get("status", "")) != "won" or run_state.has("guided") or run_state.has("short") or adv.has("hunt") \
 			or int(run_state.get("stats", {}).get("wins", 0)) < MIN_WINS:
 		return {}
 	return _keep(profile, make(db, {"champion": run_state.get("champion_id", ""), "deck": run_state.get("deck", []), "relics": run_state.get("relics", []),

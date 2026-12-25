@@ -68,3 +68,23 @@ def test_counters_a_star_reads_are_raised_somewhere():
                 engine += fh.read()
     dead = {c: pid for c, pid in read.items() if c not in written and '"%s"' % c not in engine}
     assert not dead, dead
+
+
+def test_the_weakest_champions_lifts_only_add():
+    from star_dynamic.lifts import LIFTS
+    lifted = star_rewrite.designs()
+    kept = star_dynamic.lift
+    star_dynamic.lift = lambda designs: None
+    try:
+        plain = star_rewrite.designs()
+    finally:
+        star_dynamic.lift = kept
+    for cid, stars in LIFTS.items():
+        for n in range(1, 7):
+            was, now = plain[cid].stars[n], lifted[cid].stars[n]
+            if n not in stars:
+                assert now.text == was.text and now.abilities == was.abilities, (cid, n)
+                continue
+            assert now.text == was.text + " " + stars[n].text, (cid, n)
+            assert now.abilities[:len(was.abilities)] == was.abilities, (cid, n)
+            assert len(now.abilities) > len(was.abilities), (cid, n)

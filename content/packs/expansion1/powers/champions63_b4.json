@@ -511,7 +511,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_vosk",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Coolant Flask, or your Coolant Flask in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Coolant Flask, or your Coolant Flask in hand costs 2 less. Every 3rd Overclock, a spare engine catches: summon a Spark Jockey.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -529,6 +529,26 @@
               "op": "create",
               "card": "expansion1:coolant_flask",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:spark_jockey"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "overclocks",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -614,7 +634,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_vosk",
-      "text": "Round Start: Grant all allies Quick Attack. When an ally attacks, grant it +2|+0 this round.",
+      "text": "Round Start: Grant all allies Quick Attack. When an ally attacks, grant it +2|+0 this round. The heat keeps them off you: Round Start: deal 2 to all enemies.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -636,6 +656,26 @@
               "power": 2,
               "health": 0,
               "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

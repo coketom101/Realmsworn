@@ -11,6 +11,7 @@ extends RefCounted
 const Juice = preload("res://src/ui/battle_juice.gd")
 const KeywordFx = preload("res://src/ui/keyword_fx.gd")
 const Sigils = preload("res://src/ui/keyword_sigils.gd")
+const Small = preload("res://src/ui/small_moments.gd")
 const Weight = preload("res://src/ui/card_weight.gd")
 const Painted = preload("res://src/ui/vfx/painted_fx.gd")
 
@@ -66,10 +67,11 @@ static func colour_of(kw) -> Color:
 static func _unit(before, after, uid) -> Dictionary:
 	return before["units"].get(uid, after["units"].get(uid, {}))
 
-# timing: {"gap": seconds between strikes, "lunge": seconds to reach the target, "after_cast", "struck",
+# timing: {"gap": seconds between strikes, "at": when each strike leaves (BattleFx.plan knows; else start + n x gap), "lunge": seconds to reach the target, "after_cast", "struck",
 # "start": when the first strike leaves (after a spell's card when strikes come with one)}
 static func extra(before, after, events, full, out, timing):
 	var gap = float(timing.get("gap", 0.28))
+	var leaves = timing.get("at", [])
 	var start = float(timing.get("start", 0.0))
 	var lunge = float(timing.get("lunge", 0.13)) if full else 0.0
 	var after_cast = float(timing.get("after_cast", 0.0))
@@ -86,7 +88,7 @@ static func extra(before, after, events, full, out, timing):
 		var counter = prev.has("dst") and e.has("dst") and prev["dst"] == e["src"] and prev["src"] == e["dst"]
 		if counter:
 			n -= 1
-		var at = start + n * gap
+		var at = float(leaves[n]) if n < leaves.size() else start + n * gap
 		var land = at + lunge
 		prev = {} if counter else e
 		n += 1
@@ -167,6 +169,8 @@ static func extra(before, after, events, full, out, timing):
 			mine.append({"anim": "kw", "what": "soul", "at": at, "dead": uid, "side": int(was.get("side", 0)), "kw": "last_breath"})
 	# keywords with abilities of their own going off (the engine's "keyword" fx), one pop each, in order
 	var fires = 0
+	var fire_gap = Small.spread(mini(events.filter(func(e): return e.get("t") == "keyword").size(), MAX_FIRES), FIRE_GAP)
+	var flare_gap = Small.spread(mini(events.filter(func(e): return e.get("t") == "ability").size(), MAX_FLARES), FIRE_GAP)
 	var fire_at = struck if n > 0 else after_cast
 	var seen_fire = {}
 	for e in events:
@@ -177,7 +181,7 @@ static func extra(before, after, events, full, out, timing):
 			continue
 		seen_fire[key] = true
 		var uid = e.get("uid", -1)
-		var st = {"anim": "kw", "what": "fire", "at": fire_at + 0.1 + fires * FIRE_GAP, "kw": str(e.get("kw", ""))}
+		var st = {"anim": "kw", "what": "fire", "at": fire_at + 0.1 + fires * fire_gap, "kw": str(e.get("kw", ""))}
 		if after["units"].has(uid):
 			st["uid"] = uid
 		elif before["units"].has(uid):
@@ -204,7 +208,7 @@ static func extra(before, after, events, full, out, timing):
 		seen_ab[key] = true
 		# a unit that has just landed shows its keywords first, then what its When summoned does
 		var after_land = landed[uid] + (0.32 if full else 0.0) if landed.has(uid) else 0.0
-		var st = {"anim": "kw", "what": "ability", "at": max(fire_at, after_land) + 0.05 + flares * FIRE_GAP,
+		var st = {"anim": "kw", "what": "ability", "at": max(fire_at, after_land) + 0.05 + flares * flare_gap,
 			"op": str(e.get("op", "")), "trigger": str(e.get("trigger", ""))}
 		if after["units"].has(uid):
 			st["uid"] = uid

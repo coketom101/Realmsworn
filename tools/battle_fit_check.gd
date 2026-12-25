@@ -1,8 +1,8 @@
 extends SceneTree
 # Dev tool: the battle page must fit the window with every prompt and button set of the right column (0.40: on
-# the phone layout, choosing attackers put Select all, Pass instead and Clear on three rows and the page grew
+# the phone layout, choosing attackers put its small buttons on three rows and the page grew
 # 21 px taller than the screen; 46 px while picking a Challenger target).
-#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/battle_fit_check.gd -- <width> <height> [touch] [phone] [sandbox] [plain] [heroics] [portent] [ground] [golden] [lands] [seeded] [champions] [giant] [monster] [laststand] [edge=<space>] [shots=<dir>]
+#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/battle_fit_check.gd -- <width> <height> [touch] [phone] [sandbox] [plain] [heroics] [portent] [ground] [golden] [lands] [seeded] [champions] [giant] [monster] [laststand] [plan] [pairs] [edge=<space>] [shots=<dir>]
 # With "phone" the set-up battle is shown as a normal battle (the phone board, 600 canvas); add "sandbox" to keep
 # the sandbox's own battle (PC canvas and its tools drawer).
 # Ends with "battle fit check: N failures".
@@ -68,6 +68,12 @@ func _put(i):
 			var Mission = load("res://src/engine/mission.gd")
 			var road = {"difficulty": 9, "nightmare": true}
 			Mission.setup(ui.game, load("res://src/adventure/missions.gd").config(ui.db, road, {"cards": ui.db.decks.values()[0]["cards"]}, a.substr(8)))
+	if OS.get_cmdline_user_args().has("plan"):   # with a boss's plan for next round (src/ui/plan_ui.gd): the longest answer, and its mark on a unit
+		var EnemyPlans = load("res://src/engine/enemy_plans.gd")
+		var Plans = load("res://src/adventure/plans.gd")
+		EnemyPlans.setup(ui.game.players[ui.FOE], {"plans": Plans.setup_of([Plans.plan("marked_prey")], 3)})
+		ui.game.players[ui.FOE]["plans"]["due"] = 0
+		EnemyPlans.announce(ui.game)
 	if OS.get_cmdline_user_args().has("golden"):   # a golden foe's chip in the bar
 		ui.game.flee_round = 3
 	if OS.get_cmdline_user_args().has("lands"):   # second thrones, Nexuses that fight, a Bribe in hand and a row of Dominoes (src/ui/small_lands_ui.gd)
@@ -81,6 +87,17 @@ func _put(i):
 	if OS.get_cmdline_user_args().has("laststand"):   # the final round of a last stand (src/ui/last_stand_ui.gd)
 		ui.game.players[ui.ME]["stand"] = {"state": "on", "might": 1.5}
 		ui.game.stand_side = ui.ME
+	if OS.get_cmdline_user_args().has("pairs"):   # six fighting pairs fill the lanes from edge to edge
+		for p in range(2):
+			var board = ui.game.players[p]["board"]
+			while board.size() < 6:
+				var u = board[0].duplicate(true)
+				u["uid"] = 9000 + p * 100 + board.size()
+				board.append(u)
+		ui.game.attacks = range(6).map(func(n): return {"attacker": ui.game.players[ui.FOE]["board"][n]["uid"], "blocker": ui.game.players[ui.ME]["board"][n]["uid"], "was_blocked": true})
+		ui.game.attacking_player = ui.FOE
+		ui.game.phase = "block"
+		ui.game.priority = ui.ME
 	ui.ai_enabled = true   # as in an adventure: the AUTO PASS switch is part of the column
 	ui._refresh()
 
@@ -92,7 +109,7 @@ func _measure(i):
 		failures += 1
 	var buttons = []
 	for b in page.find_children("*", "Button", true, false):
-		if b.text in ["Select all", "Pass instead", "Clear"] and b.is_visible_in_tree():
+		if b.text in ["Pass instead", "Clear"] and b.is_visible_in_tree():
 			buttons.append(b.text)
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("shots="):

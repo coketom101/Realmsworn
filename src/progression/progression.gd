@@ -4,7 +4,9 @@ extends "res://src/progression/progression_rewards.gd"
 # Layers: progression_core.gd (records, currencies, stars, prestige, unlocks) <- progression_rewards.gd (XP, Mastery,
 # start bonuses, relics, treasures, signature slot, builds) <- this file (set-up, adventure results, reward slots,
 # the champion test bench). A lower layer never calls a function of a higher one.
+const ShortRoad = preload("res://src/adventure/short_road.gd")   # the quick length of an adventure
 const Heist = preload("res://src/adventure/heist.gd")
+const Surprise = preload("res://src/progression/surprise.gd")
 
 # ---------- adventure results ----------
 # Applies a finished run to the profile: XP, relics found, records. Returns {xp, levels}.
@@ -44,6 +46,10 @@ func apply_run(run_state):
 		result["xp"] = int(round(result["xp"] * (100 + taught) / 100.0))
 	if run_state.get("girlfriend", false):   # Girlfriend mode doubles champion XP (src/progression/girlfriend_mode.gd)
 		result["xp"] *= GirlfriendMode.XP_MULT
+	var luck = Surprise.xp_percent(run_state)   # "Surprise me" (src/progression/surprise.gd)
+	if luck > 0:
+		result["xp"] = int(round(result["xp"] * (100 + luck) / 100.0))
+		result["surprise_bonus"] = luck
 	if bonus > dark_pay:
 		result["curse_bonus"] = bonus - dark_pay
 	if dark_pay > 0:
@@ -80,7 +86,7 @@ func apply_run(run_state):
 		gains.erase("relics")
 		# Prestige adventures pay more (economy "prestige" reward_mult) and a won prestige Nightmare adds nova crystals.
 		var ptier = clamp(int(run_state.get("prestige", 0)), 0, Prestige.MAX_TIER)
-		var pmult = float(Prestige.pick(prestige_rules(), "reward_mult", ptier))
+		var pmult = float(Prestige.pick(prestige_rules(), "reward_mult", ptier)) * ShortRoad.share(run_state)   # the quick length pays its part
 		if ptier > 0:
 			result["prestige"] = ptier
 			if won and db.adventures.get(run_state["adventure"], {}).get("nightmare", false):
@@ -93,7 +99,7 @@ func apply_run(run_state):
 			var shown = "wild_fragments" if name == "fragments" and paid["key"] == "wild_fragments" else name
 			result["currencies"][shown] = int(result["currencies"].get(shown, 0)) + amount
 	# Pet Treats for adopting pets (src/progression/pets.gd), win or lose.
-	var treats = Pets.treats_for(run_state, won, db.adventures.get(run_state.get("adventure", ""), {}))
+	var treats = int(ceil(Pets.treats_for(run_state, won, db.adventures.get(run_state.get("adventure", ""), {})) * ShortRoad.share(run_state)))
 	# The Gilded Collection book and golden foes (src/progression/gilded_book.gd), win or lose.
 	var gilded = GildedBook.note_run(db, profile, run_state)
 	treats += int(gilded["golden"]) * GildedBook.Gilded.GOLDEN_TREATS
@@ -120,12 +126,13 @@ func apply_run(run_state):
 			result["converted"]["wild_fragments"] = int(result["converted"].get("wild_fragments", 0)) + currency("wild_fragments") - wild_before
 		var hist = record(champ)["adventures"]
 		var h = hist.get(run_state["adventure"], {"won": 0, "lost": 0})
+		var whole = won and not ShortRoad.on(run_state)   # first wins, slots and win marks are for the full length
 		# First victory with this champion in this adventure (economy "first_win"; not for modes or random maps).
-		if won and int(h.get("won", 0)) == 0 and not run_state.has("generated") and not eco.get("first_win", {}).is_empty():
+		if whole and int(h.get("won", 0)) == 0 and not run_state.has("generated") and not eco.get("first_win", {}).is_empty():
 			result["first_win"] = _first_win(champ, run_state, eco)
 		# Reward slots (2026-12-10): the first `count` different champions to win an adventure each fill one of its
 		# slots and are paid the slot reward on top of the first-win reward (economy "reward_slots").
-		if won and int(h.get("won", 0)) == 0 and not run_state.has("generated"):
+		if whole and int(h.get("won", 0)) == 0 and not run_state.has("generated"):
 			var slot = _reward_slot(champ, run_state["adventure"], eco)
 			if not slot.is_empty():
 				result["reward_slot"] = slot
@@ -136,9 +143,10 @@ func apply_run(run_state):
 		var paid = Journeys.new(db, self).complete(run_state)
 		if not paid.is_empty():
 			result["journey"] = paid
-		if won:   # the champion's win mark on this adventure (src/progression/win_marks.gd)
+		if whole:   # the champion's win mark on this adventure (src/progression/win_marks.gd)
 			WinMarks.note_win(h, run_state)
-		h["won" if won else "lost"] = int(h.get("won" if won else "lost", 0)) + 1
+		var tally = "lost" if not won else "won" if whole else "quick"   # quick wins are counted apart: the first full win still pays
+		h[tally] = int(h.get(tally, 0)) + 1
 		hist[run_state["adventure"]] = h
 		# Duo: the partner champion earns a share of the XP (economy "curses" partner_xp_percent, default 50).
 		var partner = str(run_state.get("second_champion", ""))

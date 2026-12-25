@@ -11,12 +11,14 @@ const UltimateUI = preload("res://src/ui/ultimate_ui.gd")
 const GuardUI = preload("res://src/ui/guard_ui.gd")
 const LastStandUI = preload("res://src/ui/last_stand_ui.gd")
 const MissionUI = preload("res://src/ui/mission_ui.gd")
+const PlanUI = preload("res://src/ui/plan_ui.gd")
 const SmallLandsUI = preload("res://src/ui/small_lands_ui.gd")
 const GiantUI = preload("res://src/ui/giant_ui.gd")
 const MonsterUI = preload("res://src/ui/monster_ui.gd")
 const MONSTER_LEAD = 0.5     # from a wild monster's rush to its first bolt (monster_ui.gd)
 const BattlefieldView = preload("res://src/ui/battlefield_view.gd")
 const Reactions = preload("res://src/ui/drama/unit_reactions.gd")   # units flinch, brace, cheer and slump
+const BossFall = preload("res://src/ui/drama/boss_fall.gd")
 const Finishers = preload("res://src/ui/drama/finishers.gd")        # each champion's own final blow
 const Drama = preload("res://src/ui/drama/drama.gd")
 const Scars = preload("res://src/ui/drama/board_scars.gd")          # cracks and scorches that stay on the table
@@ -63,6 +65,8 @@ const Sigils = preload("res://src/ui/keyword_sigils.gd")
 const BuffFx = preload("res://src/ui/buff_fx.gd")
 const FlowFx = preload("res://src/ui/flow_fx.gd")
 const Weight = preload("res://src/ui/card_weight.gd")
+const Small = preload("res://src/ui/small_moments.gd")   # the little effects share one short window
+const Blows = preload("res://src/ui/blow_weight.gd")   # how hard a unit strikes: tap, solid, heavy, giant
 const BattleSounds = preload("res://src/ui/battle_sounds.gd")
 const FxTheme = preload("res://src/ui/ui_theme.gd")
 const Painted = preload("res://src/ui/vfx/painted_fx.gd")   # painted layers and shaders over these animations
@@ -183,9 +187,10 @@ static func new_hand_cards(before_hand, after_hand):
 			out.append(i)
 	return out
 
-# How hard the screen shakes for this much Nexus damage, in pixels.
+# How hard the screen shakes for this much Nexus damage, in pixels. It keeps growing with the damage (it used to be
+# at its strongest from 8 damage on, which an adventure deals all the time).
 static func quake_for(amount):
-	return clamp(3.0 + amount * 1.6, 4.0, 16.0)
+	return clamp(2.5 + 1.6 * sqrt(max(0.0, float(amount))), 4.0, 16.0)
 
 # The steps to show for the change from `before` (a snapshot) to `after` (a snapshot), given the engine fx
 # entries added in between. Each step: {anim, at (seconds from now), ...}.
@@ -194,11 +199,6 @@ static func plan(before, after, events, level):
 		return []
 	var full = level == "full"
 	var overkill = {}      # uid -> true when a strike left it OVERKILL_BY or more below 0 Health
-	for e in events:
-		if e.get("shown", false) and e.has("dst") and int(e.get("hp", 0)) <= -OVERKILL_BY:
-			overkill[e["dst"]] = true
-	var all = events       # the whole fight: who struck whom still says how a unit falls and whose the last blow was
-	events = events.filter(func(e): return not e.get("shown", false))   # blows already seen (timing_ui.gd)
 	var out = []
 	var impact = {}        # uid or "nexus0"/"nexus1" -> when it is first struck
 	# a new round: a banner across the table saying whose attack it is
@@ -221,9 +221,12 @@ static func plan(before, after, events, level):
 	# effects do: before, the blades flew under the card still shown in the middle of the table
 	var s0 = after_cast
 	var n = 0
+	# when each blow leaves and how heavy it is: taps come quickly, a giant takes its time (blow_weight.gd)
+	var beats = Blows.beats(events, before["units"], after["units"], gap, s0) if full else {"at": [], "blow": {}, "end": 0.0}
+	var strike_at = func(k): return beats["at"][k] if k < beats["at"].size() else s0 + k * gap
+	var heaviest = -1      # tier of the heaviest blow of this move
 	var prev = {}
 	var landed = {}        # uid or "nexus0"/"nexus1" -> [{at, to}] for each strike, in order (strike by strike)
-	var timed = {}         # attacker -> the word for a well-timed blow, in a replay (live fights show it at its ring)
 	# damage from abilities and spells (op damage/drain, the Wyrm's bite): a bolt flies from its source to what it
 	# hurts and the hit lands when it arrives (full effects; a spell's own bolt already flies to its chosen target)
 	var zaps = []
@@ -235,7 +238,8 @@ static func plan(before, after, events, level):
 	for e in events:
 		if e.get("t") == "cast" and typeof(e.get("target", -1)) == TYPE_INT:
 			cast_targets[e["target"]] = true
-	for e in events:
+	for ei in range(events.size()):
+		var e = events[ei]
 		if e.get("t") == "zap" or e.get("t") == "wyrm":
 			if not full or zaps.size() >= ZAP_MAX:
 				continue
@@ -247,7 +251,7 @@ static func plan(before, after, events, level):
 				continue
 			# launched as the strike before it lands (or once the spell has been seen)
 			# bolts in one move leave one after another, so two effects of one ability read as two
-			var launch = (s0 + (n - 1) * gap + LUNGE_IN if n > 0 else after_cast) + min(zaps.size() * zstagger, ZAP_STAGGER_MAX)
+			var launch = (strike_at.call(n - 1) + LUNGE_IN if n > 0 else after_cast) + min(zaps.size() * zstagger, ZAP_STAGGER_MAX)
 			var z = {"anim": "zap", "at": launch, "flight": zflight, "src": src, "side": int(e.get("p", 0)), "kind": "curse" if e.get("t") == "wyrm" else str(e.get("kind", "hurt"))}
 			if typeof(key) == TYPE_STRING:
 				z["nexus"] = int(key.substr(5))
@@ -260,7 +264,7 @@ static func plan(before, after, events, level):
 				zap_land[key] = launch + zflight
 			continue
 		if e.get("t") == "monster_act":   # a wild monster attacks both sides: it rears up, then a bolt flies to each it bites
-			rush = (s0 + (n - 1) * gap + LUNGE_IN + 0.3 if n > 0 else after_cast) + zaps.size() * zstagger
+			rush = (strike_at.call(n - 1) + LUNGE_IN + 0.3 if n > 0 else after_cast) + zaps.size() * zstagger
 			if full and int(after.get("round", 0)) > int(before.get("round", 0)):
 				rush = max(rush, MonsterUI.ROUND_WAIT)   # once the round has been called
 			out.append({"anim": "monster_act", "at": rush, "move": str(e["move"]), "angry": int(e["angry"]), "bites": e["bites"], "full": full})
@@ -276,21 +280,17 @@ static func plan(before, after, events, level):
 				zap_land[bitten] = rush + (zflight if full else 0.0)
 			rush += 0.07 if full else 0.0
 			continue
-		if e.get("t") == "timing":
-			timed[e["uid"]] = [("PERFECT GUARD" if e["guard"] else "PERFECT") if int(e["result"]) == 2 else ("GUARD" if e["guard"] else "GOOD"),
-				[0.45, 0.77, 1.0] if e["guard"] else [1.0, 0.81, 0.35]]
 		if e.get("t") != "strike":
 			continue
 		# a blocker strikes back at the same moment as the attacker strikes it
-		var counter = prev.has("dst") and e.has("dst") and prev["dst"] == e["src"] and prev["src"] == e["dst"]
+		var counter = Blows.answers(prev, e)
 		if counter:
 			n -= 1
-		var at = s0 + n * gap
+		var at = strike_at.call(n)
+		var blow = int(beats["blow"].get(ei, -1))   # -1 without full effects
+		heaviest = max(heaviest, blow)
 		if counter:
-			out.append({"anim": "clash", "at": at + (LUNGE_IN if full else 0.0), "a": e["dst"], "b": e["src"]})
-		if timed.has(e["src"]):
-			out.append({"anim": "tag", "at": at + (LUNGE_IN if full else 0.0), "uid": e["src"], "text": timed[e["src"]][0], "colour": timed[e["src"]][1]})
-			timed.erase(e["src"])
+			out.append({"anim": "clash", "at": at + (LUNGE_IN if full else 0.0), "a": e["dst"], "b": e["src"], "blow": max(blow, int(beats["blow"].get(ei - 1, -1)))})
 		prev = {} if counter else e
 		var key = ("nexus%d" % e["nexus"]) if e.has("nexus") else e["dst"]
 		if not impact.has(key):
@@ -300,12 +300,12 @@ static func plan(before, after, events, level):
 		if e.has("hp") or e.has("nx"):
 			if not landed.has(key):
 				landed[key] = []
-			landed[key].append({"at": at + (LUNGE_IN if full else 0.0), "to": int(e.get("hp", e.get("nx", 0)))})
+			landed[key].append({"at": at + (LUNGE_IN if full else 0.0), "to": int(e.get("hp", e.get("nx", 0))), "blow": blow})
 		if full:
 			# blade: a Volley's Spectral Blade flies all the way into its target as a sword of light
 			var src_u = before["units"].get(e["src"], after["units"].get(e["src"], {}))
 			var step = {"anim": "lunge", "at": at, "uid": e["src"], "trail": true, "card": str(e.get("card", "")), "blade": e.get("blade", false),
-				"side": int(src_u.get("side", 0)), "power": int(src_u.get("power", 0))}
+				"side": int(src_u.get("side", 0)), "power": int(src_u.get("power", 0)), "blow": blow, "draw": Blows.wind(blow, gap)}
 			if e.has("nexus"):
 				step["nexus"] = e["nexus"]
 				if e.get("caravan", false):
@@ -314,7 +314,7 @@ static func plan(before, after, events, level):
 				step["target"] = e["dst"]
 			out.append(step)
 		n += 1
-	var struck = s0 + n * gap + (LUNGE_IN if full else 0.0)
+	var struck = (beats["end"] + LUNGE_IN if n > 0 else s0 + LUNGE_IN) if full else s0 + n * gap
 	out.append_array(zaps)
 	# units leaving the board without dying, or changing sides or shape (engine fx "gone", "capture", "turn")
 	var gone = {}
@@ -342,6 +342,7 @@ static func plan(before, after, events, level):
 				and _base_card(before["units"][uid]["card"]) != _base_card(after["units"][uid]["card"]):
 			out.append({"anim": "tag", "at": zap_land.get(uid, after_cast) + 0.05, "uid": uid, "text": "TRANSFORMED", "colour": [0.7, 0.85, 1.0]})
 	# cards discarded, burned off the top of a deck or shuffled into the enemy's: a few card faces at that deck
+	# (two piles overlap: the words stand at different places)
 	var piles = {}
 	for e0 in events:
 		var e = e0
@@ -350,7 +351,7 @@ static func plan(before, after, events, level):
 		if e.get("t") == "cards":
 			var pk = "%s:%d" % [e["how"], int(e["p"])]
 			if not piles.has(pk):
-				piles[pk] = {"anim": "pile", "at": max(after_cast, struck if n > 0 else 0.0) + 0.05 + piles.size() * 0.3, "how": str(e["how"]), "side": int(e["p"]), "cards": [], "n": 0}
+				piles[pk] = {"anim": "pile", "at": max(after_cast, struck if n > 0 else 0.0) + 0.05 + piles.size() * 0.15, "how": str(e["how"]), "side": int(e["p"]), "cards": [], "n": 0}
 			piles[pk]["n"] += 1
 			if e.has("amount"):
 				piles[pk]["amount"] = int(e["amount"])
@@ -367,7 +368,7 @@ static func plan(before, after, events, level):
 			# Health that moves with a stat change (Invert, a transform, a debuff) is not damage or healing: the chips say it
 			var wound = _wound(now) - _wound(before["units"][uid]) if now.has("max") and before["units"][uid].has("max") else was - now["health"]
 			if landed.has(uid):
-				_strike_steps(out, "hit", "heal", "uid", uid, was, now["health"], landed[uid], struck, full)
+				_strike_steps(out, "hit", "heal", "uid", uid, was, now["health"], landed[uid], struck, full, heaviest)
 			elif now["health"] < was and wound > 0:
 				var dmg = was - now["health"]
 				out.append({"anim": "hit", "at": impact.get(uid, zap_land.get(uid, after_cast)), "uid": uid, "amount": dmg, "shake": full,
@@ -401,7 +402,7 @@ static func plan(before, after, events, level):
 	for p in range(2):
 		var d = after["nexus"][p] - before["nexus"][p]
 		if landed.has("nexus%d" % p):
-			_strike_steps(out, "nexus_hit", "nexus_heal", "side", p, before["nexus"][p], after["nexus"][p], landed["nexus%d" % p], struck, full)
+			_strike_steps(out, "nexus_hit", "nexus_heal", "side", p, before["nexus"][p], after["nexus"][p], landed["nexus%d" % p], struck, full, heaviest)
 		elif d < 0:
 			# Nexus damage without a strike of its own (Overwhelm spill, Impact) lands with the blows, not before them
 			out.append({"anim": "nexus_hit", "at": impact.get("nexus%d" % p, zap_land.get("nexus%d" % p, struck if n > 0 else after_cast)), "side": p, "amount": -d, "shake": full,
@@ -412,8 +413,9 @@ static func plan(before, after, events, level):
 	# cards arriving in your hand fly in from your deck, one after another; the enemy's hand count ticks up
 	if before.has("hand") and after.has("hand"):
 		var k = 0
-		for i in new_hand_cards(before["hand"], after["hand"]):
-			out.append({"anim": "draw", "at": 0.1 + k * 0.12, "index": i, "side": 0, "fly": full})
+		var fresh = new_hand_cards(before["hand"], after["hand"])
+		for i in fresh:
+			out.append({"anim": "draw", "at": 0.1 + k * Small.spread(fresh.size(), 0.12), "index": i, "side": 0, "fly": full})
 			k += 1
 	# mana: spent gems fade out, refilled and new gems light up
 	# (a new round refills them one gem after another, once its banner is up)
@@ -452,10 +454,10 @@ static func plan(before, after, events, level):
 		out = out.filter(func(st): return not (st["anim"] == "heal" and flipped.has(st.get("uid", -1))))
 	# the bigger moments: stat and keyword pops, spell bolts, kill callouts, combos, the finishing blow (battle_juice.gd)
 	Juice.extra(before, after, events, full, out, {"after_cast": after_cast, "struck": struck, "strikes": n})
-	Deaths.mark(before, all, out, full)
-	Finishers.mark(before, after, all, out, full)
+	Deaths.mark(before, events, out, full)
+	Finishers.mark(before, after, events, out, full)
 	# keywords doing their job: Barrier bursting, Overwhelm punching through, Lifesteal draining... (keyword_moments.gd)
-	Moments.extra(before, after, events, full, out, {"gap": gap, "lunge": LUNGE_IN, "after_cast": after_cast, "struck": struck, "start": s0})
+	Moments.extra(before, after, events, full, out, {"gap": gap, "at": beats["at"], "lunge": LUNGE_IN, "after_cast": after_cast, "struck": struck, "start": s0})
 	# which units a buff reached, one after another, and cards in hand or deck that changed (buff_fx.gd)
 	BuffFx.extra(before, after, events, full, out, {"after_cast": after_cast, "struck": struck if n > 0 else 0.0})
 	# the quieter moments: countdown ticks, gear locking on, Forge, transforms, the enemy's draws, the attack token
@@ -500,7 +502,8 @@ static func plan(before, after, events, level):
 	out = SmallLandsUI.steps(events, out)
 	out = BattlefieldView.steps(events, out, full)   # living battlefields: lanes that change, burn or crack
 	out = MissionUI.steps(events, out, full)
-	out = Reactions.steps(before, after, all, out, full)
+	out = PlanUI.steps(events, out, full)
+	out = Reactions.steps(before, after, events, out, full)
 	# a boss crossing into its next phase (its Nexus first at half, with a power waiting for it): painted cracks,
 	# a dark corona and a wall of smoke over its Nexus, once the blow that did it has landed
 	for p in range(2):
@@ -534,19 +537,21 @@ static func _base_card(id) -> String:
 
 # Strike by strike: one hit per strike that lands, each taking the number from where the last one left it,
 # then whatever else changed it (Overwhelm spill, Last Breath, healing) lands once the fighting is over.
-static func _strike_steps(out, hurt, heal, key, id, was, final, hits, struck, full):
+static func _strike_steps(out, hurt, heal, key, id, was, final, hits, struck, full, heaviest = -1):
 	var cur = was
 	for h in hits:
 		if h["to"] < cur:
-			_change_step(out, hurt, key, id, cur, h["to"], h["at"], full)
+			_change_step(out, hurt, key, id, cur, h["to"], h["at"], full, int(h.get("blow", -1)))
 			cur = h["to"]
 	if final < cur:
-		_change_step(out, hurt, key, id, cur, final, struck, full)
+		_change_step(out, hurt, key, id, cur, final, struck, full, heaviest)
 	elif final > cur:
 		var st = {"anim": heal, "at": struck, key: id, "amount": final - cur, "from": cur, "to": final}
 		out.append(st)
 
-static func _change_step(out, anim, key, id, from, to, at, full):
+# blow: how heavy the strike behind it was (blow_weight.gd; -1: not a strike, or no full effects). A tap for 12 stays a
+# tap, a giant's blow stops the clock whatever its number.
+static func _change_step(out, anim, key, id, from, to, at, full, blow = -1):
 	var amount = from - to
 	var st = {"anim": anim, "at": at, key: id, "amount": amount, "shake": full, "size": hit_size(amount), "from": from, "to": to}
 	if anim == "nexus_hit":
@@ -554,6 +559,12 @@ static func _change_step(out, anim, key, id, from, to, at, full):
 		st["stop"] = full and amount >= NEXUS_STOP_MIN
 	else:
 		st["stop"] = full and amount >= HIT_STOP_MIN
+	if blow >= 0:
+		st["blow"] = blow
+		st["size"] = Blows.size_of(st["size"], blow)
+		st["stop"] = blow >= Blows.HEAVY or (blow == Blows.SOLID and st["stop"])
+		if st.has("quake"):
+			st["quake"] = Blows.nexus_quake(st["quake"], blow)
 	out.append(st)
 
 # "normal", "big" or "huge": how a damage number of this size is drawn.
@@ -614,7 +625,10 @@ static func core_duration(steps):
 		var anim = str(st["anim"])
 		if TAIL_ANIMS.has(anim):
 			continue
-		if anim in ["buff", "debuff", "nexus_hit", "nexus_heal"]:
+		if Small.read(st) >= 0.0:
+			end = max(end, float(st["at"]) + Small.read(st))
+			continue
+		if anim == "nexus_hit":
 			end = max(end, float(st["at"]) + Juice.duration_of(anim))   # read as it lands: the rest of its number is an after-touch
 			continue
 		end = max(end, float(st["at"]) + min(ROUND_READ, ROUND_BANNER) if anim == "round" else duration([st]))
@@ -924,15 +938,19 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 					if ghost and is_instance_valid(w):
 						_launch_fade(w, at)
 					elif is_instance_valid(w):
-						_lunge(w, to, at)
+						Blows.charge(load("res://src/ui/battle_fx.gd"), w, to, at, Blows.TAP, 0.0)
 				elif is_instance_valid(w):
-					_lunge(w, to, at, ghost, int(s.get("power", 0)))
+					var blow = int(s.get("blow", Blows.SOLID))
+					Blows.charge(load("res://src/ui/battle_fx.gd"), w, to, at, blow, float(s.get("draw", 0.0)), ghost)
 					if s.get("trail", false):
 						Juice.streak(layer, _center_of(w), to, at, col)
-						Painted.trail(layer, _center_of(w), to, at, col)
-					if int(s.get("power", 0)) >= HEAVY_BLOW:
-						# a big hitter's blow lands with a jolt through the whole table
-						_quake(layer.get_parent(), min(9.0, 1.5 + float(s["power"]) * 0.6), at + LUNGE_IN)
+						if blow > Blows.TAP:
+							Painted.trail(layer, _center_of(w), to, at, col)
+					Blows.land(load("res://src/ui/battle_fx.gd"), layer, w, to, at + LUNGE_IN, blow, int(s.get("side", 0)),
+						widgets.get(s.get("target", -1)), widgets.values())
+					var jolt = Blows.profile(blow)
+					if not s.has("nexus") and float(jolt["quake"]) > 0.0:   # (a Nexus hit shakes by itself)
+						_quake(layer.get_parent(), float(jolt["quake"]), at + LUNGE_IN, int(jolt["swings"]), false)
 			"tag":
 				var w = widgets.get(s["uid"])
 				if is_instance_valid(w):
@@ -973,11 +991,11 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 					_number(w, "-%d" % s["amount"], Color(1.0, 0.82, 0.3) if size == "huge" else _hurt_colour(), at, NUMBER_FONT.get(size, 28), layer)
 					_land_stat(w, s.get("to", -1), at)
 					if s.get("shake", false):
-						_shake(w, at, 1.0 + min(s["amount"], 8) * 0.15)
+						_shake(w, at, [0.6, 1.1, 1.7, 2.4][s["blow"]] if s.has("blow") else 1.0 + min(s["amount"], 8) * 0.15)
 					_burst(layer, _center_of(w), Color(1.0, 0.45, 0.3), at, {"normal": 1.0, "big": 1.5, "huge": 2.1}.get(size, 1.0))
 					Painted.play(layer, {"big": "impact_big", "huge": "impact_huge"}.get(size, "impact"), _center_of(w), at, {"seed": int(s["uid"]) * 7 + int(s["amount"])})
 					if s.get("stop", false):
-						_hit_stop(layer, at)
+						_hit_stop(layer, at, HIT_STOP_SCALE, float(Blows.profile(s["blow"])["stop"]) if s.has("blow") else HIT_STOP)
 			"heal":
 				var w = widgets.get(s["uid"])
 				if is_instance_valid(w):
@@ -1023,9 +1041,9 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 						_burst(layer, pc, Color(1.0, 0.35, 0.25), at, {"normal": 1.4, "big": 1.9, "huge": 2.6}.get(nsize, 1.4) * k)
 						Painted.play(layer, "nexus_hit", pc, at, {"seed": int(s["amount"]), "scale": NEXUS_PAINT.get(nsize, 0.75) * k})
 						if float(s.get("quake", 0.0)) > 0.0:
-							_quake(layer.get_parent(), float(s["quake"]), at)
+							_quake(layer.get_parent(), float(s["quake"]), at, int(Blows.profile(s["blow"])["swings"]) if s.has("blow") else 6, not s.has("blow"))
 						if s.get("stop", false):
-							_hit_stop(layer, at)
+							_hit_stop(layer, at, HIT_STOP_SCALE, float(Blows.profile(s["blow"])["stop"]) if s.has("blow") else HIT_STOP)
 			"level_up":
 				var w = widgets.get(s["uid"])
 				if is_instance_valid(w):
@@ -1068,6 +1086,10 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 				var mw = more.get("mission_words", {}).duplicate()
 				mw["units"] = widgets
 				MissionUI.play(layer, s, more.get("mission"), center, mw)
+			"plan_coming", "plan_step", "plan_stopped", "plan_full", "plan_half", "plan_gone":
+				PlanUI.play(layer, s, more.get("plan"), center)
+				if a == "plan_full" and s["full"]:
+					_quake(layer.get_parent(), 12.0, at + 0.1)
 			"ult_ready":
 				var um = more.get("ult", [null, null])[s["side"]]
 				if is_instance_valid(um):
@@ -1191,15 +1213,24 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 					_hit_stop(layer, at, Juice.SLOW_SCALE, Juice.SLOW_SECONDS)
 					_quake(layer.get_parent(), 18.0, at)
 				Juice.screen_flash(layer, Color(1.0, 0.95, 0.85) if s.get("win", false) else Color(0.8, 0.05, 0.05), at, 0.35)
-				if is_instance_valid(orb) and not (at > float(s["at"]) and s.get("win", false) and Finishers.triumph(layer, s, center, at, more)):
-					Painted.play(layer, "victory" if s.get("win", false) else "defeat", center, at, {"seed": 4242})
 				if is_instance_valid(orb):
 					var orect = orb.get_global_rect()
 					Juice.ring(layer, orect.get_center(), Color(1.0, 0.85, 0.4), at, 2.2)
 					Juice.ring(layer, orect.get_center(), Color(1.0, 0.5, 0.3), at + 0.12, 3.4)
 					if s.get("slow", false):
 						Juice.shatter(layer, orect, Color(1.0, 0.75, 0.35) if s.get("win", false) else Color(0.6, 0.8, 1.0), at, 4242, 2.0)
-				Juice.hold_banner(more.get("banner"), at + (0.75 if s.get("slow", false) else 0.3), s.get("slow", false))
+				if s.get("boss", false):   # a final boss falls first ("boss_fall"), and then this
+					more["ending"] = _ending.bind(layer, s, orb, center, at > float(s["at"]), more)
+					Juice.hold_banner(more.get("banner"), at + BossFall.WAIT + BossFall.LENGTH + 1.0, true)
+				else:
+					_ending(at, layer, s, orb, center, at > float(s["at"]), more)
+			"boss_fall":
+				var hero = more.get("heroes", [null, null])[s["side"]]
+				var spot = hero.get_global_rect() if is_instance_valid(hero) else Rect2(center - Vector2(60, 200), Vector2(120, 160))
+				BossFall.play(load("res://src/ui/battle_fx.gd"), layer, s, at, spot, str(more.get("ult_faces", ["", ""])[s["side"]]), str(more.get("boss_region", "")), widgets, more.get("sfx", Callable()),
+					func():
+						if more.has("ending"):
+							more["ending"].call(0.0))
 			"flawless":
 				var result_screen = more.get("banner")
 				if is_instance_valid(result_screen) and result_screen.has_method("add_feat"):
@@ -1558,7 +1589,7 @@ static func _flip_lift(layer, w, at, lift, settle):
 	t.tween_callback(func():
 		if flashes and is_instance_valid(layer) and is_instance_valid(w):
 			var r = w.get_global_rect()
-			Weight._wave(load("res://src/ui/battle_fx.gd"), layer, r.get_center(), r.size.x * 2.0, Color(1.0, 0.85, 0.45)))
+			Weight.wave(load("res://src/ui/battle_fx.gd"), layer, r.get_center(), r.size.x * 2.0, Color(1.0, 0.85, 0.45)))
 	t.tween_property(sh, "modulate:a", 0.0, 0.15)
 	t.tween_callback(sh.queue_free)
 
@@ -1613,30 +1644,6 @@ static func _level_flourish(layer, w, at, big):
 
 static func _center_of(n):
 	return n.get_global_rect().get_center()
-
-# stay: a ghost of a unit that dies in this move charges in and fades where it struck (it does not go back).
-# power: the attacker's Power; a big hitter (HEAVY_BLOW or more) swells as it charges and drives in further and
-# harder, so its blow reads as heavy (the table jolts as it lands, see the "lunge" step).
-const HEAVY_BLOW = 6
-static func _lunge(w, to, at, stay = false, power = 0):
-	var home = w.position
-	var heavy = clamp(float(power - HEAVY_BLOW + 1) / 6.0, 0.0, 1.0) if power >= HEAVY_BLOW else 0.0
-	var reach = (to - _center_of(w)) * (0.6 + 0.12 * heavy)
-	if reach.length() > 150 + 40 * heavy:
-		reach = reach.normalized() * (150 + 40 * heavy)
-	w.z_index = 5
-	var t = _tween(w)
-	t.tween_interval(at)
-	t.tween_property(w, "position", home + reach, LUNGE_IN).set_trans(Tween.TRANS_EXPO if heavy > 0.0 else Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	if heavy > 0.0:
-		w.pivot_offset = w.size / 2
-		t.parallel().tween_property(w, "scale", Vector2.ONE * (1.0 + 0.1 * heavy), LUNGE_IN).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	if stay:
-		return
-	t.tween_property(w, "position", home, LUNGE_OUT).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	if heavy > 0.0:
-		t.parallel().tween_property(w, "scale", Vector2.ONE, LUNGE_OUT).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	t.tween_callback(func(): w.z_index = 0)
 
 # A unit leaving without dying: recalled (it slides back towards its owner's hand), captured (it is pulled into its
 # captor) or obliterated (it flares and is gone, without falling).
@@ -1993,7 +2000,7 @@ static func _show_reveal(layer, card, at, center, goal = null, weight = 0, sfx =
 					return
 				var rc = card.get_global_rect().get_center()
 				if flashes:
-					Weight._wave(load("res://src/ui/battle_fx.gd"), on, rc, card.size.x * 2.0, Color(1.0, 0.72, 0.6))
+					Weight.wave(load("res://src/ui/battle_fx.gd"), on, rc, card.size.x * 2.0, Color(1.0, 0.72, 0.6))
 				_quake(on.get_parent(), 5.0, 0.0)
 				if sfx.is_valid():
 					sfx.call("land_2"))
@@ -2166,34 +2173,48 @@ static func _row_of(w, widgets) -> Array:
 			out.append(o)
 	return out
 
+# The battle is over: the champion's emblem (or the plain golden or red ending) in the middle, then the result screen.
+static func _ending(at, layer, s, orb, center, own_blow, more):
+	if is_instance_valid(orb) and not (own_blow and s.get("win", false) and Finishers.triumph(layer, s, center, at, more)):
+		Painted.play(layer, "victory" if s.get("win", false) else "defeat", center, at, {"seed": 4242})
+	Juice.hold_banner(more.get("banner"), at + (0.75 if s.get("slow", false) else 0.3), s.get("slow", false))
+
 const GUST = 11.0   # a shake this strong drives the weather too
 
-# Shakes the whole battle screen. A new shake replaces one still running, and the screen always ends where it started.
-static func _quake(target, strength, at):
-	if not (shake or Haptics.on) or not is_instance_valid(target):
+# Shakes the whole battle screen. A new shake replaces a weaker one still running, and the screen always ends where it
+# started. swings: how long it rolls (a giant's blow rumbles on); buzz: false when the plan has its own pattern for the
+# phone (Haptics.of_plan).
+const QUAKE_LEFT = 0.057   # the part of a shake that is left at its last swing
+static func _quake(target, strength, at, swings = 6, buzz = true):
+	if not (shake or (Haptics.on and buzz)) or not is_instance_valid(target):
 		return
 	var t0 = _tween(target)
 	t0.tween_interval(at)
 	t0.tween_callback(func():
 		if not is_instance_valid(target):
 			return
-		Haptics.thump(strength, hurry)   # the phone feels the blow too (haptics.gd)
+		if buzz:
+			Haptics.thump(strength, hurry)   # the phone feels the blow too (haptics.gd)
 		if not shake:
 			return
 		if strength >= GUST:
 			Weather.gust()
 		var old = target.get_meta("quake_tween") if target.has_meta("quake_tween") else null
 		if old != null and old.is_valid():
+			if float(target.get_meta("quake_left", 0.0)) > strength:
+				return
 			old.kill()
 		var t = _tween(target)
 		target.set_meta("quake_tween", t)
-		var k = strength
+		var k = float(strength)
+		var fade = pow(QUAKE_LEFT, 1.0 / max(1, swings))
 		var from = Vector2.ZERO
-		for i in range(6):
+		for i in range(swings):
 			var to = Vector2(1, 0).rotated(i * 2.4 + 0.5) * k
+			t.tween_callback(target.set_meta.bind("quake_left", k))
 			t.tween_method(func(v): shift_page(target, "quake", v), from, to, 0.035)
 			from = to
-			k *= 0.62
+			k *= fade
 		t.tween_method(func(v): shift_page(target, "quake", v), from, Vector2.ZERO, 0.05))
 
 # Moves a page by the sum of its named shifts (the slide-in of a new screen, a shake) and puts it back exactly

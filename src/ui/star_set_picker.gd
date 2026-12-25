@@ -1,19 +1,24 @@
 extends RefCounted
 # Choosing one of a champion's star sets (2026-12-24, src/progression/star_sets.gd): the button that names the set in play
-# (on the champion page and the star map) and the panel it opens. The panel shows one set at a time, all of it: how it
-# plays, how the sets are rated, the cards it puts into the starting deck and takes out, and its six stars and bonus stars in full words, so sets
-# can be compared before one is chosen. Nothing changes until PLAY THIS SET is pressed, and nothing can change while an
-# adventure is under way.
+# (on the champion page and the star map) and the panel it opens. On top the sets stand side by side as cards: how each
+# plays in one plain line, its power, and a mark on the one that is best to start with (src/content/star_set_guide.gd).
+# Below, all of the pressed one: the cards it puts into the starting deck and takes out, and its six stars and bonus
+# stars in full words. Nothing changes until PLAY THIS SET is pressed, and nothing can change while an adventure is under
+# way.
 #   button(host, parent, champ_id, after)   the button; `after` runs when another set was chosen
+#   suggest(host, b, champ_id, after)       lets that button point a new champion to its best set
 #   open(host, champ_id, after, const_id)   the panel, on the set in play unless another is named
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const ConfirmPanel = preload("res://src/ui/confirm_panel.gd")
 const StarSets = preload("res://src/progression/star_sets.gd")
-const Synergies = preload("res://src/content/synergies.gd")
+const Guide = preload("res://src/content/star_set_guide.gd")
+const Ratings = preload("res://src/content/champion_ratings.gd")
 const CardView = preload("res://src/ui/card_view.gd")
 const RatingParts = preload("res://src/ui/rating_parts.gd")
 
 const NODE = "StarSetPanel"
+const START = "Best to start with"
+const START_STARS = 3   # with fewer lit, the champion page's button says which set to start with
 const LOCKED = "Finish or abandon your adventure to change the star set."
 
 # "Set 2: Winter's Toll"; variants that are no set (the studio's) go by their name alone.
@@ -21,15 +26,6 @@ static func title(db, const_id) -> String:
 	var n = StarSets.number(db, const_id)
 	var name = str(db.constellations.get(const_id, {}).get("name", ""))
 	return "Set %d: %s" % [n, name] if n > 0 else name
-
-# One line about how a set plays: its own words, or for a champion's first set the plan it is built on.
-static func blurb(db, const_id) -> String:
-	var c = db.constellations.get(const_id, {})
-	if str(c.get("text", "")) != "":
-		return str(c["text"])
-	var plan = Synergies.of_champion(db, str(c.get("champion", "")))
-	var entry = db.synergies.get(plan[0], {}) if not plan.is_empty() else {}
-	return "The champion's own stars. %s: %s" % [entry["name"], str(entry.get("description", ""))] if entry.has("name") else "The champion's own stars."
 
 static func locked(host) -> bool:
 	return host.ui.saves.load_run(host.ui.PROFILE) != null
@@ -47,6 +43,23 @@ static func button(host, parent, champ_id, after) -> Variant:
 	b.tooltip_text = "Star sets: %d to choose from, each with its own stars, bonus stars and starting deck" % ids.size()
 	b.custom_minimum_size.y = 44 if UITheme.phone_pages else 40
 	return b
+
+# The champion page's button while the champion is new and another set suits a newcomer better: "Start with set 2", and
+# the panel opens on that one. Returns whether it has something to say.
+static func suggest(host, b, champ_id, after) -> bool:
+	var con = host.prog().active_constellation(champ_id)
+	if Guide.start(champ_id).is_empty() or Guide.is_start(host.db(), champ_id, con) or host.prog().stars(champ_id) >= START_STARS or locked(host):
+		return false
+	var better = host.prog().constellations_for(champ_id).filter(func(id): return Guide.is_start(host.db(), champ_id, id))
+	if better.is_empty():
+		return false
+	b.text = "Start with set %d" % StarSets.number(host.db(), better[0])
+	b.tooltip_text = "You play %s. %s" % [title(host.db(), con), Guide.why(champ_id)]
+	UITheme.pick(b)
+	for c in b.pressed.get_connections():
+		b.pressed.disconnect(c["callable"])
+	b.pressed.connect(func(): open(host, champ_id, after, better[0]))
+	return true
 
 static func open(host, champ_id, after, const_id = "") -> Control:
 	var ui = host.ui
@@ -123,12 +136,7 @@ static func fill(host, col, champ_id, after, const_id, close):
 	col.add_child(tabs)
 	var playing = host.prog().active_constellation(champ_id)
 	for id in host.prog().constellations_for(champ_id):
-		var b = ui._add_button(tabs, ("✓ " if id == playing else "") + title(db, id), fill.bind(host, col, champ_id, after, id, close))
-		b.name = "StarSetTab_%d" % tabs.get_child_count()
-		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		b.clip_text = true
-		b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		UITheme.tab(b, id == const_id)
+		_set_card(host, tabs, champ_id, id, id == const_id, id == playing, fill.bind(host, col, champ_id, after, id, close))
 	var scroll = ScrollContainer.new()
 	scroll.name = "StarSetScroll"
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -142,7 +150,7 @@ static func fill(host, col, champ_id, after, const_id, close):
 	_plan(host, left, champ_id, const_id)
 	var right = _side(body)
 	right.size_flags_stretch_ratio = 1.55
-	_stars(host, right, const_id)
+	_stars(host, right, champ_id, const_id)
 	var go = ui._add_button(col, "PLAY THIS SET", func():
 		host.prog().set_active_constellation(champ_id, const_id)
 		host.star_selected.erase(champ_id)
@@ -166,6 +174,72 @@ static func fill(host, col, champ_id, after, const_id, close):
 		UITheme.primary(go)
 		go.set_meta("primary", 1)
 
+# One set as a card: its number, its power, its name, how it plays, and the mark of the one to start with.
+static func _set_card(host, tabs, champ_id, id, chosen, playing, press):
+	var ui = host.ui
+	var db = host.db()
+	var number = StarSets.number(db, id)
+	var card = PanelContainer.new()
+	card.name = "StarSetCard_%d" % (tabs.get_child_count() + 1)
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	card.custom_minimum_size.x = 100
+	var look = UITheme.glass(chosen, 10)
+	look.set_content_margin_all(10)
+	card.add_theme_stylebox_override("panel", look)
+	tabs.add_child(card)
+	var v = VBoxContainer.new()
+	v.add_theme_constant_override("separation", 3)
+	card.add_child(v)
+	var top = HBoxContainer.new()
+	top.add_theme_constant_override("separation", 10)
+	v.add_child(top)
+	var said = ("✓ " if playing else "") + ("Set %d" % number if number > 0 else "Variant")
+	var called = ui._add_label(top, said, 14)
+	UITheme.heading(called, 14, UITheme.GOLD_BRIGHT if chosen else UITheme.CAPTION, 0, 600)
+	called.autowrap_mode = TextServer.AUTOWRAP_OFF
+	var start = Guide.is_start(db, champ_id, id)
+	if start:
+		var mark = ui._add_label(top, START, 13)
+		mark.name = "StarSetStart"
+		UITheme.heading(mark, 13, UITheme.INK, 0, 600)
+		mark.autowrap_mode = TextServer.AUTOWRAP_OFF
+		var fill_box = UITheme.box(UITheme.GOLD, UITheme.GOLD, 0, 6)
+		fill_box.content_margin_left = 7
+		fill_box.content_margin_right = 7
+		fill_box.content_margin_top = 0
+		fill_box.content_margin_bottom = 0
+		mark.add_theme_stylebox_override("normal", fill_box)
+	var gap = Control.new()
+	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(gap)
+	var tip = title(db, id)
+	var r = Ratings.of(db, champ_id, id)
+	if not r.is_empty():
+		if _upright() or host.prog().constellations_for(champ_id).size() < 4:   # (four cards side by side have no room for the word)
+			var word = ui._add_label(top, "Power", 12)
+			UITheme.heading(word, 12, UITheme.CAPTION, 0, 600)
+			word.autowrap_mode = TextServer.AUTOWRAP_OFF
+			word.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		RatingParts.score(host, top, r["tier"], r["power"], "")
+		tip += "\nPower %s, %.1f of 10. %s" % [r["tier"], r["power"], Ratings.why("power", r)]
+	if start:
+		tip += "\n%s. %s" % [START, Guide.why(champ_id)]
+	var name = _words(ui, v, str(db.constellations[id]["name"]), 16, UITheme.GOLD_BRIGHT if chosen else UITheme.TEXT)
+	UITheme.heading(name, 16, UITheme.GOLD_BRIGHT if chosen else UITheme.TEXT, 0, 600)
+	var line = Guide.line(db, id)
+	if line != "":
+		_words(ui, v, line, 14, UITheme.TEXT if chosen else UITheme.DIM).name = "StarSetLine"
+	for part in card.find_children("*", "Control", true, false):
+		part.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var b = ui._add_button(card, "", press)
+	b.name = "StarSetTab_%d" % tabs.get_child_count()
+	b.set_meta("no_lift", true)
+	b.tooltip_text = tip
+	for st in ["normal", "focus"]:
+		b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+	for st in ["hover", "pressed", "hover_pressed"]:
+		b.add_theme_stylebox_override(st, UITheme.box(Color(UITheme.GOLD, 0.06), Color(UITheme.GOLD, 0.55), 1, 10))
+
 static func _side(parent) -> VBoxContainer:
 	var v = VBoxContainer.new()
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -180,13 +254,13 @@ static func _words(ui, parent, text, size, color) -> Label:
 	l.custom_minimum_size.x = 60
 	return l
 
-# How the set plays and what it does to the starting deck.
+# Why this set is the one to start with, and what the set does to the starting deck.
 static func _plan(host, parent, champ_id, const_id):
 	var ui = host.ui
 	var db = host.db()
-	UITheme.caption(ui._add_label(parent, "How it plays", 13))
-	_words(ui, parent, blurb(db, const_id), 16, UITheme.TEXT).name = "StarSetBlurb"
-	RatingParts.sets(host, parent, champ_id, const_id)
+	if Guide.is_start(db, champ_id, const_id):
+		UITheme.caption(ui._add_label(parent, START, 13))
+		_words(ui, parent, Guide.why(champ_id), 14, UITheme.TEXT).name = "StarSetWhy"
 	var into = StarSets.moved(db, const_id, "in")
 	if into.is_empty():
 		if StarSets.number(db, const_id) == 1:
@@ -216,11 +290,19 @@ static func _cards(host, parent, called, list, card_size):
 		n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 # Every star of the set in full words, the six main ones first.
-static func _stars(host, parent, const_id):
+static func _stars(host, parent, champ_id, const_id):
 	var nodes = host.db().constellations[const_id]["nodes"].duplicate()
 	var main_ones = nodes.filter(func(n): return n.get("kind", "") == "star")
 	main_ones.sort_custom(func(a, b): return int(a.get("star", 0)) < int(b.get("star", 0)))
-	UITheme.caption(host.ui._add_label(parent, "Star powers", 13))
+	var head = HBoxContainer.new()
+	head.add_theme_constant_override("separation", 10)
+	parent.add_child(head)
+	var words = host.ui._add_label(head, "Star powers", 13)
+	UITheme.caption(words)
+	words.autowrap_mode = TextServer.AUTOWRAP_OFF
+	var r = Ratings.of(host.db(), champ_id, const_id)
+	if not r.is_empty():
+		RatingParts.score(host, head, r["stars_tier"], r["stars"], Ratings.why("stars", r))
 	for n in main_ones:
 		_star(host, parent, const_id, n)
 	var bonus = nodes.filter(func(n): return n.get("kind", "") != "star")

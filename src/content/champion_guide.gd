@@ -4,6 +4,7 @@ extends RefCounted
 # the keywords its forms and starting deck use (with their rules text) and the deck at a glance.
 # Nothing here is hand-written per champion, so new and custom champions get a gameplan too.
 const StarSets = preload("res://src/progression/star_sets.gd")
+const StarSetGuide = preload("res://src/content/star_set_guide.gd")
 const CardDB = preload("res://src/engine/card_db.gd")
 const ChampionFilters = preload("res://src/content/champion_filters.gd")
 const CardText = preload("res://src/ui/card_text.gd")
@@ -137,8 +138,9 @@ static func deck_summary(db, champ_id, const_id = "") -> Dictionary:
 static func plan(db, champ_id, const_id = "") -> Array:
 	var out = []
 	var chosen = db.constellations.get(const_id, {})
-	if chosen.has("set"):
-		out.append({"icon": "star", "title": "Star set: " + str(chosen["name"]), "text": str(chosen.get("text", ""))})
+	var how = StarSetGuide.line(db, const_id)
+	if how != "":
+		out.append({"icon": "star", "title": "Star set: " + str(chosen["name"]), "text": how})
 	var c = db.champions.get(champ_id, {})
 	var style = ChampionFilters.playstyle(db, champ_id)
 	if style != "":

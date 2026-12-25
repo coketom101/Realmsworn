@@ -186,9 +186,9 @@
           "point": "token"
         },
         {
-          "text": "Click your units to send them into the lane (or press Select all), then press ATTACK on the round ring. Dragging a unit up into the lane works too.",
+          "text": "Drag your units up into the lane, or click them, then press ATTACK on the round ring. Dragging the empty table beside them up sends them all.",
           "wait": "attack",
-          "touch": "Tap your units to send them into the lane (or press Select all), then press ATTACK on the round ring. Dragging a unit up into the lane works too.",
+          "touch": "Drag your units up into the lane, or tap them, then press ATTACK on the round ring. Swiping up on the empty table beside them sends them all.",
           "point": "board"
         },
         {
@@ -1021,9 +1021,9 @@
           "point": "token"
         },
         {
-          "text": "Attack! Click your units (or Select all), then press ATTACK on the ring. Dragging a unit up into the lane works too.",
+          "text": "Attack! Drag your units up into the lane, or click them, then press ATTACK on the ring. Dragging the empty table up sends them all.",
           "wait": "attack",
-          "touch": "Attack! Tap your units (or Select all), then press ATTACK on the ring. Dragging a unit up into the lane works too.",
+          "touch": "Attack! Drag your units up into the lane, or tap them, then press ATTACK on the ring. Swiping up on the empty table sends them all.",
           "point": "board",
           "skip_at_round": 7
         },

@@ -1753,7 +1753,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_durga",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Wyrmfang Spear, or your Wyrmfang Spear in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Wyrmfang Spear, or your Wyrmfang Spear in hand costs 2 less. The first fitting is free: equip your strongest ally with your cheapest equipment in hand.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1773,6 +1773,26 @@
               "improve_cost": -2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "equip_from_hand",
+              "target": "strongest_ally",
+              "pick": "cheapest"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -1782,7 +1802,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_durga",
-      "text": "When an ally with Scaled blocks, it hardens: +3|+3 this round, and your equipped allies get +0|+2.",
+      "text": "When an ally with Scaled blocks, it hardens: +3|+3 this round, and your equipped allies get +0|+2. Every 2nd equip, another pair of hands: summon a Forge Apprentice.",
       "abilities": [
         {
           "trigger": "ally_blocks",
@@ -1806,6 +1826,36 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "beyond:scaled"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "durga_hands",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:forge_apprentice"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "durga_hands",
+                "every": 2
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -1898,7 +1948,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_durga",
-      "text": "Round Start: Grant your equipped allies +3|+3.",
+      "text": "Round Start: Grant your equipped allies +3|+3. The plates lock: they also get Barrier this round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1909,6 +1959,17 @@
               "power": 3,
               "health": 3,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_equipped_allies",
+              "keyword": "barrier",
+              "duration": "round"
             }
           ]
         }

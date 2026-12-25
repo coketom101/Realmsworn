@@ -16,6 +16,7 @@ const Portents = preload("res://src/adventure/portents.gd")
 const LivingGround = preload("res://src/adventure/living_ground.gd")
 const Gilded = preload("res://src/adventure/gilded.gd")
 const Foes = preload("res://src/adventure/foes.gd")
+const Spotlight = preload("res://src/adventure/spotlight.gd")
 const IntroFeatures = preload("res://src/progression/intro_features.gd")
 const TYPES = ["encounter", "elite"]
 const NONE = "none"
@@ -69,13 +70,18 @@ static func for_stop(run, n) -> String:
 		return ""
 	if not IntroFeatures.open_in(state, "monsters"):   # a new player's first roads stay simple
 		return ""
-	if not run.mission_for(n).is_empty() or Portents.for_stop(run, n) != "" or LivingGround.for_stop(run, n) != "" or Gilded.is_golden(run, n):
+	if not run.mission_for(n).is_empty() or Gilded.is_golden(run, n):
+		return ""
+	var spot = Spotlight.on(run)   # one extra per battle: there the portent and the ground make way for the monster
+	if not Spotlight.open_to_guests(run, n) if spot else (Portents.for_stop(run, n) != "" or LivingGround.for_stop(run, n) != ""):
+		return ""
+	if spot and (str(enemy.get("portent", NONE)) != NONE or str(enemy.get("battlefield", NONE)) != NONE):   # it names a twist of its own
 		return ""
 	# MD5, not hash(): neighbouring stop names get neighbouring hashes, which roll alike (portents.gd)
 	var key = "monster|%d|%d|%s|%s" % [int(state.get("seed", 0)), int(state.get("floor", 1)), str(state.get("adventure", "")), str(n.get("id", ""))]
 	var roll = Rng.new(key.md5_text().substr(0, 7).hex_to_int() | 1)
 	roll.next_int(7)
-	if roll.next_int(100) >= (int(numbers().get("chance", 0)) if chance < 0 else chance):
+	if roll.next_int(100) >= (chance if chance >= 0 else Spotlight.MONSTERS if spot else int(numbers().get("chance", 0))):
 		return ""
 	if Foes.opening_stops(adv, adv.get("nodes", [])).has(str(n.get("id", ""))):
 		return ""

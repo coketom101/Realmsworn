@@ -1,6 +1,7 @@
 extends RefCounted
 # Units that react to the fight round them:
 #   brace   a unit about to be struck sets itself just before the blow
+#   knock   a unit that lives through a heavy blow is thrown back by it (blow_weight.gd)
 #   flinch  the units beside a big hit or a death recoil from it, and so does a unit whose Barrier ate the blow
 #   roar    the unit that killed an enemy rears up; cheer: its allies hop
 #   slump   a unit at a third of its Health or less sags and breathes hard until it is healed (rise)
@@ -8,11 +9,12 @@ extends RefCounted
 # the card in it: lunges, hits, slides and hovers all move the card, so the two never fight over it. No redraws.
 const Drama = preload("res://src/ui/drama/drama.gd")
 const BIG = 5            # a hit this big makes the units beside it flinch
+const KNOCK = {2: 16.0, 3: 30.0}   # px, by the weight of the blow (heavy, giant)
 const LOW = 0.34         # this part of its full Health or less: it slumps
 const LOW_MIN = 3        # units with less full Health than this never do (a 1-Health token is not hurt)
 const MAX_FLINCH = 4
 const MAX_CHEER = 5
-const TIME = {"brace": 0.36, "flinch": 0.42, "roar": 0.62, "cheer": 0.6, "slump": 0.5, "rise": 0.4}
+const TIME = {"brace": 0.36, "knock": 0.5, "flinch": 0.42, "roar": 0.62, "cheer": 0.6, "slump": 0.5, "rise": 0.4}
 
 static func low(health, full_health) -> bool:
 	return int(full_health) >= LOW_MIN and int(health) > 0 and float(health) <= max(1.0, float(full_health) * LOW)
@@ -40,7 +42,10 @@ static func steps(before, after, events, out, full) -> Array:
 		if s["anim"] != "lunge" or not s.has("target") or s.get("blade", false):
 			continue
 		var uid = s["target"]
-		if units.has(uid) and not braced.has(uid):
+		var thrown = float(KNOCK.get(int(s.get("blow", 1)), 0.0))
+		if units.has(uid) and thrown > 0.0 and not eaten.has([s["uid"], uid]):
+			react.append({"anim": "react", "how": "knock", "uid": uid, "at": float(s["at"]) + 0.13, "dir": 1 if int(uid) % 2 else -1, "far": thrown})
+		if units.has(uid) and not braced.has(uid) and int(s.get("blow", 1)) > 0:   # nobody braces for a tap
 			braced[uid] = true
 			react.append({"anim": "react", "how": "brace", "uid": uid, "at": float(s["at"]), "dir": 1})
 			if eaten.has([s["uid"], uid]):
@@ -50,7 +55,7 @@ static func steps(before, after, events, out, full) -> Array:
 	for s in out:
 		if flinched.size() >= Drama.pieces(MAX_FLINCH):
 			break
-		if s["anim"] == "summon" or not ((s["anim"] == "hit" and int(s.get("amount", 0)) >= BIG) or (s["anim"] == "death" and not s.has("how"))):
+		if s["anim"] == "summon" or not ((s["anim"] == "hit" and int(s.get("amount", 0)) >= BIG and int(s.get("blow", 2)) >= 2) or (s["anim"] == "death" and not s.has("how"))):
 			continue
 		var me = was.get(s["uid"], units.get(s["uid"], {}))
 		if me.is_empty():
@@ -73,9 +78,6 @@ static func steps(before, after, events, out, full) -> Array:
 		if first == null:
 			continue
 		var killer = -1
-		for e in events:   # a blow the timing rings already showed has no lunge in this plan
-			if e.get("shown", false) and e.get("t") == "strike" and e.get("dst", -2) == first["uid"] and units.has(e["src"]):
-				killer = e["src"]
 		for s in out:
 			if s["anim"] == "lunge" and s.get("target", -2) == first["uid"] and units.has(s["uid"]):
 				killer = s["uid"]
@@ -171,6 +173,11 @@ static func play(w, s):
 			move = func(k):
 				var e = min(1.0, k * 3.2) * (1.0 - smoothstep(0.62, 1.0, k))
 				_pose(slot, "brace", Vector2(0, -3.0 * up * e), 0.0, Vector2(1.0 + 0.07 * e, 1.0 - 0.09 * e))
+		"knock":      # flung back towards its owner, then it drags itself into line again
+			var far = float(s.get("far", 16.0))
+			move = func(k):
+				var e = min(1.0, k * 7.0) * pow(1.0 - k, 1.4)
+				_pose(slot, "knock", Vector2(0.15 * far * d * e, -far * up * e), 0.28 * far * d * e, Vector2(1.0 + 0.04 * e, 1.0 - 0.05 * e))
 		"flinch":     # jerks away and leans, then settles back
 			move = func(k):
 				var e = min(1.0, k * 6.0) * pow(1.0 - k, 1.6)

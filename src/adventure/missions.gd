@@ -14,6 +14,7 @@ const Mission = preload("res://src/engine/mission.gd")
 const Gilded = preload("res://src/adventure/gilded.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
 const Foes = preload("res://src/adventure/foes.gd")
+const Spotlight = preload("res://src/adventure/spotlight.gd")
 const RunStory = preload("res://src/progression/run_story.gd")
 const FILE = "res://assets/missions/missions.json"
 const TYPES = ["encounter", "elite"]
@@ -60,7 +61,7 @@ static func for_stop(run, n) -> Dictionary:
 	var key = "mission|%d|%d|%s|%s" % [int(run.state.get("seed", 0)), int(run.state.get("floor", 1)), str(run.state.get("adventure", "")), str(n.get("id", ""))]
 	var roll = Rng.new(key.md5_text().substr(0, 7).hex_to_int() | 1)   # MD5, not hash(), as in portents.gd
 	roll.next_int(7)
-	if roll.next_int(100) >= int(data().get("chance", 0)) or Foes.opening_stops(adv, adv.get("nodes", [])).has(str(n.get("id", ""))):
+	if roll.next_int(100) >= int(data().get("chance", 0)) or Foes.opening_stops(adv, adv.get("nodes", [])).has(str(n.get("id", ""))) or not Spotlight.open_to_guests(run, n):
 		return {}
 	var kinds = Mission.KINDS.filter(func(k): return fits(run.db, enemy, k))
 	return config(run.db, adv, enemy, str(kinds[roll.next_int(kinds.size())]))

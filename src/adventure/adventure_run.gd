@@ -39,14 +39,17 @@ const Missions = preload("res://src/adventure/missions.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
 const RelicForge = preload("res://src/progression/relic_forge.gd")
 const LivingGround = preload("res://src/adventure/living_ground.gd")
+const Spotlight = preload("res://src/adventure/spotlight.gd")
 const Monsters = preload("res://src/adventure/monsters.gd")
 const Battlefield = preload("res://src/engine/battlefield.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
 const Giants = preload("res://src/adventure/giants.gd")
+const Plans = preload("res://src/adventure/plans.gd")
 const Bounties = preload("res://src/progression/bounties.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
 const Heist = preload("res://src/adventure/heist.gd")
 const DayNight = preload("res://src/adventure/day_night.gd")
+const ShortRoad = preload("res://src/adventure/short_road.gd")   # the quick length of an adventure
 const VERSION = 1
 const COMBAT_TYPES = ["encounter", "elite", "boss"]
 const NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion",
@@ -117,6 +120,7 @@ func claim_comeback() -> bool:
 # `bonuses` comes from Progression.start_bonuses(); `relics` are the equipped relic ids.
 # `adventure_id` can also be a generated adventure Dictionary (random maps and modes); it is kept in the save.
 # `mode` names the game mode ("" for a normal adventure); `mode_opts` are the generator options for endless floors,
+# "short": true takes a normal adventure at its quick length (src/adventure/short_road.gd),
 # plus "second" (double champion: the second champion) and "picks"/"champion_copies" (draft).
 # Any run (a mode or a normal adventure) can take "second" (a partner champion: duo bonus, src/adventure/run_extras.gd)
 # and "curses" (curse ids picked before the run; their heat raises the rewards).
@@ -199,6 +203,8 @@ func start(adventure_id, who, seed_value, bonuses = {}, relics = [], mode = "", 
 		state["generated"] = generated
 	else:
 		state["map_nodes"] = adv.get("nodes", [])   # the run keeps its own map (see adventure())
+		if mode == "" and mode_opts.get("short", false):
+			ShortRoad.cast(self, adv, seed_value)   # fewer of its stops
 	cast_foes()
 	_cast_boss_pool()
 	GuestStars.place(self)   # one event stop may become the Wandering Star (guest stars)
@@ -436,6 +442,14 @@ func set_wild_monsters(on):
 		state["wild_monsters"] = true
 	else:
 		state.erase("wild_monsters")
+
+# One extra per battle (src/adventure/spotlight.gd): main turns it on for every new run after start(). `chains`: the
+# setting "Ultimates and Chains" is on.
+func set_spotlight(on, chains = true):
+	if on and not state.has("guided"):
+		state["spotlight"] = {"chains": chains}
+	else:
+		state.erase("spotlight")
 
 # Gilded cards and golden foes (src/adventure/gilded.gd): main turns them on from the "gilded" setting after start().
 func set_gilded(on):
@@ -690,6 +704,8 @@ func adventure():
 		return adv
 	_frozen_adv = adv.duplicate(false)
 	_frozen_adv["nodes"] = nodes
+	if ShortRoad.on(state):
+		ShortRoad.dress(_frozen_adv, state)
 	_frozen_from = adv
 	return _frozen_adv
 
@@ -1169,8 +1185,10 @@ func encounter_config():
 	if not (typeof(fight) == TYPE_DICTIONARY and fight.has("enemy")):   # softer ones on living ground for a new champion
 		var ease = LivingGround.ease(self, n)
 		var dark = DayNight.harder(self, n)   # and tougher ones at night (src/adventure/day_night.gd)
+		var brief = ShortRoad.harder(self)   # and on a quick Nightmare
 		for k in answer:
-			answer[k] = int(round((100.0 + answer[k]) * (100.0 - ease[k]) * (100.0 + dark[k]) / 10000.0)) - 100
+			answer[k] = int(round((100.0 + answer[k]) * (100.0 - ease[k]) * (100.0 + dark[k]) * (100.0 + brief[k]) / 1000000.0)) - 100
+		answer["nexus"] = int(round((100.0 + answer["nexus"]) * (100.0 + Plans.harder(self, n)) / 100.0)) - 100   # a boss whose plans you can stop
 	if answer["nexus"] != 0:
 		nexus_pct = int(round((1.0 + nexus_pct / 100.0) * (1.0 + answer["nexus"] / 100.0) * 100.0)) - 100
 	if nexus_pct != 0:
@@ -1267,25 +1285,29 @@ func encounter_config():
 	var rules_now = int(cmb.get("rules", 1 if not cmb.get("history", []).is_empty() else CombatRules.RULES))
 	var player_extra = {}
 	# Ultimates and chains (src/engine/heroics.gd): only in a battle that froze them on (main.start_run_battle, setting
-	# "heroics"). You have both; every enemy chains its cards, and bosses have an Ultimate of their own.
+	# "heroics"). You have both; the enemy chains its cards where you can, and bosses have an Ultimate of their own.
 	if bool(cmb.get("heroics", false)):
-		player_extra = {"ultimate": my_ultimate(),
-			"chains": Heroics.chains()}
-		enemy["chains"] = Heroics.chains()
+		player_extra = {"ultimate": my_ultimate()}
+		var chained = Spotlight.chains(self, n, is_fight)   # (one extra per battle, src/adventure/spotlight.gd)
+		if chained:
+			player_extra["chains"] = Heroics.chains()
+			enemy["chains"] = Heroics.chains()
 		if n.get("rival", false):   # a champion like you: their own Ultimate, but no boss guard
 			enemy["ultimate"] = Heroics.ultimate_for(db.champions.get(str(state["rival"]["champion"]), {}))
 		if n.has("echo") and not is_fight:   # so has an Echo of your winning deck (src/adventure/echoes.gd)
 			enemy["ultimate"] = Heroics.ultimate_for(db.champions.get(str(n["echo"]["champion"]), {}))
 		if str(n.get("type", "")) == "boss" and not is_fight:
 			enemy["ultimate"] = Heroics.ultimate_of_enemy(db, enemy, str(n.get("name", "")), str(adv.get("region", "")))
-			enemy["guard"] = BossGuard.config(Heroics.data().get("guard", {}), not is_midboss(n))   # break the boss
+			enemy["guard"] = BossGuard.config(Heroics.data().get("guard", {}), not is_midboss(n), chained)   # break the boss
+	if Plans.on(self) and not is_fight:   # a boss announces its big moves (src/adventure/plans.gd)
+		var plans = Plans.config(self, n, foe)
+		if not plans.is_empty():
+			enemy["plans"] = plans
 	if bool(cmb.get("last_stand", false)):   # one final round instead of losing (src/engine/last_stand.gd)
 		player_extra["last_stand"] = Heroics.data().get("last_stand", {}).duplicate()
 	var giant = Giants.of_enemy(foe)
 	if not giant.is_empty():
 		enemy["giant"] = Giants.config(giant)
-	if bool(cmb.get("timing", false)):   # perfect timing (src/engine/timing.gd), frozen the same way
-		player_extra["timing"] = Heroics.data()["timing"].duplicate(true)
 	var out = {"rules": rules_now, "enemy_strength": strength, "power_dials": dials if typeof(dials) == TYPE_DICTIONARY else {}, "name": fight.get("name", n.get("name", "Battle")) if typeof(fight) == TYPE_DICTIONARY else n.get("name", "Battle"), "description": n.get("description", ""), "power_fantasy": level,
 		"node_effect": effect, "trial": trial, "portent": portent, "enemy_nexus_bonus": grown, "enemy_power_growth": growth,
 		"player": {"cards": state["deck"].duplicate(), "nexus": state["nexus"], "lead": lead_cards(),
@@ -1622,18 +1644,12 @@ const NIGHTMARE_RAMP = {"ramp_start": 50, "ramp_per_win": 50}
 # 1 and 2 stars, in the same way ("normal" without it). A static var so the sims can try numbers.
 static var HEROICS_ANSWER = {
 	"boosted": {"normal": {"nexus": 35, "power": 0}, "nightmare": {"nexus": 35, "power": 0}},
-	"balanced": {"easy": {"nexus": 20, "power": 48}, "normal": {"nexus": 20, "power": 24}, "nightmare": {"nexus": 20, "power": 48}, "nightmare_top": {"nexus": 20, "power": 18}}}
+	"balanced": {"easy": {"nexus": 20, "power": 48}, "normal": {"nexus": 20, "power": 24}, "nightmare": {"nexus": 20, "power": 45}, "nightmare_top": {"nexus": 20, "power": 18}}}
 
 # The answer grows with the powers that count (RunPressure.counted_powers): a champion with all its stars has nearly
 # all of it from the first battle, a brand-new one (no powers yet) meets the same enemies as before and the tougher
 # ones only later in the run.
 const HEROICS_FULL_AT = 6.0
-
-# Perfect timing (src/engine/timing.gd) has an answer of its own in battles that have it on, added to the one above. It
-# is about half of what a middling player's taps are worth, so tapping always pays. On boosted power (RunPressure.boosted:
-# Power Fantasy, the default, and above) it is Nexus only: enemy strength costs far more wins there than Nexus does.
-static var TIMING_ANSWER = {"boosted": {"normal": {"nexus": 4, "power": 0}, "nightmare": {"nexus": 4, "power": 0}},
-	"balanced": {"normal": {"nexus": 4, "power": 2}, "nightmare": {"nexus": 4, "power": 2}}}
 
 # The row of the answer tables this road reads (a table without the narrow rows uses "nightmare" or "normal").
 func answer_row() -> String:
@@ -1648,10 +1664,9 @@ func heroics_answer() -> Dictionary:
 	var own = answer_row()
 	var power = "boosted" if RunPressure.boosted(self) else "balanced"
 	var share = clampf(RunPressure.counted_powers(self) / HEROICS_FULL_AT, 0.0, 1.0)
-	for part in [["heroics", HEROICS_ANSWER[power]], ["timing", TIMING_ANSWER[power]]]:
-		if bool(state.get("combat", {}).get(part[0], false)):
-			for k in out:
-				out[k] += int(round(part[1].get(own, part[1][row])[k] * share))
+	if bool(state.get("combat", {}).get("heroics", false)):
+		for k in out:
+			out[k] = int(round(HEROICS_ANSWER[power].get(own, HEROICS_ANSWER[power][row])[k] * share))
 	return out
 
 # What the enemies get for your stronghold (src/progression/stronghold.gd): percent with every room at its top level,
@@ -1667,11 +1682,12 @@ func keep_answer() -> Dictionary:
 # What the enemies get for the stronger star powers and bonus stars (Thomas, 24 Dec 2026: every star buffed; the
 # enemies grow, never the player shrinks): percent with all six stars lit, less with fewer, so a champion without stars
 # meets the same enemies as before. Rows as in HEROICS_ANSWER. Tuned with tools/balance_recheck.py
-# (docs/balance/dynamic_stars_2026-12-24.md).
+# (docs/balance/dynamic_stars_2026-12-24.md). Lowered on 25 Dec 2026, when tapping in fights went away: with these a
+# champion wins as many runs as it did with middling taps (docs/balance/no_taps_2026-12-25.md).
 const STARS_TUNING = 18
 static var STARS_ANSWER = {
-	"boosted": {"normal": {"nexus": 60, "power": 0}, "nightmare": {"nexus": 60, "power": 0}},
-	"balanced": {"normal": {"nexus": 50, "power": 0}, "nightmare": {"nexus": 60, "power": 0}, "nightmare_top": {"nexus": 100, "power": 5}}}
+	"boosted": {"normal": {"nexus": 40, "power": 0}, "nightmare": {"nexus": 25, "power": 0}},
+	"balanced": {"normal": {"nexus": 35, "power": 0}, "nightmare": {"nexus": 25, "power": 0}, "nightmare_top": {"nexus": 40, "power": 0}}}
 
 # On top of that for a run with one of a champion's two spare star sets (state["star_set"]), whose decks and cards are
 # built around their stars: percent more enemy Power and Health with all six lit. More Nexus changed nothing here
@@ -2105,7 +2121,7 @@ func legendary_relic_stop(n) -> bool:
 		return false
 	if n.get("secret_boss", false):
 		return true
-	return adventure().get("nightmare", false) and n.get("next", []).is_empty()
+	return adventure().get("nightmare", false) and n.get("next", []).is_empty() and not ShortRoad.on(state)   # not at quick length
 
 func is_legendary_relic(id) -> bool:
 	return str(db.relics.get(id, {}).get("rarity", "")) == "legendary" and str(db.relics.get(id, {}).get("champion", "")) == ""

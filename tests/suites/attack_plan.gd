@@ -157,7 +157,11 @@ func test_grab_all_then_drag_enemies_onto_challengers():
 	ui._refresh()
 	var all = [plain["uid"], d1["uid"], d2["uid"]]
 	check(plan.row_units(false) == all, "the empty table takes along everyone who can attack")
+	check(ui.lane_rows[ME].find_children("*", "Label", true, false).any(func(l): return l.text.contains("SWIPE UP")), "the lane says so")
+	check(ui.screen_root.find_children("*", "Button", true, false).all(func(b): return not b.text.to_lower().contains("all")), "no attack-all button")
 	check(plan.zone_text(all).contains("ALL 3"), "the lane says how many")
+	check(plan.drop_many([plain["uid"]], true) and plan.row_units(true) == [plain["uid"]], "a lane with somebody in it holds only them")
+	check(ui.screen_root.find_children("*", "Button", true, false).all(func(b): return not b.text.to_lower().contains("select all")), "and no Select all beside the ring")
 	check(plan.drop_many(all, true) and ui.attack_group.keys() == all, "dropped in the lane they all attack")
 	check(ui._prompt().contains("enemy onto"), "then the prompt asks for the enemies: " + ui._prompt())
 	check(ui._unit_mark(f1, FOE) == "target" and ui._unit_mark(f2, FOE) == "target", "and they glow")

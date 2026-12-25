@@ -283,7 +283,8 @@ class Scorer:
         if isinstance(v, (int, float)):
             return float(v)
         notes.add("scaling amount")
-        return 3.0
+        caps = [x for x in v.get("min", []) if isinstance(x, (int, float))] if isinstance(v, dict) else []
+        return float(min(caps + [3.0]))   # {"min": [1, room in hand]} is never more than 1
 
     def target_mult(self, t):
         return MANY.get(t, 1.0)

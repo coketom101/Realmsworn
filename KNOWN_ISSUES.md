@@ -1,9 +1,9 @@
 # Known issues and limits
 
-## Open now (checked 2026-12-24 for version 3.1)
+## Open now (checked 2026-12-25 for version 3.2)
 - Not yet confirmed on real hardware: the Light (OpenGL) graphics engine and haptics on a phone, the upright phone
   layout, Save to file through Android's file picker, the PC in-game update with its art and music, and
-  everything new in 3.0 and 3.1 (see docs/releases/3.0.md and 3.1.md). Every one of these passes its automated check in the cloud (tools/ named in CLAUDE.md).
+  everything new in 3.0 to 3.2 (see docs/releases/3.0.md, 3.1.md and 3.2.md). Every one of these passes its automated check in the cloud (tools/ named in CLAUDE.md).
 - A battle left half way keeps the cards, powers and set-up it started with (since 2026-12-18), so an update no
   longer restarts it. Battles saved by 2.6.7 or older still replay on the new content the first time, and an engine
   change that is not gated by the rules version can still restart one ("Half-played battles after updates" below).
@@ -11,6 +11,7 @@
   the kept copy has lost the order of its cards (save files sort keys). Unchanged decks are fine since 3.1.
 - Upright phone with Screen edge space on Large and Ultimates on: the battle page is 30 px wider than the screen
   (`battle_fit_check.gd -- 1080 2400 touch phone heroics edge=large`; since 3.0). The default edge space fits.
+- A champion's favourite heart needs the mouse or a finger: the keyboard can't reach it (`src/ui/fav_heart.gd`, since 3.2).
 - Enemy AI (all levels) plans one round at most: it plans the round's mana, combat tricks and lethal, but no combo
   across rounds. It never reads your hidden cards (tested).
 - Balanced power setting: every road is inside its target in the bot sims since 2026-12-18 (enemy rules 17: every
@@ -504,7 +505,7 @@ check the code before relying on one.
 - The new music, sounds, card weight and the constellation page by touch are not yet seen or heard on real hardware.
 ## Phone layout (2026-12-07)
 - Phone board: board cards stay about as big as on the PC table (their own text about 6 sp on a 6.5 inch phone;
-  hold a card for the full view). The right column's small buttons (Select all, Clear, Pass instead) are about
+  hold a card for the full view). The right column's small buttons (Clear, Pass instead) are about
   27 dp tall. Sandbox battles keep the PC table (its tools drawer). Not yet seen on a real phone.
 - The studio, sandbox and packs pages keep the PC layout on phones (dense making tools).
 
@@ -707,10 +708,6 @@ check the code before relying on one.
 - Balance comes from bots (Easy AI playing your side), which aim by a simple rule: people who break the right part first will find giants easier than the sims say. On the Nightmare road the bots beat 57% of giants, about as often as its other bosses.
 - Not seen on a real phone yet. A giant's battle costs 2 to 4% more time per frame than another boss's on the test machine.
 
-## Perfect timing (2026-12-22)
-- Tried with sent taps under a software renderer only, never on a real phone. The windows are a little kinder after the blow for slow screens; if taps feel late on Thomas's phone, widen or shift TimingUI.PERFECT_IN and GOOD_IN (the "Easier" setting is there meanwhile).
-- The rings are a visual cue only: there is no sound that leads up to the beat.
-- Bots "tap" at fixed odds (35% perfect, 40% good). A player who lands nearly every blow gets more than the enemies' answer takes back.
 ## The road rival (2026-12-22)
 - Not seen on a real phone yet; the pages were checked at phone sizes on a PC.
 - The simulated players pick their road without looking at what the rival would take, so the numbers in docs/balance/road_rival_2026-12-22.md are for people who ignore the race or always run it, not for people who weigh each stop.

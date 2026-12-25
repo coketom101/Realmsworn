@@ -8,7 +8,10 @@ const RefuseFx = preload("res://src/ui/refuse_fx.gd")
 const MonsterUI = preload("res://src/ui/monster_ui.gd")
 const Battlefield = preload("res://src/engine/battlefield.gd")
 const BattlefieldView = preload("res://src/ui/battlefield_view.gd")
+const EffectBadge = preload("res://src/ui/effect_badge.gd")
 const AttackPlan = preload("res://src/ui/attack_plan.gd")
+const EnemyPlans = preload("res://src/engine/enemy_plans.gd")
+const PlanUI = preload("res://src/ui/plan_ui.gd")
 const LANE_PAIR_GAP = 8   # between the two fights of one living lane
 
 var ui
@@ -44,6 +47,12 @@ func _fill_board(row, side, pairs = []):
 		_spot_tile(row, m, side, size, m["pos"] == pl["board"].size())
 	for l in pl["landmarks"]:
 		_landmark_card(row, l, side, size)
+
+# How many cards a side's back row holds while `pairs` fight: units not in it, Spots and Rugs, landmarks.
+func back_row_count(side, pairs) -> int:
+	var pl = ui.game.players[side]
+	var in_lane = _lane_units(side, pairs)
+	return pl["board"].filter(func(u): return not in_lane.has(u["uid"])).size() + Main.SpotMarks.waiting(ui.game, side).size() + pl["landmarks"].size()
 
 func _spot_tile(row, mark, side, size, next):
 	var tile = Main.SpotMarks.SpotTile.new().setup(ui.db, mark, next)
@@ -104,6 +113,8 @@ func board_card_size(n):
 	var room = ui._table_w() - 24
 	if n * (ui.BOARD_CARD.x + 10) - 10 <= room:
 		return ui.BOARD_CARD
+	if Main.UITheme.phone_battle:
+		return Main.PhoneTable.row_card(ui.BOARD_CARD, n, room)
 	var w = floor((room - 4 * (n - 1)) / float(max(1, n)))
 	return Vector2(w, round(w * ui.BOARD_CARD.y / ui.BOARD_CARD.x))
 
@@ -127,6 +138,8 @@ func _unit_slot(parent, u, side, card_size, compact, lane = false, ground = ""):
 		w.gui_input.connect(_on_unit_input.bind(u["uid"], side, w))
 	else:
 		w.gui_input.connect(plan.on_foe_input.bind(u["uid"], w))
+	if side == EnemyPlans.HERO and EnemyPlans.open(ui.game).get("uid", -1) == u["uid"]:   # a boss's plan is after it
+		slot.add_child(PlanUI.Mark.new().setup(card_size))
 	if Main.SpotMarks.is_maker(ui.db, u["card"]):
 		w.mouse_entered.connect(link_spots.bind(side, true, u["card"]))
 		w.mouse_exited.connect(link_spots.bind(side, false, u["card"]))
@@ -166,7 +179,54 @@ func _tile_info(info, side, u = null, lane = false):
 		# Everywhere: a unit that took an Everywhere buff when it was summoned wears the mark (its hover explains it).
 		if int(u.get("everywhere", 0)) > 0 and ui.db.keywords.has("everywhere"):
 			info["keyword_ids"] = info.get("keyword_ids", []) + ["everywhere"]
+	if Main.UITheme.phone_battle:
+		info["badge"] = EffectBadge.of(_against_its_start(info, u), ui.db)
 	return info
+
+# The badge tells what happened to a unit in this battle: its Power and Health are held against what its card comes into
+# play with here (the power settings and the enemy's strength change every card), not against the printed numbers.
+func _against_its_start(info, u) -> Dictionary:
+	if u == null or not info.has("base_power") or not info.has("base_health"):
+		return info
+	var out = info.duplicate()
+	out["base_power"] = max(0, ui.game.base_stat(u["owner"], u["card"], "power"))
+	out["base_health"] = max(1, ui.game.base_stat(u["owner"], u["card"], "health"))
+	return out
+
+# ---------- the phone boards' one badge per unit (effect_badge.gd) ----------
+# Whether a tap now is on this unit's badge and nothing is waiting for the tap as a pick (a spell's target, a block, an
+# enemy to challenge).
+func on_badge(uid) -> bool:
+	var w = ui.unit_widgets.get(uid)
+	return ui.selected_hand == -1 and ui.selected_unit == -1 and is_instance_valid(w) and pointer_on_badge(w)
+
+func pointer_on_badge(w) -> bool:
+	if not w.has_badge_corner() or not w.is_inside_tree():
+		return false
+	var finger = ui.touch_input.finger if ui.touch_input != null else Vector2.INF
+	return w.on_badge(finger if finger != Vector2.INF else w.get_global_mouse_position())
+
+func open_effects(uid) -> Variant:
+	var w = ui.unit_widgets.get(uid)
+	var u = ui.game.find_unit(uid)
+	if u == null or not is_instance_valid(w) or w.info.get("badge", {}).is_empty():
+		return null
+	for c in ui.screen_root.get_children():
+		if c is EffectBadge.EffectPanel:
+			c.close()
+	ui._hide_inspect()
+	ui.sfx("click")
+	var rows = []
+	for e in w.info["badge"]["entries"]:
+		var said = EffectBadge.words(e, ui.db)
+		rows.append({"entry": e, "name": said[0], "text": said[1], "bad": EffectBadge.is_bad(e, ui.db)})
+	if u["equip"] != "":
+		var eq = ui.game.card(u["equip"])
+		rows.append({"entry": {}, "name": "Carries " + str(eq["name"]), "text": str(eq.get("text", "")), "bad": false})
+	var p = EffectBadge.EffectPanel.new()
+	ui.screen_root.add_child(p)
+	p.setup(ui, str(w.info.get("name", "")), rows, w)
+	return p
 
 func _on_unit_input(event, uid, side, w):
 	if ui.refresh_held:
@@ -660,16 +720,12 @@ func _fill_lane(row, side, pairs):
 		if side == ui.ME and not ui.watching and ui.game.priority == ui.ME and ui.game.phase == "main" and ui.game.can_attack(ui.ME) and ui.selected_hand == -1:
 			# (short words upright, 600 wide, and where the sandbox's tools and a wild monster leave little room)
 			hint = "DRAG UNITS HERE" if Main.UITheme.upright or ui._table_w() - MonsterUI.lane_room(ui) < 450.0 else "DRAG UNITS HERE TO ATTACK"
+			if plan.row_units(false).size() > 1:
+				hint += "\nSWIPE UP TO SEND THEM ALL"
 		if hint != "":
 			var l = ui._add_label(row, hint, 12)
+			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			Main.UITheme.heading(l, 12, Color(Main.UITheme.GOLD_BRIGHT, 0.8), 4, 700)   # readable over the painting (UI review 2026-12-11: it was grey on grey)
-			# one press sends every unit that can attack into the lane (the A key does the same)
-			if ui.game.players[ui.ME]["board"].any(func(u): return ui.game.can_be_attacker(u)):
-				var all = ui._bar_button(row, "\u2694  Attack all" if Main.UITheme.upright else "\u2694  Attack with all", _on_select_all)
-				all.name = "AttackAll"
-				all.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-				Main.UITheme.primary(all)
-				all.tooltip_text = "Send every unit that can attack into the lane (key A)"
 			_monster_room(row)
 		return
 	var size = lane_card_size(pairs.size())
@@ -687,19 +743,11 @@ func _fill_lane(row, side, pairs):
 			_unit_slot(into, u, side, size, true, true, ground)
 		else:
 			var text = ""
-			var challenger = -1
 			if not p.has("done"):
 				text = "UNBLOCKED" if not ui.game.attacks.is_empty() else "OPEN"
 				if side == ui.ME and ui._defending():
 					text = "BLOCK HERE"
-				elif side == ui.FOE and ui.game.attacks.is_empty() and p["side"] == ui.ME and ui.game.priority == ui.ME and not challenge_targets(p["a"]).is_empty():
-					# across from an attacker that can challenge: pick its enemy from here
-					challenger = p["a"]
-					text = "NOW TAP AN ENEMY TO CHALLENGE" if ui.selected_unit == challenger else "DRAG AN ENEMY HERE TO FIGHT IT"
-			var slot = _open_slot(size, text)
-			if challenger != -1:
-				_challenge_slot(slot, challenger)
-			into.add_child(slot)
+			into.add_child(_open_slot(size, text))
 	_monster_room(row)
 
 # A wild monster's plate stands at the end of both lanes (monster_ui.gd): the fights keep clear of it.
@@ -712,35 +760,6 @@ func _monster_room(row):
 	gap.custom_minimum_size.x = beside - Main.LANE_GAP
 	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(gap)
-
-# The open place across from your Challenger while you line up an attack: tapping it picks that attacker, so the
-# next tap on an enemy challenges it.
-func _challenge_slot(slot, attacker_uid):
-	slot.name = "ChallengeSlot"
-	slot.mouse_filter = Control.MOUSE_FILTER_STOP
-	slot.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	slot.tooltip_text = "Pick which enemy %s pulls into blocking" % _unit_name(attacker_uid)
-	var box = slot.get_theme_stylebox("panel").duplicate()
-	box.border_color = Color(1.0, 0.35, 0.25, 0.8 if ui.selected_unit == attacker_uid else 0.45)
-	box.set_border_width_all(2)
-	slot.add_theme_stylebox_override("panel", box)
-	for l in slot.get_children():
-		if l is Label:
-			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			l.add_theme_color_override("font_color", Color(1.0, 0.55, 0.45, 0.85))
-	slot.gui_input.connect(func(event):
-		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
-			pick_challenger(attacker_uid))
-
-# Picks your attacker so the next tap on an enemy chooses who it challenges.
-func pick_challenger(attacker_uid):
-	if ui.game == null or ui.game.priority != ui.ME or not ui.attack_group.has(attacker_uid) or challenge_targets(attacker_uid).is_empty():
-		return false
-	ui.selected_hand = -1
-	ui.selected_unit = attacker_uid
-	ui.message = Main.CHALLENGE_HINT
-	ui.tap_refresh()
-	return true
 
 # An empty place across from an attacker: nobody blocks it (yet).
 func _open_slot(size, text):
@@ -775,22 +794,18 @@ func _card_widget(parent, info, mark, card_size, compact, callback, detail):
 	parent.add_child(w)
 	return w
 
-# The phone hand strip: what the board leaves it, with the lanes' height while they are folded (UI pass 9).
-# The phone board's hand card: bigger upright while the lanes are folded (BattleScreen._fold_upright_lanes).
+# The phone board's hand card and the strip it rests in: both grow while the lanes are folded (phone_table.gd).
 func phone_hand_card() -> Vector2:
-	if Main.UITheme.upright and ui.lanes_folded:
-		return (Main.PHONE_HAND_CARD * Main.UPRIGHT_FOLD_HAND).round()
-	return Main.PHONE_HAND_CARD
+	return (Main.PHONE_HAND_CARD * ui.hand_scale).round()
 
 func phone_hand_strip() -> float:
-	var gain = 2.0 * (Main.PHONE_TABLE["lane"] - Main.PHONE_FOLDED_LANE) if ui.lanes_folded else 0.0
-	return Main.PHONE_HAND_STRIP + gain
+	return ui.hand_strip
 
 func _hand_lift() -> float:
 	if Main.UITheme.upright:
 		return Main.UPRIGHT_HAND_LIFT
 	if Main.UITheme.phone_battle:   # the phone board: just far enough to show the whole card
-		return max(8.0, Main.PHONE_HAND_CARD.y - (phone_hand_strip() - Main.HAND_REST_Y) + 8.0)
+		return max(8.0, phone_hand_card().y - (phone_hand_strip() - Main.HAND_REST_Y) + 8.0)
 	return Main.HAND_LIFT_TOUCH if Main.UITheme.touch else Main.HAND_LIFT
 
 func _on_hand_enter():
@@ -830,6 +845,7 @@ func _peek_ribbons(up):
 		if pk != null:
 			pk.set_meta("hand_up", up)
 			pk.visible = not up and not (w.is_hovered() if w.has_method("is_hovered") else false)
+			w.queue_redraw()   # (its own keyword row shows again, or leaves the icons to the ribbon)
 
 # Whether the pointer is over the hand (its strip, or the risen cards above it): a redraw keeps the hand up.
 func _pointer_on_hand(holder) -> bool:
@@ -939,7 +955,7 @@ func _fill_hand(box):
 	# the card under the pointer comes to the front, so overlapping hides nothing you need
 	# the opening hand lies side by side; held cards on the PC table too while there is room (UI pass 23: a 116 px step
 	# hid half of every name on a grown 1080p hand) and on an upright phone, the sideways phone hand keeps its overlap
-	var max_step = 116.0
+	var max_step = card_size.x - 4.0
 	if ui.game.phase == "mulligan":
 		max_step = card_size.x + 22.0
 	elif not Main.UITheme.phone_battle or Main.UITheme.upright:   # (upright too: three or four cards fit whole)
@@ -960,6 +976,9 @@ func _fill_hand(box):
 			mark = "selected"
 		elif ui.game.can_play(ui.ME, i) or ui.game.needs_replace(ui.ME, i):
 			mark = "playable"
+		# how much of the card the next one leaves open: its keyword icons go there (CardWidget.hand_row)
+		var spines = Main.UITheme.upright and ui.game.phase != "mulligan" and step < card_size.x * Main.HandPeek.SPINE_BELOW
+		info["hand_room"] = card_size.x if grid or i == n - 1 else min(card_size.x, step - (Main.HandPeek.SPINE_W + 2.0 if spines else 0.0))
 		var w = _card_widget(rise, info, mark, card_size, false, _on_hand.bind(i), Main.CardView.details(ui.game, ui.ME, id))
 		var offset = i - mid
 		# while choosing a mulligan the hand is lifted to the middle of the empty table
@@ -991,7 +1010,6 @@ func _fill_hand(box):
 			w.add_child(Main.TableMoments.SwapMark.new())   # a clear mark on each card going back
 		if edge_marks and (i == 0 or i == n - 1):
 			w.add_child(ui._edge_mark(card_size, i == 0))   # Edgeplay: these two are the edges of your hand
-		var spines = Main.UITheme.upright and ui.game.phase != "mulligan" and step < card_size.x * Main.HandPeek.SPINE_BELOW
 		if spines:
 			# a crowded upright hand shows whole cards, but each one's name is under the next: the name runs up the
 			# strip that shows, like a book's spine (UI pass 25; the last card shows its own name)
@@ -1361,6 +1379,9 @@ func refuse_card(i, sound = true):
 
 func _on_unit(uid, side):
 	if _drop_click():
+		return
+	if on_badge(uid):   # reading what is on a unit is no move: it works while the enemy thinks too
+		open_effects(uid)
 		return
 	ui.flush_held_refresh()
 	if ui.game.phase == "over" or ui.game.phase == "mulligan" or ui.game.priority != ui.ME or ui.game.find_unit(uid) == null:

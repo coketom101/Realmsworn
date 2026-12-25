@@ -10,6 +10,7 @@ const ArtFolder = preload("res://src/content/art_folder.gd")
 const ArtTile = preload("res://src/ui/art_tile.gd")
 const ChampionPortrait = preload("res://src/ui/champion_portrait.gd")
 const Journeys = preload("res://src/progression/journeys.gd")
+const LengthChoice = preload("res://src/ui/length_choice.gd")
 const RunExtras = preload("res://src/adventure/run_extras.gd")
 const Prestige = preload("res://src/progression/prestige.gd")
 const WorldMaps = preload("res://src/content/world_maps.gd")
@@ -102,9 +103,11 @@ func show():
 		strip.add_child(srow)
 		_map_tabs(srow, shown)
 		# RUN CODE goes up into the title bar, beside ADVENTURES: in the strip it was cut off at the right edge
+		_surprise_button(page.get_node("TitleBar").get_child(0))
 		_run_code_button(page.get_node("TitleBar").get_child(0))
 	else:
 		_map_tabs(page.get_node("TitleBar").get_child(0), shown)
+		_surprise_button(page.get_node("TitleBar").get_child(0))
 		_run_code_button(page.get_node("TitleBar").get_child(0))
 	var area = Control.new()
 	area.name = "WorldMapArea"
@@ -214,6 +217,17 @@ func _map_tabs(bar, shown):
 		b.name = "MapTab_" + mid
 		b.custom_minimum_size = Vector2(0, 48 if UITheme.phone_pages else 38)
 		b.set_meta("chip", true)
+
+# A champion, a star set and an adventure picked for you (src/ui/surprise_panel.gd).
+func _surprise_button(bar):
+	if UITheme.upright or not menus.Surprise.ready(db(), prog()):   # (no room beside the title upright: home has it)
+		return
+	var b = ui._add_button(bar, "SURPRISE ME", ui.open_surprise)
+	b.name = "SurpriseOpen"
+	b.custom_minimum_size = Vector2(0, 48 if UITheme.phone_pages else 38)
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	b.set_meta("chip", true)
+	b.tooltip_text = menus.SURPRISE_TIP
 
 # Play a friend's shared run (src/ui/run_code_panel.gd).
 func _run_code_button(bar):
@@ -427,9 +441,7 @@ func _season_tile(col, tile_h):
 
 func open_season_settings():
 	menus.show_settings()
-	if menus.settings_screen != null and menus.settings_screen.tab != "gameplay":
-		menus.settings_screen.tab = "gameplay"
-		menus.settings_screen.show()
+	menus.settings_screen.open_advanced("gameplay")
 
 # ---------- the champion at the bottom left ----------
 func _champion_chip(area):
@@ -607,6 +619,8 @@ func _panel(area, g):
 		lock.name = "StartLock"
 		lock.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		lock.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	if db().adventures.has(adventure) and ids.has(adventure) and prog().why_adventure_locked(adventure) == "":
+		LengthChoice.block(ui, col, adventure, show)
 	var foot = HBoxContainer.new()
 	foot.add_theme_constant_override("separation", 8)
 	col.add_child(foot)

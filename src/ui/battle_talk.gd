@@ -14,6 +14,7 @@ const Faces = preload("res://src/ui/drama/faces.gd")
 const Echoes = preload("res://src/adventure/echoes.gd")
 const Grudges = preload("res://src/adventure/grudges.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
+const Spotlight = preload("res://src/adventure/spotlight.gd")
 
 const BIG_HIT = 0.2       # of your whole Nexus, lost at one go: the boss crows about it
 const TAUNT_WAIT = 1200   # msec: a taunt comes once the blow it is about has landed on the screen
@@ -57,8 +58,15 @@ func _after_intro():
 	if ui.screen == "combat" and ui.game != null and boss_moment() == "intro" and not ui.boss_said.has("intro"):
 		ui._refresh.call_deferred()
 
+# On a road with one extra per battle (src/adventure/spotlight.gd) people speak only where nothing else is going on.
+func _talks_here() -> bool:
+	if ui.run == null or not Spotlight.on(ui.run):
+		return true
+	var fight = ui.run.state.get("fight")
+	return Spotlight.talks(ui.run, ui.run.current_node(), typeof(fight) == TYPE_DICTIONARY and fight.has("enemy"))
+
 func _quiet() -> bool:
-	return ui.watching or ui.profile == null or not bool(Main.SettingsModel.value(ui.profile.get("settings", {}), "speech_bubbles"))
+	return not _talks_here() or ui.watching or ui.profile == null or not bool(Main.SettingsModel.value(ui.profile.get("settings", {}), "speech_bubbles"))
 
 # The moment the boss speaks for now ("" none): the latest of intro, phase and the result.
 func boss_moment() -> String:
@@ -318,8 +326,8 @@ func _place(overlay, bubble: Dictionary, side: int, now, others: Array):
 		for w in ui.unit_widgets.values():   # the slot a unit stands in, which stays put while the unit lands or lunges
 			b.avoid.append(w.get_parent() if w.get_parent() is Control else w)
 		b.avoid.append_array(ui.hand_widgets)
-		for row in ui.lane_rows:   # the lane's hint and its Attack with all button
-			b.avoid.append_array(row.get_children().filter(func(c): return c is Label or c is Button))
+		for row in ui.lane_rows:   # the lane's hint
+			b.avoid.append_array(row.get_children().filter(func(c): return c is Label))
 		if ui.table_parts.has("line"):
 			b.avoid.append(ui.table_parts["line"].round_rect)
 			b.half = func():
@@ -327,7 +335,7 @@ func _place(overlay, bubble: Dictionary, side: int, now, others: Array):
 				var y = line.get_global_rect().get_center().y if is_instance_valid(line) else 0.0
 				var h = b.get_viewport_rect().size.y
 				return [0.0, y] if side == ui.FOE and y > 0.0 else [y, h]
-		b.avoid.append_array([ui.monster_widget, ui.mission_widget, ui.pass_ring_widget, ui.prompt_label])
+		b.avoid.append_array([ui.monster_widget, ui.mission_widget, ui.plan_widget, ui.pass_ring_widget, ui.prompt_label])
 		b.avoid.append_array(ui.ult_widgets + ui.mana_widgets + ui.token_widgets)
 		if ui.giant_widgets.has("row"):   # the row itself is as big as the screen
 			b.avoid.append_array(ui.giant_widgets["row"].plates)

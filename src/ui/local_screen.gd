@@ -470,8 +470,6 @@ func build_config(seed_used):
 		for side in ["player", "enemy"]:
 			cfg[side]["ultimate"] = Heroics.ultimate_of_deck(ui.db, cfg[side])
 			cfg[side]["chains"] = Heroics.chains()
-	if ui.timing_on() and mode != "hotseat":   # perfect timing for you (src/engine/timing.gd)
-		cfg["player"]["timing"] = Heroics.data()["timing"].duplicate(true)
 	return cfg
 
 func start():

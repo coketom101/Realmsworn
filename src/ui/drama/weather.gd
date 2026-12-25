@@ -42,9 +42,14 @@ const OF_FAMILY = {"spell_fire_sheet": "embers", "spell_frost_sheet": "snow", "s
 # ---------- what it is like (pure) ----------
 
 static func kind_of(region: String) -> String:
+	var land = land_named(region)
+	return str(OF_FAMILY.get(str(Entrance.theme(land)["sheet"]), "")) if land != "" else ""
+
+# A land by its proper name, as the painted effects know it, from a name in any case (main.battle_land); "" for none.
+static func land_named(region: String) -> String:
 	for r in Entrance.Painted.library().get("regions", {}):
 		if r.to_lower() == region.to_lower():
-			return str(OF_FAMILY.get(str(Entrance.theme(r)["sheet"]), ""))
+			return r
 	return ""
 
 static func stage(game) -> int:

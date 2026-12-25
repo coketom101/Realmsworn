@@ -6159,6 +6159,14 @@ Every screen (238 set-ups) was photographed on PC, phone sideways and phone upri
 - MenuFx.pop asked a freed control what it is; GoldPour.pour and MenuFx.page_turns asked a page that was gone for its tree between two frames. Keep the tree in a variable before the first `await`, and check is_instance_valid before `is`.
 - The Codex index is built on a worker thread. A battle started meanwhile adds derived cards to db.cards, and walking that table on the other thread ended the whole game. Anything that reads the card database on a thread takes `db.snapshot()` first.
 
+## One extra a battle (2026-12-25, Thomas agreed to "bring them into an adventure one at a time")
+- Chains (Momentum), Portents, living battlefields, missions, wild monsters and talking champions could all meet in one battle. Now a battle has at most one of them.
+- The battle columns of a road are cut into stretches of two or more: the first is plain (champions and bosses talk, nothing else), then Chains, Portents and living ground take a stretch each, in an order the run's seed shuffles. Short roads fit fewer of them, long ones all. Inside its stretch a Portent or a ground is in every battle that has room for it, so a player gets to know it; elsewhere there is none.
+- Missions (as often as before), wild monsters and golden foes can still take over single battles after the first stretch, and are alone there. Bosses, giants, grudge foes, Echoes, the rival and the Hunter have no extra beside their own rules; only they and the plain battles have speech bubbles.
+- A boss's guard is thinner where nobody chains (5 plays for a boss, 4 for a mid-boss, instead of 8 and 6), because Chains were what broke it quickly.
+- The stop preview says when a battle has Chains and what they pay. Ultimates, the last stand, trials, stop effects and day and night are unchanged. No feature is gone and there is no new setting; runs saved before this keep what they had.
+- Rules src/adventure/spotlight.gd (state["spotlight"], main.spotlight_on()); tests tests/suites/spotlight.gd; shots chains_preview, chains_battle; sims `spotlight`, and `no_<feature>` leaves a feature out of `live`. Win rates: docs/balance/one_extra_a_battle_2026-12-25.md.
+
 ## Written banter and boss taunts (2026-12-24, Thomas: "Can you try written one first")
 - Champions talk to each other. When a champion is played and another stands on the table, friends hail each other and enemies challenge: 238 exchanges between 226 pairs who know each other, and five lines for each of the 297 champions for everyone else. A line or a pair's words are heard once an adventure; after that the champion's own play line comes as before.
 - Your champion answers a boss when the battle opens. The boss that ends the road gets its challenge; a boss that is a champion yours knows shares words with it instead.
@@ -6213,3 +6221,122 @@ Thomas said yes to "a rival, a hunter, a grudge foe and an Echo can all turn up;
 - An endless run or a world keeps its chaser on every floor or chapter.
 - Monthly quests for rivals and Hunters ask for two instead of four and three, because each comes less often.
 - Tests: tests/suites/road_extras.gd.
+
+## Favourites and "Surprise me" (2026-12-25)
+Thomas said yes to four small extras; these are two of them.
+- Favourite champions: a heart on every portrait of the champion list (on PC it shows while the mouse is over the portrait) and on the champion's page. Favourites stand first in every list a champion is chosen from: the champion list (with headings of their own), the champion choice of adventures and modes, duo partners and the arrows from champion to champion. Search, filters and sorting work as before inside both parts. They travel with an exported save.
+- "Surprise me": a button beside PLAY on the home and in the world map's title bar (not upright, where the title needs the room). Three cards turn over: a champion you own, one of its three star sets and an adventure that suits its stars (Nightmares only with six stars and level 30). PICK AGAIN is free; SET OUT starts it with 50 extra gold and 25% more champion XP at the end, won or lost. The star set counts for that run only.
+- It shows once a first adventure has been started and there are at least three champions and three roads to pick from, and not while an adventure is going.
+- Rules src/progression/favourites.gd and surprise.gd (no UI), the heart src/ui/fav_heart.gd, the panel src/ui/surprise_panel.gd, main.start_surprise; the bonus is the reward profile's `surprise` {gold, xp_percent}. Tests: tests/suites/favourites_surprise.gd; screenshot scenarios favourites, surprise, surprise_home, surprise_map.
+
+## Short settings pages (2026-12-25, Thomas)
+- Settings > Gameplay, Power, Display and Controls show their everyday settings; the rest waits under an ADVANCED bar at the end of the page (`SettingsScreen._advanced`), which says what is in it and how many of those settings you changed. It stays open until you close it or the game. Nothing was removed and no key changed, so every saved value counts as before.
+- `SettingsModel.EVERYDAY` names what stays in sight; any other key of `TAB_KEYS` is an advanced one. Controls splits by device: a phone sees touch options first, a mouse-only PC the keyboard. Sound, Accessibility, Updates and Saves were short already and show everything.
+- The season tile on the world map opens Gameplay with ADVANCED open (`open_advanced`). Restore defaults still puts the whole page back, hidden settings too.
+- Fixed on the way: the chosen power preset was gold letters on solid gold.
+- Tests tests/suites/settings_advanced.gd (every setting has exactly one row); shots `tools/scroll_check.gd ... settings_<tab>_advanced`.
+
+## Help for the weakest champions (2026-12-25)
+Thomas agreed to "help for the weakest champions": the ones whose own star set rated lowest get stronger, nobody gets weaker.
+- The 30 champions rated D (own star set below 4.0; Ulla, Durga and Garrow at the bottom) have more to one to three of their stars: tools/star_dynamic/lifts.py, applied last by star_rewrite.py. Pure additions, each in the champion's own words and with its own kind of unit.
+- Why they lost: an empty or outnumbered board by Round 2 to 6, while their stars made units bigger that were not there. Most lifts bring one of the champion's own units each round or whenever its mechanic works.
+- Four drew their own deck empty while winning (Madame Zell in every run she lost, Quenna in nearly every one, the Unburdened and Livia): their decks refill when they run low. Zell's Fortune "The Empty Chair" chained and burned her deck while her hand was full; it draws only when there is room now.
+- Ratings are marked on a kept scale (tools/champion_ratings_scale.json, the roster as measured on 24 December), so a champion that gets better climbs and nobody else moves. Before, somebody always had to be last. `build <files> rescale` marks everybody afresh after a balance change of the whole game.
+- Tests: tests/suites/weak_champion_lifts.gd, tests/test_star_dynamic.py, tests/test_champion_ratings.py. Report docs/balance/weakest_champions_2026-12-25.md.
+
+## Enemy plans (2026-12-25)
+Thomas: "How would enemy plans work", then "Ok" to the description.
+- Every few rounds a boss or mid-boss announces a big move that lands next round. A strip beside its portrait shows the picture, "NEXT ROUND: FIRESTORM", what it does, what stops it and how far you are; a tap tells the whole plan. A unit it hunts is marked on the table.
+- Stop it and nothing happens, and the boss is Vulnerable: its Nexus takes 50% more damage until the end of the next round. Get half way and the move lands at half strength. A move never takes your last point of Nexus health.
+- 40 plans (three for each of ten groups of regions, ten for any boss; tools/enemy_plans.py), ten moves and six answers, stronger and harder to stop on harder roads. Every boss uses three, two of them from its region, dealt from the run's seed. Pictures are powers' pictures the game already had.
+- One thing at a time: a boss with a Portent, living ground or a wild monster, a giant, an Echo, the rival and the Hunter have no plans. The chip about the enemy's next power steps aside while a plan is coming and is told with it.
+- The computer player reads plans too, so the bots answer them. Setting Enemy plans (Gameplay), opens after 2 wins, an explanation card, two achievements and a weekly quest, a scene in the run's story.
+- Balance, with and without plans (bots, every ninth champion, 26 to 34 runs a road): Power Fantasy 1-, 2- and 5-star roads and Nightmare 8 unchanged, 3-star 88 -> 85%; Balanced 88 -> 91%, 85 -> 88%, Nightmare 8 85 -> 82%, hardest Nightmare 65 -> 59%. Each change is one run or two, both ways, so bosses get no extra Nexus (Plans.ANSWER 0). The bots stop about 55% of the plans; a person who stops more has it easier.
+- Rules src/engine/enemy_plans.gd, who has them src/adventure/plans.gd, look src/ui/plan_ui.gd. Tests tests/suites/enemy_plans.gd, tests/test_enemy_plans.py; screenshot scenarios boss_plan, boss_plan_half, boss_plan_mark, boss_plan_stopped; `plan` in tools/battle_fit_check.gd.
+
+## Lethal and winning-attack warnings (2026-12-25)
+Thomas: yes to "clear warnings: show when the enemy could defeat you next turn, or when you have a winning attack".
+- What there was: an attack you had already lined up said "LETHAL if unblocked". Nothing warned about the enemy's next attack, and nothing said that you could win.
+- A ribbon on your hero: red LETHAL NEXT ROUND (or THIS ROUND) when the enemy's attack defeats you even behind your best blocks, amber BLOCK NEXT ROUND when only blocking saves you, red DEFEAT NEXT ROUND when you fall before anyone attacks (an empty deck, a burning power). A hover or tap gives the numbers and what helps.
+- Your attack: a gold YOU CAN WIN ribbon on the enemy's hero when an attack of yours wins whatever the enemy blocks, a Challenger's pulls included, and the words by the dial say what is left to do (swipe up, drag this one onto that one) until it is lined up. There is no button for it: Thomas had the attack-all button taken out. Lined up, it reads LETHAL without "if unblocked".
+- While you block, the prompt and your Nexus say DEFEAT as long as what still gets through would finish you.
+- Only the table counts. The sums run on a copy with blank cards for the enemy's hand and both decks, no enemy Snares, and Masks and Veiled cards read as what they look like, so a warning tells nothing hidden (the outcome preview had shown Snares and Masks through; fixed too). A card from the enemy's hand can therefore still beat a warning.
+- A boss's announced plan (Enemy plans) is counted too, because it lands before the next attack; the ribbon's explanation names it and says whether stopping it would save you.
+- Off in lessons, puzzles, replays and battles between two people.
+- Checked over 56 bot battles of base starting decks: each of the 21 battles lost to an attack had shown the ribbon at the last decision, and all 14 winning attacks won when the enemy could not answer with a card. Red shows in about 1 round in 10, amber in 1 in 5. The sums take about 4 ms a move (one in twenty over 10 to 30), done after the redraw.
+- Rules src/ui/lethal_watch.gd, screen src/ui/lethal_ui.gd; tests tests/suites/lethal_watch.gd; screenshot scenarios lethal_sure, lethal_block, lethal_win, lethal_line, lethal_pull, lethal_boss, lethal_plan, lethal_plan_win, lethal_defend.
+
+## Bigger cards and one badge per unit on phones (2026-12-25)
+Thomas agreed to seven ideas for clearer battles; these are "bigger cards on phones: more space for your units and hand, with less around the edges" and "group small icons on a unit into one badge you can tap to read".
+- The phone boards give their height to what is on them (src/ui/phone_table.gd, pure sums). With no fight on, the empty lanes fold to strips and the units and hand cards grow; when units line up, the row they left folds and the lanes grow. Sideways on a 20:9 phone units are about 150 x 110 (were 126 x 92), attackers about 230 x 142 (were 156 x 96), hand cards 135 wide (were 120); upright, units use their whole width and are nearly twice as tall. The PC table is unchanged.
+- On phones a unit wears one round badge (src/ui/effect_badge.gd) in place of the strip of icons: the thing that matters most, "+2" for the rest, a red rim when something on it is bad for it. A tap opens a list of all of it with names and rules words; the next tap closes it. It works while the enemy thinks and is never a move.
+- The badge compares a unit with what its card comes into play with, not with the printed numbers: the enemy strength setting made every enemy look weakened.
+- A swipe up in your empty lane takes all units along as well as one from your row, which units now fill on an upright phone.
+- Beside the ribbons and boss plans merged the same day: the enemy's hero keeps the height its Ultimate's dial needs, names keep off the thicker frames of tall units, and the "Enemy attacks" note stands in the enemy's empty back row (upright) or your lane (sideways) instead of over an attacker.
+- Checked with real touches: tools/touch_check.gd -- <out dir> phone (badge taps), tools/drag_check.gd, tools/battle_fit_check.gd in all four phone shapes (0 failures); redraw time and memory are level with before. Not seen on a real phone.
+- Tests: tests/suites/phone_table.gd, effect_badge.gd. Shots: phone_crowd, phone_quiet, phone_effects.
+
+## Blows by weight, small moments together, a final boss's own ending (2026-12-25)
+Thomas picked these from a list of feel ideas: stronger hits for big units, faster small moments, a bigger boss finish.
+- Checked first: weight by size, vibration and final blows existed, but a blow counted as heavy from 6 Power on. In real Power Fantasy runs the usual attacker has 17 to 21 Power (up to 90), so every blow was the same. src/ui/blow_weight.gd weighs a blow against the usual Power on the table: tap, solid, heavy, giant (about 24 / 48 / 20 / 8% of blows). Each has its own wind-up, reach, shake, frozen moment, stone, sound (a tap sounds light), knock-back and vibration. A whole attack takes about as long as before: taps are quicker, giants slower.
+- src/ui/small_moments.gd: small effects of one kind (buffs, lights, keyword pops, draws) all start within 0.36 s however many there are, and the next move waits only until each has been read. Big moments (level-ups, casts, Ultimates, phases, heavy landings) keep their time. Measured with tools/feel_probe.gd at 1x, three seeds, two set-ups: the wait between your moves fell from a median 2.19 to 1.77 s and 2.24 to 1.76 s, a round from 8.0 to 7.1 s and 9.4 to 8.4 s, with no animation cut and no sound early.
+- src/ui/drama/boss_fall.gd: the boss that ends a road (AdventureRun.is_final_boss) goes down in an ending of its own after your champion's last blow. Its painting rises over the darkened table, cracks three times, breaks into pieces of itself in its land's element, what is left of its army crumbles, and its name HAS FALLEN; then the usual victory. 3.7 s, a tap skips it, the boss's music plays on until it breaks. Not in replays, with reduced effects or with Battle drama off; fewer pieces on "light".
+- No new pictures or sound files (the crack and the collapse are made in code). Tests tests/suites/blow_weight.gd, boss_fall.gd; film it with tools/anim_frames.gd `boss_falls`.
+- Not yet felt on a real phone: the four strengths of vibration and the boss's.
+
+## Simpler battle controls (2026-12-25, Thomas)
+Thomas: remove perfect timing ("remove both, don't think it is needed") and "redo the health of enemies to match", no attack-all button "since I should be able to select all my units", and no challenge section "since I pull the enemy unit into battle".
+- Fights play by themselves: no rings, no taps on blows or blocks, no setting, card, quests or achievements for them. src/engine/timing.gd stays only so battles saved or recorded with taps replay the same.
+- No attack-all button in the lane and no Select all beside the ring. A swipe up on the empty table or the empty lane sends everyone, and the lane says so. Key A does it on PC.
+- The place across from a Challenger is a plain open one. Dragging the enemy onto your unit, or tapping both, is how you pick its opponent.
+- Enemy Nexus is 10 to 30% lower for a champion with all its stars (less with fewer), so runs won are back where they were with the taps: docs/balance/no_taps_2026-12-25.md.
+- Checked: tests/suites/old_taps.gd, attack_plan.gd; tools/drag_check.gd (touch in both phone layouts, mouse), battle_fit_check, tutorial_check, adventure_bot; not on a real phone.
+
+## Quick length for every adventure (2026-12-25)
+Thomas approved the idea of "a quick version with fewer stops, for when you only have a few minutes on your phone".
+- Every adventure (base, Expansion 1, Worlds Beyond, Astralab, Nightmares) can be taken at its full length, which is unchanged, or quick: 7 stops with 3 battles on 1- and 2-star roads, 8 stops with 4 battles (one a mid-boss) from 3 stars on, instead of 13 to 28 stops.
+- A quick road is made of the adventure's own stops: its opening, a column to gear up, a battle or an elite, a mid-boss, a camp and its own final boss. The run seed picks which, so it differs from run to run. The Hunter, the rival, giants, nightfall and hidden trails need the longer road.
+- FULL / QUICK stands above START on the world map's panel and in the footer of the setup and picture pages, with the stops of each and what a quick run pays. The choice is remembered.
+- It pays its part of the finish XP and rewards, by its length (55% on the shortest roads, 30% on the longest). A win counts for unlocks, quests and Journeys. First-win rewards, reward slots, win marks, run records, Ascent levels, Echoes and a Nightmare's legendary relic need the full length, and a quick win never uses up the first-win reward.
+- Run codes keep the length (version 3, written only for quick runs; older codes still read).
+- Code: src/adventure/short_road.gd, src/ui/length_choice.gd; tests/suites/short_road.gd; screenshot scenarios quick_panel, quick_setup, quick_setup_prestige, quick_pictures, quick_map; sims take `short`, the adventure bot `quick`.
+
+## The star set to start with (2026-12-25)
+Thomas said yes to: "with three sets each for 297 champions, I'd mark one as 'best to start with' and say in one line how each set plays".
+- The star set page opens with its sets side by side as cards: name, power and one plain line on how it plays ("Block with thorns; attackers hurt themselves on you."). One of them carries the mark "Best to start with"; its page says how often it won the test runs beside the other two. The table that compared the sets before is gone, its numbers stand on the cards.
+- A champion with fewer than three stars lit whose best set isn't the one in play says so on the champion page: the set button reads "Start with set 2" and opens that set. The Gameplan uses the same plain line, and so does the "Surprise me" panel. On an upright phone the favourite's heart stands beside the champion's name: over it, it made the page 18 px taller than the screen.
+- The mark is measured: every set of every champion plays 24 runs the way a newcomer would (Power Fantasy, a careless player; The Undercity at level 8 with one star, the Blood Pits at level 14 with three). 70% of the choice is how those went, 30% how good the set is in the end; the champion's own set wins a draw. tools/champion_ratings.py (START_TESTS, starts), in the ratings file as `start`.
+- The 891 lines are written by hand: assets/star_sets/how_they_play.json. Reader src/content/star_set_guide.gd, page src/ui/star_set_picker.gd. Tests tests/suites/star_set_guide.gd, tests/test_star_sets.py, tests/test_champion_ratings.py; screenshot scenarios star_set, star_set_new, star_set_start.
+
+## Keyword icons on the cards themselves (2026-12-25)
+Thomas: "Can you display keyword icons on cards when played and in hand".
+- In your hand (src/ui/keyword_row.gd, CardWidget.hand_row): the keywords were a word or icons about 10 px wide in the small row under the name, mostly under the next card or below the screen. They are now a row of pictures as big as an item's, over the name, in the middle of what the next card leaves open; one keyword alone has its name beside it. In a crowded upright hand, where only a narrow strip of each card shows, they go down its left edge under the cost, before the items. While a PC hand lies mostly below the screen they stand under the name ribbon. A lifted card shows them in the middle again. The opening hand has them too. Cards anywhere else (collection, shops, rewards) are unchanged.
+- On the board, phones: a unit's keywords left the one badge and are a row of icons on the edge away from its Power and Health, what decides a fight first, a red ring round a harmful one, "+2" when they don't fit. The badge keeps statuses, items and a loss of Power or Health, so most units have none. A tap on either opens the list of it all.
+- On the board, PC: the strip shows up to six icons (it was three, then "+n"), a little smaller when there are many.
+- Checked: battle_fit_check, touch_check, drag_check and hand_drag_check in the three layouts (0 failures), idle frame, redraw time and memory level with before (battle_board_perf, PC and phone). Not seen on a real phone. No new art.
+- Tests: tests/suites/keyword_row.gd, effect_badge.gd. Shots: keyword_cards, keyword_hand (eight cards), keyword_opening.
+- With it: a battle page could be a few pixels too wide with six fighting pairs in the lanes, because the lines beside your deck (seeded cards, champions' counters, in the phone's bigger letters) made the left column wider than the table allowed for, and so did the sandbox's drawer. The lanes and the hand now give that width (main.left_extra, set in BattleScreen._build_columns). Check: battle_fit_check `seeded pairs`.
+- Also from the adventure bot (`seed=3 runs=3 quick phone`, now 0 problems): on a sideways phone extra lines beside your deck could make the page 15 px too tall (the enemy's hero gives way now), and closing the game while the lethal watch was thinking gave an error. A hand card redraws its name ribbon and keyword row when they come onto or leave the screen as the hand glides (HandPeek._notification).
+
+## What's new after updates (2026-12-25)
+Asked by Thomas: "a quick picture tour after each update, so you can see what changed and try it".
+- The first time the home screen shows after an update, a panel opens with one page per change: a picture of the real game, a title, a sentence or two and a button that goes straight to the thing (CHOOSE A SET opens your champion's star sets). NEXT, a swipe, the mouse wheel or the keyboard turn the pages.
+- After trying something, the home screen has a small notice to go on with the pages left. Closing the tour ends it; Settings > Guide keeps the tours of the last three versions, Settings > Updates has a button for the newest.
+- A player who skipped a version gets both tours, the newest first. A new player gets none, and a page about a feature that opens with wins says when it opens. With the feature tips turned off only the notice shows.
+- Pages are small files in assets/whats_new (tools/whats_new.py): the next release (3.2) has eight: star sets, boss plans, win and lethal warnings, keyword icons, simpler battles, ratings, Surprise me, quick length; version 3.1 has four pages to read in the Guide.
+- Seen working: the real game started as a copy that last ran 3.0 opened the tour, and a restart kept it on its page; real clicks, taps, swipes and keys on PC, sideways and upright phone layouts.
+- Tests: tests/suites/whats_new.gd, tests/test_whats_new.py; screenshot scenarios whats_new, whats_new_last, whats_new_long, whats_new_notice, whats_new_guide.
+
+## Everybody rated again (2026-12-25)
+All 297 champions with all three star sets, 12 runs a test, after the battle changes of 25 December and the lifts for the weakest: 49,896 runs on GitHub.
+- The letters and numbers are new, and the scale (tools/champion_ratings_scale.json) is this roster now. A champion can read lower than before without having changed: the letter says how it stands among the others, and the 30 lifted ones went past it. Nobody was made weaker.
+- Of the 30 champions rated D before the lifts, 28 are out of it (Madame Zell S, Gilda, Ixa, Quenna and Hadda A; Ulla and Durga C); Garrow (2.2 to 3.7) and Hulda (3.0 to 3.5) climbed but are still D. Lowest now: Sol, Mae, Ostrag, Mirabel, Sythrix.
+- The "Best to start with" marks are in (`start`): the champion's own set for 75 champions, set 2 for 113, set 3 for 109.
+- The workflow plays 80 parts, 12 at a time: a part takes 27 to 60 minutes, everybody with three sets about four hours.
+- Seen in the runs, not changed: 24 battles in 49,896 runs had a chain of more than 2,500 effects cut short (Celandine and Vaelkor most often); the battle goes on.
+
+## Release 3.2 (2026-12-25)
+- main.VERSION and project.godot config/version 3.2, notes in docs/releases/3.2.md, the tour's eight pages in assets/whats_new/3.2. Holds everything merged since 3.1: ratings (PRs 525, 526), three star sets (524, 540), one or two extras an adventure (527), one extra a battle (532, 541), short settings pages (528), favourites and Surprise me (529), simpler battle controls (530), bigger cards on phones (531), lethal warnings (534), enemy plans (536), blows by weight and the boss's ending (537), stronger stars for the weakest (538), quick length (539), keyword icons (542) and the picture tour (533). Thomas, asked whether to release everything as one update: "Yep".
+- Checked on saves of 3.1: 172 of them, 152 with a battle half way (72 at elites, mid-bosses and bosses, 7 with taps of the old perfect timing in their moves): every one resumed where it was left, no battle restarted.
+- Found by the bots: coins still in the air when the run bar was made anew logged "Lambda capture at index 1 was freed" (GoldPour keeps the purse through a weakref now). A line of banter heard just before the game is closed can be heard once more; the bot no longer counts that as a changed run.
+- Found by the page checks: on a rich save the Cards page was up to 6 px too wide on a sideways phone; the purse now leaves the title bar a little earlier (`PURSE_SLACK` in menu_screens.gd). `simulation_all` in scroll_check plays the whole roster and never ends in the cloud: leave it out.

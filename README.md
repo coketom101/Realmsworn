@@ -9,7 +9,7 @@ The game was called "Path of Champions - Offline Edition" until 0.35 and was ren
 names. Every champion, card, power, relic, picture and line of text is our own or freely licensed; no Riot assets or
 card data are included.
 
-**Current version: 3.1 (2026-12-24).** Release notes for every version are in [docs/releases/](docs/releases/).
+**Current version: 3.2 (2026-12-25).** Release notes for every version are in [docs/releases/](docs/releases/).
 Tested on every change by GitHub Actions in Godot 4.7.2 (Linux headless, plus a Windows smoke test and an Android
 build). System requirements: [SYSTEM_REQUIREMENTS.md](SYSTEM_REQUIREMENTS.md).
 

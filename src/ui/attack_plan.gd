@@ -150,6 +150,7 @@ func drop_many(uids, into_lanes) -> bool:
 	return changed
 
 # The units a drag of the empty table takes along: from your row all that can still attack, from the lane all attackers.
+# While nobody attacks yet, a swipe up in the empty lane calls everyone too: on a phone the units fill their row.
 func row_units(in_lane) -> Array:
 	if ui.game == null or ui.watching or ui.game.priority != ui.ME or ui.selected_hand != -1 or not ui.game.can_attack(ui.ME):
 		return []
@@ -174,8 +175,9 @@ func on_row_input(event, in_lane, panel):
 	elif event is InputEventMouseMotion and ui.unit_drag.has("row"):
 		var pos = event.global_position
 		if not ui.unit_drag["dragging"]:
-			var uids = row_units(in_lane)
-			if uids.is_empty() or pos.distance_to(ui.unit_drag["at"]) < Main.UNIT_DRAG_START:
+			var up = in_lane and ui.attack_group.is_empty()
+			var uids = row_units(in_lane and not up)
+			if uids.is_empty() or (up and pos.y > ui.unit_drag["at"].y - Main.UNIT_DRAG_START) or pos.distance_to(ui.unit_drag["at"]) < Main.UNIT_DRAG_START:
 				return
 			ui.unit_drag["dragging"] = true
 			ui._hide_inspect()

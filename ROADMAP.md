@@ -1,5 +1,5 @@
 # Roadmap
-Updated 2026-12-24 for version 3.1. Legend: [x] built and tested, [~] built with known limits, [ ] not started.
+Updated 2026-12-25 for version 3.2. Legend: [x] built and tested, [~] built with known limits, [ ] not started.
 Release history: docs/releases/. What each piece of work did: PROGRESS.md. Open problems: KNOWN_ISSUES.md.
 
 ## Phases of the project brief
@@ -23,7 +23,7 @@ Release history: docs/releases/. What each piece of work did: PROGRESS.md. Open 
   Forgotten One; 41 adventures from 1 star to Nightmare 10.
 - Phase 8 Advanced: [x] sandbox and champion test bench, simulation and balance tools, AI levels and personalities,
   generated maps and modes, mod (pack) manager, power dials (Power Fantasy and Balanced).
-- Run and world features (3.0): [x] Ultimates, Chains and boss guards, perfect timing, last stand, day and night, giant
+- Run and world features (3.0): [x] Ultimates, Chains and boss guards, last stand, day and night, giant
   bosses, the Hunter, road rivals, grudge foes, wild monsters, living battlefields, missions, Portents, recruited elites,
   card fusion, Gilded cards, heists, bounties, the Relic Forge, the Encroaching Dark, stronghold and expeditions; each
   has a switch and is introduced one at a time.
@@ -36,7 +36,7 @@ Release history: docs/releases/. What each piece of work did: PROGRESS.md. Open 
 Done today from the morning list: Balanced stars (PR 462), half-played battles keep their content (PR 456), weak
 champion buffs and Balanced first roads (PRs 467, 471, 472), content checker hardening (PR 473).
 1. A real-device playtest (checklist doc of 2026-12-18): the Light renderer, haptics, the upright layout, Android
-   save to file, PC update and downloads, everything new in 3.0 (perfect timing taps, the living map, the new battle screen).
+   save to file, PC update and downloads, everything new in 3.0 (the living map, the new battle screen).
 2. Faster opening of the slowest screens (packs, studio, Codex), and a living map that draws as fast as the plain one.
 3. Android developer verification (needs a new signing key before registering; the committed key is public).
 4. Voice lines and more music after the ElevenLabs credit reset (7 January).

@@ -1,0 +1,9 @@
+{
+ "title": "Quick adventures",
+ "text": "Only a few minutes? Take any adventure at its quick length: 7 or 8 stops with its own final boss. Press Quick above START. It pays part of the rewards and counts for unlocks and your Journey.",
+ "shot": "quick",
+ "go": "world_map",
+ "try": "PICK AN ADVENTURE",
+ "tint": "#7fd08a",
+ "order": 80
+}

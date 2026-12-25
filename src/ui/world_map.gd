@@ -10,6 +10,7 @@ const ArtFolder = preload("res://src/content/art_folder.gd")
 const ArtTile = preload("res://src/ui/art_tile.gd")
 const ChampionPortrait = preload("res://src/ui/champion_portrait.gd")
 const Journeys = preload("res://src/progression/journeys.gd")
+const LengthChoice = preload("res://src/ui/length_choice.gd")
 const RunExtras = preload("res://src/adventure/run_extras.gd")
 const Prestige = preload("res://src/progression/prestige.gd")
 const WorldMaps = preload("res://src/content/world_maps.gd")
@@ -618,6 +619,8 @@ func _panel(area, g):
 		lock.name = "StartLock"
 		lock.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		lock.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	if db().adventures.has(adventure) and ids.has(adventure) and prog().why_adventure_locked(adventure) == "":
+		LengthChoice.block(ui, col, adventure, show)
 	var foot = HBoxContainer.new()
 	foot.add_theme_constant_override("separation", 8)
 	col.add_child(foot)

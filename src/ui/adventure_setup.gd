@@ -32,6 +32,7 @@ const Cosmetics = preload("res://src/progression/cosmetics.gd")
 const ArtTile = preload("res://src/ui/art_tile.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const RegionIcon = preload("res://src/ui/region_icon.gd")
+const LengthChoice = preload("res://src/ui/length_choice.gd")
 const RunExtras = preload("res://src/adventure/run_extras.gd")
 const Ascent = preload("res://src/adventure/ascent.gd")
 const AdventurePicker = preload("res://src/ui/adventure_picker.gd")
@@ -517,6 +518,18 @@ func _footer(page):
 		if not has:
 			UITheme.primary(pick)
 	_prestige_dial(row)
+	if plan.get("mode", "") == "":
+		var under = row
+		if not upright and row.has_node("PrestigeDial"):   # no room beside the tiers: the length goes under the summary
+			under = VBoxContainer.new()
+			under.add_theme_constant_override("separation", 4)
+			under.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			row.add_child(under)
+			row.move_child(under, 0)
+			line.reparent(under, false)
+			line.max_lines_visible = 1
+			line.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		LengthChoice.buttons(ui, under, str(plan.get("adventure", "")), _redraw_length, under == row)
 	var why = why_not_embark()
 	var go = UITheme.primary(ui._add_button(row, "EMBARK", embark))
 	go.name = "Embark"
@@ -546,6 +559,17 @@ func _prestige_dial(row):
 		b.custom_minimum_size = Vector2(84, 38)
 		b.tooltip_text = "Normal enemies" if t == 0 else "%s adventure: much stronger enemies, %s rewards" % [Prestige.tier_name(t), "x" + str(Prestige.pick(prog().prestige_rules(), "reward_mult", t))]
 
+# The length buttons stand under the picker's pages too (AdventurePicker uses this footer).
+func _redraw_length():
+	if ui.screen == "choose_adventure":
+		picker.show()
+	else:
+		show()
+
+# Whether this plan sets out at the quick length (src/adventure/short_road.gd).
+func quick() -> bool:
+	return plan.get("mode", "") == "" and LengthChoice.ShortRoad.wanted(ui.profile) and LengthChoice.ShortRoad.fits(db().adventures.get(plan.get("adventure", ""), {}))
+
 func prestige_choice() -> int:
 	return clamp(int(plan.get("prestige", 0)), 0, prog().prestige_tier(champion()))
 
@@ -564,7 +588,9 @@ func summary() -> String:
 			bits.append("Journey leg %d: %s (%s)" % [leg + 1, l["name"], db().adventures.get(l["adventure"], {}).get("name", "?")])
 	elif plan.get("mode", "") == "" and db().adventures.has(plan.get("adventure", "")):
 		bits.append(str(db().adventures[plan["adventure"]]["name"]))
-	if plan.get("mode", "") == "" and ascent_choice() > 0:
+	if quick():
+		bits.append("Quick length")
+	elif plan.get("mode", "") == "" and ascent_choice() > 0:
 		bits.append("Ascent %d" % ascent_choice())
 	var cs = plan.get("curses", [])
 	if not cs.is_empty():
@@ -589,9 +615,9 @@ func embark():
 	if plan.get("mode", "") != "":
 		ui.start_mode(plan["mode"], id, -1, second, curses)
 	elif int(plan.get("journey", -1)) >= 0:
-		ui.start_journey(id, int(plan["journey"]), -1, second, curses, tier)
+		ui.start_journey(id, int(plan["journey"]), -1, second, curses, tier, quick())
 	else:
-		ui.start_adventure(plan["adventure"], id, -1, second, curses, tier)
+		ui.start_adventure(plan["adventure"], id, -1, second, curses, tier, quick())
 
 # Picks an adventure; when it is the champion's next open Journey leg, the run counts as that leg. `redraw` false:
 # the caller (the picker) redraws its own page.

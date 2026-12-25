@@ -178,7 +178,7 @@ static func history_entry(state, db, time, status = "") -> Dictionary:
 	if typeof(state.get("generated")) == TYPE_DICTIONARY:
 		adv_name = str(state["generated"].get("name", ""))
 	elif db != null and db.adventures.has(state.get("adventure", "")):
-		adv_name = str(db.adventures[state["adventure"]].get("name", ""))
+		adv_name = str(db.adventures[state["adventure"]].get("name", "")) + (" (Quick)" if state.has("short") else "")
 	var champ = str(state.get("champion_id", ""))
 	var champ_name = champ
 	var champ_card = str(state.get("champion", ""))

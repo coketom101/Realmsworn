@@ -6283,3 +6283,12 @@ Thomas: remove perfect timing ("remove both, don't think it is needed") and "red
 - The place across from a Challenger is a plain open one. Dragging the enemy onto your unit, or tapping both, is how you pick its opponent.
 - Enemy Nexus is 10 to 30% lower for a champion with all its stars (less with fewer), so runs won are back where they were with the taps: docs/balance/no_taps_2026-12-25.md.
 - Checked: tests/suites/old_taps.gd, attack_plan.gd; tools/drag_check.gd (touch in both phone layouts, mouse), battle_fit_check, tutorial_check, adventure_bot; not on a real phone.
+
+## Quick length for every adventure (2026-12-25)
+Thomas approved the idea of "a quick version with fewer stops, for when you only have a few minutes on your phone".
+- Every adventure (base, Expansion 1, Worlds Beyond, Astralab, Nightmares) can be taken at its full length, which is unchanged, or quick: 7 stops with 3 battles on 1- and 2-star roads, 8 stops with 4 battles (one a mid-boss) from 3 stars on, instead of 13 to 28 stops.
+- A quick road is made of the adventure's own stops: its opening, a column to gear up, a battle or an elite, a mid-boss, a camp and its own final boss. The run seed picks which, so it differs from run to run. The Hunter, the rival, giants, nightfall and hidden trails need the longer road.
+- FULL / QUICK stands above START on the world map's panel and in the footer of the setup and picture pages, with the stops of each and what a quick run pays. The choice is remembered.
+- It pays its part of the finish XP and rewards, by its length (55% on the shortest roads, 30% on the longest). A win counts for unlocks, quests and Journeys. First-win rewards, reward slots, win marks, run records, Ascent levels, Echoes and a Nightmare's legendary relic need the full length, and a quick win never uses up the first-win reward.
+- Run codes keep the length (version 3, written only for quick runs; older codes still read).
+- Code: src/adventure/short_road.gd, src/ui/length_choice.gd; tests/suites/short_road.gd; screenshot scenarios quick_panel, quick_setup, quick_setup_prestige, quick_pictures, quick_map; sims take `short`, the adventure bot `quick`.

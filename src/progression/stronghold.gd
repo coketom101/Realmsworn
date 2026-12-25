@@ -16,6 +16,7 @@ extends RefCounted
 # Where the perks work: bonuses() are added to every champion's start bonuses (Progression.start_bonuses, so never in trials
 # with fixed progress); extra(profile, key) is asked by the XP a run pays, relic level costs, expeditions, the Dark's pace
 # and AdventureRun (champion_item, through the start bonus "champion_item").
+const ShortRoad = preload("res://src/adventure/short_road.gd")   # the quick length of an adventure
 const Heist = preload("res://src/adventure/heist.gd")
 const PATH = "res://assets/stronghold/stronghold.json"
 const MAX_LEVEL = 5
@@ -112,6 +113,8 @@ static func after_run(profile, run_state, nightmare = false, freed = false) -> i
 		n += int(pay.get("nightmare", 0))
 	if won and Heist.on(run_state):   # out of a heist early: a share, as for its XP
 		n = max(int(pay.get("lost", 0)), int(ceil(n * Heist.xp_share(run_state))))
+	if won and ShortRoad.on(run_state):   # the quick length pays its part
+		n = max(int(pay.get("lost", 0)), int(ceil(n * ShortRoad.share(run_state))))
 	if freed:
 		n += int(pay.get("freed", 0))
 	add_stone(profile, n)

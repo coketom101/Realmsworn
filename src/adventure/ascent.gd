@@ -191,7 +191,7 @@ static func road_counts(adv: Dictionary, level: int) -> bool:
 # Whether a won run counts for the climb: a normal adventure (not a game mode or generated map) that meets the ROADS
 # row of the run's level (3 stars or more at first, a Nightmare at the top), or any Nightmare.
 static func counts(db, run_state) -> bool:
-	if run_state.has("generated") or str(run_state.get("mode_id", "")) != "" or run_state.has("guided"):
+	if run_state.has("generated") or str(run_state.get("mode_id", "")) != "" or run_state.has("guided") or run_state.has("short"):
 		return false
 	var adv = db.adventures.get(str(run_state.get("adventure", "")), {})
 	return road_counts(adv, int(run_state.get("ascent", 0)))

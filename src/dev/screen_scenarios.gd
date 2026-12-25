@@ -744,6 +744,9 @@ func screenshot_setup(scenario):
 	if scenario in ["giant_map", "giant_preview", "giant_vs"]:
 		_giant_road_shot(scenario)
 		return
+	if scenario.begins_with("quick_"):
+		_quick_length(scenario)
+		return
 	if scenario.begins_with("busy_"):   # everything switched on at once (busy_scenarios.gd)
 		load("res://src/dev/busy_scenarios.gd").new(ui).shot(scenario)
 		return
@@ -2747,3 +2750,20 @@ func _banter_shot(scenario):
 	g.summon(ui.ME, str(ui.db.champions[pair[0]]["card"]))
 	g.fx.append({"t": "play", "p": ui.ME, "card": str(ui.db.champions[pair[0]]["card"]), "type": "unit"})
 	ui._refresh()
+
+# The quick length of an adventure (src/adventure/short_road.gd): the choice on the world map's panel, in the setup
+# page's footer (quick_setup_prestige: beside the prestige tiers) and under the pictures, and a quick road's map.
+func _quick_length(scenario):
+	ui.saves.delete_run(ui.PROFILE)
+	ui.profile["quick_length"] = true
+	ui.profile["adventures"]["won"] = 30
+	ui.profile["prestige"] = {"base:champ_veyra": {"tier": 4, "lit": []}} if scenario == "quick_setup_prestige" else {}
+	match scenario:
+		"quick_panel":
+			ui.menus.world_map().open("base:champ_veyra")
+			ui.menus.world_map().open_place("crimson_reach")
+		"quick_map":
+			ui.start_adventure("base:adv_crown_of_ash" if ui.progression.why_adventure_locked("base:adv_crown_of_ash") == "" else "base:adv_ashen_road",
+				"base:champ_veyra", 42, "", [], 0, true)
+		_:
+			ui.menus.adventure_setup().open("base:adv_ashen_road", "", "base:champ_veyra", "", [], "champions", "adventure" if scenario == "quick_pictures" else "relics")

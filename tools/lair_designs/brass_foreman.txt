@@ -1,0 +1,34 @@
+@brass_foreman | The Brass Foreman | Gearhaven | he
+unlock: base:adv_undercity
+face: base:clockwork_regulator
+true: base:brass_siege_golem
+emblem: base:boss_brass_foreman
+about: The works never close. He signed the order himself, two hundred years ago, and lost the pen.
+signature: Double Shift | text | When you play a follower, summon a copy of it.
+phase: Triple Shift | text | When you play a follower, summon another copy of it. Round Start: Refill 2 mana.
+body: The Foreman's Engine | 9|9 | overwhelm, titanic | When summoned: Grant all allies +2|+2.
+scheme: Night Shift | swarm | kill board | base:phase_overtime_shift
+scheme: Overpressure | quake | cards nexus | base:boss_brass_foreman
+scheme: The Big Machine | giant | board | base:phase_overtime_shift
+scheme: Power Cut | leak | cards | base:boss_brass_foreman
+set: Heavy Industry | brute | giants equipment | He builds one thing, and he builds it too big.
+1 Prototype | Game Start: Summon a Clockwork Footman with +3|+3.
+2 Boiler Room | Game Start: Gain 1 mana gem. Every 2nd round, refill 2 mana.
+3 Bigger Bolts | Round Start: Grant your strongest ally +1|+1 and your weakest ally +2|+2.
+4 Hydraulics | When you play a unit that costs 5 or more, grant it Overwhelm and draw 1.
+5 Reinforced Plate | Round Start: Grant all allies with 5 or more Power Barrier this round.
+6 Full Steam | Every 3rd time you summon an ally, grant all allies +2|+2 and Rally (once a round).
+set: The Assembly Line | army | swarm engine | Small machines, one after another, until the floor is full.
+1 First Off the Line | Round Start: Summon a Brass Mite.
+2 Packed Lunch | Game Start: Gain 1 mana gem. When you summon an ally, heal your Nexus 1 (3 times a round).
+3 Quality Control | When you summon an ally, grant it +1|+1.
+4 Piecework | Every 4th time you summon an ally, draw 1.
+5 Conveyor | Round Start: Recruit 1 costing 3 or less.
+6 Ten Thousand Units | Round Start: Grant all allies +1|+1 for every 3 allies.
+set: Accidents at Work | tricks | removal discard | Everything here is dangerous. He made sure of it.
+1 Loose Wiring | Round Start: Deal 1 to all enemies and the enemy Nexus.
+2 Creative Accounts | Game Start: Gain 1 mana gem. When you announce a scheme, refill 2 mana.
+3 Safety Last | When an enemy dies, deal 2 to the enemy Nexus.
+4 Unpaid Overtime | When an ally dies, deal 2 to a random enemy.
+5 Blame the Hero | When one of your schemes is stopped, deal 5 to all enemies.
+6 Shut It Down | When one of your schemes lands, shatter an enemy mana gem and kill the strongest enemy.

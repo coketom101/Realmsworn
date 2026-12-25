@@ -269,6 +269,9 @@ class Star:
         m = re.fullmatch(r"(?:your|all) allies with (\d+) or less power", low)
         if m:
             return {"target": "all_allies", "max_power": int(m.group(1))}
+        m = re.fullmatch(r"(?:your|all) allies with (\d+) or more power", low)
+        if m:
+            return {"target": "all_allies", "min_power": int(m.group(1))}
         m = re.fullmatch(r"(?:all )?enemies with (\d+) or less power", low)
         if m:
             return {"target": "all_enemies", "max_power": int(m.group(1))}
@@ -744,7 +747,8 @@ Star.ability = _ability
 NO_UNIT = {"game_start", "round_start", "round_end", "foreseen", "nexus_damaged", "nexus_overheals", "nexus_half", "card_drawn", "card_discarded",
            "card_created", "enemy_draws", "enemy_discards", "ally_countdown_completes", "landmark_destroyed", "hex_bursts", "chime_rung", "ultimate_used",
            "guard_broken", "season_turns", "drumroll", "throne_changed", "throne_falls", "card_tumbles", "card_rewritten", "card_shuffled_in",
-           "wyrm_wakes_on_enemy", "regalia_claimed", "gambit_pays", "enemy_plays", "you_steal", "count_raised"}
+           "wyrm_wakes_on_enemy", "regalia_claimed", "gambit_pays", "enemy_plays", "you_steal", "count_raised",
+           "scheme_announced", "scheme_bluffed", "scheme_landed", "scheme_stopped", "enemy_schemes"}
 
 SELF = {"When summoned": "on_summon", "Play": "on_play", "Attack": "on_attack", "Block": "on_block", "Strike": "on_strike",
         "Nexus Strike": "on_nexus_strike", "Last Breath": "on_death", "Support": "on_support", "When I survive damage": "on_survive_damage",
@@ -814,6 +818,11 @@ HEADERS = [
     (r"an enemy dies()", "enemy_dies"), (r"(an enemy with .+) dies", "enemy_dies"),
     (r"an ally dies()", "ally_dies"), (W + r" dies", "ally_dies"),
     (r"an ally gains (.+)", "ally_gains_stacks"),
+    (r"a round starts", "round_start"),
+    # playing as a boss (tools/lair_bosses.py)
+    (r"you announce a scheme", "scheme_announced"), (r"you bluff", "scheme_bluffed"),
+    (r"one of your schemes lands", "scheme_landed"), (r"one of your schemes is stopped", "scheme_stopped"),
+    (r"your opponent announces a scheme", "enemy_schemes"),
 ]
 
 ONE_ALLY = ("strongest_ally", "weakest_ally", "random_ally", "strongest_other_ally", "weakest_other_ally", "leftmost_ally", "rightmost_ally",
@@ -1019,6 +1028,7 @@ def _landmark(star, m, scale):
 def _summon_with(star, m, scale):
     """'summon a Drake and grant it Tough' is two effects; 'summon a Drake with +1|+1' is this one"""
     s = _summon(star, m, None)
+    star.it = "ally"
     return [s] + [dict(e, target="summoned") for e in star.grant("it", m.group(3), scale)]
 
 

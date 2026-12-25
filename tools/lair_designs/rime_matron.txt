@@ -1,0 +1,34 @@
+@rime_matron | The Rime Matron | Frostmere | she
+unlock: base:adv_frostmere
+face: base:moraine_druid
+true: expansion1:winter_colossus
+emblem: base:phase_winter_hunt
+about: She hunts with frost beasts, and she has never once been cold.
+signature: Endless Winter | text | Round Start: Frostbite the 2 strongest enemies.
+phase: The Winter That Walks | frostbite.shatter 1 enemies | Round Start: Frostbite all enemies. {A Frostbitten enemy that takes damage dies.}
+body: The Winter That Walks | 7|10 | overwhelm, regeneration | When summoned: Frostbite all enemies and deal 2 to all enemies.
+scheme: Whiteout | frost | kill nexus | base:phase_winter_unending
+scheme: Avalanche | storm | nexus kill | base:giant_hrimnar_crown
+scheme: Loose the Pack | swarm | kill board | base:phase_winter_hunt
+scheme: Deep Freeze | leak | cards | base:boss_rime_matron
+set: The Great Hunt | brute | assault giants | Her beasts run down whatever the cold has slowed.
+1 First Blood on Snow | Game Start: Summon a Rime Stalker with +2|+1.
+2 Winter Coat | Game Start: Gain 1 mana gem. Round Start: Heal all allies 2.
+3 The Scent | When an ally attacks, grant it +2|+0 this round. If the enemy has 2 or fewer units, draw 1 (once a round).
+4 Easy Prey | Round Start: Deal 3 to the weakest enemy.
+5 Pack Hunger | When an ally kills a unit, grant it +2|+2 and Quick Attack.
+6 Nowhere to Run | Round Start: Grant your strongest ally Double Attack and Overwhelm this round.
+set: The Frozen Host | army | swarm lockdown | An army that comes back out of the snow each morning.
+1 Snow Remembers | Round Start: Summon a Rimeling.
+2 Long Nights | Game Start: Gain 1 mana gem. Round Start: Heal your Nexus 1 for each dead ally (up to 4).
+3 Cold Company | When you summon an ally, grant it +1|+1. If you have 4 or more allies, grant it Tough.
+4 Out of the Drifts | Round End: Revive 1 and grant it +1|+0.
+5 Ice Under Their Feet | When you frostbite an enemy, grant a random ally +1|+1.
+6 The Host Rises | Every 4th time an ally dies, summon 2 Frostfang Wolves with +3|+3.
+set: The Cold Bargain | tricks | lockdown spells | Nobody freezes to death by accident here.
+1 Numb Fingers | When your opponent plays a card, deal 1 to a random enemy (3 times a round).
+2 Hoarded Warmth | Game Start: Gain 1 mana gem. Round End: Gain 1 spell mana.
+3 Thin Ice | When you frostbite an enemy, deal 1 to the enemy Nexus (4 times a round).
+4 Broken Promise | When you bluff, frostbite all enemies and draw 1.
+5 As She Foretold | When one of your schemes lands, shatter an enemy mana gem and deal 3 to all enemies.
+6 Heart of Ice | Round End: Kill the weakest enemy.

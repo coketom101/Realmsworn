@@ -1,0 +1,34 @@
+@moor_shepherd | The Moor Shepherd | Hollowfen | he
+unlock: base:adv_hollowfen_vigil base:adv_nightmare_hollowfen
+face: base:lantern_revenant
+true: base:grave_tide_reaper
+emblem: base:phase_hunt_begins
+about: He counts his flock every evening. Every evening there is one more.
+signature: One More for the Flock | text | Round Start: Seize the weakest enemy for good.
+phase: The Hunt Begins | text | Round Start: Seize the strongest enemy for good.
+body: The Black Shepherd | 9|8 | fearsome, lifesteal | When summoned: Grant all allies +2|+1 and Fearsome.
+scheme: Release the Hounds | swarm | kill board | base:phase_hunt_begins
+scheme: Bad Dreams | bind | kill nexus | base:boss_moor_shepherd
+scheme: The Long Night | charge | kill | base:phase_hunt_begins
+scheme: Fog on the Moor | frost | nexus kill | base:boss_moor_shepherd
+set: The Black Dogs | brute | assault evasion | You hear them long before you see them.
+1 A Shape in the Fog | Game Start: Summon a Rot Hound with +2|+2.
+2 The Crook | Game Start: Gain 1 mana gem. Round Start: Heal your Nexus 2.
+3 Hunting Moon | Round Start: Grant all allies Fearsome and +1|+0.
+4 At Their Heels | When an ally strikes the enemy Nexus, grant it +2|+0.
+5 Blood on the Heather | When an ally kills a unit, heal your Nexus 2 and draw 1 (once a round).
+6 They Never Tire | Round Start: Rally (once a round).
+set: The Flock | army | swarm death | It is a very large field, and it is full.
+1 Lost Lambs | Round Start: Summon a Spectral Hound.
+2 Evening Count | Game Start: Gain 1 mana gem. When a unit crosses to your side, draw 1.
+3 Belled and Branded | When a unit crosses to your side, grant it +2|+2.
+4 Safety in Numbers | Round Start: Grant all allies +1|+1.
+5 Sheep's Clothing | When you summon an ally, deal 1 to the enemy Nexus.
+6 No Gate, No Fence | Every 4th time you summon an ally, grant all allies +2|+2 and Rally.
+set: Bad Dreams | tricks | removal lockdown | Close your eyes. He's already here.
+1 Counting Sheep | Round Start: Stun a random enemy.
+2 Warm Milk | Game Start: Gain 1 mana gem. When you announce a scheme, gain 2 spell mana.
+3 Something Under the Bed | Round Start: Deal 1 to all enemies. Round End: Deal 1 to the weakest enemy.
+4 You Are Not Awake | When you bluff, stun all enemies.
+5 The Dream Comes True | When one of your schemes lands, kill the 2 weakest enemies.
+6 Sleep Forever | Round End: Kill all enemies with 2 or less Power.

@@ -1,0 +1,10 @@
+{
+ "title": "Bosses show their next big move",
+ "text": "Every few rounds a boss announces what will land next round and what stops it. Stop it in time and its Nexus takes 50% more damage for a while. Half way still halves the blow.",
+ "shot": "plan",
+ "go": "world_map",
+ "try": "PLAY AN ADVENTURE",
+ "feature": "plans",
+ "tint": "#ff9a5a",
+ "order": 20
+}

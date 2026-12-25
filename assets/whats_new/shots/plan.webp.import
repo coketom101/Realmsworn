@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://chmc5mbr5yl8g"
-path="res://.godot/imported/road.webp-1e8ac4064ab00d8d7d7edf62d4eea121.ctex"
+uid="uid://bh6m5d07gdciu"
+path="res://.godot/imported/plan.webp-e7227b5afb029a9be8133430374d0870.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/whats_new/shots/road.webp"
-dest_files=["res://.godot/imported/road.webp-1e8ac4064ab00d8d7d7edf62d4eea121.ctex"]
+source_file="res://assets/whats_new/shots/plan.webp"
+dest_files=["res://.godot/imported/plan.webp-e7227b5afb029a9be8133430374d0870.ctex"]
 
 [params]
 

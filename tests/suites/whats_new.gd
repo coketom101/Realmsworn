@@ -180,7 +180,7 @@ func test_every_real_page_and_every_way():
 		for p in Tours.all()[v]["pages"]:
 			check(Tours.shot(p, false) != "" or RunStory.picture(ui.db, str(p.get("pic", ""))) != "", "%s/%s has a picture" % [v, p["id"]])
 			check(WhatsNew.GO.has(str(p.get("go", "quests")).get_slice(":", 0)), "%s/%s leads somewhere" % [v, p["id"]])
-	var screens = {"star_sets": "constellation", "ratings": "champions", "champions": "champions", "champion": "champion", "world_map": "world_map", "modes": "modes",
+	var screens = {"star_sets": "constellation", "ratings": "champions", "champions": "champions", "champion": "champion", "world_map": "world_map", "surprise": "champions", "modes": "modes",
 		"quests": "quests", "expeditions": "expeditions", "guide": "field_guide", "settings": "settings"}
 	for word in WhatsNew.GO:
 		ui.menus.show_menu()
@@ -190,6 +190,9 @@ func test_every_real_page_and_every_way():
 			check(_find(ui, "StarSetPanel") != null, "with the sets side by side")
 		if word == "ratings":
 			check(ui.menus.champion_sort == "power", "the strongest first")
+	ui.progression.profile["adventures"]["started"] = 1
+	ui.whats_new()._go("surprise", "")
+	check(ui.screen == "menu" and _find(ui, "SurprisePanel") != null, "Surprise me opens once there is something to pick from")
 	ui.whats_new()._go("guide", "echoes")
 	check(_find(ui, "FeatureCard") != null, "a feature's own card")
 	ui.free()

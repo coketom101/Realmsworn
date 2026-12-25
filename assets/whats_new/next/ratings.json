@@ -1,9 +1,9 @@
 {
  "title": "How strong is each champion?",
- "text": "Every champion now has a letter and three ratings: overall power, star powers and how hard it is to play. They were measured in thousands of played adventures. Sort the list by any of them.",
+ "text": "Every champion has a letter and ratings for overall power, star powers and how hard it is to play, measured in thousands of played adventures. The 30 weakest got stronger stars.",
  "shot": "ratings",
  "go": "ratings",
  "try": "SEE THE STRONGEST",
  "tint": "#c98bff",
- "order": 20
+ "order": 60
 }

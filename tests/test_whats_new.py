@@ -27,7 +27,11 @@ def _copy(tmp_path, monkeypatch):
 
 def test_a_release_takes_the_pages(tmp_path, monkeypatch):
     d = _copy(tmp_path, monkeypatch)
+    for f in (d / "next").iterdir():   # however many pages the real one has collected by now
+        if f.name != "a_thing.json":
+            f.unlink()
     topics = [t for t, _ in whats_new.pages("next")]
+    assert topics == ["a_thing"]
     whats_new.release("90.0", "Big one")
     assert [t for t, _ in whats_new.pages("90.0")] == topics
     assert whats_new.pages("next") == []

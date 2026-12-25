@@ -58,7 +58,7 @@ func fx_demo_step(n):
 		62:   # the blow that starts a last stand ("last_stand_falls")
 			land_fatal_blow()
 			ui._refresh()
-		63:   # ... and the attack that wins it: nobody blocks, and it is just enough
+		63:   # ... and the attack that wins it: nobody blocks, and it is just enough (boss_falls: that beats the final boss)
 			ui.ai_enabled = false
 			ui.game.players[ui.FOE]["nexus"] = 12
 			ui._do({"type": "attack", "player": ui.ME, "attackers": ui.game.board_ids(ui.ME).map(func(uid): return {"attacker": uid})})
@@ -2134,11 +2134,11 @@ func screenshot_setup(scenario):
 				ui.progression.add_currency(k, 1234 - ui.progression.currency(k))
 			ui.menus.star_selected["expansion1:champ_annis"] = "s4"
 			ui.menus.show_constellation("expansion1:champ_annis")
-		"map_crown", "boss_phase", "boss_phase_late":
+		"map_crown", "boss_phase", "boss_phase_late", "boss_falls":
 			ui.saves.delete_run(ui.PROFILE)
 			ui.profile["sandbox"] = true
 			ui.start_adventure("base:adv_crown_of_ash", "base:starter_veyra", 42)
-			if scenario in ["boss_phase", "boss_phase_late"]:
+			if scenario in ["boss_phase", "boss_phase_late", "boss_falls"]:
 				# The stop just before the final boss (the road is longer since tools/adventure_length.py).
 				var before = ui.run.adventure()["nodes"].filter(func(n): return n["next"].has("k1") and not n.has("secret"))[0]["id"]
 				ui.run.state["position"] = before
@@ -2148,6 +2148,15 @@ func screenshot_setup(scenario):
 				ui._on_confirm_mulligan()
 				if scenario == "boss_phase":
 					fx_demo_step(30)
+				if scenario == "boss_falls":   # one attack from beating it, with some of its army still standing
+					for p in range(2):
+						for id in ["base:recruit", "base:troll", "base:recruit"] if p == ui.FOE else ["base:recruit", "base:veyra", "base:gorebull"]:
+							ui.game.summon(p, id)
+					ui.game.events.clear()
+					ui.game.priority = ui.ME
+					ui.game.players[ui.ME]["attack_token"] = true
+					ui.fx_seen = ui.game.fx.size()
+					ui._refresh()
 		"support_pick", "revive":
 			ui.saves.delete_run(ui.PROFILE)
 			ui.start_adventure("base:adv_ashen_road", "base:champ_veyra", 42)

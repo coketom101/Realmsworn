@@ -152,9 +152,9 @@ static func collapse(fx, layer, ghost, rect, side, t, at):
 		fx._burst(layer, foot, Color(0.82, 0.76, 0.68), 0.0, float(p["dust"]), fx.LAND_BURST)
 		fx._quake(layer.get_parent(), float(p["quake"]), 0.0)
 		if fx.flashes:
-			_chips(fx, layer, foot, int(p["chips"]) + 4, tint, t2, side)
+			chips(fx, layer, foot, int(p["chips"]) + 4, tint, t2, side)
 			if t2 >= 3:
-				_wave(fx, layer, foot, rect.size.x * 2.2, tint))
+				wave(fx, layer, foot, rect.size.x * 2.2, tint))
 
 # ---------- play side ----------
 
@@ -274,7 +274,7 @@ static func heavy_cast(fx, layer, card, t, at, sfx = Callable()):
 			var rc = card.get_global_rect().get_center()
 			if fx.flashes:
 				fx._rays(on, rc, card.size.x * 2.6, 0.0, 0.6)
-				_wave(fx, on, rc, card.size.x * 2.2, Color(0.8, 0.85, 1.0))
+				wave(fx, on, rc, card.size.x * 2.2, Color(0.8, 0.85, 1.0))
 			fx._quake(on.get_parent(), 6.0, 0.0)
 			if sfx.is_valid():
 				sfx.call("vs_impact"))
@@ -318,9 +318,9 @@ static func _impact(fx, layer, w, side, t, neighbours, champion):
 		fx._hit_stop(layer, 0.0, 0.08, float(p["stop"]))
 	if fx.flashes:
 		if int(p["chips"]) > 0:
-			_chips(fx, layer, foot, int(p["chips"]), tint, int(t), side)
+			chips(fx, layer, foot, int(p["chips"]), tint, int(t), side)
 		if p["wave"] and Painted.quality == "off":   # else its element's ring opens there (card_entrance.gd)
-			_wave(fx, layer, Vector2(r.get_center().x, foot.y), r.size.x * (1.6 + 0.5 * int(t)), tint)
+			wave(fx, layer, Vector2(r.get_center().x, foot.y), r.size.x * (1.6 + 0.5 * int(t)), tint)
 		if int(t) >= 3:
 			_flash(fx, layer, 0.06)   # a wink: its element's own light does the rest (card_entrance.gd)
 		if champion:
@@ -368,7 +368,7 @@ static func _flash(fx, layer, amount):
 	tw.tween_property(d, "modulate:a", 0.0, 0.22).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tw.tween_callback(d.queue_free)
 
-static func _chips(fx, layer, at_pos, n, tint, t, side):
+static func chips(fx, layer, at_pos, n, tint, t, side):
 	var c = Chips.new()
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	c.size = Vector2(4, 4)
@@ -383,7 +383,7 @@ static func _chips(fx, layer, at_pos, n, tint, t, side):
 	tw.tween_property(c, "k", 1.0, 0.55 + 0.08 * t)
 	tw.tween_callback(c.queue_free)
 
-static func _wave(fx, layer, at_pos, reach, tint):
+static func wave(fx, layer, at_pos, reach, tint):
 	var wv = Wave.new()
 	wv.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	wv.size = Vector2(4, 4)

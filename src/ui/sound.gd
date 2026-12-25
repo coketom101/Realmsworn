@@ -26,7 +26,7 @@ const MOMENT_NAMES = ["pass", "token", "clash", "buff", "debuff", "keyword", "re
 # chapter or support champion won), fanfare_soft, star (a constellation star unlocked), heal_arrive (a healer's
 # glow), defeat_drum (a run's champion falls), curse (a curse or bad omen), xp_tick (experience filling).
 const EXTRA_NAMES = ["deny", "fanfare", "fanfare_soft", "star", "heal_arrive", "defeat_drum", "curse", "xp_tick",
-	"land_0", "land_1", "land_2", "land_3", "heft_0", "heft_1", "heft_2", "heft_3", "timing_good", "timing_perfect"]
+	"land_0", "land_1", "land_2", "land_3", "heft_0", "heft_1", "heft_2", "heft_3", "timing_good", "timing_perfect", "boss_crack", "boss_break"]
 const PREBUILT = ["heft_0", "heft_1", "heft_2", "heft_3", "timing_good", "timing_perfect"]   # EXTRA_NAMES made at start like NAMES (see _process)
 # land_0..land_3 (card weight, card_weight.gd): a played unit hitting the table, from a light tap for a cheap card
 # to a deep boom with a rumble and falling grit for a 7+ mana card. heft_0..heft_3: picking a hand card up to drag
@@ -481,6 +481,17 @@ static func samples(name) -> PackedFloat32Array:
 				var crack = rng.randf_range(-1, 1) * exp(-t * 55.0) * 0.3
 				var grit = rng.randf_range(-1, 1) * exp(-pow((t - 0.35) * 5.0, 2.0)) * 0.07
 				return boom + rumble + crack + grit)
+		# a final boss coming down (drama/boss_fall.gd)
+		"boss_crack":   # rock splitting: a sharp snap, a groan under it
+			out = _tone(0.55, func(t):
+				var snap = rng.randf_range(-1, 1) * (exp(-t * 60.0) * 0.6 + exp(-pow((t - 0.07) * 45.0, 2.0)) * 0.35)
+				return snap + sin(TAU * (74.0 - 40.0 * t) * t + sin(TAU * 13.0 * t)) * exp(-t * 7.0) * 0.5)
+		"boss_break":   # all of it at once: a blast, a long roll down into the ground, stones falling after it
+			out = _tone(2.4, func(t):
+				var blast = sin(TAU * (52.0 - 11.0 * t) * t) * exp(-t * 2.1) * 0.6 + rng.randf_range(-1, 1) * exp(-t * 18.0) * 0.42
+				var roll = sin(TAU * 31.0 * t + sin(TAU * 5.0 * t) * 2.5) * exp(-t * 1.5) * 0.26
+				var stones = rng.randf_range(-1, 1) * (0.55 if rng.randf() < 0.012 else 0.05) * exp(-pow((t - 0.8) * 1.5, 2.0))
+				return blast + roll + stones)
 		# card weight in the hand: picking a card up, quieter than its landing, lower and slower the dearer it is
 		"heft_0":     # a cheap card: a quick papery flick
 			out = _tone(0.09, func(t): return rng.randf_range(-1, 1) * exp(-t * 60.0) * sin(PI * min(1.0, t / 0.09)) * 0.16)

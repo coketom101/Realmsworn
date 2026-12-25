@@ -224,6 +224,7 @@ var backgrounds = null    # Backgrounds: which picture suits each screen, advent
 var _backdrop_queued = false
 var log_seen = 0         # battle log lines already turned into sounds
 var over_sounded = false
+var fall_until = 0       # msec: until then a beaten final boss is still coming down (drama/boss_fall.gd) and its music plays on
 var tutorial = null      # Tutorial in progress (set by start_config when the battle is a lesson)
 var page_tour = null     # PageTour (src/ui/page_tour.gd): a menu page's tour; page_tours() makes it
 var intro = {}           # {names, decks}: a "vs" splash shown once when a local battle starts
@@ -2240,6 +2241,7 @@ var ai_token = 0
 var fx_end_ms = 0
 var fx_core_end_ms = 0   # when the move's main action ends (without its after-touches, BattleFx.TAIL_ANIMS)
 const READ_BEAT = 0.35     # seconds after the animations before the enemy moves again (shorter at a higher battle speed)
+const SmallMoments = preload("res://src/ui/small_moments.gd")   # after a move of small things only: its own shorter BEAT
 const FX_WAIT_MAX = 6.0    # never wait longer than this for one move's animations
 
 # Seconds until this move's animations have played out (0 outside the scene tree, so tests never wait).
@@ -2274,7 +2276,7 @@ func enemy_wait() -> float:
 	if left <= 0.0:
 		return playback_delay()
 	var core = min(left, max(0.0, (fx_core_end_ms + BattleFx.lost_ms - Time.get_ticks_msec()) / 1000.0))
-	return max(playback_delay(), core + READ_BEAT / battle_speed())
+	return max(playback_delay(), core + (READ_BEAT if SmallMoments.big(last_fx_plan) else SmallMoments.BEAT) / battle_speed())
 
 func _paced():
 	return is_inside_tree() and ai_enabled and not skip_pending and ENEMY_PACES.get(profile.get("settings", {}).get("enemy_pace", "normal"), 0.6) > 0.0
@@ -2509,7 +2511,8 @@ func auto_continue_on():
 	return SettingsModel.value(profile.get("settings", {}), "auto_continue")
 
 func auto_continue_delay():
-	var fx = min(BattleFx.duration(last_fx_plan), 3.0) if not last_fx_plan.is_empty() and effects_level() != "off" else 0.0
+	var most = 3.0 if BattleFx.BossFall.in_plan(last_fx_plan) == null else 9.0   # (a final boss's fall is watched to its end)
+	var fx = min(BattleFx.duration(last_fx_plan), most) if not last_fx_plan.is_empty() and effects_level() != "off" else 0.0
 	return fx + WIN_PAUSE / battle_speed()
 
 func _queue_auto_continue():
@@ -3255,6 +3258,8 @@ func _music_moment() -> Dictionary:
 	if screen == "combat" and game != null:
 		if game.phase == "over" or instant_replay != null:   # (the victory plays on through a replay)
 			var slot = "victory" if game.winner == ME or instant_replay != null else "defeat"
+			if slot == "victory" and instant_replay == null and Time.get_ticks_msec() < fall_until and music != null and music.current_key == "battle:%d" % battle_serial:
+				return {"key": music.current_key, "ctx": {"slot": "boss", "adventure": adv}, "wait": false}   # the final boss is still coming down
 			return {"key": "%s:%d" % [slot, battle_serial], "ctx": {"slot": slot, "adventure": adv}, "wait": false}
 		var ctx = {"slot": "battle", "adventure": adv}
 		if run != null and run.state.get("status", "") == "combat":

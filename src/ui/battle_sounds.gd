@@ -126,5 +126,7 @@ static func timed(names, steps) -> Array:
 			continue
 		if SOUNDED_LATER.has(str(name)) and at >= LATE_FROM:
 			continue   # BattleJuice.sound_times plays it when the blow lands
+		if key == "hit" and steps.any(func(st): return st["anim"] == "hit" and int(st.get("blow", -1)) == 0 and absf(float(st["at"]) - at) < 0.01):
+			name = "land_0"   # a small unit's blow only taps (blow_weight.gd)
 		out.append([at, name])
 	return out

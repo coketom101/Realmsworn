@@ -35,6 +35,10 @@ static func thump(strength: float, hurry := 1.0):
 # ---------- patterns (Thomas, 2026-12-22: a block, a crit, a level-up and a win each feel different) ----------
 # [[ms from the start, ms of buzz, how hard 0-1], ...]. While one runs the plain thumps stay out of its way.
 const PATTERNS = {
+	"tap": [[0, 10, 0.25]],                                                            # a small unit's blow
+	"solid": [[0, 18, 0.5]],
+	"heavy": [[0, 45, 0.85], [72, 18, 0.4]],                                           # thud, and it settles
+	"giant": [[0, 110, 1.0], [135, 60, 0.65], [220, 50, 0.4], [300, 40, 0.2]],         # it hits, and the ground rolls on
 	"block": [[0, 14, 0.9], [44, 10, 0.45]],                                           # tk-tk: metal on metal
 	"crit": [[0, 60, 1.0], [95, 22, 0.55]],                                            # THUD and its echo
 	"chain": [[0, 12, 0.4], [70, 12, 0.6], [140, 16, 0.85]],                           # three quick steps up
@@ -43,9 +47,12 @@ const PATTERNS = {
 	"win": [[0, 120, 1.0], [220, 40, 0.7], [320, 40, 0.7], [420, 140, 0.9]],           # the Nexus goes, then ta-ta-taa
 	"lose": [[0, 140, 0.8], [260, 110, 0.5], [500, 80, 0.3]],                          # three beats, each weaker
 	"chest": [[0, 40, 0.9], [60, 60, 1.0], [200, 24, 0.4], [270, 24, 0.3]],            # the lid breaks, things spill
+	"boss_crack": [[0, 55, 0.7], [90, 35, 0.35]],   # a final boss cracks, three times (drama/boss_fall.gd) ...
+	"boss_fall": [[0, 260, 1.0], [300, 130, 0.65], [470, 90, 0.4], [610, 70, 0.2]],   # ... and all of it comes down
 	"legendary": [[0, 30, 0.3], [160, 30, 0.45], [320, 30, 0.6], [480, 30, 0.8], [700, 130, 1.0]],
 }
-const RANK = {"chain": 1, "block": 1, "crit": 2, "level_up": 3, "blow": 4, "win": 5, "lose": 5, "chest": 5, "legendary": 5}
+const RANK = {"tap": 0, "solid": 1, "chain": 1, "block": 1, "heavy": 2, "crit": 2, "giant": 3, "level_up": 3, "blow": 4, "win": 5, "lose": 5, "chest": 5, "legendary": 5, "boss_crack": 5, "boss_fall": 6}
+const STRIKE_LANDS = 0.13   # BattleFx.LUNGE_IN: from a strike's start to its landing
 static var _busy_until = -100000
 static var _busy_rank = 0
 static var played = []   # names of the last patterns (tests)
@@ -54,15 +61,20 @@ static func pattern_ms(name) -> int:
 	var last = PATTERNS[name][-1]
 	return int(last[0]) + int(last[1])
 
-# The patterns a battle plan calls for: [[seconds, name], ...] (pure). finisher_lands: how long a final blow winds up.
+# The patterns a battle plan calls for: [[seconds, name], ...] (pure), at most one at a time: of two at once the stronger.
+# A strike buzzes by its weight (blow_weight.gd). finisher_lands: how long a final blow winds up.
+const BLOWS = ["tap", "solid", "heavy", "giant"]
 static func of_plan(steps, finisher_lands := 0.0) -> Array:
 	var out = []
 	for s in steps:
 		var at = float(s.get("at", 0.0))
 		match str(s["anim"]):
 			"clash": out.append([at, "block"])
+			"lunge":
+				if int(s.get("blow", -1)) >= 0:
+					out.append([at + STRIKE_LANDS, BLOWS[int(s["blow"])]])
 			"hit":
-				if s.get("size", "") == "huge":
+				if s.get("size", "") == "huge" and not s.has("blow"):
 					out.append([at, "crit"])
 			"chain": out.append([at, "chain"])
 			"level_up": out.append([at, "level_up"])
@@ -71,8 +83,14 @@ static func of_plan(steps, finisher_lands := 0.0) -> Array:
 				if lands > 0.0:
 					out.append([at, "blow"])
 				out.append([at + lands, "win" if s.get("win", false) else "lose"])
-	out.sort_custom(func(a, b): return a[0] < b[0])
-	return out
+	out.sort_custom(func(a, b): return a[0] < b[0] - 0.001 or (absf(a[0] - b[0]) <= 0.001 and int(RANK[a[1]]) < int(RANK[b[1]])))
+	var one = []
+	for b in out:
+		if not one.is_empty() and absf(one[-1][0] - b[0]) <= 0.001:
+			one[-1] = b
+		else:
+			one.append(b)
+	return one
 
 # Plays a pattern on `host`'s clock. One that is running gives way only to a stronger or equal one.
 static func pattern(name: String, host):

@@ -120,16 +120,16 @@ static func play(layer, ghost, rect: Rect2, name: String, side: int, at: float, 
 			var ice = Color(0.75, 1.15, 1.7)
 			t.tween_property(ghost, "modulate", ice, 0.1)
 			t.tween_interval(BREAK["ice"] - 0.1)
-			t.tween_callback(func(): _break(layer, ghost, rect, ice, uid, side, 1.0))
+			t.tween_callback(func(): break_up(layer, ghost, rect, ice, uid, side, 1.0))
 			t.tween_callback(ghost.queue_free)
 			_put(layer, c, {"el": "frost_burst", "size": w * 1.5, "s0": 0.5, "s1": 1.0, "life": 0.55, "in": 0.3, "erode": [0.0, 1.0], "glow": 1.1, "radial": 1}, at)
 			_put(layer, c, {"el": "shatter_ice", "size": w * 1.9, "s0": 0.6, "s1": 1.35, "life": 0.5, "in": 0.05, "erode": [0.0, 1.0], "glow": 1.25, "radial": 1, "rot": seed_ * 9.0}, at + BREAK["ice"])
 			_put(layer, foot, {"el": "sig_frost", "size": w * 1.5, "s0": 0.8, "s1": 1.05, "flat": 0.5, "life": 1.1, "in": 0.1, "erode": [0.0, 1.0], "glow": 0.7}, at + BREAK["ice"])
-			return true   # (_break frees it)
+			return true   # (break_up frees it)
 		"stone":
 			t.tween_property(ghost, "modulate", Color(1.7, 1.5, 1.3), 0.05)
 			t.tween_property(ghost, "modulate", Color(0.8, 0.74, 0.68), 0.11)
-			t.tween_callback(func(): _break(layer, ghost, rect, Color(0.95, 0.88, 0.8), uid, side, 1.5))
+			t.tween_callback(func(): break_up(layer, ghost, rect, Color(0.95, 0.88, 0.8), uid, side, 1.5))
 			t.tween_callback(ghost.queue_free)
 			_put(layer, c, {"el": "crack_burst", "tint": [1.0, 0.85, 0.65], "size": w * 1.7, "s0": 0.6, "s1": 1.1, "life": 0.45, "in": 0.05, "erode": [0.0, 1.0], "glow": 1.3, "radial": 1, "rot": seed_ * 11.0}, at + BREAK["stone"] - 0.06)
 			_put(layer, foot, {"el": "smoke_puff", "blend": "smoke", "tint": [0.62, 0.56, 0.5], "size": w * 1.5, "s0": 0.5, "s1": 1.3, "life": 0.8, "in": 0.1, "erode": [0.0, 1.0]}, at + BREAK["stone"])
@@ -174,7 +174,7 @@ static func play(layer, ghost, rect: Rect2, name: String, side: int, at: float, 
 	t.chain().tween_callback(ghost.queue_free)
 	return true
 
-static func _break(layer, ghost, rect: Rect2, colour: Color, uid, side, force):
+static func break_up(layer, ghost, rect: Rect2, colour: Color, uid, side, force):
 	if not is_instance_valid(layer) or not is_instance_valid(ghost):
 		return
 	var p = Pieces.new()

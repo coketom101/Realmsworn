@@ -10,7 +10,7 @@ func test_a_stat_plate_is_counted_until_it_starts_to_fade():
 	check(is_equal_approx(BattleFx.duration(plan), 0.3 + Juice.STAT_SHOWN), "the plan lasts while the plate reads")
 	check(is_equal_approx(Juice.STAT_SHOWN, Juice.STAT_LEAD + 0.6 + Juice.STAT_HOLD), "lead, landing and shine, then the hold")
 	check(BattleFx.core_duration(plan) < BattleFx.duration(plan), "the enemy does not wait out the plate's hold")
-	check(is_equal_approx(BattleFx.core_duration(plan), 0.3 + Juice.duration_of("buff")), "it waits as long as before")
+	check(is_equal_approx(BattleFx.core_duration(plan), 0.3 + BattleFx.Small.READ["buff"]), "a small effect is waited for only until it has read")
 	completed = true
 
 func test_a_nexus_number_is_counted_until_it_fades():

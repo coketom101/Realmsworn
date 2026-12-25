@@ -83,6 +83,11 @@ func _initialize():
 		scenario = "boss_phase_late"
 		triggers = {170: 30}
 		last = 320
+	if args.size() > 2 and args[2] == "boss_falls":
+		# the attack that beats the final boss, and the ending it gets (src/ui/drama/boss_fall.gd)
+		scenario = "boss_falls"
+		triggers = {170: 63}
+		last = 400
 	if args.size() > 2 and args[2] == "ultimate":
 		# your Ultimate (cut-in, then what it does), and the third card of a chain
 		scenario = "heroics_ready"

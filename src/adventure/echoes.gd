@@ -8,7 +8,8 @@ extends RefCounted
 # The flow:
 #   record(profile, db, run_state, adv) - main after a won run (setting echoes): its Echo, one per champion
 #   from_history(profile, db, runs)     - main, once: Echoes of the won runs the run history still remembers
-#   at_start(profile, run)              - main at a run's start: roll whether one comes, pick() it, place() it
+#   ready(profile, run)                 - main at a run's start: one could come here (src/adventure/road_extras.gd decides)
+#   at_start(profile, run)              - main, when one comes: pick() it, place() it
 #   won(run, n)                         - AdventureRun.finish_combat on a win there; prize() is the extra choice
 #   settle(profile, run_state)          - main after the run: a beaten Echo is gone, one that beat you counts it
 #
@@ -26,8 +27,6 @@ const IntroFeatures = preload("res://src/progression/intro_features.gd")
 const RunStory = preload("res://src/progression/run_story.gd")   # moments for the run's end page
 
 const MAX = 12               # Echoes kept; a new one pushes out the oldest
-const CHANCE = 40            # percent of fitting runs one comes in...
-const SURE_AFTER = 2         # ...and surely after this many fitting runs without one
 const TIER_ABOVE = 1         # it comes on roads at most this many tiers easier than the one it won...
 const TIER_BELOW = 5         # ...and at most this many tiers harder (a first deck is no elite on a Nightmare)
 const OTHER_WEIGHT = 3       # another champion's Echo comes up this many times as often as your own champion's
@@ -168,19 +167,16 @@ static func _dice(run, what: String) -> Rng:
 	var key = "echo|%s|%d|%s" % [what, int(run.state.get("seed", 0)), str(run.state.get("adventure", ""))]
 	return Rng.new(key.md5_text().substr(0, 7).hex_to_int() | 1)   # MD5, not hash(): neighbouring seeds roll alike with that one
 
-# At a new run's start (main, setting echoes, once a grudge foe has its stop). Returns the stop id, "" when none came.
-static func at_start(profile, run) -> String:
+# Can one come at this new run's start (main, setting echoes)?
+static func ready(profile, run) -> bool:
 	var s = run.state
 	if s.has("guided") or s.has("world") or s.has("heist") or run.adventure().has("hunt") or not IntroFeatures.open_in(s, "echoes"):
-		return ""
-	var e = pick(profile, run)
-	if e.is_empty() or spots(run).is_empty():
-		return ""
-	if int(profile.get("echo_wait", 0)) < SURE_AFTER and _dice(run, "comes").next_int(100) >= CHANCE:
-		profile["echo_wait"] = int(profile.get("echo_wait", 0)) + 1
-		return ""
-	profile["echo_wait"] = 0
-	return place(run, e)
+		return false
+	return not pick(profile, run).is_empty() and not spots(run).is_empty()
+
+# The Echo that comes, placed on the map. Returns the stop id, "" when none can.
+static func at_start(profile, run) -> String:
+	return place(run, pick(profile, run)) if ready(profile, run) else ""
 
 static func fits(e, adv) -> bool:
 	var road = Foes.tier_of(adv)

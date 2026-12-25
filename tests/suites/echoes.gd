@@ -204,20 +204,10 @@ func test_losing_to_it_makes_it_remember():
 
 func test_when_an_echo_comes():
 	var profile = {"echoes": [_echo(TAMSIN)]}
-	var came = 0
-	for seed_value in range(1, 61):
-		profile["echo_wait"] = 0
+	for seed_value in range(1, 6):   # whether one comes is dealt by src/adventure/road_extras.gd; once dealt, it stands there
 		var run = AdventureRun.new(db)
 		run.start(ADV, VEYRA, seed_value)
-		if Echoes.at_start(profile, run) != "":
-			came += 1
-	check(came > 12 and came < 36, "about four runs in ten: %d of 60" % came)
-	profile["echo_wait"] = Echoes.SURE_AFTER
-	for seed_value in range(1, 6):
-		var run = AdventureRun.new(db)
-		run.start(ADV, VEYRA, seed_value)
-		check(Echoes.at_start(profile, run) != "" and profile["echo_wait"] == 0, "surely after %d runs without" % Echoes.SURE_AFTER)
-		profile["echo_wait"] = Echoes.SURE_AFTER
+		check(Echoes.ready(profile, run) and Echoes.at_start(profile, run) != "", "it has a stop on this road")
 	var road = db.adventures[ADV]
 	var tier = Echoes.Foes.tier_of(road)
 	check(Echoes.fits({"tier": tier}, road) and not Echoes.fits({"tier": tier + 2}, road), "a Nightmare's deck never walks into an easy road")
@@ -265,7 +255,7 @@ func test_main_keeps_and_brings_echoes():
 	_win(ui, 82)
 	check(ui.profile["echoes"].size() == 1, "the real game keeps it")
 	# it comes back on the map, marked, in a later run
-	ui.profile["echo_wait"] = Echoes.SURE_AFTER
+	ui.profile.erase("road_extras")
 	ui.start_adventure(ADV, VEYRA, 91)
 	var n = _stop(ui.run)
 	check(not n.is_empty(), "it came back")
@@ -290,7 +280,7 @@ func test_main_keeps_and_brings_echoes():
 	ui.profile["unlock_ladder"] = "on"
 	ui.profile["intro"] = {}
 	ui.profile["echoes"] = [_echo()]
-	ui.profile["echo_wait"] = Echoes.SURE_AFTER
+	ui.profile.erase("road_extras")
 	ui.start_adventure(ADV, VEYRA, 92)
 	check(_stop(ui.run).is_empty(), "not for a new player yet")
 	ui.saves.delete_run(ui.PROFILE)
@@ -298,13 +288,13 @@ func test_main_keeps_and_brings_echoes():
 	# the setting turns it off
 	ui.profile["intro"] = {"all": true}
 	ui.profile.merge(keep, true)
-	ui.profile["echo_wait"] = Echoes.SURE_AFTER
+	ui.profile.erase("road_extras")
 	ui.profile["settings"]["echoes"] = false
 	ui.start_adventure(ADV, VEYRA, 93)
 	check(_stop(ui.run).is_empty(), "the off switch")
 	ui.saves.delete_run(ui.PROFILE)
 	ui.run = null
-	for k in ["echoes", "echo_wait", "echoes_beaten"]:
+	for k in ["echoes", "road_extras", "echoes_beaten"]:
 		ui.profile.erase(k)
 	ui.profile["settings"] = keep_settings
 	ui.saves.save(ui.PROFILE, ui.profile)

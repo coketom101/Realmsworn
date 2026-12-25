@@ -6194,3 +6194,13 @@ Thomas: spare star powers and bonus stars that fit how each champion plays, "thr
 - Star powers wear the champion's own star pictures; the cards and battle effects are new paintings ($35.80).
 - Every star was checked for having really happened in bot adventures (`starfires` in tools/simulate_adventure.gd). Found that way: "when a Knight kills" asked the fallen unit instead of the killer (also in two older texts: Arena Roar, Champion of the Sands), "when an equipped ally dies" never knew about the equipment, "when a Vulnerable enemy dies" listened to the wrong side.
 - Designs tools/star_set_designs/, grammar tools/star_text.py, writer tools/star_sets.py; rules src/progression/star_sets.gd; page src/ui/star_set_picker.gd; tests tests/suites/star_sets.gd, tests/test_star_sets.py. Balance: docs/balance/star_sets_2026-12-24.md.
+
+## One or two extras an adventure (2026-12-25, Thomas)
+Thomas said yes to "a rival, a hunter, a grudge foe and an Echo can all turn up; I'd limit it to one or two per adventure, so each feels special".
+- Before: every road of 3 stars and more had a rival or a Hunter, and a grudge foe and an Echo could join it (three at once at most). Now they are dealt together at the start of an adventure (src/adventure/road_extras.gd).
+- A road has one of them. Roads of 20 stops and more (5 stars and up, Nightmares) have a second one about half the time, and then one of them travels (rival, Hunter) and the other stands at a stop (grudge foe, Echo).
+- Whoever came on the last road stays away on the next one; the longer one has stayed away, the likelier it is. A feature that has just opened is likely to be next. With only a grudge waiting, it comes every other road, as before.
+- The four switches in Settings stay as they were; one that is off is never dealt. Run codes carry the sharer's rival or Hunter in the same two flags, so codes keep their version and old ones still start.
+- An endless run or a world keeps its chaser on every floor or chapter.
+- Monthly quests for rivals and Hunters ask for two instead of four and three, because each comes less often.
+- Tests: tests/suites/road_extras.gd.

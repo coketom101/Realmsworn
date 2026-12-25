@@ -166,24 +166,12 @@ func test_when_a_grudge_comes_back():
 	held["tier"] = 9
 	check(not Grudges.fits(held, adv) and Grudges.pick(profile, db, adv).is_empty(), "a Nightmare's grudge never walks into a 1-star road")
 	held["tier"] = 1
-	# half the time, surely after SURE_AFTER runs without it
-	var came = 0
-	for seed_value in range(1, 41):
-		held["waited"] = 0
-		var run = AdventureRun.new(db)
-		run.start(ADV, VEYRA, seed_value)
-		if Grudges.at_start(profile, run, func(_id): return false) != "":
-			came += 1
-			check(held["waited"] == 0, "it waited no more")
-		else:
-			check(held["waited"] == 1, "one more run without it")
-	check(came > 8 and came < 32, "about half the runs: %d of 40" % came)
-	held["waited"] = Grudges.SURE_AFTER
+	# whether it does is dealt by src/adventure/road_extras.gd (tests/suites/road_extras.gd); once dealt, it stands there
 	for seed_value in range(1, 6):
 		var run = AdventureRun.new(db)
 		run.start(ADV, VEYRA, seed_value)
-		check(Grudges.at_start(profile, run, func(_id): return false) != "", "surely after waiting %d runs" % Grudges.SURE_AFTER)
-		held["waited"] = Grudges.SURE_AFTER
+		check(Grudges.ready(profile, run) and Grudges.at_start(profile, run, func(_id): return false) != "", "it has a stop on this road")
+	check(not Grudges.ready({}, _lost_at_elite()), "nobody holds a grudge yet")
 	# a grudge whose deck no longer loads stays away
 	var bad = held.duplicate(true)
 	bad["enemy"] = {"deck": "nowhere:deck"}
@@ -232,7 +220,7 @@ func test_main_places_and_records_grudges():
 	ui.saves.delete_run(ui.PROFILE)
 	ui.run = null
 	# ...and it comes back on the map, marked, in a later run
-	ui.profile["grudges"][0]["waited"] = Grudges.SURE_AFTER
+	ui.profile.erase("road_extras")
 	ui.start_adventure(ADV, VEYRA, 91)
 	var stop = str(ui.run.state.get("grudge", {}).get("stop", ""))
 	check(stop != "", "it came back")
@@ -249,7 +237,7 @@ func test_main_places_and_records_grudges():
 	# the setting turns it off
 	ui.saves.delete_run(ui.PROFILE)
 	ui.run = null
-	ui.profile["grudges"][0]["waited"] = Grudges.SURE_AFTER
+	ui.profile.erase("road_extras")
 	ui.profile["settings"]["grudge_foes"] = false
 	ui.start_adventure(ADV, VEYRA, 92)
 	check(not ui.run.state.has("grudge"), "the off switch")

@@ -66,6 +66,7 @@ func _road(chaser, night):
 	P["adventures"]["won"] = 9
 	P["bounties"] = {"seed": 11, "board": ["redmaw", "rimeantler", "old_grist"], "tracking": "redmaw"}
 	P["grudges"] = []
+	P.erase("road_extras")   # the last shot's chaser may come again
 	ui.rival_live = chaser == "rival"
 	ui.hunt_live = chaser == "hunter"
 	ui.start_adventure("base:adv_crown_of_ash", "base:champ_veyra", 91)

@@ -124,7 +124,7 @@ func test_never_a_wall_of_sound():
 
 # The layer that plays them hands over a pitch and a loudness too: the game's own sfx must take all three.
 func test_the_game_takes_a_quieter_accent():
-	var ui = make_ui()
+	var ui = make_ui(5)
 	ui.sound.played.clear()
 	ui.sfx.callv(["land:frostmere:1", 1.0, Land.UNDER])
 	check(ui.sound.played.count("land:frostmere:1") == 1, "played with a loudness of its own")

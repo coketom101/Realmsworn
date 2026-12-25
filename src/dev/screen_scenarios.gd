@@ -1098,6 +1098,20 @@ func screenshot_setup(scenario):
 			ui.run.state["offer"] = {"kind": "champion", "options": picks, "copies": 2}
 			ui.run.state["status"] = "reward"
 			ui.show_run()
+		"helper_cards", "helper_powers", "helper_items", "helper_allies":   # the reward helper: one offer of each tone
+			ui.saves.delete_run(ui.PROFILE)
+			ui.bonds_live = true
+			ui.start_adventure("base:adv_ashen_road", "base:champ_tamsin", 42)
+			var kind = {"helper_cards": "card", "helper_powers": "power", "helper_items": "item", "helper_allies": "champion"}[scenario]
+			var by_tone = {}
+			for i in range(60):
+				for o in ui.run._roll_choices(kind, 3, ""):
+					var says = ui.adventure_ui.helper().reason(kind, o)
+					if not by_tone.has(says["tone"]):
+						by_tone[says["tone"]] = o
+			ui.run.state["offer"] = {"kind": kind, "options": ["good", "fair", "poor"].filter(func(t): return by_tone.has(t)).map(func(t): return by_tone[t]), "copies": 2}
+			ui.run.state["status"] = "reward"
+			ui.show_run()
 		"gilded", "gilded_empty", "gilded_reward", "gilded_shop", "golden_map", "golden_preview", "golden_combat", "golden_fled":   # src/adventure/gilded.gd
 			ui.gilded_live = true
 			ui.profile.erase("gilded")

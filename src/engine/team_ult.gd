@@ -170,6 +170,8 @@ static func unleash(c, p: int, kind: String):
 	var pair = [on_board(c, p, t["lead"])["uid"], on_board(c, p, kind)["uid"]]
 	a["points"] = 0
 	c._count(p, "team_ultimates", 1)
+	if c.tale != null:   # (for the run's story and the book of moves; no rule reads it)
+		c.tale.teamed(c, p, a["move"], str(c.players[p]["ult"]["card"]), str(a["card"]))
 	var move = a["move"].duplicate()
 	move["with"] = a["card"]
 	move["pair"] = pair

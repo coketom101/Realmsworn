@@ -28,6 +28,8 @@ GRAND = {"legend_xp": 1500, "nova_crystals": 3}
 ACHIEVEMENTS = [
     ("heroics", "ultimates", [(10, "Unleashed", "Use your Ultimate 10 times.", FIRST), (100, "Force of Nature", "Use your Ultimate 100 times.", BIG)]),
     ("heroics", "guards_broken", [(5, "Wide Open", "Break a boss's guard 5 times.", FIRST), (50, "Guardbreaker", "Break a boss's guard 50 times.", BIG)]),
+    ("team_ults", "team_ultimates", [(1, "Better Together", "Use a Team Ultimate.", FIRST), (40, "Inseparable", "Use 40 Team Ultimates.", BIG)]),
+    ("team_ults", "team_moves", [(5, "Chemistry", "Find 5 different Team Ultimates.", MORE), (21, "Everybody's Partner", "Find all 21 Team Ultimates.", GRAND)]),
     ("plans", "plans_stopped", [(3, "Not On My Watch", "Stop 3 enemy plans.", FIRST), (40, "One Step Ahead", "Stop 40 enemy plans.", BIG)]),
     ("last_stand", "last_stands_won", [(1, "Not Today", "Win a last stand.", FIRST), (10, "Down to the Wire", "Win 10 last stands.", BIG)]),
     ("tide", "tides_turned", [(1, "Not Done Yet", "Turn the tide: do a comeback goal.", FIRST), (25, "Against the Current", "Turn the tide 25 times.", BIG)]),
@@ -78,6 +80,7 @@ QUESTS_ROW = [
     ("weekly", "day_night", "night_wins", 8, "Long Nights", "Win 8 battles at night."),
     ("weekly", "plans", "plans_stopped", 3, "Spoil the Surprise", "Stop 3 enemy plans."),
     ("weekly", "tide", "tides_turned", 2, "Swim Upstream", "Turn the tide twice."),
+    ("weekly", "team_ults", "team_ultimates", 3, "Dynamic Duo", "Use 3 Team Ultimates."),
     ("weekly", "oaths", "oaths_kept", 2, "Good as Your Word", "Keep 2 Oaths."),
     ("weekly", "portents", "portent_wins", 4, "Signs and Wonders", "Win 4 battles under a Portent."),
     ("weekly", "bounties", "bounty_clues", 3, "Follow the Tracks", "Find 3 clues about a monster of the bounty board."),
@@ -117,6 +120,8 @@ LOOKS = [
      {"body": "#0c0f16", "glow": "#3b4a6a", "frame": "#f2c14e", "sigil": "moon", "lattice": "grid"}),
     (("monsters_slain", 25), "nexus_wilds", "nexus", "Heart of the Wilds", "A green heart taken from the wild: the last hit on twenty-five wild monsters was yours.", {"tint": "#9be86a", "shape": "star"}),
     (("stronghold_levels", 15), "nexus_beacon", "nexus", "Beacon Fire", "The light over your own walls: every room of your stronghold is built.", {"tint": "#ffc46a", "shape": "sun"}),
+    (("team_moves", 21), "back_partners", "card_back", "Partners", "Two flames in one ring: you found every Team Ultimate.",
+     {"body": "#1a0f22", "glow": "#7a3a6a", "frame": "#ffd76a", "sigil": "sun", "lattice": "diagonal"}),
     (("features_met", len(FEATURES)), "back_wayfinder", "card_back", "Wayfinder", "Sea green with a compass star: you have seen everything the roads can hold.",
      {"body": "#06201e", "glow": "#1f7a68", "frame": "#e8f0c8", "sigil": "star", "lattice": "rings"}),
 ]

@@ -10,6 +10,7 @@ const CardWidget = preload("res://src/ui/card_widget.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const RelicSets = preload("res://src/content/relic_sets.gd")
 const Heroics = preload("res://src/engine/heroics.gd")
+const TeamUlt = preload("res://src/engine/team_ult.gd")
 const DeckBonds = preload("res://src/content/deck_bonds.gd")
 const LazyList = preload("res://src/ui/lazy_list.gd")
 const CardForms = preload("res://src/content/card_forms.gd")
@@ -39,7 +40,8 @@ var shown = []        # what the open tab lists after its filters (tests read it
 
 # The run as viewer sections: {champions: [card ids], deck: [{id, copies}], powers: [{id, name, text, rarity, kind,
 # copies, art}], items: [{item, name, text, rarity, art, card, copies}]}.
-static func sections(db, state) -> Dictionary:
+# `with_team`: Team Ultimates are on.
+static func sections(db, state, with_team := false) -> Dictionary:
 	var champs = []
 	if db.cards.has(str(state.get("champion", ""))):
 		champs.append(str(state["champion"]))
@@ -81,6 +83,13 @@ static func sections(db, state) -> Dictionary:
 		if not g.is_empty():
 			powers.append({"id": str(up), "name": g["name"], "text": g["text"], "rarity": "epic", "kind": "ultimate upgrade", "copies": 1,
 				"art": ArtFolder.find("powers", str(g.get("art", "")))})
+	if with_team:   # what your champion does together with each of the others (src/engine/team_ult.gd)
+		var lead = db.champions.get(str(state.get("champion_id", "")), {})
+		var team = TeamUlt.config(db, lead, state.get("deck", []), state.get("ult_ups", [])) if not lead.is_empty() else {}
+		for kind in team.get("partners", {}):
+			var a = team["partners"][kind]
+			powers.append({"id": "team:" + str(kind), "name": "%s (with %s)" % [a["move"]["name"], a["name"]], "text": a["move"]["text"], "rarity": "legendary",
+				"kind": "team ultimate", "copies": 1, "art": db.art_file(a["card"])})
 	for pw in RelicSets.bonus_powers(db, state.get("relics", [])):
 		var sp = db.powers.get(pw, {})
 		powers.append({"id": pw, "name": str(sp.get("name", pw)), "text": str(sp.get("text", "")), "rarity": "legendary", "kind": "set bonus",
@@ -125,7 +134,7 @@ static func tab_title(name, d) -> String:
 func open(main_ui, first_tab = "deck"):
 	ui = main_ui
 	name = "RunViewer"
-	data = sections(ui.db, ui.run.state)
+	data = sections(ui.db, ui.run.state, ui.team_on())
 	tab = first_tab if TABS.has(first_tab) else "deck"
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP

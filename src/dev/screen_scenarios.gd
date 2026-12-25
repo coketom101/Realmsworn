@@ -1025,6 +1025,26 @@ func screenshot_setup(scenario):
 			fs.refresh()
 		"reveal_card", "reveal_power", "reveal_relic", "reveal_item", "reveal_upgrade", "reveal_champion", "reveal_loot", "reveal_common", "reveal_cache":   # reward_reveal.gd
 			_reveal_shot(scenario.get_slice("_", 1))
+		"team_moves", "team_moves_new":   # the book of Team Ultimates (src/ui/team_screen.gd)
+			ui.team_live = true
+			ui.heroics_live = true
+			ui.profile.erase("teams")
+			if scenario == "team_moves":
+				var used = []
+				for m in [["banner_charge", "Banner Charge", "veyra", "tamsin"], ["perfect_loop", "Perfect Loop", "tamsin", "corvin"], ["twin_warpath", "Twin Warpath", "veyra", "kaito"], ["banner_charge", "Banner Charge", "veyra", "tamsin"]]:
+					used.append({"id": m[0], "name": m[1], "lead": ui.db.champions["base:champ_" + m[2]]["card"], "with": ui.db.champions["base:champ_" + m[3]]["card"]})
+				Main.TeamBook.note_run(ui.profile, {"teams": used})
+			ui.menus.show_team_moves()
+			return
+		"team_support":   # a second champion to choose, each with the move the pair would have
+			ui.team_live = true
+			ui.heroics_live = true
+			ui.saves.delete_run(ui.PROFILE)
+			ui.start_adventure("base:adv_ashen_road", "base:starter_veyra", 42)
+			var picks = ui.db.champions.keys().filter(func(id): return id != "base:champ_veyra" and not ui.db.champions[id].get("support_cards", []).is_empty()).slice(0, 3)
+			ui.run.state["offer"] = {"kind": "champion", "options": picks, "copies": 2}
+			ui.run.state["status"] = "reward"
+			ui.show_run()
 		"gilded", "gilded_empty", "gilded_reward", "gilded_shop", "golden_map", "golden_preview", "golden_combat", "golden_fled":   # src/adventure/gilded.gd
 			ui.gilded_live = true
 			ui.profile.erase("gilded")

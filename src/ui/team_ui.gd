@@ -108,6 +108,13 @@ static func pair(db, lead: Dictionary, partner: Dictionary, held := []) -> Dicti
 		return {}
 	return TeamUlt.move_for(db, lead, partner, held)
 
+# The same as a line of a champion's tooltip where you pick a partner ("" while Team Ultimates are off).
+static func pair_tip(ui, lead_id: String, partner_id: String) -> String:
+	if not ui.team_on():
+		return ""
+	var move = pair(ui.db, ui.db.champions.get(lead_id, {}), ui.db.champions.get(partner_id, {}))
+	return "" if move.is_empty() else "\nTeam Ultimate - %s: %s" % [move["name"], move["text"]]
+
 # ---------- the cut-in ----------
 const SHOW = 2.1         # seconds it shows
 const LEAD = 1.7         # and when what the pair does starts to land

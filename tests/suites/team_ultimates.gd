@@ -5,6 +5,13 @@ const Heroics = preload("res://src/engine/heroics.gd")
 const TeamUlt = preload("res://src/engine/team_ult.gd")
 const Vocab = preload("res://src/content/vocabulary.gd")
 const AdventureRun = preload("res://src/adventure/adventure_run.gd")
+const TeamBook = preload("res://src/progression/team_book.gd")
+const FeatureStats = preload("res://src/progression/feature_stats.gd")
+const TeamScreen = preload("res://src/ui/team_screen.gd")
+const TeamUI = preload("res://src/ui/team_ui.gd")
+const RunViewer = preload("res://src/ui/run_viewer.gd")
+const RunStory = preload("res://src/progression/run_story.gd")
+const EnemyIntent = preload("res://src/ui/enemy_intent.gd")
 
 const LEAD = "base:champ_veyra"
 
@@ -254,4 +261,73 @@ func test_the_switch():
 	ui.profile["settings"]["team_ultimates"] = true
 	ui.profile["settings"]["heroics"] = false
 	check(not ui.team_on(), "none without Ultimates")
+	completed = true
+
+func test_the_book_and_the_goals():
+	var lead = db.champions[LEAD]
+	var mate = champ_of("midrange")
+	var gm = battle(lead, mate)
+	charge(gm)
+	check(gm.apply({"type": "ultimate", "player": 0, "with": kind(mate)}) != false, "it goes off")
+	var told = {"teams": gm.tale.teams[0]}
+	check(told["teams"].size() == 1 and told["teams"][0]["lead"] == lead["card"] and told["teams"][0]["with"] == mate["card"], "the battle remembers who did it")
+	var state = {"seed": 1}
+	TeamBook.add_battle(state, told)
+	TeamBook.add_battle(state, told)
+	TeamBook.add_battle(state, {})
+	FeatureStats.add_battle(state, told)
+	check(FeatureStats.of_run(state)["team_ultimates"] == 1, "goals count it")
+	var profile = {}
+	check(TeamBook.found(profile) == 0 and TeamBook.entry(profile, told["teams"][0]["id"]).is_empty(), "nothing found yet")
+	var fresh = TeamBook.note_run(profile, state)
+	check(fresh == [told["teams"][0]["name"]], "found once, though it was used twice")
+	check(TeamBook.entry(profile, told["teams"][0]["id"])["n"] == 2 and TeamBook.found(profile) == 1 and FeatureStats.value(profile, "team_moves") == 1, "counted")
+	check(TeamBook.note_run(profile, state).is_empty() and TeamBook.result_text([]) == "", "not new a second time")
+	check(TeamBook.note_run(profile, {"teams": [{"id": "gone", "name": "x", "lead": "a", "with": "b"}]}).is_empty() and TeamBook.found(profile) == 1, "a move the game no longer knows is left out")
+	var back = JSON.parse_string(JSON.stringify(profile))
+	check(TeamBook.entry(back, told["teams"][0]["id"])["n"] == 4, "it survives a save")
+	completed = true
+
+func test_the_page_of_moves():
+	var ui = make_ui(3)
+	ui.profile["teams"] = {"banner_charge": {"n": 2, "lead": db.champions[LEAD]["card"], "with": "gone:card", "name": "Banner Charge"}}
+	ui.menus.show_team_moves()
+	var grid = ui.screen_root.find_child("TeamMoves", true, false)
+	check(ui.screen == "team_moves" and grid != null and grid.get_child_count() == TeamBook.moves().size(), "every move has its place")
+	check(ui.screen_root.find_child("TeamSummary", true, false).text.begins_with("1 OF 21"), "and the found ones are counted")
+	check(grid.find_child("TeamWho", true, false) != null, "with who did it or could")
+	var mine = {"aggro": ["a", "b"], "combo": ["c"]}
+	check(TeamScreen.could(mine, ["aggro", "ramp"], 0).is_empty() and TeamScreen.could(mine, ["combo", "combo"], 0).is_empty(), "nobody is named for a pair you don't have")
+	for n in range(5):
+		var two = TeamScreen.could(mine, ["aggro", "aggro"], n)
+		check(two.size() == 2 and two[0] != two[1], "two different champions")
+	completed = true
+
+func test_where_a_pair_is_explained():
+	var ui = make_ui(3)
+	var other = champ_of("midrange")
+	check(TeamUI.pair_tip(ui, LEAD, other["id"]) == "", "not a word while they are off")
+	var named = TeamUlt.move_for(db, db.champions[LEAD], other)["name"]
+	ui.heroics_live = true
+	ui.team_live = true
+	ui.profile["intro"] = {"met": ["team_ults", "heroics"]}
+	check(TeamUI.pair_tip(ui, LEAD, other["id"]).contains(named) and TeamUI.pair_tip(ui, LEAD, LEAD) == "", "a pair's move by name")
+	var state = {"champion": db.champions[LEAD]["card"], "champion_id": LEAD, "deck": [db.champions[LEAD]["card"], other["card"]]}
+	var rows = RunViewer.sections(db, state, true)["powers"].filter(func(p): return p["kind"] == "team ultimate")
+	check(rows.size() == 1 and rows[0]["name"].begins_with(named) and RunViewer.sections(db, state)["powers"].is_empty(), "the run viewer lists it")
+	completed = true
+
+func test_warnings_history_and_story():
+	var lead = db.champions[LEAD]
+	var mate = champ_of("midrange")
+	var gm = battle(lead, mate, 1)
+	gm.players[1]["ult"]["points"] = gm.players[1]["ult"]["need"]
+	check(EnemyIntent.chip_text(EnemyIntent.summary(gm, 1)).begins_with("ENEMY ULTIMATE"), "alone it is an Ultimate")
+	charge(gm, 1)
+	var s = EnemyIntent.summary(gm, 1)
+	check(EnemyIntent.chip_text(s) == "ENEMY TEAM ULTIMATE: %s" % TeamUlt.move_for(db, lead, mate)["name"].to_upper() and EnemyIntent.describe(s).contains(str(mate["name"]).get_slice(",", 0)), "together it is announced as one")
+	var move = {"id": "banner_charge", "name": "Banner Charge", "lead": lead["card"], "with": mate["card"]}
+	var told = {"name": "Foe", "won": true, "rounds": 4, "ults": 1, "teams": [move]}
+	var tags = RunStory._from_battles({}, [told], db).map(func(x): return x["tag"])
+	check(tags.has("TEAM ULTIMATE"), "the run's story tells it")
 	completed = true

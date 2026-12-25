@@ -327,6 +327,7 @@ func _adventure_champion_card(slot, champ, adv_id, mode_id, first, double):
 			dl.custom_minimum_size.x = 132
 			dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			w.tooltip_text += "\nDuo bonus - %s: %s" % [duo["name"], _duo_text(duo)]
+		w.tooltip_text += Host.TeamUI.pair_tip(host.ui, first, champ)
 
 func open_setup(adv_id, mode_id, champ, second):
 	host.adventure_setup().set_out(adv_id, mode_id, champ, second, host.chosen_curses)

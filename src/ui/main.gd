@@ -6,6 +6,7 @@ const RunRecords = preload("res://src/progression/run_records.gd")
 const Expeditions = preload("res://src/progression/expeditions.gd")   # champions out on missions
 const Stronghold = preload("res://src/progression/stronghold.gd")   # your keep
 const RelicForge = preload("res://src/progression/relic_forge.gd")
+const TeamBook = preload("res://src/progression/team_book.gd")   # the Team Ultimates your pairs have unleashed
 const Gilded = preload("res://src/adventure/gilded.gd")   # gilded cards and golden foes
 const Combat = preload("res://src/engine/combat.gd")
 const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
@@ -1163,6 +1164,7 @@ func _on_battle_done():
 	if not beast.is_empty():
 		told["pic"] = "bounty:" + str(beast["id"])
 	RunRecap.add_battle(run.state, told)
+	TeamBook.add_battle(run.state, told)   # the book of Team Ultimates
 	FeatureStats.add_battle(run.state, told)   # what the newer features' goals count
 	var flawless = flawless_gold() if game.winner == ME and int(game.players[ME].get("nexus_lost", 0)) == 0 and not game.fled else 0
 	if game.fled and typeof(run.state.get("combat")) == TYPE_DICTIONARY:

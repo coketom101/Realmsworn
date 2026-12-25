@@ -6233,7 +6233,6 @@ Thomas agreed to "help for the weakest champions": the ones whose own star set r
 - Why they lost: an empty or outnumbered board by Round 2 to 6, while their stars made units bigger that were not there. Most lifts bring one of the champion's own units each round or whenever its mechanic works.
 - Four drew their own deck empty while winning (Madame Zell in every run she lost, Quenna in nearly every one, the Unburdened and Livia): their decks refill when they run low. Zell's Fortune "The Empty Chair" chained and burned her deck while her hand was full; it draws only when there is room now.
 - Ratings are marked on a kept scale (tools/champion_ratings_scale.json, the roster as measured on 24 December), so a champion that gets better climbs and nobody else moves. Before, somebody always had to be last. `build <files> rescale` marks everybody afresh after a balance change of the whole game.
-- The letters in the game are still those of 24 December: everybody is rated again once the battle changes of 25 December are merged.
 - Tests: tests/suites/weak_champion_lifts.gd, tests/test_star_dynamic.py, tests/test_champion_ratings.py. Report docs/balance/weakest_champions_2026-12-25.md.
 
 ## Enemy plans (2026-12-25)
@@ -6299,7 +6298,6 @@ Thomas said yes to: "with three sets each for 297 champions, I'd mark one as 'be
 - A champion with fewer than three stars lit whose best set isn't the one in play says so on the champion page: the set button reads "Start with set 2" and opens that set. The Gameplan uses the same plain line, and so does the "Surprise me" panel. On an upright phone the favourite's heart stands beside the champion's name: over it, it made the page 18 px taller than the screen.
 - The mark is measured: every set of every champion plays 24 runs the way a newcomer would (Power Fantasy, a careless player; The Undercity at level 8 with one star, the Blood Pits at level 14 with three). 70% of the choice is how those went, 30% how good the set is in the end; the champion's own set wins a draw. tools/champion_ratings.py (START_TESTS, starts), in the ratings file as `start`.
 - The 891 lines are written by hand: assets/star_sets/how_they_play.json. Reader src/content/star_set_guide.gd, page src/ui/star_set_picker.gd. Tests tests/suites/star_set_guide.gd, tests/test_star_sets.py, tests/test_champion_ratings.py; screenshot scenarios star_set, star_set_new, star_set_start.
-- Not in yet: the marks themselves. The numbers come with the next rating of all champions, after the battle changes of 25 December are merged; until then `start` is missing from the ratings file and the page shows no mark, no reason and no "Start with set 2".
 
 ## Keyword icons on the cards themselves (2026-12-25)
 Thomas: "Can you display keyword icons on cards when played and in hand".
@@ -6319,3 +6317,11 @@ Asked by Thomas: "a quick picture tour after each update, so you can see what ch
 - Pages are small files in assets/whats_new (tools/whats_new.py): the next release (3.2) has eight: star sets, boss plans, win and lethal warnings, keyword icons, simpler battles, ratings, Surprise me, quick length; version 3.1 has four pages to read in the Guide.
 - Seen working: the real game started as a copy that last ran 3.0 opened the tour, and a restart kept it on its page; real clicks, taps, swipes and keys on PC, sideways and upright phone layouts.
 - Tests: tests/suites/whats_new.gd, tests/test_whats_new.py; screenshot scenarios whats_new, whats_new_last, whats_new_long, whats_new_notice, whats_new_guide.
+
+## Everybody rated again (2026-12-25)
+All 297 champions with all three star sets, 12 runs a test, after the battle changes of 25 December and the lifts for the weakest: 49,896 runs on GitHub.
+- The letters and numbers are new, and the scale (tools/champion_ratings_scale.json) is this roster now. A champion can read lower than before without having changed: the letter says how it stands among the others, and the 30 lifted ones went past it. Nobody was made weaker.
+- Of the 30 champions rated D before the lifts, 28 are out of it (Madame Zell S, Gilda, Ixa, Quenna and Hadda A; Ulla and Durga C); Garrow (2.2 to 3.7) and Hulda (3.0 to 3.5) climbed but are still D. Lowest now: Sol, Mae, Ostrag, Mirabel, Sythrix.
+- The "Best to start with" marks are in (`start`): the champion's own set for 75 champions, set 2 for 113, set 3 for 109.
+- The workflow plays 80 parts, 12 at a time: a part takes 27 to 60 minutes, everybody with three sets about four hours.
+- Seen in the runs, not changed: 24 battles in 49,896 runs had a chain of more than 2,500 effects cut short (Celandine and Vaelkor most often); the battle goes on.

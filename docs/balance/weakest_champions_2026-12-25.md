@@ -72,5 +72,42 @@ however strong. The roster as measured on 24 December is the scale now (tools/ch
 that gets better climbs and nobody else moves. When a balance change moves the whole game, rate everybody again and run
 `python3 tools/champion_ratings.py build <files> rescale`.
 
-The ratings shown in the game are still those of 24 December. Several changes to battles merge at the same time as this
-one, so everybody is rated again, and the scale taken afresh, once they are in.
+Everybody was rated again on the evening of 25 December, with the battle changes of that day in, and the scale taken
+afresh (297 champions, three star sets, 12 runs a test: 49,896 runs). The 30 lifted champions, own star set:
+
+| Champion | 24 December | Now | Letter |
+| --- | --- | --- | --- |
+| Ulla Barrowmother | 1.3 | 4.0 | C |
+| Durga Scale-Smith | 1.9 | 4.3 | C |
+| Garrow Thane | 2.2 | 3.7 | D |
+| Nim | 2.4 | 5.1 | C |
+| Orvanne, the Last Echo | 2.5 | 5.4 | C |
+| Gilda Rivetbright | 2.7 | 8.0 | A |
+| Warlord Ulfra Gorehelm | 2.8 | 4.2 | C |
+| Brother Benedikt of the Lightforge | 2.9 | 6.4 | B |
+| Dr. Ignatius Pike | 3.0 | 4.5 | C |
+| Smelter Hulda | 3.0 | 3.5 | D |
+| Silas Crowe | 3.1 | 6.3 | B |
+| Saint Odile the Bellwarden | 3.2 | 5.2 | C |
+| Ada Vance | 3.2 | 5.8 | B |
+| Kaz Moreno | 3.3 | 4.6 | C |
+| Madame Zell | 3.3 | 9.6 | S |
+| Kenzo Matsuda | 3.4 | 6.8 | B |
+| Grady Burke | 3.5 | 5.3 | C |
+| Queen Nefrekka | 3.5 | 5.2 | C |
+| Treasurer Livia Coinwright | 3.5 | 5.7 | B |
+| Hinako Sorano | 3.6 | 6.2 | B |
+| Ixa Thrumm | 3.6 | 7.6 | A |
+| Quenna Halloway | 3.7 | 7.3 | A |
+| Vosk the Overclocker | 3.7 | 6.6 | B |
+| Bridget Kane | 3.7 | 5.3 | C |
+| The Unburdened | 3.8 | 6.2 | B |
+| Hrafa Stormstride | 3.8 | 5.8 | B |
+| Marshal Ottavia Linewright | 3.8 | 6.5 | B |
+| Kessa-9 | 3.9 | 4.3 | C |
+| Kilnmother Hadda | 3.9 | 7.1 | A |
+| Hrodna Skullbreaker | 3.9 | 6.4 | B |
+
+28 of the 30 are out of D. Garrow and Hulda climbed but stay there. With a fresh scale a tenth of the roster is rated D
+again by definition, so other champions stand there now although nothing of theirs was changed: Sol (1.3), Mae (1.9), Ostrag (2.2),
+Mirabel (2.4) and Sythrix (2.5) are the lowest.

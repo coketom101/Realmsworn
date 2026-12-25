@@ -1232,6 +1232,47 @@ func drop_zone():
 		return row.get_parent().get_global_rect()
 	return Rect2()
 
+# Where hand card i would land, for the pull of a dragged card (card_pull.gd): a unit or landmark at its own place in
+# your back row, with how far each card there moves over for it ("moves": [[row child, px], ...]); anything else in the
+# middle of the table, where it is shown. {} when that can't be told.
+func landing_place(i) -> Dictionary:
+	var row = ui.board_rows[ui.ME]
+	if ui.game == null or i < 0 or i >= ui.game.players[ui.ME]["hand"].size() or not is_instance_valid(row):
+		return {}
+	var id = ui.game.players[ui.ME]["hand"][i]
+	var kind = str(ui.game.card(id).get("type", "unit"))
+	var zone = drop_zone()
+	var out = {"slot": false, "moves": [], "reach": maxf(240.0, zone.size.x * 0.5),
+		"col": Main.BattleFx.Entrance.theme(ui._screen_part()._region_of_card(id))["col"]}
+	if not kind in ["unit", "landmark"]:
+		if not is_instance_valid(ui.board_rows[ui.FOE]):
+			return {}
+		var mid = (row.get_global_rect().get_center() + ui.board_rows[ui.FOE].get_global_rect().get_center()) / 2.0
+		out["rect"] = Rect2(mid, Vector2.ZERO)
+		return out
+	var cards = row.get_children().filter(func(c): return c is Control and c.visible)
+	var pl = ui.game.players[ui.ME]
+	var in_lane = _lane_units(ui.ME, combat_pairs())
+	var at = pl["board"].filter(func(u): return not in_lane.has(u["uid"])).size() if kind == "unit" else cards.size()
+	at = mini(at, cards.size())
+	# a Spot or Rug waiting on the next position gives its place up
+	var taken = kind == "unit" and Main.SpotMarks.waiting(ui.game, ui.ME).any(func(m): return m["pos"] == pl["board"].size())
+	var n = cards.size() + (0 if taken else 1)
+	var size = board_card_size(n)
+	var step = size.x + (10 if size == ui.BOARD_CARD else 4)
+	var box = row.get_global_rect()
+	var left = box.get_center().x - (n * step - (step - size.x)) / 2.0
+	out["slot"] = true
+	var top = box.position.y   # cards hang from the top of their row
+	if Main.UITheme.upright and not cards.is_empty():   # an upright row gives up the height its cards lose, from above
+		top += board_card_size(cards.size()).y - size.y
+	out["rect"] = Rect2(Vector2(left + at * step, top), size)
+	if not taken:
+		for k in range(cards.size()):
+			var x = left + (k if k < at else k + 1) * step + size.x / 2.0
+			out["moves"].append([cards[k], x - cards[k].get_global_rect().get_center().x])
+	return out
+
 func play_preview(index, target = -1):
 	if ui.game == null or ui.watching or index < 0:
 		return {}

@@ -67,6 +67,7 @@ const Sigils = preload("res://src/ui/keyword_sigils.gd")
 const BuffFx = preload("res://src/ui/buff_fx.gd")
 const FlowFx = preload("res://src/ui/flow_fx.gd")
 const Weight = preload("res://src/ui/card_weight.gd")
+const LandSounds = preload("res://src/ui/land_sounds.gd")   # every region lands with a sound of its own
 const Small = preload("res://src/ui/small_moments.gd")   # the little effects share one short window
 const Blows = preload("res://src/ui/blow_weight.gd")   # how hard a unit strikes: tap, solid, heavy, giant
 const BattleSounds = preload("res://src/ui/battle_sounds.gd")
@@ -745,7 +746,18 @@ static func _land_new_landmarks(steps, layer, more, origin):
 		var start = Rect2()
 		if int(e["side"]) == 0 and origin.get("card", "") == e["card"] and origin.has("rect"):
 			start = origin["rect"]
-		Weight.land(load("res://src/ui/battle_fx.gd"), layer, w, int(e["side"]), int(e["weight"]), landmark_at(steps, e), start)
+		var at = landmark_at(steps, e)
+		Weight.land(load("res://src/ui/battle_fx.gd"), layer, w, int(e["side"]), int(e["weight"]), at, start)
+		Entrance.land(layer, w, _card_region(e["card"], more), int(e["weight"]), at, Weight.impact_time(int(e["weight"])), int(e["side"]))
+
+# Everything that lands or strikes with a sound of its region in this move (land_sounds.gd): copies of the plan's
+# landings, spells and bolts, and the new landmarks as landings of their own (with the thud a unit's has in the plan).
+static func landings(steps, new_lands) -> Array:
+	var out = steps.filter(func(s): return s["anim"] in ["summon", "cast", "bolt", "zap"]).map(func(s): return s.duplicate())
+	for uid in new_lands:
+		var e = new_lands[uid]
+		out.append({"anim": "summon", "fly": true, "at": landmark_at(steps, e), "uid": uid, "card": e["card"], "side": int(e["side"]), "weight": int(e["weight"]), "thud": true})
+	return out
 
 # When a new landmark starts to land: an enemy's once its reveal has flown to it, yours at once.
 static func landmark_at(steps, e) -> float:
@@ -818,6 +830,7 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 	if center == Vector2.ZERO:
 		center = layer.get_viewport_rect().size / 2
 	Juice.schedule_sounds(steps, layer, more.get("sfx", Callable()))
+	LandSounds.schedule(more.get("landings", []), layer, more.get("sfx", Callable()), speed)
 	_redraw_sounds(steps, layer, more.get("sfx", Callable()), more.get("redraw_sounds", []))
 	Moments.speed = speed
 	Moments.flashes = flashes
@@ -1215,8 +1228,11 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 				var w = widgets.get(s["uid"])
 				var to = _center_of(w) if is_instance_valid(w) else old_rects.get(s["uid"], Rect2()).get_center()
 				if to != Vector2.ZERO:
-					Juice.bolt(layer, center + Vector2(0, 40 if s.get("side", 0) == 0 else -40), to, at,
-						Juice.BOLT_COLOURS.get(s.get("kind", "magic"), Color.WHITE))
+					var from = center + Vector2(0, 40 if s.get("side", 0) == 0 else -40)
+					Juice.bolt(layer, from, to, at, Juice.BOLT_COLOURS.get(s.get("kind", "magic"), Color.WHITE))
+					if s.has("card"):   # and it is made of the spell's own element
+						Entrance.missile(layer, _card_region(s["card"], more), from, to, at, Juice.BOLT_TIME, 84.0)
+						Entrance.strike(layer, _card_region(s["card"], more), to, at + Juice.BOLT_TIME)
 			"callout":
 				# the move that ends the battle: the word goes onto the result screen's feats row instead of floating
 				# over its title (Thomas, 0.40: TRIPLE KILL and FLAWLESS overlapped VICTORY)
@@ -1326,6 +1342,10 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 						elif signed.has(s["card"]):
 							start = signed[s["card"]]
 						_show_cast(layer, c, s["side"], at, center, start, s.get("full", false))
+						if s.get("full", false):
+							var first = LandSounds.first_shot(steps, s)
+							if not first.is_empty():
+								_throw_card(c, center, _target_point(first, widgets, old_rects, orbs), at + 0.22, float(first["at"]))
 						if s.get("full", false):
 							Painted.play(layer, "spell_resolve", center, at + 0.22 + cast_hold(), {"seed": int(s["side"]) * 13 + int(at * 10),
 								"tint": [1.0, 0.6, 0.45] if int(s["side"]) == 1 else [0.75, 0.85, 1.0]})
@@ -1960,6 +1980,22 @@ static func _show_cast(layer, card, side, at, center, start = Rect2(), level_ful
 	else:
 		t.chain().tween_property(card, "modulate:a", 0.0, 0.25)
 		t.chain().tween_callback(card.queue_free)
+
+# A spell with a target throws itself at it: the card, seen, leans back from the target and lunges as its bolt leaves,
+# then settles. Only when it stands still long enough before that (at 2x and 3x the bolt leaves as the card arrives).
+const THROW_BACK = 16.0
+const THROW = 38.0
+static func _throw_card(card, center: Vector2, to: Vector2, shown: float, leaves: float):
+	if to == Vector2.ZERO or leaves - shown < 0.12:
+		return
+	var home = center - card.size / 2
+	var way = (to - center).normalized()
+	var wind = minf(0.18, leaves - shown)
+	var t = _tween(card)
+	t.tween_interval(leaves - wind)
+	t.tween_property(card, "position", home - way * THROW_BACK, wind).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	t.tween_property(card, "position", home + way * THROW, 0.08).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	t.tween_property(card, "position", home, 0.3).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 # Who played the card shown big in the middle: a small plate under it ("ENEMY CASTS", "YOU CAST", "ENEMY PLAYS"),
 # in the side's colour; it scales and fades with the card.

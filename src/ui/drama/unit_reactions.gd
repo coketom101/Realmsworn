@@ -141,6 +141,16 @@ static func _pose(slot, key, offset: Vector2, rot := 0.0, grow := Vector2.ONE):
 	st["put"] = slot.position
 	slot.set_meta("pose", st)
 
+# Moves a slot sideways from outside (a row making room for a dragged card, card_pull.gd) without its reactions taking
+# that for a new layout.
+static func shift(slot, dx: float):
+	slot.position.x += dx
+	if slot.has_meta("pose"):
+		var st = slot.get_meta("pose")
+		st["base"].x += dx
+		st["put"].x += dx
+		slot.set_meta("pose", st)
+
 # How a unit at rest stands: upright, or sagging while it is low on Health. k: 0 upright .. 1 sagging.
 static func _sag(slot, uid, k: float):
 	var d = 1.0 if int(uid) % 2 else -1.0

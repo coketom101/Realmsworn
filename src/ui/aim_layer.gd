@@ -8,10 +8,11 @@ extends Control
 # It never changes the battle: the host (main.gd) turns a drop into an action and runs it through _do().
 # Host interface: aim_source() -> {"from": Control, "valid": Callable(uid)} or {}; target_widgets (uid -> widget);
 # hand_top() -> global y of the hand; drag_plan(i) -> {"targeted": bool, "valid": Callable(uid)} or {};
-# drop_zone() -> global Rect2 of your board.
+# drop_zone() -> global Rect2 of your board; landing_place(i) -> where hand card i would land (card_pull.gd).
 
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardWeight = preload("res://src/ui/card_weight.gd")
+const CardPull = preload("res://src/ui/card_pull.gd")   # a dragged card is drawn to its place or its target
 const DRAG_START = 12.0          # pixels the pointer must move before a press becomes a drag
 const COL_AIM = Color(0.55, 0.80, 1.0)
 const COL_HOT = Color("#f3d48a")
@@ -28,15 +29,33 @@ var drag_valid = Callable()
 var grab = Vector2.ZERO
 var hot_uid = -1          # the valid target under the pointer, or -1
 var _phase = 0.0
+var pull = CardPull.new()
+var _glow = Control.new()  # the place a dragged card is pulled to, drawn under that card (its z_index is 30)
+var _magnet = -1          # the target the arrow holds on to while you drag (CardPull.nearest)
+var _snap = 0.0           # 0-1: how far the arrow's tip has jumped to it
+var _snap_to = Vector2.ZERO
+var _strain = Vector2.ZERO   # how far a card with a target leans out of the hand
+var _pointer = Vector2.ZERO  # where the drag's pointer is (a finger's place too)
+var _rise = 0.0           # 0-1: how far it has come up out of the hand
 
 func _init():
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	z_index = 40
 	set_anchors_preset(Control.PRESET_FULL_RECT)
+	_glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_glow.z_as_relative = false
+	_glow.z_index = 29
+	_glow.draw.connect(func(): pull.draw(_glow, _glow.global_position, _phase))
+	add_child(_glow)
 
 func _process(delta):
 	_phase = fmod(_phase + delta * 1.6, 1.0)
 	_swing(delta)
+	pull.step(delta, dragging and not drag_targeted)
+	if pull.near > 0.0 or _glow.visible:
+		_glow.visible = pull.near > 0.0
+		_glow.queue_redraw()
+	_snap = move_toward(_snap, 1.0 if hot_uid != -1 else 0.0, delta * 11.0)
 	if host != null:
 		host.check_restored_hover()
 	if dragging or not _arrow_source().is_empty() or (host != null and (not host.preview.is_empty() or (host.game != null and not host.game.stack.is_empty()))):
@@ -51,6 +70,7 @@ func press(i, w, pos):
 	drag_w = w
 
 func motion(pos):
+	_pointer = pos
 	if not pressing or not is_instance_valid(drag_w):
 		return
 	if not dragging:
@@ -74,8 +94,13 @@ func motion(pos):
 		drag_w.held = true
 		drag_w.z_index = 30
 		drag_w.pivot_offset = drag_w.size / 2
+		_magnet = -1
+		_strain = Vector2.ZERO
+		_rise = 0.0
+		_sank = false
 		if not drag_targeted:
 			_lift_out(drag_w)
+			pull.begin(host, drag_i)
 		grab = pos - _place(drag_w)
 		_goal = _place(drag_w)
 		_at = _goal
@@ -87,7 +112,8 @@ func motion(pos):
 		if drag_targeted:
 			# the card rises out of the hand and the arrow takes over (a dear card rises more slowly)
 			var home = drag_w.lift_home if drag_w.lift_home != null else drag_w.position
-			t.tween_property(drag_w, "position", home + Vector2(0, -44), lift_time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+			if not _strains():   # (else _lean_out moves it)
+				t.tween_property(drag_w, "position", home + Vector2(0, -44), lift_time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 			t.tween_property(drag_w, "scale", Vector2(1.12, 1.12), lift_time)
 			for uid in host.target_widgets:
 				var tw = host.target_widgets[uid]
@@ -117,14 +143,55 @@ func motion(pos):
 			_leave_gap()
 	if dragging and not drag_targeted:
 		_goal = pos - grab
+		_clear_table(pos.y < host.hand_top())
+		if not UITheme.reduced_motion:
+			_goal = pull.toward(_goal, drag_w.size, pos, host.hand_top())
+			if pull.takes_hold():
+				CardPull.tick(host, self)
+		else:
+			pull.toward(_goal, drag_w.size, pos, host.hand_top())   # its place still lights up
 		if not is_inside_tree() or UITheme.reduced_motion:
 			_at = _goal
 			_set_place(drag_w, _goal)   # no frames to follow in (tests) or no motion wanted: it sits on the pointer
 		# the card swings with the motion like a held card with weight: it leans the way it is pulled
 		var reach = float(_hold["max"])
 		_lean_target = clamp(_lean_target + (pos.x - _last_x) * float(_hold["lean"]), -reach, reach)
+	elif dragging:
+		var found = _pull_target(pos)
+		if found != _magnet:
+			_magnet = found
+			if found != -1:
+				CardPull.tick(host, self)
 	_last_x = pos.x
 	queue_redraw()
+
+# The target a dragged card means: the one under the pointer, else the nearest one it is close to. Straight over
+# something that is no target, or over the hand, it means none.
+func _pull_target(pos) -> int:
+	var under = _target_at(pos)
+	if under != -1:
+		return under if drag_valid.call(under) else -1
+	if host == null or pos.y >= host.hand_top():
+		return -1
+	var rects = {}
+	for uid in host.target_widgets:
+		var w = host.target_widgets[uid]
+		if is_instance_valid(w) and w.is_visible_in_tree() and drag_valid.call(uid):
+			rects[uid] = w.get_global_rect()
+	return CardPull.nearest(pos, rects, _magnet)
+
+# While the held card is over the table the rest of the hand sinks, or it would hide the places in your own row (the
+# button holds the mouse on the held card, so the hand does not notice that the pointer has left it).
+var _sank = false
+func _clear_table(over: bool):
+	if not host.has_method("set_hand_peek"):
+		return
+	if over and host.hand_peek_on:   # (asked every time: passing over the other cards on the way out raises it again)
+		_sank = true
+		host.set_hand_peek(false)
+	elif not over and _sank:
+		_sank = false
+		host.set_hand_peek(true)
 
 # Ends a drag. Returns the action to run, or {} when the card goes back.
 func release(pos):
@@ -136,11 +203,13 @@ func release(pos):
 	_drop_gap()
 	var act = {}
 	if drag_targeted:
-		var uid = _target_at(pos)
-		if uid != -1 and drag_valid.call(uid):
+		var uid = _pull_target(pos)
+		if uid != -1:
 			act = {"type": "play", "player": 0, "index": drag_i, "target": uid}
 	elif host != null and pos.y < host.hand_top():
 		act = {"type": "play", "player": 0, "index": drag_i}
+		pull.played()
+	_magnet = -1
 	if act.is_empty():
 		_put_back()
 	queue_redraw()
@@ -159,6 +228,8 @@ var _at = Vector2.ZERO     # where the held card is on the screen (kept here: th
 # Each frame of a drag: the card catches up with the pointer as fast as its weight allows, the lean fades as the
 # pointer slows, and the card turns towards it (slower for heavy cards).
 func _swing(delta):
+	if dragging and drag_targeted and _strains() and is_instance_valid(drag_w):
+		_lean_out(delta)
 	if not dragging or drag_targeted or not is_instance_valid(drag_w):
 		return
 	if UITheme.reduced_motion:
@@ -171,7 +242,25 @@ func _swing(delta):
 	_lean_target *= exp(-delta * float(_hold["settle"]))
 	drag_w.rotation_degrees = lerp(drag_w.rotation_degrees, _lean_target, min(1.0, delta * float(_hold["turn"])))
 	if is_instance_valid(_drag_shadow):
+		_drag_shadow.height = float(_hold["shadow"]) * (1.0 - 0.7 * pull.held / CardPull.GRIP)   # it comes down to its place
 		_drag_shadow.lean = clamp(-_lean_target / float(_hold["max"]), -1.0, 1.0)
+
+func _strains() -> bool:
+	return is_inside_tree() and not UITheme.reduced_motion
+
+# A card with a target stays by your hand while the arrow aims: it rises, leans towards the pointer, and once a
+# target is found it strains towards that as if pulled (a dear card slower, like everything it does).
+func _lean_out(delta):
+	_rise = min(1.0, _rise + delta / float(_hold["pick_time"]))
+	var home = drag_w.lift_home if drag_w.lift_home != null else drag_w.position
+	var hot = _magnet != -1 and is_instance_valid(host.target_widgets.get(_magnet))
+	var to = host.target_widgets[_magnet].get_global_rect().get_center() if hot else _pointer
+	var way = (to - _place(drag_w) - drag_w.size / 2.0).normalized()
+	var k = 1.0 - exp(-delta * minf(22.0, float(_hold["follow"])))
+	_strain = _strain.lerp(way * (CardPull.STRAIN_HOT if hot else CardPull.STRAIN), k)
+	var up = 1.0 - (1.0 - _rise) * (1.0 - _rise)
+	drag_w.position = home + Vector2(0, -44) * up + _strain
+	drag_w.rotation_degrees = lerp(drag_w.rotation_degrees, way.x * (11.0 if hot else 5.0), k)
 
 func _drop_shadow():
 	if is_instance_valid(_drag_shadow):
@@ -304,13 +393,13 @@ func current_preview():
 	if dragging:
 		if drag_targeted:
 			return host.play_preview(drag_i, hot_uid) if hot_uid != -1 else {}
-		return host.play_preview(drag_i, -1) if over_board(get_global_mouse_position()) else {}
+		return host.play_preview(drag_i, -1) if over_board(_pointer) else {}
 	if host.selected_hand != -1:
 		return host.play_preview(host.selected_hand, hot_uid) if hot_uid != -1 else {}
 	return host.preview
 
 func _draw_aim():
-	var mouse = get_global_mouse_position()
+	var mouse = _pointer if dragging else get_global_mouse_position()   # (a finger's drag does not always move the mouse)
 	if dragging and not drag_targeted and host != null:
 		var zone = host.drop_zone()
 		if zone.size.x > 0:
@@ -320,8 +409,10 @@ func _draw_aim():
 			for i in range(3):
 				var box = StyleBoxFlat.new()
 				box.draw_center = i == 0
-				box.bg_color = Color(col, 0.06 if on else 0.0)
-				box.border_color = Color(col, (0.55 if on else 0.18) - i * 0.15)
+				# a card with a place of its own lights that (card_pull.gd), the whole board only faintly
+				var placed = on and pull.place.get("slot", false)
+				box.bg_color = Color(col, (0.02 if placed else 0.06) if on else 0.0)
+				box.border_color = Color(col, ((0.3 if placed else 0.55) if on else 0.18) - i * 0.15)
 				box.set_border_width_all(2)
 				box.set_corner_radius_all(18 + i * 3)
 				box.anti_aliasing = true
@@ -329,22 +420,27 @@ func _draw_aim():
 	var src = _arrow_source()
 	if src.is_empty():
 		hot_uid = -1
+		_snap = 0.0
 		return
 	var from = src["from"].get_global_rect()
 	var a = Vector2(from.get_center().x, from.position.y + min(from.size.y * 0.25, 30.0))
 	var b = mouse
 	var col = COL_AIM
 	hot_uid = -1
-	var under = _target_at(mouse)
+	var under = _pull_target(mouse) if dragging else _target_at(mouse)
+	if dragging and under == -1:
+		under = _target_at(mouse)   # (red over what is no target)
 	if under != -1:
 		var tw = host.target_widgets[under]
 		if src["valid"].call(under):
 			hot_uid = under
-			b = tw.get_global_rect().get_center()
+			_snap_to = tw.get_global_rect().get_center()
 			col = COL_HOT
 			draw_rect(Rect2(tw.get_global_rect().position - global_position, tw.get_global_rect().size).grow(6), Color(COL_HOT, 0.5), false, 3.0)
 		else:
 			col = COL_BAD
+	if _snap > 0.0 or hot_uid != -1:   # the tip jumps the last bit to its target, and lets go again
+		b = mouse.lerp(_snap_to, 1.0 if UITheme.reduced_motion or not is_inside_tree() else ease(_snap, 0.35))
 	_arrow(a - global_position, b - global_position, col)
 
 # ---------- battle lane: a crossed-blades mark between each attacker and its blocker ----------

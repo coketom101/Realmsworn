@@ -2684,6 +2684,7 @@ func _plan_fx(old_rects, stale = null):
 			Main.BattleFx.absorb_hitch(ui.get_tree())
 	if ui.last_fx_plan.is_empty() or not ui.is_inside_tree():
 		_redraw_sounds_now()
+		ui._landing_accent_now()
 		if stale != null:
 			_drop_stale(stale)
 		ui.screen_root.modulate.a = 1.0
@@ -2706,6 +2707,14 @@ func _plan_fx(old_rects, stale = null):
 		"sfx": ui.sfx, "keyword": _fx_keyword, "banner": ui.result_banner, "flawless_reward": _flawless_text(),
 		"lands": lands, "land_rects": ui._land_rects.duplicate(), "mulligan_out": ui._mulligan_out.duplicate(), "mulligan_keep": ui._mulligan_keep.duplicate(), "foe_hand_node": ui.enemy_hand_strip,
 		"ult": ui.ult_widgets.duplicate(), "heroes": ui.hero_widgets.duplicate(), "worn": range(2).map(func(s): return Main.BattleFx.Portraits.wear_of(ui.fx_before.get("nexus", [0, 0])[s], ui.game.players[s].get("max_nexus", 1))), "guards": ui.guard_widgets.duplicate(), "ground": ui.ground_view, "giants": [{}, {}] if ui.ME != 0 or ui.giant_widgets.is_empty() else [{}, ui.giant_widgets.duplicate()], "monster": ui.monster_widget, "monster_region": _region_of_card(str(ui.game.monster.get("card", ""))), "mission": ui.mission_widget, "plan": ui.plan_widget, "mission_words": ui.game.mission, "ult_faces": [hero_art(ui.ME), hero_art(ui.FOE)], "leads": [ui.db.champion_root(hero_face(ui.ME)), ui.db.champion_root(hero_face(ui.FOE))], "boss_region": _boss_land(), "table": ui.table_node, "redraw_sounds": ui.redraw_sounds.duplicate(), "stack": ui.stack_view, "new_lands": new_lands}
+	# what a card sounds like as it lands (land_sounds.gd)
+	var falls = Main.BattleFx.landings(ui.last_fx_plan, new_lands)
+	if Main.Sound.LandSounds.mark(falls, _region_of_card, _weight_of_card, ui.landing_accent):
+		ui.landing_accent = {}
+	ui._landing_accent_now()
+	more["landings"] = falls
+	if ui.sound != null:
+		ui.sound.warm(ui._landing_sounds())
 	if not new_lands.is_empty():
 		var land_end = Main.BattleFx.landmarks_end(ui.last_fx_plan, new_lands)
 		ui.fx_end_ms = max(ui.fx_end_ms, Time.get_ticks_msec() + int(land_end / clamp(Main.BattleFx.speed, 0.25, 8.0) * 1000.0))
@@ -2760,6 +2769,10 @@ func _redraw_sounds_now():
 		for name in ui.redraw_sounds:
 			ui.sound.play(name)
 	ui.redraw_sounds = []
+
+func _weight_of_card(id) -> int:
+	var c = ui.game.card(id) if ui.game != null else {}
+	return Main.CardWeight.tier(int(c.get("cost", 0)), c.get("champion", false))
 
 func _region_of_card(id) -> String:
 	if ui.game == null or str(id) == "":

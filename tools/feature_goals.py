@@ -91,8 +91,8 @@ QUESTS_ROW = [
     ("weekly", "expeditions", "expeditions_home", 6, "Open Doors", "Welcome 6 expeditions home."),
     ("monthly", "giants", "giants_felled", 4, "Monthly Challenge: Giantfall", "Fell 4 giants."),
     ("monthly", "bounties", "bounties_slain", 1, "Monthly Challenge: Trophy Hunter", "Slay a monster of the bounty board."),
-    ("monthly", "rival", "rivals_beaten", 4, "Monthly Challenge: Front Runner", "Beat 4 rivals who race you."),
-    ("monthly", "hunter", "hunters_beaten", 3, "Monthly Challenge: Nobody's Prey", "Beat 3 Hunters."),
+    ("monthly", "rival", "rivals_beaten", 2, "Monthly Challenge: Front Runner", "Beat 2 rivals who race you."),
+    ("monthly", "hunter", "hunters_beaten", 2, "Monthly Challenge: Nobody's Prey", "Beat 2 Hunters."),
     ("monthly", "dark", "places_freed", 2, "Monthly Challenge: Bring Back the Light", "Free 2 places from the Dark."),
 ]
 

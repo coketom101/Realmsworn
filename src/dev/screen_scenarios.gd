@@ -594,7 +594,7 @@ func _grudge_shot(scenario):
 		return
 	ui.saves.delete_run(ui.PROFILE)
 	ui.run = null
-	ui.profile["grudges"][0]["waited"] = 9   # surely comes back
+	ui.profile.erase("road_extras")   # surely comes back
 	if scenario == "grudge_boss":   # on its own road: the final boss carries the grudge
 		ui.heroics_live = true   # with its guard and Ultimate
 		ui.profile["grudges"][0]["name"] = str(ui.db.adventures["base:adv_ashen_road"]["nodes"].filter(func(n): return n["type"] == "boss" and n.get("next", []).is_empty() and not n.has("secret"))[0]["name"]).get_slice(",", 0)
@@ -646,7 +646,7 @@ func _echo_shot(scenario):
 	Main.Echoes.record(ui.profile, ui.db, ui.run.state, ui.run.adventure(), 100)
 	ui.saves.delete_run(ui.PROFILE)
 	ui.run = null
-	ui.profile["echo_wait"] = 9   # surely comes
+	ui.profile.erase("road_extras")   # surely comes
 	ui.start_adventure("base:adv_ashen_road", "base:champ_veyra", 91)
 	var stop = ui.run.adventure()["nodes"].filter(func(n): return n.has("echo"))[0]["id"]
 	for n in ui.run.adventure()["nodes"]:   # one stop before it, so it is in view

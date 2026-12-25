@@ -762,6 +762,11 @@ check the code before relying on one.
 - A battle left half way in 2.6.7 or older may continue a little differently: those saves hold no copy of the card numbers (later ones do, battle_freeze.gd). Say so in the release notes.
 - The living map costs about 24 ms of its frame on the cloud's phone renderer (ground 11, horizon 5, shade 4, roads and lights 5). Drawing the ground's mist in the same pass saved 3-5 ms, too little to be worth a second look; painting the land once into a picture would save more but needs memory. Not measured on a real phone.
 
+## Champion faces (2026-12-25)
+- The 2,754 faces add about 79 MB to the repository and about as much to the PC zip and the phone's art download (now about 380 MB).
+- A few champions without a real face (astra_rev:null's empty hood, beyond:oxx, beyond:warden) show their mood mostly by posture and glow.
+- Not tried on a real phone yet.
+
 ## Echoes (2026-12-24)
 - Not seen on a real phone yet; map, preview, battle and reward were checked at phone sizes on a PC, sideways and upright.
 - An Echo leaves out what belongs to its run alone: treasures, Gilded copies, recruited captains, fused halves, star powers and Marks. A deck that lived off its star powers is a weaker Echo.
@@ -772,8 +777,3 @@ check the code before relying on one.
   still use it (tools/power_rewrites.py, tools/support_cards_base.py). New effects use `reached`.
 - The spare sets' pictures (594 cards, 594 battle effects) add about 107 MB to the repository, 55 MB to the PC zip, 14 MB
   to the phone's art download and 3 MB to the APK.
-
-## Champion faces (2026-12-25)
-- The 2,754 faces add about 79 MB to the repository and about as much to the PC zip and the phone's art download (now about 380 MB).
-- A few champions without a real face (astra_rev:null's empty hood, beyond:oxx, beyond:warden) show their mood mostly by posture and glow.
-- Not tried on a real phone yet.

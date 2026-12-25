@@ -13,7 +13,8 @@ extends RefCounted
 # you at. Everything comes from the run seed and the run's own map.
 # Setting "map_hunter" (on by default) and main.hunt_on(): like story events, only the real game (or a test/tool that
 # sets main.hunt_live) turns it on, so runs that tests and sims start stay as they were; sims take "hunter".
-# Run state: "hunt" (true: on for this run), "hunter" {lead, start, stop, beaten, then, early}.
+# How often one comes is src/adventure/road_extras.gd.
+# Run state: "hunt" (true: one comes in this run), "hunter" {lead, start, stop, beaten, then, early}.
 const Foes = preload("res://src/adventure/foes.gd")
 const Rng = preload("res://src/engine/rng.gd")
 const RunStory = preload("res://src/progression/run_story.gd")   # moments for the run's end page

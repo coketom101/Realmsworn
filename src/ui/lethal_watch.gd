@@ -74,7 +74,7 @@ static func _hit(s, e) -> int:
 	return CMath.unblocked_damage(s, s.find_unit(e["attacker"]))
 
 # A copy with p's attack declared and the other side to block, or null when it can't be sent.
-static func _declared(s, p: int, entries: Array):
+static func _declared(s, p: int, entries: Array) -> Variant:
 	if entries.is_empty():
 		return null
 	var c = s.clone()

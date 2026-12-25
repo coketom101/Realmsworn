@@ -18,6 +18,8 @@ extends SceneTree
 # "heroics": Ultimates and chains on, as the game plays (heroics_nexus=, heroics_power= try the enemies' answer to them).
 # "plans": bosses announce big moves (src/adventure/plans.gd, the game's default setting); plans_nexus=<percent> tries
 # the enemies' answer to it (Plans.ANSWER); "planlog" prints a line per plan with how it ended and a line per boss battle.
+# "tide": a comeback goal when you are badly behind (src/engine/turn_tide.gd, the game's default setting); tide_mana=,
+# tide_draw=, tide_every= and tide_most= try its numbers; "tidelog" prints a line per battle that could have one and per goal.
 # ascent=N plays at that Ascent level (its level curses, src/adventure/ascent.gd), with or without curses=.
 # curses=a,b takes those curses (ids or the part after "curse_", e.g. curses=early_embers,stubborn_foes; "all" = every curse
 # that fits together); duo=<champion> brings that partner (duo=next pairs each champion with the next one in id order).
@@ -146,7 +148,7 @@ static func _heist_plan(args) -> Dictionary:
 	return {"noise": 1, "wins": 9, "calm": true}
 
 # What "live" stands for (the grudge foe is added per run, _add_grudge).
-const LIVE = ["heroics", "portents", "rival", "hunter", "stories", "gilded", "ground", "bonds", "giants", "recruit", "fuse", "laststand", "missions", "night", "monsters", "echo", "spotlight", "plans"]
+const LIVE = ["heroics", "portents", "rival", "hunter", "stories", "gilded", "ground", "bonds", "giants", "recruit", "fuse", "laststand", "missions", "night", "monsters", "echo", "spotlight", "plans", "tide"]
 
 func _initialize():
 	var args = OS.get_cmdline_user_args()
@@ -550,6 +552,12 @@ func _initialize():
 									for setting in Plans.ANSWER.values():
 										for k in setting:
 											setting[k] = int(a.get_slice("=", 1))
+						if args.has("tide"):   # a comeback goal when you are badly behind (src/adventure/tides.gd)
+							run.state["combat"]["tide"] = true
+							for a in args:
+								for k in ["draw", "mana", "every", "most"]:
+									if a.begins_with("tide_%s=" % k):
+										Heroics.data()["tide"][k] = int(a.get_slice("=", 1))
 						if args.has("laststand"):
 							for a in args:
 								for k in ["might", "draw"]:
@@ -632,6 +640,13 @@ func _initialize():
 							print("PLANS %s %d %d %d" % ["mid" if run.is_midboss(run.current_node()) else "final", g.round_num, 1 if g.winner == 0 else 0, plan_ends.size()])
 							for e in plan_ends:
 								print("PLAN %s %s %s %s" % [e[0], Plans.plan(e[0])["move"], e[1], e[2]])
+						if args.has("tidelog") and g.players[0].has("tide"):   # TIDES <stop type> <rounds> <won> <goals>; TIDE <kind> <done|missed> <won>
+							var goals = g.players[0]["tide"]["ends"]
+							print("TIDES %s %d %d %d" % [run.current_node()["type"], g.round_num, 1 if g.winner == 0 else 0, int(g.players[0]["tide"]["set"])])
+							for e in goals:
+								print("TIDE %s %s %d" % [e[0], e[1], 1 if g.winner == 0 else 0])
+						elif args.has("tidelog"):
+							print("NOTIDE %s %d %d" % [run.current_node()["type"], g.round_num, 1 if g.winner == 0 else 0])
 						if run.state.has("missions") and run.current_node()["type"] in ["encounter", "elite"]:
 							print("MISSION %s %s %d %d %s" % [g.mission.get("kind", "-"), run.current_node()["type"], g.round_num, 1 if g.winner == 0 else 0, g.mission.get("state", "-")])
 						if g.mission.get("state", "") == "won":

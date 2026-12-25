@@ -6,9 +6,10 @@ extends RefCounted
 #   ritual  every enemy unit is also a candle: worth more to kill, worth more to keep.
 #   gate    every hit on the enemy Nexus is a plank, however small: attack wide, and block even small attackers.
 # A boss's plan (src/engine/enemy_plans.gd) is read the same way: what stopping it is worth, and a Vulnerable Nexus is
-# that much thinner.
+# that much thinner. A comeback goal (src/engine/turn_tide.gd) counts for side 0 only: the enemy doesn't play around it.
 const Mission = preload("res://src/engine/mission.gd")
 const EnemyPlans = preload("res://src/engine/enemy_plans.gd")
+const TurnTide = preload("res://src/engine/turn_tide.gd")
 const WAGON_HEALTH = 0.35   # a point of the caravan's health
 const WAGON_LEAD = 2.0      # ending the round with more units
 
@@ -29,7 +30,7 @@ static func wall(c, side: int) -> int:
 static func position(c, p: int) -> float:
 	if not Mission.open(c):
 		var plan = _plan_position(c)
-		return plan if p == EnemyPlans.HERO else -plan
+		return plan + _tide_position(c) if p == EnemyPlans.HERO else -plan
 	var v = _far(Mission.progress(c))
 	if c.mission["kind"] == "escort":
 		v += WAGON_HEALTH * int(c.mission["hp"])
@@ -46,14 +47,14 @@ static func _step(c, n: int) -> float:
 static func candle(c, owner: int) -> float:
 	if owner != Mission.FOE:
 		return 0.0
-	return _step(c, 1) if Mission.open(c, "ritual") else _plan_step(c, "kill", 1)
+	return _step(c, 1) if Mission.open(c, "ritual") else _plan_step(c, "kill", 1) + _tide_step(c, "kill", 1)
 
 # What a hit of `damage` on side `side`'s Nexus is worth on top of the damage.
 static func planks(c, side: int, damage: int) -> float:
 	if side != Mission.FOE or damage <= 0:
 		return 0.0
 	if not Mission.open(c, "gate"):
-		return _plan_step(c, "nexus", damage)
+		return _plan_step(c, "nexus", damage) + _tide_step(c, "strike", damage)
 	return _step(c, 2 if damage >= int(c.mission["big"]) else 1)
 
 # The weights of side p's personality, bent by the mission.
@@ -140,3 +141,19 @@ static func _plan_step(c, answer: String, n: int) -> float:
 	var need = float(now["need"])
 	var got = float(now["got"])
 	return _plan_worth(c, now) * (1.0 - 0.5 * got / need if got + n >= need else 0.5 * n / need)
+
+# ---------- your comeback goal ----------
+const TIDE = 7.0         # a card and the mana to play it
+
+# Done goals pay in cards and mana, which a position counts by itself; an open one is worth how far it is.
+static func _tide_position(c) -> float:
+	var now = TurnTide.goal(c)
+	return 0.0 if now.is_empty() else 0.5 * TIDE * int(now["got"]) / float(now["need"])
+
+# The enemy asks what its units and its Nexus are worth to lose here too, but only when side 0 is to move.
+static func _tide_step(c, kind: String, n: int) -> float:
+	var now = TurnTide.goal(c)
+	if now.is_empty() or now["kind"] != kind or c.priority != TurnTide.HERO:
+		return 0.0
+	var left = int(now["need"]) - int(now["got"])
+	return TIDE if n >= left else 0.5 * TIDE * n / float(now["need"])

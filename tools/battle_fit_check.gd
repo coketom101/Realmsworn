@@ -2,7 +2,7 @@ extends SceneTree
 # Dev tool: the battle page must fit the window with every prompt and button set of the right column (0.40: on
 # the phone layout, choosing attackers put its small buttons on three rows and the page grew
 # 21 px taller than the screen; 46 px while picking a Challenger target).
-#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/battle_fit_check.gd -- <width> <height> [touch] [phone] [sandbox] [plain] [heroics] [portent] [ground] [golden] [lands] [seeded] [champions] [giant] [monster] [laststand] [plan] [pairs] [edge=<space>] [shots=<dir>]
+#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/battle_fit_check.gd -- <width> <height> [touch] [phone] [sandbox] [plain] [heroics] [portent] [ground] [golden] [lands] [seeded] [champions] [giant] [monster] [laststand] [plan] [tide] [pairs] [edge=<space>] [shots=<dir>]
 # With "phone" the set-up battle is shown as a normal battle (the phone board, 600 canvas); add "sandbox" to keep
 # the sandbox's own battle (PC canvas and its tools drawer).
 # Ends with "battle fit check: N failures".
@@ -74,6 +74,11 @@ func _put(i):
 		EnemyPlans.setup(ui.game.players[ui.FOE], {"plans": Plans.setup_of([Plans.plan("marked_prey")], 3)})
 		ui.game.players[ui.FOE]["plans"]["due"] = 0
 		EnemyPlans.announce(ui.game)
+	if OS.get_cmdline_user_args().has("tide"):   # with a comeback goal's strip (src/ui/tide_ui.gd): the longest one, part of the way there
+		var TurnTide = load("res://src/engine/turn_tide.gd")
+		TurnTide.setup(ui.game.players[ui.ME], {"tide": load("res://src/adventure/tides.gd").config()})
+		TurnTide.begin(ui.game, "strike")
+		ui.game.players[ui.ME]["tide"]["now"].merge({"need": 12, "got": 5}, true)
 	if OS.get_cmdline_user_args().has("golden"):   # a golden foe's chip in the bar
 		ui.game.flee_round = 3
 	if OS.get_cmdline_user_args().has("lands"):   # second thrones, Nexuses that fight, a Bribe in hand and a row of Dominoes (src/ui/small_lands_ui.gd)

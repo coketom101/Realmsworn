@@ -12,6 +12,7 @@ const GuardUI = preload("res://src/ui/guard_ui.gd")
 const LastStandUI = preload("res://src/ui/last_stand_ui.gd")
 const MissionUI = preload("res://src/ui/mission_ui.gd")
 const PlanUI = preload("res://src/ui/plan_ui.gd")
+const TideUI = preload("res://src/ui/tide_ui.gd")
 const SmallLandsUI = preload("res://src/ui/small_lands_ui.gd")
 const GiantUI = preload("res://src/ui/giant_ui.gd")
 const MonsterUI = preload("res://src/ui/monster_ui.gd")
@@ -503,6 +504,7 @@ static func plan(before, after, events, level):
 	out = BattlefieldView.steps(events, out, full)   # living battlefields: lanes that change, burn or crack
 	out = MissionUI.steps(events, out, full)
 	out = PlanUI.steps(events, out, full)
+	out = TideUI.steps(events, out, full)
 	out = Reactions.steps(before, after, events, out, full)
 	# a boss crossing into its next phase (its Nexus first at half, with a power waiting for it): painted cracks,
 	# a dark corona and a wall of smoke over its Nexus, once the blow that did it has landed
@@ -1090,6 +1092,8 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 				PlanUI.play(layer, s, more.get("plan"), center)
 				if a == "plan_full" and s["full"]:
 					_quake(layer.get_parent(), 12.0, at + 0.1)
+			"tide_set", "tide_step", "tide_done":
+				TideUI.play(layer, s, more.get("plan"), more.get("heroes", [null, null])[0], center)
 			"ult_ready":
 				var um = more.get("ult", [null, null])[s["side"]]
 				if is_instance_valid(um):

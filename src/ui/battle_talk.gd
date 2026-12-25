@@ -15,6 +15,7 @@ const Echoes = preload("res://src/adventure/echoes.gd")
 const Grudges = preload("res://src/adventure/grudges.gd")
 const Recruits = preload("res://src/adventure/recruits.gd")
 const Spotlight = preload("res://src/adventure/spotlight.gd")
+const TurnTide = preload("res://src/engine/turn_tide.gd")
 
 const BIG_HIT = 0.2       # of your whole Nexus, lost at one go: the boss crows about it
 const TAUNT_WAIT = 1200   # msec: a taunt comes once the blow it is about has landed on the screen
@@ -66,7 +67,7 @@ func _talks_here() -> bool:
 	return Spotlight.talks(ui.run, ui.run.current_node(), typeof(fight) == TYPE_DICTIONARY and fight.has("enemy"))
 
 func _quiet() -> bool:
-	return not _talks_here() or ui.watching or ui.profile == null or not bool(Main.SettingsModel.value(ui.profile.get("settings", {}), "speech_bubbles"))
+	return not _talks_here() or TurnTide.goal(ui.game).size() > 0 or ui.watching or ui.profile == null or not bool(Main.SettingsModel.value(ui.profile.get("settings", {}), "speech_bubbles"))
 
 # The moment the boss speaks for now ("" none): the latest of intro, phase and the result.
 func boss_moment() -> String:

@@ -69,6 +69,7 @@ const KINDS = {
 	"ground": {"tag": "LIVING GROUND", "title": "{name}", "text": "{foe} fell where the lanes {did}.", "weight": 33, "icon": "spark", "tint": "#7fd8c8"},
 	"night": {"tag": "WON IN THE DARK", "title": "{foe}", "text": "{times} on this road you fought by night and won.", "weight": 29, "icon": "moon", "tint": "#a9b8ff"},
 	"plans": {"tag": "ONE STEP AHEAD", "title": "{foe}", "text": "You stopped its big move {times}.", "weight": 33, "icon": "bell", "tint": GOLD},
+	"tide": {"tag": "THE TIDE TURNED", "title": "{foe}", "text": "It had you badly behind. You turned the tide {times} and won.", "weight": 46, "icon": "heart", "tint": "#5fd6e8"},
 	"levels": {"tag": "LEVEL UP", "title": "{name}", "text": "Your champions levelled up {times} along the way.", "weight": 28, "icon": "level", "tint": GOLD},
 	"star_card": {"tag": "STAR CARD", "title": "{name}", "text": "Played {times}, more than any other card.", "weight": 26, "icon": "card", "tint": "#a8c4ff"},
 	"flawless": {"tag": "UNTOUCHED", "title": "{foe}", "text": "{how}", "weight": 24, "icon": "shield", "tint": "#9fe0ff"},
@@ -335,6 +336,8 @@ static func _from_battles(state, list: Array, db) -> Array:
 				"Beaten with its Nexus still at %d." % int(b.get("foe_left", 0))}, _foe_pic(b), i + 1))
 		if won and str(b.get("pic", "")).begins_with("giant:"):
 			out.append(_scene("giant", {"foe": b["name"], "parts": _times(int(b.get("parts", 0)), "part", "parts")}, _foe_pic(b), i + 1))
+		elif won and int(b.get("tides", 0)) > 0:
+			out.append(_scene("tide", {"foe": b["name"], "times": _count_word(int(b["tides"]))}, _foe_pic(b), i + 1))
 		elif won and int(b.get("plans", 0)) > 1:
 			out.append(_scene("plans", {"foe": b["name"], "times": _count_word(int(b["plans"]))}, _foe_pic(b), i + 1))
 		elif won and int(b.get("breaks", 0)) > 0:

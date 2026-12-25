@@ -651,3 +651,13 @@ A boss's battle config may carry `plans` (written by src/adventure/plans.gd, fro
 - Met: nothing lands, side 0 counts `plans_stopped`, and the enemy Nexus takes `vulnerable` percent more damage until
   the end of the round the move was meant for. Half met: the move lands at half strength.
 - Fx `{"t": "plan", "how": coming | step | stopped | full | half | gone}`. Public information only.
+
+## Turn the tide (2026-12-25, src/engine/turn_tide.gd)
+Your side's battle config may carry `tide` (assets/heroics/heroics.json, frozen with the battle; absent = none):
+`{from, every, most, draw, mana, strike_percent, behind: {dire, low, gap, hurt, army}}`.
+- At the end of Round Start, from round `from`, at most `most` a battle and `every` rounds apart: if side 0 is badly behind
+  (`behind()`: how full both Nexuses are and how strong both boards), one goal for this round is rolled from the kinds that
+  can be done now and weren't the last one: kill (enemy units), strike (damage to their Nexus), block, cards (played).
+- Done: at once draw `draw` (never from an empty deck) and get `mana` back, what finds no empty gem goes to spell mana;
+  side 0 counts `tides_turned`. Missed: nothing. None while a boss's plan is coming, the boss is Vulnerable, or in a last stand.
+- Fx `{"t": "tide", "how": set | step | done | missed}`. The enemy's AI doesn't play around it.

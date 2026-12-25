@@ -778,3 +778,9 @@ check the code before relying on one.
 ## Music that follows the fight (2026-12-25)
 - The balance of drums, heartbeat and track was set by measuring recordings, not by ear on a phone: small speakers lose the lowest drum, so the march and the rim taps carry it there.
 - A track without a steady beat (final_revelation_boss) gets no drums, only the heartbeat.
+
+## Victory picture (2026-12-25)
+- Saving to the gallery and the share menu were tried on Android 10 and 14 emulators, not on a real phone.
+- Phones before Android 10 are asked where to put the picture by the system's own window (that path is untested).
+- The best hit names what dealt it only for battles fought from this version on; damage that no card or power owns (Impact's extra point) has no name.
+- Without the phone's art download the picture has its words and numbers but no paintings.

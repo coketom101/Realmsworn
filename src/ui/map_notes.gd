@@ -12,6 +12,7 @@ const HunterUI = preload("res://src/ui/hunter_ui.gd")
 const NightUI = preload("res://src/ui/night_ui.gd")
 const RivalUI = preload("res://src/ui/rival_ui.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
+const GoalUI = preload("res://src/ui/goal_ui.gd")
 const StatIcon = preload("res://src/ui/stat_icon.gd")
 
 const SECRET = Color("#b98bff")
@@ -25,6 +26,7 @@ static func fill(host, row) -> int:
 	NightUI.add_chip(host, row)
 	if run.state.has("dark"):
 		ui.dark_ui().add_chip(row)
+	GoalUI.add_note(host, row)
 	var bounty = Bounties.map_text(run)   # fresh tracks on this road, or how the hunt stands
 	if bounty != "":
 		note(host, row, "BountyLine", Bounties.map_short(run), bounty, BountyUI.GREEN, Paw.new())
@@ -35,6 +37,10 @@ static func fill(host, row) -> int:
 		for c in row.get_children():
 			if c is Button and (c.text.contains(" IN ") or c.text.begins_with("TRACKS")):   # (a heist's meter is no button)
 				c.text = c.text.trim_suffix(" STOPS").trim_suffix(" STOP")
+		if row.get_child_count() > 4:   # a fifth one: those whose picture says it already lose their word
+			for c in row.get_children():
+				if c is Button:
+					c.text = c.text.trim_prefix("GOAL ").trim_suffix(" STOPS").trim_suffix(" STOP")
 	return row.get_child_count()
 
 # Whoever is on this road with you: the Hunter behind you or the rival ahead (never both). A heist has neither: there

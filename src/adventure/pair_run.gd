@@ -30,11 +30,12 @@ const TEXT = "Your two champions share what they carry: choose an item for one o
 const OFFER_WORDS = {"a support champion joins you": "an item for one of your two champions",
 	"they join you: a support champion": "an item for one of your two champions"}
 
-# What the enemies get for the second champion (percent). Rows as in AdventureRun.STARS_ANSWER. Tuned with
+# What the enemies get for the second champion (percent). Rows are named by AdventureRun.answer_row; a missing one
+# falls back to normal or nightmare. Tuned with
 # tools/simulate_adventure.gd "pair" (docs/balance/two_champions_2026-12-25.md). Static vars so the sims can try numbers.
 static var ANSWER = {
-	"boosted": {"normal": {"nexus": 0, "power": 0}, "nightmare": {"nexus": 0, "power": 0}},
-	"balanced": {"normal": {"nexus": 0, "power": 0}, "nightmare": {"nexus": 0, "power": 0}}}
+	"boosted": {"easy": {"nexus": 35, "power": 0}, "normal": {"nexus": 50, "power": 0}, "nightmare": {"nexus": 55, "power": 0}},
+	"balanced": {"easy": {"nexus": 35, "power": 0}, "normal": {"nexus": 50, "power": 0}, "nightmare": {"nexus": 60, "power": 8}}}
 
 static func on(state) -> bool:
 	return bool(state.get("pair", false))

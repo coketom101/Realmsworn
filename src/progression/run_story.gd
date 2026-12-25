@@ -40,6 +40,7 @@ const KINDS = {
 	"secret_boss": {"tag": "SECRET BOSS", "title": "{foe}", "text": "You found what the road was hiding, and beat it.", "weight": 78, "icon": "star", "tint": "#c79bff"},
 	"dawn": {"tag": "DAWN", "title": "{place}", "text": "{how}", "weight": 76, "icon": "star", "tint": "#ffd98a"},
 	"grudge": {"tag": "GRUDGE SETTLED", "title": "{foe}", "text": "It ended an earlier run of yours. Not this one.", "weight": 74, "icon": "sword", "tint": "#ff7a5a"},
+	"goal": {"tag": "PERSONAL GOAL", "title": "{name}", "text": "{who} asked for it, you did it, and {gift} was yours.", "weight": 72, "icon": "star", "tint": "#7fe0c4"},
 	"echo": {"tag": "ECHO BEATEN", "title": "{foe}", "text": "{how}", "weight": 70, "icon": "unit", "tint": "#74e6f0"},
 	"bounty": {"tag": "BOUNTY HUNTED DOWN", "title": "{name}", "text": "{how}", "weight": 80, "icon": "sword", "tint": "#a9e27c"},
 	"tracks": {"tag": "FRESH TRACKS", "title": "{name}", "text": "You found a clue about it on this road.", "weight": 40, "icon": "spark", "tint": "#a9e27c"},

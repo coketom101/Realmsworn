@@ -13,7 +13,7 @@ const Monsters = preload("res://src/adventure/monsters.gd")
 const SCENARIOS = ["busy_map", "busy_map_night", "busy_map_rival", "busy_preview", "busy_popup", "busy_shop", "busy_reward", "busy_camp", "busy_battle", "busy_attack", "busy_boss", "busy_giant"]
 # Everything the real game turns on for a run (main.<name>, null = only the real game).
 const LIVE = ["portents_live", "ground_live", "missions_live", "monsters_live", "gilded_live", "giants_live", "night_live", "rival_live", "hunt_live",
-	"recruits_live", "risk_live", "bounties_live", "grudges_live", "echoes_live", "dark_live", "plans_live", "heroics_live", "last_stand_live", "tide_live", "bonds_live", "seasons_live", "stories_live", "fog_live"]
+	"recruits_live", "risk_live", "bounties_live", "grudges_live", "echoes_live", "dark_live", "plans_live", "heroics_live", "last_stand_live", "tide_live", "bonds_live", "seasons_live", "stories_live", "fog_live", "personal_goals_live"]
 
 var ui
 
@@ -76,6 +76,7 @@ func _road(chaser, night):
 	P["sandbox"] = false
 	var run = ui.run
 	var s = run.state
+	Main.PersonalGoals.take(run, Main.PersonalGoals.offers(run)[0])
 	for steps in range(24):   # walked: the shortest way, every fight won
 		var open = run.available_nodes().filter(func(id): return not run.node(id).has("secret"))
 		if open.is_empty():

@@ -334,21 +334,6 @@
    "tint": "#74e6f0"
   },
   {
-   "id": "pairs",
-   "name": "Two champions together",
-   "wins": 6,
-   "group": "home",
-   "setting": "",
-   "text": "take a second champion on an adventure, with both decks and star powers",
-   "how": [
-    "Press + Partner beside your champion on the world map. Both bring their whole deck, relics and star powers, and one of them is always in your opening hand.",
-    "They split the adventure's XP, no support champions join on the road, and the enemies are tougher. The letter on each partner says how well the two go together."
-   ],
-   "pic": "champion",
-   "icon": "power",
-   "tint": "#ffd76a"
-  },
-  {
    "id": "missions",
    "name": "Battles with a mission",
    "wins": 6,
@@ -392,6 +377,36 @@
    "pic": "scenes:base--story_rival_1",
    "icon": "sword",
    "tint": "#a9c2ff"
+  },
+  {
+   "id": "personal_goals",
+   "name": "Personal goals",
+   "wins": 6,
+   "group": "road",
+   "setting": "personal_goals",
+   "text": "your champion sets you a goal on every road, and gives you something for it",
+   "how": [
+    "At the start of every road your champion offers two goals of its own. Take one, or none: missing it costs nothing.",
+    "Reach it and you get a gift only this champion gives, for the rest of the road. The star on the map and in battle shows how far you are."
+   ],
+   "pic": "champion",
+   "icon": "star",
+   "tint": "#7fe0c4"
+  },
+  {
+   "id": "pairs",
+   "name": "Two champions together",
+   "wins": 7,
+   "group": "home",
+   "setting": "",
+   "text": "take a second champion on an adventure, with both decks and star powers",
+   "how": [
+    "Press + Partner beside your champion on the world map. Both bring their whole deck, relics and star powers, and one of them is always in your opening hand.",
+    "They split the adventure's XP, no support champions join on the road, and the enemies are tougher. The letter on each partner says how well the two go together."
+   ],
+   "pic": "champion",
+   "icon": "power",
+   "tint": "#ffd76a"
   },
   {
    "id": "ground",

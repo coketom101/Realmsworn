@@ -692,6 +692,52 @@ func _echo_shot(scenario):
 	if scenario == "echo_preview":
 		ui.adventure_ui.open_stop_preview(stop)
 
+# Personal goals (src/adventure/personal_goals.gd): goal_offer (the choice on the first page), goal_map (one under way),
+# goal_battle, goal_gift (reached). `champ=<id>` picks whose, `goal=<0|1>` which of the two is taken.
+func _goal_shot(scenario):
+	var who = "base:champ_veyra"
+	var take = 0
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("champ="):
+			who = a.substr(6)
+		elif a.begins_with("goal="):
+			take = int(a.substr(5))
+	ui.personal_goals_live = true
+	ui.saves.delete_run(ui.PROFILE)
+	ui.profile["sandbox"] = true   # (any champion)
+	ui.start_adventure("base:adv_ashen_road", who, 91)
+	ui.profile["sandbox"] = false
+	if scenario == "goal_offer":
+		return
+	var goals = Main.PersonalGoals.offers(ui.run)
+	Main.PersonalGoals.take(ui.run, goals[min(take, goals.size() - 1)])
+	var g = ui.run.state["goal"]
+	g["have"] = int(g["n"]) / 3
+	var stop = ui.run.adventure()["nodes"].filter(func(n): return n["type"] == "encounter")[0]["id"]
+	match scenario:
+		"goal_battle":
+			for n in ui.run.adventure()["nodes"]:   # past the opening gift
+				if (n.get("next", []) as Array).has(stop):
+					ui.run.state["position"] = n["id"]
+			ui.run.enter(stop)
+			ui.start_run_battle()
+			if ui.intro_node != null and is_instance_valid(ui.intro_node):   # (the shot skips the VS intro)
+				ui.intro_node.queue_free()
+				ui.intro_node = null
+			for p in [ui.ME, ui.FOE]:
+				if ui.game.phase == "mulligan":
+					ui.game.apply({"type": "mulligan", "player": p, "indices": []})
+			ui._refresh()
+		"goal_gift":
+			g["done"] = true
+			ui.run.state["goal_news"] = true
+			_grudge_fight(stop, 0)
+			ui.show_run()
+		_:
+			ui.run.state["position"] = stop
+			ui.run.state["completed"] = [stop]
+			ui.show_run()
+
 # The battle at a stop ends at once: winner 0 = you, 1 = the foe.
 func _grudge_fight(stop, winner):
 	ui.run.state["node"] = stop
@@ -775,6 +821,9 @@ func screenshot_setup(scenario):
 		return
 	if scenario.begins_with("echo_"):
 		_echo_shot(scenario)
+		return
+	if scenario.begins_with("goal_"):
+		_goal_shot(scenario)
 		return
 	if scenario == "ultimate_grows":   # after a mid-boss: what your Ultimate gains (src/engine/heroics.gd upgrades)
 		ui.saves.delete_run(ui.PROFILE)

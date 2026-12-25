@@ -1,6 +1,8 @@
 extends RefCounted
 const WinMarks = preload("res://src/progression/win_marks.gd")
 const Grudges = preload("res://src/adventure/grudges.gd")
+const PersonalGoals = preload("res://src/adventure/personal_goals.gd")
+const GoalUI = preload("res://src/ui/goal_ui.gd")
 const Echoes = preload("res://src/adventure/echoes.gd")
 const KeyBindings = preload("res://src/ui/key_bindings.gd")
 const CardLibrary = preload("res://src/content/card_library.gd")
@@ -2080,6 +2082,9 @@ func _record_tab(body, id):
 	var echoes = Echoes.beaten_by(ui.profile, id)   # old decks of yours this champion beat (src/adventure/echoes.gd)
 	if echoes > 0:
 		_record_tile(tiles, str(echoes), "ECHOES BEATEN", Echoes.COLOR)
+	var goals = PersonalGoals.reached(ui.profile, id).size()   # its own goals, each counted once (src/adventure/personal_goals.gd)
+	if goals > 0:
+		_record_tile(tiles, str(goals), "PERSONAL GOALS", GoalUI.TINT)
 	UITheme.caption(ui._add_label(body, "BEST ADVENTURE", 13))
 	if st["best"].is_empty():
 		ui._add_label(body, "No adventure won yet.", 14, UITheme.DIM).name = "RecordBest"

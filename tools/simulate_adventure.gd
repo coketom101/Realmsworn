@@ -70,6 +70,9 @@ extends SceneTree
 # alone turns just those on), Deck Bonds, and one or two of the rival, the Hunter, a grudge foe (an elite that won once) and an
 # Echo as the game deals them (src/adventure/road_extras.gd). Use it for every
 # "how hard is the game now" question (tools/balance_recheck.py); leave it out to compare one feature with none.
+# "goals" takes the champion's steady personal goal on every road ("goals=feat" the feat; src/adventure/personal_goals.gd)
+# and prints a PGOAL line per run. "goallog" prints what every won battle would have counted toward every kind of goal
+# (GOAL lines; tools/personal_goals.py --log makes the goals' numbers from them).
 # "spread" gives every champion its own run seeds (maps, foes and rolls differ per champion; see run_seed).
 # route=safe|greedy|smart walks the map by stop type instead of at random (does the route matter?).
 # "variety" prints per stop type how many battles were against an enemy (foe or enemy deck) already met earlier in the
@@ -104,7 +107,8 @@ extends SceneTree
 # its curses change with the seed, or dark_curse=<power id> after it for just that one). "dawn=1|2" gives each champion the perk of its own land at that rank.
 # "keep=1..5" plays with every room of the stronghold (src/progression/stronghold.gd) at that level; keep_nexus=,
 # keep_power= try the enemies' answer to a finished one (AdventureRun.KEEP_ANSWER). stars_nexus=, stars_power= try their
-# answer to the champion's star powers (AdventureRun.STARS_ANSWER), spare_power= to a spare star set (SPARE_SET_ANSWER).
+# answer to the champion's star powers (AdventureRun.STARS_ANSWER), spare_power= to a spare star set (SPARE_SET_ANSWER),
+# goal_nexus= to the gift of a personal goal on Nightmares 9 and 10 (PersonalGoals.ANSWER).
 const EncroachingDark = preload("res://src/progression/encroaching_dark.gd")
 const CampFusion = preload("res://src/adventure/camp_fusion.gd")
 const CardDB = preload("res://src/engine/card_db.gd")
@@ -152,6 +156,7 @@ func _add_dawn(run, rank):
 const StarSets = preload("res://src/progression/star_sets.gd")
 const PairRun = preload("res://src/adventure/pair_run.gd")
 const PairSynergy = preload("res://src/content/pair_synergy.gd")
+const PersonalGoals = preload("res://src/adventure/personal_goals.gd")
 const Heist = preload("res://src/adventure/heist.gd")
 
 # heist=<noise>,<wins>[,calm] (see the header): {"noise", "wins", "calm"}
@@ -163,7 +168,7 @@ static func _heist_plan(args) -> Dictionary:
 	return {"noise": 1, "wins": 9, "calm": true}
 
 # What "live" stands for (the grudge foe is added per run, _add_grudge).
-const LIVE = ["heroics", "team", "portents", "rival", "hunter", "stories", "gilded", "ground", "bonds", "giants", "recruit", "fuse", "laststand", "missions", "night", "monsters", "echo", "spotlight", "plans", "tide", "risk", "bosses"]
+const LIVE = ["heroics", "team", "portents", "rival", "hunter", "stories", "gilded", "ground", "bonds", "giants", "recruit", "fuse", "laststand", "missions", "night", "monsters", "echo", "spotlight", "plans", "tide", "risk", "bosses", "goals"]
 
 func _initialize():
 	var args = OS.get_cmdline_user_args()
@@ -395,6 +400,9 @@ func _initialize():
 						for rows in AdventureRun.STARS_ANSWER.values():
 							for row in rows.values():
 								row[k] = int(a.get_slice("=", 1))
+				if a.begins_with("goal_nexus="):   # try the enemies' answer to the gift of a personal goal
+					for row in PersonalGoals.ANSWER.values():
+						row["nightmare_top"] = int(a.get_slice("=", 1))
 				if a.begins_with("spare_power="):   # try the enemies' answer to a spare star set on Nightmares
 					for row in AdventureRun.SPARE_SET_ANSWER.values():
 						row["nightmare"] = int(a.get_slice("=", 1))
@@ -534,6 +542,10 @@ func _initialize():
 			run.state["enemy_strength"] = enemy_strength
 			if not dials.is_empty():
 				run.state["power_dials"] = dials
+			if args.has("goals") or args.has("goals=feat"):   # personal goals (after the dials, which they read): the steady one (else the feat), or the feat
+				var on_offer = PersonalGoals.offers(run)
+				if not on_offer.is_empty():
+					PersonalGoals.take(run, on_offer[-1 if args.has("goals=feat") else 0])
 			for a in args:
 				if a.begins_with("dark="):   # a road the Encroaching Dark holds
 					_go_dark(run, int(a.substr(5)), run_seed)
@@ -613,6 +625,8 @@ func _initialize():
 										Heroics.data()["last_stand"][k] = float(a.get_slice("=", 1))
 							run.state["combat"]["last_stand"] = run.can_last_stand()
 						var cfg = run.encounter_config()
+						if args.has("goallog"):   # everything a personal goal could count (see below)
+							cfg["player"]["goal"] = PersonalGoals.watch(db, deck)
 						if args.has("variety") and typeof(run.state.get("fight")) != TYPE_DICTIONARY:
 							var who = str(run.current_node().get("enemy", {}).get("foe", cfg["enemy"].get("deck", "list")))
 							var kind_v = str(run.current_node().get("type", "encounter"))
@@ -689,6 +703,8 @@ func _initialize():
 								",".join(PackedStringArray(g.fx.filter(func(e): return e["t"] == "ultimate" and e.has("move")).map(func(e): return e["move"])))])
 						if args.has("guardlog") and g.players[1].has("guard"):   # GUARD <mid|final> <breaks> <rounds> <won>: how often bosses are broken
 							print("GUARD %s %d %d %d" % ["mid" if run.is_midboss(run.current_node()) else "final", int(g.players[1]["guard"]["breaks"]), g.round_num, 1 if g.winner == 0 else 0])
+						if args.has("goallog") and g.winner == 0 and typeof(run.state.get("fight")) != TYPE_DICTIONARY:   # GOAL <champion> <star set> <stop type> <rounds> <deed> <clan> <board> <power>
+							print("GOAL %s %d %s %d %d %d %d %d" % [deck, PersonalGoals.set_of(run.state), run.current_node()["type"], g.round_num, g.aim.deed, g.aim.clans, g.aim.board, g.aim.power])
 						if args.has("planlog") and str(run.current_node()["type"]) == "boss" and typeof(run.state.get("fight")) != TYPE_DICTIONARY:   # PLANS <mid|final> <rounds> <won> <plans>; PLAN <id> <move> <answer> <how>
 							var plan_ends = g.players[1].get("plans", {}).get("ends", [])
 							print("PLANS %s %d %d %d" % ["mid" if run.is_midboss(run.current_node()) else "final", g.round_num, 1 if g.winner == 0 else 0, plan_ends.size()])
@@ -808,6 +824,7 @@ func _initialize():
 								if args.has("risklog"):   # RISK <won> <powers counted> <battles won before> <rounds> <foe> <champion>
 									print("RISK %d %.1f %d %d %s %s" % [1 if g.winner == 0 else 0, RunPressure.counted_powers(run), int(run.state["stats"]["wins"]), g.round_num, run.current_node()["enemy"].get("foe", "-"), deck])
 								risks = [risks[0] + 1, risks[1] + (1 if g.winner == 0 else 0), risks[2] + g.round_num]
+							PersonalGoals.after_win(run, g)
 							run.finish_combat(g.winner, g.base_nexus(0))
 							if args.has("starfires"):
 								_count_star_fires(g, star_fires)
@@ -918,6 +935,9 @@ func _initialize():
 						if args.has("offerlog"):
 							print("EVENT %s %d %s pick %d of %d" % [deck, seed_value, str(run.current_event().get("id", "?")), pick, run.event_options().size()])
 						run.pick_event(pick)
+			if PersonalGoals.active(run.state):   # PGOAL <champion> <goal> <asked for> <reached> <so far> <battles won> <run won>
+				var pg = run.state["goal"]
+				print("PGOAL %s %s %d %d %d %d %d" % [deck, pg["id"], pg["n"], 1 if pg["done"] else 0, max(int(pg["have"]), int(pg["best"])), int(run.state["stats"]["wins"]), 1 if run.state["status"] == "won" else 0])
 			if Heist.on(run.state):
 				var free = run.state["status"] == "won"
 				heist_stats["runs"] += 1

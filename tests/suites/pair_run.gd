@@ -74,6 +74,17 @@ func test_bonuses_of_both():
 	check(PairRun.relics(["r1", "r2"], ["r2", "r3"]) == ["r1", "r2", "r3"], "the relics of both, a shared one once")
 	completed = true
 
+func test_the_enemies_answer():
+	for adv in [ADV, "base:adv_nightmare_crown"]:
+		var two = _pair(7, adv)
+		var one = AdventureRun.new(db)
+		one.start(adv, A, 7, {}, [], "", {})
+		check(PairRun.answer(one) == {"nexus": 0, "power": 0}, "one champion is answered by nothing more")
+		check(int(PairRun.answer(two)["nexus"]) > 0, "a second one brings sturdier enemies on %s" % adv)
+	for power in PairRun.ANSWER.values():
+		check(power.has("normal") and power.has("nightmare"), "both rows the others fall back to are there")
+	completed = true
+
 func test_one_of_them_opens_every_battle():
 	for seed_value in range(1, 7):
 		var run = _pair(seed_value)

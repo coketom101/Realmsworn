@@ -62,6 +62,14 @@ START_TESTS = {
     "third_star": {"adventure": "base:adv_blood_pits", "args": ["level=14", "stars=3"], "common": EARLY},
 }
 ALL_TESTS = {**TESTS, **START_TESTS}
+# Not ratings: what a champion's personal goal counts in each won battle, near the start of its career and at the end of it.
+# A plan with "goals": true plays these instead, and tools/personal_goals.py --log reads the fetched file.
+GOAL = re.compile(r"^GOAL (\S+) \d+ (\S+) (\d+) (\d+) (\d+) (\d+) (-?\d+)")
+GOAL_COMMON = ["live", "spread", "goallog", "enemy_ai=easy", "dials=power_fantasy"]
+GOAL_TESTS = {
+    "goals_lo": {"adventure": "base:adv_undercity", "args": ["level=8", "stars=1"], "common": GOAL_COMMON},
+    "goals_hi": {"adventure": "base:adv_nightmare_ashen_road", "args": ["level=30", "stars", "treasure=fit", "signature"], "common": GOAL_COMMON},
+}
 
 
 # The lowest rating of each letter.
@@ -69,7 +77,7 @@ TIERS = [["S", 8.5], ["A", 7.0], ["B", 5.5], ["C", 4.0], ["D", 0.0]]
 
 
 def play_one(test, star_set, runs, shard, only):
-    t = ALL_TESTS[test]
+    t = GOAL_TESTS.get(test) or ALL_TESTS[test]
     env = dict(os.environ, XDG_DATA_HOME=tempfile.mkdtemp(prefix="rate"))
     cmd = [GODOT, "--headless", "--path", ROOT, "-s", "tools/simulate_adventure.gd", "--", str(runs), t["adventure"]] + t.get("common", COMMON) + t["args"]
     cmd += ["shard=" + shard] + (["set=%d" % star_set] if star_set > 1 else []) + (["only=" + ",".join(only)] if only else [])
@@ -83,6 +91,9 @@ def play_one(test, star_set, runs, shard, only):
         m = RATE.match(line)
         if m:
             out.setdefault(m.group(1), []).append([int(x) for x in m.groups()[2:]])
+        m = GOAL.match(line)
+        if m:   # [an elite or boss, rounds, deed, clan, board, power]
+            out.setdefault(m.group(1), []).append([int(m.group(2) != "encounter")] + [int(x) for x in m.groups()[2:]])
     return {"%s/%d" % (test, star_set): out}
 
 
@@ -97,8 +108,8 @@ def play(part, parts, out, jobs):
         plan = json.load(f)
     todo = []
     for s in plan["sets"]:
-        for test, t in ALL_TESTS.items():
-            if (s == 1 or not t.get("first_only")) and test in (plan.get("tests") or ALL_TESTS):
+        for test, t in (GOAL_TESTS if plan.get("goals") else ALL_TESTS).items():
+            if (s == 1 or not t.get("first_only")) and test in (plan.get("tests") or (GOAL_TESTS if plan.get("goals") else ALL_TESTS)):
                 for j in range(jobs):
                     todo.append((test, s, plan["runs"], "%d/%d" % ((part - 1) * jobs + j + 1, parts * jobs), plan["only"]))
     res = {}

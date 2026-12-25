@@ -31,6 +31,7 @@ const SCENARIOS = ["menu", "pair_partner", "pair_world_map", "pair_setup", "pair
 	"bounty", "bounty_gate", "bounty_new", "bounty_ready", "bounty_champion", "bounty_tracks", "bounty_travel", "bounty_clue", "bounty_hunt", "bounty_tool", "bounty_preview", "bounty_battle", "bounty_lair", "bounty_end",
 	"grudge_lost", "grudge_map", "grudge_preview", "grudge_battle", "grudge_boss", "grudge_settled",
 	"echo_map", "echo_preview", "echo_battle", "echo_reward", "echo_settled",
+	"goal_offer", "goal_map", "goal_gift",
 	"giant", "giant_many", "giant_broken", "giant_map", "giant_preview",
 	"heist_start", "heist_map", "heist_map_out", "heist_sheet", "heist_leave", "heist_loot", "heist_vault", "heist_preview", "heist_camp", "heist_shop", "heist_out", "heist_caught",
 	"dark_map", "dark_place", "dark_next", "dark_freed_place", "dark_all", "dark_heart", "dark_story", "dark_dawn", "dark_run", "dark_end",

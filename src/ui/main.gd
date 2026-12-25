@@ -51,6 +51,8 @@ const Echoes = preload("res://src/adventure/echoes.gd")
 const RoadExtras = preload("res://src/adventure/road_extras.gd")
 const Bounties = preload("res://src/progression/bounties.gd")
 const BountyUI = preload("res://src/ui/bounty_ui.gd")
+const GoalUI = preload("res://src/ui/goal_ui.gd")
+const PersonalGoals = preload("res://src/adventure/personal_goals.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
 const AdventureFeel = preload("res://src/ui/adventure_feel.gd")
 const SpeechBubble = preload("res://src/ui/speech_bubble.gd")
@@ -1005,6 +1007,7 @@ func show_run():
 		"map":
 			adventure_ui.show_map()
 			BountyUI.over_map(self)   # a clue just found, or a new hunting tool to choose
+			GoalUI.over_map(self)   # your champion's goals for this road, on its first page
 		"combat":
 			start_run_battle()
 		"reward":
@@ -1031,6 +1034,7 @@ func show_run():
 				XpResults.show(self)
 			else:
 				adventure_ui.show_end()
+	GoalUI.news(self)   # a personal goal reached in the battle just won: its gift
 	feature_look(str(run.state["status"]))   # the first time something new is here (src/ui/feature_cards.gd)
 
 # A stop's own sound when the run arrives at a new status: the shop bell, a chest, a book opening (sound_map.json).
@@ -1211,6 +1215,7 @@ func _on_battle_done():
 		run.state["combat"]["mission_gold"] = int(game.mission.get("gold", 0))   # src/adventure/missions.gd
 		run.state["combat"]["mission_kind"] = str(game.mission["kind"])
 	_screen_part().talk_part().remember_boss()   # it knows you the next time you meet
+	GoalUI.after_win(self)   # the champion's personal goal (src/adventure/personal_goals.gd)
 	run.finish_combat(game.winner, game.base_nexus(ME), game.players[ME]["persist"], flawless)
 	var spoils = RelicForge.words(run.state.get("forge_drop", {}))   # a boss's materials (src/progression/relic_forge.gd)
 	run.state.erase("forge_drop")
@@ -1247,6 +1252,11 @@ func _apply_run_result():
 	var settled = Grudges.settle(profile, run.state, local_now())   # a grudge beaten in this run (src/adventure/grudges.gd)
 	if not settled.is_empty():
 		run.state["result"]["grudge_settled"] = settled
+	var goal = PersonalGoals.settle(profile, run.state)   # the first time this goal was reached with this champion
+	if not goal.is_empty():
+		for name in goal:
+			progression.gain(run.state["champion_id"], name, goal[name])
+		run.state["result"]["goal"] = goal
 	var echo = Echoes.settle(profile, run.state, run.current_node())   # your old deck: beaten, or it beat you (src/adventure/echoes.gd)
 	if not echo.is_empty():
 		run.state["result"]["echo"] = echo
@@ -1725,6 +1735,14 @@ func tide_on() -> bool:
 	if not (owns_window() if tide_live == null else bool(tide_live)):
 		return false
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "turn_tide")) and feature_open("tide")
+
+# Personal goals (setting "personal_goals", src/adventure/personal_goals.gd): your champion sets you one on every road.
+# Like Ultimates, on in the real game or for a test or tool that sets personal_goals_live.
+var personal_goals_live = null
+func personal_goals_on() -> bool:
+	if not (owns_window() if personal_goals_live == null else bool(personal_goals_live)):
+		return false
+	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "personal_goals")) and feature_open("personal_goals")
 
 # The last stand (setting "last_stand", src/engine/last_stand.gd): once a run, the blow that would beat you gives you
 # one final round instead. Like Ultimates, on in the real game or for a test or tool that sets last_stand_live, and

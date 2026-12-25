@@ -344,7 +344,7 @@ func explain_ultimate(side, text):
 	var mine = side == ui.ME
 	ult_card = UltimateUI.Card.new()
 	ui.screen_root.add_child(ult_card)
-	ult_card.setup(ui, ui.game.players[side]["ult"], mine, mine and ui.game.can_ultimate(side) and not ui.watching, ui.ult_widgets[side], use_ultimate, close_ultimate_card)
+	ult_card.setup(ui, ui.game.players[side]["ult"], mine, mine and ui.game.can_ultimate(side) and not ui.watching, ui.ult_widgets[side], let_go, close_ultimate_card)
 
 func close_ultimate_card():
 	if is_instance_valid(ult_card):

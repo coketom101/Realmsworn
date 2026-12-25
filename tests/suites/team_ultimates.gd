@@ -11,6 +11,7 @@ const TeamScreen = preload("res://src/ui/team_screen.gd")
 const TeamUI = preload("res://src/ui/team_ui.gd")
 const RunViewer = preload("res://src/ui/run_viewer.gd")
 const RunStory = preload("res://src/progression/run_story.gd")
+const UITheme = preload("res://src/ui/ui_theme.gd")
 const EnemyIntent = preload("res://src/ui/enemy_intent.gd")
 
 const LEAD = "base:champ_veyra"
@@ -330,4 +331,27 @@ func test_warnings_history_and_story():
 	var told = {"name": "Foe", "won": true, "rounds": 4, "ults": 1, "teams": [move]}
 	var tags = RunStory._from_battles({}, [told], db).map(func(x): return x["tag"])
 	check(tags.has("TEAM ULTIMATE"), "the run's story tells it")
+	completed = true
+
+# The card's buttons, and a second press on the Ultimate itself, with a pair ready and without one.
+func test_the_card_lets_go_what_it_says():
+	for way in ["together", "alone", "again", "plain"]:
+		var ui = make_ui(5)
+		ui.screenshot_setup("team_ready")
+		var with = ui.game.players[0]["team"]["partners"].keys()[0]
+		if way == "plain":
+			ui.game.players[0]["team"]["partners"][with]["points"] = 0
+			ui._refresh()
+			UITheme.touch = true
+		var before = ui.game.history.size()
+		ui.ult_widgets[0].pressed.emit()
+		UITheme.touch = false
+		var card = ui._screen_part().ult_card
+		check(is_instance_valid(card) and ui.game.history.size() == before, "%s: the first press only asks" % way)
+		if way == "again":
+			ui.ult_widgets[0].pressed.emit()
+		elif is_instance_valid(card):
+			card.find_child("UltimateAlone" if way == "alone" else "UltimateGo", true, false).pressed.emit()
+		var done = ui.game.history.slice(before)
+		check(done.size() > 0 and done[0]["type"] == "ultimate" and done[0].get("with", "") == (with if way in ["together", "again"] else ""), "%s: that is what goes off" % way)
 	completed = true

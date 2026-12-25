@@ -5,6 +5,8 @@ extends "res://tools/play_showcase.gd"
 # acts: land:<region> its weather, calm and then as a storm; turn: the lead changes hands twice (the board's light); ult: your
 # Ultimate; die:<region> three enemies burned by that region's element (the first by a frozen, cursed look for "frozen",
 # "curse"); fight: an attack with blocks, a kill and a heavy hit; low: one of yours hurt badly, then healed;
+# chain: seven hits in one go, the last ones on the Nexus (src/ui/combo_finish.gd; chain:foe the enemy's, chain:kill one that
+# fells three, chain:end one that wins the battle);
 # chest: a boss's treasure cracked open, its legendary choices and the gold it pays; finish:<champion id> that champion's last blow; every other act is one of play_showcase's cards.
 const Effects = preload("res://src/engine/effects.gd")
 var acting = ""
@@ -21,7 +23,7 @@ func _start():
 	super()
 
 func _own(act: String) -> bool:
-	return act.begins_with("land:") or act in ["turn", "ult", "partners", "hurt"] or act.begins_with("die:") or act.begins_with("finish:") or act in ["fight", "low", "nexus", "chest"]
+	return act.begins_with("land:") or act.begins_with("chain") or act in ["turn", "ult", "partners", "hurt"] or act.begins_with("die:") or act.begins_with("finish:") or act in ["fight", "low", "nexus", "chest"]
 
 func _act(id):
 	if not _own(id):
@@ -106,6 +108,17 @@ func _play():
 	if id == "hurt":       # both heroes take blows, one after the other
 		Effects.run_list(g, [{"op": "damage", "target": "own_nexus", "amount": 9}], {"player": 0, "source": me[1]["uid"]}, 1)
 		g._resolve_events()
+		ui._refresh()
+		return
+	if id.begins_with("chain"):
+		var by = 1 if id == "chain:foe" else 0
+		for i in range(7):
+			var what = [{"op": "damage", "target": "all_enemies", "amount": 2}] if id == "chain:kill" or i in [1, 3] else []
+			if id != "chain:kill" or i > 2:
+				what.append({"op": "damage", "target": "enemy_nexus", "amount": 9 if id == "chain:end" and i > 4 else 2})
+			Effects.run_list(g, what, {"player": by, "source": g.players[by]["board"][i % 3]["uid"]}, 1)
+		g._resolve_events()
+		g._check_winner()
 		ui._refresh()
 		return
 	if id == "turn":

@@ -1564,7 +1564,7 @@ func _strike_attacker(a, defender):
 		var caravan = Mission.shields(self, defender)
 		var dealt = damage_nexus(defender, strike_power(att) + (overwhelm_extra(att) if rules >= KW_RULES and has_kw(att, "overwhelm") else 0), false, att["owner"])
 		fx.append({"t": "strike", "src": att["uid"], "nexus": defender, "amount": dealt, "nx": players[defender]["nexus"],
-			"card": att["card"], "blade": att.get("volley", false)})
+			"card": att["card"], "blade": att.get("volley", false), "p": att["owner"]})
 		if caravan:
 			fx[-1]["caravan"] = true   # UI: the blow lands on the caravan, not on your Nexus gem
 		_lifesteal(att, dealt)
@@ -1614,7 +1614,7 @@ func _strike(source, target, amount = -1):
 		amount *= 2
 	var dealt = damage_unit(target, amount, false)
 	fx.append({"t": "strike", "src": source["uid"], "dst": target["uid"], "amount": dealt, "hp": health_of(target),
-		"card": source["card"], "blade": source.get("volley", false)})
+		"card": source["card"], "blade": source.get("volley", false), "p": source["owner"]})
 	_lifesteal(source, dealt)
 	_formidable_grows(source)
 	_queue_unit(source, "on_strike", {})

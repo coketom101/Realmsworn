@@ -20,7 +20,7 @@ const LANDED = [0.12, 0.2, 0.36, 0.4]   # after a unit hits the table, by its we
 const BEAT = 0.15        # the pause after a move of small things only (main.READ_BEAT after any other), at 1x
 const BIG = ["cast", "reveal", "level_up", "finisher", "ultimate", "signature", "showcase", "phase", "round", "guard_break", "part_break",
 	"giant_topple", "last_stand", "stand_holds", "transform", "monster_come", "monster_slain", "mission_won", "mission_lost", "mission_wave",
-	"mission_beast"]
+	"mission_beast", "combo_run"]
 const BIG_WEIGHT = 2     # a blow, a death or a landing from this weight on is one too
 
 # The gap between small things when `n` of them come one after another, `gap` apart if there were only a few.

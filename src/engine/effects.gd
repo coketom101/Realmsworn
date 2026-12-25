@@ -1168,7 +1168,7 @@ static func _run_op(c, effect, ctx, depth = 0):
 						continue
 					c.fx.append({"t": "zap", "p": p, "src": tu["uid"], "dst": hu["uid"], "amount": hit, "kind": "hurt"})   # UI only
 					if hit > 0:
-						c.damage_unit(hu, hit, true)
+						_landed(c, hu, c.damage_unit(hu, hit, true))
 					var then = sub.duplicate()
 					then["event_unit"] = hu["uid"]
 					then["event_card"] = gear
@@ -1482,6 +1482,19 @@ const LIFT_OPS = {"buff": true, "grant_keyword": true, "heal": true, "add_stacks
 const ZAP_KINDS = {"kill": "hurt", "recall": "magic", "obliterate": "curse", "transform": "magic", "swap_stats": "curse",
 	"steal_unit": "curse", "capture": "curse", "stun": "stun", "frostbite": "frost", "silence": "curse", "unequip": "curse"}
 
+# UI only (combo_finish.gd): what the bolt just reported really did. `at` is the unit or the side of the Nexus it hit:
+# "hurt" the damage dealt, "foe" whose it was, "hp"/"nx" what that leaves. Returns `dealt`.
+static func _landed(c, at, dealt: int) -> int:
+	for i in range(c.fx.size() - 1, maxi(-1, c.fx.size() - 6), -1):   # (a hit reports its own small things after the bolt)
+		var e = c.fx[i]
+		if e.get("t") != "zap" or (e.get("nexus", -1) != at if typeof(at) == TYPE_INT else e.get("dst", -1) != at["uid"]):
+			continue
+		e["hurt"] = dealt
+		e["foe"] = at if typeof(at) == TYPE_INT else at["owner"]
+		e["nx" if typeof(at) == TYPE_INT else "hp"] = c.players[at]["nexus"] if typeof(at) == TYPE_INT else c.health_of(at)
+		break
+	return dealt
+
 static func _on_target(c, effect, t, ctx, amount):
 	var p = ctx["player"]
 	# Masquerade: an enemy effect aimed at a Mask is wasted and the Mask shatters.
@@ -1500,14 +1513,14 @@ static func _on_target(c, effect, t, ctx, amount):
 			c.fx.append({"t": "zap", "p": p, "src": ctx.get("source", -1), "nexus": side, "amount": amount})   # UI only (battle_fx.gd)
 		match effect["op"]:
 			"damage":
-				c.damage_nexus(side, amount, true, p)
+				_landed(c, side, c.damage_nexus(side, amount, true, p))
 			"heal":
 				var before = c.players[side]["nexus"]
 				c.heal_nexus(side, amount)
 				if c.players[side]["nexus"] > before and side == p:
 					c.healed(p, -1, c.players[side]["nexus"] - before)
 			"drain":
-				c.heal_nexus(p, c.damage_nexus(side, amount, true, p))
+				c.heal_nexus(p, _landed(c, side, c.damage_nexus(side, amount, true, p)))
 		return
 	if effect["op"] == "advance_countdown":
 		c.advance_countdown(c.find_landmark(t), amount)
@@ -1539,14 +1552,14 @@ static func _on_target(c, effect, t, ctx, amount):
 			if effect.get("spare_allies", false) and u["owner"] == p:
 				c.spared_hit(u)
 			else:
-				c.damage_unit(u, amount, true)
+				_landed(c, u, c.damage_unit(u, amount, true))
 		"heal":
 			var healed = min(u["damage"], max(0, amount))
 			u["damage"] -= healed
 			if healed > 0 and u["owner"] == p:
 				c.healed(p, u["uid"], healed)
 		"drain":
-			c.heal_nexus(p, c.damage_unit(u, amount, true))
+			c.heal_nexus(p, _landed(c, u, c.damage_unit(u, amount, true)))
 		"buff":
 			var suffix = "" if effect.get("duration", "round") == "permanent" else "_temp"
 			var pw = value(c, effect.get("power", 0), ctx)

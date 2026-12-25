@@ -3,6 +3,8 @@ extends SceneTree
 # champion's buffs (src/ui/champion_mark.gd) at their true speed. Film it with Godot's movie writer:
 #   xvfb-run -a -s "-screen 0 1280x720x24" godot --path . --audio-driver Dummy --resolution 1280x720 --fixed-fps 30 \
 #     --write-movie /tmp/play.avi -s tools/play_showcase.gd -- [acts=light,mid,big,champion,buff_all,burn,enemy] [lead=<champion id>] [phone] [speed=1x]
+# The movie writer records only the project's 1280x800 window: for a phone's shape leave it out and pass frames=<dir>, which
+# saves every frame as a JPEG (ffmpeg -framerate 30 -i <dir>/f%04d.jpg out.mp4), with --resolution 2400x1080 or 1080x2400.
 # Each act plays one card from your hand (or the enemy's) on a small board and waits until its effects are over.
 # timing: no film, only how long the frames took while the effects played (run without --write-movie and --fixed-fps; same
 #   machine, two builds, turn about).
@@ -23,6 +25,7 @@ var battle_speed = "1x"
 var ready_card = ""   # the card the next frames play
 var ready_side = 0
 var timing = false
+var frames_dir = ""
 var took = []            # milliseconds of every frame drawn while effects were playing
 var stamp = 0
 
@@ -38,6 +41,9 @@ func _initialize():
 			plan = []
 		elif a.begins_with("speed="):
 			battle_speed = a.substr(6)
+		elif a.begins_with("frames="):
+			frames_dir = a.substr(7)
+			DirAccess.make_dir_recursive_absolute(frames_dir)
 		elif a == "timing":
 			timing = true
 			Engine.max_fps = 0
@@ -56,6 +62,8 @@ func _process(_delta):
 	frame += 1
 	if timing:
 		return _timed()
+	if frames_dir != "" and frame > 40:
+		root.get_texture().get_image().save_jpg("%s/f%04d.jpg" % [frames_dir, frame - 41], 0.88)
 	if frame == 3:
 		_start()
 	if ready_card != "" and frame == next_at:

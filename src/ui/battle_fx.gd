@@ -58,6 +58,7 @@ const TURN_WORDS = {"seize": ["SEIZED", [1.0, 0.5, 0.85]], "cross": ["CROSSES OV
 	"distort": ["DISTORTED", [0.55, 0.95, 0.75]]}
 const ZAP_MAX = 12          # at most this many such bolts in one move (a board-wide burn shows a dozen, not fifty)
 const Haptics = preload("res://src/ui/haptics.gd")
+const Combo = preload("res://src/ui/combo_finish.gd")   # a long chain of damage: every hit bigger, one big last one
 const HudWidgets = preload("res://src/ui/hud_widgets.gd")
 const Juice = preload("res://src/ui/battle_juice.gd")
 const Motion = preload("res://src/ui/astral_motion.gd")
@@ -235,6 +236,10 @@ static func plan(before, after, events, level):
 	var zap_land = {}      # uid or "nexus0"/"nexus1" -> when the first bolt reaches it
 	var zflight = zap_flight()
 	var zstagger = READ_ZAP_STAGGER if readable else ZAP_STAGGER
+	# a long chain of damage plays hit by hit, each stronger, the last one strongest (combo_finish.gd; {} = no chain)
+	var combo = Combo.Run.new(Combo.read(events), readable) if full and Drama.on() else null
+	if combo != null and combo.chain.is_empty():
+		combo = null
 	var cast_targets = {}
 	for e in events:
 		if e.get("t") == "cast" and typeof(e.get("target", -1)) == TYPE_INT:
@@ -242,17 +247,23 @@ static func plan(before, after, events, level):
 	for ei in range(events.size()):
 		var e = events[ei]
 		if e.get("t") == "zap" or e.get("t") == "wyrm":
-			if not full or zaps.size() >= ZAP_MAX:
+			if not full or (zaps.size() >= ZAP_MAX and combo == null):
 				continue
 			var src = int(e.get("src", -1))
 			var key = ("nexus%d" % int(e["nexus"])) if e.has("nexus") else e.get("dst", -1)
 			if e.get("t") == "wyrm":
 				key = "nexus%d" % int(e.get("p", 0))
-			if (typeof(key) == TYPE_INT and src == key) or (src == -1 and cast_targets.has(key)):
+			var unseen = (typeof(key) == TYPE_INT and src == key) or (src == -1 and cast_targets.has(key))   # no bolt of its own
+			if unseen and combo == null:
 				continue
 			# launched as the strike before it lands (or once the spell has been seen)
 			# bolts in one move leave one after another, so two effects of one ability read as two
 			var launch = (strike_at.call(n - 1) + LUNGE_IN if n > 0 else after_cast) + min(zaps.size() * zstagger, ZAP_STAGGER_MAX)
+			if combo != null:
+				launch = combo.launch(ei, strike_at.call(n - 1) + LUNGE_IN if n > 0 else after_cast, launch)
+				combo.land(ei, e, key, launch + zflight, landed)
+				if unseen or combo.crowded(ei, zaps.size()):
+					continue
 			var z = {"anim": "zap", "at": launch, "flight": zflight, "src": src, "side": int(e.get("p", 0)), "kind": "curse" if e.get("t") == "wyrm" else str(e.get("kind", "hurt"))}
 			if typeof(key) == TYPE_STRING:
 				z["nexus"] = int(key.substr(5))
@@ -302,6 +313,8 @@ static func plan(before, after, events, level):
 			if not landed.has(key):
 				landed[key] = []
 			landed[key].append({"at": at + (LUNGE_IN if full else 0.0), "to": int(e.get("hp", e.get("nx", 0))), "blow": blow})
+			if combo != null:
+				combo.blade(ei, e, key, landed[key][-1])
 		if full:
 			# blade: a Volley's Spectral Blade flies all the way into its target as a sword of light
 			var src_u = before["units"].get(e["src"], after["units"].get(e["src"], {}))
@@ -316,6 +329,9 @@ static func plan(before, after, events, level):
 			out.append(step)
 		n += 1
 	var struck = (beats["end"] + LUNGE_IN if n > 0 else s0 + LUNGE_IN) if full else s0 + n * gap
+	var fought = struck      # when the blows are over; a chain of bolts may go on after them
+	if combo != null:
+		struck = max(struck, combo.over() + 0.05)
 	out.append_array(zaps)
 	# units leaving the board without dying, or changing sides or shape (engine fx "gone", "capture", "turn")
 	var gone = {}
@@ -383,7 +399,7 @@ static func plan(before, after, events, level):
 	for uid in before["units"]:
 		if not after["units"].has(uid):
 			var was = before["units"][uid]
-			var death = {"anim": "death", "at": impact.get(uid, zap_land.get(uid, struck if n > 0 else after_cast)) + 0.08, "uid": uid,
+			var death = {"anim": "death", "at": (combo.last.get(uid, impact.get(uid, zap_land.get(uid, struck if n > 0 else after_cast))) if combo != null else impact.get(uid, zap_land.get(uid, struck if n > 0 else after_cast))) + 0.08, "uid": uid,
 				"side": was["side"], "card": was["card"], "fall": full, "weight": Weight.tier(was.get("cost", 0), was.get("champ", false))}
 			if gone.has(uid):
 				# recalled to hand, captured by a unit, obliterated: it leaves its own way, not as a death
@@ -443,7 +459,7 @@ static func plan(before, after, events, level):
 				flipped[uid]["path_name"] = e.get("path_name", flipped[uid]["path_name"]) if str(e.get("path_name", "")) != "" else flipped[uid]["path_name"]
 				continue
 			var was = before["units"].get(uid, after["units"][uid])
-			var step = {"anim": "level_up", "at": max(struck if n > 0 else 0.0, after_cast) + 0.1, "uid": uid, "big": full,
+			var step = {"anim": "level_up", "at": max(struck if n > 0 or combo != null else 0.0, after_cast) + 0.1, "uid": uid, "big": full,
 				"from": e.get("from", was.get("card", "")), "card": e.get("card", after["units"][uid]["card"]),
 				"path_name": str(e.get("path_name", "")), "root": str(after["units"][uid].get("root", was.get("root", ""))),
 				"from_power": int(was.get("power", after["units"][uid].get("power", 0))), "from_health": int(was.get("health", 0)),
@@ -454,16 +470,18 @@ static func plan(before, after, events, level):
 	if not flipped.is_empty():
 		out = out.filter(func(st): return not (st["anim"] == "heal" and flipped.has(st.get("uid", -1))))
 	# the bigger moments: stat and keyword pops, spell bolts, kill callouts, combos, the finishing blow (battle_juice.gd)
-	Juice.extra(before, after, events, full, out, {"after_cast": after_cast, "struck": struck, "strikes": n})
+	Juice.extra(before, after, events, full, out, {"after_cast": after_cast, "struck": fought, "strikes": n})
+	if combo != null:
+		combo.finish(out, before, after)
 	Deaths.mark(before, events, out, full)
 	Finishers.mark(before, after, events, out, full)
 	# keywords doing their job: Barrier bursting, Overwhelm punching through, Lifesteal draining... (keyword_moments.gd)
-	Moments.extra(before, after, events, full, out, {"gap": gap, "at": beats["at"], "lunge": LUNGE_IN, "after_cast": after_cast, "struck": struck, "start": s0})
+	Moments.extra(before, after, events, full, out, {"gap": gap, "at": beats["at"], "lunge": LUNGE_IN, "after_cast": after_cast, "struck": fought, "start": s0})
 	# which units a buff reached, one after another, and cards in hand or deck that changed (buff_fx.gd)
-	BuffFx.extra(before, after, events, full, out, {"after_cast": after_cast, "struck": struck if n > 0 else 0.0})
+	BuffFx.extra(before, after, events, full, out, {"after_cast": after_cast, "struck": fought if n > 0 else 0.0})
 	# the quieter moments: countdown ticks, gear locking on, Forge, transforms, the enemy's draws, the attack token
 	# crossing the table, swapped opening cards going back, new mana gems (flow_fx.gd)
-	FlowFx.extra(before, after, events, full, out, {"after_cast": after_cast, "struck": struck if n > 0 else 0.0})
+	FlowFx.extra(before, after, events, full, out, {"after_cast": after_cast, "struck": fought if n > 0 else 0.0})
 	# Health that comes with a stat buff is not healing: the buff chip says it
 	var grown = {}
 	for st in out:
@@ -544,6 +562,7 @@ static func _strike_steps(out, hurt, heal, key, id, was, final, hits, struck, fu
 	for h in hits:
 		if h["to"] < cur:
 			_change_step(out, hurt, key, id, cur, h["to"], h["at"], full, int(h.get("blow", -1)))
+			Combo.swell(out[-1], h)
 			cur = h["to"]
 	if final < cur:
 		_change_step(out, hurt, key, id, cur, final, struck, full, heaviest)
@@ -630,6 +649,9 @@ static func core_duration(steps):
 		if Small.read(st) >= 0.0:
 			end = max(end, float(st["at"]) + Small.read(st))
 			continue
+		if anim == "combo_run":
+			end = max(end, float(st["at"]) + Combo.length(st) - Combo.FADE)
+			continue
 		if anim == "nexus_hit":
 			end = max(end, float(st["at"]) + Juice.duration_of(anim))   # read as it lands: the rest of its number is an after-touch
 			continue
@@ -650,6 +672,8 @@ static func duration(steps):
 			end = max(end, float(s["at"]) + Entrance.show_time(s["weight"]))
 		if s["anim"] == "signature":
 			end = max(end, float(s["at"]) + Signature.duration())
+		if s["anim"] == "combo_run":
+			end = max(end, float(s["at"]) + Combo.length(s))
 		if FlowFx.DURATION.has(s["anim"]):
 			end = max(end, float(s["at"]) + FlowFx.duration_of(s["anim"]))
 	return end
@@ -877,7 +901,7 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 	_scar(steps, widgets, old_rects, orbs, more)
 	Portraits.play(steps, more.get("heroes", [null, null]), more.get("worn", []))
 	Camera.play(steps, func(m):
-		if m["how"] == "legend":
+		if m["how"] in ["legend", "combo"]:
 			return center
 		var c = orbs[m["nexus"]] if m.has("nexus") else (more.get("heroes", [null, null])[m["side"]] if m.has("side") else widgets.get(m["uid"]))
 		return _center_of(c) if is_instance_valid(c) else old_rects.get(m.get("uid", -1), Rect2(Vector2.INF, Vector2.ZERO)).get_center())
@@ -990,7 +1014,7 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 				if is_instance_valid(w):
 					var size = s.get("size", "normal")
 					_flash(w, Color(1.9, 0.6, 0.55), at)
-					_number(w, "-%d" % s["amount"], Color(1.0, 0.82, 0.3) if size == "huge" else _hurt_colour(), at, NUMBER_FONT.get(size, 28), layer)
+					_number(w, "-%d" % s["amount"], Color(1.0, 0.82, 0.3) if size == "huge" else _hurt_colour(), at, Combo.font(s, NUMBER_FONT.get(size, 28)), layer, s.has("combo"))
 					_land_stat(w, s.get("to", -1), at)
 					if s.get("shake", false):
 						_shake(w, at, [0.6, 1.1, 1.7, 2.4][s["blow"]] if s.has("blow") else 1.0 + min(s["amount"], 8) * 0.15)
@@ -1029,12 +1053,14 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 					var nsize = s.get("size", "normal") if hurt else "normal"
 					if hurt and nsize == "normal":
 						nsize = "big"
-					_nexus_number(layer, orb, ("-%d" if hurt else "+%d") % s["amount"], Color(1.0, 0.82, 0.3) if nsize == "huge" else (_hurt_colour() if hurt else _heal_colour()), at, NUMBER_FONT.get(nsize, 28))
+					_nexus_number(layer, orb, ("-%d" if hurt else "+%d") % s["amount"], Color(1.0, 0.82, 0.3) if nsize == "huge" else (_hurt_colour() if hurt else _heal_colour()), at, Combo.font(s, NUMBER_FONT.get(nsize, 28)), s.has("combo"))
 					_land_nexus(orb, s.get("to", -1), at)
 					# the bursts sit on the planet itself (not the middle of the widget, which is over the count) and
 					# are sized to it; blow after blow (a Volley's blades) each later one is smaller
 					var pc = _planet_of(orb)
 					var k = nexus_scale(orb) * (1.0 if not nexus_blows.has(s["side"]) else NEXUS_FOLLOW_UP)
+					if s.has("combo"):   # in a chain each one is bigger than the last instead
+						k = nexus_scale(orb) * lerpf(NEXUS_FOLLOW_UP, 1.15, float(s["combo"]))
 					nexus_blows[s["side"]] = true
 					if not hurt:
 						Painted.play(layer, "nexus_heal", pc, at, {"seed": int(s["amount"]), "scale": 0.8 * k})
@@ -1199,6 +1225,8 @@ static func play(steps, layer, widgets, old_rects, orbs, make_card, center = Vec
 					result_screen.add_feat(s["text"])
 				else:
 					Juice.callout(layer, s["text"], center + Vector2(0, -110), at, Color(1.0, 0.8, 0.3), 54 if s.get("n", 2) >= 3 else 46, s.get("punch", false))
+			"combo_run":
+				Combo.play(load("res://src/ui/battle_fx.gd"), layer, s, center, old_rects, more.get("banner"))
 			"combo":
 				# the battle is over: no combo counter over the result
 				if not is_instance_valid(more.get("banner")):
@@ -1355,9 +1383,23 @@ static func _zap_region(s, steps, widgets, more) -> String:
 			id = str(st.get("card", ""))
 	return _card_region(id, more)
 
+# How many numbers of `who` are still rising. instead: the next one takes their place (a long chain's hits, combo_finish.gd,
+# come so fast that numbers side by side would be a heap).
+static func still_rising(host, tag: String, who: int, instead: bool) -> int:
+	var rising = 0
+	for c in host.get_children():
+		if c.has_meta(tag) and int(c.get_meta(tag)) == who:
+			if instead:
+				c.remove_meta(tag)
+				c.hide()
+				c.queue_free()
+			else:
+				rising += 1
+	return rising
+
 # layer: when given, the number rises on the effects layer above every painted burst (Juice.STAT_Z) instead of
 # inside the widget, where a hit's own painted impact covered it.
-static func _number(w, text, color, at, font_size = 28, layer = null):
+static func _number(w, text, color, at, font_size = 28, layer = null, instead := false):
 	var t = _tween(w)
 	t.tween_interval(at)
 	t.tween_callback(func():
@@ -1370,10 +1412,7 @@ static func _number(w, text, color, at, font_size = 28, layer = null):
 		var spot = Vector2(w.size.x / 2 - font_size * 0.5, -font_size * 0.3)
 		# blow after blow (a Volley's blades): each new number steps aside from the ones still rising
 		var who = w.get_instance_id()
-		var rising = 0
-		for c in host.get_children():
-			if c.has_meta("float_of") and int(c.get_meta("float_of")) == who:
-				rising += 1
+		var rising = still_rising(host, "float_of", who, instead)
 		f.set_meta("float_of", who)
 		if on_layer:
 			f.z_index = Juice.STAT_Z + 1
@@ -1439,7 +1478,7 @@ static func _lift_nexus(layer, orb, from, to):
 # A Nexus's "-3" rises from the middle of its planet on the effects layer, over every painted burst (it used to rise
 # inside the Nexus widget, under the explosion, and the enemy's showed only once the flames had gone), kept inside
 # the screen. Blow after blow (a Volley's blades), each new number steps aside from the ones still rising.
-static func _nexus_number(layer, orb, text, color, at, font_size):
+static func _nexus_number(layer, orb, text, color, at, font_size, instead := false):
 	var t = _tween(orb)
 	t.tween_interval(at)
 	t.tween_callback(func():
@@ -1448,10 +1487,7 @@ static func _nexus_number(layer, orb, text, color, at, font_size):
 		var f = HudWidgets.floating(text, color, int(round(font_size * nexus_scale(orb))))
 		f.z_index = Juice.STAT_Z + 1
 		var who = orb.get_instance_id()
-		var rising = 0
-		for c in layer.get_children():
-			if c.has_meta("nexus_float") and int(c.get_meta("nexus_float")) == who:
-				rising += 1
+		var rising = still_rising(layer, "nexus_float", who, instead)
 		f.set_meta("nexus_float", who)
 		f.position = nexus_number_spot(Juice._local(layer, _planet_of(orb)), f.size, rising, layer.size if layer.size.x > 0 else layer.get_viewport_rect().size)
 		layer.add_child(f))

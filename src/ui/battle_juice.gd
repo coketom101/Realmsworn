@@ -773,14 +773,15 @@ class Tag extends Control:
 		draw_string(font, Vector2(x, size.y / 2 + fs * 0.36), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(color.lightened(0.25), 1.0))
 
 # Big words across the table: DOUBLE KILL, COMBO x3, FLAWLESS.
-static func callout(layer, text, at_pos, at, color, font_size, punch, sub = "", hold = 0.6):
+static func callout(layer, text, at_pos, at, color, font_size, punch, sub = "", hold = 0.6, sub_size = 16):
 	var c = Callout.new()
+	c.sub_size = sub_size
 	c.text = text
 	c.sub = sub
 	c.color = color
 	c.font_size = font_size
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	c.size = Vector2(max(260.0, font_size * 0.75 * text.length() + 60.0), font_size * 1.6 + (22 if sub != "" else 0))
+	c.size = Vector2(max(260.0, font_size * 0.75 * text.length() + 60.0), font_size * 1.6 + (sub_size + 6 if sub != "" else 0))
 	c.position = _local(layer, at_pos) - c.size / 2
 	c.pivot_offset = c.size / 2
 	c.modulate.a = 0.0
@@ -806,6 +807,7 @@ class Callout extends Control:
 	const UITheme = preload("res://src/ui/ui_theme.gd")
 	var text = ""
 	var sub = ""
+	var sub_size = 16
 	var color = Color.WHITE
 	var font_size = 44
 	var sweep = 0.0:
@@ -822,15 +824,15 @@ class Callout extends Control:
 		var y = font_size * 1.05
 		# a glow bar behind the words that sweeps out from the middle
 		var half = (tw / 2 + 30) * sweep
-		draw_rect(Rect2(mid - half, y - font_size * 0.62, half * 2, font_size * 0.8), Color(0.02, 0.02, 0.06, 0.55))
+		draw_rect(Rect2(mid - half, y - font_size * 0.62, half * 2, font_size * 0.8 + (sub_size * 1.2 + 10.0 if sub_size > 16 else 0.0)), Color(0.02, 0.02, 0.06, 0.8 if sub_size > 16 else 0.55))
 		draw_line(Vector2(mid - half, y + font_size * 0.22), Vector2(mid + half, y + font_size * 0.22), Color(color, 0.95), 3.0, true)
 		draw_string_outline(font, Vector2(mid - tw / 2, y), text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, 10, Color(0, 0, 0, 0.85))
 		draw_string(font, Vector2(mid - tw / 2, y), text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, color.lightened(0.15))
 		if sub != "":
-			var sf = 16
+			var sf = sub_size
 			var sw = font.get_string_size(sub, HORIZONTAL_ALIGNMENT_LEFT, -1, sf).x
-			draw_string_outline(font, Vector2(mid - sw / 2, y + 30), sub, HORIZONTAL_ALIGNMENT_LEFT, -1, sf, 6, Color(0, 0, 0, 0.85))
-			draw_string(font, Vector2(mid - sw / 2, y + 30), sub, HORIZONTAL_ALIGNMENT_LEFT, -1, sf, Color(1.0, 0.95, 0.8))
+			draw_string_outline(font, Vector2(mid - sw / 2, y + 14 + sf), sub, HORIZONTAL_ALIGNMENT_LEFT, -1, sf, 6, Color(0, 0, 0, 0.85))
+			draw_string(font, Vector2(mid - sw / 2, y + 14 + sf), sub, HORIZONTAL_ALIGNMENT_LEFT, -1, sf, Color(1.0, 0.95, 0.8))
 
 # A white or red flash over the whole table.
 static func screen_flash(layer, color, at, strength = 0.55):
@@ -918,6 +920,7 @@ class Danger extends Control:
 const MISSION_SOUNDS = {"mission_step": "kw_pop", "mission_hit": "hit", "mission_won": "reward", "mission_lost": "tear", "mission_wave": "rise", "mission_beast": "land_3",
 	"tide_set": "rise", "tide_step": "kw_pop", "tide_done": "reward"}
 static func sound_times(steps) -> Array:
+	var Combo = load("res://src/ui/combo_finish.gd")
 	var out = []
 	var names = {"hit": "hit", "nexus_hit": "nexus", "death": "death", "clash": "block", "finisher": "nexus", "flawless": "reward", "swift": "kw_pop",
 		"round": "round", "draw": "flip"}
@@ -998,9 +1001,13 @@ static func sound_times(steps) -> Array:
 			if o[1] == name and abs(o[0] - at) < 0.08:
 				dup = true
 		if not dup:
-			out.append([at, name])
+			out.append([at, name, 1.0, Combo.QUIET * (1.0 - float(st["combo"]))] if st.has("combo") else [at, name])
 	out.sort_custom(func(x, y): return x[0] < y[0])
-	return out.slice(0, 12)
+	out = out.slice(0, 12)
+	for st in steps:
+		if st["anim"] == "combo_run":   # a long chain climbs in tone, hit by hit (combo_finish.gd)
+			out.append_array(Combo.sounds(st))
+	return out
 
 static func schedule_sounds(steps, host, sfx):
 	if not sfx.is_valid() or not is_instance_valid(host):
@@ -1008,5 +1015,4 @@ static func schedule_sounds(steps, host, sfx):
 	for st in sound_times(steps):
 		var t = _tw(host)
 		t.tween_interval(st[0])
-		var name = st[1]
-		t.tween_callback(func(): sfx.call(name))
+		t.tween_callback(sfx.bindv(st.slice(1)))   # [at, name] or [at, name, pitch, decibels]

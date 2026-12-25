@@ -120,6 +120,26 @@ static func _plan_worth(c, now: Dictionary) -> float:
 			v = 1.5 * n
 	return min(MOST, v + PAYOFF)
 
+# Playing as the boss: the scheme to announce as the first move of a round, or to swap the announced one for once the
+# hero is about to stop it ("" = none). Free, so any that would do something is worth it.
+const SEEN_THROUGH = 0.5   # bluff when this much of the answer is there
+static func scheme(c, p: int) -> String:
+	var ids = EnemyPlans.own_options(c, p)
+	if ids.is_empty():
+		return ""
+	var s = c.players[p]["plans"]
+	var now = s["now"]
+	if not now.is_empty() and (float(now["got"]) < SEEN_THROUGH * float(now["need"]) or c.players[p]["attack_token"]):
+		return ""
+	var best = ""
+	var top = 0.0
+	for id in ids:
+		var v = _plan_worth(c, EnemyPlans._make(c, p, s["list"].filter(func(x): return x["id"] == id)[0]))
+		if v > top:
+			top = v
+			best = id
+	return best
+
 # How much of that the answer has bought so far.
 static func _plan_position(c, by: int) -> float:
 	var now = EnemyPlans.coming(c, by)

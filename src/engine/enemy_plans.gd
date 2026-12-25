@@ -167,6 +167,7 @@ static func announce_own(c, by: int, id: String) -> bool:
 	if bluff:
 		c._broadcast(by, "scheme_bluffed", {})
 	c._broadcast(by, "scheme_announced", {})
+	c._broadcast(1 - by, "enemy_schemes", {})
 	return true
 
 # Side p played a card, attacked or passed: the moment to announce a scheme is over for this round.

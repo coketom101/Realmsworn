@@ -365,7 +365,7 @@ class Star:
             return {"type": "compare", "left": {"event_cost": True}, "op": ">=" if m.group(2) == "more" else "<=", "right": int(m.group(1))}
         m = re.fullmatch(r"it is round (\d+) or later", low)
         if m:
-            return [{"type": "compare", "left": {"round": True}, "op": ">=", "right": int(m.group(1))}]
+            return {"type": "compare", "left": {"round": True}, "op": ">=", "right": int(m.group(1))}
         m = re.fullmatch(r"it has (\d+) or more (power|health)", low)
         if m:
             return {"type": "compare", "left": {"stat": m.group(2), "of": "event_unit"}, "op": ">=", "right": int(m.group(1))}

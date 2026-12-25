@@ -1744,6 +1744,7 @@
    "name": "Iron Law",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "No hit deals more than 1 damage to your units.",
    "abilities": [
     {
@@ -1764,6 +1765,7 @@
    "name": "The Warden Unbound",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "No hit deals more than 3 damage to your Nexus either.",
    "abilities": [
     {
@@ -1794,6 +1796,7 @@
    "name": "Heavy Plate",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Summon a Shieldwall Veteran with +2|+2.",
    "abilities": [
     {
@@ -1820,6 +1823,7 @@
    "name": "The Long Watch",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Gain 1 mana gem. When an ally blocks, heal your Nexus 2.",
    "abilities": [
     {
@@ -1849,6 +1853,7 @@
    "name": "Slow and Certain",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Grant your strongest ally +2|+2 and Overwhelm.",
    "abilities": [
     {
@@ -1877,6 +1882,7 @@
    "name": "Nothing Gets Past",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When an ally blocks, grant it +1|+2 and deal 1 to the enemy Nexus.",
    "abilities": [
     {
@@ -1904,6 +1910,7 @@
    "name": "Walking Walls",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: If you have 2 or more allies with 5 or more Power, grant all allies +2|+2.",
    "abilities": [
     {
@@ -1936,6 +1943,7 @@
    "name": "Execution Day",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When an ally kills a unit, deal 3 to the enemy Nexus and Rally (once a round).",
    "abilities": [
     {
@@ -1967,6 +1975,7 @@
    "name": "Muster",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Summon a Shieldwall Recruit.",
    "abilities": [
     {
@@ -1986,6 +1995,7 @@
    "name": "Barracks Bread",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Gain 1 mana gem. Round End: If you have 4 or more allies, draw 1.",
    "abilities": [
     {
@@ -2024,6 +2034,7 @@
    "name": "Rank and File",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When you summon an ally, grant all allies +1|+0.",
    "abilities": [
     {
@@ -2046,6 +2057,7 @@
    "name": "Hold the Line",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Grant all allies +0|+1. If you have 4 or more allies, grant all allies Barrier this round.",
    "abilities": [
     {
@@ -2084,6 +2096,7 @@
    "name": "The Drums Never Stop",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Recruit 1 costing 4 or less.",
    "abilities": [
     {
@@ -2104,6 +2117,7 @@
    "name": "The Whole Legion",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Every 5th time you summon an ally, grant all allies +2|+2 and Rally.",
    "abilities": [
     {
@@ -2150,6 +2164,7 @@
    "name": "Leg Irons",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Stun the weakest enemy and deal 1 to it.",
    "abilities": [
     {
@@ -2174,6 +2189,7 @@
    "name": "A Quiet Word",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Gain 1 mana gem. When you announce a scheme, draw 1 and heal your Nexus 1.",
    "abilities": [
     {
@@ -2207,6 +2223,7 @@
    "name": "Solitary",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When one of your schemes lands, stun the strongest enemy and the weakest enemy and deal 4 to the enemy Nexus.",
    "abilities": [
     {
@@ -2235,6 +2252,7 @@
    "name": "No Visitors",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Deal 2 to all stunned enemies.",
    "abilities": [
     {
@@ -2255,6 +2273,7 @@
    "name": "Changing of the Guard",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When you bluff, refill 3 mana and grant all allies +2|+2.",
    "abilities": [
     {
@@ -2281,6 +2300,7 @@
    "name": "The Deepest Cell",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Every 3rd round, obliterate the strongest enemy.",
    "abilities": [
     {
@@ -2321,6 +2341,7 @@
    "name": "Overgrowth",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Grant all allies +2|+2.",
    "abilities": [
     {
@@ -2342,6 +2363,7 @@
    "name": "The Forest Closes In",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Grant all allies +2|+2 and heal your Nexus 3.",
    "abilities": [
     {
@@ -2378,6 +2400,7 @@
    "name": "The Oldest Oak",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Summon a Briar Guardian with +1|+3.",
    "abilities": [
     {
@@ -2404,6 +2427,7 @@
    "name": "Deep Soil",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Gain 1 mana gem. Every 2nd round, gain 1 mana gem and heal your Nexus 1.",
    "abilities": [
     {
@@ -2458,6 +2482,7 @@
    "name": "Ring by Ring",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round End: Grant your strongest ally +2|+2.",
    "abilities": [
     {
@@ -2480,6 +2505,7 @@
    "name": "Falling Branches",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When an ally with 8 or more Power attacks, deal 3 to all enemies (once a round).",
    "abilities": [
     {
@@ -2514,6 +2540,7 @@
    "name": "Bark Like Iron",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Grant your strongest ally Barrier and Overwhelm this round.",
    "abilities": [
     {
@@ -2541,6 +2568,7 @@
    "name": "The Whole Forest",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Every 3rd round, grant all allies Double Attack this round and +2|+2.",
    "abilities": [
     {
@@ -2590,6 +2618,7 @@
    "name": "Something in the Bushes",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Summon a Bramble Kit.",
    "abilities": [
     {
@@ -2609,6 +2638,7 @@
    "name": "Berries and Bandages",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Gain 1 mana gem. Round Start: Heal your Nexus 1 for each ally.",
    "abilities": [
     {
@@ -2640,6 +2670,7 @@
    "name": "Little Teeth",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When you summon an ally, deal 1 to a random enemy.",
    "abilities": [
     {
@@ -2660,6 +2691,7 @@
    "name": "Thick Fur",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When you summon an ally, grant it +1|+2.",
    "abilities": [
     {
@@ -2682,6 +2714,7 @@
    "name": "They Told Their Friends",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Every 4th time you summon an ally, draw 1 and grant all allies +1|+1.",
    "abilities": [
     {
@@ -2729,6 +2762,7 @@
    "name": "The Forest Has Eyes",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Summon a Bramble Shrew with +4|+4.",
    "abilities": [
     {
@@ -2755,6 +2789,7 @@
    "name": "Lost Again",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Frostbite a random enemy.",
    "abilities": [
     {
@@ -2774,6 +2809,7 @@
    "name": "Foxgloves",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Gain 1 mana gem. When you announce a scheme, heal your Nexus 3.",
    "abilities": [
     {
@@ -2803,6 +2839,7 @@
    "name": "Thorns in the Dark",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When an enemy attacks, deal 2 to it and heal your Nexus 1.",
    "abilities": [
     {
@@ -2828,6 +2865,7 @@
    "name": "Will-o'-the-Wisps",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When you bluff, recall the strongest enemy.",
    "abilities": [
     {
@@ -2847,6 +2885,7 @@
    "name": "Every Path Leads Here",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When one of your schemes lands, seize the weakest enemy for good.",
    "abilities": [
     {
@@ -2866,6 +2905,7 @@
    "name": "The Forest Keeps Them",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Every 3rd round, seize the strongest enemy for good and grant it +2|+2.",
    "abilities": [
     {
@@ -2913,6 +2953,7 @@
    "name": "Endless Winter",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Frostbite the 2 strongest enemies.",
    "abilities": [
     {
@@ -2937,6 +2978,7 @@
    "name": "The Winter That Walks",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Frostbite all enemies. A Frostbitten enemy that takes damage dies.",
    "abilities": [
     {
@@ -2977,6 +3019,7 @@
    "name": "First Blood on Snow",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Summon a Rime Stalker with +2|+1.",
    "abilities": [
     {
@@ -3003,6 +3046,7 @@
    "name": "Winter Coat",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Gain 1 mana gem. Round Start: Heal all allies 2.",
    "abilities": [
     {
@@ -3032,6 +3076,7 @@
    "name": "The Scent",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When an ally attacks, grant it +2|+0 this round. If the enemy has 2 or fewer units, draw 1 (once a round).",
    "abilities": [
     {
@@ -3076,6 +3121,7 @@
    "name": "Easy Prey",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Deal 3 to the weakest enemy.",
    "abilities": [
     {
@@ -3096,6 +3142,7 @@
    "name": "Pack Hunger",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When an ally kills a unit, grant it +2|+2 and Quick Attack.",
    "abilities": [
     {
@@ -3124,6 +3171,7 @@
    "name": "Nowhere to Run",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Grant your strongest ally Double Attack and Overwhelm this round.",
    "abilities": [
     {
@@ -3151,6 +3199,7 @@
    "name": "Snow Remembers",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Summon a Rimeling.",
    "abilities": [
     {
@@ -3170,6 +3219,7 @@
    "name": "Long Nights",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Gain 1 mana gem. Round Start: Heal your Nexus 1 for each dead ally (up to 4).",
    "abilities": [
     {
@@ -3206,6 +3256,7 @@
    "name": "Cold Company",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When you summon an ally, grant it +1|+1. If you have 4 or more allies, grant it Tough.",
    "abilities": [
     {
@@ -3244,6 +3295,7 @@
    "name": "Out of the Drifts",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round End: Revive 1 and grant it +1|+0.",
    "abilities": [
     {
@@ -3270,6 +3322,7 @@
    "name": "Ice Under Their Feet",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When you frostbite an enemy, grant a random ally +1|+1.",
    "abilities": [
     {
@@ -3292,6 +3345,7 @@
    "name": "The Host Rises",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Every 4th time an ally dies, summon 2 Frostfang Wolves with +3|+3.",
    "abilities": [
     {
@@ -3340,6 +3394,7 @@
    "name": "Numb Fingers",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When your opponent plays a card, deal 1 to a random enemy (3 times a round).",
    "abilities": [
     {
@@ -3363,6 +3418,7 @@
    "name": "Hoarded Warmth",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Gain 1 mana gem. Round End: Gain 1 spell mana.",
    "abilities": [
     {
@@ -3391,6 +3447,7 @@
    "name": "Thin Ice",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When you frostbite an enemy, deal 1 to the enemy Nexus (4 times a round).",
    "abilities": [
     {
@@ -3414,6 +3471,7 @@
    "name": "Broken Promise",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When you bluff, frostbite all enemies and draw 1.",
    "abilities": [
     {
@@ -3437,6 +3495,7 @@
    "name": "As She Foretold",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When one of your schemes lands, shatter an enemy mana gem and deal 3 to all enemies.",
    "abilities": [
     {
@@ -3461,6 +3520,7 @@
    "name": "Heart of Ice",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round End: Kill the weakest enemy.",
    "abilities": [
     {
@@ -3480,6 +3540,7 @@
    "name": "The Bell Tolls",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round End: Obliterate the weakest enemy.",
    "abilities": [
     {
@@ -3498,6 +3559,7 @@
    "name": "The Bell Tolls Twice",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round End: Obliterate the strongest enemy.",
    "abilities": [
     {
@@ -3526,6 +3588,7 @@
    "name": "Barnacled Hull",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Summon an Abyssal Diver with +2|+3.",
    "abilities": [
     {
@@ -3552,6 +3615,7 @@
    "name": "Sinking Feeling",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Gain 1 mana gem. Round Start: Toss 1.",
    "abilities": [
     {
@@ -3580,6 +3644,7 @@
    "name": "Pressure",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Grant your strongest ally +2|+1. If it is round 5 or later, grant all allies +2|+2.",
    "abilities": [
     {
@@ -3599,16 +3664,14 @@
        "health": 2,
        "duration": "permanent",
        "conditions": [
-        [
-         {
-          "type": "compare",
-          "left": {
-           "round": true
-          },
-          "op": ">=",
-          "right": 5
-         }
-        ]
+        {
+         "type": "compare",
+         "left": {
+          "round": true
+         },
+         "op": ">=",
+         "right": 5
+        }
        ]
       }
      ]
@@ -3621,6 +3684,7 @@
    "name": "The Undertow",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When an ally attacks, grant it Overwhelm this round and deal 1 to all enemies.",
    "abilities": [
     {
@@ -3647,6 +3711,7 @@
    "name": "Older Than the Sea",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When you play a unit that costs 5 or more, draw 1 and heal your Nexus 3.",
    "abilities": [
     {
@@ -3681,6 +3746,7 @@
    "name": "The Trench Opens",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Every 3rd round, deal 6 to all enemies and 6 to the enemy Nexus.",
    "abilities": [
     {
@@ -3727,6 +3793,7 @@
    "name": "Fresh Bilge Rats",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Summon a Bilge Rat.",
    "abilities": [
     {
@@ -3746,6 +3813,7 @@
    "name": "Rum Ration",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Gain 1 mana gem. When an ally strikes the enemy Nexus, heal your Nexus 1.",
    "abilities": [
     {
@@ -3775,6 +3843,7 @@
    "name": "Boarding Party",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When an ally attacks, grant it +1|+1.",
    "abilities": [
     {
@@ -3797,6 +3866,7 @@
    "name": "Fog Over the Deck",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Grant all allies with 2 or less Power Elusive this round.",
    "abilities": [
     {
@@ -3819,6 +3889,7 @@
    "name": "Signed for Life",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When an ally dies, draw 1 (once a round).",
    "abilities": [
     {
@@ -3841,6 +3912,7 @@
    "name": "Abandon Nothing",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round End: If you attacked this round, revive 2.",
    "abilities": [
     {
@@ -3870,6 +3942,7 @@
    "name": "Light Fingers",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Steal the top card of the enemy deck.",
    "abilities": [
     {
@@ -3890,6 +3963,7 @@
    "name": "Paid Informants",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Gain 1 mana gem. When you announce a scheme, steal the top card of the enemy deck.",
    "abilities": [
     {
@@ -3919,6 +3993,7 @@
    "name": "Buried Treasure",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When you steal a card, grant a random ally +1|+1 and deal 1 to the enemy Nexus.",
    "abilities": [
     {
@@ -3946,6 +4021,7 @@
    "name": "False Colours",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When you bluff, steal a card from the enemy hand.",
    "abilities": [
     {
@@ -3966,6 +4042,7 @@
    "name": "Dead Men's Tales",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When one of your schemes lands, steal 2 from the enemy hand.",
    "abilities": [
     {
@@ -3986,6 +4063,7 @@
    "name": "Everything Not Nailed Down",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Every 3rd round, seize the strongest enemy for good and draw 1.",
    "abilities": [
     {
@@ -4030,6 +4108,7 @@
    "name": "One More for the Flock",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Seize the weakest enemy for good.",
    "abilities": [
     {
@@ -4048,6 +4127,7 @@
    "name": "The Hunt Begins",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Seize the strongest enemy for good.",
    "abilities": [
     {
@@ -4076,6 +4156,7 @@
    "name": "A Shape in the Fog",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Summon a Rot Hound with +2|+2.",
    "abilities": [
     {
@@ -4102,6 +4183,7 @@
    "name": "The Crook",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Gain 1 mana gem. Round Start: Heal your Nexus 2.",
    "abilities": [
     {
@@ -4131,6 +4213,7 @@
    "name": "Hunting Moon",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Grant all allies Fearsome and +1|+0.",
    "abilities": [
     {
@@ -4159,6 +4242,7 @@
    "name": "At Their Heels",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When an ally strikes the enemy Nexus, grant it +2|+0.",
    "abilities": [
     {
@@ -4181,6 +4265,7 @@
    "name": "Blood on the Heather",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When an ally kills a unit, heal your Nexus 2 and draw 1 (once a round).",
    "abilities": [
     {
@@ -4213,6 +4298,7 @@
    "name": "They Never Tire",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Rally (once a round).",
    "abilities": [
     {
@@ -4234,6 +4320,7 @@
    "name": "Lost Lambs",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Summon a Spectral Hound.",
    "abilities": [
     {
@@ -4253,6 +4340,7 @@
    "name": "Evening Count",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Gain 1 mana gem. When a unit crosses to your side, draw 1.",
    "abilities": [
     {
@@ -4281,6 +4369,7 @@
    "name": "Belled and Branded",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When a unit crosses to your side, grant it +2|+2.",
    "abilities": [
     {
@@ -4303,6 +4392,7 @@
    "name": "Safety in Numbers",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Grant all allies +1|+1.",
    "abilities": [
     {
@@ -4325,6 +4415,7 @@
    "name": "Sheep's Clothing",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When you summon an ally, deal 1 to the enemy Nexus.",
    "abilities": [
     {
@@ -4345,6 +4436,7 @@
    "name": "No Gate, No Fence",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Every 4th time you summon an ally, grant all allies +2|+2 and Rally.",
    "abilities": [
     {
@@ -4391,6 +4483,7 @@
    "name": "Counting Sheep",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Stun a random enemy.",
    "abilities": [
     {
@@ -4410,6 +4503,7 @@
    "name": "Warm Milk",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Gain 1 mana gem. When you announce a scheme, gain 2 spell mana.",
    "abilities": [
     {
@@ -4438,6 +4532,7 @@
    "name": "Something Under the Bed",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Deal 1 to all enemies. Round End: Deal 1 to the weakest enemy.",
    "abilities": [
     {
@@ -4468,6 +4563,7 @@
    "name": "You Are Not Awake",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When you bluff, stun all enemies.",
    "abilities": [
     {
@@ -4487,6 +4583,7 @@
    "name": "The Dream Comes True",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When one of your schemes lands, kill the 2 weakest enemies.",
    "abilities": [
     {
@@ -4512,6 +4609,7 @@
    "name": "Sleep Forever",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round End: Kill all enemies with 2 or less Power.",
    "abilities": [
     {
@@ -4532,6 +4630,7 @@
    "name": "Twice the Blood",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "All your units have Double Attack.",
    "abilities": [
     {
@@ -4563,6 +4662,7 @@
    "name": "The Crowd Wakes",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Rally. When an ally strikes the enemy Nexus, heal your Nexus 1.",
    "abilities": [
     {
@@ -4600,6 +4700,7 @@
    "name": "Title Bout",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Summon a Bloodsworn Duelist with +2|+3.",
    "abilities": [
     {
@@ -4626,6 +4727,7 @@
    "name": "Between Rounds",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Gain 1 mana gem. Round End: Heal all allies 2.",
    "abilities": [
     {
@@ -4655,6 +4757,7 @@
    "name": "Play to the Crowd",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When an ally kills a unit, grant it +2|+1.",
    "abilities": [
     {
@@ -4677,6 +4780,7 @@
    "name": "No Mercy",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Grant your strongest ally Overwhelm and +2|+0.",
    "abilities": [
     {
@@ -4705,6 +4809,7 @@
    "name": "Scars",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When an ally survives damage, grant it +2|+0.",
    "abilities": [
     {
@@ -4727,6 +4832,7 @@
    "name": "Nine Hundred and One",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Your strongest ally strikes the weakest enemy.",
    "abilities": [
     {
@@ -4750,6 +4856,7 @@
    "name": "Open Gates",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Summon a Pit Cur.",
    "abilities": [
     {
@@ -4769,6 +4876,7 @@
    "name": "Blood Soup",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Gain 1 mana gem. When an ally dies, heal your Nexus 2.",
    "abilities": [
     {
@@ -4798,6 +4906,7 @@
    "name": "Cheap Seats",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When an ally attacks, grant it +1|+0 and deal 1 to the enemy Nexus (3 times a round).",
    "abilities": [
     {
@@ -4828,6 +4937,7 @@
    "name": "Fight for the Scraps",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When an ally dies, grant all allies +1|+0 and draw 1 (once a round).",
    "abilities": [
     {
@@ -4862,6 +4972,7 @@
    "name": "Next!",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When an ally dies, summon a Vein-Oath Squire (once a round).",
    "abilities": [
     {
@@ -4884,6 +4995,7 @@
    "name": "Free-for-All",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Grant all allies +2|+0 and Quick Attack.",
    "abilities": [
     {
@@ -4912,6 +5024,7 @@
    "name": "Weighted Gloves",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Deal 2 to the strongest enemy.",
    "abilities": [
     {
@@ -4932,6 +5045,7 @@
    "name": "The Bookmaker's Cut",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Gain 1 mana gem. When you announce a scheme, draw 1.",
    "abilities": [
     {
@@ -4960,6 +5074,7 @@
    "name": "Sand in the Eyes",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Frostbite the weakest enemy.",
    "abilities": [
     {
@@ -4979,6 +5094,7 @@
    "name": "Take the Fall",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When you bluff, kill the weakest enemy and heal your Nexus 2.",
    "abilities": [
     {
@@ -5003,6 +5119,7 @@
    "name": "Paid in Advance",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When one of your schemes lands, deal 5 to the strongest enemy and grant all allies +2|+2.",
    "abilities": [
     {
@@ -5030,6 +5147,7 @@
    "name": "The House Always Wins",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When an enemy dies, deal 2 to the enemy Nexus and heal your Nexus 2.",
    "abilities": [
     {
@@ -5055,6 +5173,7 @@
    "name": "Double Shift",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When you play a follower, summon a copy of it.",
    "abilities": [
     {
@@ -5084,6 +5203,7 @@
    "name": "Triple Shift",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When you play a follower, summon another copy of it. Round Start: Refill 2 mana.",
    "abilities": [
     {
@@ -5132,6 +5252,7 @@
    "name": "Prototype",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Summon a Clockwork Footman with +3|+3.",
    "abilities": [
     {
@@ -5158,6 +5279,7 @@
    "name": "Boiler Room",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Gain 1 mana gem. Every 2nd round, refill 2 mana.",
    "abilities": [
     {
@@ -5207,6 +5329,7 @@
    "name": "Bigger Bolts",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Grant your strongest ally +1|+1 and your weakest ally +2|+2.",
    "abilities": [
     {
@@ -5236,6 +5359,7 @@
    "name": "Hydraulics",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When you play a unit that costs 5 or more, grant it Overwhelm and draw 1.",
    "abilities": [
     {
@@ -5271,6 +5395,7 @@
    "name": "Reinforced Plate",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Grant all allies with 5 or more Power Barrier this round.",
    "abilities": [
     {
@@ -5293,6 +5418,7 @@
    "name": "Full Steam",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Every 3rd time you summon an ally, grant all allies +2|+2 and Rally (once a round).",
    "abilities": [
     {
@@ -5358,6 +5484,7 @@
    "name": "First Off the Line",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Summon a Brass Mite.",
    "abilities": [
     {
@@ -5377,6 +5504,7 @@
    "name": "Packed Lunch",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Gain 1 mana gem. When you summon an ally, heal your Nexus 1 (3 times a round).",
    "abilities": [
     {
@@ -5409,6 +5537,7 @@
    "name": "Quality Control",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When you summon an ally, grant it +1|+1.",
    "abilities": [
     {
@@ -5431,6 +5560,7 @@
    "name": "Piecework",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Every 4th time you summon an ally, draw 1.",
    "abilities": [
     {
@@ -5471,6 +5601,7 @@
    "name": "Conveyor",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Recruit 1 costing 3 or less.",
    "abilities": [
     {
@@ -5491,6 +5622,7 @@
    "name": "Ten Thousand Units",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Grant all allies +1|+1 for every 3 allies.",
    "abilities": [
     {
@@ -5527,6 +5659,7 @@
    "name": "Loose Wiring",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Deal 1 to all enemies and the enemy Nexus.",
    "abilities": [
     {
@@ -5552,6 +5685,7 @@
    "name": "Creative Accounts",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Gain 1 mana gem. When you announce a scheme, refill 2 mana.",
    "abilities": [
     {
@@ -5580,6 +5714,7 @@
    "name": "Safety Last",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When an enemy dies, deal 2 to the enemy Nexus.",
    "abilities": [
     {
@@ -5600,6 +5735,7 @@
    "name": "Unpaid Overtime",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When an ally dies, deal 2 to a random enemy.",
    "abilities": [
     {
@@ -5620,6 +5756,7 @@
    "name": "Blame the Hero",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When one of your schemes is stopped, deal 5 to all enemies.",
    "abilities": [
     {
@@ -5640,6 +5777,7 @@
    "name": "Shut It Down",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When one of your schemes lands, shatter an enemy mana gem and kill the strongest enemy.",
    "abilities": [
     {
@@ -5663,6 +5801,7 @@
    "name": "Already Written",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "The first card you play each round costs 0.",
    "abilities": [
     {
@@ -5683,6 +5822,7 @@
    "name": "The Last Page",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "The first 3 cards you play each round cost 0. Round Start: Draw 1.",
    "abilities": [
     {
@@ -5722,6 +5862,7 @@
    "name": "Rising Sign",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Summon a Celestial Cartographer with +1|+1.",
    "abilities": [
     {
@@ -5748,6 +5889,7 @@
    "name": "Clear Skies",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Gain 2 mana gems.",
    "abilities": [
     {
@@ -5767,6 +5909,7 @@
    "name": "Heavenly Bodies",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When you play a unit that costs 5 or more, grant it +2|+2 and SpellShield.",
    "abilities": [
     {
@@ -5805,6 +5948,7 @@
    "name": "Weight of the Heavens",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Grant your strongest ally +2|+2.",
    "abilities": [
     {
@@ -5827,6 +5971,7 @@
    "name": "Orbit",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round End: If you have 5 or more cards in hand, summon a Mirror Sprite with +2|+2.",
    "abilities": [
     {
@@ -5873,6 +6018,7 @@
    "name": "Total Eclipse",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Every 3rd round, stun all enemies and Rally.",
    "abilities": [
     {
@@ -5916,6 +6062,7 @@
    "name": "First Light",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Summon a Star-Touched Acolyte.",
    "abilities": [
     {
@@ -5935,6 +6082,7 @@
    "name": "Night Classes",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Gain 1 mana gem. Round Start: Foresee 2.",
    "abilities": [
     {
@@ -5963,6 +6111,7 @@
    "name": "Constellation",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When you summon an ally, grant all allies +0|+1 and your weakest ally +1|+0.",
    "abilities": [
     {
@@ -5992,6 +6141,7 @@
    "name": "Shared Vision",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When you draw a card, grant a random ally +1|+1.",
    "abilities": [
     {
@@ -6014,6 +6164,7 @@
    "name": "All Together Now",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Grant all allies +1|+1 for every 3 allies and heal your Nexus 1.",
    "abilities": [
     {
@@ -6055,6 +6206,7 @@
    "name": "The Sky Applauds",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Every 7th time you draw a card, grant all allies +3|+3 and Rally.",
    "abilities": [
     {
@@ -6101,6 +6253,7 @@
    "name": "Marked Cards",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When you cast a spell, deal 2 to a random enemy.",
    "abilities": [
     {
@@ -6121,6 +6274,7 @@
    "name": "Ink and Incense",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Gain 1 mana gem. Round Start: Gain 1 spell mana.",
    "abilities": [
     {
@@ -6149,6 +6303,7 @@
    "name": "Told You So",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When one of your schemes lands, draw 2 and deal 4 to the enemy Nexus.",
    "abilities": [
     {
@@ -6173,6 +6328,7 @@
    "name": "Reading Backwards",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When you bluff, draw 2.",
    "abilities": [
     {
@@ -6192,6 +6348,7 @@
    "name": "Bad Omens",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Every 3rd spell, kill the weakest enemy.",
    "abilities": [
     {
@@ -6232,6 +6389,7 @@
    "name": "The Ending She Chose",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When you cast a spell, deal 1 to the enemy Nexus for each spell you cast this round.",
    "abilities": [
     {
@@ -6254,6 +6412,7 @@
    "name": "All Kneel in the End",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When an enemy dies, it rises on your side.",
    "abilities": [
     {
@@ -6271,6 +6430,7 @@
    "name": "The Throne Stands Empty",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Revive 1. Grant all allies +2|+2.",
    "abilities": [
     {
@@ -6306,6 +6466,7 @@
    "name": "Royal Decree",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Deal 2 to the weakest enemy.",
    "abilities": [
     {
@@ -6326,6 +6487,7 @@
    "name": "Cold Crown",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Gain 1 mana gem. When an enemy dies, heal your Nexus 1.",
    "abilities": [
     {
@@ -6355,6 +6517,7 @@
    "name": "Heavier Than Life",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When an enemy dies, grant all allies +1|+0.",
    "abilities": [
     {
@@ -6377,6 +6540,7 @@
    "name": "Headsman",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Every 3rd round, kill the strongest enemy.",
    "abilities": [
     {
@@ -6417,6 +6581,7 @@
    "name": "Grave Goods",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When an ally kills a unit, draw 1 (2 times a round).",
    "abilities": [
     {
@@ -6439,6 +6604,7 @@
    "name": "Death Is Not Enough",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When an enemy dies, deal 3 to the enemy Nexus.",
    "abilities": [
     {
@@ -6459,6 +6625,7 @@
    "name": "Bow Lower",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Summon a Gravelight Wisp.",
    "abilities": [
     {
@@ -6478,6 +6645,7 @@
    "name": "No Funerals",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Gain 1 mana gem. When an ally dies, heal your Nexus 1.",
    "abilities": [
     {
@@ -6507,6 +6675,7 @@
    "name": "The Dead Are Patient",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When an ally dies, grant all allies +1|+0 and deal 1 to a random enemy.",
    "abilities": [
     {
@@ -6534,6 +6703,7 @@
    "name": "Up Again",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round End: Revive 1.",
    "abilities": [
     {
@@ -6553,6 +6723,7 @@
    "name": "Crowded Halls",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When you summon an ally, grant it +1|+1 and Fearsome.",
    "abilities": [
     {
@@ -6581,6 +6752,7 @@
    "name": "The Guest List",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Every 5th time an ally dies, revive 3 and Rally.",
    "abilities": [
     {
@@ -6624,6 +6796,7 @@
    "name": "Forgetting",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Your opponent discards their top 2 cards.",
    "abilities": [
     {
@@ -6644,6 +6817,7 @@
    "name": "Old Debts",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Gain 1 mana gem. When you announce a scheme, summon a Gravelight Wisp.",
    "abilities": [
     {
@@ -6672,6 +6846,7 @@
    "name": "Second Thoughts",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Every 2nd round, your opponent discards 1.",
    "abilities": [
     {
@@ -6714,6 +6889,7 @@
    "name": "A Better Lie",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When you bluff, kill the weakest enemy.",
    "abilities": [
     {
@@ -6733,6 +6909,7 @@
    "name": "The King Keeps His Word",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When one of your schemes lands, revive 2 and draw 1.",
    "abilities": [
     {
@@ -6756,6 +6933,7 @@
    "name": "Nothing Left to Say",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When your opponent discards a card, deal 3 to the enemy Nexus.",
    "abilities": [
     {
@@ -6776,6 +6954,7 @@
    "name": "The Sky Is Burning",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Deal 1 to all enemies for every 2 rounds.",
    "abilities": [
     {
@@ -6802,6 +6981,7 @@
    "name": "Everything Burns",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Deal 1 to all enemies and 1 to the enemy Nexus for each round.",
    "abilities": [
     {
@@ -6840,6 +7020,7 @@
    "name": "The First Colossus",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Summon a Magma Hound with +3|+2.",
    "abilities": [
     {
@@ -6866,6 +7047,7 @@
    "name": "Stoke the Furnace",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Gain 1 mana gem. Every 3rd round, gain 1 mana gem.",
    "abilities": [
     {
@@ -6915,6 +7097,7 @@
    "name": "Made of Fire",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Grant your strongest ally +3|+0 and Overwhelm.",
    "abilities": [
     {
@@ -6943,6 +7126,7 @@
    "name": "Trample the Ash",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When an ally strikes the enemy Nexus, deal 2 to all enemies (once a round).",
    "abilities": [
     {
@@ -6966,6 +7150,7 @@
    "name": "Volcanic Heart",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When you play a unit that costs 5 or more, deal 3 to all enemies.",
    "abilities": [
     {
@@ -6996,6 +7181,7 @@
    "name": "The Mountain Walks",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Every 3rd round, grant all allies +4|+4.",
    "abilities": [
     {
@@ -7039,6 +7225,7 @@
    "name": "Ash Recruits",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Summon a Spark Whelp.",
    "abilities": [
     {
@@ -7058,6 +7245,7 @@
    "name": "Warm Hands",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Gain 1 mana gem. When an ally attacks, heal your Nexus 1 (3 times a round).",
    "abilities": [
     {
@@ -7090,6 +7278,7 @@
    "name": "Fight by Firelight",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When an ally attacks, grant it +1|+0.",
    "abilities": [
     {
@@ -7112,6 +7301,7 @@
    "name": "Scorched Earth",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When an ally dies, deal 1 to the enemy Nexus and 1 to a random enemy.",
    "abilities": [
     {
@@ -7137,6 +7327,7 @@
    "name": "No Retreat",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Grant all allies Impact and +1|+0.",
    "abilities": [
     {
@@ -7165,6 +7356,7 @@
    "name": "One Last Charge",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Every 4th time an ally dies, grant all allies +3|+3 this round and Rally.",
    "abilities": [
     {
@@ -7211,6 +7403,7 @@
    "name": "Hot Coins",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When you cast a spell, deal 1 to all enemies.",
    "abilities": [
     {
@@ -7231,6 +7424,7 @@
    "name": "Kindling",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Gain 1 mana gem. Round End: Gain 2 spell mana.",
    "abilities": [
     {
@@ -7259,6 +7453,7 @@
    "name": "Feed the Fire",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Every 3rd spell, draw 1 and deal 3 to the enemy Nexus.",
    "abilities": [
     {
@@ -7304,6 +7499,7 @@
    "name": "False Embers",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When you bluff, deal 3 to all enemies.",
    "abilities": [
     {
@@ -7324,6 +7520,7 @@
    "name": "As Promised",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When one of your schemes lands, deal 6 to the enemy Nexus and refill 3 mana.",
    "abilities": [
     {
@@ -7348,6 +7545,7 @@
    "name": "The Tyrant's Price",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round End: Deal 1 to the enemy Nexus for each enemy that has died (up to 8).",
    "abilities": [
     {
@@ -7375,6 +7573,7 @@
    "name": "Giantsbane",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Deal 4 to the strongest enemy.",
    "abilities": [
     {
@@ -7394,6 +7593,7 @@
    "name": "Sweeping Blade",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Deal 1 to all enemies.",
    "abilities": [
     {
@@ -7413,6 +7613,7 @@
    "name": "Spellbreaker",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When your opponent plays a spell, grant all allies +1|+1.",
    "abilities": [
     {
@@ -7440,6 +7641,7 @@
    "name": "Shield Wall",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Summon 2 Shieldwall Veterans.",
    "abilities": [
     {
@@ -7459,6 +7661,7 @@
    "name": "Relentless March",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: If it is round 4 or later, grant all allies +2|+1.",
    "abilities": [
     {
@@ -7471,16 +7674,14 @@
        "health": 1,
        "duration": "permanent",
        "conditions": [
-        [
-         {
-          "type": "compare",
-          "left": {
-           "round": true
-          },
-          "op": ">=",
-          "right": 4
-         }
-        ]
+        {
+         "type": "compare",
+         "left": {
+          "round": true
+         },
+         "op": ">=",
+         "right": 4
+        }
        ]
       }
      ]
@@ -7492,6 +7693,7 @@
    "name": "Spymaster",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When your opponent announces a scheme, draw 1 and grant all allies +1|+1.",
    "abilities": [
     {
@@ -7517,6 +7719,7 @@
    "name": "Vengeance",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When an ally dies, grant all allies +1|+0.",
    "abilities": [
     {
@@ -7538,6 +7741,7 @@
    "name": "Veteran",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Grant your strongest ally +1|+1.",
    "abilities": [
     {
@@ -7559,6 +7763,7 @@
    "name": "All or Nothing",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Rally and grant all allies +2|+0.",
    "abilities": [
     {
@@ -7584,6 +7789,7 @@
    "name": "Stand Together",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Grant all allies +2|+1 and Tough.",
    "abilities": [
     {
@@ -7612,6 +7818,7 @@
    "name": "Now I Know You",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Kill the strongest enemy.",
    "abilities": [
     {
@@ -7631,6 +7838,7 @@
    "name": "The Whole Plan",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Draw 2 and refill 3 mana.",
    "abilities": [
     {
@@ -7654,6 +7862,7 @@
    "name": "No Time Left",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Grant all allies Quick Attack this round, stun the strongest enemy and Rally.",
    "abilities": [
     {
@@ -7682,6 +7891,7 @@
    "name": "Everything I Have",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: Recruit 1 and grant your strongest ally +3|+3.",
    "abilities": [
     {
@@ -7708,6 +7918,7 @@
    "name": "Spiked Floor",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When an enemy attacks, deal 2 to it.",
    "abilities": [
     {
@@ -7727,6 +7938,7 @@
    "name": "Crowd Control",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: If the enemy has 3 or more units, deal 2 to all enemies.",
    "abilities": [
     {
@@ -7756,6 +7968,7 @@
    "name": "Falling Cage",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Every 3rd round, stun all enemies.",
    "abilities": [
     {
@@ -7795,6 +8008,7 @@
    "name": "Bad Wine",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Deal 7 to the enemy Nexus.",
    "abilities": [
     {
@@ -7814,6 +8028,7 @@
    "name": "Whispering Walls",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Your opponent discards 2.",
    "abilities": [
     {
@@ -7834,6 +8049,7 @@
    "name": "Oil and a Torch",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Every 4th round, deal 4 to all enemies and 4 to the enemy Nexus.",
    "abilities": [
     {
@@ -7879,6 +8095,7 @@
    "name": "Gatekeepers",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Summon 2 Shieldwall Recruits.",
    "abilities": [
     {
@@ -7898,6 +8115,7 @@
    "name": "Bodyguard",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Summon a Riveted Sentinel with +2|+3.",
    "abilities": [
     {
@@ -7923,6 +8141,7 @@
    "name": "Kennels",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Summon a Frostfang Wolf. Every 3rd round, summon a Frostfang Wolf.",
    "abilities": [
     {
@@ -7971,6 +8190,7 @@
    "name": "Early Shift",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Recruit 1 costing 3 or less.",
    "abilities": [
     {
@@ -7990,6 +8210,7 @@
    "name": "No Empty Posts",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Round Start: If you have 1 or fewer allies, recruit 1 costing 4 or less.",
    "abilities": [
     {
@@ -8019,6 +8240,7 @@
    "name": "Armoury",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When you summon an ally, grant it +1|+0.",
    "abilities": [
     {
@@ -8040,6 +8262,7 @@
    "name": "Dark Altar",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Gain 1 mana gem.",
    "abilities": [
     {
@@ -8058,6 +8281,7 @@
    "name": "Deep Vaults",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Game Start: Draw 2.",
    "abilities": [
     {
@@ -8076,6 +8300,7 @@
    "name": "Honest Face",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "Bluffing costs no mana. When you bluff, draw 1.",
    "abilities": [
     {
@@ -8094,6 +8319,7 @@
    "name": "Last Laugh",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When one of your schemes is stopped, deal 4 to the enemy Nexus.",
    "abilities": [
     {
@@ -8113,6 +8339,7 @@
    "name": "Trophy Shelf",
    "rarity": "legendary",
    "weight": 0,
+   "token": true,
    "text": "When an ally kills a unit, heal your Nexus 1.",
    "abilities": [
     {
@@ -8662,6 +8889,24 @@
     "motif": "flame",
     "hue": 18
    }
+  }
+ ],
+ "items": [
+  {
+   "id": "lair:item_corrupted",
+   "name": "Corrupted",
+   "rarity": "legendary",
+   "applies_to": [
+    "champion",
+    "unit"
+   ],
+   "weight": 0,
+   "token": true,
+   "archetype": "corrupted",
+   "power": 2,
+   "health": 2,
+   "cost": -2,
+   "text": "Costs 2 less and has +2|+2. Fights for you now."
   }
  ],
  "art": {

@@ -198,6 +198,8 @@ func setup(config):
 			"kw_rules": {"allies": {}, "enemies": {}}, "treasure": str(s.get("treasure", "")), "everywhere": [],
 			"persist": _persist(s.get("persist", {})), "heart_shield": max(0, int(s.get("heart_shield", 0))),
 			"lead": _lead_kinds(s.get("lead", []))})
+		if typeof(s.get("called")) == TYPE_ARRAY:   # cards that come by themselves, one each round (_call_waiting)
+			players[-1]["called"] = s["called"].duplicate()
 		Heroics.setup(players[-1], s)
 		TeamUlt.setup(players[-1], s)
 		LastStand.setup(players[-1], s)
@@ -4332,6 +4334,20 @@ func _call_recruit():
 		_log("P%d's recruit answers the call" % p)
 		draw_card(p, false, waiting[0])
 
+# Side config "called": [card ids], drawn from the deck one a round from CALL_ROUND on, in this order: the heroes a boss
+# you play as has corrupted, then the boss itself (src/adventure/lair_run.gd).
+const CALL_ROUND = 2
+func _call_waiting():
+	if round_num < CALL_ROUND:
+		return
+	for p in range(2):
+		var pl = players[p]
+		while not pl.get("called", []).is_empty():
+			var id = pl["called"].pop_front()
+			if pl["deck"].has(id):
+				draw_card(p, false, id)
+				break
+
 func _start_round():
 	round_num += 1
 	var attacker = (round_num - 1 + first_attacker) % 2
@@ -4412,6 +4428,7 @@ func _start_round():
 	for p in [attacker, 1 - attacker]:
 		SmallLands.climb(self, p)
 	_call_recruit()
+	_call_waiting()
 	if not mission.is_empty():
 		Mission.round_start(self)
 	_round_starting = true

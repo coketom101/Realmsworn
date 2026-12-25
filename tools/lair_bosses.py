@@ -67,6 +67,10 @@ def nth(text):
     return re.sub(r"\bEvery (\d)(st|nd|rd|th) spell,", r"Every \1\2 time you cast a spell,", text)
 
 
+# What a corrupted hero wears (src/adventure/lair_run.gd).
+ITEMS = [{"id": "lair:item_corrupted", "name": "Corrupted", "rarity": "legendary", "applies_to": ["champion", "unit"], "weight": 0, "token": True,
+          "archetype": "corrupted", "power": 2, "health": 2, "cost": -2, "text": "Costs 2 less and has +2|+2. Fights for you now."}]
+
 class Tool:
     def __init__(self):
         self.words = star_text.Words()
@@ -125,7 +129,7 @@ class Tool:
             self.problem(where, "no picture: " + art)
         if not abilities:
             self.problem(where, name + " does nothing")
-        self.powers[pid] = dict({"id": pid, "name": name, "rarity": "legendary", "weight": 0, "text": shown, "abilities": abilities}, **more)
+        self.powers[pid] = dict({"id": pid, "name": name, "rarity": "legendary", "weight": 0, "token": True, "text": shown, "abilities": abilities}, **more)
         self.art["powers"][pid] = art
 
     def rules(self, how, trigger):
@@ -373,7 +377,7 @@ class Tool:
             if len(ids) > 1 and not t.startswith("Round Start: Grant all allies +1|+1 for each 3"):
                 self.problem(", ".join(ids), "the same text: " + t)
         return {"schema_version": 1, "about": "Written by tools/lair_bosses.py. Never edit by hand.", "bosses": bosses, "answers": siege["answers"],
-                "last": siege["last"], "upgrades": siege["upgrades"], "powers": list(self.powers.values()), "cards": list(self.new_cards.values()), "art": self.art}
+                "last": siege["last"], "upgrades": siege["upgrades"], "powers": list(self.powers.values()), "cards": list(self.new_cards.values()), "items": ITEMS, "art": self.art}
 
 
 def main(argv):

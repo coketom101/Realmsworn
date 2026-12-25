@@ -33,7 +33,6 @@ static func battle_summary(game, me, name, node_type = "", power = "") -> Dictio
 		out["breaks"] = game.tale.total(me, "breaks")
 		out["ults"] = game.tale.total(me, "ultimates")
 		out["plans"] = game.tale.total(me, "plans")
-		out["perfects"] = game.tale.total(me, "perfects")
 		out["form"] = game.tale.last_form(me)
 		if out["ults"] > 0:
 			out["ult"] = str(mine.get("ult", {}).get("name", ""))

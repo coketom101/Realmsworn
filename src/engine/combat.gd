@@ -113,7 +113,7 @@ var field = {}   # a living battlefield: lanes that burn, freeze or flood (src/e
 var mission = {}   # a battle with a mission (src/engine/mission.gd, config "mission"); {} = none
 var monster = {}   # a wild monster that attacks both sides (src/engine/monster.gd); {} = none
 var regalia = -1   # the Regalia (Aurenne): the player holding the crown, -1 while nobody has claimed it this battle
-var _timed = {}   # the pair striking now had a well-timed tap (timing.gd); only set inside _resolve_combat
+var _timed = {}   # the pair striking now had a well-timed tap, in battles from before 25 Dec 2026 (timing.gd); only set inside _resolve_combat
 var _round_starting = false   # true while Round Start runs (a Volley then does not start a free attack)
 
 func _init(card_db, seed_value = 1):
@@ -599,7 +599,7 @@ func spell_bonus(p) -> int:
 	return n
 
 # Formidable units strike with their Health instead of their Power.
-# In a fight on living ground the lane changes it (battlefield.gd), then a well-timed tap (timing.gd).
+# In a fight on living ground the lane changes it (battlefield.gd), then a well-timed tap of an old battle (timing.gd).
 func strike_power(u):
 	var n = base_strike(u) if field.is_empty() else Battlefield.strike(base_strike(u), ground_of(u))
 	return Timing.power(self, _timed, n) if not _timed.is_empty() and _timed["uid"] == u["uid"] else n
@@ -1417,11 +1417,6 @@ func _block(p, blocks):
 	passes = 1 if rules_at_least(3) else 0
 	return true
 
-# Whether this move is the pass that starts the fight in the lanes (it may carry "timing", src/engine/timing.gd).
-func starts_fight(action) -> bool:
-	return action.get("type", "") == "pass" and phase == "combat_response" and choices.is_empty() and stack.is_empty() \
-		and int(action.get("player", -1)) == priority and (passes >= 1 or not rules_at_least(3)) and _fight_left()
-
 func _pass(p, timing = []):
 	if p != priority or phase == "mulligan":
 		return false
@@ -1488,7 +1483,6 @@ func _resolve_combat(timing = []):
 			continue
 		_antidote_pair(att, find_unit(a["blocker"]))   # Antidote (The Forgotten One) before any strike
 		if not timing.is_empty():
-			fx.append({"t": "blow", "i": pair})   # which strikes belong to which tap (timing_ui.gd shows them one by one)
 			_timed = Timing.of_pair(self, timing, pair, att)
 		var quick = has_kw(att, "quick_attack") or challenger_first(att, a)
 		var twice = has_kw(att, "double_attack")
@@ -1508,8 +1502,6 @@ func _resolve_combat(timing = []):
 			if blk != null:
 				_strike(blk, att, back)
 		_timed = {}
-		if not timing.is_empty():
-			fx.append({"t": "blow_end", "nexus": [players[0]["nexus"], players[1]["nexus"]]})   # with Overwhelm's spill and Impact
 		if not field.is_empty():
 			Battlefield.fought(self, a)
 		_check_deaths()

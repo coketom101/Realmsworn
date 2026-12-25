@@ -26,8 +26,8 @@ const MOMENT_NAMES = ["pass", "token", "clash", "buff", "debuff", "keyword", "re
 # chapter or support champion won), fanfare_soft, star (a constellation star unlocked), heal_arrive (a healer's
 # glow), defeat_drum (a run's champion falls), curse (a curse or bad omen), xp_tick (experience filling).
 const EXTRA_NAMES = ["deny", "fanfare", "fanfare_soft", "star", "heal_arrive", "defeat_drum", "curse", "xp_tick",
-	"land_0", "land_1", "land_2", "land_3", "heft_0", "heft_1", "heft_2", "heft_3", "timing_good", "timing_perfect", "boss_crack", "boss_break"]
-const PREBUILT = ["heft_0", "heft_1", "heft_2", "heft_3", "timing_good", "timing_perfect"]   # EXTRA_NAMES made at start like NAMES (see _process)
+	"land_0", "land_1", "land_2", "land_3", "heft_0", "heft_1", "heft_2", "heft_3", "boss_crack", "boss_break"]
+const PREBUILT = ["heft_0", "heft_1", "heft_2", "heft_3"]   # EXTRA_NAMES made at start like NAMES (see _process)
 # land_0..land_3 (card weight, card_weight.gd): a played unit hitting the table, from a light tap for a cheap card
 # to a deep boom with a rumble and falling grit for a 7+ mana card. heft_0..heft_3: picking a hand card up to drag
 # it, from a papery flick for a cheap card to a low stony scrape for a 7+ mana one (made in code only).
@@ -459,14 +459,6 @@ static func samples(name) -> PackedFloat32Array:
 			out = _tone(0.9, func(t): return (sin(TAU * (220.0 - 40.0 * t) * t) * 0.22 + sin(TAU * (311.13 - 55.0 * t) * t) * 0.16) * sin(PI * min(1.0, t / 0.9)) * (0.8 + 0.2 * sin(TAU * 9.0 * t)))
 		"xp_tick":    # experience filling: a tiny bright tick
 			out = _tone(0.05, func(t): return sin(TAU * 2637.0 * t) * exp(-t * 90.0) * 0.18)
-		# perfect timing (timing_ui.gd): the answer to a tap as a blow lands, heard over the blow itself
-		"timing_good":   # in time: one short bell
-			out = _tone(0.18, func(t): return sin(TAU * 1174.7 * t) * exp(-t * 24.0) * 0.2)
-		"timing_perfect":   # right on it: a bright two-note ring with a glassy edge
-			out = _tone(0.42, func(t):
-				var a = sin(TAU * 1568.0 * t) * exp(-t * 14.0) * 0.2
-				var b = sin(TAU * 2349.3 * max(0.0, t - 0.045)) * exp(-max(0.0, t - 0.045) * 10.0) * 0.17
-				return a + b + sin(TAU * 4698.6 * t) * exp(-t * 40.0) * 0.06)
 		# card weight: the heavier the card, the lower, longer and grittier its landing
 		"land_0":     # a light card: a soft tap on the table
 			out = _tone(0.14, func(t): return sin(TAU * (190.0 - 160.0 * t) * t) * exp(-t * 38.0) * 0.45 + rng.randf_range(-1, 1) * exp(-t * 110.0) * 0.2)

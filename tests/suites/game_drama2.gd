@@ -235,9 +235,8 @@ func test_the_replay_leaves_no_trace():
 	ui.free()
 	completed = true
 
-# With perfect timing on, the rings show a fight's blows one by one and the redraw after it leaves them out
-# (timing_ui.gd): it must still know who struck whom.
-func test_a_fight_shown_by_the_rings_keeps_its_drama():
+# A fight's strikes say how a unit falls, who cheers and whose the final blow was.
+func test_a_fight_knows_who_struck_whom():
 	Drama.level = "full"
 	var u = func(uid, side, health, root = ""):
 		var d = {"side": side, "slot": 0, "health": health, "max": 6, "power": 5, "card": "base:recruit", "kw": [], "status": [], "champ": root != ""}
@@ -246,24 +245,13 @@ func test_a_fight_shown_by_the_rings_keeps_its_drama():
 		return d
 	var before = {"units": {1: u.call(1, 0, 6, "base:champ_veyra"), 2: u.call(2, 1, 0), 3: u.call(3, 0, 6, "base:champ_kael")}, "nexus": [20, 0], "round": 3}
 	var after = {"units": {1: before["units"][1].duplicate(true), 3: before["units"][3].duplicate(true)}, "nexus": [20, 0], "round": 3}
-	var fell = [{"t": "strike", "src": 1, "dst": 2, "amount": 6, "hp": 0, "shown": true}]
+	var fell = [{"t": "strike", "src": 1, "dst": 2, "amount": 6, "hp": 0}]
 	var plan = Fx.plan(before, after, fell, "full")
 	var death = plan.filter(func(s): return s["anim"] == "death")
 	check(death.size() == 1 and (not death[0].get("fall", false) or death[0].get("by", "") == "blow"), "it fell to a blow, not to a curse: %s" % [death])
 	check(plan.any(func(s): return s["anim"] == "react" and s["how"] == "roar" and s["uid"] == 1), "the unit that struck it down rears up")
 	var over = after.duplicate(true)
 	over.merge({"over": true, "winner": 0}, true)
-	var last = Fx.plan(after, over, [{"t": "strike", "src": 3, "nexus": 1, "amount": 5, "shown": true}], "full").filter(func(s): return s["anim"] == "finisher")
+	var last = Fx.plan(after, over, [{"t": "strike", "src": 3, "nexus": 1, "amount": 5}], "full").filter(func(s): return s["anim"] == "finisher")
 	check(last.size() == 1 and last[0]["champ"] == "base:champ_kael", "the final blow is its striker's own: %s" % [last])
-	# the replay counts what the rings took off the Nexus
-	var ui = make_ui(3)
-	Replay.note(ui, [])
-	var foe = 1 - ui.ME
-	ui.game.phase = "main"
-	ui.game.history.append({"type": "pass", "player": 0})
-	Replay.ringed = {"was": 20, "now": 2}
-	Replay.note(ui, [{"anim": "react", "how": "cheer", "uid": 1, "at": 0.0}])
-	check(Replay.ringed.is_empty() and not Replay.best.is_empty() and Replay.best["title"] == "18 TO THE NEXUS", "%d: %s" % [foe, Replay.best])
-	Replay.best = {}
-	ui.free()
 	completed = true

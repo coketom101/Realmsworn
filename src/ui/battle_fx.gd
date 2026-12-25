@@ -199,11 +199,6 @@ static func plan(before, after, events, level):
 		return []
 	var full = level == "full"
 	var overkill = {}      # uid -> true when a strike left it OVERKILL_BY or more below 0 Health
-	for e in events:
-		if e.get("shown", false) and e.has("dst") and int(e.get("hp", 0)) <= -OVERKILL_BY:
-			overkill[e["dst"]] = true
-	var all = events       # the whole fight: who struck whom still says how a unit falls and whose the last blow was
-	events = events.filter(func(e): return not e.get("shown", false))   # blows already seen (timing_ui.gd)
 	var out = []
 	var impact = {}        # uid or "nexus0"/"nexus1" -> when it is first struck
 	# a new round: a banner across the table saying whose attack it is
@@ -232,7 +227,6 @@ static func plan(before, after, events, level):
 	var heaviest = -1      # tier of the heaviest blow of this move
 	var prev = {}
 	var landed = {}        # uid or "nexus0"/"nexus1" -> [{at, to}] for each strike, in order (strike by strike)
-	var timed = {}         # attacker -> the word for a well-timed blow, in a replay (live fights show it at its ring)
 	# damage from abilities and spells (op damage/drain, the Wyrm's bite): a bolt flies from its source to what it
 	# hurts and the hit lands when it arrives (full effects; a spell's own bolt already flies to its chosen target)
 	var zaps = []
@@ -286,9 +280,6 @@ static func plan(before, after, events, level):
 				zap_land[bitten] = rush + (zflight if full else 0.0)
 			rush += 0.07 if full else 0.0
 			continue
-		if e.get("t") == "timing":
-			timed[e["uid"]] = [("PERFECT GUARD" if e["guard"] else "PERFECT") if int(e["result"]) == 2 else ("GUARD" if e["guard"] else "GOOD"),
-				[0.45, 0.77, 1.0] if e["guard"] else [1.0, 0.81, 0.35]]
 		if e.get("t") != "strike":
 			continue
 		# a blocker strikes back at the same moment as the attacker strikes it
@@ -300,9 +291,6 @@ static func plan(before, after, events, level):
 		heaviest = max(heaviest, blow)
 		if counter:
 			out.append({"anim": "clash", "at": at + (LUNGE_IN if full else 0.0), "a": e["dst"], "b": e["src"], "blow": max(blow, int(beats["blow"].get(ei - 1, -1)))})
-		if timed.has(e["src"]):
-			out.append({"anim": "tag", "at": at + (LUNGE_IN if full else 0.0), "uid": e["src"], "text": timed[e["src"]][0], "colour": timed[e["src"]][1]})
-			timed.erase(e["src"])
 		prev = {} if counter else e
 		var key = ("nexus%d" % e["nexus"]) if e.has("nexus") else e["dst"]
 		if not impact.has(key):
@@ -466,8 +454,8 @@ static func plan(before, after, events, level):
 		out = out.filter(func(st): return not (st["anim"] == "heal" and flipped.has(st.get("uid", -1))))
 	# the bigger moments: stat and keyword pops, spell bolts, kill callouts, combos, the finishing blow (battle_juice.gd)
 	Juice.extra(before, after, events, full, out, {"after_cast": after_cast, "struck": struck, "strikes": n})
-	Deaths.mark(before, all, out, full)
-	Finishers.mark(before, after, all, out, full)
+	Deaths.mark(before, events, out, full)
+	Finishers.mark(before, after, events, out, full)
 	# keywords doing their job: Barrier bursting, Overwhelm punching through, Lifesteal draining... (keyword_moments.gd)
 	Moments.extra(before, after, events, full, out, {"gap": gap, "at": beats["at"], "lunge": LUNGE_IN, "after_cast": after_cast, "struck": struck, "start": s0})
 	# which units a buff reached, one after another, and cards in hand or deck that changed (buff_fx.gd)
@@ -515,7 +503,7 @@ static func plan(before, after, events, level):
 	out = BattlefieldView.steps(events, out, full)   # living battlefields: lanes that change, burn or crack
 	out = MissionUI.steps(events, out, full)
 	out = PlanUI.steps(events, out, full)
-	out = Reactions.steps(before, after, all, out, full)
+	out = Reactions.steps(before, after, events, out, full)
 	# a boss crossing into its next phase (its Nexus first at half, with a power waiting for it): painted cracks,
 	# a dark corona and a wall of smoke over its Nexus, once the blow that did it has landed
 	for p in range(2):

@@ -18,9 +18,6 @@ extends SceneTree
 # "heroics": Ultimates and chains on, as the game plays (heroics_nexus=, heroics_power= try the enemies' answer to them).
 # "plans": bosses announce big moves (src/adventure/plans.gd, the game's default setting); plans_nexus=<percent> tries
 # the enemies' answer to it (Plans.ANSWER); "planlog" prints a line per plan with how it ended and a line per boss battle.
-# "timing": perfect timing on (src/engine/timing.gd), your blows timed as a middling player would (35% perfect, 40%
-# good); timing=<perfect>,<good> plays another hand (timing=0,0 never taps). timing_nexus=, timing_power= try the
-# enemies' answer to it (AdventureRun.TIMING_ANSWER).
 # ascent=N plays at that Ascent level (its level curses, src/adventure/ascent.gd), with or without curses=.
 # curses=a,b takes those curses (ids or the part after "curse_", e.g. curses=early_embers,stubborn_foes; "all" = every curse
 # that fits together); duo=<champion> brings that partner (duo=next pairs each champion with the next one in id order).
@@ -58,7 +55,7 @@ extends SceneTree
 # count as stop type "echo". echo_nexus= and echo_power= try its Nexus and strength (percent of the elite's). echo_out=<file> adds the Echo of every run
 # won to a file, one per line (tools/echo_decks.py builds echo_decks.json from those: after big card changes, not after each).
 # "live" plays with everything the real game has on by default (LIVE: add a new feature there): Ultimates, Chains, Portents,
-# the Hunter, giant bosses, recruited elites, card fusion, perfect timing, day and night, wild monsters, stories, gilded cards and golden foes ("gilded"
+# the Hunter, giant bosses, recruited elites, card fusion, day and night, wild monsters, stories, gilded cards and golden foes ("gilded"
 # alone turns just those on), Deck Bonds, and one or two of the rival, the Hunter, a grudge foe (an elite that won once) and an
 # Echo as the game deals them (src/adventure/road_extras.gd). Use it for every
 # "how hard is the game now" question (tools/balance_recheck.py); leave it out to compare one feature with none.
@@ -146,20 +143,8 @@ static func _heist_plan(args) -> Dictionary:
 			return {"noise": int(p[0]), "wins": int(p[1]) if p.size() > 1 else 9, "calm": p.size() > 2}
 	return {"noise": 1, "wins": 9, "calm": true}
 
-# The taps of a simulated player for the fight about to start: seeded by the battle, so sweeps repeat exactly.
-func _taps(g, args) -> Array:
-	var odds = [35, 40]
-	for a in args:
-		if a.begins_with("timing="):
-			odds = [int(a.substr(7).get_slice(",", 0)), int(a.substr(7).get_slice(",", 1))]
-	var hand = RandomNumberGenerator.new()
-	hand.seed = hash("%d:%d" % [g.rng.state, g.history.size()])
-	return g.attacks.map(func(_a):
-		var roll = hand.randi_range(0, 99)
-		return 2 if roll < odds[0] else 1 if roll < odds[0] + odds[1] else 0)
-
 # What "live" stands for (the grudge foe is added per run, _add_grudge).
-const LIVE = ["heroics", "portents", "rival", "hunter", "stories", "gilded", "ground", "bonds", "giants", "recruit", "fuse", "timing", "laststand", "missions", "night", "monsters", "echo", "spotlight", "plans"]
+const LIVE = ["heroics", "portents", "rival", "hunter", "stories", "gilded", "ground", "bonds", "giants", "recruit", "fuse", "laststand", "missions", "night", "monsters", "echo", "spotlight", "plans"]
 
 func _initialize():
 	var args = OS.get_cmdline_user_args()
@@ -562,14 +547,6 @@ func _initialize():
 									if a.begins_with(k + "="):
 										Heroics.data()["last_stand"][k] = float(a.get_slice("=", 1))
 							run.state["combat"]["last_stand"] = run.can_last_stand()
-						for a in args:   # perfect timing (src/engine/timing.gd)
-							if a == "timing" or a.begins_with("timing="):
-								run.state["combat"]["timing"] = true
-							for k in ["nexus", "power"]:
-								if a.begins_with("timing_%s=" % k):
-									for side in AdventureRun.TIMING_ANSWER.values():
-										for row in side.values():
-											row[k] = int(a.get_slice("=", 1))
 						var cfg = run.encounter_config()
 						if args.has("variety") and typeof(run.state.get("fight")) != TYPE_DICTIONARY:
 							var who = str(run.current_node().get("enemy", {}).get("foe", cfg["enemy"].get("deck", "list")))
@@ -637,8 +614,6 @@ func _initialize():
 									did_play[g.round_num] = true
 								else:
 									foe_play[g.round_num] = true
-							if g.players[0].has("timing") and g.starts_fight(act):
-								act["timing"] = _taps(g, args)
 							if not g.apply(act):
 								break
 						if args.has("guardlog") and g.players[1].has("guard"):   # GUARD <mid|final> <breaks> <rounds> <won>: how often bosses are broken

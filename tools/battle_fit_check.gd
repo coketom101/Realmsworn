@@ -1,6 +1,6 @@
 extends SceneTree
 # Dev tool: the battle page must fit the window with every prompt and button set of the right column (0.40: on
-# the phone layout, choosing attackers put Select all, Pass instead and Clear on three rows and the page grew
+# the phone layout, choosing attackers put its small buttons on three rows and the page grew
 # 21 px taller than the screen; 46 px while picking a Challenger target).
 #   xvfb-run -a godot --path . --audio-driver Dummy -s tools/battle_fit_check.gd -- <width> <height> [touch] [phone] [sandbox] [plain] [heroics] [portent] [ground] [golden] [lands] [seeded] [champions] [giant] [monster] [laststand] [plan] [edge=<space>] [shots=<dir>]
 # With "phone" the set-up battle is shown as a normal battle (the phone board, 600 canvas); add "sandbox" to keep
@@ -98,7 +98,7 @@ func _measure(i):
 		failures += 1
 	var buttons = []
 	for b in page.find_children("*", "Button", true, false):
-		if b.text in ["Select all", "Pass instead", "Clear"] and b.is_visible_in_tree():
+		if b.text in ["Pass instead", "Clear"] and b.is_visible_in_tree():
 			buttons.append(b.text)
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("shots="):

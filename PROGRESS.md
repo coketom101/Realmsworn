@@ -6275,3 +6275,11 @@ Thomas picked these from a list of feel ideas: stronger hits for big units, fast
 - src/ui/drama/boss_fall.gd: the boss that ends a road (AdventureRun.is_final_boss) goes down in an ending of its own after your champion's last blow. Its painting rises over the darkened table, cracks three times, breaks into pieces of itself in its land's element, what is left of its army crumbles, and its name HAS FALLEN; then the usual victory. 3.7 s, a tap skips it, the boss's music plays on until it breaks. Not in replays, with reduced effects or with Battle drama off; fewer pieces on "light".
 - No new pictures or sound files (the crack and the collapse are made in code). Tests tests/suites/blow_weight.gd, boss_fall.gd; film it with tools/anim_frames.gd `boss_falls`.
 - Not yet felt on a real phone: the four strengths of vibration and the boss's.
+
+## Simpler battle controls (2026-12-25, Thomas)
+Thomas: remove perfect timing ("remove both, don't think it is needed") and "redo the health of enemies to match", no attack-all button "since I should be able to select all my units", and no challenge section "since I pull the enemy unit into battle".
+- Fights play by themselves: no rings, no taps on blows or blocks, no setting, card, quests or achievements for them. src/engine/timing.gd stays only so battles saved or recorded with taps replay the same.
+- No attack-all button in the lane and no Select all beside the ring. A swipe up on the empty table or the empty lane sends everyone, and the lane says so. Key A does it on PC.
+- The place across from a Challenger is a plain open one. Dragging the enemy onto your unit, or tapping both, is how you pick its opponent.
+- Enemy Nexus is 10 to 30% lower for a champion with all its stars (less with fewer), so runs won are back where they were with the taps: docs/balance/no_taps_2026-12-25.md.
+- Checked: tests/suites/old_taps.gd, attack_plan.gd; tools/drag_check.gd (touch in both phone layouts, mouse), battle_fit_check, tutorial_check, adventure_bot; not on a real phone.

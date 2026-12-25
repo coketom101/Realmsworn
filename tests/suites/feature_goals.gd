@@ -60,15 +60,15 @@ func test_a_run_counts_what_happened():
 	for kind in ["rival", "hunter", "recruit", "fusion", "fusion", "last_stand", "mission", "golden", "oath_kept", "trial"]:
 		RunStory.note(st, kind, {}, "")
 	for told in [
-		{"won": true, "how": "nexus", "night": true, "ground": "fire", "portent": true, "bond": true, "pic": "giant:x", "parts": 2, "breaks": 1, "ults": 1, "perfects": 6},
+		{"won": true, "how": "nexus", "night": true, "ground": "fire", "portent": true, "bond": true, "pic": "giant:x", "parts": 2, "breaks": 1, "ults": 1},
 		{"won": true, "how": "fled", "night": true, "ults": 1},
-		{"won": false, "night": true, "pic": "giant:x", "parts": 1, "perfects": 1}]:
+		{"won": false, "night": true, "pic": "giant:x", "parts": 1}]:
 		FeatureStats.add_battle(st, told)
 	var gl = _goals()
 	var s = gl.run_stats(st, 0)
 	var want = {"rivals_beaten": 1, "hunters_beaten": 1, "enemies_recruited": 1, "cards_fused": 2, "last_stands_won": 1, "missions_done": 1, "golden_foes": 1,
 		"oaths_kept": 1, "trials_won": 1, "giants_felled": 1, "giant_parts": 2, "night_wins": 1, "ground_wins": 1, "portent_wins": 1, "bond_wins": 1,
-		"guards_broken": 1, "ultimates": 2, "perfect_taps": 7, "grudges_settled": 1, "places_freed": 1, "hearts_broken": 0, "season_wins": 1}
+		"guards_broken": 1, "ultimates": 2, "grudges_settled": 1, "places_freed": 1, "hearts_broken": 0, "season_wins": 1}
 	for stat in want:
 		check(s[stat] == want[stat], "%s: %d, wanted %d" % [stat, s[stat], want[stat]])
 	var done = gl.record_run(st, 0, NOW)["quests_done"]

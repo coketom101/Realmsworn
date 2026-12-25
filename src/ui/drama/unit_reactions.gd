@@ -78,9 +78,6 @@ static func steps(before, after, events, out, full) -> Array:
 		if first == null:
 			continue
 		var killer = -1
-		for e in events:   # a blow the timing rings already showed has no lunge in this plan
-			if e.get("shown", false) and e.get("t") == "strike" and e.get("dst", -2) == first["uid"] and units.has(e["src"]):
-				killer = e["src"]
 		for s in out:
 			if s["anim"] == "lunge" and s.get("target", -2) == first["uid"] and units.has(s["uid"]):
 				killer = s["uid"]

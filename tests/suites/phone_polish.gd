@@ -1,6 +1,5 @@
 extends "res://tests/suite.gd"
 # The 3.0 features at phone size (2026-12-24): Ultimates, tips on a tap, the stronghold's list and the map's light.
-# Tap timing's own part is in perfect_timing.gd.
 const BattleScreen = preload("res://src/ui/battle_screen.gd")
 const DeckStack = preload("res://src/ui/deck_stack.gd")
 const MenuFx = preload("res://src/ui/menu_fx.gd")

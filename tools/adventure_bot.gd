@@ -251,7 +251,7 @@ func _battle() -> bool:
 			fixed["over" + key] = true
 			_check_replay()
 		return false
-	if ui.timing_rings != null or ui._ai_must_act() or ui.ai_busy or not ui.held_move.is_empty() or ui.instant_replay != null:
+	if ui._ai_must_act() or ui.ai_busy or not ui.held_move.is_empty() or ui.instant_replay != null:
 		quiet += 1
 		if quiet == 3000:
 			_problem("STUCK", "the battle has waited 3000 frames for the enemy or a moment to end: " + ui.battle_name)
@@ -279,7 +279,7 @@ func _battle() -> bool:
 	return true
 
 func _advanced(g, before):
-	if ui.game == g and g.history.size() == before and ui.timing_rings == null and ui.held_move.is_empty():
+	if ui.game == g and g.history.size() == before and ui.held_move.is_empty():
 		since += 1
 		if since == 80:
 			_problem("STUCK", "80 moves in a row changed nothing in the battle: " + str(ui.message))

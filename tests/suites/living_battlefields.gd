@@ -57,8 +57,8 @@ func test_strikes_on_each_ground():
 		check(before - g.players[1]["nexus"] == {"": 3, "fire": 5, "ice": 2, "flood": 3}[kind], "an open strike of 3 on %s ground" % kind)
 	completed = true
 
-# A well-timed tap (timing.gd) works on the blow as the lane made it, for you and while you defend.
-func test_perfect_timing_on_living_ground():
+# A well-timed tap of an old battle (timing.gd) works on the blow as the lane made it, for you and while you defend.
+func test_old_taps_on_living_ground():
 	for row in [["f..", 0, 7], ["i..", 0, 4], ["w..", 0, 5], ["f..", 1, 3], ["i..", 1, 1]]:   # ground, whose attack, damage
 		var g = _on([row[0]])
 		var who = row[1]
@@ -73,15 +73,9 @@ func test_perfect_timing_on_living_ground():
 			g.apply({"type": "block", "player": 1 - who, "blocks": {}})
 		var guard = 0
 		while g.phase == "combat_response" and guard < 4:
-			var pass_it = {"type": "pass", "player": g.priority}
-			if g.starts_fight(pass_it):
-				pass_it["timing"] = [2]
-			g.apply(pass_it)
+			g.apply({"type": "pass", "player": g.priority, "timing": [2]})
 			guard += 1
 		check(before - g.players[1 - who]["nexus"] == row[2], "a perfect tap on %s, attacker %d: %d damage, not %d" % [row[0], who, row[2], before - g.players[1 - who]["nexus"]])
-		var burns = g.fx.map(func(e): return e["t"])
-		if row[0] == "f..":
-			check(burns.find("ground_burn") > burns.find("blow_end"), "the fire comes after the blow the rings showed")
 	completed = true
 
 func test_fire_hits_both_sides_and_burns_whoever_stands():

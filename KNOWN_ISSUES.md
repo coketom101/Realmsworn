@@ -11,6 +11,7 @@
   the kept copy has lost the order of its cards (save files sort keys). Unchanged decks are fine since 3.1.
 - Upright phone with Screen edge space on Large and Ultimates on: the battle page is 30 px wider than the screen
   (`battle_fit_check.gd -- 1080 2400 touch phone heroics edge=large`; since 3.0). The default edge space fits.
+- A champion's favourite heart needs the mouse or a finger: the keyboard can't reach it (`src/ui/fav_heart.gd`, since 3.2).
 - Enemy AI (all levels) plans one round at most: it plans the round's mana, combat tricks and lethal, but no combo
   across rounds. It never reads your hidden cards (tested).
 - Balanced power setting: every road is inside its target in the bot sims since 2026-12-18 (enemy rules 17: every

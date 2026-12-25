@@ -4,6 +4,7 @@ extends RefCounted
 # entering a stop. Split out of src/ui/adventure_screens.gd (refactor, 2026-12-18); AdventureScreens loads it on first
 # use and forwards its calls here. `host` is the AdventureScreens (its vars stay there: map_token, map_centers,
 # token_walking, last_walk ...), `ui` the running main.gd; AdventureScreens' constants are read as Host.<NAME>.
+const PairRun = preload("res://src/adventure/pair_run.gd")
 const Host = preload("res://src/ui/adventure_screens.gd")
 const Grudges = preload("res://src/adventure/grudges.gd")
 const Echoes = preload("res://src/adventure/echoes.gd")
@@ -236,6 +237,8 @@ func show_map():
 	if centers.has(at):
 		var champ = str(host.run().state.get("champion", ""))
 		var token = AdventureFeel.ChampionToken.new().setup(str(host.db().art_file(champ)) if host.db().cards.has(champ) else "")
+		if PairRun.on(host.run().state):   # the second champion walks a step behind
+			token.mate_file = str(host.db().art_file(host.db().champions[PairRun.champions(host.run().state)[1]]["card"]))
 		token.moving = not UITheme.reduced_motion and ui.effects_level() != "off"
 		token.position = AdventureFeel.token_spot(centers[at], token.size, Host.NODE_SIZE, dir)
 		view.add_child(token)

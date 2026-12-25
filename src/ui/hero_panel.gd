@@ -30,6 +30,22 @@ var blend = 1.0         # and how far the change is
 var calm = ""           # the face it goes back to: worried near its end, happy when it is nearly won
 var stir = 0.0          # seconds it has been breathing (fast when worried, a slow glow when winning)
 
+# Two champions on one adventure (src/adventure/pair_run.gd): both look out of one panel, split by a slanted seam. The
+# second one is a panel of its own over the first, painting only its half, so each has its own face and moves by itself.
+var mate = null         # the second champion's panel
+var half = -1           # -1 the whole panel, 0 the left part, 1 the right part
+
+func pair_with(path: String) -> Control:
+	mate = get_script().new().setup(path, tint, lit, away)
+	mate.name = "HeroMate"
+	mate.half = 1
+	mate.wear = wear
+	mate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	half = 0
+	add_child(mate)
+	mate.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	return mate
+
 func setup(path: String, side_tint: Color, acting: bool, mirrored: bool):
 	art_file = path
 	tint = side_tint
@@ -206,7 +222,30 @@ func _room() -> Rect2:
 	if _wide():
 		room.position.x = size.x * WIDE_FROM
 		room.size.x -= room.position.x
+	if half >= 0:
+		var lean_out = _slant()   # each reaches under the seam's far end
+		var w = room.size.x * 0.5
+		room = Rect2(room.position.x + (w - lean_out if half == 1 else 0.0), room.position.y, w + lean_out, room.size.y)
 	return room
+
+# How far the seam between two champions leans to each side of its middle.
+func _slant() -> float:
+	return min(12.0, size.x * 0.05)
+
+func _seam() -> Array:
+	var mid = size.x * (0.5 + WIDE_FROM * 0.5) if _wide() else size.x * 0.5
+	var s = _slant()
+	return [Vector2(mid + s, PLATE_H), Vector2(mid - s, size.y)]
+
+# The part of the panel this champion paints.
+func _my_part(pts: PackedVector2Array) -> PackedVector2Array:
+	if half < 0:
+		return pts
+	var seam = _seam()
+	var top = Vector2(seam[0].x + _slant() * 2.0 * PLATE_H / max(1.0, size.y - PLATE_H), 0)
+	var x = 0.0 if half == 0 else size.x
+	var parts = Geometry2D.intersect_polygons(pts, PackedVector2Array([Vector2(x, 0), top, seam[1], Vector2(x, size.y)]))
+	return parts[0] if not parts.is_empty() else pts
 
 # How it breathes: [bigger by, up by], and the light that comes and goes with it.
 func _breath() -> Array:
@@ -234,7 +273,7 @@ func _paint(pts: PackedVector2Array, tex, m: String, clear: float):
 		return
 	var room = _room()
 	var wide = _wide()
-	var low = m != "" and size.y < LOW
+	var low = m != "" and size.y < LOW and half < 0
 	if low:   # the whole head, not a strip of it
 		var w = min(room.size.x, room.size.y * WIDE_FACE) if wide else room.size.x * LOW_FACE
 		room.position.x = room.end.x - w
@@ -253,7 +292,7 @@ func _paint(pts: PackedVector2Array, tex, m: String, clear: float):
 		var q = ((p - room.position) / room.size - Vector2(0.5, 0.5) - lean - Vector2(0, air[1])) / (1.0 + swell + air[0])
 		q = Vector2(q.x * room.size.x, q.y * room.size.y).rotated(-turn) / room.size + Vector2(0.5, 0.5)
 		return (src.position + src.size * Vector2(1.0 - q.x if away else q.x, q.y)) / ts, clear)
-	if wide:   # its left edge comes out of the ground
+	if wide and half != 1:   # its left edge comes out of the ground
 		var x0 = room.position.x
 		var x1 = x0 + room.size.x * (0.3 if low else 0.45)
 		var foot = Color(ground.r * DEEP, ground.g * DEEP, ground.b * DEEP, clear)
@@ -266,7 +305,8 @@ func _draw():
 	var r = Rect2(Vector2.ZERO, size)
 	if r.size.x < 8 or r.size.y < 8:
 		return
-	var pts = _outline(r, ROUND)
+	var whole = _outline(r, ROUND)
+	var pts = _my_part(whole)
 	var under = _picture(mood_was) if blend < 1.0 else null
 	var tex = _picture(mood)
 	if tex == null and mood != "":
@@ -280,12 +320,18 @@ func _draw():
 		_picture(m)
 	if tex != null and wear > 0.0:
 		_worn(_room())
-	pts.append(pts[0])
+	if mate != null:
+		return   # (the rim runs round both: the second one, on top, draws it)
+	if half == 1:
+		var seam = _seam()
+		draw_line(seam[0], seam[1], Color(0, 0, 0, 0.6), 5.0, true)
+		draw_line(seam[0], seam[1], Color(UITheme.GOLD, 0.8), 1.8, true)
+	whole.append(whole[0])
 	if lit:
-		draw_polyline(pts, Color(tint, 0.28), 8.0, true)
-		draw_polyline(pts, tint.lightened(0.35), 2.5, true)
+		draw_polyline(whole, Color(tint, 0.28), 8.0, true)
+		draw_polyline(whole, tint.lightened(0.35), 2.5, true)
 	else:
-		draw_polyline(pts, Color(tint.lerp(Color("#8a93b8"), 0.6), 0.55), 1.5, true)
+		draw_polyline(whole, Color(tint.lerp(Color("#8a93b8"), 0.6), 0.55), 1.5, true)
 
 # The marks of the fight on the painting: red light closing in from its edges, and cracks in the glass over it that
 # grow from the corners with every blow. The same hero cracks the same way.

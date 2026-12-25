@@ -3,6 +3,7 @@ extends RefCounted
 # shop and over a reward, so how you are doing never moves: your champion, the Nexus as a bar, what you carry, how far
 # along the road you are, and the deck button. What changed since the last page counts up or down on the bar.
 # (A finished run's page keeps the title bar with its number chips: AdventureScreens._layout.)
+const PairRun = preload("res://src/adventure/pair_run.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const StatIcon = preload("res://src/ui/stat_icon.gd")
 const AdventureFeel = preload("res://src/ui/adventure_feel.gd")
@@ -32,6 +33,9 @@ static func build(host, top, under, title: String) -> Control:
 	var por = AdventureFeel.RoundPortrait.new().setup_round(str(ui.db.art_file(card)) if ui.db.cards.has(card) else "",
 		ui.progression.level(champ_id) if champ_id != "" else 0, 60.0 if phone else 56.0)
 	por.name = "RunChampionPortrait"
+	if PairRun.on(s):   # two champions on one road
+		var mate = PairRun.champions(s)[1]
+		por.with_mate(str(ui.db.art_file(ui.db.champions[mate]["card"])), ui.progression.level(mate))
 	por.set_meta("zoom_card", card)
 	por.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	por.tooltip_text = "Your deck, powers and relics"

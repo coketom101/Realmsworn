@@ -77,6 +77,23 @@ static func walk_point(from: Vector2, to: Vector2, f: float) -> Vector2:
 	var hop = min(22.0, from.distance_to(to) * 0.12)
 	return from.lerp(to, f) - Vector2(0, sin(f * PI) * hop)
 
+# A champion's face in a round frame, as the token, the run bar's portrait and their second champion wear it.
+class Kit:
+	static func face_disc(on: CanvasItem, tex, c: Vector2, r: float, points := 36):
+		if tex == null:
+			on.draw_circle(c, r, Color(0.14, 0.16, 0.3))
+			return
+		var ts = tex.get_size()
+		var side_len = min(ts.x, ts.y) * 0.62
+		var src = Rect2(Vector2((ts.x - side_len) * 0.5, ts.y * 0.08), Vector2(side_len, side_len))
+		var pts = PackedVector2Array()
+		var uvs = PackedVector2Array()
+		for i in range(points):
+			var d = Vector2.from_angle(TAU * i / points)
+			pts.append(c + d * r)
+			uvs.append((src.position + src.size * (Vector2(0.5, 0.5) + d * 0.5)) / ts)
+		on.draw_colored_polygon(pts, Color.WHITE, uvs, tex)
+
 # Your champion's portrait in a gold ring, standing above a stop and bobbing gently.
 class ChampionToken extends Control:
 	const UITheme = preload("res://src/ui/ui_theme.gd")
@@ -86,6 +103,7 @@ class ChampionToken extends Control:
 	var moving = true
 	var ring = UITheme.GOLD          # the road rival's portrait wears its own colour (src/ui/rival_ui.gd)
 	var ring_bright = UITheme.GOLD_BRIGHT
+	var mate_file = ""               # the second champion of a pair (src/adventure/pair_run.gd), a step behind the first
 	var beside = 0                   # 1: it stands to the right of its stop and points left at it, -1: to the left (0: above it)
 
 	func setup(file):
@@ -111,32 +129,31 @@ class ChampionToken extends Control:
 		else:
 			draw_circle(Vector2(32, 76), 10 - lift * 0.6, Color(0, 0, 0, 0.35))
 			draw_colored_polygon(PackedVector2Array([c + Vector2(-9, r - 2), c + Vector2(9, r - 2), Vector2(32, 68 + lift * 0.5)]), ring)
+		if mate_file != "":
+			var m = Vector2(65, 37 + sin(bob - 0.9) * 2.5)
+			draw_circle(m, 20, Color(0.02, 0.03, 0.09, 0.95))
+			Kit.face_disc(self, CardWidget.card_texture(mate_file, 64, false), m, 17.0, 28)
+			draw_arc(m, 18.5, 0, TAU, 32, ring, 2.5, true)
 		for i in range(5):
 			draw_circle(c, r + 9 - i * 1.6, Color(ring, 0.05 + i * 0.03))
 		draw_circle(c, r + 3, Color(0.02, 0.03, 0.09, 0.95))
-		var tex = CardWidget.card_texture(art_file, 64, false) if art_file != "" else null
-		if tex != null:
-			var ts = tex.get_size()
-			var side_len = min(ts.x, ts.y) * 0.62
-			var src = Rect2(Vector2((ts.x - side_len) * 0.5, ts.y * 0.08), Vector2(side_len, side_len))
-			var pts = PackedVector2Array()
-			var uvs = PackedVector2Array()
-			for i in range(28):
-				var a = TAU * i / 28.0
-				var d = Vector2(cos(a), sin(a))
-				pts.append(c + d * r)
-				uvs.append((src.position + src.size * (Vector2(0.5, 0.5) + d * 0.5)) / ts)
-			draw_colored_polygon(pts, Color.WHITE, uvs, tex)
-		else:
-			draw_circle(c, r, Color(0.14, 0.16, 0.3))
+		Kit.face_disc(self, CardWidget.card_texture(art_file, 64, false) if art_file != "" else null, c, r, 28)
 		draw_arc(c, r + 1.5, 0, TAU, 40, ring_bright, 3.0, true)
 
 # PoC's corner portrait (2026-12-08): the champion's face in a gold ring with its level on a badge at the foot.
 class RoundPortrait extends Button:
 	const UITheme = preload("res://src/ui/ui_theme.gd")
 	const CardWidget = preload("res://src/ui/card_widget.gd")
+	const MATE_ROOM = 0.52   # how much wider the portrait gets for a second champion, of its height
 	var art_file = ""
 	var level = 0
+	var mate_file = ""       # the second champion of a pair, smaller and half behind the first
+	var mate_level = 0
+
+	func with_mate(file, lvl):
+		mate_file = str(file)
+		mate_level = int(lvl)
+		custom_minimum_size.x += custom_minimum_size.y * MATE_ROOM
 
 	func setup_round(file, lvl, side = 84.0) -> Button:
 		art_file = str(file)
@@ -150,38 +167,35 @@ class RoundPortrait extends Button:
 		return self
 
 	func _draw():
-		var c = size / 2.0 - Vector2(0, 4)
-		var r = min(size.x, size.y) / 2.0 - 8.0
+		var h = size.y
+		var c = Vector2((size.x - (h * MATE_ROOM if mate_file != "" else 0.0)) / 2.0, h / 2.0 - 4)
+		var r = min(size.x, h) / 2.0 - 8.0
+		var rim = UITheme.GOLD_BRIGHT if is_hovered() else UITheme.GOLD
+		if mate_file != "":
+			var m = c + Vector2(r * 1.62, r * 0.12)
+			draw_circle(m, r * 0.86 + 3, Color(0.02, 0.03, 0.09, 0.95))
+			Kit.face_disc(self, CardWidget.texture_for(self, mate_file, 128), m, r * 0.86)
+			draw_arc(m, r * 0.86 + 1.5, 0, TAU, 48, rim, 2.5, true)
+			_level(m + Vector2(r * 0.2, r * 0.86 + 4), mate_level)
 		for i in range(5):
 			draw_circle(c, r + 8 - i * 1.5, Color(0.55, 0.85, 1.0, 0.04 + i * 0.025))
 		draw_circle(c, r + 3, Color(0.02, 0.03, 0.09, 0.95))
-		var tex = CardWidget.texture_for(self, art_file, 128) if art_file != "" else null
-		if tex != null:
-			var ts = tex.get_size()
-			var side_len = min(ts.x, ts.y) * 0.62
-			var src = Rect2(Vector2((ts.x - side_len) * 0.5, ts.y * 0.08), Vector2(side_len, side_len))
-			var pts = PackedVector2Array()
-			var uvs = PackedVector2Array()
-			for i in range(36):
-				var a = TAU * i / 36.0
-				var d = Vector2(cos(a), sin(a))
-				pts.append(c + d * r)
-				uvs.append((src.position + src.size * (Vector2(0.5, 0.5) + d * 0.5)) / ts)
-			draw_colored_polygon(pts, Color.WHITE, uvs, tex)
-		else:
-			draw_circle(c, r, Color(0.14, 0.16, 0.3))
-		draw_arc(c, r + 1.5, 0, TAU, 48, UITheme.GOLD_BRIGHT if is_hovered() else UITheme.GOLD, 3.0, true)
-		if level > 0:
-			var b = c + Vector2(0, r + 2)
-			draw_circle(b, 13, Color(0.02, 0.03, 0.09))
-			draw_arc(b, 13, 0, TAU, 24, UITheme.GOLD, 2.0, true)
-			var font = UITheme.ui_font(600, 0)
-			if font == null:
-				font = get_theme_default_font()
-			var t = str(level)
-			var fs = 13
-			var w = font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-			draw_string(font, b + Vector2(-w / 2.0, fs * 0.36), t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, UITheme.GOLD_BRIGHT)
+		Kit.face_disc(self, CardWidget.texture_for(self, art_file, 128) if art_file != "" else null, c, r)
+		draw_arc(c, r + 1.5, 0, TAU, 48, rim, 3.0, true)
+		_level(c + Vector2(0, r + 2), level)
+
+	func _level(b: Vector2, lvl: int):
+		if lvl <= 0:
+			return
+		draw_circle(b, 13, Color(0.02, 0.03, 0.09))
+		draw_arc(b, 13, 0, TAU, 24, UITheme.GOLD, 2.0, true)
+		var font = UITheme.ui_font(600, 0)
+		if font == null:
+			font = get_theme_default_font()
+		var t = str(lvl)
+		var fs = 13
+		var w = font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		draw_string(font, b + Vector2(-w / 2.0, fs * 0.36), t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, UITheme.GOLD_BRIGHT)
 
 # ---------- stop preview ----------
 

@@ -236,10 +236,14 @@ func show_adventure_champions(adv_id, mode_id = "", first = ""):
 	var ladder = mode_id != "" and host.db().modes[mode_id].get("kind", "") == "ladder"   # only champions with climbs left
 	var adv = host.db().adventures[adv_id] if mode_id == "" else {"name": host.db().modes[mode_id]["name"], "champions": host._sorted(host.ui.mode_champions(mode_id) if offers or ladder else host.db().champions.keys())}
 	var double = mode_id != "" and host.db().modes[mode_id].get("kind", "") == "double"
-	# A normal adventure with "Travel as a duo" on asks for a partner after the first champion.
+	# A normal adventure with "Take two champions" on asks for a partner after the first champion.
 	if mode_id == "" and (host.duo_on or first != ""):
 		double = true
 	host.ui.message = ""
+	if double and first != "":   # the second one is chosen on the partner page, by how well the two go together
+		host.pair_ui().open(first, "", adv_id, func(who): open_setup(adv_id, mode_id, first, who),
+			show_adventure_champions.bind(adv_id, mode_id), mode_id != "")
+		return
 	var back = host.show_adventures if mode_id == "" else show_modes
 	if mode_id != "" and host.db().modes[mode_id].get("kind", "") == "hunt":   # a monster of the bounty board
 		adv["name"] = "The hunt for %s" % host.ui.Bounties.monster(host.ui.Bounties.tracking(host.ui.profile))["name"]
@@ -247,7 +251,7 @@ func show_adventure_champions(adv_id, mode_id = "", first = ""):
 	var page = host._header(adv["name"], true, back)
 	var prompt = "CHOOSE YOUR CHAMPION"
 	if double:
-		prompt = "CHOOSE YOUR FIRST CHAMPION" if first == "" else "CHOOSE A SECOND CHAMPION TO JOIN %s" % host.db().champions[first]["name"].to_upper()
+		prompt = "CHOOSE YOUR FIRST CHAMPION"
 	elif offers:
 		prompt = "THE ROAD OFFERS %d CHAMPIONS: CHOOSE ONE" % adv["champions"].size()
 	elif ladder:
@@ -281,7 +285,7 @@ func _fill_adventure_champions(flow, all, adv_id, mode_id, first, double):
 	var ids = host.shown_champions(all) if host.pick_count != null else all
 	if host.pick_count != null:
 		host._count_line(host.pick_count, ids.size(), all.size())
-	var slot_h = 184 + 22 + (34 if double and first != "" else 0)
+	var slot_h = 184 + 22
 	for champ in ids:
 		Host.LazyList.slot(flow, Vector2(132, slot_h), _adventure_champion_card.bind(champ, adv_id, mode_id, first, double))
 	if ids.is_empty():
@@ -296,10 +300,8 @@ func _adventure_champion_card(slot, champ, adv_id, mode_id, first, double):
 	slot.add_child(holder)
 	# picking a champion sets out at once (2.6 playtest; the setup page only opens when it can't); a duo asks for the partner first
 	var go = open_setup.bind(adv_id, mode_id, champ, "")
-	if double and first == "":
+	if double:
 		go = show_adventure_champions.bind(adv_id, mode_id, champ)
-	elif double:
-		go = open_setup.bind(adv_id, mode_id, first, champ)
 	# a portrait with level and stars (PoC feel part 5); the full card opens with the card view
 	var w = Host.ChampionPortrait.new().setup(c["name"], host.db().art_file(c["card"]), host.prog().level(champ), host.prog().stars(champ), why != "").with_region(str(c.get("region", "")))
 	host.prestige_portrait(w, champ)
@@ -315,19 +317,6 @@ func _adventure_champion_card(slot, champ, adv_id, mode_id, first, double):
 	var lv = host.ui._add_label(holder, lv_text, 11)
 	Host.UITheme.heading(lv, 11, Host.UITheme.GOLD_DIM if why == "" else Host.UITheme.FAINT, 2, 700)
 	lv.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	# Choosing a partner: the duo bonus this pair would get (named pairs stand out).
-	if double and first != "":
-		var duo = Host.RunExtras.duo_for(host.db(), first, champ)
-		if duo != null:
-			var named = duo.has("champions")
-			var dl = host.ui._add_label(holder, ("PAIR: " if named else "") + str(duo["name"]).to_upper(), 10)
-			Host.UITheme.heading(dl, 10, Host.UITheme.GOLD_BRIGHT if named else Host.UITheme.DIM, 1, 700)
-			dl.name = "DuoBonus"
-			dl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			dl.custom_minimum_size.x = 132
-			dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			w.tooltip_text += "\nDuo bonus - %s: %s" % [duo["name"], _duo_text(duo)]
-		w.tooltip_text += Host.TeamUI.pair_tip(host.ui, first, champ)
 
 func open_setup(adv_id, mode_id, champ, second):
 	host.adventure_setup().set_out(adv_id, mode_id, champ, second, host.chosen_curses)
@@ -377,12 +366,12 @@ func _run_options(page, adv_id, mode_id, first):
 		var best = host.prog().best_heat(mode_id if mode_id != "" else adv_id)
 		if best > 0:
 			host.ui._add_label(row, "Best heat won here: %d" % best, 12, Host.UITheme.GOLD_DIM)
-	if mode_id == "" and first == "":
+	if mode_id == "" and first == "" and host.ui.pairs_on():
 		var duo = CheckButton.new()
 		duo.name = "DuoToggle"
-		duo.text = "Travel as a duo"
+		duo.text = "Take two champions"
 		duo.button_pressed = host.duo_on
-		duo.tooltip_text = "Choose a partner champion too: its signature cards join your deck, some pairs get a special bonus, and the partner earns half the XP."
+		duo.tooltip_text = "Choose a partner champion too: both bring their whole deck, relics and star powers, and they split the XP."
 		duo.toggled.connect(func(on):
 			host.duo_on = on
 			refresh.call())

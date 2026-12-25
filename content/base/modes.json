@@ -317,7 +317,7 @@
       "name": "Twin Banners",
       "kind": "double",
       "order": 10,
-      "description": "Two champions share one deck: your second champion and its signature cards replace the most common cards of the first.",
+      "description": "A random road for two champions, with both decks, both sets of star powers and half the experience each.",
       "difficulty": 4,
       "columns": 13,
       "unlock": {

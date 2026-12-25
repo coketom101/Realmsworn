@@ -250,7 +250,7 @@ func _build_wares(parent, offer, scale, wrap):
 			var fits = host.synergy_names(item["id"]) if is_card else ""
 			var copies = host.run().card_copies(item["id"]) if is_card else 1
 			var gild = str(item.get("gilded", ""))   # its first copy comes in gold (src/adventure/gilded.gd)
-			_ware_head(col, ("GILDED" if gild != "" else "SYNERGY" if fits != "" else ("CARD" if is_card else ("SHOWPIECE" if item.get("showpiece", false) else "POWER"))) + (" x%d" % copies if copies > 1 else ""),
+			_ware_head(col, ("GILDED" if gild != "" else host.pair_fit(item["id"], "SYNERGY").to_upper() if fits != "" else ("CARD" if is_card else ("SHOWPIECE" if item.get("showpiece", false) else "POWER"))) + (" x%d" % copies if copies > 1 else ""),
 				gild != "" or fits != "" or item.get("showpiece", false))
 			var info = ui._card_info(host.arrival(item["id"], str(item.get("unit_item", "")), gild)) if is_card else host.power_info(item["id"])
 			var detail = Host.CardView.card_info(host.db(), item["id"]) if is_card else host.power_face(item["id"])

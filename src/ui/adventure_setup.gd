@@ -13,10 +13,11 @@ extends RefCounted
 # we want"): Adventure on the home menu opens this page straight away (open_home) on the champion played last. Its
 # tabs choose the champion (Champion) and the Journey leg or adventure (Adventure) in place, and set everything else
 # a run takes: relics and treasure, stars, Mark, the champion's own looks (card back, board, Nexus, pet; Looks),
-# the deck, and curses and a duo partner (Options). The paged picture choice is still one tap away.
+# the deck, and curses and a second champion (Options). The paged picture choice is still one tap away.
 const PowerDials = preload("res://src/engine/power_dials.gd")
 const Prestige = preload("res://src/progression/prestige.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
+const PairUI = preload("res://src/ui/pair_ui.gd")
 const MenuFx = preload("res://src/ui/menu_fx.gd")
 const Journeys = preload("res://src/progression/journeys.gd")
 const StatIcon = preload("res://src/ui/stat_icon.gd")
@@ -33,7 +34,6 @@ const ArtTile = preload("res://src/ui/art_tile.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const RegionIcon = preload("res://src/ui/region_icon.gd")
 const LengthChoice = preload("res://src/ui/length_choice.gd")
-const TeamUI = preload("res://src/ui/team_ui.gd")
 const RunExtras = preload("res://src/adventure/run_extras.gd")
 const Ascent = preload("res://src/adventure/ascent.gd")
 const AdventurePicker = preload("res://src/ui/adventure_picker.gd")
@@ -361,7 +361,7 @@ func _champion_column(cols, id):
 		lrow.add_child(badge)
 	lrow.add_child(menus.get_script().StarRow.for_champion(prog(), id))
 	if plan.get("second", "") != "" and db().champions.has(plan["second"]):
-		var duo = ui._add_label(v, "WITH " + str(db().champions[plan["second"]]["name"]).to_upper(), 12)
+		var duo = ui._add_label(v, "AND " + str(db().champions[plan["second"]]["name"]).to_upper(), 12)
 		UITheme.heading(duo, 12, UITheme.GOLD_BRIGHT, 1, 700)
 		duo.name = "SetupPartner"
 	menus._bonus_chips(v, id, prog().start_bonuses(id))
@@ -982,7 +982,7 @@ func set_look(champ, slot, id):
 	ui.sfx("click")
 	menus.refresh_champion(champ)
 
-# ---------- one screen: the Options tab (curses and a duo partner) ----------
+# ---------- one screen: the Options tab (curses and a second champion) ----------
 func _options_tab(body):
 	_power_section(body)
 	_testing_section(body)
@@ -1015,25 +1015,28 @@ func _options_tab(body):
 			flow.add_child(cb)
 	if plan.get("mode", "") != "":
 		return
-	var second = str(plan.get("second", ""))
-	body.add_child(UITheme.SectionTitle.new("Duo partner", str(db().champions[second]["name"]) if db().champions.has(second) else "none"))
-	var line = ui._add_label(body, "Travel as a duo: the partner's signature cards join your deck, some pairs get a special bonus, and the partner earns half the XP.", 12, UITheme.DIM)
-	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var none = UITheme.chip(ui._add_button(body, "No partner", set_partner.bind("")), second == "")
-	none.name = "SetupNoPartner"
-	none.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	var flow2 = HFlowContainer.new()
-	flow2.name = "SetupPartners"
-	flow2.add_theme_constant_override("h_separation", 12)
-	flow2.add_theme_constant_override("v_separation", 10)
-	body.add_child(flow2)
-	var aid = str(plan.get("adventure", ""))
-	var all = db().champions.keys().filter(func(x): return x != champion() and prog().why_locked(x) == "" \
-		and (not db().adventures.has(aid) or db().adventure_champions(db().adventures[aid]).has(x)))
-	all.sort_custom(func(a, b): return str(db().champions[a]["name"]) < str(db().champions[b]["name"]))
-	for champ in Favourites.first(ui.profile, all):
-		LazyList.slot(flow2, Vector2(132, 184 + 22), _partner_pick.bind(champ, second))
+	if ui.pairs_on():
+		_partner_section(body)
 
+# Options > Two champions: who goes along, and the page where a partner is chosen (src/ui/pair_ui.gd).
+func _partner_section(body):
+	var second = str(plan.get("second", ""))
+	var two = db().champions.has(second)
+	body.add_child(UITheme.SectionTitle.new("Two champions", str(db().champions[second]["name"]) if two else "travelling alone"))
+	if two:
+		PairUI.block(ui, body, champion(), second, open_partners)
+	else:
+		var line = ui._add_label(body, "Take a second champion along: both decks, relics and star powers in one run, half the XP each, no support champions and tougher enemies.", 12, UITheme.DIM)
+		line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var b = ui._add_button(body, "Change partner" if two else "Choose a partner", open_partners)
+	b.name = "SetupChoosePartner"
+	b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	b.custom_minimum_size = Vector2(220, 56 if UITheme.phone_pages else 40)
+
+func open_partners():
+	menus.pair_ui().open(champion(), str(plan.get("second", "")), str(plan.get("adventure", "")), func(who):
+		PairUI.remember(ui, champion(), who)
+		set_partner(who), show)
 # ---------- Options > Ascent (src/adventure/ascent.gd) ----------
 # The level this run takes (normal adventures only; game modes ignore the Ascent).
 func ascent_choice() -> int:
@@ -1149,26 +1152,6 @@ func _testing_section(body):
 	b.custom_minimum_size = Vector2(260, 56 if UITheme.phone_pages else 40)
 	if not on:
 		UITheme.pick(b)
-
-func _partner_pick(slot, champ, chosen):
-	var c = db().champions[champ]
-	var holder = VBoxContainer.new()
-	holder.add_theme_constant_override("separation", 2)
-	slot.add_child(holder)
-	var w = ChampionPortrait.new().setup(c["name"], db().art_file(c["card"]), prog().level(champ), prog().stars(champ), false).with_region(str(c.get("region", "")))
-	w.name = "SetupPartner_" + champ.replace(":", "_")
-	w.set_meta("zoom_card", c["card"])
-	w.favourite = Favourites.has(ui.profile, champ)
-	w.pressed.connect(set_partner.bind(champ))
-	var duo = RunExtras.duo_for(db(), champion(), champ)
-	w.tooltip_text = "Travel with %s" % c["name"] + ("\nDuo bonus - %s: %s" % [duo["name"], menus._duo_text(duo)] if duo != null else "") + TeamUI.pair_tip(ui, champion(), champ)
-	holder.add_child(w)
-	var text = "PARTNER" if champ == chosen else (str(duo["name"]).to_upper() if duo != null and duo.has("champions") else "")
-	var lv = ui._add_label(holder, text, 10)
-	UITheme.heading(lv, 10, UITheme.GOLD_BRIGHT, 1, 700)
-	lv.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	lv.custom_minimum_size.x = 132
-	lv.clip_text = true
 
 func set_partner(champ):
 	plan["second"] = "" if champ == champion() else str(champ)

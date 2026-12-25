@@ -77,7 +77,8 @@ static func pair_name(db, lead: Dictionary, partner: Dictionary, plain: String) 
 
 # ---------- what a side brings ----------
 # The "team" of a battle set-up: every champion in the deck but the lead's own kind, {} when it is the only one.
-static func config(db, lead: Dictionary, deck: Array, held := []) -> Dictionary:
+# `sworn`: the second champion of a run with two (src/adventure/pair_run.gd), who needs less charge ("pair_need").
+static func config(db, lead: Dictionary, deck: Array, held := [], sworn := "") -> Dictionary:
 	var own = db.champion_kind(str(lead.get("card", "")))
 	if own == "":
 		return {}
@@ -91,7 +92,7 @@ static func config(db, lead: Dictionary, deck: Array, held := []) -> Dictionary:
 		if move.is_empty():
 			continue
 		var style = Heroics.data()["cores"][Heroics.style_of(entry)]
-		partners[kind] = {"name": str(entry["name"]).get_slice(",", 0), "card": entry["card"], "need": int(data().get("need", 60)),
+		partners[kind] = {"name": str(entry["name"]).get_slice(",", 0), "card": entry["card"], "need": int(data().get("pair_need" if sworn != "" and entry["id"] == sworn else "need", 60)),
 			"charge": Heroics.ultimate_for(entry)["charge"], "how": style["how"], "move": move}
 	return {} if partners.is_empty() else {"lead": own, "partners": partners}
 

@@ -19,6 +19,7 @@ const RunExtras = preload("res://src/adventure/run_extras.gd")
 const Ascent = preload("res://src/adventure/ascent.gd")
 const Synergies = preload("res://src/content/synergies.gd")
 const StarSets = preload("res://src/progression/star_sets.gd")
+const PairRun = preload("res://src/adventure/pair_run.gd")   # two champions with both decks and star powers
 const CombatRules = preload("res://src/engine/combat.gd")
 const Foes = preload("res://src/adventure/foes.gd")
 const RunPacing = preload("res://src/adventure/run_pacing.gd")
@@ -123,7 +124,8 @@ func claim_comeback() -> bool:
 # `adventure_id` can also be a generated adventure Dictionary (random maps and modes); it is kept in the save.
 # `mode` names the game mode ("" for a normal adventure); `mode_opts` are the generator options for endless floors,
 # "short": true takes a normal adventure at its quick length (src/adventure/short_road.gd),
-# plus "second" (double champion: the second champion) and "picks"/"champion_copies" (draft).
+# plus "second" (double champion: the second champion) and "picks"/"champion_copies" (draft). "pair": true beside "second"
+# brings the whole second champion (src/adventure/pair_run.gd); its bonuses and relics are then joined into the two arguments.
 # Any run (a mode or a normal adventure) can take "second" (a partner champion: duo bonus, src/adventure/run_extras.gd)
 # and "curses" (curse ids picked before the run; their heat raises the rewards).
 func start(adventure_id, who, seed_value, bonuses = {}, relics = [], mode = "", mode_opts = {}):
@@ -141,7 +143,10 @@ func start(adventure_id, who, seed_value, bonuses = {}, relics = [], mode = "", 
 	var deck = StarSets.deck_list(db, champion_id, str(set["id"])) if champion_id != "" and not set.is_empty() else db.deck_list(deck_id)
 	var champ_card = db.decks[deck_id].get("champion", "")
 	var partner = str(mode_opts.get("second", ""))
-	if mode == "double" or (partner != "" and db.champions.has(partner) and partner != champion_id):
+	var sworn = bool(mode_opts.get("pair", false)) and champion_id != "" and db.champions.has(partner) and partner != champion_id
+	if sworn:
+		deck.append_array(StarSets.deck_list(db, partner, str(bonuses.get("star_set2", {}).get("id", ""))))
+	elif mode == "double" or (partner != "" and db.champions.has(partner) and partner != champion_id):
 		deck = _double_deck(deck, champion_id, partner)
 	elif mode == "draft":
 		deck = []
@@ -195,6 +200,10 @@ func start(adventure_id, who, seed_value, bonuses = {}, relics = [], mode = "", 
 		state["treasure"] = treasure
 	if champion_id != "" and not set.is_empty():
 		state["star_set"] = set.duplicate()
+	if sworn:
+		state["pair"] = true
+		if not bonuses.get("star_set2", {}).is_empty():
+			state["star_set2"] = bonuses["star_set2"].duplicate()
 	# The pet you wore when the run started (src/progression/pets.gd) and its small perk, frozen for the whole run.
 	var pet_power = str(bonuses.get("pet_power", ""))
 	if pet_power != "" and db.powers.has(pet_power) and db.powers[pet_power].get("pet", false):
@@ -234,6 +243,9 @@ func start(adventure_id, who, seed_value, bonuses = {}, relics = [], mode = "", 
 		state["second_champion"] = partner
 		state["supports"] = [partner]
 		_apply_duo()
+	if sworn:
+		PairRun.arm(self)
+		PairRun.dress(self)   # no support champion stops
 	_apply_curses(mode_opts.get("curses", []))
 	# Prestige adventure tier (1 Bronze .. 4 Diamond, up to the champion's own tier; main checks that): stronger enemies.
 	var ptier = clamp(int(mode_opts.get("prestige", 0)), 0, Prestige.MAX_TIER)
@@ -892,6 +904,7 @@ func _open_stop(node_id):
 
 # Gives fixed rewards, then opens a choice if the reward has one; otherwise finishes the node.
 func _grant(reward):
+	reward = PairRun.reward(self, reward) if reward.get("choose", "") == "champion" else reward   # (a pair takes nobody else along)
 	var gold = int(reward.get("gold", 0))
 	if gold > 0 and run_rule("gold_percent") != 0:
 		gold = max(0, int(round(gold * (1.0 + run_rule("gold_percent") / 100.0))))
@@ -1022,6 +1035,7 @@ func _next_floor():
 	opts["opening"] = false   # the opening (power, battle, support) is only for the first floor
 	state["generated"] = MapGenerator.new(db).generate(rng.next_int(0x7fffffff), opts)
 	cast_foes()
+	PairRun.dress(self)
 	Stories.place(self)
 	Giants.place(self)
 	state["xp"] += int(adventure().get("xp", {}).get("completion", 0))
@@ -1055,6 +1069,7 @@ func next_chapter():
 	w.erase("last_reward")
 	state["generated"] = adv
 	cast_foes()
+	PairRun.dress(self)
 	Stories.place(self)
 	state["floor"] = int(w["chapter"]) + 1
 	Giants.place(self)
@@ -1116,6 +1131,10 @@ func cast_foes():
 	var seed_text = "%d|%d|%s" % [int(state.get("seed", 0)), int(state.get("floor", 1)), str(state.get("adventure", ""))]
 	if foes.cast(adv, copy, seed_text) == 0:
 		return
+	keep_map(copy)
+
+# Gives the run its own changed copy of the map's stops.
+func keep_map(copy: Array):
 	if state.has("generated"):
 		var g = state["generated"].duplicate(false)
 		g["nodes"] = copy
@@ -1182,8 +1201,9 @@ func encounter_config():
 	var answer = heroics_answer()   # tougher enemies where you have an Ultimate and chains
 	var walls = keep_answer()   # and the more of your stronghold stands
 	var lit = stars_answer()   # and the more stars your champion has
+	var two = PairRun.answer(self)   # and a second champion beside it (src/adventure/pair_run.gd)
 	for k in answer:
-		answer[k] = int(round((100.0 + answer[k]) * (100.0 + walls[k]) * (100.0 + lit[k]) / 10000.0)) - 100
+		answer[k] = int(round((100.0 + answer[k]) * (100.0 + walls[k]) * (100.0 + lit[k]) * (100.0 + two[k]) / 1000000.0)) - 100
 	if not (typeof(fight) == TYPE_DICTIONARY and fight.has("enemy")):   # softer ones on living ground for a new champion
 		var ease = LivingGround.ease(self, n)
 		var dark = DayNight.harder(self, n)   # and tougher ones at night (src/adventure/day_night.gd)
@@ -1325,6 +1345,8 @@ func encounter_config():
 			"open_play": RunPacing.playable_open(self),
 			"persist": state.get("persist", {"counters": {}, "uses": {}}).duplicate(true)},
 		"enemy": enemy}
+	if PairRun.on(state):   # one of the two is always in the opening hand
+		out["player"]["open_champion"] = PairRun.champions(state).map(func(c): return str(db.champions[c]["card"]))
 	out["player"].merge(player_extra)
 	var ground = battlefield_for(n) if not is_fight else ""   # lanes that burn, freeze or flood (src/engine/battlefield.gd)
 	if ground != "":
@@ -1575,7 +1597,7 @@ func my_ultimate() -> Dictionary:
 
 # The Team Ultimates the run's deck can make: {} until a second champion has joined it.
 func my_team() -> Dictionary:
-	return TeamUlt.config(db, champion_entry(), state["deck"], state.get("ult_ups", []))
+	return TeamUlt.config(db, champion_entry(), state["deck"], state.get("ult_ups", []), str(state["second_champion"]) if PairRun.on(state) else "")
 
 # A boss stop with more stops after it is a mid-boss (the last boss ends the adventure).
 func is_midboss(n):
@@ -1719,7 +1741,7 @@ func stars_answer() -> Dictionary:
 	var share = clampf(lit / 6.0, 0.0, 1.0)
 	for k in out:
 		out[k] = int(round(row[k] * share))
-	if not state.get("star_set", {}).is_empty():
+	if not state.get("star_set", {}).is_empty() or not state.get("star_set2", {}).is_empty():
 		var spare = SPARE_SET_ANSWER["boosted" if RunPressure.boosted(self) else "balanced"]
 		out["power"] += int(round(spare["nightmare" if adventure().get("nightmare", false) else "normal"] * share))
 	return out
@@ -2796,6 +2818,11 @@ func choose_upgrade(index, version):
 	return choose_reward(index)
 
 # ---------- card removal stops ----------
+# The card of a champion the run is about: it never leaves the deck.
+func is_lead_card(id) -> bool:
+	var base = db.base_of(id)
+	return base == state["champion"] or PairRun.champions(state).any(func(c): return str(db.champions[c]["card"]) == base)
+
 # Removes cards from the deck for free (the node's "removals", default 1). The champion cannot be removed and
 # the deck keeps at least MIN_DECK cards.
 func why_cannot_purge(deck_index):
@@ -2805,7 +2832,7 @@ func why_cannot_purge(deck_index):
 		return "No removals left here."
 	if deck_index < 0 or deck_index >= state["deck"].size():
 		return "No such card."
-	if db.base_of(state["deck"][deck_index]) == state["champion"]:
+	if is_lead_card(state["deck"][deck_index]):
 		return "Your champion cannot be removed."
 	if is_treasure(state["deck"][deck_index]):
 		return "Your treasure stays with you all adventure."
@@ -2836,6 +2863,7 @@ func _rarity(kind, id):
 # target "champion" offers only items for the run's champion cards (yours and your supports'); the first offer goes on
 # your own champion whenever an item fits it (2026-12-09, Thomas: these stops nearly always offered the support's card;
 # a random card of 1 + supports champions gave the main champion 1 offer in 2-3, and none once its card was full).
+# With a pair of champions the second offer goes on the second one in the same way.
 func _roll_item_offers(count, pool_name, target = ""):
 	var weights = adventure().get("power_weights", {"common": 6, "rare": 3, "epic": 1, "legendary": 1})
 	var candidates = []
@@ -2844,9 +2872,12 @@ func _roll_item_offers(count, pool_name, target = ""):
 			candidates.append(id)
 	var out = []
 	var used_cards = []
-	var main_card = str(state.get("champion", "")) if target == "champion" else ""
+	var own_cards = [str(state.get("champion", ""))] if target == "champion" else []
+	if target == "champion" and PairRun.on(state):
+		own_cards = PairRun.champions(state).map(func(c): return str(db.champions[c]["card"]))
 	while out.size() < count and not candidates.is_empty():
-		var lean = main_card != "" and out.is_empty()
+		var main_card = own_cards[out.size()] if out.size() < own_cards.size() else ""
+		var lean = main_card != ""
 		var on_main = candidates.filter(func(id): return _main_target(id, target, main_card) >= 0) if lean else []
 		var pick = _weighted_item(on_main if not on_main.is_empty() else candidates, weights)
 		candidates.erase(pick)
@@ -3102,6 +3133,9 @@ func set_focus() -> String:
 # The synergy buckets of the run's champion (and the double-mode second champion), main bucket first.
 func run_synergies():
 	var out = [set_focus()] if set_focus() != "" else []
+	var other = str(state.get("star_set2", {}).get("focus", ""))   # what a second champion's star set plays towards
+	if db.synergies.has(other) and not out.has(other):
+		out.append(other)
 	for cid in [state.get("champion_id", ""), state.get("second_champion", "")]:
 		if cid != "" and db.champions.has(cid):
 			for sid in Synergies.of_champion(db, cid):
@@ -3435,7 +3469,10 @@ func roll_unit_item(card_id, salt = "") -> String:
 		return ""
 	var fits = []
 	# A champion can name the items its runs' units arrive with (champion field unit_items: Hinako's Devotee's Charm).
-	for i in db.champions.get(str(state.get("champion_id", "")), {}).get("unit_items", []):
+	var gifts = db.champions.get(str(state.get("champion_id", "")), {}).get("unit_items", [])
+	if gifts.is_empty() and PairRun.on(state):
+		gifts = db.champions.get(str(state["second_champion"]), {}).get("unit_items", [])
+	for i in gifts:
 		if db.items.has(i) and db.why_no_item(card_id, i) == "":
 			fits.append(i)
 	if fits.is_empty():
@@ -3614,7 +3651,7 @@ func why_cannot_remove(deck_index):
 		return "You already removed a card here."
 	if deck_index < 0 or deck_index >= state["deck"].size():
 		return "No such card."
-	if db.base_of(state["deck"][deck_index]) == state["champion"]:
+	if is_lead_card(state["deck"][deck_index]):
 		return "Your champion cannot be removed."
 	if is_treasure(state["deck"][deck_index]):
 		return "Your treasure stays with you all adventure."
@@ -3761,7 +3798,7 @@ func use_healer():
 func event_options():
 	if state["status"] != "event":
 		return []
-	return current_event().get("event", {}).get("options", [])
+	return current_event().get("event", {}).get("options", []).map(func(o): return PairRun.option(self, o))
 
 # The event on screen: {name, description, event, road} of a dealt story or road moment, else the stop's own.
 func current_event() -> Dictionary:

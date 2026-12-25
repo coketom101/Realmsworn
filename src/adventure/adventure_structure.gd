@@ -33,7 +33,7 @@ static func opening(adv):
 		if not nodes.has(b) or not COMBAT.has(nodes[b]["type"]):
 			return {}
 		var after = nodes[b].get("next", [])
-		if after.size() != 1 or not nodes.has(after[0]) or nodes[after[0]]["type"] != "champion":
+		if after.size() != 1 or not nodes.has(after[0]) or (nodes[after[0]]["type"] != "champion" and not nodes[after[0]].get("bond", false)):   # (a pair's Sworn Bond stands there: pair_run.gd)
 			return {}
 		if ally != "" and after[0] != ally:
 			return {}

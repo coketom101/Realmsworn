@@ -332,7 +332,7 @@ func _build_reward_row(parent, offer, scale, wrap):
 		var detail = Host.CardView.card_info(host.db(), id) if is_card else host.power_face(id)
 		var fits = synergy_names(id) if is_card else ""
 		if fits != "":
-			detail = "Fits your synergy: %s\n\n%s" % [fits, detail]
+			detail = "Fits %s: %s\n\n%s" % [pair_fit(id, "your synergy"), fits, detail]
 		var copies_now = host.run().card_copies(id) if is_card and host.run() != null else 1
 		var bonds = host.bond_note(id, copies_now) if is_card else ""
 		if bonds != "":
@@ -356,7 +356,7 @@ func _build_reward_row(parent, offer, scale, wrap):
 			var sideways = Host.UITheme.phone_pages and not Host.UITheme.upright
 			_item_line(holder, unit_item, card.x + (name_room if sideways else 0.0), scale)
 		if fits != "":
-			_synergy_badge(b, scale)
+			_synergy_badge(b, scale, pair_fit(id, "SYNERGY").to_upper())
 		if is_card and host.bond_tier_up(id, copies_now):
 			host._bond_badge(b, scale, (1 if gild != "" else 0) + (1 if fits != "" and card.x >= 130.0 else 0))   # one above the other
 		if gild != "":
@@ -465,12 +465,18 @@ func synergy_names(card_id) -> String:
 			names.append(Host.Synergies.name_of(host.db(), sid))
 	return ", ".join(PackedStringArray(names))
 
+# With two champions on the road (src/adventure/pair_run.gd) which of them an offered card suits: "Grask", "both", or
+# `usual` when there is only one.
+func pair_fit(card_id, usual: String) -> String:
+	var who = Host.PairRun.suits(host.db(), host.run().state, card_id) if host.run() != null else []
+	return usual if who.is_empty() else "both" if who.size() == 2 else Host.PairSynergy.short_name(host.db(), who[0])
+
 # A small gold "SYNERGY" ribbon on the lower rim of an offered card that fits the run's synergy buckets, between its
 # Power and Health (clean-up 2026-12-23: at the top it covered the subtype).
-func _synergy_badge(widget, scale = 1.0):
+func _synergy_badge(widget, scale = 1.0, words = "SYNERGY"):
 	var tag = Label.new()
 	tag.name = "SynergyBadge"
-	tag.text = "SYNERGY"
+	tag.text = words
 	tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	Host.UITheme.heading(tag, max(9, int(round(11 * scale))), Host.UITheme.GOLD_BRIGHT, 2, 800)

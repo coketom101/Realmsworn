@@ -7,6 +7,7 @@ extends "res://src/progression/progression_rewards.gd"
 const ShortRoad = preload("res://src/adventure/short_road.gd")   # the quick length of an adventure
 const Heist = preload("res://src/adventure/heist.gd")
 const Surprise = preload("res://src/progression/surprise.gd")
+const PairRun = preload("res://src/adventure/pair_run.gd")   # two champions in one run
 
 # ---------- adventure results ----------
 # Applies a finished run to the profile: XP, relics found, records. Returns {xp, levels}.
@@ -50,6 +51,10 @@ func apply_run(run_state):
 	if luck > 0:
 		result["xp"] = int(round(result["xp"] * (100 + luck) / 100.0))
 		result["surprise_bonus"] = luck
+	var halves = PairRun.split(result["xp"]) if PairRun.on(run_state) else []
+	if not halves.is_empty():   # a pair shares it: half each
+		result["shared_xp"] = result["xp"]
+		result["xp"] = halves[0]
 	if bonus > dark_pay:
 		result["curse_bonus"] = bonus - dark_pay
 	if dark_pay > 0:
@@ -151,12 +156,16 @@ func apply_run(run_state):
 		var tally = "lost" if not won else "won" if whole else "quick"   # quick wins are counted apart: the first full win still pays
 		h[tally] = int(h.get(tally, 0)) + 1
 		hist[run_state["adventure"]] = h
-		# Duo: the partner champion earns a share of the XP (economy "curses" partner_xp_percent, default 50).
+		# The second champion: the other half of a pair's XP. A lighter duo (a run from before pairs) pays its partner a share on top
+		# (economy "curses" partner_xp_percent, default 50).
 		var partner = str(run_state.get("second_champion", ""))
 		var share = int(eco.get("curses", {}).get("partner_xp_percent", 50))
 		if partner != "" and partner != champ and db.champions.has(partner) and share > 0 and result["xp"] > 0:
-			result["partner"] = {"champion": partner, "xp": result["xp"] * share / 100}
+			result["partner"] = {"champion": partner, "xp": halves[1] if not halves.is_empty() else result["xp"] * share / 100}
+			var rank = mastery(partner)
 			result["partner"]["levels"] = add_xp(partner, result["partner"]["xp"])
+			if mastery(partner) > rank:
+				result["partner"]["mastery"] = range(rank + 1, mastery(partner) + 1)
 	_record_extras(run_state, won)
 	# The Ascent (src/adventure/ascent.gd): a counted win opens the next level; a level's first clear pays its reward.
 	var climb = Ascent.note_run(db, profile, run_state, won)

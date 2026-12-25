@@ -8,6 +8,7 @@ extends RefCounted
 #  - Stories: every tale brought home, and how many different champions have been out (it pays);
 #  - Keepsakes: three small things to find in every place of the world map.
 # The world map has a tile for it (world_map.gd), a notice says when someone is back (toasts.gd).
+const PairRun = preload("res://src/adventure/pair_run.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const ArtTile = preload("res://src/ui/art_tile.gd")
@@ -47,13 +48,13 @@ func open(back = null):
 	detail_open = false
 	show("missions")
 
-# The champion of a run in progress can't be sent away.
-func busy() -> String:
+# The champions of a run in progress can't be sent away.
+func busy() -> Array:
 	var r = ui.run if ui.run != null else ui.saves.load_run(ui.PROFILE)
 	if r == null:
-		return ""
+		return []
 	var s = r.state if r is Object else r.get("state", r)
-	return str(s.get("champion_id", "")) if not ["won", "lost"].has(str(s.get("status", ""))) else ""
+	return PairRun.players(s) if not ["won", "lost"].has(str(s.get("status", ""))) else []
 
 func hub_sections() -> Array:
 	var keep = {"id": "stronghold", "title": "Stronghold", "call": func(): menus.show_stronghold(back_to), "name": "StrongholdSection",

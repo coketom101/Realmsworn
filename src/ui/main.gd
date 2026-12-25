@@ -68,6 +68,8 @@ const RunRecap = preload("res://src/progression/run_recap.gd")
 const FeatureStats = preload("res://src/progression/feature_stats.gd")
 const DeckBonds = preload("res://src/content/deck_bonds.gd")
 const StarSets = preload("res://src/progression/star_sets.gd")
+const PairRun = preload("res://src/adventure/pair_run.gd")
+const PairSynergy = preload("res://src/content/pair_synergy.gd")
 const IntroFeatures = preload("res://src/progression/intro_features.gd")
 const RunStory = preload("res://src/progression/run_story.gd")
 const Cosmetics = preload("res://src/progression/cosmetics.gd")
@@ -436,6 +438,8 @@ func _start_warmup():
 	warmup.jobs.append(func(budget):
 		var lib = preload("res://src/content/card_library.gd").shared(db)
 		return lib.warm_step(budget) and lib.warm_keywords(budget))
+	# what every champion's deck brings and asks for: the partner page rates them all at once (~600 ms the first time)
+	warmup.jobs.append(func(budget): return PairSynergy.warm_step(db, budget))
 	add_child(warmup)
 
 func _start_updater():
@@ -560,7 +564,7 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 		message = "That champion can't take this adventure."
 		menus.show_adventures()
 		return
-	var why_partner = _why_not_partner(who, second)
+	var why_partner = why_not_partner(who, second, adventure_id)
 	if why_partner != "":
 		message = why_partner
 		menus.show_adventures()
@@ -580,7 +584,7 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 			extras["short"] = true
 		if int(prestige) > 0:
 			extras["prestige"] = int(prestige)   # prestige adventure tier (src/progression/prestige.gd)
-		run.start(adventure_id, who, seed_value, pet_bonus(progression.start_bonuses(who), who), progression.equipped_relics(who), "", extras)
+		run.start(adventure_id, who, seed_value, pet_bonus(_bonuses_of(who, extras), who), _relics_of(who, extras), "", extras)
 		if pending_code.is_empty():
 			run.offer_comeback(progression.take_comeback(who))   # a free power choice after an early loss
 			_note_intro()
@@ -604,7 +608,8 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 	run.set_recruiting(recruits_on())   # beaten elites may join you (src/adventure/recruits.gd)
 	if profile.has("dark"):
 		dark_ui().at_start()   # the Encroaching Dark on this road, and the perks of the places you freed
-	Expeditions.recall(profile, str(run.state.get("champion_id", "")))   # out on an expedition: they come home to play
+	for who_plays in PairRun.players(run.state):
+		Expeditions.recall(profile, who_plays)   # out on an expedition: they come home to play
 	if bounties_on():   # fresh tracks of the monster you are after (src/progression/bounties.gd)
 		Bounties.mark(profile, run)
 	_pay_curses()
@@ -691,7 +696,7 @@ func _why_not_code(info) -> String:
 		return "Finish or abandon your current adventure first."
 	if not progression.is_unlocked(who):
 		return "%s: %s" % [db.champions[who]["name"], progression.why_locked(who)]
-	var why = _why_not_partner(who, info["second"])
+	var why = why_not_partner(who, info["second"], info["id"] if info["kind"] != "mode" else "")
 	if why != "":
 		return why
 	if info["kind"] == "mode":
@@ -751,15 +756,34 @@ func mode_champions(mode_id):
 	var unlocked = db.champions.keys().filter(func(id): return progression.is_unlocked(id))
 	return modes.champion_offers(mode_id, local_now(), unlocked)
 
-# A partner must be another unlocked champion ("" = no partner).
-func _why_not_partner(who, second):
+# A partner must be another unlocked champion that may take this adventure ("" = no partner).
+# Two champions on one adventure (src/adventure/pair_run.gd): offered once you have a second one to take.
+func pairs_on() -> bool:
+	return progression != null and feature_open("pairs")
+
+func why_not_partner(who, second, adventure_id = "") -> String:
 	if second == "":
 		return ""
 	if not db.champions.has(second) or second == who or not db.champions.has(who):
 		return "Choose two different champions."
 	if not progression.is_unlocked(second):
 		return progression.why_locked(second)
+	if db.adventures.has(adventure_id) and not db.adventure_champions(db.adventures[adventure_id]).has(second):
+		return "%s can't take this adventure." % db.champions[second]["name"]
 	return ""
+
+# Two champions travel as a whole pair (src/adventure/pair_run.gd), but a code shared before pairs starts the lighter duo it was.
+func _whole_pair() -> bool:
+	return pending_code.is_empty() or bool(pending_code.get("pair", false))
+
+# What the run's champions bring: start bonuses and relics, a pair's joined into one.
+func _bonuses_of(who, opts, fixed = {}) -> Dictionary:
+	var own = progression.start_bonuses(who, fixed)
+	return PairRun.join(own, progression.start_bonuses(opts["second"], fixed)) if opts.get("pair", false) else own
+
+func _relics_of(who, opts) -> Array:
+	var own = progression.equipped_relics(who)
+	return PairRun.relics(own, progression.equipped_relics(opts["second"])) if opts.get("pair", false) else own
 
 # Run options for AdventureRun.start: the partner and the curses the player may take.
 # `climb`: whether the run takes an Ascent level (normal adventures only, src/adventure/ascent.gd): the level a code
@@ -768,6 +792,8 @@ func _run_extras(second, curses, climb = false):
 	var out = {}
 	if second != "":
 		out["second"] = second
+		if _whole_pair():
+			out["pair"] = true
 	var parts = Ascent.split(db, curses)
 	var level = 0
 	if climb:
@@ -812,6 +838,8 @@ func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):
 	var built = modes.build(mode_id, local_now(), seed_value)
 	if kind == "double":
 		built["opts"]["second"] = second
+		if _whole_pair():
+			built["opts"]["pair"] = true
 	var extras = _run_extras("", curses)
 	if extras.has("curses"):
 		built["opts"]["curses"] = extras["curses"]
@@ -821,8 +849,8 @@ func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):
 	run.set_power_dials(power_dials())   # run-level power dial levers follow the settings
 	if db.champions.has(who):
 		# Constellation trials play at a set level and star count; "relics": false leaves the relic slots empty.
-		var relics = progression.equipped_relics(who) if db.modes[mode_id].get("relics", true) else []
-		run.start(built["adventure"], who, built["seed"], pet_bonus(progression.start_bonuses(who, modes.fixed_progress(mode_id)), who), relics, kind, built["opts"])
+		var relics = _relics_of(who, built["opts"]) if db.modes[mode_id].get("relics", true) else []
+		run.start(built["adventure"], who, built["seed"], pet_bonus(_bonuses_of(who, built["opts"], modes.fixed_progress(mode_id)), who), relics, kind, built["opts"])
 	else:
 		run.start(built["adventure"], who, built["seed"], {}, [], kind, built["opts"])
 	run.state["mode_id"] = mode_id
@@ -842,7 +870,8 @@ func start_mode(mode_id, who, seed_value = -1, second = "", curses = []):
 	run.set_recruiting(recruits_on())   # beaten elites may join you (src/adventure/recruits.gd)
 	if profile.has("dark"):
 		dark_ui().at_start()   # the Encroaching Dark on this road, and the perks of the places you freed
-	Expeditions.recall(profile, str(run.state.get("champion_id", "")))   # out on an expedition: they come home to play
+	for who_plays in PairRun.players(run.state):
+		Expeditions.recall(profile, who_plays)   # out on an expedition: they come home to play
 	if bounties_on():   # fresh tracks of the monster you are after (src/progression/bounties.gd)
 		Bounties.mark(profile, run)
 	_pay_curses()
@@ -907,9 +936,9 @@ func missing_content(state):
 	for id in state.get("powers", []) + state.get("relics", []):
 		if db.ability_source(id) == null and not out.has(id):
 			out.append(id)
-	var champ = state.get("champion_id", "")
-	if champ != "" and not db.champions.has(champ):
-		out.append(champ)
+	for champ in [state.get("champion_id", ""), state.get("second_champion", "")]:
+		if champ != "" and not db.champions.has(champ):
+			out.append(champ)
 	return out
 
 # The same for a battle's set-up (a recorded battle whose content pack was switched off or deleted since).
@@ -1115,6 +1144,10 @@ func _run_intro(cfg: Dictionary) -> Dictionary:
 	var champ = db.base_of(str(run.state.get("champion", "")))
 	var mine = {"name": str(db.cards.get(champ, {}).get("name", "You")), "cards": cfg["player"].get("cards", []),
 		"champions": [champ] if db.cards.has(champ) else [], "label": str(run.adventure().get("name", ""))}
+	if PairRun.on(run.state):   # two champions set out together, and both walk in
+		var two = PairRun.champions(run.state)
+		mine["name"] = PairSynergy.both(db, two)
+		mine["champions"].append(str(db.champions[two[1]]["card"]))
 	var foe_cards = cfg["enemy"]["cards"] if cfg["enemy"].has("cards") else db.deck_list(str(cfg["enemy"].get("deck", "")))
 	var theirs = {"name": battle_name, "cards": foe_cards, "label": str(cfg.get("description", ""))}
 	if run.current_node() != null:

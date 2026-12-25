@@ -35,8 +35,8 @@ func at_start():
 	if run == null or not ui.pending_code.is_empty():   # a shared run is the same for everyone
 		return
 	var champs = [str(run.state.get("champion_id", ""))]
-	if str(run.state.get("second", "")) != "":
-		champs.append(str(run.state["second"]))
+	if str(run.state.get("second_champion", "")) != "":
+		champs.append(str(run.state["second_champion"]))
 	var fixed = run.state.has("mode_id") and not ui.modes.fixed_progress(run.state["mode_id"]).is_empty()
 	var perks = Dark.perks_of(ui.db, ui.profile, champs) if not fixed else []
 	if not perks.is_empty():

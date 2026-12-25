@@ -58,14 +58,16 @@ static func for_run(db, const_id) -> Dictionary:
 	var c = db.constellations.get(const_id, {})
 	return {"id": const_id, "set": int(c["set"]), "focus": str(c.get("focus", ""))} if c.has("set") else {}
 
-# The battle effect a run's champion wears for its spare set: {champion card: painted element}.
+# The battle effects a run's champions wear for their spare sets: {champion card: painted element}. "star_set2" is the
+# second champion's (src/adventure/pair_run.gd).
 static func worn(db, state) -> Dictionary:
-	var set = state.get("star_set", {})
-	var c = db.constellations.get(str(set.get("id", "")), {})
-	if not c.has("set"):
-		return {}
-	var champ = str(c.get("champion", ""))
-	return {str(db.champions.get(champ, {}).get("card", "")): effect_id(champ, int(c["set"]))}
+	var out = {}
+	for key in ["star_set", "star_set2"]:
+		var c = db.constellations.get(str(state.get(key, {}).get("id", "")), {})
+		if c.has("set"):
+			var champ = str(c.get("champion", ""))
+			out[str(db.champions.get(champ, {}).get("card", ""))] = effect_id(champ, int(c["set"]))
+	return out
 
 static func effect_id(champ_id, set) -> String:
 	return "set_%s_%d" % [str(champ_id).replace(":champ_", "--"), set]

@@ -96,9 +96,14 @@ func threat() -> Dictionary:
 func win() -> Dictionary:
 	return _seen.get("win", {})
 
+# The attack that is lined up wins whatever the enemy blocks.
+func holds() -> bool:
+	return _seen.get("holds", false)
+
 # Puts what is known on the page that is there.
 func dress():
 	_ribbons()
+	ui._queue_music()   # the music knows it too (drama/battle_music.gd)
 	if _seen.get("holds", false) and not ui.preview.is_empty():
 		ui.preview["sure"] = true
 		if is_instance_valid(ui.aim):

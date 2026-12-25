@@ -4,7 +4,7 @@ extends RefCounted
 #   unit_reactions.gd  units flinch, brace, cheer and slump        finishers.gd    a champion's own final blow
 #   death_looks.gd     deaths by what killed them                  board_scars.gd  cracks and scorches that stay
 #   battle_music.gd    the music follows the fight                 reward_chest.gd hold a chest to crack it open
-#   gold_pour.gd       coins pour into your purse
+#   gold_pour.gd       coins pour into your purse               fight_layers.gd the drums and the heartbeat over the music
 # and the second set (Thomas, the same day: "Is more game feels you can add"):
 #   camera.gd          the screen leans in on great moments        living_hand.gd  playable cards rise, partners glow
 #   portraits.gd       the heroes wince, gloat and crack           weather.gd      each land's weather, on table and map

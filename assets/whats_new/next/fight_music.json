@@ -1,0 +1,9 @@
+{
+ "title": "Music that follows the fight",
+ "text": "Drums join in as the enemy falls, and play their loudest when you can win. When you are nearly beaten, the music fades to a heartbeat. You can switch it off under Sound.",
+ "shot": "fight_music",
+ "go": "settings:sound",
+ "try": "SOUND SETTINGS",
+ "tint": "#e05048",
+ "order": 30
+}

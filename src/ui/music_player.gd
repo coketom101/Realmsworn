@@ -40,6 +40,11 @@ var _duck_tween = null
 # The music dips under a big battle moment and swells back (game feel round 7: a boss's SECOND PHASE slam sat on
 # top of full-volume music). Its own bus, so the crossfade tweens on the players are left alone.
 const DUCK_BUS = "MusicDuck"
+# The tracks play on a bus of their own in front of it, where the fight mixes them (src/ui/drama/battle_music.gd); its
+# drums and heartbeat (fight_layers.gd) go straight to the first one, so they stay clear when the track sinks away.
+const TRACK_BUS = "MusicTrack"
+const FightLayers = preload("res://src/ui/drama/fight_layers.gd")
+var layers = null
 
 func _ready():
 	enabled = DisplayServer.get_name() != "headless"
@@ -50,13 +55,17 @@ func _ready():
 		add_child(p)
 		p.finished.connect(_on_player_finished.bind(i))
 		_players.append(p)
+	layers = FightLayers.new()
+	add_child(layers)
+	layers.setup(self)
 	if enabled:
-		if AudioServer.get_bus_index(DUCK_BUS) < 0:
-			AudioServer.add_bus()
-			AudioServer.set_bus_name(AudioServer.bus_count - 1, DUCK_BUS)
-			AudioServer.set_bus_send(AudioServer.bus_count - 1, "Master")
+		for b in [[DUCK_BUS, "Master"], [TRACK_BUS, DUCK_BUS]]:   # (a bus can only send to one before it)
+			if AudioServer.get_bus_index(b[0]) < 0:
+				AudioServer.add_bus()
+				AudioServer.set_bus_name(AudioServer.bus_count - 1, b[0])
+				AudioServer.set_bus_send(AudioServer.bus_count - 1, b[1])
 		for p in _players:
-			p.bus = DUCK_BUS
+			p.bus = TRACK_BUS
 
 # Dips the music by `depth` dB in `down` seconds, holds it `hold` seconds and brings it back over `up`.
 func duck(depth = -14.0, down = 0.08, hold = 0.5, up = 1.6):
@@ -109,7 +118,6 @@ func set_shade(on: bool):
 	if not on:
 		_shade_tween.chain().tween_callback(func(): _switch_shade(bus, false))
 
-# The bus carries the battle's own effects too (src/ui/drama/battle_music.gd), so ours are found by what they are.
 func _switch_shade(bus, on: bool):
 	for i in range(AudioServer.get_bus_effect_count(bus)):
 		if _shade_fx.has(AudioServer.get_bus_effect(bus, i)):
@@ -193,7 +201,16 @@ func _play(track_id, fade, from = -1.0):
 	_fade(_active, _target_db(track_id), fade, false)
 	if looping:
 		_loop_to = library.loop_to(track_id)
-		_loop_at = max(_loop_to + 2.0, library.loop_end(track_id, s.get_length()) - LOOP_FADE)
+		_loop_at = on_the_bar(track_id, _loop_to, max(_loop_to + 2.0, library.loop_end(track_id, s.get_length()) - LOOP_FADE))
+
+# Where a track turns round, moved back to a whole number of bars after its loop point (its beat: fight_layers.gd), so
+# the beat runs on through the crossfade.
+static func on_the_bar(track_id, to: float, at: float) -> float:
+	var row = FightLayers.row_of(str(track_id))
+	if row.is_empty():
+		return at
+	var bar = 60.0 / float(row["bpm"]) * int(row["bar"])
+	return to + floorf((at - to) / bar) * bar if at - to > bar * 4.0 else at
 
 func _kill_tween(i):
 	if _tweens[i] != null and _tweens[i].is_valid():
@@ -222,7 +239,8 @@ func _process(_delta):
 func loop_now():
 	loops_made += 1
 	if _can_play():
-		_play(current_track, LOOP_FADE, _loop_to)
+		var over = clampf(_players[_active].get_playback_position() - _loop_at, 0.0, 0.5) if _loop_at >= 0.0 else 0.0
+		_play(current_track, LOOP_FADE, _loop_to + over)   # (what this frame came late by, or the beat would slip)
 
 func _on_player_finished(i):
 	if i != _active:

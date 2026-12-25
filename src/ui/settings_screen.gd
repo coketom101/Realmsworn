@@ -754,6 +754,7 @@ func _sound(v):
 	_slider(v, "master_volume", "Master volume", "summon")
 	_slider(v, "sfx_volume", "Effects volume", "summon")
 	_slider(v, "music_volume", "Music volume")
+	_toggle(v, "fight_music", "Music follows the fight", "Drums join the battle music as you get closer to winning, and it drops to a heartbeat when you are nearly beaten. Off plays every track as it is.")
 	_hint(v, "The master volume turns everything up or down together. You can also mute from the battle screen's sound button.")
 	_choices(v, "Sound effects", "sound_style", SettingsModel.CHOICES["sound_style"])
 	_hint(v, "New: recorded-quality sound effects for cards, keywords, regions and champions. Classic: the game's earlier sounds.")

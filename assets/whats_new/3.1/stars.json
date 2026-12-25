@@ -1,0 +1,9 @@
+{
+ "title": "Stars that let you choose",
+ "text": "Every star power of every champion is stronger, and 75 of them now let you choose what happens. The bonus stars are bigger too.",
+ "shot": "star_choice",
+ "go": "champion:showroom",
+ "try": "SEE YOUR STARS",
+ "tint": "#f2c14e",
+ "order": 10
+}

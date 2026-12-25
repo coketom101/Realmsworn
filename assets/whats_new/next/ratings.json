@@ -1,0 +1,9 @@
+{
+ "title": "How strong is each champion?",
+ "text": "Every champion has a letter and ratings for overall power, star powers and how hard it is to play, measured in thousands of played adventures. The 30 weakest got stronger stars.",
+ "shot": "ratings",
+ "go": "ratings",
+ "try": "SEE THE STRONGEST",
+ "tint": "#c98bff",
+ "order": 60
+}

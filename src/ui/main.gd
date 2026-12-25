@@ -450,7 +450,7 @@ func _start_updater():
 	# keep the saved picture thumbnails within their disk budget (CardWidget.trim_thumbs), away from the main thread
 	var thumb_mb = CardWidget.PHONE_THUMB_MB if TouchInput.is_phone() else CardWidget.PC_THUMB_MB
 	WorkerThreadPool.add_task(func(): CardWidget.trim_thumbs(thumb_mb))
-	var started = false
+	var started = not Tours.updated(before, VERSION).is_empty()   # what's new since then: the home screen shows it (whats_new.gd)
 	if _auto_music_download(MusicPack.status(), MusicPack.auto_update(), before, VERSION) and start_music_download():
 		started = true
 	# PC card art: pictures already there (an older version's zip, or an update that brought new ones) are brought
@@ -458,7 +458,7 @@ func _start_updater():
 	if PcArt.split() and PcArt.status() in ["unchecked", "outdated"] and start_art_download():
 		started = true
 	if started and screen == "menu":
-		show_menu()   # the notice column shows the download's progress
+		show_menu()   # the notice column shows the download's progress, the What's new tour opens
 
 # PC (2026-12-08): the music and sounds pack is fetched without asking when an update made the installed one
 # outdated, or when the player comes from an older version, which had all the audio inside (the first version with
@@ -1471,6 +1471,15 @@ func feature_cards():
 	if _feature_cards == null:
 		_feature_cards = load("res://src/ui/feature_cards.gd").new(self)
 	return _feature_cards
+
+# The picture tour after an update (src/ui/whats_new.gd).
+const Tours = preload("res://src/update/tours.gd")
+var whats_new_live = null
+var _whats_new = null
+func whats_new():
+	if _whats_new == null:
+		_whats_new = load("res://src/ui/whats_new.gd").new(self)
+	return _whats_new
 
 func feature_look(page):
 	if profile != null and (owns_window() if feature_cards_live == null else bool(feature_cards_live)) and bool(SettingsModel.value(profile.get("settings", {}), "feature_cards")):

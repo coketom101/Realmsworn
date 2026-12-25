@@ -260,6 +260,11 @@ func update_box(parent, in_settings):
 		else:
 			host.ui._add_button(row, "Check now", u.check.bind(true)).name = "UpdateCheck"
 		_releases_button(row)
+		var toured = host.ui.Tours.versions(host.ui.VERSION)
+		if in_settings and not toured.is_empty():
+			var b = host.ui._add_button(v, "What's new in %s" % toured[0], func(): host.ui.whats_new().read(toured[0]))
+			b.name = "UpdateWhatsNew"
+			b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 
 func _build_name(kind) -> String:
 	match kind:

@@ -1691,6 +1691,8 @@ func screenshot_setup(scenario):
 			intro_shot(scenario)   # the newer features one at a time (src/ui/feature_cards.gd, feature_guide.gd)
 		"keep", "keep_new", "keep_built", "keep_grand", "keep_story":
 			keep_shot(scenario)   # your stronghold (src/ui/stronghold_screen.gd)
+		"whats_new", "whats_new_last", "whats_new_long", "whats_new_notice", "whats_new_guide":
+			whats_new_shot(scenario)   # the picture tour after an update (src/ui/whats_new.gd)
 		"champion_deck", "champion_looks", "champion_marks":
 			ui.progression.add_xp("base:champ_veyra", 2500)
 			ui.menus.champion_tab = scenario.trim_prefix("champion_")
@@ -1703,6 +1705,11 @@ func screenshot_setup(scenario):
 		"champion_ratings":   # the Overview from its top: the three ratings and what they were measured from
 			ui.menus.champion_tab = "gameplan"
 			ui.menus.show_champions("base:champ_veyra")
+		"roster_ratings_all":   # the same with every champion unlocked (the What's new picture)
+			ui.profile["sandbox"] = true
+			ui.profile["settings"]["all_stars"] = true
+			ui.menus.champion_sort = "power"
+			ui.menus.show_roster()
 		"roster_ratings":   # the champion list, the strongest first
 			ui.menus.champion_sort = "power"
 			ui.menus.filters_open = true
@@ -2740,6 +2747,33 @@ func intro_shot(scenario):
 		_:
 			ui.start_adventure("base:adv_undercity", "base:champ_veyra", 4)
 			ui.feature_cards().open({"feature_card": "day_night", "feature_card_battle": "heroics", "feature_card_camp": "ground", "feature_card_monster": "monsters"}[scenario])
+
+# The tour after an update: its first and last page over the home screen, the notice for the pages left, and the Guide's
+# list. The pages of the version to come when there are any, else the last version's.
+func whats_new_shot(scenario):
+	var Tours = Main.Tours
+	ui.saves.delete_run(ui.PROFILE)
+	var next = Tours.tour(Tours.NEXT)["pages"]
+	var pages = next if not next.is_empty() else Tours.tour(Tours.versions(ui.VERSION)[0])["pages"]
+	if scenario == "whats_new_guide":
+		ui.profile["unlock_ladder"] = "old"
+		ui.menus.show_field_guide()
+		return
+	if scenario == "whats_new_notice":
+		var kept = Main.Updater.state_path
+		Main.Updater.state_path = "user://shot_update_state.json"
+		Tours.keep({"from": "0.1", "page": 1, "later": true})
+		ui.profile["tutorial_prompted"] = true
+		ui.whats_new_live = true
+		ui.menus.show_menu()
+		ui.whats_new_live = null
+		Main.Updater.state_path = kept
+		return
+	if scenario == "whats_new_long":   # the longest words tools/whats_new.py lets a page have
+		pages = pages.duplicate(true)
+		pages[0].merge({"title": "Remember champions measured wonders", "try": "SEE THE STRONGEST ONES !!", "text": "Every champion now carries letters and ratings wherever champions are measured, whatever happens elsewhere. Sometimes sentences become somewhat longer than anybody wanted, and everything must still fit in here."}, true)
+	ui.menus.show_menu()
+	ui.whats_new().open(pages, pages.size() - 1 if scenario == "whats_new_last" else 0, "WHAT'S NEW IN THIS VERSION", true)
 
 # Champions who talk (src/ui/battle_talk.gd): banter_allies and banter_foes (two who know each other meet on the table),
 # banter_boss (the boss opens, your champion answers), banter_taunt (your champion has just fallen).

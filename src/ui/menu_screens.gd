@@ -425,6 +425,7 @@ func show_menu():
 		_update_offer(page)
 	elif pack_offer_kind() != "":
 		_pack_offer(page, pack_offer_kind())
+	ui.whats_new().on_home(page)
 	var corner = page.get_node_or_null("CornerOffers")
 	if corner != null:
 		corner.offset_right = -(0 if upright else (side if phone else side - 12))

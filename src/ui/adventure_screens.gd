@@ -1889,6 +1889,8 @@ func result_lines(result, state, won) -> Array:
 			if int(mode.get("rank", 0)) > 0:
 				sline += ", #%d on your high-score table%s" % [int(mode["rank"]), "!" if int(mode["rank"]) == 1 else ""]
 			out.append(["SCORE", sline, UITheme.GOLD_BRIGHT])
+	if state.has("short"):   # the quick length (src/adventure/short_road.gd)
+		out.append(["QUICK", "A quick run pays %d%%. First-win rewards need the full length." % int(round(float(state["short"]["share"]) * 100)), UITheme.TEXT])
 	if int(result.get("curse_bonus", 0)) > 0:
 		out.append(["CURSES", "Heat %d: +%d%% XP and rewards" % [int(state.get("heat", 0)), int(result["curse_bonus"])], Color("#e07a7a")])
 	if not state.get("secret_bosses", []).is_empty():

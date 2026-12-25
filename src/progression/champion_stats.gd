@@ -21,7 +21,7 @@ static func summary(db, adventures, runs) -> Dictionary:
 		var h = adventures[id]
 		if typeof(h) != TYPE_DICTIONARY:
 			continue
-		var won = int(h.get("won", 0))
+		var won = int(h.get("won", 0)) + int(h.get("quick", 0))   # quick wins are kept apart (src/adventure/short_road.gd)
 		var lost = int(h.get("lost", 0))
 		out["won"] += won
 		out["lost"] += lost

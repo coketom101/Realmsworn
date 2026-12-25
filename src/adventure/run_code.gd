@@ -17,6 +17,7 @@ extends RefCounted
 #   13     one byte of the MD5 of the other battle settings (setup_of "rest")
 #   14     one byte of the MD5 of the loaded content (CardDB.content_key)
 #   15     run switches since version 2 (FLAGS below: one bit each; a version 1 code has no such byte and reads as all off)
+#   16     more run switches, only in a version 3 code (MORE below), written when one of them is on
 #   then   partner id (3 bytes) when the partner bit is set, then each curse id (3 bytes)
 #   last   check byte: first byte of the MD5 of everything before it
 # Ids are found again by hashing every loaded id of that kind, so a code is short and needs no lookup table.
@@ -25,10 +26,11 @@ const Ascent = preload("res://src/adventure/ascent.gd")
 const PowerDials = preload("res://src/engine/power_dials.gd")
 const SettingsModel = preload("res://src/ui/settings_model.gd")
 
-const VERSION = 2
+const VERSION = 3   # the newest layout read; a run without MORE switches is still written as version 2
 # Byte 15: run features that are rolled from the run seed and can be turned off in Settings. A new one takes the next
 # free bit and its key goes in for_run, lines and main's start.
 const FLAGS = {"hunter": 1, "portents": 2, "giants": 4, "rival": 8, "living_ground": 16, "missions": 32, "day_night": 64, "wild_monsters": 128}   # the byte is full
+const MORE = {"short": 1}   # byte 16: the quick length (src/adventure/short_road.gd)
 const ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
 const OFFERS = ["wild", "mixed", "focused"]
 # Game modes whose run is decided by the run seed alone. Daily, weekly and monthly maps already match for everyone
@@ -73,7 +75,8 @@ static func for_run(db, state, setup) -> String:
 		"stories": bool(state.get("stories", false)), "portents": bool(state.get("portents", false)),
 		"hunter": bool(state.get("hunt", false)), "rival": bool(state.get("race", false)), "giants": bool(state.get("giants", false)),
 		"living_ground": bool(state.get("living_ground", false)), "missions": bool(state.get("missions", false)),
-		"day_night": bool(state.get("day_night", false)), "wild_monsters": bool(state.get("wild_monsters", false))})
+		"day_night": bool(state.get("day_night", false)), "wild_monsters": bool(state.get("wild_monsters", false)),
+		"short": state.has("short")})
 
 # 0 for no season, else its place in the season list + 1.
 static func season_index(season) -> int:
@@ -91,7 +94,11 @@ static func make(db, f: Dictionary) -> String:
 	var second = str(f.get("second", ""))
 	var setup = f.get("setup", {})
 	var b = PackedByteArray()
-	b.append((VERSION << 5) | ((1 if f.get("kind", "") == "mode" else 0) << 4) | ((clamp(int(f.get("prestige", 0)), 0, 7)) << 1) | (1 if second != "" else 0))
+	var more = 0
+	for key in MORE:
+		if f.get(key, false):
+			more |= int(MORE[key])
+	b.append(((3 if more > 0 else 2) << 5) | ((1 if f.get("kind", "") == "mode" else 0) << 4) | ((clamp(int(f.get("prestige", 0)), 0, 7)) << 1) | (1 if second != "" else 0))
 	b.append_array(id_bytes(str(f.get("id", ""))))
 	b.append_array(id_bytes(str(f.get("champion", ""))))
 	var seed_value = int(f.get("seed", 0)) & 0x7fffffff
@@ -106,6 +113,8 @@ static func make(db, f: Dictionary) -> String:
 		if f.get(key, false):
 			flags |= int(FLAGS[key])
 	b.append(flags)
+	if more > 0:
+		b.append(more)
 	if second != "":
 		b.append_array(id_bytes(second))
 	for c in curses.slice(0, 15):
@@ -197,7 +206,7 @@ static func parse(text) -> Dictionary:
 		return {"error": "That code comes from a newer version of the game." if version > VERSION else "That is not a run code."}
 	var has_partner = (b[0] & 1) == 1
 	var curse_count = b[11] & 15
-	var head = 15 if version == 1 else 16   # where the ids after the fixed bytes start
+	var head = 14 + version   # where the ids after the fixed bytes start
 	var size = head + 1 + (3 if has_partner else 0) + 3 * curse_count
 	if b.size() < size:
 		return {"error": "That code is too short. Check that you copied all of it."}
@@ -219,6 +228,8 @@ static func parse(text) -> Dictionary:
 		"setup_byte": b[12] & 0xfe, "stories": (b[12] & 1) == 1, "rest": b[13], "content": b[14], "code": pretty(t.substr(0, int(ceil(size * 8 / 5.0))))}
 	for key in FLAGS:
 		out[key] = version > 1 and (b[15] & int(FLAGS[key])) != 0
+	for key in MORE:
+		out[key] = version > 2 and (b[16] & int(MORE[key])) != 0
 	return out
 
 # A parsed code turned into loaded ids: {"error": "", "kind", "id", "champion", "second", "curses", "prestige", "seed",
@@ -271,6 +282,8 @@ static func lines(db, info, mine_setup) -> Array:
 		var a = db.adventures[info["id"]]
 		var stars = int(a.get("difficulty", 0))
 		out.append("Adventure: %s%s" % [a.get("name", info["id"]), ("  (%d star%s)" % [stars, "" if stars == 1 else "s"]) if stars > 0 else ""])
+	if info.get("short", false):
+		out.append("Length: quick")
 	out.append("Champion: " + str(db.champions[info["champion"]].get("name", info["champion"])))
 	if info.get("second", "") != "":
 		out.append("Partner: " + str(db.champions[info["second"]].get("name", info["second"])))

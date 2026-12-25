@@ -42,6 +42,8 @@ extends SceneTree
 # every battle and elite that has no other special rule. Prints "monster <id> met N won W player P
 # enemy E": battles, battles won, slain by you, slain by the enemy.
 # "spotlight" gives every battle one extra at most, as the game does (src/adventure/spotlight.gd).
+# "short" plays normal adventures at their quick length (src/adventure/short_road.gd); short_nexus= and
+# short_power= try what the enemies of a quick Nightmare get.
 # "portents" turns Portents on (the game's default setting; src/adventure/portents.gd).
 # "missions" turns battles with a mission on (the game's default setting; src/adventure/missions.gd); missions=hold|
 # escort|ritual|gate|mix gives every normal and elite battle one (mix = by stop). With either, each of those battles
@@ -416,6 +418,13 @@ func _initialize():
 				relics.append(db.champions[deck]["signature_relic"])
 			if adv_tier > 0:
 				gen_opts["prestige"] = adv_tier
+			if args.has("short"):
+				gen_opts["short"] = true
+				for a in args:
+					for k in ["nexus", "power"]:   # short_nexus=, short_power=: try what a quick Nightmare's enemies get
+						if a.begins_with("short_%s=" % k):
+							for row in AdventureRun.ShortRoad.HARDER.values():
+								row[k] = int(a.get_slice("=", 1))
 			run.start(target, deck, run_seed, bonuses, relics, kind, gen_opts)
 			var items_at_start = run.run_items()
 			var seen_foes = {}   # "variety": enemies met this run (foe id or enemy deck)

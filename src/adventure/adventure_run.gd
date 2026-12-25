@@ -49,6 +49,7 @@ const Bounties = preload("res://src/progression/bounties.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
 const Heist = preload("res://src/adventure/heist.gd")
 const DayNight = preload("res://src/adventure/day_night.gd")
+const ShortRoad = preload("res://src/adventure/short_road.gd")   # the quick length of an adventure
 const VERSION = 1
 const COMBAT_TYPES = ["encounter", "elite", "boss"]
 const NODE_TYPES = ["encounter", "elite", "boss", "shop", "healer", "card", "power", "relic", "gold", "event", "item", "champion",
@@ -119,6 +120,7 @@ func claim_comeback() -> bool:
 # `bonuses` comes from Progression.start_bonuses(); `relics` are the equipped relic ids.
 # `adventure_id` can also be a generated adventure Dictionary (random maps and modes); it is kept in the save.
 # `mode` names the game mode ("" for a normal adventure); `mode_opts` are the generator options for endless floors,
+# "short": true takes a normal adventure at its quick length (src/adventure/short_road.gd),
 # plus "second" (double champion: the second champion) and "picks"/"champion_copies" (draft).
 # Any run (a mode or a normal adventure) can take "second" (a partner champion: duo bonus, src/adventure/run_extras.gd)
 # and "curses" (curse ids picked before the run; their heat raises the rewards).
@@ -201,6 +203,8 @@ func start(adventure_id, who, seed_value, bonuses = {}, relics = [], mode = "", 
 		state["generated"] = generated
 	else:
 		state["map_nodes"] = adv.get("nodes", [])   # the run keeps its own map (see adventure())
+		if mode == "" and mode_opts.get("short", false):
+			ShortRoad.cast(self, adv, seed_value)   # fewer of its stops
 	cast_foes()
 	_cast_boss_pool()
 	GuestStars.place(self)   # one event stop may become the Wandering Star (guest stars)
@@ -700,6 +704,8 @@ func adventure():
 		return adv
 	_frozen_adv = adv.duplicate(false)
 	_frozen_adv["nodes"] = nodes
+	if ShortRoad.on(state):
+		ShortRoad.dress(_frozen_adv, state)
 	_frozen_from = adv
 	return _frozen_adv
 
@@ -1179,8 +1185,9 @@ func encounter_config():
 	if not (typeof(fight) == TYPE_DICTIONARY and fight.has("enemy")):   # softer ones on living ground for a new champion
 		var ease = LivingGround.ease(self, n)
 		var dark = DayNight.harder(self, n)   # and tougher ones at night (src/adventure/day_night.gd)
+		var brief = ShortRoad.harder(self)   # and on a quick Nightmare
 		for k in answer:
-			answer[k] = int(round((100.0 + answer[k]) * (100.0 - ease[k]) * (100.0 + dark[k]) / 10000.0)) - 100
+			answer[k] = int(round((100.0 + answer[k]) * (100.0 - ease[k]) * (100.0 + dark[k]) * (100.0 + brief[k]) / 1000000.0)) - 100
 		answer["nexus"] = int(round((100.0 + answer["nexus"]) * (100.0 + Plans.harder(self, n)) / 100.0)) - 100   # a boss whose plans you can stop
 	if answer["nexus"] != 0:
 		nexus_pct = int(round((1.0 + nexus_pct / 100.0) * (1.0 + answer["nexus"] / 100.0) * 100.0)) - 100
@@ -2114,7 +2121,7 @@ func legendary_relic_stop(n) -> bool:
 		return false
 	if n.get("secret_boss", false):
 		return true
-	return adventure().get("nightmare", false) and n.get("next", []).is_empty()
+	return adventure().get("nightmare", false) and n.get("next", []).is_empty() and not ShortRoad.on(state)   # not at quick length
 
 func is_legendary_relic(id) -> bool:
 	return str(db.relics.get(id, {}).get("rarity", "")) == "legendary" and str(db.relics.get(id, {}).get("champion", "")) == ""

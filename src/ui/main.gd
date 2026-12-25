@@ -132,6 +132,7 @@ const UpdateService = preload("res://src/update/update_service.gd")
 const PrestigeBadge = preload("res://src/ui/prestige_badge.gd")
 const Seasons = preload("res://src/adventure/seasons.gd")
 const RunCode = preload("res://src/adventure/run_code.gd")
+const ShortRoad = preload("res://src/adventure/short_road.gd")
 const EncroachingDark = preload("res://src/progression/encroaching_dark.gd")
 const LEFT_W = 160
 const RIGHT_W = 220
@@ -540,7 +541,8 @@ func show_menu():
 # ---------- adventure flow ----------
 # `who` is a champion id (normal play) or a deck id (tests and sandbox).
 # `second`: a partner champion (duo, src/adventure/run_extras.gd); `curses`: curse ids picked for this run.
-func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [], prestige = 0):
+# `short`: at its quick length (src/adventure/short_road.gd), where no Ascent level counts.
+func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [], prestige = 0, short = false):
 	if seed_value < 0:
 		seed_value = int(Time.get_unix_time_from_system()) & 0x7fffffff
 	if run_in_progress_stop():
@@ -571,7 +573,10 @@ func start_adventure(adventure_id, who, seed_value = -1, second = "", curses = [
 	run.set_girlfriend(girlfriend_on())
 	run.set_power_dials(power_dials())   # run-level power dial levers follow the settings
 	if db.champions.has(who):
-		var extras = _run_extras(second, curses, true)
+		short = short and ShortRoad.fits(db.adventures[adventure_id])
+		var extras = _run_extras(second, curses, not short)
+		if short:
+			extras["short"] = true
 		if int(prestige) > 0:
 			extras["prestige"] = int(prestige)   # prestige adventure tier (src/progression/prestige.gd)
 		run.start(adventure_id, who, seed_value, pet_bonus(progression.start_bonuses(who), who), progression.equipped_relics(who), "", extras)
@@ -719,12 +724,12 @@ func start_from_code(text) -> bool:
 	if info["kind"] == "mode":
 		start_mode(info["id"], info["champion"], info["seed"], info["second"], info["curses"])
 	else:
-		start_adventure(info["id"], info["champion"], info["seed"], info["second"], info["curses"], info["prestige"])
+		start_adventure(info["id"], info["champion"], info["seed"], info["second"], info["curses"], info["prestige"], info["short"])
 	pending_code = {}
 	return run != null and run.state.get("from_code", "") == info["code"]
 
 # Starts a champion journey leg (src/progression/journeys.gd): its adventure, marked so a win completes the leg.
-func start_journey(champ_id, index, seed_value = -1, second = "", curses = [], prestige = 0):
+func start_journey(champ_id, index, seed_value = -1, second = "", curses = [], prestige = 0, short = false):
 	var leg = Journeys.new(db, progression).leg(champ_id, index)
 	if saves.load_run(PROFILE) != null:
 		start_adventure(leg.get("adventure", ""), champ_id, seed_value)   # says to finish the current one first
@@ -733,7 +738,7 @@ func start_journey(champ_id, index, seed_value = -1, second = "", curses = [], p
 		message = leg.get("why", "No such journey leg.")
 		menus.show_champions(champ_id)
 		return
-	start_adventure(leg["adventure"], champ_id, seed_value, second, curses, prestige)
+	start_adventure(leg["adventure"], champ_id, seed_value, second, curses, prestige, short)
 	if run != null and run.state.get("adventure", "") == leg["adventure"] and not run.state.has("journey"):
 		run.state["journey"] = {"champion": champ_id, "leg": index}
 		run.state["notice"] = "%s: %s" % [leg["name"], leg["intro"]]

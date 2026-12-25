@@ -6325,3 +6325,8 @@ All 297 champions with all three star sets, 12 runs a test, after the battle cha
 - The "Best to start with" marks are in (`start`): the champion's own set for 75 champions, set 2 for 113, set 3 for 109.
 - The workflow plays 80 parts, 12 at a time: a part takes 27 to 60 minutes, everybody with three sets about four hours.
 - Seen in the runs, not changed: 24 battles in 49,896 runs had a chain of more than 2,500 effects cut short (Celandine and Vaelkor most often); the battle goes on.
+
+## Release 3.2 (2026-12-25)
+- main.VERSION and project.godot config/version 3.2, notes in docs/releases/3.2.md, the tour's eight pages in assets/whats_new/3.2. Holds everything merged since 3.1: ratings (PRs 525, 526), three star sets (524, 540), one or two extras an adventure (527), one extra a battle (532, 541), short settings pages (528), favourites and Surprise me (529), simpler battle controls (530), bigger cards on phones (531), lethal warnings (534), enemy plans (536), blows by weight and the boss's ending (537), stronger stars for the weakest (538), quick length (539), keyword icons (542) and the picture tour (533). Thomas, asked whether to release everything as one update: "Yep".
+- Checked on saves of 3.1: 172 of them, 152 with a battle half way (72 at elites, mid-bosses and bosses, 7 with taps of the old perfect timing in their moves): every one resumed where it was left, no battle restarted.
+- Found by the bots: coins still in the air when the run bar was made anew logged "Lambda capture at index 1 was freed" (GoldPour keeps the purse through a weakref now). A line of banter heard just before the game is closed can be heard once more; the bot no longer counts that as a changed run.

@@ -498,7 +498,9 @@ func _arc(parent, id, fresh):
 	var rows = star_rows(id)
 	var side = _column(parent, "ShowroomStarSide")
 	side.custom_minimum_size.x = arc_w()
-	StarSetPicker.button(host, side, id, host.show_champions.bind(id))
+	var sets = StarSetPicker.button(host, side, id, host.show_champions.bind(id))
+	if sets != null:
+		StarSetPicker.suggest(host, sets, id, host.show_champions.bind(id))
 	var arc = StarArc.new()
 	arc.name = "ShowroomStars"
 	arc.colour = UITheme.GOLD

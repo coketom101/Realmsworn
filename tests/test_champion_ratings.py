@@ -73,3 +73,30 @@ def test_a_champion_rated_again_moves_nobody_else():
     assert after[champs[0]]["power"]["1"] > before[champs[0]]["power"]["1"], "it got stronger"
     for c in champs[1:]:
         assert after[c]["power"] == before[c]["power"] and after[c]["stars"] == before[c]["stars"], c
+
+
+def early(runs, champ, wins):
+    """`champ`'s newcomer runs: wins[s] of 12 with set s."""
+    for s, n in wins.items():
+        for test in R.START_TESTS:
+            runs.setdefault("%s/%d" % (test, s), {})[champ] = [[1, 9, 0, 80]] * n + [[0, 4, 2, 50]] * (12 - n)
+
+
+def test_the_set_to_start_with():
+    champs = sorted(DB.champions)[:6]
+    runs = {}
+    for i, c in enumerate(champs):
+        for s in (1, 2, 3):
+            for test in ("nightmare", "crown"):
+                runs.setdefault("%s/%d" % (test, s), {})[c] = [[1, 12, 0, 80]] * (2 * i) + [[0, 5, 1, 40]] * (12 - 2 * i)
+    for i, wins in enumerate([{1: 3, 2: 11, 3: 4}, {1: 3, 2: 4, 3: 11}, {1: 11, 2: 3, 3: 3}, {1: 7, 2: 7, 3: 7}, {1: 8, 2: 8, 3: 8}, {1: 5, 2: 5, 3: 5}]):
+        early(runs, champs[i], wins)
+    got = R.starts(runs)
+    assert [got[c]["set"] for c in champs] == [2, 3, 1, 1, 1, 1], "what a newcomer does best with, and the champion's own when it is as good"
+    assert got[champs[0]]["won"] == {"1": 25, "2": 92, "3": 33}
+    scale = R.scale_of(runs)["tests"]
+    early(runs, champs[0], {1: 12, 2: 0, 3: 0})
+    again = R.starts(runs, scale)
+    assert again[champs[0]]["set"] == 1 and all(again[c] == got[c] for c in champs[1:]), "one champion played again changes no other mark"
+    del runs["third_star/3"][champs[1]]
+    assert champs[1] not in R.starts(runs) and champs[0] in R.starts(runs), "a set that wasn't played leaves the champion without a mark"

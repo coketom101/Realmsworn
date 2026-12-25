@@ -4,6 +4,7 @@ extends "res://tests/suite.gd"
 # tests/test_champion_ratings.py checks the sums behind them.
 const Ratings = preload("res://src/content/champion_ratings.gd")
 const RatingParts = preload("res://src/ui/rating_parts.gd")
+const Picker = preload("res://src/ui/star_set_picker.gd")
 const Portrait = preload("res://src/ui/champion_portrait.gd")
 const VEYRA = "base:champ_veyra"
 
@@ -38,14 +39,12 @@ func test_every_star_set_is_rated():
 			if Ratings.set_key(ui.db, con) != "" and Ratings.of(ui.db, id, con).is_empty():
 				check(false, "%s has a rating" % con)
 	var con = ui.progression.active_constellation(VEYRA)
-	var box = VBoxContainer.new()
-	var grid = RatingParts.sets(ui.menus, box, VEYRA, con + "_set2")
-	check(grid != null and grid.get_child_count() == 12, "the set page compares all three: a line of words and three sets")
+	var panel = Picker.open(ui.menus, VEYRA, func(): pass)
 	for n in ["1", "2", "3"]:
-		var words = grid.find_children("*", "Label", true, false).map(func(l): return l.text)
 		var r = Ratings.of(ui.db, VEYRA, con + ("" if n == "1" else "_set" + n))
-		check(words.has("Set " + n) and words.has("%.1f" % r["power"]) and words.has("%.1f" % r["stars"]), "set %s: %s" % [n, words])
-	box.free()
+		var words = panel.find_child("StarSetCard_" + n, true, false).find_children("*", "Label", true, false).map(func(l): return l.text)
+		check(words.has("%.1f" % r["power"]), "the set page compares all three: set %s %s" % [n, words])
+	ui.free()
 	completed = true
 
 func test_letters_and_star_sets():

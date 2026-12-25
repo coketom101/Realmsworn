@@ -59,3 +59,17 @@ def test_luck_is_taken_out():
     same = {str(i): [[(i + k) % 2, 6 + (i * k) % 5, 1, 50] for k in range(12)] for i in range(30)}
     far, keep = R.averages(same)
     assert keep < 0.6 and max(far.values()) - min(far.values()) < 0.25
+
+
+def test_a_champion_rated_again_moves_nobody_else():
+    champs = sorted(DB.champions)[:8]
+    runs = made_up(champs)
+    scale = R.scale_of(runs)
+    before = R.ratings(runs, DB, scale)
+    assert before == R.ratings(runs, DB), "the scale of a full rating is the rating's own"
+    for test in ("nightmare/1", "crown/1"):
+        runs[test][champs[0]] = [[1, 12, 0, 80]] * 12
+    after = R.ratings(runs, DB, scale)
+    assert after[champs[0]]["power"]["1"] > before[champs[0]]["power"]["1"], "it got stronger"
+    for c in champs[1:]:
+        assert after[c]["power"] == before[c]["power"] and after[c]["stars"] == before[c]["stars"], c

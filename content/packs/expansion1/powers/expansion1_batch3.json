@@ -200,7 +200,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_quenna",
-      "text": "Round Start: Deal 2 to every marked (Vulnerable) enemy.",
+      "text": "Round Start: Deal 2 to every marked (Vulnerable) enemy. Round End: With 8 or fewer cards in your deck, the pack answers the horn: shuffle 5 Tracker Hounds into it.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -210,6 +210,27 @@
               "target": "all_enemies",
               "amount": 2,
               "with_keyword": "vulnerable"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:tracker_hound",
+              "count": 5,
+              "side": "own"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 8
             }
           ]
         }

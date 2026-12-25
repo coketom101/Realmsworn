@@ -1354,10 +1354,22 @@
         },
         {
           "op": "draw",
-          "amount": 1
+          "amount": {
+            "min": [
+              1,
+              {
+                "sub": [
+                  10,
+                  {
+                    "count": "hand"
+                  }
+                ]
+              }
+            ]
+          }
         }
       ],
-      "text": "Fortune. When your opponent draws me: Stun their strongest unit. You draw 1.",
+      "text": "Fortune. When your opponent draws me: Stun their strongest unit. If you have room, draw 1.",
       "hex": true,
       "token": true,
       "art": {

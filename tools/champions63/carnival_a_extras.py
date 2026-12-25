@@ -248,8 +248,9 @@ FALL = B.spell("fortune_falling_tent", "The Falling Tent", 0, "burst",
                [dmg("strongest_enemy", 3)], None, "a tarot-style card showing a big top collapsing in the wind",
                token=True, hex=True)
 CHAIR = B.spell("fortune_empty_chair", "The Empty Chair", 0, "burst",
-                "Fortune. When your opponent draws me: Stun their strongest unit. You draw 1.",
-                [stun("strongest_enemy"), draw(1)], None,
+                "Fortune. When your opponent draws me: Stun their strongest unit. If you have room, draw 1.",
+                # only with room: a chain of Fortunes with a full hand burned Zell's own deck (2026-12-25)
+                [stun("strongest_enemy"), draw({"min": [1, {"sub": [10, {"count": "hand"}]}]})], None,
                 "a tarot-style card showing an empty ringside chair under a spotlight", token=True, hex=True)
 MIRROR = B.spell("fortune_cracked_mirror", "The Cracked Mirror", 0, "burst",
                  "Fortune. When your opponent draws me: Deal 1 to each of their units and their Nexus.",

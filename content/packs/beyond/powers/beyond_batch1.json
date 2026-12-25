@@ -55,7 +55,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ixa",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Tuning Shard, or your Tuning Shard in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Tuning Shard, or your Tuning Shard in hand costs 2 less. With no landmark of yours calling, plant a Signal Spire.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -73,6 +73,25 @@
               "op": "create",
               "card": "beyond:tuning_shard",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:signal_spire"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "landmarks"
+              },
+              "op": "==",
+              "right": 0
             }
           ]
         }
@@ -195,7 +214,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ixa",
-      "text": "Ixa carries Signal Antenna (+2|+2, SpellShield). When an allied countdown ends, grant your allies +2|+2.",
+      "text": "Ixa carries Signal Antenna (+2|+2, SpellShield). When an allied countdown ends, grant your allies +2|+2. Your Aliens land running: they get Overwhelm.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",
@@ -206,6 +225,18 @@
               "power": 2,
               "health": 2,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "all_allies",
+              "keyword": "overwhelm",
+              "duration": "permanent",
+              "with_subtype": "alien"
             }
           ]
         }

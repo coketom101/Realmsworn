@@ -216,7 +216,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nefrekka",
-      "text": "Game Start: Add 2 refused deaths toward my level-up. When an ally refuses to die, grant it +3|+4 and Tough.",
+      "text": "Game Start: Add 2 refused deaths toward my level-up. When an ally refuses to die, grant it +3|+4 and Tough. Round Start: A servant rises from the sand: summon a Shabti Servant.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -243,6 +243,15 @@
               "target": "event_unit",
               "keyword": "tough",
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:shabti_servant"
             }
           ]
         }
@@ -283,7 +292,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nefrekka",
-      "text": "When an ally refuses to die, deal 3 to the enemy Nexus.",
+      "text": "When an ally refuses to die, deal 3 to the enemy Nexus. The curse settles on the strongest enemy: -2|-2.",
       "abilities": [
         {
           "trigger": "ally_refuses_death",
@@ -292,6 +301,28 @@
               "op": "damage",
               "target": "enemy_nexus",
               "amount": 3
+            }
+          ]
+        },
+        {
+          "trigger": "ally_refuses_death",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_enemy",
+              "power": -2,
+              "health": -2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_garrow",
-      "text": "Game Start: Add 2 Vigil. Round Start: If you have exactly 1 ally, grant it +4|+4.",
+      "text": "Game Start: Add 2 Vigil. Round Start: If you have exactly 1 ally, grant it +4|+4. When you are outnumbered and an enemy attacks, the cold bites it first: deal 3 to it and it gets -3|-0 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -40,6 +40,35 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "enemy_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": -3,
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "damage",
+              "target": "event_unit",
+              "amount": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "<",
+              "right": {
+                "count": "enemies"
+              }
+            }
+          ]
         }
       ]
     },
@@ -49,7 +78,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_garrow",
-      "text": "When an ally attacks alone, deal 3 to all enemies.",
+      "text": "When an ally attacks alone, deal 3 to all enemies. The pass stays shut behind the snow: heal your Nexus 2 for each enemy.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -65,6 +94,33 @@
               "type": "compare",
               "left": {
                 "count": "attackers"
+              },
+              "op": "==",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": {
+                "mul": [
+                  {
+                    "count": "enemies"
+                  },
+                  2
+                ]
+              }
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
               },
               "op": "==",
               "right": 1

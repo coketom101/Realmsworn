@@ -200,3 +200,9 @@ func test_a_run_and_its_last_page():
 		sum += int(p[1])
 	check(sum == int(ui.run.state["result"]["shared_xp"]), "what paid it adds up to the shared XP")
 	completed = true
+
+func test_a_pairs_win_counts_as_a_goal():
+	var Stats = preload("res://src/progression/feature_stats.gd")
+	check(Stats.of_run({"status": "won", "pair": true})["pair_wins"] == 1, "a won adventure with two champions counts")
+	check(Stats.of_run({"status": "lost", "pair": true})["pair_wins"] == 0 and Stats.of_run({"status": "won", "second_champion": "base:champ_grask"})["pair_wins"] == 0, "a lost one or a light duo doesn't")
+	completed = true

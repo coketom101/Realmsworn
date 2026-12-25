@@ -6426,6 +6426,7 @@ Thomas asked for a way to take two champions with both star powers and both deck
 - Synergy (src/content/pair_synergy.gd): what one of them makes that the other pays off, shared playstyle buckets, how many cards of each deck suit the other, playstyles and mana curve. No hand-made list, so new champions are rated by themselves.
 - In a battle your hero panel is split between the two faces, and each reacts for itself; the entrance names both. Their Team Ultimate needs 30 points instead of 45. Rewards and shop cards say whom they suit (VEYRA, GRASK or BOTH). The camp's fusion page sorts the deck by whose card it is. The map token, run bar, run story and Battles > Runs show both.
 - Victory page: both with a level bar each, "1,400 XP, half each", and what each of them did (damage, kills, level-ups, Ultimates), the better number in gold. The painted happy and hurt faces are now on the page of a single champion too.
+- Two achievements (win 1 and 25 adventures with two champions), and no quest that asks for it: one champion stays the main way to play.
 - Enemies have more Nexus against a pair (PairRun.ANSWER), measured in docs/balance/two_champions_2026-12-25.md. The player's side was never weakened.
 - Fixed on the way: a champion travelling as the second one could be left out of the Encroaching Dark's thanks (dark_ui.gd read a key that does not exist).
 - No art, sounds or voices were bought. Not tried on a real phone.

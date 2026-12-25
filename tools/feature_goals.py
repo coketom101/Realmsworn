@@ -54,6 +54,7 @@ ACHIEVEMENTS = [
     ("gilded", "golden_foes", [(1, "Caught Red-Handed", "Beat a golden foe before it flees.", FIRST), (10, "Gold Rush", "Beat 10 golden foes.", BIG)]),
     ("echoes", "echoes_beaten", [(1, "Know Yourself", "Beat an Echo of a deck you won with.", FIRST), (12, "Better Than Yesterday", "Beat 12 Echoes of decks you won with.", GRAND)]),
     ("boss_choice", "challengers_beaten", [(1, "Not the One They Sent", "Choose the final boss from another road, and beat it.", FIRST), (15, "Pick on Someone Else", "Choose the final boss from another road and beat it 15 times.", BIG)]),
+    ("pairs", "pair_wins", [(1, "Double Act", "Win an adventure with two champions.", FIRST), (25, "Thick and Thin", "Win 25 adventures with two champions.", BIG)]),
     ("missions", "missions_done", [(3, "By Other Means", "Win 3 battles by doing their mission.", FIRST), (40, "Mission Accomplished", "Win 40 battles by doing their mission.", BIG)]),
     ("recruits", "enemies_recruited", [(1, "Change of Heart", "Have a beaten elite's captain join you.", FIRST), (20, "An Army of Enemies", "Have 20 captains join you.", BIG)]),
     ("risk", "risks_won", [(1, "Double or Nothing", "Risk a reward and win it twice.", FIRST), (30, "The House Always Loses", "Risk a reward and win it twice 30 times.", BIG)]),

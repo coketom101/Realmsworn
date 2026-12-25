@@ -772,3 +772,8 @@ check the code before relying on one.
   still use it (tools/power_rewrites.py, tools/support_cards_base.py). New effects use `reached`.
 - The spare sets' pictures (594 cards, 594 battle effects) add about 107 MB to the repository, 55 MB to the PC zip, 14 MB
   to the phone's art download and 3 MB to the APK.
+
+## Champion faces (2026-12-25)
+- The 2,754 faces add about 79 MB to the repository and about as much to the PC zip and the phone's art download (now about 380 MB).
+- A few champions without a real face (astra_rev:null's empty hood, beyond:oxx, beyond:warden) show their mood mostly by posture and glow.
+- Not tried on a real phone yet.

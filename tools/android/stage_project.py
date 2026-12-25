@@ -89,11 +89,12 @@ MOBILE_WIDTH["dark"] = 1152    # the world map's places in the Dark, dimmed behi
 MOBILE_WIDTH["keepsakes"] = 672 # strips of three small things, as big as in git (tools/art/keepsake_art.py)
 MOBILE_WIDTH["stronghold"] = 1152 # the keep and its three rooms (tools/art/stronghold_art.py)
 MOBILE_WIDTH["map_land"] = 2048 # the adventure map's horizons (2910 wide in git); its grounds and sheets of things are smaller and stay as they are (tools/art/map_land.py)
+MOBILE_WIDTH["faces"] = 320     # the champions' happy, hurt and worried faces, as big as in git (tools/art/champion_faces.py)
 WEBP_QUALITY = 55          # Godot's lossy import quality is WEBP_QUALITY / 100; Pillow's quality for the plain pack files
 CHAMPION_QUALITY = 60
 # The big screen pictures: few of them, and drawn larger than their own size, so they keep more.
 SCREEN_QUALITY = 65
-SCREEN_KINDS = {"adventures", "backgrounds", "bounties", "dark", "giants", "map_land", "maps", "regions", "scenes", "stronghold"}
+SCREEN_KINDS = {"adventures", "backgrounds", "bounties", "dark", "faces", "giants", "map_land", "maps", "regions", "scenes", "stronghold"}
 WEBP_METHOD = 6            # libwebp's effort for the plain pack files (6 = smallest file at the same quality)
 PACK_IMAGE_LIMIT = 640
 # Art kinds that stay inside the APK when the art is split out (small, and the keyword boxes need them).

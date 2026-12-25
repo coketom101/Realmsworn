@@ -2,12 +2,16 @@ extends RefCounted
 # Both heroes live through the battle (Thomas, 2026-12-22): a hero winces as its Nexus is hit, the other one gloats
 # over a hard blow or a fallen champion, one that is healed breathes out, and both look worse for wear the less Nexus
 # they have left. The last blow leaves the loser sunk and grey and the winner blazing.
+# Since 2026-12-25 they also cheer (a champion levels up, an Ultimate), dread the other side's (and its giants), and show
+# it in their painted faces (faces.gd); one near its end breathes fast, one about to win glows.
 #   steps(...)  what each hero does in a plan (pure, tests/suites/game_drama2.gd)
 #   play(...)   moves the painting inside its frame (hero_panel.gd lean, swell, turn, flush, wear), so nothing round it
 #               moves; the panel is redrawn only while it does
 const Drama = preload("res://src/ui/drama/drama.gd")
+const Faces = preload("res://src/ui/drama/faces.gd")
+const HUGE = 3             # a unit of this weight (card_weight.gd: cost 7 and up) coming to the table frightens the other hero
 const HARD = 4             # a Nexus blow this big makes the other hero gloat
-const TIME = {"wince": 0.6, "gloat": 1.25, "relief": 0.9, "fall": 1.6, "triumph": 2.2}
+const TIME = {"wince": 0.6, "gloat": 1.25, "relief": 0.9, "cheer": 1.2, "dread": 1.2, "fall": 1.6, "triumph": 2.2}
 
 # How worn a hero looks with this much of its Nexus left.
 static func wear_of(nexus, full) -> float:
@@ -22,11 +26,18 @@ static func steps(plan) -> Array:
 		if s["anim"] == "finisher":
 			var at = float(s["at"]) + (Drama.BLOW_LANDS if s.get("own", false) else 0.0)
 			return [{"how": "fall", "side": int(s["loser"]), "at": at}, {"how": "triumph", "side": 1 - int(s["loser"]), "at": at + 0.15}]
-	var hits = plan.filter(func(s): return s["anim"] in ["nexus_hit", "nexus_heal"] or (s["anim"] == "death" and s.get("champ", false) and not s.has("how")))
+	var hits = plan.filter(func(s): return s["anim"] in ["nexus_hit", "nexus_heal", "level_up", "ultimate", "phase"] or _looms(s) or (s["anim"] == "death" and s.get("champ", false) and not s.has("how")))
 	hits.sort_custom(func(a, b): return float(a["at"]) < float(b["at"]))
 	for s in hits:
 		var side = int(s.get("side", 0))
 		var at = float(s["at"])
+		if s["anim"] in ["level_up", "ultimate", "phase"] or _looms(s):   # one is glad of it, the other is not
+			for who in [side, 1 - side]:
+				var how = "cheer" if who == side else "dread"
+				if at >= busy[who] and not (who == side and _looms(s)):
+					out.append({"how": how, "side": who, "at": at + (0.0 if who == side else 0.25)})
+					busy[who] = at + TIME[how]
+			continue
 		if at < busy[side]:
 			continue
 		if s["anim"] == "nexus_heal":
@@ -41,9 +52,14 @@ static func steps(plan) -> Array:
 			busy[1 - side] = at + 0.2 + TIME["gloat"]
 	return out
 
+# A giant of a unit coming to the table.
+static func _looms(s) -> bool:
+	return s["anim"] == "summon" and int(s.get("weight", 0)) >= HUGE
+
 # heroes: [HeroPanel, HeroPanel]; was: how worn each looked before this move (its panel already knows how it ends up).
 static func play(plan, heroes: Array, was: Array):
 	var list = steps(plan)
+	var ends = range(2).map(func(i): return heroes[i].wear if i < heroes.size() and is_instance_valid(heroes[i]) else 0.0)
 	for side in range(2):
 		var h = heroes[side] if side < heroes.size() else null
 		if not is_instance_valid(h) or not h.is_inside_tree() or h.art_file == "":
@@ -58,8 +74,24 @@ static func play(plan, heroes: Array, was: Array):
 			t.tween_method(func(v):
 				h.wear = v
 				h.queue_redraw(), was[side], to, max(0.25, float(blows[-1]["at"]) - float(blows[0]["at"])))
+		if was.size() == 2:   # it looks as it did until the last blow has fallen
+			var before = Faces.calm(was[side], was[1 - side])
+			var after = Faces.calm(ends[side], ends[1 - side])
+			var last = plan.filter(func(s): return s["anim"] in ["nexus_hit", "nexus_heal"])
+			if before != after and h.calm == after and not last.is_empty():
+				if h.mood == after or h.mood == "":
+					h.settle(before)
+				var t = Drama.tween(h)
+				t.tween_interval(max(0.001, last.map(func(s): return float(s["at"])).max()))
+				t.tween_callback(h.calm_down.bind(after))
 		for s in mine:
+			_face(h, side, s)
 			_act(h, s, -1.0 if side == 0 else 1.0)
+
+static func _face(h, side: int, s):
+	var t = Drama.tween(h)
+	t.tween_interval(max(0.001, float(s["at"])))
+	t.tween_callback(Faces.show.bind(h, side, s["how"]))
 
 static func _act(h, s, away: float):
 	var k = float(s.get("k", 1.0))
@@ -81,6 +113,15 @@ static func _act(h, s, away: float):
 			move = func(f):
 				var e = sin(f * PI)
 				_pose(h, Vector2(0, -0.015 * e), 0.05 * e, 0.0, Color.WHITE.lerp(Color(1.05, 1.45, 1.2), e))
+		"cheer":     # two hops and a warm light
+			move = func(f):
+				var e = 1.0 - smoothstep(0.6, 1.0, f)
+				var hop = abs(sin(f * TAU)) * e
+				_pose(h, Vector2(0, 0.035 * hop * away), 0.1 * smoothstep(0.0, 0.1, f) * e, 0.03 * dir * sin(f * TAU) * e, Color.WHITE.lerp(Color(1.5, 1.35, 1.0), e * min(1.0, f * 8.0)))
+		"dread":     # draws back, trembling, and pales
+			move = func(f):
+				var e = smoothstep(0.0, 0.15, f) * (1.0 - smoothstep(0.7, 1.0, f))
+				_pose(h, Vector2(0.03 * dir * e + 0.007 * sin(f * TAU * 11.0) * e, 0.0), 0.09 * e, 0.03 * dir * e, Color.WHITE.lerp(Color(0.74, 0.82, 1.05), e))
 		"fall":      # sinks, turns away and goes out
 			move = func(f):
 				var e = ease(f, 0.35)

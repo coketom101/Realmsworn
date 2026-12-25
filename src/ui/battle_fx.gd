@@ -444,7 +444,7 @@ static func plan(before, after, events, level):
 				"from": e.get("from", was.get("card", "")), "card": e.get("card", after["units"][uid]["card"]),
 				"path_name": str(e.get("path_name", "")), "root": str(after["units"][uid].get("root", was.get("root", ""))),
 				"from_power": int(was.get("power", after["units"][uid].get("power", 0))), "from_health": int(was.get("health", 0)),
-				"to_health": int(after["units"][uid]["health"])}
+				"to_health": int(after["units"][uid]["health"]), "side": int(after["units"][uid]["side"])}
 			flipped[uid] = step
 			out.append(step)
 	# the new form's extra Health shows when the card turns over, not as a heal before it

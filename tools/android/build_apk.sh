@@ -125,11 +125,11 @@ if [ "$ART" = split ]; then
 	fi
 	echo "Built $PCK ($(du -h "$PCK" | cut -f1), $ART_PICS pictures): publish it beside the APK"
 	# Phones download the whole pack again whenever the art changes: Thomas chose sharp pictures at
-	# about 290 MB (3.0.1, 2026-12-23), so the line only catches surprises. Past the line
+	# about 290 MB (3.0.1, 2026-12-23) and champion faces of about 75 MB on top (2026-12-25), so the line only catches surprises. Past the line
 	# the build goes on, but says so (as a warning on the GitHub run too); see MOBILE_WIDTH in stage_project.py.
 	PCK_MB=$(( $(stat -c %s "$PCK") / 1000000 ))
-	if [ "$PCK_MB" -ge "${ART_PACK_WARN_MB:-330}" ]; then
-		echo "::warning::The phone art pack is $PCK_MB MB (line: ${ART_PACK_WARN_MB:-330} MB). Look at the widths in tools/android/stage_project.py before the next release."
+	if [ "$PCK_MB" -ge "${ART_PACK_WARN_MB:-420}" ]; then
+		echo "::warning::The phone art pack is $PCK_MB MB (line: ${ART_PACK_WARN_MB:-420} MB). Look at the widths in tools/android/stage_project.py before the next release."
 	fi
 fi
 if [ "$MUSIC" = split ]; then

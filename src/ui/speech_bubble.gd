@@ -101,8 +101,9 @@ class Face extends Control:
 		var tex = CardWidget.texture_for(self, art, FACE)
 		if tex != null:
 			var ts = tex.get_size()
-			var span = min(ts.x, ts.y) * 0.62
-			var from = Vector2((ts.x - span) * 0.5, min(HeroPanel.face_top(art, tex), ts.y - span))
+			var close = art.contains("/faces/")   # a painted face (drama/faces.gd) is a close-up already
+			var span = min(ts.x, ts.y) * (0.94 if close else 0.62)
+			var from = Vector2((ts.x - span) * 0.5, ts.y * 0.05 if close else min(HeroPanel.face_top(art, tex), ts.y - span))
 			var pts = PackedVector2Array()
 			var uvs = PackedVector2Array()
 			for i in range(28):

@@ -4,6 +4,7 @@ extends Control
 # levelled on the board, the levelled painting shows. The rim lights while it is that side's move.
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
+const Drama = preload("res://src/ui/drama/drama.gd")
 
 const ROUND = 14.0
 const PLATE_H = 26.0       # the painting starts under the name plate, so no head hides behind it
@@ -20,6 +21,14 @@ var lean = Vector2.ZERO # the painting pushed aside inside its frame, in parts o
 var swell = 0.0         # and grown (0.1: a tenth bigger); any lean or turn needs some, or its edge would show
 var turn = 0.0          # and turned, in radians
 var flush = Color.WHITE # its light: red as it is hurt, gold as it gloats
+# its painted faces (drama/faces.gd): {"happy": path, "hurt": path, "worried": path}, {} when it has none. "" is the
+# champion's own painting.
+var faces = {}
+var mood = ""           # the face that shows,
+var mood_was = ""       # the one it came from,
+var blend = 1.0         # and how far the change is
+var calm = ""           # the face it goes back to: worried near its end, happy when it is nearly won
+var stir = 0.0          # seconds it has been breathing (fast when worried, a slow glow when winning)
 
 func setup(path: String, side_tint: Color, acting: bool, mirrored: bool):
 	art_file = path
@@ -30,6 +39,80 @@ func setup(path: String, side_tint: Color, acting: bool, mirrored: bool):
 	clip_contents = false
 	resized.connect(queue_redraw)
 	return self
+
+# Which faces it has, and the one it wears between two reactions.
+func wear_faces(files: Dictionary, resting: String):
+	faces = files
+	settle(resting)
+
+func settle(resting: String):
+	calm = resting
+	mood = _known(resting)
+	mood_was = mood
+	blend = 1.0
+	set_process(calm != "" and Drama.on())
+	queue_redraw()
+
+# From now on it rests with this face; one it is making just now stays to its end.
+func calm_down(resting: String):
+	var at_rest = mood == _known(calm)
+	calm = resting
+	set_process(calm != "" and Drama.on())
+	if at_rest and _known(calm) != mood and is_inside_tree():
+		if _face_tween != null:
+			_face_tween.kill()
+		_face_tween = Drama.tween(self)
+		_turn_to(_face_tween, calm, 0.3)
+
+func _known(m: String) -> String:
+	return m if faces.has(m) else ""
+
+func _ready():
+	set_process(calm != "" and Drama.on())
+
+# Shows a face for `secs` (at the battle's speed), then the calm one again; 0: until the next one.
+var _face_tween = null
+func express(m: String, secs: float):
+	if not is_inside_tree() or faces.is_empty():
+		return
+	if _face_tween != null:
+		_face_tween.kill()
+	_face_tween = Drama.tween(self)
+	_turn_to(_face_tween, m, 0.07)
+	if secs > 0.0:
+		_face_tween.tween_interval(secs)
+		_face_tween.tween_callback(func(): _change(calm))
+		_face_tween.tween_method(_blend, 0.0, 1.0, 0.3)
+
+func _turn_to(t: Tween, m: String, secs: float):
+	_change(m)
+	t.tween_method(_blend, 0.0, 1.0, secs)
+
+func _change(m: String):
+	m = _known(m)
+	if m == mood:
+		blend = 1.0
+		mood_was = m
+	else:
+		mood_was = mood
+		mood = m
+		blend = 0.0
+
+func _blend(k: float):
+	if mood_was != mood:
+		blend = k
+		queue_redraw()
+
+# Only a hero in danger or about to win moves by itself; every other one is drawn once.
+const FRAME = 1.0 / 30.0
+const SLOW = 1.0 / 12.0    # the glow of one about to win changes slowly
+var _due = 0.0
+func _process(delta):
+	stir += delta
+	_due -= delta
+	if _due <= 0.0:
+		_due = SLOW if calm != "worried" else FRAME if Drama.full() else FRAME * 1.5
+		queue_redraw()
 
 # The Nexus gem over the painting's foot, and the plate across its top.
 func dress(orb: Control, plate: Control):
@@ -81,16 +164,19 @@ func _outline(r: Rect2, rad: float) -> PackedVector2Array:
 			pts.append(c + Vector2(cos(a), sin(a)) * rad)
 	return pts
 
-const FOOT = 128.0   # how much of the panel melts into dark for the gem and its number
+const FOOT = 128.0   # (half of a low panel) how much of the panel melts into dark for the gem and its number
 const DEEP = 0.12     # and how much of the picture's light is left there
+
+func _foot() -> float:
+	return min(FOOT, size.y * 0.5)
 
 # The part of the panel `pts` inside `room`, painted with `tex` (or plain `col`), darkening towards the foot. One layer:
 # the dark is in the corners' colours, not a second see-through piece on top.
-func _piece(pts: PackedVector2Array, room: Rect2, col: Color, tex = null, uv_of = null):
-	var y0 = max(0.0, size.y - FOOT)
+func _piece(pts: PackedVector2Array, room: Rect2, col: Color, tex = null, uv_of = null, clear := 1.0):
+	var y0 = size.y - _foot()
 	var y1 = size.y - ROUND
 	if tex != null:
-		col = col * flush * Color(1.0 - 0.2 * wear, 1.0 - 0.42 * wear, 1.0 - 0.42 * wear)
+		col = col * flush * _light() * Color(1.0 - 0.2 * wear, 1.0 - 0.42 * wear, 1.0 - 0.42 * wear)
 	for band in [Vector2(0, y0), Vector2(y0, y1), Vector2(y1, size.y)]:
 		var box = Rect2(room.position.x, max(band.x, room.position.y), room.size.x, 0)
 		box.end.y = min(band.y, room.end.y)
@@ -102,43 +188,98 @@ func _piece(pts: PackedVector2Array, room: Rect2, col: Color, tex = null, uv_of 
 			var uv = PackedVector2Array()
 			for p in part:
 				var k = lerpf(1.0, DEEP, clampf((p.y - y0) / max(1.0, y1 - y0), 0.0, 1.0))
-				cols.append(Color(col.r * k, col.g * k, col.b * k, 1.0))
+				cols.append(Color(col.r * k, col.g * k, col.b * k, clear))
 				if tex != null:
 					uv.append(uv_of.call(p))
 			draw_polygon(part, cols, uv, tex)
+
+func _picture(m: String) -> Variant:
+	var file = str(faces.get(m, "")) if m != "" else art_file
+	return CardWidget.texture_for(self, file, size.x * 1.3) if file != "" else null
+
+# Where the painting stands: under the plate, and in a low, wide panel right of the gem.
+func _wide() -> bool:
+	return size.x > (size.y - PLATE_H) * 1.3
+
+func _room() -> Rect2:
+	var room = Rect2(0, PLATE_H, size.x, size.y - PLATE_H)
+	if _wide():
+		room.position.x = size.x * WIDE_FROM
+		room.size.x -= room.position.x
+	return room
+
+# How it breathes: [bigger by, up by], and the light that comes and goes with it.
+func _breath() -> Array:
+	if not is_processing() or calm != "worried":
+		return [0.0, 0.0]
+	return [0.022 + 0.018 * sin(stir * TAU * 1.5), 0.006 * sin(stir * TAU * 1.5 + 0.8)]
+
+func _light() -> Color:
+	if not is_processing():
+		return Color.WHITE
+	if calm == "worried":
+		return Color.WHITE.lerp(Color(1.12, 0.86, 0.84), 0.5 + 0.5 * sin(stir * TAU * 1.5))
+	return Color.WHITE.lerp(Color(1.28, 1.2, 1.02), 0.5 + 0.5 * sin(stir * TAU * 0.45))
+
+const FACE_TOP = 0.05      # the part of a painted face's picture left out over the head
+const LOW = 190.0          # in a panel lower than this (phones) the gem would cover the face: it stands at the right,
+const LOW_FACE = 0.78      # this wide, and higher up, so its eyes and mouth are clear of the gem and the number
+const WIDE_FACE = 1.12     # and in a low, wide panel (a phone held upright) this much wider than it is tall
+
+# The panel filled with one picture: the champion's painting (m = "") or one of its painted faces.
+func _paint(pts: PackedVector2Array, tex, m: String, clear: float):
+	var ground = Color(tint.darkened(0.75), 1.0)
+	if tex == null:
+		_piece(pts, Rect2(Vector2.ZERO, size), ground, null, null, clear)
+		return
+	var room = _room()
+	var wide = _wide()
+	var low = m != "" and size.y < LOW
+	if low:   # the whole head, not a strip of it
+		var w = min(room.size.x, room.size.y * WIDE_FACE) if wide else room.size.x * LOW_FACE
+		room.position.x = room.end.x - w
+		room.size.x = w
+		wide = true
+	if wide:
+		_piece(pts, Rect2(0, PLATE_H, room.position.x, room.size.y), ground, null, null, clear)
+	_piece(pts, Rect2(0, 0, size.x, PLATE_H), ground, null, null, clear)   # no pixel is painted twice: the ground only beside the painting
+	var ts = tex.get_size()
+	var k = max(room.size.x / ts.x, room.size.y / ts.y)
+	var src = Rect2(Vector2.ZERO, room.size / k)
+	var top = ts.y * (0.09 if low else FACE_TOP) if m != "" else face_top(art_file, tex)
+	src.position = Vector2((ts.x - src.size.x) * 0.5, clampf(top, 0.0, ts.y - src.size.y))
+	var air = _breath()
+	_piece(pts, room, Color.WHITE, tex, func(p):
+		var q = ((p - room.position) / room.size - Vector2(0.5, 0.5) - lean - Vector2(0, air[1])) / (1.0 + swell + air[0])
+		q = Vector2(q.x * room.size.x, q.y * room.size.y).rotated(-turn) / room.size + Vector2(0.5, 0.5)
+		return (src.position + src.size * Vector2(1.0 - q.x if away else q.x, q.y)) / ts, clear)
+	if wide:   # its left edge comes out of the ground
+		var x0 = room.position.x
+		var x1 = x0 + room.size.x * (0.3 if low else 0.45)
+		var foot = Color(ground.r * DEEP, ground.g * DEEP, ground.b * DEEP, clear)
+		var mid = size.y - _foot()   # as the ground beside it darkens (_piece)
+		for q in [[room.position.y, mid, ground, ground], [mid, size.y - ROUND, ground, foot], [size.y - ROUND, size.y - 1.0, foot, foot]]:
+			draw_polygon(PackedVector2Array([Vector2(x0, q[0]), Vector2(x1, q[0]), Vector2(x1, q[1]), Vector2(x0, q[1])]),
+				PackedColorArray([Color(q[2], clear), Color(q[2], 0.0), Color(q[3], 0.0), Color(q[3], clear)]))
 
 func _draw():
 	var r = Rect2(Vector2.ZERO, size)
 	if r.size.x < 8 or r.size.y < 8:
 		return
 	var pts = _outline(r, ROUND)
-	var tex = CardWidget.texture_for(self, art_file, size.x * 1.3) if art_file != "" else null
-	var ground = Color(tint.darkened(0.75), 1.0)
-	if tex == null:
-		_piece(pts, r, ground)
+	var under = _picture(mood_was) if blend < 1.0 else null
+	var tex = _picture(mood)
+	if tex == null and mood != "":
+		tex = _picture("")   # still being read from the disk
+		_paint(pts, tex, "", 1.0)
 	else:
-		var room = Rect2(0, PLATE_H, size.x, size.y - PLATE_H)
-		var wide = room.size.x > room.size.y * 1.3   # a low, wide panel: the painting stands right of the gem
-		if wide:
-			room.position.x = size.x * WIDE_FROM
-			room.size.x -= room.position.x
-			_piece(pts, Rect2(0, PLATE_H, room.position.x, room.size.y), ground)
-		_piece(pts, Rect2(0, 0, size.x, PLATE_H), ground)   # no pixel is painted twice: the ground only beside the painting
-		var ts = tex.get_size()
-		var k = max(room.size.x / ts.x, room.size.y / ts.y)
-		var src = Rect2(Vector2.ZERO, room.size / k)
-		src.position = Vector2((ts.x - src.size.x) * 0.5, clampf(face_top(art_file, tex), 0.0, ts.y - src.size.y))
-		_piece(pts, room, Color.WHITE, tex, func(p):
-			var q = ((p - room.position) / room.size - Vector2(0.5, 0.5) - lean) / (1.0 + swell)
-			q = Vector2(q.x * room.size.x, q.y * room.size.y).rotated(-turn) / room.size + Vector2(0.5, 0.5)
-			return (src.position + src.size * Vector2(1.0 - q.x if away else q.x, q.y)) / ts)
-		if wide:   # its left edge comes out of the ground
-			var fade = Rect2(room.position, Vector2(room.size.x * 0.45, room.size.y - 1.0))
-			var base = Color(ground.r * 0.5, ground.g * 0.5, ground.b * 0.5, 1.0)
-			var none = Color(base, 0.0)
-			draw_polygon(PackedVector2Array([fade.position, Vector2(fade.end.x, fade.position.y), fade.end, Vector2(fade.position.x, fade.end.y)]), PackedColorArray([ground, Color(ground, 0.0), none, base]))
-		if wear > 0.0:
-			_worn(room)
+		if blend < 1.0:
+			_paint(pts, under, mood_was, 1.0)
+		_paint(pts, tex, mood, blend)
+	for m in faces:          # ready before the first blow
+		_picture(m)
+	if tex != null and wear > 0.0:
+		_worn(_room())
 	pts.append(pts[0])
 	if lit:
 		draw_polyline(pts, Color(tint, 0.28), 8.0, true)
@@ -149,7 +290,7 @@ func _draw():
 # The marks of the fight on the painting: red light closing in from its edges, and cracks in the glass over it that
 # grow from the corners with every blow. The same hero cracks the same way.
 func _worn(room: Rect2):
-	var red = Color(0.75, 0.03, 0.02, 0.5 * wear)
+	var red = Color(0.75, 0.03, 0.02, (0.5 if mood == "" else 0.3) * wear)
 	var none = Color(red, 0.0)
 	var w = room.size.x * (0.16 + 0.2 * wear)
 	for left in [true, false]:
@@ -157,7 +298,9 @@ func _worn(room: Rect2):
 		var x1 = x0 + (w if left else -w)
 		var y1 = room.end.y - ROUND
 		draw_polygon(PackedVector2Array([Vector2(x0, room.position.y), Vector2(x1, room.position.y), Vector2(x1, y1), Vector2(x0, y1)]), PackedColorArray([red, none, none, red]))
-	room.size.y = max(20.0, room.size.y - FOOT * 0.75)   # the glass over the number stays whole: cracks there read as a scribble
+	if mood != "" and size.y < LOW:
+		return   # no cracks across a small face
+	room.size.y = max(20.0, room.size.y - _foot() * 0.75)   # the glass over the number stays whole: cracks there read as a scribble
 	var rng = RandomNumberGenerator.new()
 	rng.seed = hash(art_file)
 	for i in range(CRACKS):
@@ -166,7 +309,7 @@ func _worn(room: Rect2):
 		var side = i % 2 == 0
 		var at = Vector2(room.position.x if side else room.end.x, room.position.y + room.size.y * rng.randf_range(0.08, 0.72))
 		var dir = Vector2(1.0 if side else -1.0, rng.randf_range(-0.7, 0.9)).normalized()
-		_crack(at, dir, room.size.x * 0.4 * grown, rng, 2.0, room)
+		_crack(at, dir, room.size.x * (0.4 if mood == "" else 0.2) * grown, rng, 2.0, room)
 
 const CRACKS = 6
 func _crack(at: Vector2, dir: Vector2, length: float, rng, wide: float, room: Rect2):

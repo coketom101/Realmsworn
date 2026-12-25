@@ -213,7 +213,7 @@ func _show_form(id, swap):
 		_epithet.text = parts[1].to_upper()
 		_epithet.visible = parts[1] != ""
 		var big = 32 if UITheme.phone_pages else (46 if ui.size.y >= 900 else 38)
-		UITheme.heading(_name, name_size(_name.text, big, words_w() if not UITheme.upright else 560.0), UITheme.GOLD_BRIGHT, 2, 800)
+		UITheme.heading(_name, name_size(_name.text, big, words_w() if not UITheme.upright else 500.0), UITheme.GOLD_BRIGHT, 2, 800)
 		_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	if is_instance_valid(_quote):
 		var said = ChampionLines.line(db(), first, "play" if form == 0 else "level", form == list.size() - 1 and form > 1)
@@ -291,11 +291,16 @@ func _identity(parent, id):
 	line.autowrap_mode = TextServer.AUTOWRAP_OFF
 	line.clip_text = true
 	line.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	host.favourite_heart(top, id)
-	_name = ui._add_label(parent, str(c["name"]).to_upper(), 36)
+	var name_row = top
+	if UITheme.upright:   # the heart stands beside the name, which is as tall as it: a row it made taller pushed the page off the screen
+		name_row = HBoxContainer.new()
+		parent.add_child(name_row)
+	_name = ui._add_label(name_row if UITheme.upright else parent, str(c["name"]).to_upper(), 36)
 	_name.name = "ChampionName"
 	_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_name.add_theme_constant_override("line_spacing", -8)
+	_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	host.favourite_heart(name_row, id)
 	_epithet = ui._add_label(parent, "", 17)
 	_epithet.name = "ChampionEpithet"
 	UITheme.heading(_epithet, 17, UITheme.TEXT, 3, 600)

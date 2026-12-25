@@ -98,7 +98,7 @@ static func draw(ui, parent: Control, go: Dictionary, champ: String, width: floa
 	var upright = UITheme.upright and UITheme.phone_pages
 	var tight = UITheme.phone_pages and not upright   # sideways phones: under the card fan, the first row only
 	var pc_rows = MOST + 1 if ui.size.y >= 900 else MOST   # (a 1280x800 window: a fourth row reached the card fan)
-	var rows = plan(ui, pc_rows if not UITheme.phone_pages else (1 if tight else MOST), champ)
+	var rows = plan(ui, pc_rows if not UITheme.phone_pages else (1 if tight else 2), champ)
 	if rows.is_empty():
 		return null
 	var phone = UITheme.phone_pages

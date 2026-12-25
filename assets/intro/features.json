@@ -184,6 +184,21 @@
    "tint": "#9fd0ff"
   },
   {
+   "id": "risk",
+   "name": "Risk it for more",
+   "wins": 3,
+   "group": "road",
+   "setting": "risk_battles",
+   "text": "after a win you can fight a tougher foe to double the reward",
+   "how": [
+    "You won a reward. Take it, or press RISK IT and put it on the line against a tougher foe that steps up at once.",
+    "Win and you choose twice, with the gold paid again. Lose and the reward and half your Nexus health are gone, but the adventure goes on."
+   ],
+   "pic": "scenes:base--story_card_sharp",
+   "icon": "coin",
+   "tint": "#ff9a5c"
+  },
+  {
    "id": "forge",
    "name": "Relic Forge",
    "wins": 3,

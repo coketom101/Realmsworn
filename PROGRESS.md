@@ -6399,3 +6399,11 @@ One of the ten additions Thomas approved: "when two of your champions are on the
 - The AI waits a little for a partner that is nearly there and picks the better of the two (src/ai/ai_player.gd). Enemies in adventures have none.
 - Balance: five roads played with and without it, none moved by more than luck (docs/balance/team_ultimates_2026-12-25.md), so the enemies got no answer.
 - Tests: tests/suites/team_ultimates.gd. Shots: team, team_ready, team_card, team_three, team_foe, team_moves, team_support; film `tools/anim_frames.gd -- <dir> full team`; `battle_fit_check` and sims take `team` (`teamlog` prints every battle with a partner, `team_need=N` tries another charge).
+
+## Risk it for more (2026-12-25)
+- Thomas said yes to a double-or-nothing battle: "after a win, take your reward or fight a harder battle to double it". The reward page of a won battle or elite has a RISK IT button. It opens one page: who steps up (an elite of the road's own strength, with its powers) and what is at stake. FIGHT FOR IT starts the battle at once, KEEP MY REWARD goes back to the choice.
+- Won: the reward stays open, a second one of the same kind follows it (without what the first one showed), and the first win's gold is paid again. Lost: the reward and its gold are gone and the Nexus drops to half of what it was, but the road goes on and no revive is used. Never the last stand, never the end of a run.
+- How often: once on a short road, twice from 10 stops, three times from 18. Not at bosses, chased stops, heists or hunts, and not at the last stop of a road. An adventure can say `"risk": false`. The foe is one the road can deal anyway, picked by the run's seed, without any extra (portent, plan, living ground, mission).
+- Both sides start the battle with 2 mana gems more (new side setting `more_gems`), so it is over sooner than an elite.
+- It opens after three wins like the other newer features (card, Guide, settings switch "Risk it for more"), has a scene in the run's story, two achievements and a daily quest. No new art, sounds or voices.
+- Rules src/adventure/risk_it.gd, page src/ui/risk_ui.gd, tests tests/suites/risk_it.gd, balance docs/balance/risk_it_2026-12-25.md.

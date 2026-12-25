@@ -14,6 +14,7 @@ const MapHunter = preload("res://src/adventure/map_hunter.gd")
 const DayNight = preload("res://src/adventure/day_night.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
 const RivalUI = preload("res://src/ui/rival_ui.gd")
+const RiskIt = preload("res://src/adventure/risk_it.gd")
 
 # 600 wide: these two are behind the DECK button right beside them (with them a late run's bar needed 650)
 const UPRIGHT_LEFT_OUT = ["Powers", "Deck"]
@@ -98,6 +99,8 @@ static func steps_of(host) -> Array:
 		at = at if at != "" else str(s.get("position", ""))
 	if at == RoadRival.ID:   # nor is the rival's duel: you stand before the last boss
 		at = str(s.get("position", ""))
+	if at == RiskIt.ID:   # nor is the battle you risk a reward for: at the stop that paid it
+		at = str(s["risk"].get("fight", {}).get("at", ""))
 	var hunted = HunterUI.road_column(run)
 	var ahead = run.node(RivalUI.stands_at(run))
 	var cols = {}

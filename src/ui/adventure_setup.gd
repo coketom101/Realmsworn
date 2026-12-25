@@ -22,6 +22,7 @@ const Journeys = preload("res://src/progression/journeys.gd")
 const StatIcon = preload("res://src/ui/stat_icon.gd")
 const LazyList = preload("res://src/ui/lazy_list.gd")
 const ChampionPortrait = preload("res://src/ui/champion_portrait.gd")
+const Favourites = preload("res://src/progression/favourites.gd")
 
 # PoC (2026-12-08, Thomas: "tabs in tabs in tabs"): this page holds only what an adventure needs. Stars, Marks,
 # looks, the starting deck and the plan live on the champion page (its row "Champion page" opens it).
@@ -1003,7 +1004,7 @@ func _options_tab(body):
 	var all = db().champions.keys().filter(func(x): return x != champion() and prog().why_locked(x) == "" \
 		and (not db().adventures.has(aid) or db().adventure_champions(db().adventures[aid]).has(x)))
 	all.sort_custom(func(a, b): return str(db().champions[a]["name"]) < str(db().champions[b]["name"]))
-	for champ in all:
+	for champ in Favourites.first(ui.profile, all):
 		LazyList.slot(flow2, Vector2(132, 184 + 22), _partner_pick.bind(champ, second))
 
 # ---------- Options > Ascent (src/adventure/ascent.gd) ----------
@@ -1130,6 +1131,7 @@ func _partner_pick(slot, champ, chosen):
 	var w = ChampionPortrait.new().setup(c["name"], db().art_file(c["card"]), prog().level(champ), prog().stars(champ), false).with_region(str(c.get("region", "")))
 	w.name = "SetupPartner_" + champ.replace(":", "_")
 	w.set_meta("zoom_card", c["card"])
+	w.favourite = Favourites.has(ui.profile, champ)
 	w.pressed.connect(set_partner.bind(champ))
 	var duo = RunExtras.duo_for(db(), champion(), champ)
 	w.tooltip_text = "Travel with %s" % c["name"] + ("\nDuo bonus - %s: %s" % [duo["name"], menus._duo_text(duo)] if duo != null else "")

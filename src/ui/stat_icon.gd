@@ -30,6 +30,16 @@ static func make(k, side = 18, tint = null) -> Control:
 static func kinds() -> Array:
 	return COLOURS.keys()
 
+# A heart's outline round `c` (also the favourites' heart, src/ui/fav_heart.gd).
+static func heart_points(c: Vector2, r: float) -> PackedVector2Array:
+	var pts = PackedVector2Array()
+	for i in range(48):
+		var t = TAU * i / 48.0
+		var x = 16 * pow(sin(t), 3)
+		var y = -(13 * cos(t) - 5 * cos(2 * t) - 2 * cos(3 * t) - cos(4 * t))
+		pts.append(c + Vector2(x, y) * r / 17.0)
+	return pts
+
 # A crescent moon round `c` (also the night sky's, src/ui/night_ui.gd), open to the upper right.
 static func crescent(on: CanvasItem, c: Vector2, r: float, tone: Color):
 	var pts = PackedVector2Array()
@@ -49,13 +59,7 @@ func _draw():
 	var c = size / 2.0
 	match kind:
 		"heart":
-			var pts = PackedVector2Array()
-			for i in range(48):
-				var t = TAU * i / 48.0
-				var x = 16 * pow(sin(t), 3)
-				var y = -(13 * cos(t) - 5 * cos(2 * t) - 2 * cos(3 * t) - cos(4 * t))
-				pts.append(c + Vector2(x, y) * r / 17.0)
-			draw_colored_polygon(pts, colour)
+			draw_colored_polygon(heart_points(c, r), colour)
 		"coin":
 			draw_circle(c, r * 0.92, colour.darkened(0.35))
 			draw_circle(c, r * 0.74, colour)

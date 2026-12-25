@@ -1636,6 +1636,20 @@ func screenshot_setup(scenario):
 			ui.menus.champion_sort = "power"
 			ui.menus.filters_open = true
 			ui.menus.show_roster()
+		"favourites":   # the champion list with a few favourites on top (src/progression/favourites.gd)
+			ui.profile["favourites"] = ui.db.champions.keys().slice(3, 7)
+			ui.menus.show_roster()
+		"surprise", "surprise_home", "surprise_map":   # "Surprise me": its three cards, and where its button stands
+			ui.saves.delete_run(ui.PROFILE)
+			ui.profile["adventures"]["started"] = 4
+			if scenario == "surprise_map":
+				ui.menus.world_map().open("base:champ_veyra")
+			else:
+				ui.menus.show_menu()
+			if scenario == "surprise":
+				ui.open_surprise()
+				ui.surprise_panel.rng = load("res://src/engine/rng.gd").new(11)
+				ui.surprise_panel.deal()
 		"champion_record":
 			# the Record tab with a few adventures won and lost (run history in memory only)
 			var advs = ui.db.adventures.keys().filter(func(x): return not ui.db.adventures[x].get("hidden", false))

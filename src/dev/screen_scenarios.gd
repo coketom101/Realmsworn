@@ -1293,6 +1293,49 @@ func screenshot_setup(scenario):
 			ui.game.priority = ui.FOE
 			ui.ai_enabled = false
 			ui._refresh()
+		"lethal_sure", "lethal_block", "lethal_win", "lethal_line", "lethal_pull", "lethal_boss", "lethal_plan", "lethal_plan_win", "lethal_defend":   # the lethal watch (src/ui/lethal_ui.gd)
+			ui.profile["settings"]["enemy_pace"] = "instant"
+			var lc = {"name": "The Ashen Judge", "player": {"deck": "base:starter_veyra", "nexus": 24}, "enemy": {"deck": "base:starter_orla"}}
+			if scenario in ["lethal_boss", "lethal_plan", "lethal_plan_win"]:   # its guard and its Ultimate share the painting with the ribbon
+				lc["enemy"]["guard"] = BossGuard.config(Heroics.data()["guard"], true)
+				lc["enemy"]["ultimate"] = Heroics.ultimate_of_deck(ui.db, lc["enemy"])
+			if scenario in ["lethal_plan", "lethal_plan_win"]:   # and so may its plan (src/engine/enemy_plans.gd)
+				var Plans = load("res://src/adventure/plans.gd")
+				lc["rules"] = Main.Combat.RULES
+				lc["enemy"]["plans"] = Plans.setup_of([Plans.plan("siege_ram")], 3)
+			ui.start_config(lc, 21)
+			for p in range(2):
+				ui.game.apply({"type": "mulligan", "player": p, "indices": []})
+			ui.ai_enabled = scenario != "lethal_defend"
+			var win = scenario in ["lethal_win", "lethal_line", "lethal_pull", "lethal_boss", "lethal_plan_win"]
+			for i in range(3):
+				ui.game.summon(ui.FOE, "base:recruit")["power"] = 1 if win else 7
+			for id in ["base:veyra", "base:recruit"] + (["base:recruit", "base:recruit"] if win else []):
+				ui.game.summon(ui.ME, id)["power"] = 6
+			if scenario == "lethal_sure":
+				ui.game.players[ui.ME]["board"].pop_back()
+			if scenario == "lethal_pull":   # the only blocker has to be pulled away first
+				for p in range(2):
+					ui.game.players[p]["board"].resize(2 if p == ui.ME else 1)
+				ui.game.players[ui.ME]["board"][1]["power"] = 1
+				ui.game.players[ui.ME]["board"][1]["keywords"].append("challenger")
+			ui.game.events.clear()
+			ui.game.priority = ui.ME
+			ui.game.players[ui.ME]["nexus"] = 24 if win else 13
+			ui.game.players[ui.FOE]["nexus"] = 5 if win else 30
+			if scenario in ["lethal_plan", "lethal_plan_win"]:
+				ui.game.round_num = int(ui.game.players[ui.FOE]["plans"]["due"])
+				ui.game.first_attacker = ui.ME if ui.game.round_num % 2 == 1 else ui.FOE   # the round is yours, the next one the enemy's
+				EnemyPlans.announce(ui.game)
+			if scenario == "lethal_defend":
+				ui.game.players[ui.FOE]["attack_token"] = true
+				ui.game.priority = ui.FOE
+				ui.game.apply({"type": "attack", "player": ui.FOE, "attackers": ui.game.players[ui.FOE]["board"].map(func(u): return {"attacker": u["uid"]})})
+			ui.fx_seen = ui.game.fx.size()
+			ui.profile["settings"]["effects"] = "off"
+			ui._refresh()
+			if scenario in ["lethal_line", "lethal_pull"]:
+				ui._board_part()._on_select_all()
 		"respond":
 			# the answer window: the enemy's bolt waits on the stack and you hold a spell that can answer it
 			ui.profile["settings"]["enemy_pace"] = "instant"

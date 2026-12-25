@@ -471,7 +471,9 @@ func _draw_preview(pv):
 		if pv["mode"] == "attack" and side == 1:
 			text += " if unblocked"
 		if pv.get("lethal", false) and side == 1:
-			text = "LETHAL" + (" if unblocked" if pv["mode"] == "attack" else "")
+			text = "LETHAL" + (" if unblocked" if pv["mode"] == "attack" and not pv.get("sure", false) else "")   # (sure: lethal_ui.gd)
+		if pv.get("fatal", false) and side == 0:
+			text = "DEFEAT"
 		# on its own hero's painting, over the gem (under the enemy's it covered your name plate); a low panel has no room
 		# there, so it hangs on that panel's lower edge
 		var y = orb.position.y - 12

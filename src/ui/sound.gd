@@ -69,10 +69,23 @@ var _music = null
 
 func _ready():
 	enabled = DisplayServer.get_name() != "headless"
+	if enabled:
+		_limit()
 	for i in range(12):
 		var p = AudioStreamPlayer.new()
 		add_child(p)
 		_players.append(p)
+
+# Several loud sounds at one moment (a thud, a region's accent, a hit) add up to more than a speaker can play and
+# crackled: a limiter on the way out holds them just under full.
+static func _limit():
+	for i in range(AudioServer.get_bus_effect_count(0)):
+		if AudioServer.get_bus_effect(0, i) is AudioEffectHardLimiter:
+			return
+	var fx = AudioEffectHardLimiter.new()
+	fx.ceiling_db = -0.5
+	fx.resource_name = "SumLimit"
+	AudioServer.add_bus_effect(0, fx)
 
 func set_volumes(sfx, music):
 	sfx_volume = clamp(int(sfx), 0, 100)
@@ -87,7 +100,7 @@ func set_volumes(sfx, music):
 static func _db(v):
 	return -80.0 if v <= 0 else linear_to_db(float(v) / 100.0)
 
-# db: louder or softer than the sound is (a chain's hits grow, combo_finish.gd).
+# db: louder or softer than the sound is (a chain's hits grow, combo_finish.gd; a region's accent plays under the thud).
 func play(name, pitch := 1.0, db := 0.0):
 	heard += 1
 	played.append(name)
@@ -101,6 +114,7 @@ func play(name, pitch := 1.0, db := 0.0):
 		if _pending.has(name):
 			_pending[name]["play"] = Time.get_ticks_msec()
 			_pending[name]["pitch"] = pitch
+			_pending[name]["db"] = db
 		return
 	_play_stream(s, pitch, db)
 
@@ -229,7 +243,7 @@ func _collect_made():
 			continue
 		_cache[name] = Synth.wav_of(job["out"]["bytes"])
 		if int(job["play"]) > 0 and Time.get_ticks_msec() - int(job["play"]) <= PLAY_LATE_MS and sfx_volume > 0:
-			_play_stream(_cache[name], float(job.get("pitch", 1.0)))
+			_play_stream(_cache[name], float(job.get("pitch", 1.0)), float(job.get("db", 0.0)))
 
 func _exit_tree():
 	for name in _pending:

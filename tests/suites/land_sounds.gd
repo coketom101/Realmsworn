@@ -121,3 +121,12 @@ func test_never_a_wall_of_sound():
 	check(out.size() == Land.MOST, "at most %d landings a move (%d)" % [Land.MOST, out.size()])
 	check(out[0][0] < out[1][0] - Land.SAME, "the same one at the same moment is heard once")
 	completed = true
+
+# The layer that plays them hands over a pitch and a loudness too: the game's own sfx must take all three.
+func test_the_game_takes_a_quieter_accent():
+	var ui = make_ui()
+	ui.sound.played.clear()
+	ui.sfx.callv(["land:frostmere:1", 1.0, Land.UNDER])
+	check(ui.sound.played.count("land:frostmere:1") == 1, "played with a loudness of its own")
+	check(Land.UNDER > -10.0 and Land.UNDER < 0.0, "the accent is under the thud, but heard")
+	completed = true

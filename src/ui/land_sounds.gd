@@ -44,6 +44,7 @@ const SECONDS = 0.62   # of a heavy (2) landing
 
 const SAME = 0.09      # seconds within which the same landing is heard once
 const MOST = 3         # landings heard in one move
+const UNDER = -4.0     # decibels: how far a region's accent stays under the thud it now falls together with
 
 static func has(name) -> bool:
 	return str(name).begins_with(PREFIX)
@@ -133,7 +134,7 @@ static func schedule(steps, layer, sfx: Callable, speed := 1.0):
 		return
 	var fast = clampf(speed, 0.25, 8.0)
 	for e in times(steps, func(name): return peak_of(name) * fast):
-		later(layer, float(e[0]), sfx.bind(e[1]), fast)
+		later(layer, float(e[0]), sfx.bind(e[1], 1.0, UNDER if str(e[1]).begins_with("theme:") else 0.0), fast)
 
 static func later(layer, at: float, what: Callable, speed: float):
 	var t = layer.create_tween()

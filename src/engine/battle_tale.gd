@@ -34,7 +34,7 @@ func blame(c, ctx: Dictionary):
 		u = c.find_landmark(src)
 	var card = str(u["card"]) if u != null else ""
 	if card == "" and ctx.has("power"):
-		from = "power:" + str(ctx["power"])
+		from = "power:" + str(ctx["power"]).get_slice("#", 0).get_slice("^", 0)   # (a second copy or a prestige tier: the power itself)
 		return
 	if card == "":
 		card = str(ctx.get("sheet_card", ctx.get("event_card", "")))

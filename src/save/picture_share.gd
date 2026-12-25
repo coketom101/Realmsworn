@@ -73,7 +73,7 @@ static func save(img: Image, name: String) -> Dictionary:
 	return {"ok": false, "path": "", "text": "The picture could not be saved: no folder on this computer takes files."}
 
 static func write(path: String, bytes: PackedByteArray) -> bool:
-	if not path.contains("://"):   # (a content:// address from Android's save window has no folder to make)
+	if not path.begins_with("content:"):   # (a content:// address from Android's save window has no folder to make)
 		DirAccess.make_dir_recursive_absolute(path.get_base_dir())
 	var f = FileAccess.open(path, FileAccess.WRITE)
 	if f == null:

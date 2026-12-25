@@ -138,7 +138,7 @@ func _unit_slot(parent, u, side, card_size, compact, lane = false, ground = ""):
 		w.gui_input.connect(_on_unit_input.bind(u["uid"], side, w))
 	else:
 		w.gui_input.connect(plan.on_foe_input.bind(u["uid"], w))
-	if side == EnemyPlans.HERO and EnemyPlans.open(ui.game).get("uid", -1) == u["uid"]:   # a boss's plan is after it
+	if EnemyPlans.open(ui.game, 1 - side).get("uid", -1) == u["uid"]:   # a boss's plan is after it (or your scheme, playing as one)
 		slot.add_child(PlanUI.Mark.new().setup(card_size))
 	if Main.SpotMarks.is_maker(ui.db, u["card"]):
 		w.mouse_entered.connect(link_spots.bind(side, true, u["card"]))

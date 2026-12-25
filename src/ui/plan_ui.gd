@@ -13,6 +13,7 @@ const Painted = preload("res://src/ui/vfx/painted_fx.gd")
 const DANGER = Color("#ff8a5c")
 const SAFE = Color("#8be59a")
 const HALF = Color("#ffd97a")
+const OWN = Color("#d9a2ff")          # your own schemes, playing as a boss
 const BAR = Vector2(640, 40)          # in the top bar: the most it takes, and the least (what stops it goes first)
 const BAR_LEAST = 236.0
 const TALL = 76.0                     # upright, on a row of its own
@@ -50,9 +51,9 @@ class Strip extends Control:
 	var broken = false   # an answer that can't be met any more this round
 	var tall = false
 	var icon = null
+	var tint = null      # a colour of its own instead of the plan's (your own schemes, src/ui/scheme_ui.gd)
 
 	func setup(game, over: bool):
-		name = "PlanStrip"
 		tall = over
 		var now = EnemyPlans.coming(game)
 		var pl = game.players[EnemyPlans.FOE]["plans"]
@@ -76,6 +77,10 @@ class Strip extends Control:
 			for p in pl["list"]:
 				if p["id"] == pl["last"].get("id", ""):
 					art = p["art"]
+		return finish(art)
+	# Once the words and numbers are set.
+	func finish(art) -> Control:
+		name = "PlanStrip"
 		icon = PowerIcon.new().setup(ArtFolder.find("powers", str(art)), colour(), _icon_side())
 		add_child(icon)
 		mouse_filter = Control.MOUSE_FILTER_STOP
@@ -86,6 +91,8 @@ class Strip extends Control:
 	func _icon_side() -> float:
 		return 60.0 if tall else 34.0
 	func colour() -> Color:
+		if tint != null:
+			return tint
 		return SAFE if state == "stopped" else HALF if half else DANGER
 	func _font(w):
 		var f = UITheme.ui_font(w, 1)
@@ -162,7 +169,7 @@ class Strip extends Control:
 
 # The unit a plan is after: red corners round its card and a word on it.
 class Mark extends Control:
-	func setup(card_size: Vector2) -> Control:
+	func setup(card_size: Vector2) -> Control:   # yours to save, or marked by your own scheme (src/ui/scheme_ui.gd)
 		name = "PlanMark"
 		size = card_size
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -191,8 +198,8 @@ static func steps(events: Array, out: Array, full: bool) -> Array:
 		if str(e.get("t", "")) != "plan":
 			continue
 		var how = str(e["how"])
-		var at = last + 0.35 if how in ["coming", "stopped"] else 0.0 if how in ["full", "half"] else last * 0.5
-		more.append({"anim": "plan_" + how, "at": at, "name": str(e.get("name", "")), "words": str(e.get("words", "")), "move": str(e.get("move", "")), "full": full})
+		var at = last + 0.35 if how in ["coming", "bluff", "stopped"] else 0.0 if how in ["full", "half"] else last * 0.5
+		more.append({"anim": "plan_" + how, "at": at, "name": str(e.get("name", "")), "words": str(e.get("words", "")), "move": str(e.get("move", "")), "full": full, "own": int(e.get("p", EnemyPlans.FOE)) == EnemyPlans.HERO})
 	return out + more
 
 static func play(layer: Control, s: Dictionary, strip, center: Vector2):
@@ -200,11 +207,19 @@ static func play(layer: Control, s: Dictionary, strip, center: Vector2):
 	var there = is_instance_valid(strip)
 	var fs = 34 if UITheme.upright else 44
 	center -= Vector2(0, 78)   # in the enemy's empty lane, over the round's banner
+	if s.get("own", false):   # playing as the boss: good news and bad news change places
+		if s["anim"] == "plan_stopped":
+			Juice.callout(layer, "SCHEME STOPPED", center, at, DANGER, fs, s["full"], "You are Vulnerable", 1.0)
+			return
+		if s["anim"] == "plan_bluff":
+			Juice.callout(layer, "BLUFF!", center, at, OWN, fs, s["full"], "%s: %s" % [s["name"], s["words"]], 1.1)
+			return
+	var tone = OWN if s.get("own", false) else DANGER
 	match s["anim"]:
 		"plan_coming":
-			Juice.callout(layer, s["name"].to_upper(), center, at, DANGER, fs, s["full"], "Next round: " + s["words"], 1.1)
+			Juice.callout(layer, s["name"].to_upper(), center, at, tone, fs, s["full"], "Next round: " + s["words"], 1.1)
 			if there:
-				Juice.ring(layer, strip.get_global_rect().get_center(), DANGER, at + 0.2, 1.2)
+				Juice.ring(layer, strip.get_global_rect().get_center(), tone, at + 0.2, 1.2)
 		"plan_step":
 			if there:
 				strip.pivot_offset = strip.size / 2.0
@@ -217,6 +232,6 @@ static func play(layer: Control, s: Dictionary, strip, center: Vector2):
 			if there:
 				Painted.play(layer, "level_up", strip.get_global_rect().get_center(), at, {"scale": 0.6})
 		"plan_full", "plan_half":
-			Juice.callout(layer, s["name"].to_upper(), center, at, HALF if s["anim"] == "plan_half" else DANGER, fs, s["full"], s["words"], 0.9)
+			Juice.callout(layer, s["name"].to_upper(), center, at, HALF if s["anim"] == "plan_half" else tone, fs, s["full"], s["words"], 0.9)
 		"plan_gone":
 			Juice.callout(layer, s["name"].to_upper(), center, at, HALF, fs - 10, s["full"], "It has lost its target", 0.7)

@@ -238,6 +238,9 @@ func hub_sections(hub) -> Array:
 				{"id": "cache", "title": "Weekly Cache", "call": show_cache, "tip": "It fills as you play this week and opens when the week turns over"}].filter(func(e): return ui.feature_open(e.get("feature", "")))   # (src/progression/intro_features.gd)
 		"expeditions":
 			return expeditions().hub_sections()
+		"champions":
+			return [{"id": "roster", "title": "Champions", "call": func(): show_roster(), "tip": "Everyone you can take on the road"},
+				{"id": "bosses", "title": "Bosses", "call": func(): ui.lair_ui().show_list(), "tip": "Defend a lair of your own as a boss you have beaten"}]
 		"quests":
 			var out = [
 				{"id": "quests", "title": "Quests", "call": func(): quests_section = "quests"; show_quests(), "tip": "Legend level, daily, weekly and monthly quests"},
@@ -1237,7 +1240,11 @@ func show_roster(pick = null, back_to = null):
 		roster_pick = pick
 		roster_back = back_to
 	ui.screen = "champions"
-	var page = _header("Champions" if roster_pick == null else "Choose a champion", true, roster_back if roster_back != null else ui.show_menu)
+	var page
+	if roster_pick == null and ui.bosses_on():   # the bosses you can play as stand beside them (src/ui/lair_ui.gd)
+		page = hub_page("Champions", "champions", "roster", "", roster_back if roster_back != null else ui.show_menu)
+	else:
+		page = _header("Champions" if roster_pick == null else "Choose a champion", true, roster_back if roster_back != null else ui.show_menu)
 	page.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_roster(page, keep)
 	ui.render_count += 1

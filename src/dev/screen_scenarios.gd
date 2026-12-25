@@ -813,6 +813,9 @@ func screenshot_setup(scenario):
 	if scenario.begins_with("busy_"):   # everything switched on at once (busy_scenarios.gd)
 		load("res://src/dev/busy_scenarios.gd").new(ui).shot(scenario)
 		return
+	if scenario.begins_with("lair_"):   # playing as a boss (lair_scenarios.gd)
+		load("res://src/dev/lair_scenarios.gd").new(ui).shot(scenario)
+		return
 	if scenario.begins_with("bounty"):
 		_bounty_shot(scenario)
 		return

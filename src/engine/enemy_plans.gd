@@ -149,6 +149,13 @@ static func why_not(c, by: int, id: String) -> String:
 			return "A bluff costs %d mana." % int(s.get("bluff", 2))
 	return "" if not _make(c, by, plan[0]).is_empty() else "Nothing for it to work on now."
 
+# What the scheme `id` would be if it were announced now ({}: nothing for it to work on).
+static func preview(c, by: int, id: String) -> Dictionary:
+	for plan in c.players[by]["plans"]["list"]:
+		if plan["id"] == id:
+			return _make(c, by, plan)
+	return {}
+
 static func own_options(c, by: int) -> Array:
 	return c.players[by]["plans"]["list"].map(func(x): return x["id"]).filter(func(id): return why_not(c, by, id) == "") if chosen(c, by) else []
 
@@ -509,6 +516,11 @@ static func _own_words(c, now: Dictionary, n: int) -> String:
 		"frost":
 			return "Frostbite the strongest enemy unit" if now.get("half", false) else "Frostbite all enemy units"
 	return "The hero has %d less mana" % n
+
+# What each move is, without numbers (the page of a boss you can play, src/ui/lair_ui.gd).
+const KINDS = {"storm": "Damage to all enemy units", "strike": "Heavy damage to their best unit", "quake": "Damage to the enemy Nexus", "giant": "A giant bigger than anything they have",
+	"swarm": "Followers from your deck", "charge": "Your units grow and attack in the hero's round", "mend": "Heals your Nexus", "bind": "Stuns their strongest units",
+	"frost": "Frostbites all enemy units", "leak": "The hero has less mana"}
 
 static func _hero_answer(now: Dictionary, n: int) -> String:
 	match str(now["answer"]):

@@ -70,6 +70,10 @@ static func picture(kind: String, id: String) -> String:
 	var file = load("res://src/content/art_folder.gd").find(kind, worn)
 	return file if file != "" or kind != "powers" else load("res://src/content/art_folder.gd").find("cards", worn)
 
+# The card whose painting is its face: its true form once its second phase has come.
+static func face(id: String, turned: bool) -> String:
+	return str(boss(id)["true_card" if turned else "card"])
+
 # Puts the bosses' powers and cards into this database (once).
 static func install(db):
 	if db.powers.has(all()[0]["signature"]):

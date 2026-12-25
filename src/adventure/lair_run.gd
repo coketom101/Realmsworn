@@ -252,7 +252,7 @@ static func finish(run, winner: int, nexus_left: int):
 	if int(lair["beaten"]) >= FIGHTS:
 		s["status"] = "won"
 		return
-	_heal(s, REST)
+	lair["heroes"].back()["rest"] = _heal(s, REST)
 	s["status"] = "map"
 	lair["step"] = "spoils"
 

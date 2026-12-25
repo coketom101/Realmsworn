@@ -2838,13 +2838,43 @@ func _action_sound(action):
 func _apply_with_sound(action):
 	var name = _action_sound(action)
 	var layer = _play_layer_sound(action)
+	var played_id = str(game.players[int(action.get("player", 0))]["hand"][int(action["index"])]) if layer != "" else ""
 	var ok = game.apply(action)
 	if ok and sound != null:
 		if name != "":
 			sound.play(name)
 		if layer != "":
-			sound.play(layer)
+			_landing_accent_now()
+			if _lands_with(action, layer, played_id):
+				landing_accent = {"card": played_id, "side": int(action.get("player", 0)), "name": layer}
+			else:
+				sound.play(layer)
 	return ok
+
+# A region's accent waits for its unit or landmark to land (land_sounds.gd): battle_screen._plan_fx sets it to the
+# landing, or plays it at once when the card never lands. A champion's sting still answers the play itself.
+var landing_accent = {}   # {"card", "side", "name"} from the play until its redraw
+
+func _lands_with(action, layer, id) -> bool:
+	return is_inside_tree() and effects_level() == "full" and layer.begins_with("theme:") and action.get("type", "") == "play" \
+		and str(game.card(id).get("type", "unit")) in ["unit", "landmark"]
+
+func _landing_accent_now():
+	if not landing_accent.is_empty() and sound != null:
+		sound.play(landing_accent["name"])
+	landing_accent = {}
+
+# The landing sounds of the cards that could be played next, made ahead (land_sounds.gd).
+func _landing_sounds() -> Array:
+	var out = []
+	for p in [ME, 1 - ME]:
+		for id in game.players[p]["hand"]:
+			var c = game.card(id)
+			if c.get("type", "unit") in ["unit", "landmark", "spell"]:
+				var name = Sound.LandSounds.name_of(_screen_part()._region_of_card(id), _screen_part()._weight_of_card(id))
+				if not out.has(name):
+					out.append(name)
+	return out
 
 # The sound on top of a card being played: a champion's own sting, else its region's or set's accent.
 func _play_layer_sound(action) -> String:
@@ -4130,6 +4160,9 @@ func hand_top():
 func drop_zone():
 	return _board_part().drop_zone()
 
+func landing_place(i):
+	return _board_part().landing_place(i)
+
 func play_preview(index, target = -1):
 	return _board_part().play_preview(index, target)
 
@@ -4149,7 +4182,7 @@ func use_hand_card(i):
 	return _board_part().use_hand_card(i)
 
 func refuse_card(i, sound = true):
-	return _board_part().refuse_card(i, sound)
+	_board_part().refuse_card(i, sound)   # (it waits for a frame: nothing to hand back)
 
 func _on_unit(uid, side):
 	return _board_part()._on_unit(uid, side)

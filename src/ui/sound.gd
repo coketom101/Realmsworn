@@ -42,6 +42,7 @@ const SFX_DIR = "res://assets/sfx"
 const SoundMap = preload("res://src/ui/sound_map.gd")
 const MusicPack = preload("res://src/content/music_pack.gd")   # the PC pack holds the keyword/region/champion sounds
 const GroundSounds = preload("res://src/ui/drama/ground_sounds.gd")   # footsteps on the map, relics that latch
+const LandSounds = preload("res://src/ui/land_sounds.gd")   # "land:<region>:<weight>": a card hitting the table
 const Synth = preload("res://src/ui/sound_synth.gd")
 const MADE_CACHE_MAX = 160  # made sounds kept at once (a long session meets many champions and keywords)
 # A minor - F - C - G, as frequencies of the three notes in each chord (an octave below middle C and up).
@@ -68,10 +69,23 @@ var _music = null
 
 func _ready():
 	enabled = DisplayServer.get_name() != "headless"
-	for i in range(8):
+	if enabled:
+		_limit()
+	for i in range(12):
 		var p = AudioStreamPlayer.new()
 		add_child(p)
 		_players.append(p)
+
+# Several loud sounds at one moment (a thud, a region's accent, a hit) add up to more than a speaker can play and
+# crackled: a limiter on the way out holds them just under full.
+static func _limit():
+	for i in range(AudioServer.get_bus_effect_count(0)):
+		if AudioServer.get_bus_effect(0, i) is AudioEffectHardLimiter:
+			return
+	var fx = AudioEffectHardLimiter.new()
+	fx.ceiling_db = -0.5
+	fx.resource_name = "SumLimit"
+	AudioServer.add_bus_effect(0, fx)
 
 func set_volumes(sfx, music):
 	sfx_volume = clamp(int(sfx), 0, 100)
@@ -86,7 +100,7 @@ func set_volumes(sfx, music):
 static func _db(v):
 	return -80.0 if v <= 0 else linear_to_db(float(v) / 100.0)
 
-# db: louder or softer than the sound is (a chain's hits grow, combo_finish.gd).
+# db: louder or softer than the sound is (a chain's hits grow, combo_finish.gd; a region's accent plays under the thud).
 func play(name, pitch := 1.0, db := 0.0):
 	heard += 1
 	played.append(name)
@@ -100,6 +114,7 @@ func play(name, pitch := 1.0, db := 0.0):
 		if _pending.has(name):
 			_pending[name]["play"] = Time.get_ticks_msec()
 			_pending[name]["pitch"] = pitch
+			_pending[name]["db"] = db
 		return
 	_play_stream(s, pitch, db)
 
@@ -173,7 +188,7 @@ func stream_for(name) -> Variant:
 			_streams[f] = load(path) if ResourceLoader.exists(path) else null
 		if _streams[f] != null:
 			return _streams[f]
-	if SoundMap.is_made(name) or GroundSounds.has(name):
+	if SoundMap.is_made(name) or drawn(name):
 		return made(name)
 	var gen = name if NAMES.has(name) or KW_NAMES.has(name) or UI_NAMES.has(name) or MOMENT_NAMES.has(name) or EXTRA_NAMES.has(name) else FALLBACK.get(name, "")
 	if gen == "":
@@ -187,10 +202,17 @@ func stream_for(name) -> Variant:
 # first call returns null and the sound plays as soon as it is ready; tests and tools build it at once.
 const PLAY_LATE_MS = 450   # a sound ready later than this after it was asked for is kept for next time, not played
 var _pending = {}   # name -> {"task": WorkerThreadPool task, "out": {"bytes"}, "play": msec asked to play (0: just warm)}
+# Sounds drawn sample by sample in a file of their own, not from a recipe.
+static func drawn(name) -> bool:
+	return GroundSounds.has(name) or LandSounds.has(name)
+
+static func drawn_bytes(name) -> PackedByteArray:
+	return LandSounds.bytes(name) if LandSounds.has(name) else GroundSounds.bytes(name)
+
 func made(name) -> Variant:
 	if _cache.has(name):
 		return _cache[name]
-	var road = GroundSounds.has(name)
+	var road = drawn(name)
 	var r = SoundMap.recipe(name) if not road else {}
 	if r.is_empty() and not road:
 		return null
@@ -198,14 +220,14 @@ func made(name) -> Variant:
 		return stream_for(r["clip"])
 	if _cache.size() > MADE_CACHE_MAX:
 		for k in _cache.keys():
-			if SoundMap.is_made(k):
+			if SoundMap.is_made(k) or LandSounds.has(k):
 				_cache.erase(k)
 	if not enabled:
-		_cache[name] = Synth.make(r) if not road else Synth.wav_of(GroundSounds.bytes(name))
+		_cache[name] = Synth.make(r) if not road else Synth.wav_of(drawn_bytes(name))
 		return _cache[name]
 	if not _pending.has(name):
 		var out = {}
-		var task = WorkerThreadPool.add_task(func(): out["bytes"] = Synth.render_bytes(r) if not road else GroundSounds.bytes(name), false, "sound " + str(name))
+		var task = WorkerThreadPool.add_task(func(): out["bytes"] = Synth.render_bytes(r) if not road else drawn_bytes(name), false, "sound " + str(name))
 		_pending[name] = {"task": task, "out": out, "play": 0}
 	return null
 
@@ -221,7 +243,7 @@ func _collect_made():
 			continue
 		_cache[name] = Synth.wav_of(job["out"]["bytes"])
 		if int(job["play"]) > 0 and Time.get_ticks_msec() - int(job["play"]) <= PLAY_LATE_MS and sfx_volume > 0:
-			_play_stream(_cache[name], float(job.get("pitch", 1.0)))
+			_play_stream(_cache[name], float(job.get("pitch", 1.0)), float(job.get("db", 0.0)))
 
 func _exit_tree():
 	for name in _pending:
@@ -235,7 +257,7 @@ func warm(names):
 	for n in names:
 		if not classic and not ai_files_for(n).is_empty():
 			continue   # an ElevenLabs file plays instead: nothing to make
-		if (SoundMap.is_made(n) or GroundSounds.has(n)) and not _cache.has(n) and not _warm.has(n):
+		if (SoundMap.is_made(n) or drawn(n)) and not _cache.has(n) and not _warm.has(n):
 			_warm.append(n)
 		if str(n).begins_with("champ:"):
 			var up = "champ_up:" + str(n).substr(6)

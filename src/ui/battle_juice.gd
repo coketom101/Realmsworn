@@ -110,7 +110,7 @@ static func extra(before, after, events, full, out, timing):
 			if unit.is_empty():
 				continue
 			out.append({"anim": "bolt", "at": cast_at + max(0.12, after_cast - BOLT_TIME), "uid": t, "side": int(e.get("p", 0)),
-				"kind": bolt_kind(out, t)})
+				"kind": bolt_kind(out, t), "card": str(e.get("card", ""))})
 	# several enemies falling in one move: a callout
 	var fallen = 0
 	var last = 0.0

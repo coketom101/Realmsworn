@@ -61,8 +61,8 @@ class PointerDot extends Node2D:
 		queue_redraw()
 	func _draw():
 		if tool != null and tool.pressed_now:
-			draw_arc(tool._window(tool.pointer), 13.0, 0, TAU, 32, Color(1, 1, 1, 0.9), 3.0, true)
-			draw_circle(tool._window(tool.pointer), 4.0, Color(1, 0.85, 0.4))
+			draw_arc(tool.pointer, 13.0, 0, TAU, 32, Color(1, 1, 1, 0.9), 3.0, true)
+			draw_circle(tool.pointer, 4.0, Color(1, 0.85, 0.4))
 
 func check(ok, label):
 	print(("ok   " if ok else "FAIL ") + label)

@@ -131,7 +131,7 @@ It Came Out Laughing: Round Start: The units in your hand get +2|+2. When an all
 = statue: petrified
 = statues: petrified
 >2 The Sculpture Garden | bulwark | Everyone who came to argue is still here. Very well posed.
-Marble Patience: Round Start: Grant your weakest ally +0|+3 and Tough. When an ally blocks, grant it +1|+1.
+Marble Patience: Round Start: Recruit 1 costing 2 or less and grant your weakest ally +0|+3 and Tough.
 Fountain Among Statues: Round End: Heal your Nexus 1 for each enemy (up to 4).
 Cold Pedestal: When an ally survives damage, petrify the weakest enemy follower (once a round).
 A Row of Faces: Every 3 statues, grant all allies +1|+2 and Barrier.

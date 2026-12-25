@@ -256,10 +256,10 @@ The City Has Teeth: Round Start: Recruit 1 costing 3 or less and grant all allie
 >3 The Gentleman's Restraint | bulwark | He keeps the chain. He keeps the key. He does not keep the chair.
 Buttoned Collar: Round Start: Grant your champions +1|+3. When an ally survives damage, grant it +2|+0.
 Laudanum: Round End: Heal your champions 4 and your Nexus 1.
-Splintered Chair: When one of your champions survives damage, deal 3 to the strongest enemy.
+Splintered Chair: Round Start: Recruit 1 costing 3 or less. When one of your champions survives damage, deal 3 to the strongest enemy.
 Link by Link: Every 3 frenzy, grant all allies Tough and +2|+2.
 Old Hound: When you summon a Beast, grant it +2|+2 and Tough.
-The Chain Gives: Round Start: Grant your champions +2|+3 and Challenger. When an ally survives damage, deal 2 to all enemies.
+The Chain Gives: Round Start: Grant all allies +2|+2 and your champions Challenger. When an ally survives damage, deal 2 to all enemies.
 + Chained Baronet | unit 5 5|7 [Feral, Tough] | When I survive damage, deal 2 to a random enemy. | a refined gentleman half-turned into a beast straining against wrist chains in a parlour
 ~ iron chains straining and snapping with claw marks
 

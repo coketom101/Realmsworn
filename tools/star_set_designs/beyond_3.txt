@@ -479,12 +479,12 @@ The Ground Keeps Time: Round Start: Grant all allies 1 Drumbeat and +0|+3. When 
 + Great Taiko Bearer | unit 5 3|8 [Drumbeat, Tough] | Block: Grant all allies +1|+1. | a massive samurai carrying an enormous war drum on his back up a snowy mountain
 ~ slow rings rolling out from a huge drum
 >3 Faster | assault | Your heart is trying to keep up. It should not.
-Double Sticks: When you play a card, grant a random ally 1 Drumbeat and +1|+1.
+Double Sticks: Round Start: Recruit 1 costing 2 or less. When you play a card, grant a random ally 1 Drumbeat and +1|+1.
 Sweat and Sake: Round Start: Refill 1 mana. When you play the 3rd card of a round, draw 1 (once a round).
 Off the Skin, Off the Rim: When you play the 2nd card of a round, grant all allies +1|+0 and deal 1 to the enemy Nexus.
 No Rest Bar: Every 7 drumbeats, Rally and grant all allies +1|+1.
 Runners With Banners: When you summon a Samurai, grant it 1 Drumbeat, Quick Attack and +1|+1.
-Hands You Cannot See: Round Start: Refill 2 mana and grant all allies 1 Drumbeat. When you play a card, deal 1 to all enemies and grant your champions +1|+0.
+Hands You Cannot See: Round Start: Refill 2 mana and grant all allies 1 Drumbeat and +1|+1. When you play a card, deal 1 to all enemies.
 + Blur of Drumsticks | spell 2 burst | Grant your allies 1 Drumbeat. Refill 1 mana. | a drummer's hands and red sticks blurring into dozens above a rattling drumhead
 ~ a blur of red drumsticks and sparks
 

@@ -14,6 +14,7 @@ extends RefCounted
 # drop the power. Other conditions (board, counters) are read as they are now, so a warning can still turn out wrong
 # when the board changes first: the chip says "may" for those.
 const Effects = preload("res://src/engine/effects.gd")
+const TeamUlt = preload("res://src/engine/team_ult.gd")
 
 static func round_end(game, side) -> Array:
 	return _gather(game, side, "round_end", 0)
@@ -56,6 +57,10 @@ static func summary(game, side) -> Dictionary:
 	var u = game.players[side].get("ult", {})
 	if not u.is_empty() and not u["used"] and int(u["points"]) >= int(u["need"]):
 		out["ultimate"] = {"name": str(u["name"]), "text": str(u["text"])}   # charged: it can come at any moment
+		var duo = TeamUlt.ready(game, side)
+		if not duo.is_empty():   # two of its champions stand charged: the bigger one is what to expect
+			var a = game.players[side]["team"]["partners"][duo[0]]
+			out["ultimate"] = {"name": str(a["move"]["name"]), "text": str(a["move"]["text"]), "with": str(a["name"])}
 	var re = round_end(game, side)
 	if not re.is_empty():
 		out["round_end"] = re
@@ -72,7 +77,7 @@ static func chip_text(s) -> String:
 	if s.is_empty():
 		return ""
 	if s.has("ultimate"):
-		return "ENEMY ULTIMATE: %s" % str(s["ultimate"]["name"]).to_upper()
+		return "ENEMY %sULTIMATE: %s" % ["TEAM " if s["ultimate"].has("with") else "", str(s["ultimate"]["name"]).to_upper()]
 	var first = ""
 	var count = 0
 	for key in ["round_end", "next_round"]:
@@ -91,7 +96,7 @@ static func chip_text(s) -> String:
 static func describe(s) -> String:
 	var lines = []
 	if s.has("ultimate"):
-		lines.append("The enemy's Ultimate is ready:")
+		lines.append("The enemy's Ultimate is ready:" if not s["ultimate"].has("with") else "Together with %s the enemy can strike at once:" % s["ultimate"]["with"])
 		lines.append("  %s: %s" % [s["ultimate"]["name"], s["ultimate"]["text"]])
 	var heads = {"round_end": "At the end of this round:", "next_round": "At the start of next round:"}
 	for key in ["round_end", "next_round"]:

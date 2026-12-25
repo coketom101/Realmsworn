@@ -109,6 +109,9 @@ func apply_run(run_state):
 		result["currencies"]["gemstones"] = int(result["currencies"].get("gemstones", 0)) + gilded_gems
 	if not gilded["new"].is_empty() or gilded_gems > 0:
 		result["gilded"] = gilded
+	var moves = TeamBook.note_run(profile, run_state)   # the book of Team Ultimates (src/progression/team_book.gd)
+	if not moves.is_empty():
+		result["team_moves"] = moves
 	if treats > 0:
 		add_currency(Pets.TREATS, treats)
 		result["currencies"][Pets.TREATS] = int(result["currencies"].get(Pets.TREATS, 0)) + treats

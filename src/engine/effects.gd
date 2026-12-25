@@ -379,6 +379,10 @@ static func targets(c, spec, ctx):
 			return _random_one(c, c.board_ids(p))
 		"ally_champions":
 			return c.board_ids(p).filter(func(uid): return c.is_champion(c.find_unit(uid)))
+		# The two champions of the Team Ultimate being let go (team_ult.gd); anywhere else, your champions.
+		"team_champions":
+			var pair = ctx.get("team", []).filter(func(uid): return c.find_unit(uid) != null)
+			return pair if not ctx.get("team", []).is_empty() else targets(c, "ally_champions", ctx)
 		# Six-star rework: enemies with a status, and your allies in the current attack.
 		"frostbitten_enemies":
 			return c.board_ids(1 - p).filter(func(uid): return c.find_unit(uid).get("frozen", false))
@@ -1352,6 +1356,20 @@ static func _run_op(c, effect, ctx, depth = 0):
 				var nu2 = c.find_unit(t) if typeof(t) == TYPE_INT else null
 				if nu2 != null:
 					lands().nexus_strikes(c, p, nu2)
+		"strike_together":
+			# Each champion of a Team Ultimate strikes the target: a real strike, and the target doesn't strike back.
+			for uid in targets(c, "team_champions", ctx):
+				for t in targets(c, effect.get("target", "strongest_enemy"), ctx):
+					var hitter = c.find_unit(uid)
+					if hitter == null or hitter["doomed"]:
+						break
+					if typeof(t) == TYPE_STRING:
+						if c.strike_power(hitter) > 0:
+							c._strike_nexus(hitter, 0 if t == "nexus0" else 1)
+						continue
+					var struck = c.find_unit(t)
+					if struck != null and not struck["doomed"] and c.health_of(struck) > 0 and struck != hitter:
+						c._strike(hitter, struck)
 		"unweave":
 			# Unweave (Cyrene): the newest enemy spell on the stack is cancelled (it never resolves; with max_cost, only
 			# a spell costing that much or less). Counter unwoven.

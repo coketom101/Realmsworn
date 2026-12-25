@@ -37,6 +37,7 @@ const EXPEDITIONS_SCREEN = "res://src/ui/expeditions_screen.gd"   # champions ou
 const FORGE_SCREEN = "res://src/ui/forge_screen.gd"   # the Relic Forge (src/progression/relic_forge.gd)
 const FIELD_GUIDE = "res://src/ui/feature_guide.gd"   # every newer feature and when it opens (src/progression/intro_features.gd)
 const BOUNTY_BOARD = "res://src/ui/bounty_board.gd"   # monster bounties (src/progression/bounties.gd)
+const TEAM_SCREEN = "res://src/ui/team_screen.gd"   # the book of Team Ultimates (src/progression/team_book.gd)
 const GILDED_SCREEN = "res://src/ui/gilded_screen.gd"   # the Gilded Collection book (src/progression/gilded_book.gd)
 const TREASURE_UI = "res://src/ui/treasure_ui.gd"
 const SETTINGS_SCREEN = "res://src/ui/settings_screen.gd"
@@ -55,6 +56,7 @@ const RelicRanks = preload("res://src/progression/relic_ranks.gd")
 const Journeys = preload("res://src/progression/journeys.gd")
 const Marks = preload("res://src/progression/marks.gd")
 const RelicSets = preload("res://src/content/relic_sets.gd")
+const TeamUI = preload("res://src/ui/team_ui.gd")
 const RunExtras = preload("res://src/adventure/run_extras.gd")
 const StatIcon = preload("res://src/ui/stat_icon.gd")
 const ChampionGuide = preload("res://src/content/champion_guide.gd")
@@ -229,6 +231,7 @@ func hub_sections(hub) -> Array:
 				{"id": "treasures", "title": "Treasures", "call": show_treasures, "tip": "Every treasure you won from bosses, and where they level up"},
 				{"id": "forge", "feature": "forge", "title": "Relic Forge", "call": show_forge, "name": "ForgeButton", "tip": "Design your own relics from the materials bosses drop"},
 				{"id": "gilded", "feature": "gilded", "title": "Gilded", "call": show_gilded, "name": "GildedButton", "tip": "Your gold-foil Gilded cards by region, the pages they fill and the golden foes you beat"},
+				{"id": "team_moves", "feature": "team_ults", "title": "Team Moves", "call": show_team_moves, "name": "TeamMovesButton", "tip": "What two champions can do together, and which of these moves you have used"},
 				{"id": "codex", "title": "Codex", "call": show_codex, "kids": codex_kids, "tip": "Every card, keyword, relic, power, boss and region"},
 				{"id": "cache", "title": "Weekly Cache", "call": show_cache, "tip": "It fills as you play this week and opens when the week turns over"}].filter(func(e): return ui.feature_open(e.get("feature", "")))   # (src/progression/intro_features.gd)
 		"expeditions":
@@ -935,6 +938,13 @@ func show_field_guide():
 	if feature_guide == null:
 		feature_guide = load(FIELD_GUIDE).new(ui, self)
 	feature_guide.show()
+
+var team_screen = null
+
+func show_team_moves():
+	if team_screen == null:
+		team_screen = load(TEAM_SCREEN).new(ui, self)
+	team_screen.show()
 
 var gilded_screen = null
 

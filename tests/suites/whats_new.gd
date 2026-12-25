@@ -181,7 +181,7 @@ func test_every_real_page_and_every_way():
 			check(Tours.shot(p, false) != "" or RunStory.picture(ui.db, str(p.get("pic", ""))) != "", "%s/%s has a picture" % [v, p["id"]])
 			check(WhatsNew.GO.has(str(p.get("go", "quests")).get_slice(":", 0)), "%s/%s leads somewhere" % [v, p["id"]])
 	var screens = {"star_sets": "constellation", "ratings": "champions", "champions": "champions", "champion": "champion", "world_map": "world_map", "surprise": "champions", "modes": "modes",
-		"quests": "quests", "expeditions": "expeditions", "guide": "field_guide", "settings": "settings"}
+		"quests": "quests", "expeditions": "expeditions", "guide": "field_guide", "team_moves": "team_moves", "settings": "settings"}
 	for word in WhatsNew.GO:
 		ui.menus.show_menu()
 		ui.whats_new()._go(word, "")

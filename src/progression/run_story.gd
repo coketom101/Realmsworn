@@ -65,6 +65,7 @@ const KINDS = {
 	"giant": {"tag": "GIANT FELLED", "title": "{foe}", "text": "You broke {parts} off it before it came down.", "weight": 66, "icon": "shield", "tint": "#ffb85a"},
 	"other_win": {"tag": "ANOTHER WAY TO WIN", "title": "{foe}", "text": "{how}", "weight": 48, "icon": "spark", "tint": "#9fb8e8"},
 	"guard": {"tag": "GUARD BROKEN", "title": "{foe}", "text": "You broke its guard {times} and left it wide open.", "weight": 42, "icon": "shield", "tint": "#ffb85a"},
+	"team_ultimate": {"tag": "TEAM ULTIMATE", "title": "{name}", "text": "{lead} and {with} struck together{more}.", "weight": 36, "icon": "spark", "tint": "#ffd76a"},
 	"ultimate": {"tag": "ULTIMATE", "title": "{name}", "text": "Unleashed {times} on this road.", "weight": 31, "icon": "spark", "tint": "#80c8ff"},
 	"ground": {"tag": "LIVING GROUND", "title": "{name}", "text": "{foe} fell where the lanes {did}.", "weight": 33, "icon": "spark", "tint": "#7fd8c8"},
 	"night": {"tag": "WON IN THE DARK", "title": "{foe}", "text": "{times} on this road you fought by night and won.", "weight": 29, "icon": "moon", "tint": "#a9b8ff"},
@@ -316,6 +317,9 @@ static func _noted(state, list, db) -> Array:
 
 static func _from_battles(state, list: Array, db) -> Array:
 	var out = []
+	var duos = 0
+	var duo = {}
+	var duo_at = 0
 	var ults = 0
 	var ult = {}
 	var ult_at = 0
@@ -348,6 +352,10 @@ static func _from_battles(state, list: Array, db) -> Array:
 			nights += 1
 			if night < 0 or hardship(list, i) > hardship(list, night):
 				night = i
+		if not b.get("teams", []).is_empty():
+			duos += b["teams"].size()
+			duo = b["teams"][-1]
+			duo_at = i + 1
 		if int(b.get("ults", 0)) > 0:
 			ults += int(b["ults"])
 			ult = b
@@ -363,6 +371,10 @@ static func _from_battles(state, list: Array, db) -> Array:
 				clean = i
 		if won and str(b.get("how", "")) != "fled" and (fast < 0 or int(b["rounds"]) < int(list[fast]["rounds"])):
 			fast = i
+	if not duo.is_empty():   # two champions together (src/engine/team_ult.gd)
+		var two = [duo["lead"], duo["with"]].map(func(id): return str(db.cards.get(id, {}).get("name", "A champion")).get_slice(",", 0))
+		out.append(_scene("team_ultimate", {"name": duo["name"], "lead": two[0], "with": two[1], "more": "" if duos == 1 else ", one of %d such moves on this road" % duos},
+			"card:" + duo["with"] if db.cards.has(duo["with"]) else "", duo_at))
 	if ults > 0:
 		var card = str(ult.get("ult_card", ""))
 		out.append(_scene("ultimate", {"name": str(ult.get("ult", "Ultimate")), "times": _count_word(ults)}, "card:" + card if db.cards.has(card) else "", ult_at))

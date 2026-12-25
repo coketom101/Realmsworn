@@ -14,7 +14,7 @@ const WINDOW = 0.36      # seconds all the small things of one kind start within
 # Seconds a small thing is read for before the game goes on. What is not here is waited out as it always was.
 const READ = {"buff": 0.35, "debuff": 0.35, "lift": 0.4, "heal": 0.35, "nexus_heal": 0.35, "keyword": 0.4, "status": 0.4, "hand_buff": 0.4,
 	"everywhere": 0.6, "great_mark": 0.55, "tag": 0.5, "callout": 0.5, "pile": 0.6, "chain": 0.5, "draw": 0.4, "draw_foe": 0.35,
-	"tick": 0.3, "equip": 0.45, "forge": 0.45, "combo": 0.0, "focus": 0.0, "token_pass": 0.0, "ult_ready": 0.0}
+	"tick": 0.3, "equip": 0.45, "forge": 0.45, "combo": 0.0, "focus": 0.0, "token_pass": 0.0, "ult_ready": 0.0, "team_ready": 0.6}
 const LANDED = [0.12, 0.2, 0.36, 0.4]   # after a unit hits the table, by its weight (CardWeight tier)
 
 const BEAT = 0.15        # the pause after a move of small things only (main.READ_BEAT after any other), at 1x

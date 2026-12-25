@@ -7,6 +7,7 @@ const COUNTS = {"enemies_died": "kills", "ultimates": "ultimates", "guard_breaks
 const MAX_CARDS = 6   # cards remembered per round
 
 var rounds = [{}, {}]   # side -> {round: {"dmg", "kills", "levels", "ultimates", "breaks", "parts", "plans", "tides", "cards": [ids], "form"}}
+var teams = [[], []]     # side -> its Team Ultimates: [{"id", "name", "lead", "with"}] (src/engine/team_ult.gd)
 var low = [-1, -1]      # side -> the lowest its Nexus stood after a hit (-1: never hit)
 
 func _at(c, p: int) -> Dictionary:
@@ -23,6 +24,9 @@ func hit(c, p: int, dealt: int):
 
 func count(c, p: int, key: String, n: int):
 	_at(c, p)[COUNTS[key]] += n
+
+func teamed(c, p: int, move: Dictionary, lead: String, with: String):
+	teams[p].append({"id": move["id"], "name": move["name"], "lead": c.db.base_of(lead), "with": c.db.base_of(with)})
 
 func played(c, p: int, card_id: String):
 	var cards = _at(c, p)["cards"]

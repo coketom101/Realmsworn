@@ -3,6 +3,8 @@ extends RefCounted
 # the five chain marks, and the cut-in when one goes off. Everything is drawn in code over the champion's own painting.
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const HeroPanel = preload("res://src/ui/hero_panel.gd")
+const FaceCircle = preload("res://src/ui/face_circle.gd")
+const TeamUI = preload("res://src/ui/team_ui.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 
 const FULL = Color("#ffd76a")
@@ -27,6 +29,7 @@ class Meter extends Button:
 	var full = false
 	var used = false
 	var mine = true
+	var team = false   # a partner stands ready to join in (src/ui/team_ui.gd)
 	var clock = 0.0
 	func setup(u: Dictionary, path: String, is_mine: bool, can: bool, d: float):
 		name = "Ultimate%d" % (0 if is_mine else 1)
@@ -57,18 +60,7 @@ class Meter extends Button:
 			for i in range(3):
 				draw_circle(c, r + size.x * (0.05 + 0.035 * i) * (0.8 + 0.2 * wave), Color(tone, 0.16 - 0.04 * i))
 		draw_circle(c, r + 3.0, Color(0.012, 0.018, 0.06, 0.96))
-		var tex = CardWidget.texture_for(self, art_file, size.x) if art_file != "" else null
-		if tex != null:
-			var ts = tex.get_size()
-			var span = min(ts.x, ts.y) * 0.62
-			var from = Vector2((ts.x - span) * 0.5, min(HeroPanel.face_top(art_file, tex), ts.y - span))
-			var pts = PackedVector2Array()
-			var uvs = PackedVector2Array()
-			for i in range(32):
-				var d = Vector2.from_angle(TAU * i / 32.0)
-				pts.append(c + d * (r - 3.0))
-				uvs.append((from + Vector2(span, span) * (Vector2(0.5, 0.5) + d * 0.5)) / ts)
-			draw_colored_polygon(pts, Color.WHITE if full else (Color(0.32, 0.34, 0.42) if used else Color(0.62, 0.66, 0.8)), uvs, tex)
+		FaceCircle.draw(self, art_file, c, r - 3.0, Color.WHITE if full else (Color(0.32, 0.34, 0.42) if used else Color(0.62, 0.66, 0.8)))
 		var w = max(4.0, size.x * 0.065)
 		draw_arc(c, r, 0, TAU, 56, Color(1, 1, 1, 0.10), w, true)
 		if not used and frac > 0.0:
@@ -83,7 +75,7 @@ class Meter extends Button:
 		var f = UITheme.ui_font(700, 1)
 		if f == null:
 			f = ThemeDB.fallback_font
-		var t = "USED" if used else ("ULTIMATE" if full else "%d%%" % int(frac * 100.0))
+		var t = "USED" if used else (("TEAM UP" if team else "ULTIMATE") if full else "%d%%" % int(frac * 100.0))
 		var fs = 14 if full or used or size.x < 80.0 else 17
 		var tw = f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 		var tag = Rect2(c.x - tw / 2.0 - 8.0, size.y - fs - 9.0, tw + 16.0, fs + 8.0)
@@ -100,7 +92,8 @@ class Card extends Button:
 	var done = Callable()
 	var use = Callable()
 
-	func setup(ui, u: Dictionary, mine: bool, can: bool, meter: Control, let_go: Callable, shut: Callable):
+	# `team`: the pair's move instead (BattleScreen.team_words): {name, text, state, can, faces, both, alone}.
+	func setup(ui, u: Dictionary, mine: bool, can: bool, meter: Control, let_go: Callable, shut: Callable, team := {}):
 		name = "UltimateCard"
 		flat = true
 		focus_mode = Control.FOCUS_NONE
@@ -118,6 +111,8 @@ class Card extends Button:
 		use = let_go if can else Callable()
 		pressed.connect(_press)
 		var tone = FULL if mine else FOE
+		if not team.is_empty():
+			use = let_go if team["can"] else Callable()
 		box = PanelContainer.new()
 		var sb = UITheme.box(Color(0.025, 0.035, 0.10, 0.98), Color(tone, 0.85), 2, 14)
 		sb.set_content_margin_all(16)
@@ -133,30 +128,48 @@ class Card extends Button:
 		var used = bool(u["used"])
 		var part = clampf(float(u["points"]) / float(u["need"]), 0.0, 1.0)
 		var state = "USED THIS BATTLE" if used else ("READY" if part >= 1.0 else "%d%% CHARGED" % int(part * 100.0))
-		var cap = ui._add_label(col, "%s  -  %s" % ["YOUR ULTIMATE" if mine else "ENEMY ULTIMATE", state], 13, Color(tone, 0.9))
+		var own = "YOUR ULTIMATE" if mine else "ENEMY ULTIMATE"
+		if not team.is_empty():
+			own = "TEAM ULTIMATE" if mine else "ENEMY TEAM ULTIMATE"
+			state = team["both"]
+		var cap = ui._add_label(col, "%s  -  %s" % [own, state], 13, Color(tone, 0.9))
 		cap.autowrap_mode = TextServer.AUTOWRAP_OFF
-		var title = ui._add_label(col, str(u["name"]), 24, Color.WHITE)
+		var said = u if team.is_empty() else team
+		var title = ui._add_label(col, str(said["name"]), 24, Color.WHITE)
 		UITheme.heading(title, 24, Color.WHITE, 1, 800)
-		for l in [title, ui._add_label(col, str(u["text"]), 17, UITheme.TEXT)]:
+		for l in [title, ui._add_label(col, str(said["text"]), 17, UITheme.TEXT)]:
 			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			l.custom_minimum_size.x = WIDE
 		var more = []
-		if mine and not used and part < 1.0:
+		if not team.is_empty():
+			more.append(str(team["state"]))
+			if mine and TeamUI.waits(team, part, used, can):
+				more.append("You can use it on your turn.")
+		elif mine and not used and part < 1.0:
 			more.append("%s to charge it." % str(u["how"]).trim_suffix("."))
-		if u.has("toll"):   # Everburn (Averil): it never burns out
+		if not team.is_empty():
+			pass
+		elif u.has("toll"):   # Everburn (Averil): it never burns out
 			more.append("It never burns out: %s." % ("the next use costs %d Nexus health" % int(u["toll"]) if int(u.get("fired", 0)) > 0 else "this use is free, each later one costs %d Nexus health" % int(u["toll"])))
 		elif not used:
 			more.append("Free, once a battle.")
-		if mine and part >= 1.0 and not used and not can:
+		if team.is_empty() and mine and part >= 1.0 and not used and not can:
 			more.append("You can use it on your turn.")
 		if not more.is_empty():
 			var l = ui._add_label(col, " ".join(PackedStringArray(more)), 14, UITheme.DIM)
 			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			l.custom_minimum_size.x = WIDE
-		if can:
-			var b = UITheme.primary(ui._add_button(col, "UNLEASH IT", let_go))
+		if use.is_valid():
+			var b = UITheme.primary(ui._add_button(col, "UNLEASH IT" if team.is_empty() else "UNLEASH TOGETHER", let_go))
 			b.name = "UltimateGo"
 			b.custom_minimum_size.y = 56
+			if not team.is_empty():   # your own Ultimate is still there to choose
+				var solo = ui._add_button(col, "ONLY %s" % str(u["name"]).to_upper(), team["alone"])
+				solo.name = "UltimateAlone"
+				solo.tooltip_text = "%s: %s" % [u["name"], u["text"]]
+				solo.clip_text = true
+				solo.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+				solo.custom_minimum_size = Vector2(WIDE, 48 if UITheme.touch else 38)
 		_place()
 		box.minimum_size_changed.connect(_place)
 		if not UITheme.reduced_motion and is_inside_tree():
@@ -300,12 +313,18 @@ static func steps(events: Array, out: Array, full: bool) -> Array:
 	for e in events:
 		match str(e.get("t", "")):
 			"ultimate":
-				more.append({"anim": "ultimate", "at": lead, "side": int(e["p"]), "mine": int(e["p"]) == 0, "name": e["name"], "text": e["text"], "card": e["card"], "full": full})
-				lead += LEAD
+				more.append({"anim": "ultimate", "at": lead, "side": int(e["p"]), "mine": int(e["p"]) == 0, "name": e["name"], "text": e["text"], "card": e["card"], "full": full, "lead": LEAD})
+				if e.has("with"):   # two champions together
+					more[-1].merge({"with": e["with"], "pair": e["pair"], "lead": TeamUI.LEAD}, true)
+				lead += more[-1]["lead"]
 			"chain":
 				more.append({"anim": "chain", "at": 0.35, "side": int(e["p"]), "n": int(e["at"]), "text": e["text"], "full": full})
 			"ult_ready":
 				more.append({"anim": "ult_ready", "at": 0.4, "side": int(e["p"])})
+			"partner_ready":
+				more.append({"anim": "ult_ready", "at": 0.4, "side": int(e["p"]), "partner": str(e["card"])})
+			"team_ready":
+				more.append({"anim": "team_ready", "at": 0.55, "side": int(e["p"]), "pair": e["pair"], "name": str(e["name"]), "full": full})
 	if more.is_empty():
 		return out
 	if lead > 0.0:

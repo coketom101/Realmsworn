@@ -61,7 +61,7 @@ const TRIGGERS = {
 const TARGETS = {
 	"chosen": "the chosen target", "chosen2": "the second chosen target", "chosen3": "the third chosen target", "all_chosen": "every chosen target", "self": "me", "event_unit": "that unit", "all_allies": "all allies", "other_allies": "other allies",
 	"all_enemies": "all enemies", "all_units": "all units", "all_equipped_allies": "equipped allies", "random_ally": "a random ally",
-	"random_enemy": "a random enemy", "ally_champions": "your champions", "strongest_ally": "your strongest ally", "weakest_ally": "your weakest ally",
+	"random_enemy": "a random enemy", "ally_champions": "your champions", "team_champions": "both champions of a Team Ultimate", "strongest_ally": "your strongest ally", "weakest_ally": "your weakest ally",
 	"strongest_other_ally": "your strongest other ally", "weakest_other_ally": "your weakest other ally",
 	"strongest_enemy": "the strongest enemy", "copied_enemy": "the enemy I was copied from", "weakest_enemy": "the weakest enemy", "own_nexus": "your Nexus",
 	"frostbitten_enemies": "each Frostbitten enemy", "stunned_enemies": "each Stunned enemy",
@@ -138,6 +138,7 @@ const OPS = {
 	"herd": {"params": {"card": "unit_card", "count": "value", "same": "bool"}, "required": [], "text": "Put {count} {card} at the bottom of your deck"},
 	"boil_over": {"params": {"target": "target"}, "required": [], "text": "{target} boils over (it counts as a level-up)"},
 	"arm_nexus": {"params": {"power": "value", "keyword": "keyword"}, "required": [], "text": "Your Nexus gains +{power} Power {keyword}"},
+	"strike_together": {"params": {"target": "target"}, "required": [], "text": "Both champions of a Team Ultimate strike {target}"},
 	"nexus_strike": {"params": {"target": "target"}, "required": [], "text": "Your Nexus strikes {target}"},
 	"damage": {"params": {"target": "target", "max_power": "value", "amount": "value", "with_keyword": "keyword", "with_subtype": "subtype", "without_subtype": "subtype", "without_keyword": "keyword", "count_as": "counter", "spare_allies": "bool"}, "required": ["target", "amount"], "text": "Deal {amount} to {target}"},
 	"heal": {"params": {"target": "target", "max_power": "value", "amount": "value", "with_keyword": "keyword", "with_subtype": "subtype", "without_subtype": "subtype"}, "required": ["target", "amount"], "text": "Heal {target} {amount}"},
@@ -314,13 +315,13 @@ const GOAL_STATS = ["adventures_played", "adventures_won", "nightmares_won", "ba
 	"cards_played", "spells_cast", "champion_levelups", "nexus_strikes", "units_destroyed", "blocks", "single_battles_won", "tournaments_won", "gf_adventures_won", "gf_hearts", "gf_saves", "gf_auto_picks", "gf_hints_taken", "pet_pats", "pets_adopted",
 	# the newer features (src/progression/feature_stats.gd)
 	"rivals_beaten", "hunters_beaten", "enemies_recruited", "cards_fused", "last_stands_won", "missions_done", "golden_foes", "oaths_kept", "trials_won", "giants_felled", "giant_parts", "night_wins",
-	"ground_wins", "portent_wins", "bond_wins", "guards_broken", "ultimates", "plans_stopped", "tides_turned", "grudges_settled", "places_freed", "hearts_broken", "season_wins", "relics_forged", "expeditions_home",
+	"ground_wins", "portent_wins", "bond_wins", "guards_broken", "ultimates", "team_ultimates", "plans_stopped", "tides_turned", "grudges_settled", "places_freed", "hearts_broken", "season_wins", "relics_forged", "expeditions_home",
 	"bounty_clues", "bounties_slain", "monsters_slain", "heists_won", "echoes_beaten",
 	# read from the profile when shown, achievements only (Goals.STATE_STATS)
 	"champion_level", "stars_unlocked", "champions_unlocked", "legend_level", "endless_floor", "regions_won", "ascent_level",
-	"stronghold_levels", "keepsakes_found", "gilded_cards", "features_met"]
+	"stronghold_levels", "keepsakes_found", "gilded_cards", "features_met", "team_moves"]
 const STATE_GOAL_STATS = ["champion_level", "stars_unlocked", "champions_unlocked", "legend_level", "endless_floor", "regions_won", "ascent_level",
-	"stronghold_levels", "keepsakes_found", "gilded_cards", "features_met"]
+	"stronghold_levels", "keepsakes_found", "gilded_cards", "features_met", "team_moves"]
 # A rotating quest can pick one of these from the period's seed when it starts.
 const QUEST_PICKS = ["champion", "region", "adventure"]
 const WEEKDAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]

@@ -604,7 +604,8 @@
             "herd",
             "boil_over",
             "arm_nexus",
-            "nexus_strike"
+            "nexus_strike",
+            "strike_together"
           ]
         },
         "target": {
@@ -655,7 +656,8 @@
             "chosen_neighbours",
             "frostbitten_allies",
             "stunned_allies",
-            "copied_enemy"
+            "copied_enemy",
+            "team_champions"
           ]
         },
         "into": {

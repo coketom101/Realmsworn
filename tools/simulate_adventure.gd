@@ -13,6 +13,7 @@ extends SceneTree
 # power=heroic (or a level id such as base:power_mythic) plays at that Power Fantasy level (power_levels.json).
 # enemy=weaker (or 0.85, much_weaker, printed) applies the enemy strength modifier; the default is as printed.
 # Draft modes: the bot takes the suggested card (AdventureRun.draft_suggest); pick=first takes the first one offered.
+# "team": Team Ultimates (needs heroics; in `live`); "teamlog": a line per battle with how often they came off.
 # "guardlog": a line per boss battle with how often its guard broke (with heroics).
 # "fuse": the bot fuses two cards at the camp where it would have trained (healer=train: at every camp).
 # "heroics": Ultimates and chains on, as the game plays (heroics_nexus=, heroics_power= try the enemies' answer to them).
@@ -117,6 +118,7 @@ const Heroics = preload("res://src/engine/heroics.gd")
 const MapHunter = preload("res://src/adventure/map_hunter.gd")
 const Giants = preload("res://src/adventure/giants.gd")
 const Plans = preload("res://src/adventure/plans.gd")
+const TeamUlt = preload("res://src/engine/team_ult.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
 const RoadExtras = preload("res://src/adventure/road_extras.gd")
 const LivingGround = preload("res://src/adventure/living_ground.gd")
@@ -148,7 +150,7 @@ static func _heist_plan(args) -> Dictionary:
 	return {"noise": 1, "wins": 9, "calm": true}
 
 # What "live" stands for (the grudge foe is added per run, _add_grudge).
-const LIVE = ["heroics", "portents", "rival", "hunter", "stories", "gilded", "ground", "bonds", "giants", "recruit", "fuse", "laststand", "missions", "night", "monsters", "echo", "spotlight", "plans", "tide"]
+const LIVE = ["heroics", "team", "portents", "rival", "hunter", "stories", "gilded", "ground", "bonds", "giants", "recruit", "fuse", "laststand", "missions", "night", "monsters", "echo", "spotlight", "plans", "tide"]
 
 func _initialize():
 	var args = OS.get_cmdline_user_args()
@@ -545,6 +547,11 @@ func _initialize():
 										for setting in AdventureRun.HEROICS_ANSWER.values():
 											for row in setting.values():
 												row[k] = int(a.get_slice("=", 1))
+						if args.has("team"):   # two champions combine for one move (src/engine/team_ult.gd), with heroics
+							run.state["combat"]["team"] = true
+							for a in args:   # team_need=<points>: a partner's charge
+								if a.begins_with("team_need="):
+									TeamUlt.data()["need"] = int(a.get_slice("=", 1))
 						if args.has("plans"):   # a boss announces its big moves (src/adventure/plans.gd)
 							run.state["combat"]["plans"] = true
 							for a in args:
@@ -633,6 +640,12 @@ func _initialize():
 									foe_play[g.round_num] = true
 							if not g.apply(act):
 								break
+						if args.has("teamlog") and g.players[0].has("ult"):   # TEAM <stop> <partners in the deck> <full> <team moves> <Ultimates> <rounds> <won>
+							var mates = g.players[0].get("team", {}).get("partners", {})
+							var cs = g.players[0]["counters"]
+							print("TEAM %s %d %d %d %d %d %d %s" % [run.current_node()["type"], mates.size(), mates.values().filter(func(a): return int(a["points"]) >= int(a["need"])).size(),
+								int(cs.get("team_ultimates", 0)), int(cs.get("ultimates", 0)), g.round_num, 1 if g.winner == 0 else 0,
+								",".join(PackedStringArray(g.fx.filter(func(e): return e["t"] == "ultimate" and e.has("move")).map(func(e): return e["move"])))])
 						if args.has("guardlog") and g.players[1].has("guard"):   # GUARD <mid|final> <breaks> <rounds> <won>: how often bosses are broken
 							print("GUARD %s %d %d %d" % ["mid" if run.is_midboss(run.current_node()) else "final", int(g.players[1]["guard"]["breaks"]), g.round_num, 1 if g.winner == 0 else 0])
 						if args.has("planlog") and str(run.current_node()["type"]) == "boss" and typeof(run.state.get("fight")) != TYPE_DICTIONARY:   # PLANS <mid|final> <rounds> <won> <plans>; PLAN <id> <move> <answer> <how>

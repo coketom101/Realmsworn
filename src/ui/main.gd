@@ -6,6 +6,7 @@ const RunRecords = preload("res://src/progression/run_records.gd")
 const Expeditions = preload("res://src/progression/expeditions.gd")   # champions out on missions
 const Stronghold = preload("res://src/progression/stronghold.gd")   # your keep
 const RelicForge = preload("res://src/progression/relic_forge.gd")
+const TeamBook = preload("res://src/progression/team_book.gd")   # the Team Ultimates your pairs have unleashed
 const Gilded = preload("res://src/adventure/gilded.gd")   # gilded cards and golden foes
 const Combat = preload("res://src/engine/combat.gd")
 const PowerFantasy = preload("res://src/engine/power_fantasy.gd")
@@ -1039,15 +1040,17 @@ func start_run_battle():
 		run.state["combat"]["bonds"] = bonds_on() and run.state["combat"].get("history", []).is_empty()
 	if not run.state["combat"].has("heroics"):   # Ultimates and chains (src/engine/heroics.gd), frozen the same way
 		run.state["combat"]["heroics"] = heroics_on() and not run.state.has("guided") and run.state["combat"].get("history", []).is_empty()
+	if not run.state["combat"].has("team"):   # Team Ultimates (src/engine/team_ult.gd), frozen the same way
+		run.state["combat"]["team"] = team_on() and run.state["combat"]["heroics"] and run.state["combat"].get("history", []).is_empty()
 	if not run.state["combat"].has("plans"):   # a boss's plans (src/engine/enemy_plans.gd), frozen the same way
 		run.state["combat"]["plans"] = plans_on() and not run.state.has("guided") and run.state["combat"].get("history", []).is_empty()
 	if not run.state["combat"].has("last_stand"):   # a last stand (src/engine/last_stand.gd), once a run, frozen the same way
 		run.state["combat"]["last_stand"] = last_stand_on() and run.can_last_stand() and run.state["combat"].get("history", []).is_empty()
 	if not run.state["combat"].has("tide"):   # a comeback goal when you are badly behind (src/engine/turn_tide.gd), frozen the same way
 		run.state["combat"]["tide"] = tide_on() and not run.state.has("guided") and run.state["combat"].get("history", []).is_empty()
-	for id in ["heroics", "plans"]:   # opened during a first run (src/progression/intro_features.gd): they stay
+	for id in ["heroics", "team", "plans"]:   # opened during a first run (src/progression/intro_features.gd): they stay
 		if run.state["combat"][id]:
-			IntroFeatures.keep_open(profile, progression.intro_wins(), id)
+			IntroFeatures.keep_open(profile, progression.intro_wins(), "team_ults" if id == "team" else id)
 	# Rules version (Combat.RULES): a battle saved part-way before versioning was played under rules 1.
 	if not run.state["combat"].has("rules"):
 		run.state["combat"]["rules"] = 1 if not run.state["combat"].get("history", []).is_empty() else Combat.RULES
@@ -1161,6 +1164,7 @@ func _on_battle_done():
 	if not beast.is_empty():
 		told["pic"] = "bounty:" + str(beast["id"])
 	RunRecap.add_battle(run.state, told)
+	TeamBook.add_battle(run.state, told)   # the book of Team Ultimates
 	FeatureStats.add_battle(run.state, told)   # what the newer features' goals count
 	var flawless = flawless_gold() if game.winner == ME and int(game.players[ME].get("nexus_lost", 0)) == 0 and not game.fled else 0
 	if game.fled and typeof(run.state.get("combat")) == TYPE_DICTIONARY:
@@ -1647,6 +1651,14 @@ func heroics_on() -> bool:
 	if not (owns_window() if heroics_live == null else bool(heroics_live)):
 		return false
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "heroics")) and feature_open("heroics")
+
+# Two champions combine for one move (setting "team_ultimates", src/engine/team_ult.gd): part of Ultimates, so off
+# without them.
+var team_live = null
+func team_on() -> bool:
+	if not (owns_window() if team_live == null else bool(team_live)):
+		return false
+	return heroics_on() and bool(SettingsModel.value(profile.get("settings", {}), "team_ultimates")) and feature_open("team_ults")
 
 # A boss's plans (setting "enemy_plans", src/adventure/plans.gd): the same rule, frozen per battle.
 var plans_live = null

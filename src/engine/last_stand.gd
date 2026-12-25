@@ -70,6 +70,7 @@ static func begin(c, p: int):
 		if int(u["points"]) < int(u["need"]):
 			u["points"] = int(u["need"])
 			c.fx.append({"t": "ult_ready", "p": p})
+		c.TeamUlt.fill(c, p)   # (a duo's partner comes back too: they may go down swinging together)
 	if s.get("champion", false):
 		_champion_returns(c, p)
 	for i in range(int(s.get("draw", 0))):

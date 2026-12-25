@@ -16,7 +16,9 @@ const IntroFeatures = preload("res://src/progression/intro_features.gd")
 const Ascent = preload("res://src/adventure/ascent.gd")
 const Oaths = preload("res://src/adventure/oaths.gd")
 const Heroics = preload("res://src/engine/heroics.gd")
+const TeamUI = preload("res://src/ui/team_ui.gd")
 const RelicForge = preload("res://src/progression/relic_forge.gd")
+const TeamBook = preload("res://src/progression/team_book.gd")
 const Gilded = preload("res://src/adventure/gilded.gd")   # gilded cards and golden foes
 const CardView = preload("res://src/ui/card_view.gd")
 const MenuFx = preload("res://src/ui/menu_fx.gd")
@@ -1838,6 +1840,8 @@ func result_lines(result, state, won) -> Array:
 		var gl = Gilded.result_text(db(), result["gilded"])
 		if gl != "":
 			out.append(["GILDED", gl, Color("#ffd264")])
+	if not result.get("team_moves", []).is_empty():   # the book of Team Ultimates (src/progression/team_book.gd)
+		out.append(["TEAM MOVES", TeamBook.result_text(result["team_moves"]), Color("#ffd76a")])
 	if not result.get("first_win", {}).is_empty():
 		out.append(["FIRST VICTORY", "First victory here with this champion: " + _bundle_text(result["first_win"]), UITheme.GOLD_BRIGHT])
 	if not result.get("ascent", {}).is_empty():   # the Ascent (src/adventure/ascent.gd)

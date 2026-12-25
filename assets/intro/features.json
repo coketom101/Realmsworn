@@ -19,6 +19,21 @@
    "tint": "#f2c14e"
   },
   {
+   "id": "team_ults",
+   "name": "Team Ultimates",
+   "wins": 2,
+   "group": "battle",
+   "setting": "team_ultimates",
+   "text": "two champions on the board combine for one huge move",
+   "how": [
+    "A second champion in your deck charges too, by playing its own way while it is on the board. Its small ring sits on your Ultimate.",
+    "When both rings are full and both champions stand, you can unleash them together instead of your own Ultimate. Every pair of fighting styles has a move of its own, so try new pairs."
+   ],
+   "pic": "champion",
+   "icon": "power",
+   "tint": "#ffd76a"
+  },
+  {
    "id": "last_stand",
    "name": "Last stand",
    "wins": 0,

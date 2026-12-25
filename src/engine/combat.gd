@@ -4,6 +4,7 @@ extends RefCounted
 const Rng = preload("res://src/engine/rng.gd")
 const Effects = preload("res://src/engine/effects.gd")
 const Heroics = preload("res://src/engine/heroics.gd")
+const TeamUlt = preload("res://src/engine/team_ult.gd")
 const SmallLands = preload("res://src/engine/small_lands.gd")
 const LastStand = preload("res://src/engine/last_stand.gd")
 const BossGuard = preload("res://src/engine/boss_guard.gd")
@@ -195,6 +196,7 @@ func setup(config):
 			"persist": _persist(s.get("persist", {})), "heart_shield": max(0, int(s.get("heart_shield", 0))),
 			"lead": _lead_kinds(s.get("lead", []))})
 		Heroics.setup(players[-1], s)
+		TeamUlt.setup(players[-1], s)
 		LastStand.setup(players[-1], s)
 		if s.has("purse"):   # the run's gold, for Bribes (small_lands.gd)
 			players[-1]["purse"] = max(0, int(s["purse"]))
@@ -913,14 +915,20 @@ func _move(p):
 	return true
 
 # ---------- Ultimates (src/engine/heroics.gd, 2026-12-22) ----------
-func can_ultimate(p) -> bool:
+# with: the partner (its champion kind) of a Team Ultimate (src/engine/team_ult.gd), "" for the champion's own.
+func can_ultimate(p, with = "") -> bool:
+	if with != "" and not TeamUlt.ready(self, p).has(with):
+		return false
 	return phase == "main" and p == priority and choices.is_empty() and stack.is_empty() and Heroics.ready(self, p) and not BossGuard.broken(self, p) \
 		and players[p]["nexus"] > SmallLands.ultimate_toll(self, p)
 
-func _ultimate(p) -> bool:
-	if not can_ultimate(p):
+func _ultimate(p, with = "") -> bool:
+	if not can_ultimate(p, with):
 		return false
-	Heroics.unleash(self, p)
+	if with != "":
+		TeamUlt.unleash(self, p, with)
+	else:
+		Heroics.unleash(self, p)
 	_resolve_events()
 	_check_winner()
 	return true
@@ -987,6 +995,8 @@ func legal_actions(p):
 		out.append({"type": "move", "player": p})
 	if can_ultimate(p):
 		out.append({"type": "ultimate", "player": p})
+		for with in TeamUlt.ready(self, p):
+			out.append({"type": "ultimate", "player": p, "with": with})
 	if SmallLands.can_change_throne(self, p):
 		out.append({"type": "throne", "player": p})
 	if phase == "block" and stack.is_empty() and p != attacking_player:
@@ -1023,7 +1033,7 @@ func apply(action):
 		"move":
 			ok = _move(p)
 		"ultimate":
-			ok = _ultimate(p)
+			ok = _ultimate(p, str(action.get("with", "")))
 		"throne":
 			ok = SmallLands.can_change_throne(self, p) and SmallLands.change_throne(self, p, "chosen", false)
 			_resolve_events()
@@ -1034,6 +1044,9 @@ func apply(action):
 	if ok:
 		history.append(action.duplicate(true))
 		_settle()
+		for side in range(2):
+			if players[side].has("team"):
+				TeamUlt.tell(self, side)
 	return ok
 
 func _mulligan(p, indices):
@@ -1070,6 +1083,8 @@ func _pay(p, c):
 	var cost = play_cost(p, c)
 	if pl.has("ult"):
 		Heroics.charge(self, p, Heroics.SPENT, cost)
+	if pl.has("team"):
+		TeamUlt.charge(self, p, Heroics.SPENT, cost)
 	if c["type"] in SPELL_MANA_TYPES:
 		var from_bank = min(cost, pl["spell_mana"])
 		pl["spell_mana"] -= from_bank
@@ -1561,25 +1576,29 @@ func _strike_attacker(a, defender):
 			SmallLands.nexus_strikes(self, defender, att)
 			if health_of(att) <= 0:
 				return
-		var caravan = Mission.shields(self, defender)
-		var dealt = damage_nexus(defender, strike_power(att) + (overwhelm_extra(att) if rules >= KW_RULES and has_kw(att, "overwhelm") else 0), false, att["owner"])
-		fx.append({"t": "strike", "src": att["uid"], "nexus": defender, "amount": dealt, "nx": players[defender]["nexus"],
-			"card": att["card"], "blade": att.get("volley", false), "p": att["owner"]})
-		if caravan:
-			fx[-1]["caravan"] = true   # UI: the blow lands on the caravan, not on your Nexus gem
-		_lifesteal(att, dealt)
-		_formidable_grows(att)
-		if has_kw(att, "impact"):
-			damage_nexus(defender, 1 + kw_bonus(att, "impact.damage"), false, att["owner"])
-		_queue_unit(att, "on_nexus_strike", {})
-		if regalia == defender:
-			claim_regalia(att["owner"])   # striking the holder's Nexus takes the crown
-		_count(att["owner"], "nexus_strikes", 1)
-		_count(att["owner"], "nexus_strikes_round", 1)
-		_broadcast(att["owner"], "ally_strikes_nexus", {"event_unit": att["uid"]})
-		_after_strike(att)
+		_strike_nexus(att, defender)
 		if answers:
 			SmallLands.nexus_strikes(self, defender, att)
+
+# A unit's strike lands on the Nexus of side `defender`: in an attack nobody blocked, or as a Team Ultimate.
+func _strike_nexus(att, defender):
+	var caravan = Mission.shields(self, defender)
+	var dealt = damage_nexus(defender, strike_power(att) + (overwhelm_extra(att) if rules >= KW_RULES and has_kw(att, "overwhelm") else 0), false, att["owner"])
+	fx.append({"t": "strike", "src": att["uid"], "nexus": defender, "amount": dealt, "nx": players[defender]["nexus"],
+		"card": att["card"], "blade": att.get("volley", false), "p": att["owner"]})
+	if caravan:
+		fx[-1]["caravan"] = true   # UI: the blow lands on the caravan, not on your Nexus gem
+	_lifesteal(att, dealt)
+	_formidable_grows(att)
+	if has_kw(att, "impact"):
+		damage_nexus(defender, 1 + kw_bonus(att, "impact.damage"), false, att["owner"])
+	_queue_unit(att, "on_nexus_strike", {})
+	if regalia == defender:
+		claim_regalia(att["owner"])   # striking the holder's Nexus takes the crown
+	_count(att["owner"], "nexus_strikes", 1)
+	_count(att["owner"], "nexus_strikes_round", 1)
+	_broadcast(att["owner"], "ally_strikes_nexus", {"event_unit": att["uid"]})
+	_after_strike(att)
 
 # Rampage (63 new champions): the damage left over after killing the blocker hits the strongest other enemy. Returns
 # what is still left after that (an Overwhelm unit sends it on to the Nexus).
@@ -3458,6 +3477,8 @@ func _queue_list(abilities, trigger, info, p, source, key_prefix, adv_id):
 func _broadcast(p, trigger, info):
 	if players[p].has("ult"):
 		Heroics.charge(self, p, trigger)
+	if players[p].has("team"):
+		TeamUlt.charge(self, p, trigger)
 	# Echo (op echo, star powers): a side's event of this trigger goes off 1 + echo times (at most 1 + MAX_ECHO).
 	var times = 1 + min(MAX_ECHO, int(players[p].get("echo", NO_ECHO).get(trigger, 0)))
 	for i in range(times):

@@ -34,6 +34,8 @@ static func battle_summary(game, me, name, node_type = "", power = "") -> Dictio
 		out["ults"] = game.tale.total(me, "ultimates")
 		out["plans"] = game.tale.total(me, "plans")
 		out["tides"] = game.tale.total(me, "tides")
+		if not game.tale.teams[me].is_empty():   # Team Ultimates (src/engine/team_ult.gd)
+			out["teams"] = game.tale.teams[me].duplicate(true)
 		out["form"] = game.tale.last_form(me)
 		if out["ults"] > 0:
 			out["ult"] = str(mine.get("ult", {}).get("name", ""))

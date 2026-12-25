@@ -141,19 +141,23 @@ static func ready(c, p: int) -> bool:
 	var u = c.players[p].get("ult", {})
 	return not u.is_empty() and not u["used"] and int(u["points"]) >= int(u["need"])
 
-static func unleash(c, p: int):
+# `team`: the move two champions make together instead (src/engine/team_ult.gd): {name, text, effects, guard, with, pair}.
+static func unleash(c, p: int, team := {}):
 	var u = c.players[p]["ult"]
+	var move = u if team.is_empty() else team
 	u["uses"] = int(u.get("uses", 1)) - 1
 	u["used"] = u["uses"] <= 0
 	u["points"] = 0
 	if u.has("toll"):   # it never burns out, but every use after the first costs Nexus health (small_lands.gd)
 		load("res://src/engine/small_lands.gd").ultimate_paid(c, p)
 	c._count(p, "ultimates", 1)
-	c.fx.append({"t": "ultimate", "p": p, "card": str(u.get("card", "")), "name": str(u["name"]), "text": str(u["text"])})
-	c._log("P%d: %s" % [p, u["name"]])
-	Effects.run_list(c, u["effects"], {"player": p, "source": -1})
+	c.fx.append({"t": "ultimate", "p": p, "card": str(u.get("card", "")), "name": str(move["name"]), "text": str(move["text"])})
+	if not team.is_empty():
+		c.fx[-1].merge({"with": team["with"], "pair": team["pair"], "move": team["id"]})
+	c._log("P%d: %s" % [p, move["name"]])
+	Effects.run_list(c, move["effects"], {"player": p, "source": -1, "team": team.get("pair", [])})
 	if c.players[1 - p].has("guard"):
-		BossGuard.wear(c, 1 - p, int(c.players[1 - p]["guard"]["ultimate"]) + int(u.get("guard", 0)), "ultimate")
+		BossGuard.wear(c, 1 - p, int(c.players[1 - p]["guard"]["ultimate"]) + int(move.get("guard", 0)), "ultimate")
 	c._broadcast(p, "ultimate_used", {})
 
 # Side p played a card: its place in this round's chain may pay.

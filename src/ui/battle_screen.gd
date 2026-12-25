@@ -85,6 +85,7 @@ const HERO_PHONE_H = 116.0    # the least your hero's painting takes on a sidewa
 const PhoneTable = preload("res://src/ui/phone_table.gd")   # who gets a phone battle's height
 const HeroPanel = preload("res://src/ui/hero_panel.gd")
 const UltimateUI = preload("res://src/ui/ultimate_ui.gd")
+const TeamUI = preload("res://src/ui/team_ui.gd")
 const GuardUI = preload("res://src/ui/guard_ui.gd")
 const MissionUI = preload("res://src/ui/mission_ui.gd")
 const PlanUI = preload("res://src/ui/plan_ui.gd")
@@ -239,11 +240,37 @@ func _ult_meter(side, d) -> Variant:
 	var art = str(u.get("card", ""))
 	var m = UltimateUI.Meter.new().setup(u, ui.db.art_file(art if ui.db.cards.has(art) else hero_face(side)), mine, can, d)
 	var text = UltimateUI.words(u, mine)
+	var pairs = TeamUI.TeamUlt.ready(ui.game, side)
+	if not pairs.is_empty():
+		m.team = true
+		text = TeamUI.words(ui.game, side, pairs[0]) + "\n" + text
 	m.tooltip_text = text
 	m.mouse_entered.connect(ui._on_inspect.bind(text))
 	m.pressed.connect(func(): use_ultimate(text) if mine else explain_ultimate(side, text))
 	ui.ult_widgets[side] = m
+	_mates(m, side, d)
 	return m
+
+# The champions who could combine with yours (src/engine/team_ult.gd): a small ring each on the Ultimate's shoulder.
+var mates = {}   # "<side>:<card>" -> its ring, for the animation
+func _mates(m, side, d):
+	var kinds = TeamUI.shown(ui.game, side)
+	var small = max(TeamUI.MATE_LEAST, d * TeamUI.MATE_PART)
+	if side == ui.FOE:
+		kinds = kinds.slice(0, 1)   # (a corner of its painting is all there is)
+	for i in range(kinds.size()):
+		var a = ui.game.players[side]["team"]["partners"][kinds[i]]
+		var u = TeamUI.TeamUlt.on_board(ui.game, side, kinds[i])
+		var can = TeamUI.TeamUlt.ready(ui.game, side).has(kinds[i])
+		var w = TeamUI.Mate.new().setup(a, ui.db.art_file(ui.db.base_of(u["card"]) if u != null else a["card"]), u != null, can, side == ui.ME, small)
+		w.name = "Partner%d_%d" % [side, i]
+		m.add_child(w)
+		w.position = TeamUI.spot(i, d, small)
+		var text = TeamUI.words(ui.game, side, kinds[i])
+		w.tooltip_text = text
+		w.mouse_entered.connect(ui._on_inspect.bind(text))
+		w.pressed.connect(open_team.bind(side, kinds[i]))
+		mates["%d:%s" % [side, a["card"]]] = w
 
 # Pressing the button (or its key): on touch the first tap opens a card that says what it does, so a stray thumb never
 # spends it; its button (or a second tap on the Ultimate) lets it go.
@@ -252,11 +279,60 @@ func use_ultimate(text = ""):
 		if text != "":
 			explain_ultimate(ui.ME, text)
 		return
+	if is_instance_valid(ult_card) and ult_card.use.is_valid():
+		ult_card.use.call()   # what the open card offers
+		return
+	var pairs = TeamUI.TeamUlt.ready(ui.game, ui.ME)
+	if not pairs.is_empty():   # two ways to use it: the card asks which, mouse or touch
+		open_team(ui.ME, pairs[0])
+		return
 	if Main.UITheme.touch and not is_instance_valid(ult_card):
 		explain_ultimate(ui.ME, text)
 		return
+	let_go()
+
+# with: the partner of a Team Ultimate, "" for your champion's own.
+func let_go(with = ""):
 	close_ultimate_card()
-	ui._do({"type": "ultimate", "player": ui.ME})
+	var move = {"type": "ultimate", "player": ui.ME}
+	if with != "":
+		move["with"] = with
+	ui._do(move)
+
+# Who the Team Ultimates of this battle show (BattleFx more["team"]).
+func _team_fx() -> Dictionary:
+	var out = {"names": {}, "faces": {}, "roots": {}}
+	for side in range(2):
+		var t = ui.game.players[side].get("team", {})
+		if t.is_empty():
+			continue
+		for kind in t["partners"]:
+			var a = t["partners"][kind]
+			var u = TeamUI.TeamUlt.on_board(ui.game, side, kind)
+			out["names"][a["card"]] = "%s & %s" % [str(ui.db.cards.get(hero_face(side), {}).get("name", "")).get_slice(",", 0), a["name"]]
+			out["faces"][a["card"]] = ui.db.art_file(ui.db.base_of(u["card"]) if u != null else a["card"])
+		for u in ui.game.players[side]["board"]:
+			if ui.game.is_champion(u):
+				out["roots"][u["uid"]] = ui.db.champion_root(u["card"])
+	return out
+
+# The card of a pair: its move, what is still missing and, once both are ready, the choice between going together and
+# your champion's own Ultimate.
+func open_team(side, kind):
+	var text = TeamUI.words(ui.game, side, kind)
+	ui._on_inspect(text)
+	if ui.ult_widgets[side] == null or not is_instance_valid(ui.ult_widgets[side]):
+		return
+	close_ultimate_card()
+	var mine = side == ui.ME
+	var a = ui.game.players[side]["team"]["partners"][kind]
+	var ready = TeamUI.TeamUlt.ready(ui.game, side).has(kind)
+	var can = mine and not ui.watching and ui.game.can_ultimate(side, kind)
+	ult_card = UltimateUI.Card.new()
+	ui.screen_root.add_child(ult_card)
+	ult_card.setup(ui, ui.game.players[side]["ult"], mine, mine and not ui.watching and ui.game.can_ultimate(side), ui.ult_widgets[side], let_go.bind(kind), close_ultimate_card,
+		{"name": a["move"]["name"], "text": a["move"]["text"], "state": TeamUI.state(ui.game, side, kind), "ready": ready, "can": can,
+			"both": "WITH %s" % str(a["name"]).to_upper(), "alone": let_go})
 
 var ult_card = null   # that card while it is open (UltimateUI.Card); a redraw takes it away with the page
 
@@ -268,7 +344,7 @@ func explain_ultimate(side, text):
 	var mine = side == ui.ME
 	ult_card = UltimateUI.Card.new()
 	ui.screen_root.add_child(ult_card)
-	ult_card.setup(ui, ui.game.players[side]["ult"], mine, mine and ui.game.can_ultimate(side) and not ui.watching, ui.ult_widgets[side], use_ultimate, close_ultimate_card)
+	ult_card.setup(ui, ui.game.players[side]["ult"], mine, mine and ui.game.can_ultimate(side) and not ui.watching, ui.ult_widgets[side], let_go, close_ultimate_card)
 
 func close_ultimate_card():
 	if is_instance_valid(ult_card):
@@ -1471,6 +1547,7 @@ func _refresh():
 	ui.plan_widget = null
 	ui.monster_widget = null
 	ui.ult_widgets = [null, null]
+	mates = {}
 	ui.hand_widgets = []
 	ui.choice_widgets = []
 	ui.target_widgets = {}
@@ -2706,7 +2783,7 @@ func _plan_fx(old_rects, stale = null):
 	var more = {"hand": ui.hand_widgets.duplicate(), "mana": ui.mana_widgets.duplicate(), "token": ui.token_widgets.duplicate(), "deck_nodes": ui.deck_piles.duplicate(),
 		"sfx": ui.sfx, "keyword": _fx_keyword, "banner": ui.result_banner, "flawless_reward": _flawless_text(),
 		"lands": lands, "land_rects": ui._land_rects.duplicate(), "mulligan_out": ui._mulligan_out.duplicate(), "mulligan_keep": ui._mulligan_keep.duplicate(), "foe_hand_node": ui.enemy_hand_strip,
-		"ult": ui.ult_widgets.duplicate(), "heroes": ui.hero_widgets.duplicate(), "worn": range(2).map(func(s): return Main.BattleFx.Portraits.wear_of(ui.fx_before.get("nexus", [0, 0])[s], ui.game.players[s].get("max_nexus", 1))), "guards": ui.guard_widgets.duplicate(), "ground": ui.ground_view, "giants": [{}, {}] if ui.ME != 0 or ui.giant_widgets.is_empty() else [{}, ui.giant_widgets.duplicate()], "monster": ui.monster_widget, "monster_region": _region_of_card(str(ui.game.monster.get("card", ""))), "mission": ui.mission_widget, "plan": ui.plan_widget, "mission_words": ui.game.mission, "ult_faces": [hero_art(ui.ME), hero_art(ui.FOE)], "leads": [ui.db.champion_root(hero_face(ui.ME)), ui.db.champion_root(hero_face(ui.FOE))], "boss_region": _boss_land(), "table": ui.table_node, "redraw_sounds": ui.redraw_sounds.duplicate(), "stack": ui.stack_view, "new_lands": new_lands}
+		"ult": ui.ult_widgets.duplicate(), "mates": mates.duplicate(), "team": _team_fx(), "heroes": ui.hero_widgets.duplicate(), "worn": range(2).map(func(s): return Main.BattleFx.Portraits.wear_of(ui.fx_before.get("nexus", [0, 0])[s], ui.game.players[s].get("max_nexus", 1))), "guards": ui.guard_widgets.duplicate(), "ground": ui.ground_view, "giants": [{}, {}] if ui.ME != 0 or ui.giant_widgets.is_empty() else [{}, ui.giant_widgets.duplicate()], "monster": ui.monster_widget, "monster_region": _region_of_card(str(ui.game.monster.get("card", ""))), "mission": ui.mission_widget, "plan": ui.plan_widget, "mission_words": ui.game.mission, "ult_faces": [hero_art(ui.ME), hero_art(ui.FOE)], "leads": [ui.db.champion_root(hero_face(ui.ME)), ui.db.champion_root(hero_face(ui.FOE))], "boss_region": _boss_land(), "table": ui.table_node, "redraw_sounds": ui.redraw_sounds.duplicate(), "stack": ui.stack_view, "new_lands": new_lands}
 	# what a card sounds like as it lands (land_sounds.gd)
 	var falls = Main.BattleFx.landings(ui.last_fx_plan, new_lands)
 	if Main.Sound.LandSounds.mark(falls, _region_of_card, _weight_of_card, ui.landing_accent):

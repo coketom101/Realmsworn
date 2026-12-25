@@ -2,7 +2,7 @@ extends SceneTree
 # Dev tool: the battle page must fit the window with every prompt and button set of the right column (0.40: on
 # the phone layout, choosing attackers put its small buttons on three rows and the page grew
 # 21 px taller than the screen; 46 px while picking a Challenger target).
-#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/battle_fit_check.gd -- <width> <height> [touch] [phone] [sandbox] [plain] [heroics] [portent] [ground] [golden] [lands] [seeded] [champions] [giant] [monster] [laststand] [plan] [tide] [pairs] [edge=<space>] [shots=<dir>]
+#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/battle_fit_check.gd -- <width> <height> [touch] [phone] [sandbox] [plain] [heroics] [team] [portent] [ground] [golden] [lands] [seeded] [champions] [giant] [monster] [laststand] [plan] [tide] [pairs] [edge=<space>] [shots=<dir>]
 # With "phone" the set-up battle is shown as a normal battle (the phone board, 600 canvas); add "sandbox" to keep
 # the sandbox's own battle (PC canvas and its tools drawer).
 # Ends with "battle fit check: N failures".
@@ -49,6 +49,12 @@ func _put(i):
 		var Heroics = load("res://src/engine/heroics.gd")
 		for p in range(2):
 			Heroics.setup(ui.game.players[p], {"ultimate": Heroics.ultimate_for({"playstyle": "aggro", "region": "", "card": "base:veyra"}), "chains": Heroics.chains(), "guard": {"pips": 8, "more": 2} if p == 1 else {}})
+		if OS.get_cmdline_user_args().has("team"):   # with two partners' rings hanging on each Ultimate, one of them ready to join (src/ui/team_ui.gd)
+			var TeamUlt = load("res://src/engine/team_ult.gd")
+			for p in range(2):
+				var lead = ui.db.champions["base:champ_veyra"]
+				TeamUlt.setup(ui.game.players[p], {"team": TeamUlt.config(ui.db, lead, ["base:veyra", "base:tamsin", "base:kaito"])})
+				TeamUlt.fill(ui.game, p)
 	if OS.get_cmdline_user_args().has("portent"):   # with a Portent's chip on the battle bar (src/adventure/portents.gd)
 		ui.battle_portent = "base:portent_duelists_moon"
 	if OS.get_cmdline_user_args().has("night"):   # a battle at night: its chip on the bar (src/adventure/day_night.gd)

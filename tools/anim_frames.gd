@@ -93,6 +93,11 @@ func _initialize():
 		scenario = "heroics_ready"
 		triggers = {12: 50, 120: 51}
 		last = 190
+	if args.size() > 2 and args[2] == "team":
+		# a Team Ultimate: the two champions come together, then what they do
+		scenario = "team_ready"
+		triggers = {12: 50}
+		last = 170
 	if args.size() > 2 and args[2] == "guard":
 		# a boss's guard: your Ultimate takes the last pips and breaks it
 		scenario = "guard_last"

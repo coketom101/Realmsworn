@@ -165,7 +165,7 @@ static func bolt_kind(steps, uid) -> String:
 
 static func duration_of(anim) -> float:
 	return {"finisher": 1.7 + (Drama.BLOW_LANDS if Drama.on() else 0.0), "flawless": 1.4, "swift": 1.4, "callout": 1.1, "combo": 0.9, "keyword": 1.0, "bolt": 0.5, "zap": 0.5, "tag": 1.1, "pile": 1.4,
-		"lift": 0.95, "great_mark": 0.6, "hand_buff": 1.1, "everywhere": 1.3, "ultimate": 1.3, "ult_ready": 0.6, "chain": 1.0, "part_hit": 0.5, "part_break": 1.2, "giant_topple": 1.0, "monster_come": 1.2, "monster_act": 0.9, "monster_hit": 0.5, "monster_slain": 1.7, "guard": 0.4, "guard_break": 1.4, "guard_back": 0.5, "land_note": 1.2, "ground": 0.8, "ground_burn": 0.55, "ground_crack": 0.6,
+		"lift": 0.95, "great_mark": 0.6, "hand_buff": 1.1, "everywhere": 1.3, "ultimate": 1.3, "ult_ready": 0.6, "team_ready": 1.0, "chain": 1.0, "part_hit": 0.5, "part_break": 1.2, "giant_topple": 1.0, "monster_come": 1.2, "monster_act": 0.9, "monster_hit": 0.5, "monster_slain": 1.7, "guard": 0.4, "guard_break": 1.4, "guard_back": 0.5, "land_note": 1.2, "ground": 0.8, "ground_burn": 0.55, "ground_crack": 0.6,
 		"mission_step": 0.4, "mission_hit": 0.5, "mission_won": 1.5, "mission_lost": 1.6, "mission_wave": 1.1, "mission_beast": 1.2,
 		"boss_fall": 4.4, "stand_holds": 0.8, "last_stand": 2.0}.get(anim, 0.5)
 
@@ -934,6 +934,15 @@ static func sound_times(steps) -> Array:
 		if st["anim"] == "lunge":   # a heavy blow's thud, a giant's boom (blow_weight.gd)
 			if Blows.sound(st.get("blow", -1)) != "":
 				out.append([at + 0.13, Blows.sound(st["blow"])])
+			continue
+		if st["anim"] == "ultimate" and st.has("with"):   # both champions' stings, and the two halves slam together (team_ui.gd)
+			out.append([at, "champ:" + str(st["card"])])
+			out.append([at + 0.14, "champ:" + str(st["with"])])
+			out.append([at + 0.32, "vs_impact"])
+			out.append([at + 0.36, "land_3"])
+			continue
+		if st["anim"] == "team_ready":
+			out.append([at, "level_up"])
 			continue
 		if st["anim"] == "stand_holds":   # a last stand (last_stand_ui.gd): the blow rings off the Nexus...
 			out.append([at, "kw_clang"])

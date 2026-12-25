@@ -566,7 +566,7 @@ func _on_reroll():
 	ui.show_run()
 
 const UPRIGHT_SUPPORT_MARGIN = 56.0   # the reward panel's glass and the page's sides
-const SUPPORT_REST_H = 300.0   # a support column without its picture, and the gaps round it
+const SUPPORT_REST_H = 318.0   # a support column without its picture, and the gaps round it
 const SUPPORT_BANNER_MIN = 110.0   # a shorter picture shows too little of the champion: leave it out
 
 func _support_offer(parent, champ_id, copies, on_press, items = [], scale = 1.0, reward = false):
@@ -650,6 +650,8 @@ func _support_offer(parent, champ_id, copies, on_press, items = [], scale = 1.0,
 		syn.tooltip_text = syn.text
 		syn.mouse_filter = Control.MOUSE_FILTER_PASS
 		syn.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	if reward and ui.team_on():
+		_team_line(names_col if Host.UITheme.phone else col, c, w - (110 if Host.UITheme.phone else 24))
 	var list = VBoxContainer.new()
 	list.name = "SupportCards"
 	list.add_theme_constant_override("separation", 4)
@@ -678,6 +680,21 @@ func _support_offer(parent, champ_id, copies, on_press, items = [], scale = 1.0,
 		_support_row(list, "SupportCard_%d" % (shown.size() - 1), id, card_id, 1, with, detail, w, reward)
 	host.last_support_panels.append({"champion": champ_id, "cards": shown})
 	return panel
+
+# What this champion and yours can do together (src/engine/team_ult.gd): the move's name, its rules on hover or a tap.
+func _team_line(box, champion: Dictionary, w: float):
+	var move = Host.TeamUI.pair(host.db(), host.run().champion_entry(), champion, host.run().state.get("ult_ups", []))
+	if move.is_empty():
+		return
+	var l = ui._add_label(box, "TOGETHER: %s" % move["name"], 12, Host.TeamUI.FULL)
+	l.name = "SupportTeam"
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size.x = w
+	l.max_lines_visible = 1
+	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	l.tooltip_text = "Team Ultimate with %s: %s\n%s" % [str(champion["name"]).get_slice(",", 0), move["name"], move["text"]]
+	l.set_meta("tap_tip", true)
+	l.mouse_filter = Control.MOUSE_FILTER_PASS
 
 # One card row of a support column: the mana cost in a gem, the name, how many copies join, the items it arrives
 # with as hexagons and a rarity mark. A click opens the card big (with its items). On touch in a reward the tap is

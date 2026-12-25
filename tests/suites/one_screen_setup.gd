@@ -220,11 +220,15 @@ func test_options_tab_curses_and_partner():
 		if c != CHAMP and ui.progression.why_locked(c) == "":
 			partner = c
 			break
-	check(_named(ui.screen_root, "SetupPartners") != null, "partner portraits")
-	setup.set_partner(partner)
-	check(setup.plan["second"] == partner and setup.why_not_embark() == "", "a duo partner is chosen here")
+	var go = _named(ui.screen_root, "SetupChoosePartner")
+	check(go != null, "a second champion is chosen from here")
+	go.pressed.emit()
+	check(ui.screen == "partner", "on a page of its own (src/ui/pair_ui.gd)")
+	ui.menus.pair_ui().choose(partner)
+	setup = ui.menus.setup
+	check(setup.plan["second"] == partner and setup.why_not_embark() == "", "the chosen one is back on this page")
 	setup.embark()
-	check(ui.run != null and ui.run.state.get("second_champion", "") == partner, "the run starts as a duo")
+	check(ui.run != null and ui.run.state.get("second_champion", "") == partner, "the run starts with the two of them")
 	ui.abandon_run()
 	completed = true
 

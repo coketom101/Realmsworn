@@ -758,11 +758,11 @@ func mode_champions(mode_id):
 	var unlocked = db.champions.keys().filter(func(id): return progression.is_unlocked(id))
 	return modes.champion_offers(mode_id, local_now(), unlocked)
 
-# A partner must be another unlocked champion that may take this adventure ("" = no partner).
 # Two champions on one adventure (src/adventure/pair_run.gd): offered once you have a second one to take.
 func pairs_on() -> bool:
 	return progression != null and feature_open("pairs")
 
+# A partner must be another unlocked champion that may take this adventure ("" = no partner).
 func why_not_partner(who, second, adventure_id = "") -> String:
 	if second == "":
 		return ""

@@ -2847,6 +2847,8 @@ func _fx_card(card_id, card_size) -> Variant:
 		info.erase("cost")
 		info["level"] = ui.champion_level(card_id)
 		ui._tile_info(info, ui._fx_sides.get(card_id, ui.ME), null, card_size.x / card_size.y >= 1.48)   # lane cards are 1.6 wide, back-row tiles about 1.36
+	else:
+		info["hand_room"] = card_size.x   # a card on its way keeps the keyword row it had in the hand
 	w.setup(info, "none", board)
 	return w
 

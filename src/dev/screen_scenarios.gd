@@ -1514,7 +1514,11 @@ func screenshot_setup(scenario):
 				if not g.stack.is_empty():
 					g.apply({"type": "pass", "player": ui.FOE})
 				ui._refresh()
-		"phone_crowd", "phone_effects", "phone_quiet":
+		"keyword_opening":   # an opening hand of cards with keywords
+			ui.start_game("base:enc_hours", 21)
+			ui.game.players[ui.ME]["hand"] = ["base:shieldbearer", "base:gorm", "base:oath_plate", "base:knight_errant"]
+			ui._refresh()
+		"phone_crowd", "phone_effects", "phone_quiet", "keyword_cards", "keyword_hand":   # (keyword_cards: with keywords in your hand too; keyword_hand: eight such cards)
 			# full rows of units that carry a lot (the one badge of phone_table.gd's bigger cards), one of them opened
 			ui.start_game("base:enc_hours", 21)
 			ui._on_confirm_mulligan()
@@ -1531,6 +1535,12 @@ func screenshot_setup(scenario):
 					if i in [0, 2]:
 						u["stunned"] = i == 2
 						u["power_temp"] += 2
+			if scenario.begins_with("keyword_"):
+				var held = ["base:shieldbearer", "base:gorm_2", "base:oath_plate", "base:bolt", "base:knight_errant"]
+				if scenario == "keyword_hand":
+					held += ["base:hedgerow_archer", "base:prototype_seven", "base:moor_hound"]
+				ui.game.players[ui.ME]["hand"] = held.filter(func(id): return ui.db.cards.has(id))
+				ui.game.players[ui.ME]["mana"] = 10
 			ui.game.events.clear()
 			ui.game.phase = "main"
 			ui.game.priority = ui.ME

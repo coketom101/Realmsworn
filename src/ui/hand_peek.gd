@@ -5,6 +5,8 @@ extends Control
 # playtest: "I can not read any of my cards from a glance"). Hidden while the card is lifted (hovered), when the
 # whole card shows. Main._fill_hand adds one to each hand card outside the opening hand.
 const UITheme = preload("res://src/ui/ui_theme.gd")
+const KeywordRow = preload("res://src/ui/keyword_row.gd")
+const ICON = 21.0      # a keyword's icon under the ribbon
 
 const TOP = 0.165      # top of the name ribbon, as a share of the card's height (just under the cost gem)
 const RIBBON_H = 0.14  # ribbon height, share of the card's height
@@ -85,6 +87,7 @@ func _draw():
 		draw_line(Vector2(r.position.x, r.end.y), Vector2(r.end.x, r.end.y), tint, 2.0)
 		draw_line(Vector2(r.position.x, r.position.y), Vector2(r.end.x, r.position.y), Color(tint, 0.8), 1.5)
 		_draw_tag(font, tag_of(info), tint, Vector2(r.get_center().x, r.end.y + 1))
+	_draw_keywords(r)
 	var fitted = fit_name(font, str(info.get("name", "")), r.size.x - 8)
 	var fs = int(fitted[1])
 	var tw = font.get_string_size(fitted[0], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
@@ -117,6 +120,18 @@ func _draw():
 		draw_string(font, Vector2(x, y), p, HORIZONTAL_ALIGNMENT_LEFT, -1, sf, pcol)
 		draw_line(Vector2(x + pw + gap / 2, pill.position.y + 5), Vector2(x + pw + gap / 2, pill.end.y - 5), Color(1, 1, 1, 0.35), 1.0)
 		draw_string(font, Vector2(x + pw + gap, y), h, HORIZONTAL_ALIGNMENT_LEFT, -1, sf, hcol)
+
+# The keywords as icons under the ribbon (and its tag), while the card's own row is still below the screen's edge.
+func _draw_keywords(ribbon: Rect2):
+	var card = get_parent()
+	if card == null or not card.has_method("row_is_cut") or not card.row_is_cut():
+		return
+	var own = card.hand_row()
+	var p = KeywordRow.plan(own["entries"].size(), ribbon.size.x - 4.0, ICON, ICON - 5.0, 3.0)
+	var top = ribbon.end.y + (20.0 if tag_of(info) != "" else 4.0)
+	if (card.get_global_transform() * Vector2(0, top + p["d"])).y > get_viewport_rect().size.y + 2.0:
+		return   # no room for them either (the sideways phone's hand during a fight)
+	KeywordRow.draw(self, own["entries"], p, Rect2(ribbon.position.x + 2.0, top, ribbon.size.x - 4.0, p["d"]))
 
 # The spine: a dark band down the right of the strip that shows, in the card kind's colour, with the name reading
 # upwards (shrunk to fit the band's length, else cut with "…").

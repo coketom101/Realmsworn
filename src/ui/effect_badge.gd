@@ -1,32 +1,35 @@
 extends RefCounted
-# One badge for everything on a unit (2026-12-25, Thomas: "group small icons on a unit into one badge you can tap to
-# read"). On the phone boards a unit used to carry a strip of up to three keyword icons, "+n" and a "+5|+1" chip, each
-# about as big as a letter. Now it wears one round badge in the corner away from its Power and Health: the one thing you
-# most need to know, bigger, with "+2" on it when there is more. Red rim: something on the unit is bad for it. A tap opens
-# Panel, which lists all of it with names and rules words. The PC table keeps its strip (a hover explains it).
-# A unit that has only grown has no badge: its green Power and Health say so.
+# The icons of a unit on the phone boards (2026-12-25, Thomas: "group small icons on a unit into one badge you can tap to
+# read", then "display keyword icons on cards when played"): its keywords are a row of icons on the card
+# (keyword_row.gd), and everything else, its statuses, items and a loss of Power or Health, is one round badge in the
+# corner: the one thing you most need to know, bigger, with "+2" on it when there is more. Red rim: something on the unit
+# is bad for it. A tap on the row or the badge opens Panel, which lists all of it with names and rules words. The PC
+# table keeps its strip (a hover explains it). A unit that has only grown has neither: its green Power and Health say so.
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const BAD = CardWidget.EFFECT_BAD
 
-# What leads the badge when several could: what decides a block or a spell now, before what works by itself.
+# What comes first in the row, and leads the badge: what decides a block or a spell now, before what works by itself.
 const FIRST = ["mask", "barrier", "spellshield", "elusive", "challenger", "fearsome", "cant_block", "immobile", "double_attack",
 	"quick_attack", "deathless", "ephemeral", "overwhelm", "lifesteal", "tough", "impact", "regeneration", "thorns", "scout", "last_breath"]
 const STATUS_TEXT = {"frostbite": "Its Power is 0 for this round.", "stun": "It leaves the fight and can't attack or block this round.",
 	"silence": "Its rules text and keywords are gone."}
 
-# A tile's info -> {"entries": all of it, the badge's lead first; "more": how many besides the lead; "bad"} or {} (no badge).
+# A tile's info -> {"entries": all of it, what matters most first; "icons": its keywords, for the row; "marks": the rest,
+# for the badge, its lead first; "more": how many marks besides the lead; "bad": one of them is} or {} (nothing to say).
 static func of(info: Dictionary, db) -> Dictionary:
 	var list = CardWidget.entries_of(info)
 	var ranked = []
 	for i in range(list.size()):
+		list[i]["bad"] = is_bad(list[i], db)
 		ranked.append([_rank(list[i], db), i, list[i]])
 	ranked.sort_custom(func(a, b): return a[0] < b[0] if a[0] != b[0] else a[1] < b[1])
 	var entries = ranked.map(func(r): return r[2])
-	if entries.is_empty() or (entries.size() == 1 and entries[0]["kind"] == "buff" and entries[0]["up"]):
+	var icons = entries.filter(func(e): return e["kind"] == "keyword")
+	var marks = entries.filter(func(e): return e["kind"] != "keyword" and not (e["kind"] == "buff" and e["up"]))
+	if icons.is_empty() and marks.is_empty():
 		return {}
-	var more = entries.filter(func(e): return not (e["kind"] == "buff" and e["up"])).size() - 1
-	return {"entries": entries, "more": max(0, more), "bad": entries.any(func(e): return is_bad(e, db))}
+	return {"entries": entries, "icons": icons, "marks": marks, "more": max(0, marks.size() - 1), "bad": marks.any(func(e): return e["bad"])}
 
 static func is_bad(e: Dictionary, db) -> bool:
 	match str(e["kind"]):

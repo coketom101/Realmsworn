@@ -202,7 +202,7 @@ func tap_badge(side, i):
 	var w = ui.unit_widgets[ui.game.players[side]["board"][i]["uid"]]
 	tap(w.get_global_transform() * w.badge_rect().get_center())
 
-func effect_panel():
+func effect_panel() -> Variant:
 	for c in ui.screen_root.get_children():
 		if c.has_method("close") and str(c.name).begins_with("EffectPanel") and not c.is_queued_for_deletion():
 			return c

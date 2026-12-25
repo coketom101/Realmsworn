@@ -2085,7 +2085,7 @@ func screenshot_setup(scenario):
 			for n in ["s1", "s2", "s3", "b_blessing"]:
 				ui.progression.unlock_node("base:const_veyra", n)
 			ui.menus.show_constellation("base:champ_veyra")
-		"star_set", "star_set_first", "star_set_run", "star_set_showroom", "star_set_map":   # the spare star sets (src/ui/star_set_picker.gd)
+		"star_set", "star_set_first", "star_set_run", "star_set_showroom", "star_set_map", "star_set_new", "star_set_start":   # the spare star sets (src/ui/star_set_picker.gd)
 			star_set_shot(scenario)
 		"constellation_locked":   # a champion not yet unlocked, a later star picked: the price wraps and the reason shows
 			ui.saves.delete_run(ui.PROFILE)
@@ -2671,6 +2671,15 @@ func star_set_shot(scenario):
 	var own = "base:const_veyra"
 	ui.saves.delete_run(ui.PROFILE)
 	ui.profile["constellations"] = {}
+	if scenario in ["star_set_new", "star_set_start"]:   # a champion nobody has lit a star of yet, whose best set isn't the one it starts with
+		var guide = load("res://src/content/star_set_guide.gd")
+		champ = "base:champ_orla"
+		load("res://src/content/champion_ratings.gd").data()["champions"][champ]["start"] = {"set": 2, "won": {"1": 46, "2": 58, "3": 41}}
+		ui.menus.champion_tab = "showroom"
+		ui.menus.show_champions(champ)
+		if scenario == "star_set_start":
+			load("res://src/ui/star_set_picker.gd").open(ui.menus, champ, func(): pass, ui.progression.active_constellation(champ) + "_set%d" % int(guide.start(champ)["set"]))
+		return
 	ui.progression.add_currency("fragments:" + champ, 400)
 	ui.progression.add_currency("star_crystals", 20)
 	for n in ["s1", "s2", "s3", "b_blessing"]:

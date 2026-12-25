@@ -9,7 +9,7 @@ const ArtFolder = preload("res://src/content/art_folder.gd")
 const CardLibrary = preload("res://src/content/card_library.gd")
 const ChampionFilters = preload("res://src/content/champion_filters.gd")
 const StarSets = preload("res://src/progression/star_sets.gd")
-const StarSetPicker = preload("res://src/ui/star_set_picker.gd")
+const StarSetGuide = preload("res://src/content/star_set_guide.gd")
 const Surprise = preload("res://src/progression/surprise.gd")
 const Rng = preload("res://src/engine/rng.gd")
 
@@ -190,7 +190,7 @@ func faces_of(c: Dictionary) -> Array:
 		{"title": str(champ["name"]).to_upper(), "lines": ["%s, level %d" % [kind, prog().level(c["champion"])], CardLibrary.clean_region(region)],
 			"art": db().art_file(champ["card"]), "stars": prog().stars(c["champion"]), "of": 6, "words": ""},
 		{"title": str(db().constellations.get(c["set"], {}).get("name", "Its own stars")).to_upper(), "lines": ["Star set %d" % set_no if set_no > 0 else "Its own stars"],
-			"art": set_picture(c["champion"], c["set"]), "stars": 0, "of": 0, "words": StarSetPicker.blurb(db(), c["set"])},
+			"art": set_picture(c["champion"], c["set"]), "stars": 0, "of": 0, "words": StarSetGuide.line(db(), c["set"])},
 		{"title": str(adv["name"]).to_upper(), "lines": ["Nightmare %d" % diff if dark else "Difficulty %d" % diff],
 			"art": ArtFolder.find("adventures", c["adventure"]), "stars": 0 if dark else diff, "of": 0 if dark else diff, "words": ""}]
 

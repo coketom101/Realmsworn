@@ -109,48 +109,22 @@ static func panel(host, parent, id) -> Variant:
 		why.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	return grid
 
-# Every star set of a champion side by side: its power and star rating, the set `const_id` lit. Nothing when fewer than
-# two of them were measured.
-static func sets(host, parent, champ_id, const_id) -> Variant:
-	var rated = []
-	for id in host.prog().constellations_for(champ_id):
-		var r = Ratings.of(host.db(), champ_id, id)
-		if not r.is_empty():
-			rated.append([id, r])
-	if rated.size() < 2:
-		return null
-	var ui = host.ui
-	var grid = GridContainer.new()
-	grid.name = "StarSetRatings"
-	grid.columns = 3
-	grid.add_theme_constant_override("h_separation", 18)
-	grid.add_theme_constant_override("v_separation", 6)
-	parent.add_child(grid)
-	for word in ["", "Power", "Stars"]:
-		_cell(ui, grid, word, 12, UITheme.CAPTION)
-	for e in rated:
-		var here = e[0] == const_id
-		var r = e[1]
-		var called = _cell(ui, grid, "Set " + Ratings.set_key(host.db(), e[0]), 15, UITheme.GOLD_BRIGHT if here else UITheme.DIM)
-		called.name = "SetRating_" + Ratings.set_key(host.db(), e[0])
-		for part in [[r["tier"], r["power"], "power"], [r["stars_tier"], r["stars"], "stars"]]:
-			var cell = HBoxContainer.new()
-			cell.add_theme_constant_override("separation", 8)
-			cell.modulate.a = 1.0 if here else 0.72
-			cell.mouse_filter = Control.MOUSE_FILTER_PASS
-			cell.tooltip_text = Ratings.why(part[2], r)
-			cell.set_meta("tap_tip", true)
-			grid.add_child(cell)
-			cell.add_child(_sign(["", "", "", 0.0, part[0]], 26.0))
-			_cell(ui, cell, "%.1f" % part[1], 15, TIER_COLOURS[part[0]])
-	return grid
-
-static func _cell(ui, parent, text, size, colour) -> Label:
-	var l = ui._add_label(parent, text, size)
-	UITheme.heading(l, size, colour, 0, 600)
+# A tier letter and its number, small, for a line or a card (`why` is what a tap or the pointer says about it).
+static func score(host, parent, letter, number, why) -> Control:
+	var cell = HBoxContainer.new()
+	cell.name = "RatingScore"
+	cell.add_theme_constant_override("separation", 6)
+	cell.mouse_filter = Control.MOUSE_FILTER_PASS
+	parent.add_child(cell)
+	if why != "":
+		cell.tooltip_text = why
+		cell.set_meta("tap_tip", true)
+	cell.add_child(_sign(["", "", "", 0.0, letter], 24.0))
+	var l = host.ui._add_label(cell, "%.1f" % number, 15)
+	UITheme.heading(l, 15, TIER_COLOURS[letter], 0, 600)
 	l.autowrap_mode = TextServer.AUTOWRAP_OFF
 	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	return l
+	return cell
 
 static func _tight(sb: StyleBox) -> StyleBox:
 	sb.content_margin_left = 8

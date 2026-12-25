@@ -24,7 +24,7 @@ extends SceneTree
 # ascent=N plays at that Ascent level (its level curses, src/adventure/ascent.gd), with or without curses=.
 # curses=a,b takes those curses (ids or the part after "curse_", e.g. curses=early_embers,stubborn_foes; "all" = every curse
 # that fits together); duo=<champion> brings that partner (duo=next pairs each champion with the next one in id order).
-# pair=<champion>, pair=next or pair=random brings a whole second champion at the same level (src/adventure/pair_run.gd),
+# pair=<champion>, pair=next, pair=random, pair=best or pair=worst (by their synergy rating) brings a whole second champion at the same level (src/adventure/pair_run.gd),
 # "pair" does so with the partner a mode or duo= names; pair_nexus= and pair_power= try what the enemies get for it.
 # "pairlog" prints a line per run: "PAIR <champion> <partner> <synergy 0-10> <won> <battles won> <battles lost> <average share of your
 # Nexus left after a battle, percent>" (is the synergy rating right? src/content/pair_synergy.gd).
@@ -1172,9 +1172,17 @@ func _bounty(profile, args, n):
 	Bounties.prepare(profile, id, weak if right else Bounties.tools_left(profile, id).filter(func(t): return t != weak)[0])
 
 # The second champion of "pair=": a champion id, "next" in id order, or "random" (from the seed, the same for every sweep).
+# "best" and "worst" take one of the six partners at that end of the synergy ratings (src/content/pair_synergy.gd).
+var _partner_ends = {}
 func _partner_of(db, deck, which: String, seed_value: int) -> String:
 	var ids = db.champions.keys()
 	ids.sort()
+	if which == "best" or which == "worst":
+		if not _partner_ends.has(deck):
+			var rows = PairSynergy.best(db, deck, ids, func(c): return str(db.champions[c].get("constellation", "")), 0).map(func(r): return r[0])
+			_partner_ends[deck] = {"best": rows.slice(0, 6), "worst": rows.slice(-6)}
+		var six = _partner_ends[deck][which]
+		return six[("%s|%d" % [deck, seed_value]).md5_text().substr(0, 7).hex_to_int() % six.size()]
 	if which == "next" or which == "random":
 		var step = 1 if which == "next" else 1 + ("%s|%d" % [deck, seed_value]).md5_text().substr(0, 7).hex_to_int() % (ids.size() - 1)
 		return ids[(ids.find(deck) + step) % ids.size()]

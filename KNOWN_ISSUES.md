@@ -778,3 +778,8 @@ check the code before relying on one.
 ## Music that follows the fight (2026-12-25)
 - The balance of drums, heartbeat and track was set by measuring recordings, not by ear on a phone: small speakers lose the lowest drum, so the march and the rim taps carry it there.
 - A track without a steady beat (final_revelation_boss) gets no drums, only the heartbeat.
+
+## Two champions on one adventure (2026-12-25)
+- The first win of an adventure, the win mark and quests that name a champion count for the champion you picked first; the partner gets half the XP and mastery.
+- The synergy rating reads the cards and star powers, not played battles: a D pair can still win, and it knows nothing of what you find on the road.
+- 40 cards make a deck less steady than 20: a card of one champion you count on comes up half as often. That is the price of the mode, softened by the champion in the opening hand.

@@ -1804,7 +1804,10 @@ func screenshot_setup(scenario):
 			ui.run.enter("a1")
 			if scenario.begins_with("pair_battle"):
 				ui.show_run()
+				ui.profile["settings"]["enemy_pace"] = "instant"
 				ui._on_confirm_mulligan()
+				while not ui.game.choices.is_empty():
+					ui._do({"type": "choose", "player": ui.ME, "index": 0})
 				if scenario == "pair_battle_hurt":
 					ui.game.players[ui.ME]["mana"] = 10
 					for c in ["base:veyra", "base:grask", "base:shieldbearer"]:

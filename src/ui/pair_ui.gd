@@ -320,10 +320,7 @@ static func faces(ui, a: String, b: String, tier: String, h: float, press_a := C
 		p.custom_minimum_size = Vector2(w, h)
 		p.tooltip_text = c["name"]
 		var press = press_a if id == a else press_b
-		if press.is_valid():
-			p.pressed.connect(press)
-		else:
-			p.set_meta("no_key_focus", true)
+		p.pressed.connect(press if press.is_valid() else func(): ui.open_card_zoom(ui._card_info(c["card"])))   # (else: their card, big)
 		row.add_child(p)
 	if tier != "":
 		var s = RatingParts.TierBadge.new()

@@ -43,13 +43,13 @@ Every Moth in the Valley: Round Start: Summon 3 Flicker Moths and grant all alli
 Foundation Stones: Round Start: Create a Waymarker Stone in hand. When you play a landmark, grant your champions +2|+2.
 Dry Wall: Round End: Heal your Nexus 2 for each landmark (up to 3).
 Stone Remembers: When an ally attacks, add 1 Cornerstone and grant it Overwhelm and +1|+1.
-Earthwork Giant: Every 3 Cornerstones, draw 1, refill 2 mana and grant all allies +2|+2.
+Earthwork Giant: Round Start: Recruit 1 costing 3 or less. Every 3 Cornerstones, refill 2 mana and grant all allies +2|+2.
 Quarryman's Back: Round Start: Grant all allies +1|+1 for each landmark (up to 3).
 The Hill Gets Up: When you play a landmark, grant all allies +2|+2 and deal 2 to all enemies. Round Start: Your champions get Titanic and Rampage.
 + Cairn Giant | unit 6 6|8 [Tough] | When you play a landmark, I get +2|+2. | a mossy giant made of stacked standing stones lifting itself from a hill
 ~ standing stones rising in a circle with green light in the cracks
 >3 The Long Road | engine | Mile after mile of markers, and each one leads you to the next card.
-Milepost: Round Start: Create a Waymarker Stone in hand. When you play a landmark, grant all allies +1|+1.
+Milepost: Round Start: Create a Waymarker Stone in hand. When you play a landmark, grant all allies +2|+1.
 Roadside Shrine: When you play a landmark, heal all allies 2 and heal your Nexus 2.
 Signposts: Round Start: Grant all allies +1|+1 for each landmark (up to 2). The costliest card in your hand costs 1 less.
 Toll Gate: When your opponent plays a card, deal 1 to all enemies and 1 to the enemy Nexus for each landmark (up to 3).

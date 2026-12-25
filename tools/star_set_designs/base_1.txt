@@ -63,7 +63,7 @@ Name on Every Wall: When a champion strikes the enemy Nexus, deal 4 to all enemi
 >2 The Winter Garden | landmarks | Plant frozen monuments, hurry their clocks and let giants thaw out of them.
 Seeds of Ice: Game Start: Create a Frost Obelisk in hand. Round Start: Advance your landmarks 1 and heal your Nexus 1.
 Ice Gardener: When you play a landmark, draw 1 (once a round) and heal your Nexus 2.
-Thaw Bloom: When an allied countdown ends, grant all allies +2|+2.
+Thaw Bloom: Round Start: Recruit 1 costing 2 or less. When an allied countdown ends, grant all allies +2|+2.
 Hall of Mirrors: Every 2nd time an allied countdown ends, summon a Rimebound Colossus. Round End: Heal your Nexus 1 for each landmark.
 Rooted Cold: Round Start: If you have a landmark, grant all allies +1|+2 and your champions Barrier this round.
 The Garden Wakes: When an allied countdown ends, summon a Rimebound Colossus and advance your landmarks 1 (twice a round). Round Start: Grant your strongest ally Overwhelm.

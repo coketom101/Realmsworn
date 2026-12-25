@@ -315,7 +315,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_grady",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Powder Monkey, or your Powder Monkey in hand gets +2|+2.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Powder Monkey, or your Powder Monkey in hand gets +2|+2. Every 2nd ally to explode, another crate rolls off the cart: summon a Crate of Blasting Powder.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -334,6 +334,26 @@
               "card": "beyond:powder_monkey",
               "improve_power": 2,
               "improve_health": 2
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:tnt_crate"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "blasts",
+                "every": 2
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -377,7 +397,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_grady",
-      "text": "Round Start: Your allies with Fuse get +3|+0 Everywhere, so they blow up bigger.",
+      "text": "Round Start: Your allies with Fuse get +3|+0 Everywhere, so they blow up bigger. When an ally dies, the smoke covers you: heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -390,6 +410,16 @@
               "duration": "permanent",
               "with_keyword": "beyond:fuse",
               "everywhere": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
             }
           ]
         }

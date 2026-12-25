@@ -466,7 +466,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hrodna",
-      "text": "Game Start: Add 5 Rampage damage toward my level-up. When an ally kills an enemy, grant it +1|+1, or +2|+2 if it's a Gladiator.",
+      "text": "Game Start: Add 5 Rampage damage toward my level-up. When an ally kills an enemy, grant it +1|+1, or +2|+2 if it's a Gladiator. Round Start: The pit opens its gate: summon a Bonepit Brawler.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -500,6 +500,15 @@
               "health": 1,
               "duration": "permanent",
               "with_subtype": "gladiator"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:bonepit_brawler"
             }
           ]
         }
@@ -632,7 +641,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hrodna",
-      "text": "Hrodna carries Skull Maul (+3|+2, Overwhelm). Your Gladiators get +2|+0 and Rampage.",
+      "text": "Hrodna carries Skull Maul (+3|+2, Overwhelm). Your Gladiators get +2|+0 and Rampage. When a Gladiator kills, the crowd roars: heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -649,6 +658,22 @@
               "target": "event_unit",
               "keyword": "rampage",
               "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "gladiator"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_kills",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
             }
           ],
           "conditions": [
@@ -739,7 +764,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ottavia",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Close Ranks, or your Close Ranks in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Close Ranks, or your Close Ranks in hand costs 2 less. A recruit fills the gap: summon a Line Recruit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -757,6 +782,15 @@
               "op": "create",
               "card": "expansion1:close_ranks",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:line_recruit"
             }
           ]
         }
@@ -818,7 +852,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ottavia",
-      "text": "Ottavia carries Marshal's Baton (+2|+3, Tough). Your Soldiers have Flank.",
+      "text": "Ottavia carries Marshal's Baton (+2|+3, Tough). Your Soldiers have Flank. When an ally with Flank attacks, the line advances: your allies get +1|+0.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -834,6 +868,24 @@
             {
               "type": "event_card_subtype",
               "subtype": "soldier"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "expansion1:flank"
             }
           ]
         }
@@ -1176,7 +1228,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_livia",
-      "text": "Round Start: If the Treasury holds 5 or more, draw 1.",
+      "text": "Round Start: If the Treasury holds 5 or more, draw 1. If it holds 6 or more, hire a guard: summon a Vault Guard.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1193,6 +1245,22 @@
               "value": 5
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:vault_guard"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "counter_at_least",
+              "counter": "treasury",
+              "value": 6
+            }
+          ]
         }
       ]
     },
@@ -1202,7 +1270,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_livia",
-      "text": "Round Start: Add 1 to the Treasury for each 3 it holds.",
+      "text": "Round Start: Add 1 to the Treasury for each 3 it holds. Round End: With 8 or fewer cards in your deck, you hire: shuffle 4 Vault Guards into it.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1227,6 +1295,27 @@
               "value": 3
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:vault_guard",
+              "count": 4,
+              "side": "own"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 8
+            }
+          ]
         }
       ]
     },
@@ -1236,7 +1325,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_livia",
-      "text": "Livia carries Ledger of the Mint (+2|+3, SpellShield). Your Soldiers get +0|+3.",
+      "text": "Livia carries Ledger of the Mint (+2|+3, SpellShield). Your Soldiers get +0|+3. Round Start: Wages: your Soldiers get +2|+0 Everywhere.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1253,6 +1342,20 @@
             {
               "type": "event_card_subtype",
               "subtype": "soldier"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "soldier",
+              "everywhere": true
             }
           ]
         }
@@ -1618,7 +1721,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ulfra",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Test of Strength, or your Test of Strength in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Test of Strength, or your Test of Strength in hand costs 2 less. Every 5th Might, a youngster wants to train: summon an Iron Whelp.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1636,6 +1739,26 @@
               "op": "create",
               "card": "expansion1:test_of_strength",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:iron_whelp"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "might",
+                "every": 5
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -1768,7 +1891,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ulfra",
-      "text": "Round Start: If you have 3+ allies with 5+ Power, grant all allies +3|+3.",
+      "text": "Round Start: If you have 3+ allies with 5+ Power, grant all allies +3|+3. With fewer, the mountain waits: grant all allies +1|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1788,6 +1911,28 @@
                 "count": "strong_allies"
               },
               "op": ">=",
+              "right": 3
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "strong_allies"
+              },
+              "op": "<",
               "right": 3
             }
           ]

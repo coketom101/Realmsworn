@@ -601,7 +601,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kenzo",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Careful Cut, or your Careful Cut in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Careful Cut, or your Careful Cut in hand costs 2 less. Every 3rd Prune, a cutting takes root: summon a Seedling.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -619,6 +619,26 @@
               "op": "create",
               "card": "beyond:careful_cut",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:seedling"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "pruned",
+                "every": 3
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -700,7 +720,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kenzo",
-      "text": "Kenzo carries Gardener's Gloves (+2|+3, Regeneration). When an ally survives damage, grant it +2|+0.",
+      "text": "Kenzo carries Gardener's Gloves (+2|+3, Regeneration). When an ally survives damage, grant it +2|+0. When an ally survives damage, its thorns do too: deal 1 to a random enemy.",
       "abilities": [
         {
           "trigger": "ally_survives_damage",
@@ -711,6 +731,26 @@
               "power": 2,
               "health": 0,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_survives_damage",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "random_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

@@ -779,7 +779,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_bridget",
-      "text": "Game Start: Gain 1 mana gem and create a Twinbore Pistols in hand. When you equip an ally, heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem and create a Twinbore Pistols in hand. When you equip an ally, heal your Nexus 1. Every 2nd gun, somebody has to carry it: summon a Range Officer.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -801,6 +801,42 @@
               "op": "heal",
               "target": "own_nexus",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "bridget_range",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "gun"
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "hellbreak:range_officer"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "bridget_range",
+                "every": 2
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -886,7 +922,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_bridget",
-      "text": "Your units with a gun have Sharpshot. Dug in, they see first: equipped allies get +1|+1.",
+      "text": "Your units with a gun have Sharpshot. Dug in, they see first: equipped allies get +1|+1. When an enemy attacks, it walks into your sights: deal 2 to it.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -914,6 +950,16 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "event_unit",
+              "amount": 2
             }
           ]
         }

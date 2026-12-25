@@ -6226,3 +6226,12 @@ Thomas said yes to four small extras; these are two of them.
 - The season tile on the world map opens Gameplay with ADVANCED open (`open_advanced`). Restore defaults still puts the whole page back, hidden settings too.
 - Fixed on the way: the chosen power preset was gold letters on solid gold.
 - Tests tests/suites/settings_advanced.gd (every setting has exactly one row); shots `tools/scroll_check.gd ... settings_<tab>_advanced`.
+
+## Help for the weakest champions (2026-12-25)
+Thomas agreed to "help for the weakest champions": the ones whose own star set rated lowest get stronger, nobody gets weaker.
+- The 30 champions rated D (own star set below 4.0; Ulla, Durga and Garrow at the bottom) have more to one to three of their stars: tools/star_dynamic/lifts.py, applied last by star_rewrite.py. Pure additions, each in the champion's own words and with its own kind of unit.
+- Why they lost: an empty or outnumbered board by Round 2 to 6, while their stars made units bigger that were not there. Most lifts bring one of the champion's own units each round or whenever its mechanic works.
+- Four drew their own deck empty while winning (Madame Zell in every run she lost, Quenna in nearly every one, the Unburdened and Livia): their decks refill when they run low. Zell's Fortune "The Empty Chair" chained and burned her deck while her hand was full; it draws only when there is room now.
+- Ratings are marked on a kept scale (tools/champion_ratings_scale.json, the roster as measured on 24 December), so a champion that gets better climbs and nobody else moves. Before, somebody always had to be last. `build <files> rescale` marks everybody afresh after a balance change of the whole game.
+- The letters in the game are still those of 24 December: everybody is rated again once the battle changes of 25 December are merged.
+- Tests: tests/suites/weak_champion_lifts.gd, tests/test_star_dynamic.py, tests/test_champion_ratings.py. Report docs/balance/weakest_champions_2026-12-25.md.

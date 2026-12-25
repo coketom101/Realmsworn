@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_unburdened",
-      "text": "Game Start: Add 5 Unburdens toward my level-up. When you play a card that costs 0, grant your strongest ally +2|+2.",
+      "text": "Game Start: Add 5 Unburdens toward my level-up. When you play a card that costs 0, grant your strongest ally +2|+2. Round Start: A pilgrim falls in beside you: summon an Ash Pilgrim.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -38,6 +38,15 @@
               },
               "op": "==",
               "right": 0
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_rev:ash_pilgrim"
             }
           ]
         }
@@ -78,7 +87,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_unburdened",
-      "text": "When you play a card that costs 0, draw 1 (once a round). Every 4th free card, let one more go: the costliest card in your hand costs 3 less.",
+      "text": "When you play a card that costs 0, draw 1 (once a round). Every 4th free card, let one more go: the costliest card in your hand costs 3 less. Round End: With 8 or fewer cards in your deck, more follow you: shuffle 6 Ash Pilgrims into it.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -142,6 +151,27 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "astra_rev:ash_pilgrim",
+              "count": 6,
+              "side": "own"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 8
+            }
+          ]
         }
       ]
     },
@@ -200,7 +230,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_unburdened",
-      "text": "Unburdened carries The Discarded Crown (+2|+2, SpellShield). When you summon a Herald, the costliest card in your hand costs 1 less.",
+      "text": "Unburdened carries The Discarded Crown (+2|+2, SpellShield). When you summon a Herald, the costliest card in your hand costs 1 less. When a Herald attacks, nothing holds it back: +2|+0 and Overwhelm.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -209,6 +239,30 @@
               "op": "reduce_cost",
               "cards": "costliest_hand_card",
               "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "herald"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "overwhelm",
+              "duration": "permanent"
             }
           ],
           "conditions": [
@@ -562,7 +616,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_orvanne",
-      "text": "Game Start: Add 2 Recurs toward my level-up. When an ally Recurs, grant it +2|+2.",
+      "text": "Game Start: Add 2 Recurs toward my level-up. When an ally Recurs, grant it +2|+2. Round Start: If an ally has died, something answers: draw 1 and your allies with Recur get +1|+1 Everywhere.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -583,6 +637,34 @@
               "power": 2,
               "health": 2,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "draw",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "astra_rev:recur",
+              "everywhere": true
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "dead_allies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -675,7 +757,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_orvanne",
-      "text": "When you summon a follower, grant it Recur. Each return is louder: an ally that Recurs gets +1|+1 for every 3 Recurs so far (up to +4).",
+      "text": "When you summon a follower, grant it Recur. Each return is louder: an ally that Recurs gets +1|+1 for every 3 Recurs so far (up to +4). Round Start: A voice you know steps out: summon an Echo Squire.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -729,6 +811,15 @@
                 ]
               },
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_rev:echo_squire"
             }
           ]
         }

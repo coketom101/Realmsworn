@@ -1552,6 +1552,31 @@ func screenshot_setup(scenario):
 				if not g.stack.is_empty():
 					g.apply({"type": "pass", "player": ui.FOE})
 				ui._refresh()
+		"phone_crowd", "phone_effects", "phone_quiet":
+			# full rows of units that carry a lot (the one badge of phone_table.gd's bigger cards), one of them opened
+			ui.start_game("base:enc_hours", 21)
+			ui._on_confirm_mulligan()
+			if ui.game.phase == "mulligan":
+				ui.game.apply({"type": "mulligan", "player": ui.FOE, "indices": []})
+			for p in [ui.ME, ui.FOE]:
+				for id in ["base:brute", "base:recruit", "base:hedgerow_archer", "base:shieldbearer", "base:recruit", "base:brute"]:
+					if ui.game.players[p]["board"].size() < (2 if scenario == "phone_quiet" else 6):
+						ui.game.summon(p, id)
+				for i in range(ui.game.players[p]["board"].size()):
+					var u = ui.game.players[p]["board"][i]
+					u["ready"] = true
+					u["keywords"] += [["barrier", "tough", "overwhelm", "regeneration", "fearsome"], ["quick_attack", "lifesteal"], ["vulnerable", "tough"], [], ["elusive", "barrier", "spellshield", "ephemeral"], ["challenger"]][i]
+					if i in [0, 2]:
+						u["stunned"] = i == 2
+						u["power_temp"] += 2
+			ui.game.events.clear()
+			ui.game.phase = "main"
+			ui.game.priority = ui.ME
+			ui.game.players[ui.ME]["attack_token"] = true
+			ui.fx_seen = ui.game.fx.size()
+			ui._refresh()
+			if scenario == "phone_effects":
+				ui._board_part().open_effects(ui.game.players[ui.ME]["board"][0]["uid"])
 		"star_choice":
 			# a star power that lets you choose one (op choose_one), with a meter under the deck pile
 			ui.start_game("base:enc_hours", 21)

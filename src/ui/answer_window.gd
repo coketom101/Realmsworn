@@ -122,6 +122,8 @@ func setup(host_node, s: Dictionary):
 
 func _ready():
 	_place.call_deferred()
+	# and once more when the page has its final layout, just before it is drawn: upright the rows still move after the first
+	RenderingServer.frame_pre_draw.connect(_place, CONNECT_ONE_SHOT)
 	# a slow breath on the rim while you have an answer to play (not with reduced effects or motion)
 	if int(info.get("answers", 0)) > 0 and host != null and host.effects_level() == "full":
 		var tw = create_tween().set_loops()
@@ -151,4 +153,11 @@ func _place():
 			# just above the lanes, clear of the spell's arrow
 			global_position = Vector2(right - size.x - 6, top - size.y - 4)
 	else:
-		global_position = Vector2(right - size.x - 6, centre_y - size.y / 2)
+		var y = centre_y - size.y / 2
+		if UITheme.phone_battle:   # wide cards reach this far there: off the attackers, whose Health you need to read
+			var back = host.table_parts.get("foe_back")
+			if back != null and is_instance_valid(back) and back.size.y >= size.y and host._board_part().back_row_count(host.FOE, host.combat_pairs()) == 0:
+				y = back.global_position.y + (back.size.y - size.y) / 2.0   # their empty back row, where it is tall enough (upright)
+			else:
+				y = max(y, max(a.position.y, b.position.y) + 14.0)
+		global_position = Vector2(right - size.x - 6, y)

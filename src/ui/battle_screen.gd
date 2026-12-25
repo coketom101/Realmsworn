@@ -41,6 +41,8 @@ func _build_left(box):
 	box.add_theme_constant_override("separation", 0)
 	var phone = Main.UITheme.phone_battle
 	var room = ui.CENTRE_Y - 6 - _side_lift()
+	if phone and not ui.game.players[ui.FOE].get("ult", {}).is_empty():   # its dial stands over the Nexus number, never on it (folded lanes leave less)
+		room = max(room, HERO_FOE_LEAST)
 	var foe_h = min(room, HERO_MAX_H)
 	_spacer(box, room - foe_h)
 	_hero(box, ui.FOE, foe_h)
@@ -71,7 +73,9 @@ const ULT_LEAST = 64.0         # the least your Ultimate's button shrinks to the
 const HERO_MAX_H = 300.0
 const GUARD_Y = 33.0           # the guard bar, just under the name plate
 const BAR_H = 48.0             # the top bar and the gap under it
+const HERO_FOE_LEAST = 174.0   # the least the enemy's takes there with an Ultimate's dial on it
 const HERO_PHONE_H = 116.0    # the least your hero's painting takes on a sideways phone
+const PhoneTable = preload("res://src/ui/phone_table.gd")   # who gets a phone battle's height
 const HeroPanel = preload("res://src/ui/hero_panel.gd")
 const UltimateUI = preload("res://src/ui/ultimate_ui.gd")
 const GuardUI = preload("res://src/ui/guard_ui.gd")
@@ -435,17 +439,55 @@ func _table_dims():
 	ui.LANE_CARD = d["lane_card"]
 	ui.HAND_CARD = Vector2(134, 188)
 	ui.lanes_folded = false
-	if Main.UITheme.upright and Main.UITheme.phone_battle:
-		_grow_upright_table()
-		if lanes_can_fold():
-			_fold_upright_lanes()
-	elif not Main.UITheme.phone_battle:
+	ui.hand_scale = 1.0
+	ui.hand_strip = Main.PHONE_HAND_STRIP
+	ui.BANDS = {}
+	if Main.UITheme.phone_battle:
+		if Main.UITheme.upright:
+			_grow_upright_table()
+		_share_phone_table()
+	else:
 		_grow_pc_table()
-	elif lanes_can_fold():
-		ui.LANE_H = Main.PHONE_FOLDED_LANE
-		ui.lanes_folded = true
-	ui.CENTRE_Y = ui.ENEMY_HAND_H + ui.BACK_H + ui.BAND_GAP + ui.LANE_H + 1
-	ui.TABLE_H = ui.CENTRE_Y + 1 + ui.LANE_H + ui.BAND_GAP + ui.BACK_H
+	if ui.BANDS.is_empty():
+		ui.BANDS = {"foe_back": ui.BACK_H, "foe_lane": ui.LANE_H, "my_lane": ui.LANE_H, "my_back": ui.BACK_H}
+	var b = ui.BANDS
+	ui.CENTRE_Y = ui.ENEMY_HAND_H + b["foe_back"] + ui.BAND_GAP + b["foe_lane"] + 1
+	ui.TABLE_H = ui.CENTRE_Y + 1 + b["my_lane"] + ui.BAND_GAP + b["my_back"]
+
+# The phone table gives its height to what is on it (phone_table.gd): empty lanes fold for the hand and the back rows,
+# an empty back row for the lanes. Not while you choose your opening hand (it lies on the open table), nor in a replay
+# or on the board that is left when a battle is over.
+func _share_phone_table():
+	if ui.game == null or ui.game.phase == "mulligan" or ui.watching:
+		return
+	var pairs = ui.combat_pairs()
+	if ui.game.phase == "over" and pairs.is_empty():
+		return
+	var board = ui._board_part()
+	var upright = Main.UITheme.upright
+	var p = PhoneTable.plan({"enemy_hand": ui.ENEMY_HAND_H, "back": ui.BACK_H, "lane": ui.LANE_H}, upright, {
+		"fight": not lanes_can_fold(), "foe_empty": board.back_row_count(ui.FOE, pairs) == 0, "my_empty": board.back_row_count(ui.ME, pairs) == 0,
+		"shared": MonsterUI.shows(ui) or not ui.game.field.is_empty(), "giant": ui.game.players[ui.FOE].has("giant"),
+		"cards": max(board.back_row_count(ui.FOE, pairs), board.back_row_count(ui.ME, pairs)), "room": _table_w() - 24.0,
+		"hand_widest": INF if upright else (_table_w() - 20.0) / max(1, ui.game.players[ui.ME]["hand"].size()) + 8.0},
+		phone_spare())
+	ui.lanes_folded = p["folded"]
+	ui.hand_scale = p["hand"]
+	ui.hand_strip = p["strip"]
+	ui.ENEMY_HAND_H = p["enemy_hand"]
+	ui.BANDS = {"foe_back": p["foe_back"], "foe_lane": p["foe_lane"], "my_lane": p["my_lane"], "my_back": p["my_back"]}
+	ui.BACK_H = max(p["foe_back"], p["my_back"])
+	ui.LANE_H = p["my_lane"]
+	# upright three cards fill the row, sideways six nearly do
+	ui.BOARD_CARD = PhoneTable.card(ui.BACK_H, PhoneTable.BACK_SHAPE, floor((_table_w() - 44) / 3.0) if upright else INF)
+	if not ui.lanes_folded:
+		ui.LANE_CARD = PhoneTable.card(ui.LANE_H, PhoneTable.LANE_SHAPE)
+
+# What a sideways phone's screen has beyond the 600 px its table is made for: 120 on a 16:9 phone, more on a tablet.
+func phone_spare() -> float:
+	if Main.UITheme.upright or not ui.is_inside_tree():
+		return 0.0
+	return max(0.0, ui.size.y - Main.SettingsModel.PHONE_HEIGHT)
 
 # The sideways phone board folds its lanes while they would stand empty: no attack being gathered or fought, no
 # fight just ended still showing, not the opening hand (which is shown on the open table) or the end.
@@ -453,21 +495,6 @@ func lanes_can_fold() -> bool:
 	if ui.game == null or ui.game.phase in ["mulligan", "over"] or ui.watching:
 		return false
 	return ui.game.attacks.is_empty() and ui.attack_group.is_empty() and ui.blocks.is_empty() and ui.combat_pairs().is_empty()
-
-# Upright (UI pass 11): with no fight on, the two empty lanes fold to a thin band; the hand cards grow
-# (BattleBoard.phone_hand_card) and both back rows share the rest, so units and hand read bigger.
-func _fold_upright_lanes():
-	var gain = 2.0 * (ui.LANE_H - Main.PHONE_FOLDED_LANE)
-	var hand = Main.PHONE_HAND_CARD.y * (Main.UPRIGHT_FOLD_HAND - 1.0)
-	if gain < hand + 20.0:
-		return
-	ui.lanes_folded = true
-	# the back rows take up to UPRIGHT_FOLD_BACK each (three units across already fill the width, so a taller row
-	# would stand empty); what is left keeps the lanes a little open
-	var back = min(floor((gain - hand) / 2.0), Main.UPRIGHT_FOLD_BACK)
-	ui.LANE_H = Main.PHONE_FOLDED_LANE + int(floor((gain - hand - 2.0 * back) / 2.0))
-	ui.BOARD_CARD = (ui.BOARD_CARD * (ui.BACK_H + back - 10) / (ui.BACK_H - 10)).floor()
-	ui.BACK_H += int(back)
 
 func _grow_upright_table():
 	if not ui.is_inside_tree() or ui.size.y <= 0:
@@ -516,9 +543,9 @@ func _grow_pc_table():
 func _build_table(box):
 	box.add_theme_constant_override("separation", 0)
 	_enemy_hand(box)
-	var foe_back = _board_zone(box, ui.FOE, ui.BACK_H, true)
+	var foe_back = _board_zone(box, ui.FOE, ui.BANDS["foe_back"], true)
 	_spacer(box, ui.BAND_GAP)
-	var foe_lane = _board_zone(box, ui.FOE, ui.LANE_H, false)
+	var foe_lane = _board_zone(box, ui.FOE, ui.BANDS["foe_lane"], false)
 	# no round number under the opening hand: it peeked out beside the cards there (UX round 1)
 	var line = Main.CentreLine.new().setup(0 if ui.game.phase in ["mulligan", "over"] else ui.game.round_num, not ui.combat_pairs().is_empty())
 	line.last_round = int(ui.game.flee_round) if int(ui.game.flee_round) > 0 else MissionUI.Mission.last_round(ui.game)
@@ -528,9 +555,9 @@ func _build_table(box):
 	if ui.board_look().has("line"):
 		line.tint = Color(str(ui.board_look()["line"]))
 	box.add_child(line)
-	var my_lane = _board_zone(box, ui.ME, ui.LANE_H, false)
+	var my_lane = _board_zone(box, ui.ME, ui.BANDS["my_lane"], false)
 	_spacer(box, ui.BAND_GAP)
-	var my_back = _board_zone(box, ui.ME, ui.BACK_H, true)
+	var my_back = _board_zone(box, ui.ME, ui.BANDS["my_back"], true)
 	ui.lane_rows = [my_lane, foe_lane] if ui.ME == 0 else [foe_lane, my_lane]
 	ui.table_parts = {"foe_back": foe_back.get_parent(), "foe_lane": foe_lane.get_parent(), "my_lane": my_lane.get_parent(),
 		"my_back": my_back.get_parent(), "line": line}
@@ -591,7 +618,11 @@ func _build_right(box):
 	box.add_theme_constant_override("separation", 0)
 	_deck_pile(box, ui.FOE)
 	var ring_d = Main.PHONE_RING if Main.UITheme.phone_battle else 132.0
-	_spacer(box, ui.CENTRE_Y - 66 - ring_d / 2 - 4 - 38 - _side_lift())
+	var line_y = ui.CENTRE_Y
+	if Main.UITheme.phone_battle:   # an empty back row of yours pushes the line down: the dial, with your buttons under it, stays
+		var t = Main.PHONE_TABLE
+		line_y = min(line_y, t["enemy_hand"] + t["back"] + t["gap"] + t["lane"] + 1 + phone_spare() / 2.0)
+	_spacer(box, line_y - 66 - ring_d / 2 - 4 - 38 - _side_lift())
 	box.add_child(_mana_row(ui.FOE))
 	_spacer(box, 4)
 	var p = _primary()
@@ -1209,6 +1240,9 @@ func _show_inspect(text, w, info = {}):
 	# stayed over the page (a finger never leaves), so the choices could not be picked. Off the battle board a tap
 	# only picks; holding the finger shows the card, and letting go opens the full card view.
 	if Main.UITheme.touch and ui.screen != "combat" and ui.touch_input != null and not ui.touch_input.holding:
+		return
+	# a finger landing on a unit's badge opens its list (battle_board.open_effects), not the hover card; holding still does
+	if Main.UITheme.touch and ui.screen == "combat" and w is Main.CardWidget and ui.touch_input != null and not ui.touch_input.holding and ui.selected_hand == -1 and ui._board_part().pointer_on_badge(w):
 		return
 	ui._on_inspect(text)
 	if not is_instance_valid(ui.inspect_panel) or text == "":

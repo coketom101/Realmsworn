@@ -42,6 +42,7 @@ var last_target = null       # the control the last long-press went to (tests re
 var _layer = null
 var _down = false
 var _start = Vector2.ZERO
+var finger = Vector2.INF     # where the finger is or last was; the mouse's own position need not follow it (INF: a real mouse)
 var _held = 0.0
 var scroll_list = null       # the scroll list a finger is dragging or a flick is gliding (tests read it)
 var _cands = []              # scroll lists under the finger, innermost first
@@ -193,6 +194,8 @@ func _adapt_all(n):
 func _input(event):
 	if not enabled:
 		return
+	if event is InputEventMouse:
+		finger = event.position if event.device == InputEvent.DEVICE_ID_EMULATION else Vector2.INF
 	if event is InputEventMouse and event.device == InputEvent.DEVICE_ID_EMULATION:
 		if touch_scroll(event):
 			get_viewport().set_input_as_handled()

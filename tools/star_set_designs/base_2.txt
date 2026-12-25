@@ -72,8 +72,8 @@ Vessel of the First Fire: Round Start: Grant your champions +1|+1 for every 2 di
 Ash Shapes: When you discard a unit, summon an Ephemeral copy of it.
 Soot Ledger: When an ally dies, draw 1 (once a round) and grant your champions +1|+0.
 Last Letter: When an ally dies, deal 1 to all enemies. Round Start: Discard 1 and draw 1.
-Unburied Names: Round End: Revive 1 ally. Every 5th time an ally dies, deal 4 to the enemy Nexus.
-Smoke Signals: When an Ephemeral ally attacks, grant it +3|+0 and Elusive this round.
+Unburied Names: Round End: Revive 1 ally. Every 3rd time an ally dies, grant all allies +1|+1 and deal 4 to the enemy Nexus.
+Smoke Signals: When you summon an Ephemeral ally, grant it +3|+1 and Elusive this round.
 Everything Returns: When you discard a card, revive 1 ally (twice a round). Round Start: Grant all allies +2|+2.
 + Ashbound Archivist | unit 4 4|4 | When summoned: Discard 1, then draw 2. Last Breath: Deal 2 to all enemies. | a pale archivist made of drifting ash clutching a burning ledger
 ~ grey ash swirling into the shape of open hands

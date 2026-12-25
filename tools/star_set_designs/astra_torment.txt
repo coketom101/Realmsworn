@@ -84,9 +84,9 @@ Everyone Pays the Doctor: Round Start: Drain 1 from all enemies and give the str
 
 @astra_torment:champ_dreadmaw
 >2 The Lone Nightmare | giants | One shape at the end of the corridor. It is always closer.
-Longer in the Dark: Round Start: Grant your champions +2|+2. If you have 2 or fewer allies, grant your champions Overwhelm.
+Longer in the Dark: Round Start: Grant your champions +2|+2 and Overwhelm. If you have 2 or fewer allies, recruit 1 costing 3 or less.
 Sleepless: When one of your champions strikes the enemy Nexus, heal your Nexus 3 and draw 1 (once a round).
-Under the Bed: When one of your champions attacks, deal 3 to the strongest enemy.
+Under the Bed: Round Start: Your strongest ally strikes the weakest enemy. When one of your champions attacks, deal 3 to the strongest enemy.
 Teeth Behind Teeth: Every 2 nexus strikes, grant your champions +3|+3 and Double Attack.
 Fear Has a Shape: When you summon a Beast, grant your champions +2|+1 and it Fearsome.
 Nobody Wakes Up: Round Start: Grant your champions +3|+3 and SpellShield. When one of your champions attacks, deal 1 to all enemies and 3 to the enemy Nexus.

@@ -94,7 +94,7 @@ Goose Helmet: Round Start: Grant your weakest ally +2|+3. When you equip an ally
 Oven Mitts: Round End: Heal all allies 1 and your Nexus 1.
 Rivet Party: When you equip an ally, grant all allies +0|+1 and it +1|+1.
 Village of Steel: Every 2 ingots, recruit 1 costing 3 or less and grant all allies +1|+2.
-Smiths in Their Own Work: When you summon a Smith, create an Ingot and grant it +0|+2.
+Smiths in Their Own Work: When you summon a Smith, grant it +2|+2 and create an Ingot.
 Nothing Fits Better: Round Start: Create an Ingot and grant all allies +2|+2. When an ally survives damage, deal 2 to the strongest enemy.
 + Village Plate | spell 4 slow | Grant your allies +1|+2 and Tough. Create an Ingot. | an entire village including a proud goose wearing gleaming hand-made plate armour
 ~ steel plates clanking into place

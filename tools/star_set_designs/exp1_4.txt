@@ -291,9 +291,9 @@ The Battle Was Yesterday: Round Start: Stun the strongest enemy, Stun the weakes
 Double Glazing: Round Start: Recruit 1 costing 2 or less and grant your weakest ally Barrier and +2|+2.
 Lemon and Vinegar: Round End: Heal your Nexus 2 and shuffle a Silvered Footman into your deck.
 Tempered: When an ally's Barrier breaks, deal 2 to the strongest enemy and 2 to the enemy Nexus.
-Whole Conservatory: Every 2 shattered reflections, grant all allies +2|+2 and Barrier.
-Window Mages: When you summon a Mage, grant it Barrier and +1|+0.
-Put the Stone Down: Round Start: Grant all allies +2|+2 and Barrier. When an ally's Barrier breaks, grant all allies +1|+1 and deal 1 to all enemies.
+Whole Conservatory: Every 2 shattered reflections, summon a Silvered Footman and grant all allies +2|+2.
+Window Mages: When you summon a Mage, grant it Barrier and +2|+1.
+Put the Stone Down: Round Start: Grant all allies +3|+2 and Barrier. When an ally's Barrier breaks, grant all allies +1|+1 and deal 1 to all enemies.
 + Stained-Glass Bastion | unit 5 3|8 [Barrier] | Round Start: Grant your weakest ally Barrier. | a towering guardian made of stained glass panes glowing with sunrise colours
 ~ panes of coloured glass locking together
 >3 Smile in the Shop Window | thievery | You looked in. Something looked out. It is wearing your coat.

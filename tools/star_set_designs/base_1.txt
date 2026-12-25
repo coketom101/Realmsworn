@@ -173,9 +173,9 @@ Never Bested: Round Start: Grant your champions Deathless and +2|+2. Every 8 Pri
 Banner of Ash: Round Start: Grant all allies +1|+0 and add 1 Pride.
 Squires' Drill: When you summon a Knight, grant it +2|+1 and Challenger.
 Ride Together: When an ally attacks, grant your champions +1|+0. If you have 4 or more allies, add 1 Pride.
-Dishonored Foes: Round Start: Grant the strongest enemy Vulnerable. When an enemy dies, grant all allies +1|+0.
+Dishonored Foes: Round Start: Recruit 1 costing 3 or less and grant the strongest enemy Vulnerable. When an enemy dies, grant all allies +1|+0.
 Double Column Charge: Your "when an ally attacks" effects go off twice.
-Order of the Cinder Crown: Every 6 Pride, grant all allies +2|+2 and Overwhelm. When an ally kills a unit, deal 2 to the enemy Nexus.
+Order of the Cinder Crown: Every 4 Pride, grant all allies +2|+2 and Overwhelm. When an ally kills a unit, deal 2 to the enemy Nexus.
 + Cinder Standard-Bearer | unit 5 4|6 | Attack: Grant all allies +1|+1 and add 1 Pride. | a mounted knight carrying a burning war banner through falling ash
 ~ a burning war banner unfurling into grey ash and embers
 

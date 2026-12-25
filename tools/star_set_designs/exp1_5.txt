@@ -158,8 +158,8 @@ Every Name Answers: Round Start: Revive 1 and grant all allies +1|+1. When an al
 >2 Market Day | engine | Two apples for a bow. Three for the archer.
 Best Price in Greywall: Round Start: Refill 1 mana. When you summon an ally, the newest card in your hand costs 1 less (once a round) and grant it +1|+1.
 Pie Stall: Round End: Heal your Nexus 2. If you have 4 or more allies, heal your Nexus 2.
-Three for the Archer: When you play the 2nd card of a round, draw 1 (once a round) and grant all allies +1|+1.
-By the Cartload: Every 5 recruits, draw 2 and grant all allies +1|+1.
+Three for the Archer: When you play the 2nd card of a round, recruit 1 costing 3 or less and grant all allies +1|+1.
+By the Cartload: Every 3 recruits, draw 1 and grant all allies +2|+1.
 Off-Duty Soldiers: When you summon a Soldier, refill 1 mana (once a round) and grant it +1|+1.
 Everything Must Go: Round Start: Recruit 1 costing 3 or less and grant all allies +1|+1. When you play a card, grant all allies +1|+0 and deal 1 to the enemy Nexus.
 + Apples for an Archer | spell 3 burst | Recruit 1 costing 3 or less. Draw 1. | a stout market woman trading a basket of apples for a very confused archer

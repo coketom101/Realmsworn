@@ -1734,24 +1734,7 @@ func screenshot_setup(scenario):
 		"victory":
 			ui.start_game("base:enc_hours", 21)
 			ui._on_confirm_mulligan()
-			# play it out on the engine and draw once (redrawing the table after every move ran out of memory)
-			var bot2 = Main.AIPlayer.new("aggressive")
-			var foe_bot = Main.AIPlayer.new("defensive")
-			var n = 0
-			while n < 4000 and ui.game.phase != "over":
-				n += 1
-				var who = ui.game.priority
-				if ui.game.phase == "mulligan":
-					who = ui.ME if not ui.game.players[ui.ME]["mulligan_done"] else ui.FOE
-				ui.game.apply(bot2.choose(ui.game, ui.ME) if who == ui.ME else foe_bot.choose(ui.game, ui.FOE))
-			ui._reset_animation_memory()
-			ui.fx_before = {}
-			ui._refresh()
-			if ui.result_banner != null:
-				if ui.result_banner.has_meta("tween"):
-					ui.result_banner.get_meta("tween").kill()
-				ui.result_banner.modulate.a = 1.0
-				ui.result_banner.scale = Vector2.ONE
+			_play_out()
 		"champions":
 			ui.progression.add_xp("base:champ_veyra", 2500)
 			ui.progression.grant_relic("base:relic_old_tome")
@@ -1815,7 +1798,7 @@ func screenshot_setup(scenario):
 				wm.open_partners()
 			elif scenario == "pair_setup":
 				wm.more_options()
-		"pair_run_map", "pair_battle", "pair_battle_hurt", "pair_won", "pair_deck", "pair_reward", "pair_fuse":   # their run: the road, a fight, the end
+		"pair_run_map", "pair_battle", "pair_battle_hurt", "pair_battle_over", "pair_won", "pair_deck", "pair_reward", "pair_fuse":   # their run: the road, a fight, the end
 			var two = _pair_ready()
 			ui.saves.delete_run(ui.PROFILE)
 			ui.start_adventure("base:adv_ashen_road", two[0], 42, two[1])
@@ -1834,6 +1817,8 @@ func screenshot_setup(scenario):
 				ui._on_confirm_mulligan()
 				while not ui.game.choices.is_empty():
 					ui._do({"type": "choose", "player": ui.ME, "index": 0})
+				if scenario == "pair_battle_over":
+					_play_out()
 				if scenario == "pair_battle_hurt":
 					ui.game.players[ui.ME]["mana"] = 10
 					for c in ["base:veyra", "base:grask", "base:shieldbearer"]:
@@ -3112,3 +3097,23 @@ func _pair_ready() -> Array:
 	for id in pair:
 		ui.progression.add_xp(id, 9000)
 	return pair
+
+# Plays the battle to its end on the engine and shows it once (redrawing the table after every move ran out of memory).
+func _play_out():
+	var bot2 = Main.AIPlayer.new("aggressive")
+	var foe_bot = Main.AIPlayer.new("defensive")
+	var n = 0
+	while n < 4000 and ui.game.phase != "over":
+		n += 1
+		var who = ui.game.priority
+		if ui.game.phase == "mulligan":
+			who = ui.ME if not ui.game.players[ui.ME]["mulligan_done"] else ui.FOE
+		ui.game.apply(bot2.choose(ui.game, ui.ME) if who == ui.ME else foe_bot.choose(ui.game, ui.FOE))
+	ui._reset_animation_memory()
+	ui.fx_before = {}
+	ui._refresh()
+	if ui.result_banner != null:
+		if ui.result_banner.has_meta("tween"):
+			ui.result_banner.get_meta("tween").kill()
+		ui.result_banner.modulate.a = 1.0
+		ui.result_banner.scale = Vector2.ONE

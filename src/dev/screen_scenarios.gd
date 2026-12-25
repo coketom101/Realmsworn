@@ -1022,6 +1022,8 @@ func screenshot_setup(scenario):
 					fs.renaming = RelicForge.PREFIX + "crown.flame.crowd.spark"
 					fs.melting = RelicForge.PREFIX + "hourglass.siege.blood"
 			fs.refresh()
+		"reveal_card", "reveal_power", "reveal_relic", "reveal_item", "reveal_upgrade", "reveal_champion", "reveal_loot", "reveal_common", "reveal_cache":   # reward_reveal.gd
+			_reveal_shot(scenario.get_slice("_", 1))
 		"gilded", "gilded_empty", "gilded_reward", "gilded_shop", "golden_map", "golden_preview", "golden_combat", "golden_fled":   # src/adventure/gilded.gd
 			ui.gilded_live = true
 			ui.profile.erase("gilded")
@@ -2872,3 +2874,41 @@ func _quick_length(scenario):
 				"base:champ_veyra", 42, "", [], 0, true)
 		_:
 			ui.menus.adventure_setup().open("base:adv_ashen_road", "", "base:champ_veyra", "", [], "champions", "adventure" if scenario == "quick_pictures" else "relics")
+
+# A reward page as it turns over (src/ui/reward_reveal.gd): a common, a rare, an epic and, where there is one, a
+# legendary choice of that kind; "common": three plain cards; "cache": the relics of an opened Weekly Cache.
+func _reveal_shot(kind):
+	var by = {}
+	var table = {"card": ui.db.cards, "common": ui.db.cards, "power": ui.db.powers, "relic": ui.db.relics, "cache": ui.db.relics, "item": ui.db.items, "upgrade": ui.db.items}.get(kind, {})
+	for id in table:
+		var e = table[id]
+		var r = str(e.get("rarity", "common"))
+		if e.get("weight", 1) == 0 or "^" in str(id) or (table == ui.db.cards and not e.get("reward_pool", false)) or (kind == "power" and not e.get("universal", false)) \
+				or (kind in ["item", "upgrade"] and ui.db.with_item("base:shieldbearer", id) == ""):
+			continue
+		by[r] = by.get(r, []) + [id]
+	var options = []
+	for r in ["common", "legendary", "rare", "epic"]:
+		if by.has(r):
+			options.append(by[r][0])
+	if kind == "common":
+		options = by["common"].slice(0, 3)
+	elif kind == "champion":
+		options = ["base:champ_orla", "base:champ_kael", "base:champ_nerra"]
+	elif kind == "loot":
+		options = ui.db.cards.keys().filter(func(id): return ui.db.cards[id].get("loot", false)).slice(0, 3)
+	elif kind in ["item", "upgrade"]:
+		options = options.slice(0, 3).map(func(id): return {"item": id, "card": "base:shieldbearer"})
+	if kind == "cache":
+		ui.vault().state()["pending"] = [options]
+		ui.menus.show_cache()
+		ui.menus.cache_screen._just_opened = true
+		ui.menus.show_cache()
+		ui.menus.cache_screen._just_opened = false
+		return
+	ui.saves.delete_run(ui.PROFILE)
+	ui.start_adventure("base:adv_ashen_road", "base:starter_veyra", 42)
+	ui.run.enter("boon0")
+	ui.run.state["status"] = "reward"
+	ui.run.state["offer"] = {"kind": "card" if kind == "common" else kind, "options": options}
+	ui.show_run()

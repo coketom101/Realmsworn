@@ -447,7 +447,8 @@ static func _animate(node, m, l, at, base_scale, base_pos, move):
 	return t
 
 # Plays an effect centred on global_pos (a point on the 2D board) after `at` seconds. opts: scale (size multiplier),
-# tint ([r,g,b] mixed into every layer; a fourth number: how opaque), seed, rotation (degrees added to every layer). Returns the nodes made.
+# tint ([r,g,b] mixed into every layer; a fourth number: how opaque), seed, rotation (degrees added to every layer), no_shock (no ring of
+# bent air: it copies the screen once a frame, so two at a time show black, and a container squashes it). Returns the nodes made.
 static func play(layer, name, global_pos, at = 0.0, opts = {}) -> Array:
 	if layer == null or not is_instance_valid(layer) or not layer.is_inside_tree():
 		return []
@@ -466,7 +467,7 @@ static func play(layer, name, global_pos, at = 0.0, opts = {}) -> Array:
 		if n != null:
 			made.append(n)
 	var sh = shock_of(name)
-	if not sh.is_empty():
+	if not sh.is_empty() and not opts.get("no_shock", false):
 		made.append(shock(layer, global_pos, at, float(sh.get("size", 400)) * mul, float(sh.get("strength", 0.02)), float(sh.get("life", 0.5))))
 	return made
 

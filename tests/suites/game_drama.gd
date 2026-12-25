@@ -195,10 +195,10 @@ func test_gold_pours_into_the_purse():
 func test_a_legendary_holds_its_breath():
 	_full()
 	var p = Reveal.plan(["rare", "legendary", "epic", "legendary"], "full")
-	check(not p[0].has("hold") and p[1]["hold"] == Reveal.HOLD and not p[3].has("hold"), "the first legendary waits, once")
-	check(p[2]["at"] - p[1]["at"] > Reveal.HOLD and Reveal.duration(p) > p[3]["at"], "what comes after it waits too")
+	check(p[1]["swell"] == p[3]["swell"] and p[1]["swell"][1] > p[2]["swell"][1], "legendaries wait the longest, together")
+	check(p[1]["at"] > p[2]["at"] and Reveal.duration(p) > p[3]["at"], "and turn last")
 	Drama.level = "off"
-	check(not Reveal.plan(["legendary"], "full")[0].has("hold"), "not with the setting off")
+	check(not Reveal.plan(["legendary"], "full")[0].has("swell"), "not with the setting off")
 	_full()
 	completed = true
 

@@ -1,0 +1,9 @@
+{
+ "title": "Feel a rare reward coming",
+ "text": "Rewards now turn over from the plainest to the best, and a rare one glows first: blue, then purple, then gold. The longer it swells, the better it is. Press anywhere to hurry them along.",
+ "shot": "rare_glow",
+ "go": "world_map",
+ "try": "PLAY AN ADVENTURE",
+ "tint": "#c98bff",
+ "order": 50
+}

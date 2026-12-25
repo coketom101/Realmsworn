@@ -11,6 +11,7 @@ extends RefCounted
 const Juice = preload("res://src/ui/battle_juice.gd")
 const Sigils = preload("res://src/ui/keyword_sigils.gd")
 const Mark = preload("res://src/ui/champion_mark.gd")
+const Small = preload("res://src/ui/small_moments.gd")
 
 const MAX_LIFTS = 10       # units lit one after another in one move (the rest light with the last)
 const LIFT_GAP = 0.13      # between one unit's light and the next
@@ -81,7 +82,7 @@ static func extra(before, after, events, full, out, timing):
 			st["at"] = bolted[uid]
 			st["fly"] = false
 		else:
-			st["at"] = land + min(k, MAX_LIFTS - 1) * LIFT_GAP
+			st["at"] = land + min(k, MAX_LIFTS - 1) * Small.spread(min(order.size(), MAX_LIFTS), LIFT_GAP)
 			when[uid] = st["at"] + (LIFT_FLIGHT if full else 0.0)
 			k += 1
 		if great.has(uid):
@@ -118,7 +119,7 @@ static func extra(before, after, events, full, out, timing):
 		var text = hand_text(d[0], d[1], d[2])
 		if text == "" or i < 0:
 			continue
-		out.append({"anim": "hand_buff", "at": land + 0.05 + min(k2, 6) * 0.08, "index": i, "text": text, "good": d[0] <= 0 and d[1] >= 0 and d[2] >= 0})
+		out.append({"anim": "hand_buff", "at": land + 0.05 + min(k2, 6) * Small.spread(min(hand.size(), 7), 0.08), "index": i, "text": text, "good": d[0] <= 0 and d[1] >= 0 and d[2] >= 0})
 		k2 += 1
 	# Everywhere: the deck and the hand light up with what every unit card there now gets
 	for e in events:

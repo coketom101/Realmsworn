@@ -26,6 +26,7 @@ const FOCUS_COLOURS = {"hurt": Color(1.0, 0.42, 0.3), "heal": Color(0.45, 1.0, 0
 	"source": Color(1.0, 0.92, 0.6)}
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const Weight = preload("res://src/ui/card_weight.gd")
+const Blows = preload("res://src/ui/blow_weight.gd")
 const RegionIcon = preload("res://src/ui/region_icon.gd")
 const Painted = preload("res://src/ui/vfx/painted_fx.gd")
 const Drama = preload("res://src/ui/drama/drama.gd")
@@ -166,7 +167,7 @@ static func duration_of(anim) -> float:
 	return {"finisher": 1.7 + (Drama.BLOW_LANDS if Drama.on() else 0.0), "flawless": 1.4, "swift": 1.4, "callout": 1.1, "combo": 0.9, "keyword": 1.0, "bolt": 0.5, "zap": 0.5, "tag": 1.1, "pile": 1.4,
 		"lift": 0.95, "great_mark": 0.6, "hand_buff": 1.1, "everywhere": 1.3, "ultimate": 1.3, "ult_ready": 0.6, "chain": 1.0, "part_hit": 0.5, "part_break": 1.2, "giant_topple": 1.0, "monster_come": 1.2, "monster_act": 0.9, "monster_hit": 0.5, "monster_slain": 1.7, "guard": 0.4, "guard_break": 1.4, "guard_back": 0.5, "land_note": 1.2, "ground": 0.8, "ground_burn": 0.55, "ground_crack": 0.6,
 		"mission_step": 0.4, "mission_hit": 0.5, "mission_won": 1.5, "mission_lost": 1.6, "mission_wave": 1.1, "mission_beast": 1.2,
-		"stand_holds": 0.8, "last_stand": 2.0}.get(anim, 0.5)
+		"boss_fall": 4.4, "stand_holds": 0.8, "last_stand": 2.0}.get(anim, 0.5)
 
 # ---------- play side ----------
 
@@ -913,6 +914,10 @@ static func sound_times(steps) -> Array:
 			# a played unit's thud when it hits the table: deeper the dearer the card (card_weight.gd)
 			out.append([at + Weight.impact_time(st.get("weight", 0), st.get("slam", false)), Weight.sound_of(st.get("weight", 0))])
 			continue
+		if st["anim"] == "lunge":   # a heavy blow's thud, a giant's boom (blow_weight.gd)
+			if Blows.sound(st.get("blow", -1)) != "":
+				out.append([at + 0.13, Blows.sound(st["blow"])])
+			continue
 		if st["anim"] == "stand_holds":   # a last stand (last_stand_ui.gd): the blow rings off the Nexus...
 			out.append([at, "kw_clang"])
 			continue
@@ -970,6 +975,8 @@ static func sound_times(steps) -> Array:
 		if st["anim"] == "death" and st.get("fall", false) and not st.get("thrown", false) and not st.has("how") and Weight.heavy_death(st.get("weight", 0)):
 			# a dear unit's crash as it slumps onto the table (its death cry plays as usual)
 			out.append([at + Weight.collapse_hit(st.get("weight", 0)), Weight.collapse_sound(st.get("weight", 0))])
+		if name == "hit" and int(st.get("blow", -1)) == Blows.TAP:
+			name = Blows.TAP_SOUND
 		if name == "" or (at < 0.2 and not st["anim"] in ["finisher", "flawless", "swift", "round", "draw"]):
 			continue
 		var dup = false
@@ -979,7 +986,7 @@ static func sound_times(steps) -> Array:
 		if not dup:
 			out.append([at, name])
 	out.sort_custom(func(x, y): return x[0] < y[0])
-	return out.slice(0, 8)
+	return out.slice(0, 12)
 
 static func schedule_sounds(steps, host, sfx):
 	if not sfx.is_valid() or not is_instance_valid(host):

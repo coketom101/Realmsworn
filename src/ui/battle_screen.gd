@@ -2643,7 +2643,8 @@ func _plan_fx(old_rects, stale = null):
 		load("res://src/ui/timing_ui.gd").mark_shown(events, ui.timing_seen)
 		ui.timing_seen = {}
 	events = Main.BattleFx.Signature.mark(events, func(id): return Main.BattleFx.Signature.way_of(ui.db, Main.CardDB.base_of(id)), ui.battle_serial)
-	ui.last_fx_plan = Main.BattleFx.plan(ui.fx_before, Main.BattleFx.snapshot(ui.game), events, ui.effects_level())
+	var after = Main.BattleFx.snapshot(ui.game)
+	ui.last_fx_plan = Main.BattleFx.BossFall.steps(Main.BattleFx.plan(ui.fx_before, after, events, ui.effects_level()), after, _boss_falling())
 	if not ui.watching:
 		Main.InstantReplay.note(ui, ui.last_fx_plan)
 	# a redraw with nothing new to animate (a selection, a hover) keeps the wait of the animations before it, so the
@@ -2678,7 +2679,7 @@ func _plan_fx(old_rects, stale = null):
 	var more = {"hand": ui.hand_widgets.duplicate(), "mana": ui.mana_widgets.duplicate(), "token": ui.token_widgets.duplicate(), "deck_nodes": ui.deck_piles.duplicate(),
 		"sfx": ui.sfx, "keyword": _fx_keyword, "banner": ui.result_banner, "flawless_reward": _flawless_text(),
 		"lands": lands, "land_rects": ui._land_rects.duplicate(), "mulligan_out": ui._mulligan_out.duplicate(), "mulligan_keep": ui._mulligan_keep.duplicate(), "foe_hand_node": ui.enemy_hand_strip,
-		"ult": ui.ult_widgets.duplicate(), "heroes": ui.hero_widgets.duplicate(), "worn": range(2).map(func(s): return Main.BattleFx.Portraits.wear_of(ui.fx_before.get("nexus", [0, 0])[s], ui.game.players[s].get("max_nexus", 1))), "guards": ui.guard_widgets.duplicate(), "ground": ui.ground_view, "giants": [{}, {}] if ui.ME != 0 or ui.giant_widgets.is_empty() else [{}, ui.giant_widgets.duplicate()], "monster": ui.monster_widget, "monster_region": _region_of_card(str(ui.game.monster.get("card", ""))), "mission": ui.mission_widget, "plan": ui.plan_widget, "mission_words": ui.game.mission, "ult_faces": [hero_art(ui.ME), hero_art(ui.FOE)], "leads": [ui.db.champion_root(hero_face(ui.ME)), ui.db.champion_root(hero_face(ui.FOE))], "table": ui.table_node, "redraw_sounds": ui.redraw_sounds.duplicate(), "stack": ui.stack_view, "new_lands": new_lands}
+		"ult": ui.ult_widgets.duplicate(), "heroes": ui.hero_widgets.duplicate(), "worn": range(2).map(func(s): return Main.BattleFx.Portraits.wear_of(ui.fx_before.get("nexus", [0, 0])[s], ui.game.players[s].get("max_nexus", 1))), "guards": ui.guard_widgets.duplicate(), "ground": ui.ground_view, "giants": [{}, {}] if ui.ME != 0 or ui.giant_widgets.is_empty() else [{}, ui.giant_widgets.duplicate()], "monster": ui.monster_widget, "monster_region": _region_of_card(str(ui.game.monster.get("card", ""))), "mission": ui.mission_widget, "plan": ui.plan_widget, "mission_words": ui.game.mission, "ult_faces": [hero_art(ui.ME), hero_art(ui.FOE)], "leads": [ui.db.champion_root(hero_face(ui.ME)), ui.db.champion_root(hero_face(ui.FOE))], "boss_region": _boss_land(), "table": ui.table_node, "redraw_sounds": ui.redraw_sounds.duplicate(), "stack": ui.stack_view, "new_lands": new_lands}
 	if not new_lands.is_empty():
 		var land_end = Main.BattleFx.landmarks_end(ui.last_fx_plan, new_lands)
 		ui.fx_end_ms = max(ui.fx_end_ms, Time.get_ticks_msec() + int(land_end / clamp(Main.BattleFx.speed, 0.25, 8.0) * 1000.0))
@@ -2696,13 +2697,31 @@ func _plan_fx(old_rects, stale = null):
 	_run_fx.call_deferred(ui.last_fx_plan, layer, ui.unit_widgets.duplicate(), old_rects, ui.nexus_widgets.duplicate(), ui.play_origin, stale, more)
 	ui.play_origin = {}
 
+# The boss that ends the road, once this battle is won: it gets an ending of its own (drama/boss_fall.gd). {} for every
+# other battle and while a replay is watched.
+func _boss_falling() -> Dictionary:
+	if ui.watching or ui.run == null or ui.game.phase != "over" or ui.game.winner != ui.ME or ui.run.state.get("status", "") != "combat":
+		return {}
+	return {"name": ui.battle_name, "side": ui.FOE} if ui.run.is_final_boss(ui.run.current_node()) else {}
+
+# The land whose element a falling boss breaks in: its champion's, else the battle's.
+func _boss_land() -> String:
+	var own = _region_of_card(hero_face(ui.FOE))
+	if not Main.BattleFx.Painted.region_signature(own).is_empty():
+		return own
+	return Main.BattleFx.Weather.land_named(ui.battle_land())
+
 # A boss crossing into its next phase, or a last stand: the music dips under the slam and swells back (MusicPlayer.duck).
 func _duck_for_phase(plan):
 	if ui.music == null:
 		return
 	for st in plan:
-		if str(st.get("anim", "")) in ["phase", "last_stand"]:
+		if str(st.get("anim", "")) in ["phase", "last_stand", "boss_fall"]:
 			var at = float(st.get("at", 0.0)) / clamp(Main.BattleFx.speed, 0.25, 8.0)
+			if st["anim"] == "boss_fall":   # the victory's music comes in as it breaks
+				var broken = Main.BattleFx.BossFall.broken_at(plan) / clamp(Main.BattleFx.speed, 0.25, 8.0)
+				ui.fall_until = Time.get_ticks_msec() + int(broken * 1000.0)
+				ui.get_tree().create_timer(broken + 0.05).timeout.connect(ui._queue_music)
 			if at <= 0.0:
 				ui.music.duck()
 			else:

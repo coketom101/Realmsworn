@@ -3,6 +3,8 @@ extends RefCounted
 # Saves (moving progress between devices, src/ui/saves_tab.gd).
 # Values, defaults and checks live in settings_model.gd; main.apply_settings() applies them. Every change is
 # saved in the profile straight away. menus.show_settings() opens this; menus.set_setting() changes one value.
+# Short pages (Thomas, 2026-12-25): a tab shows its everyday settings (SettingsModel.EVERYDAY); everything else waits
+# under the ADVANCED bar at its end (_advanced), which stays open until it is closed or the game is.
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const KeyBindings = preload("res://src/ui/key_bindings.gd")
 const SettingsModel = preload("res://src/ui/settings_model.gd")
@@ -27,6 +29,8 @@ var menus
 var tab = "gameplay"
 var scroll_y = {}   # tab -> scroll position, kept while the screen is rebuilt after each change
 var scroll = null   # the open tab's ScrollContainer (tests read it)
+var advanced_open = {}   # tab -> true while its ADVANCED part is open
+var to_advanced = false   # the next drawing brings the ADVANCED bar to the top (it was just opened)
 var saves = null    # the Saves tab (src/ui/saves_tab.gd: export/import between devices), made on first use
 
 func _init(menu_screens):
@@ -60,7 +64,11 @@ func show():
 	var keep = scroll_y.get(tab, 0.0)
 	var which = tab
 	scroll.get_v_scroll_bar().value_changed.connect(func(y): scroll_y[which] = y)
-	_restore_scroll.call_deferred(weakref(scroll), keep)
+	if to_advanced:
+		_scroll_to_advanced.call_deferred(weakref(scroll))
+	else:
+		_restore_scroll.call_deferred(weakref(scroll), keep)
+	to_advanced = false
 	var v = VBoxContainer.new()
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.add_theme_constant_override("separation", 12)
@@ -94,7 +102,7 @@ func _reset_button(parent):
 	var reset = ui._add_button(parent, "Restore defaults", reset_tab)
 	reset.name = "RestoreDefaults"
 	reset.set_meta("chip", true)
-	reset.tooltip_text = "Put this section's settings back to how the game starts"
+	reset.tooltip_text = "Put this section's settings (Advanced ones too) back to how the game starts"
 
 # Columns of the 360 px choice cards (reward profiles) that fit beside the section list (inside a section panel).
 func card_columns() -> int:
@@ -114,6 +122,8 @@ static func _panel_pad() -> float:
 func _group_sections(v):
 	var box = null
 	for c in v.get_children():
+		if c.has_meta("settings_break"):
+			box = null
 		if c.has_meta("settings_section"):
 			var panel = PanelContainer.new()
 			panel.name = "SettingsGroup_" + str(c.text).validate_node_name().replace(" ", "")
@@ -138,6 +148,15 @@ static func _restore_scroll(ref, y):
 	if s != null:
 		s.scroll_vertical = int(y)
 
+# Opening ADVANCED at the foot of a page would show nothing new on a phone: its bar moves to the top.
+static func _scroll_to_advanced(ref):
+	var s = ref.get_ref()
+	var bar = s.find_child("Advanced", true, false) if s != null else null
+	if bar != null and s.is_inside_tree():
+		await s.get_tree().process_frame   # (the rows need their places first)
+		if is_instance_valid(s) and is_instance_valid(bar):
+			s.scroll_vertical = int(bar.position.y)
+
 func set_tab(id):
 	tab = id
 	ui.key_capture = ""
@@ -152,7 +171,54 @@ func reset_tab():
 	show()
 	ui.message = ""
 
+# Opens a tab with its ADVANCED part showing (links to a setting that waits there).
+func open_advanced(id):
+	advanced_open[id] = true
+	to_advanced = true
+	set_tab(id)
+
 # ---------- building blocks ----------
+# The ADVANCED bar: what waits behind it and how many of those settings the player has changed, so a setting that is
+# out of sight is not out of mind. Returns true while it is open; the caller then adds the settings under it.
+const ADVANCED_H = 72.0
+func _advanced(v, words, changed: int) -> bool:
+	var open = bool(advanced_open.get(tab, false))
+	var which = tab
+	var b = Button.new()
+	b.name = "Advanced"
+	UITheme.chip(b, false)
+	b.set_meta("settings_break", true)
+	b.tooltip_text = "Hide these settings" if open else "Show these settings"
+	b.custom_minimum_size = Vector2(0, ADVANCED_H if not _upright() else ADVANCED_H + 24.0)
+	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	b.pressed.connect(func():
+		advanced_open[which] = not open
+		to_advanced = not open
+		menus.show_settings())
+	v.add_child(b)
+	var face = MarginContainer.new()
+	face.set_anchors_preset(Control.PRESET_FULL_RECT)
+	face.add_theme_constant_override("margin_left", 16)
+	face.add_theme_constant_override("margin_right", 16)
+	b.add_child(face)
+	var col = VBoxContainer.new()
+	col.alignment = BoxContainer.ALIGNMENT_CENTER
+	col.add_theme_constant_override("separation", 2)
+	face.add_child(col)
+	var top = HBoxContainer.new()
+	col.add_child(top)
+	var title = ui._add_label(top, ("▾  " if open else "▸  ") + "ADVANCED", 15)
+	UITheme.heading(title, 15, UITheme.GOLD if open else UITheme.TEXT, 2, 700)
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if changed > 0:
+		var tag = ui._add_label(top, "%d changed" % changed, 12, UITheme.GOLD)
+		tag.name = "AdvancedChanged"
+	var line = ui._add_label(col, words, 12, UITheme.DIM)
+	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	for c in [face, col, top] + top.get_children() + [line]:
+		c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return open
+
 func _row(v, label):
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
@@ -197,6 +263,7 @@ func _hint(parent, text):
 	r.scroll_active = false
 	r.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	r.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	r.size_flags_vertical = Control.SIZE_SHRINK_CENTER   # (level with its switch)
 	r.custom_minimum_size.x = 120
 	r.add_theme_font_size_override("normal_font_size", UITheme.fs(12))
 	r.add_theme_color_override("default_color", UITheme.DIM)
@@ -227,6 +294,7 @@ static func hint_short(text: String) -> String:
 # A row of chips, one per choice; `choices` is [[value, label], ...] or {value: label}.
 func _choices(v, label, key, choices, current = null):
 	var row = _row(v, label)
+	row.set_meta("setting", key)   # (tests look rows up by their setting)
 	var flow = HFlowContainer.new()
 	flow.add_theme_constant_override("h_separation", 6)
 	flow.add_theme_constant_override("v_separation", 6)
@@ -259,6 +327,7 @@ func _graphics_engine(v):
 
 func _toggle(v, key, label, hint, inverted = false):
 	var row = _row(v, label)
+	row.set_meta("setting", key)
 	var cb = CheckBox.new()
 	cb.button_pressed = bool(val(key)) != inverted
 	cb.toggled.connect(func(on): menus.set_setting(key, on != inverted))
@@ -269,6 +338,7 @@ func _toggle(v, key, label, hint, inverted = false):
 
 func _slider(v, key, label, test_sound = ""):
 	var row = _row(v, label)
+	row.set_meta("setting", key)
 	row.add_theme_constant_override("separation", 10)
 	var slider = HSlider.new()
 	slider.min_value = 0
@@ -289,7 +359,7 @@ func _slider(v, key, label, test_sound = ""):
 	return slider
 
 # A preset button's face (UI pass 40): a coloured edge, the name as a heading and CHOSEN on the one in use, the
-# description under it (the plain two-line button text read like a form field).
+# description under it, in dark letters on the chosen one's solid gold (the plain two-line button text read like a form field).
 const PRESET_H = 104.0
 const PRESET_TONES = [Color("#6fa8ff"), Color("#e8c26a"), Color("#ff9a4d"), Color("#c38bff")]
 
@@ -320,14 +390,14 @@ func _preset_face(pb, pre, on, index):
 	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.add_child(top)
 	var name = ui._add_label(top, str(pre.get("name", pre["id"])).to_upper(), 15)
-	UITheme.heading(name, 15, UITheme.GOLD if on else UITheme.TEXT, 2, 700)
+	UITheme.heading(name, 15, UITheme.INK if on else UITheme.TEXT, 2, 700)
 	name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	name.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if on:
 		var tag = ui._add_label(top, "✓ CHOSEN", 11)
-		UITheme.heading(tag, 11, UITheme.GOLD, 1, 800)
+		UITheme.heading(tag, 11, UITheme.INK, 1, 800)
 		tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var words = ui._add_label(col, str(pre.get("description", "")), 13, UITheme.TEXT if on else UITheme.DIM)
+	var words = ui._add_label(col, str(pre.get("description", "")), 13, UITheme.INK if on else UITheme.DIM)
 	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	words.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
@@ -359,10 +429,17 @@ func _power_section(v):
 			_save_power())
 		grid.add_child(pb)
 	if now["preset"] == PowerDials.CUSTOM:
-		_hint(v, "Custom: your own mix of the dials below.")
+		_hint(v, "Custom: your own mix of the dials under Advanced.")
 	if now["preset"] == PowerDials.CLASSIC:
 		_power_classic(v)
+
+# The dials one by one, their numbers and the difficulty tiers (under ADVANCED).
+func _power_dials(v):
+	var now = PowerDials.choice(ui.db, settings())
+	if now["preset"] == PowerDials.CLASSIC:
 		return
+	_section(v, "DIALS")
+	_hint(v, "Set each part of the game by itself. Changing one turns your choice into Custom.")
 	for d in PowerDials.dials(ui.db):
 		var row = _row(v, str(d.get("name", d["id"])))
 		row.name = "Dial_" + str(d["id"]).get_slice(":", 1)
@@ -404,10 +481,10 @@ func _power_section(v):
 	_power_advanced(v)
 	_power_tiers(v)
 
-# Advanced numbers (phase 4): every number behind each dial, set by hand. Changing one makes the choice Custom.
+# Exact numbers (phase 4): every number behind each dial, set by hand. Changing one makes the choice Custom.
 func _power_advanced(v):
 	var open = bool(ui.get_meta("power_advanced_open", false))
-	var tb = ui._add_button(v, ("▾ " if open else "▸ ") + "ADVANCED NUMBERS", func():
+	var tb = ui._add_button(v, ("▾ " if open else "▸ ") + "EXACT NUMBERS", func():
 		ui.set_meta("power_advanced_open", not bool(ui.get_meta("power_advanced_open", false)))
 		menus.show_settings())
 	tb.name = "PowerAdvanced"
@@ -502,9 +579,6 @@ func _save_power():
 # one long page): how strong each part of the game is, how power offers lean and how adventures pay.
 func _power_tab(v):
 	_power_section(v)
-	_section(v, "POWER OFFERS")
-	_hint(v, "How often adventure power offers lean towards your champion. Balanced: the first power fits your champion's own plan half the time, the second fits its style half the time, the third is anyone's. More focused leans most of the time; More random rarely.")
-	_choices(v, "Power offers", "power_offers", SettingsModel.CHOICES["power_offers"])
 	_section(v, "REWARD PROFILE")
 	_hint(v, "How much adventures pay out in fragments, crystals, gemstones and stardust. Make your own in the studio's Rewards tab.")
 	var grid = GridContainer.new()
@@ -527,16 +601,31 @@ func _power_tab(v):
 		b.custom_minimum_size = Vector2(360, 84)
 		b.pressed.connect(menus.set_economy.bind(id))
 		grid.add_child(b)
+	if not _advanced(v, "Each power dial by itself, exact numbers, difficulty tiers and power offers.", SettingsModel.advanced_changed(settings(), "power")):
+		return
+	_power_dials(v)
+	_section(v, "POWER OFFERS")
+	_hint(v, "How often adventure power offers lean towards your champion. Balanced: the first power fits your champion's own plan half the time, the second fits its style half the time, the third is anyone's. More focused leans most of the time; More random rarely.")
+	_choices(v, "Power offers", "power_offers", SettingsModel.CHOICES["power_offers"])
 
 func _gameplay(v):
 	var st = settings()
 	_section(v, "BATTLES")
 	_choices(v, "Enemy AI", "ai_difficulty", AI_LEVELS, st.get("ai_difficulty", PowerFantasy.DEFAULT_AI))
 	_hint(v, "Easy sometimes misses plays and blocks. Hard tries its best moves ahead before it acts. Some battles set their own level.")
-	_choices(v, "Enemy turns", "enemy_pace", PACES, st.get("enemy_pace", "normal"))
-	_hint(v, "How long each enemy move stays on screen before the next one. Instant shows them with no pause.")
 	_choices(v, "Battle speed", "battle_speed", SettingsModel.CHOICES["battle_speed"], SettingsModel.value(st, "battle_speed"))
 	_hint(v, "Speeds up every battle animation and the pause between enemy moves (also on the 1x button in battle). Reduce motion and Battle effects still decide what plays.")
+	_switches(v, true)
+	_section(v, "GIRLFRIEND MODE ♥")
+	_toggle(v, "girlfriend_mode", "Girlfriend mode", "A cosy way to play. Posy cheers you on in battle and gives hints when you are stuck (tap her any time). Your Nexus survives one killing blow per adventure battle, shops are half price, battles pay double gold, healers heal more, runs pay double XP, playable cards glow pink, beaten enemies pop into hearts and battles play softer music. Silly achievements included.").name = "GirlfriendMode"
+	if _advanced(v, "Enemy turns, replays, the answer window, the map, and switches for everything that can turn up on a road.", SettingsModel.advanced_changed(st, "gameplay")):
+		_gameplay_more(v)
+
+func _gameplay_more(v):
+	var st = settings()
+	_section(v, "BATTLE DETAILS")
+	_choices(v, "Enemy turns", "enemy_pace", PACES, st.get("enemy_pace", "normal"))
+	_hint(v, "How long each enemy move stays on screen before the next one. Instant shows them with no pause.")
 	_choices(v, "Battle effects", "effects", [["full", "Full"], ["reduced", "Reduced"], ["off", "Off"]], st.get("effects", "full"))
 	_choices(v, "Replay speed", "speed", SPEEDS, st.get("speed", "normal"))
 	_hint(v, "How fast the Sandbox's Replay button plays a battle's moves back.")
@@ -546,6 +635,12 @@ func _gameplay(v):
 	_hint(v, "When the enemy casts a spell, attacks or blocks, the battle waits for your answer. When I can answer: it waits while you hold a card that can answer, and otherwise shows the enemy's spell for a moment before it lands. Always wait for me: it waits every time, until you press the dial. Don't wait: Auto pass lets spells you can't answer land at once.")
 	_choices(v, "Instant replay", "instant_replay", SettingsModel.CHOICES["instant_replay"], SettingsModel.value(st, "instant_replay"))
 	_hint(v, "After a win, the best moment of the battle plays again in slow motion. Great moments: by itself after a really good one, and any tap or key skips it. Only when I ask: with WATCH AGAIN on the victory screen.")
+	_switches(v, false)
+
+# The on/off settings of the Gameplay tab: the everyday ones, or the rest (under ADVANCED). A new switch lands under
+# ADVANCED unless SettingsModel.EVERYDAY names it.
+func _switches(v, everyday: bool):
+	var st = settings()
 	for opt in [["auto_pass", "Auto pass", "Pass for me when I can't play a card or attack (blocking is always mine to choose)."],
 			["auto_continue", "Go on after a win", "After you win an adventure battle, carry on to the rewards and the map by itself once the victory has shown."],
 			["lane_text", "Rules text on fighting units", "Attacking and blocking units show their full art; with this on, a short rules text is laid over the picture too. Hovering (or a long press) always shows the whole card."],
@@ -574,16 +669,17 @@ func _gameplay(v):
 			["deck_bonds", "Deck Bonds", "Build an adventure deck around one keyword (Elusive, Tough...) or one kind of unit (Beasts, Drakes...) and it earns small bonuses as the count grows (4, 8 and 12 cards of a keyword; 12, 18 and 24 of one kind). The run panel shows your bonds; reward cards say which bond they add to. Off: battles play without them."],
 			["take_back", "Take back in adventures", "One-step Take back of your last move in adventure battles, before the enemy answers it and only if it revealed nothing (no draws or random results)."],
 			["undo_in_runs", "Full undo in adventures", "Allow unlimited Undo and Redo in adventure battles too, like free battles. Replaces Take back."]]:
+		if SettingsModel.EVERYDAY["gameplay"].has(opt[0]) != everyday:
+			continue
 		if opt[0] == "stop_preview":
 			_section(v, "ADVENTURES")   # (UI pass 23: the map and run options get a panel of their own)
 		var row = _row(v, opt[1])
+		row.set_meta("setting", opt[0])
 		var cb = CheckBox.new()
 		cb.button_pressed = bool(SettingsModel.value(st, opt[0])) if SettingsModel.DEFAULTS.has(opt[0]) else st.get(opt[0], false)
 		cb.toggled.connect(func(on): menus.set_setting(opt[0], on))
 		row.add_child(cb)
 		_hint(row, opt[2])
-	_section(v, "GIRLFRIEND MODE ♥")
-	_toggle(v, "girlfriend_mode", "Girlfriend mode", "A cosy way to play. Posy cheers you on in battle and gives hints when you are stuck (tap her any time). Your Nexus survives one killing blow per adventure battle, shops are half price, battles pay double gold, healers heal more, runs pay double XP, playable cards glow pink, beaten enemies pop into hearts and battles play softer music. Silly achievements included.").name = "GirlfriendMode"
 
 # Start over (on the Tutorial page since the UI review, 2026-12-11; the Gameplay tab held a second set of tutorial
 # buttons that only repeated that page): forget what the tutorial has shown.
@@ -621,6 +717,9 @@ func _display(v):
 		_hint(v, "Everything scales with the window, so a bigger window shows the same table, larger. Drag the window's edge for any other size.")
 	_choices(v, "Screen edge space", "edge_margin", SettingsModel.CHOICES["edge_margin"])
 	_hint(v, "Keeps health, mana and card counts clear of camera holes and rounded screen corners. Automatic avoids the camera hole and adds a little space on touch screens; pick a larger size if anything at the edge is still hidden.")
+	var changed = SettingsModel.advanced_changed(settings(), "display") + (0 if GraphicsEngine.chosen() == GraphicsEngine.CHOICES[0][0] else 1)
+	if not _advanced(v, "Frame rate, graphics engine, your own art, painted backgrounds, living cards and battle effects.", changed):
+		return
 	_section(v, "PERFORMANCE")
 	_toggle(v, "vsync", "Vertical sync", "Matches frames to the screen, so moving cards do not tear.")
 	_choices(v, "Frame rate limit", "max_fps", SettingsModel.CHOICES["max_fps"])
@@ -699,9 +798,21 @@ func _accessibility(v):
 	_toggle(v, "screen_shake", "Screen shake", "The table and cards shake on big hits.")
 	_toggle(v, "flashes", "Bright flashes", "Units flash white-hot and burst with light when hit or levelled up. Turn off if flashing light bothers you.")
 	_choices(v, "Animation speed", "anim_speed", SettingsModel.CHOICES["anim_speed"])
-	_hint(v, "How fast battle animations play. Enemy turns (Gameplay tab) sets the pause between enemy moves.")
+	_hint(v, "How fast battle animations play. Enemy turns (Gameplay, under Advanced) sets the pause between enemy moves.")
 
+# The half this device plays with first: a phone's keyboard shortcuts and a mouse-only PC's touch options wait under
+# ADVANCED (a PC with the touch layout on uses both).
 func _controls(v):
+	if ui.TouchInput.is_phone():
+		_touch(v)
+		if _advanced(v, "Keyboard shortcuts, for a phone or tablet with a keyboard.", 1 if settings().get("keys", {}) else 0):
+			_keyboard(v)
+		return
+	_keyboard(v)
+	if UITheme.touch or _advanced(v, "Touch screen options: layout, long-press, vibration and taps on your hand.", SettingsModel.changed_of(settings(), SettingsModel.TOUCH_KEYS)):
+		_touch(v)
+
+func _keyboard(v):
 	_section(v, "KEYBOARD")
 	_hint(v, "Keyboard shortcuts in battle. Click a key to change it, then press the new key (Escape keeps the old one). A key already in use swaps with this one.")
 	var grid = GridContainer.new()
@@ -726,6 +837,8 @@ func _controls(v):
 		grid.add_child(b)
 	var reset = ui._add_button(v, "Reset keys", menus.reset_keys)
 	reset.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+
+func _touch(v):
 	_section(v, "TOUCH")
 	var device = ui.TouchInput.is_touch()
 	_choices(v, "Touch layout", "touch_layout", SettingsModel.CHOICES["touch_layout"])

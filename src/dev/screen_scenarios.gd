@@ -688,7 +688,12 @@ func _grudge_fight(stop, winner):
 func screenshot_setup(scenario):
 	if scenario.begins_with("settings_"):   # settings_display, settings_accessibility, ...: one Settings tab
 		ui.menus.show_settings()
-		ui.menus.settings_screen.set_tab(scenario.trim_prefix("settings_"))
+		var tab = scenario.trim_prefix("settings_").trim_suffix("_advanced")
+		ui.menus.settings_screen.advanced_open.clear()
+		if scenario.ends_with("_advanced"):   # (settings_gameplay_advanced: with its ADVANCED part open)
+			ui.menus.settings_screen.open_advanced(tab)
+		else:
+			ui.menus.settings_screen.set_tab(tab)
 		return
 	if scenario.begins_with("guided_") or scenario.begins_with("codex"):   # guided adventure and Codex shots
 		_guided_codex_shot(scenario)
@@ -1941,7 +1946,7 @@ func screenshot_setup(scenario):
 			ui.profile["settings"]["power_preset"] = Main.PowerDials.BALANCED_PRESET
 			Main.PowerDials.set_dial(ui.db, ui.profile["settings"], "base:dial_stars", "strong")
 			ui.menus.show_settings()
-			ui.menus.settings_screen.set_tab("power")
+			ui.menus.settings_screen.open_advanced("power")
 		"studio_champion":   # a bundled champion in the editor: the preview column holds its card, forms and story
 			ui.packs_root = "user://shot_packs"
 			ui.reload_content()

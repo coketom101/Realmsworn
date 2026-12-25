@@ -440,9 +440,7 @@ func _season_tile(col, tile_h):
 
 func open_season_settings():
 	menus.show_settings()
-	if menus.settings_screen != null and menus.settings_screen.tab != "gameplay":
-		menus.settings_screen.tab = "gameplay"
-		menus.settings_screen.show()
+	menus.settings_screen.open_advanced("gameplay")
 
 # ---------- the champion at the bottom left ----------
 func _champion_chip(area):

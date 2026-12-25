@@ -166,13 +166,13 @@ func _process(_delta):
 			shot("touch_menu.png")
 			if not TouchInput.force_phone:
 				return _finish()
-			# the phone board's badges (src/ui/effect_badge.gd): full rows of units that carry a lot
+			# the phone board's keyword rows and badges (src/ui/effect_badge.gd): full rows of units that carry a lot
 			ui.screenshot_setup("phone_crowd")
 			wait_until = frame + 30
 		8:
-			tap_badge(ui.ME, 0)
+			tap_badge(ui.ME, 0)   # (this one has keywords only)
 		9:
-			check(effect_panel() != null, "a tap on your unit's badge lists what is on it")
+			check(effect_panel() != null, "a tap on your unit's keyword row lists what is on it")
 			check(ui.attack_group.is_empty(), "and does nothing else")
 			shot("touch_badge.png")
 			tap(ui.unit_widgets[ui.game.players[ui.ME]["board"][4]["uid"]].get_global_rect().get_center())
@@ -200,7 +200,8 @@ func tap(at):
 
 func tap_badge(side, i):
 	var w = ui.unit_widgets[ui.game.players[side]["board"][i]["uid"]]
-	tap(w.get_global_transform() * w.badge_rect().get_center())
+	var at = w.badge_rect() if w.badge_rect().size.x > 0.0 else w.keyword_row_rect()
+	tap(w.get_global_transform() * at.get_center())
 
 func effect_panel() -> Variant:
 	for c in ui.screen_root.get_children():

@@ -3709,6 +3709,7 @@ var lanes_folded = false
 var BANDS = {}        # each band's height: foe_back, foe_lane, my_lane, my_back (main._table_dims)
 var hand_scale = 1.0  # how much the phone's resting hand cards have grown
 var hand_strip = 62.0   # the sideways phone's hand strip now
+var left_extra = 0.0   # how much wider than LEFT_W (and TOOLS_W) what stands left of the battle's table is now
 const PHONE_RING = 112.0     # the phone board's round button (132 on the PC table)
 const PHONE_PROMPT_H = 58    # ...and three prompt lines under it instead of four
 

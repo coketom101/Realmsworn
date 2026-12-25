@@ -45,7 +45,7 @@ func _build_left(box):
 		room = max(room, HERO_FOE_LEAST)
 	var foe_h = min(room, HERO_MAX_H)
 	_spacer(box, room - foe_h)
-	_hero(box, ui.FOE, foe_h)
+	var theirs = _hero(box, ui.FOE, foe_h)
 	_spacer(box, 10)
 	var mine = _hero(box, ui.ME, HERO_PHONE_H if phone else foe_h)
 	if phone:
@@ -66,6 +66,13 @@ func _build_left(box):
 			rest += c.get_combined_minimum_size().y
 		var room_mine = ui.size.y - ui.edge_margins[1] - ui.edge_margins[3] - BAR_H - rest
 		mine.custom_minimum_size.y = clampf(room_mine, HERO_PHONE_H, foe_h)
+	elif phone and ui.is_inside_tree() and ui.size.y > 0:   # on a phone the enemy's (more lines beside your deck ran the page 15 px over)
+		var over = ui.edge_margins[1] + ui.edge_margins[3] + PHONE_BAR_H - ui.size.y
+		for c in box.get_children():
+			over += c.get_combined_minimum_size().y
+		var least = HERO_PHONE_H if ui.game.players[ui.FOE].get("ult", {}).is_empty() else HERO_FOE_LEAST
+		if over > 0.0:
+			theirs.custom_minimum_size.y = maxf(minf(least, foe_h), foe_h - over)
 
 const PHONE_BAR_H = 44.0       # the same on a sideways phone
 const PILE_H = 66.0            # a card of a deck's stack
@@ -1614,6 +1621,11 @@ func _build_columns(layout):
 	right.add_theme_constant_override("separation", 6)
 	cols.add_child(right)
 	_build_left(left)
+	# (big phone letters beside your deck can make the column wider: six pairs in the lanes ran 6 px off the page)
+	ui.left_extra = 0.0
+	for c in cols.get_children():   # (the sandbox's drawer is a little wider than its TOOLS_W too)
+		if ui.is_inside_tree() and c != table and c != right:   # (outside the scene tree sizes are not real yet)
+			ui.left_extra += maxf(0.0, c.get_combined_minimum_size().x - (Main.LEFT_W if c == left else Main.TOOLS_W))
 	_build_table(table)
 	_build_right(right)
 
@@ -1733,7 +1745,7 @@ func _content_w():
 func _table_w():
 	if Main.UITheme.upright:
 		return _content_w()
-	return _content_w() - Main.LEFT_W - Main.RIGHT_W - 20 - ((Main.TOOLS_W + 10) if ui.game != null and ui.game.sandbox and ui.show_tools else 0)
+	return _content_w() - Main.LEFT_W - ui.left_extra - Main.RIGHT_W - 20 - ((Main.TOOLS_W + 10) if ui.game != null and ui.game.sandbox and ui.show_tools else 0)
 
 func _bar_button(parent, text, callback):
 	var b = ui._add_button(parent, text, callback)
@@ -1965,7 +1977,7 @@ func _fold_info_chips(bar, rest_box, rest):
 		for c in bar.get_children():
 			if c.get_index() > rest_box.get_index():
 				after += c.get_combined_minimum_size().x + 8.0
-		var plates_end = Main.LEFT_W + 10.0 + (_table_w() + GiantUI.row_width(ui.game.players[ui.FOE]["giant"]["parts"].size())) / 2.0
+		var plates_end = Main.LEFT_W + ui.left_extra + 10.0 + (_table_w() + GiantUI.row_width(ui.game.players[ui.FOE]["giant"]["parts"].size())) / 2.0
 		room = min(room, ui._content_w() - after - plates_end - 16.0)
 	var plate = bar.get_node_or_null("SidePlate%d" % ui.FOE)
 	if need > room and plate != null and plate.custom_minimum_size.x > FOE_PLATE_LEAST:
@@ -2847,6 +2859,8 @@ func _fx_card(card_id, card_size) -> Variant:
 		info.erase("cost")
 		info["level"] = ui.champion_level(card_id)
 		ui._tile_info(info, ui._fx_sides.get(card_id, ui.ME), null, card_size.x / card_size.y >= 1.48)   # lane cards are 1.6 wide, back-row tiles about 1.36
+	else:
+		info["hand_room"] = card_size.x   # a card on its way keeps the keyword row it had in the hand
 	w.setup(info, "none", board)
 	return w
 

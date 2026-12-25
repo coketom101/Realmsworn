@@ -2,7 +2,7 @@ extends SceneTree
 # Dev tool: the battle page must fit the window with every prompt and button set of the right column (0.40: on
 # the phone layout, choosing attackers put its small buttons on three rows and the page grew
 # 21 px taller than the screen; 46 px while picking a Challenger target).
-#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/battle_fit_check.gd -- <width> <height> [touch] [phone] [sandbox] [plain] [heroics] [portent] [ground] [golden] [lands] [seeded] [champions] [giant] [monster] [laststand] [plan] [edge=<space>] [shots=<dir>]
+#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/battle_fit_check.gd -- <width> <height> [touch] [phone] [sandbox] [plain] [heroics] [portent] [ground] [golden] [lands] [seeded] [champions] [giant] [monster] [laststand] [plan] [pairs] [edge=<space>] [shots=<dir>]
 # With "phone" the set-up battle is shown as a normal battle (the phone board, 600 canvas); add "sandbox" to keep
 # the sandbox's own battle (PC canvas and its tools drawer).
 # Ends with "battle fit check: N failures".
@@ -87,6 +87,17 @@ func _put(i):
 	if OS.get_cmdline_user_args().has("laststand"):   # the final round of a last stand (src/ui/last_stand_ui.gd)
 		ui.game.players[ui.ME]["stand"] = {"state": "on", "might": 1.5}
 		ui.game.stand_side = ui.ME
+	if OS.get_cmdline_user_args().has("pairs"):   # six fighting pairs fill the lanes from edge to edge
+		for p in range(2):
+			var board = ui.game.players[p]["board"]
+			while board.size() < 6:
+				var u = board[0].duplicate(true)
+				u["uid"] = 9000 + p * 100 + board.size()
+				board.append(u)
+		ui.game.attacks = range(6).map(func(n): return {"attacker": ui.game.players[ui.FOE]["board"][n]["uid"], "blocker": ui.game.players[ui.ME]["board"][n]["uid"], "was_blocked": true})
+		ui.game.attacking_player = ui.FOE
+		ui.game.phase = "block"
+		ui.game.priority = ui.ME
 	ui.ai_enabled = true   # as in an adventure: the AUTO PASS switch is part of the column
 	ui._refresh()
 

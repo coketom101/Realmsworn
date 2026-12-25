@@ -845,6 +845,7 @@ func _peek_ribbons(up):
 		if pk != null:
 			pk.set_meta("hand_up", up)
 			pk.visible = not up and not (w.is_hovered() if w.has_method("is_hovered") else false)
+			w.queue_redraw()   # (its own keyword row shows again, or leaves the icons to the ribbon)
 
 # Whether the pointer is over the hand (its strip, or the risen cards above it): a redraw keeps the hand up.
 func _pointer_on_hand(holder) -> bool:
@@ -975,6 +976,9 @@ func _fill_hand(box):
 			mark = "selected"
 		elif ui.game.can_play(ui.ME, i) or ui.game.needs_replace(ui.ME, i):
 			mark = "playable"
+		# how much of the card the next one leaves open: its keyword icons go there (CardWidget.hand_row)
+		var spines = Main.UITheme.upright and ui.game.phase != "mulligan" and step < card_size.x * Main.HandPeek.SPINE_BELOW
+		info["hand_room"] = card_size.x if grid or i == n - 1 else min(card_size.x, step - (Main.HandPeek.SPINE_W + 2.0 if spines else 0.0))
 		var w = _card_widget(rise, info, mark, card_size, false, _on_hand.bind(i), Main.CardView.details(ui.game, ui.ME, id))
 		var offset = i - mid
 		# while choosing a mulligan the hand is lifted to the middle of the empty table
@@ -1006,7 +1010,6 @@ func _fill_hand(box):
 			w.add_child(Main.TableMoments.SwapMark.new())   # a clear mark on each card going back
 		if edge_marks and (i == 0 or i == n - 1):
 			w.add_child(ui._edge_mark(card_size, i == 0))   # Edgeplay: these two are the edges of your hand
-		var spines = Main.UITheme.upright and ui.game.phase != "mulligan" and step < card_size.x * Main.HandPeek.SPINE_BELOW
 		if spines:
 			# a crowded upright hand shows whole cards, but each one's name is under the next: the name runs up the
 			# strip that shows, like a book's spine (UI pass 25; the last card shows its own name)

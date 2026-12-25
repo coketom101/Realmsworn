@@ -1,5 +1,5 @@
 extends "res://tests/suite.gd"
-# One badge for a unit's icons on the phone boards (2026-12-25, Thomas): src/ui/effect_badge.gd. Real taps are checked by
+# A unit's keyword row and its badge on the phone boards (2026-12-25, Thomas): src/ui/effect_badge.gd. Real taps are checked by
 # tools/touch_check.gd -- <out dir> phone.
 const EffectBadge = preload("res://src/ui/effect_badge.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
@@ -18,12 +18,13 @@ func test_what_the_badge_says():
 	check(badge({}).is_empty(), "nothing on a unit: no badge")
 	check(badge({"power": 6}).is_empty(), "only grown: its green number says so")
 	var b = badge({"keyword_ids": ["regeneration", "tough", "barrier"], "keywords": ["Regeneration", "Tough", "Barrier"], "power": 5})
-	check(b["entries"][0]["id"] == "barrier" and b["more"] == 2 and not b["bad"], "what decides the next fight leads, the rest are counted: %s" % [b])
+	check(b["icons"].map(func(e): return e["id"]) == ["barrier", "tough", "regeneration"], "the keywords are the row, what decides the next fight first: %s" % [b])
+	check(b["marks"].is_empty() and not b["bad"], "keywords and growth need no badge")
 	check(b["entries"].size() == 4 and b["entries"][-1]["kind"] == "buff", "the list has all of it, the growth last")
 	b = badge({"keyword_ids": ["barrier", "vulnerable"], "keywords": ["Barrier", "Vulnerable"]})
-	check(b["entries"][0]["id"] == "vulnerable" and b["bad"], "something harmful comes first, on a red badge")
+	check(b["icons"][0]["id"] == "vulnerable" and b["icons"][0]["bad"] and not b["icons"][1]["bad"], "something harmful comes first, in red")
 	b = badge({"keyword_ids": ["barrier"], "keywords": ["Barrier"], "fx_status": ["stun"]})
-	check(b["entries"][0]["id"] == "stun" and b["bad"], "a status before everything")
+	check(b["entries"][0]["id"] == "stun" and b["marks"][0]["id"] == "stun" and b["bad"], "a status is the badge, and leads the list")
 	b = badge({"power": 1})
 	check(b["bad"] and b["more"] == 0, "weakened: a red badge")
 	for id in db.keywords:
@@ -37,12 +38,15 @@ func test_the_badge_sits_in_the_free_corner():
 		var w = CardWidget.new()
 		w.size = Vector2(130, 100)
 		w.tile = true
-		w.info = info({"stats_edge": edge, "badge": badge({"keyword_ids": ["barrier"], "keywords": ["Barrier"]})})
+		w.info = info({"stats_edge": edge, "badge": badge({"keyword_ids": ["barrier", "tough"], "keywords": ["Barrier", "Tough"], "fx_status": ["stun"]})})
 		var r = w.badge_rect()
 		check(r.size.x >= 25.0 and (r.position.y > 50.0) == (edge == "top"), "on the edge away from the stats (%s): %s" % [edge, r])
 		check(w.on_badge(r.get_center()) and not w.on_badge(Vector2(20, 50)), "a tap on it counts, one on the picture does not")
+		var row = w.keyword_row_rect()
+		check(row.size.x > 28.0 and not row.intersects(r) and (row.position.y > 50.0) == (edge == "top"), "the keywords are a row beside it: %s" % [row])
+		check(w.on_badge(row.get_center()), "a tap on the row counts too")
 		w.info["badge"] = {}
-		check(not w.on_badge(r.get_center()), "without a badge the corner is the card's")
+		check(w.keyword_row_rect().size.x == 0.0 and not w.on_badge(r.get_center()), "without a badge the corner is the card's")
 		w.free()
 	completed = true
 

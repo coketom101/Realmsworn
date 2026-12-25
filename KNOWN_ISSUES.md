@@ -781,5 +781,5 @@ check the code before relying on one.
 
 ## Two champions on one adventure (2026-12-25)
 - The first win of an adventure, the win mark, the personal goal of the road and quests that name a champion count for the champion you picked first; the partner gets half the XP and mastery.
-- The synergy rating reads the cards and star powers, not played battles: a D pair can still win, and it knows nothing of what you find on the road.
+- The synergy rating says how well two decks fit, not how often they win: bots won about as many runs with a champion's best matches as with its worst (83% and 81% of 52 runs each on the hardest Nightmare). A player who builds towards the shared plan may get more out of a good match; that is not measured.
 - 40 cards make a deck less steady than 20: a card of one champion you count on comes up half as often. That is the price of the mode, softened by the champion in the opening hand.

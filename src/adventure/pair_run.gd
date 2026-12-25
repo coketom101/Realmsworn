@@ -35,7 +35,7 @@ const OFFER_WORDS = {"a support champion joins you": "an item for one of your tw
 # tools/simulate_adventure.gd "pair" (docs/balance/two_champions_2026-12-25.md). Static vars so the sims can try numbers.
 static var ANSWER = {
 	"boosted": {"easy": {"nexus": 35, "power": 0}, "normal": {"nexus": 50, "power": 0}, "nightmare": {"nexus": 55, "power": 0}},
-	"balanced": {"easy": {"nexus": 35, "power": 0}, "normal": {"nexus": 50, "power": 0}, "nightmare": {"nexus": 60, "power": 8}}}
+	"balanced": {"easy": {"nexus": 35, "power": 0}, "normal": {"nexus": 50, "power": 0}, "nightmare": {"nexus": 60, "power": 8}, "nightmare_top": {"nexus": 90, "power": 30}}}
 
 static func on(state) -> bool:
 	return bool(state.get("pair", false))

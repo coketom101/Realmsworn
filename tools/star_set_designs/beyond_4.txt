@@ -93,8 +93,8 @@ Nobody Breathe: Round Start: Recruit 1 costing 2 or less and grant all allies To
 Spinning Board: Round Start: Grant all allies +1|+1. When you cast a spell, grant a random ally +1|+1 and Elusive this round.
 Velvet Gloves: When an ally strikes the enemy Nexus, draw 1 (once a round) and heal your Nexus 1.
 Behind the Outline: When an ally strikes the enemy Nexus, deal 2 to the weakest enemy.
-Blindfold On: Every 3 knives, grant all allies Elusive this round and +2|+2.
-Curtain Call Killers: When you summon a Performer, grant it Quick Attack and +1|+0.
+Blindfold On: Every 3 knives, recruit 1 costing 3 or less and grant all allies Elusive this round and +2|+2.
+Curtain Call Killers: When you summon a Performer, grant it Quick Attack and +2|+1.
 Wheel Never Stops: Round Start: Grant all allies Elusive this round and +2|+2. When you cast a spell, deal 1 to all enemies and 1 to the enemy Nexus.
 + Wheel-Bound Assistant | unit 3 3|3 [Knives, Elusive] | Nexus Strike: Create a Thrown Knife. | a sequinned assistant smiling while strapped to a spinning target wheel outlined by knives
 ~ a spinning target wheel ringed with knives
@@ -228,7 +228,7 @@ Furnace With Legs: Round Start: Grant your champions +2|+3 and 2 Swallow. When a
 Counting Them: Round Start: Grant your champions +2|+1. When you summon a Drake, grant your champions +0|+1.
 Nest Heat: Round End: Heal your champions 3 and your Nexus 1.
 Do Not Touch: When one of your champions attacks, grant it Overwhelm and deal 2 to all enemies.
-Scales Like Doors: Every 2 eggs hatched, grant your champions +3|+3 and Tough.
+Scales Like Doors: Round Start: Recruit 1 costing 3 or less. Every 2 eggs hatched, grant your champions +3|+3 and Tough.
 Her Oldest Sons: When a Drake kills an enemy, grant your champions +1|+1 and it +1|+1.
 Give It Back: Round Start: Grant all allies +2|+2 and your champions Overwhelm. When an ally dies, grant your champions +2|+1 and deal 2 to the enemy Nexus.
 + Grieving Broodmother | unit 7 7|8 [Eggbound] | When an ally dies, I get +2|+2. | an enormous scarred mother dragon curled around broken eggshells with burning eyes
@@ -488,7 +488,7 @@ Pulled the Plug: Round Start: Hack all enemies and deal 2 to all enemies. When a
 = overclock: overclocks
 = overclocks: overclocks
 >2 Built Like a Bank | bulwark | They shot the arm. The arm has filed a complaint.
-Bolted On: Round Start: Grant all allies +0|+2. When an ally survives damage, grant it +1|+1.
+Bolted On: Round Start: Recruit 1 costing 2 or less and grant all allies +0|+1. When an ally survives damage, grant it +1|+1.
 Pain Editor: Round End: Heal all allies 2.
 Return Policy: When an ally survives damage, deal 2 to a random enemy.
 Ablative Everything: Every 3 overclocks, recruit 1 costing 3 or less and grant all allies +1|+2 and Barrier.
@@ -513,18 +513,18 @@ Push the Button Anyway: Round Start: Revive 1 and grant all allies +2|+0. When a
 Load Balancing: Round Start: Grant your strongest ally +1|+3. When an ally blocks, grant it +0|+2.
 Cooling Cycle: Round End: Heal all allies 1 and your Nexus 1.
 Distributed Pain: When an ally survives damage, grant all allies +0|+1 and it +1|+0.
-Redundant Backups: Every 6 links, grant all allies Barrier and +1|+1.
+Redundant Backups: Every 4 links, recruit 1 costing 3 or less and grant all allies Barrier and +1|+1.
 Mirrored Shields: When a Synth blocks, grant it Tough and +1|+1.
-Failover: Round Start: Grant all allies +1|+3. When an ally dies, summon a Sync Node and grant all allies +1|+1.
+Failover: Round Start: Grant all allies +2|+3. When an ally dies, summon a Sync Node and grant all allies +1|+1.
 + Firewall Choir | unit 4 3|6 [Sync, Tough] | When I survive damage, grant your other allies +0|+1. | a line of identical chrome women joining hands behind a hexagonal light shield
 ~ hexagonal light shields locking together
 >3 Bad Copy | removal | One of them learned something she was not supposed to.
 Corrupted Smile: Round Start: Deal 1 to the strongest enemy. When a Synth attacks, deal 1 to a random enemy.
 Cached Warmth: When an enemy dies, heal your Nexus 1 and draw 1 (once a round).
 Spreads by Eye Contact: When an ally with Sync attacks, give the strongest enemy -1|-1.
-Version Conflict: Every 7 links, deal 3 to all enemies and grant your champions +2|+2.
-Rogue Instances: When you summon a Synth, deal 2 to the weakest enemy.
-All of Her Learned It: Round Start: Deal 1 to all enemies for every 2 allies (up to 3). When an enemy dies, grant all allies +1|+0 and deal 1 to the enemy Nexus.
+Version Conflict: Every 5 links, recruit 1 costing 3 or less and deal 3 to all enemies.
+Rogue Instances: When you summon a Synth, grant it +2|+2 and deal 2 to the weakest enemy.
+All of Her Learned It: Round Start: Deal 2 to all enemies and grant all allies +1|+1. When an enemy dies, grant all allies +1|+0 and deal 1 to the enemy Nexus.
 + Corrupted Duplicate | unit 5 5|5 [Sync, Quick Attack] | When summoned: Give the strongest enemy -2|-2. | a cracked chrome android with half its face glitching into a wide wrong smile
 ~ a chrome face glitching into red static
 

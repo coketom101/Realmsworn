@@ -91,7 +91,7 @@ No Dawn for Them: Round Start: Frostbite 2 random enemies and deal 2 to each Fro
 >3 The Dead Who Stayed | death | She never relieved the first watch. They never asked.
 Unrelieved: When an ally dies, grant all allies +1|+1. Round Start: Grant your weakest ally Deathless.
 Names on the Wall: When an ally dies, heal your Nexus 2 and draw 1 (once a round).
-Old Orders: Every 2nd time an ally dies, revive an ally.
+Old Orders: Round Start: Recruit 1 costing 2 or less. Every 2nd time an ally dies, revive an ally.
 Gloomlight Patrol: Round Start: Give your champions Deathless. When an ally refuses to die, deal 3 to the strongest enemy.
 Frozen Salute: When you summon a Rimeborn, grant it Tough and +2|+2.
 Watch Without End: Round End: Revive an ally. Round Start: Grant all allies +1|+2 and deal 1 to the enemy Nexus for every 2 dead allies (up to 4).

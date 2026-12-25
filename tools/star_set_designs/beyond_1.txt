@@ -193,9 +193,9 @@ Still Running: Round Start: Grant all allies +2|+2. When you play a card, heal a
 >3 The Whistle | engine | One card. Two cards. Go.
 On Your Marks: When you play a card, deal 1 to a random enemy. Round Start: Refill 1 mana.
 Sports Drink: Round Start: Gain 1 spell mana. When you play a card, grant a random ally +1|+0.
-Second Lap: Every 5th time you play a card, draw 1 and deal 2 to all enemies.
+Second Lap: Round Start: Recruit 1 costing 2 or less. Every 5th time you play a card, deal 2 to all enemies and grant all allies +1|+1.
 False Start: When you play a card, the newest card in your hand costs 1 less (once a round).
-Sprint Squad: When a Student attacks, grant it Quick Attack this round and +1|+0.
+Sprint Squad: When you summon a Student, grant it Quick Attack and +1|+1.
 Photo Finish: When you play a card, deal 2 to the enemy Nexus and grant all allies +1|+0 this round. Round Start: Refill 2 mana.
 + Baton Pass | spell 1 burst | Grant an ally +1|+1 and Quick Attack this round. Draw 1. | a relay baton changing hands in a blur of motion with sparks on a running track
 ~ a blur of speed lines and a flashing white whistle

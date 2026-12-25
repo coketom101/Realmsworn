@@ -429,7 +429,7 @@ No Shadow Anywhere: Round Start: Refill 1 mana and deal 2 to all enemies. Every 
 >2 The Library of Sand | spells | Every scroll in here is a question. Most of them are still open.
 Marginal Hieroglyph: When you cast a spell, deal 1 to the strongest enemy and grant all allies +1|+1.
 Lamp and Reed: Round Start: Foresee 1 and gain 1 spell mana.
-Lips Moving: Every 3rd time you cast a spell, recruit 1 costing 3 or less and deal 2 to all enemies.
+Lips Moving: Round Start: Recruit 1 costing 3 or less. Every 3rd time you cast a spell, deal 2 to all enemies.
 Three Wrong Answers: Every 2 foresees, give the strongest enemy -2|-1 and refill 1 mana.
 Scribes in Stone: Round Start: Grant your Sentinels +1|+1. When you cast a spell, grant your Sentinels +1|+1.
 The Unfinished Scroll: Round Start: The spells in your hand cost 1 less. When you cast a spell, create a copy of that card in hand (once a round) and deal 1 to the enemy Nexus.

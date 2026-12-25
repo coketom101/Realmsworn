@@ -112,21 +112,21 @@ Nobody Has Ever Left: Round Start: Stun the strongest enemy and grant all allies
 = Graft: grafts
 = Grafts: grafts
 >2 Runaway | assault | The brakes were optional. He opted.
-Leaving the Station: Round Start: Grant your strongest ally +2|+0 and Overwhelm this round.
+Leaving the Station: Round Start: Recruit 1 costing 3 or less. When an ally attacks, grant it +1|+0 and Overwhelm this round.
 Soup at Speed: When an ally strikes the enemy Nexus, heal your Nexus 2.
 Through the Barrier: When an ally with 5 or more Power attacks, deal 2 to all enemies.
 No Next Stop: Every 3 Grafts, Rally and grant all allies +2|+0.
 Fare Dodgers on the Roof: When you summon a Fiend, it gets Quick Attack this round and +1|+1.
-He Opted: Round Start: Grant all allies +2|+1 and Overwhelm this round. When an ally strikes the enemy Nexus, grant all allies +1|+0 and deal 1 to all enemies.
+He Opted: Round Start: Grant all allies +2|+2 and Overwhelm. When an ally strikes the enemy Nexus, grant all allies +1|+0 and deal 1 to all enemies.
 + Express, Non-Stop | unit 6 8|5 [Overwhelm] | Attack: Deal 1 to all enemies. | a demonic black locomotive with a screaming face smashing through a station wall
 ~ a locomotive headlamp through sparks
 >3 Night Service | death | Last call. Mind the step. There is no step.
 Tickets From the Dead: When an ally dies, grant your champions +1|+1. Round Start: Summon a Passenger Fiend.
 Buffet Trolley: When an ally dies, heal your Nexus 1.
-Lost Property: Every 4th time an ally dies, revive 1 and draw 1.
+Lost Property: Every 3rd time an ally dies, revive 1 and grant all allies +1|+1.
 All Change: Every 3 Grafts, revive 2.
-Commuters: When a Fiend dies, deal 1 to all enemies.
-There Is No Step: Round Start: Summon 2 Passenger Fiends and grant all allies +1|+1. When an ally dies, deal 2 to the strongest enemy and 1 to the enemy Nexus.
+Commuters: When you summon a Fiend, grant it +2|+2. When a Fiend dies, deal 1 to all enemies.
+There Is No Step: Round Start: Summon 2 Passenger Fiends and grant all allies +2|+2. When an ally dies, deal 2 to the strongest enemy and 1 to the enemy Nexus.
 + Platform Zero | spell 5 slow | Summon 2 Passenger Fiends. Revive 1. | pale commuters queueing on a fog-drowned underground platform as a toothed train arrives
 ~ ghost lanterns swaying along a dark platform
 
@@ -200,12 +200,12 @@ From Orbit: Round Start: Grant all allies +2|+1 and Elusive this round. When an 
 = broken Ward: wards_broken
 = broken Wards: wards_broken
 >2 Seven Seals | bulwark | Break one, and he thanks you. Nobody has reached the seventh.
-First Seal: Round Start: Give your weakest ally 1 Ward and grant it +0|+1.
+First Seal: Round Start: Recruit 1 costing 3 or less and give your weakest ally 1 Ward.
 Quiet Between Seals: Round End: Heal all allies 1 and your Nexus 1.
 He Thanks You: When an ally's Barrier breaks, grant it +1|+2 and heal your Nexus 1.
 Fourth Seal, Humming: Every 3 broken Wards, give all allies 2 Ward and grant all allies +0|+2.
-Seal-Bearers: When you summon an Ascendant, give it 1 Ward and grant all allies +0|+1.
-Nobody Has Reached the Seventh: Round Start: Give all allies 1 Ward and grant all allies +1|+3. When an ally's Barrier breaks, deal 2 to the strongest enemy and 1 to the enemy Nexus.
+Seal-Bearers: When you summon an Ascendant, give it 1 Ward and grant all allies +1|+1.
+Nobody Has Reached the Seventh: Round Start: Give all allies 1 Ward and grant all allies +2|+3. When an ally's Barrier breaks, deal 2 to the strongest enemy and 1 to the enemy Nexus.
 + Sealed in Seven Rings | unit 5 3|8 [Tough] | When summoned: Grant your allies Barrier this round. | an armoured alien prince meditating inside seven rotating rings of glowing sigils
 ~ seven sigil rings locking into place
 >3 The Empty Throne | death | Everyone who sat in it got what they asked for.
@@ -450,11 +450,11 @@ A Very Big Thing: Round Start: Grant your strongest ally +4|+4. When an ally str
 + Pocket Planet | unit 7 7|10 [Overwhelm] | When summoned: Deal 2 to all enemies. | a gravity-suited giant with small moons orbiting his shoulders striding over a crater plain
 ~ small moons orbiting a dark sphere
 >3 Collapse | engine | Everything falls in. It is very tidy, afterwards.
-First Pebble: Round Start: Draw 1 and deal 1 to the weakest enemy.
+First Pebble: Round Start: Recruit 1 costing 3 or less and deal 1 to the weakest enemy.
 Quiet After: When an enemy dies, heal your Nexus 2.
-Falls In: When an enemy dies, refill 1 mana (once a round) and grant your champions +1|+1.
-Past the Horizon: Every 6 Weight, draw 2 and deal 2 to all enemies.
-Rope and Measuring Tape: When you summon an Iron Covenant, draw 1 (once a round) and grant it +0|+2.
-Very Tidy, Afterwards: Round Start: Draw 1 and give all enemies 1 Weighted. When you play a card, deal 1 to all enemies (twice a round).
+Falls In: When an enemy dies, refill 1 mana (once a round) and grant all allies +1|+1.
+Past the Horizon: Every 5 Weight, deal 2 to all enemies and grant all allies +2|+1.
+Rope and Measuring Tape: When you summon an Iron Covenant, grant it +2|+2 and draw 1 (once a round).
+Very Tidy, Afterwards: Round Start: Give all enemies 1 Weighted and grant all allies +1|+1. When you play a card, deal 1 to all enemies and 1 to the enemy Nexus.
 + Small Black Hole | spell 5 slow | Kill the weakest enemy. Deal 2 to all enemies. Draw 1. | a calm armoured physicist holding a tiny black hole between two gloved fingers as debris spirals in
 ~ debris spiralling into a black point

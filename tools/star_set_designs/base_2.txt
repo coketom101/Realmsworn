@@ -49,12 +49,12 @@ The Hill Gets Up: When you play a landmark, grant all allies +2|+2 and deal 2 to
 + Cairn Giant | unit 6 6|8 [Tough] | When you play a landmark, I get +2|+2. | a mossy giant made of stacked standing stones lifting itself from a hill
 ~ standing stones rising in a circle with green light in the cracks
 >3 The Long Road | engine | Mile after mile of markers, and each one leads you to the next card.
-Milepost: Game Start: Create a Waymarker Stone in hand. When you play a landmark, draw 1 (once a round) and grant all allies +1|+1.
+Milepost: Round Start: Create a Waymarker Stone in hand. When you play a landmark, grant all allies +1|+1.
 Roadside Shrine: When you play a landmark, heal all allies 2 and heal your Nexus 2.
 Signposts: Round Start: Grant all allies +1|+1 for each landmark (up to 2). The costliest card in your hand costs 1 less.
 Toll Gate: When your opponent plays a card, deal 1 to all enemies and 1 to the enemy Nexus for each landmark (up to 3).
 Crossroads: Round Start: Choose Gate [grant all allies +0|+2], Wagon [draw 1] or Ambush [deal 2 to all enemies].
-All Roads Lead Here: Round Start: Summon a Waymarker Stone and grant all allies +2|+2. Every 4 Cornerstones, Rally and grant all allies +3|+3.
+All Roads Lead Here: Round Start: Recruit 1 costing 3 or less and grant all allies +2|+2. Every 4 Cornerstones, Rally and grant all allies +3|+3.
 + Lantern Road Peddler | unit 4 3|5 | When you play a landmark, draw 1 (once a round) and grant me +1|+1. | a hunched peddler with an overloaded pack walking a road of glowing stones
 ~ a winding road of glowing stepping stones spiraling into light
 
@@ -70,7 +70,7 @@ Vessel of the First Fire: Round Start: Grant your champions +1|+1 for every 2 di
 ~ a glowing pottery kiln erupting with white-hot fire
 >3 The Paper Trail | death | What she burns does not stay gone.
 Ash Shapes: When you discard a unit, summon an Ephemeral copy of it.
-Soot Ledger: When an ally dies, draw 1 (once a round) and grant your champions +1|+0.
+Soot Ledger: When an ally dies, heal your Nexus 1 and grant your champions +1|+1.
 Last Letter: When an ally dies, deal 1 to all enemies. Round Start: Discard 1 and draw 1.
 Unburied Names: Round End: Revive 1 ally. Every 3rd time an ally dies, grant all allies +1|+1 and deal 4 to the enemy Nexus.
 Smoke Signals: When you summon an Ephemeral ally, grant it +3|+1 and Elusive this round.
@@ -272,7 +272,7 @@ Her Harbor Now: Round Start: Steal 2 cards from the enemy deck. When you steal a
 Easy Come: When you play a card, grant a random ally +1|+1 and heal your Nexus 1.
 Easy Go: Round End: If you have 2 or fewer cards in hand, draw 2.
 Broadside: When you play a card, deal 1 to a random enemy.
-Nothing to Lose: Round Start: Grant all allies +1|+1. If you have 3 or fewer cards in hand, grant all allies +1|+1; add 1 Hoard.
+Nothing to Lose: Round Start: Recruit 1 costing 3 or less and grant all allies +1|+1. If you have 3 or fewer cards in hand, add 1 Hoard.
 Boarding Pay: When a Pirate strikes the enemy Nexus, draw 1 (once a round) and grant it +2|+0.
 Burn the Harbor: Every 5th time you play a card, Rally and deal 3 to all enemies. Round Start: Grant all allies +2|+2 and Overwhelm.
 + Spendthrift Corsair | unit 3 4|3 [Quick Attack] | When you play a card, I get +1|+0 this round. Nexus Strike: Draw 1 (once a round). | a laughing pirate throwing handfuls of gold off a burning ship

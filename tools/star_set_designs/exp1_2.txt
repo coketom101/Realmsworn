@@ -55,7 +55,7 @@ First Palm Tree: Round Start: Grant all allies +2|+3 and Fireproof. When an ally
 + Island in the Making | unit 6 4|9 [Fireproof] | Round Start: Grant your allies +0|+2. | a new black volcanic island steaming out of the ocean at sunrise with one tiny green sprout
 ~ lava meeting the sea in billowing steam
 >3 The Pressure Dome | assault | It has been quiet for a week. Everyone is packing.
-Ground Swelling: Round Start: Grant all allies +1|+1. When one of your champions attacks, deal 1 to all enemies.
+Ground Swelling: Round Start: Recruit 1 costing 3 or less. When one of your champions attacks, grant all allies +1|+0 and deal 1 to all enemies.
 Hot Springs: Round End: Heal your champions 3 and your Nexus 1.
 Lava Bombs: When an ally attacks, grant it Fireproof and deal 2 to the strongest enemy.
 Cap Rock Gives: Every 2 eruptions, Rally and grant all allies +2|+0.
@@ -93,7 +93,7 @@ He Remembers This One: Round Start: Forge your champions 3 and grant them Tough.
 Goose Helmet: Round Start: Grant your weakest ally +2|+3. When you equip an ally, grant it Tough and deal 1 to all enemies.
 Oven Mitts: Round End: Heal all allies 1 and your Nexus 1.
 Rivet Party: When you equip an ally, grant all allies +0|+1 and it +1|+1.
-Village of Steel: Every 2 ingots, recruit 1 costing 3 or less and grant all allies +1|+2.
+Village of Steel: Round Start: Recruit 1 costing 3 or less. Every 2 ingots, grant all allies +1|+2.
 Smiths in Their Own Work: When you summon a Smith, grant it +2|+2 and create an Ingot.
 Nothing Fits Better: Round Start: Create an Ingot and grant all allies +2|+2. When an ally survives damage, deal 2 to the strongest enemy.
 + Village Plate | spell 4 slow | Grant your allies +1|+2 and Tough. Create an Ingot. | an entire village including a proud goose wearing gleaming hand-made plate armour

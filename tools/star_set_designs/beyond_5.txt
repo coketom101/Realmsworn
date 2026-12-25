@@ -25,12 +25,12 @@ The City Is Running It: Round Start: Recruit 1 costing 2 or less and infect all 
 = waking: wakes
 = wakings: wakes
 >2 The Restless Hills | assault | He slept for nine thousand years. He would like his morning run.
-First Stretch: Round Start: Grant your strongest ally +2|+1. When an ally attacks, grant it +1|+0.
+First Stretch: Round Start: Recruit 1 costing 3 or less. When an ally attacks, grant it +2|+0.
 Drinking a Lake: Round End: Heal all allies 2 and your Nexus 1.
 Downhill Momentum: When you summon an ally with Dormant, grant it Overwhelm and deal 1 to all enemies.
 Range on the March: Every 3 wakings, Rally and grant all allies +1|+1.
 Titans Without Slippers: When a Titan attacks, grant it Overwhelm this round and deal 1 to the enemy Nexus.
-The Map Is Wrong Now: Round Start: Grant all allies +2|+1 and Overwhelm this round. When an ally strikes the enemy Nexus, deal 2 to all enemies.
+The Map Is Wrong Now: Round Start: Grant all allies +2|+2 and Overwhelm. When an ally strikes the enemy Nexus, deal 2 to all enemies.
 + Hill on the Move | unit 6 6|6 [Dormant, Overwhelm] | Attack: Grant your other allies +1|+1. | a grassy hill with trees and a tiny shepherd's hut standing up on two stone legs and striding away
 ~ a grassy hill tearing loose from the ground
 >3 The Dreaming Mountain | healing | The snow is his blanket. The avalanche is him turning the pillow.

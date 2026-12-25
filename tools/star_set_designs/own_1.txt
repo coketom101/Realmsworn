@@ -76,7 +76,7 @@ You Will Thank Her: Round Start: Stun the strongest enemy and give all enemies 1
 + Place Card, Corner Table | spell 4 slow | Stun an enemy. Give all enemies -1|-0. Draw 1. | an elegant woman rearranging name cards at a grand dinner table as nervous knights hold their chairs
 ~ gold place cards snapping into position
 >3 Only the Best | empower | She found the shop. She found the manager. She found the back room.
-Good Shoes: Round Start: Grant your weakest ally +1|+1. When you equip an ally, grant it +1|+1.
+Good Shoes: Round Start: Recruit 1 costing 3 or less and grant your weakest ally +1|+1. When you equip an ally, grant it +1|+1.
 Box of Chocolates: When you equip an ally, heal your Nexus 2.
 Tailored: When one of your champions attacks, grant all allies +1|+1.
 Back Room: Every 2 insisted enemies, draw 1 and grant all allies +2|+2.
@@ -89,12 +89,12 @@ She Found the Vault: Round Start: Grant all allies +2|+2 and SpellShield. When y
 = shield: shields
 = shields: shields
 >2 Moving Day | assault | He is carrying the sofa. You are between him and the van.
-Mind Your Fingers: Round Start: Grant your champions +1|+1. When an ally attacks, grant it +1|+0.
+Mind Your Fingers: Round Start: Recruit 1 costing 3 or less. When an ally attacks, grant it +1|+0.
 Flask on the Step: Round End: Heal your champions 3 and your Nexus 1.
 Coming Through: When one of your champions attacks, deal 2 to the strongest enemy and 1 to the enemy Nexus.
-One More Load: Every 3 shields, Rally and grant all allies +1|+1.
+One More Load: Every 2 shields, Rally and grant all allies +1|+1.
 Everyone Grab a Corner: When you summon a Household, grant it +1|+1 and your champions +1|+0.
-Between Him and the Van: Round Start: Grant all allies +2|+1 and Barrier this round. When an ally attacks, deal 1 to all enemies.
+Between Him and the Van: Round Start: Grant all allies +2|+2 and Barrier this round. When an ally attacks, deal 1 to all enemies.
 + Sofa Charge | unit 6 7|6 [Overwhelm] | Attack: Grant your other allies +1|+0. | a mighty man charging downhill with a whole sofa on his shoulder as soldiers scatter
 ~ a sofa crashing through shields
 >3 The Showroom | swarm | Lie down on it. Everyone lies down on it. That is how it starts.
@@ -210,9 +210,9 @@ One Lamp On: Round Start: Foresee 1 and summon 2 Ink Moth Swarms. When you fores
 Do Sit Down: Round Start: Foresee 1. When you foresee, give the strongest enemy -1|-0.
 Tea Poured Early: When you foresee, heal your Nexus 2.
 Left Hand, Then Right: When an enemy attacks, deal 2 to it and Stun the weakest enemy.
-Ten Seconds From Now: Every 4 hours, Stun all enemies and draw 1.
-Colleagues in Step: When you summon a Hunter, foresee 1 and grant it +1|+1.
-You Will Wish You Had Not: Round Start: Foresee 2 and Stun the strongest enemy. When you foresee, deal 2 to all enemies.
+Ten Seconds From Now: Round Start: Recruit 1 costing 3 or less. Every 4 hours, Stun all enemies and draw 1.
+Colleagues in Step: When you summon a Hunter, foresee 1 and grant it +2|+2.
+You Will Wish You Had Not: Round Start: Foresee 2 and Stun the strongest enemy. When you foresee, grant all allies +1|+1 and deal 1 to all enemies.
 + The Knife You Reach For | spell 3 fast | Stun an enemy and deal 2 to an enemy. Foresee 1. | a calm gentleman hunter already holding the wrist of an assassin who has not moved yet
 ~ clock hands stopping a blade mid-air
 

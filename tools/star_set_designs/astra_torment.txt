@@ -96,8 +96,8 @@ Nobody Wakes Up: Round Start: Grant your champions +3|+3 and SpellShield. When o
 Blood on the Snow: Round Start: Your strongest ally strikes the weakest enemy. When an ally kills an enemy, grant it +2|+2.
 Marrow: When an enemy dies, heal your Nexus 2 and refill 1 mana (once a round).
 Hamstring: When an ally attacks, grant it +1|+1 and give the strongest enemy -1|-1.
-Cornered Prey: Every 3rd time an ally kills an enemy, grant all allies +2|+0 and draw 1.
-Pack in the Fog: When a Beast attacks, grant it Challenger and +1|+1.
+Cornered Prey: Round Start: Recruit 1 costing 3 or less. Every 3rd time an ally kills an enemy, grant all allies +2|+1.
+Pack in the Fog: When you summon a Beast, grant it Challenger and +2|+1.
 The Hunt Ends Here: Round Start: Grant all allies +2|+2 and Challenger this round. When an enemy dies, deal 2 to the enemy Nexus and grant all allies +1|+0.
 + Fog Stalker | unit 4 5|3 [Challenger, Quick Attack] | When I kill a unit: Grant me +1|+1 and Terror. | a lean smoke-black wolf-like beast with glowing red eyes stepping out of fog
 ~ red eyes and claw slashes tearing through fog

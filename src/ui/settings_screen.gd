@@ -629,8 +629,6 @@ func _gameplay_more(v):
 	_choices(v, "Battle effects", "effects", [["full", "Full"], ["reduced", "Reduced"], ["off", "Off"]], st.get("effects", "full"))
 	_choices(v, "Replay speed", "speed", SPEEDS, st.get("speed", "normal"))
 	_hint(v, "How fast the Sandbox's Replay button plays a battle's moves back.")
-	_choices(v, "Perfect timing", "perfect_timing", SettingsModel.CHOICES["perfect_timing"], SettingsModel.value(st, "perfect_timing"))
-	_hint(v, "When a fight starts, a ring closes over each blow. Tap anywhere (or press Space) as it closes: your unit hits harder, or the enemy's blow is softened. A missed tap costs nothing. Easier: wider timing and no early misses. Off: fights play by themselves, and enemies don't get the small boost that answers it. On and Off count from your next battle.")
 	_choices(v, "Answer window", "answer_window", SettingsModel.CHOICES["answer_window"], SettingsModel.value(st, "answer_window"))
 	_hint(v, "When the enemy casts a spell, attacks or blocks, the battle waits for your answer. When I can answer: it waits while you hold a card that can answer, and otherwise shows the enemy's spell for a moment before it lands. Always wait for me: it waits every time, until you press the dial. Don't wait: Auto pass lets spells you can't answer land at once.")
 	_choices(v, "Instant replay", "instant_replay", SettingsModel.CHOICES["instant_replay"], SettingsModel.value(st, "instant_replay"))

@@ -25,7 +25,6 @@ const Battlefield = preload("res://src/engine/battlefield.gd")
 
 const MAX_SCENES = 7
 const MAX_NOTES = 60
-const PERFECT_FIGHT = 3      # perfect taps in one battle that make a scene
 const BIG = 50              # the weight from which a moment keeps its place even when its picture is taken
 const FIXED = ["start", "best_turn", "toughest", "close_call", "end_won", "end_lost", "end_left"]
 const GOLD = "#f0c860"
@@ -70,7 +69,6 @@ const KINDS = {
 	"ground": {"tag": "LIVING GROUND", "title": "{name}", "text": "{foe} fell where the lanes {did}.", "weight": 33, "icon": "spark", "tint": "#7fd8c8"},
 	"night": {"tag": "WON IN THE DARK", "title": "{foe}", "text": "{times} on this road you fought by night and won.", "weight": 29, "icon": "moon", "tint": "#a9b8ff"},
 	"plans": {"tag": "ONE STEP AHEAD", "title": "{foe}", "text": "You stopped its big move {times}.", "weight": 33, "icon": "bell", "tint": GOLD},
-	"timing": {"tag": "PERFECT TIMING", "title": "{foe}", "text": "{times} in this fight your tap landed at the perfect moment.", "weight": 30, "icon": "spark", "tint": GOLD},
 	"levels": {"tag": "LEVEL UP", "title": "{name}", "text": "Your champions levelled up {times} along the way.", "weight": 28, "icon": "level", "tint": GOLD},
 	"star_card": {"tag": "STAR CARD", "title": "{name}", "text": "Played {times}, more than any other card.", "weight": 26, "icon": "card", "tint": "#a8c4ff"},
 	"flawless": {"tag": "UNTOUCHED", "title": "{foe}", "text": "{how}", "weight": 24, "icon": "shield", "tint": "#9fe0ff"},
@@ -326,7 +324,6 @@ static func _from_battles(state, list: Array, db) -> Array:
 	var flawless = 0
 	var clean = -1
 	var fast = -1
-	var timed = -1
 	var ground = -1
 	var night = -1
 	var nights = 0
@@ -348,8 +345,6 @@ static func _from_battles(state, list: Array, db) -> Array:
 			nights += 1
 			if night < 0 or hardship(list, i) > hardship(list, night):
 				night = i
-		if int(b.get("perfects", 0)) >= PERFECT_FIGHT and (timed < 0 or int(b["perfects"]) > int(list[timed]["perfects"])):
-			timed = i
 		if int(b.get("ults", 0)) > 0:
 			ults += int(b["ults"])
 			ult = b
@@ -376,8 +371,6 @@ static func _from_battles(state, list: Array, db) -> Array:
 				_foe_pic(list[ground]), ground + 1))
 	if night >= 0:   # the hardest battle won at night (src/adventure/day_night.gd)
 		out.append(_scene("night", {"foe": list[night]["name"], "times": _count_word(nights)}, _foe_pic(list[night]), night + 1))
-	if timed >= 0:   # the fight with the most perfect taps (src/engine/timing.gd)
-		out.append(_scene("timing", {"foe": list[timed]["name"], "times": _count_word(int(list[timed]["perfects"]))}, _foe_pic(list[timed]), timed + 1))
 	if form != "":
 		out.append(_scene("levels", {"name": db.cards[form]["name"], "times": _count_word(levels)}, "card:" + form, form_at))
 	var top = RunRecap.totals(state)

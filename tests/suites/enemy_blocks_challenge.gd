@@ -3,7 +3,7 @@ extends "res://tests/suite.gd"
 # - Easy AI: a slip on defence is a sloppy block (only blocks its blocker survives), never a free hit.
 # - With Auto pass on, an enemy block holds the fight in the lanes for a beat before it resolves (main.block_pause_due).
 # - Challenger: dropping or tapping a Challenger into the attack keeps it picked so the next tap on an enemy
-#   challenges it; enemies glow while you drag it; the open place across from it picks it again.
+#   challenges it; enemies glow while you drag it.
 
 func _attack_setup(seed_value):
 	var gm = Combat.new(db, seed_value)
@@ -198,12 +198,8 @@ func test_tap_to_challenge_and_attack():
 	ui._refresh()
 	ui._on_unit(duel["uid"], ui.ME)
 	check(ui.attack_group.get(duel["uid"], -2) == -1 and ui.selected_unit == duel["uid"] and ui.message.contains("challenge"), "first tap: it attacks and asks who it challenges")
-	# the open place across from it says so and picks it
-	ui.selected_unit = -1
-	ui._refresh()
-	var slot = ui.lane_rows[1].get_node_or_null("ChallengeSlot")
-	check(slot != null, "the open place across from a Challenger offers a challenge")
-	check(ui.pick_challenger(duel["uid"]) and ui.selected_unit == duel["uid"], "it picks the Challenger")
+	# the place across from it is an open one like any other (Thomas, 25 Dec 2026: no challenge section)
+	check(not ui.lane_rows[1].find_children("*", "Label", true, false).any(func(l): return l.text.contains("CHALLENGE") or l.text.contains("ENEMY")), "no challenge words in the open place")
 	ui._on_unit(foe["uid"], ui.FOE)
 	check(ui.attack_group[duel["uid"]] == foe["uid"], "challenge chosen")
 	ui._on_attack()

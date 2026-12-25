@@ -19,22 +19,6 @@
    "tint": "#f2c14e"
   },
   {
-   "id": "timing",
-   "name": "Perfect timing",
-   "wins": 1,
-   "battles": 4,
-   "group": "battle",
-   "setting": "perfect_timing",
-   "text": "tap as a blow lands to hit harder, or to soften the enemy's",
-   "how": [
-    "When a fight starts, a ring closes over each blow. Tap anywhere (or press Space) just as it closes.",
-    "Your own blow hits harder, and an enemy's is softened. A missed tap costs nothing."
-   ],
-   "pic": "scenes:base--story_reach_pit_fighter",
-   "icon": "sword",
-   "tint": "#ffd98a"
-  },
-  {
    "id": "last_stand",
    "name": "Last stand",
    "wins": 0,

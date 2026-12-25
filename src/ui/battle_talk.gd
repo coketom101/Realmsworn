@@ -320,8 +320,8 @@ func _place(overlay, bubble: Dictionary, side: int, now, others: Array):
 		for w in ui.unit_widgets.values():   # the slot a unit stands in, which stays put while the unit lands or lunges
 			b.avoid.append(w.get_parent() if w.get_parent() is Control else w)
 		b.avoid.append_array(ui.hand_widgets)
-		for row in ui.lane_rows:   # the lane's hint and its Attack with all button
-			b.avoid.append_array(row.get_children().filter(func(c): return c is Label or c is Button))
+		for row in ui.lane_rows:   # the lane's hint
+			b.avoid.append_array(row.get_children().filter(func(c): return c is Label))
 		if ui.table_parts.has("line"):
 			b.avoid.append(ui.table_parts["line"].round_rect)
 			b.half = func():

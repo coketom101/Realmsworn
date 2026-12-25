@@ -23,7 +23,7 @@ static func of_run(state: Dictionary) -> Dictionary:
 	var tally = state.get("story_tally", {})
 	for stat in STORY:
 		out[stat] = int(tally.get(STORY[stat], 0))
-	for stat in ["giants_felled", "giant_parts", "night_wins", "ground_wins", "portent_wins", "bond_wins", "guards_broken", "ultimates", "perfect_taps", "plans_stopped"]:
+	for stat in ["giants_felled", "giant_parts", "night_wins", "ground_wins", "portent_wins", "bond_wins", "guards_broken", "ultimates", "plans_stopped"]:
 		out[stat] = int(state.get("feat_tally", {}).get(stat, 0))
 	var result = state.get("result", {})
 	out["grudges_settled"] = 0 if result.get("grudge_settled", {}).is_empty() else 1
@@ -35,7 +35,7 @@ static func of_run(state: Dictionary) -> Dictionary:
 # Adds one finished battle to the run's own count (main._on_battle_done), so endless runs count past the recap's end.
 static func add_battle(state: Dictionary, told: Dictionary) -> void:
 	var t = state.get("feat_tally", {})
-	var add = {"guards_broken": int(told.get("breaks", 0)), "ultimates": int(told.get("ults", 0)), "perfect_taps": int(told.get("perfects", 0)), "plans_stopped": int(told.get("plans", 0))}
+	var add = {"guards_broken": int(told.get("breaks", 0)), "ultimates": int(told.get("ults", 0)), "plans_stopped": int(told.get("plans", 0))}
 	if told.get("won", false) and str(told.get("how", "")) != "fled":
 		add["night_wins"] = 1 if told.get("night", false) else 0
 		add["ground_wins"] = 1 if told.has("ground") else 0

@@ -1704,7 +1704,7 @@ func _pass_ring(ring_d) -> Control:
 		ring.pressed.connect(p[1])
 	return ring
 
-# The prompt for your move, the spells waiting and the small buttons (Select all, Clear...), `width` wide.
+# The prompt for your move, the spells waiting and the small buttons (Clear, Pass instead), `width` wide.
 func _prompt_block(box, width, max_h):
 	var prompt = ui._add_label(box, _prompt(), 13, Main.PROMPT_COLOR)
 	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -2413,7 +2413,7 @@ func _prompt():
 		return "Drag a glowing enemy onto your unit that should fight it, or attack now."
 	if ui.game.can_attack(ui.ME):
 		if plan.row_units(false).size() > 1 and ui.attack_group.is_empty():
-			return "Your turn: drag units up to attack (swipe up on the empty table to grab them all), play a card, or pass."
+			return "Your turn: drag units up to attack (swipe up on the empty table to send them all), play a card, or pass."
 		return "Your turn: drag units up to attack, play a green card, or pass."
 	return "Your turn: play a green card, or pass."
 
@@ -2493,19 +2493,10 @@ func _build_controls(box):
 		return   # (UX round 3: the result screen's own buttons; under the ring they said the same thing again)
 	if ui.game.phase == "mulligan" or ui.game.priority != ui.ME or ui.selected_hand != -1 or _my_choice():
 		return
-	# (with nobody chosen yet the lane's own "Attack with all" button does the same)
-	if not _defending() and not ui.attack_group.is_empty() and ui.game.can_attack(ui.ME) and _more_attackers():
-		var all = _bar_button(box, "Select all", ui._on_select_all)
-		all.tooltip_text = "Choose every unit that can attack"
-	# Clear goes beside Select all: with Pass instead between them each button took a row of its own on phones
 	if not ui.blocks.is_empty() or not ui.attack_group.is_empty():
 		_bar_button(box, "Clear", ui._on_clear)
 	if not _defending() and ui.game.can_attack(ui.ME) and not ui.attack_group.is_empty():
 		_bar_button(box, "Pass instead", _on_clear_and_pass)
-
-# A unit that could still join the attack.
-func _more_attackers() -> bool:
-	return ui.game.players[ui.ME]["board"].any(func(u): return ui.game.can_be_attacker(u) and not ui.attack_group.has(u["uid"]))
 
 func _on_clear_and_pass():
 	ui.attack_group = {}
@@ -2639,9 +2630,6 @@ func _plan_fx(old_rects, stale = null):
 			Main.BattleFx.Painted.warm()   # the first blows' pictures, off the main thread
 	var events = ui.game.fx.slice(ui.fx_seen)
 	ui.fx_seen = ui.game.fx.size()
-	if not ui.timing_seen.is_empty():   # blows the timing rings already showed one by one
-		load("res://src/ui/timing_ui.gd").mark_shown(events, ui.timing_seen)
-		ui.timing_seen = {}
 	events = Main.BattleFx.Signature.mark(events, func(id): return Main.BattleFx.Signature.way_of(ui.db, Main.CardDB.base_of(id)), ui.battle_serial)
 	var after = Main.BattleFx.snapshot(ui.game)
 	ui.last_fx_plan = Main.BattleFx.BossFall.steps(Main.BattleFx.plan(ui.fx_before, after, events, ui.effects_level()), after, _boss_falling())

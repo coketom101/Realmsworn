@@ -720,16 +720,12 @@ func _fill_lane(row, side, pairs):
 		if side == ui.ME and not ui.watching and ui.game.priority == ui.ME and ui.game.phase == "main" and ui.game.can_attack(ui.ME) and ui.selected_hand == -1:
 			# (short words upright, 600 wide, and where the sandbox's tools and a wild monster leave little room)
 			hint = "DRAG UNITS HERE" if Main.UITheme.upright or ui._table_w() - MonsterUI.lane_room(ui) < 450.0 else "DRAG UNITS HERE TO ATTACK"
+			if plan.row_units(false).size() > 1:
+				hint += "\nSWIPE UP TO SEND THEM ALL"
 		if hint != "":
 			var l = ui._add_label(row, hint, 12)
+			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			Main.UITheme.heading(l, 12, Color(Main.UITheme.GOLD_BRIGHT, 0.8), 4, 700)   # readable over the painting (UI review 2026-12-11: it was grey on grey)
-			# one press sends every unit that can attack into the lane (the A key does the same)
-			if ui.game.players[ui.ME]["board"].any(func(u): return ui.game.can_be_attacker(u)):
-				var all = ui._bar_button(row, "\u2694  Attack all" if Main.UITheme.upright else "\u2694  Attack with all", _on_select_all)
-				all.name = "AttackAll"
-				all.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-				Main.UITheme.primary(all)
-				all.tooltip_text = "Send every unit that can attack into the lane (key A)"
 			_monster_room(row)
 		return
 	var size = lane_card_size(pairs.size())
@@ -747,19 +743,11 @@ func _fill_lane(row, side, pairs):
 			_unit_slot(into, u, side, size, true, true, ground)
 		else:
 			var text = ""
-			var challenger = -1
 			if not p.has("done"):
 				text = "UNBLOCKED" if not ui.game.attacks.is_empty() else "OPEN"
 				if side == ui.ME and ui._defending():
 					text = "BLOCK HERE"
-				elif side == ui.FOE and ui.game.attacks.is_empty() and p["side"] == ui.ME and ui.game.priority == ui.ME and not challenge_targets(p["a"]).is_empty():
-					# across from an attacker that can challenge: pick its enemy from here
-					challenger = p["a"]
-					text = "NOW TAP AN ENEMY TO CHALLENGE" if ui.selected_unit == challenger else "DRAG AN ENEMY HERE TO FIGHT IT"
-			var slot = _open_slot(size, text)
-			if challenger != -1:
-				_challenge_slot(slot, challenger)
-			into.add_child(slot)
+			into.add_child(_open_slot(size, text))
 	_monster_room(row)
 
 # A wild monster's plate stands at the end of both lanes (monster_ui.gd): the fights keep clear of it.
@@ -772,35 +760,6 @@ func _monster_room(row):
 	gap.custom_minimum_size.x = beside - Main.LANE_GAP
 	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(gap)
-
-# The open place across from your Challenger while you line up an attack: tapping it picks that attacker, so the
-# next tap on an enemy challenges it.
-func _challenge_slot(slot, attacker_uid):
-	slot.name = "ChallengeSlot"
-	slot.mouse_filter = Control.MOUSE_FILTER_STOP
-	slot.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	slot.tooltip_text = "Pick which enemy %s pulls into blocking" % _unit_name(attacker_uid)
-	var box = slot.get_theme_stylebox("panel").duplicate()
-	box.border_color = Color(1.0, 0.35, 0.25, 0.8 if ui.selected_unit == attacker_uid else 0.45)
-	box.set_border_width_all(2)
-	slot.add_theme_stylebox_override("panel", box)
-	for l in slot.get_children():
-		if l is Label:
-			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			l.add_theme_color_override("font_color", Color(1.0, 0.55, 0.45, 0.85))
-	slot.gui_input.connect(func(event):
-		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
-			pick_challenger(attacker_uid))
-
-# Picks your attacker so the next tap on an enemy chooses who it challenges.
-func pick_challenger(attacker_uid):
-	if ui.game == null or ui.game.priority != ui.ME or not ui.attack_group.has(attacker_uid) or challenge_targets(attacker_uid).is_empty():
-		return false
-	ui.selected_hand = -1
-	ui.selected_unit = attacker_uid
-	ui.message = Main.CHALLENGE_HINT
-	ui.tap_refresh()
-	return true
 
 # An empty place across from an attacker: nobody blocks it (yet).
 func _open_slot(size, text):

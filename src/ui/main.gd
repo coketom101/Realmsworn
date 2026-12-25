@@ -1038,9 +1038,7 @@ func start_run_battle():
 		run.state["combat"]["plans"] = plans_on() and not run.state.has("guided") and run.state["combat"].get("history", []).is_empty()
 	if not run.state["combat"].has("last_stand"):   # a last stand (src/engine/last_stand.gd), once a run, frozen the same way
 		run.state["combat"]["last_stand"] = last_stand_on() and run.can_last_stand() and run.state["combat"].get("history", []).is_empty()
-	if not run.state["combat"].has("timing"):   # perfect timing (src/engine/timing.gd), frozen the same way
-		run.state["combat"]["timing"] = timing_on() and not run.state.has("guided") and run.state["combat"].get("history", []).is_empty()
-	for id in ["heroics", "timing", "plans"]:   # opened during a first run (src/progression/intro_features.gd): they stay
+	for id in ["heroics", "plans"]:   # opened during a first run (src/progression/intro_features.gd): they stay
 		if run.state["combat"][id]:
 			IntroFeatures.keep_open(profile, progression.intro_wins(), id)
 	# Rules version (Combat.RULES): a battle saved part-way before versioning was played under rules 1.
@@ -1649,34 +1647,6 @@ func last_stand_on() -> bool:
 	if not (owns_window() if last_stand_live == null else bool(last_stand_live)):
 		return false
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "last_stand"))
-
-# Perfect timing (setting "perfect_timing", src/engine/timing.gd): the same, frozen per battle. It needs a fight you can
-# watch, so it stays off with battle effects off or an instant enemy.
-var timing_live = null
-func timing_on() -> bool:
-	if not (owns_window() if timing_live == null else bool(timing_live)) or profile == null:
-		return false
-	return str(SettingsModel.value(profile.get("settings", {}), "perfect_timing")) != "off" and feature_open("timing") and effects_level() != "off" and playback_delay() > 0.0
-
-# The rings over the fight that is starting (src/ui/timing_ui.gd), null while there are none.
-var timing_rings = null
-var timing_seen = {}   # the pairs whose blows the rings already showed: the next redraw leaves them out
-
-# When `action` starts a fight whose blows can be timed: the rings close first, then `then` gets the action with the
-# taps' results, to apply. False when it should be applied as it is.
-func timed_fight(action, then: Callable) -> bool:
-	if timing_rings != null or not can_time_fight() or not game.starts_fight(action):
-		return false
-	var r = load("res://src/ui/timing_ui.gd").new()
-	if not r.setup(self, action, then):
-		r.free()
-		return false
-	timing_rings = r
-	add_child(r)
-	return true
-
-func can_time_fight() -> bool:
-	return game != null and game.players[ME].has("timing") and _paced() and not watching and tutorial == null and timing_on()
 
 # Monster bounties (src/progression/bounties.gd, setting "monster_bounties"): the board and the tracks in new runs.
 var bounties_live = null
@@ -2300,13 +2270,6 @@ func _ai_step(token):
 		return
 	var action = ai.choose(game, FOE)
 	_ai_acted = token
-	if timed_fight(action, _ai_apply):
-		ai_busy = true   # the enemy's pass starts the fight: your taps first (Skip still works)
-		return
-	_ai_apply(action)
-
-func _ai_apply(action):
-	ai_busy = false
 	if not _apply_with_sound(action):
 		message = "AI produced an illegal action: " + str(action)
 	elif not game.log_lines.is_empty():
@@ -2374,7 +2337,6 @@ func _advance():
 	var paced = _paced()
 	var ai_due = false      # the enemy moves next: its timer starts once this move's animations are planned (_refresh)
 	var block_due = false   # the same for the pause after the enemy blocks
-	var fight_due = false   # and for the rings of a fight that Auto pass starts (timing_ui.gd)
 	var answer_due = false  # and for the look at an enemy spell you can't answer (answer_window.gd)
 	# The AI acts until it is your move; with Auto pass on, moves where you can do nothing are passed for you.
 	while guard < 120:
@@ -2403,11 +2365,7 @@ func _advance():
 				answer_pause_step = game.history.size()
 				answer_due = true
 				break
-			var pass_move = {"type": "pass", "player": ME}
-			if can_time_fight() and game.starts_fight(pass_move):
-				fight_due = true
-				break
-			if not game.apply(pass_move):
+			if not game.apply({"type": "pass", "player": ME}):
 				break
 			continue
 		break
@@ -2444,8 +2402,6 @@ func _advance():
 		_ai_early_pass(ai_token)
 	if block_due:
 		get_tree().create_timer(max(BLOCK_PAUSE / battle_speed(), fx_left())).timeout.connect(_after_block_pause.bind(game, block_pause_step))
-	if fight_due:
-		get_tree().create_timer(max(0.1, fx_left())).timeout.connect(_auto_fight.bind(game, game.history.size()))
 	if answer_due:
 		get_tree().create_timer(max(AnswerWindow.ANSWER_PAUSE / battle_speed(), fx_left() + READ_BEAT / battle_speed())).timeout.connect(_after_block_pause.bind(game, answer_pause_step))
 	if won_run_battle:
@@ -2484,18 +2440,6 @@ func answer_pause_due():
 	if answer_pause_step == game.history.size():
 		return false
 	return AnswerWindow.state(game, ME).get("kind", "") == "spell"
-
-# Auto pass starts the fight, with your taps when its blows have rings.
-func _auto_fight(for_game, at_step):
-	if not is_same(game, for_game) or screen != "combat" or game.history.size() != at_step or timing_rings != null:
-		return
-	var pass_move = {"type": "pass", "player": ME}
-	if not timed_fight(pass_move, _auto_fight_apply):
-		_auto_fight_apply(pass_move)
-
-func _auto_fight_apply(action):
-	game.apply(action)
-	_advance()
 
 func _after_block_pause(for_game, step):
 	if not is_same(game, for_game) or screen != "combat" or game.history.size() != step:
@@ -2631,7 +2575,7 @@ func can_skip():
 		return false
 	if watching:
 		return not replay_queue.is_empty()
-	return timing_rings != null or ai_busy or (_ai_must_act() and game.phase != "over")
+	return ai_busy or (_ai_must_act() and game.phase != "over")
 
 func skip():
 	if not can_skip():
@@ -2649,9 +2593,6 @@ func skip():
 	ai_busy = false
 	ai_token += 1
 	skip_pending = true
-	if timing_rings != null:
-		timing_rings.finish()   # the fight goes on with the taps so far, then the rest is skipped as well
-		return
 	_advance()
 
 # ---------- match history ----------
@@ -3070,11 +3011,7 @@ func _play_held_move(serial = -1):
 func _do(action, held = false):
 	if watching:
 		return
-	if timing_rings != null:
-		return   # the fight is on
 	if not held and _hold_move(action):
-		return
-	if not action.has("timing") and timed_fight(action, func(a): _do(a, true)):
 		return
 	if surge_off and action.get("type", "") == "play" and int(action.get("player", -1)) == ME:
 		action = action.duplicate()
@@ -4110,9 +4047,6 @@ func lane_card_size(n):
 
 func _fill_lane(row, side, pairs):
 	return _board_part()._fill_lane(row, side, pairs)
-
-func pick_challenger(attacker_uid):
-	return _board_part().pick_challenger(attacker_uid)
 
 func _card_widget(parent, info, mark, card_size, compact, callback, detail):
 	return _board_part()._card_widget(parent, info, mark, card_size, compact, callback, detail)

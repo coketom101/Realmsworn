@@ -88,6 +88,8 @@ func move(pos, rel):
 
 # Drags from a to b in a few steps over several frames (returns the frames it needs).
 var path = []
+var places = []   # where the lanes and units were a frame ago, and for how many frames they have not moved
+var still = 0
 var snap = ""   # the name of a picture taken just before the drop
 func drag(a, b, steps = 8, picture = ""):
 	snap = picture
@@ -131,6 +133,18 @@ func _in_lane(n):
 	var r = ui.lane_rows[ui.ME].get_parent().get_global_rect()
 	return Vector2(r.position.x + r.size.x * (n + 0.5) / 3.0, r.get_center().y)
 
+# Whether the lanes and units stand where they stood a few frames ago. The phone board slides its rows when a fight opens
+# or folds, and a drag aimed at a moving board ends beside its mark: flat along the row, which picks up the neighbours.
+func _board_still():
+	var now = [ui.lane_rows[ui.ME].get_parent().get_global_rect()] if ui.lane_rows.has(ui.ME) else []
+	for w in ui.unit_widgets.values():
+		if is_instance_valid(w):
+			now.append(w.get_parent().get_global_rect())   # its slot: the card itself may sway
+	var same = now.size() == places.size() and range(now.size()).all(func(i): return now[i].position.distance_to(places[i].position) < 0.5 and now[i].size.distance_to(places[i].size) < 0.5)
+	still = still + 1 if same else 0
+	places = now
+	return still >= 5
+
 func _process(_delta):
 	frame += 1
 	if frame < wait_until:
@@ -139,6 +153,8 @@ func _process(_delta):
 		return false
 	if ui.refresh_held or not ui.held_move.is_empty():
 		return false   # a tap or drop while the board animates redraws a moment later (main.tap_refresh)
+	if step > 0 and not _board_still():
+		return false
 	if step >= 16 and ui.fx_left() > 0.0:
 		wait_until = frame + 10
 		return false   # the places to press are read from a board at rest
@@ -288,6 +304,23 @@ func _process(_delta):
 			drag(ui.unit_widgets[foe["uid"]].get_global_rect().get_center(), back.get_center())
 		25:
 			check(ui.attack_group.get(duel["uid"], -2) == -1, "%s: dragged back up, the enemy is let go" % mode)
+			# a full table leaves hardly any empty room beside the units: the empty lane takes the swipe as well
+			ui.attack_group = {}
+			ui.attack_lanes = {}
+			while ui.game.players[ui.ME]["board"].size() < 6:
+				ui.game.summon(0, "base:recruit")
+			ui.game.events.clear()
+			ui._refresh()
+			wait_until = frame + 40
+			step += 1
+			return false
+		26:
+			if out != "":
+				root.get_texture().get_image().save_png(out.get_basename() + "_empty.png")
+			var r = ui.lane_rows[ui.ME].get_parent().get_global_rect()
+			drag(Vector2(r.get_center().x, r.end.y - 12), Vector2(r.get_center().x, r.position.y + 10))
+		27:
+			check(ui.attack_group.size() == 6, "%s: a swipe up in the empty lane sends a full table in (%d)" % [mode, ui.attack_group.size()])
 			return _finish()
 	step += 1
 	wait_until = frame + (12 if step > 16 else 4)

@@ -29,7 +29,6 @@ const KEPT = ["fx_game", "fx_seen", "fx_before", "last_fx_plan", "board_game", "
 	"seen_units", "log_seen", "over_sounded", "stack_seen", "fx_end_ms", "fx_core_end_ms", "plates_lit", "tokens_seen", "watching", "deck_view_open", "board_history_open", "show_log"]
 
 static var best = {}       # {"serial", "score", "from", "to", "round", "title"}: moves from..to of the battle's history
-static var ringed = {}     # what the timing rings took off the enemy Nexus in the fight just shown: {"was", "now"} (timing_ui.gd)
 static var _seen_moves = 0
 static var _serial = -1
 static var _ran_last = false
@@ -75,8 +74,6 @@ static func score(plan, before, me: int) -> Dictionary:
 
 static func note(ui, plan):
 	var moves = ui.game.history.size()
-	var rings = ringed
-	ringed = {}
 	if _serial != ui.battle_serial:
 		_serial = ui.battle_serial
 		best = {}
@@ -87,13 +84,7 @@ static func note(ui, plan):
 		best = {}      # that move was taken back
 	if plan.is_empty() or moves <= from or ui.game.phase in ["over", "mulligan"]:
 		return         # (the last blow has only just been seen)
-	var before = ui.fx_before
-	if not rings.is_empty() and rings["was"] > rings["now"] and before.has("nexus"):   # its blows are not in this plan
-		before = before.duplicate()
-		before["nexus"] = before["nexus"].duplicate()
-		before["nexus"][1 - ui.ME] = rings["was"]
-		plan = plan + [{"anim": "nexus_hit", "side": 1 - ui.ME, "at": 0.0, "amount": rings["was"] - rings["now"]}]
-	var s = score(plan, before, ui.ME)
+	var s = score(plan, ui.fx_before, ui.ME)
 	if s["score"] >= LEAST and s["score"] >= float(best.get("score", 0.0)):
 		best = {"serial": _serial, "score": s["score"], "title": s["title"], "from": from, "to": moves, "round": int(ui.fx_before.get("round", 1))}
 

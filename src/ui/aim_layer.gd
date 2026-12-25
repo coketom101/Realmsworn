@@ -351,8 +351,6 @@ func _draw_aim():
 func _draw_clashes():
 	if host == null or host.game == null or not host.has_method("combat_pairs"):
 		return
-	if host.get("timing_rings") != null:
-		return   # the rings close right there (timing_ui.gd)
 	for p in host.combat_pairs():
 		var a = host.unit_widgets.get(p["a"])
 		var b = host.unit_widgets.get(p["b"])

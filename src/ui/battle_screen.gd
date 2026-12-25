@@ -1614,6 +1614,11 @@ func _build_columns(layout):
 	right.add_theme_constant_override("separation", 6)
 	cols.add_child(right)
 	_build_left(left)
+	# (big phone letters beside your deck can make the column wider: six pairs in the lanes ran 6 px off the page)
+	ui.left_extra = 0.0
+	for c in cols.get_children():   # (the sandbox's drawer is a little wider than its TOOLS_W too)
+		if c != table and c != right:
+			ui.left_extra += maxf(0.0, c.get_combined_minimum_size().x - (Main.LEFT_W if c == left else Main.TOOLS_W))
 	_build_table(table)
 	_build_right(right)
 
@@ -1733,7 +1738,7 @@ func _content_w():
 func _table_w():
 	if Main.UITheme.upright:
 		return _content_w()
-	return _content_w() - Main.LEFT_W - Main.RIGHT_W - 20 - ((Main.TOOLS_W + 10) if ui.game != null and ui.game.sandbox and ui.show_tools else 0)
+	return _content_w() - Main.LEFT_W - ui.left_extra - Main.RIGHT_W - 20 - ((Main.TOOLS_W + 10) if ui.game != null and ui.game.sandbox and ui.show_tools else 0)
 
 func _bar_button(parent, text, callback):
 	var b = ui._add_button(parent, text, callback)
@@ -1965,7 +1970,7 @@ func _fold_info_chips(bar, rest_box, rest):
 		for c in bar.get_children():
 			if c.get_index() > rest_box.get_index():
 				after += c.get_combined_minimum_size().x + 8.0
-		var plates_end = Main.LEFT_W + 10.0 + (_table_w() + GiantUI.row_width(ui.game.players[ui.FOE]["giant"]["parts"].size())) / 2.0
+		var plates_end = Main.LEFT_W + ui.left_extra + 10.0 + (_table_w() + GiantUI.row_width(ui.game.players[ui.FOE]["giant"]["parts"].size())) / 2.0
 		room = min(room, ui._content_w() - after - plates_end - 16.0)
 	var plate = bar.get_node_or_null("SidePlate%d" % ui.FOE)
 	if need > room and plate != null and plate.custom_minimum_size.x > FOE_PLATE_LEAST:

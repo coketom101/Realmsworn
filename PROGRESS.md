@@ -6308,3 +6308,4 @@ Thomas: "Can you display keyword icons on cards when played and in hand".
 - On the board, PC: the strip shows up to six icons (it was three, then "+n"), a little smaller when there are many.
 - Checked: battle_fit_check, touch_check, drag_check and hand_drag_check in the three layouts (0 failures), idle frame, redraw time and memory level with before (battle_board_perf, PC and phone). Not seen on a real phone. No new art.
 - Tests: tests/suites/keyword_row.gd, effect_badge.gd. Shots: keyword_cards, keyword_hand (eight cards), keyword_opening.
+- With it: a battle page could be a few pixels too wide with six fighting pairs in the lanes, because the lines beside your deck (seeded cards, champions' counters, in the phone's bigger letters) made the left column wider than the table allowed for, and so did the sandbox's drawer. The lanes and the hand now give that width (main.left_extra, set in BattleScreen._build_columns). Check: battle_fit_check `seeded pairs`.

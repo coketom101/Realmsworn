@@ -30,6 +30,7 @@ extends RefCounted
 #      (src/content/art_pack.gd) then offers the new pictures when they changed.
 #   3c. Microsoft Store builds update through the Store: no check, no offer (install_kind "store"). Builds run from
 #      the editor, Linux builds and tools: "none" (a manual check still says whether a newer version exists).
+const ZipIndex = preload("res://src/update/zip_index.gd")
 const OWNER_REPO = "coketom101/Realmsworn"
 const API_LATEST = "https://api.github.com/repos/" + OWNER_REPO + "/releases/latest"
 const RELEASES_PAGE = "https://github.com/" + OWNER_REPO + "/releases"
@@ -274,14 +275,20 @@ static func zip_top(files) -> String:
 # Unpacks the Windows zip into `dest` (made empty first). `progress` (optional Callable) gets 0..1.
 # {"ok", "error", "files": [relative paths]}. Safe to run on a thread.
 static func extract_zip(zip_path, dest, progress = Callable()) -> Dictionary:
-	var zip = ZIPReader.new()
-	if zip.open(zip_path) != OK:
-		return {"ok": false, "error": "The update file could not be opened."}
+	var index = ZipIndex.new()
+	var zip = null   # Godot's own reader, only for a zip the quick one can't read
+	if not index.open(zip_path):
+		index.close()
+		index = null
+		zip = ZIPReader.new()
+		if zip.open(zip_path) != OK:
+			return {"ok": false, "error": "The update file could not be opened."}
 	remove_tree(dest)
 	DirAccess.make_dir_recursive_absolute(dest)
-	var names = zip.get_files()
+	var names = index.names if index != null else zip.get_files()
 	var top = zip_top(names)
 	var done = []
+	var made = {}   # folders that stand already
 	var i = 0
 	for name in names:
 		i += 1
@@ -289,18 +296,21 @@ static func extract_zip(zip_path, dest, progress = Callable()) -> Dictionary:
 		if rel == "":
 			continue
 		var out_path = dest.path_join(rel)
-		DirAccess.make_dir_recursive_absolute(out_path.get_base_dir())
-		var data = zip.read_file(name)
+		var folder = out_path.get_base_dir()
+		if not made.has(folder):
+			made[folder] = true
+			DirAccess.make_dir_recursive_absolute(folder)
+		var data = index.read(name) if index != null else zip.read_file(name)
+		if data == null:
+			return {"ok": false, "error": "Could not unpack %s (the download is damaged). Try again." % rel}
 		var f = FileAccess.open(out_path, FileAccess.WRITE)
 		if f == null:
-			zip.close()
 			return {"ok": false, "error": "Could not unpack %s (is the disk full?)." % rel}
 		f.store_buffer(data)
 		f.close()
 		done.append(rel)
 		if progress.is_valid() and i % 20 == 0:
 			progress.call(float(i) / names.size())
-	zip.close()
 	if progress.is_valid():
 		progress.call(1.0)
 	return {"ok": true, "error": "", "files": done}

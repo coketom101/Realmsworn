@@ -3,6 +3,7 @@ extends RefCounted
 # totals for what is shown, and Watch to play a battle back. The rules live in src/progression/match_history.gd.
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const MatchHistory = preload("res://src/progression/match_history.gd")
+const RowParts = preload("res://src/ui/row_parts.gd")
 
 const RESULTS = [["", "All results"], ["win", "Wins"], ["loss", "Losses"], ["draw", "Draws"]]
 
@@ -118,23 +119,20 @@ func art_side() -> float:
 func _row(list, m):
 	var r = MatchHistory.result_of(m)
 	var good = r == "win"
+	var narrow = UITheme.upright and UITheme.phone_pages
 	var panel = PanelContainer.new()
 	var edge = UITheme.GOOD if good else (UITheme.BAD if r == "loss" else UITheme.LINE_BRIGHT)
-	panel.add_theme_stylebox_override("panel", UITheme.box(Color(0.03, 0.05, 0.14, 0.95), Color(edge, 0.55), 1, 8))
+	panel.add_theme_stylebox_override("panel", row_plate(edge))
 	list.add_child(panel)
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
 	panel.add_child(row)
 	var sides = m.get("sides", [{}, {}])
-	for s in range(2):
-		row.add_child(_champ_art(sides[s] if s < sides.size() else {}))
-		if s == 0:
-			var vs = ui._add_label(row, "VS", 14)
-			UITheme.heading(vs, 14, UITheme.GOLD_DIM, 2, 700)
-			vs.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(RowParts.faces([_champ_file(sides, 0), _champ_file(sides, 1)], true, Vector2(art_side() * (2.4 if narrow else 3.4), art_side())))
 	var col = VBoxContainer.new()
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	col.add_theme_constant_override("separation", 2)
+	col.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_child(col)
 	var title = ui._add_label(col, "%s  vs  %s" % [str(sides[0].get("name", "Player 1")), str(sides[1].get("name", "Player 2"))], 15)
 	UITheme.heading(title, 15, UITheme.TEXT, 1, 700)
@@ -146,7 +144,7 @@ func _row(list, m):
 		"%d round%s" % [int(m.get("rounds", 0)), "" if int(m.get("rounds", 0)) == 1 else "s"], when(int(m.get("time", 0))), "seed %d" % int(m.get("seed", 0))]
 	var f = ui._add_label(col, "  -  ".join(PackedStringArray(facts.filter(func(x): return x != ""))), 12, UITheme.DIM)
 	f.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # the facts go over two lines when the row is narrow
-	if UITheme.upright and UITheme.phone_pages:   # 600 wide: the result and Watch under the words
+	if narrow:   # 600 wide: the result and Watch under the words
 		row = HBoxContainer.new()
 		row.add_theme_constant_override("separation", 12)
 		col.add_child(row)
@@ -160,25 +158,13 @@ func _row(list, m):
 	w.custom_minimum_size = Vector2(100, 38)
 	w.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
-func _champ_art(side):
-	var box = Control.new()
-	box.custom_minimum_size = Vector2(art_side(), art_side())
-	box.clip_contents = true
-	var champs = side.get("champions", [])
-	if champs.is_empty() or not ui.db.cards.has(champs[0]):
-		var c = ColorRect.new()
-		c.color = Color(0.08, 0.08, 0.14)
-		c.set_anchors_preset(Control.PRESET_FULL_RECT)
-		box.add_child(c)
-		return box
-	var art = ui.CardWidget.new()
-	var info = ui._card_info(champs[0])
-	info["art_only"] = true
-	art.setup(info)
-	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	art.set_anchors_preset(Control.PRESET_FULL_RECT)
-	box.add_child(art)
-	return box
+# A finished battle's or run's plate: how it ended colours its rim.
+static func row_plate(edge: Color):
+	return UITheme.plate(Color(0.085, 0.115, 0.26, 0.96), Color(0.04, 0.055, 0.14, 0.96), Color(edge, 0.45), Color(edge.lightened(0.2), 0.9), 10).margins(10, 8)
+
+func _champ_file(sides, s) -> String:
+	var champs = sides[s].get("champions", []) if s < sides.size() else []
+	return str(ui.db.art_file(champs[0])) if not champs.is_empty() and ui.db.cards.has(champs[0]) else ""
 
 # The same words, whatever the spacing and case ("A vs B" and "A  vs  B").
 static func same_words(a: String, b: String) -> bool:

@@ -8,6 +8,7 @@ const Host = preload("res://src/ui/menu_screens.gd")
 const StarSetPicker = preload("res://src/ui/star_set_picker.gd")
 const CardRefs = preload("res://src/ui/card_refs.gd")
 const StatIcon = preload("res://src/ui/stat_icon.gd")
+const Medal = preload("res://src/ui/stop_medal.gd")
 
 var ui
 var host:
@@ -154,7 +155,7 @@ func _fill_star_details(box, champ_id, const_id, n, chosen):
 		_big_star_details(box, const_id, n, chosen)
 		_star_state(box, const_id, n)   # (by the title: what it costs, or LIT)
 	else:
-		_star_head(box, n)
+		_star_head(box, const_id, n)
 		_star_state(box, const_id, n)   # phones too (pass 64): the price as chips, LIT once bought
 	var scroll = ScrollContainer.new()
 	scroll.name = "StarText"
@@ -191,17 +192,11 @@ func _big_star_details(box, const_id, n, chosen):
 	if pic != null:
 		var mid = CenterContainer.new()
 		box.add_child(mid)
-		var tr = TextureRect.new()
-		tr.name = "StarPicture"
-		tr.texture = pic
 		var px = BIG_PICTURE
 		if chosen and ui.size.y < LADDER_MIN_H and not host.prog().node_unlocked(const_id, n["id"]) \
 				and host.prog().why_cannot_unlock(const_id, n["id"]) != "":
 			px = SHORT_PICTURE   # (the reason line and the wrapped price need the room)
-		tr.custom_minimum_size = Vector2(px, px)
-		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-		mid.add_child(tr)
+		mid.add_child(_medal(pic, px, const_id, n))
 	var parts = str(n["name"]).split(": ", true, 1)
 	if parts.size() > 1:
 		var place = ui._add_label(box, parts[0].to_upper(), 12)
@@ -302,22 +297,31 @@ func _star_ladder(box, const_id, n):
 		if here:
 			Host.UITheme.heading(l, 13, Host.UITheme.GOLD_BRIGHT, 1, 700)
 
-func _star_head(box, n):
+func _star_head(box, const_id, n):
 	var head = HBoxContainer.new()
 	head.add_theme_constant_override("separation", 12)
 	box.add_child(head)
 	var pic = star_picture(n)
 	if pic != null:
-		var tr = TextureRect.new()
-		tr.name = "StarPicture"
-		tr.texture = pic
-		tr.custom_minimum_size = Vector2(72, 72)
-		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-		head.add_child(tr)
-	var title = ui._add_label(head, str(n["name"]), 17, Host.UITheme.GOLD_BRIGHT)
-	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		head.add_child(_medal(pic, 76.0, const_id, n))
+	var words = VBoxContainer.new()
+	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	words.alignment = BoxContainer.ALIGNMENT_CENTER
+	words.add_theme_constant_override("separation", 0)
+	head.add_child(words)
+	var parts = str(n["name"]).split(": ", true, 1)
+	if parts.size() > 1:
+		Host.UITheme.heading(ui._add_label(words, parts[0].to_upper(), 13), 13, Host.UITheme.GOLD, 2, 600)
+	var title = ui._add_label(words, parts[-1], 20)
+	Host.UITheme.heading(title, 20, Host.UITheme.GOLD_BRIGHT, 1, 700)
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+
+# The star's picture in the medal it has on the chart: gold once it is lit, steel before.
+func _medal(pic, px: float, const_id, n) -> Control:
+	var lit = host.prog().node_unlocked(const_id, n["id"])
+	var face = Medal.Face.new().setup(pic, px, Host.UITheme.GOLD if lit else Color("#8f98b8"))
+	face.name = "StarPicture"
+	return face
 
 func _star_action(box, champ_id, const_id, n, chosen):
 	if not chosen:

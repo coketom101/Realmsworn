@@ -5,6 +5,8 @@ const UITheme = preload("res://src/ui/ui_theme.gd")
 const BountyUI = preload("res://src/ui/bounty_ui.gd")
 const BattlefieldView = preload("res://src/ui/battlefield_view.gd")
 const MonsterUI = preload("res://src/ui/monster_ui.gd")
+const Plate = preload("res://src/ui/plate.gd")
+const Medal = preload("res://src/ui/stop_medal.gd")
 
 var glyph = "battle"   # battle, elite, boss, shop, healer, card, power, relic, gold, event, star, bonus, fog
 var state = "locked":   # only an open stop pulses, so only it runs _process (phone speed pass)
@@ -90,6 +92,10 @@ func shows(hot: bool) -> Dictionary:
 	return {"tracks": tracks, "twist": twist and not tracks, "mark": mark != "" and not tracks and not twist,
 		"tier": tier != "" and not tracks and not twist and mark == "", "sub": sub != "" and picture != null}
 
+# How wide the metal round the face is.
+func band_width() -> float:
+	return clampf(radius * 0.15, 2.5, 6.0)
+
 func _ready():
 	set_process(state == "open")
 
@@ -105,39 +111,33 @@ func _draw():
 	var show = shows(hot)
 	var gold = UITheme.GOLD
 	var wave = 0.5 + 0.5 * sin(pulse * PI)
-	var ring = Color("#3a4677")
-	var fill = Color("#0a1233")
-	var ink = Color("#8d97c8")
-	if KIND_COLORS.has(glyph):
-		ring = Color(KIND_COLORS[glyph], 0.6)
-		ink = Color(KIND_COLORS[glyph], 0.9)
+	var kind = KIND_COLORS.get(glyph, Color("#8fa0dc"))
+	var ring = Color("#76809f").lerp(kind, 0.42).darkened(0.12)   # further on: steel with a breath of its kind's colour
+	var fill = Color("#0d1538").lerp(kind.darkened(0.6), 0.45)
+	var ink = kind.lightened(0.08)
 	match state:
 		"open":
 			for i in range(6):
-				draw_circle(c, r + 12 - i * 2, Color(gold, (0.03 + i * 0.015) * (0.6 + 0.4 * wave)))
+				draw_circle(c, r + 14 - i * 2, Color(gold, (0.03 + i * 0.015) * (0.6 + 0.4 * wave)))
 			ring = UITheme.GOLD_BRIGHT
-			fill = Color("#141e4e")
-			ink = UITheme.GOLD_BRIGHT
+			fill = Color(kind.darkened(0.62), 1.0).lerp(Color("#1c2a66"), 0.45)
+			ink = Color("#ffe9b0")
 		"done":
-			ring = gold
-			fill = Color("#2e220a")
+			ring = gold.darkened(0.18)
+			fill = Color("#33260d")
 			ink = gold
 		"current":
 			for i in range(5):
-				draw_circle(c, r + 10 - i * 2, Color(0.5, 0.7, 1.0, 0.05 + i * 0.02))
+				draw_circle(c, r + 11 - i * 2, Color(0.5, 0.7, 1.0, 0.05 + i * 0.02))
 			ring = Color("#8fb4ff")
-			fill = Color("#122458")
+			fill = Color("#1a3278")
 			ink = Color.WHITE
 	if hot and state != "locked":
 		ring = ring.lightened(0.3)
-	draw_circle(c + Vector2(0, 2), r + 1, Color(0, 0, 0, 0.5))
-	draw_circle(c, r, fill)
-	draw_circle(c + Vector2(-r * 0.25, -r * 0.3), r * 0.5, Color(1, 1, 1, 0.05))
+	var band = band_width()
+	Medal.draw(self, c, r, band, ring, fill, glyph == "boss" and not giant and not golden)
 	if picture != null:
-		_picture_disc(c, r - 2.0)
-	draw_arc(c, r, 0, TAU, 48, ring, 2.0 if state != "locked" else 1.6, true)
-	if glyph == "boss":
-		draw_arc(c, r + 4, 0, TAU, 48, Color(ring, 0.6), 1.0, true)
+		_picture_disc(c, r - band - 0.5)
 	if giant:
 		var col_g = Color(GIANT_COLOR, 0.95 if state != "locked" else 0.7)
 		for k in range(8):
@@ -173,7 +173,9 @@ func _draw():
 			for side in [0.0, PI]:
 				draw_arc(c, r + 4.0 + k * 5.0, side - 0.75 + k * 0.1, side + 0.75 - k * 0.1, 20, Color(ECHO_COLOR, a * (1.0 - k * 0.3)), 2.2 - k * 0.5, true)
 	if picture == null:
-		_glyph(c, r * 0.5, ink)
+		_glyph(c, r * 0.44, ink)
+	if glyph == "elite" and not grudge:   # its crown sits on the band
+		Medal.sign(self, "crown", c + Vector2(0, -r), r * 0.27, ring.lightened(0.15))
 	if show["tracks"]:
 		var paw = c - Vector2(r + 3.0, 0)
 		draw_circle(paw, 11.0, Color("#0c1a0c"), true, -1.0, true)
@@ -199,7 +201,7 @@ func _draw():
 		draw_colored_polygon(badge, Color("#ffb85a") if trial == "taken" else Color("#3a2410"))
 		badge.append(badge[0])
 		draw_polyline(badge, Color("#ffb85a"), 1.5, true)
-		_text_center(get_theme_default_font(), "!", tat + Vector2(0, 4), 10, Color("#1a0e04") if trial == "taken" else Color("#ffb85a"), false)
+		_text_center(get_theme_default_font(), "!", tat + Vector2(0, 4), 10, Color("#1a0e04") if trial == "taken" else Color("#ffb85a"))
 	if portent and show["twist"]:
 		var pat = c + Vector2(r * 0.72, r * 0.62)   # lower right (upper right is the stop effect rune)
 		var pd = 7.0
@@ -237,9 +239,10 @@ func _draw():
 	if caption_above:
 		cap_y = c.y - r - (22 if sub != "" else 9)
 		sub_y = c.y - r - 9
-	_text_center(font, caption.to_upper(), Vector2(c.x + caption_shift, cap_y), fs, col)
+	var words = [[font, caption.to_upper(), Vector2(c.x + caption_shift, cap_y), fs, col]]
+	var small = get_theme_default_font()
 	if show["sub"]:
-		_text_center(get_theme_default_font(), sub, Vector2(c.x + caption_shift, sub_y), 11, Color(UITheme.DIM, 0.9 if state != "locked" else 0.75))
+		words.append([small, sub, Vector2(c.x + caption_shift, sub_y), 11, Color(UITheme.DIM, 0.9 if state != "locked" else 0.75)])
 	if show["mark"]:
 		var at = c + Vector2(r * 0.72, -r * 0.72)
 		var d = 6.0
@@ -247,10 +250,11 @@ func _draw():
 		draw_colored_polygon(rune, Color("#2a1440"))
 		rune.append(rune[0])
 		draw_polyline(rune, MARK_COLOR, 1.5, true)
-		if map_stop and state == "locked" and not hot:
-			return   # the rune says there is one; its name waits until you point at it
-		_text_center(get_theme_default_font(), mark, Vector2(c.x, c.y + r + (43 if sub != "" else 30) + (4 if giant else 0)), 10,
-			Color(MARK_COLOR, 0.95 if state != "locked" else 0.65))
+		if not map_stop or state != "locked" or hot:   # (the rune says there is one; its name waits until you point at it)
+			words.append([small, mark, Vector2(c.x, c.y + r + (43 if sub != "" else 30) + (4 if giant else 0)), 10, Color(MARK_COLOR, 0.95 if state != "locked" else 0.65)])
+	_plate(words)
+	for w in words:
+		_text_center(w[0], w[1], w[2], w[3], w[4])
 
 # How wide the words under (or over) the orb are, with their plate.
 func words_width() -> float:
@@ -281,115 +285,39 @@ func _disc_part(c, r, tex, from, sweep):
 	cols.fill(tint)
 	draw_polygon(pts, cols, uvs, tex)
 
-func _text_center(font, s, at, fs, col, plated = true):
+func _text_center(font, s, at, fs, col):
 	var w = font.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-	if plated:
-		_plate(at, w, fs)
 	draw_string_outline(font, at - Vector2(w / 2, 0), s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 3, Color(0, 0, 0, 0.8))
 	draw_string(font, at - Vector2(w / 2, 0), s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col)
 
-func _plate(at, w, fs):
-	# a soft dark plate under the words, so the lines between stops/stars never run through them (UI pass 2026-12-11)
-	var plate = StyleBoxFlat.new()
-	plate.bg_color = Color(0.01, 0.015, 0.05, 0.62)
-	plate.set_corner_radius_all(4)
-	draw_style_box(plate, Rect2(at.x - w / 2 - 5, at.y - fs * 0.95, w + 10, fs * 1.3))
+# One dark plate with cut corners under all the words, so the roads between stops never run through them.
+func _plate(words: Array):
+	var box = Rect2()
+	for l in words:
+		if l[1] == "":
+			continue
+		var w = l[0].get_string_size(l[1], HORIZONTAL_ALIGNMENT_LEFT, -1, l[3]).x
+		var part = Rect2(l[2].x - w / 2 - 6, l[2].y - l[3] * 1.02, w + 12, l[3] * 1.42)
+		box = part if not box.has_area() else box.merge(part)
+	if box.has_area():
+		var ring = Plate.ring(box.size, 4.0, 0.0)
+		for i in range(ring.size()):
+			ring[i] += box.position
+		draw_colored_polygon(ring, Color(0.01, 0.015, 0.05, 0.66))
 
 func _glyph(c, s, col):
-	var lw = 2.0
 	match glyph:
-		"battle", "elite":
-			draw_line(c + Vector2(-s, s), c + Vector2(s, -s), col, lw, true)
-			draw_line(c + Vector2(s, s), c + Vector2(-s, -s), col, lw, true)
-			draw_line(c + Vector2(-s * 0.9, s * 0.4), c + Vector2(-s * 0.4, s * 0.9), col, lw, true)
-			draw_line(c + Vector2(s * 0.9, s * 0.4), c + Vector2(s * 0.4, s * 0.9), col, lw, true)
-			if glyph == "elite":
-				_crown(c + Vector2(0, -s * 1.45), s * 0.55, col)
-		"boss":
-			_crown(c + Vector2(0, s * 0.1), s * 1.1, col)
-		"shop":
-			draw_arc(c + Vector2(0, s * 0.25), s * 0.8, 0, TAU, 24, col, lw, true)
-			draw_line(c + Vector2(-s * 0.35, -s * 0.55), c + Vector2(s * 0.35, -s * 0.55), col, lw, true)
-			draw_line(c + Vector2(-s * 0.2, -s * 0.9), c + Vector2(0, -s * 0.55), col, lw, true)
-			draw_line(c + Vector2(s * 0.2, -s * 0.9), c + Vector2(0, -s * 0.55), col, lw, true)
-		"healer":
-			draw_rect(Rect2(c + Vector2(-s * 0.25, -s * 0.85), Vector2(s * 0.5, s * 1.7)), col)
-			draw_rect(Rect2(c + Vector2(-s * 0.85, -s * 0.25), Vector2(s * 1.7, s * 0.5)), col)
-		"card":
-			draw_rect(Rect2(c + Vector2(-s * 0.6, -s * 0.85), Vector2(s * 1.2, s * 1.7)), col, false, lw)
-			draw_line(c + Vector2(-s * 0.3, -s * 0.2), c + Vector2(s * 0.3, -s * 0.2), col, 1.2, true)
-			draw_line(c + Vector2(-s * 0.3, s * 0.2), c + Vector2(s * 0.3, s * 0.2), col, 1.2, true)
-		"power", "bonus":
-			var k = 1.0 if glyph == "power" else 0.75
-			var pts = PackedVector2Array()
-			for i in range(9):
-				var rad = s * k if i % 2 == 0 else s * 0.28 * k
-				var ang = -PI / 2 + TAU * i / 8.0
-				pts.append(c + Vector2(cos(ang), sin(ang)) * rad)
-			draw_colored_polygon(pts, Color(col, 0.35))
-			draw_polyline(pts, col, 1.5, true)
-		"relic":
-			var pts = PackedVector2Array([c + Vector2(0, -s), c + Vector2(s * 0.75, -s * 0.2), c + Vector2(0, s),
-				c + Vector2(-s * 0.75, -s * 0.2), c + Vector2(0, -s)])
-			draw_colored_polygon(pts, Color(col, 0.3))
-			draw_polyline(pts, col, lw, true)
-			draw_line(c + Vector2(-s * 0.75, -s * 0.2), c + Vector2(s * 0.75, -s * 0.2), col, 1.2, true)
-		"item":   # a gem
-			var pts = PackedVector2Array([c + Vector2(-s * 0.55, -s * 0.45), c + Vector2(s * 0.55, -s * 0.45), c + Vector2(s * 0.85, -s * 0.05),
-				c + Vector2(0, s * 0.85), c + Vector2(-s * 0.85, -s * 0.05), c + Vector2(-s * 0.55, -s * 0.45)])
-			draw_colored_polygon(pts, Color(col, 0.3))
-			draw_polyline(pts, col, lw, true)
-			draw_line(c + Vector2(-s * 0.85, -s * 0.05), c + Vector2(s * 0.85, -s * 0.05), col, 1.2, true)
-			draw_line(c + Vector2(-s * 0.2, -s * 0.05), c + Vector2(0, s * 0.85), Color(col, 0.7), 1.0, true)
-			draw_line(c + Vector2(s * 0.2, -s * 0.05), c + Vector2(0, s * 0.85), Color(col, 0.7), 1.0, true)
-		"champion":   # two allies, one behind the other
-			draw_circle(c + Vector2(s * 0.35, -s * 0.45), s * 0.26, Color(col, 0.45))
-			draw_arc(c + Vector2(s * 0.35, s * 0.55), s * 0.5, PI, TAU, 16, Color(col, 0.6), 1.4, true)
-			draw_circle(c + Vector2(-s * 0.2, -s * 0.3), s * 0.32, Color(col, 0.35))
-			draw_arc(c + Vector2(-s * 0.2, -s * 0.3), s * 0.32, 0, TAU, 20, col, lw, true)
-			draw_arc(c + Vector2(-s * 0.2, s * 0.85), s * 0.65, PI, TAU, 18, col, lw, true)
-			draw_line(c + Vector2(-s * 0.85, s * 0.85), c + Vector2(s * 0.45, s * 0.85), col, lw, true)
-		"upgrade":   # an arrow rising from an anvil
-			draw_rect(Rect2(c + Vector2(-s * 0.85, s * 0.35), Vector2(s * 1.7, s * 0.3)), Color(col, 0.5))
-			draw_rect(Rect2(c + Vector2(-s * 0.35, s * 0.65), Vector2(s * 0.7, s * 0.3)), Color(col, 0.5))
-			draw_line(c + Vector2(0, s * 0.2), c + Vector2(0, -s * 0.9), col, lw, true)
-			draw_line(c + Vector2(-s * 0.45, -s * 0.45), c + Vector2(0, -s * 0.9), col, lw, true)
-			draw_line(c + Vector2(s * 0.45, -s * 0.45), c + Vector2(0, -s * 0.9), col, lw, true)
-		"removal":   # a card struck through
-			draw_rect(Rect2(c + Vector2(-s * 0.55, -s * 0.8), Vector2(s * 1.1, s * 1.6)), col, false, lw)
-			draw_line(c + Vector2(-s * 0.9, s * 0.9), c + Vector2(s * 0.9, -s * 0.9), col, lw + 0.5, true)
-		"treasure":   # a chest
-			draw_rect(Rect2(c + Vector2(-s * 0.9, -s * 0.15), Vector2(s * 1.8, s * 0.95)), Color(col, 0.3))
-			draw_rect(Rect2(c + Vector2(-s * 0.9, -s * 0.15), Vector2(s * 1.8, s * 0.95)), col, false, lw)
-			draw_arc(c + Vector2(0, -s * 0.15), s * 0.9, PI, TAU, 18, col, lw, true)
-			draw_rect(Rect2(c + Vector2(-s * 0.15, -s * 0.05), Vector2(s * 0.3, s * 0.35)), col)
-		"gold":
-			draw_circle(c, s * 0.85, Color(col, 0.25))
-			draw_arc(c, s * 0.85, 0, TAU, 24, col, lw, true)
-			draw_arc(c, s * 0.5, 0, TAU, 24, col, 1.2, true)
 		"event":
-			var font = UITheme.ui_font(600, 0)
+			var font = UITheme.ui_font(700, 0)
 			if font == null:
 				font = get_theme_default_font()
-			var fs = int(s * 2.2)
-			var w = font.get_string_size("?", HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-			draw_string(font, c + Vector2(-w / 2, s * 0.75), "?", HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col)
+			var fs = int(s * 2.6)
+			var at = c + Vector2(-font.get_string_size("?", HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x / 2, s * 0.94)
+			draw_string_outline(font, at, "?", HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 5, Color(0, 0, 0, 0.55))
+			draw_string(font, at, "?", HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col.lightened(0.15))
 		"fog":   # map fog (src/adventure/map_fog.gd): a stop too far ahead to see, three faint dots
 			for i in [-1, 0, 1]:
-				draw_circle(c + Vector2(i * s * 0.62, 0), s * 0.17, Color(col, 0.7))
-		"star":
-			var pts = PackedVector2Array()
-			for i in range(11):
-				var rad = s * 1.05 if i % 2 == 0 else s * 0.45
-				var ang = -PI / 2 + TAU * i / 10.0
-				pts.append(c + Vector2(cos(ang), sin(ang)) * rad)
-			draw_colored_polygon(pts, Color(col, 0.45 if state == "done" else 0.15))
-			draw_polyline(pts, col, 1.6, true)
+				draw_circle(c + Vector2(i * s * 0.7, 0), s * 0.19, Color(col, 0.7), true, -1.0, true)
 		_:
-			draw_circle(c, s * 0.4, col)
-
-func _crown(c, s, col):
-	var pts = PackedVector2Array([c + Vector2(-s, s * 0.5), c + Vector2(-s, -s * 0.5), c + Vector2(-s * 0.5, 0), c + Vector2(0, -s * 0.8),
-		c + Vector2(s * 0.5, 0), c + Vector2(s, -s * 0.5), c + Vector2(s, s * 0.5), c + Vector2(-s, s * 0.5)])
-	draw_colored_polygon(pts, Color(col, 0.3))
-	draw_polyline(pts, col, 1.8, true)
+			if not Medal.sign(self, glyph, c, s, col):
+				draw_circle(c, s * 0.4, col, true, -1.0, true)

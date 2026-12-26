@@ -6,6 +6,7 @@ extends RefCounted
 const DayNight = preload("res://src/adventure/day_night.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const Host = preload("res://src/ui/adventure_screens.gd")
+const CardGrid = preload("res://src/ui/card_grid.gd")
 const OptionIcons = preload("res://src/ui/option_icons.gd")
 const CampFusion = preload("res://src/adventure/camp_fusion.gd")
 const Heist = preload("res://src/adventure/heist.gd")
@@ -523,12 +524,10 @@ func show_healer():
 	if not guided and not Heist.on(run.state):   # (nobody in a heist's attic to bless you)
 		var used = str(run.state.get("blessed", "")) == str(run.state.get("node", ""))
 		var price = run.blessing_price()
-		var label = "Blessed: +%d max Nexus" % run.BLESSING_MAX if used else "Also buy a blessing: +%d max Nexus, %d gold" % [run.BLESSING_MAX, price]
-		var bless = ui._add_button(box, label, _on_bless)
-		bless.name = "HealBlessing"
+		var bless = _camp_choice(box, "HealBlessing", "heart", "Blessed" if used else "Also: a blessing",
+			"+%d max Nexus" % run.BLESSING_MAX if used else "+%d max Nexus for %d gold" % [run.BLESSING_MAX, price], _on_bless)
 		bless.disabled = not run.can_bless()
 		bless.tooltip_text = "" if used or run.can_bless() else "Costs %d gold. You have %d." % [price, int(run.state.get("gold", 0))]
-		bless.custom_minimum_size = Vector2(260, 48 if Host.UITheme.phone_pages else 40)
 	ui.render_count += 1
 
 # The camp's Fuse page (src/ui/fuse_screen.gd).
@@ -538,14 +537,14 @@ func show_fuse():
 		fuse_page = load("res://src/ui/fuse_screen.gd").new(host)
 	fuse_page.show()
 
-# One of the camp's choices: what you do over what it brings, with its sign at the right.
+# One of the camp's choices: what you do over what it brings, with its sign in a medal at the left.
 func _camp_choice(box, id, icon, title, line, on_press) -> Button:
 	var b = ui._add_button(box, "%s  -  %s" % [title, line], on_press)
 	b.name = id
 	Host.UITheme.option_box(b, title, line)
 	# (sideways phones: the camp's five rows fit the page without scrolling)
 	b.custom_minimum_size.y = (64 if Host.UITheme.upright else 55) if Host.UITheme.phone_pages else 62
-	OptionIcons.place(b, [icon], 28.0)
+	OptionIcons.dress(b, [icon])
 	return b
 
 # The healer's Nexus bar: red to your health now, green to where resting takes it, dark for the rest.
@@ -554,28 +553,22 @@ class HealMeter extends Control:
 	var after = 0
 	var top = 1
 	func _draw():
-		var r = Rect2(Vector2.ZERO, size)
-		var box = StyleBoxFlat.new()
-		box.bg_color = Color(0.04, 0.05, 0.1, 0.9)
-		box.border_color = Color(0.85, 0.68, 0.36, 0.55)
-		box.set_border_width_all(1)
-		box.set_corner_radius_all(int(size.y / 2))
-		draw_style_box(box, r)
-		var inner = r.grow(-3)
-		var t = float(max(1, top))
-		var w_now = inner.size.x * clamp(now / t, 0.0, 1.0)
-		var w_after = inner.size.x * clamp(after / t, 0.0, 1.0)
-		var rad = int(inner.size.y / 2)
-		if w_after > w_now:
-			var heal = StyleBoxFlat.new()
-			heal.bg_color = Color(0.35, 0.85, 0.5, 0.75)
-			heal.set_corner_radius_all(rad)
-			draw_style_box(heal, Rect2(inner.position, Vector2(max(w_after, inner.size.y), inner.size.y)))
-		if w_now > 0:
-			var hp = StyleBoxFlat.new()
-			hp.bg_color = Color(0.86, 0.26, 0.3)
-			hp.set_corner_radius_all(rad)
-			draw_style_box(hp, Rect2(inner.position, Vector2(max(w_now, inner.size.y), inner.size.y)))
+		Host.UITheme.plate(Color(0.02, 0.025, 0.07, 0.95), Color(0.04, 0.05, 0.12, 0.95), Color(Host.UITheme.GOLD, 0.35), Color(Host.UITheme.GOLD, 0.8), 7).draw(get_canvas_item(), Rect2(Vector2.ZERO, size))
+		var room = size - Vector2(6, 6)
+		_part(room, after, Color("#4fd68a"))
+		_part(room, now, Color("#d8464e"))
+		var f = Host.UITheme.ui_font(600, 1)
+		if f == null:
+			return
+		var words = "%d" % now if after <= now else "%d  \u2192  %d" % [now, after]
+		var fs = int(size.y * 0.55)
+		var at = Vector2((size.x - f.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x) / 2.0, size.y / 2.0 + fs * 0.36)
+		draw_string_outline(f, at, words, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 5, Color(0, 0, 0, 0.65))
+		draw_string(f, at, words, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color.WHITE)
+	func _part(room: Vector2, value: int, col: Color):
+		var w = room.x * clampf(value / float(maxi(1, top)), 0.0, 1.0)
+		if w >= 10.0:
+			Host.UITheme.plate(col.lightened(0.12), col.darkened(0.3), Color(1, 1, 1, 0.0), Color(1, 1, 1, 0.0), 5).draw(get_canvas_item(), Rect2(Vector2(3, 3), Vector2(w, room.y)))
 
 # ---------- card removal ----------
 func show_removal():
@@ -599,10 +592,7 @@ func show_removal():
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	inner.add_child(scroll)
-	var flow = HFlowContainer.new()
-	flow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	flow.add_theme_constant_override("h_separation", 12)
-	flow.add_theme_constant_override("v_separation", 12)
+	var flow = CardGrid.new().setup(Vector2(120, 168))
 	scroll.add_child(flow)
 	var shown = {}
 	for i in range(deck.size()):
@@ -790,7 +780,7 @@ func show_event():
 		# Realmsworn 2.0: astralab's choice box, the choice over a smaller line of what it does
 		var said = Host.UITheme.split_option(options[i]["label"])
 		Host.UITheme.option_box(b, said[0], said[1] if why == "" else why, Host.UITheme.GOLD if why == "" else Host.UITheme.BAD)
-		OptionIcons.add(b, said[1], 24.0 if Host.UITheme.phone_pages else 20.0)   # what it pays and costs, as icons (pass 62)
+		OptionIcons.dress(b, OptionIcons.kinds_for(said[1]), 24.0 if Host.UITheme.phone_pages else 20.0)   # what it pays and costs, as icons (pass 62)
 		# Chance outcomes show their odds under the option (src/adventure/wayfarers.gd).
 		var chances = Host.Wayfarers.odds(options[i])
 		if not chances.is_empty():
@@ -827,7 +817,7 @@ func show_trader():
 		var said = Host.UITheme.split_option(label)
 		var line = price.substr(0, 1).to_upper() + price.substr(1) + ("" if said[1] == "" else "  -  " + said[1])
 		Host.UITheme.option_box(b, said[0], line if why == "" else "%s  -  %s" % [line, why], Host.UITheme.GOLD if why == "" else Host.UITheme.BAD)
-		OptionIcons.add(b, said[0] + ", " + line, 24.0 if Host.UITheme.phone_pages else 20.0)
+		OptionIcons.dress(b, OptionIcons.kinds_for(said[0] + ", " + line), 24.0 if Host.UITheme.phone_pages else 20.0)
 		if sv["service"] == "burden_ware":
 			host._hover(b, Host.CardView.card_info(host.db(), sv["card"]))
 	if host.trader_pick >= 0 and host.trader_pick < list.size():
@@ -858,10 +848,8 @@ func _trader_choice(main, sv):
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	var flow = HFlowContainer.new()
+	var flow = CardGrid.new().setup(Vector2(110, 154)) if not host.run().wayfarers().needs_power(sv) else HFlowContainer.new()
 	flow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	flow.add_theme_constant_override("h_separation", 10)
-	flow.add_theme_constant_override("v_separation", 10)
 	scroll.add_child(flow)
 	var w = host.run().wayfarers()
 	if w.needs_power(sv):

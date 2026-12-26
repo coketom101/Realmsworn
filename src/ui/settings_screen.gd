@@ -90,6 +90,7 @@ func show():
 			_power_tab(v)
 		_:
 			_gameplay(v)
+	_arrange_rows(v)
 	_group_sections(v)
 	if tab != "saves" and reset_at_end:
 		var foot = HBoxContainer.new()
@@ -127,12 +128,7 @@ func _group_sections(v):
 		if c.has_meta("settings_section"):
 			var panel = PanelContainer.new()
 			panel.name = "SettingsGroup_" + str(c.text).validate_node_name().replace(" ", "")
-			var sb = StyleBoxFlat.new()
-			sb.bg_color = Color(0.04, 0.05, 0.11, 0.62)
-			sb.border_color = Color(UITheme.GOLD, 0.16)
-			sb.set_border_width_all(1)
-			sb.set_corner_radius_all(8)
-			sb.corner_detail = 1
+			var sb = UITheme.glass(false, 12)
 			sb.set_content_margin_all(_panel_pad())
 			sb.content_margin_top = _panel_pad() - 4.0
 			panel.add_theme_stylebox_override("panel", sb)
@@ -142,7 +138,63 @@ func _group_sections(v):
 			box.add_theme_constant_override("separation", 10)
 			panel.add_child(box)
 		if box != null:
+			if c.has_meta("setting_row") and box.get_child_count() > 1:
+				var line = ColorRect.new()   # a thin line between two settings
+				line.color = Color(1, 1, 1, 0.07)
+				line.custom_minimum_size.y = 1
+				line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				box.add_child(line)
 			c.reparent(box, false)
+
+# How a setting stands on its panel (design overhaul part 5): its name with the explanation under it on the left, what
+# you press at the right end of the row. An upright phone puts chips and sliders between the name and the explanation.
+func _arrange_rows(v):
+	var row = null
+	for c in v.get_children():
+		if c.has_meta("hint") and row != null:
+			v.remove_child(c)
+			_words_of(row).add_child(c)
+			continue
+		row = c if c.has_meta("setting_row") and c.get_child(0) is Label else null
+		if row != null:
+			_arrange_row(row)
+
+func _words_of(row) -> VBoxContainer:
+	return row.get_child(0)
+
+func _arrange_row(row):
+	var label = row.get_child(0)
+	var words = VBoxContainer.new()
+	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	words.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	words.add_theme_constant_override("separation", 3)
+	row.add_child(words)
+	row.move_child(words, 0)
+	label.reparent(words, false)
+	label.custom_minimum_size.x = 0
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var f = UITheme.ui_font(600, 0)
+	if f != null:
+		label.add_theme_font_override("font", f)
+	label.add_theme_font_size_override("font_size", UITheme.fs(15))
+	var controls = row.get_children().slice(1)
+	var below = null   # (upright: the row of what you press)
+	if _upright() and not controls.any(func(c): return c is CheckBox):
+		below = HBoxContainer.new()
+		below.add_theme_constant_override("separation", 10)
+		words.add_theme_constant_override("separation", 8)
+		words.add_child(below)
+	for c in controls:
+		if c.has_meta("hint"):
+			c.reparent(words, false)
+		elif below != null:
+			c.reparent(below, false)
+		elif c is HFlowContainer:
+			c.alignment = FlowContainer.ALIGNMENT_END
+			c.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			c.size_flags_stretch_ratio = 1.15
+		else:
+			c.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 
 static func _restore_scroll(ref, y):
 	var s = ref.get_ref()
@@ -222,7 +274,8 @@ func _advanced(v, words, changed: int) -> bool:
 
 func _row(v, label):
 	var row = HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
+	row.add_theme_constant_override("separation", 14)
+	row.set_meta("setting_row", true)
 	v.add_child(row)
 	var l = ui._add_label(row, label, 14)
 	l.custom_minimum_size.x = 240
@@ -256,9 +309,11 @@ func _hint(parent, text):
 		var l = ui._add_label(parent, text, 12, UITheme.DIM)
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		l.set_meta("hint", true)
 		return l
 	var r = RichTextLabel.new()
 	r.name = "Hint"
+	r.set_meta("hint", true)
 	r.bbcode_enabled = true
 	r.fit_content = true
 	r.scroll_active = false
@@ -326,10 +381,17 @@ func _graphics_engine(v):
 		UITheme.chip(b, now == c[0])
 	_hint(v, GraphicsEngine.note(now, GraphicsEngine.running()))
 
+# A check box that looks like a switch.
+static func _switch() -> CheckBox:
+	var cb = CheckBox.new()
+	cb.add_theme_icon_override("checked", UITheme.switch_icon(true, true))
+	cb.add_theme_icon_override("unchecked", UITheme.switch_icon(false, true))
+	return cb
+
 func _toggle(v, key, label, hint, inverted = false):
 	var row = _row(v, label)
 	row.set_meta("setting", key)
-	var cb = CheckBox.new()
+	var cb = _switch()
 	cb.button_pressed = bool(val(key)) != inverted
 	cb.toggled.connect(func(on): menus.set_setting(key, on != inverted))
 	row.add_child(cb)
@@ -447,30 +509,14 @@ func _power_dials(v):
 		row.tooltip_text = str(d.get("description", ""))
 		# what the dial moves, in plain words under its name (UI review 2026-12-11: the step names alone, Mortal ...
 		# Myth, said nothing about what changes)
-		var label = row.get_child(0)
-		var lcol = VBoxContainer.new()
-		lcol.add_theme_constant_override("separation", 0)
-		lcol.custom_minimum_size.x = label.custom_minimum_size.x
-		row.remove_child(label)
-		row.add_child(lcol)
-		row.move_child(lcol, 0)
-		lcol.add_child(label)
-		var what = ui._add_label(lcol, str(d.get("description", "")), 11, UITheme.FAINT)
+		var what = ui._add_label(row, str(d.get("description", "")), 12, UITheme.FAINT)
 		what.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		what.custom_minimum_size.x = label.custom_minimum_size.x
+		what.set_meta("hint", true)
 		var flow = HFlowContainer.new()
 		flow.add_theme_constant_override("h_separation", 6)
 		flow.add_theme_constant_override("v_separation", 6)
 		flow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		if _upright():   # 600 wide: name, words and steps one under the other, each the full width (UI pass 40)
-			lcol.custom_minimum_size.x = 0
-			lcol.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			lcol.add_theme_constant_override("separation", 4)
-			label.custom_minimum_size.x = 0
-			what.custom_minimum_size.x = 0
-			lcol.add_child(flow)
-		else:
-			row.add_child(flow)
+		row.add_child(flow)
 		var picked = str(now["steps"].get(d["id"], ""))
 		for stp in PowerDials.steps(d):
 			var b = ui._add_button(flow, str(stp.get("name", stp["id"])), func():
@@ -584,6 +630,8 @@ func _power_tab(v):
 	_hint(v, "How much adventures pay out in fragments, crystals, gemstones and stardust. Make your own in the studio's Rewards tab.")
 	var grid = GridContainer.new()
 	grid.columns = card_columns()
+	if grid.columns == 3 and ui.db.economy.size() % 3 == 1:   # (four cards: two and two, not three and a lonely one)
+		grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 12)
 	grid.add_theme_constant_override("v_separation", 12)
 	v.add_child(grid)
@@ -600,6 +648,7 @@ func _power_tab(v):
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		UITheme.chip(b, id == current)
 		b.custom_minimum_size = Vector2(360, 84)
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.pressed.connect(menus.set_economy.bind(id))
 		grid.add_child(b)
 	if not _advanced(v, "Each power dial by itself, exact numbers, difficulty tiers and power offers.", SettingsModel.advanced_changed(settings(), "power")):
@@ -681,7 +730,7 @@ func _switches(v, everyday: bool):
 			_section(v, "ADVENTURES")   # (UI pass 23: the map and run options get a panel of their own)
 		var row = _row(v, opt[1])
 		row.set_meta("setting", opt[0])
-		var cb = CheckBox.new()
+		var cb = _switch()
 		cb.button_pressed = bool(SettingsModel.value(st, opt[0])) if SettingsModel.DEFAULTS.has(opt[0]) else st.get(opt[0], false)
 		cb.toggled.connect(func(on): menus.set_setting(opt[0], on))
 		row.add_child(cb)
@@ -758,10 +807,10 @@ func _sound(v):
 	_section(v, "VOLUME")
 	_toggle(v, "muted", "Sound on", "", true)
 	_slider(v, "master_volume", "Master volume", "summon")
+	_hint(v, "The master volume turns everything up or down together. You can also mute from the battle screen's sound button.")
 	_slider(v, "sfx_volume", "Effects volume", "summon")
 	_slider(v, "music_volume", "Music volume")
 	_toggle(v, "fight_music", "Music follows the fight", "Drums join the battle music as you get closer to winning, and it drops to a heartbeat when you are nearly beaten. Off plays every track as it is.")
-	_hint(v, "The master volume turns everything up or down together. You can also mute from the battle screen's sound button.")
 	_choices(v, "Sound effects", "sound_style", SettingsModel.CHOICES["sound_style"])
 	_hint(v, "New: recorded-quality sound effects for cards, keywords, regions and champions. Classic: the game's earlier sounds.")
 	_toggle(v, "pet_sounds", "Pet sounds", "Your pet's own little call when you pet it, and its happy, sad, sleepy and trick sounds.")
@@ -824,7 +873,7 @@ func _keyboard(v):
 	_hint(v, "Keyboard shortcuts in battle. Click a key to change it, then press the new key (Escape keeps the old one). A key already in use swaps with this one.")
 	var grid = GridContainer.new()
 	grid.columns = 4 if not _upright() else 2
-	grid.add_theme_constant_override("h_separation", 12)
+	grid.add_theme_constant_override("h_separation", 12 if _upright() else 36)
 	grid.add_theme_constant_override("v_separation", 6)
 	v.add_child(grid)
 	var all = KeyBindings.bindings(settings())
@@ -832,9 +881,9 @@ func _keyboard(v):
 		var name = ui._add_label(grid, a[1], 13)
 		name.custom_minimum_size.x = 300
 		name.autowrap_mode = TextServer.AUTOWRAP_OFF
+		name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		if _upright():
 			name.custom_minimum_size.x = 0
-			name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		var b = Button.new()
 		b.text = "Press a key..." if ui.key_capture == a[0] else KeyBindings.label(all[a[0]])
@@ -859,5 +908,6 @@ func _touch(v):
 
 # In-game updates (src/update/updater.gd): the start-up check and the same box as the main menu's update panel.
 func _updates(v):
+	_section(v, "UPDATES")
 	_toggle(v, "update_check", "Check for updates", "When the game starts and when you open the main menu (at most every ten minutes), ask GitHub whether a newer Realmsworn is out. Nothing is downloaded until you choose Update now, and the game works the same without a connection.")
 	menus.update_box(v, true)

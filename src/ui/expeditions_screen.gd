@@ -20,6 +20,8 @@ const StoryPanel = preload("res://src/ui/story_panel.gd")
 const Dark = preload("res://src/progression/encroaching_dark.gd")
 const Trips = preload("res://src/progression/expeditions.gd")
 const Stronghold = preload("res://src/progression/stronghold.gd")
+const Plate = preload("res://src/ui/plate.gd")
+const Medal = preload("res://src/ui/stop_medal.gd")
 
 const GREEN = Color("#8fd6a0")
 const OUTCOME_LOOK = {"hard": ["A HARD ROAD", Color("#d08a6a")], "good": ["WELL DONE", Color("#8fd6a0")], "great": ["ONE FOR THE SONGS", Color("#ffd98a")]}
@@ -639,27 +641,20 @@ func _keepsakes(page):
 	v.add_child(grid)
 	for p in places:
 		var found = have.get(p, [])
-		var box = _panel(grid, "Keepsakes_" + str(p), 12)
-		var top = HBoxContainer.new()
-		box.add_child(top)
-		var full = Trips.missing(ui.profile, p).is_empty()
-		var h = _word(top, Dark.place_name(p), 15)
-		UITheme.heading(h, 15, UITheme.GOLD_BRIGHT if full else UITheme.TEXT, 1, 700)
-		h.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		_word(top, "%d of 3" % found.size(), 13, UITheme.GOLD if full else UITheme.DIM)
-		var row = HBoxContainer.new()
-		row.add_theme_constant_override("separation", 10)
-		box.add_child(row)
+		var shelf = Shelf.new()
+		shelf.name = "Keepsakes_" + str(p)
+		shelf.setup(Dark.place_name(p), found.size(), ui.dark_ui().daylight(p))
+		grid.add_child(shelf)
 		for k in Trips.data()["keepsakes"][p]:
 			var got = found.has(k["key"])
-			var pic = _keepsake_pic(p, k["key"], 92)
+			var pic = _keepsake_pic(p, k["key"], 96)
 			pic.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			pic.found = got
 			pic.name = "Keepsake_" + str(k["key"])
 			pic.tooltip_text = "%s\n%s" % [k["name"], k["text"]] if got else "Not found yet"
 			if got:
 				pic.pressed.connect(look_at.bind(p, k["key"]))
-			row.add_child(pic)
+			shelf.row.add_child(pic)
 
 func look_at(place, key):
 	var k = Trips.keepsake(place, key)
@@ -831,7 +826,56 @@ class OddsBar extends Control:
 			var align = [HORIZONTAL_ALIGNMENT_LEFT, HORIZONTAL_ALIGNMENT_CENTER, HORIZONTAL_ALIGNMENT_RIGHT][i]
 			draw_string(Kit.font(600), Vector2(third * i, 18 + fs), "%s %d%%" % [names[k], int(odds.get(k, 0))], align, third, fs, OUTCOME_LOOK[k][1].lightened(0.15))
 
-# One of a place's three keepsakes, from its strip of pictures; not found yet: only its shape in the dark.
+# A place and what was found there: its painting, dim until all three are home, its name over the three medals.
+class Shelf extends PanelContainer:
+	const HIGH = 176.0
+	const RIM = Color(0.75, 0.8, 0.95, 0.30)
+	const CORNER = Color(0.92, 0.86, 0.68, 0.75)
+	var title = ""
+	var found = 0
+	var art_file = ""
+	var row = HBoxContainer.new()
+	func setup(t, n, file):
+		title = t
+		found = n
+		art_file = file
+		var pad = StyleBoxEmpty.new()
+		pad.set_content_margin_all(12)
+		pad.content_margin_top = 58
+		add_theme_stylebox_override("panel", pad)
+		size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		custom_minimum_size.y = HIGH
+		row.add_theme_constant_override("separation", 6)
+		add_child(row)
+		resized.connect(queue_redraw)
+	func _draw():
+		var full = found >= 3
+		var shape = Plate.ring(size, ArtTile.CUT, 0.0)
+		var tex = CardWidget.texture_for(self, art_file, size.x) if art_file != "" else null
+		if tex != null:
+			var ts = tex.get_size()
+			var k = max(size.x / ts.x, size.y / ts.y)
+			ArtTile.paint(self, shape, tex, Vector2((ts.x - size.x / k) * 0.5, (ts.y - size.y / k) * 0.3), k, Color.WHITE if full else Color(0.60, 0.62, 0.74) if found > 0 else Color(0.36, 0.38, 0.50))
+		else:
+			draw_colored_polygon(shape, Color("#0c1230"))
+		ArtTile.shade(self, size, 0.0, Color(ArtTile.DARK, 0.88), ArtTile.CUT)
+		var font = UITheme.display(700, 1)
+		if font == null:
+			font = ThemeDB.fallback_font
+		var small = UITheme.fs(13)
+		var tail = "%d OF 3" % found
+		var wide = Kit.font(700, 1).get_string_size(tail, HORIZONTAL_ALIGNMENT_LEFT, -1, small).x
+		var fs = UITheme.fs(18)
+		while fs > 12 and font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > size.x - wide - 46:
+			fs -= 1
+		var gold = UITheme.GOLD_BRIGHT if full else UITheme.TEXT
+		draw_string_outline(font, Vector2(16, 35), title, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 6, Color(0, 0, 0, 0.75))
+		draw_string(font, Vector2(16, 35), title, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, gold)
+		draw_string_outline(Kit.font(700, 1), Vector2(size.x - wide - 16, 34), tail, HORIZONTAL_ALIGNMENT_LEFT, -1, small, 5, Color(0, 0, 0, 0.75))
+		draw_string(Kit.font(700, 1), Vector2(size.x - wide - 16, 34), tail, HORIZONTAL_ALIGNMENT_LEFT, -1, small, UITheme.GOLD if found > 0 else UITheme.DIM)
+		ArtTile.metal(self, Plate.ring(size, ArtTile.CUT, 0.75), false, Color(UITheme.GOLD, 0.7) if full else RIM, UITheme.GOLD_BRIGHT if full else CORNER)
+
+# One of a place's three keepsakes, from its strip of pictures, as a medal; not found yet: an empty one with a mark.
 class Keepsake extends Button:
 	var art_file = ""
 	var at = 0
@@ -842,17 +886,27 @@ class Keepsake extends Button:
 		mouse_entered.connect(queue_redraw)
 		mouse_exited.connect(queue_redraw)
 	func _draw():
-		var r = Rect2(Vector2.ZERO, size)
-		draw_rect(r, Color("#040a1c"))
-		var tex = CardWidget.texture_for(self, art_file, 700)
-		var side = min(size.x, size.y)
+		var r = min(size.x, size.y) / 2.0 - 3.0
+		var c = size / 2.0
+		var lit = found and is_hovered()
+		var band = max(4.0, r * 0.11)
+		Medal.draw(self, c, r, band, (UITheme.GOLD_BRIGHT if lit else UITheme.GOLD) if found else Color("#5c6788"), Color("#0b1230"))
+		var tex = CardWidget.texture_for(self, art_file, 700) if found else null
 		if tex != null:
 			var cell = Vector2(tex.get_width() / 3.0, tex.get_height())
-			draw_texture_rect_region(tex, Rect2((size - Vector2(side, side)) / 2.0, Vector2(side, side)), Rect2(Vector2(cell.x * at, 0), cell),
-				(Color(1.12, 1.12, 1.12) if is_hovered() else Color.WHITE) if found else Color(0.10, 0.12, 0.2))
-		if not found:
-			draw_string(Kit.font(700), Vector2(0, size.y / 2.0 + 10), "?", HORIZONTAL_ALIGNMENT_CENTER, size.x, UITheme.fs(24), Color(1, 1, 1, 0.35))
-		draw_rect(r.grow(-0.5), Color(UITheme.GOLD, 0.8 if is_hovered() and found else 0.4) if found else Color(1, 1, 1, 0.12), false, 1.0)
+			var inside = r - band - 1.6
+			var pts = PackedVector2Array(Medal.round_pts(Vector2.ZERO, 1.0, 40))
+			var uvs = PackedVector2Array()
+			for i in range(pts.size()):   # the corners of the picture are only its ground
+				uvs.append((Vector2(cell.x * at, 0) + cell * (pts[i] * 0.47 + Vector2(0.5, 0.5))) / tex.get_size())
+				pts[i] = c + pts[i] * inside
+			draw_colored_polygon(pts, Color(1.12, 1.12, 1.12) if lit else Color.WHITE, uvs, tex)
+		elif not found:
+			var fs = int(r * 0.9)
+			var font = UITheme.display(700, 0)
+			if font == null:
+				font = ThemeDB.fallback_font
+			draw_string(font, Vector2(0, c.y + fs * 0.36), "?", HORIZONTAL_ALIGNMENT_CENTER, size.x, fs, Color(0.62, 0.68, 0.86, 0.6))
 
 # Keeps the times on the page true, and draws the page again when someone comes back while it is open.
 class Clock extends Node:

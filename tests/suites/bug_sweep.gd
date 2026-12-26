@@ -68,8 +68,8 @@ func test_packs_screen_load_order_stays_in_a_box():
 	var found = false
 	for b in boxes:
 		for c in b.get_children():
-			if c is Label and c.text.begins_with("Base Content"):
-				found = b.custom_minimum_size.y <= 150 and c.custom_minimum_size.x > 0
+			if c is Label and c.text.contains("Base Content\n"):
+				found = b.custom_minimum_size.y <= 210 and c.custom_minimum_size.x > 0
 	check(found, "the load order label is in a bounded scroll box with a fixed width")
 	completed = true
 

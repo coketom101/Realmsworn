@@ -11,6 +11,7 @@ const MenuFx = preload("res://src/ui/menu_fx.gd")
 const StatIcon = preload("res://src/ui/stat_icon.gd")
 const StoryPanel = preload("res://src/ui/story_panel.gd")
 const TripsScreen = preload("res://src/ui/expeditions_screen.gd")
+const RowParts = preload("res://src/ui/row_parts.gd")
 const Trips = preload("res://src/progression/expeditions.gd")
 const Stronghold = preload("res://src/progression/stronghold.gd")
 
@@ -174,9 +175,7 @@ func _level_row(v, l, n, at) -> Control:
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
 	p.add_child(row)
-	var mark = _word(row, "✓" if built else str(n), 17, WARM if built or next else UITheme.DIM)
-	mark.custom_minimum_size.x = 20
-	mark.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	row.add_child(RowParts.mark(n, built, 34.0, WARM if built or next else Color("#5c6788")))
 	var col = VBoxContainer.new()
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	col.add_theme_constant_override("separation", 1)

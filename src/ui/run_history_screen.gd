@@ -10,6 +10,8 @@ const StoryPage = preload("res://src/ui/story_page.gd")
 const ShareWin = preload("res://src/ui/share_win.gd")
 const VictoryPicture = preload("res://src/ui/victory_picture.gd")
 const RunCodePanel = preload("res://src/ui/run_code_panel.gd")
+const HistoryScreen = preload("res://src/ui/history_screen.gd")
+const RowParts = preload("res://src/ui/row_parts.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 
 const RESULTS = [["", "All runs"], ["won", "Won"], ["lost", "Lost"], ["abandoned", "Abandoned"]]
@@ -129,7 +131,7 @@ func _row(list, r):
 	var s = str(r.get("status", ""))
 	var edge = UITheme.GOOD if s == "won" else (UITheme.BAD if s == "lost" else UITheme.LINE_BRIGHT)
 	var panel = PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", UITheme.box(Color(0.03, 0.05, 0.14, 0.95), Color(edge, 0.55), 1, 8))
+	panel.add_theme_stylebox_override("panel", HistoryScreen.row_plate(edge))
 	list.add_child(panel)
 	# the adventure's picture fades in behind the right of the row (UI pass 31: forty rows of the same dark box)
 	var art_file = ArtFolder.find("adventures", str(r.get("adventure", "")))
@@ -146,9 +148,11 @@ func _row(list, r):
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
 	v.add_child(row)
-	row.add_child(_champ_art(str(r.get("champion_card", ""))))
+	var cards = [str(r.get("champion_card", ""))]
 	if _partner(r) != "":   # two champions went together
-		row.add_child(_champ_art(str(ui.db.champions[_partner(r)]["card"])))
+		cards.append(str(ui.db.champions[_partner(r)]["card"]))
+	row.add_child(RowParts.faces(cards.map(func(c): return str(ui.db.art_file(c)) if ui.db.cards.has(c) else ""), false,
+		Vector2((84.0 if UITheme.upright and UITheme.phone_pages else 116.0) * (1.0 if cards.size() == 1 else 1.7), 68.0)))
 	var col = VBoxContainer.new()
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	col.add_theme_constant_override("separation", 2)
@@ -288,25 +292,6 @@ func _piece(flow, id, name, kind):
 	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
-func _champ_art(card_id):
-	var box = Control.new()
-	box.custom_minimum_size = Vector2(64, 64)
-	box.clip_contents = true
-	if not ui.db.cards.has(card_id):
-		var c = ColorRect.new()
-		c.color = Color(0.08, 0.08, 0.14)
-		c.set_anchors_preset(Control.PRESET_FULL_RECT)
-		box.add_child(c)
-		return box
-	var art = ui.CardWidget.new()
-	var info = ui._card_info(card_id)
-	info["art_only"] = true
-	art.setup(info)
-	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	art.set_anchors_preset(Control.PRESET_FULL_RECT)
-	box.add_child(art)
-	return box
-
 # ---------- actions ----------
 func refresh():
 	ui.menus.show_battles()
@@ -332,7 +317,7 @@ func clear():
 # when its recap is open), fading in from the row's own colour on the left.
 class RowArt extends Control:
 	const CardWidget = preload("res://src/ui/card_widget.gd")
-	const BAND = 64.0    # the height of a closed row's inside
+	const BAND = 68.0    # the height of a closed row's inside
 	const SHARE = 0.55   # how much of the row's width it covers
 	var art_file = ""
 	var _tex = null      # held here, so the shared picture cache can't drop it while the row draws it
@@ -345,14 +330,12 @@ class RowArt extends Control:
 		var w = size.x * SHARE
 		var r = Rect2(Vector2(size.x - w, 0), Vector2(w, min(size.y, BAND)))
 		var ts = _tex.get_size()
-		var h = ts.x * r.size.y / max(1.0, r.size.x)
-		var src = Rect2(Vector2(0, (ts.y - min(h, ts.y)) * 0.45), Vector2(ts.x, min(h, ts.y)))
-		draw_texture_rect_region(_tex, r, src, Color(1, 1, 1, 0.34))
-		var bg = Color(0.03, 0.05, 0.14, 1.0)
-		var clear = Color(bg, 0.0)
-		var fade = Rect2(r.position, Vector2(r.size.x * 0.7, r.size.y))
-		draw_polygon(PackedVector2Array([fade.position, Vector2(fade.end.x, fade.position.y), fade.end, Vector2(fade.position.x, fade.end.y)]),
-			PackedColorArray([bg, clear, clear, bg]))
+		var h = min(1.0, ts.x * r.size.y / max(1.0, r.size.x) / ts.y)
+		var v0 = (1.0 - h) * 0.45
+		var clear = Color(1, 1, 1, 0.0)
+		var lit = Color(1, 1, 1, 0.42)
+		draw_polygon(PackedVector2Array([r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)]),
+			PackedColorArray([clear, lit, lit, clear]), PackedVector2Array([Vector2(0, v0), Vector2(1, v0), Vector2(1, v0 + h), Vector2(0, v0 + h)]), _tex)
 
 # The second champion of a pair's run ("" on every other, and when its pack is gone).
 func _partner(r) -> String:

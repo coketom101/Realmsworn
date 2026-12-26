@@ -75,10 +75,10 @@ func show():
 	# In its own short scroll box with a fixed width: with about 30 packs the wrapped list grew taller than the
 	# screen and the layout never settled (an endless resize loop that crashed the game).
 	var order_scroll = ScrollContainer.new()
-	order_scroll.custom_minimum_size = Vector2(300, min(150, 20 * (1 + loaded.size() / 2)))
+	order_scroll.custom_minimum_size = Vector2(300, min(210, 20 * (1 + loaded.size())))
 	order_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	sv.add_child(order_scroll)
-	var order_label = ui._add_label(order_scroll, "  ->  ".join(PackedStringArray(loaded)), 12)
+	var order_label = ui._add_label(order_scroll, "\n".join(PackedStringArray(range(loaded.size()).map(func(i): return "%d.  %s" % [i + 1, loaded[i]]))), 13)
 	order_label.custom_minimum_size.x = 280
 	ui._add_label(sv, "Dependencies always load first. When two packs change the same thing, the later one wins.", 11, UITheme.DIM).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	sv.add_child(HSeparator.new())

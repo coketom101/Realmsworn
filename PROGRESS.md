@@ -6491,3 +6491,12 @@ Thomas said yes to bosses you can play, with "op powers and star sets", in a sec
 - None of the other twists join in (Portents, Ultimates of your own, Chains, plans, last stand, comeback goals, power dials): a lair always plays by the same rules, whatever the settings.
 - Balance: about 800 bot runs (docs/balance/lair_bosses_2026-12-25.md). `tools/adventure_bot.gd -- plan=lairs` plays them through the real pages.
 - Files: src/adventure/lairs.gd, lair_run.gd, src/ui/lair_ui.gd, scheme_ui.gd; designs tools/lair_designs/*.txt written by tools/lair_bosses.py. Tests tests/suites/lair_bosses.gd, tests/test_lair_bosses.py; screenshot scenarios lair_* (src/dev/lair_scenarios.gd, `@<boss>` picks one).
+
+## A better version of the design, part 4: the battle table, small buttons, libraries and modes (2026-12-26)
+- Battle table (src/ui/battle_table.gd): an arena with cut corners, a metal rim with brackets and small diamonds, card places cut like the plates, and a ring with an eight-point star carved in the floor round the crest of the land you fight in. All of it is a few saved meshes a table size (`_kept`), built once and sent as they are on every redraw; a giant's battle leaves them out.
+- Hero panels and speech bubbles have the same cut corners; "Passed" stands on the painting where the panel is high enough, so it never pushes the name; bubbles keep off the opening hand's heading and SWAP buttons.
+- Small buttons: filters, tabs in pages, chips and Back are plates (UITheme.chip, back), and the round boxes of about 40 small panels, notices and tags are cut at the corners (StyleBoxFlat.corner_detail = 1).
+- Picture tiles (src/ui/art_tile.gd: adventures, Journey legs, Surprise me): the painting itself is cut to the plate's shape, with a rim that is brightest at its corners. `crown` makes one the head of a bigger plate.
+- Game modes: the painting is the head of the tile, edge to edge, with the name and stars on it, three tiles a row on PC. A press on the painting is a press on Choose champion.
+- Phones: library cards grow until the row is full; power and relic rewards on a sideways phone are wide plates beside each other, with letters to read (they were 9 px).
+- No new art, sound or voice. Tests tests/suites/design_battle.gd.

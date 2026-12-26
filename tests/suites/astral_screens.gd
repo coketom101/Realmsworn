@@ -137,7 +137,7 @@ func test_modes_show_painted_pictures():
 		var panel = ui.screen_root.find_child("Mode_" + id.replace(":", "_"), true, false)
 		if panel != null:
 			var art = panel.find_child("ModeArt", true, false)
-			if art != null and str(art.info.get("art_file", "")) == MenuScreens.mode_picture(m):
+			if art != null and art.art_file == MenuScreens.mode_picture(m):
 				shown += 1
 	check(shown == ui.modes.order().size(), "every mode row shows its picture: %d" % shown)
 	check(MenuScreens.mode_picture({"kind": "random", "art": "frostmere"}).ends_with("backgrounds/frostmere.jpg"), "a mode can name its own picture")

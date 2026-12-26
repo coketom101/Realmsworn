@@ -470,6 +470,7 @@ class Tile extends Button:
 				sb.border_color = rim
 				sb.set_border_width_all(2 if on else 1)
 				sb.set_corner_radius_all(6)
+				sb.corner_detail = 1
 				sb.anti_aliasing = true
 				draw_style_box(sb, box)
 				if _tex == null and icon_path != "":

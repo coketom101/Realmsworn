@@ -175,5 +175,6 @@ static func _box(color, border_color, width):
 	box.border_color = border_color
 	box.set_border_width_all(width)
 	box.set_corner_radius_all(8)
+	box.corner_detail = 1
 	box.set_content_margin_all(7)
 	return box

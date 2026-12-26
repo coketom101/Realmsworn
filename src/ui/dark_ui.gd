@@ -597,6 +597,7 @@ class PlaceRow extends Button:
 		rim.draw_center = false
 		rim.set_border_width_all(1)
 		rim.set_corner_radius_all(8)
+		rim.corner_detail = 1
 		rim.border_color = Color(tone, 1.0 if is_hovered() else 0.55)
 		draw_style_box(rim, r)
 

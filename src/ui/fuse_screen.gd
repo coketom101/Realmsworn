@@ -277,6 +277,7 @@ class EmptySlot extends Control:
 		box.border_color = Color(Host.UITheme.GOLD, 0.35)
 		box.set_border_width_all(1)
 		box.set_corner_radius_all(9)
+		box.corner_detail = 1
 		draw_style_box(box, Rect2(Vector2.ZERO, size))
 
 # ---------- taps ----------

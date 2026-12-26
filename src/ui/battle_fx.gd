@@ -2026,6 +2026,7 @@ static func _caption(card, text, side):
 	box.border_color = Color(1.0, 0.5, 0.42) if side == 1 else Color(1.0, 0.84, 0.4)
 	box.set_border_width_all(1)
 	box.set_corner_radius_all(6)
+	box.corner_detail = 1
 	box.content_margin_left = 10
 	box.content_margin_right = 10
 	box.content_margin_top = 2

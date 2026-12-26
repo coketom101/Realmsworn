@@ -229,6 +229,7 @@ func _side_banner(v, s):
 	sb.border_color = Color(tone, 0.7)
 	sb.set_border_width_all(1)
 	sb.set_corner_radius_all(6)
+	sb.corner_detail = 1
 	rim.add_theme_stylebox_override("panel", sb)
 	art.add_child(rim)
 	var t = ui._add_label(art, "SIDE %d" % (s + 1), 15)

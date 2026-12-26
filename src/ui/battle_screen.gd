@@ -137,6 +137,12 @@ func _hero(box, side, height, wide = Main.LEFT_W) -> Control:
 	_guard(h, side, wide)
 	if side == ui.FOE:
 		_grudge_title(h, wide)
+	var passed = plate.find_child("Passed%d" % side, true, false)
+	if passed != null and height >= HeroPanel.LOW:   # a tall panel has room for it on the painting, and the whole name on the plate
+		passed.get_parent().remove_child(passed)
+		h.add_child(passed)
+		var titled = side == ui.FOE and (not _grudge().is_empty() or not _echo().is_empty())
+		passed.position = Vector2(6, GUARD_Y + 1.0 + (GuardUI.BAR_H + 3.0 if pl.has("guard") else 0.0) + (21.0 if titled else 0.0))
 	SmallLandsUI.badges(ui, h, side)
 	ui.hero_widgets[side] = h
 	return h
@@ -1616,6 +1622,7 @@ func _refresh():
 	# the framed table under it all (PoC layout): shelves, the slate field in its frame, the gold centre bar
 	var bt = Main.BattleTable.new().setup(ui.table_parts, Main.UITheme.phone_battle, plate_acting(ui.ME))
 	bt.slot = ui.BOARD_CARD
+	bt.land = Main.BattleFx.Weather.land_named(ui.battle_land())
 	ui.screen_root.add_child(bt)
 	ui.screen_root.move_child(bt, 0)
 	_build_ground()

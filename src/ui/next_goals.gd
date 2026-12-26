@@ -109,6 +109,7 @@ static func draw(ui, parent: Control, go: Dictionary, champ: String, width: floa
 	sb.border_color = UITheme.HAIR
 	sb.set_border_width_all(1)
 	sb.set_corner_radius_all(14)
+	sb.corner_detail = 1
 	sb.set_content_margin_all(14 if not phone else 10)
 	panel.add_theme_stylebox_override("panel", sb)
 	panel.custom_minimum_size.x = width

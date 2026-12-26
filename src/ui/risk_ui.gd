@@ -195,6 +195,7 @@ func _terms(parent, word, colour, lines, width):
 	look.border_color = Color(colour, 0.35)
 	look.border_width_left = 3
 	look.set_corner_radius_all(6)
+	look.corner_detail = 1
 	look.set_content_margin_all(10)
 	box.add_theme_stylebox_override("panel", look)
 	box.custom_minimum_size.x = width

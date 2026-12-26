@@ -114,6 +114,7 @@ func _empty_place(size: Vector2) -> Panel:
 	sb.border_color = Color(GOLD, 0.25)
 	sb.set_border_width_all(1)
 	sb.set_corner_radius_all(9)
+	sb.corner_detail = 1
 	slot.add_theme_stylebox_override("panel", sb)
 	slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return slot

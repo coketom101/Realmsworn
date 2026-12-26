@@ -773,6 +773,7 @@ class OutCard extends Button:
 	func _draw():
 		var box = StyleBoxFlat.new()
 		box.set_corner_radius_all(10)
+		box.corner_detail = 1
 		box.bg_color = Color(0.03, 0.04, 0.10, 0.6)
 		draw_style_box(box, Rect2(Vector2.ZERO, size))
 		var font = Kit.font(600, 1)
@@ -802,6 +803,7 @@ class OutCard extends Button:
 		var s = StyleBoxFlat.new()
 		s.draw_center = false
 		s.set_corner_radius_all(10)
+		s.corner_detail = 1
 		s.set_border_width_all(w)
 		s.border_color = c
 		draw_style_box(s, Rect2(Vector2.ZERO, size))

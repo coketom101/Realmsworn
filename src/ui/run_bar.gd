@@ -185,6 +185,7 @@ class NexusBar extends Control:
 		back.border_color = UITheme.HAIR_BRIGHT
 		back.set_border_width_all(1)
 		back.set_corner_radius_all(6)
+		back.corner_detail = 1
 		draw_style_box(back, Rect2(Vector2.ZERO, size))
 		var room = size - Vector2(4, 4)
 		var low = min(shown, float(now))

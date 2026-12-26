@@ -132,6 +132,7 @@ func _group_sections(v):
 			sb.border_color = Color(UITheme.GOLD, 0.16)
 			sb.set_border_width_all(1)
 			sb.set_corner_radius_all(8)
+			sb.corner_detail = 1
 			sb.set_content_margin_all(_panel_pad())
 			sb.content_margin_top = _panel_pad() - 4.0
 			panel.add_theme_stylebox_override("panel", sb)

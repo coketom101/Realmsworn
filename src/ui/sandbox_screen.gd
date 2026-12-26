@@ -419,6 +419,7 @@ class ZoneSlot extends Button:
 		box.border_color = Color("#f0d58a", 0.45) if lit else Color(0.75, 0.8, 0.95, 0.22)
 		box.set_border_width_all(1)
 		box.set_corner_radius_all(6)
+		box.corner_detail = 1
 		draw_style_box(box, Rect2(Vector2.ZERO, size).grow(-1))
 		if plus:
 			var c = size / 2.0

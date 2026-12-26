@@ -338,6 +338,9 @@ func _place(overlay, bubble: Dictionary, side: int, now, others: Array):
 				return [0.0, y] if side == ui.FOE and y > 0.0 else [y, h]
 		b.avoid.append_array([ui.monster_widget, ui.mission_widget, ui.plan_widget, ui.pass_ring_widget, ui.prompt_label])
 		b.avoid.append_array(ui.ult_widgets + ui.mana_widgets + ui.token_widgets)
+		if ui.game.phase == "mulligan" and ui.table_parts.has("line"):   # the opening hand's title, its cards' buttons and the line under them
+			for n in ["MulliganHeading", "MulliganFirst", "Swap*"]:
+				b.avoid.append_array(ui.table_parts["line"].get_parent().find_children(n, "Control", true, false))
 		if ui.giant_widgets.has("row"):   # the row itself is as big as the screen
 			b.avoid.append_array(ui.giant_widgets["row"].plates)
 		var bar = ui.battle_bar

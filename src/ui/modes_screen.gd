@@ -12,12 +12,14 @@ var host:
 func _init(screens):
 	ui = screens.ui
 
-const MODE_ART_H = 170.0
-const MODE_TILE_W = 430.0   # the narrowest a grid tile gets before the grid drops a column
+const ArtTile = preload("res://src/ui/art_tile.gd")
+const MODE_ART_H = 190.0
+const MODE_TILE_W = 360.0   # the narrowest a grid tile gets before the grid drops a column
+const MODE_TILE_W_PHONE = 430.0   # (its letters are bigger)
 
 # How many mode tiles a row holds on a page `w` wide (two or three).
 static func mode_columns(w) -> int:
-	return clamp(int(floor((w + 14.0) / (MODE_TILE_W + 14.0))), 2, 3)
+	return clamp(int(floor((w + 14.0) / ((MODE_TILE_W if not Host.UITheme.phone_pages else MODE_TILE_W_PHONE) + 14.0))), 2, 3)
 
 func show_modes():
 	host.ui.screen = "modes"
@@ -48,32 +50,34 @@ func show_modes():
 		var why = host.ui.modes.why_locked(id, now)
 		var panel = PanelContainer.new()
 		panel.name = "Mode_" + id.replace(":", "_")
-		panel.add_theme_stylebox_override("panel", Host.UITheme.glass())
+		panel.add_theme_stylebox_override("panel", _mode_plate())
 		panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		list.add_child(panel)
 		var row = VBoxContainer.new()
-		row.add_theme_constant_override("separation", 8 if up else 10)
+		row.add_theme_constant_override("separation", 0)
 		panel.add_child(row)
-		var art = host.ui.CardWidget.new()
+		# the painting is the head of the plate, edge to edge, with the name over its foot; a press on it is a press
+		# on Choose champion
+		var art = ArtTile.new()
 		art.name = "ModeArt"
-		art.custom_minimum_size = Vector2(0, 150) if up else Vector2(0, MODE_ART_H if not Host.UITheme.phone_pages else 112.0)
-		art.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-		art.setup({"art_only": true, "id": id, "kind": Host.MODE_ART.get(m.get("kind", ""), "unit"), "art_file": host.mode_picture(m)})
-		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		art.dim = why != ""
-		row.add_child(art)
+		art.crown = true
+		art.title_size = 24
+		art.stars = int(m.get("difficulty", 2))
+		art.star_total = 5
+		art.locked_reason = why
+		art.custom_minimum_size = Vector2(0, 190.0 if up else (MODE_ART_H if not Host.UITheme.phone_pages else 150.0))
+		row.add_child(art.setup(m["name"].to_upper(), [], host.mode_picture(m)))
+		art.set_meta("no_key_focus", true)   # the button below is the keyboard's way in
+		if why == "":
+			art.pressed.connect(show_adventure_champions.bind("", id))
+		var words = MarginContainer.new()
+		words.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		for side in [["left", 14], ["right", 14], ["top", 4], ["bottom", 12]]:
+			words.add_theme_constant_override("margin_" + side[0], side[1])
+		row.add_child(words)
 		var col = VBoxContainer.new()
-		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		col.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		col.add_theme_constant_override("separation", 5)
-		row.add_child(col)
-		var title = Host.UITheme.heading(host.ui._add_label(col, m["name"].to_upper(), 24), 24 if not up else 20, Host.UITheme.GOLD, 4 if not up else 2, 700)
-		title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		title.custom_minimum_size.x = 1.0
-		var meta = HFlowContainer.new()
-		meta.add_theme_constant_override("separation", 14)
-		col.add_child(meta)
-		meta.add_child(Host.StarRow.make(int(m.get("difficulty", 2)), 5))
+		words.add_child(col)
 		var key = host.ui.modes.period_key(id, now)
 		var tag = "New map every run"
 		match m.get("seed", ""):
@@ -83,7 +87,7 @@ func show_modes():
 				tag = "This week's %s, new in %s" % ["Nightmare" if m.get("kind", "") == "nightmare_week" else "map", host._duration(host.ui.modes.seconds_left(id, now))]
 			"month":
 				tag = "This month's %s, new in %s" % ["ladder" if m.get("kind", "") == "ladder" else "trial", host._duration(host.ui.modes.seconds_left(id, now))]
-		host.ui._add_label(meta, tag, 13, Host.UITheme.DIM)
+		host.ui._add_label(col, tag, 13, Host.UITheme.GOLD_DIM)
 		host.ui._add_label(col, m.get("description", ""), 14)
 		# World adventures: the chapters in order, the checkpoints and the reward for finishing.
 		if m.get("kind", "") == "world":
@@ -151,6 +155,13 @@ func show_modes():
 			Host.UITheme.heading(host.ui._add_label(col, "LOCKED  -  " + why, 13), 13, Host.UITheme.FAINT, 2, 700)
 	host.ui.render_count += 1
 	host.ui.feature_look("heists")   # the first time they are on the list (src/ui/feature_cards.gd)
+
+# The plate of a mode: one colour, the one its painting melts into, and only as thick at the edge as its rim.
+func _mode_plate() -> StyleBox:
+	var s = Host.UITheme.glass(false, 12)
+	s.top = ArtTile.PLATE
+	s.foot = ArtTile.PLATE
+	return s.margins(1.0, 1.0)
 
 # A run in progress blocks a new one: say so above the modes with a way back into it, before a champion is picked.
 func _run_notice(page):

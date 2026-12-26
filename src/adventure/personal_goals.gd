@@ -31,8 +31,9 @@ const CALM_ROUNDS = 1            # and their elites and bosses last this many ro
 const MIN_FIGHTS = 3        # battles on the shortest walk: shorter maps set no goals
 const NO_MODES = ["heist", "hunt", "ladder", "boss_rush", "endless"]
 # While you play with a gift, the enemies of Nightmares below Power Fantasy have this much more Nexus (percent, by
-# answer_row): on the hardest ones it won up to 13 more runs in 100 (docs/balance/personal_goals_2026-12-25.md).
-static var ANSWER = {"boosted": {}, "balanced": {"nightmare": 20, "nightmare_top": 50}}
+# answer_row): on the hardest ones it won up to 13 more runs in 100 (docs/balance/personal_goals_2026-12-25.md); 50 was
+# too much once Risk it was on the same roads (docs/balance/release_3.3_2026-12-26.md).
+static var ANSWER = {"boosted": {}, "balanced": {"nightmare": 20, "nightmare_top": 25}}
 const FIRST = {"fragments": 10, "stardust": 30}   # what a champion's goal pays the first time it is ever reached
 const FIGHTS = ["encounter", "elite", "boss"]
 

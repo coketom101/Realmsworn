@@ -463,7 +463,12 @@ var renders = 0
 var settled = -1
 var screen_before = ""
 
+# `godot --headless --fixed-fps 60` checks a page in a fraction of the time (nothing is drawn, so no shots=).
+var quick = DisplayServer.get_name() == "headless"
+
 func _process(_d):
+	if quick and root.size != view:   # a window nobody shows forgets its size
+		root.size = view
 	frames += 1
 	if frames < wait:
 		return false
@@ -482,7 +487,7 @@ func _process(_d):
 		else:
 			ui.screenshot_setup(list[at])
 		job = -2
-		wait = frames + (24 if look else 6)   # a look waits for the page to settle
+		wait = frames + (60 if quick else 24 if look else 6)   # a look waits for the page to settle, short frames for its slide in
 		return false
 	if job == -2:
 		if shots != "":

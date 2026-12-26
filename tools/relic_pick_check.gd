@@ -136,7 +136,7 @@ func _plan():
 		check(choices.size() >= 40, "the picker lists the owned relics (%d)" % choices.size())
 		memo["target"] = choices[min(35, choices.size() - 1)])
 	# scroll down until the target card is built and wholly on the screen
-	for i in range(40):
+	for i in range(70):   # (one card a row on an upright phone)
 		_then(func():
 			if _on_screen(_target_node()):
 				return
@@ -145,15 +145,15 @@ func _plan():
 	_then(func():
 		var t = _target_node()
 		check(_on_screen(t), "the far-down relic card is on the screen")
-		memo["pos"] = t.get_global_rect().position if t != null else Vector2.ZERO
+		memo["pos"] = t.get_global_rect().get_center() if t != null else Vector2.ZERO
 		memo["loadout"] = ui.progression.loadout(CHAMP)
-		if not touch:   # sweep the mouse over every card on the screen: nothing may change
+		if not touch:   # sweep the mouse over every card on the screen: nothing may change (the one under it swells a little)
 			for c in ui.find_children("RelicChoice_*", "Button", true, false):
 				if _on_screen(c):
 					_event_at(c.get_global_rect().get_center(), false, true), 2)
 	_then(func():
 		var t = _target_node()
-		check(t != null and t.get_global_rect().position == memo["pos"], "the cards did not move while the mouse went over them")
+		check(t != null and t.get_global_rect().get_center().distance_to(memo["pos"]) < 1.0, "the cards did not move while the mouse went over them")
 		check(ui.progression.loadout(CHAMP) == memo["loadout"], "looking equips nothing"), 6)
 	_tap(func(): return _target_node(), "the relic card")
 	_then(func():
@@ -165,7 +165,7 @@ func _plan():
 	_then(func(): ui.menus.detail_scroll.ensure_control_visible(_named("RelicSlot0")), 4)
 	_tap(func(): return _named("ChooseRelic0"), "slot 1's Choose relic")
 	_then(func(): check(ui.menus.relic_pick_slot == 0 and _named("RelicPicker") != null, "slot 1's picker opened"), 4)
-	for i in range(40):
+	for i in range(70):   # (one card a row on an upright phone)
 		_then(func():
 			if _on_screen(_target_node()):
 				return

@@ -1,5 +1,5 @@
 # Roadmap
-Updated 2026-12-25 for version 3.2. Legend: [x] built and tested, [~] built with known limits, [ ] not started.
+Updated 2026-12-26 for version 3.3. Legend: [x] built and tested, [~] built with known limits, [ ] not started.
 Release history: docs/releases/. What each piece of work did: PROGRESS.md. Open problems: KNOWN_ISSUES.md.
 
 ## Phases of the project brief

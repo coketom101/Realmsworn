@@ -17,6 +17,6 @@ of numbers is below. A person plans schemes, bluffs and corrupts better than the
   Ash Tyrant, the Star-Reader, the Hollow King: 60 health instead of 50). No boss was made weaker.
 - The heroes grow by fight (stars 0 to 6, Nexus 30 to 80, strength 85 to 110 percent) and by siege (one star, 4 Nexus, 4 percent
   each). Everything is LairRun.TUNE.
-- After the last sims the first scheme moved from Round 1 to Round 2, because nothing was on the table to work on before. Not
-  measured again.
+- After the last sims the first scheme moved from Round 1 to Round 2, because nothing was on the table to work on before.
+  Measured again on 26 December (420 runs at siege I): 28% with one star, 63% with six.
 - Few runs per boss and set (4 to 8), so the numbers of single bosses are rough; the averages per siege are not.

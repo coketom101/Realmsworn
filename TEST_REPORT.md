@@ -1,6 +1,6 @@
 # Test report
 
-## How the game is tested (3.2, 2026-12-25)
+## How the game is tested (3.3, 2026-12-26)
 Every pull request and every change to main runs on GitHub Actions (.github/workflows/tests.yml); a red PR is never
 merged. Release notes (docs/releases/) say what was checked by hand or with the real-UI tools for each release.
 - Godot suite: `godot --headless --path . -s tests/run_tests.gd`, in four parts side by side (`TEST_SHARD=<i>/4`).

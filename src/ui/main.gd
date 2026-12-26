@@ -145,7 +145,7 @@ const LEFT_W = 160
 const RIGHT_W = 220
 const TOOLS_W = 300
 var PROFILE = "default"      # "sandbox" while the sandbox profile is in use
-const VERSION = "3.2"
+const VERSION = "3.3"
 var step_delay = 0.4
 var ME = 0     # the side this screen shows at the bottom (swaps in hotseat sandbox battles)
 var FOE = 1
@@ -3456,6 +3456,7 @@ func zoom_page() -> String:
 func _clear_screen():
 	if screen != "combat":
 		leave_battle_db()
+		BattleFx.Camera.rest()
 	close_run_viewer()
 	# the full card view belongs to the screen it was opened on: a new screen closes it (UX round 1: the upright
 	# card library's card view stayed over every later page); the same screen's redraws (a battle's) keep it

@@ -62,6 +62,9 @@ func test_home_champion_and_play():
 	check(ui.db.champions.has(champ) and hero.figure.art_file == ui.db.art_file(ui.menus.home_form(champ)), "the one it chose: %s" % champ)
 	check(ui.screen_root.find_child("HomeChampion", true, false) is Button, "its plate opens its page")
 	check(ui.screen_root.find_child("HomeTilePlay", true, false) is Button, "with the big PLAY button")
+	# 3.3: the day's champion with the longest name wrote it past the window's edge
+	var words = ui.screen_root.find_child("HomeChampionWords", true, false)
+	check(words.get_child(1).autowrap_mode != TextServer.AUTOWRAP_OFF, "a long name wraps inside its plate")
 	ui.free()
 	completed = true
 

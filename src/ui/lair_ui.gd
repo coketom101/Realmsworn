@@ -461,14 +461,15 @@ func _lair_bar(page, s, lair, b):
 	h.add_child(StatIcon.make("heart", 20))
 	_label(h, "%d / %d" % [int(s["nexus"]), int(s["max_nexus"])], 17, Color.WHITE)
 	if int(lair["rank"]) > 1:
-		_label(h, "   Siege %s" % Lairs.RANKS[int(lair["rank"]) - 1], 15, UITheme.DIM)
+		# upright there is no room beside the health: under it
+		_label(h if not upright() else v, ("   " if not upright() else "") + "Siege %s" % Lairs.RANKS[int(lair["rank"]) - 1], 15, UITheme.DIM)
 	var seats = _row(row, 6 if not upright() else 3)
 	seats.name = "LairSeats"
 	seats.alignment = BoxContainer.ALIGNMENT_CENTER
 	for i in range(LairRun.FIGHTS):
 		var seat = Seat.new()
 		var h_i = lair["heroes"][i] if i < lair["heroes"].size() else (lair["hero"] if i == lair["heroes"].size() and lair["step"] == "ready" else {})
-		seat.setup(ui, h_i, i, i < lair["heroes"].size(), 52.0 if not upright() else 34.0)
+		seat.setup(ui, h_i, i, i < lair["heroes"].size(), 52.0 if not upright() else 30.0)
 		seats.add_child(seat)
 	_fill(row)
 	var changes = _row(row if not upright() else page, 6)   # what you have built so far

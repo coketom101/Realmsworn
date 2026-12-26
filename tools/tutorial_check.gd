@@ -354,7 +354,7 @@ func _battle_tick():
 	if g.phase == "over":
 		if t != null and g.winner == 0:
 			check(t.finished, "the coach finishes with the battle (%s)" % t.lesson["id"])
-		tap(ui.pass_ring_widget, "round ring (CONTINUE)")
+		tap("Result_continue", "CONTINUE on the victory screen")
 		later(40)
 		return
 	var zoom = find("ZoomAction")

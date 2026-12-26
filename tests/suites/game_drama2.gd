@@ -255,3 +255,16 @@ func test_a_fight_knows_who_struck_whom():
 	var last = Fx.plan(after, over, [{"t": "strike", "src": 3, "nexus": 1, "amount": 5}], "full").filter(func(s): return s["anim"] == "finisher")
 	check(last.size() == 1 and last[0]["champ"] == "base:champ_kael", "the final blow is its striker's own: %s" % [last])
 	completed = true
+
+func test_the_picture_stands_still_once_the_battle_is_left():
+	var page = Control.new()
+	var behind = Control.new()
+	Camera.on_page(page, behind)
+	Camera._show(1.08)
+	check(page.scale.x > 1.05, "closer as the last blow lands")
+	Camera.rest()
+	check(page.scale == Vector2.ONE and behind.scale == Vector2.ONE, "the next page is not a zoomed one")
+	Camera.on_page(null, null)
+	page.free()
+	behind.free()
+	completed = true

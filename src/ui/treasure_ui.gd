@@ -412,8 +412,8 @@ func _vault_tile(parent, id, cell: Vector2):
 	pips.custom_minimum_size = Vector2(0, 12)
 	pips.tooltip_text = ("Level %d of %d" % [lv, top]) if have else "Not won yet"
 	col.add_child(pips)
-	var where = "%s  -  %s" % [region_of(id) if region_of(id) != "" else "Any region", style_name(style_of(id))]
-	var wl = ui._add_label(col, where, 11, UITheme.DIM)
+	var where = "%s - %s" % [region_of(id) if region_of(id) != "" else "Any region", style_name(style_of(id))]
+	var wl = ui._add_label(col, where, 11 if not UITheme.phone_pages else 10, UITheme.DIM)
 	wl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	wl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	wl.autowrap_mode = TextServer.AUTOWRAP_OFF

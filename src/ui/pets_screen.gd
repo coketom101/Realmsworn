@@ -221,7 +221,10 @@ func _tile(parent, id, size):
 		pl.add_theme_color_override("font_color", UITheme.DIM)
 	var way = [] if owned else c.unlock_progress(id)
 	if not way.is_empty():
-		var u = ui._add_label(v, c.unlock_name(id), 12, UITheme.FAINT)
+		var need = c.unlock_name(id)
+		if UITheme.phone_pages:
+			need = need.trim_prefix("Achievement: ")   # a phone's narrow card has room for its name only
+		var u = ui._add_label(v, need, 12, UITheme.FAINT)
 		u.autowrap_mode = TextServer.AUTOWRAP_OFF
 		u.clip_text = true
 		u.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS

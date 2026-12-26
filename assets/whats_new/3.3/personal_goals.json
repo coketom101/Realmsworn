@@ -1,0 +1,10 @@
+{
+ "title": "Goals from your champion",
+ "text": "Your champion asks something of you at the start of a road and gives you a gift for doing it. Badly behind in a battle? A small goal for that round can bring you a card and 3 mana.",
+ "shot": "personal_goals",
+ "go": "world_map",
+ "try": "PLAY AN ADVENTURE",
+ "feature": "personal_goals",
+ "tint": "#ff7a55",
+ "order": 50
+}

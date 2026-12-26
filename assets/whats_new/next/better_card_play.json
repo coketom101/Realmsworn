@@ -1,9 +1,0 @@
-{
- "title": "Cards pull to where they land",
- "text": "Drag a card near its place or its target and it is drawn in; let go and it snaps home. It lands with the sound of its region: ice cracks, lava thuds, waves splash.",
- "shot": "card_pull",
- "go": "world_map",
- "try": "PLAY AN ADVENTURE",
- "tint": "#7fd0ff",
- "order": 50
-}

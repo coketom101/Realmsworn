@@ -372,7 +372,7 @@ func show_menu():
 		page.add_child(column)
 	var top = HBoxContainer.new()
 	top.name = "HomeTop"
-	top.add_theme_constant_override("separation", 12 if upright else 20)
+	top.add_theme_constant_override("separation", 8 if upright else 20)   # (upright: more and the row is wider than the page, PLAY with it)
 	if upright:
 		column.add_child(top)
 	else:
@@ -588,6 +588,7 @@ func _home_plate(stage, champ, saved, under_words, under):
 	var n = ui._add_label(v, str(c["name"]).to_upper(), 24)
 	UITheme.heading(n, 24 if phone else 28, Color("#fff3d6"), 2, 800)
 	n.add_theme_constant_override("line_spacing", -4)
+	n.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # "Brother Benedikt of the Lightforge" ran past the window
 	var row = HBoxContainer.new()
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_theme_constant_override("separation", 14)

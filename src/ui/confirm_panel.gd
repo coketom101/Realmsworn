@@ -43,6 +43,7 @@ static func dress(shade: ColorRect, box: Control):
 static func modal_box() -> StyleBoxFlat:
 	var s = UITheme.box(Color("#121935"), UITheme.HAIR_BRIGHT, 1, 16)
 	s.shadow_color = Color(0, 0, 0, 0.6)
+	s.corner_detail = 1   # cut corners, as every plate
 	s.shadow_size = 40
 	s.shadow_offset = Vector2(0, 12)
 	s.set_content_margin_all(26)

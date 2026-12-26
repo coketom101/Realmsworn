@@ -8,6 +8,7 @@ extends SceneTree
 # Ends with "battle fit check: N failures".
 const TouchInput = preload("res://src/ui/touch_input.gd")
 var ui
+var view = Vector2i.ZERO
 var frames = 0
 var state = 0
 var failures = 0
@@ -15,7 +16,7 @@ const STATES = ["your turn", "attackers chosen", "picking a Challenger target", 
 
 func _initialize():
 	var args = OS.get_cmdline_user_args()
-	var view = Vector2i(int(args[0]), int(args[1]))
+	view = Vector2i(int(args[0]), int(args[1]))
 	var touch = args.has("touch")
 	TouchInput.force = touch
 	if args.has("phone"):   # the phone layout (Settings > Display "Layout": Phone)
@@ -154,6 +155,8 @@ func _measure(i):
 	print("%s  %s: the page is %d x %d in a window of %d x %d (asks for %d x %d); attackers %d, buttons %s" % ["ok  " if ok else "FAIL", STATES[i], page.size.x, page.size.y, window.size.x, window.size.y, page.get_combined_minimum_size().x, page.get_combined_minimum_size().y, ui.attack_group.size(), buttons])
 
 func _process(_d):
+	if DisplayServer.get_name() == "headless" and root.size != view:   # a window nobody shows forgets its size (`godot --headless --fixed-fps 60` takes seconds)
+		root.size = view
 	frames += 1
 	if frames == 3:
 		ui.profile["settings"]["enemy_pace"] = "instant"

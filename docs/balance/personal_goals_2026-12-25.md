@@ -37,3 +37,5 @@ nothing (earlier reports), so nothing changed there although it stands a little 
 
 Champions grow less and bosses last longer below Power Fantasy, so there a champion with all six stars needs half of the
 Power and has one more round.
+
+Later (3.3): 25% on Nightmares 9 and 10, once Risk it and the choice of boss were on the same roads (release_3.3_2026-12-26.md).

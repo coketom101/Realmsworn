@@ -27,7 +27,12 @@ func fight(run):
 # On to the next round, nobody doing anything, until side 0 may move.
 func next_round(gm):
 	var n = gm.round_num
-	while gm.round_num == n or gm.priority != 0:
+	for guard in range(60):
+		if gm.winner != -1 or (gm.round_num != n and gm.priority == 0 and gm.choices.is_empty()):
+			return
+		if not gm.choices.is_empty():   # a card or a star asks something: the first answer will do
+			gm.apply(gm.legal_actions(int(gm.choices[0]["player"])).filter(func(a): return a["type"] == "choose")[0])
+			continue
 		gm.apply({"type": "pass", "player": gm.priority} if gm.attacks.is_empty() else {"type": "block", "player": gm.priority, "blocks": {}})
 
 # Wins the fight in front of the run, with `left` of your Nexus.
@@ -295,8 +300,7 @@ func test_a_run_through_the_pages():
 	completed = true
 
 func test_the_home_screen_knows_a_lair_that_waits():
-	var ui = make_ui(1)
-	ui.bosses_live = true
+	var ui = open_ui()
 	ui.start_lair(WARDEN, 1, 1, 7)
 	for id in ui.db.powers.keys().filter(func(x): return str(x).begins_with(Lairs.PREFIX)):   # as after a fresh start
 		ui.db.powers.erase(id)
@@ -305,6 +309,4 @@ func test_the_home_screen_knows_a_lair_that_waits():
 	check(plan["go"] == "continue" and plan["line"].contains("Lair") and plan["line"].contains("Hero 1 of 6"), "PLAY goes on with it: " + plan["line"])
 	ui.resume_adventure()
 	check(LairRun.on(ui.run.state), "and leads back to the lair")
-	ui.saves.delete_run(ui.PROFILE)
-	ui.free()
 	completed = true

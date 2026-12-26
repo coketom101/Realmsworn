@@ -1,0 +1,86 @@
+name: Android picture check
+
+# Saves a picture in the gallery and opens the share sheet on real Android emulators with the game's own code
+# (src/save/picture_share.gd, in a tiny project: tools/android/picture_check). Only when that code changes, or by hand.
+on:
+  push:
+    paths:
+      - src/save/picture_share.gd
+      - tools/android/picture_check/**
+      - .github/workflows/android-picture.yml
+  workflow_dispatch:
+
+env:
+  GODOT_VERSION: 4.7.2
+
+jobs:
+  picture:
+    name: Picture on Android (API ${{ matrix.api }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [29, 34]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            src/save
+            tools/android
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Cache Godot and its Android templates
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}-linux-android-templates
+      - name: Download Godot and the Android export templates
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/godot
+          base="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable"
+          curl -sSLf -o /tmp/godot.zip "$base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q /tmp/godot.zip -d ~/godot
+          mv ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 ~/godot/godot
+          curl -sSLf -o /tmp/templates.tpz "$base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          dest=~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          mkdir -p "$dest"
+          unzip -q -j /tmp/templates.tpz templates/android_debug.apk templates/android_release.apk templates/version.txt -d "$dest"
+          rm /tmp/templates.tpz /tmp/godot.zip
+      - name: Point Godot at the runner's Android SDK and JDK
+        run: |
+          mkdir -p ~/.config/godot
+          printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\nexport/android/android_sdk_path = "%s"\nexport/android/java_sdk_path = "%s"\n' "${ANDROID_HOME:-$ANDROID_SDK_ROOT}" "$JAVA_HOME" > ~/.config/godot/editor_settings-${GODOT_VERSION%.*}.tres
+      - name: Build the check
+        run: GODOT=~/godot/godot tools/android/picture_check/build.sh /tmp/picture_check /tmp/check.apk
+      - name: Let the emulator use the processor directly
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Save and share on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: tools/android/picture_check/on_emulator.sh /tmp/check.apk /tmp/picture_results
+      - name: Keep what was seen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: picture-check-${{ matrix.api }}
+          path: /tmp/picture_results
+          retention-days: 7

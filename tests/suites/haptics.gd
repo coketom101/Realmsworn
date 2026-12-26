@@ -9,6 +9,7 @@ func test_bigger_shakes_buzz_longer_and_harder():
 	completed = true
 
 func test_buzzes_are_spaced_and_skip_fast_forwards():
+	Haptics._busy_until = -100000   # (a suite that ran before this one may have left a pattern running)
 	check(Haptics.due(4.0, 1000, 0, 1.0), "a blow buzzes")
 	check(not Haptics.due(1.0, 1000, 0, 1.0), "the gentlest settle does not")
 	check(not Haptics.due(4.0, 1050, 1000, 1.0), "two blows 50 ms apart are one buzz")

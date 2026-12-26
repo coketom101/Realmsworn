@@ -6427,6 +6427,27 @@ Thomas said yes to: "each champion offers a challenge for the run, such as 'win 
 - Where you see it: the star note over the map, a chip in battle (it turns gold and says so the moment the goal is met), the run panel, the gift page after the battle, the run's story, a line on the results page and a number on the champion's Record tab. The first time a champion's goal is ever reached pays 10 fragments and 30 stardust.
 - It opens with the sixth win for new players (feature card, Guide; the wins before it were full), has two achievements and a weekly quest, and a switch in Settings > Gameplay > ADVANCED. Not in heists, hunts, the ladder, boss rush, endless or the guided adventure, nor on maps with fewer than three battles.
 - Rules src/adventure/personal_goals.gd, counting src/engine/goal_watch.gd, pages src/ui/goal_ui.gd. Tests tests/suites/personal_goals.gd, tests/test_personal_goals.py; screenshot scenarios goal_offer, goal_map, goal_battle, goal_gift (`champ=`, `goal=1`). No new art: gifts wear the champion's Mark.
+
+## Victory picture (2026-12-25)
+Thomas picked it from the list of ideas: "after a big win, save a picture of your champion, deck and best hit to share."
+- A won run's end page has SHARE THIS WIN where COPY RUN CODE stood (the code is in the panel now, so no button more); so does every won run in Battles > Runs. Lost runs keep the code button.
+- The picture (src/ui/victory_picture.gd) shows the champion in the form the run reached, the name the run earned, the road with its stars (or Nightmare, Ascent, prestige), the best hit with the card that dealt it, four numbers, the whole final deck, the run code and the date. Two shapes: Tall 1080x1350 (the first choice on phones) and Wide 1920x1080 (on PC). It is drawn from the run history, so past wins have one too.
+- What dealt the best hit is new: a battle notes the unit, spell, landmark or power behind its biggest single hit (src/engine/battle_tale.gd `best`), the run history keeps the run's biggest (`best_hit`), the form and the difficulty. Runs from before today show the number alone.
+- Saving and sending (src/ui/share_win.gd, src/save/picture_share.gd): a PC writes a JPG to Pictures/Realmsworn and offers SHOW IN FOLDER; Android puts it in the gallery (album Realmsworn, no permission needed) and SHARE opens the phone's own share menu with the picture, a line about the run and its code. The game itself sends nothing.
+- A champion whose name starts with a title is called by it and the name now ("Marshal Ottavia the Swift", it was "Marshal the Swift"), here and in the run's story.
+- Nothing was bought: no art, sounds or voices ($0).
+- Tests: tests/suites/victory_picture.gd; the Android part runs for real on Android 10 and 14 emulators (.github/workflows/android-picture.yml, only when that code changes). Pictures: tools/victory_picture.gd; shots share_win, share_win_other.
+
+## Reward helper (2026-12-25)
+Thomas picked it from five ideas: "each card you're offered says in one line why it suits your deck, or why it doesn't".
+- Before: an offer could carry a SYNERGY or BOND UP ribbon, which said that something fits but never what with.
+- Now a line with a mark (green tick, gold dot, red cross) stands under every card, power, relic, item, upgrade and support champion, on reward, shop and draft pages: "Helps Tamsin level up", "Rewards your 7 spells", "Turns on Tough Bond I", "Fits your plan: Assault", "Needs healing, you have none", "Nothing in your deck builds on it". Hovering or tapping the line lists every reason found. It takes the ribbons' place, so nothing is said twice.
+- How it knows (src/adventure/reward_reasons.gd): it reads the rules of the cards, never their words. Each entry gives and wants things (a kind of unit, a keyword, spells, healing, forging...); a reason is something one side gives and the other wants, between the offer and your deck, champions, stars, powers and relics. Then come Deck Bonds, the plan (synergy buckets) and plain facts such as how many copies get an item. The strongest reason speaks. Relics and treasures are for later runs, so they are judged by your champion and its starting deck. New cards need nothing written for them.
+- Limits: it judges what works together, not raw strength: a big plain unit can carry a red cross and still be a fine pick. It doesn't pick for you and the odds of what is offered are unchanged.
+- Checked over offers for every champion (`tools/reward_reasons_report.gd`): under 1 ms an offer, longest line about 55 letters. A face-down reward hides its line until it turns.
+- Setting "Reward helper" (Gameplay > Advanced, on); off, the two ribbons are back. The guided adventure keeps its own guide.
+- Tests: tests/suites/reward_helper.gd. Shots: helper_cards, helper_powers, helper_items, helper_allies. No new art or sounds ($0). Not tried on a real phone.
+
 ## A better version of the design, part 1 (2026-12-25)
 Thomas asked for an overhaul of the design in all areas, then made it clear: "I want even better in current design in every way possible". So the look stays what it is and every screen gets a better version of it, in several small parts.
 - Buttons and panels: cut corners with a fine metal rim, drawn by src/ui/plate.gd (a StyleBox; one saved mesh per size, no pictures). UITheme.button_plate, gold_plate, panel_box, plate and glass hand them out, so every page that used the theme has them.

@@ -109,6 +109,7 @@ func test_support_offers_favour_champions_that_share_a_bucket():
 
 func test_reward_screen_marks_fitting_cards_and_supports():
 	var ui = make_ui(4)
+	ui.profile["settings"]["reward_helper"] = false   # (on, its line takes these marks' place: tests/suites/reward_helper.gd)
 	var run = AdventureRun.new(ui.db)
 	run.start(ADV, "base:champ_orla", 4)
 	ui.run = run

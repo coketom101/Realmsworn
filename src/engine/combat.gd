@@ -1584,6 +1584,7 @@ func _strike_attacker(a, defender):
 		if excess > 0 and rampage:
 			excess = _rampage(att, blk, excess)
 		if excess > 0 and flows:
+			_from_unit(att)
 			_lifesteal(att, damage_nexus(defender, excess + (overwhelm_extra(att) if has_kw(att, "overwhelm") else 0), false, att["owner"]))
 		if has_kw(att, "impact") and power > 0:
 			damage_nexus(defender, 1 + kw_bonus(att, "impact.damage"), false, att["owner"])
@@ -1600,9 +1601,15 @@ func _strike_attacker(a, defender):
 		if answers:
 			SmallLands.nexus_strikes(self, defender, att)
 
+# The next hit on a Nexus is this unit's (only the run's story asks, battle_tale.gd).
+func _from_unit(u):
+	if tale != null:
+		tale.from = "card:" + db.base_of(u["card"])
+
 # A unit's strike lands on the Nexus of side `defender`: in an attack nobody blocked, or as a Team Ultimate.
 func _strike_nexus(att, defender):
 	var caravan = Mission.shields(self, defender)
+	_from_unit(att)
 	var dealt = damage_nexus(defender, strike_power(att) + (overwhelm_extra(att) if rules >= KW_RULES and has_kw(att, "overwhelm") else 0), false, att["owner"])
 	fx.append({"t": "strike", "src": att["uid"], "nexus": defender, "amount": dealt, "nx": players[defender]["nexus"],
 		"card": att["card"], "blade": att.get("volley", false), "p": att["owner"]})
@@ -2963,6 +2970,10 @@ func damage_nexus(p, amount, noncombat = true, by = -1):
 	if by == 1 - p and amount > 0 and Monster.hunting(self, by):
 		var took = Monster.take(self, by, amount)
 		return took + (damage_nexus(p, amount - took, noncombat) if amount > took else 0)
+	var from = ""   # whose hit it is, for the run's story (battle_tale.gd)
+	if tale != null:
+		from = tale.from
+		tale.from = ""
 	if players[p].has("plans"):   # a boss whose plan was stopped is Vulnerable (enemy_plans.gd)
 		amount = EnemyPlans.raised(self, p, amount)
 	# Keyword rule nexus.tough (standing-rule powers): every hit on this Nexus is that much smaller.
@@ -3014,7 +3025,7 @@ func damage_nexus(p, amount, noncombat = true, by = -1):
 		# the biggest single hit on this Nexus (run recaps, src/progression/run_recap.gd)
 		players[p]["biggest_hit"] = max(int(players[p].get("biggest_hit", 0)), dealt)
 		if tale != null:
-			tale.hit(self, p, dealt)
+			tale.hit(self, p, dealt, from)
 		EnemyPlans.nexus_hit(self, p, dealt)
 		TurnTide.nexus_hit(self, p, dealt)
 		# Spite: each hit is an event for the side that took it (counters nexus_hits, nexus_hits_round).

@@ -43,13 +43,13 @@ static func build(host, top, under, title: String) -> Control:
 	por.pressed.connect(ui.open_run_viewer.bind("champion"))
 	top.add_child(por)
 	var hp = NexusBar.new().setup(int(s["nexus"]), int(s["max_nexus"]), int(from.get("nexus", s["nexus"])))
-	hp.custom_minimum_size = Vector2(170 if under == null else (74 if PairRun.on(s) else 98), 30 if phone else 26)   # upright, two portraits leave it less room
+	hp.custom_minimum_size = Vector2(170 if under == null else 98, 30 if phone else 26)
 	var regen = int(s.get("regen", 0))
 	hp.tooltip_text = "Nexus health" + ("\nRegen %d: heals %d after every battle won" % [regen, regen] if regen > 0 else "")
 	top.add_child(hp)
 	var stats = HBoxContainer.new()
 	stats.name = "RunStats"
-	stats.add_theme_constant_override("separation", 16 if under == null else (5 if PairRun.on(s) else 8))
+	stats.add_theme_constant_override("separation", 16 if under == null else 8)
 	stats.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	top.add_child(stats)
 	for st in [["coin", int(s["gold"]), "Gold"], ["card", s["deck"].size(), "Deck", "Cards in your deck"],
@@ -77,6 +77,9 @@ static func build(host, top, under, title: String) -> Control:
 			GoldPour.pour(ui, n, int(st[1]) - int(from["gold"]))   # coins stream into the purse
 	if Heist.on(s):   # a heist: how loud it is, and what the bag is worth (src/ui/heist_ui.gd)
 		HeistUI.add_stats(host, stats, under != null)
+	if under != null and (PairRun.on(s) or Heist.on(s) or stats.get_child_count() >= 3):   # upright: two portraits, a way out or many numbers leave the bar less room
+		hp.custom_minimum_size.x = 70
+		stats.add_theme_constant_override("separation", 4)
 	var road = Road.new().setup(steps_of(host), "%s  \u00b7  %s" % [host.run_name(), title.to_upper()])
 	road.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	(under if under != null else top).add_child(road)

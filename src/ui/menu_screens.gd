@@ -372,7 +372,7 @@ func show_menu():
 		page.add_child(column)
 	var top = HBoxContainer.new()
 	top.name = "HomeTop"
-	top.add_theme_constant_override("separation", 12 if upright else 20)
+	top.add_theme_constant_override("separation", 8 if upright else 20)   # (upright: more and the row is wider than the page, PLAY with it)
 	if upright:
 		column.add_child(top)
 	else:

@@ -129,6 +129,7 @@ static func open(host, sound := true):
 		page.size = Vector2(minf(room.x, PAGE.x), minf(room.y, PAGE.y if not tall else room.y))
 		page.position = ((veil.size - page.size) / 2.0).floor()
 	veil.resized.connect(fit)
+	page.minimum_size_changed.connect(fit, CONNECT_DEFERRED)   # lines that wrap ask for a tall page until they know their width
 	fit.call()
 	AdventureFeel.ease_in(ui, veil, page, "pop")
 	if sound:

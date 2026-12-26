@@ -6447,3 +6447,12 @@ Thomas picked it from five ideas: "each card you're offered says in one line why
 - Checked over offers for every champion (`tools/reward_reasons_report.gd`): under 1 ms an offer, longest line about 55 letters. A face-down reward hides its line until it turns.
 - Setting "Reward helper" (Gameplay > Advanced, on); off, the two ribbons are back. The guided adventure keeps its own guide.
 - Tests: tests/suites/reward_helper.gd. Shots: helper_cards, helper_powers, helper_items, helper_allies. No new art or sounds ($0). Not tried on a real phone.
+
+## A better version of the design, part 1 (2026-12-25)
+Thomas asked for an overhaul of the design in all areas, then made it clear: "I want even better in current design in every way possible". So the look stays what it is and every screen gets a better version of it, in several small parts.
+- Buttons and panels: cut corners with a fine metal rim, drawn by src/ui/plate.gd (a StyleBox; one saved mesh per size, no pictures). UITheme.button_plate, gold_plate, panel_box, plate and glass hand them out, so every page that used the theme has them.
+- The end of a battle (src/ui/result_screen.gd): your champion's painting fills the window in its region's light, with VICTORY or DEFEAT in metal letters (src/ui/gold_word.gd), who fell, the feats, four numbers that count up, and SEE THE BOARD. Two champions are shown when the run has two. The table under it is not drawn once it is covered, so the page costs a phone a third less than before (43 against 66 ms on the software renderer, four runs in turn; the battle itself is level).
+- Home: the champion you play stands in the painting with a name plate that opens their page; the loose fan of cards is gone. src/ui/champion_stage.gd is the stage the champion page, the home screen and the result share.
+- Menu pages that had only the night sky stand before one of the painted backgrounds (main.PAGE_PAINTINGS), dimmed for reading.
+- The deck pile's tracker line no longer widens a sideways phone's battle page.
+- No new art, sound or voice. Tests tests/suites/design_overhaul.gd; screenshot scenarios victory, defeat, menu.

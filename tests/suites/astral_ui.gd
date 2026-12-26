@@ -52,14 +52,15 @@ func test_adventure_battle_intro():
 	ui.free()
 	completed = true
 
-func test_home_list_and_fan():
+func test_home_champion_and_play():
 	var ui = make_ui(92)
 	ui.saves.delete_run(ui.PROFILE)
 	ui.menus.show_menu()
-	var fan = ui.screen_root.find_child("CardFan", true, false)
-	check(fan != null and fan.get_child_count() >= 2, "the home screen shows a fan of cards")
-	var ids = ui.menus.home_fan_cards()
-	check(ids.size() >= 2 and ui.db.cards[ids[1]].get("champion", false), "the middle card is a champion")
+	var hero = ui.screen_root.find_child("HomePicture", true, false)
+	check(hero != null and hero.figure != null and hero.figure.art_file != "", "a champion stands on the home screen")
+	var champ = ui.menus.home_champion(null)
+	check(ui.db.champions.has(champ) and hero.figure.art_file == ui.db.art_file(ui.menus.home_form(champ)), "the one it chose: %s" % champ)
+	check(ui.screen_root.find_child("HomeChampion", true, false) is Button, "its plate opens its page")
 	check(ui.screen_root.find_child("HomeTilePlay", true, false) is Button, "with the big PLAY button")
 	ui.free()
 	completed = true

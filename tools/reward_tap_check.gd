@@ -133,6 +133,7 @@ func _revealed(label):
 
 func _reward_page(scenario):
 	_then(func():
+		Engine.time_scale = 0.05   # a slow machine draws so few frames that the choices would all have turned before the first tap
 		ui.screenshot_setup(scenario)
 		memo["status"] = ui.run.state["status"]
 		memo["offer"] = JSON.stringify(ui.run.state.get("offer", {})), 20)
@@ -142,6 +143,7 @@ func _reward_page(scenario):
 		memo["was_covered"] = _named("RevealCover") != null
 		return ui.adventure_ui._reward_faces[0], scenario + " while the choices turn over")
 	_then(func():
+		Engine.time_scale = 1.0
 		check(memo["was_covered"], scenario + ": the choices are still turning over at the first tap")
 		check(ui.adventure_ui.reward_pick == -1, scenario + ": a tap during the reveal chooses nothing"), 2)
 	_revealed(scenario)

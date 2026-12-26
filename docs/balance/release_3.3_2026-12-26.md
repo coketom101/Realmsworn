@@ -23,21 +23,22 @@ scenarios) and 51907177460 (the hardest Nightmare, one feature off at a time). O
 
 ## The hardest Nightmare on Balanced
 
-It had lost nine points. The same runs with one thing changed (all 297 but for the last parts, 249 champions):
+It had lost nine points. The same 297 runs with one thing changed:
 
 | Change | Runs won | Difference |
 |---|---|---|
-| as it was | 49.0% | |
-| enemies don't answer a goal's gift (`goal_nexus=0`) | 57.0% | +8.0 |
-| **they answer with 25% more Nexus instead of 50%** | **52.2%** | +3.2 |
-| no personal goals | 50.2% | +1.2 |
-| no Risk it | 60.2% | +11.2 |
-| the road's own final boss only | 49.0% | 0 |
-| no Turn the tide | 43.0% | -6.0 |
-| no Team Ultimates | 48.2% | -0.8 |
+| as it was | 48.5% | |
+| enemies don't answer a goal's gift (`goal_nexus=0`) | 57.9% | +9.4 |
+| **they answer with 25% more Nexus instead of 50%** | **52.9%** | +4.4 |
+| no personal goals | 50.5% | +2.0 |
+| no Risk it | 60.9% | +12.5 |
+| no Turn the tide | 43.8% | -4.7 |
+| no Team Ultimates | 48.1% | -0.3 |
+
+(The bots always fight the road's own final boss, so the choice of boss changes nothing here.)
 
 - `PersonalGoals.ANSWER` nightmare_top went from 50 to 25. A gift should never make a road harder than leaving it.
-- Risk it costs these bots eleven points because they take every bet while healthy. A player can say no, the page names the
+- Risk it costs these bots twelve points because they take every bet while healthy. A player can say no, the page names the
   price, and on the hardest roads saying no is often right. Not changed.
 
 ## Left as they are

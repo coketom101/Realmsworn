@@ -1,0 +1,43 @@
+name: Balance re-check
+
+# Plays the whole roster over the balance scenarios with everything the real game has on (tools/balance_recheck.py; the
+# arguments are in tools/balance_recheck_plan.json). Push a changed plan on a branch, or start it by hand, then read the
+# table with `python tools/balance_recheck.py fetch=<run id> out=<folder>`.
+on:
+  push:
+    branches-ignore: [main]
+    paths: [tools/balance_recheck_plan.json]
+  workflow_dispatch:
+
+env:
+  GODOT_VERSION: 4.7.2
+
+jobs:
+  play:
+    name: Balance (part ${{ matrix.part }} of 24)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 12   # of 20 runners: leaves eight for the tests of other branches
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache Godot
+        id: cache-godot
+        uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-${{ env.GODOT_VERSION }}-linux
+      - name: Download Godot
+        if: steps.cache-godot.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/godot
+          curl -sSLf -o /tmp/godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q /tmp/godot.zip -d ~/godot
+          mv ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 ~/godot/godot
+      - name: Import project
+        run: ~/godot/godot --headless --path . --import || true
+      - name: Play
+        run: GODOT=~/godot/godot python3 tools/balance_recheck.py share=${{ matrix.part }}/24

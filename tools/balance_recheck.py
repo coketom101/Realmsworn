@@ -16,11 +16,18 @@ cases compares set-ups in one go; the first is the one the others are measured a
 runs won and its standard error over the same champions and maps, so a change smaller than about twice that is noise.
 out= keeps every part's raw output and reuses it, so a stopped run goes on where it was (use a new folder after a
 code or content change). Exit code 1 when a win rate of the last case is outside its target.
+
+On GitHub instead (about half an hour for the whole roster): put the arguments in tools/balance_recheck_plan.json, push
+it on a branch (.github/workflows/balance-recheck.yml plays it, each job one share=<i>/<n> of the parts), then
+    python tools/balance_recheck.py fetch=<run id> out=<folder>
+which reads the parts out of the jobs' logs into the folder and prints the table of the plan's arguments.
 """
 import hashlib
 import json
 import math
 import os
+import re
+import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 
@@ -29,6 +36,7 @@ import balance_loop  # noqa: E402
 import balance_sweep  # noqa: E402
 import engagement_check  # noqa: E402
 
+PLAN = os.path.join(balance_sweep.ROOT, "tools", "balance_recheck_plan.json")
 PARTS = 24   # parts a whole-roster scenario is split into
 FILES = {"power_fantasy": "engagement_targets.json", "balanced": "balance_targets.json"}
 
@@ -58,11 +66,15 @@ def parse_cases(text):
     return out
 
 
+def part_name(scenario, args, part, parts):
+    key = "%s %s %s %d/%d" % (scenario["set"], scenario["id"], " ".join(args), part, parts)
+    return "%s_%s_%d.txt" % (scenario["id"], hashlib.md5(key.encode()).hexdigest()[:10], part)
+
+
 def part_output(scenario, args, part, parts, folder):
     path = ""
     if folder:
-        key = "%s %s %s %d/%d" % (scenario["set"], scenario["id"], " ".join(args), part, parts)
-        path = os.path.join(folder, "%s_%s_%d.txt" % (scenario["id"], hashlib.md5(key.encode()).hexdigest()[:10], part))
+        path = os.path.join(folder, part_name(scenario, args, part, parts))
         if os.path.exists(path):
             with open(path, encoding="utf-8") as f:
                 return f.read()
@@ -72,6 +84,36 @@ def part_output(scenario, args, part, parts, folder):
             f.write(text)
         os.replace(path + ".tmp", path)
     return text
+
+
+def fetch(run_id, folder):
+    """The parts a workflow run played, out of its jobs' logs into the folder."""
+    repo = "repos/coketom101/realmsworn/actions"
+    jobs, page = [], 1
+    while page < 5:
+        got = json.loads(subprocess.run(["gh", "api", "%s/runs/%s/jobs?per_page=100&page=%d" % (repo, run_id, page)],
+                                        capture_output=True, text=True, check=True).stdout)["jobs"]
+        jobs += got
+        page += 1
+        if len(got) < 100:
+            break
+    for j in jobs:
+        if j["conclusion"] != "success":
+            print("nothing from %s (%s)" % (j["name"], j["conclusion"] or j["status"]))
+            continue
+        log = subprocess.run(["gh", "api", "%s/jobs/%d/logs" % (repo, j["id"])], capture_output=True, text=True, check=True).stdout
+        name, lines = "", []
+        for line in log.splitlines():
+            line = re.sub(r"^\S+Z ", "", line)   # the log's own time
+            m = re.fullmatch(r"PART (\w+\.txt)", line)
+            if m:
+                name, lines = m.group(1), []
+            elif line == "END PART" and name:
+                with open(os.path.join(folder, name), "w", encoding="utf-8") as f:
+                    f.write("\n".join(lines) + "\n")
+                name = ""
+            elif name:
+                lines.append(line)
 
 
 def change(base, new):
@@ -88,7 +130,11 @@ def change(base, new):
 def main():
     which, only, sample, jobs, folder, report, extra = "all", None, 1, 4, "", "", []
     cases = [("now", True, [])]
-    for a in sys.argv[1:]:
+    share, run_id, given = None, "", sys.argv[1:]
+    if any(a.startswith(("fetch=", "share=")) for a in given):   # what to play is in the plan
+        with open(PLAN, encoding="utf-8") as f:
+            given = json.load(f)["args"] + given
+    for a in given:
         k, eq, v = a.partition("=")
         if a.startswith("set="):
             which = v
@@ -105,10 +151,26 @@ def main():
             os.makedirs(folder, exist_ok=True)
         elif a.startswith("report="):
             report = v
+        elif a.startswith("share="):
+            share = [int(x) for x in v.split("/")]
+        elif a.startswith("fetch="):
+            run_id = v
         else:
             extra.append(a)
     todo = [s for s in scenarios(which) if not only or s["id"] in only]
     parts = max(1, PARTS // sample)
+    if share:   # one job of the workflow: its parts, each between two lines that fetch() finds again
+        work = [(s, s["args"] + (s["live"] if live else []) + args + extra, p) for s in todo for _, live, args in cases
+                for p in range(1, parts + 1)]
+        mine = [w for i, w in enumerate(work) if i % share[1] == share[0] - 1]
+        with ThreadPoolExecutor(jobs) as pool:
+            for w, text in zip(mine, pool.map(lambda w: part_output(w[0], w[1], w[2], parts * sample, ""), mine)):
+                if "battles lost" not in text:
+                    sys.exit("a part did not finish: %s part %d" % (w[0]["id"], w[2]))
+                print("PART %s\n%s\nEND PART" % (part_name(w[0], w[1], w[2], parts * sample), text.strip("\n")), flush=True)
+        return
+    if run_id:
+        fetch(run_id, folder)
     lines = ["| Setting | Scenario | Case | Runs won | Target | Change | Boss low / under half | Boss rounds | Rounds | Deck-outs |",
              "|---|---|---|---|---|---|---|---|---|---|"]
     print("\n".join(lines), flush=True)

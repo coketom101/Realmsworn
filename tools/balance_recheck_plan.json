@@ -1,0 +1,7 @@
+{
+ "about": "What .github/workflows/balance-recheck.yml plays: pushing a change to this file on a branch starts it. args: those of tools/balance_recheck.py.",
+ "args": [
+  "cases=before:no_risk+no_bosses+no_goals+no_team+no_tide,now:,pair:pair=random"
+ ],
+ "why": "Before version 3.3 (26 Dec 2026): personal goals were measured before Team Ultimates, Risk it and the choice of boss were on main"
+}

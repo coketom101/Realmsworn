@@ -130,7 +130,7 @@ func test_playing_someone_calls_them_home():
 	ui.start_adventure("base:adv_ashen_road", "base:champ_veyra")
 	check_eq(a["party"].size(), 1, "one comes home, the other carries on")
 	check(Trips.away_of(p, "base:champ_veyra").is_empty(), "the champion you play is not away")
-	check_eq(ui.menus.expeditions().busy(), "base:champ_veyra", "and can't be sent out during the adventure")
+	check_eq(ui.menus.expeditions().busy(), ["base:champ_veyra"], "and can't be sent out during the adventure")
 	ui.end_run()
 	completed = true
 

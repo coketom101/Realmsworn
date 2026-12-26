@@ -4,6 +4,7 @@ extends RefCounted
 # Battles are summed up from the finished Combat (main._on_battle_done -> add_battle) into run.state["recap"],
 # which is JSON-safe like the rest of AdventureRun.state. Shown on the results screen (adventure_screens.show_end)
 # and in Battles > Runs (src/ui/run_history_screen.gd).
+const PairRun = preload("res://src/adventure/pair_run.gd")
 const MAX_BATTLES = 80
 const MAX_HIGHLIGHTS = 5
 
@@ -37,6 +38,8 @@ static func battle_summary(game, me, name, node_type = "", power = "") -> Dictio
 		out["tides"] = game.tale.total(me, "tides")
 		if not game.tale.teams[me].is_empty():   # Team Ultimates (src/engine/team_ult.gd)
 			out["teams"] = game.tale.teams[me].duplicate(true)
+		if not game.tale.heroes[me].is_empty():   # what each champion did (src/adventure/pair_run.gd deeds)
+			out["heroes"] = game.tale.heroes[me].duplicate(true)
 		out["form"] = game.tale.last_form(me)
 		if out["ults"] > 0:
 			out["ult"] = str(mine.get("ult", {}).get("name", ""))
@@ -222,11 +225,13 @@ static func history_entry(state, db, time, status = "") -> Dictionary:
 		if r != "" and not relics.has(r):
 			relics.append(r)
 	return {"time": int(time), "status": st, "adventure": str(state.get("adventure", "")), "adventure_name": adv_name,
-		"champion": champ, "champion_name": champ_name, "champion_card": champ_card, "mode": str(state.get("mode", "")),
+		"champion": champ, "champion_name": champ_name, "champion_card": champ_card,
+		"partner": str(state.get("second_champion", "")) if db != null and db.champions.has(state.get("second_champion", "")) else "", "mode": str(state.get("mode", "")),
 		"heat": int(state.get("heat", 0)), "floor": int(state.get("floor", 0)), "nexus": int(state.get("nexus", 0)),
 		"max_nexus": int(state.get("max_nexus", 0)), "stats": state.get("stats", {}).duplicate(true), "totals": totals(state),
 		"highlights": highlights(state, db), "powers": powers_picked(state, db), "relics": relics, "battles": compact,
 		"power": power_names(state), "best_hit": best_hit(state), "form": champion_form(state, db, champ_card),
+		"partner_form": champion_form(state, db, str(db.champions[state["second_champion"]]["card"])) if PairRun.on(state) and db != null and db.champions.has(state.get("second_champion", "")) else "",
 		"difficulty": int(road.get("difficulty", 0)), "nightmare": bool(road.get("nightmare", false)),
 		"ascent": int(state.get("ascent", 0)), "prestige": int(state.get("prestige", 0)),
 		"xp": int(state.get("result", {}).get("xp", state.get("xp", 0))), "code": str(state.get("share_code", "")),

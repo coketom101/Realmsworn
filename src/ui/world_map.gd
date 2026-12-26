@@ -3,14 +3,15 @@ extends RefCounted
 # (src/content/world_maps.gd), the current champion at the bottom left (Champion page, Swap), the Journey and Game
 # modes tiles on the left, and a side panel on the right when a pin is tapped: that place's adventures, the chosen
 # one's picture and details, curses, and START. It replaces the old "Get ready" page as the way into a normal
-# adventure; relics, stars, Marks and looks are set on the champion page. "More options" still opens the old page
-# (duo partner, testing profile) on the same choice.
+# adventure; relics, stars, Marks and looks are set on the champion page. A second champion goes along through "Partner"
+# (src/ui/pair_ui.gd). "More options" still opens the old page (testing profile) on the same choice.
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const ArtTile = preload("res://src/ui/art_tile.gd")
 const ChampionPortrait = preload("res://src/ui/champion_portrait.gd")
 const Journeys = preload("res://src/progression/journeys.gd")
 const LengthChoice = preload("res://src/ui/length_choice.gd")
+const PairUI = preload("res://src/ui/pair_ui.gd")
 const RunExtras = preload("res://src/adventure/run_extras.gd")
 const Prestige = preload("res://src/progression/prestige.gd")
 const WorldMaps = preload("res://src/content/world_maps.gd")
@@ -159,6 +160,8 @@ func show():
 		menus._restore_scroll(panel_scroll, keep)
 	if dark:
 		ui.dark_ui().story_soon(self)
+	if ui.pairs_on() and not PairUI.choices(ui, champ, adventure).is_empty():
+		ui.feature_look("pairs")   # (the first time two could go: src/ui/feature_cards.gd)
 	ui.render_count += 1
 
 func back():
@@ -460,37 +463,61 @@ func _champion_chip(area):
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
 	chip.add_child(row)
-	var por = ChampionPortrait.new().setup("", db().art_file(c["card"]), prog().level(champ), 0, false).with_region(str(c.get("region", "")))
-	por.name = "ChipPortrait"
-	por.custom_minimum_size = Vector2(60, 82) if UITheme.phone_pages else Vector2(66, 90)
-	por.set_meta("zoom_card", c["card"])
-	por.tooltip_text = "%s: champion page" % c["name"]
-	menus.prestige_portrait(por, champ)
-	por.pressed.connect(open_champion_page)
-	row.add_child(por)
+	var second = partner()
+	if second != "":   # two go together: both of them, with the letter of their synergy between them
+		var r = PairUI.rating(ui, champ, second)
+		var two = PairUI.faces(ui, champ, second, r["tier"], 82.0 if UITheme.phone_pages else 90.0, open_champion_page, open_partners)
+		two.name = "ChipPair"
+		two.get_node("PairTier").tooltip_text = "Synergy: %s, %.1f of 10" % [r["tier"], r["score"]]
+		row.add_child(two)
+	else:
+		var por = ChampionPortrait.new().setup("", db().art_file(c["card"]), prog().level(champ), 0, false).with_region(str(c.get("region", "")))
+		por.name = "ChipPortrait"
+		por.custom_minimum_size = Vector2(60, 82) if UITheme.phone_pages else Vector2(66, 90)
+		por.set_meta("zoom_card", c["card"])
+		por.tooltip_text = "%s: champion page" % c["name"]
+		menus.prestige_portrait(por, champ)
+		por.pressed.connect(open_champion_page)
+		row.add_child(por)
 	var info = VBoxContainer.new()
 	info.add_theme_constant_override("separation", 2)
 	info.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	row.add_child(info)
-	var n = ui._add_label(info, str(c["name"]), 15, UITheme.GOLD_BRIGHT)
+	var n = ui._add_label(info, str(c["name"]) if second == "" else "%s & %s" % [PairUI.PairSynergy.short_name(db(), champ), PairUI.PairSynergy.short_name(db(), second)], 15, UITheme.GOLD_BRIGHT)
 	UITheme.heading(n, 15, UITheme.GOLD_BRIGHT, 1, 700)
 	n.custom_minimum_size.x = 150
 	n.clip_text = true
 	n.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	ui._add_label(info, "LEVEL %d" % prog().level(champ), 12, UITheme.TEXT)
-	var stars = menus.StarRow.for_champion(prog(), champ)
-	stars.custom_minimum_size = Vector2(110, 16)
-	info.add_child(stars)
+	ui._add_label(info, "LEVEL %d" % prog().level(champ) if second == "" else "LEVELS %d AND %d" % [prog().level(champ), prog().level(second)], 12, UITheme.TEXT)
+	if second == "":
+		var stars = menus.StarRow.for_champion(prog(), champ)
+		stars.custom_minimum_size = Vector2(110, 16)
+		info.add_child(stars)
 	var btns = HBoxContainer.new()
 	btns.add_theme_constant_override("separation", 6)
 	info.add_child(btns)
-	var page_b = ui._add_button(btns, "Champion", open_champion_page)
-	page_b.name = "ChipChampionPage"
-	page_b.set_meta("chip", true)
-	page_b.tooltip_text = "Relics, stars, Marks, deck and looks"
+	if second == "" or not (UITheme.upright and UITheme.phone_pages):   # (no room beside two faces; a tap on the first opens it)
+		var page_b = ui._add_button(btns, "Champion", open_champion_page)
+		page_b.name = "ChipChampionPage"
+		page_b.set_meta("chip", true)
+		page_b.tooltip_text = "Relics, stars, Marks, deck and looks"
 	var swap = ui._add_button(btns, "Swap", swap_champion)
 	swap.name = "ChipSwap"
 	swap.set_meta("chip", true)
+	if ui.pairs_on() and not PairUI.choices(ui, champ, adventure).is_empty():
+		var add = ui._add_button(btns, "+ Partner" if second == "" else "Partner", open_partners)
+		add.name = "ChipPartnerPage"
+		add.set_meta("chip", true)
+		add.tooltip_text = "Take a second champion along: both decks and star powers, half the XP each" if second == "" else "Change the partner, or go alone"
+
+# The second champion that goes along on this adventure ("" = alone, the usual way).
+func partner() -> String:
+	return PairUI.partner_of(ui, champ, adventure)
+
+func open_partners():
+	menus.pair_ui().open(champ, partner(), adventure, func(who):
+		PairUI.remember(ui, champ, who)
+		show(), show)
 
 func open_champion_page():
 	menus.champion_back = show
@@ -621,19 +648,21 @@ func _panel(area, g):
 		lock.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	if db().adventures.has(adventure) and ids.has(adventure) and prog().why_adventure_locked(adventure) == "":
 		LengthChoice.block(ui, col, adventure, show)
+	if partner() != "" and db().adventures.has(adventure) and ids.has(adventure):
+		PairUI.block(ui, col, champ, partner(), open_partners)
 	var foot = HBoxContainer.new()
 	foot.add_theme_constant_override("separation", 8)
 	col.add_child(foot)
 	var more = ui._add_button(foot, "More options", more_options)
 	more.name = "MoreOptions"
-	more.tooltip_text = "Duo partner and the testing profile"
+	more.tooltip_text = "Relics, curses, Ascent and the testing profile"
 	var why = why_not_start()
 	var go = UITheme.primary(ui._add_button(foot, "START", start))
 	go.name = "StartAdventure"
 	go.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	go.custom_minimum_size.y = 56 if UITheme.phone_pages else 50
 	go.disabled = why != ""
-	go.tooltip_text = why if why != "" else "Set out with this champion"
+	go.tooltip_text = why if why != "" else "Set out with this champion" if partner() == "" else "Set out with both champions"
 
 # Reward slots of a place's adventures, added up: {used, count, per} (count 0 when the reward profile has none).
 func place_slots(ids) -> Dictionary:
@@ -794,7 +823,7 @@ func toggle_curse(cid):
 
 # ---------- setting out ----------
 func plan() -> Dictionary:
-	return {"adventure": adventure, "mode": "", "champion": champ, "second": "", "curses": curses().duplicate(),
+	return {"adventure": adventure, "mode": "", "champion": champ, "second": partner(), "curses": curses().duplicate(),
 		"journey": journey, "from": "world_map", "prestige": clamp(prestige, 0, prog().prestige_tier(champ))}
 
 func why_not_start() -> String:
@@ -819,7 +848,7 @@ func start():
 
 func more_options():
 	var s = menus.adventure_setup()
-	s.open(adventure, "", champ, "", curses(), "world_map", "options")
+	s.open(adventure, "", champ, partner(), curses(), "world_map", "options")
 	s.plan["journey"] = journey
 	s.plan["prestige"] = clamp(prestige, 0, prog().prestige_tier(champ))
 	s.show()

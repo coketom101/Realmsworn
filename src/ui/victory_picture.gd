@@ -36,6 +36,9 @@ static func facts(entry: Dictionary, db) -> Dictionary:
 	var form = str(entry.get("form", ""))
 	if not db.cards.has(form):
 		form = str(entry.get("champion_card", ""))
+	var both = db.cards.has(str(entry.get("partner_form", "")))   # two champions on one adventure (src/adventure/pair_run.gd)
+	if both:
+		name += " & " + RunStory.first_name(str(db.champions.get(str(entry.get("partner", "")), {}).get("name", "")))
 	var stats = [["BATTLES WON", str(int(t.get("won", 0)))], ["ROUNDS", str(int(t.get("rounds", 0)))], ["NEXUS DAMAGE", str(int(t.get("dealt", 0)))]]
 	if int(entry.get("seconds", 0)) > 0:
 		stats.append(["TIME", RunRecords.clock(int(entry["seconds"]))])
@@ -48,7 +51,7 @@ static func facts(entry: Dictionary, db) -> Dictionary:
 			deck.append(e)
 			cards += int(e.get("n", 1))
 	return {"name": name, "epithet": str(entry.get("epithet", "")) if str(entry.get("epithet", "")) != "" else "the Victorious",
-		"art": str(db.art_file(form)) if db.cards.has(form) else "", "road": str(entry.get("adventure_name", "")),
+		"art": str(db.art_file(form)) if db.cards.has(form) else "", "art2": str(db.art_file(str(entry["partner_form"]))) if both else "", "road": str(entry.get("adventure_name", "")),
 		"stars": 0 if entry.get("nightmare", false) else clampi(int(entry.get("difficulty", 0)), 0, 10),
 		"tags": tags(entry), "hit": hit(entry, db), "stats": stats, "deck": deck, "cards": cards,
 		"rims": deck.map(func(e): return rim_of(db.cards[str(e["id"])])),
@@ -198,7 +201,16 @@ func _hero(r: Rect2, at: float, wide: float):
 	var soft = _picture(told["art"], 200)
 	if soft != null:
 		_cover(soft, r, 0.12, Color(0.62, 0.64, 0.74))
-	var art = _picture(told["art"], ART.x)
+	if told["art2"] != "":   # two champions share the room, each melting into the other
+		for i in range(2):
+			var mid = r.position.x + r.size.x * at + (i - 0.5) * minf(r.size.x * 0.46, wide * 0.6)
+			_figure(told[["art", "art2"][i]], r, mid, minf(wide, r.size.x * 0.62), r.size.x * 0.3)
+		return
+	_figure(told["art"], r, r.position.x + r.size.x * at, wide)
+
+# One champion's picture round the line `cx`, no further than `reach` to each side (0 = all of it), melting at its sides.
+func _figure(file: String, r: Rect2, cx: float, wide: float, reach := 0.0):
+	var art = _picture(file, ART.x)
 	if art == null:
 		return
 	var h = wide * ART.y / ART.x
@@ -207,16 +219,18 @@ func _hero(r: Rect2, at: float, wide: float):
 		h = r.size.y
 		wide = h * ART.x / ART.y
 	elif h > r.size.y:
-		top = (h - r.size.y) * minf(CardWidget.art_focus(told["art"], art, wide / r.size.y), 0.35)
-	var x = r.position.x + r.size.x * at - wide / 2.0
+		top = (h - r.size.y) * minf(CardWidget.art_focus(file, art, wide / r.size.y), 0.35)
+	var x = cx - wide / 2.0
 	var melt = 0.2
-	var cuts = [0.0, melt, 1.0 - melt, 1.0]
-	if x <= 0.0:   # it touches the edge: nothing to melt into there
-		cuts[1] = 0.0001
+	var side = maxf(0.0, 0.5 - reach / wide) if reach > 0.0 else 0.0
+	var cuts = [side, side + melt, 1.0 - side - melt, 1.0 - side]
+	var edge = x + wide * side <= 0.0   # it touches the edge: nothing to melt into there
+	if edge:
+		cuts[1] = side + 0.0001
 	for i in range(3):
 		var a = cuts[i]
 		var b = cuts[i + 1]
-		var ca = Color(1, 1, 1, 0.0 if i == 0 and x > 0.0 else 1.0)
+		var ca = Color(1, 1, 1, 0.0 if i == 0 and not edge else 1.0)
 		var cb = Color(1, 1, 1, 0.0 if i == 2 else 1.0)
 		var v0 = top / h
 		var v1 = (top + r.size.y) / h

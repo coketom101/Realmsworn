@@ -2,7 +2,7 @@ extends SceneTree
 # Dev tool: the battle page must fit the window with every prompt and button set of the right column (0.40: on
 # the phone layout, choosing attackers put its small buttons on three rows and the page grew
 # 21 px taller than the screen; 46 px while picking a Challenger target).
-#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/battle_fit_check.gd -- <width> <height> [touch] [phone] [sandbox] [plain] [heroics] [team] [portent] [ground] [golden] [lands] [seeded] [champions] [giant] [monster] [laststand] [plan] [tide] [pairs] [edge=<space>] [shots=<dir>]
+#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/battle_fit_check.gd -- <width> <height> [touch] [phone] [sandbox] [plain] [heroics] [team] [portent] [ground] [golden] [lands] [seeded] [champions] [giant] [monster] [laststand] [plan] [tide] [pairs] [duo] [edge=<space>] [shots=<dir>]
 # With "phone" the set-up battle is shown as a normal battle (the phone board, 600 canvas); add "sandbox" to keep
 # the sandbox's own battle (PC canvas and its tools drawer).
 # Ends with "battle fit check: N failures".
@@ -80,6 +80,9 @@ func _put(i):
 		EnemyPlans.setup(ui.game.players[ui.FOE], {"plans": Plans.setup_of([Plans.plan("marked_prey")], 3)})
 		ui.game.players[ui.FOE]["plans"]["due"] = 0
 		EnemyPlans.announce(ui.game)
+	if OS.get_cmdline_user_args().has("duo"):   # two champions on your side share the hero panel (src/adventure/pair_run.gd)
+		ui._screen_part().hero_face(ui.ME)   # (works out who leads, then the partner joins)
+		ui._screen_part()._leads.merge({ui.ME: "base:veyra", "mate": "base:grask"}, true)
 	if OS.get_cmdline_user_args().has("tide"):   # with a comeback goal's strip (src/ui/tide_ui.gd): the longest one, part of the way there
 		var TurnTide = load("res://src/engine/turn_tide.gd")
 		TurnTide.setup(ui.game.players[ui.ME], {"tide": load("res://src/adventure/tides.gd").config()})

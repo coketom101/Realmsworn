@@ -275,7 +275,7 @@ func test_ui_run_options_and_scores():
 	# duo: pick Ysolde, then Rhoswen
 	ui.menus.duo_on = true
 	ui.menus.show_adventure_champions(ADV, "", "base:champ_ysolde")
-	check(_named(ui.screen_root, "DuoBonus") != null, "partners show their duo bonus")
+	check(ui.screen == "partner", "the partner is chosen on the partner page (src/ui/pair_ui.gd)")
 	ui.saves.delete_run(ui.PROFILE)
 	ui.start_adventure(ADV, "base:champ_ysolde", 9, "base:champ_rhoswen", ui.menus.chosen_curses)
 	check(ui.run != null and ui.run.state.get("second_champion", "") == "base:champ_rhoswen", "the run starts with the partner")

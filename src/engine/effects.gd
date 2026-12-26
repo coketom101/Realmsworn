@@ -1513,6 +1513,17 @@ static func _landed(c, at, dealt: int) -> int:
 		break
 	return dealt
 
+# What a champion's own ability did to the other side: Nexus damage, and an enemy it finished (for the battle's story).
+static func _deed(c, ctx, at, dealt: int) -> int:
+	if c.tale != null and dealt > 0 and int(ctx.get("source", -1)) >= 0:
+		var u = c.find_unit(int(ctx["source"]))
+		if u != null and (at if typeof(at) == TYPE_INT else at["owner"]) != u["owner"]:
+			if typeof(at) == TYPE_INT:
+				c.deed(u, "dmg", dealt)
+			elif c.health_of(at) <= 0:
+				c.deed(u, "kills", 1)
+	return dealt
+
 static func _on_target(c, effect, t, ctx, amount):
 	var p = ctx["player"]
 	# Masquerade: an enemy effect aimed at a Mask is wasted and the Mask shatters.
@@ -1533,14 +1544,14 @@ static func _on_target(c, effect, t, ctx, amount):
 				c.tale.blame(c, ctx)
 		match effect["op"]:
 			"damage":
-				_landed(c, side, c.damage_nexus(side, amount, true, p))
+				_deed(c, ctx, side, _landed(c, side, c.damage_nexus(side, amount, true, p)))
 			"heal":
 				var before = c.players[side]["nexus"]
 				c.heal_nexus(side, amount)
 				if c.players[side]["nexus"] > before and side == p:
 					c.healed(p, -1, c.players[side]["nexus"] - before)
 			"drain":
-				c.heal_nexus(p, _landed(c, side, c.damage_nexus(side, amount, true, p)))
+				c.heal_nexus(p, _deed(c, ctx, side, _landed(c, side, c.damage_nexus(side, amount, true, p))))
 		return
 	if effect["op"] == "advance_countdown":
 		c.advance_countdown(c.find_landmark(t), amount)
@@ -1572,14 +1583,14 @@ static func _on_target(c, effect, t, ctx, amount):
 			if effect.get("spare_allies", false) and u["owner"] == p:
 				c.spared_hit(u)
 			else:
-				_landed(c, u, c.damage_unit(u, amount, true))
+				_deed(c, ctx, u, _landed(c, u, c.damage_unit(u, amount, true)))
 		"heal":
 			var healed = min(u["damage"], max(0, amount))
 			u["damage"] -= healed
 			if healed > 0 and u["owner"] == p:
 				c.healed(p, u["uid"], healed)
 		"drain":
-			c.heal_nexus(p, _landed(c, u, c.damage_unit(u, amount, true)))
+			c.heal_nexus(p, _deed(c, ctx, u, _landed(c, u, c.damage_unit(u, amount, true))))
 		"buff":
 			var suffix = "" if effect.get("duration", "round") == "permanent" else "_temp"
 			var pw = value(c, effect.get("power", 0), ctx)

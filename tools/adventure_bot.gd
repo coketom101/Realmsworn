@@ -3,12 +3,13 @@ extends SceneTree
 # it presses the buttons a player would, so a page without a way on, a run that stops, or progress lost by closing the
 # game shows up. tools/monkey.gd presses anything anywhere; this one stays on the road and gets to its end.
 #   godot --headless --path . --fixed-fps 60 --audio-driver Dummy -s tools/adventure_bot.gd -- [seed=1] [runs=3]
-#       [plan=<id>,<id>] [champ=<id>] [level=50] [new] [quick] [phone|upright] [fx] [skip=<feature>,..] [secs=600] [-v]
+#       [plan=<id>,<id>] [champ=<id>] [level=50] [new] [quick] [pair] [phone|upright] [fx] [skip=<feature>,..] [secs=600] [-v]
 # plan: adventure or mode ids, one per run ("modes" = every mode, "roads" = every adventure; default: a random one
 #   each). level: every champion's level, with all stars from 30 (default 50). new: a new player instead (nothing
 #   unlocked, features open win by win). Your side is played by the normal AI with odd moves mixed in, and the run
 #   goes on until it is won or lost. fx: full effects (default: off for two of three runs).
 # quick: adventures at their quick length (src/adventure/short_road.gd).
+# pair: every adventure with a second champion (src/adventure/pair_run.gd), drawn at random.
 # old=<folder>: instead, the saves of an older version in that folder: its run in progress is resumed, compared and
 #   played on (make them with the older version in a git worktree).
 # While it plays it checks, and prints a "BOT ..." block for:
@@ -206,19 +207,22 @@ func _start_next():
 	var second = ""
 	if mode and ui.db.modes[id].get("kind", "") == "double":
 		second = pool.filter(func(c): return c != champ)[0]
+	elif not mode and args.has("pair"):
+		var mates = ui.db.champions.keys().filter(func(c): return c != champ and ui.progression.is_unlocked(c))
+		second = mates[rng.randi_range(0, mates.size() - 1)] if not mates.is_empty() else ""
 	if mode and ui.db.modes[id].get("kind", "") == "hunt":   # it sets out from a poster: a monster, some clues and a tool
 		var beast = Bounties.board(ui.profile)[rng.randi_range(0, Bounties.board(ui.profile).size() - 1)]
 		var need = int(Bounties.numbers()["hunt_at"])
 		Bounties.case_of(ui.profile, beast)["clues"] = rng.randi_range(need, max(need, Bounties.clue_total()))
 		var left = Bounties.tools_left(ui.profile, beast)
 		Bounties.prepare(ui.profile, beast, left[rng.randi_range(0, left.size() - 1)])
-	label = "%s with %s" % [id, champ]
+	label = "%s with %s" % [id, champ] + (" and " + second if second != "" else "")
 	_say("run %d: %s%s" % [run_no, label, " (full effects)" if full else ""])
 	var seed_value = rng.randi_range(1, 1000000)
 	if mode:
 		ui.start_mode(id, champ, seed_value, second)
 	else:
-		ui.start_adventure(id, champ, seed_value, "", [], 0, args.has("quick"))
+		ui.start_adventure(id, champ, seed_value, second, [], 0, args.has("quick"))
 	if ui.run == null:
 		_problem("STUCK", "the run did not start: " + str(ui.message))
 		return

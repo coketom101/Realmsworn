@@ -30,7 +30,7 @@ const VERSION = 3   # the newest layout read; a run without MORE switches is sti
 # Byte 15: run features that are rolled from the run seed and can be turned off in Settings. A new one takes the next
 # free bit and its key goes in for_run, lines and main's start.
 const FLAGS = {"hunter": 1, "portents": 2, "giants": 4, "rival": 8, "living_ground": 16, "missions": 32, "day_night": 64, "wild_monsters": 128}   # the byte is full
-const MORE = {"short": 1, "boss_choice": 2}   # byte 16: the quick length (src/adventure/short_road.gd), two final bosses (boss_choice.gd)
+const MORE = {"short": 1, "boss_choice": 2, "pair": 4}   # byte 16: the quick length (src/adventure/short_road.gd), two final bosses (boss_choice.gd), two whole champions (pair_run.gd; a code with a partner and without it is an older, lighter duo)
 const ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
 const OFFERS = ["wild", "mixed", "focused"]
 # Game modes whose run is decided by the run seed alone. Daily, weekly and monthly maps already match for everyone
@@ -76,7 +76,7 @@ static func for_run(db, state, setup) -> String:
 		"hunter": bool(state.get("hunt", false)), "rival": bool(state.get("race", false)), "giants": bool(state.get("giants", false)),
 		"living_ground": bool(state.get("living_ground", false)), "missions": bool(state.get("missions", false)),
 		"day_night": bool(state.get("day_night", false)), "wild_monsters": bool(state.get("wild_monsters", false)),
-		"short": state.has("short"), "boss_choice": state.has("boss_choice")})
+		"short": state.has("short"), "boss_choice": state.has("boss_choice"), "pair": bool(state.get("pair", false))})
 
 # 0 for no season, else its place in the season list + 1.
 static func season_index(season) -> int:
@@ -286,7 +286,7 @@ static func lines(db, info, mine_setup) -> Array:
 		out.append("Length: quick")
 	out.append("Champion: " + str(db.champions[info["champion"]].get("name", info["champion"])))
 	if info.get("second", "") != "":
-		out.append("Partner: " + str(db.champions[info["second"]].get("name", info["second"])))
+		out.append(("With: " if info.get("pair", false) else "Partner: ") + str(db.champions[info["second"]].get("name", info["second"])))
 	var parts = Ascent.split(db, info.get("curses", []))
 	if int(parts[0]) > 0 and info.get("kind", "") != "mode":
 		out.append("Ascent %d" % int(parts[0]))

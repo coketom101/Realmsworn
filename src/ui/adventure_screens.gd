@@ -1,6 +1,8 @@
 extends RefCounted
 # Adventure screens: map, rewards, shop, healer, events and the end of a run.
 # Like the combat screen, these only read the run state and call AdventureRun methods.
+const PairRun = preload("res://src/adventure/pair_run.gd")
+const PairSynergy = preload("res://src/content/pair_synergy.gd")
 const RunBar = preload("res://src/ui/run_bar.gd")
 const RunCodePanel = preload("res://src/ui/run_code_panel.gd")
 const Bounties = preload("res://src/progression/bounties.gd")
@@ -947,6 +949,12 @@ func arrival(card_id, extra = "", gild = "") -> String:
 
 func arrival_note(card_id, extra = "", gild = "") -> String:
 	return _rewards_part().arrival_note(card_id, extra, gild)
+
+func two_walk() -> bool:
+	return _rewards_part().two_walk()
+
+func pair_fit(card_id, usual) -> String:
+	return _rewards_part().pair_fit(card_id, usual)
 
 func synergy_names(card_id) -> String:
 	return _rewards_part().synergy_names(card_id)

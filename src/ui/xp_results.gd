@@ -13,6 +13,9 @@ const StoryPage = preload("res://src/ui/story_page.gd")
 const StatIcon = preload("res://src/ui/stat_icon.gd")
 const RelicForge = preload("res://src/progression/relic_forge.gd")
 const ForgeArt = preload("res://src/ui/forge_art.gd")
+const Faces = preload("res://src/ui/drama/faces.gd")
+const PairRun = preload("res://src/adventure/pair_run.gd")
+const PairSynergy = preload("res://src/content/pair_synergy.gd")
 
 # True when a finished run ends on this page: it paid champion XP or fought a battle worth telling.
 static func wanted(run) -> bool:
@@ -27,7 +30,7 @@ static func wanted(run) -> bool:
 # What paid the XP, as [[label, xp]]: the battles won, finishing the adventure and the run's bonuses (curses,
 # prestige, faster economies). The parts always add up to the total.
 static func parts(run, adventure: Dictionary) -> Array:
-	var total = int(run.state.get("result", {}).get("xp", 0))
+	var total = int(run.state.get("result", {}).get("shared_xp", run.state.get("result", {}).get("xp", 0)))   # (two champions share it)
 	var base = int(run.state.get("xp", 0))
 	var per_win = int(adventure.get("xp", {}).get("per_win", 0))
 	var wins = int(run.state.get("stats", {}).get("wins", 0))
@@ -110,20 +113,31 @@ static func show(ui):
 	page.add_child(body)
 	var animate = page.is_inside_tree() and ui.effects_level() != "off"
 	_verdict(ui, side, won)
-	_experience(ui, side, champ, result, animate)
+	if PairRun.on(run.state):
+		_pair(ui, side, result, animate)
+	else:
+		_experience(ui, side, champ, result, animate)
 	var lines = reward_lines(ui, run, won)
 	var tiles = currency_tiles(result.get("currencies", {}))
+	var tight = PairRun.on(run.state) and phone and not upright   # two champions fill a sideways phone's column: the tiles scroll
 	if not tiles.is_empty():   # what the run paid as tiles, not a line of words
-		_tile_row(ui, side, tiles, true, not upright or tiles.size() > 5)   # more than five in one upright row would break their names
+		if not tight:
+			_tile_row(ui, side, tiles, true, not upright or tiles.size() > 5)   # more than five in one upright row would break their names
 		lines = lines.filter(func(l): return l[0] != "REWARDS")
-	if not lines.is_empty() and not upright:
+	if (not lines.is_empty() or tight) and not upright:
 		var rewards = ScrollContainer.new()
 		rewards.name = "XpRewards"
 		rewards.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 		rewards.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		rewards.custom_minimum_size.y = 60
 		side.add_child(rewards)
-		_reward_rows(ui, rewards, lines)
+		var under = VBoxContainer.new()
+		under.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		under.add_theme_constant_override("separation", 8)
+		rewards.add_child(under)
+		if tight and not tiles.is_empty():
+			_tile_row(ui, under, tiles, true, true)
+		_reward_rows(ui, under, lines)
 	StoryPage.build(ui, tale, {"story": RunStory.moments(run.state, db), "battles": RunStory.battles(run.state), "deck": RunStory.final_deck(run.state, db)}, animate)
 	if not lines.is_empty() and upright:   # under the scenes and the road, before the deck's many cards
 		var box = VBoxContainer.new()
@@ -146,16 +160,12 @@ static func _verdict(ui, side, won):
 	var db = ui.db
 	var phone = UITheme.phone_pages
 	var champ = str(run.state.get("champion_id", ""))
+	var pair = PairRun.on(run.state)   # (two champions have their portraits on their own cards below)
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 14)
 	side.add_child(row)
-	var portrait = Portrait.new()
-	portrait.name = "XpPortrait"
-	portrait.art_file = db.art_file(db.champions[champ]["card"]) if db.champions.has(champ) else ""
-	var pd = 104.0 if not phone else 92.0
-	portrait.custom_minimum_size = Vector2(pd, pd)
-	portrait.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	row.add_child(portrait)
+	if not pair:
+		row.add_child(_portrait(db, champ, won, 104.0 if not phone else 92.0, "XpPortrait"))
 	var col = VBoxContainer.new()
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -164,7 +174,7 @@ static func _verdict(ui, side, won):
 	var verdict = ui._add_label(col, "VICTORY" if won else "DEFEAT", 38)
 	verdict.name = "XpVerdict"
 	UITheme.heading(verdict, 38 if not phone else 31, Color("#f6e2b0") if won else Color("#e88a80"), 3, 800)
-	var earned = ui._add_label(col, "%s %s" % [RunStory.first_name(str(db.champions.get(champ, {}).get("name", ""))), RunStory.epithet(run.state, db)], 17)
+	var earned = ui._add_label(col, "%s %s" % [RunStory.who(run.state, db), RunStory.epithet(run.state, db)], 17)
 	earned.name = "StoryEpithet"
 	UITheme.heading(earned, 17 if not phone else 16, Color.WHITE, 1, 600)
 	earned.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -172,13 +182,99 @@ static func _verdict(ui, side, won):
 	var adv = ui._add_label(col, str(run.adventure().get("name", "")).to_upper(), 12)
 	UITheme.heading(adv, 12, UITheme.DIM, 2, 600)
 	adv.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	if pair:
+		adv.visible = not phone or UITheme.upright   # a sideways phone has room for the two and nothing more
+		for l in [verdict, earned, adv]:
+			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+
+static func _portrait(db, champ, won, side, name) -> Control:
+	var portrait = Portrait.new()
+	portrait.name = name
+	var card = str(db.champions[champ]["card"]) if db.champions.has(champ) else ""
+	portrait.art_file = Faces.files(card).get("happy" if won else "hurt", "")   # glad of the win, or still smarting
+	portrait.close_up = portrait.art_file != ""
+	if portrait.art_file == "" and card != "":
+		portrait.art_file = db.art_file(card)
+	portrait.custom_minimum_size = Vector2(side, side)
+	portrait.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	return portrait
+
+# Two champions on one adventure (src/adventure/pair_run.gd): a card each, with half the experience and its own level
+# bar, and what each of them did on the road. The better of the two in anything has its number in gold.
+const DEEDS = [["dmg", "damage", "damage", "Damage its strikes and abilities dealt"], ["kills", "kill", "kills", "Enemy units it defeated"],
+	["levels", "level-up", "level-ups", "Times it levelled up in a battle"], ["ults", "Ultimate", "Ultimates", "Ultimates it unleashed or joined"]]
+
+static func _pair(ui, side, result, animate):
+	var run = ui.run
+	var db = ui.db
+	var phone = UITheme.phone_pages
+	var champs = PairRun.champions(run.state)
+	var deeds = PairRun.deeds(db, run.state)
+	var got = [result, result.get("partner", {})]
+	var share = ui._add_label(side, "%s XP, half each" % UITheme.amount(int(result.get("shared_xp", 0))), 14)
+	share.name = "XpShared"
+	share.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	UITheme.heading(share, 14, UITheme.GOLD_BRIGHT, 1, 700)
+	share.tooltip_text = "\n".join(PackedStringArray(parts(run, run.adventure()).map(func(p): return "%s +%d XP" % [p[0], int(p[1])])))
+	share.mouse_filter = Control.MOUSE_FILTER_PASS
+	for i in range(2):
+		var champ = champs[i]
+		var other = champs[1 - i]
+		var card = PanelContainer.new()
+		card.name = "XpHero%d" % i
+		var pad = 9 if not phone else 6
+		var box = UITheme.glass().margins(pad, pad)
+		card.add_theme_stylebox_override("panel", box)
+		side.add_child(card)
+		var row = HBoxContainer.new()
+		row.add_theme_constant_override("separation", 10)
+		card.add_child(row)
+		row.add_child(_portrait(db, champ, str(run.state.get("status", "")) == "won", 78.0 if not phone else 66.0, "XpPortrait%d" % i))
+		var col = VBoxContainer.new()
+		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		col.alignment = BoxContainer.ALIGNMENT_CENTER
+		col.add_theme_constant_override("separation", 3)
+		row.add_child(col)
+		var head = HBoxContainer.new()
+		col.add_child(head)
+		var nm = ui._add_label(head, PairSynergy.short_name(db, champ), 17)
+		nm.name = "XpHeroName%d" % i
+		UITheme.heading(nm, 17, Color.WHITE, 0, 700)
+		nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		nm.clip_text = true
+		var lvl = ui._add_label(head, "", 13)
+		lvl.name = "XpLevel%d" % i
+		UITheme.heading(lvl, 13, Color("#d9c7a6"), 1, 700)
+		_level_bar(ui, col, champ, got[i], animate, lvl, 24 if not phone else 22, 0.9 * i)
+		var row2 = HBoxContainer.new()
+		row2.name = "XpDeeds%d" % i
+		row2.add_theme_constant_override("separation", 10)
+		col.add_child(row2)
+		for d in DEEDS:
+			var n = int(deeds[champ][d[0]])
+			if n == 0 and int(deeds[other][d[0]]) == 0:
+				continue   # nobody did this
+			var best = n > int(deeds[other][d[0]])
+			var one = HBoxContainer.new()
+			one.add_theme_constant_override("separation", 4)
+			one.tooltip_text = d[3]
+			one.set_meta("tap_tip", true)
+			one.mouse_filter = Control.MOUSE_FILTER_PASS
+			row2.add_child(one)
+			var num = ui._add_label(one, UITheme.amount(n), 15)
+			num.name = "XpDeed_%s" % d[0]
+			UITheme.heading(num, 15, UITheme.GOLD_BRIGHT if best else UITheme.TEXT, 0, 700)
+			var said = ui._add_label(one, d[1] if n == 1 else d[2], 12, UITheme.GOLD if best else UITheme.DIM)
+			said.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			var thin = UITheme.ui_font(400, 0)
+			if thin != null:
+				said.add_theme_font_override("font", thin)
 
 # The experience earned with what paid it, and the level bar filling through every level reached.
 static func _experience(ui, side, champ, result, animate):
 	var db = ui.db
 	var phone = UITheme.phone_pages
 	var gained = int(result.get("xp", 0))
-	var prog = ui.progression
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
 	side.add_child(row)
@@ -189,13 +285,25 @@ static func _experience(ui, side, champ, result, animate):
 	UITheme.heading(cap, 12, Color("#d9c7a6"), 2, 600)
 	cap.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	cap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var name_line = ui._add_label(row, "LEVEL %d" % prog.level(champ), 15)
+	var name_line = ui._add_label(row, "", 15)
 	name_line.name = "XpLevel"
 	UITheme.heading(name_line, 15, Color.WHITE, 2, 800)
 	name_line.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var sources = parts(ui.run, ui.run.adventure())
 	row.tooltip_text = "\n".join(PackedStringArray(sources.map(func(p): return "%s +%d XP" % [p[0], int(p[1])])))
 	row.mouse_filter = Control.MOUSE_FILTER_PASS
+	_level_bar(ui, side, champ, result, animate, name_line, 38 if not phone else 34)
+	var partner = result.get("partner", {})
+	if typeof(partner) == TYPE_DICTIONARY and db.champions.has(str(partner.get("champion", ""))):
+		ui._add_label(side, "%s also earned %d XP" % [db.champions[partner["champion"]]["name"], int(partner.get("xp", 0))], 13, UITheme.DIM)
+
+# The level bar of `champ`, filling through every level that `got` {xp, levels, mastery} reached, with its count under it.
+# `name_line` counts the level along; the bar starts `wait` seconds later than usual.
+static func _level_bar(ui, box, champ, got, animate, name_line, height, wait := 0.0):
+	var db = ui.db
+	var prog = ui.progression
+	var gained = int(got.get("xp", 0))
+	name_line.text = "LEVEL %d" % prog.level(champ)
 	var into = prog.xp_progress(champ)
 	var mastery = mastery_bar(prog, champ, gained)   # past the last level the bar fills Mastery ranks (UI pass 47)
 	var count_text = ("%d / %d" % [int(into[0]), int(into[1])]) if int(into[1]) > 0 else "MAX LEVEL"
@@ -216,23 +324,24 @@ static func _experience(ui, side, champ, result, animate):
 		bar.up_word = "RANK UP!"
 		bar.tint = MASTERY_TONE
 		bar.setup(RewardFeel.xp_segments(mastery["before"], mastery["now"], mastery["totals"]), gained, animate)
-	bar.custom_minimum_size = Vector2(0, 38 if not phone else 34)
-	side.add_child(bar)
+	bar.custom_minimum_size = Vector2(0, height)
+	bar._start_delay += wait
+	box.add_child(bar)
 	var under = HBoxContainer.new()
 	under.add_theme_constant_override("separation", 10)
-	side.add_child(under)
+	box.add_child(under)
 	var count = ui._add_label(under, count_text, 13)
 	count.name = "XpCount"
 	UITheme.heading(count, 13, UITheme.GOLD_BRIGHT, 1, 700)
 	count.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var reached = []
-	var levels = result.get("levels", [])
+	var levels = got.get("levels", [])
 	if not levels.is_empty():
 		var up = ui._add_label(under, "LEVEL %d REACHED" % int(levels[-1]) if levels.size() == 1 else "LEVELS %d TO %d REACHED" % [int(levels[0]), int(levels[-1])], 13)
 		up.name = "XpLevelsReached"
 		UITheme.heading(up, 13, UITheme.GOLD_BRIGHT, 1, 700)
 		reached.append(up)
-	var ranks = result.get("mastery", [])
+	var ranks = got.get("mastery", [])
 	if not ranks.is_empty():
 		var mr = ui._add_label(under, "MASTERY %d REACHED" % int(ranks[-1]) if ranks.size() == 1 else "MASTERY %d TO %d REACHED" % [int(ranks[0]), int(ranks[-1])], 13)
 		mr.name = "XpMasteryReached"
@@ -240,9 +349,6 @@ static func _experience(ui, side, champ, result, animate):
 		reached.append(mr)
 	if animate and not bar._done:
 		_follow_fill(ui, bar, name_line, reached, mastery.is_empty())
-	var partner = result.get("partner", {})
-	if typeof(partner) == TYPE_DICTIONARY and db.champions.has(str(partner.get("champion", ""))):
-		ui._add_label(side, "%s also earned %d XP" % [db.champions[partner["champion"]]["name"], int(partner.get("xp", 0))], 13, UITheme.DIM)
 
 # What the run paid, one entry under another: its tag, then its words.
 static func _reward_rows(ui, parent, lines: Array):
@@ -310,7 +416,7 @@ static func _ways_on(ui, page, foot_h):
 		var same = ui._add_button(row_box, "Play again", ui.end_run_play_again)
 		same.name = "EndRunPlayAgain"
 		same.custom_minimum_size = Vector2(200 if not phone else 170, h)
-		same.tooltip_text = "The same adventure with the same champion"
+		same.tooltip_text = "The same adventure with the same champion%s" % ("s" if PairRun.on(run.state) else "")
 	var code = str(run.state.get("share_code", ""))
 	if str(run.state.get("status", "")) == "won":   # a picture of it to keep or send, with the run's code (share_win.gd)
 		var show = ui._add_button(row_box, "Share this win" if not upright else "Share win", func(): ShareWin.open_run(ui, run.state))
@@ -458,7 +564,7 @@ const TAG_ICONS = [["WEEKLY CACHE", "spark"], ["LEVEL", "level"], ["MASTERY", "s
 	["BOUNTY", "star"], ["THE HUNT", "sword"], ["CLUES", "card"], ["HAUL", "sack"], ["CAUGHT", "bell"]]
 static func tag_icon(tag: String) -> String:
 	for t in TAG_ICONS:
-		if tag.begins_with(t[0]):
+		if tag.get_slice(", ", tag.get_slice_count(", ") - 1).begins_with(t[0]):   # ("GRASK, LEVEL 8")
 			return t[1]
 	return ""
 
@@ -473,13 +579,18 @@ static func reward_lines(ui, run, won) -> Array:
 	var db = ui.db
 	var champ = str(run.state.get("champion_id", ""))
 	var result = run.state.get("result", {})
-	for lvl in result.get("levels", []):
-		var texts = []
-		for e in ui.progression.rewards_at(champ, int(lvl)):
-			texts.append(str(e.get("text", "")))
-		out.append(["LEVEL %d" % int(lvl), ", ".join(PackedStringArray(texts)) if not texts.is_empty() else "Level up!", UITheme.GOLD_BRIGHT])
-	for rank in result.get("mastery", []):   # past the last level (Progression MASTERY)
-		out.append(["MASTERY %d" % int(rank), ui.progression.mastery_text(int(rank)), MASTERY_TONE])
+	var got = {champ: result}
+	if PairRun.on(run.state):   # two champions: what each one's levels gave, with its name on the line
+		got[PairRun.champions(run.state)[1]] = result.get("partner", {})
+	for who in got:
+		var tag = "" if got.size() == 1 else "%s, " % PairSynergy.short_name(db, who).to_upper()
+		for lvl in got[who].get("levels", []):
+			var texts = []
+			for e in ui.progression.rewards_at(who, int(lvl)):
+				texts.append(str(e.get("text", "")))
+			out.append(["%sLEVEL %d" % [tag, int(lvl)], ", ".join(PackedStringArray(texts)) if not texts.is_empty() else "Level up!", UITheme.GOLD_BRIGHT])
+		for rank in got[who].get("mastery", []):   # past the last level (Progression MASTERY)
+			out.append(["%sMASTERY %d" % [tag, int(rank)], ui.progression.mastery_text(int(rank)), MASTERY_TONE])
 	for rid in run.state.get("relics_found", []):
 		if db.relics.has(rid):
 			out.append(["RELIC", "%s - %s" % [db.relics[rid]["name"], db.relics[rid]["text"]], Color("#d8a8ff")])
@@ -509,6 +620,7 @@ class Shade extends Control:
 class Portrait extends Control:
 	const CardWidget = preload("res://src/ui/card_widget.gd")
 	var art_file = ""
+	var close_up = false   # a painted face (faces.gd), not a whole card
 	func _ready():
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 	func _draw():
@@ -520,7 +632,7 @@ class Portrait extends Control:
 		if tex != null:
 			var ts = tex.get_size()
 			var side = min(ts.x, ts.y * 0.8)
-			var src = Rect2(Vector2((ts.x - side) / 2, ts.y * 0.08), Vector2(side, side))
+			var src = Rect2(Vector2((ts.x - side) / 2, (ts.y - side) / 2 if close_up else ts.y * 0.08), Vector2(side, side))
 			var pts = PackedVector2Array()
 			var uvs = PackedVector2Array()
 			for i in range(48):

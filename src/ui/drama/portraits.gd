@@ -13,6 +13,8 @@ const HUGE = 3             # a unit of this weight (card_weight.gd: cost 7 and u
 const HARD = 4             # a Nexus blow this big makes the other hero gloat
 const TIME = {"wince": 0.6, "gloat": 1.25, "relief": 0.9, "cheer": 1.2, "dread": 1.2, "fall": 1.6, "triumph": 2.2}
 
+const MATE_LATER = 0.09
+
 # How worn a hero looks with this much of its Nexus left.
 static func wear_of(nexus, full) -> float:
 	return clampf(1.0 - float(nexus) / max(1.0, float(full)), 0.0, 1.0) if Drama.on() else 0.0
@@ -60,8 +62,15 @@ static func _looms(s) -> bool:
 static func play(plan, heroes: Array, was: Array):
 	var list = steps(plan)
 	var ends = range(2).map(func(i): return heroes[i].wear if i < heroes.size() and is_instance_valid(heroes[i]) else 0.0)
-	for side in range(2):
-		var h = heroes[side] if side < heroes.size() else null
+	var panels = []   # [side, panel]: two champions in one panel both take it, the second one a moment later
+	for side in range(min(2, heroes.size())):
+		if is_instance_valid(heroes[side]):
+			panels.append([side, heroes[side], 0.0])
+			if heroes[side].mate != null:
+				panels.append([side, heroes[side].mate, MATE_LATER])
+	for entry in panels:
+		var side = entry[0]
+		var h = entry[1]
 		if not is_instance_valid(h) or not h.is_inside_tree() or h.art_file == "":
 			continue
 		var mine = list.filter(func(s): return s["side"] == side)
@@ -84,7 +93,9 @@ static func play(plan, heroes: Array, was: Array):
 				var t = Drama.tween(h)
 				t.tween_interval(max(0.001, last.map(func(s): return float(s["at"])).max()))
 				t.tween_callback(h.calm_down.bind(after))
-		for s in mine:
+		for m in mine:
+			var s = m.duplicate()
+			s["at"] = float(m["at"]) + entry[2]
 			_face(h, side, s)
 			_act(h, s, -1.0 if side == 0 else 1.0)
 
@@ -145,6 +156,8 @@ static func _pose(h, lean: Vector2, swell: float, turn: float, flush: Color):
 
 # How a hero stands once the battle is over (a redraw of the result).
 static func rest(h, over: bool, won: bool):
+	if h.mate != null:
+		rest(h.mate, over, won)
 	if over and Drama.on():
 		var dir = 1.0 if h.away else -1.0
 		if won:

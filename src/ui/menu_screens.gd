@@ -2297,7 +2297,15 @@ func adventure_setup():
 
 # The Adventures page: the painted world map with its side panel (src/ui/world_map.gd).
 const WORLD_MAP = "res://src/ui/world_map.gd"
+const PAIR_UI = "res://src/ui/pair_ui.gd"
 var world = null
+
+# The page where a partner is chosen (two champions on one adventure).
+var _pair = null
+func pair_ui():
+	if _pair == null:
+		_pair = load(PAIR_UI).new(self)
+	return _pair
 
 func world_map():
 	if world == null:

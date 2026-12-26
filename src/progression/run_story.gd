@@ -168,6 +168,8 @@ static func _start(state, db) -> Dictionary:
 	if not gained.is_empty() and db.powers.has(gained[0]):
 		first = ", with %s as the first power" % db.powers[gained[0]].get("name", "")
 	var name = str(db.champions.get(champ, {}).get("name", db.cards.get(card, {}).get("name", "Your champion")))
+	if db.champions.has(state.get("second_champion", "")):
+		name = who(state, db)
 	return _scene("start", {"name": name, "road": road_name(state, db).replace("The hunt for", "the hunt for"), "first": first}, "card:" + card if card != "" else "", 0)
 
 static func _champion_card(state, db) -> String:
@@ -289,7 +291,7 @@ static func _ending(state, db, list: Array, status) -> Dictionary:
 				rounds += int(b.get("rounds", 0))
 				dealt += int(b.get("dealt", 0))
 			var sum = "%s, %s and %d Nexus damage" % [fights, _times(rounds, "round", "rounds"), dealt] if rounds > 0 else "Every battle"
-			return _scene("end_won", {"road": road, "sum": sum, "first_name": first_name(str(db.champions.get(str(state.get("champion_id", "")), {}).get("name", "your champion")))}, pic, at)
+			return _scene("end_won", {"road": road, "sum": sum, "first_name": who(state, db)}, pic, at)
 		"lost":
 			if list.is_empty() or list[-1].get("won", false):
 				return _scene("end_left", {"road": road, "sum": fights}, pic, at)
@@ -449,7 +451,12 @@ static func final_deck(state, db) -> Array:
 	return ids.map(func(id): return {"id": id, "n": n[id], "new": not began.has(db.base_of(id)) or db.cards[id].get("fused", "") != ""})
 
 # ---------- the name the run earned ----------
+const MANY = ["the Secret-Finder", "the Avenger", "the Reaper", "the Spellweaver", "the Collector"]   # said of two as "the Reapers"
 static func epithet(state, db, status := "") -> String:
+	var name = _epithet(state, db, status)
+	return name + "s" if MANY.has(name) and db.champions.has(state.get("second_champion", "")) else name
+
+static func _epithet(state, _db, status) -> String:
 	var won = (status if status != "" else str(state.get("status", ""))) == "won"
 	var list = battles(state)
 	var t = RunRecap.totals(state)
@@ -484,6 +491,13 @@ static func epithet(state, db, status := "") -> String:
 	if won:
 		return "the Victorious"
 	return "the Far-Travelled" if wins >= 8 else ("the Unbowed" if wins >= 3 else "the Fallen")
+
+# Who walked the road: "Veyra", or "Veyra & Grask" when two champions went together.
+static func who(state, db) -> String:
+	var names = [str(db.champions.get(str(state.get("champion_id", "")), {}).get("name", "your champion"))]
+	if db.champions.has(state.get("second_champion", "")):
+		names.append(str(db.champions[state["second_champion"]]["name"]))
+	return " & ".join(PackedStringArray(names.map(func(n): return first_name(n))))
 
 # "Veyra, the Red Vow" -> "Veyra"; "Old Kettu", other short names and pairs stay whole; a title keeps the name after it
 # ("Marshal Ottavia", not "Marshal").

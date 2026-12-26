@@ -394,6 +394,21 @@
    "tint": "#7fe0c4"
   },
   {
+   "id": "pairs",
+   "name": "Two champions together",
+   "wins": 7,
+   "group": "home",
+   "setting": "",
+   "text": "take a second champion on an adventure, with both decks and star powers",
+   "how": [
+    "Press + Partner beside your champion on the world map. Both bring their whole deck, relics and star powers, and one of them is always in your opening hand.",
+    "They split the adventure's XP, no support champions join on the road, and the enemies are tougher. The letter on each partner says how well the two go together."
+   ],
+   "pic": "champion",
+   "icon": "power",
+   "tint": "#ffd76a"
+  },
+  {
    "id": "ground",
    "name": "Living battlefields",
    "wins": 7,

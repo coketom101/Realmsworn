@@ -670,3 +670,8 @@ Your side's battle config may carry `tide` (assets/heroics/heroics.json, frozen 
 - Done: at once draw `draw` (never from an empty deck) and get `mana` back, what finds no empty gem goes to spell mana;
   side 0 counts `tides_turned`. Missed: nothing. None while a boss's plan is coming, the boss is Vulnerable, or in a last stand.
 - Fx `{"t": "tide", "how": set | step | done | missed}`. The enemy's AI doesn't play around it.
+
+## Two champions on one side (2026-12-25)
+- A side's battle config `open_champion`: [card ids]. The opening hand, also after the swap, always holds one of them (without one, its costliest card is swapped for the first of them in the deck; no random draw). Absent = nothing changes, so saved battles replay.
+- The second champion of such a run needs `pair_need` points for the Team Ultimate (assets/heroics/team_ultimates.json) instead of `need`; the number is frozen in the side's `team` config like any partner's.
+- Fx-free counters: Combat keeps what each champion kind of side 0 did (`deed`: dmg, kills, levels, plays, ults) for the victory page. No rule reads it.

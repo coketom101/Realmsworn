@@ -7,6 +7,8 @@ const DayNight = preload("res://src/adventure/day_night.gd")
 const Host = preload("res://src/ui/adventure_screens.gd")
 const CampFusion = preload("res://src/adventure/camp_fusion.gd")
 const Fusion = preload("res://src/engine/fusion.gd")
+const PairRun = preload("res://src/adventure/pair_run.gd")
+const PairSynergy = preload("res://src/content/pair_synergy.gd")
 const FusedLook = preload("res://src/ui/fused_look.gd")
 
 const RESULT_ASPECT = 1.4      # card height for its width
@@ -91,11 +93,38 @@ func _deck_list(panel):
 	for side in ["left", "top", "right", "bottom"]:
 		pad.add_theme_constant_override("margin_" + side, 8)
 	scroll.add_child(pad)
+	var list = VBoxContainer.new()
+	list.add_theme_constant_override("separation", 10)
+	pad.add_child(list)
+	for part in parts():
+		if part["name"] != "":
+			var head = Host.UITheme.SectionTitle.new(part["name"])
+			head.name = "FusePart%d" % list.get_child_count()
+			list.add_child(head)
+		_cards(list, part["entries"])
+
+# The deck's cards as the page shows them: [{"name", "entries"}]. Two champions on the road (src/adventure/pair_run.gd)
+# each have their own part, so a card of one is easily joined with a card of the other.
+func parts() -> Array:
+	var state = host.run().state
+	if not PairRun.on(state):
+		return [{"name": "", "entries": entries}]
+	var owners = PairRun.owners(host.db(), state)
+	var out = []
+	for cid in PairRun.champions(state) + [""]:
+		var name = PairSynergy.short_name(host.db(), cid) + "'s cards" if cid != "" else "Found on the road"
+		var mine = entries.filter(func(e): return str(owners.get(e["base"], "")) == cid)
+		if not mine.is_empty():
+			out.append({"name": name, "entries": mine})
+	return out
+
+func _cards(list, some: Array):
 	var flow = HFlowContainer.new()
+	flow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	flow.add_theme_constant_override("h_separation", 12)
 	flow.add_theme_constant_override("v_separation", 12)
-	pad.add_child(flow)
-	for e in entries:
+	list.add_child(flow)
+	for e in some:
 		var info = ui._card_info(e["id"])
 		if e["count"] > 1:
 			info["status"] = ["x%d in deck" % e["count"]]
@@ -187,7 +216,7 @@ func _words(p) -> String:
 	if p.has("why"):
 		return p["why"]
 	if picks.is_empty():
-		return "Tap two cards of your deck to fuse them."
+		return "Tap two cards of your deck to fuse them." if not PairRun.on(host.run().state) else "Tap two cards to fuse them. A card from each champion works too."
 	if picks.size() == 1:
 		return "Now tap the card to fuse into %s%s." % [host.db().cards[picks[0]]["name"], ", or tap it again for two of its copies" if why_dim(picks[0]) == "" else ""]
 	return result_words(host.db(), host.run(), p)

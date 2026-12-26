@@ -147,11 +147,13 @@ func _row(list, r):
 	row.add_theme_constant_override("separation", 12)
 	v.add_child(row)
 	row.add_child(_champ_art(str(r.get("champion_card", ""))))
+	if _partner(r) != "":   # two champions went together
+		row.add_child(_champ_art(str(ui.db.champions[_partner(r)]["card"])))
 	var col = VBoxContainer.new()
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	col.add_theme_constant_override("separation", 2)
 	row.add_child(col)
-	var title = ui._add_label(col, "%s  -  %s" % [str(r.get("adventure_name", "Adventure")), str(r.get("champion_name", ""))], 15)
+	var title = ui._add_label(col, "%s  -  %s" % [str(r.get("adventure_name", "Adventure")), _who(r, str(r.get("champion_name", "")))], 15)
 	UITheme.heading(title, 15, UITheme.TEXT, 1, 700)
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # two lines when the row beside the section list is narrow
 	var tot = r.get("totals", {})
@@ -185,7 +187,7 @@ func _row(list, r):
 func _recap(v, r):
 	var told = typeof(r.get("story")) == TYPE_ARRAY and not r["story"].is_empty()
 	if told:
-		var name = UITheme.heading(ui._add_label(v, "%s %s" % [StoryPage.RunStory.first_name(str(r.get("champion_name", ""))), str(r.get("epithet", ""))], 18), 18, UITheme.GOLD, 1, 700)
+		var name = UITheme.heading(ui._add_label(v, "%s %s" % [_who(r, StoryPage.RunStory.first_name(str(r.get("champion_name", "")))), str(r.get("epithet", ""))], 18), 18, UITheme.GOLD, 1, 700)
 		name.name = "RunEpithet"
 		StoryPage.build(ui, v, r)
 	var wide = not UITheme.phone_pages and ui.menus.page_w() >= RECAP_TWO_COLUMNS
@@ -351,3 +353,13 @@ class RowArt extends Control:
 		var fade = Rect2(r.position, Vector2(r.size.x * 0.7, r.size.y))
 		draw_polygon(PackedVector2Array([fade.position, Vector2(fade.end.x, fade.position.y), fade.end, Vector2(fade.position.x, fade.end.y)]),
 			PackedColorArray([bg, clear, clear, bg]))
+
+# The second champion of a pair's run ("" on every other, and when its pack is gone).
+func _partner(r) -> String:
+	var cid = str(r.get("partner", ""))
+	return cid if ui.db.champions.has(cid) else ""
+
+func _who(r, name: String) -> String:
+	if _partner(r) == "":
+		return name
+	return "%s & %s" % [name.get_slice(",", 0), StoryPage.RunStory.first_name(str(ui.db.champions[_partner(r)]["name"]))]

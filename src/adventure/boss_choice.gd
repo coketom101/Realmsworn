@@ -59,7 +59,7 @@ static func playable(db, enemy) -> bool:
 	return enemy.get("cards", []).all(func(id): return db.materialize(id)) and enemy.get("powers", []).all(func(id): return db.ability_source(id) != null)
 
 # The challengers for a road: [{"adventure", "stop"}], sorted by adventure id. Nobody this road already has.
-static func challengers(db, adv: Dictionary, nodes: Array, champion := "") -> Array:
+static func challengers(db, adv: Dictionary, nodes: Array, champion := "", second := "") -> Array:
 	var names = {}
 	var decks = {}
 	for n in adv.get("nodes", []) + nodes:   # (as the run has them, and as they were written)
@@ -78,7 +78,8 @@ static func challengers(db, adv: Dictionary, nodes: Array, champion := "") -> Ar
 		var boss = ShortRoad.final_boss(other)
 		if boss.is_empty() or names.has(str(boss["name"]).get_slice(",", 0)) or decks.has(RunPacing.enemy_of(boss)) or not playable(db, boss.get("enemy")):
 			continue
-		if champion != "" and str(db.decks.get(str(boss["enemy"].get("deck", "")), {}).get("champion", "")) == champion:
+		var led_by = str(db.decks.get(str(boss["enemy"].get("deck", "")), {}).get("champion", ""))
+		if led_by != "" and [champion, second].has(led_by):   # (nobody faces a champion that travels with you)
 			continue   # nobody fights themselves at the end of the road
 		out.append({"adventure": id, "stop": boss})
 	return out
@@ -105,7 +106,7 @@ static func cast(run) -> bool:
 	if not fits(run):
 		return false
 	var adv = run.adventure()
-	var from = challengers(run.db, adv, run.db.adventures[adv["id"]].get("nodes", []), str(run.state.get("champion_id", "")))
+	var from = challengers(run.db, adv, run.db.adventures[adv["id"]].get("nodes", []), str(run.state.get("champion_id", "")), str(run.state.get("second_champion", "")))
 	if from.is_empty():
 		return false
 	var dice = _dice(run)

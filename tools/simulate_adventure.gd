@@ -24,6 +24,10 @@ extends SceneTree
 # ascent=N plays at that Ascent level (its level curses, src/adventure/ascent.gd), with or without curses=.
 # curses=a,b takes those curses (ids or the part after "curse_", e.g. curses=early_embers,stubborn_foes; "all" = every curse
 # that fits together); duo=<champion> brings that partner (duo=next pairs each champion with the next one in id order).
+# pair=<champion>, pair=next, pair=random, pair=best or pair=worst (by their synergy rating) brings a whole second champion at the same level (src/adventure/pair_run.gd),
+# "pair" does so with the partner a mode or duo= names; pair_nexus= and pair_power= try what the enemies get for it.
+# "pairlog" prints a line per run: "PAIR <champion> <partner> <synergy 0-10> <won> <battles won> <battles lost> <average share of your
+# Nexus left after a battle, percent>" (is the synergy rating right? src/content/pair_synergy.gd).
 # secrets: on the map the bot walks into a secret stop whenever one is open.
 # only=a,b plays just those champions (ids or the part after the colon, e.g. only=champ_oren,champ_torment_king).
 # relics=a,b equips those relics (ids or the part after "base:"); "signature" adds each champion's signature relic
@@ -150,6 +154,8 @@ func _add_dawn(run, rank):
 	run.state["lasting"] = EncroachingDark.perks_of(run.db, {"dark": {"freed": freed}}, [str(run.state.get("champion_id", ""))])
 
 const StarSets = preload("res://src/progression/star_sets.gd")
+const PairRun = preload("res://src/adventure/pair_run.gd")
+const PairSynergy = preload("res://src/content/pair_synergy.gd")
 const PersonalGoals = preload("res://src/adventure/personal_goals.gd")
 const Heist = preload("res://src/adventure/heist.gd")
 
@@ -424,6 +430,19 @@ func _initialize():
 						partner = "base:champ_" + partner
 					if partner != deck:
 						gen_opts["second"] = partner
+			for a in args:
+				if a == "pair" or a.begins_with("pair=") and a != "pair=" + deck:   # two whole champions (src/adventure/pair_run.gd)
+					if a.begins_with("pair="):
+						gen_opts["second"] = _partner_of(db, deck, a.substr(5), seed_value)
+					if db.champions.has(deck) and gen_opts.has("second"):
+						gen_opts["pair"] = true
+				for k in ["nexus", "power"]:   # pair_nexus=, pair_power=: try the enemies' answer to it
+					if a.begins_with("pair_%s=" % k):
+						for rows in PairRun.ANSWER.values():
+							for row in rows.values():
+								row[k] = int(a.get_slice("=", 1))
+			if gen_opts.has("pair") and not bonuses.is_empty():
+				bonuses = PairRun.join(bonuses, _level_up(prog, profile, gen_opts["second"], level, star_cap))
 			# treasure=fit carries the champion's best-fitting treasure (its region first, then its playstyle), treasure=<id>
 			# a given one; treasure_level=N plays it at that level (default 1).
 			for a in args:
@@ -443,6 +462,8 @@ func _initialize():
 						relics.append(r if r.contains(":") else "base:" + r)
 			if args.has("signature") and db.champions.has(deck) and db.relics.has(str(db.champions[deck].get("signature_relic", ""))):
 				relics.append(db.champions[deck]["signature_relic"])
+				if gen_opts.has("pair") and db.relics.has(str(db.champions[gen_opts["second"]].get("signature_relic", ""))):
+					relics = PairRun.relics(relics, [db.champions[gen_opts["second"]]["signature_relic"]])
 			if adv_tier > 0:
 				gen_opts["prestige"] = adv_tier
 			if args.has("short"):
@@ -947,6 +968,9 @@ func _initialize():
 				print("GROWTH pct %d wins %d supports %d items %d start_items %d power_offers %d" % [int(run.enemy_scaling_percent()), int(run.state.get("stats", {}).get("wins", 0)), run.state.get("supports", []).size(), run.run_items(), items_at_start, int(run.state.get("stats", {}).get("power_offers", 0))])
 			if args.has("rate"):
 				print("RATE %s %d %d %d %d %d" % [deck, seed_value, 1 if run.state["status"] == "won" else 0, rate[0], rate[1], roundi(100.0 * rate[2] / max(1, rate[0] + rate[1]))])
+			if args.has("pairlog") and PairRun.on(run.state):
+				print("PAIR %s %s %.1f %d %d %d %d" % [deck, gen_opts["second"], PairSynergy.rate(db, deck, gen_opts["second"])["score"],
+					1 if run.state["status"] == "won" else 0, rate[0], rate[1], roundi(100.0 * rate[2] / max(1, rate[0] + rate[1]))])
 			if run.state["status"] == "won":
 				for a in args:
 					if a.begins_with("echo_out="):
@@ -1194,3 +1218,28 @@ func _bounty(profile, args, n):
 	profile["bounties"] = {"seed": n * 7 + 1, "board": [id], "slain": {id: rank}, "cases": {id: {"clues": 2, "tried": [], "fails": 0, "seen": 2}}}
 	var weak = Bounties.weakness(profile, id)
 	Bounties.prepare(profile, id, weak if right else Bounties.tools_left(profile, id).filter(func(t): return t != weak)[0])
+
+# The second champion of "pair=": a champion id, "next" in id order, or "random" (from the seed, the same for every sweep).
+# "best" and "worst" take one of the six partners at that end of the synergy ratings (src/content/pair_synergy.gd).
+var _partner_ends = {}
+func _partner_of(db, deck, which: String, seed_value: int) -> String:
+	var ids = db.champions.keys()
+	ids.sort()
+	if which == "best" or which == "worst":
+		if not _partner_ends.has(deck):
+			var rows = PairSynergy.best(db, deck, ids, func(c): return str(db.champions[c].get("constellation", "")), 0).map(func(r): return r[0])
+			_partner_ends[deck] = {"best": rows.slice(0, 6), "worst": rows.slice(-6)}
+		var six = _partner_ends[deck][which]
+		return six[("%s|%d" % [deck, seed_value]).md5_text().substr(0, 7).hex_to_int() % six.size()]
+	if which == "next" or which == "random":
+		var step = 1 if which == "next" else 1 + ("%s|%d" % [deck, seed_value]).md5_text().substr(0, 7).hex_to_int() % (ids.size() - 1)
+		return ids[(ids.find(deck) + step) % ids.size()]
+	return which if which.contains(":") else "base:champ_" + which
+
+# The start bonuses of a champion at this level with its star powers up to `star_cap` (-1: every star node it can have).
+func _level_up(prog, profile, champ, level, star_cap) -> Dictionary:
+	var cid = prog.active_constellation(champ)
+	if star_cap >= 0 and cid != "":
+		profile["constellations"][StarSets.home(prog.db, cid)] = prog.db.constellations[cid]["nodes"].filter(func(n): return n.get("kind", "") == "star" and int(n.get("star", 0)) <= star_cap).map(func(n): return n["id"])
+	prog.record(champ)["xp"] = prog.total_xp_for_level(champ, level)
+	return prog.start_bonuses(champ)

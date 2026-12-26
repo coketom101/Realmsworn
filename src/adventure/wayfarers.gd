@@ -240,7 +240,7 @@ func why_cannot_use(index, deck_index = -1, power_id = "") -> String:
 			if deck_index < 0 or deck_index >= deck.size():
 				return "Choose a card from your deck."
 			var base = db().base_of(deck[deck_index])
-			if base == run.state["champion"] and s["service"] != "copy_card":
+			if run.is_lead_card(base) and s["service"] != "copy_card":
 				return "Your champion cannot leave the deck."
 			if run.is_treasure(deck[deck_index]):
 				return "Your treasure stays with you all adventure."

@@ -66,6 +66,16 @@ static func _read(db, id) -> Dictionary:
 	db.set_meta("partner_tags", kept)
 	return out
 
+# The same for a power (a star power): what it asks for and what it brings.
+static func of_power(db, power_id) -> Dictionary:
+	var out = {"brings": {}, "asks": {}}
+	var pw = db.powers.get(str(power_id), {})
+	if not pw.is_empty():
+		for made in CardRefs.cards(db, pw):
+			_own(db, made, db.cards[made], out["brings"])
+		_walk(db, pw.get("abilities", []), out)
+	return out
+
 static func _own(db, id: String, c: Dictionary, tags: Dictionary):
 	tags["card:" + (db.champion_root(id) if c.get("champion", false) else id)] = true
 	if c.get("type", "") != "unit":

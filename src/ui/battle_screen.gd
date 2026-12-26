@@ -111,10 +111,15 @@ func _hero(box, side, height, wide = Main.LEFT_W) -> Control:
 	var h = HeroPanel.new().setup(hero_art(side), tint, plate_acting(side), side == ui.FOE)
 	h.name = "Hero%d" % side
 	var pl = ui.game.players[side]
+	var second = _mate_card(side)
 	h.wear = Main.BattleFx.Portraits.wear_of(pl["nexus"], pl.get("max_nexus", pl["nexus"]))
 	var over = ui.game.phase == "over" and ui.game.winner >= 0
+	if second != "":
+		h.pair_with(ui.db.art_file(second))
 	Main.BattleFx.Portraits.rest(h, over, ui.game.winner == side)
-	_hero_face(h, side, over)
+	_hero_face(h, side, over, hero_face(side))
+	if second != "":
+		_hero_face(h.mate, side, over, second)
 	h.custom_minimum_size = Vector2(wide, height)
 	box.add_child(h)
 	_side_plate(h, side)
@@ -136,15 +141,20 @@ func _hero(box, side, height, wide = Main.LEFT_W) -> Control:
 
 # The painted faces a hero can make (src/ui/drama/faces.gd), and the one it wears now. A painting of its own (a giant, a
 # bounty's monster) has none.
-func _hero_face(h, side, over):
+func _hero_face(h, side, over, card):
 	var Faces = Main.BattleFx.Portraits.Faces
-	var card = hero_face(side)
 	var wear = range(2).map(func(s): return Main.BattleFx.Portraits.wear_of(ui.game.players[s]["nexus"], ui.game.players[s].get("max_nexus", ui.game.players[s]["nexus"])))
 	h.wear_faces(Faces.files(card) if h.art_file == ui.db.art_file(card) else {}, Faces.calm(wear[side], wear[1 - side]) if not over else "happy" if ui.game.winner == side else "hurt")
 	if over:
 		h.set_process(false)
 	else:
 		h.tree_entered.connect(func(): Faces.carry_on(h, side), CONNECT_ONE_SHOT)
+
+# The second champion of a pair's battle (src/adventure/pair_run.gd), as it has levelled; "" in every other one.
+func _mate_card(side) -> String:
+	hero_face(side)   # (works out who leads this battle)
+	var card = str(_leads.get("mate", "")) if side == 0 else ""
+	return HeroPanel.face(ui.game, side, card) if card != "" else ""
 
 # The grudge of the foe in this battle (src/adventure/grudges.gd), {} at every other stop.
 func _grudge() -> Dictionary:
@@ -226,6 +236,9 @@ func hero_face(side) -> String:
 	if _leads.get("battle", -1) != ui.battle_serial:
 		var cfg = ui.run.encounter_config() if ui.run != null and ui.run.state.get("status", "") == "combat" else ui.battle_config
 		_leads = {"battle": ui.battle_serial}
+		var two = cfg.get("player", {}).get("open_champion", [])
+		if two.size() == 2:
+			_leads["mate"] = str(two[1])
 		for s in range(2):
 			var c = cfg.get(["player", "enemy"][s], {})
 			var own = str(ui.run.state.get("champion", "")) if s == 0 and ui.run != null else ""
@@ -459,6 +472,8 @@ func side_name(side) -> String:
 		return "Player %d" % (side + 1)
 	if ui.run != null and ui.run.state.get("status", "") == "combat":
 		var cid = str(ui.run.state.get("champion_id", ""))
+		if Main.PairRun.on(ui.run.state):
+			return Main.PairSynergy.both(ui.db, Main.PairRun.champions(ui.run.state))
 		if ui.db.champions.has(cid):
 			return str(ui.db.champions[cid].get("name", "You"))
 	var pn = str(ui.profile.get("name", "")) if ui.profile != null else ""

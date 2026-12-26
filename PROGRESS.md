@@ -6469,4 +6469,4 @@ Thomas asked for a way to take two champions with both star powers and both deck
 - Enemies have more Nexus against a pair (PairRun.ANSWER), measured in docs/balance/two_champions_2026-12-25.md. The player's side was never weakened.
 - Fixed on the way: a champion travelling as the second one could be left out of the Encroaching Dark's thanks (dark_ui.gd read a key that does not exist).
 - No art, sounds or voices were bought. Not tried on a real phone.
-- Tests: tests/suites/pair_run.gd. Shots: pair_partner, pair_world_map, pair_setup, pair_run_map, pair_battle, pair_battle_hurt, pair_reward, pair_fuse, pair_deck, pair_won. `battle_fit_check` takes `duo`; sims take `pair=<champion>|next|random|best|worst`, `pair_nexus=`, `pair_power=`, `pairlog`.
+- Tests: tests/suites/pair_run.gd. Shots: pair_partner, pair_world_map, pair_setup, pair_run_map, pair_battle, pair_battle_hurt, pair_reward, pair_shop, pair_fuse, pair_deck, pair_won. `battle_fit_check` takes `duo`; sims take `pair=<champion>|next|random|best|worst`, `pair_nexus=`, `pair_power=`, `pairlog`.

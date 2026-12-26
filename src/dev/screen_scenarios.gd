@@ -1861,7 +1861,7 @@ func screenshot_setup(scenario):
 				wm.open_partners()
 			elif scenario == "pair_setup":
 				wm.more_options()
-		"pair_run_map", "pair_battle", "pair_battle_hurt", "pair_battle_over", "pair_won", "pair_deck", "pair_reward", "pair_fuse":   # their run: the road, a fight, the end
+		"pair_run_map", "pair_battle", "pair_battle_hurt", "pair_battle_over", "pair_won", "pair_deck", "pair_reward", "pair_shop", "pair_fuse":   # their run: the road, a fight, the end
 			var two = _pair_ready()
 			ui.saves.delete_run(ui.PROFILE)
 			ui.start_adventure("base:adv_ashen_road", two[0], 42, two[1])
@@ -1893,6 +1893,13 @@ func screenshot_setup(scenario):
 				return
 			ui.run.finish_combat(0, 15)
 			if scenario == "pair_reward":
+				ui.show_run()
+				return
+			if scenario == "pair_shop":
+				ui.run.choose_reward(0)
+				ui.run.state["position"] = "c1"
+				ui.run.state["completed"] = ["a1", "b1", "c1"]
+				ui.run.enter("d1")
 				ui.show_run()
 				return
 			if scenario == "pair_fuse":   # the camp's Fuse page, a card of each champion on the forge

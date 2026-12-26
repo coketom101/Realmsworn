@@ -13,6 +13,8 @@ const EnemyPlans = preload("res://src/engine/enemy_plans.gd")
 const Stage = preload("res://src/ui/champion_stage.gd")
 const GoldWord = preload("res://src/ui/gold_word.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
+const ArtTile = preload("res://src/ui/art_tile.gd")
+const Plate = preload("res://src/ui/plate.gd")
 const RegionIcon = preload("res://src/ui/region_icon.gd")
 const StatIcon = preload("res://src/ui/stat_icon.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
@@ -215,21 +217,18 @@ class Tile extends Button:
 		mouse_entered.connect(queue_redraw)
 		mouse_exited.connect(queue_redraw)
 	func _draw():
-		var r = Rect2(Vector2.ZERO, size)
-		draw_rect(r, Color("#0a0f26"))
+		var shape = Plate.ring(size, ArtTile.CUT, 0.0)
+		draw_colored_polygon(shape, Color("#0a0f26"))
 		var tex = CardWidget.texture_for(self, file, size.x)
 		var hot = is_hovered()
 		if tex != null:
 			var ts = Vector2(tex.get_size())
-			var part = size / (max(size.x / ts.x, size.y / ts.y) * (1.04 if hot else 1.0))
+			var k = max(size.x / ts.x, size.y / ts.y) * (1.04 if hot else 1.0)
 			var light = Color(0.26, 0.27, 0.36) if closed else (Color(1.12, 1.12, 1.12) if hot else Color.WHITE)
-			draw_texture_rect_region(tex, r, Rect2((ts - part) * Vector2(0.5, 0.18), part), light)
-		var foot = size.y * 0.42
-		draw_polygon(PackedVector2Array([Vector2(0, size.y - foot), Vector2(size.x, size.y - foot), size, Vector2(0, size.y)]),
-			PackedColorArray([Color(0.02, 0.02, 0.06, 0.0), Color(0.02, 0.02, 0.06, 0.0), Color(0.02, 0.02, 0.06, 0.95), Color(0.02, 0.02, 0.06, 0.95)]))
-		var rim = UITheme.GOLD_BRIGHT if hot else (Color(tone, 0.85) if not closed else Color(1, 1, 1, 0.14))
-		var edge = UITheme.box(Color.TRANSPARENT, rim, 2, 10)
-		draw_style_box(edge, r)
+			ArtTile.paint(self, shape, tex, (ts - size / k) * Vector2(0.5, 0.18), k, light)
+		ArtTile.shade(self, size, size.y * 0.58, Color(ArtTile.DARK, 0.95), ArtTile.CUT)
+		var rim = Color(tone, 0.55) if not closed else Color(1, 1, 1, 0.12)
+		ArtTile.metal(self, Plate.ring(size, ArtTile.CUT, 1.0), hot, rim, Color(tone.lightened(0.45), 0.95) if not closed else rim)
 		var f = UITheme.display(800, 0)
 		f = f if f != null else ThemeDB.fallback_font
 		var g = UITheme.ui_font(500, 0)
@@ -554,6 +553,8 @@ func _side(page, file, tone) -> VBoxContainer:
 	if upright():
 		var over = Control.new()
 		over.custom_minimum_size.y = 330
+		over.size_flags_vertical = Control.SIZE_EXPAND_FILL   # a tall phone: the painting gets most of what is left over
+		over.size_flags_stretch_ratio = 2.2
 		over.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		page.add_child(over)
 	else:   # a little way in from the window's edge
@@ -565,9 +566,12 @@ func _side(page, file, tone) -> VBoxContainer:
 	var v = _col(parent, 10)
 	v.name = "LairWords"
 	v.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	v.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	v.custom_minimum_size.x = w
-	v.alignment = BoxContainer.ALIGNMENT_CENTER
+	if upright():
+		_fill(page)
+	else:
+		v.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		v.alignment = BoxContainer.ALIGNMENT_CENTER
 	return v
 
 func _next_hero(page, s, lair):
@@ -650,53 +654,51 @@ func _take_spoils(what):
 		ui.save_run()
 		ui.show_run()
 
-# A big choice: a painting over its words, the whole plate is the button.
-func _choice(parent, called, title, text, act, file, tone, zoom = "") -> Button:
+# A big choice: a painting with its name as the head of a plate, its words under it; the whole plate is the button.
+func _choice(parent, called, title, text, act, file, tone, zoom = "", tag = "") -> Button:
 	var b = Button.new()
 	b.name = called
 	b.pressed.connect(act)
-	UITheme.choice_box(b, false)
+	for st in ["normal", "hover", "pressed", "focus"]:
+		var plate = UITheme.glass(st != "normal", 12)
+		plate.top = ArtTile.PLATE
+		plate.foot = ArtTile.PLATE
+		b.add_theme_stylebox_override(st, plate)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if zoom != "":
 		b.set_meta("zoom_card", zoom)
 	parent.add_child(b)
 	var m = MarginContainer.new()
-	m.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	for k in ["left", "right", "top", "bottom"]:
-		m.add_theme_constant_override("margin_" + k, 12)
+	for k in ["left", "right", "top"]:
+		m.add_theme_constant_override("margin_" + k, 1)
+	m.add_theme_constant_override("margin_bottom", 14)
 	b.add_child(m)
 	m.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var v = _col(m, 6)
-	var pic = Banner.new()
-	pic.file = file
-	pic.tone = tone
-	pic.custom_minimum_size.y = 150 if not UITheme.phone_pages else 120
+	var pic = ArtTile.new()
+	pic.name = "ChoicePicture"
+	pic.crown = true
+	pic.face = zoom != ""
+	pic.title_size = 22
+	pic.title_color = tone.lightened(0.45)
+	pic.tag = tag
+	pic.tag_color = tone.lightened(0.3)
+	pic.setup(title, [], file)
+	pic.tooltip_text = ""
+	pic.custom_minimum_size.y = 180 if not UITheme.phone_pages else (140 if not upright() else clampf(ui.size.y * 0.15, 140.0, 200.0))
 	v.add_child(pic)
-	var t = _label(v, title, 19, tone.lightened(0.35), 120.0)
-	UITheme.heading(t, 19, tone.lightened(0.35), 0, 800)
-	_label(v, text, 15, UITheme.TEXT, 120.0)
-	for c in v.get_children():
+	var words = MarginContainer.new()
+	for k in ["left", "right"]:
+		words.add_theme_constant_override("margin_" + k, 14)
+	v.add_child(words)
+	_label(words, text, 16, UITheme.TEXT, 120.0)
+	for c in [m, pic, words, words.get_child(0)]:
 		c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	# (a Button does not grow with what stands in it)
 	var grow = func(): b.custom_minimum_size.y = m.get_combined_minimum_size().y
 	m.minimum_size_changed.connect(grow)
 	grow.call()
 	return b
-
-class Banner extends Control:
-	var file = ""
-	var tone = Color.WHITE
-	func _init():
-		mouse_filter = Control.MOUSE_FILTER_IGNORE
-	func _draw():
-		var r = Rect2(Vector2.ZERO, size)
-		draw_rect(r, Color("#0a0f26"))
-		var tex = CardWidget.texture_for(self, file, size.x)
-		if tex != null:
-			var ts = Vector2(tex.get_size())
-			var part = size / max(size.x / ts.x, size.y / ts.y)
-			draw_texture_rect_region(tex, r, Rect2(Vector2((ts.x - part.x) * 0.5, (ts.y - part.y) * CardWidget.art_focus(file, tex, size.x / max(1.0, size.y))), part), Color.WHITE.lerp(tone, 0.25))
-		draw_rect(r, Color(tone, 0.7), false, 2.0)
 
 # ---------- a change to the lair ----------
 func _upgrades(page, lair, b):
@@ -713,7 +715,7 @@ func _upgrades(page, lair, b):
 	for id in lair["options"]:
 		var u = Lairs.upgrade(id)
 		var kind = KINDS[u["kind"]]
-		var box = _choice(row, "LairTake_" + str(id), "%s:  %s" % [kind[0], u["name"]], str(u["text"]), _take.bind(id), ArtFolder.find("powers", str(u["art"])), kind[1])
+		var box = _choice(row, "LairTake_" + str(id), str(u["name"]), str(u["text"]), _take.bind(id), ArtFolder.find("powers", str(u["art"])), kind[1], "", kind[0])
 		if u.has("power"):
 			box.set_meta("ref_source", power(u["power"]))
 	_fill(page)

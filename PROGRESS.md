@@ -6509,3 +6509,9 @@ Thomas said yes to bosses you can play, with "op powers and star sets", in a sec
 - Two champions: both stand on the Get ready page and on the end page (upright the two melt into each other at the top), each with a card of their own under the verdict; the small pictures of a pair are cut at the face.
 - Fixed: on a sideways phone the champion's box with its new Partner button reached over the map, so Hollowfen and Neon Verge could not be tapped. Its buttons now stand under the face and it keeps to the side column (world_map_start_check, sideways, failed on main).
 - No new art, sound or voice. Tests tests/suites/design_map_setup_end.gd; real taps with adventure_start_check and world_map_start_check: 0 failures.
+
+## A better version of the design: the pages of the playable bosses (2026-12-26)
+- The boss tiles (Champions > BOSSES) are cut like the other picture tiles, with a rim in the boss's colour.
+- What becomes of a beaten hero and the three changes to the lair are plates with a painting for a head, its name on it (lair_ui._choice), like the game modes; TRAP, GUARD and POWER are tags on the painting.
+- Upright phones: the painting gets the room that was empty below the buttons, and the buttons stand nearer the thumb.
+- art_tile.gd hands out its drawing (paint, shade, metal) for other pictures cut to a plate's shape. Tests tests/suites/design_lairs.gd.

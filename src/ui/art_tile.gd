@@ -42,6 +42,31 @@ func _shape(d: float) -> PackedVector2Array:
 				pts[i] = Vector2(q[2], size.y - d)
 	return pts
 
+# A picture cut to the outline `shape` of a control: `from` = the picture's point at its top left, `k` = how big it is drawn.
+static func paint(on: CanvasItem, shape: PackedVector2Array, tex, from: Vector2, k: float, light: Color):
+	var uv = PackedVector2Array()
+	for p in shape:
+		uv.append((from + p / k) / tex.get_size())
+	on.draw_colored_polygon(shape, light, uv, tex)
+
+# The dark that rises from the foot of a picture to `top`; `cut` = how much of the lower corners is cut away.
+static func shade(on: CanvasItem, room: Vector2, top: float, dark: Color, cut: float):
+	var low = room.y - cut
+	var near = Color(dark, dark.a * (low - top) / max(1.0, room.y - top))
+	on.draw_polygon(PackedVector2Array([Vector2(0, top), Vector2(room.x, top), Vector2(room.x, low), Vector2(room.x - cut, room.y),
+		Vector2(cut, room.y), Vector2(0, low)]), PackedColorArray([Color(dark, 0.0), Color(dark, 0.0), near, dark, dark, near]))
+
+# The metal rim along an outline, brightest at the cut corners; gold while hovered or chosen.
+static func metal(on: CanvasItem, rim: PackedVector2Array, lit: bool, middle = Color(0.75, 0.8, 0.95, 0.30), corner = Color(0.92, 0.86, 0.68, 0.75)):
+	rim.append(rim[0])
+	var cols = PackedColorArray()
+	for i in range(rim.size()):
+		var mid = i in Plate.MIDS
+		cols.append((UITheme.GOLD if mid else UITheme.GOLD_BRIGHT) if lit else (middle if mid else corner))
+	if lit:
+		on.draw_polyline(rim, Color(UITheme.GOLD, 0.25), 7.0, true)
+	on.draw_polyline_colors(rim, cols, 2.5 if lit else 1.5, true)
+
 func setup(t, sub_lines = [], picture = "") -> Button:
 	title = str(t)
 	lines = sub_lines
@@ -72,10 +97,7 @@ func _draw():
 		if face:   # the head stands in the upper part of the cut
 			from = clampf(HeroPanel.face_top(art_file, tex) - src_size.y * 0.06, 0.0, ts.y - src_size.y)
 		from = Vector2((ts.x - src_size.x) * 0.5, from)
-		var uv = PackedVector2Array()
-		for p in shape:
-			uv.append((from + p / k) / ts)
-		draw_colored_polygon(shape, Color(1, 1, 1) if locked_reason == "" else Color(0.45, 0.45, 0.55), uv, tex)
+		paint(self, shape, tex, from, k, Color(1, 1, 1) if locked_reason == "" else Color(0.45, 0.45, 0.55))
 	else:
 		var ground = PackedColorArray()
 		for p in shape:
@@ -84,11 +106,7 @@ func _draw():
 	# the veil the words sit on
 	var veil_top = art.position.y + art.size.y * 0.38
 	var dark = Color(DARK, 0.92) if not crown else PLATE
-	var foot = CUT if not crown else 0.0
-	var low = art.end.y - foot
-	var near = Color(dark, dark.a * (low - veil_top) / max(1.0, art.end.y - veil_top))
-	draw_polygon(PackedVector2Array([Vector2(0, veil_top), Vector2(art.end.x, veil_top), Vector2(art.end.x, low), Vector2(art.end.x - foot, art.end.y),
-		Vector2(foot, art.end.y), Vector2(0, low)]), PackedColorArray([Color(dark, 0.0), Color(dark, 0.0), near, dark, dark, near]))
+	shade(self, size, veil_top, dark, CUT if not crown else 0.0)
 	var narrow = art.size.x < 150.0   # a strip of tiles across an upright phone: closer letters, less edge
 	var font = UITheme.display(700, 0 if narrow else 2)
 	if font == null:
@@ -173,15 +191,4 @@ func _draw():
 	if crown and not (hot or selected):
 		return   # (the plate's own rim runs round it)
 	# rim: thin metal, brightest where the corners are cut; gold and brighter when hovered or chosen
-	var on = hot or selected
-	var rim = _shape(1.0)
-	rim.append(rim[0])
-	var cols = PackedColorArray()
-	for i in range(rim.size()):
-		if on:
-			cols.append(UITheme.GOLD if i in Plate.MIDS else UITheme.GOLD_BRIGHT)
-		else:
-			cols.append(Color(0.75, 0.8, 0.95, 0.30) if i in Plate.MIDS else Color(0.92, 0.86, 0.68, 0.75))
-	if on:
-		draw_polyline(rim, Color(UITheme.GOLD, 0.25), 7.0, true)
-	draw_polyline_colors(rim, cols, 2.5 if on else 1.5, true)
+	metal(self, _shape(1.0), hot or selected)

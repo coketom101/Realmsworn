@@ -6435,3 +6435,16 @@ Thomas asked for an overhaul of the design in all areas, then made it clear: "I 
 - Menu pages that had only the night sky stand before one of the painted backgrounds (main.PAGE_PAINTINGS), dimmed for reading.
 - The deck pile's tracker line no longer widens a sideways phone's battle page.
 - No new art, sound or voice. Tests tests/suites/design_overhaul.gd; screenshot scenarios victory, defeat, menu.
+
+## Play as the bosses (2026-12-25)
+Thomas said yes to bosses you can play, with "op powers and star sets", in a section of their own beside the champions. The first ten are in, with pictures the game already had (no new art, sound or voice).
+- Champions > BOSSES lists them. Each joins you once you have beaten it on its road; the page of one you don't have says where. The testing profile has all ten.
+- What a boss has that no champion gets: a signature power far over the top (the Iron Warden: no hit deals more than 1 damage to your units), a second phase at half health that wakes a new body and a stronger power, four schemes, and three star sets of six stars (brute force, an army, dirty tricks). Stars are bought with Dread, earned only by playing that boss.
+- A run is six fights in your lair. Your health carries over. Each hero is sent because of how you beat the one before (too many bodies: somebody who clears boards), with more stars, more Nexus and, late, an Ultimate. The sixth is a champion with all six stars and a second phase of their own.
+- Schemes: as your first move of a round you announce one; the hero sees it, has a round to stop it, and it lands at the start of the next. For 2 mana you can bluff once and swap it. A stopped scheme leaves your Nexus open for a round.
+- Between fights: corrupt the beaten hero (they fight for you from then on, two copies, drawn by themselves) or feast on the victory (health back), then take one of three changes to the lair.
+- The score is heroes beaten. Holding the lair opens the next siege (five), which sends stronger heroes. The first win with a boss pays 500 stardust and 100 gemstones.
+- Opens with seven wins for new players (feature card, Guide); three achievements, a weekly and a monthly quest, a card back.
+- None of the other twists join in (Portents, Ultimates of your own, Chains, plans, last stand, comeback goals, power dials): a lair always plays by the same rules, whatever the settings.
+- Balance: about 800 bot runs (docs/balance/lair_bosses_2026-12-25.md). `tools/adventure_bot.gd -- plan=lairs` plays them through the real pages.
+- Files: src/adventure/lairs.gd, lair_run.gd, src/ui/lair_ui.gd, scheme_ui.gd; designs tools/lair_designs/*.txt written by tools/lair_bosses.py. Tests tests/suites/lair_bosses.gd, tests/test_lair_bosses.py; screenshot scenarios lair_* (src/dev/lair_scenarios.gd, `@<boss>` picks one).

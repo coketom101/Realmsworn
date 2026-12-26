@@ -20,7 +20,7 @@ func _goals(wins := -1):
 func test_every_feature_has_goals_that_count_something():
 	var gl = _goals()
 	var have = {}
-	var stats = FeatureStats.of_run({}).keys() + FeatureStats.STATE + ["relics_forged", "expeditions_home"]
+	var stats = FeatureStats.of_run({}).keys() + FeatureStats.STATE + ["relics_forged", "expeditions_home", "lair_heroes", "lairs_held", "heroes_corrupted"]
 	for id in gl.achievements("features"):
 		var q = gl.quest(id)
 		have[str(q.get("feature", ""))] = true

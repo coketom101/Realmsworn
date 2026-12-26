@@ -85,9 +85,15 @@ func _put(i):
 		var own = load("res://src/adventure/plans.gd").setup_of([load("res://src/adventure/lairs.gd").boss("drowned_bell")["schemes"].filter(func(x): return x["move"] == "strike")[0]], 2)
 		own.merge({"chosen": true, "first": 1, "every": 2, "bluff": 2, "vulnerable": 25, "slack": 10}, true)
 		EnemyPlans.setup(ui.game.players[ui.ME], {"plans": own})
+		ui.game.players[ui.ME]["plans"]["due"] = 0
+		var at = [ui.game.phase, ui.game.priority]   # announced as your first move, then the fight goes on as set up
+		ui.game.phase = "main"
+		ui.game.priority = ui.ME
 		if not EnemyPlans.announce_own(ui.game, ui.ME, own["list"][0]["id"]):
 			failures += 1
 			print("FAIL: the scheme could not be announced: " + EnemyPlans.why_not(ui.game, ui.ME, own["list"][0]["id"]))
+		ui.game.phase = at[0]
+		ui.game.priority = at[1]
 	if OS.get_cmdline_user_args().has("tide"):   # with a comeback goal's strip (src/ui/tide_ui.gd): the longest one, part of the way there
 		var TurnTide = load("res://src/engine/turn_tide.gd")
 		TurnTide.setup(ui.game.players[ui.ME], {"tide": load("res://src/adventure/tides.gd").config()})

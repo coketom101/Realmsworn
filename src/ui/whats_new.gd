@@ -24,7 +24,7 @@ const WORDS_PC = 450.0
 const WORDS_PHONE = 550.0
 const WORDS_UPRIGHT = 494.0
 # Where TRY IT can lead ("word" or "word:argument"); a page names one in "go". A new word goes here and in _go.
-const GO = ["star_sets", "ratings", "champions", "champion", "world_map", "surprise", "modes", "quests", "expeditions", "guide", "team_moves", "settings"]
+const GO = ["star_sets", "ratings", "champions", "champion", "bosses", "world_map", "surprise", "modes", "quests", "expeditions", "guide", "team_moves", "settings"]
 
 var ui
 var pages = []
@@ -305,6 +305,7 @@ func _go(word, arg) -> void:
 			if arg != "":
 				m.champion_tab = arg
 			m.show_champions(champion())
+		"bosses": ui.lair_ui().show_list()
 		"world_map": m.show_champion_first()
 		"surprise":
 			if m.Surprise.ready(ui.db, ui.progression):

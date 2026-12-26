@@ -1,0 +1,10 @@
+{
+ "title": "Play as the bosses",
+ "text": "Beat a boss and it joins you: ten so far, with powers no champion gets. Hold your lair against six heroes, announce schemes, bluff, and turn the heroes you beat to your side. Find them under Champions.",
+ "shot": "play_as_bosses",
+ "go": "bosses",
+ "try": "SEE THE BOSSES",
+ "feature": "play_as_bosses",
+ "tint": "#b48cff",
+ "order": 1
+}

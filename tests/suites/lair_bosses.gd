@@ -115,7 +115,8 @@ func test_every_boss_and_set_opens_a_battle():
 				for k in range(2):
 					gm.summon(p, "base:recruit")
 			next_round(gm)
-			none += 1 if gm.winner == -1 and EnemyPlans.own_options(gm, 0).is_empty() else 0
+			if gm.winner == -1 and EnemyPlans.own_options(gm, 0).is_empty():
+				none += 1
 			for id in run.state["powers"]:
 				check(not db.ability_source(id).is_empty(), "no power " + str(id))
 	check(none <= 3, "%d of 30 had no scheme to announce in Round 2" % none)

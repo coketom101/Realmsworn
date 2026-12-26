@@ -42,8 +42,24 @@ Chosen (`PairRun.ANSWER`):
 
 | | 1-2 stars | 3-7 stars | Nightmares | Nightmares 9 and 10 |
 |---|---|---|---|---|
-| Power Fantasy | +35% Nexus | +50% Nexus | +55% Nexus | as other Nightmares |
+| Power Fantasy | +35% Nexus | +40% Nexus | +55% Nexus | as other Nightmares |
 | Balanced | +35% Nexus | +50% Nexus | +60% Nexus, +8% strength | +90% Nexus, +30% strength |
+
+## Checked on the finished version
+
+With personal goals, Risk it and the choice of two bosses in the game, one champion wins less often on Nightmares than in
+the first table. With the numbers above, two champions keep in step:
+
+| Road | Setting | Alone | Two |
+|---|---|---|---|
+| Early, 2 stars | Power Fantasy | not played again | 100% |
+| Late, 5 stars, all stars | Power Fantasy | 96.2% | 98.1% |
+| Nightmare 8, all stars | Balanced | 67.3% | 65.4% |
+| Hardest Nightmare, all stars | Balanced | 51.9% | 55.8% |
+
+On the late road a won boss battle lasts 4.6 to 5.0 rounds for two and 5.1 alone; the first try there, +50%, was a little
+long, so it became +40% (same wins). One run of 52 dragged: two defensive champions (Dorrit and Kessa-9) against a secret
+boss, which the bots then lost.
 
 ## Does the synergy rating mean more wins?
 

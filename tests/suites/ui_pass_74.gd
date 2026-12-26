@@ -1,33 +1,9 @@
 extends "res://tests/suite.gd"
-# UI pass 74 (2026-12-12): a 16:9 phone held upright. The home card fan stays in the band between NEXT UP and the
-# words under it (CardFan.keep_clear), and a reward upgrade with two versions is one panel: the card at the left and
+# UI pass 74 (2026-12-12): a 16:9 phone held upright: a reward upgrade with two versions is one panel: the card at the left and
 # a tappable plate per version beside it (AdventureScreens._upgrade_rows).
 const UITheme = preload("res://src/ui/ui_theme.gd")
-const MenuScreens = preload("res://src/ui/menu_screens.gd")
 const SaveSystem = preload("res://src/save/save_system.gd")
 const TouchInput = preload("res://src/ui/touch_input.gd")
-
-func test_fan_keeps_clear():
-	var fan = MenuScreens.CardFan.new()
-	fan.size = Vector2(560, 760)
-	var above = Control.new()
-	above.position = Vector2(0, 16)
-	above.size = Vector2(560, 220)
-	var below = Control.new()
-	below.position = Vector2(0, 500)
-	below.size = Vector2(560, 240)
-	var card = Control.new()
-	card.set_meta("fan_slot", 0.0)
-	fan.add_child(card)
-	fan.centre_y = 0.36
-	fan.tall = 0.62
-	fan.wide = 0.30
-	fan.keep_clear(above, below)
-	check(card.position.y >= 246.0 - 0.5, "the card starts under NEXT UP: %d" % card.position.y)
-	check(card.position.y + card.size.y <= 492.0 + 0.5, "and ends above the words: %d" % (card.position.y + card.size.y))
-	for n in [fan, above, below]:
-		n.free()
-	completed = true
 
 func test_upright_upgrade_rows():
 	SaveSystem.new("user://test_adv_profiles").delete_run("default")

@@ -134,14 +134,14 @@ static func option(run, o: Dictionary) -> Dictionary:
 			return out
 	return o
 
-# Which of the two a card suits by the synergy buckets each plays towards ([] neither, or not a pair's run).
+# Which of the two a card suits: made for that champion, or in a synergy bucket it plays towards ([] neither, or not a pair's run).
 static func suits(db, state, card_id) -> Array:
 	var out = []
 	for i in range(champions(state).size()):
 		var cid = champions(state)[i]
 		var plays = Synergies.of_champion(db, cid) + [str(state.get(["star_set", "star_set2"][i], {}).get("focus", ""))]
 		var card = db.cards.get(db.base_of(card_id), {})
-		if str(card.get("support_of", "")) == cid or Synergies.of_card(db, card_id).any(func(s): return plays.has(s)):
+		if str(card.get("support_of", "")) == cid or db.champions[cid].get("reward_cards", []).has(db.base_of(card_id)) or Synergies.of_card(db, card_id).any(func(s): return plays.has(s)):
 			out.append(cid)
 	return out
 

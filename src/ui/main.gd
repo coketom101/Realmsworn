@@ -3257,11 +3257,11 @@ func update_backdrop():
 			background.set_mood("home")
 		backdrop.show_picture("")
 		return
-	if astral_page():
-		# astralab-style pages (library, battles, studio, settings...): the plain navy page, no painting
+	if PAGE_PAINTINGS.has(screen):   # a painting of its own, far darker than a place on the road
 		if background != null:
-			background.set_mood("page")
-		backdrop.show_picture("")
+			background.set_mood("page")   # (paintings off: the plain navy page)
+		backdrop.set_mood("page")
+		backdrop.show_picture(ArtFolder.find("backgrounds", PAGE_PAINTINGS[screen]) if on else "", BATTLE_PAINTING_W)
 		return
 	backdrop.show_picture((own if own != "" else run_painting()) if on else "")
 
@@ -3277,11 +3277,10 @@ const BATTLE_PAINTING_W = 960   # the battle's painting is dimmed and mostly und
 # The night sky stops drawing while an opaque painting covers it (Backdrop.behind / refresh_cover, every screen;
 # Thomas, 2026-12-08: "performance is king").
 
-# Pages drawn on astralab's plain navy page rather than a painting (adventure pages keep their paintings).
-const ASTRAL_PAGES = ["cards", "battles", "sandbox", "studio", "settings", "packs", "tutorials", "credits", "codex",
-	"high_scores", "cosmetics"]
-func astral_page() -> bool:
-	return screen in ASTRAL_PAGES
+# The painting behind each page that is not a place on the road (art/backgrounds).
+const PAGE_PAINTINGS = {"cards": "starweald", "battles": "crimson_reach", "history": "crimson_reach", "sandbox": "iron_dominion",
+	"studio": "gearhaven", "settings": "frostmere", "packs": "starweald", "tutorials": "thornwild", "credits": "saltspire",
+	"codex": "hollowfen", "high_scores": "crown_of_ash", "cosmetics": "beyond_hikari_festival"}
 
 # What the background should suit now (Backgrounds.candidates ctx).
 func backdrop_context() -> Dictionary:

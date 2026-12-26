@@ -160,6 +160,9 @@ func test_who_a_card_suits():
 		if str(db.cards[id].get("support_of", "")) in [A, B]:
 			hit[id] = PairRun.suits(db, run.state, id).has(db.cards[id]["support_of"])
 	check(hit.size() >= 4 and not hit.values().has(false), "a champion's own support cards suit it (%d)" % hit.size())
+	for cid in [A, B]:
+		for id in db.champions[cid].get("reward_cards", []) + db.champions[cid]["support_cards"]:
+			check(PairRun.suits(db, run.state, id).has(cid), "%s is made for %s" % [id, cid])
 	completed = true
 
 func test_a_code_brings_both():

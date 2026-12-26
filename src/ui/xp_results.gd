@@ -222,12 +222,8 @@ static func _pair(ui, side, result, animate):
 		var other = champs[1 - i]
 		var card = PanelContainer.new()
 		card.name = "XpHero%d" % i
-		var box = StyleBoxFlat.new()
-		box.bg_color = Color(0.04, 0.045, 0.085, 0.78)
-		box.border_color = Color(UITheme.GOLD, 0.4)
-		box.set_border_width_all(1)
-		box.set_corner_radius_all(12)
-		box.set_content_margin_all(9 if not phone else 6)
+		var pad = 9 if not phone else 6
+		var box = UITheme.glass().margins(pad, pad)
 		card.add_theme_stylebox_override("panel", box)
 		side.add_child(card)
 		var row = HBoxContainer.new()

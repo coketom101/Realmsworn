@@ -162,7 +162,7 @@ func _fill_panel():
 		_names(words)
 		synergy_line(ui, words, r)
 	else:
-		room.add_child(faces(ui, lead, second, r["tier"], 150.0 if UITheme.phone_pages else 206.0))
+		room.add_child(faces(ui, lead, second, r["tier"], 150.0 if UITheme.phone_pages else (206.0 if ui.size.y < 900 else 264.0)))   # (264: the panel's whole width)
 		_names(room)
 		synergy_line(ui, room, r)
 	reasons(ui, room, r, 2 if upright else 4)   # (a named pair's bonus is a line of its own below)

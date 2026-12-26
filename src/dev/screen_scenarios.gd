@@ -1794,10 +1794,10 @@ func screenshot_setup(scenario):
 			ui.fx_before = {}
 			ui.board_history_open = true
 			ui._refresh()
-		"victory":
+		"victory", "defeat":
 			ui.start_game("base:enc_hours", 21)
 			ui._on_confirm_mulligan()
-			_play_out()
+			_play_out(scenario == "defeat")
 		"champions":
 			ui.progression.add_xp("base:champ_veyra", 2500)
 			ui.progression.grant_relic("base:relic_old_tome")
@@ -3167,7 +3167,7 @@ func _pair_ready() -> Array:
 	return pair
 
 # Plays the battle to its end on the engine and shows it once (redrawing the table after every move ran out of memory).
-func _play_out():
+func _play_out(lost := false):
 	var bot2 = Main.AIPlayer.new("aggressive")
 	var foe_bot = Main.AIPlayer.new("defensive")
 	var n = 0
@@ -3177,6 +3177,10 @@ func _play_out():
 		if ui.game.phase == "mulligan":
 			who = ui.ME if not ui.game.players[ui.ME]["mulligan_done"] else ui.FOE
 		ui.game.apply(bot2.choose(ui.game, ui.ME) if who == ui.ME else foe_bot.choose(ui.game, ui.FOE))
+	if lost:   # the same battle, lost
+		ui.game.winner = ui.FOE
+		ui.game.players[ui.ME]["nexus"] = 0
+		ui.game.players[ui.FOE]["nexus"] = 9
 	ui._reset_animation_memory()
 	ui.fx_before = {}
 	ui._refresh()
@@ -3185,3 +3189,4 @@ func _play_out():
 			ui.result_banner.get_meta("tween").kill()
 		ui.result_banner.modulate.a = 1.0
 		ui.result_banner.scale = Vector2.ONE
+		ui.result_banner.arrive(1.0)

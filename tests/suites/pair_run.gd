@@ -10,6 +10,7 @@ const SaveSystem = preload("res://src/save/save_system.gd")
 const RunCode = preload("res://src/adventure/run_code.gd")
 const XpResults = preload("res://src/ui/xp_results.gd")
 const VictoryPicture = preload("res://src/ui/victory_picture.gd")
+const Reasons = preload("res://src/adventure/reward_reasons.gd")
 const RunRecap = preload("res://src/progression/run_recap.gd")
 const Portraits = preload("res://src/ui/drama/portraits.gd")
 
@@ -136,6 +137,17 @@ func test_the_picture_of_a_win_shows_both():
 	alone.state["status"] = "won"
 	f = VictoryPicture.facts(RunRecap.history_entry(alone.state, db, 0), db)
 	check(f["name"] == "Veyra" and f["art2"] == "", "one champion has the picture alone")
+	completed = true
+
+func test_the_reward_helper_knows_both():
+	var run = _pair()
+	run.state["powers"] = ["base:star_veyra_1", "base:star_grask_1"]
+	var ctx = Reasons.context(run)
+	check(ctx["champions"].size() == 2 and ctx["champions"].all(func(c): return c["lead"]), "both are yours, none a support champion")
+	check(Reasons._stars_of(db, B).has("base:star_grask_1") and not Reasons._stars_of(db, B).has("base:star_veyra_1"), "each star has its owner")
+	var size = db.deck_list(db.champions[A]["starter_deck"]).size() + db.deck_list(db.champions[B]["starter_deck"]).size()
+	check(Reasons.context(run, true)["n"] == size, "a relic is judged by both starting decks")
+	check(str(Reasons.of(run, "card", db.champions[B]["support_cards"][0]).get("text", "")) != "", "a card of the second champion gets its reason")
 	completed = true
 
 func test_who_a_card_suits():

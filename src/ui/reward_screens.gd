@@ -132,6 +132,10 @@ func show_reward():
 		room.y -= (30 if roomy else 60) if Host.UITheme.upright else (8 if Host.UITheme.phone_pages and is_card else 30)   # (sideways cards: one-line names, below)
 	if prompt_row == main and font != null and font.get_string_size(head.text, HORIZONTAL_ALIGNMENT_LEFT, -1, head.get_theme_font_size("font_size")).x > room.x:
 		room.y -= 28   # the prompt takes a second line
+	# the line that says why a choice suits your deck stands under cards, powers and relics (src/ui/reward_helper.gd)
+	var why_h = why_gap() + host.helper().height(1 if side_phone or _reward_grid(offer) == 1 else 2) if host.helper().on() and offer["kind"] in ["card", "loot", "power", "relic"] else 0.0
+	if why_h > 0.0 and side_phone:
+		room.y += SIDEWAYS_WHY_ROOM
 	var base = Host.RewardFeel.MEDALLION if Host.RewardFeel.uses_medallion(offer["kind"]) else Host.REWARD_CARD
 	if _reward_grid(offer) > 0:   # upright: two (or one) a row, each with its share of the width and height
 		var per_row = _reward_grid(offer)
@@ -139,9 +143,9 @@ func show_reward():
 		# each row's cards carry their item line under them (a grid's size is not known before layout, so the fit
 		# below cannot see it: a 16:9 upright phone's two rows ran 35 px past the page, UI pass 74)
 		var line = UPRIGHT_ITEM_LINE if is_card and rows > 1 and offer["options"].any(func(o): return host.run().offer_unit_item(o) != "") else 0.0
-		host.reward_grow = Host.RewardFeel.grow(offer["kind"], per_row, Vector2(room.x, (room.y - 12.0 * (rows - 1)) / rows - line), base)
+		host.reward_grow = Host.RewardFeel.grow(offer["kind"], per_row, Vector2(room.x, (room.y - 12.0 * (rows - 1)) / rows - line - why_h), base, 0.8 if is_card and why_h > 0.0 else 1.0)
 	else:
-		host.reward_grow = Host.RewardFeel.grow(offer["kind"], offer["options"].size(), room, base)
+		host.reward_grow = Host.RewardFeel.grow(offer["kind"], offer["options"].size(), room - Vector2(0, why_h), base)
 	if offer["kind"] == "item" and _items_beside():   # the card grows like a card reward, its words keep their room
 		var n = offer["options"].size()
 		var rows = 1
@@ -254,6 +258,7 @@ const WIDE_MEDALLION_H = Vector2(150, 210)   # and its height: at least, at most
 const ITEM_PAIR_MIN = 380.0   # a sideways phone's item reward: card, gap and words beside it, at the least
 
 const SIDEWAYS_PHONE_REST = 252.0   # title bar 84, the title and prompt 66, footer 76, gaps
+const SIDEWAYS_WHY_ROOM = 26.0     # what the page still has free for the reward helper's line (the cards keep their size)
 const SIDEWAYS_TITLE_ROOM = 30.0   # a sideways phone's reward page names the choice in its title bar, not over the cards
 
 # The row of choices of a reward at `scale`; the cards that the reveal flips are left in _reward_faces.
@@ -308,13 +313,17 @@ func _build_reward_row(parent, offer, scale, wrap):
 	# page shares the width with its guide)
 	var n_opts = max(1, offer["options"].size())
 	var name_room = clamp((reward_room().x - n_opts * card.x - (n_opts - 1) * gap) / n_opts, 0.0, 100.0)
+	var why_letters = 0 if Host.UITheme.phone_pages else int(round(14 * clamp(host.reward_grow, 1.0, 1.3)))   # (PC: they grow with the card)
 	if Host.RewardFeel.uses_medallion(offer["kind"]):
 		var box = (Host.RewardFeel.MEDALLION * scale * host.reward_grow).round()
 		var wide = _reward_grid(offer) == 1
+		var says = offer["options"].map(func(o): return host.helper().reason(offer["kind"], o))
+		var helped = says.any(func(r): return not r.is_empty())
 		if wide:   # upright: a row as wide as the page, a share of the height
 			var room = reward_room()
 			var n = offer["options"].size()
-			box = Vector2(min(room.x - 8.0, WIDE_MEDALLION_W), clamp((room.y - 12.0 * (n - 1)) / n, WIDE_MEDALLION_H.x, WIDE_MEDALLION_H.y) * min(scale, 1.0)).round()
+			var why_h = why_gap() + host.helper().height(1) if helped else 0.0
+			box = Vector2(min(room.x - 8.0, WIDE_MEDALLION_W), clamp((room.y - 12.0 * (n - 1)) / n - why_h, WIDE_MEDALLION_H.x, WIDE_MEDALLION_H.y) * min(scale, 1.0)).round()
 		for i in range(offer["options"].size()):
 			var id = offer["options"][i]
 			var m = Host.RewardFeel.PowerMedallion.new().setup(host.power_info(id), reward_rarity(offer["kind"], id), box, wide)
@@ -322,12 +331,18 @@ func _build_reward_row(parent, offer, scale, wrap):
 			m.pressed.connect(host._press_reward.bind(i))
 			if offer["kind"] != "ultimate":   # (no content entry: its words say it all)
 				m.set_meta("ref_source", id)
-			row.add_child(m)
-			host._hover(m, host.power_face(id))
+			var place = _choice_place(row, i) if helped else row
+			place.add_child(m)
+			host.helper().add(place, says[i], box.x, host.helper().lines_for(says, box.x, why_letters), why_letters)
+			host._hover(m, host.helper().with_words(says[i], host.power_face(id)))
 			faces.append(m)
 		host._reward_faces = faces
 		_two_wide(row, gap, centre_last)
 		return row
+	var card_says = offer["options"].map(func(o): return _card_reason(offer["kind"], o)) if is_card else []
+	var sideways = Host.UITheme.phone_pages and not Host.UITheme.upright
+	var why_w = card.x + (name_room if sideways else 0.0)
+	var why_lines = host.helper().lines_for(card_says, why_w, why_letters)
 	for i in range(offer["options"].size()):
 		var id = offer["options"][i]
 		if offer["kind"] == "upgrade":
@@ -336,7 +351,7 @@ func _build_reward_row(parent, offer, scale, wrap):
 		if offer["kind"] == "item":
 			# upright (one a row): the item's plate takes the rest of the row (UI pass 72)
 			var plate_room = reward_room().x - card.x - 10.0 if _reward_grid(offer) == 1 else 0.0
-			faces.append(host._item_offer(row, id["item"], id["card"], host._press_reward.bind(i), card, "playable", icon, _items_beside(), plate_room))
+			faces.append(host._item_offer(row, id["item"], id["card"], host._press_reward.bind(i), card, "playable", icon, _items_beside(), plate_room, host.helper().reason("item", id)))
 			continue
 		if offer["kind"] == "champion":
 			faces.append(_support_offer(row, id, int(offer.get("copies", 2)), host._press_reward.bind(i), offer.get("support_items", {}).get(id, []), scale, true))
@@ -345,7 +360,9 @@ func _build_reward_row(parent, offer, scale, wrap):
 		var gild = Host.Gilded.offer_item(host.run(), id) if is_card and host.run() != null else ""
 		var info = ui._card_info(arrival(id, unit_item, gild)) if is_card else host.power_info(id)
 		var detail = Host.CardView.card_info(host.db(), id) if is_card else host.power_face(id)
-		var fits = synergy_names(id) if is_card else ""
+		var says = card_says[i] if is_card else {}
+		detail = host.helper().with_words(says, detail)
+		var fits = synergy_names(id) if is_card and (says.is_empty() or two_walk()) else ""   # (the helper's line says it; with two champions the ribbon says whose card it is)
 		if fits != "":
 			detail = "Fits %s: %s\n\n%s" % [pair_fit(id, "your synergy"), fits, detail]
 		var copies_now = host.run().card_copies(id) if is_card and host.run() != null else 1
@@ -356,23 +373,21 @@ func _build_reward_row(parent, offer, scale, wrap):
 		if note != "":
 			detail = "%s\n\n%s" % [note, detail]
 		var holder = row
-		if unit_item != "" and host.db().items.has(unit_item):
+		if not says.is_empty() or (unit_item != "" and host.db().items.has(unit_item)):
 			# PoC (2026-12-08): the item a unit arrives with sits under its card, picture and words
-			holder = VBoxContainer.new()
-			holder.name = "RewardChoice%d" % i
-			holder.add_theme_constant_override("separation", 6 if Host.UITheme.phone_pages else 12)   # (PC: clear of the stat gems)
-			row.add_child(holder)
+			holder = _choice_place(row, i)
 		var b = ui._card_widget(holder, info, "playable", card, false, host._press_reward.bind(i), detail)
 		host._hover(b, detail)
 		if holder != row:
 			b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER   # (its item line may be wider than the card)
+			host.helper().add(holder, says, why_w, why_lines, why_letters)
 			# sideways phones have width to spare and little height: the name takes one line a little wider than
 			# its card (UI pass 15)
-			var sideways = Host.UITheme.phone_pages and not Host.UITheme.upright
-			_item_line(holder, unit_item, card.x + (name_room if sideways else 0.0), scale)
+			if unit_item != "" and host.db().items.has(unit_item):
+				_item_line(holder, unit_item, why_w, scale)
 		if fits != "":
 			_synergy_badge(b, scale, pair_fit(id, "SYNERGY").to_upper())
-		if is_card and host.bond_tier_up(id, copies_now):
+		if is_card and says.is_empty() and host.bond_tier_up(id, copies_now):
 			host._bond_badge(b, scale, (1 if gild != "" else 0) + (1 if fits != "" and card.x >= 130.0 else 0))   # one above the other
 		if gild != "":
 			host._gilded_badge(b, scale)
@@ -381,6 +396,26 @@ func _build_reward_row(parent, offer, scale, wrap):
 	host._settle_labels(row)
 	_two_wide(row, gap, centre_last)
 	return row
+
+# Between a choice and what is said under it (PC: clear of a card's stat gems).
+func why_gap() -> int:
+	return 6 if Host.UITheme.phone_pages else 12
+
+# One choice's own column in the row: its card or medallion with what is said about it underneath. The reveal hides
+# what stands in it beside the card (RewardReveal.companions).
+func _choice_place(row, i) -> VBoxContainer:
+	var place = VBoxContainer.new()
+	place.name = "RewardChoice%d" % i
+	place.add_theme_constant_override("separation", why_gap())
+	row.add_child(place)
+	return place
+
+# Why an offered card or treasure suits your deck, judged as the card that would arrive.
+func _card_reason(kind, id) -> Dictionary:
+	var run = host.run()
+	if run == null:
+		return {}
+	return host.helper().reason(kind, id, run.offer_unit_item(id), Host.Gilded.offer_item(run, id))
 
 # The centred two-a-row flow (centre_last above): exactly two of its widest choices wide, so the odd one wraps alone
 # and sits in the middle.
@@ -479,6 +514,9 @@ func synergy_names(card_id) -> String:
 		if mine.has(sid):
 			names.append(Host.Synergies.name_of(host.db(), sid))
 	return ", ".join(PackedStringArray(names))
+
+func two_walk() -> bool:
+	return host.run() != null and Host.PairRun.on(host.run().state)
 
 # With two champions on the road (src/adventure/pair_run.gd) which of them an offered card suits: "Grask", "both", or
 # `usual` when there is only one.
@@ -661,18 +699,22 @@ func _support_offer(parent, champ_id, copies, on_press, items = [], scale = 1.0,
 	var names = []
 	for sid in Host.Synergies.of_champion(host.db(), champ_id):
 		names.append(Host.Synergies.name_of(host.db(), sid))
-	if not names.is_empty():
+	var words_w = w - (110 if Host.UITheme.phone else 24)
+	var says = host.helper().reason("champion", champ_id)
+	if not says.is_empty():
+		host.helper().add(names_col if Host.UITheme.phone else col, says, words_w, 1 if Host.UITheme.phone else host.helper().lines_for([says], words_w), 0, true)
+	elif not names.is_empty():
 		var syn = ui._add_label(names_col if Host.UITheme.phone else col, ("SYNERGY: " if not shared.is_empty() else "") + ", ".join(PackedStringArray(names)), 12,
 			Host.UITheme.GOLD if not shared.is_empty() else Host.UITheme.DIM)
 		syn.name = "SupportSynergy"
 		syn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		syn.custom_minimum_size.x = w - (110 if Host.UITheme.phone else 24)
+		syn.custom_minimum_size.x = words_w
 		syn.max_lines_visible = 1 if Host.UITheme.phone else 2
 		syn.tooltip_text = syn.text
 		syn.mouse_filter = Control.MOUSE_FILTER_PASS
 		syn.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	if reward and ui.team_on():
-		_team_line(names_col if Host.UITheme.phone else col, c, w - (110 if Host.UITheme.phone else 24))
+		_team_line(names_col if Host.UITheme.phone else col, c, words_w)
 	var list = VBoxContainer.new()
 	list.name = "SupportCards"
 	list.add_theme_constant_override("separation", 4)
@@ -813,6 +855,10 @@ func show_draft():
 		room.y += DRAFT_REST   # reward_room already leaves out the title, prompt and footer, and the reroll sits in the footer
 	elif not upright:
 		room.y += DRAFT_PC_SLACK
+	var says = d["options"].map(func(id): return host.helper().reason("card", id))
+	var helped = says.any(func(r): return not r.is_empty())
+	if helped and not side_phone:   # the line under each card is taller than the note it takes the place of
+		room.y -= (host.helper().height(2) - DRAFT_NOTE) * (2 if upright and d["options"].size() >= 3 else 1)
 	var fit = draft_fit(d["options"].size(), room, Vector2(164, 230) if Host.UITheme.phone else Vector2(204, 286), sep, upright)
 	var card_size = fit[0]
 	var row
@@ -830,12 +876,17 @@ func show_draft():
 	var hint = host.run().draft_suggest()
 	for i in range(d["options"].size()):
 		var id = d["options"][i]
-		var detail = Host.CardView.card_info(host.db(), id)
+		var detail = host.helper().with_words(says[i], Host.CardView.card_info(host.db(), id))
 		var holder = VBoxContainer.new()
 		holder.add_theme_constant_override("separation", 6)
 		row.add_child(holder)
 		var b = ui._card_widget(holder, ui._card_info(id), "playable", card_size, false, _on_draft.bind(i), detail)
 		host._hover(b, detail)
+		if helped:
+			if i == hint:
+				host._foot_tag(b, "SuggestedTag", "SUGGESTED", Host.UITheme.GOLD_BRIGHT, Host.UITheme.GOLD_DIM, 1.0)
+			host.helper().add(holder, says[i], card_size.x, 2)
+			continue
 		var note = ui._add_label(holder, "SUGGESTED" if i == hint else " ", 11)
 		Host.UITheme.heading(note, 11, Host.UITheme.GOLD_DIM, 2, 700)
 		note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -905,6 +956,7 @@ static func draft_fit(n: int, room: Vector2, base: Vector2, sep: float, upright:
 	return [Vector2(floor(w), floor(w * ratio)), two > one and w > base.x]
 
 const DRAFT_REST = 120.0
+const DRAFT_NOTE = 16.0   # the "SUGGESTED" note under a card without the reward helper
 # PC (UX round 5): reward_room counts a reward page's run-panel hint and second title row, which the draft page has
 # not, so at 1280x800 its cards stopped a fifth of the page above the champion chip with nothing below them.
 const DRAFT_PC_SLACK = 100.0

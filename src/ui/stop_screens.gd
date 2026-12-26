@@ -102,6 +102,7 @@ func slide_room() -> float:
 const SLIDE_PAGE_REST = 238   # run bar 78, shop line 30, FOR SALE 28, footer 76, gaps
 
 const SHELF_WORDS_WIDER = 1.5   # an item ware's words on the sliding shelf
+const SHELF_WHY_W = 190.0       # and why it suits your deck, over its card
 
 # The sideways phone shop slides its wares sideways (see show_shop); upright phones and PC fit them to the page.
 func sideways_phone_shelf() -> bool:
@@ -231,6 +232,9 @@ func _build_wares(parent, offer, scale, wrap):
 	var card = (Host.WARE_CARD * scale).round()
 	var version = (Host.WARE_VERSION * scale).round()
 	var icon = int(round(72 * scale))
+	# why each ware suits your deck, under its price (src/ui/reward_helper.gd): two lines at most, small on small wares
+	var says = offer["items"].map(func(item): return _ware_reason(item))
+	var why_letters = clampi(int(round((10 if Host.UITheme.phone_pages else 12) * scale)), 9, 14)
 	var short_price = scale < 0.9   # a narrow ware shows the coin and the number only
 	for i in range(offer["items"].size()):
 		var item = offer["items"][i]
@@ -244,16 +248,20 @@ func _build_wares(parent, offer, scale, wrap):
 		if item["kind"] == "upgrade":
 			b = host._upgrade_offer(col, item, i, _on_buy_version.bind(i), version, why == "", icon)
 		elif item["kind"] == "item":
-			_ware_head(col, "ITEM", false)
-			b = host._item_offer(col, item["id"], item["card"], _on_buy.bind(i), card, "playable" if why == "" else "none", icon)
+			if sideways_phone_shelf() and not says[i].is_empty():
+				# the tallest ware of the short phone shelf: its reason stands over the card, or every card would shrink
+				host.helper().add(col, says[i], SHELF_WHY_W, 1, 10, true).size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+			else:
+				_ware_head(col, "ITEM", false)
+			b = host._item_offer(col, item["id"], item["card"], _on_buy.bind(i), card, "playable" if why == "" else "none", icon, false, 0.0, says[i], false)
 		else:
-			var fits = host.synergy_names(item["id"]) if is_card else ""
+			var fits = host.synergy_names(item["id"]) if is_card and (says[i].is_empty() or host.two_walk()) else ""   # (the helper's line says it; with two champions the head says whose card it is)
 			var copies = host.run().card_copies(item["id"]) if is_card else 1
 			var gild = str(item.get("gilded", ""))   # its first copy comes in gold (src/adventure/gilded.gd)
 			_ware_head(col, ("GILDED" if gild != "" else host.pair_fit(item["id"], "SYNERGY").to_upper() if fits != "" else ("CARD" if is_card else ("SHOWPIECE" if item.get("showpiece", false) else "POWER"))) + (" x%d" % copies if copies > 1 else ""),
 				gild != "" or fits != "" or item.get("showpiece", false))
 			var info = ui._card_info(host.arrival(item["id"], str(item.get("unit_item", "")), gild)) if is_card else host.power_info(item["id"])
-			var detail = Host.CardView.card_info(host.db(), item["id"]) if is_card else host.power_face(item["id"])
+			var detail = host.helper().with_words(says[i], Host.CardView.card_info(host.db(), item["id"]) if is_card else host.power_face(item["id"]))
 			if fits != "":
 				detail = "Fits your synergy: %s\n\n%s" % [fits, detail]
 			var bonds = host.bond_note(item["id"], copies) if is_card else ""
@@ -264,7 +272,7 @@ func _build_wares(parent, offer, scale, wrap):
 				detail = "%s\n\n%s" % [note, detail]
 			b = ui._card_widget(col, info, "playable" if why == "" else "none", card, false, _on_buy.bind(i), detail)
 			host._hover(b, detail)
-			if is_card and not item["sold"] and host.bond_tier_up(item["id"], copies):
+			if is_card and says[i].is_empty() and not item["sold"] and host.bond_tier_up(item["id"], copies):
 				host._bond_badge(b, scale)
 		_cards_first(col)
 		if sideways_phone_shelf() and item["kind"] == "item":   # UX round 7: the item's words were cut ("Grant your weakes..."); wider lines on the shelf,
@@ -293,10 +301,27 @@ func _build_wares(parent, offer, scale, wrap):
 				col.remove_child(chip)
 				words_box.add_child(chip)
 				words_box.move_child(chip, b.get_index() + 1)
+				if not sideways_phone_shelf():
+					var line = host.helper().add(words_box, says[i], card.x, 2, why_letters)
+					if line != null:
+						words_box.move_child(line, chip.get_index() + 1)
+			else:
+				host.helper().add(col, says[i], card.x if choice == null else version.x * 2.0, 2 if choice == null else 1, why_letters)
 		if why != "":
 			b.dim = true
 	_settle_labels(row)
 	return row
+
+# Why a ware suits your deck ({}: nothing to say, or it is sold).
+func _ware_reason(item) -> Dictionary:
+	if item["sold"]:
+		return {}
+	match item["kind"]:
+		"upgrade":
+			return host.helper().reason("upgrade", {"item": item["id"], "items": Host.AdventureRunScript.upgrade_versions(item), "card": item["card"]})
+		"item":
+			return host.helper().reason("item", {"item": item["id"], "card": item["card"]})
+	return host.helper().reason(item["kind"], item["id"], str(item.get("unit_item", "")), str(item.get("gilded", "")))
 
 # The small line over a ware: what it is (gold when it fits your synergy or is the shop's showpiece).
 func _ware_head(col, text, gold):

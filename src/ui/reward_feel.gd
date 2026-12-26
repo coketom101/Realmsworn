@@ -17,12 +17,13 @@ static func uses_medallion(kind) -> bool:
 
 # How much bigger than size 1 `count` choices of `base` size may be drawn in `room` (1.0 to GROW_MAX); only the
 # simple kinds grow (cards, boss loot, powers, relics), the framed kinds keep their size.
-static func grow(kind, count, room: Vector2, base: Vector2) -> float:
+# `least`: smaller than size 1 only where the fit of the row can't shrink them (an upright phone's two rows of cards).
+static func grow(kind, count, room: Vector2, base: Vector2, least := 1.0) -> float:
 	if not kind in ["card", "loot", "power", "relic"] or count <= 0:
 		return 1.0
 	var by_h = (room.y - 14.0) / base.y
 	var by_w = (room.x - GAP * (count - 1)) / (base.x * count)
-	return clamp(snappedf(min(by_h, by_w) - 0.005, 0.01), 1.0, GROW_MAX)
+	return clamp(snappedf(min(by_h, by_w) - 0.005, 0.01), least, GROW_MAX)
 
 # Taking a reward (PoC and astralab both send the chosen card off to your deck): the chosen card or medallion is
 # lifted off the reward page before the page goes, so it lives on while the next page comes in, then it pops, flies

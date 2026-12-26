@@ -6438,6 +6438,16 @@ Thomas picked it from the list of ideas: "after a big win, save a picture of you
 - Nothing was bought: no art, sounds or voices ($0).
 - Tests: tests/suites/victory_picture.gd; the Android part runs for real on Android 10 and 14 emulators (.github/workflows/android-picture.yml, only when that code changes). Pictures: tools/victory_picture.gd; shots share_win, share_win_other.
 
+## Reward helper (2026-12-25)
+Thomas picked it from five ideas: "each card you're offered says in one line why it suits your deck, or why it doesn't".
+- Before: an offer could carry a SYNERGY or BOND UP ribbon, which said that something fits but never what with.
+- Now a line with a mark (green tick, gold dot, red cross) stands under every card, power, relic, item, upgrade and support champion, on reward, shop and draft pages: "Helps Tamsin level up", "Rewards your 7 spells", "Turns on Tough Bond I", "Fits your plan: Assault", "Needs healing, you have none", "Nothing in your deck builds on it". Hovering or tapping the line lists every reason found. It takes the ribbons' place, so nothing is said twice.
+- How it knows (src/adventure/reward_reasons.gd): it reads the rules of the cards, never their words. Each entry gives and wants things (a kind of unit, a keyword, spells, healing, forging...); a reason is something one side gives and the other wants, between the offer and your deck, champions, stars, powers and relics. Then come Deck Bonds, the plan (synergy buckets) and plain facts such as how many copies get an item. The strongest reason speaks. Relics and treasures are for later runs, so they are judged by your champion and its starting deck. New cards need nothing written for them.
+- Limits: it judges what works together, not raw strength: a big plain unit can carry a red cross and still be a fine pick. It doesn't pick for you and the odds of what is offered are unchanged.
+- Checked over offers for every champion (`tools/reward_reasons_report.gd`): under 1 ms an offer, longest line about 55 letters. A face-down reward hides its line until it turns.
+- Setting "Reward helper" (Gameplay > Advanced, on); off, the two ribbons are back. The guided adventure keeps its own guide.
+- Tests: tests/suites/reward_helper.gd. Shots: helper_cards, helper_powers, helper_items, helper_allies. No new art or sounds ($0). Not tried on a real phone.
+
 ## Two champions on one adventure (2026-12-25)
 Thomas asked for a way to take two champions with both star powers and both decks, half the adventure's XP each and no support champions on the road; then for the victory screen and other pages to suit it, every adventure to choose from as normal, Team Ultimates and fusions to work well with it, a synergy rating and recommended partners. One champion stays the main way to play.
 - How it starts: "+ Partner" beside your champion on the world map (also on the setup page and in Twin Banners). Any adventure works. The choice is remembered per champion; nothing changes for a run with one champion. It opens with the sixth win for a new player; older saves have it at once.

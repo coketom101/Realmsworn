@@ -149,6 +149,50 @@ func test_zip_unpacks_safely():
 	_done()
 	completed = true
 
+# 3.3 (2026-12-26): Godot's ZIPReader looks for each file from the start of the list, half an hour for a whole update.
+func test_zip_index_reads_what_the_zip_holds():
+	var root = _fresh()
+	var zip_path = root.path_join("many.zip")
+	var z = ZIPPacker.new()
+	z.open(zip_path)
+	for i in 300:
+		z.start_file("top/art/f%d.bin" % i)
+		z.write_file(("file %d " % i).repeat(i).to_utf8_buffer())   # the first one is empty
+		z.close_file()
+	z.close()
+	var quick = Updater.ZipIndex.new()
+	check(quick.open(zip_path) and quick.names.size() == 301, "every file and the folder listed")
+	var slow = ZIPReader.new()
+	slow.open(zip_path)
+	var same = true
+	for name in slow.get_files():
+		same = same and quick.read(name) == slow.read_file(name)
+	slow.close()
+	check(same, "every file reads as with Godot's own reader")
+	check(quick.read("top/nope") == null, "an unknown file is null")
+	quick.close()
+	# A comment after the list, as some zip tools write it.
+	var bytes = FileAccess.get_file_as_bytes(zip_path)
+	var told = bytes.duplicate()
+	told.encode_u16(told.size() - 2, 5)
+	told.append_array("hello".to_utf8_buffer())
+	_write_bytes(root.path_join("told.zip"), told)
+	check(Updater.ZipIndex.new().open(root.path_join("told.zip")), "a zip with a comment opens")
+	_write_bytes(root.path_join("text.zip"), "no zip at all, only some words that are long enough".to_utf8_buffer())
+	check(not Updater.ZipIndex.new().open(root.path_join("text.zip")), "something else does not")
+	check(not Updater.extract_zip(root.path_join("text.zip"), root.path_join("out"))["ok"], "and is not unpacked")
+	bytes.encode_u32(quick._at["top/art/f150.bin"][4], 0)   # one file's own header is broken
+	_write_bytes(root.path_join("broken.zip"), bytes)
+	var done = Updater.extract_zip(root.path_join("broken.zip"), root.path_join("out"))
+	check(not done["ok"] and str(done["error"]).contains("damaged"), "a damaged file stops the update: " + str(done["error"]))
+	_done()
+	completed = true
+
+func _write_bytes(path, bytes):
+	var f = FileAccess.open(path, FileAccess.WRITE)
+	f.store_buffer(bytes)
+	f.close()
+
 # The old game folder, with a picture the player dropped into art/ themselves.
 func _old_install(root) -> String:
 	var install = root.path_join("game")

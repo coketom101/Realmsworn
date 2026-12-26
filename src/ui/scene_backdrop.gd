@@ -90,20 +90,11 @@ class SceneBackdrop extends Control:
 # banner and its price, so it reads as "this one goes" before you tap it. A child of the card widget.
 const REMOVE_CARD = Vector2(100, 140)
 
-static func removal_tray_style() -> StyleBoxFlat:
-	var s = StyleBoxFlat.new()
-	s.bg_color = Color(0.09, 0.03, 0.03, 0.86)
-	s.border_color = Color(0.85, 0.35, 0.18, 0.55)
-	s.set_border_width_all(1)
-	s.set_corner_radius_all(10)
+static func removal_tray_style() -> StyleBox:
+	var s = UITheme.plate(Color(0.15, 0.05, 0.045, 0.8), Color(0.055, 0.02, 0.025, 0.84), Color(0.85, 0.35, 0.18, 0.35), Color(1.0, 0.5, 0.25, 0.75), 12)
 	s.shadow_color = Color(0.6, 0.15, 0.05, 0.25)
 	s.shadow_size = 10
-	s.content_margin_left = 14
-	s.content_margin_right = 14
-	s.content_margin_top = 10
-	s.content_margin_bottom = 12
-	s.anti_aliasing = true
-	return s
+	return s.margins(14, 11)
 
 class RemoveMark extends Control:
 	var price = 0

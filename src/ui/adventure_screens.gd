@@ -128,7 +128,6 @@ var risking = false         # the page of "Risk it for more" is open over the re
 var reward_pick = -1        # the reward choice tapped once (PoC: tap to choose, then SELECT; a second tap takes it too)
 var reward_select = null    # the SELECT button
 var detail_scroll
-const PHONE_ITEM_TEXT_W = 200
 const PHONE_DETAIL_MIN_H = 44   # phone layout: the guided run's side panel also holds the guide
 const DETAIL_MIN_H = 96    # the Details box: this tall, growing with its text up to DETAIL_MAX_H, then it scrolls
 const DETAIL_MAX_H = 230
@@ -1000,7 +999,7 @@ var _reward_faces = []
 # Returns the column (the reward reveal and the choice dimming use it).
 const SUPPORT_COL_W = 330
 const SUPPORT_COL_W_WIDE = 420   # ...on a wide PC page, under a picture of the champion this tall:
-const SUPPORT_BANNER_H = 210
+const SUPPORT_BANNER_H = 330
 const SUPPORT_ROW_H = 44
 var last_support_panels = []   # [{champion, cards: [shown card ids]}] of the last support screen, for tests
 
@@ -1115,110 +1114,45 @@ func _on_give_up():
 	ui.save_run()
 	ui.show_run()
 
-# An item offer: the card as it would look with the item, with the item's name and text above it.
-# `beside` (sideways phone rewards, UI pass 10): the item's picture and words stand beside the card instead of
-# above it, so the three cards keep the page's height and line up at the top whatever the words' length.
-const SHOP_ITEM_LINES = 3   # phones: lines of an item's words above its card (wider on the sideways shop shelf)
-
-func _widest_word(label, fs) -> float:
-	var w = 0.0
-	for word in label.text.split(" "):
-		w = max(w, label.get_theme_font("font").get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x)
-	return w
-
-func _item_offer(parent, item_id, card_id, on_press, card_size, mark = "playable", icon_side = 72, beside = false, words_room = 0.0, says = {}, own_line = true):
-	var it = db().items[item_id]
-	if beside and words_room > 0.0:
-		return _item_offer_plate(parent, it, item_id, card_id, on_press, card_size, mark, words_room, says)
-	var col = VBoxContainer.new()
-	col.add_theme_constant_override("separation", 6)
-	var pair = null
-	if beside:
-		pair = HBoxContainer.new()
-		pair.name = "ItemOfferPair"
-		pair.add_theme_constant_override("separation", 10)
-		parent.add_child(pair)
-		col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	else:
-		parent.add_child(col)
-	item_icon(col, item_id, int(icon_side * 0.75) if UITheme.phone_pages else icon_side)
-	var title = ui._add_label(col, it["name"].to_upper(), 14)
-	UITheme.heading(title, 14, RARITY_COLORS.get(it.get("rarity", "common"), UITheme.TEXT), 2, 800)
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var sub = ui._add_label(col, it["text"], 12, UITheme.DIM)
-	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	sub.custom_minimum_size.x = max(card_size.x, 110.0)   # a small card keeps readable lines of text above it
-	if beside:
-		var words_w = round(clamp(card_size.x * 0.95, 130.0, ITEM_WORDS_W if UITheme.phone_pages else ITEM_WORDS_W * 1.25))
-		if not UITheme.phone_pages:   # PC: the words read at the size of the card's own
-			var fs = 19   # smaller when a word is wider than the column (four choices broke "SUNDERER'S" in two)
-			UITheme.heading(title, fs, RARITY_COLORS.get(it.get("rarity", "common"), UITheme.TEXT), 1, 800)
-			while fs > 13 and _widest_word(title, fs) > words_w:
-				fs -= 1
-				UITheme.heading(title, fs, RARITY_COLORS.get(it.get("rarity", "common"), UITheme.TEXT), 1, 800)
-			sub.add_theme_font_size_override("font_size", UITheme.fs(18))
-			sub.add_theme_color_override("font_color", UITheme.TEXT)
-		for l in [title, sub]:
-			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-			l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			l.custom_minimum_size.x = words_w
-		col.get_child(0).size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-		sub.max_lines_visible = 6
-		sub.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		sub.tooltip_text = it["text"]
-		sub.mouse_filter = Control.MOUSE_FILTER_PASS
-		var shown_b = db().with_item(card_id, item_id)
-		shown_b = shown_b if shown_b != "" else card_id
-		var detail_b = helper().with_words(says, "%s (%s item)\n%s\n\nOn:\n%s" % [it["name"], it.get("rarity", "common"), it["text"], CardView.card_info(db(), shown_b)])
-		helper().add(col, says, words_w, helper().lines_for([says], words_w), 0, true)
-		var cb = ui._card_widget(pair, ui._card_info(shown_b), mark, card_size, false, on_press, detail_b)
-		cb.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-		pair.add_child(col)
-		_hover(cb, detail_b)
-		return cb
-	if UITheme.phone_pages:
-		# phones: wider lines, fewer of them; shrunk with the row (icon_side is 72 x its scale), or three upgrade
-		# choices of two versions each never fit one row on a sideways phone and the third went below the page
-		sub.custom_minimum_size.x = max(card_size.x, round(PHONE_ITEM_TEXT_W * clamp(icon_side / 72.0, 0.75, 1.0)))
-		sub.max_lines_visible = SHOP_ITEM_LINES   # the rest on hold (the card's details name the whole item)
-		sub.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		sub.tooltip_text = it["text"]
-		sub.mouse_filter = Control.MOUSE_FILTER_PASS
-	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	var preview = db().with_item(card_id, item_id)
-	var shown = preview if preview != "" else card_id
-	var detail = helper().with_words(says, "%s (%s item)\n%s\n\nOn:\n%s" % [it["name"], it.get("rarity", "common"), it["text"], CardView.card_info(db(), shown)])
-	var b = ui._card_widget(col, ui._card_info(shown), mark, card_size, false, on_press, detail)
-	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER   # the card keeps its shape when the text above it is wider
+# A card as it would look with the item on it, to choose or to buy.
+func armed_card(parent, item_id, card_id, on_press, card_size, mark = "offer", says = {}):
+	var shown = _armed(item_id, card_id)
+	var detail = helper().with_words(says, _armed_detail(item_id, shown))
+	var b = ui._card_widget(parent, ui._card_info(shown), mark, card_size, false, on_press, detail)
 	_hover(b, detail)
-	if own_line:   # (a shop puts it under the price)
-		helper().add(col, says, sub.custom_minimum_size.x, 2)
 	return b
 
-# Upright phones (UI pass 72): one choice a row, the card on the left and the item on a plate filling the rest of
-# the row (its words had a 200 px column beside the card and a third of the row stood empty). The whole plate takes
-# the tap, like the card.
+func _armed(item_id, card_id) -> String:
+	var shown = db().with_item(card_id, item_id)
+	return shown if shown != "" else card_id
+
+func _armed_detail(item_id, shown) -> String:
+	var it = db().items[item_id]
+	return "%s (%s item)\n%s\n\nOn:\n%s" % [it["name"], it.get("rarity", "common"), it["text"], CardView.card_info(db(), shown)]
+
+# One choice as a card with the item on a plate beside it. Upright (UI pass 72) the plate fills the rest of the row;
+# since 2026-12-25 every item offer has one: beside its card on a sideways phone, `under` it on PC. The whole plate takes the tap, like the card.
 const ITEM_PLATE_MAX = 340.0
 const ITEM_PLATE_ICON = 64
 const SHORT_PLATE = 240.0   # beside a card shorter than this the plate has no line to spare
 const ITEM_PLATE_ICON_SMALL = 40
+const ITEM_PLATE_SMALL = 230.0   # a narrower plate leaves its rarity line out and has a small picture
 
-func _item_offer_plate(parent, it, item_id, card_id, on_press, card_size, mark, words_room, says):
-	var pair = HBoxContainer.new()
+func _item_offer(parent, item_id, card_id, on_press, card_size, words_room, under, says = {}):
+	var it = db().items[item_id]
+	var pair = VBoxContainer.new() if under else HBoxContainer.new()
 	pair.name = "ItemOfferPair"
 	pair.add_theme_constant_override("separation", 10)
 	parent.add_child(pair)
-	var shown = db().with_item(card_id, item_id)
-	shown = shown if shown != "" else card_id
-	var detail = helper().with_words(says, "%s (%s item)\n%s\n\nOn:\n%s" % [it["name"], it.get("rarity", "common"), it["text"], CardView.card_info(db(), shown)])
-	var cb = ui._card_widget(pair, ui._card_info(shown), mark, card_size, false, on_press, detail)
+	var cb = armed_card(pair, item_id, card_id, on_press, card_size, "offer", says)
 	cb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_hover(cb, detail)
-	_item_plate(pair, it, item_id, on_press, detail, words_room, false, says, card_size.y < SHORT_PLATE)
+	cb.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_item_plate(pair, it, item_id, on_press, helper().with_words(says, _armed_detail(item_id, _armed(item_id, card_id))), words_room,
+		words_room < ITEM_PLATE_SMALL, 7, says, not under and card_size.y < SHORT_PLATE)
 	return cb
 
 # The item plate itself (picture, rarity, name, words; a tap anywhere on it calls `on_press`), `room` wide at most.
-func _item_plate(pair, it, item_id, on_press, detail, words_room, compact = false, says = {}, short = false) -> PanelContainer:
+func _item_plate(pair, it, item_id, on_press, detail, words_room, compact = false, most_lines = 7, says = {}, short = false) -> PanelContainer:
 	var rarity = str(it.get("rarity", "common"))
 	var tone = RARITY_COLORS.get(rarity, UITheme.GOLD)
 	var plate = PanelContainer.new()
@@ -1229,6 +1163,7 @@ func _item_plate(pair, it, item_id, on_press, detail, words_room, compact = fals
 	sb.set_border_width_all(1)
 	sb.border_width_left = 3
 	sb.set_corner_radius_all(8)
+	sb.corner_detail = 1   # cut corners, as every panel has
 	sb.set_content_margin_all(8 if compact else 12)
 	sb.content_margin_left = 12 if compact else 14
 	sb.shadow_color = Color(0, 0, 0, 0.35)
@@ -1273,9 +1208,9 @@ func _item_plate(pair, it, item_id, on_press, detail, words_room, compact = fals
 	var sub = ui._add_label(body, it["text"], 14, UITheme.TEXT)
 	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	sub.custom_minimum_size.x = inner
-	sub.max_lines_visible = 3 if compact else 7
+	sub.max_lines_visible = most_lines
 	sub.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	if compact:   # (an upgrade's versions: the name and its words, no rarity line or rule)
+	if compact:   # (an upgrade's versions, a narrow plate: the name and its words, no rarity line or rule)
 		kind.visible = false
 		rule.visible = false
 	var why_w = inner - icon_side - 10.0 if short else inner
@@ -1390,47 +1325,36 @@ func _on_reward(i):
 	if picked != null:
 		RewardFeel.fly_home(ui, picked)
 
-# An upgrade offer: one framed group per card with each upgraded version side by side; clicking a version takes it.
-# Returns the first version's card (the reward reveal flips it).
+# An upgrade offer: one framed group per card with each upgraded version side by side, its words under it (the
+# upgrade's picture is on the card's own hexagon); clicking a version takes it. Returns the first version's card (the
+# reward reveal flips it).
 const UPGRADE_CARD = Vector2(150, 210)
-func _upgrade_offer(parent, option, i, on_pick = Callable(), card_size = UPGRADE_CARD, can = true, icon_side = 72, single_size = REWARD_CARD):
-	var says = helper().reason("upgrade", option) if not on_pick.is_valid() else {}   # (the shop adds its own line)
+func _upgrade_offer(parent, option, i, card_size, row_card):
+	var says = helper().reason("upgrade", option)
 	var versions = AdventureRunScript.upgrade_versions(option)
-	if versions.size() <= 1:
-		var press = on_pick.bind(0) if on_pick.is_valid() else _on_reward.bind(i)
-		return _item_offer(parent, versions[0], option["card"], press, card_size if on_pick.is_valid() else single_size, "playable" if can else "none", icon_side, false, 0.0, says)
-	if UITheme.upright and UITheme.phone_pages and not on_pick.is_valid():
-		return _upgrade_rows(parent, option, versions, i, single_size, says)
+	if UITheme.upright and UITheme.phone_pages:
+		return _upgrade_rows(parent, option, versions, i, row_card, says)
 	var panel = PanelContainer.new()
 	panel.name = "UpgradeChoice"
-	panel.add_theme_stylebox_override("panel", UITheme.glass())
+	panel.add_theme_stylebox_override("panel", UITheme.glass().margins(14, 12))
 	parent.add_child(panel)
-	var col = VBoxContainer.new()
-	col.add_theme_constant_override("separation", 6)
-	panel.add_child(col)
-	var title = ui._add_label(col, db().cards.get(option["card"], {}).get("name", "Card").to_upper(), 14)
-	UITheme.heading(title, 14, UITheme.GOLD_BRIGHT, 2, 800)
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.custom_minimum_size.x = card_size.x * 2   # a long card name wraps between words, not wider than its versions
-	title.autowrap_mode = TextServer.AUTOWRAP_WORD
-	if not UITheme.phone_pages:   # (on phones the page's prompt already says it: the versions get the height)
-		var sub = ui._add_label(col, "Choose one version", 12, UITheme.DIM)
-		sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
-	col.add_child(row)
+	var all = VBoxContainer.new()
+	all.add_theme_constant_override("separation", 6)
+	panel.add_child(all)
+	all.add_child(row)
 	var first = null
 	for v in range(versions.size()):
-		var press = on_pick.bind(v) if on_pick.is_valid() else _on_upgrade.bind(i, v)
-		var b = _item_offer(row, versions[v], option["card"], press, card_size, "playable" if can else "none", icon_side)
+		var col = VBoxContainer.new()
+		col.add_theme_constant_override("separation", 6)
+		row.add_child(col)
+		var b = armed_card(col, versions[v], option["card"], _on_upgrade.bind(i, v), card_size, "offer", says)
 		b.name = "Version%d" % v
-		if b.get_parent() is VBoxContainer:   # versions with words of different lengths keep their cards level (UX round 5)
-			b.get_parent().alignment = BoxContainer.ALIGNMENT_END
-		if not can:
-			b.dim = true
+		_stops_part().ware_words(col, versions[v], card_size, false)
 		if first == null:
 			first = b
-	helper().add(col, says, card_size.x * 2.0, 1, 0, true)
+	helper().add(all, says, (card_size.x + 10.0) * versions.size() - 10.0, 1, 0, true)
 	return first
 
 # Upright phones (UI pass 74): a card with two or more upgraded versions is one panel, the card on the left and a
@@ -1464,10 +1388,8 @@ func _upgrade_rows(parent, option, versions, i, room_card, says):
 		if not db().items.has(item_id):
 			continue
 		var it = db().items[item_id]
-		var shown = db().with_item(card_id, item_id)
-		shown = shown if shown != "" else card_id
-		var detail = "%s (%s item)\n%s\n\nOn:\n%s" % [it["name"], it.get("rarity", "common"), it["text"], CardView.card_info(db(), shown)]
-		var plate = _item_plate(plates, it, item_id, _on_upgrade.bind(i, v), detail, room, true)
+		var detail = _armed_detail(item_id, _armed(item_id, card_id))
+		var plate = _item_plate(plates, it, item_id, _on_upgrade.bind(i, v), detail, room, true, 3)
 		plate.name = "Version%d" % v
 	return cb
 const UPGRADE_ROWS_W = 540.0   # an upright upgrade panel's width
@@ -1545,7 +1467,6 @@ static func change_sounds(before, after) -> Array:
 	return load("res://src/ui/stop_screens.gd").change_sounds(before, after)
 
 const WARE_CARD = Vector2(150, 210)      # a card or power for sale at full size
-const WARE_VERSION = Vector2(120, 168)   # each card of an upgrade offer
 const WARE_SCALE_MIN = 0.55
 const WARE_PANEL_SCALE = 0.85            # wares smaller than this: the run panel makes room for them
 const WARE_PAGE_REST = 305               # the shop page's height around the wares (title bar, titles, one row of

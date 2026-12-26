@@ -3,33 +3,22 @@ extends "res://tests/suite.gd"
 # ("Grant your weakes..."); the shelf slides sideways, so they get wider lines instead (more lines would make the
 # column taller and every card on the shelf smaller).
 
-const AdventureScreens = preload("res://src/ui/adventure_screens.gd")
-
 func test_sideways_shop_item_words_get_wider_lines():
 	var ui = runner.make_adventure_ui()
 	ui.profile["settings"]["ui_layout"] = "phone"
 	ui.apply_settings()
 	ui.screenshot_setup("shop")
 	check(ui.adventure_ui._stops_part().sideways_phone_shelf(), "a sideways phone shelf")
+	# (2026-12-25: the words stand beside the card with room for seven lines, and the cards take the shelf's height)
 	var items = ui.run.state.get("offer", {}).get("items", []).filter(func(w): return w["kind"] == "item")
-	var widened = 0
-	var upgrade_wide = 0
-	for l in ui.screen_root.find_children("*", "Label", true, false):
-		if l.is_queued_for_deletion() or l.max_lines_visible != AdventureScreens.SHOP_ITEM_LINES or l.tooltip_text == "":
+	var seen = 0
+	for box in ui.screen_root.find_children("WareWords", "", true, false):
+		if box.is_queued_for_deletion() or box.get_parent().get_parent().name != "ItemWare":
 			continue
-		var in_upgrade = false
-		var at = l.get_parent()
-		while at != null and at != ui.screen_root:
-			in_upgrade = in_upgrade or at.name == "UpgradeChoice"
-			at = at.get_parent()
-		if in_upgrade:
-			if l.custom_minimum_size.x > AdventureScreens.PHONE_ITEM_TEXT_W:
-				upgrade_wide += 1
-		elif l.custom_minimum_size.x > AdventureScreens.PHONE_ITEM_TEXT_W:
-			widened += 1
-	check(not items.is_empty(), "the shop sells an item (%d)" % items.size())
-	check(widened == items.size(), "every item ware's words have wider lines (%d of %d)" % [widened, items.size()])
-	check(upgrade_wide == 0, "an upgrade's versions keep their width")
+		seen += 1
+		check(box.get_parent() is HBoxContainer and box.get_parent().get_child(0) is Button, "the words stand beside the card")
+		check(box.custom_minimum_size.x >= 150.0 and box.get_child(1).max_lines_visible >= 7, "with room to say it all")
+	check(not items.is_empty() and seen == items.size(), "every item ware has its words (%d of %d)" % [seen, items.size()])
 	ui.profile["settings"].erase("ui_layout")
 	ui.apply_settings()
 	ui.save_profile()   # the phone layout must not stay saved for later suites (test_adv_profiles is shared)

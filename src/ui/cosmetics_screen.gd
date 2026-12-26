@@ -8,6 +8,7 @@ const CardWidget = preload("res://src/ui/card_widget.gd")
 const HudWidgets = preload("res://src/ui/hud_widgets.gd")
 const PetScript = preload("res://src/ui/pet.gd")
 const Pets = preload("res://src/progression/pets.gd")
+const RowParts = preload("res://src/ui/row_parts.gd")
 
 var ui
 var fresh = []     # cosmetics unlocked since you last opened the screen (shown as NEW; tests read it)
@@ -33,7 +34,13 @@ func show(page):
 	tiles = {}
 	tile_w = fit_tile(ui.menus.page_w() - SCROLL_BAR)
 	var counts = cos.owned_count()
-	ui._add_label(page, "%d of %d unlocked. Achievements unlock new looks; they show in every battle against the AI." % [counts[0], counts[1]], 13, UITheme.DIM)
+	var top = HBoxContainer.new()
+	top.add_theme_constant_override("separation", 14)
+	page.add_child(top)
+	top.add_child(RowParts.gauge(counts[0], counts[1], "%d / %d" % [counts[0], counts[1]], Vector2(170, 26)))
+	var how = ui._add_label(top, "Achievements unlock new looks. They show in every battle against the AI.", 13, UITheme.DIM)
+	how.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	how.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var scroll = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -60,7 +67,7 @@ func _pets_row(body, cos):
 	row.add_theme_constant_override("separation", 14)
 	body.add_child(row)
 	var worn = cos.equipped(Pets.SLOT)
-	row.add_child(preview(cos.items.get(worn, {"slot": Pets.SLOT})))
+	row.add_child(RowParts.stand(preview(cos.items.get(worn, {"slot": Pets.SLOT})), Vector2(170, 140), UITheme.GOLD))
 	var ids = cos.in_slot(Pets.SLOT).filter(func(id): return str(cos.items[id].get("look", {}).get("kind", "")) != "")
 	var mine = ids.filter(func(id): return cos.is_owned(id)).size()
 	var col = VBoxContainer.new()
@@ -104,18 +111,24 @@ func _tile(flow, cos, id):
 	var t = ui._add_label(v, str(item.get("text", "")), 12, UITheme.DIM)
 	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	t.custom_minimum_size.x = inner
-	var perk = Pets.perk_line(ui.db, str(item.get("look", {}).get("perk", ""))) if item["slot"] == "pet" else ""
-	if perk != "":   # a pet's small adventure perk
-		var pl = ui._add_label(v, "In adventures: " + perk, 12, UITheme.GOLD)
-		pl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		pl.custom_minimum_size.x = inner
-	var u = ui._add_label(v, cos.unlock_text(id), 11, UITheme.GOOD if owned else UITheme.FAINT)
-	u.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	u.custom_minimum_size.x = inner
+	var gap = Control.new()   # the buttons of a row stand on one line, however long the words above them are
+	gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(gap)
+	if not owned:
+		var u = ui._add_label(v, cos.unlock_name(id), 12, UITheme.FAINT)
+		u.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		u.custom_minimum_size.x = inner
 	var b = ui._add_button(v, "Wearing" if worn else ("Wear" if owned else "Locked"), wear.bind(id))
-	b.disabled = worn or not owned
-	if owned and not worn:
+	var way = cos.unlock_progress(id)
+	if worn:
+		RowParts.worn(b)
+	elif not way.is_empty():
+		RowParts.goal(b, way[0], way[1])
+	elif owned:
 		UITheme.pick(b)
+	else:
+		b.disabled = true
 	tiles[id] = b
 
 # A preview of a cosmetic, drawn the way the battle draws it.

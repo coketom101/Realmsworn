@@ -5,6 +5,7 @@ extends RefCounted
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const MenuFx = preload("res://src/ui/menu_fx.gd")
 const LazyList = preload("res://src/ui/lazy_list.gd")
+const RowParts = preload("res://src/ui/row_parts.gd")
 const TreasureLevels = preload("res://src/progression/treasure_levels.gd")
 const CardLibrary = preload("res://src/content/card_library.gd")
 const CardDB = preload("res://src/engine/card_db.gd")
@@ -248,7 +249,7 @@ func _tile(parent, id, champ, current):
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.pressed.connect(choose.bind(champ, id))
 
-func _filters(parent, redraw: Callable):
+func _filters(parent, redraw: Callable) -> HFlowContainer:
 	var row = HFlowContainer.new()
 	row.name = "TreasureFilters"
 	row.add_theme_constant_override("h_separation", 10)
@@ -274,6 +275,7 @@ func _filters(parent, redraw: Callable):
 		style_filter = "" if i == 0 else TreasureLevels.STYLE_ORDER[i - 1]
 		redraw.call())
 	row.add_child(sty)
+	return row
 
 # ---------- actions ----------
 func toggle_picker(champ):
@@ -323,18 +325,31 @@ func show_vault():
 	box.add_theme_constant_override("separation", 10)
 	scroll.add_child(box)
 	var owned = prog().treasury().size()
-	var intro = ui._add_label(box, "Treasures are legendary cards you win from bosses and keep for good. Choose one on a champion's Relics tab to carry into an adventure. Level them up to 10: they gain stats and bigger numbers, cost less at levels 5 and 10, and at level 10 playing one puts a copy of it in your hand.", 14, UITheme.DIM)
+	var all = all_treasures().size()
+	var head = PanelContainer.new()
+	head.name = "TreasureHead"
+	box.add_child(head)
+	var rows = VBoxContainer.new()
+	rows.add_theme_constant_override("separation", 10)
+	head.add_child(rows)
+	var intro = ui._add_label(rows, "Legendary cards you win from bosses and keep for good. Carry one into each adventure (a champion's Relics tab) and level them up to 10.", 14, UITheme.DIM)
 	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	box.add_child(UITheme.SectionTitle.new("Your treasures", "%d of %d" % [owned, all_treasures().size()]))
-	_filters(box, show_vault)
-	var only = CheckBox.new()
+	intro.tooltip_text = "Levels give stats and bigger numbers. A treasure costs less at levels 5 and 10, and at level 10 playing one puts a copy of it in your hand."
+	intro.mouse_filter = Control.MOUSE_FILTER_PASS
+	var line = _filters(rows, show_vault)
+	line.add_theme_constant_override("v_separation", 8)
+	var won = RowParts.gauge(owned, all, "%d / %d" % [owned, all], Vector2(170, 26))
+	won.tooltip_text = "Treasures won"
+	line.add_child(won)
+	line.move_child(won, 0)
+	var only = CheckButton.new()
 	only.name = "TreasureOwnedOnly"
 	only.text = "Owned only"
 	only.button_pressed = vault_owned_only
 	only.toggled.connect(func(on):
 		vault_owned_only = on
 		show_vault())
-	box.add_child(only)
+	line.add_child(only)
 	var list = filtered(vault_owned_only)
 	list.sort_custom(func(a, b):
 		var oa = prog().owns_treasure(a)

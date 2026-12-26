@@ -235,7 +235,7 @@ func _achievements_section(page, g, now):
 	list.sort_custom(func(a, b): return keys[a] < keys[b])
 	for id in list:
 		# Cells build as they scroll into view (LazyList); a built cell grows to fit its text.
-		Host.LazyList.slot(grid, Vector2(card_w, 96), func(slot): _quest_card(slot, id, now, card_w), true)
+		Host.LazyList.slot(grid, Vector2(card_w, 86), func(slot): _quest_card(slot, id, now, card_w), true)
 	if list.is_empty() and group != "":
 		host.ui._add_label(grid, "Every achievement here is claimed." if host.quest_filter == "open" else "No achievements.", 13, Host.UITheme.DIM)
 
@@ -294,14 +294,14 @@ func _quest_card(parent, id, now = -1, min_w = 0):
 	var card = box.get_parent()
 	card.name = "QuestCard"
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var sb = Host.UITheme.box(Host.UITheme.SURFACE.lerp(Host.UITheme.GOLD, 0.10) if ready else Host.UITheme.SURFACE, Host.UITheme.GOLD if ready else Host.UITheme.HAIR, 1, 10)
-	sb.content_margin_left = 12
-	sb.content_margin_right = 12
-	sb.content_margin_top = 10
-	sb.content_margin_bottom = 10
+	var sb = Host.UITheme.glass(ready, 10).margins(12, 10)
+	if claimed:   # done with: a quieter plate
+		sb.top = Color(sb.top, 0.55)
+		sb.foot = Color(sb.foot, 0.55)
 	card.add_theme_stylebox_override("panel", sb)
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
+	row.size_flags_vertical = Control.SIZE_EXPAND_FILL   # in a cell taller than its words they stand in the middle
 	box.add_child(row)
 	row.add_child(QuestParts.Ring.new().setup(g.progress(id), int(q["target"]), "claimed" if claimed else ("ready" if ready else "open")))
 	var col = VBoxContainer.new()

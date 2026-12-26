@@ -105,9 +105,12 @@ static func _ground_small(col: Color, crowned: bool) -> Image:
 			img.set_pixel(x, y, Color(c, 1.0))
 	return img
 
-# A forged relic's picture drawn live from the pieces' textures (the forge page changes it with every tap).
+# A forged relic's picture drawn live from the pieces' textures (the forge page changes it with every tap), set in a
+# cast medal: gold for a crowned relic, violet for the others.
 class Picture extends Control:
 	const Art = preload("res://src/ui/forge_art.gd")
+	const Medal = preload("res://src/ui/stop_medal.gd")
+	const INSIDE = 0.88   # the pieces keep clear of the band
 	var parts = {}
 	var ground = null
 	var textures = {}   # path -> texture, kept while the picture shows
@@ -129,13 +132,22 @@ class Picture extends Control:
 		return textures[path]
 
 	func _piece(path, at: Vector2, share: float):
-		var side = Vector2.ONE * size.x * share
-		draw_texture_rect(_tex(path), Rect2(at * size.x - side / 2.0, side), false)
+		var side = Vector2.ONE * size.x * share * INSIDE
+		draw_texture_rect(_tex(path), Rect2((at - Vector2(0.5, 0.5)) * size.x * INSIDE + Vector2.ONE * size.x * 0.5 - side / 2.0, side), false)
 
 	func _draw():
 		if parts.is_empty():
 			return
-		draw_texture_rect(ground, Rect2(Vector2.ZERO, Vector2.ONE * size.x), false)
+		var c = Vector2.ONE * size.x * 0.5
+		var r = c.x - 2.0
+		var band = max(3.5, r * 0.055)
+		Medal.draw(self, c, r, band, Color("#e2b85a") if str(parts.get("second", "")) != "" else Color("#8260c4"), Color("#0b0c16"))
+		var pts = PackedVector2Array(Medal.round_pts(Vector2.ZERO, 1.0, 48))
+		var uvs = PackedVector2Array()
+		for i in range(pts.size()):
+			uvs.append(pts[i] * 0.5 + Vector2(0.5, 0.5))
+			pts[i] = c + pts[i] * (r - band - 1.0)
+		draw_colored_polygon(pts, Color.WHITE, uvs, ground)
 		_piece(Art.chain(parts["binding"]), Vector2(0.5, 0.5), 1.0)
 		_piece(Art.vessel(parts["moment"]), Vector2(0.5, 0.5), Art.VESSEL)
 		var s = Art.socket(parts["moment"])

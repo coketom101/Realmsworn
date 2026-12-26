@@ -144,6 +144,8 @@ func _draw_purse():
 			w = floor((menus.page_w() - 6.0 * (RelicForge.MATERIALS.size() - 1)) / RelicForge.MATERIALS.size())
 		elif UITheme.phone_pages:
 			w = PHONE_MATERIAL_W
+		else:   # they share out the row
+			w = max(MATERIAL_W, floor((menus.page_w() - 6.0 * (RelicForge.MATERIALS.size() - 1)) / RelicForge.MATERIALS.size()))
 		var b = _tile(row, Vector2(w, 46), key == trade_from)
 		b.name = "Material_" + key
 		b.tooltip_text = "%s: %s" % [m["name"], _where(key)]
@@ -225,7 +227,7 @@ func _draw_relic():
 	top.add_theme_constant_override("separation", 10)
 	top.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	v.add_child(top)
-	var side = 116.0 if compact else clampf(ui.size.y - 640.0 if ui.is_inside_tree() else 0.0, 190.0, _relic_box.custom_minimum_size.x - 32.0)
+	var side = 116.0 if compact else clampf(ui.size.y - 550.0 if ui.is_inside_tree() else 0.0, 190.0, _relic_box.custom_minimum_size.x - 32.0)
 	var pic = ForgeArt.Picture.new().setup(parts, side)
 	pic.name = "ForgePicture"
 	pic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -345,7 +347,10 @@ func _choices() -> Array:
 # the parts before it is dim and says why.
 func _part_tile(id, w):
 	var no = _why_not(id)
-	var tall = 1.0 if UITheme.phone_pages or not ui.is_inside_tree() or ui.size.y < 940.0 else 1.3   # a tall window has the room
+	var tall = 1.0   # the rows share out what room a PC window has
+	if not UITheme.phone_pages and ui.is_inside_tree():
+		var rows = ceil(float(_choices().size()) / _list.columns)
+		tall = clampf(((ui.size.y - 236.0) / rows - 8.0) / 82.0, 1.0, 1.3)
 	var tile = _tile(_list, Vector2(w, (82.0 if not menus.upright_pages() else 100.0) * tall), parts[tab] == id)
 	tile.name = "ForgePart_" + (id if id != "" else "none")
 	tile.disabled = no != ""
@@ -354,7 +359,7 @@ func _part_tile(id, w):
 	var line = tile.get_node("Line")
 	var art = {"moment": ForgeArt.vessel(id), "binding": ForgeArt.chain(id)}.get(tab, ForgeArt.gem(id))
 	if id != "":
-		_icon(line, art, 54 * tall if not menus.upright_pages() else 44.0)
+		_icon(line, art, 54.0 * min(tall, 1.1) if not menus.upright_pages() else 44.0)
 	var col = VBoxContainer.new()
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -365,7 +370,7 @@ func _part_tile(id, w):
 	var label = _words(col, entry["label"], 14, UITheme.TEXT)
 	var hint = _words(col, no if no != "" else _hint(id), 12, UITheme.DIM if no == "" else SHORT)
 	# a name that takes two lines leaves room for one line under it (the tile's own size is fixed)
-	var icon_w = 0.0 if id == "" else (54 * tall if not menus.upright_pages() else 44.0) + 8.0
+	var icon_w = 0.0 if id == "" else (54.0 * min(tall, 1.1) if not menus.upright_pages() else 44.0) + 8.0
 	var words_w = w - 16.0 - icon_w - (32.0 if entry["mat"] != "" else 0.0)
 	var name_w = label.get_theme_font("font").get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, label.get_theme_font_size("font_size")).x
 	hint.max_lines_visible = 1 if name_w > words_w and tall == 1.0 else 2

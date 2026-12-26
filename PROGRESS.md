@@ -6528,3 +6528,18 @@ Thomas: "I want even better in current design in every way possable". The pages 
 - Speed: a medal and its sign are one kept mesh each (stop_medal.gd Pen), so the map draws with a fifth fewer calls than before (frame_check phone: map 39.7 ms against 40.4).
 - UITheme.pick is a plate with a gold rim. A page's own words (a notice of kind "message") close when you go to another screen.
 - No new art, sound or voice. Tests tests/suites/design_part5.gd.
+
+## Design overhaul, part 6: Quests, the Collection pages and the sandbox (2026-12-26, thread "Overhaul the design of every screen")
+- Chosen, reached and claimable plates are dark gold everywhere (UITheme.glass(true), choice_box, CHOSEN_FILL): gold
+  mixed into navy gave a muddy grey-brown. Selected tabs and section strips use the same gold.
+- Quests: every ring is a cast medal whose band fills with gold (QuestParts.Ring), Legend levels are medals on a groove.
+- src/ui/row_parts.gd: gauge() a cut-corner bar with its count, goal(b, done, target) turns a locked button into one,
+  worn(b) the button of what you wear, place() an empty place for a card, stand() the pedestal pets stand on.
+- Cosmetics.unlock_progress(id) / unlock_name(id): how far you are on the way to a locked look (Cosmetics, Pets, Gilded).
+- Pets: the pet you wear, its perk, treats and filters on one plate; perk names apart from their rules. Relic Forge:
+  relics in a medal (gold = crowned, violet = the others), materials and part tiles fill their room. Treasures: one plate
+  with the gauge, filters and an Owned only switch. Gilded: numbers, the card backs with their gauges, card-shaped empty
+  places. Team moves: medal faces, who could do it at the foot. Weekly Cache: tier medals. Sandbox: Play beside the
+  set-up, six places in a row, no playable glow behind the card list.
+- Notices (toasts.gd) come back into view when the page behind them gets another size (upright, after a wide tool page).
+- Tests: tests/suites/design_part6.gd. No art, no cost.

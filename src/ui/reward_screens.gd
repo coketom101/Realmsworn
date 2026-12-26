@@ -50,6 +50,8 @@ func show_reward():
 		kinds[offer["kind"]] = "%s. %s" % [twice, kinds.get(offer["kind"], "Choose a reward")]
 	var parts = host._layout(kinds.get(offer["kind"], "Reward") if side_phone else "Reward", true)
 	var main = parts[0]
+	if ui.backdrop != null:
+		ui.backdrop.set_mood("reward")   # a win: the land shows brighter behind the choices
 	var is_card = offer["kind"] in ["card", "loot"]
 	var prompts = {"card": "%d copies join your deck. Units come with an item." % Host.AdventureRunScript.CARD_COPIES, "power": "It lasts for the rest of this adventure.",
 		"item": "It stays on that card for the rest of this adventure.",
@@ -125,7 +127,7 @@ func show_reward():
 		room.y += SIDEWAYS_TITLE_ROOM   # the big title is in the bar
 	if int(offer.get("gold_won", 0)) > 0 and prompt_row == main:
 		room.y -= 26   # the gold line
-	if Host.UITheme.phone and ((offer["kind"] == "item" and not _items_beside()) or (is_card and offer["options"].any(func(o): return host.run().offer_unit_item(o) != ""))):
+	if Host.UITheme.phone and is_card and offer["options"].any(func(o): return host.run().offer_unit_item(o) != ""):
 		# phones: the item lines under unit cards wrap, and a fit measures wrapped words short (sideways phones have
 		# the width for one-line names, which pass 9 measured at 30 px)
 		var roomy = _reward_grid(offer) == 2 and not host.run().state.has("guided")   # (upright two a row: names fit one line)
@@ -146,14 +148,19 @@ func show_reward():
 		host.reward_grow = Host.RewardFeel.grow(offer["kind"], per_row, Vector2(room.x, (room.y - 12.0 * (rows - 1)) / rows - line - why_h), base, 0.8 if is_card and why_h > 0.0 else 1.0)
 	else:
 		host.reward_grow = Host.RewardFeel.grow(offer["kind"], offer["options"].size(), room - Vector2(0, why_h), base)
-	if offer["kind"] == "item" and _items_beside():   # the card grows like a card reward, its words keep their room
+	var why_item = 8.0 + host.helper().height(1) if host.helper().on() else 0.0   # on an item's plate, in an upgrade's panel
+	if offer["kind"] == "upgrade" and _reward_grid(offer) == 0 and not offer["options"].is_empty():
+		host.reward_grow = upgrade_grow(offer["options"], room - Vector2(0, why_item))
+	if offer["kind"] == "item" and _items_beside(offer["options"].size()):   # the card grows like a card reward, its words keep their room
 		var n = offer["options"].size()
 		var rows = 1
 		if _reward_grid(offer) > 0:   # upright: one card and its words a row
 			n = _reward_grid(offer)
 			rows = ceili(offer["options"].size() / float(n))
-		var words = Host.ITEM_WORDS_W * (1.0 if Host.UITheme.phone_pages else 1.25) + 10.0
+		var words = item_plate_w(offer["options"].size()) + 10.0
 		host.reward_grow = Host.RewardFeel.grow("card", n, Vector2(room.x - n * words, (room.y - 12.0 * (rows - 1)) / rows), base)
+	elif offer["kind"] == "item":
+		host.reward_grow = Host.RewardFeel.grow("card", offer["options"].size(), Vector2(room.x, room.y - ITEM_PLATE_UNDER_H - why_item), base)
 	# the phone canvas draws everything a third bigger, so a reward may shrink further there and still read as well
 	var fit = host._fit_row(func(scale, wrap): return _build_reward_row(main, offer, scale, wrap), room, Host.REWARD_SCALE_MIN * (0.8 if Host.UITheme.phone else 1.0))
 	host.reward_scale = fit[1]
@@ -243,15 +250,29 @@ func reward_room() -> Vector2:
 		h = page_h - m[1] - m[3] - SIDEWAYS_PHONE_REST - (36 if ui.message != "" else 0)
 	return Vector2(max(w, 200.0), max(h, 200.0))
 
-# An item reward's words stand beside its card (AdventureScreens._item_offer beside); upright phones show one
-# card and its words a row (_reward_grid).
-func _items_beside() -> bool:
+# An item reward's plate stands beside its card on phones (upright: one a row) and under it on PC, where the page has
+# the height, and on a sideways phone with more choices than fit beside each other (four, or a 16:9 phone's three).
+func _items_beside(n: int) -> bool:
 	if Host.UITheme.phone_pages and not Host.UITheme.upright:
-		# a 16:9 phone held sideways (1067 wide) has no room for three cards with their words beside them: there
-		# the words go under the card (scroll_check midboss_reward was 158 px too wide, UI pass 15)
-		return reward_room().x >= 3.0 * ITEM_PAIR_MIN
-	return true
+		return reward_room().x >= n * ITEM_PAIR_MIN
+	return Host.UITheme.phone_pages
 
+# How much bigger than its usual size an upgrade's card may be drawn: every version of every card in one row.
+func upgrade_grow(options: Array, room: Vector2) -> float:
+	var cards = 0
+	for o in options:
+		cards += Host.AdventureRunScript.upgrade_versions(o).size()
+	var n = options.size()
+	var by_w = (room.x - 18.0 * (n - 1) - 28.0 * n - 10.0 * (cards - n) - 6.0) / (cards * Host.UPGRADE_CARD.x)
+	return clampf(min(by_w, (room.y - UPGRADE_WORDS_H) / Host.UPGRADE_CARD.y), 1.0, Host.RewardFeel.GROW_MAX)
+
+const UPGRADE_WORDS_H = 104.0   # an upgrade's name and words under its card, and the panel's edges
+# How wide the plate beside (or under) an item's card is, with `n` of them in a row.
+func item_plate_w(n: int) -> float:
+	return Host.ITEM_WORDS_W if _items_beside(n) else clampf(round(reward_room().x / n) - 34.0, Host.ITEM_WORDS_W, ITEM_PLATE_MOST)
+
+const ITEM_PLATE_MOST = 310.0
+const ITEM_PLATE_UNDER_H = 136.0   # what a plate under its card takes of the page's height
 const UPRIGHT_ITEM_LINE = 24.0   # an upright reward card's item line, beyond what the page's rest already counts
 const WIDE_MEDALLION_W = 560.0              # an upright power/relic row at its widest
 const WIDE_MEDALLION_H = Vector2(150, 210)   # and its height: at least, at most
@@ -306,7 +327,6 @@ func _build_reward_row(parent, offer, scale, wrap):
 	parent.add_child(row)
 	var is_card = offer["kind"] in ["card", "loot"]
 	var card = (Host.REWARD_CARD * scale * host.reward_grow).round()
-	var icon = int(round(72 * scale))
 	var faces = []
 	host.last_support_panels = []
 	# sideways phones: up to 100 px more for an item line's name, as far as the page's width allows (a guided run's
@@ -346,12 +366,12 @@ func _build_reward_row(parent, offer, scale, wrap):
 	for i in range(offer["options"].size()):
 		var id = offer["options"][i]
 		if offer["kind"] == "upgrade":
-			faces.append(host._upgrade_offer(row, id, i, Callable(), (Host.UPGRADE_CARD * scale).round(), true, icon, card))
+			faces.append(host._upgrade_offer(row, id, i, (Host.UPGRADE_CARD * scale * host.reward_grow).round(), card))
 			continue
 		if offer["kind"] == "item":
 			# upright (one a row): the item's plate takes the rest of the row (UI pass 72)
-			var plate_room = reward_room().x - card.x - 10.0 if _reward_grid(offer) == 1 else 0.0
-			faces.append(host._item_offer(row, id["item"], id["card"], host._press_reward.bind(i), card, "playable", icon, _items_beside(), plate_room, host.helper().reason("item", id)))
+			var plate_room = reward_room().x - card.x - 10.0 if _reward_grid(offer) == 1 else item_plate_w(n_opts)
+			faces.append(host._item_offer(row, id["item"], id["card"], host._press_reward.bind(i), card, plate_room, not _items_beside(n_opts), host.helper().reason("item", id)))
 			continue
 		if offer["kind"] == "champion":
 			faces.append(_support_offer(row, id, int(offer.get("copies", 2)), host._press_reward.bind(i), offer.get("support_items", {}).get(id, []), scale, true))
@@ -376,7 +396,7 @@ func _build_reward_row(parent, offer, scale, wrap):
 		if not says.is_empty() or (unit_item != "" and host.db().items.has(unit_item)):
 			# PoC (2026-12-08): the item a unit arrives with sits under its card, picture and words
 			holder = _choice_place(row, i)
-		var b = ui._card_widget(holder, info, "playable", card, false, host._press_reward.bind(i), detail)
+		var b = ui._card_widget(holder, info, "offer", card, false, host._press_reward.bind(i), detail)
 		host._hover(b, detail)
 		if holder != row:
 			b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER   # (its item line may be wider than the card)
@@ -447,6 +467,7 @@ func _item_line(parent, item_id, width, scale):
 		sb.border_color = Color(Host.RARITY_COLORS.get(it.get("rarity", "common"), Host.UITheme.GOLD), 0.35)
 		sb.set_border_width_all(1)
 		sb.set_corner_radius_all(6)
+		sb.corner_detail = 1
 		sb.set_content_margin_all(5)
 		sb.content_margin_right = 8
 		plate.add_theme_stylebox_override("panel", sb)
@@ -616,22 +637,43 @@ func _on_reroll():
 	ui.show_run()
 
 const UPRIGHT_SUPPORT_MARGIN = 56.0   # the reward panel's glass and the page's sides
-const SUPPORT_REST_H = 318.0   # a support column without its picture, and the gaps round it
+const SUPPORT_REST_H = 250.0   # a support column without its picture, and the gaps round it
+const SUPPORT_SIDE_W = 144.0     # phones: the painting down the side of a column, and what the rows beside it need
+const SUPPORT_SIDE_SLIM = 104.0  # (sideways)
+const SUPPORT_ROWS_MIN = 270.0
+const SUPPORT_SIDE_MOST = 440.0
 const SUPPORT_BANNER_MIN = 110.0   # a shorter picture shows too little of the champion: leave it out
+
+# How tall the paintings over the support columns may be.
+func support_banner_h() -> float:
+	return clampf(reward_room().y - SUPPORT_REST_H, 0.0, Host.SUPPORT_BANNER_H)
+
+func _support_face(parent, c, side: Vector2, name = "", region = ""):
+	var pic = Host.ArtTile.new().setup(name, [region], str(host.db().art_file(c["card"])))
+	pic.face = true
+	pic.name = "SupportBanner"
+	pic.custom_minimum_size = side
+	pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(pic)
 
 func _support_offer(parent, champ_id, copies, on_press, items = [], scale = 1.0, reward = false):
 	var c = host.db().champions[champ_id]
 	var w = Host.SUPPORT_COL_W   # the page is wide enough for three; only the height gives way (scale)
-	var banner_h = 0.0
-	if reward and not Host.UITheme.phone and scale >= 0.99:   # (a sideways phone's page has no room: tried, UX round 1)
-		# a picture of the champion over its column whenever the page has the height (UI pass 12 drew it on wide
-		# PC pages only; UX round 1: a 1280x800 page left 40% of itself empty under three small columns)
-		banner_h = clamp(reward_room().y - SUPPORT_REST_H, 0.0, Host.SUPPORT_BANNER_H)
+	# the champion's painting, cut to the face: over its column with the name on it, as tall as the page allows; on
+	# phones (2026-12-25: a small round picture told nobody apart) down the side of its column. A page with no height
+	# keeps the round one.
+	var banner_h = support_banner_h() if reward and not Host.UITheme.phone else 0.0
 	var banner = banner_h >= SUPPORT_BANNER_MIN
+	var side_w = 0.0
 	if banner and ui._content_w() >= 1500.0:   # a wide PC page (UI pass 12): wider columns too
 		w = Host.SUPPORT_COL_W_WIDE
 	elif reward and Host.UITheme.upright and Host.UITheme.phone_pages:   # one a row: the page's width (UI pass 50)
 		w = max(w, ui._content_w() - UPRIGHT_SUPPORT_MARGIN)
+		side_w = SUPPORT_SIDE_W
+	elif reward and Host.UITheme.phone_pages:   # sideways: the columns share the page
+		var n = max(1, host.run().state["offer"]["options"].size()) if host.run() != null else 3
+		w = clampf((reward_room().x - 16.0 * (n - 1)) / n - 6.0, w, SUPPORT_SIDE_MOST)
+		side_w = SUPPORT_SIDE_SLIM if w - SUPPORT_SIDE_SLIM >= SUPPORT_ROWS_MIN else 0.0
 	var panel = PanelContainer.new()
 	var st = Host.UITheme.glow_box(Color(0.03, 0.05, 0.15, 0.92), Host.UITheme.GOLD_DIM, Color(0, 0, 0, 0.5), 1, 12, 10)
 	st.content_margin_left = 12
@@ -656,21 +698,29 @@ func _support_offer(parent, champ_id, copies, on_press, items = [], scale = 1.0,
 	var col = VBoxContainer.new()
 	col.add_theme_constant_override("separation", 8)
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	panel.add_child(col)
+	if side_w > 0.0:
+		var pair = HBoxContainer.new()
+		pair.add_theme_constant_override("separation", 12)
+		pair.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		panel.add_child(pair)
+		_support_face(pair, c, Vector2(side_w - 12.0, 0))
+		pair.add_child(col)
+		w -= side_w
+	else:
+		panel.add_child(col)
+	var region = str(c.get("region", ""))
 	if banner:
-		var pic = Host.ArtTile.new().setup("", [], str(host.db().art_file(c["card"])))
-		pic.name = "SupportBanner"
-		pic.custom_minimum_size = Vector2(w - 24, banner_h)
-		pic.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		col.add_child(pic)
+		_support_face(col, c, Vector2(w - 24, banner_h), c["name"], region)
 	var head = HBoxContainer.new()
 	head.add_theme_constant_override("separation", 10)
 	head.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	head.visible = not banner   # (the painting carries the name)
 	col.add_child(head)
 	var por = Host.AdventureFeel.RoundPortrait.new().setup_round(str(host.db().art_file(c["card"])), 0, (52.0 if Host.UITheme.phone else round(72 * clamp(scale, 0.7, 1.0))))
 	por.name = "SupportPortrait"
 	por.set_meta("zoom_card", c["card"])
 	por.pressed.connect(on_press)
+	por.visible = side_w <= 0.0
 	head.add_child(por)
 	var names_col = VBoxContainer.new()
 	names_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -681,21 +731,21 @@ func _support_offer(parent, champ_id, copies, on_press, items = [], scale = 1.0,
 	var title = ui._add_label(names_col, c["name"].to_upper(), 15)
 	Host.UITheme.heading(title, 15, Host.UITheme.GOLD_BRIGHT, 2, 800)
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	title.custom_minimum_size.x = w - 120
-	var region = str(c.get("region", ""))
+	title.custom_minimum_size.x = w - (120 if side_w <= 0.0 else 24)
 	if region != "" and not Host.UITheme.phone:
 		ui._add_label(names_col, region, 11, Host.UITheme.DIM)
+	var beside_face = Host.UITheme.phone and not banner   # where the small lines go
 	# Its synergy buckets; the ones it shares with your champion in gold.
 	var shared = host.run().support_fit(champ_id) if host.run() != null else []
 	var names = []
 	for sid in Host.Synergies.of_champion(host.db(), champ_id):
 		names.append(Host.Synergies.name_of(host.db(), sid))
-	var words_w = w - (110 if Host.UITheme.phone else 24)
+	var words_w = w - (110 if beside_face and side_w <= 0.0 else 24)
 	var says = host.helper().reason("champion", champ_id)
 	if not says.is_empty():
-		host.helper().add(names_col if Host.UITheme.phone else col, says, words_w, 1 if Host.UITheme.phone else host.helper().lines_for([says], words_w), 0, true)
+		host.helper().add(names_col if beside_face else col, says, words_w, 1 if Host.UITheme.phone else host.helper().lines_for([says], words_w), 0, true)
 	elif not names.is_empty():
-		var syn = ui._add_label(names_col if Host.UITheme.phone else col, ("SYNERGY: " if not shared.is_empty() else "") + ", ".join(PackedStringArray(names)), 12,
+		var syn = ui._add_label(names_col if beside_face else col, ("SYNERGY: " if not shared.is_empty() else "") + ", ".join(PackedStringArray(names)), 12,
 			Host.UITheme.GOLD if not shared.is_empty() else Host.UITheme.DIM)
 		syn.name = "SupportSynergy"
 		syn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -705,7 +755,7 @@ func _support_offer(parent, champ_id, copies, on_press, items = [], scale = 1.0,
 		syn.mouse_filter = Control.MOUSE_FILTER_PASS
 		syn.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	if reward and ui.team_on():
-		_team_line(names_col if Host.UITheme.phone else col, c, words_w)
+		_team_line(names_col if beside_face else col, c, words_w)
 	var list = VBoxContainer.new()
 	list.name = "SupportCards"
 	list.add_theme_constant_override("separation", 4)
@@ -755,6 +805,7 @@ func _team_line(box, champion: Dictionary, w: float):
 # left to the column, which chooses it (its gui_input sees the tap too), and a hold opens the card big (meta
 # zoom_card): the rows fill most of the column, so every tap on it also covered the page with the big card (bug
 # sweep 2026-12-11, reward_tap_check).
+const ROW_LETTERS_MIN = 12
 func _support_row(list, row_name, base_id, card_id, copies, with, detail, w, reward = false):
 	var card = host.db().cards.get(base_id, {})
 	var b = Button.new()
@@ -804,6 +855,13 @@ func _support_row(list, row_name, base_id, card_id, copies, with, detail, w, rew
 	nm.add_theme_font_size_override("font_size", Host.UITheme.fs(14))
 	nm.add_theme_color_override("font_color", Host.UITheme.GOLD_BRIGHT if card.get("champion", false) else Host.UITheme.TEXT)
 	row.add_child(nm)
+	# a long name takes smaller letters before it is cut (a sideways phone's rows stand beside the painting)
+	var room = w - 24 - 14 - 30 - 8 - 26 - 34 * with.size() - (32 if copies > 1 else 0)
+	var letters = Host.UITheme.fs(14)
+	var font = nm.get_theme_font("font")
+	while letters > ROW_LETTERS_MIN and font.get_string_size(nm.text, HORIZONTAL_ALIGNMENT_LEFT, -1, letters).x > room:
+		letters -= 1
+	nm.add_theme_font_size_override("font_size", letters)
 	for it in with:
 		var ic = host.item_icon(row, it, 26)
 		if ic != null:
@@ -871,7 +929,7 @@ func show_draft():
 		var holder = VBoxContainer.new()
 		holder.add_theme_constant_override("separation", 6)
 		row.add_child(holder)
-		var b = ui._card_widget(holder, ui._card_info(id), "playable", card_size, false, _on_draft.bind(i), detail)
+		var b = ui._card_widget(holder, ui._card_info(id), "offer", card_size, false, _on_draft.bind(i), detail)
 		host._hover(b, detail)
 		if helped:
 			if i == hint:

@@ -26,7 +26,7 @@ func show_shop():
 	var offer = host.run().state["offer"]
 	var parts = host._layout("Shop", true)
 	var main = parts[0]
-	ui._add_label(main, "Buy cards, powers and items with gold. You may also remove one card from your deck.", 16, ui.PROMPT_COLOR)
+	_shop_head(main)
 	# Everything for sale and the removal list scroll together; Leave shop sits in the page's footer, outside every
 	# scroll list, so it is always on screen. (0.35: every card bought added a removal chip, and a big deck's list pushed the
 	# Leave button off the bottom of the screen.)
@@ -53,13 +53,12 @@ func show_shop():
 	var counter = PanelContainer.new()
 	counter.name = "ShopCounter"
 	var glass = Host.UITheme.glass()
-	glass.bg_color = Color(0.02, 0.03, 0.08, 0.78)
+	glass.bg_color = Color(0.03, 0.04, 0.10, 0.62)   # (the market shows through)
 	counter.add_theme_stylebox_override("panel", glass)
 	main.add_child(counter)
 	var ware_box = VBoxContainer.new()
 	ware_box.add_theme_constant_override("separation", 8)
 	counter.add_child(ware_box)
-	ware_box.add_child(Host.UITheme.SectionTitle.new("For sale", str(offer["items"].filter(func(x): return not x["sold"]).size())))
 	# Everything for sale fits on one page (Thomas, 0.35: eight wares ran off the right edge of his phone and took
 	# Leave shop with them). The wares are made as large as the room allows; when that would leave them small, the
 	# run panel gives its width to the shelf (the title bar keeps the run's numbers, the removal list names the deck).
@@ -92,17 +91,29 @@ func show_shop():
 	host.ware_scale = fit[1]
 	_shop_rest(main, offer)
 
-# The height the sliding shelf's wares have: the page less the title bar, the shop's line, the FOR SALE heading
+# The stop's name in the display face and what can be done here (2026-12-25: a gold sentence was all the page said).
+func _shop_head(main):
+	var up = Host.UITheme.upright and Host.UITheme.phone_pages
+	var head = VBoxContainer.new() if up else HBoxContainer.new()
+	head.name = "ShopHead"
+	head.add_theme_constant_override("separation", 0 if up else 18)
+	main.add_child(head)
+	var size = 22 if Host.UITheme.phone else 30
+	var stop = host.run().current_node()
+	var title = ui._add_label(head, str(stop.get("name", "Shop") if stop != null else "Shop").to_upper(), size)
+	Host.UITheme.heading(title, size, Host.UITheme.GOLD_BRIGHT, 3, 700)
+	var line = ui._add_label(head, "Tap a ware to buy it. You may also remove one card from your deck.", 13 if Host.UITheme.phone else 15, Host.UITheme.DIM)
+	line.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+
+# The height the sliding shelf's wares have: the page less the title bar, the shop's name
 # and the footer (the removal tray scrolls below, so ware_room's PC sum of the whole page does not apply).
 func slide_room() -> float:
 	var m = ui.edge_margins
 	var page_h = ui.size.y if ui.is_inside_tree() and ui.size.y >= 400 else 600.0
 	return max(200.0, page_h - m[1] - m[3] - SLIDE_PAGE_REST - (26 if ui.message != "" else 0))
 
-const SLIDE_PAGE_REST = 238   # run bar 78, shop line 30, FOR SALE 28, footer 76, gaps
-
-const SHELF_WORDS_WIDER = 1.5   # an item ware's words on the sliding shelf
-const SHELF_WHY_W = 190.0       # and why it suits your deck, over its card
+const SLIDE_PAGE_REST = 222   # run bar 78, the shop's name 34, footer 76, gaps
 
 # The sideways phone shop slides its wares sideways (see show_shop); upright phones and PC fit them to the page.
 func sideways_phone_shelf() -> bool:
@@ -152,7 +163,7 @@ func _removal_card(parent, id, copies, i, why, price):
 	var info = ui._card_info(id)
 	if copies > 1:
 		info["status"] = ["x%d in deck" % copies]
-	var b = ui._card_widget(parent, info, "none" if why != "" else "playable", remove_card_size(), true, _on_remove.bind(i),
+	var b = ui._card_widget(parent, info, "none" if why != "" else "offer", remove_card_size(), true, _on_remove.bind(i),
 		Host.CardView.card_info(host.db(), id) + ("" if why == "" else "\n\n" + why))
 	b.name = "RemoveCard"
 	b.set_meta("remove_card", id)   # (in the tests the cards share one parent, so only the first keeps the name)
@@ -182,8 +193,8 @@ func _drop_wares(row):
 # follows whatever is for sale (cards, powers, items, upgrades with one or two versions).
 func _fit_wares(parent, offer, room) -> Array:
 	# PC (UI pass 7): the wares may grow past full size into a page that has the room (they sat at the top of a
-	# third of empty page); phones stay at most full size
-	var top = WARE_GROW_MAX if not Host.UITheme.phone_pages else 1.0
+	# third of empty page), and on a sideways phone's sliding shelf; upright phones stay at most full size
+	var top = WARE_GROW_MAX if not Host.UITheme.phone_pages or sideways_phone_shelf() else 1.0
 	return _fit_row(func(scale, wrap): return _build_wares(parent, offer, scale, wrap), room, Host.WARE_SCALE_MIN, top)
 
 const WARE_GROW_MAX = 1.3
@@ -230,8 +241,6 @@ func _build_wares(parent, offer, scale, wrap):
 		row.add_theme_constant_override("separation", gap)
 	parent.add_child(row)
 	var card = (Host.WARE_CARD * scale).round()
-	var version = (Host.WARE_VERSION * scale).round()
-	var icon = int(round(72 * scale))
 	# why each ware suits your deck, under its price (src/ui/reward_helper.gd): two lines at most, small on small wares
 	var says = offer["items"].map(func(item): return _ware_reason(item))
 	var why_letters = clampi(int(round((10 if Host.UITheme.phone_pages else 12) * scale)), 9, 14)
@@ -243,72 +252,33 @@ func _build_wares(parent, offer, scale, wrap):
 		var is_card = item["kind"] == "card"
 		var col = VBoxContainer.new()
 		col.name = "Ware%d" % i
+		col.add_theme_constant_override("separation", 6)
 		row.add_child(col)
-		var b
-		if item["kind"] == "upgrade":
-			b = host._upgrade_offer(col, item, i, _on_buy_version.bind(i), version, why == "", icon)
-		elif item["kind"] == "item":
-			if sideways_phone_shelf() and not says[i].is_empty():
-				# the tallest ware of the short phone shelf: its reason stands over the card, or every card would shrink
-				host.helper().add(col, says[i], SHELF_WHY_W, 1, 10, true).size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-			else:
-				_ware_head(col, "ITEM", false)
-			b = host._item_offer(col, item["id"], item["card"], _on_buy.bind(i), card, "playable" if why == "" else "none", icon, false, 0.0, says[i], false)
-		else:
-			var fits = host.synergy_names(item["id"]) if is_card and says[i].is_empty() else ""   # (the helper's line says it)
-			var copies = host.run().card_copies(item["id"]) if is_card else 1
-			var gild = str(item.get("gilded", ""))   # its first copy comes in gold (src/adventure/gilded.gd)
-			_ware_head(col, ("GILDED" if gild != "" else "SYNERGY" if fits != "" else ("CARD" if is_card else ("SHOWPIECE" if item.get("showpiece", false) else "POWER"))) + (" x%d" % copies if copies > 1 else ""),
-				gild != "" or fits != "" or item.get("showpiece", false))
-			var info = ui._card_info(host.arrival(item["id"], str(item.get("unit_item", "")), gild)) if is_card else host.power_info(item["id"])
-			var detail = host.helper().with_words(says[i], Host.CardView.card_info(host.db(), item["id"]) if is_card else host.power_face(item["id"]))
-			if fits != "":
-				detail = "Fits your synergy: %s\n\n%s" % [fits, detail]
-			var bonds = host.bond_note(item["id"], copies) if is_card else ""
-			if bonds != "":
-				detail = "%s\n\n%s" % [bonds, detail]
-			var note = host.arrival_note(item["id"], str(item.get("unit_item", "")), gild) if is_card else ""
-			if note != "":
-				detail = "%s\n\n%s" % [note, detail]
-			b = ui._card_widget(col, info, "playable" if why == "" else "none", card, false, _on_buy.bind(i), detail)
-			host._hover(b, detail)
-			if is_card and says[i].is_empty() and not item["sold"] and host.bond_tier_up(item["id"], copies):
-				host._bond_badge(b, scale)
-		_cards_first(col)
-		if sideways_phone_shelf() and item["kind"] == "item":   # UX round 7: the item's words were cut ("Grant your weakes..."); wider lines on the shelf,
-			# which slides sideways (more lines would make the column taller and every card on the shelf smaller)
-			for words in col.find_children("*", "Label", true, false):
-				if words.max_lines_visible == Host.SHOP_ITEM_LINES:
-					words.custom_minimum_size.x = round(words.custom_minimum_size.x * SHELF_WORDS_WIDER)
-		var chip = _price_chip(price.to_upper(), why == "", item["sold"])
-		var choice = col.get_node_or_null("UpgradeChoice")
-		if choice != null and sideways_phone_shelf():
-			# the sliding phone shelf is short: the price sits under the card's name instead of below both versions,
-			# in place of the "Choose one version" line
-			var inner = choice.get_child(0)
-			var line = inner.get_child(1)
-			if line is Label:   # only the "Choose one version" line: phones leave it out, and then child 1 is the
-				# row of versions itself (UX round 5: the sideways shop dropped it, so the upgrade could not be bought)
-				inner.remove_child(line)
-				line.queue_free()
-			inner.add_child(chip)
-			inner.move_child(chip, 1)
-			chip.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-		else:
-			col.add_child(chip)
-			if item["kind"] == "item":   # right under the card like every other price, the item's words below it
-				var words_box = b.get_parent()
-				col.remove_child(chip)
-				words_box.add_child(chip)
-				words_box.move_child(chip, b.get_index() + 1)
-				if not sideways_phone_shelf():
-					var line = host.helper().add(words_box, says[i], card.x, 2, why_letters)
-					if line != null:
-						words_box.move_child(line, chip.get_index() + 1)
-			else:
-				host.helper().add(col, says[i], card.x if choice == null else version.x * 2.0, 2 if choice == null else 1, why_letters)
-		if why != "":
-			b.dim = true
+		if item["kind"] in ["upgrade", "item"]:
+			_armed_ware(col, item, i, card, why == "", price, says[i], why_letters)
+			continue
+		var fits = host.synergy_names(item["id"]) if is_card and says[i].is_empty() else ""   # (the helper's line says it)
+		var copies = host.run().card_copies(item["id"]) if is_card else 1
+		var gild = str(item.get("gilded", ""))   # its first copy comes in gold (src/adventure/gilded.gd)
+		_ware_head(col, ("GILDED" if gild != "" else "SYNERGY" if fits != "" else ("CARD" if is_card else ("SHOWPIECE" if item.get("showpiece", false) else "POWER"))) + (" x%d" % copies if copies > 1 else ""),
+			gild != "" or fits != "" or item.get("showpiece", false))
+		var info = ui._card_info(host.arrival(item["id"], str(item.get("unit_item", "")), gild)) if is_card else host.power_info(item["id"])
+		var detail = host.helper().with_words(says[i], Host.CardView.card_info(host.db(), item["id"]) if is_card else host.power_face(item["id"]))
+		if fits != "":
+			detail = "Fits your synergy: %s\n\n%s" % [fits, detail]
+		var bonds = host.bond_note(item["id"], copies) if is_card else ""
+		if bonds != "":
+			detail = "%s\n\n%s" % [bonds, detail]
+		var note = host.arrival_note(item["id"], str(item.get("unit_item", "")), gild) if is_card else ""
+		if note != "":
+			detail = "%s\n\n%s" % [note, detail]
+		var b = ui._card_widget(col, info, "offer" if why == "" else "none", card, false, _on_buy.bind(i), detail)
+		host._hover(b, detail)
+		if is_card and says[i].is_empty() and not item["sold"] and host.bond_tier_up(item["id"], copies):
+			host._bond_badge(b, scale)
+		b.dim = why != ""
+		_price_tag(col, price.to_upper(), why == "", item["sold"], b)
+		host.helper().add(col, says[i], card.x, 2, why_letters)
 	_settle_labels(row)
 	return row
 
@@ -323,24 +293,71 @@ func _ware_reason(item) -> Dictionary:
 			return host.helper().reason("item", {"item": item["id"], "card": item["card"]})
 	return host.helper().reason(item["kind"], item["id"], str(item.get("unit_item", "")), str(item.get("gilded", "")))
 
+# An item on a card of your deck, or an upgrade of one in its versions: the card (or both, side by side) with the
+# price under it like every other ware and the item's words under that; on the sliding shelf of a sideways phone the
+# words stand beside the card, which leaves the shelf its whole height for the cards.
+func _armed_ware(col, item, i, card, can, price, says, why_letters):
+	var upgrade = item["kind"] == "upgrade"
+	var versions = Host.AdventureRunScript.upgrade_versions(item) if upgrade else [item["id"]]
+	_ware_head(col, "ITEM" if not upgrade else "UPGRADE" if versions.size() < 2 else "UPGRADE: PICK ONE", false)
+	var box = VBoxContainer.new()
+	box.name = "UpgradeChoice" if upgrade else "ItemWare"
+	box.add_theme_constant_override("separation", 6)
+	col.add_child(box)
+	var beside = sideways_phone_shelf()
+	var cards = HBoxContainer.new()
+	cards.add_theme_constant_override("separation", 8)
+	box.add_child(cards)
+	var words = cards
+	if not beside:
+		words = HBoxContainer.new()
+		words.add_theme_constant_override("separation", 8)
+	var first = null
+	for v in range(versions.size()):
+		var press = _on_buy_version.bind(v, i) if upgrade else _on_buy.bind(i)
+		var b = host.armed_card(cards, versions[v], item["card"], press, card, "offer" if can else "none", says)
+		if upgrade:
+			b.name = "Version%d" % v
+		b.dim = not can
+		first = b if first == null else first
+		ware_words(words, versions[v], card, beside)
+	_price_tag(box, price.to_upper(), can, item["sold"], first if versions.size() == 1 else null)
+	var wide = card.x * versions.size() + 8.0 * (versions.size() - 1) + (versions.size() * (BESIDE_WORDS_W + 8.0) if beside else 0.0)
+	host.helper().add(box, says, wide, 1 if wide > 200.0 else 2, why_letters)
+	if not beside:
+		box.add_child(words)
+
+# An item's name and words under (or beside) the card that would wear it.
+func ware_words(parent, item_id, card, beside):
+	var it = host.db().items[item_id]
+	var w = max(BESIDE_WORDS_W if beside else card.x, 110.0)
+	var box = VBoxContainer.new()
+	box.name = "WareWords"
+	box.add_theme_constant_override("separation", 2)
+	box.custom_minimum_size.x = w
+	if beside:
+		box.alignment = BoxContainer.ALIGNMENT_CENTER
+	parent.add_child(box)
+	var title = ui._add_label(box, str(it["name"]).to_upper(), 13)
+	Host.UITheme.heading(title, 13, Host.RARITY_COLORS.get(it.get("rarity", "common"), Host.UITheme.TEXT), 1, 800)
+	var sub = ui._add_label(box, it["text"], 12, Host.UITheme.TEXT if beside else Host.UITheme.DIM)
+	for l in [title, sub]:
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if beside else HORIZONTAL_ALIGNMENT_CENTER
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.custom_minimum_size.x = w
+	sub.max_lines_visible = 7 if beside else 4
+	sub.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	sub.tooltip_text = it["text"]
+	sub.mouse_filter = Control.MOUSE_FILTER_PASS
+
+const BESIDE_WORDS_W = 158.0   # an item's words beside its card on the sliding shelf
+
 # The small line over a ware: what it is (gold when it fits your synergy or is the shop's showpiece).
 func _ware_head(col, text, gold):
 	var head = ui._add_label(col, text, 14)
 	head.name = "WareHead"
 	Host.UITheme.heading(head, 14, Host.UITheme.GOLD if gold else Host.UITheme.DIM, 2, 800)
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-
-# Every ware shows its card first and an item's words under it, so the cards stand in one row whatever is said about
-# them (UI overhaul part 3; the words used to stand on top and push their card down). The item's picture is on the
-# card's own hexagon, so it is not repeated.
-func _cards_first(col):
-	for pic in col.find_children("ItemIcon", "TextureRect", true, false):
-		pic.get_parent().remove_child(pic)
-		pic.queue_free()
-	for c in col.find_children("*", "Button", true, false):
-		if c is CardWidget and c.get_parent() is VBoxContainer and c.get_parent() != col:
-			c.get_parent().alignment = BoxContainer.ALIGNMENT_BEGIN
-			c.get_parent().move_child(c, 0)
 
 # A wrapping label only knows its height once it has a width, and before the first layout it has none (it would
 # report one word per line). Gives every wrapping label under `node` the width its column will have, so the row's
@@ -374,29 +391,41 @@ func _settle_labels(node) -> float:
 		inner += node.get_theme_stylebox("panel").get_minimum_size().x
 	return max(own, inner)
 
-# A price under a ware: a gold coin and the price in a dark capsule (faint when it cannot be bought, SOLD when gone).
-func _price_chip(text, can_buy, sold):
-	var holder = CenterContainer.new()
-	var chip = PanelContainer.new()
-	chip.name = "Price"
-	var st = Host.UITheme.box(Color(0.03, 0.04, 0.12, 0.92), Color(Host.UITheme.GOLD, 0.75 if can_buy else 0.25), 1, 13)
-	st.content_margin_left = 10
-	st.content_margin_right = 12
-	st.content_margin_top = 2
-	st.content_margin_bottom = 2
-	chip.add_theme_stylebox_override("panel", st)
-	holder.add_child(chip)
+# The price tag under a ware, as wide as what is sold: a gold coin and the price on a cut metal plate, dull with a red
+# number when you are short of gold, SOLD when it is gone. A tap on the tag of a single card buys it, like the card.
+func _price_tag(parent, text, can_buy, sold, card):
+	var tag = PanelContainer.new()
+	tag.name = "Price"
+	var st = Host.UITheme.plate(Color(0.20, 0.155, 0.075, 0.96), Color(0.085, 0.062, 0.035, 0.96), Color(Host.UITheme.GOLD, 0.55), Host.UITheme.GOLD_BRIGHT, 6) if can_buy \
+		else Host.UITheme.plate(Color(0.075, 0.085, 0.14, 0.9), Color(0.035, 0.04, 0.075, 0.9), Color(1, 1, 1, 0.08), Color(1, 1, 1, 0.2), 6)
+	tag.add_theme_stylebox_override("panel", st.margins(8, 3))
+	parent.add_child(tag)
 	var row = HBoxContainer.new()
-	row.add_theme_constant_override("separation", 6)
-	chip.add_child(row)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 7)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tag.add_child(row)
 	if not sold:
 		var coin = Host.Coin.new()
-		coin.custom_minimum_size = Vector2(16, 16)
+		coin.custom_minimum_size = Vector2(18, 18)
 		coin.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		coin.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		row.add_child(coin)
-	var l = ui._add_label(row, text, 14)
-	Host.UITheme.heading(l, 14, Host.UITheme.GOLD_BRIGHT if can_buy else Host.UITheme.FAINT, 2, 800)
-	return holder
+	var l = ui._add_label(row, text, 16)
+	Host.UITheme.heading(l, 16, Host.UITheme.GOLD_BRIGHT if can_buy else Host.UITheme.FAINT if sold else SHORT_OF_GOLD, 1, 800)
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tag.mouse_filter = Control.MOUSE_FILTER_PASS
+	if card == null:
+		return
+	tag.gui_input.connect(func(e):
+		if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT:
+			if e.pressed:
+				tag.set_meta("press_at", e.global_position)
+			elif tag.has_meta("press_at") and e.global_position.distance_to(tag.get_meta("press_at")) < 14.0 and is_instance_valid(card):
+				tag.remove_meta("press_at")   # (a drag that scrolls the shelf buys nothing)
+				card.pressed.emit())
+
+const SHORT_OF_GOLD = Color("#e08a78")
 
 func _on_buy(i):
 	var why = host.run().why_cannot_buy(i)
@@ -585,7 +614,7 @@ func show_removal():
 		if copies > 1:
 			info["status"] = ["x%d in deck" % copies]
 		var why = host.run().why_cannot_purge(i)
-		var b = ui._card_widget(flow, info, "none" if why != "" else "playable", Vector2(120, 168), true, _on_purge.bind(i),
+		var b = ui._card_widget(flow, info, "none" if why != "" else "offer", Vector2(120, 168), true, _on_purge.bind(i),
 			Host.CardView.card_info(host.db(), deck[i]) + ("" if why == "" else "\n\n" + why))
 		b.dim = why != ""
 	var leave_row = HBoxContainer.new()
@@ -860,7 +889,7 @@ func _trader_choice(main, sv):
 			status.append("sells for %d" % w.sell_value(sv, i))
 		info["status"] = status
 		var why = w.why_cannot_use(host.trader_pick, i)
-		var b = ui._card_widget(flow, info, "none" if why != "" else "playable", Vector2(110, 154), true, _on_trade_card.bind(i),
+		var b = ui._card_widget(flow, info, "none" if why != "" else "offer", Vector2(110, 154), true, _on_trade_card.bind(i),
 			Host.CardView.card_info(host.db(), deck[i]) + ("" if why == "" else "\n\n" + why))
 		b.dim = why != ""
 

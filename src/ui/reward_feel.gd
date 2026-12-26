@@ -42,6 +42,9 @@ static func mark_pick(faces, i):
 		var f = faces[j]
 		if not is_instance_valid(f):
 			continue
+		if "mark" in f and f.mark in ["offer", "selected"]:
+			f.mark = "selected" if j == i else "offer"
+			f.queue_redraw()
 		var goal = Color.WHITE if j == i else DIM
 		if not f.is_inside_tree() or UITheme.reduced_motion:
 			f.modulate = goal
@@ -135,7 +138,7 @@ class PowerMedallion extends Button:
 		wide = wide_row
 		title = str(info.get("name", ""))
 		subtitle = str(info.get("subtitle", ""))
-		body = str(info.get("text", ""))
+		body = str(info.get("text", "")).replace("\n\n", "\n")   # (an empty line cost a quest relic its last words)
 		rarity = rarity_name if RARITY_COLORS.has(rarity_name) else "common"
 		art_file = str(info.get("art_file", ""))
 		text = ""
@@ -306,6 +309,7 @@ class PowerMedallion extends Button:
 			wp.border_color = Color(rc, 0.75 if hot else 0.45)
 			wp.set_border_width_all(2)
 			wp.set_corner_radius_all(12)
+			wp.corner_detail = 1   # cut corners, as every panel has
 			wp.shadow_color = Color(0, 0, 0, 0.55)
 			wp.shadow_size = 10
 			draw_style_box(wp, Rect2(Vector2(c.x, 4.0), Vector2(box.x - c.x - 4.0, box.y - 8.0)))
@@ -315,6 +319,7 @@ class PowerMedallion extends Button:
 			plate.border_color = Color(rc, 0.75 if hot else 0.45)
 			plate.set_border_width_all(max(1, int(round(1.5 * s))))
 			plate.set_corner_radius_all(int(12 * s))
+			plate.corner_detail = 1
 			plate.shadow_color = Color(0, 0, 0, 0.55)
 			plate.shadow_size = int(10 * s)
 			draw_style_box(plate, Rect2(Vector2(2 * s, c.y + r * 0.45), Vector2(box.x - 4 * s, box.y - c.y - r * 0.45 - 2 * s)))

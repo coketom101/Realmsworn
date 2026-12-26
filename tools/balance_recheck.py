@@ -71,13 +71,15 @@ def part_name(scenario, args, part, parts):
     return "%s_%s_%d.txt" % (scenario["id"], hashlib.md5(key.encode()).hexdigest()[:10], part)
 
 
-def part_output(scenario, args, part, parts, folder):
+def part_output(scenario, args, part, parts, folder, play=True):
     path = ""
     if folder:
         path = os.path.join(folder, part_name(scenario, args, part, parts))
         if os.path.exists(path):
             with open(path, encoding="utf-8") as f:
                 return f.read()
+    if not play:   # fetched: what the workflow has not finished is left out
+        return ""
     text = balance_sweep.run_part(scenario["adventure"], 1, args + ["engage"], part, parts)
     if path and "battles lost" in text:   # finished
         with open(path + ".tmp", "w", encoding="utf-8") as f:
@@ -180,10 +182,15 @@ def main():
         for s in todo:
             for name, live, args in cases:
                 full = s["args"] + (s["live"] if live else []) + args + extra
-                waiting.append((s, name, [pool.submit(part_output, s, full, p, parts * sample, folder) for p in range(1, parts + 1)]))
+                waiting.append((s, name, [pool.submit(part_output, s, full, p, parts * sample, folder, not run_id) for p in range(1, parts + 1)]))
         base = {}
         for s, name, futures in waiting:
             outs = [f.result() for f in futures]
+            if "" in outs:
+                print("(%d of %d parts of the next line are missing)" % (outs.count(""), len(outs)))
+                outs = [o for o in outs if o]
+            if not outs:
+                continue
             res = balance_sweep.add_up(outs)
             won = {c[2]: c[0] / c[1] for c in res["champs"]}
             rate = 100.0 * res["won"] / max(1, res["played"])

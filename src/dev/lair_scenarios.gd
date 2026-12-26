@@ -35,7 +35,7 @@ func shot(asked: String):
 			ui.lair_ui().turned = scenario == "lair_page_turned"
 			ui.lair_ui().show_boss(boss)
 			return
-	ui.start_lair(boss, 1, 1, 7)
+	ui.start_lair(boss, 1, 3 if scenario == "lair_last" else 1, 7)   # a later siege: its number stands on the bar too
 	if scenario == "lair_hero":
 		return
 	if scenario == "lair_home":   # the home screen while a lair waits

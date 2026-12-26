@@ -1903,6 +1903,7 @@ func screenshot_setup(scenario):
 				ui.run.state["position"] = "c1"
 				ui.run.state["completed"] = ["a1", "b1", "c1"]
 				ui.run.enter("d1")
+				ui.run.state.merge({"gold": 1480, "rerolls": 3, "revives": 2}, true)   # everything the run bar can hold
 				ui.show_run()
 				return
 			if scenario == "pair_fuse":   # the camp's Fuse page, a card of each champion on the forge

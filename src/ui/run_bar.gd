@@ -43,13 +43,13 @@ static func build(host, top, under, title: String) -> Control:
 	por.pressed.connect(ui.open_run_viewer.bind("champion"))
 	top.add_child(por)
 	var hp = NexusBar.new().setup(int(s["nexus"]), int(s["max_nexus"]), int(from.get("nexus", s["nexus"])))
-	hp.custom_minimum_size = Vector2(98 if under != null else 170, 30 if phone else 26)
+	hp.custom_minimum_size = Vector2(170 if under == null else (74 if PairRun.on(s) else 98), 30 if phone else 26)   # upright, two portraits leave it less room
 	var regen = int(s.get("regen", 0))
 	hp.tooltip_text = "Nexus health" + ("\nRegen %d: heals %d after every battle won" % [regen, regen] if regen > 0 else "")
 	top.add_child(hp)
 	var stats = HBoxContainer.new()
 	stats.name = "RunStats"
-	stats.add_theme_constant_override("separation", 8 if under != null else 16)
+	stats.add_theme_constant_override("separation", 16 if under == null else (5 if PairRun.on(s) else 8))
 	stats.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	top.add_child(stats)
 	for st in [["coin", int(s["gold"]), "Gold"], ["card", s["deck"].size(), "Deck", "Cards in your deck"],

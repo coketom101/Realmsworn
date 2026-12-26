@@ -7,6 +7,8 @@ const TeamBook = preload("res://src/progression/team_book.gd")
 const FaceCircle = preload("res://src/ui/face_circle.gd")
 const ChampionFilters = preload("res://src/content/champion_filters.gd")
 const Favourites = preload("res://src/progression/favourites.gd")
+const Medal = preload("res://src/ui/stop_medal.gd")
+const RowParts = preload("res://src/ui/row_parts.gd")
 const GOLD = Color("#ffd76a")
 const GAP = 10
 const TILE_LEAST = 330.0
@@ -32,12 +34,19 @@ func show():
 	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	box.add_theme_constant_override("separation", 10)
 	scroll.add_child(box)
-	var intro = ui._add_label(box, "With two champions on the board, the second one charges beside your Ultimate. When both are full they strike together. Which move it is depends on how the two play; their regions add the rest.", 15, UITheme.DIM)
-	intro.name = "TeamIntro"
 	var moves = TeamBook.moves()
-	var sum = ui._add_label(box, "%d OF %d FOUND" % [TeamBook.found(ui.profile), moves.size()], 13)
+	var head = PanelContainer.new()
+	box.add_child(head)
+	var rows = VBoxContainer.new()
+	rows.add_theme_constant_override("separation", 8)
+	head.add_child(rows)
+	var got = TeamBook.found(ui.profile)
+	var sum = RowParts.gauge(got, moves.size(), "%d of %d found" % [got, moves.size()], Vector2(190, 26))
 	sum.name = "TeamSummary"
-	UITheme.heading(sum, 13, GOLD, 3, 800)
+	sum.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	rows.add_child(sum)
+	var intro = ui._add_label(rows, "With two champions on the board, the second one charges beside your Ultimate. When both are full they strike together. Which move it is depends on how the two play; their regions add the rest.", 14, UITheme.DIM)
+	intro.name = "TeamIntro"
 	var room = menus.page_w() - 16.0
 	var grid = GridContainer.new()
 	grid.name = "TeamMoves"
@@ -79,7 +88,7 @@ func _tile(grid, m: Dictionary, w: float, mine: Dictionary):
 	var tile = PanelContainer.new()
 	tile.name = "TeamMove_" + str(m["id"])
 	tile.custom_minimum_size.x = w
-	tile.add_theme_stylebox_override("panel", _box(known))
+	tile.add_theme_stylebox_override("panel", UITheme.glass(known, 10))
 	tile.mouse_filter = Control.MOUSE_FILTER_PASS
 	grid.add_child(tile)
 	var row = HBoxContainer.new()
@@ -99,7 +108,7 @@ func _tile(grid, m: Dictionary, w: float, mine: Dictionary):
 			var c = two.map(func(id): return ui.db.champions[id])
 			arts = c.map(func(x): return str(ui.db.art_file(x["card"])))
 			line = "Try %s with %s" % [_short(c[0]["name"]), _short(c[1]["name"])]
-	var faces = Pair.new().setup(arts, known, 52.0 if UITheme.phone_pages else 60.0)
+	var faces = Pair.new().setup(arts, known, 58.0 if UITheme.phone_pages else 70.0)
 	faces.name = "TeamFaces"
 	row.add_child(faces)
 	var col = VBoxContainer.new()
@@ -114,6 +123,10 @@ func _tile(grid, m: Dictionary, w: float, mine: Dictionary):
 	UITheme.heading(title, 17, UITheme.GOLD_BRIGHT if known else UITheme.TEXT, 1, 800)
 	ui._add_label(col, str(m["text"]), 14, UITheme.TEXT if known else UITheme.DIM)
 	if line != "":
+		var gap = Control.new()   # who could is told at the foot, on one line along the row
+		gap.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		col.add_child(gap)
 		var l = ui._add_label(col, line, 12, GOLD if known else Color("#8fc0ff"))
 		l.name = "TeamWho"
 
@@ -125,11 +138,6 @@ static func style_name(id: String) -> String:
 
 static func _short(full) -> String:
 	return str(full).get_slice(",", 0)
-
-static func _box(known: bool) -> StyleBox:
-	var sb = UITheme.box(Color(0.09, 0.075, 0.04, 0.94) if known else Color(0.03, 0.045, 0.13, 0.86), Color(GOLD, 0.75) if known else Color(1, 1, 1, 0.1), 1, 10)
-	sb.set_content_margin_all(12)
-	return sb
 
 # The two faces side by side, one a little over the other; dim until the move is found.
 class Pair extends Control:
@@ -148,6 +156,6 @@ class Pair extends Control:
 		var r = d / 2.0
 		for i in [1, 0]:
 			var c = Vector2(r + 1.0 + i * d * 0.64, size.y / 2.0)
-			draw_circle(c, r, Color(0.012, 0.018, 0.06))
-			FaceCircle.draw(self, arts[i], c, r - 3.0, Color.WHITE if known else Color(0.42, 0.46, 0.58))
-			draw_arc(c, r - 1.5, 0, TAU, 48, Color("#ffd76a") if known else Color(0.45, 0.52, 0.72, 0.8), 2.5, true)
+			var band = max(3.0, r * 0.11)
+			Medal.draw(self, c, r - 1.0, band, UITheme.GOLD if known else Color("#5a688f"), Color("#0b1230"))
+			FaceCircle.draw(self, arts[i], c, r - band - 1.6, Color.WHITE if known else Color(0.50, 0.54, 0.66))

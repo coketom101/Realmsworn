@@ -40,6 +40,19 @@ func attach():
 	layer.layer = 110   # over pages and their panels, under the keyboard's focus ring
 	layer.add_child(self)
 	ui.add_child(layer)
+	resized.connect(_replace)
+
+# The page behind the notices got another size (a wide tool page on an upright phone, a turned phone): back into view.
+func _replace():
+	for i in range(shown.size()):
+		var t = shown[i]
+		if t.slide != null:
+			t.slide.kill()
+			t.slide = null
+		var w = min(WIDTH, size.x - 24.0)
+		t.size = Vector2(w, t.height_for(w))
+		t.position = _spot(i)
+		t.modulate.a = 1.0
 
 # ---------- what is new ----------
 # The entries of `now` that `before` did not have (pure).
@@ -153,6 +166,7 @@ func _slide_in(t):
 		t.position = to + (Vector2(0, -40) if UITheme.upright or ui.screen == "adventure" else Vector2(60, 0))
 		t.modulate.a = 0.0
 		var tw = t.create_tween().set_parallel(true)
+		t.slide = tw
 		tw.tween_property(t, "position", to, SLIDE).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT)
 		tw.tween_property(t, "modulate:a", 1.0, SLIDE * 0.7)
 
@@ -222,6 +236,7 @@ func clear():
 
 class Notice extends Button:
 	var left = 0.0      # seconds it still stays; waits while the pointer is on it
+	var slide = null    # the tween it comes in with
 	var kind = ""
 	var said_on = ""    # the screen it came up on
 	var title = ""

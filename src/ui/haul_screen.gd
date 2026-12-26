@@ -160,7 +160,7 @@ static func _dress(b, noise: int, on: bool):
 	var c = _noise_tone(noise)
 	for st in ["normal", "hover", "pressed", "hover_pressed", "focus"]:
 		var hot = st.begins_with("hover")
-		var sb = UITheme.box(Color(0.05, 0.06, 0.13, 0.9) if not on else Color(0.13, 0.12, 0.14, 0.95), UITheme.GOLD_BRIGHT if on else Color(c, 0.9 if hot else 0.4), 2 if on else 1, 10)
+		var sb = UITheme.box(Color(0.05, 0.06, 0.13, 0.9) if not on else Color(0.22, 0.165, 0.08, 0.95), UITheme.GOLD_BRIGHT if on else Color(c, 0.9 if hot else 0.4), 2 if on else 1, 10)
 		if on or hot:
 			sb.shadow_color = Color(UITheme.GOLD if on else c, 0.28)
 			sb.shadow_size = 12 if on else 7

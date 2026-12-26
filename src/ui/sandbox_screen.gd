@@ -3,6 +3,7 @@ extends RefCounted
 # separate sandbox profile with everything unlocked. Nothing here touches normal progression.
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const Vocab = preload("res://src/content/vocabulary.gd")
+const RowParts = preload("res://src/ui/row_parts.gd")
 
 var ui
 var tab = "lab"
@@ -116,7 +117,7 @@ func _profile_tab(page):
 # a zone to take it out.
 const PICK_MAX = 48                 # cards shown in the picker at once (search or filter to find the rest)
 const PICK_CARD = Vector2(90, 126)
-const ZONE_CARD = Vector2(62, 86)
+const ZONE_CARD = Vector2(58, 81)   # six side by side in a side's panel
 const PICKER_W = 356
 const LIMITS = {"hand": 10, "board": 6}
 const ZONE_WORDS = {"board": "Board", "hand": "Hand"}
@@ -211,9 +212,13 @@ func _game_panel(left):
 	panel.name = "GamePanel"
 	panel.add_theme_stylebox_override("panel", UITheme.glass())
 	left.add_child(panel)
+	var whole = HBoxContainer.new()   # the set-up, and Play beside it
+	whole.add_theme_constant_override("separation", 18)
+	panel.add_child(whole)
 	var v = VBoxContainer.new()
 	v.add_theme_constant_override("separation", 10)
-	panel.add_child(v)
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	whole.add_child(v)
 	v.add_child(UITheme.SectionTitle.new("Game", ""))
 	var row = HFlowContainer.new()   # (wraps on a 1280 page, where one row was 80-100 px too wide: UI pass 15)
 	row.add_theme_constant_override("h_separation", 10)
@@ -224,6 +229,7 @@ func _game_panel(left):
 	for m in [[false, "Vs bot"], [true, "Hotseat"]]:
 		var b = ui._add_button(modes, m[1], func(): hotseat = m[0]; show())
 		UITheme.chip(b, hotseat == m[0])
+		b.custom_minimum_size.y = 34
 		b.name = "Mode_" + ("hotseat" if m[0] else "bot")
 		b.tooltip_text = "You play both sides" if m[0] else "The bot plays the opponent"
 	_field(row, "Mode", modes)
@@ -242,7 +248,7 @@ func _game_panel(left):
 		if preset.get_item_metadata(i) != "":
 			load_encounter(preset.get_item_metadata(i))
 			show())
-	_field(row, "Start from", preset, 190)
+	_field(row, "Start from", preset, 164)
 	var first = OptionButton.new()
 	first.name = "AttacksFirst"
 	first.add_theme_font_override("font", ThemeDB.fallback_font)
@@ -250,26 +256,24 @@ func _game_panel(left):
 		first.add_item(f[1])
 	first.selected = first_index()
 	first.item_selected.connect(func(i): set_first(FIRST[i][0]))
-	_field(row, "Attacks first", first, 140)
+	_field(row, "Attacks first", first, 130)
 	var seed_row = HBoxContainer.new()
 	seed_row.add_theme_constant_override("separation", 4)
 	var seed_box = SpinBox.new()
 	seed_box.name = "Seed"
 	seed_box.max_value = 2147483647
 	seed_box.value = seed_value
-	seed_box.custom_minimum_size.x = 110
+	seed_box.custom_minimum_size.x = 92
 	seed_box.value_changed.connect(func(x): seed_value = int(x))
 	seed_row.add_child(seed_box)
 	var dice = ui._add_button(seed_row, "Random", func(): seed_value = randi() & 0x7fffffff; show())
 	dice.tooltip_text = "A new random seed"
+	dice.custom_minimum_size.x = 0
 	_field(row, "Seed", seed_row)
-	var gap = Control.new()
-	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(gap)
-	var play = UITheme.primary(ui._add_button(row, "Play", start))
+	var play = UITheme.primary(ui._add_button(whole, "Play", start))
 	play.name = "StartBattle"
-	play.custom_minimum_size = Vector2(140, 48)
-	play.size_flags_vertical = Control.SIZE_SHRINK_END
+	play.custom_minimum_size = Vector2(124, 56)
+	play.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var row2 = HBoxContainer.new()
 	row2.add_theme_constant_override("separation", 18)
 	v.add_child(row2)
@@ -285,7 +289,7 @@ func _game_panel(left):
 	var clear = ui._add_button(row2, "Clear setup", func(): reset_config(); show())
 	clear.name = "ClearSetup"
 	clear.add_theme_font_size_override("font_size", 12)
-	ui._add_label(row2, "Click Board or Hand, then click cards on the right to add them. Click a placed card to take it out.", 12, UITheme.DIM).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ui._add_label(row2, "Click Board or Hand, then cards on the right. Click a placed card to take it out.", 12, UITheme.DIM).size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
 func _side(cols, side, title, sub):
 	var s = config[side]
@@ -347,8 +351,8 @@ func _zone(v, side, zone):
 	var box = PanelContainer.new()
 	box.name = "Zone_%s_%s" % [side, zone]
 	var st = UITheme.box(UITheme.CHOSEN_FILL if on else UITheme.BOX_FILL, Color("#f0d58a") if on else UITheme.BOX_RIM, 1, 6)
-	st.content_margin_left = 10
-	st.content_margin_right = 10
+	st.content_margin_left = 7
+	st.content_margin_right = 7
 	st.content_margin_top = 6
 	st.content_margin_bottom = 8
 	if on:
@@ -372,7 +376,7 @@ func _zone(v, side, zone):
 	head.pressed.connect(set_target.bind(side, zone))
 	inner.add_child(head)
 	var flow = HFlowContainer.new()
-	flow.add_theme_constant_override("h_separation", 6)
+	flow.add_theme_constant_override("h_separation", 4)
 	flow.add_theme_constant_override("v_separation", 6)
 	flow.custom_minimum_size.y = ZONE_CARD.y
 	inner.add_child(flow)
@@ -405,7 +409,7 @@ const ZONE_PLACES = 6
 static func ghost_count(cards: int) -> int:
 	return max(0, ZONE_PLACES - cards)
 
-# A free card place: a faint rounded outline, gold while its zone is the one being filled; the first shows a +.
+# A free card place, gold while its zone is the one being filled; the first shows a +.
 class ZoneSlot extends Button:
 	var plus = false
 	var lit = false
@@ -414,18 +418,7 @@ class ZoneSlot extends Button:
 		focus_mode = Control.FOCUS_NONE
 		mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	func _draw():
-		var box = StyleBoxFlat.new()
-		box.bg_color = Color(1, 1, 1, 0.03)
-		box.border_color = Color("#f0d58a", 0.45) if lit else Color(0.75, 0.8, 0.95, 0.22)
-		box.set_border_width_all(1)
-		box.set_corner_radius_all(6)
-		box.corner_detail = 1
-		draw_style_box(box, Rect2(Vector2.ZERO, size).grow(-1))
-		if plus:
-			var c = size / 2.0
-			var col = Color("#f0d58a", 0.8) if lit else Color(0.75, 0.8, 0.95, 0.45)
-			draw_line(c - Vector2(9, 0), c + Vector2(9, 0), col, 2.0)
-			draw_line(c - Vector2(0, 9), c + Vector2(0, 9), col, 2.0)
+		RowParts.place(self, size, Color("#f0d58a") if lit else Color(0.75, 0.8, 0.95, 0.75), plus)
 
 # The card picker: search, cost chips and the matching cards (PICK_MAX at most). A click adds to the target zone.
 func _picker(body):
@@ -480,7 +473,7 @@ func _picker(body):
 		var w = ui.CardWidget.new()
 		w.custom_minimum_size = PICK_CARD
 		w.size = PICK_CARD
-		w.setup(ui._card_info(id), "none" if full else "playable", false)
+		w.setup(ui._card_info(id), "none", false)
 		w.tooltip_text = str(db().cards[id]["name"]) + ("\nThis zone is full." if full else "\nClick to add it.")
 		w.set_meta("zoom_card", id)
 		w.pressed.connect(func(): add_picked(id))

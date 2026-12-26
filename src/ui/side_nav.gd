@@ -293,7 +293,7 @@ static func row(ui, parent, text, on, callback, kid = false) -> Button:
 	b.add_theme_color_override("font_hover_color", UITheme.GOLD_BRIGHT)
 	b.add_theme_color_override("font_hover_pressed_color", UITheme.GOLD_BRIGHT)
 	var st = StyleBoxFlat.new()
-	st.bg_color = Color(UITheme.GOLD, 0.12) if on else Color(0, 0, 0, 0)
+	st.bg_color = Color(UITheme.CHOSEN_FILL, 0.9) if on else Color(0, 0, 0, 0)
 	st.border_color = UITheme.GOLD if on else Color(0, 0, 0, 0)
 	st.border_width_left = 3
 	st.set_corner_radius_all(8)
@@ -303,7 +303,7 @@ static func row(ui, parent, text, on, callback, kid = false) -> Button:
 	st.content_margin_top = 2
 	st.content_margin_bottom = 2
 	var hover = st.duplicate()
-	hover.bg_color = Color(UITheme.GOLD, 0.16 if on else 0.07)
+	hover.bg_color = Color(UITheme.CHOSEN_FILL.lightened(0.05), 0.95) if on else Color(UITheme.GOLD, 0.07)
 	hover.border_color = UITheme.GOLD if on else Color(UITheme.GOLD, 0.45)
 	for s in ["normal", "pressed", "focus", "disabled"]:
 		b.add_theme_stylebox_override(s, st)

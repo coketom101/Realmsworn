@@ -8,6 +8,8 @@ const Cosmetics = preload("res://src/progression/cosmetics.gd")
 const Pets = preload("res://src/progression/pets.gd")
 const PetScript = preload("res://src/ui/pet.gd")
 const LazyList = preload("res://src/ui/lazy_list.gd")
+const RowParts = preload("res://src/ui/row_parts.gd")
+const StatIcon = preload("res://src/ui/stat_icon.gd")
 
 const FILTERS = ["all", "yours", "common", "rare", "epic", "legendary"]
 const FILTER_NAMES = {"all": "All", "yours": "Yours"}
@@ -54,24 +56,45 @@ func show(page):
 	c.mark_seen()
 	var all = listed("all")
 	var mine = all.filter(func(id): return c.is_owned(id)).size()
+	var plate = PanelContainer.new()
+	plate.name = "PetHead"
+	page.add_child(plate)
+	var stack = VBoxContainer.new()
+	stack.add_theme_constant_override("separation", 8)
+	plate.add_child(stack)
 	var top = HBoxContainer.new()
-	top.add_theme_constant_override("separation", 16)
-	page.add_child(top)
+	top.add_theme_constant_override("separation", 18)
+	stack.add_child(top)
 	top.add_child(_worn_panel())
 	var info = VBoxContainer.new()
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	info.alignment = BoxContainer.ALIGNMENT_CENTER
 	info.add_theme_constant_override("separation", 6)
 	top.add_child(info)
-	var treats = ui._add_label(info, "Pet Treats: %d" % c.treats(), 20)
+	var worn = c.equipped(Pets.SLOT)
+	var n = ui._add_label(info, str(c.items.get(worn, {}).get("name", "No pet")) if _kind(worn) != "" else "No pet with you", 24)
+	UITheme.heading(n, 24, UITheme.GOLD_BRIGHT, 1, 800)
+	if _kind(worn) != "":
+		_perk(info, worn, 15)
+	var sums = HFlowContainer.new()
+	sums.add_theme_constant_override("h_separation", 18)
+	info.add_child(sums)
+	var purse = HBoxContainer.new()
+	purse.add_theme_constant_override("separation", 5)
+	sums.add_child(purse)
+	purse.add_child(StatIcon.make("heart", 20))
+	var treats = ui._add_label(purse, "Pet Treats: %d" % c.treats(), 16)
 	treats.name = "PetTreats"
-	UITheme.heading(treats, 20, UITheme.GOLD_BRIGHT, 1, 800)
-	ui._add_label(info, "%d of %d pets are yours." % [mine, all.size()], 14)
-	var how = ui._add_label(info, "Every adventure you finish gives Pet Treats: more for a win, more for harder adventures and more for each battle won. Each pet brings a small perk to your adventures, and the higher its tier, the bigger the perk. Tap a pet to pet it.", 12, UITheme.DIM)
+	UITheme.heading(treats, 16, UITheme.TEXT, 0, 600)
+	ui._add_label(sums, "%d of %d pets are yours" % [mine, all.size()], 14, UITheme.DIM)
+	var how = ui._add_label(info, "Adventures pay Treats. Tap a pet to pet it." if UITheme.phone_pages else "Every adventure you finish gives Pet Treats. Each pet brings a small perk, a bigger one in a higher tier. Tap a pet to pet it.", 13, UITheme.DIM)
 	how.custom_minimum_size.x = 240
+	how.tooltip_text = "More treats for a win, for harder adventures and for each battle won."
+	how.mouse_filter = Control.MOUSE_FILTER_PASS
 	var chips = HFlowContainer.new()
 	chips.add_theme_constant_override("h_separation", 6)
 	chips.add_theme_constant_override("v_separation", 6)
-	info.add_child(chips)
+	(stack if ui.menus.upright_pages() else info).add_child(chips)   # 600 wide: on a line of their own
 	for f in FILTERS:
 		var label = FILTER_NAMES.get(f, Pets.TIER_NAMES.get(f, f))
 		if Pets.TIERS.has(f):
@@ -127,29 +150,31 @@ func set_filter(f):
 func _kind(id) -> String:
 	return str(book().items.get(id, {}).get("look", {}).get("kind", ""))
 
-# The pet you wear, big, at the top of the page.
+# The pet you wear, big on its stand, at the top of the page.
 func _worn_panel() -> Control:
-	var panel = PanelContainer.new()
-	panel.name = "WornPet"
-	var sb = UITheme.glass(true, 12)
-	sb.border_color = UITheme.GOLD_BRIGHT
-	panel.add_theme_stylebox_override("panel", sb)
-	var v = VBoxContainer.new()
-	v.alignment = BoxContainer.ALIGNMENT_CENTER
-	panel.add_child(v)
-	var id = book().equipped(Pets.SLOT)
-	var kind = _kind(id)
-	var holder = CenterContainer.new()
-	holder.custom_minimum_size = Vector2(170, 150)
-	v.add_child(holder)
+	var kind = _kind(book().equipped(Pets.SLOT))
+	var room = Vector2(180, 168)
+	var on = null
 	if kind == "":
-		ui._add_label(holder, "No pet", 14, UITheme.FAINT)
+		on = Label.new()
+		on.text = "No pet"
+		on.add_theme_color_override("font_color", UITheme.FAINT)
+		on.custom_minimum_size = Vector2(130, 0)
 	else:
-		holder.add_child(_pet(kind, 150.0, 0.0))
-	var n = ui._add_label(v, "Wearing: " + str(book().items.get(id, {}).get("name", "No pet")), 14)
-	n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	n.custom_minimum_size.x = 170
-	return panel
+		on = _pet(kind, 150.0, 0.0)
+	var s = RowParts.stand(on, room, Pets.TIER_COLOURS.get(Pets.tier_of(kind), UITheme.GOLD) if kind != "" else UITheme.DIM)
+	s.name = "WornPet"
+	s.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	return s
+
+# What a pet does for you: the perk's name, then its rule.
+func _perk(parent, id, px) -> Label:
+	var line = Pets.perk_line(ui.db, str(book().items[id].get("look", {}).get("perk", "")))
+	var at = line.find(": ")
+	if at > 0:
+		var t = ui._add_label(parent, line.substr(0, at), px)
+		UITheme.heading(t, px, UITheme.GOLD, 0, 600)
+	return ui._add_label(parent, line.substr(at + 2) if at > 0 else line, px - 1, UITheme.TEXT)
 
 func _pet(kind, side, fps) -> Control:
 	var pet = PetScript.new(kind, side)
@@ -179,26 +204,27 @@ func _tile(parent, id, size):
 	var v = VBoxContainer.new()
 	v.add_theme_constant_override("separation", 3)
 	panel.add_child(v)
-	var holder = CenterContainer.new()
-	holder.custom_minimum_size = Vector2(inner, 112)
+	var holder = RowParts.stand(_pet(kind, 108.0, TILE_FPS), Vector2(inner, 118), colour if owned else colour.lerp(Color("#5a688f"), 0.6))
 	v.add_child(holder)
-	holder.add_child(_pet(kind, 108.0, TILE_FPS))
 	if not owned:
-		holder.modulate = Color(0.55, 0.55, 0.62, 1.0)
+		holder.modulate = Color(0.62, 0.62, 0.70, 1.0)
 	var n = ui._add_label(v, str(item.get("name", id)), 15)
 	UITheme.heading(n, 15, UITheme.TEXT if owned else UITheme.DIM, 1, 700)
 	var e = Pets.entry(kind)
 	var sub = ui._add_label(v, "%s %s" % [Pets.TIER_NAMES.get(tier, ""), str(e.get("species", ""))], 11, colour)
 	sub.autowrap_mode = TextServer.AUTOWRAP_OFF
-	var perk = Pets.perk_line(ui.db, str(item.get("look", {}).get("perk", "")))
-	var pl = ui._add_label(v, perk, 12, UITheme.GOLD)
+	var pl = _perk(v, id, 13)
 	pl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	pl.custom_minimum_size.x = inner
 	pl.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	var how = "" if owned else c.unlock_text(id)
-	if how != "" and c.price(id) == 0:
-		var u = ui._add_label(v, how, 11, UITheme.FAINT)
-		u.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	if not owned:
+		pl.add_theme_color_override("font_color", UITheme.DIM)
+	var way = [] if owned else c.unlock_progress(id)
+	if not way.is_empty():
+		var u = ui._add_label(v, c.unlock_name(id), 12, UITheme.FAINT)
+		u.autowrap_mode = TextServer.AUTOWRAP_OFF
+		u.clip_text = true
+		u.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		u.custom_minimum_size.x = inner
 	var b = ui._add_button(v, _button_text(id), _press.bind(id))
 	b.name = "PetButton_" + id
@@ -206,7 +232,11 @@ func _tile(parent, id, size):
 	b.custom_minimum_size.x = 0
 	b.tooltip_text = c.unlock_text(id) if not owned else ""
 	b.disabled = worn or (not owned and not c.can_adopt(id))
-	if (owned and not worn) or c.can_adopt(id):
+	if worn:
+		RowParts.worn(b)
+	elif not way.is_empty():
+		RowParts.goal(b, way[0], way[1])
+	elif owned or c.can_adopt(id):
 		UITheme.pick(b)
 	buttons[id] = b
 

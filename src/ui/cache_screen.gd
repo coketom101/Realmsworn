@@ -3,6 +3,8 @@ extends RefCounted
 # weeks waiting to be opened, and relic picks from opened caches. The rules live in src/progression/vault.gd.
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const StatIcon = preload("res://src/ui/stat_icon.gd")
+const Medal = preload("res://src/ui/stop_medal.gd")
+const RowParts = preload("res://src/ui/row_parts.gd")
 const Chest = preload("res://src/ui/drama/reward_chest.gd")
 const XpResults = preload("res://src/ui/xp_results.gd")
 const RewardReveal = preload("res://src/ui/reward_reveal.gd")
@@ -82,7 +84,9 @@ static func tier_columns(page_w: float) -> int:
 func _week_panel(box, v, tiers, now):
 	var panel = PanelContainer.new()
 	panel.name = "CacheWeek"
-	panel.add_theme_stylebox_override("panel", UITheme.glass(true, 12))
+	var plate = UITheme.panel_box(12)
+	plate.corner = Color(EMBER, 0.85)
+	panel.add_theme_stylebox_override("panel", plate)
 	box.add_child(panel)
 	var col = VBoxContainer.new()
 	col.add_theme_constant_override("separation", 8)
@@ -106,7 +110,7 @@ func _week_panel(box, v, tiers, now):
 	track.points = v.points()
 	for t in tiers:
 		track.marks.append(int(t["points"]))
-	track.custom_minimum_size = Vector2(0, 34 if UITheme.phone_pages else 40)
+	track.custom_minimum_size = Vector2(0, 38 if UITheme.phone_pages else 44)
 	col.add_child(track)
 	var next = v.to_next()
 	var line = ui._add_label(col, ("%d embers to tier %d." % [next, v.tier() + 1]) if next > 0 else "Every tier reached this week!", 14, UITheme.GOLD)
@@ -136,6 +140,7 @@ func _tier_tile(grid, i, t, v):
 	var head = HBoxContainer.new()
 	head.add_theme_constant_override("separation", 8)
 	col.add_child(head)
+	head.add_child(RowParts.mark(i + 1, reached, 34.0, UITheme.GOLD if reached else (EMBER if next else Color("#5a688f"))))
 	var name_l = ui._add_label(head, "TIER %d" % (i + 1), 17)
 	UITheme.heading(name_l, 17, UITheme.GOLD_BRIGHT if reached else (UITheme.TEXT if next else UITheme.DIM), 3, 800)
 	var narrow = UITheme.upright and UITheme.phone_pages   # two tiles a row on 600: the embers go on a line of their own
@@ -268,12 +273,13 @@ class TierTrack extends Control:
 		if marks.is_empty():
 			return
 		var Theme_ = preload("res://src/ui/ui_theme.gd")
-		var r = min(13.0, size.y / 2.0 - 1.0)
+		var r = min(18.0, size.y / 2.0 - 2.0)
 		var top = float(marks[-1])
 		var x0 = r + 1.0
 		var x1 = size.x - r - 1.0
 		var y = size.y / 2.0
-		draw_rect(Rect2(x0, y - 4, x1 - x0, 8), Color(0.03, 0.04, 0.10, 0.9))
+		draw_rect(Rect2(x0, y - 4, x1 - x0, 8), Color(0, 0, 0, 0.55))
+		draw_rect(Rect2(x0, y + 3, x1 - x0, 1), Color(1, 1, 1, 0.12))
 		var fill = clamp(float(points) / max(1.0, top), 0.0, 1.0)
 		draw_rect(Rect2(x0, y - 4, (x1 - x0) * fill, 8), Color("#ff9a4a"))
 		draw_rect(Rect2(x0, y - 4, (x1 - x0) * fill, 3), Color(1, 0.85, 0.6, 0.6))
@@ -283,8 +289,7 @@ class TierTrack extends Control:
 		for i in range(marks.size()):
 			var x = x0 + (x1 - x0) * float(marks[i]) / max(1.0, top)
 			var lit = points >= int(marks[i])
-			draw_circle(Vector2(x, y), r, Theme_.GOLD if lit else Color(0.06, 0.08, 0.18))
-			draw_arc(Vector2(x, y), r, 0, TAU, 32, Theme_.GOLD_BRIGHT if lit else Theme_.BOX_RIM, 1.5, true)
+			Medal.draw(self, Vector2(x, y), r, 3.0, Theme_.GOLD if lit else Color("#5a688f"), Color("#5a3a12") if lit else Color("#101840"))
 			var fsz = int(r * 1.1)
 			draw_string(f, Vector2(x - r, y + fsz * 0.36), str(i + 1), HORIZONTAL_ALIGNMENT_CENTER, r * 2.0, fsz,
-				Color("#1a1208") if lit else Theme_.DIM)
+				Theme_.GOLD_BRIGHT if lit else Theme_.DIM)

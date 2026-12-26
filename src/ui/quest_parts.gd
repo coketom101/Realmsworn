@@ -3,6 +3,9 @@ extends RefCounted
 # the next levels side by side with what each one pays.
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const StatIcon = preload("res://src/ui/stat_icon.gd")
+const Medal = preload("res://src/ui/stop_medal.gd")
+const STEEL = Color("#5a688f")   # the band of a medal nothing is done on yet
+const DEEP = Color("#101840")
 
 const STOP_W = 104.0   # the least room a level needs on the track
 const MOST_STOPS = 9
@@ -11,13 +14,12 @@ const MOST_STOPS = 9
 static func stops_in(room: float) -> int:
 	return clampi(int(room / STOP_W), 2, MOST_STOPS)
 
-# A ring that fills as a quest moves on, its count inside; a tick when it is claimed.
+# A cast medal whose band turns to gold as a quest moves on, its count on the face; a tick when it is claimed.
 class Ring extends Control:
 	var frac = 0.0
 	var words = ""
 	var state = "open"   # open, ready, claimed
-	var thick = 4.0
-	func setup(done, target, st, side = 50.0, text = ""):
+	func setup(done, target, st, side = 56.0, text = ""):
 		name = "QuestRing"
 		frac = clampf(float(done) / max(1, target), 0.0, 1.0)
 		state = st
@@ -28,23 +30,28 @@ class Ring extends Control:
 		return self
 	func _draw():
 		var c = size / 2.0
-		var r = min(size.x, size.y) / 2.0 - thick / 2.0
-		draw_arc(c, r, 0, TAU, 48, Color(1, 1, 1, 0.10), thick, true)
+		var r = min(size.x, size.y) / 2.0 - 2.0
+		var band = max(4.5, r * 0.16)
 		if state == "claimed":
-			draw_polyline(PackedVector2Array([c + Vector2(-r * 0.38, 0), c + Vector2(-r * 0.08, r * 0.30), c + Vector2(r * 0.42, -r * 0.30)]), UITheme.READY, 3.0, true)
-			draw_arc(c, r, 0, TAU, 48, Color(UITheme.READY, 0.55), thick, true)
+			Medal.draw(self, c, r, band, UITheme.READY.darkened(0.25), Color("#0d2a24"))
+			var tick = PackedVector2Array([c + Vector2(-r * 0.36, 0.02 * r), c + Vector2(-r * 0.09, r * 0.28), c + Vector2(r * 0.38, -r * 0.27)])
+			draw_polyline(tick, UITheme.READY, max(3.0, r * 0.13), true)
 			return
-		if frac > 0.0:
-			draw_arc(c, r, -PI / 2, -PI / 2 + TAU * frac, 48, UITheme.GOLD, thick, true)
+		var full = state == "ready" or frac >= 1.0
+		Medal.draw(self, c, r, band, UITheme.GOLD if full else STEEL, Color("#4a3610") if full else DEEP)
+		if frac > 0.0 and not full:
+			draw_arc(c, r - band / 2.0, -PI / 2, -PI / 2 + TAU * frac, 40, UITheme.GOLD, band - 0.5, true)
+			draw_arc(c, r - band * 0.3, -PI / 2, -PI / 2 + TAU * frac, 40, UITheme.GOLD_BRIGHT, 1.2, true)
 		var f = UITheme.ui_font(600, 0)
 		if f == null:
 			f = ThemeDB.fallback_font
-		var fs = int(r * 0.72)
+		var fs = int(r * 0.74)
+		var room = (r - band) * 1.66
 		var w = f.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-		if w > r * 1.62:   # "60/100" closes up to stay inside the ring
-			fs = int(fs * r * 1.62 / w)
+		if w > room:   # "60/100" closes up to stay on the face
+			fs = int(fs * room / w)
 			w = f.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-		draw_string(f, c + Vector2(-w / 2.0, fs * 0.36), words, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, UITheme.GOLD_BRIGHT if state == "ready" else UITheme.TEXT)
+		draw_string(f, c + Vector2(-w / 2.0, fs * 0.36), words, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, UITheme.GOLD_BRIGHT if full else UITheme.TEXT)
 
 # The next Legend levels as stops on one line. `stops`: [{level, icon, amount, text}]; the line up to the first stop
 # fills with the XP of the level you are on.
@@ -84,13 +91,15 @@ class Track extends Control:
 			return
 		var y = spot(0).y
 		var last = spot(stops.size() - 1).x
-		draw_rect(Rect2(0, y - 3, last, 6), Color(1, 1, 1, 0.08))
-		draw_rect(Rect2(0, y - 3, (spot(0).x - DISC) * frac, 6), UITheme.GOLD)
+		var gone = (spot(0).x - DISC) * frac
+		draw_rect(Rect2(0, y - 4, last, 8), Color(0, 0, 0, 0.45))   # a groove...
+		draw_rect(Rect2(0, y + 3, last, 1), Color(1, 1, 1, 0.12))
+		draw_rect(Rect2(0, y - 3, gone, 6), UITheme.GOLD.darkened(0.25))   # ...and the gold that has run into it
+		draw_rect(Rect2(0, y - 3, gone, 3), UITheme.GOLD_BRIGHT)
 		for i in range(stops.size()):
 			var c = spot(i)
 			var next = i == 0
-			draw_circle(c, DISC, Color("#141b3a"))
-			draw_arc(c, DISC, 0, TAU, 40, UITheme.GOLD if next else UITheme.HAIR_BRIGHT, 2.0, true)
+			Medal.draw(self, c, DISC, 3.5, UITheme.GOLD if next else STEEL, Color("#1c2658") if next else DEEP)
 			_words(f, c + Vector2(0, DISC + 18), str(stops[i]["level"]), 15, UITheme.GOLD_BRIGHT if next else UITheme.DIM)
 			_words(thin, c + Vector2(0, DISC + 35), str(stops[i]["amount"]), 13, UITheme.TEXT if next else UITheme.FAINT)
 	func _words(f, at, t, fs, col):

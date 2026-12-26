@@ -18,7 +18,7 @@ const LINE_BRIGHT = Color("#3a4a8c")
 const RIM = Color(0.80, 0.82, 0.92, 0.30)       # a panel's pale rim
 const BOX_FILL = Color("#0c112a")               # a quiet button or unpicked choice box
 const BOX_RIM = Color("#37406b")
-const CHOSEN_FILL = Color("#1f1f34")            # a picked choice box (warm dark under a gold rim)
+const CHOSEN_FILL = Color("#33270f")            # a picked choice box (warm dark under a gold rim)
 const FIELD_FILL = Color("#070a1e")
 const READY = Color("#5fd39a")                  # the green "Ready" dot
 const GOOD = Color(0.45, 0.95, 0.60)
@@ -456,7 +456,7 @@ static func title_bar() -> StyleBoxFlat:
 
 # A glass panel: dark, see-through, with a thin pale rim (gold and warmer when chosen).
 static func glass(chosen = false, radius = 10) -> Plate:
-	var s = plate(Color(0.225, 0.185, 0.190, 0.96), Color(0.125, 0.105, 0.150, 0.96), GOLD, GOLD_BRIGHT, max(radius, 10)) if chosen \
+	var s = plate(Color(0.265, 0.195, 0.095, 0.97), Color(0.120, 0.085, 0.055, 0.97), GOLD, GOLD_BRIGHT, max(radius, 10)) if chosen \
 		else plate(Color(0.106, 0.135, 0.285, 0.94), Color(0.058, 0.076, 0.176, 0.94), Color(0.72, 0.78, 1.0, 0.10), Color(0.86, 0.80, 0.62, 0.36), max(radius, 10))
 	if chosen:
 		s.rim_w = 1.6
@@ -517,7 +517,7 @@ static func caption(label, color = CAPTION):
 static func tab(b, active):
 	b.set_meta("sfx", "tab")   # main._click plays the tab tick for it
 	var on = StyleBoxFlat.new()
-	on.bg_color = Color(GOLD, 0.10) if active else Color(0, 0, 0, 0)
+	on.bg_color = Color(CHOSEN_FILL, 0.75) if active else Color(0, 0, 0, 0)
 	on.border_color = GOLD if active else Color(1, 1, 1, 0.10)
 	on.border_width_bottom = 3 if active else 1
 	on.corner_radius_top_left = 8
@@ -527,7 +527,7 @@ static func tab(b, active):
 	on.content_margin_top = 12 if touch else 8
 	on.content_margin_bottom = 12 if touch else 8
 	var hover = on.duplicate()
-	hover.bg_color = Color(GOLD, 0.14) if active else Color(1, 1, 1, 0.06)
+	hover.bg_color = Color(CHOSEN_FILL.lightened(0.05), 0.85) if active else Color(1, 1, 1, 0.06)
 	hover.border_color = GOLD if active else Color(1, 1, 1, 0.35)
 	for state in ["normal", "pressed", "disabled", "focus"]:
 		b.add_theme_stylebox_override(state, on)
@@ -662,7 +662,7 @@ static func pick(b):
 
 # A picked / unpicked choice box (astralab's "VS BOT" and "HOTSEAT" mode boxes): serif caps in a box.
 static func choice_box(b, chosen):
-	var n = box(Color("#3a3142") if chosen else SURFACE_3, GOLD if chosen else HAIR_BRIGHT, 2 if chosen else 1, 10)
+	var n = box(Color("#4a3818") if chosen else SURFACE_3, GOLD if chosen else HAIR_BRIGHT, 2 if chosen else 1, 10)
 	n.content_margin_left = 18
 	n.content_margin_right = 18
 	n.content_margin_top = 12

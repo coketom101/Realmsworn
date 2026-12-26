@@ -295,7 +295,7 @@ func test_the_page_of_moves():
 	ui.menus.show_team_moves()
 	var grid = ui.screen_root.find_child("TeamMoves", true, false)
 	check(ui.screen == "team_moves" and grid != null and grid.get_child_count() == TeamBook.moves().size(), "every move has its place")
-	check(ui.screen_root.find_child("TeamSummary", true, false).text.begins_with("1 OF 21"), "and the found ones are counted")
+	check(ui.screen_root.find_child("TeamSummary", true, false).words.begins_with("1 of 21"), "and the found ones are counted")
 	check(grid.find_child("TeamWho", true, false) != null, "with who did it or could")
 	var mine = {"aggro": ["a", "b"], "combo": ["c"]}
 	check(TeamScreen.could(mine, ["aggro", "ramp"], 0).is_empty() and TeamScreen.could(mine, ["combo", "combo"], 0).is_empty(), "nobody is named for a pair you don't have")

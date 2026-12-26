@@ -150,6 +150,24 @@ func unlock_text(id) -> String:
 		return "Fill %d Gilded Collection page%s (%d/%d)" % [n, "" if n == 1 else "s", min(n, GildedBook.pages_done(profile)), n]
 	return ""
 
+# How far along the way to it is, [done, target]; [] when there is nothing to count (yours, or only its price is asked).
+func unlock_progress(id) -> Array:
+	var u = items.get(id, {}).get("unlock", {})
+	if is_owned(id) or goals == null:
+		return []
+	if u.has("achievement") and goals.has_quest(u["achievement"]):
+		var target = int(goals.quest(u["achievement"]).get("target", 1))
+		return [min(goals.progress(u["achievement"]), target), target]
+	if u.has("legend_level"):
+		return [min(goals.legend_level(), int(u["legend_level"])), int(u["legend_level"])]
+	if u.has("gilded_pages"):
+		return [min(GildedBook.pages_done(profile), int(u["gilded_pages"])), int(u["gilded_pages"])]
+	return []
+
+# What leads to it, without the count.
+func unlock_name(id) -> String:
+	return unlock_text(id).get_slice(" (", 0)
+
 # ---------- adopting pets (Pet Treats) ----------
 func treats() -> int:
 	return int(profile.get("currencies", {}).get(TREATS, 0))

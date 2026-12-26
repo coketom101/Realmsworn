@@ -1,6 +1,6 @@
 extends RefCounted
 # Screenshot scenarios of playing as the bosses (screen_scenarios.gd sends every "lair_..." here):
-# lair_list, lair_page (lair_page_turned), lair_hero, lair_last, lair_battle (_ready, _panel, _bluff, _stopped, _half),
+# lair_list, lair_page (lair_page_turned), lair_hero, lair_home, lair_last, lair_battle (_ready, _panel, _bluff, _stopped, _half),
 # lair_spoils, lair_upgrade, lair_won, lair_lost. "@<boss id>" after the name picks another boss than the Iron Warden.
 const Lairs = preload("res://src/adventure/lairs.gd")
 const LairRun = preload("res://src/adventure/lair_run.gd")
@@ -37,6 +37,11 @@ func shot(asked: String):
 			return
 	ui.start_lair(boss, 1, 1, 7)
 	if scenario == "lair_hero":
+		return
+	if scenario == "lair_home":   # the home screen while a lair waits
+		ui.get_tree().create_timer(0.4).timeout.connect(func():
+			ui.lair_ui().show_run()
+			ui.screen_root.find_child("LairHome", true, false).pressed.emit())
 		return
 	if scenario.begins_with("lair_battle"):
 		_battle(scenario)

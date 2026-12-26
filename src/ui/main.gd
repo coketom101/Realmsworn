@@ -891,8 +891,6 @@ func resume_adventure():
 	if saved == null:
 		show_menu()
 		return
-	if LairRun.on(saved):
-		Lairs.install(db)
 	var missing = missing_content(saved)
 	if not missing.is_empty():
 		message = "This adventure uses content that is not loaded (%s). Enable its content pack to continue; the save is kept." % ", ".join(PackedStringArray(missing.slice(0, 3)))
@@ -909,6 +907,8 @@ func resume_adventure():
 
 # Ids a saved run needs that the loaded content does not have (for example from a disabled pack).
 func missing_content(state):
+	if LairRun.on(state):
+		Lairs.install(db)
 	var out = []
 	if not state.has("generated") and not db.adventures.has(state.get("adventure", "")):
 		out.append(str(state.get("adventure", "")))

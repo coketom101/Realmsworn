@@ -37,7 +37,7 @@ const SCENARIOS = ["menu", "whats_new", "whats_new_last", "whats_new_long", "wha
 	"dark_map", "dark_place", "dark_next", "dark_freed_place", "dark_all", "dark_heart", "dark_story", "dark_dawn", "dark_run", "dark_end",
 	"trips", "trips_mission", "trips_pick", "trips_story", "trips_stories", "trips_keepsakes", "trips_new",
 	"keep", "keep_new", "keep_built", "keep_grand", "keep_story",
-	"lair_list", "lair_page", "lair_page_turned", "lair_page@hollow_king", "lair_hero", "lair_last", "lair_battle_ready", "lair_battle_coming", "lair_spoils", "lair_upgrade", "lair_won", "lair_lost"]
+	"lair_list", "lair_page", "lair_page_turned", "lair_page@hollow_king", "lair_hero", "lair_home", "lair_last", "lair_battle_ready", "lair_battle_coming", "lair_spoils", "lair_upgrade", "lair_won", "lair_lost"]
 
 
 # Late-run adventure screens ("heavy"): each starts from the map scenario's run, made heavy by _heavy().

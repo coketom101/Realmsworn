@@ -293,3 +293,18 @@ func test_a_run_through_the_pages():
 	ui.show_run()
 	check(Lairs.record(ui.profile, WARDEN)["dread"] == 1, "once")
 	completed = true
+
+func test_the_home_screen_knows_a_lair_that_waits():
+	var ui = make_ui(1)
+	ui.bosses_live = true
+	ui.start_lair(WARDEN, 1, 1, 7)
+	for id in ui.db.powers.keys().filter(func(x): return str(x).begins_with(Lairs.PREFIX)):   # as after a fresh start
+		ui.db.powers.erase(id)
+	ui.show_menu()
+	var plan = ui.menus.home_play_plan()
+	check(plan["go"] == "continue" and plan["line"].contains("Lair") and plan["line"].contains("Hero 1 of 6"), "PLAY goes on with it: " + plan["line"])
+	ui.resume_adventure()
+	check(LairRun.on(ui.run.state), "and leads back to the lair")
+	ui.saves.delete_run(ui.PROFILE)
+	ui.free()
+	completed = true

@@ -1,8 +1,8 @@
 extends Control
-# A painted world map that fills its area (src/content/world_maps.gd, art/maps/*.jpg): the whole picture fits the
-# room right of `inset_left` (so the side tiles never cover a pin), a dimmed copy covers the rest of the area so there
-# are no empty bars, and pins (Pin buttons, children of this control) sit at their places' picture fractions. Pins
-# move with the picture when the area changes size.
+# A painted world map that fills its area (src/content/world_maps.gd, art/maps/*.jpg): the picture grows until it
+# covers the room right of `inset_left`, as far as every place (`spots`) keeps room for its pin there, so the side
+# tiles never cover a pin. Its edges melt into a dimmed copy that covers the rest of the area. Pins (Pin buttons,
+# children of this control) sit at their places' picture fractions and move with the picture when the area changes size.
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const RegionIcon = preload("res://src/ui/region_icon.gd")
@@ -13,6 +13,9 @@ var inset_left = 0.0
 var inset_right = 0.0
 var inset_top = 0.0   # (the upright layout: the side tiles are a row above the map)
 var pins = []   # [[Pin, Vector2 fraction]]
+var spots = Rect2(0, 0, 1, 1)   # the part of the picture that holds every place (fractions): it always stays in the room
+const PIN_ROOM = [92.0, 44.0, 92.0, 104.0]   # what a pin needs left of, over, right of and under its place
+const MELT = 96.0   # how wide the picture's edges melt into the dimmed copy
 
 func setup(picture: String) -> Control:
 	art_file = picture
@@ -32,13 +35,29 @@ func add_pin(pin: Control, at: Vector2):
 	pins.append([pin, at])
 	_place_pins()
 
-# Where the whole picture is drawn: as big as fits the room between the insets, centred there.
+# The places the map will show (Vector2 fractions).
+func set_spots(at: Array):
+	if at.is_empty():
+		return
+	spots = Rect2(at[0], Vector2.ZERO)
+	for v in at:
+		spots = spots.expand(v)
+
+# Where the whole picture is drawn: it covers the room between the insets when every place still fits there with its
+# pin, else as big as they allow; never smaller than the whole picture in the room.
 func picture_rect(tex_size: Vector2) -> Rect2:
 	var room = Rect2(inset_left, inset_top, max(1.0, size.x - inset_left - inset_right), max(1.0, size.y - inset_top))
 	var ts = tex_size if tex_size.x > 0 else Vector2(1536, 1024)
-	var k = min(room.size.x / ts.x, room.size.y / ts.y)
-	var s = ts * k
-	return Rect2(room.position + (room.size - s) / 2.0, s)
+	var fit = min(room.size.x / ts.x, room.size.y / ts.y)
+	var cover = max(room.size.x / ts.x, room.size.y / ts.y)
+	var most = min((room.size.x - PIN_ROOM[0] - PIN_ROOM[2]) / max(1.0, spots.size.x * ts.x), (room.size.y - PIN_ROOM[1] - PIN_ROOM[3]) / max(1.0, spots.size.y * ts.y))
+	var s = ts * max(fit, min(cover, most))
+	var at = room.position + (room.size - s) / 2.0
+	for axis in 2:
+		if s[axis] > room.size[axis] + 0.5:   # the places in the middle of the room, the picture past both its ends
+			var middle = room.position[axis] + (PIN_ROOM[axis] + room.size[axis] - PIN_ROOM[axis + 2]) / 2.0
+			at[axis] = clampf(middle - spots.get_center()[axis] * s[axis], room.end[axis] - s[axis], room.position[axis])
+	return Rect2(at, s)
 
 func _place_pins():
 	var r = picture_rect(Vector2(1536, 1024))
@@ -55,20 +74,39 @@ func _draw():
 	if tex == null:
 		return
 	var ts = tex.get_size()
-	# the dimmed copy that covers the whole area
+	# the dimmed copy that covers the whole area, then the picture, whose edges melt into it
 	var k = max(size.x / ts.x, size.y / ts.y)
 	var src = size / k
-	draw_texture_rect_region(tex, area, Rect2((ts - src) / 2.0, src), Color(0.32, 0.34, 0.45))
-	# the whole picture, with soft dark edges where it meets the dimmed copy
-	var r = picture_rect(ts)
-	draw_texture_rect(tex, r, false)
-	var fade = 46.0
-	for i in range(8):
-		var t = float(i) / 8.0
-		var a = 0.42 * (1.0 - t)
-		var w = fade / 8.0
-		draw_rect(Rect2(r.position.x + w * i, r.position.y, w, r.size.y), Color(0.02, 0.03, 0.08, a))
-		draw_rect(Rect2(r.end.x - w * (i + 1), r.position.y, w, r.size.y), Color(0.02, 0.03, 0.08, a))
+	draw_texture_rect_region(tex, area, Rect2((ts - src) / 2.0, src), Color(0.2, 0.22, 0.32))
+	_melted(tex, picture_rect(ts), area)
+	if inset_left > 150.0:   # the side tiles stand on a shade, not on bright snow
+		var edge = inset_left + 70.0
+		var dark = Color(0.015, 0.025, 0.07, 0.72)
+		draw_polygon(PackedVector2Array([Vector2.ZERO, Vector2(edge, 0), Vector2(edge, size.y), Vector2(0, size.y)]),
+			PackedColorArray([dark, Color(dark, 0.0), Color(dark, 0.0), dark]))
+
+# The picture as one mesh of 3 x 3 pieces: whole in the middle, see-through at each edge that lies inside the area.
+func _melted(tex, r: Rect2, area: Rect2):
+	var low = [r.position.x, r.position.y]
+	var high = [r.end.x, r.end.y]
+	var xs = [low[0], low[0] + min(MELT, r.size.x / 3.0), high[0] - min(MELT, r.size.x / 3.0), high[0]]
+	var ys = [low[1], low[1] + min(MELT, r.size.y / 3.0), high[1] - min(MELT, r.size.y / 3.0), high[1]]
+	var pts = PackedVector2Array()
+	var uvs = PackedVector2Array()
+	var cols = PackedColorArray()
+	for j in 4:
+		for i in 4:
+			var clear = (i == 0 and low[0] > area.position.x + 1) or (i == 3 and high[0] < area.end.x - 1) \
+				or (j == 0 and low[1] > area.position.y + 1) or (j == 3 and high[1] < area.end.y - 1)
+			pts.append(Vector2(xs[i], ys[j]))
+			uvs.append((Vector2(xs[i], ys[j]) - r.position) / r.size)
+			cols.append(Color(1, 1, 1, 0.0 if clear else 1.0))
+	var tris = PackedInt32Array()
+	for j in 3:
+		for i in 3:
+			var q = j * 4 + i
+			tris.append_array([q, q + 1, q + 5, q, q + 5, q + 4] if (i + j) % 2 == 0 else [q, q + 1, q + 4, q + 1, q + 5, q + 4])
+	RenderingServer.canvas_item_add_triangle_array(get_canvas_item(), tris, pts, cols, uvs, PackedInt32Array(), PackedFloat32Array(), tex.get_rid())
 
 # A place on the map: a round crest medallion with the place's name on a dark plate under it and the champion's
 # progress there ("2/3"). Gold rim when chosen, a lock when nothing there can be played yet.
@@ -139,7 +177,8 @@ class Pin extends Button:
 		sb.bg_color = Color(0.02, 0.03, 0.09, 0.86)
 		sb.border_color = UITheme.GOLD if hot else Color(0.89, 0.72, 0.35, 0.45)
 		sb.set_border_width_all(1)
-		sb.set_corner_radius_all(4)
+		sb.set_corner_radius_all(5)
+		sb.corner_detail = 1   # (cut corners, as every plate has)
 		draw_style_box(sb, plate)
 		for i in rows.size():
 			var lw = font.get_string_size(rows[i], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x

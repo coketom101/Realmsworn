@@ -162,6 +162,7 @@ class Look:
 		box.border_color = Color(col, 0.85 * strength)
 		box.set_border_width_all(2)
 		box.set_corner_radius_all(10)
+		box.corner_detail = 1
 		box.shadow_color = Color(col, 0.45 * strength)
 		box.shadow_size = 9
 		box.anti_aliasing = true
@@ -247,12 +248,14 @@ class FloorAura extends Control:
 		var box = StyleBoxFlat.new()
 		box.bg_color = Color(0.0, 0.01, 0.03, 0.30)
 		box.set_corner_radius_all(10)
+		box.corner_detail = 1
 		box.anti_aliasing = true
 		draw_style_box(box, r)
 		draw_texture_rect(soft(), r.grow(-r.size.x * 0.08), false, Color(col.lerp(look_col, 0.5), 0.14 * strength))
 		var lip = StyleBoxFlat.new()
 		lip.draw_center = false
 		lip.set_corner_radius_all(10)
+		lip.corner_detail = 1
 		lip.anti_aliasing = true
 		lip.border_width_top = 2
 		lip.border_width_left = 2
@@ -261,6 +264,7 @@ class FloorAura extends Control:
 		var lit = StyleBoxFlat.new()
 		lit.draw_center = false
 		lit.set_corner_radius_all(10)
+		lit.corner_detail = 1
 		lit.anti_aliasing = true
 		lit.border_width_bottom = 1
 		lit.border_width_right = 1
@@ -269,6 +273,7 @@ class FloorAura extends Control:
 		var rim = StyleBoxFlat.new()
 		rim.draw_center = false
 		rim.set_corner_radius_all(10)
+		rim.corner_detail = 1
 		rim.anti_aliasing = true
 		rim.set_border_width_all(1)
 		rim.border_color = Color(col, 0.42 * strength)

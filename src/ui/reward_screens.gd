@@ -137,7 +137,7 @@ func show_reward():
 	# the line that says why a choice suits your deck stands under cards, powers and relics (src/ui/reward_helper.gd)
 	var why_h = why_gap() + host.helper().height(1 if side_phone or _reward_grid(offer) == 1 else 2) if host.helper().on() and offer["kind"] in ["card", "loot", "power", "relic"] else 0.0
 	if why_h > 0.0 and side_phone:
-		room.y += SIDEWAYS_WHY_ROOM
+		room.y += SIDEWAYS_WHY_ROOM - (12.0 if Host.RewardFeel.uses_medallion(offer["kind"]) else 0.0)   # (powers and relics have no stat gems reaching under them)
 	var base = Host.RewardFeel.MEDALLION if Host.RewardFeel.uses_medallion(offer["kind"]) else Host.REWARD_CARD
 	if _reward_grid(offer) > 0:   # upright: two (or one) a row, each with its share of the width and height
 		var per_row = _reward_grid(offer)
@@ -276,6 +276,11 @@ const ITEM_PLATE_UNDER_H = 136.0   # what a plate under its card takes of the pa
 const UPRIGHT_ITEM_LINE = 24.0   # an upright reward card's item line, beyond what the page's rest already counts
 const WIDE_MEDALLION_W = 560.0              # an upright power/relic row at its widest
 const WIDE_MEDALLION_H = Vector2(150, 210)   # and its height: at least, at most
+const WIDE_BESIDE_MIN = 330.0   # a sideways phone's power or relic, disc and words beside each other: at the least and most
+const WIDE_BESIDE_MOST = 430.0
+func side_by_side(n: int, gap: float) -> bool:
+	return Host.UITheme.phone_pages and not Host.UITheme.upright and (reward_room().x - gap * (n - 1)) / n >= WIDE_BESIDE_MIN
+
 const ITEM_PAIR_MIN = 380.0   # a sideways phone's item reward: card, gap and words beside it, at the least
 
 const SIDEWAYS_PHONE_REST = 252.0   # title bar 84, the title and prompt 66, footer 76, gaps
@@ -339,7 +344,11 @@ func _build_reward_row(parent, offer, scale, wrap):
 		var wide = _reward_grid(offer) == 1
 		var says = offer["options"].map(func(o): return host.helper().reason(offer["kind"], o))
 		var helped = says.any(func(r): return not r.is_empty())
-		if wide:   # upright: a row as wide as the page, a share of the height
+		if side_by_side(n_opts, gap):   # a sideways phone: the same plates beside each other (upright words were 9 px letters there)
+			var room = reward_room()
+			wide = true
+			box = Vector2(min((room.x - gap * (n_opts - 1)) / n_opts, WIDE_BESIDE_MOST), clamp(room.y - why_gap() - host.helper().height(2), WIDE_MEDALLION_H.x, WIDE_MEDALLION_H.y) * min(scale, 1.0)).round()
+		elif wide:   # upright: a row as wide as the page, a share of the height
 			var room = reward_room()
 			var n = offer["options"].size()
 			var why_h = why_gap() + host.helper().height(1) if helped else 0.0

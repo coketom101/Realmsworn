@@ -1126,7 +1126,7 @@
           "target": "RelicSlots"
         },
         {
-          "text": "Stars, Marks, looks and the starting deck are on the champion's own page: tap Champion page under the list. Its Back brings you here again.",
+          "text": "Stars, Marks, looks and the starting deck are on the champion's own page: tap Champion page. Its Back brings you here again.",
           "tab": "relics",
           "target": "SetupChampionPage"
         },

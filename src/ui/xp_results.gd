@@ -13,9 +13,14 @@ const StoryPage = preload("res://src/ui/story_page.gd")
 const StatIcon = preload("res://src/ui/stat_icon.gd")
 const RelicForge = preload("res://src/progression/relic_forge.gd")
 const ForgeArt = preload("res://src/ui/forge_art.gd")
+const ArtTile = preload("res://src/ui/art_tile.gd")
 const Faces = preload("res://src/ui/drama/faces.gd")
 const PairRun = preload("res://src/adventure/pair_run.gd")
 const PairSynergy = preload("res://src/content/pair_synergy.gd")
+const Stage = preload("res://src/ui/champion_stage.gd")
+const GoldWord = preload("res://src/ui/gold_word.gd")
+const ResultScreen = preload("res://src/ui/result_screen.gd")
+const RegionIcon = preload("res://src/ui/region_icon.gd")
 
 # True when a finished run ends on this page: it paid champion XP or fought a battle worth telling.
 static func wanted(run) -> bool:
@@ -53,6 +58,7 @@ static func show(ui):
 	var run = ui.run
 	var db = ui.db
 	var champ = str(run.state.get("champion_id", ""))
+	var champs = PairRun.champions(run.state) if PairRun.on(run.state) else [champ]
 	var won = str(run.state.get("status", "")) == "won"
 	var result = run.state.get("result", {})
 	ui._clear_screen()
@@ -62,14 +68,6 @@ static func show(ui):
 	page.name = "XpResults"
 	page.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	ui.screen_root.add_child(page)
-	var shade = Shade.new()
-	shade.won = won
-	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	shade.offset_left = -ui.edge_margins[0]   # to the window's own edges
-	shade.offset_top = -ui.edge_margins[1]
-	shade.offset_right = ui.edge_margins[2]
-	shade.offset_bottom = ui.edge_margins[3]
-	page.add_child(shade)
 	var foot_h = 78 if not phone else (66 if not upright else 132)
 	var side = VBoxContainer.new()   # the verdict, the experience and the rewards
 	side.name = "XpColumn"
@@ -89,6 +87,32 @@ static func show(ui):
 	inside.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	inside.add_theme_constant_override("margin_right", 0 if not phone else 8)
 	scroll.add_child(inside)
+	if not upright:
+		_picture(ui, page, champs, won)
+	else:   # the painting at the top of the page: it goes up with the words
+		var top = Control.new()
+		top.name = "XpPortrait"
+		top.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		page.add_child(top)
+		top.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+		top.offset_left = -ui.edge_margins[0]
+		top.offset_right = ui.edge_margins[2]
+		for i in range(champs.size() - 1, -1, -1):   # (two share the width and melt into each other, the first in front)
+			var face = Stage.Figure.new()
+			face.upright = true
+			face.paired = champs.size() > 1
+			face.art_file = _art(db, champs[i])
+			face.self_modulate = Color.WHITE if won else ResultScreen.LOSS_TONE
+			top.add_child(face)
+			face.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			if champs.size() > 1:
+				face.anchor_left = 0.0 if i == 0 else 0.42
+				face.anchor_right = 0.58 if i == 0 else 1.0
+		var hang = func(v):
+			top.offset_top = -ui.edge_margins[1] - v
+			top.offset_bottom = face_room(ui.size.y, true) + 170 - v
+		hang.call(0.0)
+		scroll.get_v_scroll_bar().value_changed.connect(hang)
 	var body = scroll
 	if upright:
 		var all = VBoxContainer.new()
@@ -97,10 +121,11 @@ static func show(ui):
 		inside.add_child(all)
 		all.add_child(side)
 		all.add_child(tale)
+		side.add_theme_constant_override("separation", 10)
 	else:
 		body = HBoxContainer.new()
 		body.add_theme_constant_override("separation", 22 if not phone else 16)
-		side.custom_minimum_size.x = SIDE_W if not phone else SIDE_W_PHONE
+		side.custom_minimum_size.x = SIDE_W
 		body.add_child(side)
 		body.add_child(scroll)
 		inside.add_child(tale)
@@ -112,32 +137,37 @@ static func show(ui):
 	body.offset_bottom = -foot_h - 10
 	page.add_child(body)
 	var animate = page.is_inside_tree() and ui.effects_level() != "off"
-	_verdict(ui, side, won)
-	if PairRun.on(run.state):
-		_pair(ui, side, result, animate)
+	_verdict(ui, side, champs, won)
+	var paid = side
+	if not upright and (phone or champs.size() > 1):   # a low page, or two champions: what the run paid goes up and down under the verdict
+		var up_down = ScrollContainer.new()
+		up_down.name = "XpRewards"
+		up_down.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		up_down.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		side.add_child(up_down)
+		paid = VBoxContainer.new()
+		paid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		paid.add_theme_constant_override("separation", 5)
+		up_down.add_child(paid)
+	if champs.size() > 1:
+		_pair(ui, paid, result, animate)
 	else:
-		_experience(ui, side, champ, result, animate)
+		_experience(ui, paid, champ, result, animate)
 	var lines = reward_lines(ui, run, won)
 	var tiles = currency_tiles(result.get("currencies", {}))
-	var tight = PairRun.on(run.state) and phone and not upright   # two champions fill a sideways phone's column: the tiles scroll
 	if not tiles.is_empty():   # what the run paid as tiles, not a line of words
-		if not tight:
-			_tile_row(ui, side, tiles, true, not upright or tiles.size() > 5)   # more than five in one upright row would break their names
+		_tile_row(ui, paid, tiles, true, not upright or tiles.size() > 5)   # more than five in one upright row would break their names
 		lines = lines.filter(func(l): return l[0] != "REWARDS")
-	if (not lines.is_empty() or tight) and not upright:
+	if not lines.is_empty() and paid != side:
+		_reward_rows(ui, paid, lines)
+	elif not lines.is_empty() and not upright:
 		var rewards = ScrollContainer.new()
 		rewards.name = "XpRewards"
 		rewards.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 		rewards.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		rewards.custom_minimum_size.y = 60
 		side.add_child(rewards)
-		var under = VBoxContainer.new()
-		under.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		under.add_theme_constant_override("separation", 8)
-		rewards.add_child(under)
-		if tight and not tiles.is_empty():
-			_tile_row(ui, under, tiles, true, true)
-		_reward_rows(ui, under, lines)
+		_reward_rows(ui, rewards, lines)
 	StoryPage.build(ui, tale, {"story": RunStory.moments(run.state, db), "battles": RunStory.battles(run.state), "deck": RunStory.final_deck(run.state, db)}, animate)
 	if not lines.is_empty() and upright:   # under the scenes and the road, before the deck's many cards
 		var box = VBoxContainer.new()
@@ -152,49 +182,83 @@ static func show(ui):
 	return page
 
 const SIDE_W = 372.0
-const SIDE_W_PHONE = 372.0
 
-# The champion's portrait, VICTORY or DEFEAT, the name the run earned and the adventure.
-static func _verdict(ui, side, won):
+# How high the champion's face stands over the words, by the page's height (an upright phone: the painting's own room).
+# (Two champions have a card each under the verdict, which needs some of it.)
+static func face_room(h: float, upright := false, two := false) -> float:
+	return 250.0 if upright else clampf((h - 460.0) * (0.6 if not two else 0.35), 84.0 if not two else 56.0, 210.0)
+
+# The champion's painting behind the page, their face over the words' column (a run of two shows both).
+static func _picture(ui, page, champs, won):
+	var db = ui.db
+	var champ = champs[0]
+	var stage = Stage.new()
+	stage.name = "XpStage"
+	stage.colour = RegionIcon.colour(str(db.champions.get(champ, {}).get("region", ""))) if won else ResultScreen.LOSS_LIGHT
+	stage.tone = Color.WHITE if won else ResultScreen.LOSS_TONE
+	stage.moves = page.is_inside_tree() and ui.effects_level() != "off" and not UITheme.reduced_motion
+	stage.whole = true
+	stage.under = ui.backdrop
+	stage.no_veil()
+	page.add_child(stage)
+	var m = ui.edge_margins
+	stage.stand = [0.0, max(0.0, ui.size.x - m[0] - (SIDE_W + 40.0))]
+	stage.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	stage.offset_left = -m[0]   # to the window's own edges
+	stage.offset_top = -m[1]
+	stage.offset_right = m[2]
+	stage.offset_bottom = m[3]
+	if champs.size() > 1:
+		stage.show_mate(_art(db, champs[1]))
+	stage.show_picture(_art(db, champ))
+	var shade = Shade.new()
+	shade.words_w = m[0] + SIDE_W + 40.0
+	shade.words_y = m[1] + face_room(ui.size.y, false, champs.size() > 1)
+	stage.add_child(shade)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+static func _art(db, champ) -> String:
+	return db.art_file(db.champions[champ]["card"]) if db.champions.has(champ) else ""
+
+# VICTORY or DEFEAT in metal under the champion's face, the name the run earned and the adventure.
+static func _verdict(ui, side, champs, won):
 	var run = ui.run
 	var db = ui.db
 	var phone = UITheme.phone_pages
-	var champ = str(run.state.get("champion_id", ""))
-	var pair = PairRun.on(run.state)   # (two champions have their portraits on their own cards below)
-	var row = HBoxContainer.new()
-	row.add_theme_constant_override("separation", 14)
-	side.add_child(row)
-	if not pair:
-		row.add_child(_portrait(db, champ, won, 104.0 if not phone else 92.0, "XpPortrait"))
+	var upright = phone and UITheme.upright
+	var room = Control.new()   # the faces' room
+	room.name = "XpFace"
+	room.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	room.custom_minimum_size.y = face_room(ui.size.y, upright, champs.size() > 1)
+	side.add_child(room)
 	var col = VBoxContainer.new()
-	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	col.alignment = BoxContainer.ALIGNMENT_CENTER
 	col.add_theme_constant_override("separation", 0)
-	row.add_child(col)
-	var verdict = ui._add_label(col, "VICTORY" if won else "DEFEAT", 38)
+	side.add_child(col)
+	var verdict = GoldWord.new()
 	verdict.name = "XpVerdict"
-	UITheme.heading(verdict, 38 if not phone else 31, Color("#f6e2b0") if won else Color("#e88a80"), 3, 800)
-	var earned = ui._add_label(col, "%s %s" % [RunStory.who(run.state, db), RunStory.epithet(run.state, db)], 17)
+	var tones = ResultScreen.WIN_WORDS if won else ResultScreen.LOSS_WORDS
+	verdict.setup("VICTORY" if won else "DEFEAT", SIDE_W if not upright else 540.0, 64 if not phone else (76 if upright else 56), tones[0], tones[1], upright)
+	col.add_child(verdict)
+	var earned = ui._add_label(col, "%s %s" % [RunStory.who(run.state, db), RunStory.epithet(run.state, db)], 18)
 	earned.name = "StoryEpithet"
-	UITheme.heading(earned, 17 if not phone else 16, Color.WHITE, 1, 600)
-	earned.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	UITheme.heading(earned, 18 if not phone else 16, Color.WHITE, 1, 600)
 	earned.tooltip_text = "The name this run earned you"
 	var adv = ui._add_label(col, str(run.adventure().get("name", "")).to_upper(), 12)
-	UITheme.heading(adv, 12, UITheme.DIM, 2, 600)
-	adv.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	if pair:
-		adv.visible = not phone or UITheme.upright   # a sideways phone has room for the two and nothing more
-		for l in [verdict, earned, adv]:
+	UITheme.heading(adv, 12, UITheme.GOLD_BRIGHT, 2, 600)
+	for l in [earned, adv]:
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		if upright:
 			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
+# A champion's face in a frame of its own: glad of the win, or still smarting.
 static func _portrait(db, champ, won, side, name) -> Control:
-	var portrait = Portrait.new()
-	portrait.name = name
 	var card = str(db.champions[champ]["card"]) if db.champions.has(champ) else ""
-	portrait.art_file = Faces.files(card).get("happy" if won else "hurt", "")   # glad of the win, or still smarting
-	portrait.close_up = portrait.art_file != ""
-	if portrait.art_file == "" and card != "":
-		portrait.art_file = db.art_file(card)
+	var painted = str(Faces.files(card).get("happy" if won else "hurt", ""))
+	var portrait = ArtTile.new()
+	portrait.name = name
+	portrait.face = painted == ""
+	portrait.setup("", [], painted if painted != "" else (db.art_file(card) if card != "" else ""))
+	portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	portrait.custom_minimum_size = Vector2(side, side)
 	portrait.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	return portrait
@@ -213,7 +277,8 @@ static func _pair(ui, side, result, animate):
 	var got = [result, result.get("partner", {})]
 	var share = ui._add_label(side, "%s XP, half each" % UITheme.amount(int(result.get("shared_xp", 0))), 14)
 	share.name = "XpShared"
-	share.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	if UITheme.upright and UITheme.phone_pages:
+		share.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	UITheme.heading(share, 14, UITheme.GOLD_BRIGHT, 1, 700)
 	share.tooltip_text = "\n".join(PackedStringArray(parts(run, run.adventure()).map(func(p): return "%s +%d XP" % [p[0], int(p[1])])))
 	share.mouse_filter = Control.MOUSE_FILTER_PASS
@@ -354,36 +419,31 @@ static func _level_bar(ui, box, champ, got, animate, name_line, height, wait := 
 static func _reward_rows(ui, parent, lines: Array):
 	var list = VBoxContainer.new()
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	list.add_theme_constant_override("separation", 7)
+	list.add_theme_constant_override("separation", 6)
 	parent.add_child(list)
 	for l in lines:
-		var row = VBoxContainer.new()
-		row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		row.add_theme_constant_override("separation", 0)
-		var holder = row
-		if moment(str(l[0])):   # an unlock is a moment: the row sits on a gold plate (UI pass 56)
-			holder = PanelContainer.new()
-			holder.name = "XpMoment"
-			var mb = StyleBoxFlat.new()
-			mb.bg_color = Color(0.16, 0.12, 0.04, 0.7)
-			mb.border_color = Color(UITheme.GOLD, 0.7)
-			mb.set_border_width_all(1)
-			mb.set_corner_radius_all(6)
-			mb.set_content_margin_all(5)
-			holder.add_theme_stylebox_override("panel", mb)
-			holder.add_child(row)
-		list.add_child(holder)
-		var tagbox = HBoxContainer.new()
-		tagbox.add_theme_constant_override("separation", 6)
-		row.add_child(tagbox)
+		var plate = PanelContainer.new()
+		plate.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var gold = moment(str(l[0]))   # an unlock is a moment: gold (UI pass 56)
+		var box = UITheme.plate(Color(0.24, 0.18, 0.07, 0.92), Color(0.12, 0.085, 0.035, 0.92), Color(UITheme.GOLD, 0.5), UITheme.GOLD_BRIGHT, 6) if gold \
+			else UITheme.plate(Color(0.10, 0.125, 0.25, 0.80), Color(0.055, 0.07, 0.155, 0.80), Color(l[2], 0.12), Color(l[2], 0.45), 6)
+		plate.add_theme_stylebox_override("panel", box.margins(9, 5))
+		if gold:
+			plate.name = "XpMoment"
+		list.add_child(plate)
+		var row = HBoxContainer.new()
+		row.add_theme_constant_override("separation", 10)
+		plate.add_child(row)
 		var kind = tag_icon(str(l[0]))
-		if kind != "":
-			tagbox.add_child(StatIcon.make(kind, 13, l[2]))
-		var tag = ui._add_label(tagbox, l[0], 11)
+		row.add_child(StatIcon.make(kind if kind != "" else "spark", 22, l[2]))
+		var words = VBoxContainer.new()
+		words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		words.add_theme_constant_override("separation", 0)
+		row.add_child(words)
+		var tag = ui._add_label(words, l[0], 11)
 		UITheme.heading(tag, 11, l[2], 1, 800)
-		var text = ui._add_label(row, l[1], 13, UITheme.GOLD_BRIGHT if moment(str(l[0])) else UITheme.TEXT)
+		var text = ui._add_label(words, l[1], 13, UITheme.GOLD_BRIGHT if gold else UITheme.TEXT)
 		text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
 # The ways on, along the foot.
 static func _ways_on(ui, page, foot_h):
@@ -486,7 +546,7 @@ static func mastery_bar(prog, champ, gained) -> Dictionary:
 	return {"rank": rank, "into": int(mp[0]), "per": per, "before": max(0, now_m - past), "now": now_m, "totals": totals}
 
 # The currencies a run paid as tiles: [[icon kind, amount, name]] in a fixed order, the rest after.
-const FLOW_TILE_W = 118.0   # a sideways phone's tiles, three a row in the left column
+const FLOW_TILE_W = 114.0   # a sideways phone's tiles, three a row in the left column
 const TILE_KINDS = {"fragments": ["shard", "Fragments"], "wild_fragments": ["shard", "Wild fragments"],
 	"star_crystals": ["star", "Star crystals"], "nova_crystals": ["spark", "Nova crystals"], "gemstones": ["gem", "Gemstones"],
 	"stardust": ["star", "Stardust"], "pet_treats": ["heart", "Pet treats"], "free_level": ["level", "Free levels"]}
@@ -523,13 +583,9 @@ static func _tile_row(ui, parent, tiles, small := false, flow := false):
 		p.size_flags_horizontal = Control.SIZE_EXPAND_FILL if not flow else Control.SIZE_FILL
 		if flow:
 			p.custom_minimum_size.x = FLOW_TILE_W
-		var sb = StyleBoxFlat.new()
-		sb.bg_color = Color(0.03, 0.03, 0.06, 0.72)
-		sb.border_color = Color(StatIcon.COLOURS.get(t[0], UITheme.GOLD), 0.6)
-		sb.set_border_width_all(1)
-		sb.set_corner_radius_all(10)
-		sb.set_content_margin_all(8 if not small else 4)
-		p.add_theme_stylebox_override("panel", sb)
+		var tone = StatIcon.COLOURS.get(t[0], UITheme.GOLD)
+		var sb = UITheme.plate(tone.darkened(0.72), Color(0.035, 0.045, 0.11), Color(tone, 0.35), Color(tone, 0.9), 8 if not small else 6)
+		p.add_theme_stylebox_override("panel", sb.margins(8 if not small else 4, 8 if not small else 4))
 		p.tooltip_text = "%s %s" % [UITheme.amount(t[1]), t[2].to_lower()]
 		row.add_child(p)
 		var col = VBoxContainer.new()
@@ -561,7 +617,9 @@ const TAG_ICONS = [["WEEKLY CACHE", "spark"], ["LEVEL", "level"], ["MASTERY", "s
 	["LEGEND", "star"], ["UNLOCKED", "lock"], ["NEXT", "level"], ["JOURNEY", "card"], ["WORLD", "gem"],
 	["POWER", "power"], ["TREASURE", "item"], ["FIRST", "coin"], ["ASCENT", "level"], ["CURSES", "skill"],
 	["DUO", "unit"], ["SECRET", "star"], ["MODE", "card"], ["ALMOST", "card"], ["GILDED", "star"],
-	["BOUNTY", "star"], ["THE HUNT", "sword"], ["CLUES", "card"], ["HAUL", "sack"], ["CAUGHT", "bell"]]
+	["BOUNTY", "star"], ["BOSS PRIZE", "star"], ["DARK", "moon"], ["THE DARK", "moon"], ["DAWN", "sun"], ["THE HEART", "sun"],
+	["ECHO", "unit"], ["GRUDGE", "sword"], ["RIVAL", "sword"], ["QUICK", "reroll"], ["STONE", "stone"], ["SURPRISE", "spark"],
+	["TEAM MOVES", "unit"], ["NEW ON", "card"], ["THE HUNT", "sword"], ["CLUES", "card"], ["HAUL", "sack"], ["CAUGHT", "bell"]]
 static func tag_icon(tag: String) -> String:
 	for t in TAG_ICONS:
 		if tag.get_slice(", ", tag.get_slice_count(", ") - 1).begins_with(t[0]):   # ("GRASK, LEVEL 8")
@@ -606,41 +664,22 @@ static func reward_lines(ui, run, won) -> Array:
 			break
 	return out
 
-# A dark veil over the painting, thinner at the top, warm after a win and cold after a loss.
+# The dark under the words' column: clear over the champion's face, solid from the verdict down; the story's side is dim.
 class Shade extends Control:
-	var won = true
-	func _ready():
+	const D = Color(0.012, 0.018, 0.06)
+	var words_w = 420.0
+	var words_y = 120.0
+	func _init():
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
+	func _band(r: Rect2, tl, tr, br, bl):
+		draw_polygon(PackedVector2Array([r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)]),
+			PackedColorArray([Color(D, tl), Color(D, tr), Color(D, br), Color(D, bl)]))
 	func _draw():
-		var c = Color(0.055, 0.04, 0.03) if won else Color(0.05, 0.03, 0.045)
-		draw_polygon(PackedVector2Array([Vector2.ZERO, Vector2(size.x, 0), size, Vector2(0, size.y)]),
-			PackedColorArray([Color(c, 0.62), Color(c, 0.62), Color(c, 0.93), Color(c, 0.93)]))
-
-# The champion's picture in a round gold-rimmed frame.
-class Portrait extends Control:
-	const CardWidget = preload("res://src/ui/card_widget.gd")
-	var art_file = ""
-	var close_up = false   # a painted face (faces.gd), not a whole card
-	func _ready():
-		mouse_filter = Control.MOUSE_FILTER_IGNORE
-	func _draw():
-		var c = size / 2
-		var r = min(size.x, size.y) / 2 - 4
-		draw_circle(c, r + 4, Color("#2a1d0d"))
-		draw_circle(c, r, Color("#14100c"))
-		var tex = CardWidget.texture_for(self, art_file, int(r * 2))
-		if tex != null:
-			var ts = tex.get_size()
-			var side = min(ts.x, ts.y * 0.8)
-			var src = Rect2(Vector2((ts.x - side) / 2, (ts.y - side) / 2 if close_up else ts.y * 0.08), Vector2(side, side))
-			var pts = PackedVector2Array()
-			var uvs = PackedVector2Array()
-			for i in range(48):
-				var a = TAU * i / 48.0
-				var p = c + Vector2(cos(a), sin(a)) * r
-				pts.append(p)
-				var k = (p - (c - Vector2(r, r))) / (2 * r)
-				uvs.append((src.position + k * src.size) / ts)
-			draw_colored_polygon(pts, Color.WHITE, uvs, tex)
-		draw_arc(c, r, 0, TAU, 64, Color("#c99a4e"), 3.0, true)
-		draw_arc(c, r + 3, 0, TAU, 64, Color(1.0, 0.9, 0.7, 0.35), 1.0, true)
+		var ys = [0.0, words_y - 40, words_y + 90, size.y]
+		var words = [0.0, 0.0, 0.82, 0.94]
+		var tale = [0.62, 0.62, 0.66, 0.74]
+		for i in range(3):
+			var h = ys[i + 1] - ys[i]
+			_band(Rect2(0, ys[i], words_w - 90, h), words[i], words[i], words[i + 1], words[i + 1])
+			_band(Rect2(words_w - 90, ys[i], 90, h), words[i], tale[i], tale[i + 1], words[i + 1])
+			_band(Rect2(words_w, ys[i], size.x - words_w, h), tale[i], tale[i], tale[i + 1], tale[i + 1])

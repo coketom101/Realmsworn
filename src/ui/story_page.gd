@@ -250,7 +250,7 @@ class Scene extends Button:
 		var right = min(corners[1].x, corners[2].x) - 12
 		words.position = Vector2(left, 28)
 		words.size = Vector2(right - left, h - 38)
-		tag.position = Vector2(corners[0].x + 34, 7)
+		tag.position = Vector2(corners[0].x + 34, (27 - tag.get_combined_minimum_size().y) / 2.0)
 		if sign != null:
 			sign.position = Vector2((x1 - x0) / 2 - 36, h * 0.3 - 28)
 			sign.size = Vector2(72, 72)
@@ -285,14 +285,19 @@ class Scene extends Button:
 				uvs.append((from + v / Vector2(size.x, h) * cut) / ts)
 			draw_colored_polygon(corners, Color.WHITE, uvs, tex)
 		var dark = Color(0.02, 0.02, 0.05)
-		_band(0, 34, Color(dark, 0.72), Color(dark, 0.0))
+		if tag != null:   # its tag on a dark plate, cut like the frame
+			var foot = _at(27.0)[0]
+			var to = tag.position.x + tag.get_combined_minimum_size().x + 12
+			var plate = PackedVector2Array([corners[0], Vector2(min(to + 9, corners[1].x), 0), Vector2(min(to, corners[1].x), 27), Vector2(foot, 27)])
+			draw_colored_polygon(plate, Color(dark, 0.86))
+			draw_line(plate[3], plate[2], Color(tint, 0.8), 1.5)
 		var top = clamp(h - 10 - words.get_combined_minimum_size().y, 36.0, h * 0.8)   # the dark foot is as tall as the words
 		_band(max(20.0, top - 46), top + 8, Color(dark, 0.0), Color(dark, 0.72))
 		_band(top + 8, h, Color(dark, 0.72), Color(dark, 0.94))
 		if flash > 0.0:
 			draw_colored_polygon(corners, Color(1.0, 0.92, 0.75, flash * 0.5))
 		# the scene's number, as it stands on the road below
-		var c = Vector2(corners[0].x + 19, 17)
+		var c = Vector2(corners[0].x + 18, 14)
 		draw_circle(c, 11, Color(dark, 0.9))
 		draw_arc(c, 11, 0, TAU, 28, tint, 1.5, true)
 		var f = UITheme.ui_font(600, 0)

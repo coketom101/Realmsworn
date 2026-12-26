@@ -695,6 +695,7 @@ class StatPlate extends Control:
 		sb.border_color = Color(accent, 0.95)
 		sb.set_border_width_all(2)
 		sb.set_corner_radius_all(7)
+		sb.corner_detail = 1
 		sb.shadow_color = Color(accent, 0.4)
 		sb.shadow_size = 10
 		draw_style_box(sb, r)
@@ -703,6 +704,7 @@ class StatPlate extends Control:
 		inner.border_color = Color(UITheme.GOLD, 0.45)
 		inner.set_border_width_all(1)
 		inner.set_corner_radius_all(5)
+		inner.corner_detail = 1
 		draw_style_box(inner, r.grow(-4))
 		if shine > 0.0 and shine < 1.0:
 			var sx = lerp(-20.0, size.x + 20.0, shine)

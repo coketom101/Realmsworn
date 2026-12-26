@@ -540,15 +540,15 @@ static func tab(b, active):
 	b.add_theme_font_size_override("font_size", fs(16))
 	return b
 
-# Rounded filter chip ("pill").
+# A small choice (filters, tabs, the battle's notes): a slim plate, gold while it is on.
 static func chip(b, active):
-	var s = box(Color(GOLD, 0.92) if active else Color(1, 1, 1, 0.07), Color(0, 0, 0, 0), 0, 20 if touch else 13)
-	s.content_margin_left = 10
-	s.content_margin_right = 10
-	s.content_margin_top = 2
-	s.content_margin_bottom = 2
+	var s = plate(Color("#f3d184"), Color("#cf9c42"), Color("#f9e0a0"), Color("#fff3d0"), 9 if touch else 7) if active \
+		else plate(Color(0.17, 0.20, 0.38, 0.78), Color(0.09, 0.11, 0.24, 0.78), Color(1, 1, 1, 0.07), Color(0.86, 0.80, 0.62, 0.42), 9 if touch else 7)
+	s.margins(10, 2)
 	var h = s.duplicate()
-	h.bg_color = GOLD_BRIGHT if active else Color(1, 1, 1, 0.16)
+	h.top = GOLD_BRIGHT if active else Color("#3b4890")
+	h.foot = Color("#d79f3c") if active else Color("#202a5c")
+	h.corner = GOLD_BRIGHT
 	b.add_theme_stylebox_override("normal", s)
 	b.add_theme_stylebox_override("pressed", s)
 	b.add_theme_stylebox_override("hover", h)
@@ -562,7 +562,7 @@ static func chip(b, active):
 	b.set_meta("chip", true)   # TouchInput.fit_tap: the phone layout gives chips a little less than a button
 	return b
 
-# The Back button at the top left of every page: a chevron and the word in a quiet pill.
+# The Back button at the top left of every page: a chevron and the word on a quiet plate.
 static func back(b):
 	b.text = "BACK"
 	b.icon = side_chevron(DIM)
@@ -573,13 +573,13 @@ static func back(b):
 	b.add_theme_font_size_override("font_size", fs(14))
 	b.add_theme_color_override("font_color", TEXT)
 	b.add_theme_constant_override("h_separation", 8)
-	var round = 24 if touch else 17
-	var n = box(Color(1, 1, 1, 0.07), Color(0, 0, 0, 0), 0, round)
+	var n = button_plate("normal")
 	n.content_margin_left = 14
 	n.content_margin_right = 16
 	b.add_theme_stylebox_override("normal", n)
-	var h = n.duplicate()
-	h.bg_color = Color(1, 1, 1, 0.16)
+	var h = button_plate("hover")
+	h.content_margin_left = 14
+	h.content_margin_right = 16
 	b.add_theme_stylebox_override("hover", h)
 	b.add_theme_stylebox_override("pressed", h)
 	b.custom_minimum_size = Vector2(110, 48) if touch else Vector2(88, 34)

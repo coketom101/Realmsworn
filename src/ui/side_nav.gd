@@ -25,6 +25,7 @@ static func build(ui, parent, entries, active, active_kid = "") -> Dictionary:
 	var sb = StyleBoxFlat.new()
 	sb.bg_color = UITheme.SURFACE
 	sb.set_corner_radius_all(12)
+	sb.corner_detail = 1
 	sb.content_margin_left = 6
 	sb.content_margin_right = 8
 	sb.content_margin_top = 8
@@ -166,6 +167,7 @@ static func _strip(ui, parent, entries, active, active_kid) -> Dictionary:
 	var sb = StyleBoxFlat.new()
 	sb.bg_color = UITheme.SURFACE
 	sb.set_corner_radius_all(12)
+	sb.corner_detail = 1
 	sb.content_margin_left = 4
 	sb.content_margin_right = 4
 	sb.content_margin_top = 4
@@ -295,6 +297,7 @@ static func row(ui, parent, text, on, callback, kid = false) -> Button:
 	st.border_color = UITheme.GOLD if on else Color(0, 0, 0, 0)
 	st.border_width_left = 3
 	st.set_corner_radius_all(8)
+	st.corner_detail = 1
 	st.content_margin_left = 26 if kid else 12
 	st.content_margin_right = 6
 	st.content_margin_top = 2

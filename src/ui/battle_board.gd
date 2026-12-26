@@ -382,6 +382,7 @@ func _show_drop_zone(uid):
 	box.border_color = Color(Main.UITheme.GOLD_BRIGHT, 0.75)
 	box.set_border_width_all(2)
 	box.set_corner_radius_all(10)
+	box.corner_detail = 1
 	zone.add_theme_stylebox_override("panel", box)
 	var label = Label.new()
 	label.name = "Words"
@@ -459,6 +460,7 @@ func add_glow(w, colour):
 	box.border_color = Color(colour, 0.95)
 	box.set_border_width_all(3)
 	box.set_corner_radius_all(8)
+	box.corner_detail = 1
 	glow.add_theme_stylebox_override("panel", box)
 	w.add_child(glow)
 
@@ -771,6 +773,7 @@ func _open_slot(size, text):
 	box.border_color = Color(Main.UITheme.GOLD, 0.22)
 	box.set_border_width_all(1)
 	box.set_corner_radius_all(10)
+	box.corner_detail = 1
 	slot.add_theme_stylebox_override("panel", box)
 	var label = Label.new()
 	label.text = text

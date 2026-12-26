@@ -6491,3 +6491,27 @@ Thomas said yes to bosses you can play, with "op powers and star sets", in a sec
 - None of the other twists join in (Portents, Ultimates of your own, Chains, plans, last stand, comeback goals, power dials): a lair always plays by the same rules, whatever the settings.
 - Balance: about 800 bot runs (docs/balance/lair_bosses_2026-12-25.md). `tools/adventure_bot.gd -- plan=lairs` plays them through the real pages.
 - Files: src/adventure/lairs.gd, lair_run.gd, src/ui/lair_ui.gd, scheme_ui.gd; designs tools/lair_designs/*.txt written by tools/lair_bosses.py. Tests tests/suites/lair_bosses.gd, tests/test_lair_bosses.py; screenshot scenarios lair_* (src/dev/lair_scenarios.gd, `@<boss>` picks one).
+
+## A better version of the design, part 4: the battle table, small buttons, libraries and modes (2026-12-26)
+- Battle table (src/ui/battle_table.gd): an arena with cut corners, a metal rim with brackets and small diamonds, card places cut like the plates, and a ring with an eight-point star carved in the floor round the crest of the land you fight in. All of it is a few saved meshes a table size (`_kept`), built once and sent as they are on every redraw; a giant's battle leaves them out.
+- Hero panels and speech bubbles have the same cut corners; "Passed" stands on the painting where the panel is high enough, so it never pushes the name; bubbles keep off the opening hand's heading and SWAP buttons.
+- Small buttons: filters, tabs in pages, chips and Back are plates (UITheme.chip, back), and the round boxes of about 40 small panels, notices and tags are cut at the corners (StyleBoxFlat.corner_detail = 1).
+- Picture tiles (src/ui/art_tile.gd: adventures, Journey legs, Surprise me): the painting itself is cut to the plate's shape, with a rim that is brightest at its corners. `crown` makes one the head of a bigger plate.
+- Game modes: the painting is the head of the tile, edge to edge, with the name and stars on it, three tiles a row on PC. A press on the painting is a press on Choose champion.
+- Phones: library cards grow until the row is full; power and relic rewards on a sideways phone are wide plates beside each other, with letters to read (they were 9 px).
+- No new art, sound or voice. Tests tests/suites/design_battle.gd.
+
+## A better version of the design, part 3: world map, Get ready, end of a run (2026-12-25)
+- World map: the painting fills its room as far as every place stays in view and melts into the dark at its edges; the places wear cut name plates; the champion on the side has their face in a frame.
+- Get ready: the champion's painting stands behind the page with name, level, bonuses and the adventure's picture on it; Champion, Adventure, Relics and Options are tabs in the title bar over one glass panel, and the champion list fills it.
+- End of a run: the champion's painting with VICTORY or DEFEAT in metal under their face (cold after a defeat), every reward on a plate with its icon, the story's tags on dark plates so they read over any picture. A sideways phone scrolls what the run paid under the verdict; upright the painting tops the page and scrolls away with it.
+- A chosen adventure tile no longer lies under a gold wash (ArtTile).
+- Two champions: both stand on the Get ready page and on the end page (upright the two melt into each other at the top), each with a card of their own under the verdict; the small pictures of a pair are cut at the face.
+- Fixed: on a sideways phone the champion's box with its new Partner button reached over the map, so Hollowfen and Neon Verge could not be tapped. Its buttons now stand under the face and it keeps to the side column (world_map_start_check, sideways, failed on main).
+- No new art, sound or voice. Tests tests/suites/design_map_setup_end.gd; real taps with adventure_start_check and world_map_start_check: 0 failures.
+
+## A better version of the design: the pages of the playable bosses (2026-12-26)
+- The boss tiles (Champions > BOSSES) are cut like the other picture tiles, with a rim in the boss's colour.
+- What becomes of a beaten hero and the three changes to the lair are plates with a painting for a head, its name on it (lair_ui._choice), like the game modes; TRAP, GUARD and POWER are tags on the painting.
+- Upright phones: the painting gets the room that was empty below the buttons, and the buttons stand nearer the thumb.
+- art_tile.gd hands out its drawing (paint, shade, metal) for other pictures cut to a plate's shape. Tests tests/suites/design_lairs.gd.

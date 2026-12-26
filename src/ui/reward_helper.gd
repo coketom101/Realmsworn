@@ -137,6 +137,7 @@ class Line extends Control:
 			sb.border_color = Color(hue, 0.5)
 			sb.set_border_width_all(1)
 			sb.set_corner_radius_all(6)
+			sb.corner_detail = 1
 			sb.anti_aliasing = true
 			draw_style_box(sb, Rect2(Vector2.ZERO, size))
 		var f = font()

@@ -799,6 +799,7 @@ static func _stake_chip(row, st, chip_name):
 	sb.border_color = Color(st[2], 0.7)
 	sb.set_border_width_all(1)
 	sb.set_corner_radius_all(10)
+	sb.corner_detail = 1
 	sb.content_margin_left = 8
 	sb.content_margin_right = 10
 	sb.content_margin_top = 2

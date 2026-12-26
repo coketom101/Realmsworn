@@ -40,7 +40,7 @@ func test_upright_power_reward_rows():
 	UITheme.upright = false
 	ui.show_run()
 	faces = ui.adventure_ui._reward_faces.filter(func(f): return is_instance_valid(f))
-	check(not faces.is_empty() and faces.all(func(f): return not f.wide), "sideways: round medallions as before")
+	check(not faces.is_empty() and faces.all(func(f): return f.wide and f.custom_minimum_size.x <= RewardScreens.WIDE_BESIDE_MOST), "sideways: the same plates beside each other")
 	ui.profile["settings"].erase("ui_layout")
 	ui.apply_settings()
 	ui.save_profile()   # (the run saved the profile with the phone layout: later tests read it)

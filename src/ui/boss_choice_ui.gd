@@ -250,6 +250,7 @@ static func _prize(run, n) -> Control:
 	sb.border_color = Color(PRIZE, 0.55)
 	sb.set_border_width_all(1)
 	sb.set_corner_radius_all(8)
+	sb.corner_detail = 1
 	sb.set_content_margin_all(8)
 	band.add_theme_stylebox_override("panel", sb)
 	var row = HBoxContainer.new()

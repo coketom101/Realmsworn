@@ -359,6 +359,7 @@ class Item extends Button:
 			var plate = StyleBoxFlat.new()
 			plate.bg_color = UITheme.GOLD.lerp(UITheme.GOLD_BRIGHT, swell)
 			plate.set_corner_radius_all(10)
+			plate.corner_detail = 1
 			draw_style_box(plate, Rect2(c - Vector2(r + 9, r + 2), Vector2(r * 2 + 18, r * 2 + 4)))
 			HomeParts.RailIcons.draw(self, key, c, r * 0.80, UITheme.INK)
 		else:

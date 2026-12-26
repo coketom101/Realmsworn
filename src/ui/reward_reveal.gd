@@ -327,6 +327,7 @@ class Glow extends Node2D:
 			var sb = StyleBoxFlat.new()
 			sb.bg_color = Color(color, 0.0)
 			sb.set_corner_radius_all(12)
+			sb.corner_detail = 1
 			sb.shadow_color = Color(color, power * (0.75 if i == 0 else 0.4))
 			sb.shadow_size = int(wide * (0.05 + 0.06 * power) * (1 if i == 0 else 2.6))
 			draw_style_box(sb, Rect2(Vector2.ZERO, box))
@@ -343,6 +344,7 @@ class Glow extends Node2D:
 		sb.border_color = c
 		sb.set_border_width_all(3)
 		sb.set_corner_radius_all(10)
+		sb.corner_detail = 1
 		draw_style_box(sb, Rect2(Vector2.ZERO, box).grow(out))
 
 # A ring of light that widens and fades, with short rays for the rarest rewards.

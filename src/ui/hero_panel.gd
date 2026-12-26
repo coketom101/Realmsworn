@@ -6,7 +6,7 @@ const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const Drama = preload("res://src/ui/drama/drama.gd")
 
-const ROUND = 14.0
+const CUT = 12.0          # how much of each corner is cut away
 const PLATE_H = 26.0       # the painting starts under the name plate, so no head hides behind it
 const WIDE_FROM = 0.3       # and in a low, wide panel this far to the right, clear of the gem
 const FACE_UP = 0.05       # a little room over the head
@@ -171,14 +171,10 @@ static func face_top(path: String, tex) -> float:
 	var ts = tex.get_size()
 	return max(0.0, CardWidget.art_focus(path, tex, FACE_ASPECT) * max(0.0, ts.y - ts.x / FACE_ASPECT) - ts.y * FACE_UP)
 
-func _outline(r: Rect2, rad: float) -> PackedVector2Array:
-	var pts = PackedVector2Array()
-	for k in range(4):
-		var c = [r.position + Vector2(rad, rad), Vector2(r.end.x - rad, r.position.y + rad), r.end - Vector2(rad, rad), Vector2(r.position.x + rad, r.end.y - rad)][k]
-		for i in range(5):
-			var a = PI + k * PI / 2.0 + i * PI / 8.0
-			pts.append(c + Vector2(cos(a), sin(a)) * rad)
-	return pts
+# The panel's shape: its corners are cut, as every plate's (plate.gd).
+func _outline(r: Rect2, cut: float) -> PackedVector2Array:
+	return PackedVector2Array([r.position + Vector2(0, cut), r.position + Vector2(cut, 0), Vector2(r.end.x - cut, r.position.y), Vector2(r.end.x, r.position.y + cut),
+		Vector2(r.end.x, r.end.y - cut), Vector2(r.end.x - cut, r.end.y), Vector2(r.position.x + cut, r.end.y), Vector2(r.position.x, r.end.y - cut)])
 
 const FOOT = 128.0   # (half of a low panel) how much of the panel melts into dark for the gem and its number
 const DEEP = 0.12     # and how much of the picture's light is left there
@@ -190,7 +186,7 @@ func _foot() -> float:
 # the dark is in the corners' colours, not a second see-through piece on top.
 func _piece(pts: PackedVector2Array, room: Rect2, col: Color, tex = null, uv_of = null, clear := 1.0):
 	var y0 = size.y - _foot()
-	var y1 = size.y - ROUND
+	var y1 = size.y - CUT
 	if tex != null:
 		col = col * flush * _light() * Color(1.0 - 0.2 * wear, 1.0 - 0.42 * wear, 1.0 - 0.42 * wear)
 	for band in [Vector2(0, y0), Vector2(y0, y1), Vector2(y1, size.y)]:
@@ -297,7 +293,7 @@ func _paint(pts: PackedVector2Array, tex, m: String, clear: float):
 		var x1 = x0 + room.size.x * (0.3 if low else 0.45)
 		var foot = Color(ground.r * DEEP, ground.g * DEEP, ground.b * DEEP, clear)
 		var mid = size.y - _foot()   # as the ground beside it darkens (_piece)
-		for q in [[room.position.y, mid, ground, ground], [mid, size.y - ROUND, ground, foot], [size.y - ROUND, size.y - 1.0, foot, foot]]:
+		for q in [[room.position.y, mid, ground, ground], [mid, size.y - CUT, ground, foot], [size.y - CUT, size.y - 1.0, foot, foot]]:
 			draw_polygon(PackedVector2Array([Vector2(x0, q[0]), Vector2(x1, q[0]), Vector2(x1, q[1]), Vector2(x0, q[1])]),
 				PackedColorArray([Color(q[2], clear), Color(q[2], 0.0), Color(q[3], 0.0), Color(q[3], clear)]))
 
@@ -305,7 +301,7 @@ func _draw():
 	var r = Rect2(Vector2.ZERO, size)
 	if r.size.x < 8 or r.size.y < 8:
 		return
-	var whole = _outline(r, ROUND)
+	var whole = _outline(r, CUT)
 	var pts = _my_part(whole)
 	var under = _picture(mood_was) if blend < 1.0 else null
 	var tex = _picture(mood)
@@ -331,7 +327,11 @@ func _draw():
 		draw_polyline(whole, Color(tint, 0.28), 8.0, true)
 		draw_polyline(whole, tint.lightened(0.35), 2.5, true)
 	else:
-		draw_polyline(whole, Color(tint.lerp(Color("#8a93b8"), 0.6), 0.55), 1.5, true)
+		var rim = tint.lerp(Color("#8a93b8"), 0.6)   # brighter along the cut corners, as the metal of every plate
+		var cols = PackedColorArray()
+		for i in range(whole.size()):
+			cols.append(Color(rim.lightened(0.25), 0.85) if i % 2 == 0 else Color(rim, 0.7))
+		draw_polyline_colors(whole, cols, 1.5, true)
 
 # The marks of the fight on the painting: red light closing in from its edges, and cracks in the glass over it that
 # grow from the corners with every blow. The same hero cracks the same way.
@@ -342,7 +342,7 @@ func _worn(room: Rect2):
 	for left in [true, false]:
 		var x0 = room.position.x + 1.0 if left else room.end.x - 1.0
 		var x1 = x0 + (w if left else -w)
-		var y1 = room.end.y - ROUND
+		var y1 = room.end.y - CUT
 		draw_polygon(PackedVector2Array([Vector2(x0, room.position.y), Vector2(x1, room.position.y), Vector2(x1, y1), Vector2(x0, y1)]), PackedColorArray([red, none, none, red]))
 	if mood != "" and size.y < LOW:
 		return   # no cracks across a small face

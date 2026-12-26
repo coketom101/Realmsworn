@@ -136,6 +136,19 @@ func refresh_results():
 	_fill_results(_right)
 	ui.render_count += 1
 
+# How wide the cards are drawn. On a phone the chosen size is the least they get: as many as fit in a row grow until
+# they fill it (upright, two cards of 200 left a third of the page empty).
+const LIST_BAR = 14.0   # the scroll bar's room
+const CARD_GAP = 14.0   # (LazyList.grid's own)
+static func filled_w(least: float, room: float) -> float:
+	var n = max(1.0, floor((room + CARD_GAP) / (least + CARD_GAP)))
+	return max(least, floor((room + CARD_GAP) / n - CARD_GAP))
+
+func shown_w() -> float:
+	if not UITheme.phone_pages or opened != "" or not ui.is_inside_tree():
+		return card_w
+	return filled_w(card_w, ui.menus.page_w() - LIST_BAR)
+
 const GROUP_NAME_MAX = 230.0
 func _fill_results(right):
 	# the bar wraps (phones: with the details panel open it was wider than the page; UI pass 21: a 1280x800 PC
@@ -187,8 +200,9 @@ func _fill_results(right):
 	if ids.is_empty():
 		ui._add_label(list, "No cards match these filters.", 15, UITheme.DIM)
 		return
-	var card_size = Vector2(card_w, round(card_w * 1.4))
-	var slot_size = card_size + Vector2(0, round(card_w * 0.62) if board_frames else 0)
+	var wide = shown_w()
+	var card_size = Vector2(wide, round(wide * 1.4))
+	var slot_size = card_size + Vector2(0, round(wide * 0.62) if board_frames else 0)
 	var limit = 1000000 if list.is_inside_tree() else MAX_SHOWN
 	for grp in lib.grouped(ids, group_by):
 		if shown_ids.size() >= limit:
@@ -239,7 +253,7 @@ func _card(slot, id, card_size):
 	if tiled:
 		# a list slot stretches every child to its own size, so the card and its tile sit in a plain holder
 		var holder = Control.new()
-		holder.custom_minimum_size = card_size + Vector2(0, round(card_w * 0.62))
+		holder.custom_minimum_size = card_size + Vector2(0, round(card_size.x * 0.62))
 		holder.mouse_filter = Control.MOUSE_FILTER_PASS
 		slot.add_child(holder)
 		slot = holder

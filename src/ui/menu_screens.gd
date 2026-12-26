@@ -172,9 +172,12 @@ func _header(title, back = true, back_to = null):
 			var pm = ui._add_label(page, ui.message, 15 if not UITheme.upright else 14, UITheme.GOLD)
 			pm.name = "PageMessage"
 			pm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	if Shell.shows_on(ui.screen) and not upright_pages() and not (UITheme.phone_pages and (ui.message != "" or ui.screen == "world_map")):   # (a phone's map bar holds its tabs)
+	if Shell.shows_on(ui.screen) and not upright_pages() and not (UITheme.phone_pages and ui.message != "") \
+			and not (ui.screen == "world_map" and (UITheme.phone_pages or ui._content_w() < MAP_BAR_WIDE)):   # (the map's bar holds its tabs)
 		resources(top)
 	return page
+
+const MAP_BAR_WIDE = 1250.0   # from this width on the world map's title bar has room for the currencies too
 
 # ---------- hub pages (PoC look, 2026-12-08) ----------
 # A hub page: the title bar with the hub's sections as tabs in it (src/ui/side_nav.gd bar(); upright phones a strip
@@ -950,9 +953,6 @@ func show_champion_first():
 	world_map().open()
 
 # ---------- game modes ----------
-const MODE_ART = {"random": "spell", "daily": "unit", "weekly": "champion", "monthly": "relic", "boss_rush": "landmark", "endless": "equipment",
-	"draft": "spell", "double": "champion", "nightmare_week": "landmark", "trial": "relic", "world": "landmark", "ladder": "champion", "dark_heart": "landmark", "heist": "relic"}
-
 # A painted picture per mode kind, reused from the screen backgrounds (art/backgrounds/<id>.jpg); a mode can name its own with "art".
 const MODE_PICTURE = {"random": "thornwild", "daily": "starweald", "weekly": "iron_dominion", "monthly": "saltspire",
 	"boss_rush": "cinderholt", "endless": "rift_below", "draft": "hollowfen", "double": "crimson_reach",
@@ -1297,8 +1297,7 @@ const ROSTER_FRAME = 48.0   # the panel's margins and the scroll bar
 
 # The roster's portrait size (UI pass 46): as many 132 px columns as fit, then each grown (up to 1.25x) so the row
 # ends at the panel's edge instead of leaving a strip on the right.
-func roster_tile() -> Vector2:
-	var room = page_w() - ROSTER_FRAME
+func roster_tile(room = page_w() - ROSTER_FRAME) -> Vector2:
 	if room <= ROSTER_TILE.x:
 		return ROSTER_TILE
 	var n = max(1, int(floor((room + ROSTER_GAP) / (ROSTER_TILE.x + ROSTER_GAP))))
@@ -1604,6 +1603,7 @@ func _tag(row, text, colour, tip):
 	sb.border_color = Color(colour, 0.7)
 	sb.set_border_width_all(1)
 	sb.set_corner_radius_all(10)
+	sb.corner_detail = 1
 	sb.content_margin_left = 10
 	sb.content_margin_right = 10
 	sb.content_margin_top = 2
@@ -2103,6 +2103,7 @@ func _record_tile(parent, value, caption, colour):
 	sb.border_color = Color(colour, 0.5)
 	sb.set_border_width_all(1)
 	sb.set_corner_radius_all(10)
+	sb.corner_detail = 1
 	sb.content_margin_left = 14
 	sb.content_margin_right = 14
 	sb.content_margin_top = 6
@@ -2364,6 +2365,7 @@ func _stat_chip(parent, kind, value, tip):
 	sb.border_color = Color(StatIcon.COLOURS.get(kind, UITheme.GOLD), 0.55)
 	sb.set_border_width_all(1)
 	sb.set_corner_radius_all(12)
+	sb.corner_detail = 1
 	sb.content_margin_left = 8
 	sb.content_margin_right = 10
 	sb.content_margin_top = 2

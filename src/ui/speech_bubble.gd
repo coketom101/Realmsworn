@@ -204,15 +204,20 @@ func _ready():
 	t.tween_interval(max(0.0, left - 0.6))
 	t.tween_property(self, "modulate:a", 0.0, 0.35)
 
+# (one plate a bubble, kept while its size stays)
+var _plate = null
+func _body(r: Rect2):
+	if _plate == null:
+		_plate = UITheme.plate(FILL.lightened(0.05), FILL, Color(RIM, 0.75), RIM.lightened(0.25), 10)
+		_plate.rim_w = 2.0
+		_plate.shadow_color = Color(0, 0, 0, 0.5)
+		_plate.shadow_size = 10.0
+	draw_style_box(_plate, r)
+
 func _draw():
 	if tail_left:
 		var bl = Rect2(TAIL, 0, size.x - TAIL, size.y - TAIL)
-		var sbl = StyleBoxFlat.new()
-		sbl.bg_color = FILL
-		sbl.border_color = RIM
-		sbl.set_border_width_all(2)
-		sbl.set_corner_radius_all(10)
-		draw_style_box(sbl, bl)
+		_body(bl)
 		if tail_at < 0.0:
 			return
 		var y = bl.size.y * tail_at
@@ -222,12 +227,7 @@ func _draw():
 		return
 	var top = 0.0 if tail_down else TAIL
 	var body = Rect2(0, top, size.x, size.y - TAIL)
-	var sb = StyleBoxFlat.new()
-	sb.bg_color = FILL
-	sb.border_color = RIM
-	sb.set_border_width_all(2)
-	sb.set_corner_radius_all(10)
-	draw_style_box(sb, body)
+	_body(body)
 	var x = 36.0
 	var tail: PackedVector2Array
 	if tail_down:

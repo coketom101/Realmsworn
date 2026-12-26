@@ -136,7 +136,7 @@ func _plan():
 		check(choices.size() >= 40, "the picker lists the owned relics (%d)" % choices.size())
 		memo["target"] = choices[min(35, choices.size() - 1)])
 	# scroll down until the target card is built and wholly on the screen
-	for i in range(40):
+	for i in range(70):   # (one card a row on an upright phone)
 		_then(func():
 			if _on_screen(_target_node()):
 				return
@@ -165,7 +165,7 @@ func _plan():
 	_then(func(): ui.menus.detail_scroll.ensure_control_visible(_named("RelicSlot0")), 4)
 	_tap(func(): return _named("ChooseRelic0"), "slot 1's Choose relic")
 	_then(func(): check(ui.menus.relic_pick_slot == 0 and _named("RelicPicker") != null, "slot 1's picker opened"), 4)
-	for i in range(40):
+	for i in range(70):   # (one card a row on an upright phone)
 		_then(func():
 			if _on_screen(_target_node()):
 				return

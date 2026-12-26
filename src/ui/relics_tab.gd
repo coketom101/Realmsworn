@@ -214,7 +214,7 @@ func _fill_relic_grid():
 		builds.append(_relic_choice.bind(id, slot, e["id"], current))
 	# a LazyList grid: the sandbox owns every relic (hundreds), so only the cards near the screen are built
 	if box.is_inside_tree():
-		Host.LazyList.grid(box, relic_card_size(), builds, Vector2(10, 10))
+		Host.LazyList.grid(box, relic_card_size(), builds, Vector2(10, 10), Host.UITheme.phone_pages and Host.UITheme.upright)   # upright: one a row, as wide as the page
 	else:
 		var flow = HFlowContainer.new()
 		flow.name = "RelicChoices"

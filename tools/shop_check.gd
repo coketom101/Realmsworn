@@ -3,7 +3,7 @@ extends SceneTree
 # (0.35: every card bought added a removal chip, the list grew and pushed Leave off the bottom of the screen.
 # 0.37, Thomas's phone: a run with many powers and relics made the run panel taller than the screen, which pushed
 # the bottom of the page, Leave shop included, off it.)
-#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/shop_check.gd -- [WxH] [touch] [wares=C,P,I,U] [powers=N] [out.png]
+#   xvfb-run -a godot --path . --audio-driver Dummy -s tools/shop_check.gd -- [WxH] [touch] [phone] [wares=C,P,I,U] [powers=N] [out.png]
 # Opens a shop, adds `extra` different cards to the deck as if bought, and checks at each step that Leave shop is
 # fully inside the window and can be pressed, and that every ware is on the page without scrolling. Then it uses the
 # shop with real input (finger touches with "touch", else the mouse): buys a card, a power and an upgrade with taps,
@@ -29,6 +29,9 @@ func _initialize():
 	for a in OS.get_cmdline_user_args():
 		if a == "touch":
 			TouchInput.force = true
+		elif a == "phone":   # the phone layout and its canvas, as tools/scroll_check.gd (sideways or upright by the size)
+			TouchInput.force_phone = true
+			TouchInput.base_height = load("res://src/ui/settings_model.gd").PHONE_HEIGHT
 		elif a.begins_with("powers="):
 			powers = int(a.substr(7))
 		elif a.begins_with("wares="):
@@ -38,11 +41,16 @@ func _initialize():
 		else:
 			out = a
 	DisplayServer.window_set_size(view)
-	root.content_scale_size = view
+	if TouchInput.force_phone:
+		root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
+	root.content_scale_size = view if not TouchInput.force_phone else TouchInput.layout_size(view)
 	load("res://src/ui/card_widget.gd").art_budget_usec = 0
 	ui = load("res://src/ui/main.gd").new()
 	ui.save_root = "user://scroll_check_profiles"   # the profile tools/scroll_check.gd uses: its shop has a two-version upgrade ware
-	ui.size = Vector2(view)
+	if TouchInput.force_phone:
+		ui.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	else:
+		ui.size = Vector2(view)
 	root.add_child(ui)
 
 func check(ok, label):
@@ -79,6 +87,11 @@ func _look(label):
 			off.append("%s %s" % [w.name, w.get_global_rect()])
 	if scroll != null and scroll.scroll_vertical > 0:
 		return   # the page was scrolled down to the removal list: the wares are meant to be above it
+	if TouchInput.force_phone:
+		# a phone keeps its wares readable: the shelf slides sideways, the upright shop scrolls (StopScreens.show_shop)
+		var slide = ui.screen_root.find_child("WareSlide", true, false)
+		check(n == ui.run.state["offer"]["items"].size() and (off.is_empty() or slide != null or scroll != null), "%s: all %d wares are on the page or a swipe away" % [label, n])
+		return
 	check(n == ui.run.state["offer"]["items"].size() and off.is_empty(), "%s: all %d wares are on the page without scrolling, at size %.2f (off: %s, shelf %s)" % [label, n, ui.adventure_ui.ware_scale, off, shelf])
 
 func _process(_delta):
@@ -268,6 +281,20 @@ func _plan_real_use():
 		steps.append([2, func():
 			check(_chip() != null, "the mouse wheel brings a removal card onto the page (scrolled to %d)" % _scroll().scroll_vertical)
 			check(_leave() != null and _leave().get_global_rect() == memo["leave"], "Leave shop did not move with the wheel")])
+	else:
+		# upright phones have the whole shop above the removal list: swipe on until one card of it is whole on the page
+		for i in range(8):
+			steps.append([2, func():
+				memo["swipe"] = _chip() == null
+				if memo["swipe"]:
+					_press(memo["at"], true)])
+			for k in range(1, 9):
+				steps.append([1, func():
+					if memo["swipe"]:
+						_slide(memo["at"] - Vector2(0, 25 * (k - 1)), memo["at"] - Vector2(0, 25 * k))])
+			steps.append([30, func():
+				if memo["swipe"]:
+					_press(memo["at"] - Vector2(0, 200), false)])
 	_tap(_chip, "removing a card")
 	steps.append([1, func():
 		check(ui.run.state["offer"]["removed"], "a real tap removes a card")

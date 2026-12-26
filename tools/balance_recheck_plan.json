@@ -1,7 +1,9 @@
 {
  "about": "What .github/workflows/balance-recheck.yml plays: pushing a change to this file on a branch starts it. args: those of tools/balance_recheck.py.",
  "args": [
-  "cases=before:no_risk+no_bosses+no_goals+no_team+no_tide,now:,pair:pair=random"
+  "set=balanced",
+  "only=hardest",
+  "cases=now:,goals0:goal_nexus=0,goals25:goal_nexus=25,nogoals:no_goals,norisk:no_risk,nobosses:no_bosses,notide:no_tide,noteam:no_team"
  ],
- "why": "Before version 3.3 (26 Dec 2026): personal goals were measured before Team Ultimates, Risk it and the choice of boss were on main"
+ "why": "Before version 3.3 (26 Dec 2026): the hardest Nightmare on Balanced fell from 57.6% to 48.5% of runs won (target 50-60); which of the new features does it, and what a smaller answer to personal goals gives"
 }

@@ -12,6 +12,7 @@ const RunExtras = preload("res://src/adventure/run_extras.gd")
 const TeamUI = preload("res://src/ui/team_ui.gd")
 const LazyList = preload("res://src/ui/lazy_list.gd")
 const Favourites = preload("res://src/progression/favourites.gd")
+const ArtTile = preload("res://src/ui/art_tile.gd")
 const ChampionPortrait = preload("res://src/ui/champion_portrait.gd")
 
 const KEY = "travel_pair"   # profile: {"lead", "second"}, the partner that goes along until you choose otherwise
@@ -312,9 +313,10 @@ static func faces(ui, a: String, b: String, tier: String, h: float, press_a := C
 	box.add_child(row)
 	for id in [a, b]:
 		var c = ui.db.champions[id]
-		var p = ChampionPortrait.new().setup(c["name"], ui.db.art_file(c["card"]), 0, 0, false).with_region(str(c.get("region", "")))
+		var p = ArtTile.new()   # (cut at the face: at this size a whole portrait shows no one)
+		p.face = true
+		p.setup("", [], ui.db.art_file(c["card"]))
 		p.name = "PairFace%d" % row.get_child_count()
-		p.bare = true
 		p.set_meta("compact", true)
 		p.set_meta("zoom_card", c["card"])
 		p.custom_minimum_size = Vector2(w, h)

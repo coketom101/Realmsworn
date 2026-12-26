@@ -37,8 +37,7 @@ const LengthChoice = preload("res://src/ui/length_choice.gd")
 const RunExtras = preload("res://src/adventure/run_extras.gd")
 const Ascent = preload("res://src/adventure/ascent.gd")
 const AdventurePicker = preload("res://src/ui/adventure_picker.gd")
-const LocalScreen = preload("res://src/ui/local_screen.gd")
-const DeckBanner = preload("res://src/ui/deck_banner.gd")
+const Stage = preload("res://src/ui/champion_stage.gd")
 const TestBenchTab = preload("res://src/ui/test_bench_tab.gd")
 const TestBench = preload("res://src/progression/test_bench.gd")
 
@@ -180,48 +179,40 @@ func show():
 	menus.selected_champion = id
 	var page = menus._header(title() + ("  -  TESTING" if testing() else "  -  Get ready"), true, back)
 	page.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	# astralab's Play local layout (Realmsworn 2.0): a centred column with two panels side by side (the champion
-	# and the adventure on the left, its relics/stars/Mark on the right) and the START bar under them.
-	var col = menus.centred_column(page, 1240.0)
-	col.custom_minimum_size.x = clamp(ui._content_w() - 20.0, 600.0, 1240.0)   # as wide as Play local's column
-	col.add_theme_constant_override("separation", 12)
-	# upright (600 wide): one column; the sections strip (Champion, Adventure, Relics, Options) holds what the
-	# left panel shows, so that panel is left out
+	# The champion's painting stands over the whole window; on it what it brings and where it goes, beside it the open
+	# section (its relics ...), whose tabs are in the title bar, and the EMBARK bar under both (design overhaul 2026-12-25).
+	# Upright (600 wide) it is one column: the sections strip holds what stands on the painting.
 	var upright = menus.upright_pages()
-	if upright:
-		# the page's whole width (UI pass 11: sized to its content it was a 300 px strip down the middle, and the
-		# champion list a single column of portraits)
-		col.custom_minimum_size.x = max(0.0, menus.page_w() - 24.0)
+	var col = VBoxContainer.new()
+	col.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	col.add_theme_constant_override("separation", 12 if not UITheme.phone_pages else 8)
+	page.add_child(col)
 	var cols = HBoxContainer.new()
 	cols.name = "SetupColumns"
-	cols.add_theme_constant_override("separation", 14)
+	cols.add_theme_constant_override("separation", int(COLUMN_GAP))
 	cols.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	col.add_child(cols)
+	_stage(page, id)
 	if not upright:
 		_champion_column(cols, id)
 	var right_panel = PanelContainer.new()
 	right_panel.name = "SetupLoadout"
+	right_panel.add_theme_stylebox_override("panel", UITheme.glass().margins(10 if upright else 14, 12))
 	right_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	cols.add_child(right_panel)
-	var right = VBoxContainer.new()
-	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	right.add_theme_constant_override("separation", 8)
-	right_panel.add_child(right)
-	# a section list down the left of the panel, like the champion page and the hubs (PoC), instead of a tab strip
-	var split = HBoxContainer.new() if not upright else VBoxContainer.new()
+	var split = VBoxContainer.new()
 	split.name = "SetupSplit"
 	split.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	split.add_theme_constant_override("separation", 10)
-	right.add_child(split)
+	right_panel.add_child(split)
+	var right
 	var entries = []
 	for t in tabs_for():
 		entries.append({"id": t[0], "title": t[1], "call": set_tab.bind(t[0]), "name": "SetupTab_" + t[0]})
-	var nav = SideNav.build(ui, split, entries, tab)
+	var nav = SideNav.build(ui, split, entries, tab) if upright else _tabs_in_bar(page, split, entries)
 	nav["nav"].name = "SetupTabs"
-	nav["nav"].custom_minimum_size.x = (196.0 if UITheme.phone_pages else 190.0) if not upright else 0.0
-	var page_b = SideNav.row(ui, nav["foot"], "Champion page", false, open_champion_page)
-	page_b.name = "SetupChampionPage"
-	page_b.tooltip_text = "Stars, Marks, looks, the starting deck and how this champion plays"
+	if upright:
+		_champion_page_button(func(words, call): return SideNav.row(ui, nav["foot"], words, false, call))
 	right = VBoxContainer.new()
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	right.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -255,7 +246,86 @@ func show():
 	ui.render_count += 1
 	ui.page_tours().on_page("adventure_setup")   # the page tour's box (new players get it once by themselves)
 
-# A mode builds its own map, so a mode's setup has no Adventure tab.
+# The sections as tabs at the end of the title bar (a row of their own when they don't fit it).
+func _tabs_in_bar(page, split, entries) -> Dictionary:
+	var top = page.get_node("TitleBar").get_child(0)
+	var words = top.get_node_or_null("TitleLines")
+	if words != null:
+		words.custom_minimum_size.x = TITLE_W
+	var purse = top.find_child("Purse", true, false)
+	if purse != null and menus._bar_room(top) < SideNav.tabs_width(entries, tab) + menus.PURSE_SLACK:
+		top.remove_child(purse)
+		purse.queue_free()
+	return SideNav.bar(ui, top, split, null, entries, tab, "", menus._bar_room(top))
+
+# "Champion page", made by `make(words, call)`.
+func _champion_page_button(make: Callable):
+	var b = make.call("Champion page", open_champion_page)
+	b.name = "SetupChampionPage"
+	b.tooltip_text = "Stars, Marks, looks, the starting deck and how this champion plays"
+	return b
+
+const TITLE_W = 250.0      # what the adventure's name keeps of the title bar
+const COLUMN_GAP = 14.0
+const PANEL_MOST = 940.0   # the section's panel is never wider: the rest of a wide window is the champion's
+
+# How wide what stands on the painting is; the open section takes the rest.
+func left_w() -> float:
+	var w = menus.page_w()
+	return floor(max(clampf(w * 0.36, 300.0, 460.0), w - COLUMN_GAP - PANEL_MOST))
+
+var _stood = ""   # the champion whose painting stood here last (a new one slides in)
+
+# The champion's painting behind the page (a partner's beside it); upright it is only a dim ground for the lists.
+func _stage(page, id):
+	var back = Control.new()   # (the page's parent is a container: the painting needs a parent it can reach out of)
+	back.name = "SetupPicture"
+	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	page.get_parent().add_child(back)
+	page.get_parent().move_child(back, page.get_index())
+	var edge = []
+	for i in 4:
+		edge.append(ui.edge_margins[i] + ui.shell_inset[i])
+	var stage = Stage.new()
+	stage.colour = RegionIcon.colour(str(db().champions[id].get("region", "")))
+	stage.moves = menus.showroom().moves()
+	stage.upright = menus.upright_pages()
+	if not stage.upright:
+		stage.stand = [edge[0], edge[2] + menus.page_w() - left_w()]
+	if not stage.upright:
+		stage.no_veil()   # (Shade below)
+	back.add_child(stage)
+	stage.set_anchors_preset(Control.PRESET_FULL_RECT)
+	stage.offset_left = -edge[0]
+	stage.offset_right = edge[2]
+	stage.offset_top = 66.0 if UITheme.phone_pages else 58.0   # from under the title bar
+	stage.offset_bottom = edge[3]
+	stage.show_picture(db().art_file(str(db().champions[id]["card"])))
+	var second = str(plan.get("second", ""))
+	if second != "" and db().champions.has(second):
+		stage.show_mate(db().art_file(str(db().champions[second]["card"])))
+	if id != _stood and stage.moves:
+		stage.arrive()
+	_stood = id
+	if not stage.upright:   # the words stand on a shade that rises from the page's foot
+		var shade = Shade.new()
+		back.add_child(shade)
+		shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		shade.offset_left = -edge[0]
+		shade.offset_right = edge[2]
+		shade.offset_bottom = edge[3]
+
+class Shade extends Control:
+	func _init():
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+	func _draw():
+		var top = size.y * 0.42
+		var foot = size.y * 0.8
+		var dark = Color(0.015, 0.02, 0.06, 0.86)
+		var clear = Color(dark, 0.0)
+		draw_polygon(PackedVector2Array([Vector2(0, top), Vector2(size.x, top), Vector2(size.x, foot), Vector2(0, foot)]), PackedColorArray([clear, clear, dark, dark]))
+		draw_rect(Rect2(0, foot, size.x, size.y - foot), dark)
+
 # A mode builds its own map and may offer only some champions (chosen on its own list), so a mode's setup has no
 # Champion or Adventure tab.
 func tabs_for() -> Array:
@@ -327,31 +397,45 @@ func back():
 	else:
 		menus.show_adventure_champions(plan.get("adventure", ""), plan.get("mode", ""))
 
-# The left panel (astralab's PLAYER panel): CHAMPION with its banner, level, stars and what it brings to every
-# adventure, then ADVENTURE with the chosen Journey leg's or adventure's picture (tap it to choose another). Its own
-# scroll list, so a short phone screen never pushes the EMBARK button off.
-const LEFT_W = 400.0
-const BANNER_H = 132.0
+# What stands on the painting: the champion's name, level, stars and what it brings to every adventure, then the chosen
+# Journey leg's or adventure's picture (tap it to choose another). Its own scroll list, so a short phone screen never
+# pushes the EMBARK button off.
 func _champion_column(cols, id):
 	var c = db().champions[id]
+	var mode = plan.get("mode", "") != ""
 	var scroll = ScrollContainer.new()
 	scroll.name = "SetupChampion"
-	scroll.custom_minimum_size.x = min(LEFT_W, max(300.0, ui._content_w() * 0.32))
+	scroll.custom_minimum_size.x = left_w()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	cols.add_child(scroll)
-	var panel = PanelContainer.new()
-	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.add_child(panel)
 	var v = VBoxContainer.new()
-	v.add_theme_constant_override("separation", 10)
-	panel.add_child(v)
-	_panel_head(v, "CHAMPION", "Ready", true)
-	var banner = _banner(v, [db().art_file(c["card"])], [str(c.get("region", ""))], str(c["name"]).to_upper(), "")
-	banner.name = "SetupChampionBanner"
-	banner.set_meta("zoom_card", c["card"])
-	banner.tooltip_text = str(c["name"])
-	banner.pressed.connect(func(): ui.open_card_zoom(ui._card_info(c["card"])) if plan.get("mode", "") != "" else set_tab("champion"))
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	v.add_theme_constant_override("separation", 8 if not UITheme.phone_pages else 6)
+	scroll.add_child(v)
+	# a press on the painting changes the champion (a mode has its own list: there it shows the card)
+	var figure = ui._add_button(v, "", func(): ui.open_card_zoom(ui._card_info(c["card"])) if mode else set_tab("champion"))
+	figure.name = "SetupChampionBanner"
+	figure.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	figure.custom_minimum_size.y = 20
+	figure.set_meta("zoom_card", c["card"])
+	figure.set_meta("compact", true)
+	figure.set_meta("no_lift", true)
+	figure.tooltip_text = str(c["name"])
+	for st in ["normal", "hover", "pressed", "focus", "hover_pressed"]:
+		figure.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+	var words = [str(c["name"]).to_upper()]
+	var second = str(plan.get("second", ""))
+	if second != "" and db().champions.has(second):
+		words.append("WITH " + str(db().champions[second]["name"]).to_upper())
+	for i in words.size():
+		var fs = (24 if not UITheme.phone_pages else 20) if i == 0 else 14
+		var n = ui._add_label(v, words[i], fs)
+		n.name = "SetupChampionName" if i == 0 else "SetupPartner"
+		UITheme.heading(n, fs, Color("#f4ecd8") if i == 0 else UITheme.GOLD_BRIGHT, 2, 700)
+		n.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
+		n.add_theme_constant_override("outline_size", 6)
+		n.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var lrow = HBoxContainer.new()
 	lrow.add_theme_constant_override("separation", 10)
 	v.add_child(lrow)
@@ -360,117 +444,53 @@ func _champion_column(cols, id):
 	if badge != null:
 		lrow.add_child(badge)
 	lrow.add_child(menus.get_script().StarRow.for_champion(prog(), id))
-	if plan.get("second", "") != "" and db().champions.has(plan["second"]):
-		var duo = ui._add_label(v, "AND " + str(db().champions[plan["second"]]["name"]).to_upper(), 12)
-		UITheme.heading(duo, 12, UITheme.GOLD_BRIGHT, 1, 700)
-		duo.name = "SetupPartner"
 	menus._bonus_chips(v, id, prog().start_bonuses(id))
-	var relics = prog().equipped_relics(id)
-	var rl = ui._add_label(v, "Relics: %d equipped" % relics.size(), 12, UITheme.DIM)
-	rl.name = "SetupRelicCount"
-	var change = ui._add_button(v, "Change champion", back if plan.get("mode", "") != "" else set_tab.bind("champion"))
+	if UITheme.phone_pages:   # one line of chips: the champion's face keeps its room (each says what it is on a press)
+		v.get_node("AdventureBonuses").get_child(0).hide()
+		v.get_node("AdventureBonuses").add_theme_constant_override("h_separation", 5)
+	var links = HBoxContainer.new()
+	links.add_theme_constant_override("separation", 8)
+	v.add_child(links)
+	var change = ui._add_button(links, "Change champion", back if mode else set_tab.bind("champion"))
 	change.name = "SetupChangeChampion"
-	# the adventure half
+	_champion_page_button(func(text, call): return ui._add_button(links, text, call))
+	for b in links.get_children():
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.set_meta("chip", true)
+		b.custom_minimum_size.y = 48 if UITheme.phone_pages else 40
 	var where = _adventure_line()
-	_panel_head(v, "ADVENTURE", "Ready" if where["ready"] else "Choose one", where["ready"])
-	var adv_banner = _banner(v, [where["picture"]] if where["picture"] != "" else [], [], where["title"], where["sub"])
-	adv_banner.name = "SetupAdventureBanner"
-	if plan.get("mode", "") == "":
-		adv_banner.pressed.connect(set_tab.bind("adventure"))
-		adv_banner.tooltip_text = "Choose a Journey leg or any adventure"
+	var road = ArtTile.new()
+	road.name = "SetupAdventureBanner"
+	road.custom_minimum_size = Vector2(0, 92 if UITheme.phone_pages else 128)
+	road.selected = true
+	road.setup(where["title"], [where["sub"]], where["picture"])
+	v.add_child(road)
+	if mode:
+		road.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	else:
-		adv_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		road.pressed.connect(set_tab.bind("adventure"))
+		road.tooltip_text = "Choose a Journey leg or any adventure"
 
 # What the ADVENTURE half shows: the Journey leg, the adventure or the mode, with its picture.
 func _adventure_line() -> Dictionary:
 	var champ = champion()
 	if plan.get("mode", "") != "":
 		var m = db().modes.get(plan["mode"], {})
-		return {"title": str(m.get("name", plan["mode"])).to_upper(), "sub": "Its own map", "picture": "", "ready": true}
+		return {"title": str(m.get("name", plan["mode"])).to_upper(), "sub": "Its own map", "picture": ""}
 	var pic = AdventurePicker.new(self).backdrop_picture()
 	var leg = int(plan.get("journey", -1))
 	if leg >= 0:
 		var l = Journeys.new(db(), prog()).leg(champ, leg)
 		if not l.is_empty():
-			return {"title": str(l["name"]).to_upper(), "picture": pic, "ready": true,
+			return {"title": str(l["name"]).to_upper(), "picture": pic,
 				"sub": "Journey leg %d  -  %s" % [leg + 1, db().adventures.get(l["adventure"], {}).get("name", "?")]}
 	var aid = str(plan.get("adventure", ""))
 	if db().adventures.has(aid):
 		var adv = db().adventures[aid]
 		var diff = int(adv.get("difficulty", 1))
-		return {"title": str(adv["name"]).to_upper(), "picture": pic, "ready": true,
+		return {"title": str(adv["name"]).to_upper(), "picture": pic,
 			"sub": ("Nightmare %d" % diff) if adv.get("nightmare", false) else "%s  -  %d %s" % [str(adv.get("region", "Adventure")), diff, "star" if diff == 1 else "stars"]}
-	return {"title": "CHOOSE AN ADVENTURE", "sub": "Tap to see every adventure", "picture": "", "ready": false}
-
-# A panel's title row: gold caps on the left, a status dot and word on the right (astralab's "PLAYER 1 ... Ready").
-func _panel_head(parent, text, state, ready):
-	var head = HBoxContainer.new()
-	parent.add_child(head)
-	var t = ui._add_label(head, text, 19)
-	UITheme.heading(t, 19, UITheme.GOLD, 4, 700)
-	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var dot = LocalScreen.ReadyDot.new()
-	dot.custom_minimum_size = Vector2(12, 12)
-	dot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	dot.modulate = Color.WHITE if ready else Color(1.0, 0.75, 0.3)
-	head.add_child(dot)
-	ui._add_label(head, state, 13, UITheme.READY if ready else UITheme.GOLD).size_flags_vertical = Control.SIZE_SHRINK_CENTER
-
-# A wide picture banner with a gold rim (astralab's chosen-deck banner): the picture, its name in serif caps along
-# the bottom and a smaller line under it.
-func _banner(parent, pictures: Array, regions: Array, title_text: String, sub: String) -> Button:
-	var b = Button.new()
-	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	b.clip_contents = true
-	b.custom_minimum_size = Vector2(240, BANNER_H)
-	var style = UITheme.glow_box(Color(0.03, 0.05, 0.14, 0.95), Color("#f0d58a"), Color(UITheme.GOLD, 0.30), 1, 6, 10)
-	style.content_margin_left = 0
-	style.content_margin_right = 0
-	for st in ["normal", "pressed", "focus"]:
-		b.add_theme_stylebox_override(st, style)
-	var hot = style.duplicate()
-	hot.border_color = UITheme.GOLD_BRIGHT
-	b.add_theme_stylebox_override("hover", hot)
-	b.add_theme_stylebox_override("hover_pressed", hot)
-	parent.add_child(b)
-	if not pictures.is_empty():
-		var strip = DeckBanner.new().setup(pictures, regions.filter(func(r): return r != ""))
-		strip.set_anchors_preset(Control.PRESET_FULL_RECT)
-		strip.offset_left = 1
-		strip.offset_top = 1
-		strip.offset_right = -1
-		strip.offset_bottom = -1
-		b.add_child(strip)
-	var name = ui._add_label(b, title_text, 16, Color("#f4ecd8"))
-	UITheme.heading(name, 16, Color("#f4ecd8"), 1, 700)
-	name.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.85))
-	name.add_theme_constant_override("outline_size", 4)
-	name.autowrap_mode = TextServer.AUTOWRAP_OFF
-	name.clip_text = true
-	name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	name.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	name.anchor_right = 1
-	name.anchor_top = 1
-	name.anchor_bottom = 1
-	name.offset_left = 14
-	name.offset_right = -10
-	name.offset_top = -50 if sub != "" else -36
-	name.offset_bottom = -28 if sub != "" else -12
-	if sub != "":
-		var line = ui._add_label(b, sub, 12, Color("#d8dcea"))
-		line.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		line.clip_text = true
-		line.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		line.anchor_right = 1
-		line.anchor_top = 1
-		line.anchor_bottom = 1
-		line.offset_left = 14
-		line.offset_right = -10
-		line.offset_top = -26
-		line.offset_bottom = -8
-	if pictures.is_empty():
-		name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	return b
+	return {"title": "CHOOSE AN ADVENTURE", "sub": "Tap to see every adventure", "picture": ""}
 
 # The paged picture choice of a Journey leg or an adventure; its Back comes here.
 func open_picker():
@@ -485,6 +505,7 @@ func open_picker():
 func _footer(page):
 	var bar = PanelContainer.new()
 	bar.name = "SetupFooter"
+	bar.add_theme_stylebox_override("panel", UITheme.glass().margins(16, 10))
 	page.add_child(bar)
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 14)
@@ -674,12 +695,13 @@ func _fill_champions(flow, all, chosen):
 	var ids = menus.shown_champions(all)
 	if pick_count != null:
 		menus._count_line(pick_count, ids.size(), all.size())
+	var tile = menus.roster_tile(right_room())
 	for champ in ids:
-		LazyList.slot(flow, Vector2(132, 184 + 22), _champion_pick.bind(champ, chosen))
+		LazyList.slot(flow, tile + Vector2(0, 22), _champion_pick.bind(champ, chosen, tile))
 	if ids.is_empty():
 		ui._add_label(flow, "No champion matches. Clear the search or filters.", 13, UITheme.DIM)
 
-func _champion_pick(slot, champ, chosen):
+func _champion_pick(slot, champ, chosen, tile):
 	var why = prog().why_locked(champ)
 	var c = db().champions[champ]
 	var holder = VBoxContainer.new()
@@ -688,6 +710,7 @@ func _champion_pick(slot, champ, chosen):
 	var w = ChampionPortrait.new().setup(c["name"], db().art_file(c["card"]), prog().level(champ), prog().stars(champ), why != "").with_region(str(c.get("region", "")))
 	menus.prestige_portrait(w, champ)
 	w.name = "SetupPick_" + champ.replace(":", "_")
+	w.custom_minimum_size = tile
 	w.set_meta("zoom_card", c["card"])
 	w.tooltip_text = (why if why != "" else "Set out as %s" % c["name"]) + "\n" + menus.champion_summary(champ)
 	w.pressed.connect(pick_champion.bind(champ))
@@ -794,21 +817,18 @@ func _adventure_tab(body, champ):
 			LazyList.slot(flow, _tile_size(ADV_TILE), _adventure_tile.bind(aid, champ))
 
 # Journey legs side by side in one row when they fit (never narrower than 150).
-# The width inside the right panel's scroll list (the page column less the left panel, gaps, margins and scroll bar).
-func _right_room() -> float:
-	if menus.upright_pages():   # upright: one column the page's width
-		return menus.page_w() - 40.0
-	var col = clamp(ui._content_w() - 20.0, 600.0, 1240.0)
-	return col - min(LEFT_W, max(300.0, ui._content_w() * 0.32)) - 14.0 - 48.0
+# The width inside the right panel's scroll list (the page less what stands on the painting, the gap, margins and scroll bar).
+func right_room() -> float:
+	return menus.page_w() - (40.0 if menus.upright_pages() else left_w() + COLUMN_GAP + 48.0)
 
 func _leg_size(n) -> Vector2:
-	var room = _right_room()
+	var room = right_room()
 	var w = clamp((room - 12.0 * (n - 1)) / max(1, n), 150.0, LEG_TILE.x)
 	return Vector2(floor(w), LEG_TILE.y)
 
 # Tiles shrink a little on narrow right panels (phones) so two still fit side by side.
 func _tile_size(want: Vector2) -> Vector2:
-	var room = _right_room()
+	var room = right_room()
 	var k = clamp((room - 12.0) / 2.0 / want.x, 0.6, 1.0) if room < want.x * 2.0 + 12.0 else 1.0
 	return (want * k).floor()
 

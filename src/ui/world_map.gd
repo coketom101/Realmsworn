@@ -8,7 +8,6 @@ extends RefCounted
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const ArtTile = preload("res://src/ui/art_tile.gd")
-const ChampionPortrait = preload("res://src/ui/champion_portrait.gd")
 const Journeys = preload("res://src/progression/journeys.gd")
 const LengthChoice = preload("res://src/ui/length_choice.gd")
 const PairUI = preload("res://src/ui/pair_ui.gd")
@@ -36,7 +35,9 @@ var back_to = null     # where Back goes (null: the home menu)
 var view = null        # WorldMapView (tests read it)
 var panel_scroll = null
 
-const SIDE_W = 230.0
+# The left column (the tiles and the champion's box): on a sideways phone as wide as the box, so no pin hides under it.
+func side_w() -> float:
+	return 304.0 if UITheme.phone_pages and not UITheme.upright else 230.0
 
 func _init(menu_screens):
 	menus = menu_screens
@@ -119,7 +120,8 @@ func show():
 	var m = WorldMaps.map_of(map_id)
 	view = WorldMapView.new().setup(ArtFolder.find("maps", str(m.get("art", ""))))
 	view.name = "WorldMapView"
-	view.inset_left = SIDE_W + 16.0
+	view.inset_left = side_w() + 16.0
+	view.set_spots(m.get("places", []).filter(func(p): return g.has(p["id"])).map(func(p): return Vector2(float(p["x"]), float(p["y"]))))
 	view.inset_top = DARK_ROOM if dark and not menus.upright_pages() and not banner_in_bar() else 0.0
 	if menus.upright_pages():
 		_upright_map(area)
@@ -346,7 +348,7 @@ func _side(area, g):
 	var col = VBoxContainer.new() if not upright else HBoxContainer.new()
 	col.name = "WorldMapSide"
 	col.position = Vector2(12, 12)
-	col.custom_minimum_size.x = SIDE_W
+	col.custom_minimum_size.x = side_w()
 	col.add_theme_constant_override("separation", 10 if not upright else 8)
 	area.add_child(col)
 	var tile_h = 104.0 if UITheme.phone_pages else 116.0
@@ -363,7 +365,7 @@ func _side(area, g):
 		var next = menus.adventure_setup().next_leg(champ)
 		var t = ArtTile.new()
 		t.name = "JourneyTile"
-		t.custom_minimum_size = Vector2(SIDE_W, tile_h)
+		t.custom_minimum_size = Vector2(side_w(), tile_h)
 		t.tag = "%d/%d" % [done, legs.size()]
 		t.selected = journey >= 0
 		var line = ("Next: " + str(next["name"])) if not next.is_empty() else "Every leg done"
@@ -377,7 +379,7 @@ func _side(area, g):
 		col.add_child(t)
 	var modes = ArtTile.new()
 	modes.name = "ModesTile"
-	modes.custom_minimum_size = Vector2(SIDE_W, tile_h * 0.8)
+	modes.custom_minimum_size = Vector2(side_w(), tile_h * 0.8)
 	modes.setup("GAME MODES", ["Endless, drafts, daily runs"], ArtFolder.find("backgrounds", "rift_below"))
 	modes.pressed.connect(menus.show_modes)
 	col.add_child(modes)
@@ -387,7 +389,7 @@ func _side(area, g):
 	if g.has(WorldMaps.OTHER):
 		var other = ArtTile.new()
 		other.name = "OtherTile"
-		other.custom_minimum_size = Vector2(SIDE_W, tile_h * 0.8)
+		other.custom_minimum_size = Vector2(side_w(), tile_h * 0.8)
 		other.selected = place_id == WorldMaps.OTHER
 		other.setup("MORE ADVENTURES", ["%d more" % g[WorldMaps.OTHER].size()], ArtFolder.find("backgrounds", "menu"))
 		other.pressed.connect(open_place.bind(WorldMaps.OTHER))
@@ -407,7 +409,7 @@ func _side(area, g):
 func _stronghold_tile(col, tile_h):
 	var t = ArtTile.new()
 	t.name = "StrongholdTile"
-	t.custom_minimum_size = Vector2(SIDE_W, tile_h * 0.8)
+	t.custom_minimum_size = Vector2(side_w(), tile_h * 0.8)
 	var out = Expeditions.state(ui.profile).get("away", []).size()
 	var back = Expeditions.waiting(ui.profile, ui.local_now()).size()
 	var build = not Stronghold.ready(ui.profile).is_empty()
@@ -435,7 +437,7 @@ func _season_tile(col, tile_h):
 		return
 	var t = ArtTile.new()
 	t.name = "SeasonTile"
-	t.custom_minimum_size = Vector2(SIDE_W, tile_h * 0.7)
+	t.custom_minimum_size = Vector2(side_w(), tile_h * 0.7)
 	var left = Seasons.days_left(now)
 	t.setup(str(s["name"]).to_upper(), ["%d day%s left" % [left, "" if left == 1 else "s"]], ArtFolder.find("backgrounds", "starweald"))
 	t.tooltip_text = "%s\n%s\nEvery adventure you start this season has it. Next: %s.\nTap to turn seasons off in Settings." % [s["name"], s["text"], Seasons.next_name(now)]
@@ -460,9 +462,15 @@ func _champion_chip(area):
 	chip.offset_bottom = -12
 	chip.offset_top = -12
 	area.add_child(chip)
+	# a sideways phone: the buttons under the face, so that the box keeps to the side column (beside it they reached
+	# over the map and covered a place)
+	var low = UITheme.phone_pages and not UITheme.upright
+	var stack = VBoxContainer.new()
+	stack.add_theme_constant_override("separation", 8)
+	chip.add_child(stack)
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
-	chip.add_child(row)
+	stack.add_child(row)
 	var second = partner()
 	if second != "":   # two go together: both of them, with the letter of their synergy between them
 		var r = PairUI.rating(ui, champ, second)
@@ -470,13 +478,14 @@ func _champion_chip(area):
 		two.name = "ChipPair"
 		two.get_node("PairTier").tooltip_text = "Synergy: %s, %.1f of 10" % [r["tier"], r["score"]]
 		row.add_child(two)
-	else:
-		var por = ChampionPortrait.new().setup("", db().art_file(c["card"]), prog().level(champ), 0, false).with_region(str(c.get("region", "")))
+	else:   # the painting cut at the face: a whole small portrait with its badges showed no champion at this size
+		var por = ArtTile.new()
 		por.name = "ChipPortrait"
-		por.custom_minimum_size = Vector2(60, 82) if UITheme.phone_pages else Vector2(66, 90)
+		por.face = true
+		por.custom_minimum_size = Vector2(82, 88) if UITheme.phone_pages else Vector2(92, 104)
+		por.setup("", [], db().art_file(c["card"]))
 		por.set_meta("zoom_card", c["card"])
 		por.tooltip_text = "%s: champion page" % c["name"]
-		menus.prestige_portrait(por, champ)
 		por.pressed.connect(open_champion_page)
 		row.add_child(por)
 	var info = VBoxContainer.new()
@@ -485,7 +494,9 @@ func _champion_chip(area):
 	row.add_child(info)
 	var n = ui._add_label(info, str(c["name"]) if second == "" else "%s & %s" % [PairUI.PairSynergy.short_name(db(), champ), PairUI.PairSynergy.short_name(db(), second)], 15, UITheme.GOLD_BRIGHT)
 	UITheme.heading(n, 15, UITheme.GOLD_BRIGHT, 1, 700)
-	n.custom_minimum_size.x = 150
+	n.custom_minimum_size.x = 150 if not low else 120
+	if low:
+		info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	n.clip_text = true
 	n.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	ui._add_label(info, "LEVEL %d" % prog().level(champ) if second == "" else "LEVELS %d AND %d" % [prog().level(champ), prog().level(second)], 12, UITheme.TEXT)
@@ -495,7 +506,7 @@ func _champion_chip(area):
 		info.add_child(stars)
 	var btns = HBoxContainer.new()
 	btns.add_theme_constant_override("separation", 6)
-	info.add_child(btns)
+	(info if not low else stack).add_child(btns)
 	if second == "" or not (UITheme.upright and UITheme.phone_pages):   # (no room beside two faces; a tap on the first opens it)
 		var page_b = ui._add_button(btns, "Champion", open_champion_page)
 		page_b.name = "ChipChampionPage"
@@ -509,6 +520,11 @@ func _champion_chip(area):
 		add.name = "ChipPartnerPage"
 		add.set_meta("chip", true)
 		add.tooltip_text = "Take a second champion along: both decks and star powers, half the XP each" if second == "" else "Change the partner, or go alone"
+	if low:
+		chip.custom_minimum_size.x = side_w()
+		for b in btns.get_children():
+			UITheme.chip(b, false)
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
 # The second champion that goes along on this adventure ("" = alone, the usual way).
 func partner() -> String:
@@ -693,7 +709,6 @@ func _adventure_row(body, aid):
 	b.disabled = why != ""
 	b.set_meta("chip", true)
 	UITheme.chip(b, aid == adventure)
-	b.add_theme_font_override("font", UITheme.symbols())
 	b.pressed.connect(choose_adventure.bind(aid))
 	body.add_child(b)
 

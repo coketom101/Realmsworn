@@ -22,6 +22,7 @@ var mate = null           # a second champion beside the first (a run of two)
 var tone = Color.WHITE    # the light on the paintings (cold after a defeat)
 var veil = Veil.new()
 var specks = null
+var under = null          # what lies behind the page (main.backdrop): not drawn while the stage covers the window (speed)
 var _t = 0.0
 var _lean = Vector2.ZERO
 var _slide = 0.0
@@ -43,6 +44,18 @@ func _ready():
 	resized.connect(fit)
 	set_process(moves)
 	fit()
+
+func _enter_tree():
+	if under != null:
+		under.visible = false
+
+func _exit_tree():
+	if under != null and is_instance_valid(under):
+		under.visible = true
+
+# The page brings its own dark for its words.
+func no_veil():
+	veil.visible = false
 
 func show_picture(file, melt = false):
 	if file == path:
@@ -134,28 +147,38 @@ func _process(delta):
 			f.position = f.get_meta("at") + _lean * Vector2(1.0, 0.5) + Vector2(_slide, sin(_t * 0.5) * DRIFT - DRIFT)
 
 class Back extends Control:
+	const COLS = 14
+	const ROWS = 9
+	const DARK = Color(0.34, 0.35, 0.46)
 	var art_file = ""
 	var colour = Color.WHITE
 	var light = 0.5   # where across it the light stands
 	func _init():
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 	func _draw():
-		draw_rect(Rect2(Vector2.ZERO, size), Color("#050814"))
 		var tex = CardWidget.texture_for(self, art_file, 224) if art_file != "" else null   # the small copy: soft by itself
-		if tex != null:
-			var src = HomeParts.Picture.cover(tex.get_size(), size, 0.3)
-			draw_texture_rect_region(tex, Rect2(Vector2.ZERO, size), src, Color(0.34, 0.35, 0.46))
-		# the region's light from behind the champion
+		var src = HomeParts.Picture.cover(tex.get_size(), size, 0.3) if tex != null else Rect2()
+		# one mesh, one layer (three over the whole window cost a phone too much): the region's light from behind the
+		# champion is in the colours of its corners
 		var c = size * Vector2(light, 0.42)
-		var pts = PackedVector2Array([c])
-		var cols = PackedColorArray([Color(colour, 0.26)])
+		var pts = PackedVector2Array()
+		var uvs = PackedVector2Array()
+		var cols = PackedColorArray()
 		var tris = PackedInt32Array()
-		for k in range(25):
-			pts.append(c + Vector2.from_angle(TAU * k / 24.0) * size.y * 0.8)
-			cols.append(Color(colour, 0.0))
-			if k < 24:
-				tris.append_array([0, k + 1, k + 2])
-		RenderingServer.canvas_item_add_triangle_array(get_canvas_item(), tris, pts, cols)
+		for j in range(ROWS + 1):
+			for i in range(COLS + 1):
+				var p = Vector2(float(i) / COLS, float(j) / ROWS)
+				var near = clampf(1.0 - (p * size).distance_to(c) / max(1.0, size.y * 0.8), 0.0, 1.0)
+				pts.append(p * size)
+				if tex != null:
+					uvs.append((src.position + p * src.size) / tex.get_size())
+					cols.append(DARK.lerp(Color(colour.r, colour.g, colour.b), near * 0.42))
+				else:
+					cols.append(Color("#050814").lerp(Color(colour.r, colour.g, colour.b), near * 0.26))
+				if i < COLS and j < ROWS:
+					var k = j * (COLS + 1) + i
+					tris.append_array([k, k + 1, k + COLS + 2, k, k + COLS + 2, k + COLS + 1])
+		RenderingServer.canvas_item_add_triangle_array(get_canvas_item(), tris, pts, cols, uvs, PackedInt32Array(), PackedFloat32Array(), tex.get_rid() if tex != null else RID())
 
 # The painting, solid in its middle and clear at its edges.
 class Figure extends Control:
@@ -233,10 +256,18 @@ class Specks extends Control:
 		_t += delta
 		queue_redraw()
 	func _draw():
-		for s in _seeds:
+		var pts = PackedVector2Array()
+		var cols = PackedColorArray()
+		var tris = PackedInt32Array()
+		for s in _seeds:   # each a six-sided glow round a bright middle, all in one mesh
 			var y = fposmod(s[1] - _t * s[2], 1.0)
 			var at = Vector2((s[0] + sin(_t * 0.6 + s[4]) * 0.012) * size.x, y * size.y)
 			var a = sin(y * PI) * (0.55 + 0.35 * sin(_t * 1.7 + s[4]))
-			draw_circle(at, s[3] * 2.6, Color(colour, a * 0.16))
-			draw_circle(at, s[3], Color(colour.lightened(0.45), a * 0.8))
-
+			var k = pts.size()
+			pts.append(at)
+			cols.append(Color(colour.lightened(0.45), a * 0.95))
+			for i in range(6):
+				pts.append(at + Vector2.from_angle(i * PI / 3.0) * s[3] * 2.2)
+				cols.append(Color(colour, 0.0))
+				tris.append_array([k, k + 1 + i, k + 1 + (i + 1) % 6])
+		RenderingServer.canvas_item_add_triangle_array(get_canvas_item(), tris, pts, cols)

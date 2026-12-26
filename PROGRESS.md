@@ -6500,3 +6500,12 @@ Thomas said yes to bosses you can play, with "op powers and star sets", in a sec
 - Game modes: the painting is the head of the tile, edge to edge, with the name and stars on it, three tiles a row on PC. A press on the painting is a press on Choose champion.
 - Phones: library cards grow until the row is full; power and relic rewards on a sideways phone are wide plates beside each other, with letters to read (they were 9 px).
 - No new art, sound or voice. Tests tests/suites/design_battle.gd.
+
+## A better version of the design, part 3: world map, Get ready, end of a run (2026-12-25)
+- World map: the painting fills its room as far as every place stays in view and melts into the dark at its edges; the places wear cut name plates; the champion on the side has their face in a frame.
+- Get ready: the champion's painting stands behind the page with name, level, bonuses and the adventure's picture on it; Champion, Adventure, Relics and Options are tabs in the title bar over one glass panel, and the champion list fills it.
+- End of a run: the champion's painting with VICTORY or DEFEAT in metal under their face (cold after a defeat), every reward on a plate with its icon, the story's tags on dark plates so they read over any picture. A sideways phone scrolls what the run paid under the verdict; upright the painting tops the page and scrolls away with it.
+- A chosen adventure tile no longer lies under a gold wash (ArtTile).
+- Two champions: both stand on the Get ready page and on the end page (upright the two melt into each other at the top), each with a card of their own under the verdict; the small pictures of a pair are cut at the face.
+- Fixed: on a sideways phone the champion's box with its new Partner button reached over the map, so Hollowfen and Neon Verge could not be tapped. Its buttons now stand under the face and it keeps to the side column (world_map_start_check, sideways, failed on main).
+- No new art, sound or voice. Tests tests/suites/design_map_setup_end.gd; real taps with adventure_start_check and world_map_start_check: 0 failures.

@@ -28,6 +28,7 @@ var title_size = 20
 var crown = false       # it is the head of a bigger plate: square at its foot, where the picture melts into the plate
 var face = false        # a champion's painting: cut so that the face shows, whatever the tile's shape
 
+const FACE_NEAR = 190.0
 const CUT = 12.0   # how much of each corner is cut away
 const DARK = Color(0.02, 0.03, 0.09)     # what the picture melts into under the words
 const PLATE = Color(0.055, 0.072, 0.168)   # (a crown: the plate under it)
@@ -64,6 +65,8 @@ func _draw():
 	if tex != null:
 		var ts = tex.get_size()
 		var k = max(art.size.x / ts.x, art.size.y / ts.y)
+		if face and size.x < size.y * 1.1:
+			k *= clampf(FACE_NEAR / size.y, 1.0, 1.8)   # a small tall frame shows the face, not a tiny figure
 		var src_size = art.size / k
 		var from = (ts.y - src_size.y) * 0.35
 		if face:   # the head stands in the upper part of the cut
@@ -118,6 +121,7 @@ func _draw():
 		tfs -= 1
 		tw = font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, tfs).x
 	y -= 4
+	tfs = int(min(tfs, max(11.0, (y - art.position.y) * 0.95)))   # (a low tile: the title stays inside it)
 	draw_string_outline(font, Vector2(art.position.x + pad, y), title, HORIZONTAL_ALIGNMENT_LEFT, -1, tfs, 4, Color(0, 0, 0, 0.8))
 	draw_string(font, Vector2(art.position.x + pad, y), title, HORIZONTAL_ALIGNMENT_LEFT, -1, tfs,
 		title_color if locked_reason == "" else Color(title_color, 0.55))

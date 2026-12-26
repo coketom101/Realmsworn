@@ -1,7 +1,8 @@
 extends SceneTree
 # Dev tool: the victory picture (src/ui/victory_picture.gd) of a made-up won run, both shapes, as <out>_tall.png and
 # <out>_wide.png: xvfb-run -a godot --path . --audio-driver Dummy -s tools/victory_picture.gd -- <out> [champion id]
-# [hit=<card id>:<damage>] [long] [nightmare]. The run is the one of the run_story screenshot scenario.
+# [hit=<card id>:<damage>] [long] [nightmare]
+# [pair=<champion id>] (a second champion beside it). The run is the one of the run_story screenshot scenario.
 const VictoryPicture = preload("res://src/ui/victory_picture.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 var ui
@@ -28,6 +29,9 @@ func _process(_delta):
 				e["form"] = str(forms[-1]) if not forms.is_empty() else str(c["card"])
 				e["deck"] = _deck_of(a)
 				e["best_hit"]["from"] = "card:" + e["form"]
+			elif a.begins_with("pair="):
+				e["partner"] = a.trim_prefix("pair=")
+				e["partner_form"] = str(ui.db.champions[e["partner"]]["card"])
 			elif a.begins_with("hit="):
 				e["best_hit"]["from"] = "card:" + a.trim_prefix("hit=").rsplit(":", true, 1)[0]
 				e["best_hit"]["dmg"] = int(a.get_slice(":", a.get_slice_count(":") - 1))

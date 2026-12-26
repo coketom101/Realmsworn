@@ -1,0 +1,10 @@
+{
+ "title": "Two champions, one adventure",
+ "text": "Press + Partner on the world map and take two champions along: both decks, both sets of star powers. A letter shows how well they fit, with the best partners on top. They split the XP.",
+ "shot": "two_champions",
+ "go": "world_map",
+ "try": "CHOOSE A PARTNER",
+ "feature": "pairs",
+ "tint": "#ffd76a",
+ "order": 10
+}

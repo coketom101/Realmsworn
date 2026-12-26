@@ -405,6 +405,8 @@ var raised = false   # (a hand card) lifted by the pointer or a finger, so nothi
 func _hover(on):
 	if held:
 		return
+	if mark == "offer":
+		queue_redraw()
 	var motion = not UITheme.reduced_motion
 	var peek = get_node_or_null("HandPeek")   # a hand card's name ribbon (hand_peek.gd): the lifted card shows whole
 	if info.has("hand_room") and float(info["hand_room"]) < size.x:
@@ -461,8 +463,11 @@ func _draw():
 	if tile and not info.get("back", false):
 		_draw_tile()
 		return
-	if MARK_COLORS.has(mark):
-		var glow = UITheme.mark_color(mark)
+	# an offered card (a shop's, a reward's) has no halo of its own: a page of green rings said nothing; the one under
+	# the pointer and the chosen one glow gold
+	var ring = "selected" if mark == "offer" and is_hovered() else mark
+	if MARK_COLORS.has(ring):
+		var glow = UITheme.mark_color(ring)
 		for i in range(4):
 			# a halo of rings outside the card (the medallion cards' top corners are open, so no fill under them)
 			draw_style_box(_rounded(Color(0, 0, 0, 0), Color(glow, 0.16 + 0.12 * i), 2, radius + 4 - i * 2), rect.grow(8 - i * 2))

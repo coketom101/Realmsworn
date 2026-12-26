@@ -161,12 +161,13 @@ static func away_of(profile, champ) -> Dictionary:
 			return a
 	return {}
 
-# The champions who could go now: unlocked, at home and not in the adventure under way (busy).
-static func at_home(prog, profile, busy = "") -> Array:
-	return prog.db.champions.keys().filter(func(c): return c != busy and prog.is_unlocked(c) and away_of(profile, c).is_empty())
+# The champions who could go now: unlocked, at home and not in the adventure under way (busy: one champion or a list).
+static func at_home(prog, profile, busy = []) -> Array:
+	var off = busy if busy is Array else [busy]
+	return prog.db.champions.keys().filter(func(c): return not off.has(c) and prog.is_unlocked(c) and away_of(profile, c).is_empty())
 
 # The party that suits a mission best, one champion at a time. Between equals someone who never went goes first.
-static func best_party(prog, profile, m, busy = "") -> Array:
+static func best_party(prog, profile, m, busy = []) -> Array:
 	var party = []
 	var free_ones = at_home(prog, profile, busy)
 	var seen = state(profile).get("seen", {})
@@ -189,7 +190,7 @@ static func slots(profile) -> int:
 	var done = int(state(profile).get("done", 0))
 	return data()["numbers"]["slots"].filter(func(n): return done >= int(n)).size() + Stronghold.extra(profile, "expedition_slots")
 
-static func why_not(prog, profile, id, party, busy = "") -> String:
+static func why_not(prog, profile, id, party, busy = []) -> String:
 	var m = mission(profile, id)
 	if m.is_empty():
 		return "That mission is gone."
@@ -205,7 +206,7 @@ static func why_not(prog, profile, id, party, busy = "") -> String:
 			return "%s can't go now." % short_name(prog.db, c)
 	return ""
 
-static func send(prog, profile, id, party, now, busy = "") -> bool:
+static func send(prog, profile, id, party, now, busy = []) -> bool:
 	if why_not(prog, profile, id, party, busy) != "":
 		return false
 	var s = state(profile)

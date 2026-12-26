@@ -6,6 +6,7 @@ extends Button
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const RegionIcon = preload("res://src/ui/region_icon.gd")
+const HeroPanel = preload("res://src/ui/hero_panel.gd")
 const WinSeal = preload("res://src/ui/win_seal.gd")
 
 var title = ""
@@ -21,6 +22,7 @@ var locked_reason = ""  # non-empty: dimmed, with this under a lock
 var selected = false
 var seal = {}           # a win mark (WinMarks.seal): a rosette under the stars, in its tier's colour
 var title_color = Color("#f3d48a")
+var face = false        # a champion's painting: cut so that the face shows, whatever the tile's shape
 
 func setup(t, sub_lines = [], picture = "") -> Button:
 	title = str(t)
@@ -43,6 +45,7 @@ func _draw():
 	var body = StyleBoxFlat.new()
 	body.bg_color = Color("#0a0f26")
 	body.set_corner_radius_all(radius)
+	body.corner_detail = 1
 	draw_style_box(body, rect)
 	var tex = CardWidget.texture_for(self, art_file, size.x) if art_file != "" else null
 	var art = rect.grow(-2)
@@ -50,7 +53,10 @@ func _draw():
 		var ts = tex.get_size()
 		var k = max(art.size.x / ts.x, art.size.y / ts.y)
 		var src_size = art.size / k
-		draw_texture_rect_region(tex, art, Rect2(Vector2((ts.x - src_size.x) * 0.5, (ts.y - src_size.y) * 0.35), src_size),
+		var from = (ts.y - src_size.y) * 0.35
+		if face:   # the head stands in the upper part of the cut
+			from = clampf(HeroPanel.face_top(art_file, tex) - src_size.y * 0.06, 0.0, ts.y - src_size.y)
+		draw_texture_rect_region(tex, art, Rect2(Vector2((ts.x - src_size.x) * 0.5, from), src_size),
 			Color(1, 1, 1) if locked_reason == "" else Color(0.45, 0.45, 0.55))
 	else:
 		draw_polygon(PackedVector2Array([art.position, Vector2(art.end.x, art.position.y), art.end, Vector2(art.position.x, art.end.y)]),

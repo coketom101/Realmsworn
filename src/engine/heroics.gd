@@ -151,6 +151,8 @@ static func unleash(c, p: int, team := {}):
 	if u.has("toll"):   # it never burns out, but every use after the first costs Nexus health (small_lands.gd)
 		load("res://src/engine/small_lands.gd").ultimate_paid(c, p)
 	c._count(p, "ultimates", 1)
+	if team.is_empty() and c.tale != null and c.db.champion_kind(str(u.get("card", ""))) != "":
+		c.tale.deed(p, c.db.champion_kind(str(u["card"])), "ults", 1)
 	c.fx.append({"t": "ultimate", "p": p, "card": str(u.get("card", "")), "name": str(move["name"]), "text": str(move["text"])})
 	if not team.is_empty():
 		c.fx[-1].merge({"with": team["with"], "pair": team["pair"], "move": team["id"]})

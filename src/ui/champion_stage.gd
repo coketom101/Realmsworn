@@ -55,6 +55,7 @@ func show_picture(file, melt = false):
 	figure.art_file = file
 	figure.upright = upright
 	figure.melt_top = drop > 0.0
+	figure.paired = mate != null
 	add_child(figure)
 	move_child(figure, veil.get_index())
 	fit()
@@ -80,6 +81,8 @@ func show_mate(file):
 	mate = Figure.new()
 	mate.art_file = file
 	mate.upright = upright
+	mate.paired = true
+	veil.paired = true   # (upright: no shade over the right half, that is where they stand)
 	add_child(mate)
 	move_child(mate, back.get_index() + 1)
 	fit()
@@ -87,7 +90,9 @@ func show_mate(file):
 # Where the two stand: [the first, the second].
 static func place_two(room: Vector2, clear: Array, up: bool) -> Array:
 	var one = place(room, clear, up, true)
-	var s = one.size * (0.72 if up else 0.84)
+	var s = one.size * (0.76 if up else 0.84)
+	if up:   # each has a half, and they melt into each other
+		return [Rect2(Vector2(room.x * 0.28 - s.x / 2.0, 0), s), Rect2(Vector2(room.x * 0.73 - s.x / 2.0, 0), s)]
 	var far = s.x * 0.5
 	var c = one.get_center().x
 	return [Rect2(Vector2(c - far * 0.42 - s.x / 2.0, one.position.y), s), Rect2(Vector2(c + far * 0.58 - s.x / 2.0, one.position.y), s)]
@@ -156,6 +161,7 @@ class Back extends Control:
 class Figure extends Control:
 	var art_file = ""
 	var upright = false
+	var paired = false     # one of two: its sides melt on an upright phone as well
 	var melt_top = false   # its upper edge melts too (it does not start at the window's top)
 	func _init():
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -165,8 +171,8 @@ class Figure extends Control:
 			return
 		var ts = tex.get_size()
 		var src = HomeParts.Picture.cover(ts, size, 0.0)
-		var xs = [0.0, 0.1, 0.27, 0.73, 0.9, 1.0] if not upright else [0.0, 1.0]
-		var xa = [0.0, 0.35, 1.0, 1.0, 0.35, 0.0] if not upright else [1.0, 1.0]
+		var xs = [0.0, 0.1, 0.27, 0.73, 0.9, 1.0] if not upright or paired else [0.0, 1.0]
+		var xa = [0.0, 0.35, 1.0, 1.0, 0.35, 0.0] if not upright or paired else [1.0, 1.0]
 		var ys = [0.0, 0.7, 0.86, 1.0]
 		var ya = [1.0, 1.0, 0.55, 0.0] if upright else [1.0, 1.0, 0.9, 0.6]
 		if melt_top:
@@ -193,6 +199,7 @@ class Figure extends Control:
 class Veil extends Control:
 	const D = Color(0.012, 0.018, 0.06)
 	var upright = false
+	var paired = false
 	var stand = [0.0, 0.0]
 	func _init():
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -201,7 +208,8 @@ class Veil extends Control:
 			PackedColorArray([Color(D, tl), Color(D, tr), Color(D, br), Color(D, bl)]))
 	func _draw():
 		if upright:
-			_shade(Rect2(size.x * 0.45, 0, size.x * 0.55, size.y * 0.5), 0.0, 0.74, 0.74, 0.0)
+			if not paired:
+				_shade(Rect2(size.x * 0.45, 0, size.x * 0.55, size.y * 0.5), 0.0, 0.74, 0.74, 0.0)
 			_shade(Rect2(0, size.y * 0.26, size.x, size.y * 0.24), 0.0, 0.0, 0.88, 0.88)
 			_shade(Rect2(0, size.y * 0.5, size.x, size.y * 0.5), 0.88, 0.88, 0.97, 0.97)
 			return

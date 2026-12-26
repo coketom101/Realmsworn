@@ -72,7 +72,7 @@ func test_ui_draft_and_double():
 	ui.menus.show_adventure_champions("", "base:mode_double")
 	check(ui.screen == "adventure_champions", "first champion picker")
 	ui.menus.show_adventure_champions("", "base:mode_double", "base:champ_veyra")
-	check(ui.screen == "adventure_champions", "second champion picker")
+	check(ui.screen == "partner", "the partner page asks for the second champion: %s" % ui.screen)
 	ui.start_mode("base:mode_double", "base:champ_veyra", 4, "base:champ_veyra")
 	check(ui.run == null and ui.message.contains("two different"), "two different champions needed")
 	ui.start_mode("base:mode_double", "base:champ_veyra", 4, "base:champ_orla")

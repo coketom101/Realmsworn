@@ -11,6 +11,7 @@ extends RefCounted
 #   "s:<subtype>"   "k:<keyword>"   "e:<event>" (EVENTS below)   "c:<counter>" (gives only)
 # A reason is a key that one side gives and the other wants. Everything is worked out from the run's state: nothing is
 # rolled, saved or changed. A new trigger, op or level-up counter that stands for one of EVENTS goes in its row there.
+const PairRun = preload("res://src/adventure/pair_run.gd")
 const Synergies = preload("res://src/content/synergies.gd")
 const DeckBonds = preload("res://src/content/deck_bonds.gd")
 
@@ -220,6 +221,8 @@ static func context(run, kit_only := false) -> Dictionary:
 	if kit_only and db.champions.has(champ):
 		var starter = str(db.champions[champ].get("starter_deck", ""))
 		deck = db.deck_list(starter) if db.decks.has(starter) else deck
+		if PairRun.on(run.state):   # both of a pair's
+			deck = deck + db.deck_list(str(db.champions[PairRun.champions(run.state)[1]].get("starter_deck", "")))
 	var held = [] if kit_only else run.state.get("powers", []) + run.state.get("relics", [])
 	var key = [kit_only, deck.duplicate(), held, run.run_champions(), db.get_instance_id()]
 	var slot = CTX + ("_kit" if kit_only else "")
@@ -237,9 +240,11 @@ static func context(run, kit_only := false) -> Dictionary:
 		else:
 			ctx["sources"].append({"name": str(src.get("name", "")), "wants": scan(db, pw, src)["wants"]})
 	var who = [champ, str(run.state.get("second_champion", ""))] + ([] if kit_only else run.state.get("supports", []))
+	var theirs = _stars_of(db, who[1]) if PairRun.on(run.state) else {}   # of a pair each champion reads its own stars
 	for i in range(who.size()):
 		if db.champions.has(who[i]) and not ctx["champions"].any(func(c): return c["id"] == who[i]):
-			ctx["champions"].append(_champion(db, who[i], stars if i == 0 else [], i < 2))
+			var own = stars.filter(func(s): return theirs.has(db.base_of(str(s[0]).get_slice("^", 0))) == (i == 1)) if i < 2 else []
+			ctx["champions"].append(_champion(db, who[i], own, i < 2))
 	var seen = {}
 	for id in deck:
 		seen[id] = int(seen.get(id, 0)) + 1
@@ -265,6 +270,16 @@ static func context(run, kit_only := false) -> Dictionary:
 				ctx["cards"][k][base] = int(ctx["cards"][k].get(base, 0)) + n
 	run.set_meta(slot, [key, ctx])
 	return ctx
+
+# The star powers of a champion's constellations, all its star sets: {power id: true}.
+static func _stars_of(db, cid) -> Dictionary:
+	var out = {}
+	for c in db.constellations.values():
+		if str(c.get("champion", "")) == cid:
+			for n in c.get("nodes", []):
+				for pw in n.get("effect", {}).get("powers", []):
+					out[str(pw)] = true
+	return out
 
 static func _card(db, id) -> Dictionary:
 	db.materialize(id)
@@ -372,9 +387,10 @@ static func _judge_power(run, kind, id, src) -> Dictionary:
 			r.append([74, "Made for %s" % ch["name"]])
 	_matches(db, ctx, h, r, "")
 	var lead = ctx["champions"][0]["name"] if not ctx["champions"].is_empty() else "you"
+	var two = PairRun.on(run.state)
 	if not relic and run.plan_powers().has(id):
-		r.append([61, "Suits the way %s plays" % lead])
-	_bucket_reason(db, ctx, _styles(db, src).filter(func(s): return ctx["buckets"].has(s)), "Fits %s's plan: %%s" % lead if relic else "Fits your plan: %s", r, 42)
+		r.append([61, "Suits the way %s plays" % lead if not two else "Suits the way you two play"])
+	_bucket_reason(db, ctx, _styles(db, src).filter(func(s): return ctx["buckets"].has(s)), "Fits %s's plan: %%s" % lead if relic and not two else "Fits your plan: %s", r, 42)
 	if relic:
 		for other in own:
 			if str(other) != "" and db.champions.has(other) and not ctx["champions"].any(func(c): return c["id"] == other):

@@ -1800,29 +1800,7 @@ func screenshot_setup(scenario):
 		"victory", "defeat":
 			ui.start_game("base:enc_hours", 21)
 			ui._on_confirm_mulligan()
-			# play it out on the engine and draw once (redrawing the table after every move ran out of memory)
-			var bot2 = Main.AIPlayer.new("aggressive")
-			var foe_bot = Main.AIPlayer.new("defensive")
-			var n = 0
-			while n < 4000 and ui.game.phase != "over":
-				n += 1
-				var who = ui.game.priority
-				if ui.game.phase == "mulligan":
-					who = ui.ME if not ui.game.players[ui.ME]["mulligan_done"] else ui.FOE
-				ui.game.apply(bot2.choose(ui.game, ui.ME) if who == ui.ME else foe_bot.choose(ui.game, ui.FOE))
-			if scenario == "defeat":   # the same battle, lost
-				ui.game.winner = ui.FOE
-				ui.game.players[ui.ME]["nexus"] = 0
-				ui.game.players[ui.FOE]["nexus"] = 9
-			ui._reset_animation_memory()
-			ui.fx_before = {}
-			ui._refresh()
-			if ui.result_banner != null:
-				if ui.result_banner.has_meta("tween"):
-					ui.result_banner.get_meta("tween").kill()
-				ui.result_banner.modulate.a = 1.0
-				ui.result_banner.scale = Vector2.ONE
-				ui.result_banner.arrive(1.0)
+			_play_out(scenario == "defeat")
 		"champions":
 			ui.progression.add_xp("base:champ_veyra", 2500)
 			ui.progression.grant_relic("base:relic_old_tome")
@@ -1874,6 +1852,75 @@ func screenshot_setup(scenario):
 				ui.menus.world_map().open_place("crimson_reach")
 			elif scenario == "world_map_beyond":
 				ui.menus.world_map().set_map("beyond_realms")
+		"pair_partner", "pair_world_map", "pair_setup":   # two champions on one adventure (src/ui/pair_ui.gd)
+			var pair = _pair_ready()
+			ui.saves.delete_run(ui.PROFILE)
+			var wm = ui.menus.world_map()
+			wm.open(pair[0])
+			if scenario != "pair_partner":
+				load("res://src/ui/pair_ui.gd").remember(ui, pair[0], pair[1])
+				wm.open_place("crimson_reach")
+			if scenario == "pair_partner":
+				wm.open_partners()
+			elif scenario == "pair_setup":
+				wm.more_options()
+		"pair_run_map", "pair_battle", "pair_battle_hurt", "pair_battle_over", "pair_won", "pair_deck", "pair_reward", "pair_shop", "pair_fuse":   # their run: the road, a fight, the end
+			var two = _pair_ready()
+			ui.saves.delete_run(ui.PROFILE)
+			ui.start_adventure("base:adv_ashen_road", two[0], 42, two[1])
+			if scenario == "pair_run_map":
+				return
+			ui.run.enter("boon0")
+			ui.run.choose_reward(0)
+			if scenario == "pair_deck":
+				ui.show_run()
+				ui.open_run_viewer("champion")
+				return
+			ui.run.enter("a1")
+			if scenario.begins_with("pair_battle"):
+				ui.show_run()
+				ui.profile["settings"]["enemy_pace"] = "instant"
+				ui._on_confirm_mulligan()
+				while not ui.game.choices.is_empty():
+					ui._do({"type": "choose", "player": ui.ME, "index": 0})
+				if scenario == "pair_battle_over":
+					_play_out()
+				if scenario == "pair_battle_hurt":
+					ui.game.players[ui.ME]["mana"] = 10
+					for c in ["base:veyra", "base:grask", "base:shieldbearer"]:
+						ui.game.summon(ui.ME, c)
+					ui.game.players[ui.ME]["nexus"] = 8
+					ui.game.events.clear()
+					ui.game.choices.clear()
+					ui._refresh()
+				return
+			ui.run.finish_combat(0, 15)
+			if scenario == "pair_reward":
+				ui.show_run()
+				return
+			if scenario == "pair_shop":
+				ui.run.choose_reward(0)
+				ui.run.state["position"] = "c1"
+				ui.run.state["completed"] = ["a1", "b1", "c1"]
+				ui.run.enter("d1")
+				ui.show_run()
+				return
+			if scenario == "pair_fuse":   # the camp's Fuse page, a card of each champion on the forge
+				ui.run.choose_reward(0)
+				ui.run.state["node"] = ui.run.adventure()["nodes"].filter(func(n): return n["type"] == "healer")[0]["id"]
+				ui.run.state["status"] = "healer"
+				ui.show_run()
+				ui.adventure_ui._stops_part().show_fuse()
+				var page = ui.adventure_ui._stops_part().fuse_page
+				for c in page.parts().slice(0, 2):
+					page._on_card(c["entries"][-1]["base"])
+				return
+			ui.run.state["status"] = "won"
+			ui.run.state["xp"] = 1400
+			ui.run.state["recap"] = {"battles": [
+				{"name": "Pit Hounds", "won": true, "rounds": 5, "biggest_hit": 9, "plays": {"base:shieldbearer": 3}, "heroes": {"base:veyra": {"dmg": 14, "kills": 2, "plays": 1}, "base:grask": {"dmg": 9, "kills": 1, "plays": 1, "levels": 1}}},
+				{"name": "The Crimson Champion", "won": true, "foe": "base:brute", "type": "boss", "dealt": 31, "taken": 6, "rounds": 7, "biggest_hit": 15, "plays": {"base:shieldbearer": 3}, "heroes": {"base:veyra": {"dmg": 21, "kills": 3, "plays": 1, "levels": 1, "ults": 1}, "base:grask": {"dmg": 26, "kills": 4, "plays": 2, "levels": 1, "ults": 1}}}]}
+			ui.show_run()
 		"showroom", "showroom_new", "showroom_max":   # the champion page's first section (src/ui/champion_showroom.gd)
 			ui.saves.delete_run(ui.PROFILE)
 			var sid = "base:champ_veyra"
@@ -3120,3 +3167,36 @@ func _reveal_shot(kind):
 	ui.run.state["status"] = "reward"
 	ui.run.state["offer"] = {"kind": "card" if kind == "common" else kind, "options": options}
 	ui.show_run()
+
+# A profile with a fair roster, and the two who travel in the pair_ scenarios.
+func _pair_ready() -> Array:
+	var pair = ["base:champ_veyra", "base:champ_grask"]
+	ui.profile["adventures"]["won"] = 60
+	for id in pair:
+		ui.progression.add_xp(id, 9000)
+	return pair
+
+# Plays the battle to its end on the engine and shows it once (redrawing the table after every move ran out of memory).
+func _play_out(lost := false):
+	var bot2 = Main.AIPlayer.new("aggressive")
+	var foe_bot = Main.AIPlayer.new("defensive")
+	var n = 0
+	while n < 4000 and ui.game.phase != "over":
+		n += 1
+		var who = ui.game.priority
+		if ui.game.phase == "mulligan":
+			who = ui.ME if not ui.game.players[ui.ME]["mulligan_done"] else ui.FOE
+		ui.game.apply(bot2.choose(ui.game, ui.ME) if who == ui.ME else foe_bot.choose(ui.game, ui.FOE))
+	if lost:   # the same battle, lost
+		ui.game.winner = ui.FOE
+		ui.game.players[ui.ME]["nexus"] = 0
+		ui.game.players[ui.FOE]["nexus"] = 9
+	ui._reset_animation_memory()
+	ui.fx_before = {}
+	ui._refresh()
+	if ui.result_banner != null:
+		if ui.result_banner.has_meta("tween"):
+			ui.result_banner.get_meta("tween").kill()
+		ui.result_banner.modulate.a = 1.0
+		ui.result_banner.scale = Vector2.ONE
+		ui.result_banner.arrive(1.0)

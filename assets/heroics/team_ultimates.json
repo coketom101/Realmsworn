@@ -1,6 +1,7 @@
 {
 "schema_version": 1,
 "need": 45,
+ "pair_need": 30,
 "guard": 3,
 "kin": {"text": "Same land: grant both champions +2|+2.", "effects": [{"op": "buff", "target": "team_champions", "power": 2, "health": 2}]},
 "moves": [

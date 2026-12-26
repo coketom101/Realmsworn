@@ -34,6 +34,7 @@ static func of_run(state: Dictionary) -> Dictionary:
 	out["places_freed"] = 1 if result.get("dark", {}).get("freed", false) else 0
 	out["hearts_broken"] = 1 if result.get("dark", {}).get("heart", false) else 0
 	out["season_wins"] = 1 if state.get("status", "") == "won" and not state.get("season", {}).is_empty() else 0
+	out["pair_wins"] = 1 if state.get("status", "") == "won" and state.get("pair", false) else 0
 	return out
 
 # Adds one finished battle to the run's own count (main._on_battle_done), so endless runs count past the recap's end.

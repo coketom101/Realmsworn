@@ -6425,7 +6425,7 @@ Thomas said yes to: "each champion offers a challenge for the run, such as 'win 
 - Reaching it earns the gift only this champion gives, a power for the rest of the road; a feat gives its stronger "II" version. 297 goals, quotes and gifts were written by hand (tools/personal_goals/*.txt); a champion made in the studio uses the line `*`.
 - How many of something a goal asks for comes from bot runs of every champion with every star set (one star on a 3-star road, all six on a Nightmare), in between by the stars you hold and by how many battles the road has. Champions grow less below Power Fantasy, so that feat asks for less there. On Nightmares below Power Fantasy enemies have 20% more Nexus once you have the gift (50% on 9 and 10), because it won too many runs there; elsewhere it moved little (docs/balance/personal_goals_2026-12-25.md).
 - Where you see it: the star note over the map, a chip in battle (it turns gold and says so the moment the goal is met), the run panel, the gift page after the battle, the run's story, a line on the results page and a number on the champion's Record tab. The first time a champion's goal is ever reached pays 10 fragments and 30 stardust.
-- It opens with the sixth win for new players (feature card, Guide; the wins before it were full), has two achievements and a weekly quest, and a switch in Settings > Gameplay > ADVANCED. Not in heists, hunts, the ladder, boss rush, endless or the guided adventure, nor on maps with fewer than three battles.
+- It opens with the seventh win for new players (feature card, Guide; the wins before it were full), has two achievements and a weekly quest, and a switch in Settings > Gameplay > ADVANCED. Not in heists, hunts, the ladder, boss rush, endless or the guided adventure, nor on maps with fewer than three battles.
 - Rules src/adventure/personal_goals.gd, counting src/engine/goal_watch.gd, pages src/ui/goal_ui.gd. Tests tests/suites/personal_goals.gd, tests/test_personal_goals.py; screenshot scenarios goal_offer, goal_map, goal_battle, goal_gift (`champ=`, `goal=1`). No new art: gifts wear the champion's Mark.
 
 ## Victory picture (2026-12-25)
@@ -6456,6 +6456,28 @@ Thomas asked for an overhaul of the design in all areas, then made it clear: "I 
 - Menu pages that had only the night sky stand before one of the painted backgrounds (main.PAGE_PAINTINGS), dimmed for reading.
 - The deck pile's tracker line no longer widens a sideways phone's battle page.
 - No new art, sound or voice. Tests tests/suites/design_overhaul.gd; screenshot scenarios victory, defeat, menu.
+
+## Two champions on one adventure (2026-12-25)
+Thomas asked for a way to take two champions with both star powers and both decks, half the adventure's XP each and no support champions on the road; then for the victory screen and other pages to suit it, every adventure to choose from as normal, Team Ultimates and fusions to work well with it, a synergy rating and recommended partners. One champion stays the main way to play.
+- How it starts: "+ Partner" beside your champion on the world map (also on the setup page and in Twin Banners). Any adventure works. The choice is remembered per champion; nothing changes for a run with one champion. It opens with the seventh win for a new player; older saves have it at once.
+- Rules (src/adventure/pair_run.gd): both starting decks with each one's star set, both sets of star powers, Marks, relics and starting items; of Nexus, gold, healing and rerolls the better of the two. One of the two is always in the opening hand. XP is split in half. A support champion stop is a Sworn Bond instead (an item for one of the two). A code shared by a pair starts a pair; runs saved before this keep the lighter duo they had.
+- Partner page (src/ui/pair_ui.gd): the two side by side, a synergy rating from 0 to 10 with a letter from S to D and its reasons in words, the named duo bonus, the pair's Team Ultimate, the six best partners on top, and "Best match first" for everyone else.
+- Synergy (src/content/pair_synergy.gd): what one of them makes that the other pays off, shared playstyle buckets, how many cards of each deck suit the other, playstyles and mana curve. No hand-made list, so new champions are rated by themselves. It rates how well the decks fit; bots win about as often with the worst matches as with the best.
+- In a battle your hero panel is split between the two faces, and each reacts for itself; the entrance names both. Their Team Ultimate needs 30 points instead of 45. Rewards and shop cards say whom they suit (VEYRA, GRASK or BOTH). The camp's fusion page sorts the deck by whose card it is. The map token, run bar, run story and Battles > Runs show both.
+- Victory page: both with a level bar each, "1,400 XP, half each", and what each of them did (damage, kills, level-ups, Ultimates), the better number in gold. The painted happy and hurt faces are now on the page of a single champion too. "Share this win" shows both, side by side, with both names.
+- Two achievements (win 1 and 25 adventures with two champions), and no quest that asks for it: one champion stays the main way to play.
+- Enemies have more Nexus against a pair (PairRun.ANSWER), measured in docs/balance/two_champions_2026-12-25.md. The player's side was never weakened.
+- Fixed on the way: a champion travelling as the second one could be left out of the Encroaching Dark's thanks (dark_ui.gd read a key that does not exist).
+- No art, sounds or voices were bought. Not tried on a real phone.
+- Tests: tests/suites/pair_run.gd. Shots: pair_partner, pair_world_map, pair_setup, pair_run_map, pair_battle, pair_battle_hurt, pair_reward, pair_shop, pair_fuse, pair_deck, pair_won. `battle_fit_check` takes `duo`; sims take `pair=<champion>|next|random|best|worst`, `pair_nexus=`, `pair_power=`, `pairlog`.
+
+## A better version of the design, part 2: shop and rewards (2026-12-25)
+- Shop: a sideways phone's shelf holds whole cards up to 1.3x the size, every ware has a price tag as wide as itself (tap the card or the tag), an item's words stand beside its card there and under it elsewhere, both versions of an upgrade share one tag, and the stop's name stands over the shelf with one line on what to do. A price you can't pay is grey and says so on the card's details.
+- Item rewards: the item's picture, rarity, name and words on a plate, beside the card on phones and under it on PC (and on a sideways phone with four choices, whose cards had shrunk to stamps).
+- Upgrade rewards: the upgraded cards themselves are the choice, grown to the page, with the upgrade's name and words under each. The loose icon over each card is gone (the card's own hexagon shows it).
+- Support champions: a painting cut so the face shows, wide over the column on PC, down its side on phones; a long card name takes smaller letters before it is cut.
+- A choice under the mouse gets a gold ring instead of a blue glow (CardWidget mark "offer"), and the reward pages' background is a little brighter.
+- No new art, sound or voice. Tests tests/suites/design_shop_rewards.gd; scroll_check over 18 shop and reward scenarios in PC, sideways and upright, and 10 on 16:9 phones: 0 problems (a heist's shop upright still widens to 611 for its two extra numbers, as before).
 
 ## Play as the bosses (2026-12-25)
 Thomas said yes to bosses you can play, with "op powers and star sets", in a section of their own beside the champions. The first ten are in, with pictures the game already had (no new art, sound or voice).

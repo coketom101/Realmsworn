@@ -268,6 +268,9 @@ func setup(config):
 				draw_card(p, true)
 			if s.get("open_play", false):
 				_playable_opening(p, max(1, int(s.get("gems", 1))) + int(s.get("more_gems", 0)))
+			if not s.get("open_champion", []).is_empty():
+				pl["open_champion"] = _lead_kinds(s["open_champion"])
+				_champion_opening(p)
 	Mission.setup(self, config.get("mission", {}))
 	if config["player"].has("goal"):
 		aim = GoalWatch.new()
@@ -302,6 +305,26 @@ func _playable_opening(p, mana) -> void:
 	pl["hand"][worst] = pl["deck"][at]
 	pl["deck"][at] = out
 	_log("P%d: the opening hand trades %s for a card it can play in round 1" % [p, card(out).get("name", out)])
+
+# Side config "open_champion" [champion cards] (an adventure with two champions, src/adventure/pair_run.gd): an opening
+# hand without one of them swaps its costliest card for the first one in the deck, and again after the mulligan. No
+# random draw is used.
+func _champion_opening(p) -> void:
+	var pl = players[p]
+	var wanted = func(id): return pl["open_champion"].has(db.champion_kind(str(id)))
+	if pl["hand"].is_empty() or pl["hand"].any(wanted):
+		return
+	for i in range(pl["deck"].size()):
+		if not wanted.call(pl["deck"][i]):
+			continue
+		var worst = 0
+		for k in range(pl["hand"].size()):
+			if int(card(pl["hand"][k])["cost"]) > int(card(pl["hand"][worst])["cost"]):
+				worst = k
+		var out = pl["hand"][worst]
+		pl["hand"][worst] = pl["deck"][i]
+		pl["deck"][i] = out
+		return
 
 # Encounter card items: [{card, item}] puts the item on every copy of that card in the deck.
 func _with_items(deck, list):
@@ -1089,6 +1112,8 @@ func _mulligan(p, indices):
 	pl["deck"].append_array(back)
 	if not back.is_empty():
 		rng.shuffle(pl["deck"])
+	if pl.has("open_champion"):
+		_champion_opening(p)
 	pl["mulligan_done"] = true
 	if players[0]["mulligan_done"] and players[1]["mulligan_done"]:
 		phase = "main"
@@ -1585,7 +1610,9 @@ func _strike_attacker(a, defender):
 			excess = _rampage(att, blk, excess)
 		if excess > 0 and flows:
 			_from_unit(att)
-			_lifesteal(att, damage_nexus(defender, excess + (overwhelm_extra(att) if has_kw(att, "overwhelm") else 0), false, att["owner"]))
+			var over = damage_nexus(defender, excess + (overwhelm_extra(att) if has_kw(att, "overwhelm") else 0), false, att["owner"])
+			deed(att, "dmg", over)
+			_lifesteal(att, over)
 		if has_kw(att, "impact") and power > 0:
 			damage_nexus(defender, 1 + kw_bonus(att, "impact.damage"), false, att["owner"])
 	elif not a["was_blocked"] or flows:
@@ -1601,6 +1628,13 @@ func _strike_attacker(a, defender):
 		if answers:
 			SmallLands.nexus_strikes(self, defender, att)
 
+# What a champion does by itself, for the battle's story (battle_tale.gd heroes; no rule reads it).
+func deed(u, key: String, n: int):
+	if tale != null and u != null and n > 0:
+		var kind = db.champion_kind(u["card"])
+		if kind != "":
+			tale.deed(u["owner"], kind, key, n)
+
 # The next hit on a Nexus is this unit's (only the run's story asks, battle_tale.gd).
 func _from_unit(u):
 	if tale != null:
@@ -1615,6 +1649,7 @@ func _strike_nexus(att, defender):
 		"card": att["card"], "blade": att.get("volley", false), "p": att["owner"]})
 	if caravan:
 		fx[-1]["caravan"] = true   # UI: the blow lands on the caravan, not on your Nexus gem
+	deed(att, "dmg", dealt)
 	_lifesteal(att, dealt)
 	_formidable_grows(att)
 	if has_kw(att, "impact"):
@@ -1669,6 +1704,7 @@ func _strike(source, target, amount = -1):
 	if health_of(target) <= 0:
 		_count(source["owner"], "ally_kills", 1)
 		source["kills"] += 1
+		deed(source, "kills", 1)
 		if has_kw(source, "fury"):
 			var fury = 2 if rules >= KW_RULES else 1
 			source["power"] += fury + kw_bonus(source, "fury.power")
@@ -3935,6 +3971,7 @@ func _level_up(u, into, path = ""):
 	fx.append({"t": "level_up", "uid": u["uid"], "p": u["owner"], "card": into, "from": from_card, "path": path, "path_name": path_name})
 	if tale != null:
 		tale.levelled(self, u["owner"], into)
+		deed(u, "levels", 1)
 	_count(u["owner"], "champion_levelups", 1)
 	_broadcast(u["owner"], "champion_levels_up", {"event_unit": u["uid"], "path": path})
 

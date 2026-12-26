@@ -99,7 +99,7 @@ const KEYWORD_RULES = {"impact": ["damage"], "corrupted": ["damage"], "wither": 
 	"tough": ["amount"], "fury": ["power", "health"], "lifesteal": ["extra"], "regeneration": ["grow"], "overwhelm": ["extra"],
 	"vulnerable": ["damage"], "frostbite": ["damage", "shatter"], "stun": ["damage"], "ephemeral": ["power"], "barrier": ["power"], "spells": ["damage", "double"], "deep": ["threshold"],
 	"buffs": ["stay"], "nexus": ["shield", "tough"],
-	"reign": ["hit_cap", "nexus_cap", "free_cards"]}   # a boss you play as (src/adventure/lair.gd)
+	"reign": ["hit_cap", "nexus_cap", "free_cards"]}   # a boss you play as (src/adventure/lair_run.gd)
 # Which cards in your hand an effect changes (param kind "hand").
 const HAND_CARDS = {
 	"hand": "the cards in your hand", "hand_units": "the units in your hand", "hand_spells": "the spells in your hand",
@@ -318,13 +318,13 @@ const GOAL_STATS = ["adventures_played", "adventures_won", "nightmares_won", "ba
 	"cards_played", "spells_cast", "champion_levelups", "nexus_strikes", "units_destroyed", "blocks", "single_battles_won", "tournaments_won", "gf_adventures_won", "gf_hearts", "gf_saves", "gf_auto_picks", "gf_hints_taken", "pet_pats", "pets_adopted",
 	# the newer features (src/progression/feature_stats.gd)
 	"rivals_beaten", "hunters_beaten", "enemies_recruited", "cards_fused", "last_stands_won", "missions_done", "golden_foes", "oaths_kept", "trials_won", "giants_felled", "giant_parts", "night_wins",
-	"ground_wins", "portent_wins", "bond_wins", "guards_broken", "ultimates", "team_ultimates", "plans_stopped", "tides_turned", "grudges_settled", "places_freed", "hearts_broken", "season_wins", "relics_forged", "expeditions_home",
+	"ground_wins", "portent_wins", "bond_wins", "guards_broken", "ultimates", "team_ultimates", "plans_stopped", "tides_turned", "grudges_settled", "places_freed", "hearts_broken", "season_wins", "relics_forged", "expeditions_home", "lair_heroes", "lairs_held", "heroes_corrupted",
 	"bounty_clues", "bounties_slain", "monsters_slain", "heists_won", "echoes_beaten", "risks_won", "challengers_beaten", "goals_reached",
 	# read from the profile when shown, achievements only (Goals.STATE_STATS)
 	"champion_level", "stars_unlocked", "champions_unlocked", "legend_level", "endless_floor", "regions_won", "ascent_level",
-	"stronghold_levels", "keepsakes_found", "gilded_cards", "features_met", "team_moves"]
+	"stronghold_levels", "keepsakes_found", "gilded_cards", "features_met", "team_moves", "bosses_held"]
 const STATE_GOAL_STATS = ["champion_level", "stars_unlocked", "champions_unlocked", "legend_level", "endless_floor", "regions_won", "ascent_level",
-	"stronghold_levels", "keepsakes_found", "gilded_cards", "features_met", "team_moves"]
+	"stronghold_levels", "keepsakes_found", "gilded_cards", "features_met", "team_moves", "bosses_held"]
 # A rotating quest can pick one of these from the period's seed when it starts.
 const QUEST_PICKS = ["champion", "region", "adventure"]
 const WEEKDAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]

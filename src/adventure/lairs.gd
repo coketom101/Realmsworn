@@ -122,8 +122,13 @@ static func unlocked(profile, id: String) -> bool:
 				return true
 	return false
 
-static func any_unlocked(profile) -> bool:
-	return all().any(func(b): return unlocked(profile, b["id"]))
+# The bosses that can be played now.
+static func unlocked_ids(profile) -> Array:
+	return all().map(func(b): return str(b["id"])).filter(func(id): return unlocked(profile, id))
+
+# How many different bosses have held their lair against all six.
+static func held(profile) -> int:
+	return all().filter(func(b): return int(record(profile, b["id"])["won"]) > 0).size()
 
 # What to do to play as it: "Win The Ashen Road to play as the Iron Warden."
 static func how_to_unlock(db, id: String) -> String:

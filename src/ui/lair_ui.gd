@@ -153,8 +153,9 @@ func _word(parent, text, room, points, tones = [LIGHT, DEEP], middle = false) ->
 # ---------- the Bosses section ----------
 func show_list():
 	ui.screen = "bosses"
+	ui.feature_look("play_as_bosses")
 	var content = menus.hub_page("Champions", "champions", "bosses")
-	var open = Lairs.all().filter(func(b): return Lairs.unlocked(ui.profile, b["id"])).size()
+	var open = Lairs.unlocked_ids(ui.profile).size()
 	var top = _row(content, 14)
 	_label(top, "Defend a lair of your own against six heroes. A boss joins you when you beat it on the road.", 15, UITheme.DIM).size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_label(top, "%d of %d" % [open, Lairs.all().size()], 15, UITheme.GOLD_BRIGHT)
@@ -327,6 +328,7 @@ func _sets(parent, b, rec, open, room):
 		v.alignment = BoxContainer.ALIGNMENT_CENTER
 		var l = _label(v, str(s["name"]), 15, LIGHT if i + 1 == set else UITheme.TEXT, 60.0)
 		UITheme.heading(l, 15, LIGHT if i + 1 == set else UITheme.TEXT, 0, 700)
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # (a heading keeps to one line by itself)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		var pips = Pips.new().setup(int(rec["stars"][i]), Lairs.STARS)
 		v.add_child(pips)
@@ -467,7 +469,7 @@ func _lair_bar(page, s, lair, b):
 	for i in range(LairRun.FIGHTS):
 		var seat = Seat.new()
 		var h_i = lair["heroes"][i] if i < lair["heroes"].size() else (lair["hero"] if i == lair["heroes"].size() and lair["step"] == "ready" else {})
-		seat.setup(ui, h_i, i, i < lair["heroes"].size(), 52.0 if not upright() else 38.0)
+		seat.setup(ui, h_i, i, i < lair["heroes"].size(), 52.0 if not upright() else 34.0)
 		seats.add_child(seat)
 	_fill(row)
 	var changes = _row(row if not upright() else page, 6)   # what you have built so far

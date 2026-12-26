@@ -29,7 +29,7 @@ const COPIES = 2         # of a corrupted hero in your deck
 static var TUNE = {
 	"nexus": 50, "stars": [0, 0, 1, 2, 3, 6], "hero_nexus": [30, 38, 46, 54, 62, 80], "strength": [85, 90, 95, 100, 105, 110],
 	"rank": {"stars": 1, "hero_nexus": 4, "strength": 4}, "ultimate": 3, "gems": [0, 0, 0, 0, 0, 1],
-	"schemes": {"first": 1, "every": 2, "bluff": 2, "vulnerable": 25, "slack": 10, "tier": 2}}
+	"schemes": {"first": 2, "every": 2, "bluff": 2, "vulnerable": 25, "slack": 10, "tier": 2}}
 # Who is sent against what: the playstyles that go first, by the reason they are sent for.
 const SENT = {"big": ["control", "tempo"], "swarm": ["control", "midrange"], "spells": ["aggro", "tempo"], "fast": ["control", "midrange"],
 	"slow": ["ramp", "combo"], "schemes": ["tempo", "aggro"], "ruthless": ["midrange", "aggro"], "plain": []}

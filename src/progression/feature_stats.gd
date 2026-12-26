@@ -3,7 +3,8 @@ extends RefCounted
 # tools/feature_goals.py). Goals asks here; nothing of this is saved by itself.
 #   of_run(state)          counted once when a run ends (Goals.run_stats): the run's story tally (RunStory.note counts
 #                          every moment, also the ones a long story later drops), its battle recaps and its result
-#   events                 relics_forged and expeditions_home, sent by their pages (Goals.record_event)
+#   events                 relics_forged, expeditions_home and a lair's (lair_heroes, lairs_held, heroes_corrupted), sent by
+#                          their pages or main (Goals.record_event)
 #   value(profile, stat)   read from the profile when shown (STATE)
 # A new feature: a row in STORY, a line in of_run or a case in value(), the stat in Vocab.GOAL_STATS (and
 # STATE_GOAL_STATS) and tools/validate_content.py, then its goals in tools/feature_goals.py.
@@ -12,13 +13,14 @@ const Stronghold = preload("res://src/progression/stronghold.gd")
 const Expeditions = preload("res://src/progression/expeditions.gd")
 const GildedBook = preload("res://src/progression/gilded_book.gd")
 const TeamBook = preload("res://src/progression/team_book.gd")
+const Lairs = preload("res://src/adventure/lairs.gd")
 
 # stat -> the story moment (RunStory.KINDS) it counts
 const STORY = {"rivals_beaten": "rival", "hunters_beaten": "hunter", "enemies_recruited": "recruit", "cards_fused": "fusion",
 	"last_stands_won": "last_stand", "missions_done": "mission", "golden_foes": "golden", "oaths_kept": "oath_kept", "trials_won": "trial",
 	"bounty_clues": "tracks", "bounties_slain": "bounty", "monsters_slain": "monster", "echoes_beaten": "echo", "heists_won": "heist_out", "risks_won": "risk", "challengers_beaten": "challenger",
 	"goals_reached": "goal"}
-const STATE = ["stronghold_levels", "keepsakes_found", "gilded_cards", "features_met", "team_moves"]
+const STATE = ["stronghold_levels", "keepsakes_found", "gilded_cards", "features_met", "team_moves", "bosses_held"]
 
 static func of_run(state: Dictionary) -> Dictionary:
 	var out = {}
@@ -61,6 +63,8 @@ static func value(profile: Dictionary, stat: String) -> int:
 			return GildedBook.count(profile) if profile.has("gilded") else 0
 		"team_moves":
 			return TeamBook.found(profile)
+		"bosses_held":
+			return Lairs.held(profile)
 		"features_met":
 			return IntroFeatures.ids().filter(func(id): return IntroFeatures.seen(profile, id)).size()
 	return 0

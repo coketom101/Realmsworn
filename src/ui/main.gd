@@ -1227,6 +1227,9 @@ func _apply_run_result():
 			var got = Lairs.settle(profile, run.state)   # Dread, the record and the first win's reward
 			for k in got["currencies"]:
 				progression.gain("", k, got["currencies"][k])
+			var lair = run.state["lair"]
+			goals.record_event({"lair_heroes": int(lair["beaten"]), "lairs_held": 1 if run.state["status"] == "won" else 0,
+				"heroes_corrupted": lair["heroes"].filter(func(h): return h.get("taken", false)).size()}, local_now())
 			run.state["result"] = got
 			run.state["applied"] = true
 			saves.save(PROFILE, profile)
@@ -1248,7 +1251,12 @@ func _apply_run_result():
 		saves.save(PROFILE, profile)
 		save_run()
 		return
+	var played = Lairs.unlocked_ids(profile)
 	run.state["result"] = progression.apply_run(run.state)
+	if bosses_on() and toasts != null:   # its boss can be played from now on
+		for id in Lairs.unlocked_ids(profile):
+			if not played.has(id):
+				toasts.say("%s is yours to play: Champions, Bosses." % Lairs.boss(id)["name"])
 	var settled = Grudges.settle(profile, run.state, local_now())   # a grudge beaten in this run (src/adventure/grudges.gd)
 	if not settled.is_empty():
 		run.state["result"]["grudge_settled"] = settled

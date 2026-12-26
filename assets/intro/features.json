@@ -456,7 +456,7 @@
   {
    "id": "play_as_bosses",
    "name": "Play as the bosses",
-   "wins": 7,
+   "wins": 8,
    "group": "home",
    "setting": "",
    "text": "bosses you have beaten can be played: hold their lair against six heroes",

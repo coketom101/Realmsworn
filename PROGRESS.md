@@ -6487,7 +6487,7 @@ Thomas said yes to bosses you can play, with "op powers and star sets", in a sec
 - Schemes: as your first move of a round you announce one; the hero sees it, has a round to stop it, and it lands at the start of the next. For 2 mana you can bluff once and swap it. A stopped scheme leaves your Nexus open for a round.
 - Between fights: corrupt the beaten hero (they fight for you from then on, two copies, drawn by themselves) or feast on the victory (health back), then take one of three changes to the lair.
 - The score is heroes beaten. Holding the lair opens the next siege (five), which sends stronger heroes. The first win with a boss pays 500 stardust and 100 gemstones.
-- Opens with seven wins for new players (feature card, Guide); three achievements, a weekly and a monthly quest, a card back.
+- Opens with eight wins for new players (feature card, Guide); three achievements, a weekly and a monthly quest, a card back.
 - None of the other twists join in (Portents, Ultimates of your own, Chains, plans, last stand, comeback goals, power dials): a lair always plays by the same rules, whatever the settings.
 - Balance: about 800 bot runs (docs/balance/lair_bosses_2026-12-25.md). `tools/adventure_bot.gd -- plan=lairs` plays them through the real pages.
 - Files: src/adventure/lairs.gd, lair_run.gd, src/ui/lair_ui.gd, scheme_ui.gd; designs tools/lair_designs/*.txt written by tools/lair_bosses.py. Tests tests/suites/lair_bosses.gd, tests/test_lair_bosses.py; screenshot scenarios lair_* (src/dev/lair_scenarios.gd, `@<boss>` picks one).

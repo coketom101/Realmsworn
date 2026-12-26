@@ -6543,3 +6543,7 @@ Thomas: "I want even better in current design in every way possable". The pages 
   set-up, six places in a row, no playable glow behind the card list.
 - Notices (toasts.gd) come back into view when the page behind them gets another size (upright, after a wide tool page).
 - Tests: tests/suites/design_part6.gd. No art, no cost.
+
+## Release 3.3 (prepared 2026-12-26)
+- main.VERSION and project.godot config/version 3.3, notes in docs/releases/3.3.md, the tour's eight pages in assets/whats_new/3.3 (sixteen new things: Risk it stands on the boss choice page, Turn the tide on the goals page, the glow on the reward helper's, the picture to share on the new look's, music and combo and card play on the faces'). Holds everything merged since 3.2: champion faces (PR 535), Turn the tide (547), rare reward glow (548), music that follows the fight (546), combo finish (553), better card play (554), Team Ultimates (549), Risk it for more (550), boss choice (551), personal goals (552), victory picture (555), reward helper (556), two champions (559), ten playable bosses (561) and the design overhaul (557, 560, 562, 563, 564).
+- New tools for the next release: `adventure_bot.gd keep=<folder>` (run it in the old version's worktree) keeps hundreds of saves while it plays, `olds=<folder> part=i/n` resumes, compares and plays on every one of them in the new version. `balance_recheck.py share=i/n` and the workflow "Balance re-check" (push a changed tools/balance_recheck_plan.json on a branch) play the whole roster on GitHub; `fetch=<run id>` brings the results home.

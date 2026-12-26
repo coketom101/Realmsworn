@@ -13,6 +13,9 @@ extends SceneTree
 # pair: every adventure with a second champion (src/adventure/pair_run.gd), drawn at random.
 # old=<folder>: instead, the saves of an older version in that folder: its run in progress is resumed, compared and
 #   played on (make them with the older version in a git worktree).
+# keep=<folder>: while it plays it keeps copies of the saves there, one folder each (keep_as=<name> in front of their
+#   names, so several bots can share it): with the older version's worktree, all the saves an update has to carry on.
+# olds=<folder>: every save in such a folder is resumed, compared and played on for moves=<40> steps [part=1/4].
 # While it plays it checks, and prints a "BOT ..." block for:
 #   ERROR    every engine or script error, with the last steps
 #   STUCK    a page of the run where no button takes the run on
@@ -86,12 +89,31 @@ func _initialize():
 	save_root = "user://adventure_bot/s%d" % int(args.get("seed", 1))
 	Monkey._wipe(save_root)
 	Monkey._wipe(save_root + "_packs")
+	if args.has("olds"):
+		olds = Array(DirAccess.get_directories_at(args["olds"]))
+		olds.sort()
+		var share = str(args.get("part", "1/1")).split("/")
+		olds = range(olds.size()).filter(func(i): return i % int(share[1]) == int(share[0]) - 1).map(func(i): return str(args["olds"]).path_join(olds[i]))
+		runs = olds.size()
+		_next_old()
 	if args.has("old"):
-		DirAccess.make_dir_recursive_absolute(save_root)
-		for f in DirAccess.get_files_at(args["old"]):
-			DirAccess.copy_absolute(str(args["old"]).path_join(f), save_root.path_join(f))
+		_copy_old()
 	began = Time.get_ticks_msec()
 	_open_game()
+
+var olds = []        # the saves still to be looked at
+var old_step = 0     # the step the one now open began at
+
+func _copy_old():
+	DirAccess.make_dir_recursive_absolute(save_root)
+	for f in DirAccess.get_files_at(args["old"]):
+		DirAccess.copy_absolute(str(args["old"]).path_join(f), save_root.path_join(f))
+
+func _next_old():
+	args["old"] = olds.pop_front()
+	Monkey._wipe(save_root)
+	_copy_old()
+	old_step = step
 
 func _open_game():
 	ui = load("res://src/ui/main.gd").new()
@@ -122,6 +144,17 @@ func _process(_delta):
 		_say("(time is up during run %d, %s)" % [run_no, label])
 		_finish()
 		return true
+	if args.has("olds") and (ui.run == null or step - old_step >= int(args.get("moves", 40))):   # on to the next save
+		if olds.is_empty():
+			_finish()
+			return true
+		closing_until = 600
+		ui.queue_free()
+		root.remove_child(ui)   # before the next save is put in its place: a game that closes may still write its own
+		_next_old()
+		_open_game()
+		frame = 0
+		return false
 	if ui.run == null:
 		if run_no >= runs:
 			_finish()
@@ -165,8 +198,13 @@ func _prepare():
 # old=<folder>: a profile of an older version with a run in progress, resumed and played to its end. A face.json in it
 # says what the run looked like when it was left (status, node, and in a battle its moves, dice, boards and hands).
 func _resume_old():
-	run_no = 1
-	runs = 1
+	run_no += 1
+	if not args.has("olds"):
+		runs = 1
+	mark = ""
+	since = 0
+	battle_key = ""
+	shadow = null
 	label = "old save " + str(args["old"]).get_file()
 	ui.profile["settings"]["enemy_pace"] = "instant"
 	ui.apply_settings()
@@ -176,15 +214,38 @@ func _resume_old():
 		_problem("RESUME", "the old save's run could not be resumed: " + str(ui.message))
 		return
 	var face = ui.saves._ints(JSON.parse_string(FileAccess.get_file_as_string(str(args["old"]).path_join("face.json"))))
+	var now = _state_now()
+	var d = _difference(face, ui.saves._ints(JSON.parse_string(JSON.stringify(now))), "") if face is Dictionary else ""
+	if d != "":
+		_problem("RESUME", "the old save's run is not where it was left: " + d)
+	_say("resumed %s: %s at %s, %d moves" % [label, now["status"], now["node"], now["history"]])
+
+# What a run looks like right now.
+func _state_now() -> Dictionary:
 	var now = {"status": ui.run.state["status"], "node": ui.run.state["node"], "history": ui.game.history.size() if ui.screen == "combat" else -1}
 	if ui.screen == "combat":
 		var side = func(p): return ui.game.players[p]["board"].map(func(u): return [u["card"], ui.game.power_of(u), ui.game.health_of(u)])
 		now.merge({"nexus": [ui.game.players[0]["nexus"], ui.game.players[1]["nexus"]], "rng": ui.game.rng.state, "round": ui.game.round_num,
 			"board": [side.call(0), side.call(1)], "hands": [ui.game.players[0]["hand"], ui.game.players[1]["hand"]]})
-	var d = _difference(face, ui.saves._ints(JSON.parse_string(JSON.stringify(now))), "") if face is Dictionary else ""
-	if d != "":
-		_problem("RESUME", "the old save's run is not where it was left: " + d)
-	_say("resumed %s: %s at %s, %d moves" % [label, now["status"], now["node"], now["history"]])
+	return now
+
+# keep=<folder>: a copy of the saves as they are now, at most two a battle.
+var kept = {}
+var kept_no = 0
+func _keep_save():
+	if ui.run == null or ui.run.is_over():
+		return
+	if ui.screen == "combat":
+		if typeof(ui.run.state.get("combat")) != TYPE_DICTIONARY or ui.game.history.size() < 3 or kept.get(battle_key, 0) >= 2:
+			return
+		kept[battle_key] = kept.get(battle_key, 0) + 1
+	kept_no += 1
+	var to = str(args["keep"]).path_join("%s_%03d_%s" % [args.get("keep_as", "s" + str(args.get("seed", 1))), kept_no, "battle" if ui.screen == "combat" else str(ui.run.state["status"])])
+	DirAccess.make_dir_recursive_absolute(to)
+	ui.save_run()
+	for f in DirAccess.get_files_at(save_root):
+		DirAccess.copy_absolute(save_root.path_join(f), to.path_join(f))
+	FileAccess.open(to.path_join("face.json"), FileAccess.WRITE).store_string(JSON.stringify(_state_now()))
 
 func _start_next():
 	run_no += 1
@@ -259,6 +320,8 @@ func _act():
 	if _moved_on() and rng.randf() < 0.06:
 		_restart()
 		return
+	if args.has("keep") and ui.screen != "combat" and rng.randf() < 0.04:
+		_keep_save()
 	if ui.adventure_ui != null and ui.adventure_ui.token_walking and rng.randf() < 0.9:
 		return   # on the way to the next stop
 	_press_something()
@@ -283,6 +346,8 @@ func _battle() -> bool:
 		return true
 	quiet = 0
 	_check_replay()
+	if args.has("keep") and rng.randf() < 0.035:
+		_keep_save()
 	var roll = rng.randf()
 	if roll > 0.992:
 		_restart()
@@ -545,6 +610,10 @@ func _collect():
 		# the page that was closed by _restart may still have a timer or an animation running: in the real game the
 		# whole program is gone by then
 		if frame < closing_until and (e["text"].contains("freed") or e["text"].contains("is_inside_tree")):
+			continue
+		# without a screen Godot's stand-in renderer is not made for pictures loading on threads while letters are drawn;
+		# the real renderers are
+		if DisplayServer.get_name() == "headless" and (e["text"].contains("servers/rendering/dummy/") or e["text"].contains("rid_owner.h")):
 			continue
 		_problem("ERROR", e["text"], e["trace"])
 	catcher.errors = []

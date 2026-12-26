@@ -48,7 +48,7 @@ renderer's times, and each one says so. The table at the end separates the two.
 | Processor | 64-bit ARM (arm64-v8a). **32-bit-only phones can't install it** | 64-bit with 3 or more fast cores (Snapdragon 845 / Exynos 9810 class, 2018) or newer |
 | Memory (RAM) | 3 GB | 4 GB or more |
 | Graphics | OpenGL ES 3.0 (Adreno 306, Mali-T628 or newer) | Vulkan 1.1 (Adreno 505, Mali-G71 or newer) |
-| Storage | 500 MB free | 1 GB free |
+| Storage | 600 MB free | 1.2 GB free |
 | Screen | Landscape, 16:9 or wider | Landscape, 18:9 to 21:9 |
 
 - **Graphics.** Android uses Godot's Mobile renderer on Vulkan. Godot only picks Vulkan when the phone reports
@@ -68,9 +68,9 @@ renderer's times, and each one says so. The table at the end separates the two.
   Light engine peaked at 0.90 GB over the walk with battles. About 0.3 GB of the Mobile figures is the software
   Vulkan driver, and the runs used the full-size PC pictures, so expect roughly 0.9-1.1 GB on a real phone
   (estimate). Android closes big apps in the background on 2 GB phones, hence 3 GB minimum.
-- **Storage.** APK 84 MB + card art download 306 MB + music download 41 MB (3.2 sizes; the art was 91 MB until 3.0,
-  with blurry champions) = about 430 MB, plus saves and the picture cache (up to 200 MB). An update downloads a new APK
-  (about 84 MB) and, when they changed, new packs before the old ones are removed, so keep about 800 MB free; 1 GB or
+- **Storage.** APK 91 MB + card art download 382 MB + music download 41 MB (3.3 sizes, the painted champion faces are new; the art was 91 MB until 3.0,
+  with blurry champions) = about 515 MB, plus saves and the picture cache (up to 200 MB). An update downloads a new APK
+  (about 91 MB) and, when they changed, new packs before the old ones are removed, so keep about 1 GB free; 1.2 GB or
   more leaves room for the cache to grow.
 - **The sharper pictures of 3.0.1 and memory.** The same walk over menus, lists, one battle and a map (Mobile renderer
   in software, 2400x1080) with 3.0 and its art, then 3.0.1 and its art: 700 and 711 MB at the start, 1,175 and 1,301 MB

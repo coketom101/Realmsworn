@@ -1,9 +1,0 @@
-{
- "title": "Champions that react",
- "text": "Your champion and the enemy's now follow the fight with their own painted faces: a grin after a good blow, a wince when they are hurt, and worry when a Nexus is nearly gone.",
- "shot": "faces",
- "go": "world_map",
- "try": "PLAY AN ADVENTURE",
- "tint": "#ffb45a",
- "order": 30
-}

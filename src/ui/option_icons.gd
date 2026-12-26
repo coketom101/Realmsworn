@@ -4,6 +4,7 @@
 extends RefCounted
 
 const StatIcon = preload("res://src/ui/stat_icon.gd")
+const Medal = preload("res://src/ui/stop_medal.gd")
 
 const MOST = 3
 # word -> icon kind, checked in this order at each word of the outcome line
@@ -33,10 +34,6 @@ static func kinds_for(text) -> Array:
 	return out
 
 # Puts the icons at the right end of a choice made by UITheme.option_box (and keeps its words clear of them).
-static func add(b: Control, text, side := 20.0) -> Variant:
-	return place(b, kinds_for(text), side)
-
-# The same with the icons named.
 static func place(b: Control, kinds: Array, side := 20.0) -> Variant:
 	if kinds.is_empty():
 		return null
@@ -64,3 +61,60 @@ static func place(b: Control, kinds: Array, side := 20.0) -> Variant:
 	if words != null:
 		words.add_theme_constant_override("margin_right", int(w + 26.0))
 	return row
+
+# What a choice is about, for the medal at its left: a fight before anything else, then the last gain it names, then
+# gold or health; "" when it names nothing (you walk on).
+static func lead_kind(kinds: Array) -> String:
+	if kinds.has("sword"):
+		return "sword"
+	var gains = kinds.filter(func(k): return not k in ["coin", "heart"])
+	if not gains.is_empty():
+		return gains[-1]
+	return "coin" if kinds.has("coin") else (kinds[0] if not kinds.is_empty() else "")
+
+# A choice with a medal of what it is about at its left and the rest of its outcomes at the right (design overhaul part 5).
+static func dress(b: Button, kinds: Array, side := 20.0):
+	var lead = lead_kind(kinds)
+	place(b, kinds.filter(func(k): return k != lead), side)
+	var m = Lead.new()
+	m.name = "OptionMedal"
+	m.kind = lead
+	m.off = b.disabled
+	m.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(m)
+	m.set_anchors_and_offsets_preset(Control.PRESET_LEFT_WIDE)
+	m.offset_right = Lead.ROOM
+	var words = b.get_node_or_null("OptionText")
+	if words != null:
+		words.add_theme_constant_override("margin_left", int(Lead.ROOM + 4))
+	b.mouse_entered.connect(m.light.bind(true))
+	b.mouse_exited.connect(m.light.bind(false))
+
+class Lead extends Control:
+	const ROOM = 60.0
+	var kind = ""
+	var off = false
+	var lit = false
+	func light(on):
+		lit = on and not off
+		queue_redraw()
+	func _draw():
+		var tone = StatIcon.COLOURS.get(kind, Color("#8fa0dc"))
+		var c = Vector2(ROOM / 2.0 + 3.0, size.y / 2.0)
+		var r = minf(21.0, size.y / 2.0 - 6.0)
+		if off:
+			modulate.a = 0.45
+		if lit:
+			for i in range(4):
+				draw_circle(c, r + 8 - i * 2, Color(tone, 0.06), true, -1.0, true)
+		Medal.draw(self, c, r, 3.0, Color("#b89a5a") if not lit else Color("#f3d48a"), Color("#0d1538").lerp(tone.darkened(0.55), 0.5))
+		if kind == "":   # walk on: an arrow
+			Medal.sign(self, "leave", c, r * 0.5, tone)
+			return
+		var ic = get_node_or_null("Sign")
+		if ic == null:
+			ic = StatIcon.make(kind, r * 1.2)
+			ic.name = "Sign"
+			add_child(ic)
+		ic.size = Vector2(r, r) * 1.2
+		ic.position = c - ic.size / 2.0

@@ -11,6 +11,9 @@ const PairRun = preload("res://src/adventure/pair_run.gd")
 const PairSynergy = preload("res://src/content/pair_synergy.gd")
 const FusedLook = preload("res://src/ui/fused_look.gd")
 
+const CardGrid = preload("res://src/ui/card_grid.gd")
+const Medal = preload("res://src/ui/stop_medal.gd")
+
 const RESULT_ASPECT = 1.4      # card height for its width
 const PAGE_REST = 214.0        # the run bar, the footer, the panel's edges and the lines under the forge
 const PHONE_REST = 46.0        # phones: their taller buttons and letters
@@ -119,10 +122,7 @@ func parts() -> Array:
 	return out
 
 func _cards(list, some: Array):
-	var flow = HFlowContainer.new()
-	flow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	flow.add_theme_constant_override("h_separation", 12)
-	flow.add_theme_constant_override("v_separation", 12)
+	var flow = CardGrid.new().setup(Vector2(120, 168))
 	list.add_child(flow)
 	for e in some:
 		var info = ui._card_info(e["id"])
@@ -174,6 +174,7 @@ func refresh():
 		var empty = EmptySlot.new()
 		empty.name = "FuseEmpty"
 		empty.words = "One card with both effects, both stats and all their items"
+		empty.sign = "power"
 		empty.custom_minimum_size = big
 		empty.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(empty)
@@ -195,7 +196,7 @@ func refresh():
 	for base in tiles:
 		var b = tiles[base]
 		var why = why_dim(base)
-		b.mark = "selected" if picks.has(base) else ("none" if why != "" else "playable")
+		b.mark = "selected" if picks.has(base) else ("playable" if why == "" and picks.size() == 1 else "none")   # (what goes with the first card; all of them glowed before)
 		b.dim = why != "" and not picks.has(base)
 		b.queue_redraw()
 
@@ -258,27 +259,32 @@ func _sign(t) -> Label:
 	l.custom_minimum_size = Vector2(20, 34)
 	return l
 
-# A place for a card that is not there yet: a quiet outline with its words.
+# A place for a card that is not there yet: the back of a card in dark glass, its sign over its words.
 class EmptySlot extends Control:
 	var words = ""
+	var sign = "card"
 	func _ready():
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var l = Label.new()
 		l.text = words
-		Host.UITheme.heading(l, 13, Host.UITheme.DIM, 0, 600)
+		Host.UITheme.heading(l, 15 if sign != "card" else 13, Host.UITheme.DIM, 1, 600)
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		l.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 10)
+		l.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT, Control.PRESET_MODE_MINSIZE, 12)
+		l.anchor_top = 0.62
+		l.offset_top = 0
 		add_child(l)
 	func _draw():
-		var box = StyleBoxFlat.new()
-		box.bg_color = Color(0.05, 0.06, 0.13, 0.6)
-		box.border_color = Color(Host.UITheme.GOLD, 0.35)
-		box.set_border_width_all(1)
-		box.set_corner_radius_all(9)
-		box.corner_detail = 1
-		draw_style_box(box, Rect2(Vector2.ZERO, size))
+		var ci = get_canvas_item()
+		var gold = Host.UITheme.GOLD
+		var cut = maxf(8.0, size.x * 0.07)
+		Host.UITheme.plate(Color("#18204a"), Color("#080b1e"), Color(gold, 0.30), Color(gold, 0.85), int(cut)).draw(ci, Rect2(Vector2.ZERO, size))
+		var inset = size.x * 0.055
+		Host.UITheme.plate(Color(0, 0, 0, 0.0), Color(0, 0, 0, 0.0), Color(gold, 0.14), Color(gold, 0.4), int(cut * 0.8)).draw(ci, Rect2(Vector2(inset, inset), size - Vector2(inset, inset) * 2.0))
+		var r = size.x * 0.20
+		var c = Vector2(size.x / 2.0, size.y * 0.40)
+		Medal.draw(self, c, r, r * 0.13, Color("#8a7443"), Color("#111a44"))
+		Medal.sign(self, sign, c, r * 0.48, Color(gold, 0.9))
 
 # ---------- taps ----------
 func _on_card(base):

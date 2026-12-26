@@ -6,6 +6,8 @@ const UITheme = preload("res://src/ui/ui_theme.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
 const Codex = preload("res://src/content/codex.gd")
 const RegionIcon = preload("res://src/ui/region_icon.gd")
+const Medal = preload("res://src/ui/stop_medal.gd")
+const RewardFeel = preload("res://src/ui/reward_feel.gd")
 const FilterBar = preload("res://src/ui/filter_bar.gd")
 
 const MAX_ROWS = 150
@@ -152,6 +154,7 @@ func _left(body):
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	v.add_child(scroll)
 	scroll.get_v_scroll_bar().value_changed.connect(func(_v): RowArt.redraw_all(_list))   # rows draw their picture once on screen
+	scroll.get_v_scroll_bar().changed.connect(func(): RowArt.redraw_all.call_deferred(_list))   # (and once they have their places)
 	_list = VBoxContainer.new()
 	_list.name = "CodexRows"
 	_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -174,11 +177,8 @@ func _fill_list():
 		shown.append(e["id"])
 		var b = Button.new()
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.text = "%s\n%s" % [e["name"], e["caption"]]
-		b.clip_text = true
 		b.focus_mode = Control.FOCUS_NONE
-		b.add_theme_font_override("font", ThemeDB.fallback_font)
-		b.add_theme_font_size_override("font_size", UITheme.fs(13))
+		b.custom_minimum_size.y = UITheme.fs(14) + UITheme.fs(12) + 20.0
 		_row_style(b, e["id"] == selected[kind])
 		var reg = e["name"] if kind == "regions" else str(e.get("region", ""))
 		if RegionIcon.has_icon(reg):
@@ -195,6 +195,19 @@ func _fill_list():
 			back.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 			back.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			b.add_child(back)
+		var words = RowWords.new()
+		words.name = "CodexRowWords"
+		words.title = str(e["name"])
+		words.caption = str(e["caption"])
+		words.lit = e["id"] == selected[kind]
+		if b.icon != null:
+			words.left = 10.0 + (26 if kind == "regions" else 20) + 12.0
+		elif kind == "keywords":
+			words.sign_file = ArtFolder.keyword_icon(e["id"])
+			words.left = 10.0 + b.custom_minimum_size.y - 8.0 + 8.0
+		words.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		words.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(words)
 	if found.size() > MAX_ROWS:
 		ui._add_label(_list, "Showing the first %d. Search or filter to see the rest." % MAX_ROWS, 12, UITheme.DIM)
 
@@ -222,7 +235,6 @@ func _row_style(b, on):
 	for st in ["normal", "pressed", "focus"]:
 		b.add_theme_stylebox_override(st, s)
 	b.add_theme_stylebox_override("hover", h)
-	b.add_theme_color_override("font_color", UITheme.GOLD_BRIGHT if on else Color("#d4d9ef"))
 
 # ---------- the chosen entry ----------
 func _fill_detail():
@@ -273,9 +285,12 @@ func _fill_detail():
 		l.add_theme_font_override("font", _italic())
 	if not d.get("where", []).is_empty():
 		_section("Where to find it" if kind not in ["regions", "keywords"] else "Where it turns up")
-		var w = ui._add_label(_detail, "\n".join(PackedStringArray(d["where"].map(func(x): return "-  " + str(x)))), 14)
-		w.name = "CodexWhere"
-		w.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		var lines = VBoxContainer.new()
+		lines.name = "CodexWhere"
+		lines.add_theme_constant_override("separation", 5)
+		_detail.add_child(lines)
+		for x in d["where"]:
+			_where_line(lines, str(x))
 	if not d.get("related", []).is_empty():
 		_section("See also")
 		var flow = HFlowContainer.new()
@@ -312,6 +327,7 @@ func _fill_detail():
 const RELATED_CARD = Vector2(120, 168)
 const RELATED_CARD_PHONE = Vector2(96, 134)
 const RELATED_CARDS_MAX = 8
+const WHERE_HEAD = 40   # a longer start of a line is a sentence, not what the line is about
 
 # The card to draw for a "See also" entry of `k` (cards, champions, bosses), or {} for kinds shown as chips.
 func _related_card(k, id) -> Dictionary:
@@ -326,6 +342,32 @@ func _related_card(k, id) -> Dictionary:
 	if card == "" or not ui.db.cards.has(card):
 		return {}
 	return ui._card_info(card)
+
+# One line of "Where to find it": a small gold stud, what it is ("Starting deck of") in a quiet colour, then the names.
+func _where_line(parent, text):
+	var row = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	parent.add_child(row)
+	var stud = Stud.new()
+	stud.custom_minimum_size = Vector2(8, UITheme.fs(14) * 1.4)
+	stud.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	row.add_child(stud)
+	var r = RichTextLabel.new()
+	r.bbcode_enabled = true
+	r.fit_content = true
+	r.scroll_active = false
+	r.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	r.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	r.add_theme_font_size_override("normal_font_size", UITheme.fs(14))
+	r.add_theme_color_override("default_color", UITheme.TEXT)
+	var at = text.find(": ")
+	var safe = func(t): return t.replace("[", "[lb]")
+	if at > 0 and at < WHERE_HEAD:
+		r.text = "[color=#%s]%s[/color]  %s" % [UITheme.CAPTION.to_html(false), safe.call(text.substr(0, at)), safe.call(text.substr(at + 2))]
+	else:
+		r.text = safe.call(text)
+	row.add_child(r)
 
 func _section(title):
 	var gap = Control.new()
@@ -350,6 +392,17 @@ func _rules_text(e) -> String:
 			return ""
 	return e["text"]
 
+func _medal(parent, path, rim, px):
+	var tex = ui.CardWidget.texture(path) if path != "" else null
+	if tex == null:
+		return
+	if not UITheme.phone_pages and ui._content_w() >= 1500.0:
+		px *= 1.3
+	var m = Medal.Face.new().setup(tex, px, rim)
+	m.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	m.name = "CodexPicture"
+	parent.add_child(m)
+
 func _picture(parent, e):
 	var holder = Control.new()
 	var size = Vector2(200, 280)
@@ -366,20 +419,10 @@ func _picture(parent, e):
 			if card != "":
 				info = ui._card_info(card)
 		"relics", "powers":
-			size = Vector2(150, 150)
-			info = {"art_only": true, "id": e["id"], "kind": "spell", "art_file": ArtFolder.find(kind, e["id"])}
+			_medal(parent, ArtFolder.find(kind, e["id"]), RewardFeel.RARITY_COLORS.get(str(e.get("rarity", "")), UITheme.GOLD), 150)
+			return
 		"keywords":
-			var path = ArtFolder.keyword_icon(e["id"])
-			if path != "":
-				var tex = ui.CardWidget.texture(path)
-				if tex != null:
-					var r = TextureRect.new()
-					r.texture = tex
-					r.custom_minimum_size = Vector2(96, 96)
-					r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-					r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-					r.name = "CodexPicture"
-					parent.add_child(r)
+			_medal(parent, ArtFolder.keyword_icon(e["id"]), UITheme.GOLD, 116)
 			return
 		"regions":
 			# the region's painted crest (its code-drawn crest where there is no painting)
@@ -472,18 +515,19 @@ class RowArt extends Control:
 		if list == null or not is_instance_valid(list):
 			return
 		for row in list.get_children():
-			var a = row.get_node_or_null("CodexRowArt")
-			if a != null:
-				a.queue_redraw()
+			for part in ["CodexRowArt", "CodexRowWords"]:
+				var a = row.get_node_or_null(part)
+				if a != null:
+					a.queue_redraw()
 
-	func _on_screen() -> bool:
-		var p = get_parent()
+	static func on_screen(c) -> bool:
+		var p = c.get_parent()
 		while p != null and not (p is ScrollContainer):
 			p = p.get_parent()
-		return p == null or p.get_global_rect().intersects(get_global_rect())
+		return p == null or p.get_global_rect().intersects(c.get_global_rect())
 
 	func _draw():
-		if art_file == "" or size.x < 40 or not _on_screen():
+		if art_file == "" or size.x < 40 or not on_screen(self):
 			return
 		var tex = CardWidget.texture_for(self, art_file, 224)
 		if tex == null:
@@ -499,3 +543,51 @@ class RowArt extends Control:
 		var clear = Color(1, 1, 1, 0.0)
 		var lit = Color(1, 1, 1, ALPHA)
 		draw_polygon(pts, PackedColorArray([clear, lit, lit, clear]), uvs, tex)
+
+# A list row's words: the name, what it is in smaller quiet letters under it, and a keyword's sign as a small medal.
+class RowWords extends Control:
+	const CardWidget = preload("res://src/ui/card_widget.gd")
+	const Seal = preload("res://src/ui/stop_medal.gd")
+	const Look = preload("res://src/ui/ui_theme.gd")
+	var title = ""
+	var caption = ""
+	var sign_file = ""
+	var left = 12.0
+	var lit = false
+
+	func _draw():
+		var big = Look.fs(14)
+		var small = Look.fs(12)
+		var y = (size.y - big - small - 6.0) / 2.0 + big * 0.92
+		var room = size.x - left - 8.0
+		_line(Look.ui_font(600, 0), Vector2(left, y), title, room, big, Look.GOLD_BRIGHT if lit else Look.TEXT)
+		_line(Look.ui_font(500, 0), Vector2(left, y + small + 6.0), caption, room, small, Look.DIM)
+		if sign_file == "" or not RowArt.on_screen(self):
+			return
+		var r = size.y / 2.0 - 5.0
+		var c = Vector2(10.0 + r, size.y / 2.0)
+		Seal.draw(self, c, r, 2.5, Look.GOLD_BRIGHT if lit else Look.GOLD, Color("#0b1230"))
+		var tex = CardWidget.texture_for(self, sign_file, 96)
+		if tex != null:
+			var pts = PackedVector2Array(Seal.round_pts(Vector2.ZERO, 1.0, 28))
+			var uvs = PackedVector2Array()
+			for i in range(pts.size()):
+				uvs.append(Vector2(0.5, 0.5) + pts[i] * 0.44)
+				pts[i] = c + pts[i] * (r - 3.0)
+			draw_colored_polygon(pts, Color.WHITE, uvs, tex)
+
+	func _line(font, at, text, room, px, color):
+		if font == null:
+			font = ThemeDB.fallback_font
+		var l = TextLine.new()
+		l.add_string(text, font, px)
+		l.width = room
+		l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		l.draw(get_canvas_item(), at - Vector2(0, l.get_line_ascent()), color)
+
+# The gold stud before a line.
+class Stud extends Control:
+	const Look = preload("res://src/ui/ui_theme.gd")
+	func _draw():
+		var c = size / 2.0
+		draw_colored_polygon(PackedVector2Array([c + Vector2(0, -4), c + Vector2(4, 0), c + Vector2(0, 4), c + Vector2(-4, 0)]), Look.GOLD)

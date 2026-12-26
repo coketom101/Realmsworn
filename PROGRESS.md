@@ -6515,3 +6515,16 @@ Thomas said yes to bosses you can play, with "op powers and star sets", in a sec
 - What becomes of a beaten hero and the three changes to the lair are plates with a painting for a head, its name on it (lair_ui._choice), like the game modes; TRAP, GUARD and POWER are tags on the painting.
 - Upright phones: the painting gets the room that was empty below the buttons, and the buttons stand nearer the thumb.
 - art_tile.gd hands out its drawing (paint, shade, metal) for other pictures cut to a plate's shape. Tests tests/suites/design_lairs.gd.
+
+## A better version of the design, part 5: the pages that were left (2026-12-26)
+Thomas: "I want even better in current design in every way possable". The pages that had only the shared buttons and panels so far.
+- Medals (src/ui/stop_medal.gd): map stops, stars, the signs on camp and event choices, keywords in the Codex and the studio, keepsakes, lesson and stronghold numbers are cast metal medals with solid signs. One small mesh a size and colour, kept, so a map of thirty stops costs a handful.
+- Map stops and stars have their words on one cut plate; a boss has a second ring, an elite a crown on its rim.
+- Camp, events and trader: each choice leads with a medal of what it is about (OptionIcons.dress). Cards in rows fill the width (src/ui/card_grid.gd).
+- Keepsakes: each place is its painting with three medals on it. Settings: name and explanation at the left, what you press at the right, a switch in place of a tick box, a line between two settings; `_arrange_rows` does it after a tab is built, so a new setting only calls `_choices`, `_toggle` or `_slider` and then `_hint`.
+- Codex: names over quiet captions, keyword signs, "where to find it" as lines with what they say in gold. History and Runs: both champions in one plate (src/ui/row_parts.gd).
+- Studio: the form has a plate of its own, a tab with nothing open says what to do and has one button. More of the list shows on a phone.
+- Saves and Updates have panels like the other settings; the power dials stand at the right end of their rows.
+- Speed: a medal and its sign are one kept mesh each (stop_medal.gd Pen), so the map draws with a fifth fewer calls than before (frame_check phone: map 39.7 ms against 40.4).
+- UITheme.pick is a plate with a gold rim. A page's own words (a notice of kind "message") close when you go to another screen.
+- No new art, sound or voice. Tests tests/suites/design_part5.gd.

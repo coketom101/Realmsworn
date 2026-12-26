@@ -203,7 +203,7 @@ func _process(_d):
 		var missing = []
 		var whole = root.get_visible_rect().get_area()
 		for c in clickables():
-			if c.get_focus_mode_with_override() != Control.FOCUS_NONE or _has_focusable(c):
+			if c.get_focus_mode_with_override() != Control.FOCUS_NONE or _has_focusable(c) or c.has_meta("no_key_focus"):   # (kept out on purpose: a button beside it does the same)
 				continue   # (a panel whose own button inside does the same is reached through that button)
 			if c.get_global_rect().get_area() >= 0.8 * whole:
 				continue   # a veil that closes a panel on a click: Esc does that from the keyboard

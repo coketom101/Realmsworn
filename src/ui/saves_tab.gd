@@ -26,8 +26,8 @@ func _say(text, bad = false):
 
 # ---------- the tab ----------
 func build(v):
-	_heading(v, "Move your progress")
-	screen._hint(v, "Play on another computer or phone: export here, move the file to the other device (USB cable, cloud drive, or email it to yourself), then import it in Realmsworn there. Your champions, levels, stars, currencies, relics, quests, the adventure in progress and your match history all come along. Import replaces that device's progress, and keeps a backup you can undo.")
+	screen._section(v, "MOVE YOUR PROGRESS")
+	screen._hint(v, "Play on another computer or phone: export here, move the file to the other device (USB cable, cloud drive, or email it to yourself), then import it in Realmsworn there. Your champions, levels, stars, currencies, relics, quests, the adventure in progress and your match history all come along.")
 	if note != "":
 		var l = ui._add_label(v, note, 14, UITheme.bad() if note_bad else UITheme.GOLD)
 		l.name = "SavesNote"
@@ -42,6 +42,7 @@ func build(v):
 	row = screen._button_row(v, "Import")
 	UITheme.pick(ui._add_button(row, "Open a save file", pick_import_file)).name = "SaveImportFile"
 	ui._add_button(row, "Paste code", paste_code).name = "SaveImportCode"
+	screen._hint(v, "Replaces the progress on this device. A backup is kept, so you can undo it.")
 	var backups = SaveTransfer.backups(ui.saves, ui.PROFILE)
 	if not backups.is_empty():
 		row = screen._button_row(v, "Undo")
@@ -49,10 +50,6 @@ func build(v):
 		screen._hint(row if not (row is HFlowContainer) else v, "Puts back the progress this device had before the last import (%s)." % _when(SaveTransfer.backup_time(backups[0], ui.PROFILE)))
 	if ui.PROFILE == "sandbox":
 		screen._hint(v, "You are in the sandbox: export and import here move the sandbox profile, not your normal progress.")
-
-func _heading(v, text):
-	var l = ui._add_label(v, text.to_upper(), 16, UITheme.GOLD)
-	UITheme.heading(l, 16, UITheme.GOLD, 3, 700)
 
 func _confirm_box(v):
 	var s = SaveTransfer.summary(pending)

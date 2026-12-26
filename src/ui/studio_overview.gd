@@ -4,6 +4,7 @@ extends RefCounted
 # detail panel on the right that fills in when something is picked). Layout only: drawn in our own style.
 # data() is pure (tested); build() makes the page inside the studio screen.
 
+const Medal = preload("res://src/ui/stop_medal.gd")
 const UITheme = preload("res://src/ui/ui_theme.gd")
 const CardWidget = preload("res://src/ui/card_widget.gd")
 const ArtFolder = preload("res://src/content/art_folder.gd")
@@ -333,11 +334,17 @@ func _fill_detail():
 	var d = current()
 	var entry = _find(d, picked)
 	if entry.is_empty():
+		var pic = Medal.Sign.new()
+		pic.kind = "upgrade"
+		pic.custom_minimum_size = Vector2(84, 84)
+		pic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		pic.size_flags_vertical = Control.SIZE_EXPAND | Control.SIZE_SHRINK_END
+		detail.add_child(pic)
 		var hint = studio.ui._add_label(detail, "Pick an item, or + to make one", 14, Color("#aab2d4"))
 		hint.name = "OverHint"
 		hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		hint.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		hint.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 		return
 	var kind_names = {"keyword": "KEYWORD", "region": "REGION", "pack": "PACK", "subtype": "SUBTYPE", "word": "EFFECT WORD"}
 	UITheme.caption(studio.ui._add_label(detail, kind_names[picked["kind"]], 12))
@@ -465,6 +472,11 @@ class Tile extends Button:
 					var side = min(size.x, size.y - 22.0)
 					box = Rect2(Vector2((size.x - side) / 2.0 + 2, 2), Vector2(side - 4, side - 4))
 					_caption(caption, size.y - 6.0)
+				if what == "keyword" and icon_path != "":   # its sign on a medal, as the Codex shows it
+					if _tex == null:
+						_tex = CardWidget.texture(icon_path)
+					_sign(box.get_center(), min(box.size.x, box.size.y) / 2.0, UITheme.GOLD_BRIGHT if on else UITheme.GOLD)
+					return
 				var sb = StyleBoxFlat.new()
 				sb.bg_color = Color("#0f1538") if not on else Color("#1c2250")
 				sb.border_color = rim
@@ -487,6 +499,17 @@ class Tile extends Button:
 			f = ThemeDB.fallback_font
 		return ceil(f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, PILL_FONT).x) + 24.0
 	# A keyword's name under its icon: shrunk to fit the cell, else cut with "…".
+	func _sign(c, r, rim):
+		var band = max(2.5, r * 0.10)
+		Medal.draw(self, c, r, band, rim, Color("#0b1230"))
+		if _tex == null:
+			return
+		var pts = PackedVector2Array(Medal.round_pts(Vector2.ZERO, 1.0, 32))
+		var uvs = PackedVector2Array()
+		for i in range(pts.size()):
+			uvs.append(Vector2(0.5, 0.5) + pts[i] * 0.44)
+			pts[i] = c + pts[i] * (r - band - 1.0)
+		draw_colored_polygon(pts, Color.WHITE, uvs, _tex)
 	func _caption(t: String, base_y: float):
 		var f = ThemeDB.fallback_font
 		var fs = 11

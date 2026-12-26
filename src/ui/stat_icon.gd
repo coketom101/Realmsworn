@@ -15,6 +15,12 @@ const COLOURS = {
 	"moon": Color("#c9d3ff"), "sun": Color("#ffcf7a"),
 }
 
+# These wear the solid signs of the map's stops (src/ui/stop_medal.gd), so a card, a relic or a fight looks the same
+# on a chip as on the road: kind -> [sign, how big].
+const Medal = preload("res://src/ui/stop_medal.gd")
+const SIGNS = {"sword": ["battle", 0.70], "card": ["card", 0.92], "unit": ["champion", 0.92], "item": ["item", 0.90], "gem": ["item", 0.90],
+	"relic": ["relic", 0.88], "power": ["power", 1.0], "heal": ["healer", 0.90], "star": ["star", 0.92]}
+
 var kind = "star"
 var colour = Color.WHITE
 
@@ -57,6 +63,9 @@ static func crescent(on: CanvasItem, c: Vector2, r: float, tone: Color):
 func _draw():
 	var r = min(size.x, size.y) / 2.0
 	var c = size / 2.0
+	if SIGNS.has(kind):
+		Medal.sign(self, SIGNS[kind][0], c, r * SIGNS[kind][1], colour)
+		return
 	match kind:
 		"heart":
 			draw_colored_polygon(heart_points(c, r), colour)
@@ -81,54 +90,23 @@ func _draw():
 			for i in range(8):
 				var way = Vector2.from_angle(TAU * i / 8.0)
 				draw_line(c + way * r * 0.66, c + way * r * 0.96, colour, max(1.4, r * 0.17), true)
-		"heal":
-			var w = r * 0.5
-			draw_rect(Rect2(c + Vector2(-w / 2, -r * 0.85), Vector2(w, r * 1.7)), colour)
-			draw_rect(Rect2(c + Vector2(-r * 0.85, -w / 2), Vector2(r * 1.7, w)), colour)
-		"gem", "relic":
-			var pts = PackedVector2Array([c + Vector2(0, -r * 0.9), c + Vector2(r * 0.8, -r * 0.2), c + Vector2(0, r * 0.95),
-				c + Vector2(-r * 0.8, -r * 0.2)])
-			draw_colored_polygon(pts, colour)
-			draw_colored_polygon(PackedVector2Array([c + Vector2(0, -r * 0.9), c + Vector2(r * 0.8, -r * 0.2), c + Vector2(0, -r * 0.05)]),
-				colour.lightened(0.35))
-			if kind == "relic":
-				draw_arc(c + Vector2(0, -r * 0.9), r * 0.25, PI, TAU, 10, colour.lightened(0.2), 1.5)
 		"shard":
 			draw_colored_polygon(PackedVector2Array([c + Vector2(-r * 0.2, -r * 0.95), c + Vector2(r * 0.55, -r * 0.1),
 				c + Vector2(r * 0.1, r * 0.95), c + Vector2(-r * 0.6, r * 0.2)]), colour)
 			draw_line(c + Vector2(-r * 0.2, -r * 0.95), c + Vector2(r * 0.1, r * 0.95), colour.lightened(0.4), 1.2)
-		"star", "level", "skill":
-			if kind == "level":
-				for k in range(2):
-					var y = r * (0.25 - k * 0.7)
-					draw_polyline(PackedVector2Array([c + Vector2(-r * 0.8, y + r * 0.45), c + Vector2(0, y - r * 0.3),
-						c + Vector2(r * 0.8, y + r * 0.45)]), colour, max(2.0, r * 0.3))
-			elif kind == "skill":
-				draw_arc(c + Vector2(0, r * 0.3), r * 0.85, PI, TAU, 18, colour.darkened(0.4), max(2.0, r * 0.28))
-				draw_arc(c + Vector2(0, r * 0.3), r * 0.85, PI, PI * 1.6, 12, colour, max(2.0, r * 0.28))
-				draw_line(c + Vector2(0, r * 0.3), c + Vector2(r * 0.45, -r * 0.3), colour, max(1.5, r * 0.16))
-			else:
-				var pts = PackedVector2Array()
-				for i in range(10):
-					var a = -PI / 2 + PI * i / 5.0
-					pts.append(c + Vector2(cos(a), sin(a)) * (r * 0.95 if i % 2 == 0 else r * 0.42))
-				draw_colored_polygon(pts, colour)
-		"sword":
-			draw_line(c + Vector2(-r * 0.75, r * 0.75), c + Vector2(r * 0.8, -r * 0.8), colour, max(2.0, r * 0.28))
-			draw_line(c + Vector2(-r * 0.6, r * 0.1), c + Vector2(-r * 0.1, r * 0.6), colour.darkened(0.2), max(2.0, r * 0.24))
+		"level":
+			for k in range(2):
+				var y = r * (0.25 - k * 0.7)
+				draw_polyline(PackedVector2Array([c + Vector2(-r * 0.8, y + r * 0.45), c + Vector2(0, y - r * 0.3),
+					c + Vector2(r * 0.8, y + r * 0.45)]), colour, max(2.0, r * 0.3))
+		"skill":
+			draw_arc(c + Vector2(0, r * 0.3), r * 0.85, PI, TAU, 18, colour.darkened(0.4), max(2.0, r * 0.28))
+			draw_arc(c + Vector2(0, r * 0.3), r * 0.85, PI, PI * 1.6, 12, colour, max(2.0, r * 0.28))
+			draw_line(c + Vector2(0, r * 0.3), c + Vector2(r * 0.45, -r * 0.3), colour, max(1.5, r * 0.16))
 		"spark", "spell":
 			var pts = PackedVector2Array([c + Vector2(r * 0.2, -r * 0.95), c + Vector2(-r * 0.55, r * 0.1), c + Vector2(-r * 0.02, r * 0.1),
 				c + Vector2(-r * 0.25, r * 0.95), c + Vector2(r * 0.6, -r * 0.15), c + Vector2(r * 0.05, -r * 0.15)])
 			draw_colored_polygon(pts, colour)
-		"card", "unit", "item":
-			var rect = Rect2(c - Vector2(r * 0.62, r * 0.9), Vector2(r * 1.24, r * 1.8))
-			draw_rect(rect, colour.darkened(0.45))
-			draw_rect(rect.grow(-max(1.0, r * 0.14)), colour)
-			if kind == "unit":
-				draw_circle(c + Vector2(0, -r * 0.2), r * 0.28, colour.darkened(0.5))
-				draw_rect(Rect2(c + Vector2(-r * 0.38, r * 0.15), Vector2(r * 0.76, r * 0.45)), colour.darkened(0.5))
-			elif kind == "item":
-				draw_circle(c, r * 0.3, colour.darkened(0.5))
 		"fuse":   # two cards leaning into one another, a glowing seam between them
 			for side in [-1.0, 1.0]:
 				var card = PackedVector2Array()
@@ -145,13 +123,6 @@ func _draw():
 				tip + Vector2(r * 0.05, r * 0.42)]), colour)
 			if kind == "revive":
 				draw_circle(c, r * 0.22, colour)
-		"power":
-			draw_circle(c, r * 0.9, colour.darkened(0.5))
-			var pts = PackedVector2Array()
-			for i in range(8):
-				var a = -PI / 2 + PI * i / 4.0
-				pts.append(c + Vector2(cos(a), sin(a)) * (r * 0.8 if i % 2 == 0 else r * 0.3))
-			draw_colored_polygon(pts, colour)
 		"bell":
 			draw_bell(self, c, r, colour)
 		"sack":

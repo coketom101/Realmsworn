@@ -2,6 +2,7 @@ extends "res://tests/suite.gd"
 # Star pictures (Thomas, 2026-12-06: "no icons are showed for star powers"): the star map and the Stars tab of the
 # adventure setup show each star power's picture where it has one, and keep the drawn star where it has none.
 const NodeButton = preload("res://src/ui/node_button.gd")
+const Medal = preload("res://src/ui/stop_medal.gd")
 
 func _all(n, out):
 	out.append(n)
@@ -46,7 +47,7 @@ func test_constellation_shows_star_pictures():
 	ui.menus.show_constellation("beyond:champ_quorra")
 	var pics = 0
 	for n in _all(ui.screen_root, []):
-		if n.name == "StarPicture" and n is TextureRect and n.texture != null:
+		if n.name == "StarPicture" and n is Medal.Face and n.texture != null:
 			pics += 1
 	check(pics >= 1, "the star map's detail panel shows the chosen star's picture (%d)" % pics)
 	completed = true

@@ -60,6 +60,9 @@ func _run_over() -> bool:
 func look_soon():
 	if not is_inside_tree():
 		return
+	for t in shown.duplicate():   # what one page had to say does not follow you to another
+		if t.kind == "message" and t.said_on != ui.screen:
+			close(t)
 	_look_serial += 1
 	var mine = _look_serial
 	get_tree().create_timer(LOOK_AFTER).timeout.connect(func():
@@ -125,6 +128,7 @@ func _next():
 func _show(n):
 	var t = Notice.new()
 	t.name = "Toast"
+	t.said_on = ui.screen
 	t.setup(n)
 	add_child(t)
 	shown.append(t)
@@ -219,6 +223,7 @@ func clear():
 class Notice extends Button:
 	var left = 0.0      # seconds it still stays; waits while the pointer is on it
 	var kind = ""
+	var said_on = ""    # the screen it came up on
 	var title = ""
 	var line = ""
 	func setup(n):

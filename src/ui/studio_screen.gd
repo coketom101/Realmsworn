@@ -24,6 +24,7 @@ const StudioChampion = preload("res://src/ui/studio_champion.gd")
 const RuleFit = preload("res://src/studio/rule_fit.gd")
 const KeywordFx = preload("res://src/ui/keyword_fx.gd")
 const StudioOverview = preload("res://src/ui/studio_overview.gd")
+const Medal = preload("res://src/ui/stop_medal.gd")
 const STAR_GLYPHS = {"star": "star", "bonus": "bonus", "regional": "power", "custom": "relic"}
 const MAP_GLYPHS = {"encounter": "battle", "elite": "elite", "boss": "boss", "shop": "shop", "healer": "healer", "card": "card",
 	"power": "power", "relic": "relic", "gold": "gold", "event": "event", "item": "item", "champion": "champion",
@@ -183,7 +184,7 @@ func _toolbar(page):
 
 func _list_panel(cols):
 	var panel = PanelContainer.new()
-	panel.custom_minimum_size.x = 260
+	panel.custom_minimum_size.x = 260 if not UITheme.touch else 330   # (a phone's bigger chips on one row each: more of the list shows)
 	cols.add_child(panel)
 	var v = VBoxContainer.new()
 	v.add_theme_constant_override("separation", 6)
@@ -218,9 +219,11 @@ func _list_panel(cols):
 	add.pressed.connect(on_new)
 	add.tooltip_text = "Make a new entry from a template"
 	row.add_child(add)
-	var side = VBoxContainer.new()
+	var side = VBoxContainer.new() if not UITheme.touch else HBoxContainer.new()
 	side.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(side)
+	if UITheme.touch:
+		add.custom_minimum_size = Vector2(56, 44)
 	var dup = _bar(side, "Duplicate", on_duplicate)
 	dup.disabled = selected == ""
 	dup.tooltip_text = "Copy the selected entry into your pack (works for base content too)"
@@ -291,14 +294,18 @@ func _editor_panel(cols):
 	# Sideways too when a row is wider than the room (a long field on a narrow window): with sideways scrolling
 	# off, the widest row decided the whole screen's width and pushed its right-hand side off the window.
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
-	cols.add_child(scroll)
+	if selected == "":
+		scroll.free()
+		_nothing_open(cols)
+		return
+	var panel = PanelContainer.new()   # the form on a plate of its own, as the list and the preview beside it
+	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cols.add_child(panel)
+	panel.add_child(scroll)
 	var form = VBoxContainer.new()
 	form.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	form.add_theme_constant_override("separation", 6)
 	scroll.add_child(form)
-	if selected == "":
-		ui._add_label(form, "Pick something on the left, or press New to make your own.\nBase content is read-only: press Duplicate to make an editable copy.", 15)
-		return
 	if kind == "champions":
 		if model.is_custom(kind, selected):
 			champ.form(form)
@@ -337,7 +344,45 @@ func _editor_panel(cols):
 		"keywords":
 			_keyword_form(form)
 
+const ONE_OF = {"cards": "card", "items": "item", "powers": "power", "relics": "relic", "decks": "deck", "encounters": "battle", "champions": "champion",
+	"constellations": "star map", "adventures": "adventure", "economy": "reward profile", "quests": "quest", "curses": "curse", "duos": "duo", "keywords": "keyword"}
+
+# Nothing is open yet: what to do, and the one button that starts something new.
+func _nothing_open(cols):
+	var panel = PanelContainer.new()
+	panel.name = "NothingOpen"
+	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cols.add_child(panel)
+	var centre = CenterContainer.new()
+	panel.add_child(centre)
+	var v = VBoxContainer.new()
+	v.add_theme_constant_override("separation", 12)
+	centre.add_child(v)
+	var pic = Medal.Sign.new()
+	pic.kind = SIGNS.get(kind, "star")
+	pic.custom_minimum_size = Vector2(104, 104)
+	pic.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	v.add_child(pic)
+	var one = str(ONE_OF.get(kind, "entry"))
+	var words = [["MAKE YOUR OWN " + one.to_upper(), 24, UITheme.GOLD_BRIGHT], ["Start from an empty one, or pick one of the game's own on the left and press Duplicate: the copy is yours to change.", 14, UITheme.DIM]]
+	for w in words:
+		var l = ui._add_label(v, w[0], w[1], w[2])
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.custom_minimum_size.x = 420
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		if w[1] == 24:
+			UITheme.heading(l, 24, UITheme.GOLD_BRIGHT, 2, 700).autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var b = UITheme.pick(ui._add_button(v, "New " + one, on_new))
+	b.name = "NewEntry"
+	b.custom_minimum_size = Vector2(220, 46)
+	b.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+
+const SIGNS = {"cards": "card", "items": "item", "powers": "power", "relics": "relic", "decks": "card", "encounters": "battle", "champions": "champion",
+	"adventures": "boss", "economy": "gold", "curses": "removal", "duos": "champion", "keywords": "upgrade"}
+
 func _preview_panel(cols):
+	if selected == "":
+		return
 	var panel = PanelContainer.new()
 	panel.custom_minimum_size.x = 260
 	cols.add_child(panel)
@@ -352,8 +397,6 @@ func _preview_panel(cols):
 	v.add_theme_constant_override("separation", 8)
 	scroll.add_child(v)
 	UITheme.caption(ui._add_label(v, "PREVIEW", 12))
-	if selected == "":
-		return
 	if kind == "champions":
 		champ.preview(v)
 		return

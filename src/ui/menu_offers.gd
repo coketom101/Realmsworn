@@ -168,11 +168,11 @@ func update_box(parent, in_settings):
 	parent.add_child(v)
 	var rel = u.offer(in_settings) if u != null else {}
 	if u == null:
-		Host.UITheme.heading(host.ui._add_label(v, "UPDATES", 14), 14, Host.UITheme.GOLD, 3, 700)
+		Host.UITheme.heading(host.ui._add_label(v, "YOUR VERSION", 14), 14, Host.UITheme.GOLD, 3, 700)
 		_wrapped(v, "This is Realmsworn %s. Updates are checked in the installed game (Windows download and Android). This copy runs from the Godot editor or a tool, so it never updates itself." % host.ui.VERSION)
 		_releases_button(v)
 		return
-	var title = "UPDATES"
+	var title = "YOUR VERSION" if in_settings else "UPDATES"
 	match "idle" if u.quiet() and not in_settings else u.phase:
 		"checking":
 			title = "CHECKING FOR UPDATES"

@@ -71,6 +71,7 @@ const Prestige = preload("res://src/progression/prestige.gd")
 const PrestigeLook = preload("res://src/ui/prestige_look.gd")
 const PrestigeBadge = preload("res://src/ui/prestige_badge.gd")
 const Shell = preload("res://src/ui/shell.gd")
+const RowParts = preload("res://src/ui/row_parts.gd")
 const CURRENCY_NAMES = {"fragments": "Fragments", "wild_fragments": "Wild fragments", "star_crystals": "Star crystals",
 	"nova_crystals": "Nova crystals", "gemstones": "Gemstones", "stardust": "Stardust", "pet_treats": "Pet Treats"}
 const RARITY_COLORS = {"common": Color(0.75, 0.78, 0.85), "rare": Color(0.45, 0.70, 1.0), "epic": Color(0.80, 0.50, 1.0),
@@ -2798,7 +2799,7 @@ func _level_line(info, id):
 	bar.tooltip_text = "Max level" if xp[1] == 0 else "%d / %d XP to the next level" % [xp[0], xp[1]]
 	info.add_child(bar)
 
-func centred_column(page, most = 1240.0) -> VBoxContainer:
+func centred_column(page, most = 1400.0) -> VBoxContainer:
 	var centre = HBoxContainer.new()
 	centre.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	centre.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -2806,7 +2807,7 @@ func centred_column(page, most = 1240.0) -> VBoxContainer:
 	var col = VBoxContainer.new()
 	col.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var room = page_w()
-	col.custom_minimum_size = Vector2(min(room, max(most * 0.62, min(most, room * 0.68))), 0)
+	col.custom_minimum_size = Vector2(min(room, max(most * 0.62, min(most, room * 0.84))), 0)
 	if UITheme.phone_pages:   # (a phone has no width to spare: a 68% column wrapped History rows to four lines, UI pass 54)
 		col.custom_minimum_size.x = room
 		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -3011,6 +3012,9 @@ func show_tutorials():
 		var grow = HBoxContainer.new()
 		grow.add_theme_constant_override("separation", 14)
 		gp.add_child(grow)
+		var hero = str(ui.db.champions.get(g.get("champion", ""), {}).get("card", ""))
+		if not upright_pages() and ui.db.cards.has(hero):
+			grow.add_child(RowParts.faces([str(ui.db.art_file(hero))], false, Vector2(170, 88)))
 		var gcol = VBoxContainer.new()
 		gcol.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		grow.add_child(gcol)
@@ -3039,6 +3043,9 @@ func show_tutorials():
 	page.add_child(ls)
 	var lcol = VBoxContainer.new()
 	lcol.add_theme_constant_override("separation", 14)
+	if upright_pages():
+		lcol.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	ls.add_child(lcol)
 	lcol.add_child(grid)
 	for i in range(all.size()):
@@ -3050,18 +3057,13 @@ func show_tutorials():
 		var row = HBoxContainer.new()
 		row.add_theme_constant_override("separation", 14)
 		panel.add_child(row)
-		var num = ui._add_label(row, str(i + 1), 34)
-		UITheme.heading(num, 34, UITheme.GOLD if done.has(l["id"]) else UITheme.DIM, 0, 800)
-		num.custom_minimum_size.x = 40
-		num.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		row.add_child(RowParts.mark(i + 1, done.has(l["id"]), 52.0))
 		var col = VBoxContainer.new()
 		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(col)
 		var t = ui._add_label(col, str(l["name"]).to_upper(), 17)
 		UITheme.heading(t, 17, UITheme.GOLD, 2, 700)
 		ui._add_label(col, str(l.get("description", "")), 13, UITheme.DIM)
-		if done.has(l["id"]):
-			ui._add_label(col, "Done", 12, UITheme.GOOD)
 		var go = ui._add_button(row, "Play" if not done.has(l["id"]) else "Again", ui.start_tutorial.bind(l["id"]))
 		go.name = "Lesson_" + str(l["id"])
 		if not done.has(l["id"]):

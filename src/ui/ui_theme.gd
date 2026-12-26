@@ -407,14 +407,15 @@ static func _seg_dist(p: Vector2, a: Vector2, b: Vector2) -> float:
 
 # A 36 x 20 switch drawn in code: a rounded track and a round knob (right and gold when on).
 static func switch_icon(on, enabled = true) -> ImageTexture:
-	var key = "switch|%s|%s" % [bool(on), bool(enabled)]
+	var key = "switch|%s|%s|%s" % [bool(on), bool(enabled), bool(phone_pages)]
 	if not _icons.has(key):
 		_icons[key] = _switch_icon(on, enabled)
+		_icons[key].set_size_override(Vector2i(54, 30) if phone_pages else Vector2i(40, 22))   # (a finger's size on phones)
 	return _icons[key]
 
 static func _switch_icon(on, enabled = true) -> ImageTexture:
-	var w = 36
-	var h = 20
+	var w = 80
+	var h = 44
 	var img = Image.create(w * 2, h * 2, false, Image.FORMAT_RGBA8)   # drawn at 2x, then halved: soft edges
 	img.fill(Color(0, 0, 0, 0))
 	var track = GOLD if on else Color("#1a2148")
@@ -430,11 +431,11 @@ static func _switch_icon(on, enabled = true) -> ImageTexture:
 			var cx = clamp(x, r, w * 2 - r)
 			var d = Vector2(x - cx, y - r).length()
 			if d <= r - 0.5:
-				img.set_pixel(x, y, rim if d > r - 3 else track)
+				img.set_pixel(x, y, rim if d > r - 6 else track)
 	var kc = Vector2(w * 2 - r, r) if on else Vector2(r, r)
 	for y in range(h * 2):
 		for x in range(w * 2):
-			if Vector2(x, y).distance_to(kc) <= r - 6:
+			if Vector2(x, y).distance_to(kc) <= r - 13:
 				img.set_pixel(x, y, knob)
 	img.resize(w, h, Image.INTERPOLATE_BILINEAR)
 	return ImageTexture.create_from_image(img)
@@ -644,9 +645,12 @@ static func primary(b):
 static func pick(b):
 	for st in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
 		var hot = st == "hover" or st == "hover_pressed"
-		var n = box({"disabled": Color(SURFACE_3, 0.35), "pressed": Color(GOLD, 0.34)}.get(st, Color(GOLD, 0.24 if hot else 0.10)), Color(GOLD, 0.0 if st == "disabled" else (0.95 if hot else 0.55)), 1, 8)
-		n.content_margin_left = 16
-		n.content_margin_right = 16
+		var n = button_plate(st)
+		if st == "normal":   # the quiet plate in a gold rim
+			n = plate(Color("#333c72"), Color("#1a1f45"), Color(GOLD, 0.55), GOLD_BRIGHT)
+		elif hot:
+			n.corner = Color("#fff0c4")
+		n.margins(16, 6)
 		b.add_theme_stylebox_override(st, n)
 	for c in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color", "font_focus_color"]:
 		b.add_theme_color_override(c, GOLD_BRIGHT)

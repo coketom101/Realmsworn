@@ -43,6 +43,9 @@ ACHIEVEMENTS = [
     ("oaths", "oaths_kept", [(1, "True to Your Word", "Keep an Oath.", FIRST), (15, "Oathkeeper", "Keep 15 Oaths.", BIG)]),
     ("bonds", "bond_wins", [(10, "Birds of a Feather", "Win 10 adventure battles with a Deck Bond at work.", FIRST), (100, "One Banner", "Win 100 adventure battles with a Deck Bond at work.", MORE)]),
     ("forge", "relics_forged", [(1, "First Sparks", "Forge a relic of your own.", FIRST), (12, "Master Smith", "Forge 12 relics.", BIG)]),
+    ("play_as_bosses", "lair_heroes", [(3, "Evil Laugh", "Beat 3 heroes in your lair.", FIRST), (100, "Hero Trouble", "Beat 100 heroes in your lair.", BIG)]),
+    ("play_as_bosses", "heroes_corrupted", [(10, "Better Offer", "Corrupt 10 beaten heroes.", MORE)]),
+    ("play_as_bosses", "bosses_held", [(1, "My House", "Hold a boss's lair against all six heroes.", MORE), (10, "Villain of the Year", "Hold the lair of 10 different bosses.", GRAND)]),
     ("fusion", "cards_fused", [(1, "Two Become One", "Fuse two cards at a camp.", FIRST), (20, "Crucible", "Fuse cards 20 times.", BIG)]),
     ("portents", "portent_wins", [(5, "Read the Signs", "Win 5 battles under a Portent.", FIRST), (60, "Under Any Sky", "Win 60 battles under a Portent.", BIG)]),
     ("bounties", "bounty_clues", [(4, "On the Scent", "Find 4 clues about monsters of the bounty board.", FIRST)]),
@@ -82,6 +85,7 @@ QUESTS_ROW = [
     ("daily", "recruits", "enemies_recruited", 1, "Fresh Recruit", "Have a beaten elite's captain join you."),
     ("daily", "risk", "risks_won", 1, "Feeling Lucky", "Risk a reward and win it twice."),
     ("daily", "expeditions", "expeditions_home", 1, "Word From the Road", "Welcome an expedition home."),
+    ("weekly", "play_as_bosses", "lair_heroes", 6, "Bad Week for Heroes", "Beat 6 heroes in your lair."),
     ("weekly", "day_night", "night_wins", 8, "Long Nights", "Win 8 battles at night."),
     ("weekly", "plans", "plans_stopped", 3, "Spoil the Surprise", "Stop 3 enemy plans."),
     ("weekly", "tide", "tides_turned", 2, "Swim Upstream", "Turn the tide twice."),
@@ -103,6 +107,7 @@ QUESTS_ROW = [
     ("monthly", "bounties", "bounties_slain", 1, "Monthly Challenge: Trophy Hunter", "Slay a monster of the bounty board."),
     ("monthly", "rival", "rivals_beaten", 2, "Monthly Challenge: Front Runner", "Beat 2 rivals who race you."),
     ("monthly", "hunter", "hunters_beaten", 2, "Monthly Challenge: Nobody's Prey", "Beat 2 Hunters."),
+    ("monthly", "play_as_bosses", "lairs_held", 1, "Monthly Challenge: Nobody Gets Past", "Hold a boss's lair against all six heroes."),
     ("monthly", "dark", "places_freed", 2, "Monthly Challenge: Bring Back the Light", "Free 2 places from the Dark."),
 ]
 
@@ -129,6 +134,8 @@ LOOKS = [
     (("stronghold_levels", 15), "nexus_beacon", "nexus", "Beacon Fire", "The light over your own walls: every room of your stronghold is built.", {"tint": "#ffc46a", "shape": "sun"}),
     (("team_moves", 21), "back_partners", "card_back", "Partners", "Two flames in one ring: you found every Team Ultimate.",
      {"body": "#1a0f22", "glow": "#7a3a6a", "frame": "#ffd76a", "sigil": "sun", "lattice": "diagonal"}),
+    (("bosses_held", 10), "back_throne", "card_back", "The Throne", "Violet dusk under a watching eye: ten bosses held their lairs, and all of them were you.",
+     {"body": "#140a24", "glow": "#5a2a8a", "frame": "#d8b4ff", "sigil": "eye", "lattice": "rings"}),
     (("features_met", len(FEATURES)), "back_wayfinder", "card_back", "Wayfinder", "Sea green with a compass star: you have seen everything the roads can hold.",
      {"body": "#06201e", "glow": "#1f7a68", "frame": "#e8f0c8", "sigil": "star", "lattice": "rings"}),
 ]

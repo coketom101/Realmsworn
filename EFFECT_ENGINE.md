@@ -675,3 +675,17 @@ Your side's battle config may carry `tide` (assets/heroics/heroics.json, frozen 
 - A side's battle config `open_champion`: [card ids]. The opening hand, also after the swap, always holds one of them (without one, its costliest card is swapped for the first of them in the deck; no random draw). Absent = nothing changes, so saved battles replay.
 - The second champion of such a run needs `pair_need` points for the Team Ultimate (assets/heroics/team_ultimates.json) instead of `need`; the number is frozen in the side's `team` config like any partner's.
 - Fx-free counters: Combat keeps what each champion kind of side 0 did (`deed`: dmg, kills, levels, plays, ults) for the victory page. No rule reads it.
+
+## Playing as a boss (2026-12-25, src/engine/enemy_plans.gd, src/adventure/lair_run.gd)
+Side 0 may carry `plans` too, with `"chosen": true`: then nothing is announced by itself, the player picks. Those are schemes.
+- Action `{"type": "scheme", "player", "id"}` (in `legal_actions`, free): announces one of the list, only as your first move of
+  a round, from round `first`, then every `every` rounds. It lands at the start of the next round like any plan.
+  Sent again with another id while one is on its way it is a bluff: costs `bluff` mana, once a scheme, and the answer the
+  hero worked towards is void. `EnemyPlans.why_not(c, side, id)` says why one can't be announced ("" = it can).
+- Stopped by the hero: nothing lands and YOUR Nexus takes `vulnerable` percent more damage for a round.
+- Triggers `scheme_announced`, `scheme_bluffed`, `scheme_landed`, `scheme_stopped` (yours) and `enemy_schemes` (the opponent
+  announced one: the heroes' powers use it). Counter `schemes_landed`.
+- Keyword rules `reign.hit_cap N` (no hit deals more than N to your units), `reign.nexus_cap N` (nor to your Nexus),
+  `reign.free_cards N` (your first N cards each round cost 0). Only powers of `lair:` use them.
+- Effect param `min_power`: only targets with that much Power or more (the other way round from `max_power`).
+- Side config `called: [card ids]`: cards of the deck that are drawn by themselves, one a round (the heroes you corrupted).

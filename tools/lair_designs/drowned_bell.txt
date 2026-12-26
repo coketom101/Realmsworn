@@ -1,0 +1,34 @@
+@drowned_bell | The Drowned Bell | Saltspire | he
+unlock: base:adv_saltspire_shallows
+face: base:dread_admiral
+true: base:reefback_kraken
+emblem: base:phase_bell_tolls_twice
+about: The admiral went down with his ship and took its bell along. It still rings for the changing of the watch.
+signature: The Bell Tolls | text | Round End: Obliterate the weakest enemy.
+phase: The Bell Tolls Twice | text | Round End: Obliterate the strongest enemy.
+body: What Rang the Bell | 8|9 | overwhelm, fearsome | When summoned: Deal 3 to all enemies.
+scheme: Raise the Tide | storm | nexus kill | base:phase_bell_tolls_twice
+scheme: All Hands on Deck | swarm | kill board | base:boss_drowned_bell
+scheme: Drag Them Under | strike | mark | base:phase_eye_of_the_storm
+scheme: Spring a Leak | leak | cards | base:boss_drowned_bell
+set: Things from the Deep | brute | giants discard | The deeper you dig in this deck, the bigger the teeth.
+1 Barnacled Hull | Game Start: Summon an Abyssal Diver with +2|+3.
+2 Sinking Feeling | Game Start: Gain 1 mana gem. Round Start: Toss 1.
+3 Pressure | Round Start: Grant your strongest ally +2|+1. If it is round 5 or later, grant all allies +2|+2.
+4 The Undertow | When an ally attacks, grant it Overwhelm this round and deal 1 to all enemies.
+5 Older Than the Sea | When you play a unit that costs 5 or more, draw 1 and heal your Nexus 3.
+6 The Trench Opens | Every 3rd round, deal 6 to all enemies and 6 to the enemy Nexus.
+set: The Ghost Crew | army | swarm evasion | Nobody was ever signed off this ship.
+1 Fresh Bilge Rats | Round Start: Summon a Bilge Rat.
+2 Rum Ration | Game Start: Gain 1 mana gem. When an ally strikes the enemy Nexus, heal your Nexus 1.
+3 Boarding Party | When an ally attacks, grant it +1|+1.
+4 Fog Over the Deck | Round Start: Grant all allies with 2 or less Power Elusive this round.
+5 Signed for Life | When an ally dies, draw 1 (once a round).
+6 Abandon Nothing | Round End: If you attacked this round, revive 2.
+set: Smuggler's Articles | tricks | thievery evasion | What's yours is his. What's his is locked in a chest at the bottom.
+1 Light Fingers | Round Start: Steal the top card of the enemy deck.
+2 Paid Informants | Game Start: Gain 1 mana gem. When you announce a scheme, steal the top card of the enemy deck.
+3 Buried Treasure | When you steal a card, grant a random ally +1|+1 and deal 1 to the enemy Nexus.
+4 False Colours | When you bluff, steal a card from the enemy hand.
+5 Dead Men's Tales | When one of your schemes lands, steal 2 from the enemy hand.
+6 Everything Not Nailed Down | Every 3rd round, seize the strongest enemy for good and draw 1.

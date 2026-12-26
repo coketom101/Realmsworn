@@ -52,6 +52,7 @@ const Plans = preload("res://src/adventure/plans.gd")
 const Bounties = preload("res://src/progression/bounties.gd")
 const RoadRival = preload("res://src/adventure/road_rival.gd")
 const RiskIt = preload("res://src/adventure/risk_it.gd")
+const LairRun = preload("res://src/adventure/lair_run.gd")
 const Heist = preload("res://src/adventure/heist.gd")
 const DayNight = preload("res://src/adventure/day_night.gd")
 const ShortRoad = preload("res://src/adventure/short_road.gd")   # the quick length of an adventure
@@ -77,6 +78,10 @@ func _init(card_db, saved = null):
 	if saved != null:
 		state = saved
 		rng.state = int(state["rng"])
+		if LairRun.on(state):   # a run as a boss: its powers and cards are not content (src/adventure/lairs.gd)
+			LairRun.Lairs.install(db)
+			for id in state["lair"]["called"]:
+				db.materialize(id)
 		# Cards with items are derived cards; build them again (ids whose content is missing are kept as they are).
 		for id in state.get("deck", []):
 			db.materialize(id)
@@ -763,6 +768,8 @@ func is_over():
 	return state["status"] in ["won", "lost"]
 
 func available_nodes():
+	if LairRun.on(state):
+		return []   # nobody walks a lair (src/adventure/lair_run.gd)
 	if state["status"] != "map":
 		return []
 	var out = adventure()["start"]["nodes"].duplicate() if state["position"] == "" else node(state["position"])["next"].duplicate()
@@ -1190,6 +1197,8 @@ func encounter_config():
 	# A battle that has started keeps its set-up (src/save/battle_freeze.gd, kept by main.start_run_battle).
 	if typeof(state.get("combat", {}).get("config")) == TYPE_DICTIONARY:
 		return state["combat"]["config"].duplicate(true)
+	if LairRun.on(state):   # you are the boss (src/adventure/lair_run.gd)
+		return LairRun.config(self)
 	var n = current_node()
 	# An event's optional fight (src/adventure/wayfarers.gd) brings its own enemy.
 	var fight = state.get("fight", {})
@@ -1991,6 +2000,10 @@ func finish_combat(winner, nexus_left, persist = null, flawless_gold = 0):
 		return false
 	if persist != null:
 		state["persist"] = persist.duplicate(true)
+	if LairRun.on(state):
+		LairRun.finish(self, winner, nexus_left)
+		_sync_rng()
+		return true
 	if not state.has("persist"):
 		state["persist"] = {"counters": {}, "uses": {}}
 	# Power dials: a preset's reward_bonus (Balanced +25%) adds to the gold this win pays and to the run's XP

@@ -89,6 +89,8 @@ const TeamUI = preload("res://src/ui/team_ui.gd")
 const GuardUI = preload("res://src/ui/guard_ui.gd")
 const MissionUI = preload("res://src/ui/mission_ui.gd")
 const PlanUI = preload("res://src/ui/plan_ui.gd")
+const Lairs = preload("res://src/adventure/lairs.gd")
+const SchemeUI = preload("res://src/ui/scheme_ui.gd")
 const TideUI = preload("res://src/ui/tide_ui.gd")
 const SmallLandsUI = preload("res://src/ui/small_lands_ui.gd")
 const LastStandUI = preload("res://src/ui/last_stand_ui.gd")
@@ -243,6 +245,8 @@ func hero_face(side) -> String:
 			var c = cfg.get(["player", "enemy"][s], {})
 			var own = str(ui.run.state.get("champion", "")) if s == 0 and ui.run != null else ""
 			_leads[s] = ui.db.base_of(own) if ui.db.cards.has(own) else HeroPanel.lead_of(ui.db, c["cards"] if c.has("cards") else (ui.db.deck_list(c["deck"]) if c.has("deck") else []))
+	if side == 0 and ui.run != null and ui.run.state.has("lair"):   # you are the boss: your true form once your second phase has come
+		return Lairs.face(str(ui.run.state["lair"]["boss"]), ui.game.players[0].get("half_fired", false))
 	return HeroPanel.face(ui.game, side, str(_leads.get(side, "")))
 
 # ---------- Ultimates and Chains (src/engine/heroics.gd, src/ui/ultimate_ui.gd) ----------
@@ -471,6 +475,8 @@ func side_name(side) -> String:
 	if not ui.ai_enabled:
 		return "Player %d" % (side + 1)
 	if ui.run != null and ui.run.state.get("status", "") == "combat":
+		if ui.run.state.has("lair"):
+			return str(Lairs.boss(ui.run.state["lair"]["boss"])["name"])
 		var cid = str(ui.run.state.get("champion_id", ""))
 		if Main.PairRun.on(ui.run.state):
 			return Main.PairSynergy.both(ui.db, Main.PairRun.champions(ui.run.state))
@@ -1782,6 +1788,8 @@ func _build_upright(layout):
 	layout.add_child(room)
 	if not ui.game.mission.is_empty():
 		_mission_strip(room, 0)
+	elif SchemeUI.showing(ui.game, ui.ME):
+		_scheme_strip(room, 0)
 	elif PlanUI.showing(ui.game):
 		_plan_strip(room, 0)
 	elif TideUI.showing(ui.game):
@@ -1968,6 +1976,8 @@ func _top_bar(box):
 	_merge_rules(rest)
 	if not ui.game.mission.is_empty() and not Main.UITheme.upright:
 		_mission_strip(bar, menu_row.get_index() + 1)
+	elif SchemeUI.showing(ui.game, ui.ME) and not Main.UITheme.upright:
+		_scheme_strip(bar, menu_row.get_index() + 1)
 	elif PlanUI.showing(ui.game) and not Main.UITheme.upright:
 		_plan_strip(bar, menu_row.get_index() + 1)
 	elif TideUI.showing(ui.game) and not Main.UITheme.upright:
@@ -2059,6 +2069,23 @@ func _plan_strip(parent, place: int):
 		if not s.is_empty():
 			text += "\n\nIts powers\n" + Main.EnemyIntent.describe(s)
 	ui.plan_widget = _bar_strip(parent, place, PlanUI.make(ui.game, Main.UITheme.upright), PlanUI, text)
+
+# Your own schemes while you play as a boss (src/ui/scheme_ui.gd), in the same place: a press opens the four of them.
+func _scheme_strip(parent, place: int):
+	ui.plan_widget = _bar_strip(parent, place, SchemeUI.make(ui.game, ui.ME, Main.UITheme.upright), PlanUI, SchemeUI.words(ui.game, ui.ME))
+	ui.plan_widget.remove_meta("tap_tip")   # (a tap opens the panel, which says it all)
+	ui.plan_widget.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	ui.plan_widget.gui_input.connect(func(e): if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT: open_schemes())
+
+func open_schemes():
+	close_ultimate_card()
+	ult_card = SchemeUI.Board.new()
+	ui.screen_root.add_child(ult_card)
+	ult_card.setup(ui, _announce, close_ultimate_card)
+
+func _announce(id):
+	close_ultimate_card()
+	ui._do({"type": "scheme", "player": ui.ME, "id": id})
 
 # Your comeback goal (src/ui/tide_ui.gd) in the same place: it never comes beside a mission or a plan (turn_tide.gd), so
 # whatever keeps clear of a plan's strip keeps clear of this one.

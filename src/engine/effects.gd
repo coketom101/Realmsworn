@@ -1414,6 +1414,11 @@ static func _run_op(c, effect, ctx, depth = 0):
 						var mp = c.find_unit(t)
 						if mp == null or c.power_of(mp) > value(c, effect["max_power"], ctx):
 							continue
+					# min_power: the same the other way round ("all allies with 5 or more Power").
+					if effect.has("min_power") and typeof(t) == TYPE_INT:
+						var least = c.find_unit(t)
+						if least == null or c.power_of(least) < value(c, effect["min_power"], ctx):
+							continue
 					# without_keyword: skips the targets that have that keyword (Endure shrugs off Entropy).
 					if effect.has("without_keyword") and typeof(t) == TYPE_INT:
 						var wu = c.find_unit(t)

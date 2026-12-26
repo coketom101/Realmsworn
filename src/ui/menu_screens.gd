@@ -1,4 +1,5 @@
 extends RefCounted
+const LairRun = preload("res://src/adventure/lair_run.gd")
 const WinMarks = preload("res://src/progression/win_marks.gd")
 const Grudges = preload("res://src/adventure/grudges.gd")
 const PersonalGoals = preload("res://src/adventure/personal_goals.gd")
@@ -238,6 +239,9 @@ func hub_sections(hub) -> Array:
 				{"id": "cache", "title": "Weekly Cache", "call": show_cache, "tip": "It fills as you play this week and opens when the week turns over"}].filter(func(e): return ui.feature_open(e.get("feature", "")))   # (src/progression/intro_features.gd)
 		"expeditions":
 			return expeditions().hub_sections()
+		"champions":
+			return [{"id": "roster", "title": "Champions", "call": func(): show_roster(), "tip": "Everyone you can take on the road"},
+				{"id": "bosses", "title": "Bosses", "call": func(): ui.lair_ui().show_list(), "tip": "Defend a lair of your own as a boss you have beaten"}]
 		"quests":
 			var out = [
 				{"id": "quests", "title": "Quests", "call": func(): quests_section = "quests"; show_quests(), "tip": "Legend level, daily, weekly and monthly quests"},
@@ -412,7 +416,10 @@ func show_menu():
 		stage.offset_top = 62 if phone else 90
 		stage.offset_right = -side + (0 if phone else 12)
 	var champ = home_champion(saved)
-	if champ != "":
+	if LairRun.on(saved):   # a lair waits: its boss stands here, not a champion
+		champ = ""
+		hero.stand(load("res://src/ui/champion_stage.gd").Figure.new(), ui.lair_ui().art(LairRun.boss_of(saved)["card"]), upright)
+	elif champ != "":
 		hero.stand(load("res://src/ui/champion_stage.gd").Figure.new(), db().art_file(home_form(champ)), upright)
 	_hero_words(stage, plan, saved, go)
 	if saved == null and wants_tutorial_offer():
@@ -449,6 +456,8 @@ func show_menu():
 
 # The home picture: the saved run's road, else a painting of the featured champion's region (another each day).
 func _home_picture(saved, fallback) -> String:
+	if LairRun.on(saved):
+		return preload("res://src/content/region_art.gd").find(str(LairRun.boss_of(saved)["region"]), 1)
 	if saved == null:
 		var champ = home_champion(null)
 		var region = str(db().champions[champ].get("region", "")) if champ != "" else ""
@@ -625,7 +634,7 @@ func _hero_words(hero, plan, saved, go):
 	v.offset_left = 8 if phone else 14
 	v.offset_bottom = -(6 if phone else 26)
 	v.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	var kicker = ui._add_label(v, "YOUR ADVENTURE" if saved != null else "ADVENTURES", 13)
+	var kicker = ui._add_label(v, ("YOUR LAIR" if LairRun.on(saved) else "YOUR ADVENTURE") if saved != null else "ADVENTURES", 13)
 	UITheme.heading(kicker, 13 if not phone else 14, UITheme.GOLD, 5, 700)
 	var adv_name = ""
 	if saved != null:
@@ -747,6 +756,8 @@ func home_play_plan() -> Dictionary:
 	if saved != null:
 		var adv_name = saved["generated"].get("name", "") if saved.has("generated") else str(db().adventures.get(adv_id, {}).get("name", ""))
 		line = "%s  -  Nexus %d/%d  -  %d gold" % [adv_name, int(saved.get("nexus", 0)), int(saved.get("max_nexus", 0)), int(saved.get("gold", 0))]
+		if LairRun.on(saved):
+			line = "%s  -  Nexus %d/%d  -  Hero %d of %d at the door" % [adv_name, int(saved["nexus"]), int(saved["max_nexus"]), min(int(saved["lair"]["beaten"]) + 1, LairRun.FIGHTS), LairRun.FIGHTS]
 		if not ui.missing_content(saved).is_empty():
 			line = "Needs content that is not loaded: enable its pack to continue"
 	return {"title": "CONTINUE" if saved != null else "ADVENTURE", "line": line, "art": _play_art(saved, adv_id),
@@ -1237,7 +1248,11 @@ func show_roster(pick = null, back_to = null):
 		roster_pick = pick
 		roster_back = back_to
 	ui.screen = "champions"
-	var page = _header("Champions" if roster_pick == null else "Choose a champion", true, roster_back if roster_back != null else ui.show_menu)
+	var page
+	if roster_pick == null and ui.bosses_on():   # the bosses you can play as stand beside them (src/ui/lair_ui.gd)
+		page = hub_page("Champions", "champions", "roster", "", roster_back if roster_back != null else ui.show_menu)
+	else:
+		page = _header("Champions" if roster_pick == null else "Choose a champion", true, roster_back if roster_back != null else ui.show_menu)
 	page.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_roster(page, keep)
 	ui.render_count += 1

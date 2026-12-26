@@ -22,15 +22,15 @@ static func wall(c, side: int) -> int:
 	if Mission.shields(c, side):
 		return int(c.mission["hp"])
 	var nexus = int(c.players[side]["nexus"])
-	if side == EnemyPlans.FOE and EnemyPlans.vulnerable(c):
+	if EnemyPlans.vulnerable(c, side):
 		nexus = ceili(nexus * 100.0 / (100 + int(c.players[side]["plans"].get("vulnerable", 0))))
 	return nexus
 
 # The mission's part of a position, from side p's view.
 static func position(c, p: int) -> float:
 	if not Mission.open(c):
-		var plan = _plan_position(c)
-		return plan + _tide_position(c) if p == EnemyPlans.HERO else -plan
+		var plan = _plan_position(c, 1 - p) - _plan_position(c, p)
+		return plan + _tide_position(c) if p == EnemyPlans.HERO else plan
 	var v = _far(Mission.progress(c))
 	if c.mission["kind"] == "escort":
 		v += WAGON_HEALTH * int(c.mission["hp"])
@@ -46,15 +46,17 @@ static func _step(c, n: int) -> float:
 # What the death of a unit of side `owner` is worth on top of the unit itself.
 static func candle(c, owner: int) -> float:
 	if owner != Mission.FOE:
-		return 0.0
-	return _step(c, 1) if Mission.open(c, "ritual") else _plan_step(c, "kill", 1) + _tide_step(c, "kill", 1)
+		return _plan_step(c, owner, "kill", 1)
+	return _step(c, 1) if Mission.open(c, "ritual") else _plan_step(c, owner, "kill", 1) + _tide_step(c, "kill", 1)
 
 # What a hit of `damage` on side `side`'s Nexus is worth on top of the damage.
 static func planks(c, side: int, damage: int) -> float:
-	if side != Mission.FOE or damage <= 0:
+	if damage <= 0:
 		return 0.0
+	if side != Mission.FOE:
+		return _plan_step(c, side, "nexus", damage)
 	if not Mission.open(c, "gate"):
-		return _plan_step(c, "nexus", damage) + _tide_step(c, "strike", damage)
+		return _plan_step(c, side, "nexus", damage) + _tide_step(c, "strike", damage)
 	return _step(c, 2 if damage >= int(c.mission["big"]) else 1)
 
 # The weights of side p's personality, bent by the mission.
@@ -87,10 +89,11 @@ static func _times(w: Dictionary, by: Dictionary):
 const PAYOFF = 4.0       # the boss Vulnerable for a round
 const MOST = 22.0
 
-# What the coming move would cost side 0 if it lands in full, with the payoff for stopping it.
+# What the coming move would cost the side it is aimed at if it lands in full, with the payoff for stopping it.
 static func _plan_worth(c, now: Dictionary) -> float:
 	var n = float(now["n"])
-	var mine = c.players[EnemyPlans.HERO]["board"]
+	var by = int(now.get("by", EnemyPlans.FOE))
+	var mine = c.players[1 - by]["board"]
 	var v = 0.0
 	match str(now["move"]):
 		"storm":
@@ -106,7 +109,7 @@ static func _plan_worth(c, now: Dictionary) -> float:
 		"swarm":
 			v = 4.0 * n
 		"charge":
-			v = 1.5 * n * c.players[EnemyPlans.FOE]["board"].size()
+			v = 1.5 * n * c.players[by]["board"].size()
 		"mend":
 			v = 0.3 * n
 		"bind":
@@ -117,11 +120,31 @@ static func _plan_worth(c, now: Dictionary) -> float:
 			v = 1.5 * n
 	return min(MOST, v + PAYOFF)
 
+# Playing as the boss: the scheme to announce as the first move of a round, or to swap the announced one for once the
+# hero is about to stop it ("" = none). Free, so any that would do something is worth it.
+const SEEN_THROUGH = 0.5   # bluff when this much of the answer is there
+static func scheme(c, p: int) -> String:
+	var ids = EnemyPlans.own_options(c, p)
+	if ids.is_empty():
+		return ""
+	var s = c.players[p]["plans"]
+	var now = s["now"]
+	if not now.is_empty() and (float(now["got"]) < SEEN_THROUGH * float(now["need"]) or c.players[p]["attack_token"]):
+		return ""
+	var best = ""
+	var top = 0.0
+	for id in ids:
+		var v = _plan_worth(c, EnemyPlans._make(c, p, s["list"].filter(func(x): return x["id"] == id)[0]))
+		if v > top:
+			top = v
+			best = id
+	return best
+
 # How much of that the answer has bought so far.
-static func _plan_position(c) -> float:
-	var now = EnemyPlans.coming(c)
+static func _plan_position(c, by: int) -> float:
+	var now = EnemyPlans.coming(c, by)
 	if now.is_empty():
-		return PAYOFF if EnemyPlans.vulnerable(c) else 0.0
+		return PAYOFF if EnemyPlans.vulnerable(c, by) else 0.0
 	var share = 0.0
 	if now["state"] == "stopped":
 		share = 1.0
@@ -134,8 +157,8 @@ static func _plan_position(c) -> float:
 	return share * _plan_worth(c, now)
 
 # What `n` more steps of the answer are worth.
-static func _plan_step(c, answer: String, n: int) -> float:
-	var now = EnemyPlans.open(c)
+static func _plan_step(c, by: int, answer: String, n: int) -> float:
+	var now = EnemyPlans.open(c, by)
 	if now.get("answer", "") != answer:
 		return 0.0
 	var need = float(now["need"])

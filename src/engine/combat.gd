@@ -198,6 +198,8 @@ func setup(config):
 			"kw_rules": {"allies": {}, "enemies": {}}, "treasure": str(s.get("treasure", "")), "everywhere": [],
 			"persist": _persist(s.get("persist", {})), "heart_shield": max(0, int(s.get("heart_shield", 0))),
 			"lead": _lead_kinds(s.get("lead", []))})
+		if typeof(s.get("called")) == TYPE_ARRAY:   # cards that come by themselves, one each round (_call_waiting)
+			players[-1]["called"] = s["called"].duplicate()
 		Heroics.setup(players[-1], s)
 		TeamUlt.setup(players[-1], s)
 		LastStand.setup(players[-1], s)
@@ -599,7 +601,8 @@ func _rule_power(u):
 # wither.amount, gloom.power, gloom.threshold, gloom.spell_damage, tough.amount, fury.power, fury.health,
 # lifesteal.extra, regeneration.grow, overwhelm.extra, vulnerable.damage, frostbite.damage, stun.damage,
 # frostbite.shatter (a Frostbitten unit dealt damage dies), deep.threshold (Deep works with more cards left), ephemeral.power, barrier.power, <any stacking keyword>.stacks (more stacks each time some are added),
-# spells.damage (your spells' damage and drain, no keyword needed).
+# spells.damage (your spells' damage and drain, no keyword needed), reign.hit_cap (no hit deals more to your units),
+# reign.nexus_cap (nor to your Nexus), reign.free_cards (your first cards each round cost 0).
 # (the rule list itself lives in src/content/vocabulary.gd KEYWORD_RULES)
 
 # The rule number for a unit: its owner's rule for allies plus the other side's rule for enemies.
@@ -736,6 +739,9 @@ func can_afford(p, c):
 # What a card costs to play now: Shoulder N (card field "shoulder", Hilde) makes it 1 cheaper per ally on your board,
 # up to N.
 func play_cost(p, c):
+	var free = int(players[p].get("kw_rules", NO_RULES)["allies"].get("reign.free_cards", 0))
+	if free > 0 and int(players[p]["counters"].get("cards_played_round", 0)) < free:
+		return 0
 	var cost = int(c["cost"])
 	if c.has("shoulder"):
 		cost -= min(int(c["shoulder"]), players[p]["board"].size())
@@ -1029,6 +1035,8 @@ func legal_actions(p):
 			out.append({"type": "ultimate", "player": p, "with": with})
 	if SmallLands.can_change_throne(self, p):
 		out.append({"type": "throne", "player": p})
+	for id in EnemyPlans.own_options(self, p):   # your own schemes, playing as a boss
+		out.append({"type": "scheme", "player": p, "id": id})
 	if phase == "block" and stack.is_empty() and p != attacking_player:
 		out.append({"type": "block", "player": p, "blocks": {}})
 	else:
@@ -1071,6 +1079,11 @@ func apply(action):
 			ok = Giant.aim(self, p, int(action.get("part", Giant.CORE)))
 		"hunt":   # wild monsters: whether your hits on the enemy Nexus go for the monster first
 			ok = Monster.hunt(self, p, bool(action.get("on", true)))
+		"scheme":   # playing as a boss: announces one of your schemes, or bluffs to another (enemy_plans.gd)
+			ok = EnemyPlans.announce_own(self, p, str(action.get("id", "")))
+			_resolve_events()
+	if ok and action["type"] in ["play", "attack", "pass", "ultimate", "move"]:
+		EnemyPlans.acted(self, p)
 	if ok:
 		history.append(action.duplicate(true))
 		_settle()
@@ -2958,6 +2971,9 @@ func damage_unit(u, amount, noncombat):
 		amount += kw_bonus(u, "vulnerable.damage") + (1 if rules >= KW_RULES else 0)
 	if amount <= 0:
 		return 0
+	var cap = kw_bonus(u, "reign.hit_cap")   # Iron Law: no hit does more than this to your units
+	if cap > 0:
+		amount = min(amount, cap)
 	var dealt = min(amount, max(0, health_of(u)))
 	u["damage"] += amount
 	# Keyword rule frostbite.shatter: a Frostbitten unit that is dealt damage shatters (dies).
@@ -3000,6 +3016,9 @@ func damage_nexus(p, amount, noncombat = true, by = -1):
 	var guard = int(players[p].get("kw_rules", NO_RULES)["allies"].get("nexus.tough", 0))
 	if guard > 0 and amount > 0:
 		amount = max(0, amount - guard)
+	var cap = int(players[p].get("kw_rules", NO_RULES)["allies"].get("reign.nexus_cap", 0))
+	if cap > 0:
+		amount = min(amount, cap)
 	# Giant bosses (src/engine/giant.gd): the aimed part takes the hit first, the core what is left over.
 	var split = {"part": 0, "core": amount, "tear": 0, "broke": false}
 	if players[p].has("giant"):
@@ -4363,6 +4382,20 @@ func _call_recruit():
 		_log("P%d's recruit answers the call" % p)
 		draw_card(p, false, waiting[0])
 
+# Side config "called": [card ids], drawn from the deck one a round from CALL_ROUND on, in this order: the heroes a boss
+# you play as has corrupted, then the boss itself (src/adventure/lair_run.gd).
+const CALL_ROUND = 2
+func _call_waiting():
+	if round_num < CALL_ROUND:
+		return
+	for p in range(2):
+		var pl = players[p]
+		while not pl.get("called", []).is_empty():
+			var id = pl["called"].pop_front()
+			if pl["deck"].has(id):
+				draw_card(p, false, id)
+				break
+
 func _start_round():
 	round_num += 1
 	var attacker = (round_num - 1 + first_attacker) % 2
@@ -4443,6 +4476,7 @@ func _start_round():
 	for p in [attacker, 1 - attacker]:
 		SmallLands.climb(self, p)
 	_call_recruit()
+	_call_waiting()
 	if not mission.is_empty():
 		Mission.round_start(self)
 	_round_starting = true

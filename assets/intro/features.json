@@ -454,6 +454,21 @@
    "tint": "#9be3a0"
   },
   {
+   "id": "play_as_bosses",
+   "name": "Play as the bosses",
+   "wins": 8,
+   "group": "home",
+   "setting": "",
+   "text": "bosses you have beaten can be played: hold their lair against six heroes",
+   "how": [
+    "Every boss here joins you once you have beaten it on its road. Then the lair is yours, and six heroes come through the door, one after another.",
+    "You have powers no champion gets. Announce a scheme a round before it lands, corrupt the heroes you beat, and change your lair between fights."
+   ],
+   "pic": "card:base:brass_siege_golem",
+   "icon": "sword",
+   "tint": "#b48cff"
+  },
+  {
    "id": "seasons",
    "name": "Rule seasons",
    "wins": 8,

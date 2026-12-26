@@ -1,0 +1,35 @@
+@ash_tyrant | The Ash Tyrant | Cinderholt | she
+unlock: base:adv_crown_of_ash base:adv_nightmare_crown
+face: base:eternal_flamekeeper
+true: base:loot_magma_colossus
+emblem: base:boss_ash_tyrant
+health: 60
+about: She burned her own kingdom so that nobody else could have it, and then she sat down to wait for company.
+signature: The Sky Is Burning | text | Round Start: Deal 1 to all enemies for each round (up to 4).
+phase: Everything Burns | text | Round Start: Deal 1 to all enemies and 1 to the enemy Nexus for each round.
+body: The Crown of Cinders | 10|7 | overwhelm, impact | When summoned: Deal 4 to all enemies.
+scheme: Rain of Cinders | storm | nexus kill | base:phase_crown_of_cinders
+scheme: Break the Mountain | quake | nexus cards | base:boss_ash_tyrant
+scheme: Wake the Colossus | giant | board | base:phase_undying_pyre
+scheme: Burn Their Camp | leak | cards | base:phase_white_hot_anvil
+set: The Tyrant's Colossi | brute | giants assault | Big things made of fire. Nothing here is subtle.
+1 The First Colossus | Game Start: Summon a Magma Hound with +3|+2.
+2 Stoke the Furnace | Game Start: Gain 1 mana gem. Every 3rd round, gain 1 mana gem.
+3 Made of Fire | Round Start: Grant your strongest ally +3|+0 and Overwhelm.
+4 Trample the Ash | When an ally strikes the enemy Nexus, deal 2 to all enemies (once a round).
+5 Volcanic Heart | When you play a unit that costs 5 or more, deal 3 to all enemies.
+6 The Mountain Walks | Every 3rd round, grant all allies +4|+4.
+set: The Burnt Legion | army | swarm assault | They have nothing left to lose. She made sure.
+1 Ash Recruits | Round Start: Summon a Spark Whelp.
+2 Warm Hands | Game Start: Gain 1 mana gem. When an ally attacks, heal your Nexus 1 (3 times a round).
+3 Fight by Firelight | When an ally attacks, grant it +1|+0.
+4 Scorched Earth | When an ally dies, deal 1 to the enemy Nexus and 1 to a random enemy.
+5 No Retreat | Round Start: Grant all allies Impact and +1|+0.
+6 One Last Charge | Every 4th time an ally dies, grant all allies +3|+3 this round and Rally.
+set: The Burning Treasury | tricks | spells removal | She pays in fire and collects in screams.
+1 Hot Coins | When you cast a spell, deal 1 to all enemies.
+2 Kindling | Game Start: Gain 1 mana gem. Round End: Gain 2 spell mana.
+3 Feed the Fire | Every 3rd spell, draw 1 and deal 3 to the enemy Nexus.
+4 False Embers | When you bluff, deal 3 to all enemies.
+5 As Promised | When one of your schemes lands, deal 6 to the enemy Nexus and refill 3 mana.
+6 The Tyrant's Price | Round End: Deal 1 to the enemy Nexus for each enemy that has died (up to 8).

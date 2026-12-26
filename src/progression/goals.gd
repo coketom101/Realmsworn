@@ -14,7 +14,7 @@ const PERIODS = ["daily", "weekly", "monthly"]
 const DAY_NAMES = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 # Stats read from the profile whenever they are shown (levels, stars, unlocks), not counted from play.
 const STATE_STATS = ["champion_level", "stars_unlocked", "champions_unlocked", "legend_level", "endless_floor", "regions_won", "ascent_level",
-	"stronghold_levels", "keepsakes_found", "gilded_cards", "features_met", "team_moves"]
+	"stronghold_levels", "keepsakes_found", "gilded_cards", "features_met", "team_moves", "bosses_held"]
 # Stats counted from each battle against the AI: quest stat -> Combat.players[p]["counters"] key.
 const BATTLE_STATS = {"cards_played": "cards_played", "spells_cast": "spells_cast", "champion_levelups": "champion_levelups",
 	"nexus_strikes": "nexus_strikes", "units_destroyed": "enemies_died", "blocks": "blocks"}

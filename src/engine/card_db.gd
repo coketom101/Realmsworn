@@ -271,7 +271,8 @@ func snapshot():
 func content_card_ids():
 	if _content_ids_for != cards.size() or not is_same(_content_ids_table, cards):
 		_content_ids = cards.keys().filter(func(id): return not str(id).contains(ITEM_SEP) and not str(id).contains(MOD_SEP) and not str(id).begins_with(KNOT_PREFIX) \
-			and not str(id).contains(TreasureLevels.SEP))
+			and not str(id).contains(TreasureLevels.SEP) \
+			and not str(id).begins_with("lair:"))   # a boss you play as (src/adventure/lairs.gd)
 		_content_ids_for = cards.size()
 		_content_ids_table = cards
 	return _content_ids.duplicate()

@@ -1,0 +1,41 @@
+# What every boss you play as shares.
+#
+# ! reason | Name | why this hero was sent ({hero}: the one they beat) | picture | rules
+! big | Giantsbane | {hero} was flattened by something enormous. This one hunts enormous things. | base:power_hammerfall | Round Start: Deal 4 to the strongest enemy.
+! swarm | Sweeping Blade | {hero} was buried under a crowd. This one brings a very long sword. | base:foe_tide_of_knives | Round Start: Deal 1 to all enemies.
+! spells | Spellbreaker | {hero} never saw past the spells. This one can't be impressed. | base:foe_silence_keeper | When your opponent plays a spell, grant all allies +1|+1.
+! fast | Shield Wall | {hero} didn't last long. This one intends to. | base:foe_shield_wall | Game Start: Summon 2 Shieldwall Veterans.
+! slow | Relentless March | {hero} was worn down. This one gets stronger the longer you talk. | base:foe_unending_march | Round Start: If it is round 4 or later, grant all allies +2|+1.
+! schemes | Spymaster | {hero} walked into your schemes. This one read your letters. | base:foe_torn_pages | When your opponent announces a scheme, draw 1 and grant all allies +1|+1.
+! ruthless | Vengeance | {hero} watched every friend fall. This one wants a word about that. | base:foe_red_tide | When an ally dies, grant all allies +1|+0.
+! plain | Veteran | {hero} lost. The next one has done this before. | base:foe_quartermaster | Round Start: Grant your strongest ally +1|+1.
+
+# * playstyle | Name | picture | rules          the last hero's second phase
+* aggro | All or Nothing | base:phase_pool_cornered | Round Start: Rally and grant all allies +2|+0.
+* midrange | Stand Together | base:phase_pool_unbroken | Round Start: Grant all allies +2|+1 and Tough.
+* control | Now I Know You | base:phase_pool_cold_resolve | Round Start: Kill the strongest enemy.
+* combo | The Whole Plan | base:phase_pool_darkening_sky | Round Start: Draw 2 and refill 3 mana.
+* tempo | No Time Left | base:phase_pool_second_wind | Round Start: Grant all allies Quick Attack this round, stun the strongest enemy and Rally.
+* ramp | Everything I Have | base:phase_pool_rising_tide | Round Start: Recruit 1 and grant your strongest ally +3|+3.
+
+# + kind | Name | picture | rules [settings]     what you may build between two fights
++ trap | Spiked Floor | base:power_sharpened_spears | When an enemy attacks, deal 2 to it.
++ trap | Crowd Control | base:foe_ember_toss | Round Start: If the enemy has 3 or more units, deal 2 to all enemies.
++ trap | Falling Cage | base:foe_thrall_keeper | Every 3rd round, stun all enemies.
++ trap | Bad Wine | base:power_blight_dust | Game Start: Deal 7 to the enemy Nexus.
++ trap | Whispering Walls | base:foe_small_curses | Game Start: Your opponent discards 2.
++ trap | Oil and a Torch | base:foe_cinder_rain | Every 4th round, deal 4 to all enemies and 4 to the enemy Nexus.
++ guard | Gatekeepers | base:foe_unbroken_line | Game Start: Summon 2 Shieldwall Recruits.
++ guard | Bodyguard | base:power_royal_bodyguard | Game Start: Summon a Riveted Sentinel with +2|+3.
++ guard | Kennels | base:foe_pack_season | Game Start: Summon a Frostfang Wolf. Every 3rd round, summon a Frostfang Wolf.
++ guard | Early Shift | base:foe_rabble_call | Game Start: Recruit 1 costing 3 or less.
++ guard | No Empty Posts | base:foe_endless_muster | Round Start: If you have 1 or fewer allies, recruit 1 costing 4 or less.
++ guard | Armoury | base:foe_tempered_arms | When you summon an ally, grant it +1|+0.
++ power | Dark Altar | base:power_martyrs_candle | Game Start: Gain 1 mana gem.
++ power | Deep Vaults | base:power_lantern_of_plenty | Game Start: Draw 2.
++ power | Thicker Walls | base:power_living_bastion | {Your Nexus has 8 more Health.} [nexus=8 heal=8]
++ power | War Room | base:power_map_of_the_road | {Your schemes are ready one round sooner.} [every=-1]
++ power | Honest Face | base:power_mask_rack | {Bluffing costs no mana.} When you bluff, draw 1. [bluff=-2]
++ power | Locked Doors | base:power_iron_tide | {Schemes are harder to stop, and your Nexus takes no extra damage when one is.} [slack=30 vulnerable=-50]
++ power | Last Laugh | base:power_grave_refusal | When one of your schemes is stopped, deal 4 to the enemy Nexus.
++ power | Trophy Shelf | base:foe_trophy_wall | When an ally kills a unit, heal your Nexus 1.

@@ -95,6 +95,9 @@ static func find(kind, id) -> String:
 		var parts = RelicForge.parts_of(id)
 		_found[key] = load("res://src/ui/forge_art.gd").file(id, parts) if not parts.is_empty() else ""
 		return _found[key]
+	if str(id).begins_with("lair:"):   # a boss you play as wears pictures the game has (assets/lairs/lairs.json)
+		_found[key] = load("res://src/adventure/lairs.gd").picture(kind, str(id))
+		return _found[key]
 	var hit = ""
 	var stem = file_stem(kind, id)
 	for r in roots():

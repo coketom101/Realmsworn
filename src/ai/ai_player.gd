@@ -103,6 +103,9 @@ func _decide(c, p):
 	var sight = _aim(c, p)
 	if sight != null:
 		return sight
+	var plot = Missions.scheme(c, p) if c.phase == "main" else ""
+	if plot != "":
+		return {"type": "scheme", "player": p, "id": plot}
 	if not c.monster.is_empty():   # a wild monster: whether its hits go for it (free, like aiming)
 		var chase = AIMonster.hunt(get_script(), c, p)
 		if chase != null:

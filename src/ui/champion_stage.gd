@@ -14,6 +14,7 @@ var moves = false
 var upright = false
 var whole = false         # the painting stands at its full height (else it fills the room the clear edges leave)
 var stand = [0.0, 0.0]   # what is kept clear at the left and the right edge
+var drop = 0.0            # how far down the painting starts (under a bar that would hide its head)
 var path = ""
 var back = Back.new()
 var figure = null
@@ -53,6 +54,7 @@ func show_picture(file, melt = false):
 	figure = Figure.new()
 	figure.art_file = file
 	figure.upright = upright
+	figure.melt_top = drop > 0.0
 	figure.paired = mate != null
 	add_child(figure)
 	move_child(figure, veil.get_index())
@@ -109,13 +111,14 @@ func fit():
 		if c != null:
 			c.size = size
 			c.queue_redraw()
-	var spots = [place(size, stand, upright, whole)] if mate == null else place_two(size, stand, upright)
+	var spots = [place(size - Vector2(0, drop), stand, upright, whole)] if mate == null else place_two(size, stand, upright)
 	for i in range(spots.size()):
 		var f = [figure, mate][i]
 		if f == null:
 			continue
 		var r = spots[i]
-		f.size = Vector2(r.size.x, r.size.y if upright else min(r.size.y, size.y + LEAN + DRIFT))
+		r.position.y += drop
+		f.size = Vector2(r.size.x, r.size.y if upright else min(r.size.y, size.y - drop + LEAN + DRIFT))
 		f.self_modulate = tone
 		f.set_meta("at", r.position)
 		f.position = r.position

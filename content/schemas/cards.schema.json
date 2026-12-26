@@ -702,11 +702,12 @@
                 "frostbite",
                 "stun",
                 "buffs",
-                "nexus"
+                "nexus",
+                "reign"
               ]
             }
           ],
-          "description": "A keyword; keyword_rule also takes spells, frostbite, stun, buffs and nexus (vocabulary.gd KEYWORD_RULES)."
+          "description": "A keyword; keyword_rule also takes spells, frostbite, stun, buffs, nexus and reign (vocabulary.gd KEYWORD_RULES)."
         },
         "card": {
           "$ref": "#/$defs/id"
@@ -1045,6 +1046,9 @@
           ]
         },
         "max_power": {
+          "$ref": "#/$defs/value"
+        },
+        "min_power": {
           "$ref": "#/$defs/value"
         },
         "trigger": {
@@ -1394,6 +1398,11 @@
             "enemy_frostbitten",
             "on_support",
             "nexus_half",
+            "scheme_announced",
+            "scheme_bluffed",
+            "scheme_landed",
+            "scheme_stopped",
+            "enemy_schemes",
             "card_played",
             "enemy_plays",
             "enemy_draws",

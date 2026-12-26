@@ -50,6 +50,8 @@ const Grudges = preload("res://src/adventure/grudges.gd")
 const Echoes = preload("res://src/adventure/echoes.gd")
 const RoadExtras = preload("res://src/adventure/road_extras.gd")
 const Bounties = preload("res://src/progression/bounties.gd")
+const Lairs = preload("res://src/adventure/lairs.gd")
+const LairRun = preload("res://src/adventure/lair_run.gd")
 const BountyUI = preload("res://src/ui/bounty_ui.gd")
 const GoalUI = preload("res://src/ui/goal_ui.gd")
 const PersonalGoals = preload("res://src/adventure/personal_goals.gd")
@@ -924,6 +926,9 @@ func resume_adventure():
 		show_menu()
 		return
 	run = AdventureRun.new(db, saved)
+	if LairRun.on(run.state):
+		show_run()
+		return
 	run.offer_style = power_offer_style()
 	run.set_girlfriend(girlfriend_on())
 	run.set_power_dials(power_dials())   # run-level power dial levers follow the settings
@@ -931,6 +936,8 @@ func resume_adventure():
 
 # Ids a saved run needs that the loaded content does not have (for example from a disabled pack).
 func missing_content(state):
+	if LairRun.on(state):
+		Lairs.install(db)
 	var out = []
 	if not state.has("generated") and not db.adventures.has(state.get("adventure", "")):
 		out.append(str(state.get("adventure", "")))
@@ -998,6 +1005,14 @@ func save_run():
 var _arrived = ""   # the run status (and stop) whose arrival sound has played
 func show_run():
 	message = ""
+	if LairRun.on(run.state):   # your own lair: no road, no stops (src/ui/lair_ui.gd)
+		screen = "adventure"
+		if run.state["status"] == "combat":
+			start_run_battle()
+			return
+		_apply_run_result()
+		lair_ui().show_run()
+		return
 	run.offer_style = power_offer_style()
 	run.set_girlfriend(girlfriend_on())
 	run.set_power_dials(power_dials())   # run-level power dial levers follow the settings
@@ -1185,6 +1200,14 @@ func _run_intro(cfg: Dictionary) -> Dictionary:
 func _on_battle_done():
 	if run == null or run.state.get("status", "") != "combat":
 		return   # already done (CONTINUE pressed while the run was about to go on by itself)
+	if LairRun.on(run.state):
+		var last = run.state["lair"]["heroes"]
+		run.state["combat"]["how"] = LairRun.how(game, str(last.back()["how"]) if not last.is_empty() else "")
+		run.state["combat"]["rounds"] = game.round_num
+		run.finish_combat(game.winner, game.base_nexus(ME), game.players[ME]["persist"], 0)
+		save_run()
+		show_run()
+		return
 	var node_type = ""
 	if run.current_node() != null:
 		node_type = str(run.current_node().get("type", ""))
@@ -1232,6 +1255,19 @@ func _on_battle_done():
 func _apply_run_result():
 	if run.state.get("applied", false):
 		return
+	if LairRun.on(run.state):
+		if run.is_over():
+			var got = Lairs.settle(profile, run.state)   # Dread, the record and the first win's reward
+			for k in got["currencies"]:
+				progression.gain("", k, got["currencies"][k])
+			var lair = run.state["lair"]
+			goals.record_event({"lair_heroes": int(lair["beaten"]), "lairs_held": 1 if run.state["status"] == "won" else 0,
+				"heroes_corrupted": lair["heroes"].filter(func(h): return h.get("taken", false)).size()}, local_now())
+			run.state["result"] = got
+			run.state["applied"] = true
+			saves.save(PROFILE, profile)
+			save_run()
+		return
 	if run.state.has("guided"):   # the guided adventure only marks itself done: no XP or quests
 		if run.state["status"] == "won":
 			if not profile.has("tutorials"):
@@ -1248,7 +1284,12 @@ func _apply_run_result():
 		saves.save(PROFILE, profile)
 		save_run()
 		return
+	var played = Lairs.unlocked_ids(profile)
 	run.state["result"] = progression.apply_run(run.state)
+	if bosses_on() and toasts != null:   # its boss can be played from now on
+		for id in Lairs.unlocked_ids(profile):
+			if not played.has(id):
+				toasts.say("%s is yours to play: Champions, Bosses." % Lairs.boss(id)["name"])
 	var settled = Grudges.settle(profile, run.state, local_now())   # a grudge beaten in this run (src/adventure/grudges.gd)
 	if not settled.is_empty():
 		run.state["result"]["grudge_settled"] = settled
@@ -1314,7 +1355,7 @@ func end_run_play_again():
 # What "Play again" would set up for the current run ({} when it can't: tutorial runs, generated maps without a
 # mode, champions that are gone).
 func play_again_plan() -> Dictionary:
-	if run == null or run.state.has("guided"):
+	if run == null or run.state.has("guided") or run.state.has("lair"):
 		return {}
 	var s = run.state
 	var champ = str(s.get("champion_id", ""))
@@ -1752,6 +1793,33 @@ func last_stand_on() -> bool:
 	if not (owns_window() if last_stand_live == null else bool(last_stand_live)):
 		return false
 	return profile != null and bool(SettingsModel.value(profile.get("settings", {}), "last_stand"))
+
+# Playing as the bosses you have beaten (src/adventure/lairs.gd, pages src/ui/lair_ui.gd).
+var bosses_live = null
+
+func bosses_on() -> bool:
+	return (owns_window() if bosses_live == null else bool(bosses_live)) and profile != null and feature_open("play_as_bosses")
+
+var _lair_ui = null
+func lair_ui():
+	if _lair_ui == null:
+		_lair_ui = load("res://src/ui/lair_ui.gd").new(self)
+	return _lair_ui
+
+# A run in the lair of `boss` with its star set `set`, against siege `rank`.
+func start_lair(boss: String, set: int, rank: int, seed_value = -1):
+	if run_in_progress_stop():
+		return
+	if not Lairs.unlocked(profile, boss):
+		message = Lairs.how_to_unlock(db, boss)
+		lair_ui().show_boss(boss)
+		return
+	var rec = Lairs.record(profile, boss)
+	Lairs.install(live_db if live_db != null else db)
+	run = AdventureRun.new(db)
+	LairRun.begin(run, boss, set, int(rec["stars"][set - 1]), mini(rank, int(rec["rank"])), seed_value if seed_value >= 0 else int(Time.get_unix_time_from_system()) & 0x7fffffff)
+	save_run()
+	show_run()
 
 # Monster bounties (src/progression/bounties.gd, setting "monster_bounties"): the board and the tracks in new runs.
 var bounties_live = null

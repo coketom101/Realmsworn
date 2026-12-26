@@ -1,0 +1,35 @@
+@star_reader | The Star Reader | Starweald | she
+unlock: base:adv_starweald_observatory
+face: base:astral_guardian
+true: base:eclipse_guardian
+emblem: base:phase_written_in_stars
+health: 60
+about: She read how all of this ends, sighed, and put the kettle on.
+signature: Already Written | reign.free_cards 2 | {The first 2 cards you play each round cost 0.} Round Start: Draw 1.
+phase: The Last Page | reign.free_cards 3 | {The first 5 cards you play each round cost 0.} Round Start: Draw 1 and heal your Nexus 2.
+body: The Eclipse | 7|9 | elusive, spellshield | When summoned: Draw 2 and stun the strongest enemy.
+scheme: Falling Star | strike | mark | base:phase_written_in_stars
+scheme: Conjunction | quake | cards nexus | base:boss_star_reader
+scheme: Turn Back the Sky | bind | kill nexus | base:phase_written_in_stars
+scheme: A Sign in the West | giant | board | base:boss_star_reader
+set: The Great Work | brute | giants evasion | Why cast ten small spells when one constellation will do?
+1 Rising Sign | Game Start: Summon a Celestial Cartographer with +2|+3.
+2 Clear Skies | Game Start: Gain 2 mana gems.
+3 Heavenly Bodies | When you play a unit that costs 5 or more, grant it +2|+2 and SpellShield.
+4 Weight of the Heavens | Round Start: Grant your strongest ally +2|+2.
+5 Orbit | Round End: If you have 5 or more cards in hand, summon a Mirror Sprite with +2|+2.
+6 Total Eclipse | Every 3rd round, stun all enemies and Rally.
+set: The Choir of Stars | army | swarm engine | Every star she names comes down to listen.
+1 First Light | Round Start: Summon a Star-Touched Acolyte with +2|+2.
+2 Night Classes | Game Start: Gain 1 mana gem. Round Start: Foresee 2.
+3 Constellation | When you summon an ally, grant all allies +0|+1 and your weakest ally +1|+0.
+4 Shared Vision | When you draw a card, grant a random ally +1|+1.
+5 All Together Now | Round Start: Grant all allies +1|+1 for every 3 allies and heal your Nexus 1.
+6 The Sky Applauds | Every 7th time you draw a card, grant all allies +3|+3 and Rally.
+set: Fortunes Told | tricks | spells engine | She knows what you'll do. She'd rather you did something else.
+1 Marked Cards | When you cast a spell, deal 2 to a random enemy.
+2 Ink and Incense | Game Start: Gain 1 mana gem. Round Start: Gain 1 spell mana.
+3 Told You So | When one of your schemes lands, draw 2 and deal 4 to the enemy Nexus.
+4 Reading Backwards | When you bluff, draw 2.
+5 Bad Omens | Every 3rd spell, kill the weakest enemy.
+6 The Ending She Chose | When you cast a spell, deal 1 to the enemy Nexus for each spell you cast this round.

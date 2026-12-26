@@ -118,3 +118,10 @@ static func on_page(page, behind):
 	_behind = behind
 	if _zoom != 1.0:
 		_show(_zoom)
+
+# The battle is left: whatever comes next stands still, also while the last blow's picture was still drawing back.
+static func rest():
+	if _tween != null and _tween.is_valid():
+		_tween.kill()
+	if _zoom != 1.0:
+		_show(1.0)

@@ -3456,6 +3456,7 @@ func zoom_page() -> String:
 func _clear_screen():
 	if screen != "combat":
 		leave_battle_db()
+		BattleFx.Camera.rest()
 	close_run_viewer()
 	# the full card view belongs to the screen it was opened on: a new screen closes it (UX round 1: the upright
 	# card library's card view stayed over every later page); the same screen's redraws (a battle's) keep it

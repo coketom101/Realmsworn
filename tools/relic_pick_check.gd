@@ -145,15 +145,15 @@ func _plan():
 	_then(func():
 		var t = _target_node()
 		check(_on_screen(t), "the far-down relic card is on the screen")
-		memo["pos"] = t.get_global_rect().position if t != null else Vector2.ZERO
+		memo["pos"] = t.get_global_rect().get_center() if t != null else Vector2.ZERO
 		memo["loadout"] = ui.progression.loadout(CHAMP)
-		if not touch:   # sweep the mouse over every card on the screen: nothing may change
+		if not touch:   # sweep the mouse over every card on the screen: nothing may change (the one under it swells a little)
 			for c in ui.find_children("RelicChoice_*", "Button", true, false):
 				if _on_screen(c):
 					_event_at(c.get_global_rect().get_center(), false, true), 2)
 	_then(func():
 		var t = _target_node()
-		check(t != null and t.get_global_rect().position == memo["pos"], "the cards did not move while the mouse went over them")
+		check(t != null and t.get_global_rect().get_center().distance_to(memo["pos"]) < 1.0, "the cards did not move while the mouse went over them")
 		check(ui.progression.loadout(CHAMP) == memo["loadout"], "looking equips nothing"), 6)
 	_tap(func(): return _target_node(), "the relic card")
 	_then(func():

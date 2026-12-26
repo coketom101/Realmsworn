@@ -70,3 +70,11 @@ func test_a_small_tall_frame_comes_closer_to_the_face():
 	var chip = ui.screen_root.find_child("ChampionChip", true, false)
 	check(chip != null and chip.find_child("ChipSwap", true, false) != null, "the champion's box has its buttons")
 	completed = true
+
+func test_a_run_that_pays_a_lot_keeps_its_rewards_readable():
+	var ui = runner.make_adventure_ui()
+	ui.screenshot_setup("forge_end")   # eight things paid and five levels won
+	var paid = _shown(ui, "XpRewards")
+	check(paid.size() == 1 and paid[0].find_children("XpTile*", "", true, false).size() + paid[0].find_children("*", "Label", true, false).size() > 16, "the tiles and the levels share one list")
+	ui.free()
+	completed = true

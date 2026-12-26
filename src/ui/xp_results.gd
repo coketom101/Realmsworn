@@ -139,7 +139,9 @@ static func show(ui):
 	var animate = page.is_inside_tree() and ui.effects_level() != "off"
 	_verdict(ui, side, champs, won)
 	var paid = side
-	if not upright and (phone or champs.size() > 1):   # a low page, or two champions: what the run paid goes up and down under the verdict
+	var tiles = currency_tiles(result.get("currencies", {}))
+	# a low page, two champions, or a third row of what was paid: it all goes up and down under the verdict
+	if not upright and (phone or champs.size() > 1 or tiles.size() > 6):
 		var up_down = ScrollContainer.new()
 		up_down.name = "XpRewards"
 		up_down.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -154,7 +156,6 @@ static func show(ui):
 	else:
 		_experience(ui, paid, champ, result, animate)
 	var lines = reward_lines(ui, run, won)
-	var tiles = currency_tiles(result.get("currencies", {}))
 	if not tiles.is_empty():   # what the run paid as tiles, not a line of words
 		_tile_row(ui, paid, tiles, true, not upright or tiles.size() > 5)   # more than five in one upright row would break their names
 		lines = lines.filter(func(l): return l[0] != "REWARDS")

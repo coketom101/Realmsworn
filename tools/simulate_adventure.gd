@@ -98,6 +98,7 @@ extends SceneTree
 # base:mode_hunt plays bounty hunts (src/progression/bounties.gd), another monster every run (bounty_only=<id>: just that
 # one): tool=right (default) brings the tool it fears, tool=wrong a wrong one and the right one to the lair, tool=never
 # only wrong ones; rank=N a monster slain N times before. Prints "bounty <id> met N won W lair L" (hunts, slain, lairs reached).
+# With "rounds" too: "refills <stop type> battles N with W times T longest R", how often your deck ran dry and filled up again.
 # "engage" prints, per stop type, how close battles came (your Nexus low point as a share of the start, battles that
 # took you under half or a quarter, gross Nexus damage taken) and how many real choices you had (priority steps with
 # two or more different cards to play); tools/engagement_check.py reads these lines.
@@ -339,6 +340,7 @@ func _initialize():
 	var decked_losses = 0
 	var decked_at = {}   # stop id -> battles lost there by running out of cards
 	var decked_by = {}   # champion -> the same
+	var refills = {}   # stop type -> [battles, battles in which your deck ran dry and filled up again, how often in all, longest battle]
 	for deck in champs:
 		floors = 0
 		var won = 0
@@ -768,6 +770,9 @@ func _initialize():
 						rate[2] += clampf(float(g.players[0]["nexus"]) / max(1, start_nexus), 0.0, 1.0)
 						if g.chains_cut > 0:
 							printerr("Chain cut off: %s seed %d at %s (%d times)" % [deck, seed_value, run.state["node"], g.chains_cut])
+						var rf = refills.get(_kind_of(run.current_node()), [0, 0, 0, 0])
+						var rn = int(g.players[0].get("refills", 1 if g.players[0].get("refilled", false) else 0))
+						refills[_kind_of(run.current_node())] = [rf[0] + 1, rf[1] + (1 if rn > 0 else 0), rf[2] + rn, max(rf[3], g.round_num)]
 						if g.phase != "over":
 							printerr("Battle stalled: %s seed %d at %s, round %d, %d steps: %s" % [deck, seed_value, run.state["node"], g.round_num, steps, g.error])
 							run.finish_combat(1, 0)
@@ -1017,6 +1022,8 @@ func _initialize():
 		print("trials taken %d" % trials_taken)
 	if args.has("rounds"):
 		print("battles lost %d, by running out of cards %d" % [lost_battles, decked_losses])
+		for k in refills:
+			print("refills %s battles %d with %d times %d longest %d" % ([k] + refills[k]))
 		for stop in decked_at:
 			print("decked at %s %d" % [stop, decked_at[stop]])
 		for k in round_stats:

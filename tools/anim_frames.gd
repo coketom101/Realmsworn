@@ -108,6 +108,11 @@ func _initialize():
 		scenario = "last_stand_falls"
 		triggers = {12: 62, 110: 63}
 		last = 230
+	if args.size() > 2 and args[2] == "top_up":
+		# your last card is drawn and ten cards of the starting deck fly back into the pile
+		scenario = "deck_top_up"
+		triggers = {12: 65}
+		last = 100
 	if args.size() > 2 and args[2] == "tide":
 		# a comeback goal (src/ui/tide_ui.gd) appears, then an attack does it
 		scenario = "tide_goal"

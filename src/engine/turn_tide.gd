@@ -187,7 +187,7 @@ static func _pay(c, s: Dictionary):
 	me["mana"] += back
 	me["spell_mana"] = max(int(me["spell_mana"]), min(c.MAX_SPELL_MANA, int(me["spell_mana"]) + n - back))
 	for i in range(int(s.get("draw", 0))):
-		if not me["deck"].is_empty() or (me.has("refill_from") and not me.get("refilled", false)):
+		if c.never_dry(HERO) or not me["deck"].is_empty() or (me.has("refill_from") and not me.get("refilled", false)):
 			c.draw_card(HERO)
 
 # ---------- in words ----------

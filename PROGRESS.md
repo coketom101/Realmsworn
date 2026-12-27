@@ -6575,3 +6575,10 @@ can't read. The installed version does the unpacking, so this helps from the nex
 - The home screen now says "PICTURES ARE MISSING" with how many, counts again every three seconds and takes them in when they arrive (PcArt.short_of, MenuOffers._art_missing). The build tells it how many there should be (res://art_count.json, tools/windows/pc_art_count.py).
 - Half the files in the zip were useless: Godot's export imported the pictures in build/ and left an .import file beside each (16,449). build_windows.sh puts a .gdignore there first, and the build fails on .import files or more than 30,000 files. The build is also many minutes quicker.
 - HOW TO RUN.txt still spoke of a separate card art download; it no longer does.
+
+## Your deck never runs out in adventures (2026-12-27, Thomas: boss fights outlast decks that can't refill; "keep the players decks topped up at all times", "i want the enemays still run out of cards")
+- Combat rules 9: a side with `top_up` n gets n cards of its starting deck back whenever its deck is empty, as soon as the last card is gone, as often as it takes. Every adventure battle gives your side 10 (AdventureRun.TOP_UP), and so does a boss you play. The old spare deck did this once a battle; the second time an empty deck lost. Enemies get nothing and still lose to an empty deck.
+- At most three refills a round (TOP_UPS_A_ROUND), so a chain of draws still ends; a draw that finds nothing costs nothing. Ten cards and not the whole deck, because Deep, Sigrun and other cards that count a thin deck must keep working.
+- On screen: "DECK REFILLED: 10 CARDS" with cards flying into your pile (after the round banner, and nobody waits for it), a line in the deck view and in the deck's tooltip, a page for What's new.
+- The AI knows it: your deck counts as endless (AIPlayer.cards_left), so the enemy no longer stalls against a thin deck and your bots no longer fear drawing.
+- Tests tests/suites/deck_top_up.gd. Numbers in docs/balance/deck_top_up_2026-12-27.md.

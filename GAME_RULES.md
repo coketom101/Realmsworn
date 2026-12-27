@@ -9,7 +9,7 @@ they have been retuned many times since.
   copies of a card and 6 champion cards. Only one champion of a kind can be in play at once (rules 5, below).
 - Round: gems +1 (max 10), mana refills, each player draws 1, attack token alternates.
 - Spell mana: unspent mana banks at round end, max 3; spells and equipment can use it.
-- Board 6 slots shared by units and landmarks, hand 10. Drawing from an empty deck loses.
+- Board 6 slots shared by units and landmarks, hand 10. Drawing from an empty deck loses (in adventures yours fills up again, see "Your deck never runs out").
 - Two consecutive passes end the round.
 - Units, landmarks and equipment pass priority when played. Burst/Focus resolve at once; Slow/Focus need an empty stack outside combat. Fast/Slow use a LIFO stack.
 
@@ -71,8 +71,13 @@ Values are our own placeholders, not official Path of Champions numbers.
 - Battles started under rules 2-4 keep the older rule (only hand copies turn, and they stay spells).
 
 
-## Spare deck in adventures (rules 7, 2026-12-10)
-- In every adventure battle, the first time your deck runs dry, 10 cards of the deck you started the battle with are shuffled back in, once a battle. Only the second time does an empty deck lose. The enemy has no spare deck.
+## Your deck never runs out in adventures (rules 9, 2026-12-27)
+- In every adventure battle, whenever your deck is empty, 10 cards of the deck you started the battle with (their items included) are shuffled back in, as soon as the last card is gone. You can't lose by running out of cards. It happens at most three times a round; after that a draw finds nothing until next round, at no cost.
+- The enemy's deck is never refilled: an enemy that must draw from an empty deck loses. Other battles (Play local, tournaments, puzzles) keep the plain rule for both sides.
+- When you play as a boss, your deck fills up in the same way; each hero's fills up once.
+- Battles saved under rules 7 or 8 keep the older rule: your deck fills up once, and the second time an empty deck loses.
+
+## Nexus hold on Balanced (2026-12-10)
 - On the Balanced power setting (Champions dial, Mortal step) the enemy Nexus holds at 1 until Round 4 (Seasoned: Round 3), the same way alternative wins wait for that round.
 
 ## Living battlefields (2026-12-22)

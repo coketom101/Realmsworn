@@ -248,8 +248,8 @@ func _prepare(c, p):
 # Deck exhaustion: a side whose deck is running out must win soon (press harder); against a side that is
 # running out, it pays to stall (guard the Nexus instead). Deck sizes are public.
 static func _deck_clock(c, p, w):
-	var mine = c.players[p]["deck"].size()
-	var theirs = c.players[1 - p]["deck"].size()
+	var mine = cards_left(c, p)
+	var theirs = cards_left(c, 1 - p)
 	if mine < 10 and mine + 3 <= theirs:
 		w["aggression"] = float(w["aggression"]) * (1.0 + 0.08 * (10 - mine))
 		w["chump"] = float(w["chump"]) * 0.8
@@ -342,7 +342,7 @@ func evaluate(c, p):
 	# Alternative wins: progress toward its own win_game effects (the enemy's are judged without its hand).
 	score += 25.0 * pow(Goals.win_progress(c, p), 2) - 25.0 * pow(_public_win_progress(c, 1 - p), 2)
 	# Deck exhaustion: a side that cannot draw loses.
-	score += _deck_pressure(foe["deck"].size()) - _deck_pressure(me["deck"].size())
+	score += _deck_pressure(cards_left(c, 1 - p)) - _deck_pressure(cards_left(c, p))
 	# A deck-out plan (its cards read the enemy deck): every card gone from the enemy deck is progress.
 	if _plan_reads(c, p, "enemy_deck"):
 		score += 0.3 * max(0, 30 - foe["deck"].size())
@@ -360,6 +360,11 @@ func evaluate(c, p):
 			var worth = 0.6 * _nexus_value(max(0, int(pl.get("throne", {}).get("nexus", 0)))) + 0.8 * SmallLands.keep_power(c, side)
 			score += worth if side == p else -worth
 	return score
+
+const ENDLESS = 99
+# Cards a side can still draw before it runs out: an adventure's hero never does (Combat.never_dry).
+static func cards_left(c, p) -> int:
+	return ENDLESS if c.never_dry(p) else c.players[p]["deck"].size()
 
 static func _deck_pressure(n):
 	if n > 10:
@@ -1658,7 +1663,7 @@ func _score_op(c, p, e, target, depth, source):
 		"mill":
 			var n = _amount(c, p, e, target)
 			if e.get("side", "enemy") == "enemy":
-				var left = c.players[1 - p]["deck"].size()
+				var left = cards_left(c, 1 - p)
 				n = min(n, max(0, left - Effects.value(c, e.get("leave", 0), {"player": p, "source": -1})))
 				var mv = 0.5 * n + (3.0 if left <= n + 3 else 0.0)
 				# A deck that will run dry before the game is likely over (from both damage clocks) loses the enemy
@@ -1891,12 +1896,12 @@ func _score_op(c, p, e, target, depth, source):
 		"draw":
 			var nd = _amount(c, p, e, target)
 			if e.get("side", "own") == "enemy":
-				var left2 = c.players[1 - p]["deck"].size()
+				var left2 = cards_left(c, 1 - p)
 				if left2 <= nd:
 					return 3.0
 				# Fortunes just planted near the top of the enemy deck: making the enemy draw sets them off.
 				return 1.0 * nd if _planted else -1.5 * nd
-			var left3 = c.players[p]["deck"].size()
+			var left3 = cards_left(c, p)
 			if left3 <= nd:
 				return -8.0    # drawing from an empty deck loses the game
 			# A thin deck makes every extra draw a step toward losing by deck-out: compare what is left after the
@@ -2050,7 +2055,7 @@ func _score_op(c, p, e, target, depth, source):
 				per = 1.0 if cheapest <= 1 and hand2.size() >= 5 else 1.5
 			return -per * lost2
 		"toss":
-			if c.players[p]["deck"].size() <= 8:
+			if cards_left(c, p) <= 8:
 				return -0.5 * _amount(c, p, e, target)
 			return 0.2
 		"forge":

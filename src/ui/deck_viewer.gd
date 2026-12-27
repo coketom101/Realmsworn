@@ -24,6 +24,9 @@ const GRAVE_GROUPS = [
 	["countered", "COUNTERED AND FADED", ["countered", "faded"]],
 ]
 
+# An adventure battle's own deck (Combat.never_dry).
+const NEVER_DRY = " Your deck never runs out: when it is empty, %d cards from your starting deck come back."
+
 # [{"key", "title", "note", "cards": [[id, count], ...], "tab"}] for the player `me` (0 or 1) of `game` (a Combat).
 # tab "" gives every tab's sections; a tab name only that tab's.
 static func sections(game, me: int, tab: String = "") -> Array:
@@ -33,7 +36,7 @@ static func sections(game, me: int, tab: String = "") -> Array:
 	var out = []
 	if tab == "" or tab == "draw":
 		out.append({"tab": "draw", "key": "deck", "title": "YOUR DRAW PILE  -  %d LEFT" % mine["deck"].size(),
-			"note": "Sorted by cost; the order you draw them in stays hidden.", "cards": grouped(game, mine["deck"])})
+			"note": "Sorted by cost; the order you draw them in stays hidden." + (NEVER_DRY % int(mine["top_up"]) if mine.has("top_up") else ""), "cards": grouped(game, mine["deck"])})
 	if tab == "" or tab == "discard":
 		out.append_array(_grave_sections(game, mine, "", ""))
 		out.append({"tab": "discard", "key": "played", "title": "YOU PLAYED", "note": "", "cards": _plays(game, mine)})

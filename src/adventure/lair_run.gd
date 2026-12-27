@@ -205,7 +205,7 @@ static func config(run) -> Dictionary:
 		for k in range(COPIES):
 			mine.append(id)
 	return {"rules": int(s["combat"].get("rules", 1)), "enemy_strength": 1.0, "power_dials": {}, "power_fantasy": "", "name": hero["name"], "description": "Hero %d of %d" % [i + 1, FIGHTS],
-		"player": {"cards": mine, "nexus": int(s["nexus"]), "max_nexus": int(s["max_nexus"]), "spare_deck": SPARE_DECK, "open_play": true,
+		"player": {"cards": mine, "nexus": int(s["nexus"]), "max_nexus": int(s["max_nexus"]), "spare_deck": SPARE_DECK, "top_up": SPARE_DECK, "open_play": true,
 			"powers": s["powers"] + ups.filter(func(u): return u.has("power")).map(func(u): return u["power"]), "plans": schemes(run, mine, ups),
 			"called": lair["called"] + [b["card"]], "persist": s.get("persist", {}).duplicate(true)},
 		"enemy": foe}

@@ -892,6 +892,8 @@ func _deck_pile(box, side):
 	facts.autowrap_mode = TextServer.AUTOWRAP_OFF
 	row.tooltip_text = "%s deck: %d card(s). Hand: %d. Tap to see %s." % ["Enemy" if side == ui.FOE else "Your", pl["deck"].size(), pl["hand"].size(),
 		"the enemy's discard pile" if side == ui.FOE else "your draw pile and discard pile"]
+	if side == ui.ME and pl.has("top_up"):
+		row.tooltip_text += Main.DeckViewer.NEVER_DRY % int(pl["top_up"])
 	# the discard pile's size under the pile: tap it to open the discard tab
 	var gone = Main.DeckViewer.discard_size(pl)
 	if gone > 0:

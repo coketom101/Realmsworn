@@ -389,7 +389,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_juleth",
-      "text": "Your Spots never fade. An enemy that slips leaves something behind: it gets -1|-1. Round Start: Lemon and vinegar: your allies get +1|+1.",
+      "text": "Your Spots never fade. An enemy that slips leaves something behind: it gets -1|-1. Round Start: Lemon and vinegar: your allies get +1|+1. Round End: One last wipe: summon a Strict Aunt and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -422,6 +422,20 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "forgotten:strict_aunt"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }
@@ -486,7 +500,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_juleth",
-      "text": "Round Start: Mark a random Spot on every empty enemy spot. With 8 sprung, there is nowhere to stand: deal 2 to all enemies. Round End: One last wipe: summon a Strict Aunt and heal your Nexus 5.",
+      "text": "Round Start: Mark a random Spot on every empty enemy spot. With 8 sprung, there is nowhere to stand: deal 2 to all enemies. Round End: With 12 or fewer cards in your deck, half the street comes to help: shuffle 12 of House-Proud Neighbour into it.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -567,13 +581,20 @@
           "trigger": "round_end",
           "effects": [
             {
-              "op": "summon",
-              "card": "forgotten:strict_aunt"
-            },
+              "op": "shuffle_into_deck",
+              "card": "forgotten:house_proud_neighbour",
+              "count": 12,
+              "side": "own"
+            }
+          ],
+          "conditions": [
             {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": 5
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 12
             }
           ]
         }

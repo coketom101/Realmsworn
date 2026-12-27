@@ -137,7 +137,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_osbert",
-      "text": "When you Rewrite a card: Deal 2 to all enemies. Round Start: A second coat: your allies get +1|+1. Round End: With 12 or fewer cards in your deck, somebody finds more paper: shuffle 12 of Hoarse Town Crier into your deck.",
+      "text": "When you Rewrite a card: Deal 2 to all enemies. Round Start: A second coat: your allies get +1|+1. Round End: With 12 or fewer cards in your deck, somebody finds more paper: shuffle 12 of Hoarse Town Crier into it.",
       "abilities": [
         {
           "trigger": "card_rewritten",

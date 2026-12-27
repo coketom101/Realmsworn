@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dominy",
-      "text": "Game Start: Add 2 fallen Dominos toward my level-up. When a Domino falls again: Grant your weakest ally +2|+2. Round Start: A steady hand: heal your Nexus 4 and your allies get +0|+2.",
+      "text": "Game Start: Add 2 fallen Dominos toward my level-up. When a Domino falls again: Grant your weakest ally +2|+2. Round End: With 18 or fewer cards in your deck, the quarry sends more stone: shuffle 18 of Quarry Ox into it.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -32,19 +32,23 @@
           ]
         },
         {
-          "trigger": "round_start",
+          "trigger": "round_end",
           "effects": [
             {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": 4
-            },
+              "op": "shuffle_into_deck",
+              "card": "expansion1:quarry_ox",
+              "count": 18,
+              "side": "own"
+            }
+          ],
+          "conditions": [
             {
-              "op": "buff",
-              "target": "all_allies",
-              "power": 0,
-              "health": 2,
-              "duration": "permanent"
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 18
             }
           ]
         }
@@ -286,7 +290,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dominy",
-      "text": "When you play your fourth card in a round: Every Domino falls again and you Rally. Every 10th fallen Domino, the pattern shows: grant all allies +3|+3. When an enemy attacks, the whole row comes down: deal 3 to it.",
+      "text": "When you play your fourth card in a round: Every Domino falls again and you Rally. Every 10th fallen Domino, the pattern shows: grant all allies +3|+3. Round Start: A steady hand: heal your Nexus 4 and your allies get +0|+2.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -344,12 +348,19 @@
           ]
         },
         {
-          "trigger": "enemy_attacks",
+          "trigger": "round_start",
           "effects": [
             {
-              "op": "damage",
-              "target": "event_unit",
-              "amount": 3
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
             }
           ]
         }

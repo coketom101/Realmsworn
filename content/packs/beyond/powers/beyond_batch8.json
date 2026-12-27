@@ -407,7 +407,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_daigo",
-      "text": "Daigo carries War Drum Sash (+2|+2, Overwhelm). When an ally attacks, Beat 1 on it for next time. When a Samurai attacks, don: it gets +1|+1. Round End: The drummers answer: summon an Oni Drummer and heal your Nexus 4.",
+      "text": "Daigo carries War Drum Sash (+2|+2, Overwhelm). When an ally attacks, Beat 1 on it for next time. When a Samurai attacks, don: it gets +1|+1. Round End: The drummers answer: summon an Oni Taiko Master and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -443,7 +443,7 @@
           "effects": [
             {
               "op": "summon",
-              "card": "beyond:oni_drummer"
+              "card": "beyond:oni_taiko"
             },
             {
               "op": "heal",
@@ -460,7 +460,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_daigo",
-      "text": "Round End: Deal 1 to the enemy Nexus for every 3 Drumbeats your allies have spent. Round Start: You feel it in your chest: your allies get +1|+1 and deal 3 to the weakest enemy.",
+      "text": "Round End: Deal 1 to the enemy Nexus for every 3 Drumbeats your allies have spent. Round Start: You feel it in your chest: your allies get +1|+2 and deal 3 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -493,12 +493,12 @@
               "op": "buff",
               "target": "all_allies",
               "power": 1,
-              "health": 1,
+              "health": 2,
               "duration": "permanent"
             },
             {
               "op": "damage",
-              "target": "weakest_enemy",
+              "target": "strongest_enemy",
               "amount": 3
             }
           ]

@@ -2647,7 +2647,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vyrrith",
-      "text": "Game Start: Add 2 Molts toward my level-up. Drakes you summon shed their skin: +3|+3 and Molt.",
+      "text": "Game Start: Add 2 Molts toward my level-up. Drakes you summon shed their skin: +3|+3 and Molt. Round End: With 12 or fewer cards in your deck, old skins keep turning up: shuffle 12 of Cast-Off Husk into it.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2680,6 +2680,27 @@
             {
               "type": "event_card_subtype",
               "subtype": "drake"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "beyond:cast_off_husk",
+              "count": 12,
+              "side": "own"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 12
             }
           ]
         }

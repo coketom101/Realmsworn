@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hinako",
-      "text": "Game Start: Hinako's first two Trials start 1 step done. When she rises: Grant her Barrier and your other allies +2|+2. Round End: With 8 or fewer cards in your deck, the club takes new members: shuffle 8 of Sparring Partner into your deck.",
+      "text": "Game Start: Hinako's first two Trials start 1 step done. When she rises: Grant her Barrier and your other allies +2|+2. Round End: With 8 or fewer cards in your deck, the club takes new members: shuffle 8 of Sparring Partner into it.",
       "abilities": [
         {
           "trigger": "game_start",

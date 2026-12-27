@@ -843,7 +843,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_tamsin",
-      "text": "When you cast your third spell each round, deal 4 to all enemies and gain 2 spell mana. Round Start: Revision two: your allies get +1|+1 and deal 2 to the strongest enemy.",
+      "text": "When you cast your third spell each round, deal 4 to all enemies and gain 2 spell mana. Round Start: Revision two: your allies get +1|+2 and deal 3 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -876,13 +876,13 @@
               "op": "buff",
               "target": "all_allies",
               "power": 1,
-              "health": 1,
+              "health": 2,
               "duration": "permanent"
             },
             {
               "op": "damage",
               "target": "strongest_enemy",
-              "amount": 2
+              "amount": 3
             }
           ]
         }
@@ -894,7 +894,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_tamsin",
-      "text": "Each card you play adds 1 Hour, each spell 1 more. At 13 Hours, deal 15 to the enemy Nexus and the clock starts again.",
+      "text": "Each card you play adds 1 Hour, each spell 1 more. At 13 Hours, deal 15 to the enemy Nexus and the clock starts again. Round Start: A spanner in the works: Stun the strongest enemy.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -971,6 +971,25 @@
               "type": "counter_at_least",
               "counter": "hours",
               "value": 13
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -2214,7 +2233,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_grask",
-      "text": "Game Start: Add 2 Rage. When an ally survives damage, grant it +2|+2 and Fury. Round End: With 8 or fewer cards in your deck, the warband never stops growing: shuffle 8 of Rage Drummer into your deck.",
+      "text": "Game Start: Add 2 Rage. When an ally survives damage, grant it +2|+2 and Fury. Round End: With 8 or fewer cards in your deck, the warband never stops growing: shuffle 8 of Rage Drummer into it.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -4140,7 +4159,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_sefa",
-      "text": "Round Start: Revive your most recently dead ally. It is Ephemeral. Ephemeral allies you summon get +2|+0 for every 3 Rekindled. Round Start: No flame goes out for good: your allies get +1|+2.",
+      "text": "Round Start: Revive your most recently dead ally. It is Ephemeral. Ephemeral allies you summon get +2|+0 for every 3 Rekindled. Round Start: No flame goes out for good: heal your Nexus 4 and your allies get +2|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -4196,9 +4215,14 @@
           "trigger": "round_start",
           "effects": [
             {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            },
+            {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 2,
               "duration": "permanent"
             }

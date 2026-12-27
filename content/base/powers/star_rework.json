@@ -873,7 +873,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_tamsin",
-      "text": "Tamsin carries Mainspring Coil (+2|+1, Quick Attack). Your Constructs have Quick Attack. Round Start: Gain 1 spell mana. Round Start: Fresh oil: your Constructs get +1|+2 Everywhere. Round End: One more on the bench: summon a Brass Turret and heal your Nexus 5.",
+      "text": "Tamsin carries Mainspring Coil (+2|+1, Quick Attack). Your Constructs have Quick Attack. Round Start: Gain 1 spell mana. Round Start: Fresh oil: your Constructs get +1|+2 Everywhere. Round End: One more on the bench: summon a Clockwork Sharpshooter and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -915,7 +915,7 @@
           "effects": [
             {
               "op": "summon",
-              "card": "base:brass_turret"
+              "card": "base:clockwork_sharpshooter"
             },
             {
               "op": "heal",
@@ -1038,7 +1038,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_corvin",
-      "text": "Corvin carries Ferry Lantern (+2|+2, Regeneration). When an enemy dies, drain 2 from the enemy Nexus. When a Wraith attacks, mist grips their ankles: it gets +1|+1 and deal 1 to the weakest enemy. Round End: With 8 or fewer cards in your deck, the fen gives some back: shuffle 8 of Grave Mourner into your deck.",
+      "text": "Corvin carries Ferry Lantern (+2|+2, Regeneration). When an enemy dies, drain 2 from the enemy Nexus. When a Wraith attacks, mist grips their ankles: it gets +1|+1 and deal 1 to the weakest enemy. Round End: With 8 or fewer cards in your deck, the fen gives some back: shuffle 8 of Grave Mourner into it.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -3474,7 +3474,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_sefa",
-      "text": "When you summon an ally after an ally has died this battle, grant it +2|+2. Every 5th death relights the lantern: revive your 2 last dead allies. When an enemy attacks, it burns its fingers: deal 3 to it.",
+      "text": "When you summon an ally after an ally has died this battle, grant it +2|+2. Every 5th death relights the lantern: revive your 2 last dead allies. Round Start: The light blinds them: Stun the strongest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -3526,12 +3526,21 @@
           ]
         },
         {
-          "trigger": "enemy_attacks",
+          "trigger": "round_start",
           "effects": [
             {
-              "op": "damage",
-              "target": "event_unit",
-              "amount": 3
+              "op": "stun",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -5827,7 +5836,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_oswin",
-      "text": "Oswin carries Drowned Bell (+2|+2, Overwhelm). When an ally with Deep attacks, deal 2 to the enemy Nexus. Round Start: Pressure makes them hard: your Deepkin get +1|+1.",
+      "text": "Oswin carries Drowned Bell (+2|+2, Overwhelm). When an ally with Deep attacks, deal 2 to the enemy Nexus. Round Start: Pressure makes them hard: your Deepkin get +1|+1 Everywhere. Round End: With 12 or fewer cards in your deck, the drowned bell calls more of them up: shuffle 12 of Drowned Bellringer into it.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -5854,7 +5863,29 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "deepkin"
+              "with_subtype": "deepkin",
+              "everywhere": true
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "base:drowned_bellringer",
+              "count": 12,
+              "side": "own"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 12
             }
           ]
         }

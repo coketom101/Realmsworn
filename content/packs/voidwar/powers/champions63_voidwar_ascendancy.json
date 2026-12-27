@@ -645,7 +645,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_seralyth",
-      "text": "Game Start: Add 3 Refract spells toward my level-up and grow a Prism. Round End: The choir hums inside the crystal: summon a Crystal Choir and heal your Nexus 4.",
+      "text": "Game Start: Add 3 Refract spells toward my level-up and grow a Prism. Round End: The choir hums inside the crystal: summon a Crystal Warden and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -666,7 +666,7 @@
           "effects": [
             {
               "op": "summon",
-              "card": "voidwar:crystal_choir"
+              "card": "voidwar:crystal_warden"
             },
             {
               "op": "heal",
@@ -721,7 +721,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_seralyth",
-      "text": "Round End: Deal 1 to the strongest enemy for each Prism you have. Every 4th Refract splits the light. Round Start: A clear cut: deal 3 to the strongest enemy and your allies get +1|+1.",
+      "text": "Round End: Deal 1 to the strongest enemy for each Prism you have. Every 4th Refract splits the light. Round Start: A clear cut: deal 4 to the strongest enemy and your allies get +1|+2.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -796,13 +796,13 @@
             {
               "op": "damage",
               "target": "strongest_enemy",
-              "amount": 3
+              "amount": 4
             },
             {
               "op": "buff",
               "target": "all_allies",
               "power": 1,
-              "health": 1,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -923,7 +923,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_seralyth",
-      "text": "Game Start: Your spells deal double damage this battle. When you cast your 3rd spell in a round, draw 1.",
+      "text": "Game Start: Your spells deal double damage this battle. When you cast your 3rd spell in a round, draw 1. Round Start: Caught in the glass: Stun the strongest enemy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -952,6 +952,25 @@
               },
               "op": "==",
               "right": 3
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

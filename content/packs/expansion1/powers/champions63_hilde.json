@@ -88,7 +88,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hilde",
-      "text": "When you summon a construct: Take 1 Crew off it and grant it +2|+2. Round Start: Range found: deal 4 to the strongest enemy and your allies get +1|+1.",
+      "text": "When you summon a construct: Take 1 Crew off it and grant it +2|+2. Round Start: Range found: deal 4 to the strongest enemy and your allies get +1|+2.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -126,7 +126,7 @@
               "op": "buff",
               "target": "all_allies",
               "power": 1,
-              "health": 1,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -257,7 +257,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hilde",
-      "text": "Round Start: Summon a Siege Tower and take all Crew off your allies. When a construct attacks, the wall shakes: deal 1 to all enemies.",
+      "text": "Round Start: Summon a Siege Tower and take all Crew off your allies. When a construct attacks, the wall shakes: deal 1 to all enemies. Round Start: The bolts are longer than they are: Stun the strongest enemy.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -287,6 +287,25 @@
             {
               "type": "event_card_subtype",
               "subtype": "construct"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

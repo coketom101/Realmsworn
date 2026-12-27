@@ -346,7 +346,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_benedikt",
-      "text": "Game Start: Add 2 passes toward my level-up. Every ally you equip is blessed at the forge: +3|+3 and Reliquary. Round End: With 8 or fewer cards in your deck, the abbey sends novices: shuffle 8 of Abbey Squire into your deck.",
+      "text": "Game Start: Add 2 passes toward my level-up. Every ally you equip is blessed at the forge: +3|+3 and Reliquary. Round End: With 8 or fewer cards in your deck, the abbey sends novices: shuffle 8 of Abbey Squire into it.",
       "abilities": [
         {
           "trigger": "game_start",

@@ -989,7 +989,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_gorvax",
-      "text": "When a Husk dies, deal 2 to every enemy. Round Start: Shell on shell: your allies get +1|+2 and deal 3 to the weakest enemy.",
+      "text": "When a Husk dies, deal 2 to every enemy. Round Start: Shell on shell: your allies get +2|+2 and deal 3 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -1013,13 +1013,13 @@
             {
               "op": "buff",
               "target": "all_allies",
-              "power": 1,
+              "power": 2,
               "health": 2,
               "duration": "permanent"
             },
             {
               "op": "damage",
-              "target": "weakest_enemy",
+              "target": "strongest_enemy",
               "amount": 3
             }
           ]

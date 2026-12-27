@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_moxie",
-      "text": "Game Start: Add 4 pops toward my level-up. Round Start: Summon a Balloon of your strongest ally. When a Balloon pops, somebody laughs: heal your Nexus 1.",
+      "text": "Game Start: Add 4 pops toward my level-up. Round Start: Summon a Balloon of your strongest ally. When a Balloon pops, somebody laughs: heal your Nexus 1. Round End: The strongman takes a bow: summon a Ribbon Juggler and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -35,6 +35,20 @@
               "op": "heal",
               "target": "own_nexus",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:ribbon_juggler"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -85,7 +99,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_moxie",
-      "text": "When a Balloon pops, deal 2 to the strongest enemy. Round End: The strongman takes a bow: summon a Ribbon Juggler and heal your Nexus 4.",
+      "text": "When a Balloon pops, deal 2 to the strongest enemy. Round End: With 12 or fewer cards in your deck, the circus hires in every town: shuffle 12 of Ribbon Juggler into it.",
       "abilities": [
         {
           "trigger": "balloon_pops",
@@ -111,13 +125,20 @@
           "trigger": "round_end",
           "effects": [
             {
-              "op": "summon",
-              "card": "beyond:ribbon_juggler"
-            },
+              "op": "shuffle_into_deck",
+              "card": "beyond:ribbon_juggler",
+              "count": 12,
+              "side": "own"
+            }
+          ],
+          "conditions": [
             {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": 4
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 12
             }
           ]
         }

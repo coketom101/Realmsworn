@@ -357,7 +357,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ada",
-      "text": "Game Start: Add 2 Bounties toward my level-up. Round Start: Your strongest ally becomes a Challenger with +2|+0 this round. The town sends help: recruit 1 Lawman costing 3 or less.",
+      "text": "Game Start: Add 2 Bounties toward my level-up. Round Start: Your strongest ally becomes a Challenger with +2|+0 this round. The town sends help: recruit 1 Lawman costing 3 or less. Round Start: Drop it: Stun the strongest enemy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -395,6 +395,25 @@
               "count": 1,
               "max_cost": 3,
               "subtype": "lawman"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -636,7 +655,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ada",
-      "text": "Round Start: Every enemy becomes Vulnerable. When a Vulnerable enemy dies, deal 2 to the enemy Nexus and gain 1 gold. Round Start: Drop it: Stun the strongest enemy.",
+      "text": "Round Start: Every enemy becomes Vulnerable. When a Vulnerable enemy dies, deal 2 to the enemy Nexus and gain 1 gold. Round End: With 18 or fewer cards in your deck, riders join the posse: shuffle 18 of Tin-Star Deputy into it.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -670,21 +689,23 @@
           ]
         },
         {
-          "trigger": "round_start",
+          "trigger": "round_end",
           "effects": [
             {
-              "op": "stun",
-              "target": "strongest_enemy"
+              "op": "shuffle_into_deck",
+              "card": "beyond:tin_star_deputy",
+              "count": 18,
+              "side": "own"
             }
           ],
           "conditions": [
             {
               "type": "compare",
               "left": {
-                "count": "enemies"
+                "count": "deck"
               },
-              "op": ">=",
-              "right": 1
+              "op": "<=",
+              "right": 18
             }
           ]
         }

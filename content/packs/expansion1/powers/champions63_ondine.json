@@ -82,7 +82,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ondine",
-      "text": "Round End: Grant your constructs +2|+2. If 2 or more allies have died, draw 1. Round Start: A stronger mixture: your allies get +1|+1 and deal 3 to the strongest enemy.",
+      "text": "Round End: Grant your constructs +2|+2. If 2 or more allies have died, draw 1. Round Start: A stronger mixture: your allies get +1|+2 and deal 4 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -118,13 +118,13 @@
               "op": "buff",
               "target": "all_allies",
               "power": 1,
-              "health": 1,
+              "health": 2,
               "duration": "permanent"
             },
             {
               "op": "damage",
               "target": "strongest_enemy",
-              "amount": 3
+              "amount": 4
             }
           ]
         }

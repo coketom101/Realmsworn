@@ -162,7 +162,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wynn",
-      "text": "Game Start: Add 8 Fortune. When you cast a spell, add 1 Fortune and grant your allies +2|+0 this round. Round End: With 12 or fewer cards in your deck, somebody deals a new shoe: shuffle 12 of High Roller into your deck.",
+      "text": "Game Start: Add 8 Fortune. When you cast a spell, add 1 Fortune and grant your allies +2|+0 this round. Round End: With 12 or fewer cards in your deck, somebody deals a new shoe: shuffle 12 of High Roller into it.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -422,7 +422,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_twins",
-      "text": "Round End: Heal your champions fully and grant them Everywhere +0|+3. Round End: With 8 or fewer cards in your deck, both villages send more: shuffle 8 of Twinholt Squire into your deck.",
+      "text": "Round End: Heal your champions fully and grant them +0|+3. Round End: With 8 or fewer cards in your deck, both villages send more: shuffle 8 of Twinholt Squire into it.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -437,8 +437,7 @@
               "target": "ally_champions",
               "power": 0,
               "health": 3,
-              "duration": "permanent",
-              "everywhere": true
+              "duration": "permanent"
             }
           ]
         },

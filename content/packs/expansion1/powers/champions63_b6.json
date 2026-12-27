@@ -679,7 +679,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_morel",
-      "text": "Game Start: Add 4 Spores toward my level-up. Create 2 Spore Clouds in hand. Round End: It grew while you were talking: summon a Spore Mother and heal your Nexus 4.",
+      "text": "Game Start: Add 4 Spores toward my level-up. Create 2 Spore Clouds in hand. Round End: It grew while you were talking: summon a Shelf Fungus Knight and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -701,7 +701,7 @@
           "effects": [
             {
               "op": "summon",
-              "card": "expansion1:spore_mother"
+              "card": "expansion1:shelf_fungus_knight"
             },
             {
               "op": "heal",
@@ -804,7 +804,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_morel",
-      "text": "When an ally dies, grant a random ally +2|+2. When an ally attacks, spores drift: deal 2 to the weakest enemy.",
+      "text": "When an ally dies, grant a random ally +2|+2. When an ally attacks, spores drift: deal 2 to the weakest enemy. Round Start: Roots round their boots: Stun the strongest enemy.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -825,6 +825,25 @@
               "op": "damage",
               "target": "weakest_enemy",
               "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
             }
           ],
           "conditions": [

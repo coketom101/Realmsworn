@@ -1203,7 +1203,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_jalena",
-      "text": "Jalena carries Gold Signet Ring (+3|+3, SpellShield, Tough). When you equip an ally, grant it +2|+2 and your other allies +2|+0. When a Kin attacks, she would like a word: deal 2 to the weakest enemy.",
+      "text": "Jalena carries Gold Signet Ring (+3|+3, SpellShield, Tough). When you equip an ally, grant it +2|+2 and your other allies +2|+0. When a Kin attacks, she would like a word: deal 2 to the weakest enemy. Round End: With 12 or fewer cards in your deck, she knows everybody: shuffle 12 of Stubborn Neighbour into it.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -1245,6 +1245,27 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "forgotten:stubborn_neighbour",
+              "count": 12,
+              "side": "own"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 12
             }
           ]
         }

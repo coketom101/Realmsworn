@@ -816,7 +816,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_mirabel",
-      "text": "When you play your last card in hand, Rally and grant your allies +2|+0 this round. Round End: With 12 or fewer cards in your deck, the road brings more of them: shuffle 12 of Almoner into your deck.",
+      "text": "When you play your last card in hand, Rally and grant your allies +2|+0 this round. Round End: With 12 or fewer cards in your deck, the road brings more of them: shuffle 12 of Almoner into it.",
       "abilities": [
         {
           "trigger": "card_played",

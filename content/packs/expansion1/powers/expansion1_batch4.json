@@ -341,7 +341,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_peregrine",
-      "text": "Round Start: Roll a Talisman for one ally. Every 4th Talisman, make your own luck. Round End: With 20 or fewer cards in your deck, the bag was never empty: shuffle 20 of Lucky Hound into your deck.",
+      "text": "Round Start: Roll a Talisman for one ally. Every 4th Talisman, make your own luck. Round End: With 20 or fewer cards in your deck, the bag was never empty: shuffle 20 of Lucky Hound into it.",
       "abilities": [
         {
           "trigger": "round_start",

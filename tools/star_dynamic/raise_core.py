@@ -217,7 +217,7 @@ def refill(says, card, n=12, left=12):
     """For champions who draw so much that they lose with a full Nexus because their deck is empty."""
     def f(pack):
         words, ability = restock(card, n)(pack)
-        return P("Round End: With %d or fewer cards in your deck, %s: %s." % (left, says, words), RE(ability, cond=cmp(N("deck"), "<=", left)))
+        return P("Round End: With %d or fewer cards in your deck, %s: %s." % (left, says, words.replace("into your deck", "into it")), RE(ability, cond=cmp(N("deck"), "<=", left)))
     return f
 
 

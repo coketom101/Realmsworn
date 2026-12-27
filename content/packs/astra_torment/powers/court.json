@@ -617,7 +617,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_ysgarde",
-      "text": "Round End: If your Nexus took damage this round, grant your allies +2|+2. Round End: With 8 or fewer cards in your deck, everybody she ever wronged signs up: shuffle 8 of Bitter Courtier into your deck.",
+      "text": "Round End: If your Nexus took damage this round, grant your allies +2|+2. Round End: With 8 or fewer cards in your deck, everybody she ever wronged signs up: shuffle 8 of Bitter Courtier into it.",
       "abilities": [
         {
           "trigger": "round_end",

@@ -587,7 +587,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_nyx",
-   "text": "Game Start: Add 3 Syncs toward my level-up. Round Start: Grant your strongest ally +2|+2 and your allies with Sync Everywhere +2|+0.",
+   "text": "Game Start: Add 3 Syncs toward my level-up. Round Start: Grant your strongest ally +2|+2 and your allies with Sync Everywhere +2|+0. Round End: With 12 or fewer cards in your deck, the backup finishes loading: shuffle 12 of Echo Android into it.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -627,6 +627,27 @@
        },
        "op": ">=",
        "right": 1
+      }
+     ]
+    },
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "shuffle_into_deck",
+       "card": "beyond:echo_android",
+       "count": 12,
+       "side": "own"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "deck"
+       },
+       "op": "<=",
+       "right": 12
       }
      ]
     }
@@ -1998,7 +2019,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_kaz",
-   "text": "When an ally with Getaway strikes the enemy Nexus, refill 1 mana. Every 3rd Getaway pays out: draw 1 and gain 1 adventure gold. Round Start: Tuned and fuelled: your allies get +1|+1.",
+   "text": "When an ally with Getaway strikes the enemy Nexus, refill 1 mana. Every 3rd Getaway pays out: draw 1 and gain 1 adventure gold. Round Start: Tuned and fuelled: your allies get +1|+1. Round Start: Nitro: your allies get +1|+2.",
    "abilities": [
     {
      "trigger": "ally_strikes_nexus",
@@ -2050,6 +2071,18 @@
        "duration": "permanent"
       }
      ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
     }
    ]
   },
@@ -2059,7 +2092,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_kaz",
-   "text": "When an ally with Getaway strikes the enemy Nexus, deal 2 more to the enemy Nexus. Round Start: The crew picks you up: summon a Bike Courier. Round End: The van takes the corner on two wheels: summon a Getaway Van.",
+   "text": "When an ally with Getaway strikes the enemy Nexus, deal 2 more to the enemy Nexus. Round Start: The crew picks you up: summon a Bike Courier. Round End: The van takes the corner on two wheels: summon an Armoured Hauler.",
    "abilities": [
     {
      "trigger": "ally_strikes_nexus",
@@ -2091,7 +2124,7 @@
      "effects": [
       {
        "op": "summon",
-       "card": "beyond:getaway_van"
+       "card": "beyond:armoured_hauler"
       }
      ]
     }
@@ -2103,7 +2136,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_kaz",
-   "text": "Kaz carries Lucky Dice (+2|+1, Quick Attack). When you play a unit that costs 2 or less, grant it +2|+0 this round. When an ally with Getaway attacks, tyres scream: it gets +2|+0 and deal 1 to the weakest enemy. Round Start: Smoke bomb: all enemies get -1|-0 and heal your Nexus 4.",
+   "text": "Kaz carries Lucky Dice (+2|+1, Quick Attack). When you play a unit that costs 2 or less, grant it +2|+0 this round. When an ally with Getaway attacks, tyres scream: it gets +2|+0 and deal 1 to the weakest enemy. Round Start: Smoke bomb: Stun the strongest enemy and heal your Nexus 4.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -2155,11 +2188,8 @@
      "trigger": "round_start",
      "effects": [
       {
-       "op": "buff",
-       "target": "all_enemies",
-       "power": -1,
-       "health": 0,
-       "duration": "permanent"
+       "op": "stun",
+       "target": "strongest_enemy"
       },
       {
        "op": "heal",
@@ -2176,7 +2206,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_kaz",
-   "text": "When an ally strikes the enemy Nexus, Rally (once a round). Every 6th hit, the whole street watches: grant all allies +2|+2. Round End: With 18 or fewer cards in your deck, the whole street wants to race: shuffle 18 of Street Racer into your deck.",
+   "text": "When an ally strikes the enemy Nexus, Rally (once a round). Every 6th hit, the whole street watches: grant all allies +2|+2. Round End: With 18 or fewer cards in your deck, the whole street wants to race: shuffle 18 of Street Racer into it.",
    "abilities": [
     {
      "trigger": "ally_strikes_nexus",

@@ -2294,7 +2294,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hoshi",
-      "text": "Game Start: Add 2 seals toward my level-up. When an ally kills a unit, grant it +2|+0 and the newest card in your hand costs 1 less.",
+      "text": "Game Start: Add 2 seals toward my level-up. When an ally kills a unit, grant it +2|+0 and the newest card in your hand costs 1 less. Round End: With 12 or fewer cards in your deck, a new class starts: shuffle 12 of Library Aide into it.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2320,6 +2320,27 @@
               "op": "reduce_cost",
               "cards": "newest_hand_card",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "beyond:library_aide",
+              "count": 12,
+              "side": "own"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 12
             }
           ]
         }
@@ -2845,7 +2866,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_haru",
-      "text": "Round Start: Your allies get +1|+0 this round for every 3 Bonds formed. With 9 Bonds, throw the caps: +2|+2 for good. Round End: With 8 or fewer cards in your deck, a friend of a friend turns up: shuffle 8 of Club Captain into your deck.",
+      "text": "Round Start: Your allies get +1|+0 this round for every 3 Bonds formed. With 9 Bonds, throw the caps: +2|+2 for good. Round End: With 8 or fewer cards in your deck, a friend of a friend turns up: shuffle 8 of Club Captain into it.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -3022,7 +3043,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kaiden",
-      "text": "Round Start: Gain 1 Light and grant your Student allies Everywhere +0|+2. Round End: With 8 or fewer cards in your deck, a spare squad reports in: shuffle 8 of Patrol Mech into your deck.",
+      "text": "Round Start: Gain 1 Light and grant your Student allies +0|+2. Round End: With 8 or fewer cards in your deck, a spare squad reports in: shuffle 8 of Patrol Mech into it.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -3038,8 +3059,7 @@
               "power": 0,
               "health": 2,
               "duration": "permanent",
-              "with_subtype": "student",
-              "everywhere": true
+              "with_subtype": "student"
             }
           ]
         },

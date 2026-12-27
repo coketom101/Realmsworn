@@ -832,7 +832,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hosea",
-      "text": "Game Start: Add 3 track toward my level-up. Round Start: The costliest unit in your hand costs 1 less and gets +2|+2.",
+      "text": "Game Start: Add 3 track toward my level-up. Round Start: The costliest unit in your hand costs 1 less and gets +2|+2. Round End: With 12 or fewer cards in your deck, the line reaches another town: shuffle 12 of Survey Crew into it.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -857,6 +857,27 @@
               "cards": "costliest_hand_unit",
               "power": 2,
               "health": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "beyond:survey_crew",
+              "count": 12,
+              "side": "own"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 12
             }
           ]
         }

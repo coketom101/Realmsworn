@@ -827,7 +827,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_severine",
-      "text": "Severine carries Red Quill (+2|+2, Fearsome). Your Witch allies have Lifesteal. When a Witch attacks, signed in blood: it gets +2|+1. Round End: With 12 or fewer cards in your deck, there is always another debtor: shuffle 12 of Debt Collector into your deck.",
+      "text": "Severine carries Red Quill (+2|+2, Fearsome). Your Witch allies have Lifesteal. When a Witch attacks, signed in blood: it gets +2|+1. Round End: With 12 or fewer cards in your deck, there is always another debtor: shuffle 12 of Debt Collector into it.",
       "abilities": [
         {
           "trigger": "ally_summoned",

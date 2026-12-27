@@ -562,7 +562,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_hollowmaw",
-      "text": "Hollowmaw carries Hollowmaw's Bone Knife (+2|+2, Last Breath). When an Acolyte ally dies, deal 2 to the enemy Nexus. When an Acolyte dies, the altar gives back: your allies get +1|+1.",
+      "text": "Hollowmaw carries Hollowmaw's Bone Knife (+2|+2, Last Breath). When an Acolyte ally dies, deal 2 to the enemy Nexus. When an Acolyte dies, the altar gives back: your allies get +1|+1. Round End: With 18 or fewer cards in your deck, the faithful queue at the door: shuffle 18 of Votive Bearer into it.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -595,6 +595,27 @@
             {
               "type": "event_card_subtype",
               "subtype": "acolyte"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "astra_torment:votive_bearer",
+              "count": 18,
+              "side": "own"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 18
             }
           ]
         }

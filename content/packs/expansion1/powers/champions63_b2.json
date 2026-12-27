@@ -868,7 +868,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_tharald",
-      "text": "Tharald carries Runecarver's Mallet (+2|+2, SpellShield). Your Rimeborn allies get +1|+1 for each Rune carved when summoned. Round Start: Old lines glow: your Rimeborn get +1|+2 Everywhere.",
+      "text": "Tharald carries Runecarver's Mallet (+2|+2, SpellShield). Your Rimeborn allies get +1|+1 for each Rune carved when summoned. Round Start: Old lines glow: your Rimeborn get +1|+2 Everywhere. Round End: With 14 or fewer cards in your deck, more stones are found under the turf: shuffle 14 of Stone Circle Acolyte into it.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -903,6 +903,27 @@
               "duration": "permanent",
               "with_subtype": "rimeborn",
               "everywhere": true
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:stone_circle_acolyte",
+              "count": 14,
+              "side": "own"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 14
             }
           ]
         }

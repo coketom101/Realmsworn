@@ -1,37 +1,7 @@
 {
   "about": "What .github/workflows/champion-ratings.yml plays: pushing a change to this file on a branch starts the runs (tools/champion_ratings.py says what to do with the results). sets: the star sets to rate; runs: roads per champion and test; only: champion ids to rate again, [] = all.",
-  "sets": [
-    1
-  ],
+  "sets": [2, 3],
   "runs": 12,
-  "only": [
-    "astra_elight:champ_mirabel",
-    "astra_rev:champ_morvath",
-    "astra_rev:champ_null",
-    "astra_rev:champ_rev_eternus",
-    "astra_torment:champ_vexis",
-    "base:champ_sefa",
-    "beyond:champ_edmund",
-    "beyond:champ_ezra",
-    "beyond:champ_halden",
-    "beyond:champ_hoshi",
-    "beyond:champ_kaiden",
-    "beyond:champ_ozzie",
-    "beyond:champ_zell",
-    "expansion1:champ_kragmaw",
-    "expansion1:champ_ondine",
-    "expansion1:champ_ruska",
-    "expansion1:champ_twins",
-    "expansion1:champ_wendell",
-    "expansion1:champ_wenna",
-    "voidwar:champ_gorvax"
-  ],
-  "why": "The two new star sets of all 297 champions (PR 524, 25 Dec 2026)",
-  "tests": [
-    "nightmare",
-    "crown",
-    "sloppy",
-    "first_star",
-    "third_star"
-  ]
+  "only": [],
+  "why": "The two new star sets of all 297 champions (PR 524, 25 Dec 2026)"
 }

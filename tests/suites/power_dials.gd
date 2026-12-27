@@ -78,7 +78,7 @@ func test_power_fantasy_battle_plays_exactly_as_before():
 	var items = [{"card": "base:veyra", "item": "base:sig_veyra"}, {"card": "base:recruit", "item": "base:item_whetstone"}]
 	for seed_value in [3, 11]:
 		var cfg = {"rules": Combat.RULES, "player": {"cards": _deck("base:starter_veyra"), "powers": stars, "items": items, "nexus": 20},
-			"enemy": {"cards": _deck("base:deck_kael"), "nexus": 20, "power_mult": {"unit_stats": 1.3, "effects": 1.2}}}
+			"enemy": {"cards": _deck("base:deck_kael"), "nexus": 120, "power_mult": {"unit_stats": 1.3, "effects": 1.2}}}   # thick, so that a strong Veyra has to play a whole battle
 		var a = Combat.new(db, seed_value)
 		var old_cfg = cfg.duplicate(true)
 		old_cfg["power_fantasy"] = "base:power_story"
@@ -93,7 +93,8 @@ func test_power_fantasy_battle_plays_exactly_as_before():
 		b.setup(new_cfg)
 		_play_out(b)
 		check(a.error == "" and b.error == "", "both battles ran: %s %s" % [a.error, b.error])
-		check(a.history.size() > 20 and a.history == b.history, "seed %d: the same moves (%d vs %d)" % [seed_value, a.history.size(), b.history.size()])
+		check(a.history.size() > 20, "seed %d: a whole battle (%d moves)" % [seed_value, a.history.size()])
+		check(a.history == b.history, "seed %d: the same moves (%d vs %d)" % [seed_value, a.history.size(), b.history.size()])
 		check(a.players[0]["nexus"] == b.players[0]["nexus"] and a.players[1]["nexus"] == b.players[1]["nexus"] and a.round_num == b.round_num,
 			"seed %d: the same end (round %d, Nexus %d/%d)" % [seed_value, a.round_num, a.players[0]["nexus"], a.players[1]["nexus"]])
 	completed = true

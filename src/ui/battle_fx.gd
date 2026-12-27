@@ -378,6 +378,11 @@ static func plan(before, after, events, level):
 			var hidden = int(e["p"]) == 1 and str(e["how"]) in ["fade", "champion_spell", "tax"]
 			if piles[pk]["cards"].size() < PILE_SHOWN and not hidden:
 				piles[pk]["cards"].append(str(e.get("card", "")))
+	# a deck that fills up again as the round's card is drawn waits for the round banner, which stands in the same place
+	if int(after.get("round", 0)) > int(before.get("round", 0)):
+		for pk in piles:
+			if piles[pk]["how"] == "top_up":
+				piles[pk]["at"] = max(piles[pk]["at"], ROUND_BANNER)
 	out.append_array(piles.values())
 	# units: damage, healing, deaths and arrivals
 	for uid in after["units"]:
@@ -646,7 +651,7 @@ static func core_duration(steps):
 	var end = 0.0
 	for st in steps:
 		var anim = str(st["anim"])
-		if TAIL_ANIMS.has(anim):
+		if TAIL_ANIMS.has(anim) or (anim == "pile" and st["how"] == "top_up"):   # your deck fills up while the round goes on
 			continue
 		if Small.read(st) >= 0.0:
 			end = max(end, float(st["at"]) + Small.read(st))
@@ -1750,6 +1755,7 @@ static func _vanish(layer, ghost, rect, how, to, at):
 
 # Cards discarded, burned off a deck (mill) or shuffled into the enemy's deck: up to PILE_SHOWN small card faces
 # at that side's deck pile (discards rise from that side's hand), and a word with the count.
+const INTO_DECK = ["shuffle", "recur", "call", "top_up"]   # these fly from the middle into the deck
 static func _pile(layer, s, decks, center, make_card, at):
 	var side = int(s["side"])
 	var pile = decks[side] if side < decks.size() and decks[side] is Rect2 and decks[side].size != Vector2.ZERO else Rect2()
@@ -1760,16 +1766,18 @@ static func _pile(layer, s, decks, center, make_card, at):
 		# taken from the other side's hand or deck: shown there, then it flies to the thief
 		home = center + Vector2(0, -260 if side == 0 else 260)
 	var words = {"discard": "DISCARDED", "mill": "BURNED", "bury": "BURIED IN ICE", "shuffle": "SHUFFLED IN", "fade": "FADED", "champion_spell": "CHAMPION SPELL",
-		"steal": "STOLEN", "tax": "TAXED +%d" % int(s.get("amount", 1)), "recur": "BACK ON TOP", "call": "SHUFFLED IN", "chime": "CHIME RINGS"}
+		"steal": "STOLEN", "tax": "TAXED +%d" % int(s.get("amount", 1)), "recur": "BACK ON TOP", "call": "SHUFFLED IN", "chime": "CHIME RINGS", "top_up": "DECK REFILLED"}
 	var col = {"discard": Color(1.0, 0.6, 0.4), "mill": Color(1.0, 0.5, 0.25), "bury": Color(0.6, 0.85, 1.0), "shuffle": Color(0.8, 0.6, 1.0), "fade": Color(0.7, 0.8, 0.95),
 		"champion_spell": Color(1.0, 0.85, 0.45), "steal": Color(0.75, 0.55, 1.0), "tax": Color(1.0, 0.8, 0.3), "recur": Color(0.7, 0.95, 0.8),
-		"call": Color(1.0, 0.85, 0.45), "chime": Color(1.0, 0.9, 0.55)}.get(s["how"], Color.WHITE)
+		"call": Color(1.0, 0.85, 0.45), "chime": Color(1.0, 0.9, 0.55), "top_up": Color(1.0, 0.85, 0.45)}.get(s["how"], Color.WHITE)
 	var text = words.get(s["how"], "") + ("" if int(s["n"]) <= 1 else " x%d" % int(s["n"]))
 	if s["how"] == "tax":
 		text = words["tax"] if int(s["n"]) <= 1 else "%d CARDS TAXED +%d" % [int(s["n"]), int(s.get("amount", 1))]
+	elif s["how"] == "top_up":
+		text = "%s: %d CARDS" % [words["top_up"], int(s["n"])]
 	# the words where the cards show: over the middle for cards going in, else by the pile but never past the edge
 	var word_at = home + Vector2(0, -90 if side == 0 else 90)
-	if s["how"] in ["shuffle", "recur", "call"]:
+	if s["how"] in INTO_DECK:
 		word_at = center + Vector2(0, -130 if side == 0 else 130)
 	var wide = layer.get_viewport_rect().size.x if layer.is_inside_tree() else 0.0
 	if wide > 400:
@@ -1790,7 +1798,7 @@ static func _pile(layer, s, decks, center, make_card, at):
 		card.pivot_offset = card.size / 2
 		var spread = Vector2((k - (s["cards"].size() - 1) / 2.0) * 70.0, 0)
 		var shown = home + spread - card.size / 2 + Vector2(0, -40 if side == 0 else 40)
-		var start = shown if not (s["how"] in ["shuffle", "recur", "call"]) else center + spread - card.size / 2
+		var start = shown if not (s["how"] in INTO_DECK) else center + spread - card.size / 2
 		card.global_position = start
 		card.modulate.a = 0.0
 		card.rotation_degrees = (k - 1) * 6.0
@@ -1811,7 +1819,7 @@ static func _pile(layer, s, decks, center, make_card, at):
 			t.tween_property(card, "modulate", Color(1.8, 1.5, 0.6, 1.0), 0.1)
 			t.tween_property(card, "modulate", Color(1.0, 1.0, 1.0, 1.0), 0.25)
 			t.tween_property(card, "modulate:a", 0.0, 0.25)
-		elif s["how"] in ["shuffle", "recur", "call"]:
+		elif s["how"] in INTO_DECK:
 			# flies into the deck and is lost among its cards
 			t.tween_interval(0.25)
 			t.set_parallel(true)

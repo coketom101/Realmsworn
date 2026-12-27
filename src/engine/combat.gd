@@ -88,13 +88,18 @@ const VOLLEY_CARD = "base:volley_blade"
 # the Balanced dial's deck_refill (the larger of the two counts). A battle saved under rules 6 replays without it.
 # Rules 8 (2026-12-24): a deck holds at most CHIME_ROOM Chimes. With six stars Celandine's grew into the thousands, and
 # ringing them all ran into the limit on one move's triggers, which stopped the battle for good.
-const RULES = 8
+# Rules 9 (2026-12-27, Thomas: keep the players' decks topped up at all times, the enemies still run out): a side config
+# "top_up": n (AdventureRun and LairRun give your side one) fills an empty deck up with n cards of the starting deck
+# every time, not once, so that side never loses by running out of cards (never_dry, _top_up).
+const RULES = 9
 const KW_RULES = 4
 const ONE_RULES = 5
 const SPILL_RULES = 6
 const SPARE_RULES = 7
 const CHIME_RULES = 8
 const CHIME_ROOM = 200
+const TOP_UP_RULES = 9
+const TOP_UPS_A_ROUND = 3   # an endless deck fills up at most this often a round, so a chain of draws still ends
 var rules = RULES
 const CHAMPION_ECHO = "base:champion_echo"   # what a spare copy becomes when its champion has no champion spell yet
 const REFLECTION_CARD = "base:reflection"   # Reflect: the copy a unit casts onto the enemy's board
@@ -228,6 +233,12 @@ func setup(config):
 			start.sort()
 			players[p]["refill_from"] = start
 			players[p]["refill_count"] = refill
+		var top_up = int(config.get("player" if p == 0 else "enemy", {}).get("top_up", 0))
+		if top_up > 0 and int(config.get("rules", 1)) >= TOP_UP_RULES and not players[p]["deck"].is_empty():
+			var whole = players[p]["deck"].duplicate()
+			whole.sort()
+			players[p]["refill_from"] = whole
+			players[p]["top_up"] = top_up
 		# Power dials difficulty tier: starting mana gems (the first Round Start adds one more as usual).
 		players[p]["gems"] = int(players[p]["pf"].get("start_gems", 0))
 	rules = clamp(int(config.get("rules", 1)), 1, RULES)
@@ -2013,11 +2024,38 @@ func add_to_hand(p, card_id):
 	if players[p]["hand"].size() < MAX_HAND:
 		players[p]["hand"].append(card_id)
 
+# Rules 9: this side's deck fills up again whenever it runs dry (side config "top_up"), so it never runs out of cards.
+func never_dry(p) -> bool:
+	return players[p].has("top_up")
+
+# An empty deck that never runs dry gets its next cards, a random handful of the starting deck. It happens as soon as
+# the last card is gone (_settle), and in the middle of a longer draw (draw_card).
+func _top_up(p):
+	var pl = players[p]
+	if not pl["deck"].is_empty() or phase == "over":
+		return
+	var at = pl.get("top_ups", [round_num, 0])   # [round, times in it]
+	if int(at[0]) != round_num:
+		at = [round_num, 0]
+	if at[1] >= TOP_UPS_A_ROUND:
+		return   # the next cards come next round; until then a draw finds nothing, and that costs nothing
+	pl["top_ups"] = [round_num, at[1] + 1]
+	pl["refills"] = int(pl.get("refills", 0)) + 1
+	var back = pl["refill_from"].duplicate()
+	rng.shuffle(back)
+	pl["deck"] = back.slice(0, int(pl["top_up"]))
+	_log("P%d: the deck ran dry - %d cards from the starting deck return" % [p, pl["deck"].size()])
+	for id in pl["deck"]:
+		fx.append({"t": "cards", "how": "top_up", "p": p, "card": db.strip_mods(id)})   # UI only
+
 # `quiet`: opening hands and mulligans do not count as draws for triggers.
 # `wanted`: draw the first copy of that card in the deck instead of the top card (nothing if there is none).
 func draw_card(p, quiet = false, wanted = ""):
 	var pl = players[p]
-	if pl["deck"].is_empty() and wanted == "" and pl.has("refill_from") and not pl.get("refilled", false):
+	if never_dry(p):
+		if wanted == "":
+			_top_up(p)
+	elif pl["deck"].is_empty() and wanted == "" and pl.has("refill_from") and not pl.get("refilled", false):
 		# Power dials (deck_refill) and the adventure's spare deck (rules 7): the first time the deck runs dry, cards
 		# from the starting deck come back once.
 		# Balanced fights last longer than a 20-card deck was built for, so it never loses a battle it is winning that way.
@@ -2027,7 +2065,7 @@ func draw_card(p, quiet = false, wanted = ""):
 		pl["deck"] = back.slice(0, int(pl.get("refill_count", dial_rule(p, "deck_refill", 0))))
 		_log("P%d: the deck ran dry - %d cards from the starting deck return" % [p, pl["deck"].size()])
 	if pl["deck"].is_empty():
-		if wanted == "" and not pl.get("draw_safe", false):
+		if wanted == "" and not pl.get("draw_safe", false) and not never_dry(p):
 			pl["decked"] = true
 		return
 	var at = 0
@@ -3758,6 +3796,9 @@ func _settle():
 	_resolve_events()
 	_check_deaths()
 	_check_winner()
+	for p in range(2):
+		if never_dry(p):
+			_top_up(p)
 	if rules >= ONE_RULES:
 		_one_in_play()
 	elif rules_at_least(2):

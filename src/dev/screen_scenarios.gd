@@ -28,6 +28,15 @@ func fx_demo_step(n):
 	var pace = ui.playback_speed()
 	ui.profile["settings"]["enemy_pace"] = "instant"
 	match n:
+		65:   # your last card is drawn and the deck fills up again (deck_top_up scenario): both sides pass the round away
+			var g = ui.game
+			g.players[ui.ME]["deck"] = g.players[ui.ME]["deck"].slice(0, 1)
+			ui.fx_before = Main.BattleFx.snapshot(g)
+			var was = g.round_num
+			for i in range(6):
+				if g.round_num != was:
+					break
+				ui._do({"type": "pass", "player": g.priority})
 		60, 61:   # a mission moves (mission_<kind> scenarios): 60 the enemy attacks (or your attack on the gate), 61 its last step
 			var g = ui.game
 			var side = ui.FOE if g.mission["kind"] == "escort" and n == 60 else ui.ME
@@ -1191,6 +1200,18 @@ func screenshot_setup(scenario):
 			for p in range(2):
 				ui.game.apply({"type": "mulligan", "player": p, "indices": []})
 				ui.game.players[p]["nexus"] = 4 if (p == ui.FOE) == (scenario == "hero_faces") else 20
+			ui.fx_before = {}
+			ui._refresh()
+		"deck_top_up":   # an adventure's own deck, down to its last cards
+			var dc = {"rules": Main.Combat.RULES, "name": "The Ashen Judge", "player": {"deck": "base:starter_veyra", "top_up": 10}, "enemy": {"deck": "base:starter_orla", "nexus": 60}}
+			ui.start_config(dc, 21)
+			for p in range(2):
+				ui.game.apply({"type": "mulligan", "player": p, "indices": []})
+				ui.game.players[p]["board"].clear()
+				for id in [["base:veyra", "base:crimson_hemomancer"], ["base:orla", "base:kiln_guard"]][p]:
+					ui.game.summon(p, id)
+			ui.game.players[ui.ME]["hand"] = ui.game.players[ui.ME]["hand"].slice(0, 3)
+			ui.game.players[ui.ME]["deck"] = ui.game.players[ui.ME]["deck"].slice(0, 2)
 			ui.fx_before = {}
 			ui._refresh()
 		"heroics", "heroics_ready", "heroics_armed", "heroics_foe_card", "heroics_boss", "guard", "guard_last", "guard_broken":   # Ultimates and chains on a table with units on both sides

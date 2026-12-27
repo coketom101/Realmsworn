@@ -1383,7 +1383,8 @@ func encounter_config():
 		"player": {"cards": state["deck"].duplicate(), "nexus": state["nexus"], "lead": lead_cards(),
 			"max_nexus": state["max_nexus"], "powers": player_powers, "treasure": str(state.get("treasure", "")),
 			"heart_shield": GirlfriendMode.HEART_SHIELDS if cmb.get("girlfriend", false) else 0,
-			"spare_deck": SPARE_DECK if rules_now >= CombatRules.SPARE_RULES else 0,
+			"spare_deck": SPARE_DECK if rules_now >= CombatRules.SPARE_RULES else 0,   # rules 7 and 8: once a battle
+			"top_up": TOP_UP if rules_now >= CombatRules.TOP_UP_RULES else 0,   # since rules 9: every time
 			"open_play": RunPacing.playable_open(self),
 			"persist": state.get("persist", {"counters": {}, "uses": {}}).duplicate(true)},
 		"enemy": enemy}
@@ -1712,6 +1713,10 @@ const NIGHTMARE_THREAT = {"start": 2.0, "per": 5.0, "max": 1.2, "stats": 0.58, "
 # deck runs dry, this many cards of the deck you started the battle with are shuffled back in once. A 20-card starting
 # deck with a 6-8 cost unit in it ran out in long or draw-heavy first fights and lost them at full health.
 const SPARE_DECK = 10
+# Topped-up deck (Combat rules 9, 2026-12-27, Thomas: boss fights outlast the deck of champions with no way to fill it):
+# now it happens every time your deck runs dry, so you never lose by running out of cards. Enemies get nothing: theirs
+# still run out. Ten and not the whole deck, because cards that count a thin deck (Deep, Sigrun) must keep working.
+const TOP_UP = 10
 const NIGHTMARE_RAMP = {"ramp_start": 50, "ramp_per_win": 50}
 
 # What the enemies get for your Ultimate and chains (Thomas, 2026-12-22: raise the enemies, never lower the player):

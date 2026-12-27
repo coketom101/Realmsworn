@@ -451,7 +451,7 @@
      "id": "balanced",
      "name": "Fair",
      "order": 1,
-     "description": "Cards on the Balanced sheet: cards above the power curve lose some stats or effect size (tools/card_sheet.py); weaker cards stay as printed. The first time your deck runs dry, 10 cards from your starting deck come back once.",
+     "description": "Cards on the Balanced sheet: cards above the power curve lose some stats or effect size (tools/card_sheet.py); weaker cards stay as printed. When your deck runs dry, 10 cards from your starting deck come back.",
      "player": {
       "card_sheet": "base:sheet_balanced_cards",
       "sheet_weight": 1.0,

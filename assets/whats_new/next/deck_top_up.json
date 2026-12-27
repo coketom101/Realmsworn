@@ -1,0 +1,9 @@
+{
+ "title": "Your deck never runs out",
+ "text": "In adventures, whenever your deck is empty, ten cards from your starting deck fly back into it. Long boss fights no longer beat you that way. The enemy's deck still runs out.",
+ "shot": "deck_top_up",
+ "go": "world_map",
+ "try": "SET OUT",
+ "tint": "#ffd97a",
+ "order": 20
+}

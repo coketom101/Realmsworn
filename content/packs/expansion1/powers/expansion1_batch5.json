@@ -43,7 +43,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_agathe",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Bog Gift, or your Bog Gift in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Bog Gift, or your Bog Gift in hand costs 2 less. Round Start: A light goes out on the marsh: summon a Wisp Shepherd.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -61,6 +61,15 @@
               "op": "create",
               "card": "expansion1:bog_gift",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:wisp_shepherd"
             }
           ]
         }
@@ -104,7 +113,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_agathe",
-      "text": "Round Start: Grant the strongest enemy follower Fickle. Enemies with Fickle are Vulnerable this round. Every 3rd crossing, the marsh takes its toll: deal 3 to all enemies.",
+      "text": "Round Start: Grant the strongest enemy follower Fickle. Enemies with Fickle are Vulnerable this round. Every 3rd crossing, the marsh takes its toll: deal 3 to all enemies. Round Start: Lanterns on the water: your allies get +1|+1 and heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -169,6 +178,23 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -178,7 +204,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_agathe",
-      "text": "Agathe carries Wickmere Shawl (+2|+2, Fearsome). Your Wraith allies have Elusive.",
+      "text": "Agathe carries Wickmere Shawl (+2|+2, Fearsome). Your Wraith allies have Elusive. When a Wraith attacks, the fog helps: it gets +2|+1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -189,6 +215,24 @@
               "keyword": "elusive",
               "duration": "permanent",
               "with_subtype": "wraith"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "wraith"
             }
           ]
         }

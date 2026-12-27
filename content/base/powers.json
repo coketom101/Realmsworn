@@ -1344,7 +1344,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_kaito",
-      "text": "When you summon a Monk, grant it +2|+2 and add 1 Ascension.",
+      "text": "When you summon a Monk, grant it +2|+2 and add 1 Ascension. Round Start: Morning forms: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1366,6 +1366,18 @@
             {
               "type": "event_card_subtype",
               "subtype": "monk"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }
@@ -3491,7 +3503,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_oren",
-      "text": "When an ally with Quick Attack, Elusive or Tough attacks, grant it +2|+2 this round.",
+      "text": "When an ally with Quick Attack, Elusive or Tough attacks, grant it +2|+2 this round. Round Start: Wood, bone and bark: your allies get +0|+2.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -3521,6 +3533,18 @@
                   "keyword": "tough"
                 }
               ]
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
             }
           ]
         }
@@ -4026,7 +4050,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_sefa",
-      "text": "Round End: If 6 or more allies have died this battle, revive your 6 most recently dead allies (once a battle).",
+      "text": "Round End: If 6 or more allies have died this battle, revive your 6 most recently dead allies (once a battle). Round Start: The lantern swings: your Elementals get +1|+1.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -4054,6 +4078,19 @@
           "restriction": {
             "per_game": 1
           }
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "elemental"
+            }
+          ]
         }
       ]
     }

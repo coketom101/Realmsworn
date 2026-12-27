@@ -101,7 +101,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_vorath",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Feeding Frenzy, or your Feeding Frenzy in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Feeding Frenzy, or your Feeding Frenzy in hand costs 2 less. Round Start: The clutch splits: summon a Gut Hound.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -119,6 +119,15 @@
               "op": "create",
               "card": "voidwar:feeding_frenzy",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:gut_hound"
             }
           ]
         }
@@ -189,7 +198,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_vorath",
-      "text": "Round Start: Grant your allies with Gorge Everywhere Quick Attack. At 6 mutations they hunt together: +2|+0 this round.",
+      "text": "Round Start: Grant your allies with Gorge Everywhere Quick Attack. At 6 mutations they hunt together: +2|+0 this round. Round Start: Everything is food: your Brood get +1|+1 Everywhere and heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -223,6 +232,25 @@
               "value": 6
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "brood",
+              "everywhere": true
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
         }
       ]
     },
@@ -232,7 +260,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_vorath",
-      "text": "Vorath carries Red-Veined Mandibles (+3|+2, Regeneration). When you summon an ally, grant it Gorge.",
+      "text": "Vorath carries Red-Veined Mandibles (+3|+2, Regeneration). When you summon an ally, grant it Gorge. When a Brood attacks, it eats on the run: it gets +2|+1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -242,6 +270,24 @@
               "target": "event_unit",
               "keyword": "voidwar:gorge",
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "brood"
             }
           ]
         }
@@ -392,7 +438,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_xyra",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Spore Cloud, or your Spore Cloud in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Spore Cloud, or your Spore Cloud in hand costs 2 less. Round Start: Threads knit into a body: summon a Creeping Mold.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -410,6 +456,15 @@
               "op": "create",
               "card": "voidwar:spore_cloud",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:creeping_mold"
             }
           ]
         }
@@ -498,7 +553,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_xyra",
-      "text": "Round Start: Enemies with Spores are Vulnerable. When one dies, your Brood grows: +1|+1.",
+      "text": "Round Start: Enemies with Spores are Vulnerable. When one dies, your Brood grows: +1|+1. Round Start: Warm and wet: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -530,6 +585,18 @@
               "keyword": "voidwar:spores"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -539,7 +606,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_xyra",
-      "text": "Xyra carries Crown of Glowing Caps (+1|+4, SpellShield, Regeneration). When you summon an ally, give a random enemy 1 Spores.",
+      "text": "Xyra carries Crown of Glowing Caps (+1|+4, SpellShield, Regeneration). When you summon an ally, give a random enemy 1 Spores. When a Brood attacks, it sheds as it runs: it gets +1|+1 and deal 1 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -560,6 +627,29 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "brood"
             }
           ]
         }
@@ -680,7 +770,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_gorvax",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Harden Shell, or your Harden Shell in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Harden Shell, or your Harden Shell in hand costs 2 less. Round Start: The clutch moves up: summon an Acid Thrower.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -698,6 +788,15 @@
               "op": "create",
               "card": "voidwar:harden_shell",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:acid_thrower"
             }
           ]
         }
@@ -767,7 +866,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_gorvax",
-      "text": "Round Start: Give every ally 1 Carapace. Every 5 shed, what lies beneath is faster: grant all allies +2|+0.",
+      "text": "Round Start: Give every ally 1 Carapace. Every 5 shed, what lies beneath is faster: grant all allies +2|+0. Round Start: Feeding makes them bold: your Brood get +1|+1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -802,6 +901,19 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "brood"
+            }
+          ]
         }
       ]
     },
@@ -811,7 +923,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_gorvax",
-      "text": "Gorvax carries Grey-Green Bulwark Plate (+1|+5, Tough, Regeneration). When you summon a Husk, grant it +3|+0.",
+      "text": "Gorvax carries Grey-Green Bulwark Plate (+1|+5, Tough, Regeneration). When you summon a Husk, grant it +3|+0. When a Brood attacks, acid runs down the plates: deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -828,6 +940,30 @@
             {
               "type": "event_card_subtype",
               "subtype": "husk"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "brood"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -897,7 +1033,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_nethryx",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Mind Tendril, or your Mind Tendril in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Mind Tendril, or your Mind Tendril in hand costs 2 less. Round Start: A drone hums into place: summon a Synapse Drone.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -915,6 +1051,15 @@
               "op": "create",
               "card": "voidwar:mind_tendril",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:synapse_drone"
             }
           ]
         }
@@ -948,7 +1093,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_nethryx",
-      "text": "When you take a unit, it gets Quick Attack and Challenger this round. Every 4th mind, give it a purpose.",
+      "text": "When you take a unit, it gets Quick Attack and Challenger this round. Every 4th mind, give it a purpose. Round Start: The link deepens: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "you_steal",
@@ -1019,6 +1164,18 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -1028,7 +1185,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_nethryx",
-      "text": "Nethryx carries Violet Neural Crown (+2|+3, SpellShield). When you summon a champion, summon a Neural Specialist.",
+      "text": "Nethryx carries Violet Neural Crown (+2|+3, SpellShield). When you summon a champion, summon a Neural Specialist. When a Brood attacks, one mind behind every claw: it gets +1|+1 and deal 1 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1041,6 +1198,29 @@
           "conditions": [
             {
               "type": "event_unit_is_champion"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "brood"
             }
           ]
         }
@@ -1154,7 +1334,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_sythrix",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Mimic Shell, or your Mimic Shell in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Mimic Shell, or your Mimic Shell in hand costs 2 less. Round Start: A shed skin gets up: summon a Shellback Grazer.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1172,6 +1352,15 @@
               "op": "create",
               "card": "voidwar:mimic_shell",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:shellback_grazer"
             }
           ]
         }
@@ -1228,7 +1417,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_sythrix",
-      "text": "Round Start: Grant your allies Reactive. Every 4th card they play, adapt.",
+      "text": "Round Start: Grant your allies Reactive. Every 4th card they play, adapt. When an enemy attacks, a hide of needles: deal 3 to it.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1297,6 +1486,16 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "enemy_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "event_unit",
+              "amount": 3
+            }
+          ]
         }
       ]
     },
@@ -1306,7 +1505,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_sythrix",
-      "text": "Sythrix carries Iridescent Gene Spine (+2|+2, Tough, SpellShield). When an ally survives damage, grant your champions +2|+2.",
+      "text": "Sythrix carries Iridescent Gene Spine (+2|+2, Tough, SpellShield). When an ally survives damage, grant your champions Everywhere +2|+2. Round Start: What did not kill it: your Brood get +2|+2.",
       "abilities": [
         {
           "trigger": "ally_survives_damage",
@@ -1317,6 +1516,20 @@
               "power": 2,
               "health": 2,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent",
+              "with_subtype": "brood",
+              "everywhere": true
             }
           ]
         }

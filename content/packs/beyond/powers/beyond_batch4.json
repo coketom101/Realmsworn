@@ -51,7 +51,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_morwen",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Velvet Kiss, or your Velvet Kiss in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Velvet Kiss, or your Velvet Kiss in hand costs 2 less. Round Start: A courtier rises at dusk: summon a Nightborn Courtier.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -71,6 +71,15 @@
               "improve_cost": -2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:nightborn_courtier"
+            }
+          ]
         }
       ]
     },
@@ -80,7 +89,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_morwen",
-      "text": "When an ally with Lifesteal strikes the enemy Nexus, the blood calls: grant it and your Ephemeral allies +2|+2.",
+      "text": "When an ally with Lifesteal strikes the enemy Nexus, the blood calls: grant it and your Ephemeral allies +2|+2. Round Start: Old blood, young again: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "ally_strikes_nexus",
@@ -105,6 +114,18 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "lifesteal"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }
@@ -192,7 +213,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_morwen",
-      "text": "Morwen carries Velvet Choker (+2|+2, SpellShield). When an enemy follower dies, grant your Phantom allies +2|+0.",
+      "text": "Morwen carries Velvet Choker (+2|+2, SpellShield). When an enemy follower dies, grant your Phantom allies +2|+0. When a Phantom attacks, teeth before manners: it gets +1|+1 and deal 1 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -212,6 +233,29 @@
               "condition": {
                 "type": "event_card_is_champion"
               }
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "phantom"
             }
           ]
         }
@@ -292,7 +336,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ottilie",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Planchette, or your Planchette in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Planchette, or your Planchette in hand costs 2 less. Round Start: A client stays for good: summon a Spirit Medium.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -312,6 +356,15 @@
               "improve_cost": -2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:spirit_medium"
+            }
+          ]
         }
       ]
     },
@@ -321,7 +374,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ottilie",
-      "text": "When an Ephemeral ally dies, deal 2 to the strongest enemy.",
+      "text": "When an Ephemeral ally dies, deal 2 to the strongest enemy. Round Start: The candles burn higher: your allies get +1|+1 and heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -344,6 +397,23 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
             }
           ]
         }
@@ -418,7 +488,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ottilie",
-      "text": "Madame carries Spirit Locket (+2|+2, SpellShield). When a Phantom ally dies, deal 2 to the enemy Nexus and grant your allies +2|+0.",
+      "text": "Madame carries Spirit Locket (+2|+2, SpellShield). When a Phantom ally dies, deal 2 to the enemy Nexus and grant your allies +2|+0. When a Phantom attacks, cold hands reach past it: it gets +2|+1.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -433,6 +503,24 @@
               "target": "all_allies",
               "power": 2,
               "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "phantom"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 1,
               "duration": "permanent"
             }
           ],
@@ -627,7 +715,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_pike",
-      "text": "Every ally death adds 1 more Spare Part. Every 3rd Horror stitched, it talks: your Constructs get +2|+2.",
+      "text": "Every ally death adds 1 more Spare Part. Every 3rd Horror stitched, it talks: your Constructs get +2|+2. When a Construct attacks, sparks jump: deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -662,6 +750,30 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "construct"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -671,7 +783,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_pike",
-      "text": "Dr. carries Surgeon's Needle (+2|+2, Tough). When a Construct ally dies, grant your allies +2|+0.",
+      "text": "Dr. carries Surgeon's Needle (+2|+2, Tough). When a Construct ally dies, grant your allies +2|+0. Round Start: The slab is never empty: summon a Bone Collector. Round Start: One more bolt: your Constructs get +1|+1 Everywhere.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -688,6 +800,29 @@
             {
               "type": "event_card_subtype",
               "subtype": "construct"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:bone_collector"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "construct",
+              "everywhere": true
             }
           ]
         }

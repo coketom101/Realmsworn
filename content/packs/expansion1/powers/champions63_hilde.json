@@ -49,7 +49,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hilde",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Deck Crewman, or your Deck Crewman in hand gets +2|+2.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Deck Crewman, or your Deck Crewman in hand gets +2|+2. Round Start: A rigger slides down the rope: summon a Gantry Rigger.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -68,6 +68,15 @@
               "card": "expansion1:deck_crewman",
               "improve_power": 2,
               "improve_health": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:gantry_rigger"
             }
           ]
         }
@@ -113,7 +122,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hilde",
-      "text": "Round Start: Take 1 Crew off your allies. With 4 or more allies, also fire: deal 2 to the strongest enemy.",
+      "text": "Round Start: Take 1 Crew off your allies. With 4 or more allies, also fire: deal 2 to the strongest enemy. Round Start: Grease and good chain: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -153,6 +162,18 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -162,7 +183,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hilde",
-      "text": "Hilde carries Gantry Wrench (+3|+3, Tough). When you summon an ally: Grant your constructs +2|+0.",
+      "text": "Hilde carries Gantry Wrench (+3|+3, Tough). When you summon an ally: Grant your constructs +2|+0. When an ally attacks, covering shot: deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -174,6 +195,26 @@
               "health": 0,
               "duration": "permanent",
               "with_subtype": "construct"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

@@ -39,7 +39,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dominy",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Standing Tile. When a Domino falls again, heal your Nexus 1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Standing Tile. When a Domino falls again, heal your Nexus 1. Round Start: A tile stands itself up: summon a Cairn Nudger.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -66,6 +66,15 @@
               "op": "heal",
               "target": "own_nexus",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:cairn_nudger"
             }
           ]
         }
@@ -143,7 +152,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dominy",
-      "text": "Round End: Deal 1 to all enemies for every 2 cards you played this round. If you played 5 or more, the weakest enemy goes down with them: kill it.",
+      "text": "Round End: Deal 1 to all enemies for every 2 cards you played this round. If you played 5 or more, the weakest enemy goes down with them: kill it. When a Domino falls again, it lands on somebody: deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -188,6 +197,26 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "card_tumbles",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -197,7 +226,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dominy",
-      "text": "Dominy carries Pocket Waystone (+3|+4, SpellShield). When a Domino falls again: Grant your champions +3|+2.",
+      "text": "Dominy carries Pocket Waystone (+3|+4, SpellShield). When a Domino falls again: Grant your champions +3|+2. Round Start: Everything leans on everything: your allies get +2|+1.",
       "abilities": [
         {
           "trigger": "card_tumbles",
@@ -207,6 +236,18 @@
               "target": "ally_champions",
               "power": 3,
               "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 1,
               "duration": "permanent"
             }
           ]

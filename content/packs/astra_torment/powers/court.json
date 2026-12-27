@@ -529,7 +529,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_ysgarde",
-      "text": "Game Start: Gain 1 mana gem. Your champions have Lifesteal. Round Start: At half health, they get +2|+0.",
+      "text": "Game Start: Gain 1 mana gem. Your champions have Lifesteal. Round Start: At half health, they get +2|+0. Round Start: Bandages: heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -584,6 +584,16 @@
               }
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
+            }
+          ]
         }
       ]
     },
@@ -622,7 +632,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_ysgarde",
-      "text": "Round Start: Deal 1 to your Nexus and grant your allies +2|+0 this round.",
+      "text": "Round Start: Deal 1 to your Nexus and grant your allies +2|+0 this round. When an enemy attacks, do it again: deal 2 to it.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -640,6 +650,16 @@
               "duration": "round"
             }
           ]
+        },
+        {
+          "trigger": "enemy_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "event_unit",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -649,7 +669,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_ysgarde",
-      "text": "Ysgarde carries Thorned Pauldron (+2|+3, Regeneration). Your Tormentor allies have Spite.",
+      "text": "Ysgarde carries Thorned Pauldron (+2|+3, Regeneration). Your Tormentor allies have Spite. Round Start: Somebody else has a grudge: summon a Grudge Squire. When a Tormentor attacks, it remembers: it gets +2|+1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -660,6 +680,33 @@
               "keyword": "astra_torment:spite",
               "duration": "permanent",
               "with_subtype": "tormentor"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_torment:grudge_squire"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "tormentor"
             }
           ]
         }
@@ -1032,7 +1079,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_brask",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Headsman's Guard, or grant your Headsman's Guard on the board +2|+2.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Headsman's Guard, or grant your Headsman's Guard on the board +2|+2. Round Start: The next in line picks up a hood: summon a Block Apprentice.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1053,6 +1100,15 @@
               "improve_health": 2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_torment:block_apprentice"
+            }
+          ]
         }
       ]
     },
@@ -1062,7 +1118,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_brask",
-      "text": "When an enemy dies, grant your weakest ally Execute. Every 3rd head is a trophy: it gets +3|+3.",
+      "text": "When an enemy dies, grant your weakest ally Execute. Every 3rd head is a trophy: it gets +3|+3. Round Start: Leather and iron: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -1107,6 +1163,18 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -1149,7 +1217,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_brask",
-      "text": "Brask carries Headsman's Hood (+2|+2, Quick Attack). When an enemy dies, grant your champions +2|+0.",
+      "text": "Brask carries Headsman's Hood (+2|+2, Quick Attack). When an enemy dies, grant your champions +2|+0. When a Tormentor attacks, no blade is dull today: it gets +2|+1.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -1160,6 +1228,24 @@
               "power": 2,
               "health": 0,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "tormentor"
             }
           ]
         }

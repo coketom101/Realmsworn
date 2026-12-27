@@ -40,7 +40,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_rev_eternus",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Ancient Prayer, or your Ancient Prayer in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Ancient Prayer, or your Ancient Prayer in hand costs 2 less. Round Start: A voice joins the prayer: summon a Keeper of Time.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -58,6 +58,15 @@
               "op": "create",
               "card": "astra_rev:rev_prayer",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_rev:rev_keeper"
             }
           ]
         }
@@ -151,7 +160,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_rev_eternus",
-      "text": "When an ally dies, Awakening 3. Every 5th martyr calls the rest: grant all allies +2|+2.",
+      "text": "When an ally dies, Awakening 3. Every 5th martyr calls the rest: grant all allies +2|+2. When an enemy attacks, faith is a wall: it gets -2|-0 this round and heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -197,6 +206,23 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "enemy_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": -2,
+              "health": 0,
+              "duration": "round"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
         }
       ]
     },
@@ -206,7 +232,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_rev_eternus",
-      "text": "Eternus carries Seal of Ending (+2|+2, Lifesteal). When you summon a Herald ally, Awakening 2.",
+      "text": "Eternus carries Seal of Ending (+2|+2, Lifesteal). When you summon a Herald ally, Awakening 2. Round Start: They will hold until it is done: your Heralds get +1|+2.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -223,6 +249,19 @@
             {
               "type": "event_card_subtype",
               "subtype": "herald"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent",
+              "with_subtype": "herald"
             }
           ]
         }

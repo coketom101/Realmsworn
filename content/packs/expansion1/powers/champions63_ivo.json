@@ -45,7 +45,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ivo",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Steam Recruit, or your Steam Recruit in hand gets +2|+2.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Steam Recruit, or your Steam Recruit in hand gets +2|+2. Round Start: Boots on the grating: summon a Stoker Sergeant.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -64,6 +64,15 @@
               "card": "expansion1:steam_recruit",
               "improve_power": 2,
               "improve_health": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:stoker_sergeant"
             }
           ]
         }
@@ -102,7 +111,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ivo",
-      "text": "Round Start: If you have 5 or more mana gems, spill over 4.",
+      "text": "Round Start: If you have 5 or more mana gems, spill over 4. Round Start: Pressure holds: your allies get +1|+1 and heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -122,6 +131,23 @@
               ]
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
         }
       ]
     },
@@ -131,7 +157,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ivo",
-      "text": "Ivo carries Brass Boiler Heart (+3|+3, Overwhelm). When you play a Surged card: Grant your champions +2|+2.",
+      "text": "Ivo carries Brass Boiler Heart (+3|+3, Overwhelm). When you play a Surged card: Grant your champions +2|+2. When an ally attacks, the pistons fire: it gets +2|+1.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -147,6 +173,18 @@
           "conditions": [
             {
               "type": "surged"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }

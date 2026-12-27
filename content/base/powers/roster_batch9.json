@@ -156,7 +156,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_anselm",
-      "text": "Round End: Recall your weakest follower. It costs 2 less and comes home +2|+2.",
+      "text": "Round End: Recall your weakest follower. It costs 2 less and comes home +2|+2. Round Start: Low water shows the rocks: deal 3 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -185,6 +185,26 @@
               },
               "op": ">=",
               "right": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

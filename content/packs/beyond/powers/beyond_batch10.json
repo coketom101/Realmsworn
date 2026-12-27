@@ -49,7 +49,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_koharu",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Quick Pass, or your Quick Pass in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Quick Pass, or your Quick Pass in hand costs 2 less. Round Start: The next runner is warmed up: summon a First-Year Runner.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -67,6 +67,15 @@
               "op": "create",
               "card": "beyond:quick_pass",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:first_year_runner"
             }
           ]
         }
@@ -126,7 +135,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_koharu",
-      "text": "Every ally gets Tempo's boost: when summoned, it gets +1|+0 for each other card you played this round. Every 8th Tempo is a personal record: your champions get +3|+3.",
+      "text": "Every ally gets Tempo's boost: when summoned, it gets +1|+0 for each other card you played this round. Every 8th Tempo is a personal record: your champions get +3|+3. Round Start: Water and oranges: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -189,6 +198,18 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -198,7 +219,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_koharu",
-      "text": "Koharu carries Track Spikes (+2|+2, Quick Attack). When you play your fourth card in a round, Rally.",
+      "text": "Koharu carries Track Spikes (+2|+2, Quick Attack). When you play your fourth card in a round, Rally. When a Student attacks, a sprint finish: it gets +1|+1 and deal 1 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -215,6 +236,29 @@
               },
               "op": "==",
               "right": 4
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "student"
             }
           ]
         }
@@ -308,7 +352,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_takumi",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Cadet Pilot, or your Cadet Pilot in hand gets +2|+2.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Cadet Pilot, or your Cadet Pilot in hand gets +2|+2. Round Start: The hangar crew runs out: summon a Deck Mechanic.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -329,6 +373,15 @@
               "improve_health": 2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:deck_mechanic"
+            }
+          ]
         }
       ]
     },
@@ -338,7 +391,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_takumi",
-      "text": "Round End: Heal your equipped allies fully. Grant your Mecha allies Everywhere +0|+3.",
+      "text": "Round End: Heal your equipped allies fully. Grant your Mecha allies Everywhere +0|+3. Round Start: Bolts tightened, visors down: your Mechas get +1|+1 Everywhere.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -353,6 +406,20 @@
               "target": "all_allies",
               "power": 0,
               "health": 3,
+              "duration": "permanent",
+              "with_subtype": "mecha",
+              "everywhere": true
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
               "duration": "permanent",
               "with_subtype": "mecha",
               "everywhere": true
@@ -447,7 +514,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_takumi",
-      "text": "Takumi carries Cockpit Harness (+2|+3, Tough). Equipped allies get Overwhelm and +2|+0.",
+      "text": "Takumi carries Cockpit Harness (+2|+3, Tough). Equipped allies get Overwhelm and +2|+0. When a Mecha attacks, missiles away: deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -464,6 +531,30 @@
               "power": 2,
               "health": 0,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "mecha"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -549,7 +640,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tokiko",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Hourglass Flip, or your Hourglass Flip in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Hourglass Flip, or your Hourglass Flip in hand costs 2 less. Round Start: Yesterday's friend is back: summon a Loop Student.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -567,6 +658,15 @@
               "op": "create",
               "card": "beyond:hourglass_flip",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:loop_student"
             }
           ]
         }
@@ -604,7 +704,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tokiko",
-      "text": "When an ally with Rewind dies, create another copy of it in your hand and grant your allies +2|+0.",
+      "text": "When an ally with Rewind dies, create another copy of it in your hand and grant your allies +2|+0. When an ally attacks, it has done this before: it gets +2|+0 and deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -626,6 +726,23 @@
               "keyword": "beyond:rewind"
             }
           ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -635,7 +752,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tokiko",
-      "text": "Tokiko carries Pocket Watch (+2|+2, SpellShield). When a Student ally dies, grant your allies +2|+0.",
+      "text": "Tokiko carries Pocket Watch (+2|+2, SpellShield). When a Student ally dies, grant your allies +2|+0. Round Start: Tick, tock: your Students get +1|+2 Everywhere.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -652,6 +769,20 @@
             {
               "type": "event_card_subtype",
               "subtype": "student"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent",
+              "with_subtype": "student",
+              "everywhere": true
             }
           ]
         }

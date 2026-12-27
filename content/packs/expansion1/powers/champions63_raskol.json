@@ -51,7 +51,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_raskol",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Rime Surveyor, or your Rime Surveyor in hand gets +2|+2.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Rime Surveyor, or your Rime Surveyor in hand gets +2|+2. Round Start: A herder comes over the ridge: summon a Valley Herder.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -72,6 +72,15 @@
               "improve_health": 2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:valley_herder"
+            }
+          ]
         }
       ]
     },
@@ -81,7 +90,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_raskol",
-      "text": "Round Start: If you have a landmark, grant your champions Everywhere +2|+2 and draw 1.",
+      "text": "Round Start: If you have a landmark, grant your champions Everywhere +2|+2 and draw 1. Round Start: Deep roots, deep snow: heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -117,6 +126,16 @@
                   "right": 1
                 }
               ]
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
             }
           ]
         }
@@ -191,7 +210,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_raskol",
-      "text": "Raskol carries Glacier Maul (+3|+3, Tough). Round Start: If you have a landmark, grant all allies +0|+2.",
+      "text": "Raskol carries Glacier Maul (+3|+3, Tough). Round Start: If you have a landmark, grant all allies +0|+2. When an ally attacks, the ground carries it: it gets +2|+1 and deal 1 to all enemies.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -212,6 +231,23 @@
                   "right": 1
                 }
               ]
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
             }
           ]
         }

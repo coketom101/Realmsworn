@@ -199,7 +199,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wynn",
-      "text": "Round Start: Grant your allies +1|+0 this round for every 5 Fortune you have. Every 7th card you play, the house pays: draw 1 and grant all allies +2|+1.",
+      "text": "Round Start: Grant your allies +1|+0 this round for every 5 Fortune you have. Every 7th card you play, the house pays: draw 1 and grant all allies +2|+1. Every 3rd card you play, chips fly: deal 3 to the strongest enemy and heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -251,6 +251,42 @@
               "left": {
                 "counter_steps": "wynn_house",
                 "every": 7
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "add_counter",
+              "counter": "wynn_chips",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 3
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "wynn_chips",
+                "every": 3
               },
               "op": ">=",
               "right": 1

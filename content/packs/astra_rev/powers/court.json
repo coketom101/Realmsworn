@@ -794,7 +794,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_thessilune",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Turn the Sky, or your Turn the Sky in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Turn the Sky, or your Turn the Sky in hand costs 2 less. Round Start: Someone walks in on the ceiling: summon an Upside Sentinel.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -812,6 +812,15 @@
               "op": "create",
               "card": "astra_rev:turn_the_sky",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_rev:upside_sentinel"
             }
           ]
         }
@@ -856,7 +865,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_thessilune",
-      "text": "When you swap an enemy's Power and Health, Stun it. Every 5th Invert, choose which way is up.",
+      "text": "When you swap an enemy's Power and Health, Stun it. Every 5th Invert, choose which way is up. Round Start: Up is where you say: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "you_invert",
@@ -926,6 +935,18 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -935,7 +956,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_thessilune",
-      "text": "Thessilune carries Mirror Veil (+2|+2, SpellShield). Your Voidborn allies have Invert.",
+      "text": "Thessilune carries Mirror Veil (+2|+2, SpellShield). Your Voidborn allies have Invert. When a Voidborn attacks, it strikes from below: it gets +1|+1 and deal 1 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -946,6 +967,29 @@
               "keyword": "astra_rev:invert",
               "duration": "permanent",
               "with_subtype": "voidborn"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "voidborn"
             }
           ]
         }
@@ -1018,7 +1062,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_morvath",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Stillness Warden, or grant your Stillness Warden on the board +2|+2.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Stillness Warden, or grant your Stillness Warden on the board +2|+2. Round Start: A monk forgets to breathe: summon a Void Monk.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1037,6 +1081,15 @@
               "card": "astra_rev:stillness_warden",
               "improve_power": 2,
               "improve_health": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_rev:void_monk"
             }
           ]
         }
@@ -1078,7 +1131,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_morvath",
-      "text": "Round End: Every enemy without Endure gets -1|-0 more. What the cold takes, the still keep: your Endure allies get +1|+1 Everywhere.",
+      "text": "Round End: Every enemy without Endure gets -1|-0 more. What the cold takes, the still keep: your Endure allies get +1|+1. Round Start: Only the still remain: your Voidborn get +1|+1 and heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -1102,8 +1155,25 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_keyword": "astra_rev:endure",
-              "everywhere": true
+              "with_keyword": "astra_rev:endure"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "voidborn"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
             }
           ]
         }
@@ -1115,7 +1185,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_morvath",
-      "text": "Morvath carries Still Heart (+2|+3, Tough). Your Voidborn allies have Endure.",
+      "text": "Morvath carries Still Heart (+2|+3, Tough). Your Voidborn allies have Endure. When a Voidborn attacks, the cold goes ahead: it gets +1|+1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1126,6 +1196,24 @@
               "keyword": "astra_rev:endure",
               "duration": "permanent",
               "with_subtype": "voidborn"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "voidborn"
             }
           ]
         }

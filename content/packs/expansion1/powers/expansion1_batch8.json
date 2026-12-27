@@ -43,7 +43,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_kesh",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Warband Drummer, or grant your Warband Drummer on the board +2|+2.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Warband Drummer, or grant your Warband Drummer on the board +2|+2. Round Start: A chanter picks up the beat: summon a Pit Drummer.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -62,6 +62,15 @@
               "card": "expansion1:warband_drummer",
               "improve_power": 2,
               "improve_health": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:pit_drummer"
             }
           ]
         }
@@ -107,7 +116,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_kesh",
-      "text": "Drumroll: Your next 3 cards are On the Beat. Every 6th Beat, deal 2 to all enemies.",
+      "text": "Drumroll: Your next 3 cards are On the Beat. Every 6th Beat, deal 2 to all enemies. Round Start: Stamp, stamp, clap: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "drumroll",
@@ -149,6 +158,18 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -158,7 +179,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_kesh",
-      "text": "Kesh carries Pit Drumstick (+2|+2, Quick Attack). Drumroll: Grant your allies +3|+0 this round.",
+      "text": "Kesh carries Pit Drumstick (+2|+2, Quick Attack). Drumroll: Grant your allies +3|+0 this round. When a Gladiator attacks, on the one: it gets +1|+1 and deal 1 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "drumroll",
@@ -169,6 +190,29 @@
               "power": 3,
               "health": 0,
               "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "gladiator"
             }
           ]
         }

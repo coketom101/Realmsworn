@@ -42,7 +42,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wenna",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Quiet Theft, or your Quiet Theft in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Quiet Theft, or your Quiet Theft in hand costs 2 less. Round Start: Soft shoes on the snow: summon a Hush Sentry.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -60,6 +60,15 @@
               "op": "create",
               "card": "expansion1:quiet_theft",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:hush_sentry"
             }
           ]
         }
@@ -104,7 +113,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wenna",
-      "text": "Round End: The Din rises by 1 for each enemy unit. Past 14, the walls shake: deal 1 to all enemies.",
+      "text": "Round End: The Din rises by 1 for each enemy unit. Past 14, the walls shake: deal 1 to all enemies. Round Start: Not a sound: your allies with Hushed get +1|+2.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -154,6 +163,19 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent",
+              "with_keyword": "hushed"
+            }
+          ]
         }
       ]
     },
@@ -163,7 +185,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wenna",
-      "text": "Wenna carries Wyrmscale Cloak (+2|+2, Regeneration). When you summon a Hushed ally, grant it +2|+2.",
+      "text": "Wenna carries Wyrmscale Cloak (+2|+2, Regeneration). When you summon a Hushed ally, grant it +2|+2. When an ally with Hushed attacks, nobody hears it coming: it gets +2|+1 and deal 1 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -174,6 +196,29 @@
               "power": 2,
               "health": 2,
               "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "hushed"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
             }
           ],
           "conditions": [
@@ -262,7 +307,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_corisande",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Pike Sergeant, or grant your Pike Sergeant on the board +2|+2.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Pike Sergeant, or grant your Pike Sergeant on the board +2|+2. Round Start: A decoy lights a second fire: summon a Decoy Captain.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -281,6 +326,15 @@
               "card": "expansion1:pike_sergeant",
               "improve_power": 2,
               "improve_health": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:decoy_captain"
             }
           ]
         }
@@ -341,7 +395,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_corisande",
-      "text": "Your \"when a Gambit comes true\" effects go off twice. Round Start: You saw it coming: your weakest ally gets Barrier.",
+      "text": "Your \"when a Gambit comes true\" effects go off twice. Round Start: You saw it coming: your weakest ally gets Barrier. Round Start: The plan has a page for this: your allies get +1|+1 and deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -363,6 +417,23 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -372,7 +443,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_corisande",
-      "text": "Corisande carries Reader's Monocle (+2|+2, Challenger). When one of your Gambits comes true, grant your allies +2|+0 this round.",
+      "text": "Corisande carries Reader's Monocle (+2|+2, Challenger). When one of your Gambits comes true, grant your allies +2|+0 this round. When an ally attacks, exactly as drawn on the map: it gets +2|+1.",
       "abilities": [
         {
           "trigger": "gambit_pays",
@@ -383,6 +454,18 @@
               "power": 2,
               "health": 0,
               "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }

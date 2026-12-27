@@ -58,7 +58,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_unburdened",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Shed the Weight, or your Shed the Weight in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Shed the Weight, or your Shed the Weight in hand costs 2 less. Round Start: A sage lets go of the rail: summon a Drifting Sage.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -76,6 +76,15 @@
               "op": "create",
               "card": "astra_rev:shed_the_weight",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_rev:drifting_sage"
             }
           ]
         }
@@ -181,7 +190,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_unburdened",
-      "text": "Round Start: The cards in your hand cost 1 less. Every 10th Unburden you float: your allies get +2|+2 and Elusive this round.",
+      "text": "Round Start: The cards in your hand cost 1 less. Every 10th Unburden you float: your allies get +2|+2 and Elusive this round. Round Start: Lighter still: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -221,6 +230,18 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -230,7 +251,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_unburdened",
-      "text": "Unburdened carries The Discarded Crown (+2|+2, SpellShield). When you summon a Herald, the costliest card in your hand costs 1 less. When a Herald attacks, nothing holds it back: +2|+0 and Overwhelm.",
+      "text": "Unburdened carries The Discarded Crown (+2|+2, SpellShield). When you summon a Herald, the costliest card in your hand costs 1 less. When a Herald attacks, nothing holds it back: +2|+0 and Overwhelm. When a Herald attacks, its shadow lands first: deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -269,6 +290,30 @@
             {
               "type": "event_card_subtype",
               "subtype": "herald"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "herald"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -352,7 +397,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_null",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Fade, or your Fade in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Fade, or your Fade in hand costs 2 less. Round Start: Something that never was steps in: summon a Voidspawn.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -372,6 +417,15 @@
               "improve_cost": -2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_rev:voidspawn"
+            }
+          ]
         }
       ]
     },
@@ -381,7 +435,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_null",
-      "text": "Round End: Unmake the weakest enemy follower if it has 2 or less Power, or 1 per 3 Void Shards you have.",
+      "text": "Round End: Unmake the weakest enemy follower if it has 2 or less Power, or 1 per 3 Void Shards you have. Round Start: The quiet spreads: your Voidborn get +1|+2.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -432,6 +486,19 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent",
+              "with_subtype": "voidborn"
+            }
+          ]
         }
       ]
     },
@@ -468,7 +535,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_null",
-      "text": "Null carries Null's Black Mirror (+2|+3, SpellShield). When you summon a Voidborn, grant it +1|+1 for each 3 Void Shards.",
+      "text": "Null carries Null's Black Mirror (+2|+3, SpellShield). When you summon a Voidborn, grant it +1|+1 for each 3 Void Shards. When a Voidborn attacks, a piece of the world goes missing: deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -499,6 +566,30 @@
             {
               "type": "event_card_subtype",
               "subtype": "voidborn"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "voidborn"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -676,7 +767,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_orvanne",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Remember Me, or your Remember Me in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Remember Me, or your Remember Me in hand costs 2 less. Round Start: The vanguard is heard again: summon an Echo Warden.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -694,6 +785,15 @@
               "op": "create",
               "card": "astra_rev:remember_me",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_rev:echo_warden"
             }
           ]
         }
@@ -831,13 +931,36 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_orvanne",
-      "text": "Orvanne carries Orvanne's Silver Ring (+2|+2, Tough). When a Herald ally Recurs, Rally.",
+      "text": "Orvanne carries Orvanne's Silver Ring (+2|+2, Tough). When a Herald ally Recurs, Rally. When a Herald attacks, every footstep twice: it gets +1|+1 and deal 1 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "ally_recurs",
           "effects": [
             {
               "op": "rally"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "herald"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
             }
           ],
           "conditions": [
@@ -855,7 +978,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_orvanne",
-      "text": "When an ally Recurs, grant all allies +2|+0 and deal 2 to the enemy Nexus.",
+      "text": "When an ally Recurs, grant all allies +2|+0 and deal 2 to the enemy Nexus. Round Start: Names on the wind: your Heralds get +1|+1 Everywhere.",
       "abilities": [
         {
           "trigger": "ally_recurs",
@@ -871,6 +994,20 @@
               "op": "damage",
               "target": "enemy_nexus",
               "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "herald",
+              "everywhere": true
             }
           ]
         }
@@ -926,7 +1063,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_kethra",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Even Footing, or your Even Footing in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Even Footing, or your Even Footing in hand costs 2 less. Round Start: A weight is set down: summon a Counterweight.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -946,6 +1083,15 @@
               "improve_cost": -2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_rev:counterweight"
+            }
+          ]
         }
       ]
     },
@@ -955,7 +1101,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_kethra",
-      "text": "Round End: If you have fewer units than the enemy, draw 1. If you have as many or more, the pans tip back: heal your Nexus 3.",
+      "text": "Round End: If you have fewer units than the enemy, draw 1. If you have as many or more, the pans tip back: heal your Nexus 3. Round Start: Level: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -997,6 +1143,18 @@
               "right": {
                 "count": "enemies"
               }
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }
@@ -1081,7 +1239,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_kethra",
-      "text": "Kethra carries Kethra's Blindfold (+2|+3, Tough). When you summon a Herald, grant it +2|+2 if you have fewer units than the enemy.",
+      "text": "Kethra carries Kethra's Blindfold (+2|+3, Tough). When you summon a Herald, grant it +2|+2 if you have fewer units than the enemy. When a Herald attacks, the verdict falls: deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1108,6 +1266,30 @@
               "right": {
                 "count": "enemies"
               }
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "herald"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

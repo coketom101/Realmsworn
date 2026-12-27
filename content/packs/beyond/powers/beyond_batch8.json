@@ -269,7 +269,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_daigo",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Rolling Thunder, or your Rolling Thunder in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Rolling Thunder, or your Rolling Thunder in hand costs 2 less. Round Start: A dancer finds the rhythm: summon a Drum Student.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -287,6 +287,15 @@
               "op": "create",
               "card": "beyond:rolling_thunder",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:drum_student"
             }
           ]
         }
@@ -345,7 +354,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_daigo",
-      "text": "Each time you Beat, add 1 more Drumbeat. Every 12 Drumbeats spent, the drums shake the field: Stun all enemies.",
+      "text": "Each time you Beat, add 1 more Drumbeat. Every 12 Drumbeats spent, the drums shake the field: Stun all enemies. Round Start: The village claps along: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -377,6 +386,18 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -386,7 +407,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_daigo",
-      "text": "Daigo carries War Drum Sash (+2|+2, Overwhelm). When an ally attacks, Beat 1 on it for next time.",
+      "text": "Daigo carries War Drum Sash (+2|+2, Overwhelm). When an ally attacks, Beat 1 on it for next time. When a Samurai attacks, don: it gets +1|+1.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -396,6 +417,24 @@
               "target": "event_unit",
               "keyword": "beyond:drumbeat",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "samurai"
             }
           ]
         }

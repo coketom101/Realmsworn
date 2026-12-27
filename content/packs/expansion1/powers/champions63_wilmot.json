@@ -52,7 +52,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wilmot",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Long Fuse, or your Long Fuse in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Long Fuse, or your Long Fuse in hand costs 2 less. Round Start: Somebody brings the tea: summon a Tea Boy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -70,6 +70,15 @@
               "op": "create",
               "card": "expansion1:light_the_fuse",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:tea_boy"
             }
           ]
         }
@@ -108,7 +117,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wilmot",
-      "text": "Game Start: Bide a Slumbering Golem for 3 rounds. With 6 Bide cards gone off, waiting is a weapon: your allies get +2|+2 each Round Start.",
+      "text": "Game Start: Bide a Slumbering Golem for 3 rounds. With 6 Bide cards gone off, waiting is a weapon: your allies get +2|+2 each Round Start. Round Start: Good things come: your allies get +1|+1 and heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -138,6 +147,23 @@
               "value": 6
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
         }
       ]
     },
@@ -147,7 +173,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wilmot",
-      "text": "Wilmot carries Smouldering Teacup (+3|+3, Tough). When you cast a spell: Grant your weakest ally +2|+2.",
+      "text": "Wilmot carries Smouldering Teacup (+3|+3, Tough). When you cast a spell: Grant your weakest ally +2|+2. When an ally attacks, worth the wait: it gets +2|+1.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -157,6 +183,18 @@
               "target": "weakest_ally",
               "power": 2,
               "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 1,
               "duration": "permanent"
             }
           ]

@@ -50,7 +50,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_odran",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Elk Ward, or your Elk Ward in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Elk Ward, or your Elk Ward in hand costs 2 less. Round Start: Tracks lead to your fire: summon a Grey Runner.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -68,6 +68,15 @@
               "op": "create",
               "card": "expansion1:elk_ward",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:grey_runner"
             }
           ]
         }
@@ -113,7 +122,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_odran",
-      "text": "Round Start: If Odran isn't on the board, Call a Spirit. Every 4th Spirit Call, a beast stays: summon an Ancestor Elk.",
+      "text": "Round Start: If Odran isn't on the board, Call a Spirit. Every 4th Spirit Call, a beast stays: summon an Ancestor Elk. Round Start: Old bones, older drum: deal 3 to the weakest enemy and heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -182,6 +191,21 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 3
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -191,7 +215,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_odran",
-      "text": "Odran carries Pelt of Four Spirits (+2|+3, Regeneration). When you Call a Spirit: Odran gets its buff again, and all other allies get it too, Everywhere (stats and keyword).",
+      "text": "Odran carries Pelt of Four Spirits (+2|+3, Regeneration). When you Call a Spirit: Odran gets its buff again, and all other allies get it too, Everywhere (stats and keyword). When a Beast attacks, the pack howls: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -328,6 +352,24 @@
               "card": "expansion1:call_owl"
             }
           ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "beast"
+            }
+          ]
         }
       ]
     },
@@ -337,7 +379,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_odran",
-      "text": "Round Start: Odran takes every Spirit this round. Your Beasts run with him: +2|+2.",
+      "text": "Round Start: Odran takes every Spirit this round. Your Beasts run with him: +2|+2. Round Start: A carver tends the totems: summon a Totem Carver.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -382,6 +424,15 @@
               "health": 2,
               "duration": "permanent",
               "with_subtype": "beast"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:totem_carver"
             }
           ]
         }

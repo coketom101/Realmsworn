@@ -332,7 +332,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kyo",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Mind over Matter, or your Mind over Matter in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Mind over Matter, or your Mind over Matter in hand costs 2 less. Round Start: The club meets again: summon a Mind Reader.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -352,6 +352,15 @@
               "improve_cost": -2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:mind_reader"
+            }
+          ]
         }
       ]
     },
@@ -361,7 +370,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kyo",
-      "text": "Round Start: Stun every enemy with 1 Power or less. With 8 Psi used, stun those with 3 Power or less.",
+      "text": "Round Start: Stun every enemy with 1 Power or less. With 8 Psi used, stun those with 3 Power or less. When an enemy attacks, you were in its head already: it gets -3|-0 this round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -410,6 +419,18 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": -3,
+              "health": 0,
+              "duration": "round"
             }
           ]
         }
@@ -472,7 +493,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kyo",
-      "text": "Kyo carries Focus Headband (+2|+2, Elusive). When you summon a Student ally, the strongest enemy gets -1|-0 this round.",
+      "text": "Kyo carries Focus Headband (+2|+2, Elusive). When you summon a Student ally, the strongest enemy gets -1|-0 this round. Round Start: Heads together: your Students get +2|+1 Everywhere.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -489,6 +510,20 @@
             {
               "type": "event_card_subtype",
               "subtype": "student"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "student",
+              "everywhere": true
             }
           ]
         }
@@ -576,7 +611,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_reiko",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Council Secretary, or your Council Secretary in hand gets +2|+2.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Council Secretary, or your Council Secretary in hand gets +2|+2. Round Start: A clerk brings the minutes: summon a Council Clerk.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -595,6 +630,15 @@
               "card": "beyond:council_secretary",
               "improve_power": 2,
               "improve_health": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:council_clerk"
             }
           ]
         }
@@ -635,7 +679,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_reiko",
-      "text": "Every ally you summon joins the Council. Every 6th vote, table a motion.",
+      "text": "Every ally you summon joins the Council. Every 6th vote, table a motion. Round Start: All in favour: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -694,6 +738,18 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -703,7 +759,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_reiko",
-      "text": "Reiko carries President's Gavel (+2|+2, SpellShield). Round Start: Your Council allies get +2|+0 this round.",
+      "text": "Reiko carries President's Gavel (+2|+2, SpellShield). Round Start: Your Council allies get +2|+0 this round. When a Student attacks, the motion carries: deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -715,6 +771,30 @@
               "health": 0,
               "duration": "round",
               "with_keyword": "beyond:council"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "student"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

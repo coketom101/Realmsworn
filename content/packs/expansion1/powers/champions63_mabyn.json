@@ -43,7 +43,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_mabyn",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Turn the Page, or your Turn the Page in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Turn the Page, or your Turn the Page in hand costs 2 less. Round Start: A scholar opens the shutters: summon a Lantern Scholar.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -61,6 +61,15 @@
               "op": "create",
               "card": "expansion1:turn_the_page",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:lantern_scholar"
             }
           ]
         }
@@ -149,7 +158,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_mabyn",
-      "text": "Round Start: Ripen. With 2 or more landmarks, the harvest is shared: grant your allies +1|+1.",
+      "text": "Round Start: Ripen. With 2 or more landmarks, the harvest is shared: grant your allies +1|+1. When an allied countdown ends, the ink jumps off the page: your allies get +1|+1 and deal 3 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -181,6 +190,23 @@
               "right": 2
             }
           ]
+        },
+        {
+          "trigger": "ally_countdown_completes",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 3
+            }
+          ]
         }
       ]
     },
@@ -190,7 +216,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_mabyn",
-      "text": "Mabyn carries Starlit Quill (+2|+3, Barrier). When a Chronicle of yours ends: Grant your strongest ally +3|+3.",
+      "text": "Mabyn carries Starlit Quill (+2|+3, Barrier). When a Chronicle of yours ends: Grant your strongest ally +3|+3. When a Mage attacks, it is written so: it gets +2|+1.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",
@@ -207,6 +233,24 @@
             {
               "type": "event_card_subtype",
               "subtype": "chronicle"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "mage"
             }
           ]
         }

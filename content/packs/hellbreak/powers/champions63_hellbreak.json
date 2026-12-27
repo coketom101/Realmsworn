@@ -44,7 +44,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_sol",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Pick of the Pile, or your Pick of the Pile in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Pick of the Pile, or your Pick of the Pile in hand costs 2 less. Round Start: Another hunter wants in on the job: summon a Hunter for Hire.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -64,6 +64,15 @@
               "improve_cost": -2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "hellbreak:hunter_for_hire"
+            }
+          ]
         }
       ]
     },
@@ -73,7 +82,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_sol",
-      "text": "Round Start: With 3 or more Flair, your equipped allies get +3|+2 this round.",
+      "text": "Round Start: With 3 or more Flair, your equipped allies get +3|+2 this round. Round Start: Style is armour: your allies get +1|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -91,6 +100,18 @@
               "type": "counter_at_least",
               "counter": "flair",
               "value": 3
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent"
             }
           ]
         }
@@ -181,7 +202,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_sol",
-      "text": "Sol carries Lopsided Grin (+3|+1, Fury, Impact). When you equip an ally with an Arm, grant it +2|+2.",
+      "text": "Sol carries Lopsided Grin (+3|+1, Fury, Impact). When you equip an ally with an Arm, grant it +2|+2. When a Hunter attacks, the crowd gets its money's worth: it gets +2|+1 and deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -198,6 +219,29 @@
             {
               "type": "event_card_subtype",
               "subtype": "arm"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "hunter"
             }
           ]
         }
@@ -506,7 +550,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_teo",
-      "text": "Game Start: Gain 1 mana gem and 2 Flair. Every 3rd equip, a spare: refill 1 mana.",
+      "text": "Game Start: Gain 1 mana gem and 2 Flair. Every 3rd equip, a spare: refill 1 mana. Round Start: The garage is open late: summon a Scrap Brawler.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -551,6 +595,15 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "hellbreak:scrap_brawler"
+            }
+          ]
         }
       ]
     },
@@ -592,7 +645,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_teo",
-      "text": "Round Start: Create a Fleeting Hot Swap in hand. Every 4th equip, overcharge the rack.",
+      "text": "Round Start: Create a Fleeting Hot Swap in hand. Every 4th equip, overcharge the rack. Round Start: Every tool in its place: your allies get +1|+1 and deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -662,6 +715,23 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -671,7 +741,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_teo",
-      "text": "Teo carries Cyan Seam (+3|+1, Double Attack). When you equip a Rig, its wielder gains Hotblood.",
+      "text": "Teo carries Cyan Seam (+3|+1, Double Attack). When you equip a Rig, its wielder gains Hotblood. When a Hunter attacks, exhaust fumes: it gets +2|+1.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -687,6 +757,24 @@
             {
               "type": "event_card_subtype",
               "subtype": "rig"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "hunter"
             }
           ]
         }
@@ -922,7 +1010,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_bridget",
-      "text": "Your units with a gun have Sharpshot. Dug in, they see first: equipped allies get +1|+1. When an enemy attacks, it walks into your sights: deal 2 to it.",
+      "text": "Your units with a gun have Sharpshot. Dug in, they see first: equipped allies get +1|+1. When an enemy attacks, it walks into your sights: deal 2 to it. When a Hunter attacks, covering fire: deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -962,6 +1050,30 @@
               "amount": 2
             }
           ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "hunter"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -971,7 +1083,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_bridget",
-      "text": "Bridget carries Tally Marks (+3|+2, Scout, Impact). Round Start: Deal 2 to the weakest enemy for each gun you have equipped, up to 3.",
+      "text": "Bridget carries Tally Marks (+3|+2, Scout, Impact). Round Start: Deal 2 to the weakest enemy for each gun you have equipped, up to 3. Round Start: Another marksman takes the roof: summon a Shell Caster. Round Start: Hold your breath: your Hunters get +1|+1 Everywhere.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1003,6 +1115,29 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "hellbreak:shell_caster"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "hunter",
+              "everywhere": true
             }
           ]
         }
@@ -1115,7 +1250,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_rhea",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Chain Javelin, or your Chain Javelin in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Chain Javelin, or your Chain Javelin in hand costs 2 less. Round Start: Thunder brings friends: summon a Dock Bruiser.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1133,6 +1268,15 @@
               "op": "create",
               "card": "hellbreak:chain_javelin",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "hellbreak:dock_bruiser"
             }
           ]
         }
@@ -1277,7 +1421,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_rhea",
-      "text": "Rhea carries Mirrored Shades (+2|+2, Elusive, Quick Attack). When an ally throws, Pin the weakest enemy.",
+      "text": "Rhea carries Mirrored Shades (+2|+2, Elusive, Quick Attack). When an ally throws, Pin the weakest enemy. Round Start: Static in the air: your Hunters get +1|+1.",
       "abilities": [
         {
           "trigger": "ally_throws",
@@ -1299,6 +1443,19 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "hunter"
+            }
+          ]
         }
       ]
     },
@@ -1308,7 +1465,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_rhea",
-      "text": "Round Start: Each of your equipped allies throws its equipment at a random enemy, and it comes back. The returning blade cuts deep: your equipped allies get +1|+1.",
+      "text": "Round Start: Each of your equipped allies throws its equipment at a random enemy, and it comes back. The returning blade cuts deep: your equipped allies get +1|+1. When a Hunter attacks, lightning follows: deal 2 to the weakest enemy and it gets +1|+0.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1340,6 +1497,29 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "hunter"
             }
           ]
         }

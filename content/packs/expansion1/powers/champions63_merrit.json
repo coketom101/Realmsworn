@@ -43,7 +43,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_merrit",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Nesting Hare, or your Nesting Hare in hand gets +2|+2.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Nesting Hare, or your Nesting Hare in hand gets +2|+2. Round Start: A caller whistles from the path: summon a Kin Caller.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -62,6 +62,15 @@
               "card": "expansion1:nesting_hare",
               "improve_power": 2,
               "improve_health": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:kin_caller"
             }
           ]
         }
@@ -100,7 +109,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_merrit",
-      "text": "Round Start: Grant your Kindred Everywhere +2|+2.",
+      "text": "Round Start: Grant your Kindred Everywhere +2|+2. Round Start: Acorns for all: your allies get +1|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -115,6 +124,18 @@
               "everywhere": true
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -124,7 +145,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_merrit",
-      "text": "Merrit carries Twinwood Crook (+3|+3, Regeneration). When Kindred wake: Grant your other allies +2|+0.",
+      "text": "Merrit carries Twinwood Crook (+3|+3, Regeneration). When Kindred wake: Grant your other allies +2|+0. When an ally attacks, every bird screams at once: deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "ally_coalesces",
@@ -135,6 +156,26 @@
               "power": 2,
               "health": 0,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

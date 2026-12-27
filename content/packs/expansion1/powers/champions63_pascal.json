@@ -53,7 +53,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_pascal",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Shout for More, or your Shout for More in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Shout for More, or your Shout for More in hand costs 2 less. Round Start: A fiddler joins in: summon a Harbour Fiddler.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -73,6 +73,15 @@
               "improve_cost": -2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:harbour_fiddler"
+            }
+          ]
         }
       ]
     },
@@ -82,7 +91,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_pascal",
-      "text": "Round End: Reprise your last spell. If it was your 3rd or later this round, they stand: heal your Nexus 4.",
+      "text": "Round End: Reprise your last spell. If it was your 3rd or later this round, they stand: heal your Nexus 4. Round Start: Everybody knows this one: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -110,6 +119,18 @@
               },
               "op": ">=",
               "right": 3
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }
@@ -195,7 +216,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_pascal",
-      "text": "Pascal carries Salt-Worn Lute (+2|+3, SpellShield). When you cast a spell: Grant your champions +2|+2.",
+      "text": "Pascal carries Salt-Worn Lute (+2|+3, SpellShield). When you cast a spell: Grant your champions +2|+2. When a Pirate attacks, in time with the chorus: it gets +1|+1 and deal 1 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -206,6 +227,29 @@
               "power": 2,
               "health": 2,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "pirate"
             }
           ]
         }

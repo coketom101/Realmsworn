@@ -546,7 +546,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_abaket",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Nine Lives, or your Nine Lives in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Nine Lives, or your Nine Lives in hand costs 2 less. Round Start: Something purrs behind the altar: summon a Tomb Kitten.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -564,6 +564,15 @@
               "op": "create",
               "card": "beyond:nine_lives",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:tomb_kitten"
             }
           ]
         }
@@ -605,7 +614,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_abaket",
-      "text": "When an ally with Pounce attacks, deal 2 more to the weakest enemy.",
+      "text": "When an ally with Pounce attacks, deal 2 more to the weakest enemy. Round Start: Cream in golden bowls: your allies get +1|+1 and heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -622,6 +631,23 @@
               "keyword": "beyond:pounce"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
         }
       ]
     },
@@ -631,7 +657,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_abaket",
-      "text": "Abaket carries Golden Collar (+2|+2, Elusive). Your Beast allies have Pounce.",
+      "text": "Abaket carries Golden Collar (+2|+2, Elusive). Your Beast allies have Pounce. When a Beast attacks, all claws out: it gets +1|+1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -642,6 +668,24 @@
               "keyword": "beyond:pounce",
               "duration": "permanent",
               "with_subtype": "beast"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "beast"
             }
           ]
         }

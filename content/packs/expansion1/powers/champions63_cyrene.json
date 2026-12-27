@@ -61,7 +61,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_cyrene",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Court Scribe, or your Court Scribe in hand gets +2|+2.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Court Scribe, or your Court Scribe in hand gets +2|+2. Round Start: A witness takes the stand: summon an Oathbound Witness.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -80,6 +80,15 @@
               "card": "expansion1:court_scribe",
               "improve_power": 2,
               "improve_health": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:oathbound_witness"
             }
           ]
         }
@@ -118,7 +127,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_cyrene",
-      "text": "Round Start: Silence the strongest enemy. It counts as an Unweave. Every 3rd ruling is binding: that enemy is Stunned and gets -2|-2.",
+      "text": "Round Start: Silence the strongest enemy. It counts as an Unweave. Every 3rd ruling is binding: that enemy is Stunned and gets -2|-2. Round Start: Order in the court: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -180,6 +189,18 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -189,7 +210,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_cyrene",
-      "text": "Cyrene carries Silver Quill of Judgement (+3|+3, SpellShield). When you cast a spell: Grant your other allies +0|+2.",
+      "text": "Cyrene carries Silver Quill of Judgement (+3|+3, SpellShield). When you cast a spell: Grant your other allies +0|+2. When an ally attacks, objection overruled: it gets +1|+1 and deal 1 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -200,6 +221,23 @@
               "power": 0,
               "health": 2,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
             }
           ]
         }

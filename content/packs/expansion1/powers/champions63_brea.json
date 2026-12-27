@@ -43,7 +43,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_brea",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Trapper's Apprentice, or your Trapper's Apprentice in hand gets +2|+2.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Trapper's Apprentice, or your Trapper's Apprentice in hand gets +2|+2. Round Start: A setter comes back muddy: summon a Snare-Setter.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -62,6 +62,15 @@
               "card": "expansion1:trapper_apprentice",
               "improve_power": 2,
               "improve_health": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:snare_setter"
             }
           ]
         }
@@ -100,7 +109,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_brea",
-      "text": "Round End: Set a Briar Tripwire. Every 3rd Snare to spring, the fen feeds you: draw 1 and heal your Nexus 3.",
+      "text": "Round End: Set a Briar Tripwire. Every 3rd Snare to spring, the fen feeds you: draw 1 and heal your Nexus 3. Round Start: Broth and bandages: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -145,6 +154,18 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -154,7 +175,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_brea",
-      "text": "Brea carries Thornwick Snare-Pole (+3|+3, Elusive). When a Snare springs: Grant all allies +0|+2.",
+      "text": "Brea carries Thornwick Snare-Pole (+3|+3, Elusive). When a Snare springs: Grant all allies +0|+2. When an ally attacks, briars drag behind it: deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "snare_sprung",
@@ -165,6 +186,26 @@
               "power": 0,
               "health": 2,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

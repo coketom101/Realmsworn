@@ -44,7 +44,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_emberlyn",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Big Hug, or your Big Hug in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Big Hug, or your Big Hug in hand costs 2 less. Round Start: Another stray finds the door: summon a Sleepy Dachshund.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -62,6 +62,15 @@
               "op": "create",
               "card": "forgotten:big_hug",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "forgotten:sleepy_dachshund"
             }
           ]
         }
@@ -125,7 +134,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_emberlyn",
-      "text": "When your champion survives damage, grant your dogs Barrier this round. Every 3rd scratch, they bite back: deal 3 to the strongest enemy.",
+      "text": "When your champion survives damage, grant your dogs Barrier this round. Every 3rd scratch, they bite back: deal 3 to the strongest enemy. Round Start: Belly rubs: your allies get +1|+1 and heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "ally_survives_damage",
@@ -184,6 +193,23 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
         }
       ]
     },
@@ -193,7 +219,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_emberlyn",
-      "text": "Emberlyn carries Matching Collars (+2|+3, Tough, Regeneration). When you summon a dog, grant your other allies +2|+2.",
+      "text": "Emberlyn carries Matching Collars (+2|+3, Tough, Regeneration). When you summon a dog, grant your other allies +2|+2. When a Dog attacks, good dog: it gets +2|+1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -203,6 +229,24 @@
               "target": "other_allies",
               "power": 2,
               "health": 2,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "dog"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 1,
               "duration": "permanent"
             }
           ],
@@ -318,7 +362,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_tamlin",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Character Sheet, or your Character Sheet in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Character Sheet, or your Character Sheet in hand costs 2 less. Round Start: Somebody brings snacks: summon a Convention Cosplayer.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -336,6 +380,15 @@
               "op": "create",
               "card": "forgotten:character_sheet",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "forgotten:convention_cosplayer"
             }
           ]
         }
@@ -379,7 +432,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_tamlin",
-      "text": "When the enemy casts a spell, deal 2 to the strongest enemy.",
+      "text": "When the enemy casts a spell, deal 2 to the strongest enemy. When a Kin attacks, natural twenty: it gets +2|+1.",
       "abilities": [
         {
           "trigger": "enemy_plays",
@@ -404,6 +457,24 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "kin"
+            }
+          ]
         }
       ]
     },
@@ -413,7 +484,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_tamlin",
-      "text": "Tamlin carries Lucky Twenty-Sided Die (+3|+2, Overwhelm, Regeneration). When the enemy plays a card, grant your champions +2|+0.",
+      "text": "Tamlin carries Lucky Twenty-Sided Die (+3|+2, Overwhelm, Regeneration). When the enemy plays a card, grant your champions +2|+0. Round Start: Roll for initiative: your Kin get +1|+1 Everywhere and deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "enemy_plays",
@@ -424,6 +495,25 @@
               "power": 2,
               "health": 0,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "kin",
+              "everywhere": true
+            },
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
             }
           ]
         }
@@ -889,7 +979,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_jalena",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Silk Scarf, or your Silk Scarf in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Silk Scarf, or your Silk Scarf in hand costs 2 less. Round Start: A friend was just passing: summon a Stubborn Neighbour.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -909,6 +999,15 @@
               "improve_cost": -2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "forgotten:stubborn_neighbour"
+            }
+          ]
         }
       ]
     },
@@ -918,7 +1017,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_jalena",
-      "text": "When an Insisted enemy dies, draw 1 and grant your champions +2|+2.",
+      "text": "When an Insisted enemy dies, draw 1 and grant your champions +2|+2. Round Start: Chin up, shoulders back: your allies get +1|+2.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -940,6 +1039,18 @@
               "type": "event_unit_has_stacks",
               "keyword": "forgotten:insisted",
               "value": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent"
             }
           ]
         }
@@ -1045,7 +1156,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_jalena",
-      "text": "Jalena carries Gold Signet Ring (+3|+3, SpellShield, Tough). When you equip an ally, grant it +2|+2 and your other allies +2|+0.",
+      "text": "Jalena carries Gold Signet Ring (+3|+3, SpellShield, Tough). When you equip an ally, grant it +2|+2 and your other allies +2|+0. When a Kin attacks, she would like a word: deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -1063,6 +1174,30 @@
               "power": 2,
               "health": 0,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "kin"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

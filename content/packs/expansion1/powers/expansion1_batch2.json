@@ -902,7 +902,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sola",
-      "text": "Round End: Graft your weakest follower into your strongest other ally. Every 3rd Graft flowers: heal your Nexus 3 and draw 1.",
+      "text": "Round End: Graft your weakest follower into your strongest other ally. Every 3rd Graft flowers: heal your Nexus 3 and draw 1. When you Graft, thorns lash out: deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -943,6 +943,26 @@
               "left": {
                 "counter_steps": "sola_flower",
                 "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_grafted",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
               },
               "op": ">=",
               "right": 1

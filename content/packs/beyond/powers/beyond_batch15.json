@@ -100,7 +100,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_aisling",
-      "text": "Round End: Heal your Nexus 1 for each ally that has died (up to 4). Every 4th mourner joins the choir: Stun the strongest enemy and grant all allies +1|+1.",
+      "text": "Round End: Heal your Nexus 1 for each ally that has died (up to 4). Every 4th mourner joins the choir: Stun the strongest enemy and grant all allies +1|+1. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -165,6 +165,17 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -174,7 +185,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_aisling",
-      "text": "Wail hits twice: when an ally with Wail dies, deal 2 more to all enemies. Round Start: Hold hands: your allies get +0|+2 and heal your Nexus 2.",
+      "text": "Wail hits twice: when an ally with Wail dies, deal 2 more to all enemies. Round Start: Hold hands: your allies get +0|+2 and heal your Nexus 2. When you play a card, the last note hangs in the fog: heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -206,6 +217,16 @@
               "op": "heal",
               "target": "own_nexus",
               "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }
@@ -712,7 +733,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nell",
-      "text": "When an enemy dies, your allies with Carrion get +0|+2 too. Round Start: Feathers fall like soot: your Beasts get +1|+1 Everywhere.",
+      "text": "When an enemy dies, your allies with Carrion get +0|+2 too. Round Start: Feathers fall like soot: your Beasts get +1|+1 Everywhere. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -738,6 +759,17 @@
               "duration": "permanent",
               "with_subtype": "beast",
               "everywhere": true
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -794,7 +826,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nell",
-      "text": "When an enemy dies, deal 2 to the weakest enemy and the enemy Nexus.",
+      "text": "When an enemy dies, deal 2 to the weakest enemy and the enemy Nexus. When you summon an ally, the crows bring buttons: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -808,6 +840,23 @@
               "op": "damage",
               "target": "enemy_nexus",
               "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }
@@ -869,7 +918,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_grimwald",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Stone Imp, or grant your Stone Imp on the board +2|+2.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Stone Imp, or grant your Stone Imp on the board +2|+2. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -888,6 +937,17 @@
               "card": "beyond:stone_imp",
               "improve_power": 2,
               "improve_health": 2
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -954,7 +1014,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_grimwald",
-      "text": "Every ally you summon has Vigil. Every 4th block, a gargoyle opens its eyes: summon a Stone Imp. Round Start: Stone wings unfold: summon a Cathedral Sentinel.",
+      "text": "Every ally you summon has Vigil. Every 4th block, a gargoyle opens its eyes: summon a Stone Imp. Round Start: Stone wings unfold: summon a Cathedral Sentinel. When an ally attacks, stone wings creak: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1003,6 +1063,23 @@
             {
               "op": "summon",
               "card": "beyond:cathedral_sentinel"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }

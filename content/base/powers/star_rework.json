@@ -205,7 +205,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_orla",
-      "text": "Your \"when you equip an ally\" effects go off twice. Every 5th equip is a masterwork: your strongest ally gets +4|+4 and Quick Attack.",
+      "text": "Your \"when you equip an ally\" effects go off twice. Every 5th equip is a masterwork: your strongest ally gets +4|+4 and Quick Attack. When an ally attacks, the forge breathes in: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -253,6 +253,23 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }
@@ -932,7 +949,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_corvin",
-      "text": "Game Start: Gain 1 mana gem. When an enemy dies, grant your weakest ally +2|+2. Round Start: A keeper comes with a spade: summon a Corpse-Lantern Bearer.",
+      "text": "Game Start: Gain 1 mana gem. When an enemy dies, grant your weakest ally +2|+2. Round Start: A keeper comes with a spade: summon a Corpse-Lantern Bearer. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -961,6 +978,17 @@
             {
               "op": "summon",
               "card": "base:corpse_lantern_bearer"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -1580,7 +1608,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_gorm",
-      "text": "Game Start: Gain 1 mana gem. When an ally dies, heal your Nexus 2. Round Start: A herder brings the next course: summon a Morsel Herder.",
+      "text": "Game Start: Gain 1 mana gem. When an ally dies, heal your Nexus 2. Round Start: A herder brings the next course: summon a Morsel Herder. When you summon an ally, there is always room for more: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1607,6 +1635,23 @@
             {
               "op": "summon",
               "card": "base:morsel_herder"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }
@@ -1854,7 +1899,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_sorvane",
-      "text": "Empress carries Iron Diadem (+2|+2, Overwhelm). Your Soldier allies have Overwhelm.",
+      "text": "Empress carries Iron Diadem (+2|+2, Overwhelm). Your Soldier allies have Overwhelm. When an ally attacks, the legion closes the gap: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1865,6 +1910,23 @@
               "keyword": "overwhelm",
               "duration": "permanent",
               "with_subtype": "soldier"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }
@@ -1952,7 +2014,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_specimen_v",
-      "text": "Specimen V carries Vat Heart (+2|+2, Lifesteal). Your Construct allies have Regeneration.",
+      "text": "Specimen V carries Vat Heart (+2|+2, Lifesteal). Your Construct allies have Regeneration. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1965,6 +2027,17 @@
               "with_subtype": "construct"
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -1974,7 +2047,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_grask",
-      "text": "Game Start: Gain 1 mana gem. When an ally dies, grant your champions +2|+0 this round. Round Start: Fresh blood joins the warband: summon a Scarred Veteran.",
+      "text": "Game Start: Gain 1 mana gem. When an ally dies, grant your champions +2|+0 this round. Round Start: Fresh blood joins the warband: summon a Scarred Veteran. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2003,6 +2076,17 @@
             {
               "op": "summon",
               "card": "base:scarred_veteran"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -2301,7 +2385,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_hessa",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Hearthsteel Hammer, or your Hearthsteel Hammer in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Hearthsteel Hammer, or your Hearthsteel Hammer in hand costs 2 less. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2321,6 +2405,17 @@
               "improve_cost": -2
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -2330,7 +2425,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_hessa",
-      "text": "When you Forge an ally, grant it +0|+2 and Tough.",
+      "text": "When you Forge an ally, grant it +0|+2 and Tough. When an ally attacks, the edge comes out brighter: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_forged",
@@ -2347,6 +2442,23 @@
               "target": "event_unit",
               "keyword": "tough",
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -2609,7 +2721,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_lio",
-      "text": "Lio carries Echo Charm (+2|+2, SpellShield). When you cast a spell, grant your Mage allies +2|+0 this round.",
+      "text": "Lio carries Echo Charm (+2|+2, SpellShield). When you cast a spell, grant your Mage allies +2|+0 this round. When you cast a spell, the echo is kinder than the word: your strongest ally gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -2623,6 +2735,23 @@
               "with_subtype": "mage"
             }
           ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            }
+          ]
         }
       ]
     },
@@ -2632,7 +2761,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_rhoswen",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Watchful Sentry, or grant your Watchful Sentry on the board +2|+2.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Watchful Sentry, or grant your Watchful Sentry on the board +2|+2. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2653,6 +2782,17 @@
               "improve_health": 2
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -2662,7 +2802,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_rhoswen",
-      "text": "When an ally blocks, grant it +2|+2 for good. Every 4th block, the wall marches: Rally. When an enemy attacks, the wall hits back: deal 3 to it.",
+      "text": "When an ally blocks, grant it +2|+2 for good. Every 4th block, the wall marches: Rally. When an enemy attacks, the wall hits back: deal 3 to it. When an ally attacks, the watch is not over: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_blocks",
@@ -2712,6 +2852,23 @@
               "op": "damage",
               "target": "event_unit",
               "amount": 3
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -2879,7 +3036,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_tova",
-      "text": "Tova carries Harrow Standard (+3|+1, Overwhelm). Your Soldier allies have Impact.",
+      "text": "Tova carries Harrow Standard (+3|+1, Overwhelm). Your Soldier allies have Impact. When an ally attacks, the captain is already ahead: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -2890,6 +3047,23 @@
               "keyword": "impact",
               "duration": "permanent",
               "with_subtype": "soldier"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }
@@ -3435,7 +3609,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_sefa",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Kindling Acolyte, or grant your Kindling Acolyte on the board +2|+2. Round Start: A keeper brings fresh oil: summon a Pyre Keeper.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Kindling Acolyte, or grant your Kindling Acolyte on the board +2|+2. Round Start: A keeper brings fresh oil: summon a Pyre Keeper. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -3463,6 +3637,17 @@
             {
               "op": "summon",
               "card": "base:pyre_keeper"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -3590,7 +3775,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_hollis",
-      "text": "Game Start: Gain 1 mana gem. Waymarker Stones cost 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Waymarker Stones cost 2 less. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -3605,6 +3790,17 @@
               "amount": 2,
               "card": "base:waymarker_stone",
               "deck": true
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -3689,7 +3885,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_hollis",
-      "text": "Hollis carries Cairn Ring (+2|+2, Regeneration). Round Start: Advance your landmarks 1.",
+      "text": "Hollis carries Cairn Ring (+2|+2, Regeneration). Round Start: Advance your landmarks 1. When you play a card, another stone finds its place: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -3698,6 +3894,23 @@
               "op": "advance_countdown",
               "target": "all_ally_landmarks",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }
@@ -3749,7 +3962,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_vesna",
-      "text": "Your \"when you discard a card\" effects go off twice. Every 7th discard the choir sings: deal 3 to all enemies.",
+      "text": "Your \"when you discard a card\" effects go off twice. Every 7th discard the choir sings: deal 3 to all enemies. When you play a card, the ash is warm: your strongest ally gets +1|+1 and heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -3789,6 +4002,23 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
             }
           ]
         }
@@ -3969,7 +4199,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_tibbet",
-      "text": "Game Start: Gain 1 mana gem. When you summon a Thistling, grant it +0|+2. Round Start: A piper comes down the lane: summon a Thistle Piper.",
+      "text": "Game Start: Gain 1 mana gem. When you summon a Thistling, grant it +0|+2. Round Start: A piper comes down the lane: summon a Thistle Piper. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -3999,6 +4229,17 @@
             {
               "op": "summon",
               "card": "base:thistle_piper"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -4290,7 +4531,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_hesper",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Add 2 Charge. Round Start: A keeper climbs the mast: summon a Rod Keeper.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Add 2 Charge. Round Start: A keeper climbs the mast: summon a Rod Keeper. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -4317,6 +4558,17 @@
             {
               "op": "summon",
               "card": "base:lightning_rod_keeper"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -4653,7 +4905,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_ilse",
-      "text": "Your first card each round also grants all allies +2|+2 this round.",
+      "text": "Your first card each round also grants all allies +2|+2 this round. When you play a card, the morning note rings on: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -4674,6 +4926,23 @@
               },
               "op": "==",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }
@@ -4734,7 +5003,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_kettu",
-      "text": "Game Start: Gain 1 mana gem. Round Start: With 6 or more mana gems, draw 1.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: With 6 or more mana gems, draw 1. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -4761,6 +5030,17 @@
               },
               "op": ">=",
               "right": 6
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -4852,7 +5132,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_kettu",
-      "text": "Kettu carries Old Hide (+2|+3, Regeneration). Your Giant allies have Overwhelm and +2|+2.",
+      "text": "Kettu carries Old Hide (+2|+3, Regeneration). Your Giant allies have Overwhelm and +2|+2. When you play a card, the old shell creaks: your strongest ally gets +1|+1 and heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -4876,6 +5156,23 @@
               "health": 2,
               "duration": "permanent",
               "with_subtype": "giant"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
             }
           ]
         }
@@ -5175,7 +5472,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_mordaunt",
-      "text": "Mordaunt carries Shepherd's Lantern (+2|+2, Fearsome). Round Start: Enemy cards in hand cost 1 more for every 3 Dread you have.",
+      "text": "Mordaunt carries Shepherd's Lantern (+2|+2, Fearsome). Round Start: Enemy cards in hand cost 1 more for every 3 Dread you have. When an ally attacks, the flock follows its bell: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -5198,6 +5495,23 @@
               "type": "counter_at_least",
               "counter": "dread",
               "value": 3
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }
@@ -5402,7 +5716,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_liesl",
-      "text": "Cards you create cost 1 less. Every 5th card you create, choose a thread: Silk, Steel or Gold. Round Start: Double stitched: your allies get +1|+1.",
+      "text": "Cards you create cost 1 less. Every 5th card you create, choose a thread: Silk, Steel or Gold. Round Start: Double stitched: your allies get +1|+1. When you summon an ally, a new thread is pulled through: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "card_created",
@@ -5481,6 +5795,23 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -5640,7 +5971,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_anselm",
-      "text": "Game Start: Gain 1 mana gem. Turning Tides cost 2 less. Round Start: The ferry brings one more: summon a Tide-Pilot.",
+      "text": "Game Start: Gain 1 mana gem. Turning Tides cost 2 less. Round Start: The ferry brings one more: summon a Tide-Pilot. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -5666,6 +5997,17 @@
               "card": "base:tide_pilot"
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -5675,7 +6017,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_anselm",
-      "text": "When you summon an ally, deal 2 to the strongest enemy. Round Start: Homeward wind: your allies get +1|+1 and deal 2 to the strongest enemy.",
+      "text": "When you summon an ally, deal 2 to the strongest enemy. Round Start: Homeward wind: your allies get +1|+1 and deal 2 to the strongest enemy. When you summon an ally, signed out and signed in: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -5711,6 +6053,23 @@
               "op": "damage",
               "target": "strongest_enemy",
               "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -5760,7 +6119,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_oswin",
-      "text": "Game Start: Gain 1 mana gem. When you summon an ally with Deep, grant it +2|+2. Round Start: Wet hands grip the rail: summon a Drowned Bellringer.",
+      "text": "Game Start: Gain 1 mana gem. When you summon an ally with Deep, grant it +2|+2. Round Start: Wet hands grip the rail: summon a Drowned Bellringer. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -5790,6 +6149,17 @@
             {
               "op": "summon",
               "card": "base:drowned_bellringer"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }

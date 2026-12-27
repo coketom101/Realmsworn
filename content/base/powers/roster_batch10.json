@@ -48,7 +48,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_rosalind",
-      "text": "When you play a unit, grant your other allies +1|+0. With 4 or more Harmony, +1|+1 instead.",
+      "text": "When you play a unit, grant your other allies +1|+0. With 4 or more Harmony, +1|+1 instead. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -90,6 +90,17 @@
               "value": 4
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -99,7 +110,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_rosalind",
-      "text": "Rosalind sings both parts: in every stance, spells deal 2 to the weakest enemy and units you play get +2|+2.",
+      "text": "Rosalind sings both parts: in every stance, spells deal 2 to the weakest enemy and units you play get +2|+2. When you play a card, the key changes: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -178,6 +189,23 @@
                   "card": "base:rosalind_dirge_2"
                 }
               ]
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }
@@ -294,7 +322,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_hesper",
-      "text": "Round End: With 12 or more Charge, deal 4 to all enemies and the enemy Nexus.",
+      "text": "Round End: With 12 or more Charge, deal 4 to all enemies and the enemy Nexus. When you play a card, the lamp drinks the lightning: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -315,6 +343,23 @@
               "type": "counter_at_least",
               "counter": "charge",
               "value": 12
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }

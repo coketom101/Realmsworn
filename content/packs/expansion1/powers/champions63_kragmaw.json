@@ -82,7 +82,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_kragmaw",
-      "text": "When an ally with Ruin attacks: Give it 1 more Ruin and +3|+0 this round.",
+      "text": "When an ally with Ruin attacks: Give it 1 more Ruin and +3|+0 this round. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -106,6 +106,17 @@
               "type": "event_unit_has_stacks",
               "keyword": "expansion1:ruin",
               "value": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -217,7 +228,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_kragmaw",
-      "text": "Round Start: Give all allies 1 Ruin. With 8 enemies ruined, nothing hides: they also get Overwhelm and +2|+0.",
+      "text": "Round Start: Give all allies 1 Ruin. With 8 enemies ruined, nothing hides: they also get Overwhelm and +2|+0. When an ally attacks, the ground complains: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -252,6 +263,23 @@
               "type": "counter_at_least",
               "counter": "ruined",
               "value": 8
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }

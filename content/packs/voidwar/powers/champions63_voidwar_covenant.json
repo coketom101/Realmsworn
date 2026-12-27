@@ -197,7 +197,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_ostrag",
-      "text": "Round Start: Grant your allies with Heat Tough. With 10 Heat gained, the steel sings: +2|+1. Round Start: Plates bolt on: your Iron Covenant get +1|+2.",
+      "text": "Round Start: Grant your allies with Heat Tough. With 10 Heat gained, the steel sings: +2|+1. Round Start: Plates bolt on: your Iron Covenant get +1|+2. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -241,6 +241,17 @@
               "health": 2,
               "duration": "permanent",
               "with_subtype": "covenant"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -297,7 +308,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_ostrag",
-      "text": "Round End: Your champions spend their Heat to deal that much to every enemy. The backwash feeds the line: grant all allies +1|+1.",
+      "text": "Round End: Your champions spend their Heat to deal that much to every enemy. The backwash feeds the line: grant all allies +1|+1. When an ally attacks, the reactor purrs: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -327,6 +338,23 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -412,7 +440,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_lyss",
-      "text": "When your champion strikes the enemy Nexus, summon 2 Phantom Decoys. Every 3rd clean hit, rewrite the feed.",
+      "text": "When your champion strikes the enemy Nexus, summon 2 Phantom Decoys. Every 3rd clean hit, rewrite the feed. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_strikes_nexus",
@@ -482,6 +510,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -594,7 +633,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_lyss",
-      "text": "Round Start: Summon 2 Phantom Decoys and grant your Holograms +3|+0 this round.",
+      "text": "Round Start: Summon 2 Phantom Decoys and grant your Holograms +3|+0 this round. When you play a card, the violet light goes out: your strongest ally gets +1|+1 and heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -611,6 +650,23 @@
               "health": 0,
               "duration": "round",
               "with_subtype": "hologram"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
             }
           ]
         }
@@ -713,7 +769,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_draxon",
-      "text": "Round End: Summon a Scrap Drone. Every 3rd shift, a quota: your Automatons get +2|+1.",
+      "text": "Round End: Summon a Scrap Drone. Every 3rd shift, a quota: your Automatons get +2|+1. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -757,6 +813,17 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -766,7 +833,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_draxon",
-      "text": "When you Graft, grant the receiver Tough. Every 4th Graft, choose the module.",
+      "text": "When you Graft, grant the receiver Tough. Every 4th Graft, choose the module. When you summon an ally, the hatch opens again: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "ally_grafted",
@@ -838,6 +905,23 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }
@@ -997,7 +1081,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_kaela",
-      "text": "When you cast a spell, give your champions 1 Airspeed. Your 3rd spell each round breaks the barrier: Rally.",
+      "text": "When you cast a spell, give your champions 1 Airspeed. Your 3rd spell each round breaks the barrier: Rally. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -1025,6 +1109,17 @@
               },
               "op": "==",
               "right": 3
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -1180,7 +1275,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_kaela",
-      "text": "Round Start: Give your champions Everywhere 3 Airspeed and Double Attack this round. The wake lifts the wing: your other allies get Quick Attack this round.",
+      "text": "Round Start: Give your champions Everywhere 3 Airspeed and Double Attack this round. The wake lifts the wing: your other allies get Quick Attack this round. When an ally attacks, she was told not to: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1210,6 +1305,23 @@
               "duration": "round"
             }
           ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
+            }
+          ]
         }
       ]
     },
@@ -1219,7 +1331,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_orion",
-      "text": "Game Start: Add 4 Weighted toward my level-up. When you summon an ally, give the weakest enemy 1 Weighted.",
+      "text": "Game Start: Add 4 Weighted toward my level-up. When you summon an ally, give the weakest enemy 1 Weighted. When an ally attacks, gravity takes your side: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1252,6 +1364,23 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
+            }
+          ]
         }
       ]
     },
@@ -1261,7 +1390,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_orion",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Grav Anchor, or your Grav Anchor in hand costs 2 less. Round Start: A tether goes taut: summon a Tether Drone.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Grav Anchor, or your Grav Anchor in hand costs 2 less. Round Start: A tether goes taut: summon a Tether Drone. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1288,6 +1417,17 @@
             {
               "op": "summon",
               "card": "voidwar:tether_drone"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }

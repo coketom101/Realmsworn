@@ -142,7 +142,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_pascal",
-      "text": "Your Reprised spells cost 1 less. Every 6th spell, take a request.",
+      "text": "Your Reprised spells cost 1 less. Every 6th spell, take a request. When you play a card, the crowd shouts for more: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -207,6 +207,23 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
+            }
+          ]
         }
       ]
     },
@@ -261,7 +278,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_pascal",
-      "text": "Round Start: Reprise your last 3 spells, costing 2 less. With 9 Reprises, the roof goes: deal 3 to all enemies each Round Start.",
+      "text": "Round Start: Reprise your last 3 spells, costing 2 less. With 9 Reprises, the roof goes: deal 3 to all enemies each Round Start. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -296,6 +313,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }

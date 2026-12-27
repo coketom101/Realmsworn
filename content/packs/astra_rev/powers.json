@@ -78,7 +78,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_rev_eternus",
-      "text": "When you cast a spell, Awakening 2. Every 4th spell is a sign: choose which one.",
+      "text": "When you cast a spell, Awakening 2. Every 4th spell is a sign: choose which one. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -149,6 +149,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -274,7 +285,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_rev_eternus",
-      "text": "Round Start: Awakening equal to the round number. With 8 spells cast, the sky splits: also deal 2 to all enemies.",
+      "text": "Round Start: Awakening equal to the round number. With 8 spells cast, the sky splits: also deal 2 to all enemies. When you play a card, the end is put off: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -304,6 +315,23 @@
               "type": "counter_at_least",
               "counter": "spells_cast",
               "value": 8
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }

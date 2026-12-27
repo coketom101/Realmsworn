@@ -99,7 +99,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_moxie",
-      "text": "When a Balloon pops, deal 2 to the strongest enemy. Round End: With 12 or fewer cards in your deck, the circus hires in every town: shuffle 12 of Ribbon Juggler into it.",
+      "text": "When a Balloon pops, deal 2 to the strongest enemy. Round End: With 12 or fewer cards in your deck, the circus hires in every town: shuffle 12 of Ribbon Juggler into it. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "balloon_pops",
@@ -139,6 +139,17 @@
               },
               "op": "<=",
               "right": 12
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -320,7 +331,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_moxie",
-      "text": "Round Start: Summon a Balloon of every ally. The crowd below cheers: your allies get +1|+1. When an ally strikes the enemy Nexus, the crowd roars: your allies get +1|+1.",
+      "text": "Round Start: Summon a Balloon of every ally. The crowd below cheers: your allies get +1|+1. When an ally strikes the enemy Nexus, the crowd roars: your allies get +1|+1. When you summon an ally, a knot is tied in the string: heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -352,6 +363,16 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }
@@ -1010,7 +1031,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_otto",
-      "text": "When an ally with Strongman blocks, it braces: +0|+3 for good, before its Power rises to match.",
+      "text": "When an ally with Strongman blocks, it braces: +0|+3 for good, before its Power rises to match. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_blocks",
@@ -1027,6 +1048,17 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "beyond:strongman"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -1145,7 +1177,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_otto",
-      "text": "When an ally with Strongman attacks, grant it Overwhelm and +0|+3 this round.",
+      "text": "When an ally with Strongman attacks, grant it Overwhelm and +0|+3 this round. When an ally attacks, the crowd gasps: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -1168,6 +1200,23 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "beyond:strongman"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }
@@ -1242,7 +1291,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vesper",
-      "text": "When you play a Thrown Knife, grant your weakest ally +2|+2.",
+      "text": "When you play a Thrown Knife, grant your weakest ally +2|+2. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -1259,6 +1308,17 @@
             {
               "type": "event_card_is",
               "card": "beyond:thrown_knife"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -1382,7 +1442,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vesper",
-      "text": "Your allies have Knives. When you cast a spell, deal 2 to a random enemy.",
+      "text": "Your allies have Knives. When you cast a spell, deal 2 to a random enemy. When an ally attacks, the wheel keeps turning: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1423,6 +1483,23 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -1535,7 +1612,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_mirthmaker",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Wind Down, or your Wind Down in hand costs 2 less. Round Start: A box on the shelf opens: summon a Toy Soldier Captain.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Wind Down, or your Wind Down in hand costs 2 less. Round Start: A box on the shelf opens: summon a Toy Soldier Captain. When you summon an ally, the key goes round again: heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1564,6 +1641,16 @@
               "card": "beyond:toy_soldier_captain"
             }
           ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
+            }
+          ]
         }
       ]
     },
@@ -1573,7 +1660,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_mirthmaker",
-      "text": "Round End: Grant your Toy allies Everywhere +1|+1, and +1|+1 more for each Wind-up Toy on the enemy's side. Every 3rd turn of the key, the whole shop dances: Stun all enemies.",
+      "text": "Round End: Grant your Toy allies Everywhere +1|+1, and +1|+1 more for each Wind-up Toy on the enemy's side. Every 3rd turn of the key, the whole shop dances: Stun all enemies. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -1632,6 +1719,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -2233,7 +2331,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_barnaby",
-      "text": "When an allied countdown ends, grant your Beast allies +3|+0 this round. When a Beast attacks, the front row runs: it gets +2|+1.",
+      "text": "When an allied countdown ends, grant your Beast allies +3|+0 this round. When a Beast attacks, the front row runs: it gets +2|+1. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",
@@ -2265,6 +2363,17 @@
               "subtype": "beast"
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -2274,7 +2383,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_barnaby",
-      "text": "When you play a cage, advance your cages by 1. What gets out remembers you: when a countdown ends, your strongest ally gets +2|+2.",
+      "text": "When you play a cage, advance your cages by 1. What gets out remembers you: when a countdown ends, your strongest ally gets +2|+2. When you summon an ally, a cage door swings: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -2301,6 +2410,23 @@
               "power": 2,
               "health": 2,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }
@@ -2540,7 +2666,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_calliope",
-      "text": "When a Sleeping enemy dies, draw 1 (once a round). Every 3rd one put to Sleep has a nightmare: deal 4 to the strongest enemy.",
+      "text": "When a Sleeping enemy dies, draw 1 (once a round). Every 3rd one put to Sleep has a nightmare: deal 4 to the strongest enemy. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -2586,6 +2712,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -2670,7 +2807,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_calliope",
-      "text": "Round Start: Put the strongest enemy to Sleep. The song carries your own: grant all allies +0|+2.",
+      "text": "Round Start: Put the strongest enemy to Sleep. The song carries your own: grant all allies +0|+2. When you play a card, the organ takes a breath: your strongest ally gets +1|+1 and heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -2711,6 +2848,23 @@
               "power": 0,
               "health": 2,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
             }
           ]
         }
@@ -2822,7 +2976,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_gutterlamp",
-      "text": "When an ally with Swallow attacks, it spits fire: deal 2 to all enemies and give it 1 more Swallow.",
+      "text": "When an ally with Swallow attacks, it spits fire: deal 2 to all enemies and give it 1 more Swallow. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -2843,6 +2997,17 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "beyond:swallow"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -2980,7 +3145,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_gutterlamp",
-      "text": "Your allies have Swallow. When one attacks, it gets +1|+0 for good.",
+      "text": "Your allies have Swallow. When one attacks, it gets +1|+0 for good. When you play a card, he swallows the flame: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -3013,6 +3178,23 @@
               "power": 1,
               "health": 0,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }

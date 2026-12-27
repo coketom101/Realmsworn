@@ -125,7 +125,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hettle",
-      "text": "Round Start: Heal all allies 3 and grant your Coalesce allies Everywhere +2|+2.",
+      "text": "Round Start: Heal all allies 3 and grant your Coalesce allies Everywhere +2|+2. When you summon an ally, the moss spreads: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -143,6 +143,23 @@
               "duration": "permanent",
               "with_keyword": "expansion1:coalesce",
               "everywhere": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -176,7 +193,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hettle",
-      "text": "Round Start: Summon 3 Moss Sprouts. Every 8th sprout is a wave: your allies get Overwhelm and +1|+0.",
+      "text": "Round Start: Summon 3 Moss Sprouts. Every 8th sprout is a wave: your allies get Overwhelm and +1|+0. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -224,6 +241,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }

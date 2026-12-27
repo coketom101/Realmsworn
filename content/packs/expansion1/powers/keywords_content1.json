@@ -44,7 +44,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_tansy",
-      "text": "Round Start: If the enemy holds 3 or more cards, steal one from their hand.",
+      "text": "Round Start: If the enemy holds 3 or more cards, steal one from their hand. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -63,6 +63,17 @@
               },
               "op": ">=",
               "right": 3
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -247,7 +258,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_seren",
-      "text": "When your champion attacks, Volley 3. At 12 blades called, the storm turns: attacking blades get Quick Attack and +1|+0.",
+      "text": "When your champion attacks, Volley 3. At 12 blades called, the storm turns: attacking blades get Quick Attack and +1|+0. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -289,6 +300,17 @@
               "type": "counter_at_least",
               "counter": "volley_units",
               "value": 12
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -377,7 +399,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_brannoc",
-      "text": "Round Start: Grant all allies 1 Ember and 1 Sunder. With 15 stacks gained, it can't be put out: also grant all allies +1|+2.",
+      "text": "Round Start: Grant all allies 1 Ember and 1 Sunder. With 15 stacks gained, it can't be put out: also grant all allies +1|+2. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -412,6 +434,17 @@
               "type": "counter_at_least",
               "counter": "stacks_added",
               "value": 15
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -513,7 +546,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_oriel",
-      "text": "Round Start: Give every enemy 1 Wither, and every enemy with Wither 1 more. Every 3rd round, choose the weather.",
+      "text": "Round Start: Give every enemy 1 Wither, and every enemy with Wither 1 more. Every 3rd round, choose the weather. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -578,6 +611,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }

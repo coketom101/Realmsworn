@@ -584,7 +584,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_abaket",
-      "text": "Round Start: Your Beast allies get +2|+0 and Quick Attack this round.",
+      "text": "Round Start: Your Beast allies get +2|+0 and Quick Attack this round. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -603,6 +603,17 @@
               "keyword": "quick_attack",
               "duration": "round",
               "with_subtype": "beast"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -697,7 +708,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_abaket",
-      "text": "When an ally with Pounce attacks, grant your allies +2|+0 this round and deal 2 to the enemy Nexus.",
+      "text": "When an ally with Pounce attacks, grant your allies +2|+0 this round and deal 2 to the enemy Nexus. When an ally attacks, the temple cats look up: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -719,6 +730,23 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "beyond:pounce"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }

@@ -81,7 +81,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_maelis",
-      "text": "When an ally unveils: Deal 3 to the strongest enemy and grant your champions +2|+0. Round End: A lantern, then no lantern: summon a Hooded Smuggler and heal your Nexus 5.",
+      "text": "When an ally unveils: Deal 3 to the strongest enemy and grant your champions +2|+0. Round End: A lantern, then no lantern: summon a Hooded Smuggler and heal your Nexus 5. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_unveils",
@@ -111,6 +111,17 @@
               "op": "heal",
               "target": "own_nexus",
               "amount": 5
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -246,7 +257,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_maelis",
-      "text": "Round Start: Summon a Masked Admiral, still Veiled. Your Veiled allies unveil for free at Round End. When one unveils, all allies get +1|+1.",
+      "text": "Round Start: Summon a Masked Admiral, still Veiled. Your Veiled allies unveil for free at Round End. When one unveils, all allies get +1|+1. When you summon an ally, another false name goes on the list: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -275,6 +286,23 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }

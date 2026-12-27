@@ -139,7 +139,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_vorath",
-      "text": "Round Start: Grant your strongest ally Gorge. Every 3rd kill is a feast: heal your Nexus 4 and that ally gets +2|+2.",
+      "text": "Round Start: Grant your strongest ally Gorge. Every 3rd kill is a feast: heal your Nexus 4 and that ally gets +2|+2. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -187,6 +187,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -299,7 +310,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_vorath",
-      "text": "When an ally kills a unit, it gets +3|+3 and a random mutation.",
+      "text": "When an ally kills a unit, it gets +3|+3 and a random mutation. When an ally attacks, the pack leader feeds: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_kills",
@@ -373,6 +384,23 @@
                   "amount": 1
                 }
               ]
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -476,7 +504,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_xyra",
-      "text": "Round End: Give the strongest enemy 2 Spores. Every 3rd round the cloud settles: Stun the strongest enemy and deal 3 to it.",
+      "text": "Round End: Give the strongest enemy 2 Spores. Every 3rd round the cloud settles: Stun the strongest enemy and deal 3 to it. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -542,6 +570,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -661,7 +700,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_xyra",
-      "text": "Round Start: Give every enemy 2 Spores. With 12 Spores spread, the weakest simply stops: kill it.",
+      "text": "Round Start: Give every enemy 2 Spores. With 12 Spores spread, the weakest simply stops: kill it. When you play a card, the spores settle: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -718,6 +757,23 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
+            }
+          ]
         }
       ]
     },
@@ -770,7 +826,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_gorvax",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Harden Shell, or your Harden Shell in hand costs 2 less. Round Start: The clutch moves up: summon an Acid Thrower.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Harden Shell, or your Harden Shell in hand costs 2 less. Round Start: The clutch moves up: summon an Acid Thrower. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -797,6 +853,17 @@
             {
               "op": "summon",
               "card": "voidwar:acid_thrower"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -1005,7 +1072,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_gorvax",
-      "text": "When a Husk dies, deal 2 to every enemy. Round Start: Shell on shell: your allies get +2|+2 and deal 3 to the strongest enemy.",
+      "text": "When a Husk dies, deal 2 to every enemy. Round Start: Shell on shell: your allies get +2|+2 and deal 3 to the strongest enemy. When an ally attacks, the wall leans forward: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -1037,6 +1104,23 @@
               "op": "damage",
               "target": "strongest_enemy",
               "amount": 3
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -1140,7 +1224,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_nethryx",
-      "text": "When you take a unit, grant your other allies +2|+0 this round. Round End: A thought that is not yours: summon a Thrall Herder and heal your Nexus 5.",
+      "text": "When you take a unit, grant your other allies +2|+0 this round. Round End: A thought that is not yours: summon a Thrall Herder and heal your Nexus 5. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "you_steal",
@@ -1165,6 +1249,17 @@
               "op": "heal",
               "target": "own_nexus",
               "amount": 5
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -1315,7 +1410,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_nethryx",
-      "text": "Round Start: Assimilate every enemy with 2 or less Power this round. What it can't take, it wears down: enemies get -1|-0 for good.",
+      "text": "Round Start: Assimilate every enemy with 2 or less Power this round. What it can't take, it wears down: enemies get -1|-0 for good. When you play a card, a thousand eyes blink: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1358,6 +1453,23 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }
@@ -1455,7 +1567,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_sythrix",
-      "text": "Round Start: Your strongest ally gets Reactive, and SpellShield this round. If it survives damage, the thorns grow: +2|+1.",
+      "text": "Round Start: Your strongest ally gets Reactive, and SpellShield this round. If it survives damage, the thorns grow: +2|+1. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1491,6 +1603,17 @@
               "keyword": "voidwar:reactive"
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -1500,7 +1623,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_sythrix",
-      "text": "Round Start: Grant your allies Reactive. Every 4th card they play, adapt. When an enemy attacks, a hide of needles: deal 3 to it.",
+      "text": "Round Start: Grant your allies Reactive. Every 4th card they play, adapt. When an enemy attacks, a hide of needles: deal 3 to it. When an ally attacks, it has already adapted: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1577,6 +1700,23 @@
               "op": "damage",
               "target": "event_unit",
               "amount": 3
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }

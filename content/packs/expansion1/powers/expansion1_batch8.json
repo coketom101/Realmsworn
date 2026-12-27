@@ -82,7 +82,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_kesh",
-      "text": "Drumroll: Draw 2. The pit roars: grant all allies +1|+0.",
+      "text": "Drumroll: Draw 2. The pit roars: grant all allies +1|+0. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "drumroll",
@@ -105,6 +105,17 @@
               "power": 1,
               "health": 0,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -224,7 +235,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_kesh",
-      "text": "Every card you play is On the Beat. Each one gives your weakest ally +1|+1.",
+      "text": "Every card you play is On the Beat. Each one gives your weakest ally +1|+1. When an ally attacks, it lands on the beat: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -245,6 +256,23 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }

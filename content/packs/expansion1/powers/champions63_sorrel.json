@@ -88,7 +88,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sorrel",
-      "text": "When an ally with Bane kills a unit: Grant all allies +2|+0.",
+      "text": "When an ally with Bane kills a unit: Grant all allies +2|+0. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_kills",
@@ -105,6 +105,17 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "expansion1:bane"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -229,7 +240,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sorrel",
-      "text": "Round Start: Grant all allies Bane. The air itself is poison: all enemies get -0|-1.",
+      "text": "Round Start: Grant all allies Bane. The air itself is poison: all enemies get -0|-1. When you play a card, mind the thorns: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -261,6 +272,23 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }

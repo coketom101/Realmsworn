@@ -123,7 +123,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_silas",
-      "text": "When an ally kills a unit, Load 2 on it. Every 3rd reload, spin the cylinder.",
+      "text": "When an ally kills a unit, Load 2 on it. Every 3rd reload, spin the cylinder. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_kills",
@@ -187,6 +187,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -324,7 +335,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_silas",
-      "text": "When an enemy dies, Load 1 on every ally. The best shot smiles: your champions get +1|+1.",
+      "text": "When an enemy dies, Load 1 on every ally. The best shot smiles: your champions get +1|+1. When an ally attacks, the hammer clicks: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -346,6 +357,23 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }
@@ -425,7 +453,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ada",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Tin-Star Deputy, or your Tin-Star Deputy in hand gets +2|+2. Round Start: Word gets round town: summon a Bounty Tracker.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Tin-Star Deputy, or your Tin-Star Deputy in hand gets +2|+2. Round Start: Word gets round town: summon a Bounty Tracker. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -453,6 +481,17 @@
             {
               "op": "summon",
               "card": "beyond:tracker_hound"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -524,7 +563,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ada",
-      "text": "Vulnerable enemies take 1 more damage from everything. Every 3rd one brought in, swear in the crowd: your allies get +1|+1. Round Start: Coffee and cartridges: your allies get +1|+1.",
+      "text": "Vulnerable enemies take 1 more damage from everything. Every 3rd one brought in, swear in the crowd: your allies get +1|+1. Round Start: Coffee and cartridges: your allies get +1|+1. When an ally attacks, the reward goes up: heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -580,6 +619,16 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }
@@ -794,7 +843,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hettie",
-      "text": "When you cast a Tonic, heal your Nexus 3 and your weakest ally 2.",
+      "text": "When you cast a Tonic, heal your Nexus 3 and your weakest ally 2. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -814,6 +863,17 @@
             {
               "type": "event_card_subtype",
               "subtype": "tonic"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -983,7 +1043,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hettie",
-      "text": "When you cast a Tonic, deal 2 to all enemies and the enemy Nexus.",
+      "text": "When you cast a Tonic, deal 2 to all enemies and the enemy Nexus. When you cast a spell, shake well before use: your strongest ally gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -1003,6 +1063,23 @@
             {
               "type": "event_card_subtype",
               "subtype": "tonic"
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }

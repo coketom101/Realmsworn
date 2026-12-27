@@ -117,7 +117,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_velorrun",
-      "text": "Round End: Deal 3 to every enemy with 2 Power or less. When an Alien attacks, space folds in its way: it gets +2|+0.",
+      "text": "Round End: Deal 3 to every enemy with 2 Power or less. When an Alien attacks, space folds in its way: it gets +2|+0. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -147,6 +147,17 @@
               "subtype": "alien"
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -156,7 +167,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_velorrun",
-      "text": "Round End: Enemies with 1 Power or less collapse and die. Each collapse pulls the rest closer: deal 1 to all enemies.",
+      "text": "Round End: Enemies with 1 Power or less collapse and die. Each collapse pulls the rest closer: deal 1 to all enemies. When you play a card, space folds the other way: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -175,6 +186,23 @@
               "op": "damage",
               "target": "all_enemies",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }
@@ -399,7 +427,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_oxx",
-      "text": "Round End: With 2 or more unspent mana, draw 1, or 2 with 4 or more.",
+      "text": "Round End: With 2 or more unspent mana, draw 1, or 2 with 4 or more. When you play a card, something is always left over: your strongest ally gets +1|+1 and heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -436,6 +464,23 @@
               },
               "op": ">=",
               "right": 4
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
             }
           ]
         }
@@ -591,7 +636,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_oxx",
-      "text": "Round End: Deal 1 to all enemies and the enemy Nexus for each unspent mana (up to 4). With 10 mana eaten, it swallows the weakest enemy whole: Obliterate it.",
+      "text": "Round End: Deal 1 to all enemies and the enemy Nexus for each unspent mana (up to 4). With 10 mana eaten, it swallows the weakest enemy whole: Obliterate it. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -655,6 +700,17 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -711,7 +767,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kessa",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Growth Serum, or your Growth Serum in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Growth Serum, or your Growth Serum in hand costs 2 less. When you summon an ally, the vat drains: it gets +1|+1 and heal your Nexus 4. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -729,6 +785,34 @@
               "op": "create",
               "card": "beyond:growth_serum",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }

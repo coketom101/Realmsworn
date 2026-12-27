@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_agathe",
-      "text": "Game Start: Add 2 crossings toward my level-up and create a Marsh Lantern in hand. When a unit crosses over to you, grant your allies +2|+2.",
+      "text": "Game Start: Add 2 crossings toward my level-up and create a Marsh Lantern in hand. When a unit crosses over to you, grant your allies +2|+2. When you summon an ally, a lantern swings on the path: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -34,6 +34,23 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            }
+          ]
         }
       ]
     },
@@ -43,7 +60,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_agathe",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Bog Gift, or your Bog Gift in hand costs 2 less. Round Start: A light goes out on the marsh: summon a Wisp Shepherd.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Bog Gift, or your Bog Gift in hand costs 2 less. Round Start: A light goes out on the marsh: summon a Wisp Shepherd. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -70,6 +87,17 @@
             {
               "op": "summon",
               "card": "expansion1:wisp_shepherd"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -405,7 +433,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dorrit",
-      "text": "When one of your Reflections shatters, heal your Nexus 3. The first time each round, also draw 1.",
+      "text": "When one of your Reflections shatters, heal your Nexus 3. The first time each round, also draw 1. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "reflection_shatters",
@@ -428,6 +456,17 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -477,7 +516,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dorrit",
-      "text": "Dorrit carries Silvered Lens (+2|+2, Tough). When you summon a Mage ally, it casts its Reflection.",
+      "text": "Dorrit carries Silvered Lens (+2|+2, Tough). When you summon a Mage ally, it casts its Reflection. When you summon an ally, the pane is still glowing: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -491,6 +530,23 @@
             {
               "type": "event_card_subtype",
               "subtype": "mage"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }

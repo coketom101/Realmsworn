@@ -75,7 +75,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ulshen",
-      "text": "When you summon an Alien ally, draw 1 (once a round). Every 3rd Alien brings a breakthrough: the units in your hand get +2|+2.",
+      "text": "When you summon an Alien ally, draw 1 (once a round). Every 3rd Alien brings a breakthrough: the units in your hand get +2|+2. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -133,6 +133,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -277,7 +288,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ulshen",
-      "text": "Round Start: Study the strongest enemy. The copy costs 0. With 6 studied, you know them all: your allies get +2|+2.",
+      "text": "Round Start: Study the strongest enemy. The copy costs 0. With 6 studied, you know them all: your allies get +2|+2. When you play a card, it writes that down: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -324,6 +335,23 @@
               "type": "counter_at_least",
               "counter": "studied",
               "value": 6
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }
@@ -505,7 +533,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vrell",
-      "text": "Every ally you summon has Hive. With 5 or more allies, the mind is one: they get +1|+1 each Round Start.",
+      "text": "Every ally you summon has Hive. With 5 or more allies, the mind is one: they get +1|+1 each Round Start. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -537,6 +565,17 @@
               },
               "op": ">=",
               "right": 5
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -595,7 +634,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vrell",
-      "text": "When an ally with Hive dies, every ally inherits its keywords and gets +2|+0, even without Vrell.",
+      "text": "When an ally with Hive dies, every ally inherits its keywords and gets +2|+0, even without Vrell. When you summon an ally, the hive hums a little lower: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -621,6 +660,23 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "beyond:hive"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -697,7 +753,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_aunee",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Lift Up, or your Lift Up in hand costs 2 less. Round Start: One more looks up: summon a Dawn Acolyte.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Lift Up, or your Lift Up in hand costs 2 less. Round Start: One more looks up: summon a Dawn Acolyte. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -724,6 +780,17 @@
             {
               "op": "summon",
               "card": "beyond:dawn_acolyte"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -804,7 +871,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_aunee",
-      "text": "Round End: If your strongest ally has exactly 5 Power, it Ascends (Elusive and +0|+3). Round Start: The light holds you all: your Aliens get +1|+2 Everywhere.",
+      "text": "Round End: If your strongest ally has exactly 5 Power, it Ascends (Elusive and +0|+3). Round Start: The light holds you all: your Aliens get +1|+2 Everywhere. When an ally attacks, a little light leaks out: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -857,6 +924,23 @@
               "duration": "permanent",
               "with_subtype": "alien",
               "everywhere": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }

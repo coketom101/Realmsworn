@@ -103,7 +103,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_celestine",
-      "text": "Round End: Grant the units in your hand +0|+2 and add 1 Anoint.",
+      "text": "Round End: Grant the units in your hand +0|+2 and add 1 Anoint. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -118,6 +118,17 @@
               "op": "add_counter",
               "counter": "anoints",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -255,7 +266,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_celestine",
-      "text": "When you summon a unit that costs 6 or more, grant it Overwhelm and your other allies +3|+3.",
+      "text": "When you summon a unit that costs 6 or more, grant it Overwhelm and your other allies +3|+3. When you summon an ally, her thumb leaves a mark of oil: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -282,6 +293,23 @@
               },
               "op": ">=",
               "right": 6
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -490,7 +518,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_aldwin",
-      "text": "Aldwin carries Aegis Crest (+1|+3, Tough). Your Knight allies have Aegis. When a Knight attacks, the rim cuts too: it gets +2|+1.",
+      "text": "Aldwin carries Aegis Crest (+1|+3, Tough). Your Knight allies have Aegis. When a Knight attacks, the rim cuts too: it gets +2|+1. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -521,6 +549,17 @@
               "subtype": "knight"
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -530,7 +569,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_aldwin",
-      "text": "When an ally's Barrier breaks, deal 2 to all enemies and the enemy Nexus.",
+      "text": "When an ally's Barrier breaks, deal 2 to all enemies and the enemy Nexus. When an ally attacks, the wall walks with it: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_barrier_breaks",
@@ -546,6 +585,23 @@
               "amount": 2
             }
           ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            }
+          ]
         }
       ]
     },
@@ -555,7 +611,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_mirabel",
-      "text": "Game Start: Add 2 kept Vows toward my level-up. When you play your last card in hand, grant your allies +2|+2 this round.",
+      "text": "Game Start: Add 2 kept Vows toward my level-up. When you play your last card in hand, grant your allies +2|+2 this round. When you play a card, she gives a little away: your strongest ally gets +1|+1 and heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -588,6 +644,23 @@
               "right": 0
             }
           ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
+            }
+          ]
         }
       ]
     },
@@ -597,7 +670,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_mirabel",
-      "text": "Game Start: Gain 1 mana gem. Your champions have Quick Attack. Round Start: The road is kind to light feet: with 3 or fewer cards in hand, they get +1|+1.",
+      "text": "Game Start: Gain 1 mana gem. Your champions have Quick Attack. Round Start: The road is kind to light feet: with 3 or fewer cards in hand, they get +1|+1. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -643,6 +716,17 @@
               },
               "op": "<=",
               "right": 3
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }

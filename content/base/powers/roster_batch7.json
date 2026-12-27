@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_garrow",
-      "text": "Game Start: Add 2 Vigil. Round Start: If you have exactly 1 ally, grant it +4|+4. When you are outnumbered and an enemy attacks, the cold bites it first: deal 3 to it and it gets -3|-0 this round.",
+      "text": "Game Start: Add 2 Vigil. Round Start: If you have exactly 1 ally, grant it +4|+4. When you are outnumbered and an enemy attacks, the cold bites it first: deal 3 to it and it gets -3|-0 this round. When an ally attacks, the roll is called: heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -67,6 +67,16 @@
               "right": {
                 "count": "enemies"
               }
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }
@@ -328,7 +338,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_ilse",
-      "text": "When you play your first card each round, deal 3 to the strongest enemy. Round Start: Morning prayers: your allies get +1|+2.",
+      "text": "When you play your first card each round, deal 3 to the strongest enemy. Round Start: Morning prayers: your allies get +1|+2. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -367,6 +377,17 @@
               "power": 1,
               "health": 2,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }

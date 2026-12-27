@@ -88,7 +88,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_orsolya",
-      "text": "When Partners join: Grant that unit +3|+3 and draw 1. Round End: One more pair of hands: summon a Hammer Twin and heal your Nexus 4.",
+      "text": "When Partners join: Grant that unit +3|+3 and draw 1. Round End: One more pair of hands: summon a Hammer Twin and heal your Nexus 4. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "partners_join",
@@ -117,6 +117,17 @@
               "op": "heal",
               "target": "own_nexus",
               "amount": 4
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -244,7 +255,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_orsolya",
-      "text": "When Partners join: Grant that unit Overwhelm and +4|+0, then deal 4 to all enemies. Round Start: In step: your allies get +1|+2 and deal 2 to the strongest enemy.",
+      "text": "When Partners join: Grant that unit Overwhelm and +4|+0, then deal 4 to all enemies. Round Start: In step: your allies get +1|+2 and deal 2 to the strongest enemy. When an ally attacks, Imre pumps the bellows: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "partners_join",
@@ -283,6 +294,23 @@
               "op": "damage",
               "target": "strongest_enemy",
               "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }

@@ -81,7 +81,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ilyo",
-      "text": "When your champion uses its Signature Move: Deal 2 to the weakest enemy and grant your monks +2|+0.",
+      "text": "When your champion uses its Signature Move: Deal 2 to the weakest enemy and grant your monks +2|+0. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "signature_move",
@@ -100,6 +100,17 @@
               "with_subtype": "monk"
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -109,7 +120,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ilyo",
-      "text": "Game Start: You may use your Signature Move 1 more time each round. Every 4th move, find the stance.",
+      "text": "Game Start: You may use your Signature Move 1 more time each round. Every 4th move, find the stance. When you play a card, the open palm is enough: your strongest ally gets +1|+1 and heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -176,6 +187,23 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
             }
           ]
         }

@@ -121,7 +121,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_aurenne",
-      "text": "Round Start: If you hold the Regalia, draw 1 more. If the enemy holds it, choose your answer: a duel or a siege.",
+      "text": "Round Start: If you hold the Regalia, draw 1 more. If the enemy holds it, choose your answer: a duel or a siege. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -183,6 +183,17 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -238,7 +249,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_aurenne",
-      "text": "Round Start: If you hold the Regalia and have held it at 5 Round Starts, you win.",
+      "text": "Round Start: If you hold the Regalia and have held it at 5 Round Starts, you win. When an ally attacks, the crown is a step nearer: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -259,6 +270,23 @@
               },
               "op": ">=",
               "right": 5
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }

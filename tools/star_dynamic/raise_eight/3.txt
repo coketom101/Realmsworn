@@ -1,0 +1,215 @@
+astra_elight:aldwin 5 s2 2 one more shield, no step back
+astra_elight:celestine 6 s1 3 there is room
+astra_elight:lumen 6 a2 2 the lamp swings round
+astra_elight:odile 5 a1 6 the drum beats for them
+astra_elight:ysmeine 6 p2 2 a hundred people breathe
+astra_rev:ilyth 5 a1 2 it is still hungry
+astra_rev:kethra 4 p2 3 the feather wins
+astra_rev:morvath 6 p2 5 the rust pays its tithe
+astra_rev:orvanne 4 a2 6 the echo has practised
+astra_rev:thessilune 6 p1 2 mind the ceiling
+astra_torment:dreadmaw 4 a1 3 it follows
+astra_torment:hollowmaw 5 a2 2 the baby has eaten
+astra_torment:seratha 5 p2 6 this may sting
+astra_torment:sorrowyn 4 p2 3 the choir weeps in tune
+astra_torment:vexis 2 p2 3 there is no such cell
+astra_torment:ysgarde 5 a1 3 it is your turn on the list
+base:aldous 4 a1 3 he comes up for air
+base:anselm 4 p2 3 not him, he is crew
+base:caius 4 a1 3 the beam does not shake
+base:corra 6 a2 2 the ship rides higher
+base:corvin 5 a2 4 the flock is counted
+base:garrow 4 a1 3 the pass comes down with him
+base:hessa 4 a2 3 the edge is folded again
+base:hollis 4 p2 2 another mile, another marker
+base:ilse 4 a1 3 first through the gate
+base:kael 4 a2 3 the spotlight follows
+base:kaito 5 a2 2 that was number forty
+base:liesl 4 p2 3 the thread is pulled tight
+base:lio 5 a1 3 the windows rattle
+base:maren 4 p1 3 the measure is exact
+base:orla 5 a2 2 the song speeds up
+base:oswin 5 p1 4 nobody was using it
+base:rhoswen 4 a2 3 the first watch salutes
+base:sefa 6 s2 5 straight at the light
+base:skarn 4 p2 3 no refunds
+base:sorvane 4 a1 3 the road is clear
+base:specimen_v 6 s2 2 keep counting
+base:tamsin 4 p2 6 tick, tick, tick
+base:tova 5 a2 3 now take one step
+base:velzhar 5 c2 2 the third voice comes in
+base:vesna 5 p2 3 the paper is not quite burned
+base:veyra 5 a2 2 thorns grow inward too
+base:ysolde 6 p2 2 the cold does its work
+beyond:abaket 5 a2 4 she sits down on the temple
+beyond:aisling 4 a1 2 a hundred graves listen
+beyond:ashenti 6 p1 3 nobody asks it to stop
+beyond:aunee 5 p1 2 the tail is the pretty part
+beyond:brakka 6 a1 2 the dial goes to eleven
+beyond:brunhar 5 a1 3 the wall gets out of his way
+beyond:calliope 4 p1 2 round it goes, faster
+beyond:chiyo 5 p2 2 do not touch
+beyond:corvo 4 p1 3 a purse goes missing
+beyond:daigo 4 a2 6 the heart keeps up
+beyond:durga 6 a2 4 she finds the thin spot
+beyond:edmund 4 p2 3 the chair is replaced
+beyond:gaurok 3 a2 5 he clears his throat
+beyond:glimmerscale 5 p2 2 backstroke
+beyond:grady 6 s2 3 they came by the crate
+beyond:grenna 4 a1 3 the others were waiting
+beyond:grimwald 6 p2 4 a very slow landslide
+beyond:gutterlamp 4 p1 6 it keeps him warm
+beyond:halden 4 p0 3 the warranty just ended
+beyond:hanae 5 p2 2 the gravel is nearly right
+beyond:haru 5 p1 3 that is off the list
+beyond:hayato 5 a2 6 one cut
+beyond:hekau 4 a2 2 the riddle is over
+beyond:hettie 5 p2 2 no complaints yet
+beyond:hinako 5 a2 6 the third bolt is hers
+beyond:hisoka 5 p2 2 only a breeze
+beyond:hosea 5 p2 2 the town was in the way
+beyond:hoshi 5 p2 3 the seventh stroke is drawn
+beyond:hrafa 4 s2 3 they brought kites
+beyond:ines 4 p2 3 no extra charge
+beyond:ixa 5 p2 2 the sky picks up
+beyond:jed 4 p2 2 there was a reason
+beyond:juno 4 p2 2 the door had it coming
+beyond:kaiden 6 p1 3 the timer blinks
+beyond:kaz 4 p1 2 it is still ringing
+beyond:kenzo 4 p1 3 snip
+beyond:kessa 4 a1 2 the next six climb
+beyond:kestrel 4 s1 3 fifty is weather
+beyond:kethra 4 s1 3 right behind the ear
+beyond:koharu 5 p1 6 go
+beyond:kuroha 4 a1 3 the feather lands first
+beyond:kyo 5 p2 4 it was a good idea
+beyond:lumen 5 p1 2 the speakers turn round
+beyond:mae 5 c2 3 yours sincerely
+beyond:mereku 5 a2 3 the last jar opens
+beyond:mirthmaker 5 a1 2 one more turn, and it screams
+beyond:moxie 5 p2 6 so sorry
+beyond:nebkhet 5 a1 2 another day, another stone
+beyond:nefrekka 6 p1 3 it did say so on the door
+beyond:nell 4 p2 3 two for your wallet
+beyond:nyx 5 p2 2 that was not in the manual
+beyond:odessa 4 p1 3 to be taken with water
+beyond:otto 4 s1 3 the ground is still worried
+beyond:ozzie 5 p2 2 the noodles are late
+beyond:pike 4 p2 2 sign here for the arm
+beyond:pip_and_cinder 5 a1 4 the boots pinch again
+beyond:quorra 4 p1 3 it smudges the glass
+beyond:ragna 5 a1 2 two, three, four
+beyond:reiko 5 a1 4 the chair suits her
+beyond:rin 4 p2 3 tick, your move is gone
+beyond:saphiri 4 p2 3 no shade for them
+beyond:seskra 4 a2 3 it is in the vents
+beyond:sev 4 s1 2 it could, so it did
+beyond:silas 5 a2 3 the dead man draws
+beyond:sumi 4 p2 3 the copy is nicer
+beyond:takharu 4 p2 6 that was the first thirty
+beyond:takumi 5 a1 2 the needle is in the red
+beyond:tavi 4 a2 5 the warm air holds
+beyond:thale 5 p1 4 nobody leaves
+beyond:tiko 5 a1 3 no nap
+beyond:tokiko 4 a2 2 she remembers this one
+beyond:ulshen 5 p1 2 hold still
+beyond:uvvu 5 p2 2 the ground chews
+beyond:vellka 6 p2 2 mind the heel
+beyond:vesper 5 a1 2 the wagon was worth it
+beyond:vyrrith 4 a1 5 the itch is gone
+beyond:warden 5 a1 3 the post has not moved
+beyond:wren 5 a2 6 the rail holds
+beyond:ysra 4 a1 2 now she opens the door
+beyond:zell 4 p2 6 everybody looks up
+expansion1:agathe 5 p1 2 round the same tree again
+expansion1:aldric 4 a1 5 the cannonball goes round
+expansion1:almer 5 p2 6 another old leaf burns
+expansion1:ambrel 5 s2 2 the mammoth waves
+expansion1:annis 4 a2 5 the other you is winning
+expansion1:aurick 4 a2 2 second verse
+expansion1:averil 4 p1 2 some of it was the table
+expansion1:berengar 4 a2 2 the drawbridge comes along
+expansion1:brea 4 a1 3 it is quicker this way
+expansion1:brynja 5 a2 2 he was bigger than that
+expansion1:caldera 4 a1 2 everyone is packing
+expansion1:cosimo 6 s2 2 cousin, meet cousin
+expansion1:dace 4 a1 2 that did not hurt either
+expansion1:dagny 4 a2 3 she is going there anyway
+expansion1:dorrit 4 p2 2 it waves back
+expansion1:ebba 6 s2 2 the baker waves
+expansion1:eirlys 4 p2 2 the room stops
+expansion1:fen 4 p1 3 the bush sneezes
+expansion1:garn 4 a2 6 he remembers this one
+expansion1:grenna 4 a1 2 it was over there on Tuesday
+expansion1:hadda 6 s2 3 she keeps the big pieces
+expansion1:hettle 6 p1 2 sit down, have a rest
+expansion1:hilde 4 p2 2 the leak is fixed
+expansion1:hrodna 6 a1 3 a bigger rock
+expansion1:hulda 5 p1 3 it is a spoon now
+expansion1:ignatia 5 c1 3 there is room on the elbow
+expansion1:ilyo 4 s1 3 a student brings a friend
+expansion1:ivo 4 a2 5 the spare is running hot
+expansion1:juniper 5 p2 2 that is another one done
+expansion1:kesh 5 s2 3 the back row joins in
+expansion1:kragmaw 4 s1 3 they brought him a wagon
+expansion1:mabyn 4 s2 2 happily ever after
+expansion1:maddoc 4 a1 3 another rosette
+expansion1:maelis 4 p2 3 the face comes off
+expansion1:merrit 4 a2 2 more sugar
+expansion1:mordecai 5 s1 2 how do you do
+expansion1:morel 6 a1 2 the four hundred acres feel it
+expansion1:mudge 4 a1 3 he is holding his own hand
+expansion1:nim 5 a2 2 the mountain nods
+expansion1:odran 4 a1 3 the fifth spirit asks again
+expansion1:ondine 4 p2 6 still no bucket
+expansion1:oriel 5 p1 2 the bill arrives
+expansion1:orsolya 4 p1 6 the swords are perfect
+expansion1:osbert 4 s2 3 that one has your nose
+expansion1:ottavia 5 p2 6 boots, forty pairs
+expansion1:pascal 4 a1 2 they catch him
+expansion1:pell 6 p1 2 please return the machine
+expansion1:quenna 4 s2 2 that makes ten shares
+expansion1:raskol 5 p2 4 he looks up
+expansion1:ruska 4 a2 6 and again at a quarter past
+expansion1:sabeth 4 p2 6 the salt keeps it in
+expansion1:selka 6 p2 4 closer than they look
+expansion1:seren 4 a1 3 mind your feet
+expansion1:severine 6 p2 3 sit on him, he is very soft
+expansion1:sigrun 4 p2 3 that page is gone
+expansion1:sorrel 4 a2 2 the hedge rides with her
+expansion1:tansy 4 p1 3 it fell off another cart
+expansion1:teodric 4 p1 5 both of him agree
+expansion1:tharald 5 p1 2 now read it forwards
+expansion1:thyra 5 a1 2 five more minutes, it says
+expansion1:twins 5 a2 3 the bridge is not for sale
+expansion1:ulfra 4 p1 2 one more set
+expansion1:ulla 4 a2 6 somebody drops the lid too
+expansion1:vessa 4 a2 5 it is still quite full
+expansion1:vexa 4 a1 2 that makes twenty
+expansion1:wendell 5 p1 2 he picks his hat up again
+expansion1:wilmot 4 a1 2 coming up nicely
+expansion1:wynn 5 a2 4 double or nothing
+forgotten:drystan 5 a2 3 she copies the swing
+forgotten:emberlyn 4 a2 3 squirrel
+forgotten:jalena 5 p2 6 there is always a back room
+forgotten:jarek 4 s2 3 the third row is free
+forgotten:tad 6 a1 2 the shed had it coming
+forgotten:tamlin 6 p2 2 that was the nice part
+hellbreak:bridget 4 s2 2 somebody hands her the next one
+hellbreak:cressida 6 a1 2 the patient is much better
+hellbreak:gorrow 4 p1 3 there is no step
+hellbreak:harrow 6 s2 3 the dog has a horse
+hellbreak:rhea 6 a1 4 it is quiet right here
+hellbreak:sol 4 a2 5 a seventh weapon, somehow
+hellbreak:vaultmaw 5 p2 3 see clause ten
+hellbreak:velvetine 4 p2 2 nobody leaves early
+voidwar:chronvel 4 p1 3 the second is not over
+voidwar:draxon 6 p2 4 it was meant to be nearby
+voidwar:gorvax 4 p2 3 there was a thing there
+voidwar:kaela 4 p1 2 low and slow
+voidwar:lyss 4 p1 3 that was a poster
+voidwar:malzareth 5 p1 6 the throne is free again
+voidwar:nethryx 4 p2 5 the left hand salutes
+voidwar:orion 4 p2 3 everything falls in
+voidwar:ostrag 4 a1 5 the line moves forward
+voidwar:vaelkor 6 p1 2 not there either

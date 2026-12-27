@@ -85,7 +85,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_tessaly",
-      "text": "When you play a Knot, deal 2 to all enemies. Round End: Nets out for the night: summon a Netmender and heal your Nexus 5.",
+      "text": "When you play a Knot, deal 2 to all enemies. Round End: Nets out for the night: summon a Netmender and heal your Nexus 5. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "knot_played",
@@ -108,6 +108,17 @@
               "op": "heal",
               "target": "own_nexus",
               "amount": 5
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -216,7 +227,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_tessaly",
-      "text": "Your \"when you play a Knot\" effects go off twice. When you play a Knot, shuffle a Netmender into your deck. Every 3rd Knot, choose how it holds.",
+      "text": "Your \"when you play a Knot\" effects go off twice. When you play a Knot, shuffle a Netmender into your deck. Every 3rd Knot, choose how it holds. When you play a card, the knot holds: your strongest ally gets +1|+1 and heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -291,6 +302,23 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
             }
           ]
         }
@@ -397,7 +425,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sabine",
-      "text": "When one of your Masks shatters, deal 2 to the strongest enemy. When an ally attacks, a fan, a blade: deal 2 to the weakest enemy.",
+      "text": "When one of your Masks shatters, deal 2 to the strongest enemy. When an ally attacks, a fan, a blade: deal 2 to the weakest enemy. When you summon an ally, another mask is tied on: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "mask_shatters",
@@ -436,6 +464,23 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -501,7 +546,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sabine",
-      "text": "Sabine carries Star-Court Fan (+2|+2, Elusive). When one of your Masks shatters, grant your allies +2|+0 this round. Round Start: The waltz quickens: your allies get +1|+2.",
+      "text": "Sabine carries Star-Court Fan (+2|+2, Elusive). When one of your Masks shatters, grant your allies +2|+0 this round. Round Start: The waltz quickens: your allies get +1|+2. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "mask_shatters",
@@ -524,6 +569,17 @@
               "power": 1,
               "health": 2,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }

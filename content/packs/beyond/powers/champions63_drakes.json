@@ -132,7 +132,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vashka",
-      "text": "Round Start: Advance your landmarks 1. If none are left, lay a Drake Egg.",
+      "text": "Round Start: Advance your landmarks 1. If none are left, lay a Drake Egg. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -162,6 +162,17 @@
               "right": 0
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -171,7 +182,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vashka",
-      "text": "Vashka carries Brood Crown (+2|+3, Tough). Your drakes have Eggbound.",
+      "text": "Vashka carries Brood Crown (+2|+3, Tough). Your drakes have Eggbound. When you summon an ally, the shell is still hot: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -187,6 +198,23 @@
             {
               "type": "event_card_subtype",
               "subtype": "drake"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }
@@ -413,7 +441,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kestrel",
-      "text": "When a mounted ally dies, summon a Fledgling Rider. The rider remembers: your champions get +1|+1. Round Start: High and cold: your allies get +1|+1.",
+      "text": "When a mounted ally dies, summon a Fledgling Rider. The rider remembers: your champions get +1|+1. Round Start: High and cold: your allies get +1|+1. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -457,6 +485,17 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -536,7 +575,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kestrel",
-      "text": "Round Start: Summon a Fledgling Rider. When a mounted ally attacks, grant all attackers +2|+2 this round.",
+      "text": "Round Start: Summon a Fledgling Rider. When a mounted ally attacks, grant all attackers +2|+2 this round. When an ally attacks, the drake knows the way: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -562,6 +601,23 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "beyond:mount"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -636,7 +692,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_thorvaxis",
-      "text": "When you summon a drake costing 5 or more, deal 3 to the strongest enemy.",
+      "text": "When you summon a drake costing 5 or more, deal 3 to the strongest enemy. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -667,6 +723,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -800,7 +867,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_thorvaxis",
-      "text": "When you summon a drake costing 7 or more, deal 4 to all enemies and grant your other drakes +3|+3.",
+      "text": "When you summon a drake costing 7 or more, deal 4 to all enemies and grant your other drakes +3|+3. When you play a card, the sleeper smiles: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -832,6 +899,23 @@
               },
               "op": ">=",
               "right": 7
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }
@@ -975,7 +1059,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_rangva",
-      "text": "When you summon a drake with Clanbond, draw 1 (once a round). Every 5th drake, the elders vote for war: Rally.",
+      "text": "When you summon a drake with Clanbond, draw 1 (once a round). Every 5th drake, the elders vote for war: Rally. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1034,6 +1118,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -1170,7 +1265,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_rangva",
-      "text": "Round Start: If you have 4 or more drakes, grant them Everywhere +3|+3 and Overwhelm.",
+      "text": "Round Start: If you have 4 or more drakes, grant them Everywhere +3|+3 and Overwhelm. When an ally attacks, her mother sang this one: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1203,6 +1298,23 @@
               "right": 4
             }
           ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            }
+          ]
         }
       ]
     },
@@ -1212,7 +1324,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_glimmerscale",
-      "text": "Game Start: Add 3 spent coins toward my level-up and create 2 Hoard Coins in hand. When you spend a Hoard Coin, grant your strongest ally +2|+2.",
+      "text": "Game Start: Add 3 spent coins toward my level-up and create 2 Hoard Coins in hand. When you spend a Hoard Coin, grant your strongest ally +2|+2. When you play a card, another coin rolls home: your strongest ally gets +1|+1 and heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1244,6 +1356,23 @@
             {
               "type": "event_card_subtype",
               "subtype": "hoard"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
             }
           ]
         }
@@ -1499,7 +1628,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_glimmerscale",
-      "text": "Round Start: Grant your drakes Everywhere +1|+1 for each 2 Hoard Coins in your hand. With 8 coins spent, the hoard burns bright: deal 2 to all enemies.",
+      "text": "Round Start: Grant your drakes Everywhere +1|+1 for each 2 Hoard Coins in your hand. With 8 coins spent, the hoard burns bright: deal 2 to all enemies. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1564,6 +1693,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -1656,7 +1796,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ysra",
-      "text": "When you summon a Rider ally, grant it Breath and +2|+0. Round End: Embers in the nest: summon an Ember Drake and heal your Nexus 4.",
+      "text": "When you summon a Rider ally, grant it Breath and +2|+0. Round End: Embers in the nest: summon an Ember Drake and heal your Nexus 4. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1698,6 +1838,17 @@
               "amount": 4
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -1707,7 +1858,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ysra",
-      "text": "Round Start: Deal 2 to all enemies. Round Start: Warm wings: your allies get +1|+1.",
+      "text": "Round Start: Deal 2 to all enemies. Round Start: Warm wings: your allies get +1|+1. When an ally attacks, the fire knows her voice: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1728,6 +1879,23 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }
@@ -1894,7 +2062,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tavi",
-      "text": "When you summon a drake, grant it Elusive this round and +2|+0.",
+      "text": "When you summon a drake, grant it Elusive this round and +2|+0. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1922,6 +2090,17 @@
               "type": "event_is_other"
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -1931,7 +2110,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tavi",
-      "text": "When you summon an ally that costs 1 or less, grant it +2|+2.",
+      "text": "When you summon an ally that costs 1 or less, grant it +2|+2. When an ally attacks, the air is thin and hers: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1953,6 +2132,23 @@
               },
               "op": "<=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -2128,7 +2324,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_durga",
-      "text": "When an ally with Scaled blocks, it hardens: +3|+3 this round, and your equipped allies get +0|+2. Every 2nd equip, another pair of hands: summon a Forge Apprentice.",
+      "text": "When an ally with Scaled blocks, it hardens: +3|+3 this round, and your equipped allies get +0|+2. Every 2nd equip, another pair of hands: summon a Forge Apprentice. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_blocks",
@@ -2184,6 +2380,17 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -2193,7 +2400,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_durga",
-      "text": "Your drakes have Scaled. Every 3rd equip, a scale is left over: grant all allies +1|+2. When an ally attacks, scales flash: deal 2 to the weakest enemy and it gets +1|+0.",
+      "text": "Your drakes have Scaled. Every 3rd equip, a scale is left over: grant all allies +1|+2. When an ally attacks, scales flash: deal 2 to the weakest enemy and it gets +1|+0. When an ally attacks, no scale is wasted: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -2259,6 +2466,23 @@
               "power": 1,
               "health": 0,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -2458,7 +2682,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_pip_and_cinder",
-      "text": "When you summon an ally with Imprint, grant it and your strongest other drake +2|+2. Round Start: Ash on the wind: deal 3 to the weakest enemy.",
+      "text": "When you summon an ally with Imprint, grant it and your strongest other drake +2|+2. Round Start: Ash on the wind: deal 3 to the weakest enemy. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -2504,6 +2728,17 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -2513,7 +2748,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_pip_and_cinder",
-      "text": "When you summon a drake, grant your Imprint allies +2|+2. When a Drake attacks, the little ones roar along: your Drakes get +1|+1.",
+      "text": "When you summon a drake, grant your Imprint allies +2|+2. When a Drake attacks, the little ones roar along: your Drakes get +1|+1. When an ally attacks, Cinder copies the big ones: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -2550,6 +2785,23 @@
             {
               "type": "event_card_subtype",
               "subtype": "drake"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }
@@ -2712,7 +2964,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vyrrith",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Shed the Skin, or your Shed the Skin in hand costs 2 less. Round Start: Something small is wearing its old skin: summon a Carrion Whelp.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Shed the Skin, or your Shed the Skin in hand costs 2 less. Round Start: Something small is wearing its old skin: summon a Carrion Whelp. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2741,6 +2993,17 @@
               "card": "beyond:carrion_whelp"
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -2750,7 +3013,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vyrrith",
-      "text": "When an allied drake dies, heal your Nexus 3 and grant your Molt allies +2|+0. Round End: What you left behind stands up: summon a Skinshifter and heal your Nexus 4.",
+      "text": "When an allied drake dies, heal your Nexus 3 and grant your Molt allies +2|+0. Round End: What you left behind stands up: summon a Skinshifter and heal your Nexus 4. When you play a card, the old skin comes away: heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -2787,6 +3050,16 @@
               "op": "heal",
               "target": "own_nexus",
               "amount": 4
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }

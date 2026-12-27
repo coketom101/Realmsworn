@@ -103,7 +103,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_aurick",
-      "text": "Round Start: If you have 4 or more allies, Harmonize 4 into a Sea Chorus and draw 1. With 3 or fewer, summon a Cabin Tenor instead.",
+      "text": "Round Start: If you have 4 or more allies, Harmonize 4 into a Sea Chorus and draw 1. With 3 or fewer, summon a Cabin Tenor instead. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -157,6 +157,17 @@
               "right": 3
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -166,7 +177,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_aurick",
-      "text": "Round End: Grant your deepkin Everywhere +2|+2. Round Start: From the top: your allies get +1|+1.",
+      "text": "Round End: Grant your deepkin Everywhere +2|+2. Round Start: From the top: your allies get +1|+1. When an ally attacks, the whole crew joins in: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -191,6 +202,23 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }

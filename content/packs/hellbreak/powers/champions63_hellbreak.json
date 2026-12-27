@@ -96,7 +96,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_sol",
-      "text": "Round Start: With 3 or more Flair, your equipped allies get +3|+2 this round. Round Start: Style is armour: your allies get +1|+2.",
+      "text": "Round Start: With 3 or more Flair, your equipped allies get +3|+2 this round. Round Start: Style is armour: your allies get +1|+2. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -128,6 +128,17 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -137,7 +148,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_sol",
-      "text": "When you play a unit while you have no Arm in hand, Conjure a Hellforged Arm. Every 6 Flair, take a bow your way.",
+      "text": "When you play a unit while you have no Arm in hand, Conjure a Hellforged Arm. Every 6 Flair, take a bow your way. When an ally attacks, he winks at the wrong demon: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -205,6 +216,23 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -442,7 +470,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_ambrose",
-      "text": "When you Foresee, gain 1 more Hour. He has already moved: your champions get +1|+0.",
+      "text": "When you Foresee, gain 1 more Hour. He has already moved: your champions get +1|+0. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "foreseen",
@@ -463,6 +491,17 @@
               "power": 1,
               "health": 0,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -503,7 +542,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_ambrose",
-      "text": "Round End: If you have 15+ Hour, deal 4 to every enemy and grant your allies +3|+3.",
+      "text": "Round End: If you have 15+ Hour, deal 4 to every enemy and grant your allies +3|+3. When you play a card, three moves ahead: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -529,6 +568,23 @@
               },
               "op": ">=",
               "right": 15
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }
@@ -1000,7 +1056,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_bridget",
-      "text": "When an ally with Sharpshot attacks, deal 2 to the strongest enemy and 1 to the weakest. Every 5th shot comes back for more: Rally.",
+      "text": "When an ally with Sharpshot attacks, deal 2 to the strongest enemy and 1 to the weakest. Every 5th shot comes back for more: Rally. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -1063,6 +1119,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -1213,7 +1280,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_bridget",
-      "text": "When you equip a gun, create a Fleeting copy of it in hand. Every 3rd gun, open the locker: grant all allies +2|+2.",
+      "text": "When you equip a gun, create a Fleeting copy of it in hand. Every 3rd gun, open the locker: grant all allies +2|+2. When an ally attacks, the brass hits the floor: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -1266,6 +1333,23 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }
@@ -1371,7 +1455,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_rhea",
-      "text": "Round End: Pin the strongest enemy, so it opens next round Stunned. If they have 2 units or fewer, the storm digs in: deal 3 to it as well.",
+      "text": "Round End: Pin the strongest enemy, so it opens next round Stunned. If they have 2 units or fewer, the storm digs in: deal 3 to it as well. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -1419,6 +1503,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -1586,7 +1681,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_rhea",
-      "text": "Round Start: Each of your equipped allies throws its equipment at a random enemy, and it comes back. The returning blade cuts deep: your equipped allies get +1|+1.",
+      "text": "Round Start: Each of your equipped allies throws its equipment at a random enemy, and it comes back. The returning blade cuts deep: your equipped allies get +1|+1. When an ally attacks, it always comes back: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1618,6 +1713,23 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }

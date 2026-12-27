@@ -172,7 +172,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_sumi",
-      "text": "Sumi carries Inkstone (+2|+2, Elusive). When you cast a spell, your Yokai allies get +2|+0 this round.",
+      "text": "Sumi carries Inkstone (+2|+2, Elusive). When you cast a spell, your Yokai allies get +2|+0 this round. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -186,6 +186,17 @@
               "with_subtype": "yokai"
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -195,7 +206,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_sumi",
-      "text": "When you cast a spell that costs 3 or more, summon an Ink Tiger and grant your Inked allies +2|+2.",
+      "text": "When you cast a spell that costs 3 or more, summon an Ink Tiger and grant your Inked allies +2|+2. When you cast a spell, the ink runs up the page: your strongest ally gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -223,6 +234,23 @@
               "right": 3
             }
           ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            }
+          ]
         }
       ]
     },
@@ -232,7 +260,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_daigo",
-      "text": "Game Start: Add 4 spent Drumbeats toward my level-up. When you summon a Samurai ally, Beat 2 on it.",
+      "text": "Game Start: Add 4 spent Drumbeats toward my level-up. When you summon a Samurai ally, Beat 2 on it. When an ally attacks, the drum skips no beat: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -258,6 +286,23 @@
             {
               "type": "event_card_subtype",
               "subtype": "samurai"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }
@@ -307,7 +352,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_daigo",
-      "text": "Round End: Beat 1 on every ally. If you attacked this round, make it 2 on your Samurai and heal them 1.",
+      "text": "Round End: Beat 1 on every ally. If you attacked this round, make it 2 on your Samurai and heal them 1. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -343,6 +388,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -573,7 +629,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hisoka",
-      "text": "When you summon an Elusive ally, deal 2 to the weakest enemy.",
+      "text": "When you summon an Elusive ally, deal 2 to the weakest enemy. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -596,6 +652,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -692,7 +759,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hisoka",
-      "text": "Hisoka carries Kite String (+2|+2, Quick Attack). Your Yokai allies have Elusive.",
+      "text": "Hisoka carries Kite String (+2|+2, Quick Attack). Your Yokai allies have Elusive. When you play a card, the wind is on your side: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -703,6 +770,23 @@
               "keyword": "elusive",
               "duration": "permanent",
               "with_subtype": "yokai"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }

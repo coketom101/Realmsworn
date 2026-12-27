@@ -236,7 +236,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_pell",
-      "text": "Game Start: Gain 1 mana gem. Your Prototypes in hand and deck get +0|+2.",
+      "text": "Game Start: Gain 1 mana gem. Your Prototypes in hand and deck get +0|+2. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -250,6 +250,17 @@
               "keyword": "expansion1:prototype",
               "power": 0,
               "health": 2
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -387,7 +398,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_pell",
-      "text": "Pell carries Pell's Goggles (+2|+3, Tough). When you summon a Prototype ally, grant it +2|+2.",
+      "text": "Pell carries Pell's Goggles (+2|+3, Tough). When you summon a Prototype ally, grant it +2|+2. When you summon an ally, version two is better: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -404,6 +415,23 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "expansion1:prototype"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -597,7 +625,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_vosk",
-      "text": "Round End: Grant your allies with Redline Everywhere +2|+2. Round Start: Coolant for all: your allies get +0|+2 and heal your Nexus 1.",
+      "text": "Round End: Grant your allies with Redline Everywhere +2|+2. Round Start: Coolant for all: your allies get +0|+2 and heal your Nexus 1. When you play a card, the needle passes red: your strongest ally gets +1|+1 and heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -627,6 +655,23 @@
               "op": "heal",
               "target": "own_nexus",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
             }
           ]
         }
@@ -680,7 +725,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_vosk",
-      "text": "Round Start: Grant all allies Quick Attack. When an ally attacks, grant it +2|+0 this round. The heat keeps them off you: Round Start: deal 2 to all enemies.",
+      "text": "Round Start: Grant all allies Quick Attack. When an ally attacks, grant it +2|+0 this round. The heat keeps them off you: Round Start: deal 2 to all enemies. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -722,6 +767,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }

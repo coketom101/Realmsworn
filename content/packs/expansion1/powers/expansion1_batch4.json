@@ -52,7 +52,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_gilda",
-      "text": "Game Start: Gain 1 mana gem. When an item on an ally is Honed, heal that ally 2. It also gets +0|+1.",
+      "text": "Game Start: Gain 1 mana gem. When an item on an ally is Honed, heal that ally 2. It also gets +0|+1. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -82,6 +82,17 @@
               "power": 0,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -132,7 +143,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_gilda",
-      "text": "Round End: Hone every ally's items 1. Every 6th Hone rings the anvil: grant all allies +1|+2.",
+      "text": "Round End: Hone every ally's items 1. Every 6th Hone rings the anvil: grant all allies +1|+2. When you summon an ally, the last buckle is done up: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -175,6 +186,23 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -303,7 +331,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_peregrine",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Talisman, or your Talisman in hand costs 2 less. Round Start: Luck finds you a friend: summon a Charm Seller.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Talisman, or your Talisman in hand costs 2 less. Round Start: Luck finds you a friend: summon a Charm Seller. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -330,6 +358,17 @@
             {
               "op": "summon",
               "card": "expansion1:charm_seller"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -543,7 +582,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_peregrine",
-      "text": "Every third Talisman rolls at least epic, and a legendary Talisman blesses every ally. Round Start: Gain 1 Luck.",
+      "text": "Every third Talisman rolls at least epic, and a legendary Talisman blesses every ally. Round Start: Gain 1 Luck. When you play a card, there is a charm in the hem: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -567,6 +606,23 @@
               "op": "add_counter",
               "counter": "luck",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }

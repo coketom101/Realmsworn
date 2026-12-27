@@ -148,7 +148,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_mereku",
-      "text": "When you play a Canopic Jar, grant your strongest ally +2|+2 too. Round Start: Natron and gold: your Mummies get +1|+1 Everywhere and heal your Nexus 2.",
+      "text": "When you play a Canopic Jar, grant your strongest ally +2|+2 too. Round Start: Natron and gold: your Mummies get +1|+1 Everywhere and heal your Nexus 2. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -186,6 +186,17 @@
               "amount": 2
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -195,7 +206,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_mereku",
-      "text": "Mereku carries Jackal Jar (+2|+2, Tough). Your Mummy allies have Canopic. When a Mummy dies, nothing is wasted: your Mummies get +1|+1.",
+      "text": "Mereku carries Jackal Jar (+2|+2, Tough). Your Mummy allies have Canopic. When a Mummy dies, nothing is wasted: your Mummies get +1|+1. When you summon an ally, a jar is sealed: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -225,6 +236,23 @@
             {
               "type": "event_card_subtype",
               "subtype": "mummy"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -399,7 +427,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ashenti",
-      "text": "When you summon a Mummy ally, all enemies get -1|-0 this round. It wraps itself as well: that ally gets +0|+2. Round Start: Eyes full of sand: all enemies get -1|-0.",
+      "text": "When you summon a Mummy ally, all enemies get -1|-0 this round. It wraps itself as well: that ally gets +0|+2. Round Start: Eyes full of sand: all enemies get -1|-0. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -464,6 +492,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -616,7 +655,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ashenti",
-      "text": "Round Start: All enemies get -1|-0. Enemies with 0 Power can't block this round. Your allies walk behind the dust: +1|+1.",
+      "text": "Round Start: All enemies get -1|-0. Enemies with 0 Power can't block this round. Your allies walk behind the dust: +1|+1. When an ally attacks, the sand closes behind it: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -646,6 +685,23 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -789,7 +845,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nebkhet",
-      "text": "Round Start: Your allies with Monument get +2|+2 Everywhere. Round Start: Another course of stone: your allies get +1|+1.",
+      "text": "Round Start: Your allies with Monument get +2|+2 Everywhere. Round Start: Another course of stone: your allies get +1|+1. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -814,6 +870,17 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -871,7 +938,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nebkhet",
-      "text": "Round Start: Grant your allies +1|+1 for every 3 times your Monuments have worked (up to +3|+3).",
+      "text": "Round Start: Grant your allies +1|+1 for every 3 times your Monuments have worked (up to +3|+3). When you summon an ally, one more block is laid: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -913,6 +980,23 @@
               "type": "counter_at_least",
               "counter": "monuments",
               "value": 3
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }

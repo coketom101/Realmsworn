@@ -447,7 +447,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_thale",
-      "text": "When an ally with Clue attacks, the strongest enemy becomes Vulnerable this round and your attacker gets +2|+2.",
+      "text": "When an ally with Clue attacks, the strongest enemy becomes Vulnerable this round and your attacker gets +2|+2. When you play a card, that is a clue: your strongest ally gets +1|+1 and heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -478,6 +478,23 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
             }
           ]
         }
@@ -624,7 +641,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_thale",
-      "text": "Round Start: Deal 1 to the strongest enemy and the enemy Nexus for every 3 Clues gathered. With 9, the proof is plain: that enemy is Silenced and Vulnerable too.",
+      "text": "Round Start: Deal 1 to the strongest enemy and the enemy Nexus for every 3 Clues gathered. With 9, the proof is plain: that enemy is Silenced and Vulnerable too. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -689,6 +706,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }

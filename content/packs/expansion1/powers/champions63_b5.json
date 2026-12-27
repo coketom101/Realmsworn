@@ -515,7 +515,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_teodric",
-      "text": "Game Start: Add 3 Rebukes toward my level-up. Create 2 Mirror Novices in hand. When you cast a spell, grant your allies +2|+0.",
+      "text": "Game Start: Add 3 Rebukes toward my level-up. Create 2 Mirror Novices in hand. When you cast a spell, grant your allies +2|+0. When you cast a spell, the mirror hands it back: your strongest ally gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -541,6 +541,23 @@
               "power": 2,
               "health": 0,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -590,7 +607,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_teodric",
-      "text": "When the enemy casts a spell, heal your allies 2. Round End: The gate is polished every evening: summon a Mirror Initiate and heal your Nexus 5.",
+      "text": "When the enemy casts a spell, heal your allies 2. Round End: The gate is polished every evening: summon a Mirror Initiate and heal your Nexus 5. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "enemy_plays",
@@ -619,6 +636,17 @@
               "op": "heal",
               "target": "own_nexus",
               "amount": 5
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }

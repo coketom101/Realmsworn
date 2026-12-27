@@ -96,7 +96,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_vaultmaw",
-      "text": "Round End: Every enemy that owes Debt owes 1 more. Every 5 Souls, call in the loans.",
+      "text": "Round End: Every enemy that owes Debt owes 1 more. Every 5 Souls, call in the loans. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -152,6 +152,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -289,7 +300,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_vaultmaw",
-      "text": "Round Start: If you have 16+ Souls, you win the game.",
+      "text": "Round Start: If you have 16+ Souls, you win the game. When you play a card, the interest is added: your strongest ally gets +1|+1 and heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -307,6 +318,23 @@
               },
               "op": ">=",
               "right": 16
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
             }
           ]
         }
@@ -442,7 +470,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_cressida",
-      "text": "Round End: Heal your Infused allies 1. Every 6th Infusion, adjust the mixture.",
+      "text": "Round End: Heal your Infused allies 1. Every 6th Infusion, adjust the mixture. When you play a card, the dose is doubled: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -510,6 +538,23 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
+            }
+          ]
         }
       ]
     },
@@ -519,7 +564,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_cressida",
-      "text": "Cressida carries Violet Vial (+2|+2, Regeneration, Lifesteal). When an ally gains Infused, grant it +2|+0.",
+      "text": "Cressida carries Violet Vial (+2|+2, Regeneration, Lifesteal). When an ally gains Infused, grant it +2|+0. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_gains_stacks",
@@ -536,6 +581,17 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "hellbreak:infused"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -664,7 +720,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_harrow",
-      "text": "When a Quarry dies, gain 1 Trophy and the strongest enemy becomes the next Quarry. Every 4 Trophies, hang one on the wall: grant all allies +2|+1.",
+      "text": "When a Quarry dies, gain 1 Trophy and the strongest enemy becomes the next Quarry. Every 4 Trophies, hang one on the wall: grant all allies +2|+1. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -716,6 +772,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -831,7 +898,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_harrow",
-      "text": "Round Start: Make every enemy Quarry. Your allies have Challenger this round. With 8 Trophies, the prey freezes: Quarry can't block this round.",
+      "text": "Round Start: Make every enemy Quarry. Your allies have Challenger this round. With 8 Trophies, the prey freezes: Quarry can't block this round. When an ally attacks, the forest hunts with it: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -883,6 +950,23 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -968,7 +1052,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_velvetine",
-      "text": "When you borrow a unit, it takes the stage with Quick Attack and Elusive this round. Every 3rd act, an encore.",
+      "text": "When you borrow a unit, it takes the stage with Quick Attack and Elusive this round. Every 3rd act, an encore. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "you_steal",
@@ -1040,6 +1124,17 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -1049,7 +1144,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_velvetine",
-      "text": "When a borrowed unit attacks, it gets +3|+0 this round. Round Start: Another round for the house: your allies get +1|+1.",
+      "text": "When a borrowed unit attacks, it gets +3|+0 this round. Round Start: Another round for the house: your allies get +1|+1. When you play a card, the red smoke curls: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -1078,6 +1173,23 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }
@@ -1264,7 +1376,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_gorrow",
-      "text": "When you Graft, heal your strongest ally fully and draw 1 (once a round). Every 4th coupling, sound the whistle: deal 3 to all enemies.",
+      "text": "When you Graft, heal your strongest ally fully and draw 1 (once a round). Every 4th coupling, sound the whistle: deal 3 to all enemies. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_grafted",
@@ -1313,6 +1425,17 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -1322,7 +1445,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_gorrow",
-      "text": "When you summon a unit with Carriage, grant your strongest ally Tough. It also gets +1|+1. Round Start: Next stop: your allies get +1|+1.",
+      "text": "When you summon a unit with Carriage, grant your strongest ally Tough. It also gets +1|+1. Round Start: Next stop: your allies get +1|+1. When an ally attacks, mind the gap: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1368,6 +1491,23 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }

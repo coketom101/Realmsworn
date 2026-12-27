@@ -60,7 +60,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dominy",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Standing Tile. When a Domino falls again, heal your Nexus 1. Round Start: A tile stands itself up: summon a Cairn Nudger.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Standing Tile. When a Domino falls again, heal your Nexus 1. Round Start: A tile stands itself up: summon a Cairn Nudger. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -98,6 +98,17 @@
               "card": "expansion1:cairn_nudger"
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -107,7 +118,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dominy",
-      "text": "When you play your second card in a round: Every Domino in the row falls again. Every 4th fallen tile clicks into place: refill 1 mana and grant your champions +1|+1.",
+      "text": "When you play your second card in a round: Every Domino in the row falls again. Every 4th fallen tile clicks into place: refill 1 mana and grant your champions +1|+1. When you play a card, a stone leans on the next: heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -162,6 +173,16 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }

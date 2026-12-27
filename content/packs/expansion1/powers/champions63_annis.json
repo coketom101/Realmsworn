@@ -82,7 +82,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_annis",
-      "text": "Round Start: Turn your weakest follower into a Distorted copy of the strongest enemy. Every 3rd time, the original forgets itself: Silence it.",
+      "text": "Round Start: Turn your weakest follower into a Distorted copy of the strongest enemy. Every 3rd time, the original forgets itself: Silence it. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -143,6 +143,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -274,7 +285,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_annis",
-      "text": "Round Start: Summon a Distorted copy of every enemy. Then the tide pulls: every enemy gets -1|-0 for good.",
+      "text": "Round Start: Summon a Distorted copy of every enemy. Then the tide pulls: every enemy gets -1|-0 for good. When you play a card, the bowl shows a better day: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -317,6 +328,23 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }

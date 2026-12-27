@@ -147,7 +147,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ottoline",
-      "text": "Round Start: Plant a Shrapnel Charge. Every 5th blast knocks them flat: Stun all enemies.",
+      "text": "Round Start: Plant a Shrapnel Charge. Every 5th blast knocks them flat: Stun all enemies. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -185,6 +185,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -243,7 +254,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ottoline",
-      "text": "Ottoline carries Sapper's Goggles (+2|+2, Tough). When one of your countdowns ends: Grant all allies +2|+0.",
+      "text": "Ottoline carries Sapper's Goggles (+2|+2, Tough). When one of your countdowns ends: Grant all allies +2|+0. When you play a card, tick goes the small one: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",
@@ -254,6 +265,23 @@
               "power": 2,
               "health": 0,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }

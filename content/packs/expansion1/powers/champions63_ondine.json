@@ -137,7 +137,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ondine",
-      "text": "When an ally dies: Amalgam 3. Every 3rd body, the vat boils over: deal 2 to all enemies. Round Start: Fresh stitches: your allies get +1|+1 and heal your Nexus 1.",
+      "text": "When an ally dies: Amalgam 3. Every 3rd body, the vat boils over: deal 2 to all enemies. Round Start: Fresh stitches: your allies get +1|+1 and heal your Nexus 1. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -196,6 +196,17 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -250,7 +261,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ondine",
-      "text": "Round Start: Amalgam 2. Your constructs have Overwhelm and +3|+0. Round End: Something in jar nine opens its eyes: summon an Acid Spitter and heal your Nexus 4.",
+      "text": "Round Start: Amalgam 2. Your constructs have Overwhelm and +3|+0. Round End: Something in jar nine opens its eyes: summon an Acid Spitter and heal your Nexus 4. When you summon an ally, waste not a drop: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -288,6 +299,23 @@
               "op": "heal",
               "target": "own_nexus",
               "amount": 4
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }

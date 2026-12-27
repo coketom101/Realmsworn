@@ -80,6 +80,7 @@ func _check_art(db):
 	var total = 0
 	for k in counts:
 		total += counts[k]
+	check("art complete", PcArt.short_of().is_empty(), "missing beside the game: %s" % [PcArt.short_of()])
 	var path = db.art_file("base:brute") if db != null else ""
 	var tex = CardWidget.texture(path)
 	check("art pictures", total > 300, "%d found in %s" % [total, ArtFolder.main_folder()])

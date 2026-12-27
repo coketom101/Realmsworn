@@ -6569,3 +6569,9 @@ can't read. The installed version does the unpacking, so this helps from the nex
 - tools/simulate_adventure.gd `rate` prints DRY for battles lost by an empty deck, and the rating runs warn about them.
 - tools/everywhere_pass.py no longer drops Everywhere from a star whose text grows past the card limit when a clause is added (its docstring always said stars were exempt); 16 older stars with room for it gained the word that way.
 - Not touched: the two spare star sets, most of which still rate below 7.
+
+## Missing pictures on PC (2026-12-27, after 3.3)
+- Thomas's freshly unpacked 3.3 showed no pictures but the low-quality ones of Malachar, Aurelian and Eternus. That is what the game looks like without its `art` folder (those three come from the .pck). The published zip is whole: Windows' own "Extract All" gives all 32,910 files on a real Windows machine and the game finds them. The .exe comes out of the zip first and the card pictures last, and the game looked for pictures only once, at its start.
+- The home screen now says "PICTURES ARE MISSING" with how many, counts again every three seconds and takes them in when they arrive (PcArt.short_of, MenuOffers._art_missing). The build tells it how many there should be (res://art_count.json, tools/windows/pc_art_count.py).
+- Half the files in the zip were useless: Godot's export imported the pictures in build/ and left an .import file beside each (16,449). build_windows.sh puts a .gdignore there first, and the build fails on .import files or more than 30,000 files. The build is also many minutes quicker.
+- HOW TO RUN.txt still spoke of a separate card art download; it no longer does.

@@ -226,7 +226,7 @@ func test_enemies_answer_a_spare_set():
 	completed = true
 
 # Balanced answers a champion's own six stars, raised on 27 Dec 2026, with stronger enemies; Power Fantasy (on which the
-# ratings are measured), easy roads and spare sets do not (AdventureRun.OWN_SET_ANSWER).
+# ratings are measured) and spare sets do not (AdventureRun.OWN_SET_ANSWER).
 func test_balanced_enemies_answer_a_champions_own_set():
 	var spare = StarSets.for_run(db, OWN + "_set2")
 	var powers = {}
@@ -243,6 +243,6 @@ func test_balanced_enemies_answer_a_champions_own_set():
 					var plain = "nightmare" if "nightmare" in adv else "normal"
 					check(run.stars_answer()["power"] == AdventureRun.SPARE_SET_ANSWER["boosted" if setting else "balanced"][plain], "a spare set keeps its own answer: " + adv)
 	for key in powers:
-		var full = 0 if key.begins_with("base:") or "adv_ashen_road" in key else 24   # the Ashen Road has two stars
+		var full = 0 if key.begins_with("base:") else 24
 		check(powers[key] == int(round(full * int(key.get_slice(" ", 2)) / 6.0)), "%s: %d" % [key, powers[key]])
 	completed = true

@@ -1,10 +1,12 @@
 """Every star power is stronger than it was and many play differently (Thomas, 2026-12-24; tools/star_dynamic)."""
+import copy
 import json
 import os
 import sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, os.path.join(ROOT, "tools"))
+import everywhere_pass  # noqa: E402
 import star_dynamic  # noqa: E402
 import star_rewrite  # noqa: E402
 
@@ -92,3 +94,7 @@ def test_the_weaker_champions_lifts_only_add():
             assert now.text == " ".join([was.text] + stars[n]), (cid, n)
             assert now.abilities[:len(was.abilities)] == was.abilities, (cid, n)
             assert len(now.abilities) > len(was.abilities), (cid, n)
+            # and what reached cards in hand and deck before still does (27 Dec 2026: eight stars had lost their Everywhere)
+            before, after = [everywhere_pass.convert({"id": cid, "kind": "star_power", "text": x.text, "abilities": copy.deepcopy(x.abilities)}, "powers")
+                             for x in (was, now)]
+            assert [a for a, b in zip(before["abilities"], after["abilities"]) if "everywhere" in json.dumps(a) and a != b] == [], (cid, n)

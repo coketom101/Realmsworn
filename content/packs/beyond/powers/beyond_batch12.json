@@ -66,7 +66,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ezra",
-      "text": "Round End: Grant your Lawman allies +1|+1 for every enemy you have captured (up to 3). Every 4th prisoner breaks rocks: gain 2 adventure gold and deal 2 to all enemies.",
+      "text": "Round End: Grant your Lawman allies Everywhere +1|+1 for every enemy you have captured (up to 3). Every 4th prisoner breaks rocks: gain 2 adventure gold and deal 2 to all enemies.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -91,7 +91,8 @@
                 ]
               },
               "duration": "permanent",
-              "with_subtype": "lawman"
+              "with_subtype": "lawman",
+              "everywhere": true
             }
           ]
         },

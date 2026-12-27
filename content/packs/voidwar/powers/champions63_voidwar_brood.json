@@ -880,7 +880,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_gorvax",
-      "text": "Round Start: Give every ally 1 Carapace. Every 5 shed, what lies beneath is faster: grant all allies +2|+0. Round Start: Feeding makes them bold: your Brood get +1|+1.",
+      "text": "Round Start: Give every ally 1 Carapace. Every 5 shed, what lies beneath is faster: grant all allies +2|+0. Round Start: Feeding makes them bold: your Brood get +1|+1 Everywhere.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -925,7 +925,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "brood"
+              "with_subtype": "brood",
+              "everywhere": true
             }
           ]
         }

@@ -78,7 +78,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ruska",
-      "text": "Round End: If an ally struck the enemy Nexus this round, grant your Bloodsworn allies +2|+2. Round Start: Salt and iron: your Bloodsworn get +1|+1 and heal your Nexus 2.",
+      "text": "Round End: If an ally struck the enemy Nexus this round, grant your Bloodsworn allies Everywhere +2|+2. Round Start: Salt and iron: your Bloodsworn get +1|+1 Everywhere and heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -89,7 +89,8 @@
               "power": 2,
               "health": 2,
               "duration": "permanent",
-              "with_subtype": "bloodsworn"
+              "with_subtype": "bloodsworn",
+              "everywhere": true
             }
           ],
           "conditions": [
@@ -109,7 +110,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "bloodsworn"
+              "with_subtype": "bloodsworn",
+              "everywhere": true
             },
             {
               "op": "heal",

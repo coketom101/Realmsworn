@@ -1446,7 +1446,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_halden",
-   "text": "Round End: Your allies with Patch heal fully and get +2|+2 for the next model. Round Start: Product recall: deal 3 to the strongest enemy and your allies get +1|+1.",
+   "text": "Round End: Your allies with Patch heal fully and get +2|+2 Everywhere for the next model. Round Start: Product recall: deal 3 to the strongest enemy and your allies get +1|+1.",
    "abilities": [
     {
      "trigger": "round_end",
@@ -1463,7 +1463,8 @@
        "power": 2,
        "health": 2,
        "duration": "permanent",
-       "with_keyword": "beyond:patch"
+       "with_keyword": "beyond:patch",
+       "everywhere": true
       }
      ]
     },
@@ -1848,7 +1849,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_ozzie",
-   "text": "Ozzie carries Pilot's Visor (+2|+2, Quick Attack). Your Drone allies have Uplink. Round End: Back to the charging racks: heal your Nexus 4 and your Drones get +1|+1.",
+   "text": "Ozzie carries Pilot's Visor (+2|+2, Quick Attack). Your Drone allies have Uplink. Round End: Back to the charging racks: heal your Nexus 4 and your Drones get +1|+1 Everywhere.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -1876,7 +1877,8 @@
        "power": 1,
        "health": 1,
        "duration": "permanent",
-       "with_subtype": "drone"
+       "with_subtype": "drone",
+       "everywhere": true
       }
      ]
     }

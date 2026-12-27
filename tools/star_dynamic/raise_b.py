@@ -114,7 +114,7 @@ champion("expansion1:teodric",
 champion("astra_rev:morvath",
          s2=at("A monk forgets to breathe", body("void_monk")),
          s5=on("ally_attacks", "the cold goes ahead", it(1, 1), who="voidborn"),
-         s4=at("Only the still remain", team(1, 1, "voidborn"), mend(1)))
+         s4=at("Only the still remain", team(1, 2, "voidborn"), mend(1)))
 champion("beyond:ada",
          s2=at("Word gets round town", body("tracker_hound")),
          s5=on("ally_attacks", "hands where I can see them", it(1, 1), who="lawman"),

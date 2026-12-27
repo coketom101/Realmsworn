@@ -117,7 +117,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_kragmaw",
-      "text": "Round Start: Give your allies with Ruin 1 more Ruin. Every 4th enemy to die opens a fissure: deal 2 to all enemies. Round Start: The rubble moves: your allies get +1|+2.",
+      "text": "Round Start: Give your allies with Ruin Everywhere 1 more Ruin. Every 4th enemy to die opens a fissure: deal 2 to all enemies. Round Start: The rubble moves: your allies get +1|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -127,7 +127,8 @@
               "target": "all_allies",
               "keyword": "expansion1:ruin",
               "amount": 1,
-              "with_keyword": "expansion1:ruin"
+              "with_keyword": "expansion1:ruin",
+              "everywhere": true
             }
           ]
         },

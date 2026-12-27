@@ -654,7 +654,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_mirabel",
-      "text": "Round End: If you have 2 cards or fewer in hand, draw 1 and grant all allies +0|+1. Round Start: Bread is shared: heal your Nexus 2 and your Pilgrims get +1|+1.",
+      "text": "Round End: If you have 2 cards or fewer in hand, draw 1 and grant all allies +0|+1. Round Start: Bread is shared: heal your Nexus 2 and your Pilgrims get +1|+1 Everywhere.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -696,7 +696,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "pilgrim"
+              "with_subtype": "pilgrim",
+              "everywhere": true
             }
           ]
         }

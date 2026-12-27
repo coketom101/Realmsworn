@@ -80,7 +80,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wenna",
-      "text": "Round Start: The Wyrm stirs: the Din rises by 2. While it sleeps, its breath hides you: your Hushed allies get +1|+1. Round Start: Hold your breath: Stun the strongest enemy and your allies get +1|+1.",
+      "text": "Round Start: The Wyrm stirs: the Din rises by 2. While it sleeps, its breath hides you: your Hushed allies get +1|+1 Everywhere. Round Start: Hold your breath: Stun the strongest enemy and your allies get +1|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -100,7 +100,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_keyword": "hushed"
+              "with_keyword": "hushed",
+              "everywhere": true
             }
           ]
         },
@@ -115,7 +116,7 @@
               "op": "buff",
               "target": "all_allies",
               "power": 1,
-              "health": 1,
+              "health": 2,
               "duration": "permanent"
             }
           ]
@@ -128,7 +129,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wenna",
-      "text": "Round End: The Din rises by 1 for each enemy unit. Past 14, the walls shake: deal 1 to all enemies. Round Start: Not a sound: your allies with Hushed get +1|+2.",
+      "text": "Round End: The Din rises by 1 for each enemy unit. Past 14, the walls shake: deal 1 to all enemies. Round Start: Not a sound: your allies with Hushed get +1|+2 Everywhere.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -188,7 +189,8 @@
               "power": 1,
               "health": 2,
               "duration": "permanent",
-              "with_keyword": "hushed"
+              "with_keyword": "hushed",
+              "everywhere": true
             }
           ]
         }

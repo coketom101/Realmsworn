@@ -823,7 +823,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_zell",
-      "text": "Zell carries Zell's Silk Scarf (+1|+3, SpellShield). When a Fortune comes true, grant all allies +0|+2. Round Start: The house always wins: your Performers get +2|+2.",
+      "text": "Zell carries Zell's Silk Scarf (+1|+3, SpellShield). When a Fortune comes true, grant all allies +0|+2. Round Start: The house always wins: your Performers get +2|+2 Everywhere.",
       "abilities": [
         {
           "trigger": "hex_bursts",
@@ -846,7 +846,8 @@
               "power": 2,
               "health": 2,
               "duration": "permanent",
-              "with_subtype": "performer"
+              "with_subtype": "performer",
+              "everywhere": true
             }
           ]
         }

@@ -873,7 +873,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_edmund",
-      "text": "When an ally with Feral survives damage, it gets Overwhelm and deals 2 to the enemy Nexus. Round End: They lick their wounds: heal your Nexus 4 and your Beasts get +1|+1.",
+      "text": "When an ally with Feral survives damage, it gets Overwhelm and deals 2 to the enemy Nexus. Round End: They lick their wounds: heal your Nexus 4 and your Beasts get +1|+1 Everywhere.",
       "abilities": [
         {
           "trigger": "ally_survives_damage",
@@ -911,7 +911,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "beast"
+              "with_subtype": "beast",
+              "everywhere": true
             }
           ]
         }

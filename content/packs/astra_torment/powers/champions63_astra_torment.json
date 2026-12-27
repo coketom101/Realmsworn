@@ -254,7 +254,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_vexis",
-      "text": "Vexis carries Warden's Keyring (+2|+3, Tough). When a Tormentor ally attacks, Shackle the weakest enemy. Round Start: Iron discipline: your Tormentors get +1|+1.",
+      "text": "Vexis carries Warden's Keyring (+2|+3, Tough). When a Tormentor ally attacks, Shackle the weakest enemy. Round Start: Iron discipline: your Tormentors get +1|+1 Everywhere.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -301,7 +301,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "tormentor"
+              "with_subtype": "tormentor",
+              "everywhere": true
             }
           ]
         }

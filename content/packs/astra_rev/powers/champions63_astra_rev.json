@@ -457,7 +457,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_null",
-      "text": "Round End: Unmake the weakest enemy follower if it has 2 or less Power, or 1 per 3 Void Shards you have. Round Start: The quiet spreads: your Voidborn get +1|+2.",
+      "text": "Round End: Unmake the weakest enemy follower if it has 2 or less Power, or 1 per 3 Void Shards you have. Round Start: The quiet spreads: your Voidborn get +1|+2 Everywhere.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -518,7 +518,8 @@
               "power": 1,
               "health": 2,
               "duration": "permanent",
-              "with_subtype": "voidborn"
+              "with_subtype": "voidborn",
+              "everywhere": true
             }
           ]
         }

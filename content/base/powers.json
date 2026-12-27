@@ -4236,7 +4236,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_sefa",
-      "text": "Round End: If 6 or more allies have died this battle, revive your 6 most recently dead allies (once a battle). Round Start: The lantern swings: your Elementals get +1|+1.",
+      "text": "Round End: If 6 or more allies have died this battle, revive your 6 most recently dead allies (once a battle). Round Start: The lantern swings: your Elementals get +1|+1 Everywhere.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -4274,7 +4274,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "elemental"
+              "with_subtype": "elemental",
+              "everywhere": true
             }
           ]
         }

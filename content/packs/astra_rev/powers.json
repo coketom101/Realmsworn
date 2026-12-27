@@ -232,7 +232,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_rev_eternus",
-      "text": "Eternus carries Seal of Ending (+2|+2, Lifesteal). When you summon a Herald ally, Awakening 2. Round Start: They will hold until it is done: your Heralds get +1|+2.",
+      "text": "Eternus carries Seal of Ending (+2|+2, Lifesteal). When you summon a Herald ally, Awakening 2. Round Start: They will hold until it is done: your Heralds get +1|+2 Everywhere.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -261,7 +261,8 @@
               "power": 1,
               "health": 2,
               "duration": "permanent",
-              "with_subtype": "herald"
+              "with_subtype": "herald",
+              "everywhere": true
             }
           ]
         }

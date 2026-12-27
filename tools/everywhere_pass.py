@@ -299,6 +299,8 @@ GUARD_LONG_OK = frozenset((
 
 def _too_long(entry, new, old):
     """The length guard (star powers are not held to it): see GUARD_LEN."""
+    if entry.get("kind") == "star_power":
+        return False
     champ = entry.get("champion") or entry.get("supertype") == "champion"
     limit = GUARD_LEN_CHAMPION if champ else GUARD_LEN
     if entry.get("id") in GUARD_LONG_OK or len(old) > limit:

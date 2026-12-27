@@ -2449,7 +2449,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hoshi",
-      "text": "Your allies have Seal: when one kills a unit, create a copy of that unit in your hand. It also learns the name: +1|+1. Round Start: Extra credit: your Students get +1|+2.",
+      "text": "Your allies have Seal: when one kills a unit, create a copy of that unit in your hand. It also learns the name: +1|+1. Round Start: Extra credit: your Students get +1|+2 Everywhere.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -2483,7 +2483,8 @@
               "power": 1,
               "health": 2,
               "duration": "permanent",
-              "with_subtype": "student"
+              "with_subtype": "student",
+              "everywhere": true
             }
           ]
         }
@@ -2549,7 +2550,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hoshi",
-      "text": "Round Start: Every card in your hand costs 1 less. When an ally kills a unit, grant your allies +2|+0 this round. Round Start: Homework is done: your Students get +1|+1.",
+      "text": "Round Start: Every card in your hand costs 1 less. When an ally kills a unit, grant your allies +2|+0 this round. Round Start: Homework is done: your Students get +1|+1 Everywhere.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -2582,7 +2583,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "student"
+              "with_subtype": "student",
+              "everywhere": true
             }
           ]
         }
@@ -3043,7 +3045,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kaiden",
-      "text": "Round Start: Gain 1 Light and grant your Student allies +0|+2. Round End: With 8 or fewer cards in your deck, a spare squad reports in: shuffle 8 of Patrol Mech into it.",
+      "text": "Round Start: Gain 1 Light and grant your Student allies Everywhere +0|+2. Round End: With 8 or fewer cards in your deck, a spare squad reports in: shuffle 8 of Patrol Mech into it.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -3059,7 +3061,8 @@
               "power": 0,
               "health": 2,
               "duration": "permanent",
-              "with_subtype": "student"
+              "with_subtype": "student",
+              "everywhere": true
             }
           ]
         },

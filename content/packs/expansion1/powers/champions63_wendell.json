@@ -117,7 +117,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wendell",
-      "text": "Round End: Heal your Nexus 1 for each level-up this battle, up to 5. Calm, he shares his lunch: grant all allies +0|+2. Round Start: Fresh air: your Giants get +1|+1.",
+      "text": "Round End: Heal your Nexus 1 for each level-up this battle, up to 5. Calm, he shares his lunch: grant all allies +0|+2. Round Start: Fresh air: your Giants get +1|+1 Everywhere.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -164,7 +164,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "giant"
+              "with_subtype": "giant",
+              "everywhere": true
             }
           ]
         }

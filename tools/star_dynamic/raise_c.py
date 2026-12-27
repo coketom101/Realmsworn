@@ -228,7 +228,7 @@ champion("expansion1:maelis",
          s5=at("They swing at fog", dull(1)))
 champion("expansion1:wenna",
          s6=dusk("Don't wake it", body("snowfield_decoy"), mend(5)),
-         s3=at("Hold your breath", freeze, team(1, 1)))
+         s3=at("Hold your breath", freeze, team(1, 2)))
 champion("expansion1:teodric",
          s3=dusk("The gate is polished every evening", body("mirror_initiate"), mend(5)),
          s4=at("Look at yourself", hit(3), team(1, 1)))

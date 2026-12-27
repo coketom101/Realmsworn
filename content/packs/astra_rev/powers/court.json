@@ -1203,7 +1203,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_morvath",
-      "text": "Round End: Every enemy without Endure gets -1|-0 more. What the cold takes, the still keep: your Endure allies get +1|+1. Round Start: Only the still remain: your Voidborn get +1|+1 and heal your Nexus 1.",
+      "text": "Round End: Every enemy without Endure gets -1|-0 more. What the cold takes, the still keep: your Endure allies get +1|+1 Everywhere. Round Start: Only the still remain: your Voidborn get +1|+2 Everywhere and heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -1227,7 +1227,8 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_keyword": "astra_rev:endure"
+              "with_keyword": "astra_rev:endure",
+              "everywhere": true
             }
           ]
         },
@@ -1238,9 +1239,10 @@
               "op": "buff",
               "target": "all_allies",
               "power": 1,
-              "health": 1,
+              "health": 2,
               "duration": "permanent",
-              "with_subtype": "voidborn"
+              "with_subtype": "voidborn",
+              "everywhere": true
             },
             {
               "op": "heal",

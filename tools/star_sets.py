@@ -398,7 +398,7 @@ def build_const(book, cid, s, stars, card):
 
 def raised_clauses():
     """{(champion id, set): {star: P}}: the clauses that brought the weak sets above 7 (tools/star_dynamic/raise_sets_*.py)."""
-    from star_dynamic import raise_sets_1, raise_sets_2, raise_sets_3  # noqa: F401  (they fill SPARE)
+    from star_dynamic import raise_sets_1, raise_sets_2, raise_sets_3, raise_sets_4  # noqa: F401  (they fill SPARE)
     from star_dynamic.raise_core import SPARE
     return SPARE
 

@@ -84,7 +84,7 @@ champion("beyond:kessa",
 champion("beyond:linnet",
          s1=dusk("She winds the last one up", body("puppeteer"), mend(4)),
          s3=refill("the workshop finds more thread", "marionette", 8, 8),
-         s5=on("nexus_damaged", "a stitch in time", mend(1)),
+         s5=thick_walls("Every seam is sewn twice", 2),
          s6=at("The strings hold", team(2, 2)))
 champion("beyond:grimwald",
          s3=dusk("One more on the ledge", body("bell_tower_guardian"), mend(4)),
@@ -351,3 +351,11 @@ champion("forgotten:emberlyn",
          s5=at("Heel", freeze))
 champion("base:oswin",
          s5=refill("the drowned bell calls more of them up", "drowned_bellringer"))
+
+# The last six (round three): most of what beat them was the Long Night, whose Frostbite takes the Power out of an
+# attack. What answers it is damage and healing that need no attack.
+champion("expansion1:hilde", s1=at("Stones first, questions after", sweep(2), mend(4)))
+champion("voidwar:seralyth", s5=at("Every facet burns", sweep(2), mend(4)))
+champion("beyond:takumi", s5=at("Point defence online", sweep(2), mend(4)))
+champion("beyond:pike", s2=at("He throws the switch", sweep(2), mend(4)))
+champion("voidwar:gorvax", s5=at("Spit and seal", sweep(2), mend(4)))

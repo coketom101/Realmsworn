@@ -235,7 +235,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_linnet",
-      "text": "Linnet carries Pincushion Heart (+2|+2, SpellShield). When you summon a Phantom ally, give the enemy a Cursed Doll. When a Phantom attacks, pins and needles: deal 2 to the weakest enemy. When your Nexus takes damage, a stitch in time: heal your Nexus 1.",
+      "text": "Linnet carries Pincushion Heart (+2|+2, SpellShield). When you summon a Phantom ally, give the enemy a Cursed Doll. When a Phantom attacks, pins and needles: deal 2 to the weakest enemy. Game Start: Every seam is sewn twice: your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -284,12 +284,13 @@
           ]
         },
         {
-          "trigger": "nexus_damaged",
+          "trigger": "game_start",
           "effects": [
             {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": 1
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }

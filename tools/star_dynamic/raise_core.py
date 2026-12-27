@@ -221,6 +221,13 @@ def refill(says, card, n=12, left=12):
     return f
 
 
+def thick_walls(says, n):
+    """For champions beaten by a storm of small hits on their Nexus, too fast for healing to answer."""
+    def f(pack):
+        return P("Game Start: %s: your Nexus takes %d less damage from each hit." % (says, n), GS(rule("nexus", "tough", n)))
+    return f
+
+
 def at(says, *effects, start=True, cond=None, given=""):
     """given: the condition in words, "with 3 or fewer allies" (cond holds it)."""
     def f(pack):

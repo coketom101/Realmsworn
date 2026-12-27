@@ -137,7 +137,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_osbert",
-      "text": "When you Rewrite a card: Deal 2 to all enemies. Round Start: A second coat: your allies get +1|+1.",
+      "text": "When you Rewrite a card: Deal 2 to all enemies. Round Start: A second coat: your allies get +1|+1. Round End: With 12 or fewer cards in your deck, somebody finds more paper: shuffle 12 of Hoarse Town Crier into your deck.",
       "abilities": [
         {
           "trigger": "card_rewritten",
@@ -158,6 +158,27 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:town_crier",
+              "count": 12,
+              "side": "own"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 12
             }
           ]
         }
@@ -211,7 +232,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_osbert",
-      "text": "Round Start: Rewrite 2 cards at random and gain 1 mana gem. The words walk out: the units in your hand get +1|+1.",
+      "text": "Round Start: Rewrite 2 cards at random and gain 1 mana gem. The words walk out: the units in your hand get +1|+1. Round End: The crier repeats it: summon a Hoarse Town Crier and heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -238,6 +259,20 @@
               "cards": "hand_units",
               "power": 1,
               "health": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:town_crier"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
             }
           ]
         }

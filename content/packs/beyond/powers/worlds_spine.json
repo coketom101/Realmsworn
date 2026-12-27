@@ -663,7 +663,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_grenna",
-   "text": "When a Stone Shard dies, deal 2 to the strongest enemy.",
+   "text": "When a Stone Shard dies, deal 2 to the strongest enemy. Round End: The slope settles: summon a Cracked Colossus and heal your Nexus 4.",
    "abilities": [
     {
      "trigger": "ally_dies",
@@ -686,6 +686,20 @@
        },
        "op": ">=",
        "right": 1
+      }
+     ]
+    },
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:cracked_colossus"
+      },
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 4
       }
      ]
     }
@@ -737,7 +751,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_grenna",
-   "text": "Grenna carries Basalt Heart (+2|+3, Tough). Your Elemental allies have Splinter. When an Elemental attacks, splinters spray: deal 2 to the weakest enemy.",
+   "text": "Grenna carries Basalt Heart (+2|+3, Tough). Your Elemental allies have Splinter. When an Elemental attacks, splinters spray: deal 2 to the weakest enemy. Round Start: Bedrock: your allies get +1|+1 and deal 2 to the strongest enemy.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -772,6 +786,23 @@
        },
        "op": ">=",
        "right": 1
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 2
       }
      ]
     }
@@ -1369,7 +1400,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_ragna",
-   "text": "When you cast a Boulder, it also deals 3 to the strongest enemy.",
+   "text": "When you cast a Boulder, it also deals 3 to the strongest enemy. Round End: A hill you had not noticed gets up: summon a Mountain Slinger and heal your Nexus 5.",
    "abilities": [
     {
      "trigger": "spell_cast",
@@ -1392,6 +1423,20 @@
        },
        "op": ">=",
        "right": 1
+      }
+     ]
+    },
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:mountain_sling"
+      },
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 5
       }
      ]
     }
@@ -1497,7 +1542,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_ragna",
-   "text": "Round Start: If you've Hurled 10 or more times, deal 3 to all enemies.",
+   "text": "Round Start: If you've Hurled 10 or more times, deal 3 to all enemies. Round Start: Bigger rocks: your allies get +1|+1 and deal 2 to the strongest enemy.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -1521,6 +1566,23 @@
        },
        "op": ">=",
        "right": 1
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 2
       }
      ]
     }
@@ -2283,7 +2345,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_vellka",
-   "text": "Game Start: Add 3 Parts toward my level-up. Round Start: Grant your strongest Titan +2|+3.",
+   "text": "Game Start: Add 3 Parts toward my level-up. Round Start: Grant your strongest Titan +2|+3. Round End: The night shift: summon a Forge Golem and heal your Nexus 4.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -2305,6 +2367,20 @@
        "health": 3,
        "duration": "permanent",
        "with_subtype": "titan"
+      }
+     ]
+    },
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:forge_golem"
+      },
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 4
       }
      ]
     }
@@ -2355,7 +2431,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_vellka",
-   "text": "When you summon a Titan, count 2 Parts. Every 4th Part, choose the fitting.",
+   "text": "When you summon a Titan, count 2 Parts. Every 4th Part, choose the fitting. Round Start: Scaffolding up: your allies get +1|+1 and deal 3 to the strongest enemy.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -2420,6 +2496,23 @@
        },
        "op": ">=",
        "right": 1
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 3
       }
      ]
     }

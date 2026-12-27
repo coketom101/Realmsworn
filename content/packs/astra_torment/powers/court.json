@@ -497,7 +497,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_ysgarde",
-      "text": "Game Start: Add 3 Nexus hits toward my level-up. When your Nexus takes damage, grant your weakest ally +2|+2.",
+      "text": "Game Start: Add 3 Nexus hits toward my level-up. When your Nexus takes damage, grant your weakest ally +2|+2. Round End: She has a list: summon a Bitter Courtier and heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -518,6 +518,20 @@
               "power": 2,
               "health": 2,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_torment:bitter_courtier"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
             }
           ]
         }
@@ -603,7 +617,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_ysgarde",
-      "text": "Round End: If your Nexus took damage this round, grant your allies +2|+2.",
+      "text": "Round End: If your Nexus took damage this round, grant your allies +2|+2. Round End: With 8 or fewer cards in your deck, everybody she ever wronged signs up: shuffle 8 of Bitter Courtier into your deck.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -621,6 +635,27 @@
               "type": "counter_at_least",
               "counter": "nexus_hits_round",
               "value": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "astra_torment:bitter_courtier",
+              "count": 8,
+              "side": "own"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 8
             }
           ]
         }
@@ -1184,7 +1219,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_brask",
-      "text": "Round End: Execute every enemy with 3 Health or less. The axe drinks: each grants your champions +1|+1.",
+      "text": "Round End: Execute every enemy with 3 Health or less. The axe drinks: each grants your champions +1|+1. Round Start: Heads down: all enemies get -1|-0.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -1206,6 +1241,28 @@
                   "duration": "permanent"
                 }
               ]
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_enemies",
+              "power": -1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -1257,7 +1314,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_brask",
-      "text": "Round End: Execute every enemy with 3 Health or less. Each one deals 2 to the enemy Nexus.",
+      "text": "Round End: Execute every enemy with 3 Health or less. Each one deals 2 to the enemy Nexus. Round End: He wipes the blade: summon a Cell Torturer and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -1272,6 +1329,20 @@
                   "amount": 2
                 }
               ]
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_torment:cell_torturer"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }

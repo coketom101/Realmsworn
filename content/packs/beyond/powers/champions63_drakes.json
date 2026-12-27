@@ -310,7 +310,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kestrel",
-      "text": "When you mount an ally, draw 1 (once a round). Every 3rd mount, call the formation.",
+      "text": "When you mount an ally, draw 1 (once a round). Every 3rd mount, call the formation. Round End: Straps checked, bellies full: summon a Harness Maker and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "ally_grafted",
@@ -390,6 +390,20 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:harness_maker"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
+            }
+          ]
         }
       ]
     },
@@ -454,7 +468,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kestrel",
-      "text": "Kestrel carries Ashwing Harness (+2|+2, Overwhelm). Your riders have Quick Attack. When a Rider attacks, lances down: deal 2 to the weakest enemy.",
+      "text": "Kestrel carries Ashwing Harness (+2|+2, Overwhelm). Your riders have Quick Attack. When a Rider attacks, lances down: deal 2 to the weakest enemy. Round Start: Out of the sun: your allies get +1|+1 and deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -494,6 +508,23 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
             }
           ]
         }
@@ -1262,7 +1293,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_glimmerscale",
-      "text": "When you spend a Hoard Coin, draw 1 (once a round). Every 5th coin, buy something nice.",
+      "text": "When you spend a Hoard Coin, draw 1 (once a round). Every 5th coin, buy something nice. Round Start: All that glitters: your allies get +1|+1 and deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -1328,6 +1359,23 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -1387,7 +1435,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_glimmerscale",
-      "text": "Glimmerscale carries Glimmering Scales (+2|+3, Tough). Your drakes have Glint. When a Drake attacks, coins rain down: deal 1 to the weakest enemy and it gets +1|+1.",
+      "text": "Glimmerscale carries Glimmering Scales (+2|+3, Tough). Your drakes have Glint. When a Drake attacks, coins rain down: deal 1 to the weakest enemy and it gets +1|+1. Round End: A guard for the vault: summon a Hoard Sentry and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1426,6 +1474,20 @@
             {
               "type": "event_card_subtype",
               "subtype": "drake"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:hoard_sentry"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -1594,7 +1656,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ysra",
-      "text": "When you summon a Rider ally, grant it Breath and +2|+0.",
+      "text": "When you summon a Rider ally, grant it Breath and +2|+0. Round End: Embers in the nest: summon an Ember Drake and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1620,6 +1682,20 @@
             },
             {
               "type": "event_is_other"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:ember_drake"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -1708,7 +1784,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ysra",
-      "text": "When an ally with Breath attacks, deal 2 more to all enemies.",
+      "text": "When an ally with Breath attacks, deal 2 more to all enemies. Round Start: Breathe out: deal 1 to all enemies and your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -1723,6 +1799,23 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "beyond:breath"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }
@@ -1927,7 +2020,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_durga",
-      "text": "Game Start: Add 2 equips toward my level-up and create a Drakescale Mail in hand. When an allied drake dies, grant your equipped allies +2|+2.",
+      "text": "Game Start: Add 2 equips toward my level-up and create a Drakescale Mail in hand. When an allied drake dies, grant your equipped allies +2|+2. Round Start: Hammered flat: deal 3 to the strongest enemy and your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1958,6 +2051,23 @@
             {
               "type": "event_card_subtype",
               "subtype": "drake"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 3
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }
@@ -2202,7 +2312,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_durga",
-      "text": "Round Start: Grant your equipped allies +3|+3. The plates lock: they also get Barrier this round.",
+      "text": "Round Start: Grant your equipped allies +3|+3. The plates lock: they also get Barrier this round. Round End: The armourer banks the fire: summon a Master Armourer and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -2226,6 +2336,20 @@
               "duration": "round"
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:master_armourer"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            }
+          ]
         }
       ]
     },
@@ -2235,7 +2359,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_pip_and_cinder",
-      "text": "Game Start: Add 2 Imprints toward my level-up. Round End: Grant your drakes Everywhere +2|+0 and your weakest ally +2|+2.",
+      "text": "Game Start: Add 2 Imprints toward my level-up. Round End: Grant your drakes Everywhere +2|+0 and your weakest ally +2|+2. Round Start: Curled up together: heal your Nexus 4 and your Drakes get +1|+2 Everywhere.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2265,6 +2389,25 @@
               "power": 2,
               "health": 2,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent",
+              "with_subtype": "drake",
+              "everywhere": true
             }
           ]
         }
@@ -2418,7 +2561,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_pip_and_cinder",
-      "text": "Cinder carries Cinder's Little Crown (+2|+3, Quick Attack). When you summon a drake costing 2 or less, it copies the Power, Health and keywords of your strongest other drake.",
+      "text": "Cinder carries Cinder's Little Crown (+2|+3, Quick Attack). When you summon a drake costing 2 or less, it copies the Power, Health and keywords of your strongest other drake. Round End: Big brother watches the nest: summon an Eldest Brother.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -2444,6 +2587,15 @@
               "right": 2
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:eldest_brother"
+            }
+          ]
         }
       ]
     },
@@ -2453,7 +2605,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_pip_and_cinder",
-      "text": "Round Start: Your drakes copy the Power, Health and keywords of your strongest drake. Then the strongest shows off: +2|+2.",
+      "text": "Round Start: Your drakes copy the Power, Health and keywords of your strongest drake. Then the strongest shows off: +2|+2. When an enemy attacks, hands off the eggs: deal 3 to it.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -2474,6 +2626,16 @@
               "power": 2,
               "health": 2,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "event_unit",
+              "amount": 3
             }
           ]
         }
@@ -2567,7 +2729,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vyrrith",
-      "text": "When an allied drake dies, heal your Nexus 3 and grant your Molt allies +2|+0.",
+      "text": "When an allied drake dies, heal your Nexus 3 and grant your Molt allies +2|+0. Round End: What you left behind stands up: summon a Skinshifter and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -2590,6 +2752,20 @@
             {
               "type": "event_card_subtype",
               "subtype": "drake"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:skinshifter"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -2680,7 +2856,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vyrrith",
-      "text": "Vyrrith carries Shed Crown (+2|+3, Regeneration). Your drakes have Molt. When a Drake attacks, new claws, never used: it gets +2|+1.",
+      "text": "Vyrrith carries Shed Crown (+2|+3, Regeneration). Your drakes have Molt. When a Drake attacks, new claws, never used: it gets +2|+1. Round Start: Fresh skin: your allies get +1|+1 and deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -2714,6 +2890,23 @@
             {
               "type": "event_card_subtype",
               "subtype": "drake"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
             }
           ]
         }

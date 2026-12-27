@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_linnet",
-      "text": "Game Start: Add 3 Curse strikes toward my level-up. Round End: Give the enemy two Cursed Dolls.",
+      "text": "Game Start: Add 3 Curse strikes toward my level-up. Round End: Give the enemy two Cursed Dolls. Round End: She winds the last one up: summon a Puppeteer and heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -32,6 +32,20 @@
               "op": "add_counter",
               "counter": "dolls_gifted",
               "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:puppeteer"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
             }
           ]
         }
@@ -82,7 +96,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_linnet",
-      "text": "When a Cursed enemy dies, heal your Nexus 3. Draw 1 the first time each round.",
+      "text": "When a Cursed enemy dies, heal your Nexus 3. Draw 1 the first time each round. Round End: With 8 or fewer cards in your deck, the workshop finds more thread: shuffle 8 of Marionette into your deck.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -117,6 +131,27 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "beyond:marionette",
+              "count": 8,
+              "side": "own"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 8
+            }
+          ]
         }
       ]
     },

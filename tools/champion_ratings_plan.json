@@ -15,11 +15,13 @@
     "astra_torment:champ_brask",
     "astra_torment:champ_hollowmaw",
     "astra_torment:champ_ysgarde",
+    "base:champ_aldous",
     "base:champ_anselm",
     "base:champ_corvin",
     "base:champ_garrow",
     "base:champ_gorm",
     "base:champ_grask",
+    "base:champ_oswin",
     "base:champ_rhoswen",
     "base:champ_sefa",
     "base:champ_tamsin",
@@ -113,6 +115,7 @@
   ],
   "why": "Which of the champions still below 7 run out of cards (27 Dec 2026)",
   "tests": [
+    "nightmare",
     "crown"
   ]
 }

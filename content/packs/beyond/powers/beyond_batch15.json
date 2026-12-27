@@ -217,7 +217,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_aisling",
-      "text": "Aisling carries Mourning Veil (+2|+2, Elusive). Your Phantom allies have Wail. When a Phantom dies, the song swells: your allies get +1|+1.",
+      "text": "Aisling carries Mourning Veil (+2|+2, Elusive). Your Phantom allies have Wail. When a Phantom dies, the song swells: your allies get +1|+1. Round Start: A voice behind them: Stun the strongest enemy and your allies get +1|+0.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -248,6 +248,22 @@
               "subtype": "phantom"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -257,7 +273,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_aisling",
-      "text": "When an ally with Wail dies, deal 3 to the enemy Nexus and give all enemies -1|-0 for good.",
+      "text": "When an ally with Wail dies, deal 3 to the enemy Nexus and give all enemies -1|-0 for good. Round End: They sing you home: summon a Graveyard Mourner and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -279,6 +295,20 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "beyond:wail"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:graveyard_mourner"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -869,7 +899,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_grimwald",
-      "text": "Round Start: If you don't have the attack token, grant your allies +0|+3 this round and your allies with Vigil Everywhere +2|+0 for good.",
+      "text": "Round Start: If you don't have the attack token, grant your allies +0|+3 this round and your allies with Vigil Everywhere +2|+0 for good. Round End: One more on the ledge: summon a Bell-Tower Guardian and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -899,6 +929,20 @@
               },
               "op": "==",
               "right": 0
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:bell_tower_guardian"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -970,7 +1014,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_grimwald",
-      "text": "Grimwald carries Watchman's Lantern (+1|+4, Tough). When an ally blocks, deal 2 to the enemy Nexus. When an enemy attacks, claws of slate: deal 2 to it.",
+      "text": "Grimwald carries Watchman's Lantern (+1|+4, Tough). When an ally blocks, deal 2 to the enemy Nexus. When an enemy attacks, claws of slate: deal 2 to it. Round Start: Stone does not tire: your allies get +1|+1 and deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "ally_blocks",
@@ -988,6 +1032,23 @@
             {
               "op": "damage",
               "target": "event_unit",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
               "amount": 2
             }
           ]

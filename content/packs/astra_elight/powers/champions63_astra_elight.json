@@ -346,7 +346,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_benedikt",
-      "text": "Game Start: Add 2 passes toward my level-up. Every ally you equip is blessed at the forge: +3|+3 and Reliquary.",
+      "text": "Game Start: Add 2 passes toward my level-up. Every ally you equip is blessed at the forge: +3|+3 and Reliquary. Round End: With 8 or fewer cards in your deck, the abbey sends novices: shuffle 8 of Abbey Squire into your deck.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -373,6 +373,27 @@
               "target": "event_unit",
               "keyword": "astra_elight:reliquary",
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "astra_elight:abbey_squire",
+              "count": 8,
+              "side": "own"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 8
             }
           ]
         }
@@ -559,7 +580,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_benedikt",
-      "text": "Benedikt carries Benedikt's Forge Hammer (+2|+2, Tough). Your Templars have Reliquary. When an ally attacks, holy sparks: it gets +1|+1 and deal 1 to the weakest enemy.",
+      "text": "Benedikt carries Benedikt's Forge Hammer (+2|+2, Tough). Your Templars have Reliquary. When an ally attacks, holy sparks: it gets +1|+1 and deal 1 to the weakest enemy. Round End: The anvil is blessed again: summon an Armourer of the Order and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -592,6 +613,20 @@
               "op": "damage",
               "target": "weakest_enemy",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_elight:armourer_of_the_order"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -1066,7 +1101,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_lumen",
-      "text": "Round End: Advance your Beacons 1, then your Knight allies get Everywhere +0|+3.",
+      "text": "Round End: Advance your Beacons 1, then your Knight allies get Everywhere +0|+3. Round End: Lights out, but one: summon a Lamplighter and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -1084,6 +1119,20 @@
               "duration": "permanent",
               "with_subtype": "knight",
               "everywhere": true
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_elight:lamplighter"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -1209,7 +1258,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_lumen",
-      "text": "When a Beacon is lit, grant all allies +2|+2 and play an Unlit Beacon.",
+      "text": "When a Beacon is lit, grant all allies +2|+2 and play an Unlit Beacon. Round Start: No shadow long enough: Stun the strongest enemy and your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",
@@ -1224,6 +1273,22 @@
             {
               "op": "summon",
               "card": "astra_elight:unlit_beacon"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }

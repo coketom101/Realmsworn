@@ -262,7 +262,7 @@ champion("expansion1:hilde",
 champion("base:corvin",
          s2=at("A keeper comes with a spade", body("corpse_lantern_bearer")),
          s5=on("ally_attacks", "mist grips their ankles", it(1, 1), pick_off(1), who="wraith"),
-         s4=at("The fen remembers names", team(1, 1)))
+         s3=at("The fen remembers names", team(1, 1)))
 champion("base:ysolde",
          s2=at("A thrall cracks free", body("rime_thrall")),
          s5=on("ally_attacks", "frost runs up the blade", it(2, 1), who="rimeborn"),

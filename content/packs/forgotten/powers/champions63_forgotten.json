@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_emberlyn",
-      "text": "Game Start: Add 3 Devotion toward my level-up. When you summon a dog, give it 1 Devoted.",
+      "text": "Game Start: Add 3 Devotion toward my level-up. When you summon a dog, give it 1 Devoted. Round End: Everybody home before dark: summon a Loyal Hound and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -33,6 +33,20 @@
             {
               "type": "event_card_subtype",
               "subtype": "dog"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "forgotten:loyal_hound"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }
@@ -219,7 +233,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_emberlyn",
-      "text": "Emberlyn carries Matching Collars (+2|+3, Tough, Regeneration). When you summon a dog, grant your other allies +2|+2. When a Dog attacks, good dog: it gets +2|+1.",
+      "text": "Emberlyn carries Matching Collars (+2|+3, Tough, Regeneration). When you summon a dog, grant your other allies +2|+2. When a Dog attacks, good dog: it gets +2|+1. Round Start: Heel: Stun the strongest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -254,6 +268,25 @@
             {
               "type": "event_card_subtype",
               "subtype": "dog"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -1062,7 +1095,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_jalena",
-      "text": "Round Start: Give every enemy 1 Insisted. Every 3rd round, the kitchen table meeting.",
+      "text": "Round Start: Give every enemy 1 Insisted. Every 3rd round, the kitchen table meeting. Round End: Drinks at hers: summon a Concierge and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1147,6 +1180,20 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "forgotten:concierge"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
+            }
+          ]
         }
       ]
     },
@@ -1209,7 +1256,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_jalena",
-      "text": "Insisted enemies have Vulnerable. When an Insisted enemy dies, Rally. Your side stands straighter: grant all allies +1|+1.",
+      "text": "Insisted enemies have Vulnerable. When an Insisted enemy dies, Rally. Your side stands straighter: grant all allies +1|+1. Round Start: A look across the room: Stun the strongest enemy.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1253,6 +1300,25 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "forgotten:insisted"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

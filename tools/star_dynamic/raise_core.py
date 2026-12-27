@@ -15,6 +15,7 @@ that pack first, then in the base game.
 from star_dynamic.core import *  # noqa: F401,F403
 from star_dynamic.core import A, FOE, M, P, RE, RS, buff, card_sub, dmg, draw, drain, full, gem, has_kw, heal, is_champ, kw, op, step, stun, summon, temp, tkw
 import star_rewrite
+from star_rewrite import N, cmp
 
 RAISE = {}
 _LISTS = {}
@@ -212,6 +213,14 @@ def _conds(*cs):
 
 # ---------- clauses ----------
 
+def refill(says, card, n=12, left=12):
+    """For champions who draw so much that they lose with a full Nexus because their deck is empty."""
+    def f(pack):
+        words, ability = restock(card, n)(pack)
+        return P("Round End: With %d or fewer cards in your deck, %s: %s." % (left, says, words), RE(ability, cond=cmp(N("deck"), "<=", left)))
+    return f
+
+
 def at(says, *effects, start=True, cond=None, given=""):
     """given: the condition in words, "with 3 or fewer allies" (cond holds it)."""
     def f(pack):
@@ -253,9 +262,9 @@ def tally(n, what, trigger, name, says, *effects, who=None):
 def champion(who, **stars):
     """who: "<pack>:<name>" of the champion id "<pack>:champ_<name>"; s1..s6: a clause or a list of them."""
     pack, name = who.split(":")
-    cid = "%s:champ_%s" % (pack, name)
-    assert cid not in RAISE, "two entries for " + cid
-    RAISE[cid] = {}
+    mine = RAISE.setdefault("%s:champ_%s" % (pack, name), {})
     for s, clauses in stars.items():
         done = [c(pack) for c in (clauses if isinstance(clauses, list) else [clauses])]
-        RAISE[cid][int(s[1])] = P(" ".join(p.text for p in done), *[a for p in done for a in p.abilities])
+        if int(s[1]) in mine:  # raise_c.py adds to what raise_a.py or raise_b.py gave
+            done.insert(0, mine[int(s[1])])
+        mine[int(s[1])] = P(" ".join(p.text for p in done), *[a for p in done for a in p.abilities])

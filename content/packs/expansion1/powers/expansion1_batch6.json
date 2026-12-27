@@ -80,7 +80,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wenna",
-      "text": "Round Start: The Wyrm stirs: the Din rises by 2. While it sleeps, its breath hides you: your Hushed allies get +1|+1 Everywhere.",
+      "text": "Round Start: The Wyrm stirs: the Din rises by 2. While it sleeps, its breath hides you: your Hushed allies get +1|+1. Round Start: Hold your breath: Stun the strongest enemy and your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -100,8 +100,23 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_keyword": "hushed",
-              "everywhere": true
+              "with_keyword": "hushed"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }
@@ -236,7 +251,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wenna",
-      "text": "When the Wyrm wakes on the enemy, it eats their strongest unit and Frostbites the rest. Fed and fond of you, it leaves your allies +2|+2.",
+      "text": "When the Wyrm wakes on the enemy, it eats their strongest unit and Frostbites the rest. Fed and fond of you, it leaves your allies +2|+2. Round End: Don't wake it: summon a Snowfield Decoy and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "wyrm_wakes_on_enemy",
@@ -260,6 +275,20 @@
               "power": 2,
               "health": 2,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:snowfield_decoy"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }
@@ -346,7 +375,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_corisande",
-      "text": "When one of your Gambits comes true, gain 1 mana gem. Every 3rd true call pays double: draw 2.",
+      "text": "When one of your Gambits comes true, gain 1 mana gem. Every 3rd true call pays double: draw 2. Round End: A second plan under the first: summon a Pike Sergeant and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "gambit_pays",
@@ -384,6 +413,20 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:pike_sergeant"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }
@@ -477,7 +520,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_corisande",
-      "text": "Round Start: Make two more Gambits. Each that comes true deals 3 to the enemy's strongest unit and 2 to the enemy Nexus.",
+      "text": "Round Start: Make two more Gambits. Each that comes true deals 3 to the enemy's strongest unit and 2 to the enemy Nexus. Round Start: Exactly where you wanted them: Stun the strongest enemy.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -511,6 +554,25 @@
                   "amount": 3
                 }
               ]
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

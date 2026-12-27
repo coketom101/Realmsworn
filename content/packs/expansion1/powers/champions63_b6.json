@@ -313,7 +313,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_fen",
-      "text": "Game Start: Add 2 feedings toward my level-up. Create 2 Badger Treats in hand. When an ally with Companion survives damage, it bites back: +1|+1.",
+      "text": "Game Start: Add 2 feedings toward my level-up. Create 2 Badger Treats in hand. When an ally with Companion survives damage, it bites back: +1|+1. Round End: A nose at the door: summon a Village Dog and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -345,6 +345,20 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "expansion1:companion"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:village_dog"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }
@@ -394,7 +408,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_fen",
-      "text": "When you play a Badger Treat, draw 1. Every 3rd treat is one for you: heal your Nexus 3.",
+      "text": "When you play a Badger Treat, draw 1. Every 3rd treat is one for you: heal your Nexus 3. Round Start: Good girl: your allies get +1|+1 and deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -445,6 +459,23 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
             }
           ]
         }
@@ -648,7 +679,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_morel",
-      "text": "Game Start: Add 4 Spores toward my level-up. Create 2 Spore Clouds in hand.",
+      "text": "Game Start: Add 4 Spores toward my level-up. Create 2 Spore Clouds in hand. Round End: It grew while you were talking: summon a Spore Mother and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -662,6 +693,20 @@
               "op": "create",
               "card": "expansion1:spore_cloud",
               "count": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:spore_mother"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -712,7 +757,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_morel",
-      "text": "When a Spore dies, grant your weakest ally +2|+2.",
+      "text": "When a Spore dies, grant your weakest ally +2|+2. Round Start: Everything is a little rotten: all enemies get -1|-0 and your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -729,6 +774,25 @@
             {
               "type": "event_card_is",
               "card": "expansion1:spore"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_enemies",
+              "power": -1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }

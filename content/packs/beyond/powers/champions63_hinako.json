@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hinako",
-      "text": "Game Start: Hinako's first two Trials start 1 step done. When she rises: Grant her Barrier and your other allies +2|+2.",
+      "text": "Game Start: Hinako's first two Trials start 1 step done. When she rises: Grant her Barrier and your other allies +2|+2. Round End: With 8 or fewer cards in your deck, the club takes new members: shuffle 8 of Sparring Partner into your deck.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -46,6 +46,27 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "beyond:godspark"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "beyond:sparring_partner",
+              "count": 8,
+              "side": "own"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 8
             }
           ]
         }
@@ -104,7 +125,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hinako",
-      "text": "When an ally dies: Grant Hinako Everywhere +2|+2, and 1 Devotion if she is on the board. Round Start: She waves: your allies get +1|+1.",
+      "text": "When an ally dies: Grant Hinako Everywhere +2|+2, and 1 Devotion if she is on the board. Round Start: She waves: your allies get +1|+1. Round End: A candle in the old shrine: summon an Old Shrine Keeper and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -161,6 +182,20 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:old_shrine_keeper"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }

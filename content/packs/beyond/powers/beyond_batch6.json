@@ -740,7 +740,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kessa",
-      "text": "When an Ephemeral ally attacks, grant it +3|+0 this round. If it strikes the enemy Nexus, create a copy of it in hand.",
+      "text": "When an Ephemeral ally attacks, grant it +3|+0 this round. If it strikes the enemy Nexus, create a copy of it in hand. Round End: The next batch is drained: summon a Gene Sculptor and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -772,6 +772,20 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "ephemeral"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:gene_sculptor"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -942,7 +956,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kessa",
-      "text": "Round End: Your allies lose Ephemeral: clones stay for good. Side by side, they grow alike: all allies get +1|+1.",
+      "text": "Round End: Your allies lose Ephemeral: clones stay for good. Side by side, they grow alike: all allies get +1|+1. Round Start: Improved once more: your allies get +1|+1 and deal 3 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -963,6 +977,23 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 3
             }
           ]
         }

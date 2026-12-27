@@ -735,7 +735,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_aunee",
-      "text": "Round End: If your strongest ally has 8 or more Power, draw 1. If it doesn't, lift it: it gets +2|+2.",
+      "text": "Round End: If your strongest ally has 8 or more Power, draw 1. If it doesn't, lift it: it gets +2|+2. Round Start: Too bright to look at: Stun the strongest enemy and your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -777,6 +777,22 @@
               },
               "op": "<=",
               "right": 7
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }
@@ -900,7 +916,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_aunee",
-      "text": "Round Start: Your Ascended allies get +3|+0 and Overwhelm this round. Deal 1 to the enemy Nexus for each Ascension.",
+      "text": "Round Start: Your Ascended allies get +3|+0 and Overwhelm this round. Deal 1 to the enemy Nexus for each Ascension. Round End: A glow over the hill: summon a Radiant Pilgrim and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -933,6 +949,20 @@
               "type": "counter_at_least",
               "counter": "ascended",
               "value": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:radiant_pilgrim"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }

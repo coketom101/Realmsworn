@@ -85,7 +85,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_moxie",
-      "text": "When a Balloon pops, deal 2 to the strongest enemy.",
+      "text": "When a Balloon pops, deal 2 to the strongest enemy. Round End: The strongman takes a bow: summon a Ribbon Juggler and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "balloon_pops",
@@ -104,6 +104,20 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:ribbon_juggler"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -220,7 +234,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_moxie",
-      "text": "Moxie carries Moxie's Lucky String (+2|+3, Scout). When a Balloon pops, grant all allies +0|+2. When a Performer attacks, confetti in the eyes: deal 2 to the weakest enemy.",
+      "text": "Moxie carries Moxie's Lucky String (+2|+3, Scout). When a Balloon pops, grant all allies +0|+2. When a Performer attacks, confetti in the eyes: deal 2 to the weakest enemy. Round Start: Hush falls over the ring: Stun the strongest enemy.",
       "abilities": [
         {
           "trigger": "balloon_pops",
@@ -257,6 +271,25 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -266,7 +299,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_moxie",
-      "text": "Round Start: Summon a Balloon of every ally. The crowd below cheers: your allies get +1|+1.",
+      "text": "Round Start: Summon a Balloon of every ally. The crowd below cheers: your allies get +1|+1. When an ally strikes the enemy Nexus, the crowd roars: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -279,6 +312,18 @@
         },
         {
           "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_strikes_nexus",
           "effects": [
             {
               "op": "buff",
@@ -1627,7 +1672,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_mirthmaker",
-      "text": "Mirthmaker carries The Golden Key (+2|+2, SpellShield). Round Start: Grant all allies +1|+0 this round for each enemy Toy (up to 3). Grant your Toys Everywhere +1|+1. When a Toy attacks, springs snap: deal 2 to the weakest enemy.",
+      "text": "Mirthmaker carries The Golden Key (+2|+2, SpellShield). Round Start: Grant all allies +1|+0 this round for each enemy Toy (up to 3). Grant your Toys Everywhere +1|+1. When a Toy attacks, springs snap: deal 2 to the weakest enemy. Round Start: Playtime: your allies get +1|+1 and deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1681,6 +1726,23 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -1690,7 +1752,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_mirthmaker",
-      "text": "Round Start: Turn the weakest enemy into a Wind-up Toy. With 6 Toys made, the strongest gets wound up too: -4|-0 for good.",
+      "text": "Round Start: Turn the weakest enemy into a Wind-up Toy. With 6 Toys made, the strongest gets wound up too: -4|-0 for good. Round End: Somebody turns the key again: summon a Jack-in-the-Box and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1751,6 +1813,20 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:jack_in_the_box"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -2043,7 +2119,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_barnaby",
-      "text": "Game Start: Add 2 freed beasts toward my level-up. Round Start: Advance your cages by 1 and grant your beasts Everywhere +2|+0.",
+      "text": "Game Start: Add 2 freed beasts toward my level-up. Round Start: Advance your cages by 1 and grant your beasts Everywhere +2|+0. Round End: The tamer cracks the whip: summon a Lion Tamer and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2071,6 +2147,20 @@
               "duration": "permanent",
               "with_subtype": "beast",
               "everywhere": true
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:lion_tamer"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -2200,7 +2290,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_barnaby",
-      "text": "Barnaby carries Barnaby's Ring of Keys (+2|+3, Tough). When a beast breaks free, grant all allies +2|+2. Round Start: Feeding time: your allies get +1|+2.",
+      "text": "Barnaby carries Barnaby's Ring of Keys (+2|+3, Tough). When a beast breaks free, grant all allies +2|+2. Round Start: Feeding time: your allies get +1|+2. Round Start: They roar as one: all enemies get -1|-0 and deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",
@@ -2223,6 +2313,33 @@
               "power": 1,
               "health": 2,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_enemies",
+              "power": -1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

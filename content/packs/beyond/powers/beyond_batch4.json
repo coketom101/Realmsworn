@@ -298,7 +298,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ottilie",
-      "text": "Game Start: Add 3 ghosts toward my level-up. Each Ephemeral ally you summon gets +4|+3.",
+      "text": "Game Start: Add 3 ghosts toward my level-up. Each Ephemeral ally you summon gets +4|+3. Round Start: The table lifts: your allies get +1|+1 and deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -325,6 +325,23 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "ephemeral"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
             }
           ]
         }
@@ -425,7 +442,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ottilie",
-      "text": "Round End: Hold a Seance. The ghost stays for the next round. Every 3rd ghost brings a message: draw 1 and all enemies get -1|-0.",
+      "text": "Round End: Hold a Seance. The ghost stays for the next round. Every 3rd ghost brings a message: draw 1 and all enemies get -1|-0. Round End: Tea for the departed: summon a Ghost Butler and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -477,6 +494,20 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:ghost_butler"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -611,7 +642,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_pike",
-      "text": "Game Start: Add 2 Spare Parts. When you summon a Patchwork Horror, grant it +4|+4. Round Start: Help is cheap on this street: summon a Lab Assistant.",
+      "text": "Game Start: Add 2 Spare Parts. When you summon a Patchwork Horror, grant it +4|+4. Round Start: Help is cheap on this street: summon a Lab Assistant. Round End: The lightning rod hums: summon a Grave Robber and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -647,6 +678,20 @@
             {
               "op": "summon",
               "card": "beyond:lab_assistant"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:grave_robber"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }
@@ -687,7 +732,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_pike",
-      "text": "When an enemy dies, add 1 more Spare Part and grant your Construct allies +2|+0.",
+      "text": "When an enemy dies, add 1 more Spare Part and grant your Construct allies +2|+0. Round Start: It lives, and it is cross: your allies get +1|+1 and deal 3 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -704,6 +749,23 @@
               "health": 0,
               "duration": "permanent",
               "with_subtype": "construct"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 3
             }
           ]
         }

@@ -90,7 +90,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wilmot",
-      "text": "Round Start: Grant all allies +2|+0 and Bide a Kindling Whelp for 1 round.",
+      "text": "Round Start: Grant all allies +2|+0 and Bide a Kindling Whelp for 1 round. Round Start: Any minute now: your allies get +1|+1 and deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -106,6 +106,23 @@
               "op": "bide",
               "card": "expansion1:ember_whelp",
               "rounds": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
             }
           ]
         }
@@ -207,7 +224,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wilmot",
-      "text": "Round Start: Bide a Patient Inferno for 2 rounds. Every 3rd round, choose what was worth waiting for.",
+      "text": "Round Start: Bide a Patient Inferno for 2 rounds. Every 3rd round, choose what was worth waiting for. Round End: A nap by the fire: summon a Lava Hermit and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -268,6 +285,20 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:patient_hermit"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }

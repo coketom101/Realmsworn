@@ -331,7 +331,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nefrekka",
-      "text": "When an ally refuses to die, deal 3 to the enemy Nexus. The curse settles on the strongest enemy: -2|-2.",
+      "text": "When an ally refuses to die, deal 3 to the enemy Nexus. The curse settles on the strongest enemy: -2|-2. Round Start: Sealed with her name: your allies get +1|+1 and Stun the strongest enemy.",
       "abilities": [
         {
           "trigger": "ally_refuses_death",
@@ -362,6 +362,22 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
             }
           ]
         }
@@ -469,7 +485,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nefrekka",
-      "text": "When an ally refuses to die, it gets +2|+2. Your champions get Deathless again.",
+      "text": "When an ally refuses to die, it gets +2|+2. Your champions get Deathless again. Round End: The queen's guard never sleeps: summon a Royal Mummy Guard and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_refuses_death",
@@ -496,6 +512,20 @@
           "conditions": [
             {
               "type": "event_unit_is_champion"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:royal_guard_mummy"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -583,7 +613,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_takharu",
-      "text": "When you summon a Sacred Scarab, grant it Tough and +2|+0.",
+      "text": "When you summon a Sacred Scarab, grant it Tough and +2|+0. Round Start: Round and round it goes: your allies get +1|+1 and deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -606,6 +636,23 @@
             {
               "type": "event_card_is",
               "card": "beyond:sacred_scarab"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
             }
           ]
         }
@@ -750,7 +797,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_takharu",
-      "text": "Round Start: Summon a Sacred Scarab for every 3 Scarabs reborn (up to 3). Your Sacred Scarabs have Overwhelm.",
+      "text": "Round Start: Summon a Sacred Scarab for every 3 Scarabs reborn (up to 3). Your Sacred Scarabs have Overwhelm. Round End: The sand crawls: summon a Beetle Priest and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -795,6 +842,20 @@
             {
               "type": "event_card_is",
               "card": "beyond:sacred_scarab"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:beetle_priest"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }

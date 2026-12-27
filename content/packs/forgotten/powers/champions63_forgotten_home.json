@@ -236,7 +236,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_juleth",
-      "text": "Game Start: Add 2 Spots toward my level-up. Mark a Wet Floor on the enemy's next empty spot.",
+      "text": "Game Start: Add 2 Spots toward my level-up. Mark a Wet Floor on the enemy's next empty spot. Round Start: Not on her clean floor: deal 3 to the strongest enemy and your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -251,6 +251,23 @@
               "side": "enemy",
               "at": "next_empty",
               "keyword": "forgotten:wet_floor"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 3
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }
@@ -469,7 +486,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_juleth",
-      "text": "Round Start: Mark a random Spot on every empty enemy spot. With 8 sprung, there is nowhere to stand: deal 2 to all enemies.",
+      "text": "Round Start: Mark a random Spot on every empty enemy spot. With 8 sprung, there is nowhere to stand: deal 2 to all enemies. Round End: One last wipe: summon a Strict Aunt and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -543,6 +560,20 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "forgotten:strict_aunt"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }

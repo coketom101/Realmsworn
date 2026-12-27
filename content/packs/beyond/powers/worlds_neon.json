@@ -790,7 +790,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_nyx",
-   "text": "Nyx-7 carries Core Shard (+2|+2, SpellShield). Your Synth allies have Sync. When a Synth attacks, perfect timing, every unit: it gets +1|+1.",
+   "text": "Nyx-7 carries Core Shard (+2|+2, SpellShield). Your Synth allies have Sync. When a Synth attacks, perfect timing, every unit: it gets +1|+1. Round End: Another you is already online: summon a Mirror Frame and heal your Nexus 4.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -821,6 +821,20 @@
        "subtype": "synth"
       }
      ]
+    },
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:mirror_frame"
+      },
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 4
+      }
+     ]
     }
    ]
   },
@@ -830,7 +844,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_nyx",
-   "text": "Round End: All your allies Sync, with or without Sync. With 12 Syncs, the mind reaches theirs: enemies get -1|-1.",
+   "text": "Round End: All your allies Sync, with or without Sync. With 12 Syncs, the mind reaches theirs: enemies get -1|-1. Round Start: Lag spike: Stun the strongest enemy and your allies get +1|+1.",
    "abilities": [
     {
      "trigger": "round_end",
@@ -870,6 +884,22 @@
        },
        "op": ">=",
        "right": 1
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "stun",
+       "target": "strongest_enemy"
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
       }
      ]
     }
@@ -1093,7 +1123,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_ines",
-   "text": "When you play a unit that costs 4 or more, Install. The patient walks out smiling: that unit gets +1|+1.",
+   "text": "When you play a unit that costs 4 or more, Install. The patient walks out smiling: that unit gets +1|+1. Round End: Lie still, this won't hurt: summon a Nurse Unit and heal your Nexus 5.",
    "abilities": [
     {
      "trigger": "card_played",
@@ -1174,6 +1204,20 @@
        "right": 4
       }
      ]
+    },
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:nurse_unit"
+      },
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 5
+      }
+     ]
     }
    ]
   },
@@ -1183,7 +1227,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_ines",
-   "text": "Ines carries Surgeon's Loupe (+1|+3, Regeneration). Your Cyborg allies have Regeneration. When a Cyborg attacks, the new arm works: it gets +2|+1.",
+   "text": "Ines carries Surgeon's Loupe (+1|+3, Regeneration). Your Cyborg allies have Regeneration. When a Cyborg attacks, the new arm works: it gets +2|+1. Round Start: Second generation parts: your allies get +1|+1 and deal 2 to the strongest enemy.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -1212,6 +1256,23 @@
       {
        "type": "event_card_subtype",
        "subtype": "cyborg"
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 2
       }
      ]
     }
@@ -1364,7 +1425,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_halden",
-   "text": "Round End: Your allies with Patch heal fully and get +2|+2 Everywhere for the next model.",
+   "text": "Round End: Your allies with Patch heal fully and get +2|+2 for the next model. Round Start: Product recall: deal 3 to the strongest enemy and your allies get +1|+1.",
    "abilities": [
     {
      "trigger": "round_end",
@@ -1381,8 +1442,24 @@
        "power": 2,
        "health": 2,
        "duration": "permanent",
-       "with_keyword": "beyond:patch",
-       "everywhere": true
+       "with_keyword": "beyond:patch"
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 3
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
       }
      ]
     }
@@ -1526,7 +1603,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_halden",
-   "text": "Round Start: If you have 3 or more allies, give the weakest enemy follower Patch and steal it.",
+   "text": "Round Start: If you have 3 or more allies, give the weakest enemy follower Patch and steal it. Round End: Security signs in: summon a Security Contractor and heal your Nexus 4.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -1558,6 +1635,20 @@
        },
        "op": ">=",
        "right": 1
+      }
+     ]
+    },
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:security_contractor"
+      },
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 4
       }
      ]
     }
@@ -1968,7 +2059,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_kaz",
-   "text": "When an ally with Getaway strikes the enemy Nexus, deal 2 more to the enemy Nexus. Round Start: The crew picks you up: summon a Bike Courier.",
+   "text": "When an ally with Getaway strikes the enemy Nexus, deal 2 more to the enemy Nexus. Round Start: The crew picks you up: summon a Bike Courier. Round End: The van takes the corner on two wheels: summon a Getaway Van.",
    "abilities": [
     {
      "trigger": "ally_strikes_nexus",
@@ -1994,6 +2085,15 @@
        "card": "beyond:bike_courier"
       }
      ]
+    },
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:getaway_van"
+      }
+     ]
     }
    ]
   },
@@ -2003,7 +2103,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_kaz",
-   "text": "Kaz carries Lucky Dice (+2|+1, Quick Attack). When you play a unit that costs 2 or less, grant it +2|+0 this round. When an ally with Getaway attacks, tyres scream: it gets +2|+0 and deal 1 to the weakest enemy.",
+   "text": "Kaz carries Lucky Dice (+2|+1, Quick Attack). When you play a unit that costs 2 or less, grant it +2|+0 this round. When an ally with Getaway attacks, tyres scream: it gets +2|+0 and deal 1 to the weakest enemy. Round Start: Smoke bomb: all enemies get -1|-0 and heal your Nexus 4.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -2050,6 +2150,23 @@
        "keyword": "beyond:getaway"
       }
      ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_enemies",
+       "power": -1,
+       "health": 0,
+       "duration": "permanent"
+      },
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 4
+      }
+     ]
     }
    ]
   },
@@ -2059,7 +2176,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_kaz",
-   "text": "When an ally strikes the enemy Nexus, Rally (once a round). Every 6th hit, the whole street watches: grant all allies +2|+2.",
+   "text": "When an ally strikes the enemy Nexus, Rally (once a round). Every 6th hit, the whole street watches: grant all allies +2|+2. Round End: With 18 or fewer cards in your deck, the whole street wants to race: shuffle 18 of Street Racer into your deck.",
    "abilities": [
     {
      "trigger": "ally_strikes_nexus",
@@ -2102,6 +2219,27 @@
        },
        "op": ">=",
        "right": 1
+      }
+     ]
+    },
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "shuffle_into_deck",
+       "card": "beyond:street_racer",
+       "count": 18,
+       "side": "own"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "deck"
+       },
+       "op": "<=",
+       "right": 18
       }
      ]
     }

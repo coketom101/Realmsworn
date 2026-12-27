@@ -87,7 +87,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_koharu",
-      "text": "When you play your second card in a round, draw 1. Round End: If you played 4 or more cards, keep the pace: gain 2 spell mana.",
+      "text": "When you play your second card in a round, draw 1. Round End: If you played 4 or more cards, keep the pace: gain 2 spell mana. Round End: Cool down, stretch, laugh: summon a Track Captain and heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -124,6 +124,20 @@
               },
               "op": ">=",
               "right": 4
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:track_captain"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
             }
           ]
         }
@@ -270,7 +284,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_koharu",
-      "text": "From your fifth card each round, every card you play deals 3 to the enemy Nexus and refills 1 mana.",
+      "text": "From your fifth card each round, every card you play deals 3 to the enemy Nexus and refills 1 mana. Round End: With 8 or fewer cards in your deck, the whole year signs up: shuffle 8 of Track Captain into your deck.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -293,6 +307,27 @@
               },
               "op": ">=",
               "right": 5
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "beyond:track_captain",
+              "count": 8,
+              "side": "own"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 8
             }
           ]
         }
@@ -434,7 +469,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_takumi",
-      "text": "When you equip an ally, create a Training Frame in hand. Every 4th sortie, choose the loadout.",
+      "text": "When you equip an ally, create a Training Frame in hand. Every 4th sortie, choose the loadout. Round End: The ace lands in the dark: summon an Ace Pilot and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -505,6 +540,20 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:ace_pilot"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            }
+          ]
         }
       ]
     },
@@ -566,7 +615,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_takumi",
-      "text": "Round Start: Your equipped allies get +4|+4 and Overwhelm this round.",
+      "text": "Round Start: Your equipped allies get +4|+4 and Overwhelm this round. Round Start: Full power to the shields: your allies get +1|+2 and deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -583,6 +632,23 @@
               "target": "all_equipped_allies",
               "keyword": "overwhelm",
               "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
             }
           ]
         }
@@ -678,7 +744,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tokiko",
-      "text": "When an ally with Rewind dies, deal 2 to all enemies.",
+      "text": "When an ally with Rewind dies, deal 2 to all enemies. Round End: You have all the time in the world: heal your Nexus 6 and summon a Clock-Tower Keeper.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -693,6 +759,20 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "beyond:rewind"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
+            },
+            {
+              "op": "summon",
+              "card": "beyond:clock_tower_keeper"
             }
           ]
         }
@@ -794,7 +874,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tokiko",
-      "text": "When an ally with Rewind dies, deal 3 to the enemy Nexus and grant your allies +2|+2.",
+      "text": "When an ally with Rewind dies, deal 3 to the enemy Nexus and grant your allies +2|+2. Round Start: Hold that second: Stun the strongest enemy.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -816,6 +896,25 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "beyond:rewind"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

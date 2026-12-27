@@ -1198,7 +1198,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_aldric",
-      "text": "Round Start: Summon a Line Recruit. With 4 or more allies, form up: they get +0|+2 this round.",
+      "text": "Round Start: Summon a Line Recruit. With 4 or more allies, form up: they get +0|+2 this round. Round Start: Shields front: your allies get +1|+1 and deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1228,6 +1228,23 @@
               },
               "op": ">=",
               "right": 4
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
             }
           ]
         }
@@ -1335,7 +1352,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_aldric",
-      "text": "Round Start: Grant all allies +1|+1 for each 4 Iron Dominion cards you played.",
+      "text": "Round Start: Grant all allies +1|+1 for each 4 Iron Dominion cards you played. Round End: The flag stays up at night: summon a Dominion Herald and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1369,6 +1386,20 @@
               "value": 4
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:dominion_herald"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
+            }
+          ]
         }
       ]
     },
@@ -1378,7 +1409,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_livia",
-      "text": "Game Start: Add 4 to the Treasury and 4 banked mana. Round End: Heal your Nexus 3 if you banked mana.",
+      "text": "Game Start: Add 4 to the Treasury and 4 banked mana. Round End: Heal your Nexus 3 if you banked mana. Round End: The books balance: summon a Vault Guard and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1412,6 +1443,20 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:vault_guard"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -1641,7 +1686,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_livia",
-      "text": "Round Start: If the Treasury holds 10, grant all allies +3|+3.",
+      "text": "Round Start: If the Treasury holds 10, grant all allies +3|+3. Round Start: A fine for loitering: deal 2 to the strongest enemy and your allies get +1|+0.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1659,6 +1704,23 @@
               "type": "counter_at_least",
               "counter": "treasury",
               "value": 10
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
             }
           ]
         }

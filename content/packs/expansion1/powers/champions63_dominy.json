@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dominy",
-      "text": "Game Start: Add 2 fallen Dominos toward my level-up. When a Domino falls again: Grant your weakest ally +2|+2.",
+      "text": "Game Start: Add 2 fallen Dominos toward my level-up. When a Domino falls again: Grant your weakest ally +2|+2. Round Start: A steady hand: heal your Nexus 4 and your allies get +0|+2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -26,6 +26,23 @@
               "op": "buff",
               "target": "weakest_ally",
               "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
               "health": 2,
               "duration": "permanent"
             }
@@ -226,7 +243,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dominy",
-      "text": "Dominy carries Pocket Waystone (+3|+4, SpellShield). When a Domino falls again: Grant your champions +3|+2. Round Start: Everything leans on everything: your allies get +2|+1.",
+      "text": "Dominy carries Pocket Waystone (+3|+4, SpellShield). When a Domino falls again: Grant your champions +3|+2. Round Start: Everything leans on everything: your allies get +2|+1. Round End: The ox drags the next stone in: summon a Quarry Ox.",
       "abilities": [
         {
           "trigger": "card_tumbles",
@@ -251,6 +268,15 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:quarry_ox"
+            }
+          ]
         }
       ]
     },
@@ -260,7 +286,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dominy",
-      "text": "When you play your fourth card in a round: Every Domino falls again and you Rally. Every 10th fallen Domino, the pattern shows: grant all allies +3|+3.",
+      "text": "When you play your fourth card in a round: Every Domino falls again and you Rally. Every 10th fallen Domino, the pattern shows: grant all allies +3|+3. When an enemy attacks, the whole row comes down: deal 3 to it.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -314,6 +340,16 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "event_unit",
+              "amount": 3
             }
           ]
         }

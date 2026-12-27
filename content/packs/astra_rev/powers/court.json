@@ -1025,7 +1025,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_morvath",
-      "text": "Game Start: Add 5 worn-down units toward my level-up. Round Start: Grant your weakest and your strongest ally Endure.",
+      "text": "Game Start: Add 5 worn-down units toward my level-up. Round Start: Grant your weakest and your strongest ally Endure. Round Start: Nothing moves: Stun the strongest enemy and your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1050,6 +1050,22 @@
               "op": "grant_keyword",
               "target": "strongest_ally",
               "keyword": "astra_rev:endure",
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
               "duration": "permanent"
             }
           ]
@@ -1185,7 +1201,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_morvath",
-      "text": "Morvath carries Still Heart (+2|+3, Tough). Your Voidborn allies have Endure. When a Voidborn attacks, the cold goes ahead: it gets +1|+1.",
+      "text": "Morvath carries Still Heart (+2|+3, Tough). Your Voidborn allies have Endure. When a Voidborn attacks, the cold goes ahead: it gets +1|+1. Round End: A warden stops where it stands: summon a Stillness Warden and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1214,6 +1230,20 @@
             {
               "type": "event_card_subtype",
               "subtype": "voidborn"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_rev:stillness_warden"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }

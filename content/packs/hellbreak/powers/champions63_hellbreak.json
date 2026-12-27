@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_sol",
-      "text": "Game Start: Gain 2 Flair. When an ally kills a unit, gain 1 Flair and grant it +2|+0.",
+      "text": "Game Start: Gain 2 Flair. When an ally kills a unit, gain 1 Flair and grant it +2|+0. Round End: The bouncer stays late: summon a Night Shift Hunter and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -33,6 +33,20 @@
               "power": 2,
               "health": 0,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "hellbreak:night_shift_hunter"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -253,7 +267,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_sol",
-      "text": "When an equipped ally kills a unit, Forge it 1 and grant your other equipped allies +2|+0.",
+      "text": "When an equipped ally kills a unit, Forge it 1 and grant your other equipped allies +2|+0. Round Start: Too slow by half: Stun the strongest enemy.",
       "abilities": [
         {
           "trigger": "ally_kills",
@@ -277,6 +291,25 @@
               "left": {
                 "stat": "equipped",
                 "of": "event_unit"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
               },
               "op": ">=",
               "right": 1
@@ -613,7 +646,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_teo",
-      "text": "When you equip a Rig, refill 1 mana and its wielder gets +2|+2.",
+      "text": "When you equip a Rig, refill 1 mana and its wielder gets +2|+2. Round End: One more under the bonnet: summon a Garage Tinkerer and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -634,6 +667,20 @@
             {
               "type": "event_card_subtype",
               "subtype": "rig"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "hellbreak:garage_tinkerer"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }
@@ -786,7 +833,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_teo",
-      "text": "When you equip a Rig, its When equipped effect goes off again. The wielder burns hot: +2|+1.",
+      "text": "When you equip a Rig, its When equipped effect goes off again. The wielder burns hot: +2|+1. Round Start: Top gear: your allies get +1|+1 and deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -813,6 +860,23 @@
             {
               "type": "event_card_subtype",
               "subtype": "rig"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
             }
           ]
         }
@@ -1213,7 +1277,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_rhea",
-      "text": "Game Start: Add 2 throws toward my level-up. When an ally throws its equipment, grant it +2|+2 and deal 2 to the weakest enemy.",
+      "text": "Game Start: Add 2 throws toward my level-up. When an ally throws its equipment, grant it +2|+2 and deal 2 to the weakest enemy. Round Start: A crack of thunder: Stun the strongest enemy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1239,6 +1303,25 @@
               "op": "damage",
               "target": "weakest_enemy",
               "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -1347,7 +1430,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_rhea",
-      "text": "When an ally throws, create a Fleeting Thunder Knives in hand. Every 4th throw, change the grip.",
+      "text": "When an ally throws, create a Fleeting Thunder Knives in hand. Every 4th throw, change the grip. When a Hunter attacks, lightning follows: deal 2 to the weakest enemy and it gets +1|+0.",
       "abilities": [
         {
           "trigger": "ally_throws",
@@ -1412,6 +1495,29 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "hunter"
+            }
+          ]
         }
       ]
     },
@@ -1421,7 +1527,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_rhea",
-      "text": "Rhea carries Mirrored Shades (+2|+2, Elusive, Quick Attack). When an ally throws, Pin the weakest enemy. Round Start: Static in the air: your Hunters get +1|+1.",
+      "text": "Rhea carries Mirrored Shades (+2|+2, Elusive, Quick Attack). When an ally throws, Pin the weakest enemy. Round Start: Static in the air: your Hunters get +1|+1 Everywhere. Round End: Rain on the roof: summon a Puddle Vaulter and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "ally_throws",
@@ -1453,7 +1559,22 @@
               "power": 1,
               "health": 1,
               "duration": "permanent",
-              "with_subtype": "hunter"
+              "with_subtype": "hunter",
+              "everywhere": true
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "hellbreak:puddle_vaulter"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }
@@ -1465,7 +1586,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_rhea",
-      "text": "Round Start: Each of your equipped allies throws its equipment at a random enemy, and it comes back. The returning blade cuts deep: your equipped allies get +1|+1. When a Hunter attacks, lightning follows: deal 2 to the weakest enemy and it gets +1|+0.",
+      "text": "Round Start: Each of your equipped allies throws its equipment at a random enemy, and it comes back. The returning blade cuts deep: your equipped allies get +1|+1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1497,29 +1618,6 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
-            }
-          ]
-        },
-        {
-          "trigger": "ally_attacks",
-          "effects": [
-            {
-              "op": "damage",
-              "target": "weakest_enemy",
-              "amount": 2
-            },
-            {
-              "op": "buff",
-              "target": "event_unit",
-              "power": 1,
-              "health": 0,
-              "duration": "permanent"
-            }
-          ],
-          "conditions": [
-            {
-              "type": "event_card_subtype",
-              "subtype": "hunter"
             }
           ]
         }

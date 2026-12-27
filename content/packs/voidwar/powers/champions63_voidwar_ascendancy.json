@@ -393,7 +393,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_vaelkor",
-      "text": "When a Rift's countdown ends, deal 3 to the strongest enemy.",
+      "text": "When a Rift's countdown ends, deal 3 to the strongest enemy. Round Start: The far side bleeds through: your allies get +1|+1 and deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",
@@ -418,6 +418,23 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -427,7 +444,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_vaelkor",
-      "text": "Round Start: If you have 2+ Rifts, grant your allies Riftstep this round. Every 4 Riftstrikes, step sideways: your allies get Elusive this round and +1|+0. Round Start: The far side bleeds through: your allies get +1|+1 and deal 2 to the weakest enemy.",
+      "text": "Round Start: If you have 2+ Rifts, grant your allies Riftstep this round. Every 4 Riftstrikes, step sideways: your allies get Elusive this round and +1|+0. Round End: A door closes behind you: summon a Riftblade Initiate and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -481,19 +498,16 @@
           ]
         },
         {
-          "trigger": "round_start",
+          "trigger": "round_end",
           "effects": [
             {
-              "op": "buff",
-              "target": "all_allies",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
+              "op": "summon",
+              "card": "voidwar:riftblade_initiate"
             },
             {
-              "op": "damage",
-              "target": "weakest_enemy",
-              "amount": 2
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }
@@ -553,7 +567,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_vaelkor",
-      "text": "When an ally attacks with 2+ Rifts open, it deals its Power to the strongest enemy. If none are open, tear one: Round Start: open a Rift.",
+      "text": "When an ally attacks with 2+ Rifts open, it deals its Power to the strongest enemy. If none are open, tear one: Round Start: open a Rift. Round Start: Between two heartbeats: your allies get +1|+1 and deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -605,6 +619,23 @@
               "right": 0
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -614,7 +645,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_seralyth",
-      "text": "Game Start: Add 3 Refract spells toward my level-up and grow a Prism.",
+      "text": "Game Start: Add 3 Refract spells toward my level-up and grow a Prism. Round End: The choir hums inside the crystal: summon a Crystal Choir and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -627,6 +658,20 @@
             {
               "op": "summon",
               "card": "voidwar:prism_crystal"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:crystal_choir"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -676,7 +721,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_seralyth",
-      "text": "Round End: Deal 1 to the strongest enemy for each Prism you have. Every 4th Refract splits the light.",
+      "text": "Round End: Deal 1 to the strongest enemy for each Prism you have. Every 4th Refract splits the light. Round Start: A clear cut: deal 3 to the strongest enemy and your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -742,6 +787,23 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 3
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }

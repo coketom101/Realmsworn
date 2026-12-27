@@ -445,7 +445,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ada",
-      "text": "When a Vulnerable enemy dies, grant your champions +2|+2. Draw 1 the first time each round.",
+      "text": "When a Vulnerable enemy dies, grant your champions +2|+2. Draw 1 the first time each round. Round End: Boots up on the porch: summon a Tin-Star Deputy and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -482,6 +482,20 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:tin_star_deputy"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
+            }
+          ]
         }
       ]
     },
@@ -622,7 +636,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ada",
-      "text": "Round Start: Every enemy becomes Vulnerable. When a Vulnerable enemy dies, deal 2 to the enemy Nexus and gain 1 gold.",
+      "text": "Round Start: Every enemy becomes Vulnerable. When a Vulnerable enemy dies, deal 2 to the enemy Nexus and gain 1 gold. Round Start: Drop it: Stun the strongest enemy.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -652,6 +666,25 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "vulnerable"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

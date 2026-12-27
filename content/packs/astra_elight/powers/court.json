@@ -708,7 +708,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_mirabel",
-      "text": "Every ally you summon takes the Vow. Every 3rd kept Vow, the road gives back: draw 2 and refill 2 mana.",
+      "text": "Every ally you summon takes the Vow. Every 3rd kept Vow, the road gives back: draw 2 and refill 2 mana. Round End: Room by the fire: summon an Almoner and heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -742,6 +742,20 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_elight:almoner"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
             }
           ]
         }
@@ -802,7 +816,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_mirabel",
-      "text": "When you play your last card in hand, Rally and grant your allies +2|+0 this round.",
+      "text": "When you play your last card in hand, Rally and grant your allies +2|+0 this round. Round End: With 12 or fewer cards in your deck, the road brings more of them: shuffle 12 of Almoner into your deck.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -826,6 +840,27 @@
               },
               "op": "==",
               "right": 0
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "astra_elight:almoner",
+              "count": 12,
+              "side": "own"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 12
             }
           ]
         }

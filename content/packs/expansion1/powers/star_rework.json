@@ -827,7 +827,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_severine",
-      "text": "Severine carries Red Quill (+2|+2, Fearsome). Your Witch allies have Lifesteal. When a Witch attacks, signed in blood: it gets +2|+1.",
+      "text": "Severine carries Red Quill (+2|+2, Fearsome). Your Witch allies have Lifesteal. When a Witch attacks, signed in blood: it gets +2|+1. Round End: With 12 or fewer cards in your deck, there is always another debtor: shuffle 12 of Debt Collector into your deck.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -856,6 +856,27 @@
             {
               "type": "event_card_subtype",
               "subtype": "witch"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:debt_collector",
+              "count": 12,
+              "side": "own"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 12
             }
           ]
         }
@@ -926,7 +947,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_nim",
-      "text": "When you summon a Construct ally, it gets every keyword Nim has learned. With 6 lessons, the whole class passes: they also get +2|+2. Round Start: A new pupil turns up: summon a Clay Apprentice. When an enemy attacks, clay doesn't bleed: it gets -2|-0 this round.",
+      "text": "When you summon a Construct ally, it gets every keyword Nim has learned. With 6 lessons, the whole class passes: they also get +2|+2. Round Start: A new pupil turns up: summon a Clay Apprentice.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1140,18 +1161,6 @@
               "card": "expansion1:clay_apprentice"
             }
           ]
-        },
-        {
-          "trigger": "enemy_attacks",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "event_unit",
-              "power": -2,
-              "health": 0,
-              "duration": "round"
-            }
-          ]
         }
       ]
     },
@@ -1323,7 +1332,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sola",
-      "text": "Sola carries Grafting Twine (+2|+2, Tough). Your Treant allies have Regeneration. Round Start: Sap rises: your Treants get +1|+1 Everywhere.",
+      "text": "Sola carries Grafting Twine (+2|+2, Tough). Your Treant allies have Regeneration. Round Start: Sap rises: your Treants get +1|+1 Everywhere. Round End: Watered by moonlight: summon a Grafted Hound and heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1348,6 +1357,20 @@
               "duration": "permanent",
               "with_subtype": "treant",
               "everywhere": true
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:grafted_hound"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
             }
           ]
         }
@@ -2429,7 +2452,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_vessa",
-      "text": "When a Broodling dies, deal 2 to the strongest enemy. Round Start: Royal jelly: your allies get +1|+1.",
+      "text": "When a Broodling dies, deal 2 to the strongest enemy. Round Start: Royal jelly: your allies get +1|+1. Round End: The nest hums: summon a Brood Mother and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -2464,6 +2487,20 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:brood_queen"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }

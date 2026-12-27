@@ -648,7 +648,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_ysolde",
-      "text": "Ysolde carries Rime Crown (+1|+3, SpellShield). When an allied countdown ends, Frostbite every enemy. When a Rimeborn attacks, frost runs up the blade: it gets +2|+1.",
+      "text": "Ysolde carries Rime Crown (+1|+3, SpellShield). When an allied countdown ends, Frostbite every enemy. When a Rimeborn attacks, frost runs up the blade: it gets +2|+1. Round Start: Frozen to the spot: Stun the strongest enemy.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",
@@ -674,6 +674,25 @@
             {
               "type": "event_card_subtype",
               "subtype": "rimeborn"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -854,7 +873,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_tamsin",
-      "text": "Tamsin carries Mainspring Coil (+2|+1, Quick Attack). Your Constructs have Quick Attack. Round Start: Gain 1 spell mana. Round Start: Fresh oil: your Constructs get +1|+2 Everywhere.",
+      "text": "Tamsin carries Mainspring Coil (+2|+1, Quick Attack). Your Constructs have Quick Attack. Round Start: Gain 1 spell mana. Round Start: Fresh oil: your Constructs get +1|+2 Everywhere. Round End: One more on the bench: summon a Brass Turret and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -888,6 +907,20 @@
               "duration": "permanent",
               "with_subtype": "construct",
               "everywhere": true
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:brass_turret"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }
@@ -939,7 +972,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_corvin",
-      "text": "Every death counts toward both of my paths: an ally's death also counts as an enemy's, and an enemy's as an ally's. Round Start: Choose a shore. The living: your allies get +1|+1. The dead: revive your last dead ally. Round Start: The fen remembers names: your allies get +1|+1.",
+      "text": "Every death counts toward both of my paths: an ally's death also counts as an enemy's, and an enemy's as an ally's. Round Start: Choose a shore. The living: your allies get +1|+1. The dead: revive your last dead ally.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -996,18 +1029,6 @@
               "right": 1
             }
           ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "all_allies",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
-            }
-          ]
         }
       ]
     },
@@ -1017,7 +1038,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_corvin",
-      "text": "Corvin carries Ferry Lantern (+2|+2, Regeneration). When an enemy dies, drain 2 from the enemy Nexus. When a Wraith attacks, mist grips their ankles: it gets +1|+1 and deal 1 to the weakest enemy.",
+      "text": "Corvin carries Ferry Lantern (+2|+2, Regeneration). When an enemy dies, drain 2 from the enemy Nexus. When a Wraith attacks, mist grips their ankles: it gets +1|+1 and deal 1 to the weakest enemy. Round End: With 8 or fewer cards in your deck, the fen gives some back: shuffle 8 of Grave Mourner into your deck.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -1049,6 +1070,27 @@
             {
               "type": "event_card_subtype",
               "subtype": "wraith"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "base:mourner",
+              "count": 8,
+              "side": "own"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 8
             }
           ]
         }
@@ -1650,7 +1692,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_gorm",
-      "text": "Gorm carries Gullet Chain (+2|+2, Overwhelm). When a Morsel dies, deal 2 to the enemy Nexus. Round Start: Crumbs for the rest: your allies get +1|+1.",
+      "text": "Gorm carries Gullet Chain (+2|+2, Overwhelm). When a Morsel dies, deal 2 to the enemy Nexus. Round Start: Crumbs for the rest: your allies get +1|+1. Round Start: Room for more: your allies get +1|+1 and deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -1677,6 +1719,23 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
             }
           ]
         }
@@ -3415,7 +3474,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_sefa",
-      "text": "When you summon an ally after an ally has died this battle, grant it +2|+2. Every 5th death relights the lantern: revive your 2 last dead allies.",
+      "text": "When you summon an ally after an ally has died this battle, grant it +2|+2. Every 5th death relights the lantern: revive your 2 last dead allies. When an enemy attacks, it burns its fingers: deal 3 to it.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -3463,6 +3522,16 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "event_unit",
+              "amount": 3
             }
           ]
         }
@@ -4868,7 +4937,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_aldous",
-      "text": "Gloom works while your Nexus has 15 or less, and gives +1 more Power. The lower you sink the harder you collect: at half health, Round Start: your allies get +2|+0 and Lifesteal this round. Round Start: Black gloves, white candles: your allies get +1|+1.",
+      "text": "Gloom works while your Nexus has 15 or less, and gives +1 more Power. The lower you sink the harder you collect: at half health, Round Start: your allies get +2|+0 and Lifesteal this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -4919,18 +4988,6 @@
                   2
                 ]
               }
-            }
-          ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "all_allies",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
             }
           ]
         }
@@ -5583,7 +5640,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_anselm",
-      "text": "When you summon an ally, deal 2 to the strongest enemy.",
+      "text": "When you summon an ally, deal 2 to the strongest enemy. Round Start: Homeward wind: your allies get +1|+1 and deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -5602,6 +5659,23 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
             }
           ]
         }
@@ -5692,7 +5766,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_oswin",
-      "text": "When you summon an ally, grant it Deep. Deep turns on with 5 more cards left in your deck. Round End: The deep answers: deal 1 to all enemies for every 10 cards Tossed (up to 4). When a Deepkin attacks, the bell tolls under water: heal your Nexus 2 and deal 2 to the weakest enemy.",
+      "text": "When you summon an ally, grant it Deep. Deep turns on with 5 more cards left in your deck. Round End: The deep answers: deal 1 to all enemies for every 10 cards Tossed (up to 4).",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -5742,27 +5816,6 @@
               "type": "counter_at_least",
               "counter": "cards_tossed",
               "value": 10
-            }
-          ]
-        },
-        {
-          "trigger": "ally_attacks",
-          "effects": [
-            {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": 2
-            },
-            {
-              "op": "damage",
-              "target": "weakest_enemy",
-              "amount": 2
-            }
-          ],
-          "conditions": [
-            {
-              "type": "event_card_subtype",
-              "subtype": "deepkin"
             }
           ]
         }

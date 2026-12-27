@@ -81,7 +81,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_agathe",
-      "text": "When a unit crosses over to you, deal 3 to the enemy Nexus. The first time each round, also draw 1.",
+      "text": "When a unit crosses over to you, deal 3 to the enemy Nexus. The first time each round, also draw 1. Round Start: Lanterns on the water: your allies get +1|+1 and heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "ally_joins",
@@ -104,6 +104,23 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -113,7 +130,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_agathe",
-      "text": "Round Start: Grant the strongest enemy follower Fickle. Enemies with Fickle are Vulnerable this round. Every 3rd crossing, the marsh takes its toll: deal 3 to all enemies. Round Start: Lanterns on the water: your allies get +1|+1 and heal your Nexus 2.",
+      "text": "Round Start: Grant the strongest enemy follower Fickle. Enemies with Fickle are Vulnerable this round. Every 3rd crossing, the marsh takes its toll: deal 3 to all enemies.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -178,23 +195,6 @@
               "right": 1
             }
           ]
-        },
-        {
-          "trigger": "round_start",
-          "effects": [
-            {
-              "op": "buff",
-              "target": "all_allies",
-              "power": 1,
-              "health": 1,
-              "duration": "permanent"
-            },
-            {
-              "op": "heal",
-              "target": "own_nexus",
-              "amount": 2
-            }
-          ]
         }
       ]
     },
@@ -204,7 +204,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_agathe",
-      "text": "Agathe carries Wickmere Shawl (+2|+2, Fearsome). Your Wraith allies have Elusive. When a Wraith attacks, the fog helps: it gets +2|+1.",
+      "text": "Agathe carries Wickmere Shawl (+2|+2, Fearsome). Your Wraith allies have Elusive. When a Wraith attacks, the fog helps: it gets +2|+1. Round End: They always come back to her: summon a Wisp Herder and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -235,6 +235,20 @@
               "subtype": "wraith"
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:wisp_herder"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            }
+          ]
         }
       ]
     },
@@ -244,7 +258,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_agathe",
-      "text": "Round Start: If the enemy has as many units as you or more, take their weakest unit. If they have fewer, your allies get +1|+2.",
+      "text": "Round Start: If the enemy has as many units as you or more, take their weakest unit. If they have fewer, your allies get +1|+2. Round Start: Lost in the reeds: all enemies get -1|-0 and your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -296,6 +310,25 @@
               "right": {
                 "count": "allies"
               }
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_enemies",
+              "power": -1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }

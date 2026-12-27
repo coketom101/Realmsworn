@@ -1042,7 +1042,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hosea",
-      "text": "Hosea carries Conductor's Lantern (+2|+3, Tough). Round Start: Grant the costliest unit in your hand +3|+3. When an Outlaw attacks, full steam: it gets +2|+1.",
+      "text": "Hosea carries Conductor's Lantern (+2|+3, Tough). Round Start: Grant the costliest unit in your hand +3|+3. When an Outlaw attacks, full steam: it gets +2|+1. Round End: The night train: summon a Track Layer and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1072,6 +1072,20 @@
               "subtype": "outlaw"
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:track_layer"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
+            }
+          ]
         }
       ]
     },
@@ -1081,7 +1095,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hosea",
-      "text": "When you play a card that costs 6 or more, deal 4 to all enemies and the enemy Nexus.",
+      "text": "When you play a card that costs 6 or more, deal 4 to all enemies and the enemy Nexus. Round Start: On time, for once: your allies get +1|+1 and deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -1105,6 +1119,23 @@
               },
               "op": ">=",
               "right": 6
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
             }
           ]
         }

@@ -88,7 +88,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hilde",
-      "text": "When you summon a construct: Take 1 Crew off it and grant it +2|+2.",
+      "text": "When you summon a construct: Take 1 Crew off it and grant it +2|+2. Round Start: Range found: deal 4 to the strongest enemy and your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -111,6 +111,23 @@
             {
               "type": "event_card_subtype",
               "subtype": "construct"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 4
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }
@@ -183,7 +200,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hilde",
-      "text": "Hilde carries Gantry Wrench (+3|+3, Tough). When you summon an ally: Grant your constructs +2|+0. When an ally attacks, covering shot: deal 2 to the strongest enemy.",
+      "text": "Hilde carries Gantry Wrench (+3|+3, Tough). When you summon an ally: Grant your constructs +2|+0. When an ally attacks, covering shot: deal 2 to the strongest enemy. Round End: The foreman counts heads: summon a Yard Foreman and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -215,6 +232,20 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:yard_foreman"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }

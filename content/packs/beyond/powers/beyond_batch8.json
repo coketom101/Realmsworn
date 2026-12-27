@@ -407,7 +407,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_daigo",
-      "text": "Daigo carries War Drum Sash (+2|+2, Overwhelm). When an ally attacks, Beat 1 on it for next time. When a Samurai attacks, don: it gets +1|+1.",
+      "text": "Daigo carries War Drum Sash (+2|+2, Overwhelm). When an ally attacks, Beat 1 on it for next time. When a Samurai attacks, don: it gets +1|+1. Round End: The drummers answer: summon an Oni Drummer and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -437,6 +437,20 @@
               "subtype": "samurai"
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:oni_drummer"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            }
+          ]
         }
       ]
     },
@@ -446,7 +460,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_daigo",
-      "text": "Round End: Deal 1 to the enemy Nexus for every 3 Drumbeats your allies have spent.",
+      "text": "Round End: Deal 1 to the enemy Nexus for every 3 Drumbeats your allies have spent. Round Start: You feel it in your chest: your allies get +1|+1 and deal 3 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -469,6 +483,23 @@
               "type": "counter_at_least",
               "counter": "beats_spent",
               "value": 3
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 3
             }
           ]
         }

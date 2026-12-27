@@ -162,7 +162,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wynn",
-      "text": "Game Start: Add 8 Fortune. When you cast a spell, add 1 Fortune and grant your allies +2|+0 this round.",
+      "text": "Game Start: Add 8 Fortune. When you cast a spell, add 1 Fortune and grant your allies +2|+0 this round. Round End: With 12 or fewer cards in your deck, somebody deals a new shoe: shuffle 12 of High Roller into your deck.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -188,6 +188,27 @@
               "power": 2,
               "health": 0,
               "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:high_roller",
+              "count": 12,
+              "side": "own"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 12
             }
           ]
         }
@@ -301,7 +322,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wynn",
-      "text": "Every Jackpot counts twice: Round End: At exactly 21 Fortune, add 1 more Jackpot and deal 7 more to the enemy Nexus.",
+      "text": "Every Jackpot counts twice: Round End: At exactly 21 Fortune, add 1 more Jackpot and deal 7 more to the enemy Nexus. Round End: Double or nothing: summon a Bonecaster Apprentice and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -327,6 +348,20 @@
               "right": 21
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:bonecaster_apprentice"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            }
+          ]
         }
       ]
     },
@@ -336,7 +371,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_twins",
-      "text": "Game Start: Add 2 Guard and 2 Hunt. When an ally blocks, grant your champions +2|+2.",
+      "text": "Game Start: Add 2 Guard and 2 Hunt. When an ally blocks, grant your champions +2|+2. Round End: The hall bars its doors: heal your Nexus 4 and summon a Twinholt Squire.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -364,6 +399,20 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            },
+            {
+              "op": "summon",
+              "card": "expansion1:twinholt_squire"
+            }
+          ]
         }
       ]
     },
@@ -373,7 +422,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_twins",
-      "text": "Round End: Heal your champions fully and grant them Everywhere +0|+3.",
+      "text": "Round End: Heal your champions fully and grant them Everywhere +0|+3. Round End: With 8 or fewer cards in your deck, both villages send more: shuffle 8 of Twinholt Squire into your deck.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -390,6 +439,27 @@
               "health": 3,
               "duration": "permanent",
               "everywhere": true
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:twinholt_squire",
+              "count": 8,
+              "side": "own"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 8
             }
           ]
         }

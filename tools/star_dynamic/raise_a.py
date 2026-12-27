@@ -91,7 +91,7 @@ champion("beyond:thale",
          s5=on("ally_attacks", "the net closes", team(1, 1), who="hunter"),
          s4=at("Rounds are walked", team(1, 1, "clue"), mend(2)))
 champion("base:garrow",
-         s1=at("The pass itself fights", sweep(2)),
+         s3=at("The pass itself fights", sweep(2)),
          s2=at("Three hundred cairns stand behind you", team(2, 3, "champion")),
          s5=on("enemy_attacks", "the watch does not blink", team(1, 1, "champion"), mend(1)),
          s4=at("One against many", best_gives("overwhelm")))
@@ -202,7 +202,7 @@ champion("expansion1:sabine",
 champion("base:oswin",
          s2=at("Wet hands grip the rail", body("drowned_bellringer")),
          s5=at("Pressure makes them hard", team(1, 1, "deepkin")),
-         s4=on("ally_attacks", "the bell tolls under water", mend(2), pick_off(2), who="deepkin"))
+         s3=on("ally_attacks", "the bell tolls under water", mend(2), pick_off(2), who="deepkin"))
 champion("beyond:mirthmaker",
          s2=at("A box on the shelf opens", body("toy_soldier_captain")),
          s5=on("ally_attacks", "springs snap", pick_off(2), who="toy"),
@@ -292,7 +292,7 @@ champion("astra_torment:ysgarde",
 champion("expansion1:agathe",
          s2=at("A light goes out on the marsh", body("wisp_shepherd")),
          s5=on("ally_attacks", "the fog helps", it(2, 1), who="wraith"),
-         s4=at("Lanterns on the water", team(1, 1), mend(2)))
+         s3=at("Lanterns on the water", team(1, 1), mend(2)))
 champion("expansion1:seren",
          s2=at("Bare feet on still water", body("edge_warden")),
          s5=on("ally_attacks", "a cut too thin to see", it(1, 1), pick_off(1), who="blade"),
@@ -304,7 +304,7 @@ champion("expansion1:vexa",
 champion("voidwar:vaelkor",
          s2=at("A blade steps out of nowhere", body("fold_mage")),
          s5=on("ally_attacks", "it was already behind you", hit(1), it(1, 1), who="ascendant"),
-         s4=at("The far side bleeds through", team(1, 1), pick_off(2)))
+         s3=at("The far side bleeds through", team(1, 1), pick_off(2)))
 champion("base:kael",
          s2=at("Another name on the board", body("hunt_master")),
          s5=at("Sand in the wounds", team(1, 2, "gladiator")),
@@ -332,7 +332,7 @@ champion("voidwar:vorath",
 champion("base:aldous",
          s2=at("Another debtor pays in service", body("toll_gatherer")),
          s5=on("ally_attacks", "interest is due", mend(1), pick_off(2)),
-         s4=at("Black gloves, white candles", team(1, 1)))
+         s3=at("Black gloves, white candles", team(1, 1)))
 champion("base:oren",
          s2=at("Eyes between the trees", body("thornwild_elk")),
          s5=on("ally_attacks", "the wood runs with it", team(1, 0), pick_off(1), who="beast"),
@@ -351,7 +351,7 @@ champion("expansion1:ivo",
          s4=at("Pressure holds", team(1, 1), mend(1)))
 champion("expansion1:nim",
          s5=[at("Nim shows them how", team(1, 1, "construct")), on("ally_attacks", "lesson learned", pick_off(2), who="construct")],
-         s4=on("enemy_attacks", "clay doesn't bleed", falter(2)))
+         s1=on("enemy_attacks", "clay doesn't bleed", falter(2)))
 champion("astra_elight:odile",
          s5=[at("A tower guard climbs down", body("belltower_guard")), on("ally_attacks", "bronze thunder", pick_off(2), who="templar")],
          s3=at("Evening prayer", team(1, 1, "hallowed")))
@@ -377,7 +377,7 @@ champion("expansion1:mordecai",
 champion("hellbreak:rhea",
          s2=at("Thunder brings friends", body("dock_bruiser")),
          s5=at("Static in the air", team(1, 1, "hunter")),
-         s6=on("ally_attacks", "lightning follows", pick_off(2), it(1, 0), who="hunter"))
+         s4=on("ally_attacks", "lightning follows", pick_off(2), it(1, 0), who="hunter"))
 champion("astra_elight:aldwin",
          s2=at("A shield joins the wall", body("bulwark_knight")),
          s5=on("ally_attacks", "the rim cuts too", it(2, 1), who="knight"),

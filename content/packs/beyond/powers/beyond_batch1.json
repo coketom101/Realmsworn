@@ -1566,7 +1566,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hayato",
-      "text": "When an ally blocks, grant it +2|+2 and Quick Attack this round.",
+      "text": "When an ally blocks, grant it +2|+2 and Quick Attack this round. Round Start: Still water, steady hands: heal your Nexus 4 and your Samurai get +1|+2 Everywhere.",
       "abilities": [
         {
           "trigger": "ally_blocks",
@@ -1583,6 +1583,25 @@
               "target": "event_unit",
               "keyword": "quick_attack",
               "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent",
+              "with_subtype": "samurai",
+              "everywhere": true
             }
           ]
         }
@@ -1659,7 +1678,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hayato",
-      "text": "Hayato carries Rain-Steel Katana (+2|+2, Quick Attack). When an ally with Iai blocks, grant it +2|+2. Round Start: Rain on steel: your Samurai get +2|+1 Everywhere.",
+      "text": "Hayato carries Rain-Steel Katana (+2|+2, Quick Attack). When an ally with Iai blocks, grant it +2|+2. Round Start: Rain on steel: your Samurai get +2|+1 Everywhere. Round End: The elder sits down beside you: summon a Dojo Elder.",
       "abilities": [
         {
           "trigger": "ally_blocks",
@@ -1692,6 +1711,15 @@
               "everywhere": true
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:dojo_elder"
+            }
+          ]
         }
       ]
     },
@@ -1701,7 +1729,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hayato",
-      "text": "When an ally blocks, grant it Barrier and deal 3 to the enemy Nexus. When an enemy attacks, the draw is faster: deal 3 to it.",
+      "text": "When an ally blocks, grant it Barrier and deal 3 to the enemy Nexus. When an enemy attacks, the draw is faster: deal 3 to it. Round Start: One look is enough: Stun the strongest enemy.",
       "abilities": [
         {
           "trigger": "ally_blocks",
@@ -1726,6 +1754,25 @@
               "op": "damage",
               "target": "event_unit",
               "amount": 3
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -2322,7 +2369,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hoshi",
-      "text": "When an enemy dies, the costliest card in your hand costs 1 less. Every 4th seal closes a circle: Stun all enemies.",
+      "text": "When an enemy dies, the costliest card in your hand costs 1 less. Every 4th seal closes a circle: Stun all enemies. Round End: The prefect does the rounds: summon a Seal Prefect.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -2363,6 +2410,15 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:seal_prefect"
+            }
+          ]
         }
       ]
     },
@@ -2372,7 +2428,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hoshi",
-      "text": "Your allies have Seal: when one kills a unit, create a copy of that unit in your hand. It also learns the name: +1|+1.",
+      "text": "Your allies have Seal: when one kills a unit, create a copy of that unit in your hand. It also learns the name: +1|+1. Round Start: Extra credit: your Students get +1|+2.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -2396,6 +2452,19 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent",
+              "with_subtype": "student"
+            }
+          ]
         }
       ]
     },
@@ -2405,7 +2474,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hoshi",
-      "text": "Hoshi carries Sealing Brush (+2|+2, Quick Attack). Your Student allies have Challenger. When a Student attacks, ink on its knuckles: it gets +2|+1.",
+      "text": "Hoshi carries Sealing Brush (+2|+2, Quick Attack). Your Student allies have Challenger. When a Student attacks, ink on its knuckles: it gets +2|+1. Round Start: A seal on every door: Stun the strongest enemy and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -2434,6 +2503,20 @@
             {
               "type": "event_card_subtype",
               "subtype": "student"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -2490,7 +2573,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_haru",
-      "text": "Game Start: Add 3 Bonds toward my level-up. When you summon another ally while you have a champion on board, grant it +2|+2.",
+      "text": "Game Start: Add 3 Bonds toward my level-up. When you summon another ally while you have a champion on board, grant it +2|+2. Round End: They saved you a seat: summon a Club Captain and heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2519,6 +2602,20 @@
             },
             {
               "type": "event_is_other"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:club_captain"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
             }
           ]
         }
@@ -2748,7 +2845,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_haru",
-      "text": "Round Start: Your allies get +1|+0 this round for every 3 Bonds formed. With 9 Bonds, throw the caps: +2|+2 for good.",
+      "text": "Round Start: Your allies get +1|+0 this round for every 3 Bonds formed. With 9 Bonds, throw the caps: +2|+2 for good. Round End: With 8 or fewer cards in your deck, a friend of a friend turns up: shuffle 8 of Club Captain into your deck.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -2792,6 +2889,27 @@
               "type": "counter_at_least",
               "counter": "bonds",
               "value": 9
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "beyond:club_captain",
+              "count": 8,
+              "side": "own"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 8
             }
           ]
         }
@@ -2904,7 +3022,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kaiden",
-      "text": "Round Start: Gain 1 Light and grant your Student allies Everywhere +0|+2.",
+      "text": "Round Start: Gain 1 Light and grant your Student allies Everywhere +0|+2. Round End: With 8 or fewer cards in your deck, a spare squad reports in: shuffle 8 of Patrol Mech into your deck.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -2922,6 +3040,27 @@
               "duration": "permanent",
               "with_subtype": "student",
               "everywhere": true
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "beyond:patrol_mech",
+              "count": 8,
+              "side": "own"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 8
             }
           ]
         }
@@ -3069,7 +3208,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kaiden",
-      "text": "Round Start: If you have 6 or more Light, spend 6 to deal 6 to all enemies and the enemy Nexus.",
+      "text": "Round Start: If you have 6 or more Light, spend 6 to deal 6 to all enemies and the enemy Nexus. Round End: Patrol takes the late round: summon a Patrol Mech and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -3095,6 +3234,20 @@
               "type": "counter_at_least",
               "counter": "light",
               "value": 6
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:patrol_mech"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }

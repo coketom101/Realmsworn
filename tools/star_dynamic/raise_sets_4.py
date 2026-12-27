@@ -356,3 +356,30 @@ spare("expansion1:wynn", 3,
       s1=at("Beginner's luck, again", team(1, 1), pick_off(3)))
 spare("forgotten:jalena", 3,
       s2=at("Only the best for them as well", team(1, 1), hit(3)))
+spare("beyond:pike", 3,
+      s6=at("Satisfaction guaranteed", team(2, 2)))
+
+# ---------- Hellbreak, The Forgotten One, The Void War ----------
+spare("hellbreak:cressida", 2,
+      s4=at("The trial needs a volunteer", body("failed_experiment")),
+      s2=dusk("Glowing is normal", mend(4), team(1, 1)))
+spare("hellbreak:harrow", 3,
+      s2=at("The dog's horse has a horse", team(1, 1)),
+      s1=dusk("A stalker catches up with the hunt", body("thorn_stalker")))
+spare("voidwar:draxon", 2,
+      s2=at("Nine seconds later", team(1, 1), hit(3)),
+      s6=dusk("The belt runs all night", body("assembly_crane")))
+spare("voidwar:draxon", 3,
+      s5=at("Hard hats on", team(1, 1), hit(3)))
+spare("voidwar:gorvax", 2,
+      s6=at("The reef has teeth", team(2, 1), hit(3)),
+      s5=dusk("He scratches, and things fall off", sweep(2)))
+spare("voidwar:nethryx", 2,
+      s2=at("It would like you to try harder", team(1, 1), hit(3)))
+spare("voidwar:nethryx", 3,
+      s4=at("Another string is tied", body("psi_brute")),
+      s3=dusk("The puppets hang up their coats", mend(4), team(1, 1)),
+      s2=at("The right hand lets go", hit(3)))
+spare("forgotten:tamlin", 3,
+      s3=at("A mate who is already standing up", body("loyal_best_mate")),
+      s4=dusk("Now that is sorted", mend(4), team(1, 1)))

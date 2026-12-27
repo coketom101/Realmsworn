@@ -359,3 +359,23 @@ champion("voidwar:seralyth", s5=at("Every facet burns", sweep(2), mend(4)))
 champion("beyond:takumi", s5=at("Point defence online", sweep(2), mend(4)))
 champion("beyond:pike", s2=at("He throws the switch", sweep(2), mend(4)))
 champion("voidwar:gorvax", s5=at("Spit and seal", sweep(2), mend(4)))
+
+# Six who stood at exactly 7.0 and had been left alone until everybody else was above it.
+champion("astra_rev:azrakel",
+         s6=at("The court files in", body("rev_guardian")),
+         s5=dusk("Ash settles, wounds close", mend(4), team(1, 1, "herald")))
+champion("astra_rev:ilyth",
+         s4=at("Something hatches early", body("star_larva")),
+         s5=dusk("The cradle rocks", mend(4), team(1, 1, "voidborn")))
+champion("base:rosalind",
+         s2=at("A voice joins in", body("duet_singer")),
+         s5=dusk("The last note hangs", mend(4), team(1, 1)))
+champion("beyond:calliope",
+         s4=at("The night watch makes its rounds", body("pillow_fighter")),
+         s2=dusk("Tucked in tight", mend(4), team(1, 1)))
+champion("beyond:edmund",
+         s3=at("The pack comes over the moor", body("black_moor_hound")),
+         s6=dusk("They lick their wounds", mend(4), team(1, 1, "beast")))
+champion("beyond:ozzie",
+         s4=at("Fresh from the workbench", body("drone_mechanic")),
+         s5=dusk("Back to the charging racks", mend(4), team(1, 1, "drone")))

@@ -107,7 +107,8 @@ extends SceneTree
 # its curses change with the seed, or dark_curse=<power id> after it for just that one). "dawn=1|2" gives each champion the perk of its own land at that rank.
 # "keep=1..5" plays with every room of the stronghold (src/progression/stronghold.gd) at that level; keep_nexus=,
 # keep_power= try the enemies' answer to a finished one (AdventureRun.KEEP_ANSWER). stars_nexus=, stars_power= try their
-# answer to the champion's star powers (AdventureRun.STARS_ANSWER), spare_power= to a spare star set (SPARE_SET_ANSWER),
+# answer to the champion's star powers (AdventureRun.STARS_ANSWER), own_power= to a
+# champion's own star set (OWN_SET_ANSWER), spare_power= to a spare one (SPARE_SET_ANSWER),
 # goal_nexus= to the gift of a personal goal on Nightmares 9 and 10 (PersonalGoals.ANSWER).
 const EncroachingDark = preload("res://src/progression/encroaching_dark.gd")
 const CampFusion = preload("res://src/adventure/camp_fusion.gd")
@@ -404,6 +405,10 @@ func _initialize():
 				if a.begins_with("goal_nexus="):   # try the enemies' answer to the gift of a personal goal
 					for row in PersonalGoals.ANSWER.values():
 						row["nightmare_top"] = int(a.get_slice("=", 1))
+				if a.begins_with("own_power="):   # try the enemies' answer to a champion's own star set
+					for row in AdventureRun.OWN_SET_ANSWER.values():
+						for k in row:
+							row[k] = int(a.get_slice("=", 1))
 				if a.begins_with("spare_power="):   # try the enemies' answer to a spare star set on Nightmares
 					for row in AdventureRun.SPARE_SET_ANSWER.values():
 						row["nightmare"] = int(a.get_slice("=", 1))

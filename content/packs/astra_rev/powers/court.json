@@ -157,7 +157,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_ilyth",
-      "text": "When you summon an ally with Gestate, grant the units in your hand +2|+0.",
+      "text": "When you summon an ally with Gestate, grant the units in your hand +2|+0. Round Start: Something hatches early: summon a Star Larva.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -175,6 +175,15 @@
               "keyword": "astra_rev:gestate"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_rev:star_larva"
+            }
+          ]
         }
       ]
     },
@@ -184,7 +193,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_ilyth",
-      "text": "Ilyth carries Void Cradle (+2|+3, Regeneration). When you summon a Voidborn ally, grant it Overwhelm.",
+      "text": "Ilyth carries Void Cradle (+2|+3, Regeneration). When you summon a Voidborn ally, grant it Overwhelm. Round End: The cradle rocks: heal your Nexus 4 and your Voidborn get +1|+1 Everywhere.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -200,6 +209,25 @@
             {
               "type": "event_card_subtype",
               "subtype": "voidborn"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "voidborn",
+              "everywhere": true
             }
           ]
         }
@@ -466,7 +494,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_azrakel",
-      "text": "Azrakel carries Ashen Diadem (+2|+2, Fearsome). When you summon a Herald ally, grant it Tough.",
+      "text": "Azrakel carries Ashen Diadem (+2|+2, Fearsome). When you summon a Herald ally, grant it Tough. Round End: Ash settles, wounds close: heal your Nexus 4 and your Heralds get +1|+1 Everywhere.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -484,6 +512,25 @@
               "subtype": "herald"
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "herald",
+              "everywhere": true
+            }
+          ]
         }
       ]
     },
@@ -493,7 +540,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_azrakel",
-      "text": "Round Start: Petrify the strongest enemy follower. The statues crumble in time: Round End: deal 1 to all enemies.",
+      "text": "Round Start: Petrify the strongest enemy follower. The statues crumble in time: Round End: deal 1 to all enemies. Round Start: The court files in: summon a Guardian of the Seal.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -537,6 +584,15 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_rev:rev_guardian"
             }
           ]
         }

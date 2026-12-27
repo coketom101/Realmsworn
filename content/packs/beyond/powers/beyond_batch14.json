@@ -769,7 +769,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_edmund",
-      "text": "When an ally with Feral survives damage, heal your Nexus 3.",
+      "text": "When an ally with Feral survives damage, heal your Nexus 3. Round Start: The pack comes over the moor: summon a Black Moor Hound.",
       "abilities": [
         {
           "trigger": "ally_survives_damage",
@@ -784,6 +784,15 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "beyond:feral"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:black_moor_hound"
             }
           ]
         }
@@ -864,7 +873,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_edmund",
-      "text": "When an ally with Feral survives damage, it gets Overwhelm and deals 2 to the enemy Nexus.",
+      "text": "When an ally with Feral survives damage, it gets Overwhelm and deals 2 to the enemy Nexus. Round End: They lick their wounds: heal your Nexus 4 and your Beasts get +1|+1.",
       "abilities": [
         {
           "trigger": "ally_survives_damage",
@@ -885,6 +894,24 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "beyond:feral"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "beast"
             }
           ]
         }

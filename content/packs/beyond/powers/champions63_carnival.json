@@ -2493,7 +2493,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_calliope",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Hush, or your Hush in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Hush, or your Hush in hand costs 2 less. Round End: Tucked in tight: heal your Nexus 4 and your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2511,6 +2511,23 @@
               "op": "create",
               "card": "beyond:hush",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }
@@ -2579,7 +2596,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_calliope",
-      "text": "When you summon a Lullaby ally, grant it +2|+2 and draw 1 (once a round).",
+      "text": "When you summon a Lullaby ally, grant it +2|+2 and draw 1 (once a round). Round Start: The night watch makes its rounds: summon a Pillow Guard.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -2605,6 +2622,15 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:pillow_fighter"
+            }
+          ]
         }
       ]
     },

@@ -5,14 +5,14 @@
   ],
   "runs": 12,
   "only": [
-    "beyond:champ_linnet",
-    "beyond:champ_pike",
-    "beyond:champ_takumi",
-    "expansion1:champ_hilde",
-    "voidwar:champ_gorvax",
-    "voidwar:champ_seralyth"
+    "astra_rev:champ_azrakel",
+    "astra_rev:champ_ilyth",
+    "base:champ_rosalind",
+    "beyond:champ_calliope",
+    "beyond:champ_edmund",
+    "beyond:champ_ozzie"
   ],
-  "why": "Which of the champions still below 7 run out of cards (27 Dec 2026)",
+  "why": "The two new star sets of all 297 champions (PR 524, 25 Dec 2026)",
   "tests": [
     "nightmare",
     "crown",

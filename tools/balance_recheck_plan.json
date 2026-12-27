@@ -2,8 +2,7 @@
  "about": "What .github/workflows/balance-recheck.yml plays: pushing a change to this file on a branch starts it. args: those of tools/balance_recheck.py.",
  "args": [
   "set=balanced",
-  "only=mid_max_stars,nightmare_8,hardest",
-  "cases=p8:stars_power=8,p16:stars_power=16,p24:stars_power=24"
+  "cases=now:"
  ],
- "why": "Above seven (27 Dec 2026): Balanced roads became too easy and more Nexus changes nothing; how much more enemy Power and Health brings them back to their goals"
+ "why": "Above seven (27 Dec 2026): every Balanced scenario once more with the enemies' answer to a champion's own star set in"
 }

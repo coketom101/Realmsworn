@@ -202,10 +202,12 @@ func test_conditions_ask_the_right_unit():
 # changes, and a champion's own set meets the enemies it always met (AdventureRun.SPARE_SET_ANSWER).
 func test_enemies_answer_a_spare_set():
 	var kept = AdventureRun.SPARE_SET_ANSWER
+	var kept_own = AdventureRun.OWN_SET_ANSWER
 	for rows in kept.values():
 		for k in rows:
 			check(rows[k] >= 0, "enemies only ever gain (%s)" % k)
 	AdventureRun.SPARE_SET_ANSWER = {"boosted": {"normal": 0, "nightmare": 8}, "balanced": {"normal": 0, "nightmare": 8}}
+	AdventureRun.OWN_SET_ANSWER = {"boosted": {"normal": 0, "nightmare": 0}, "balanced": {"normal": 0, "nightmare": 0}}
 	var spare = StarSets.for_run(db, OWN + "_set2")
 	var gained = []
 	for adv in ["base:adv_ashen_road", "base:adv_nightmare_ashen_road"]:
@@ -220,4 +222,27 @@ func test_enemies_answer_a_spare_set():
 			gained.append(with_spare["power"] - own["power"])
 	check(gained == [0, 0, 0, 0, 4, 8], "Nightmares only, by the stars that are lit: " + str(gained))
 	AdventureRun.SPARE_SET_ANSWER = kept
+	AdventureRun.OWN_SET_ANSWER = kept_own
+	completed = true
+
+# Balanced answers a champion's own six stars, raised on 27 Dec 2026, with stronger enemies; Power Fantasy (on which the
+# ratings are measured), easy roads and spare sets do not (AdventureRun.OWN_SET_ANSWER).
+func test_balanced_enemies_answer_a_champions_own_set():
+	var spare = StarSets.for_run(db, OWN + "_set2")
+	var powers = {}
+	for setting in ["base:power_heroic", ""]:
+		for adv in ["base:adv_ashen_road", "base:adv_crown_of_ash", "base:adv_nightmare_ashen_road"]:
+			for lit in [0, 3, 6]:
+				var run = AdventureRun.new(db)
+				run.start(adv, CHAMP, 5, {})
+				run.state["power_fantasy"] = setting
+				run.state["powers"] = range(1, lit + 1).map(func(n): return "base:star_veyra_%d" % n)
+				powers["%s %s %d" % [setting, adv, lit]] = run.stars_answer()["power"]
+				if lit == 6:
+					run.state["star_set"] = spare
+					var plain = "nightmare" if "nightmare" in adv else "normal"
+					check(run.stars_answer()["power"] == AdventureRun.SPARE_SET_ANSWER["boosted" if setting else "balanced"][plain], "a spare set keeps its own answer: " + adv)
+	for key in powers:
+		var full = 0 if key.begins_with("base:") or "adv_ashen_road" in key else 24   # the Ashen Road has two stars
+		check(powers[key] == int(round(full * int(key.get_slice(" ", 2)) / 6.0)), "%s: %d" % [key, powers[key]])
 	completed = true

@@ -1810,7 +1810,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_ozzie",
-   "text": "When a Drone ally dies, grant your other Drones +2|+0.",
+   "text": "When a Drone ally dies, grant your other Drones +2|+0. Round Start: Fresh from the workbench: summon a Drone Mechanic.",
    "abilities": [
     {
      "trigger": "ally_dies",
@@ -1830,6 +1830,15 @@
        "subtype": "drone"
       }
      ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:drone_mechanic"
+      }
+     ]
     }
    ]
   },
@@ -1839,7 +1848,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_ozzie",
-   "text": "Ozzie carries Pilot's Visor (+2|+2, Quick Attack). Your Drone allies have Uplink.",
+   "text": "Ozzie carries Pilot's Visor (+2|+2, Quick Attack). Your Drone allies have Uplink. Round End: Back to the charging racks: heal your Nexus 4 and your Drones get +1|+1.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -1848,6 +1857,24 @@
        "op": "grant_keyword",
        "target": "event_unit",
        "keyword": "beyond:uplink",
+       "duration": "permanent",
+       "with_subtype": "drone"
+      }
+     ]
+    },
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 4
+      },
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
        "duration": "permanent",
        "with_subtype": "drone"
       }

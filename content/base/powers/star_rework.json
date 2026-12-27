@@ -4138,7 +4138,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_rosalind",
-      "text": "Game Start: Gain 1 mana gem. When you play a unit, grant it +0|+2.",
+      "text": "Game Start: Gain 1 mana gem. When you play a unit, grant it +0|+2. Round Start: A voice joins in: summon a Duet Singer.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -4164,6 +4164,15 @@
             {
               "type": "event_card_type",
               "card_type": "unit"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:duet_singer"
             }
           ]
         }
@@ -4242,7 +4251,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_rosalind",
-      "text": "Rosalind carries Tuning Fork (+2|+2, Lifesteal). When you cast a spell, grant your strongest ally +2|+2.",
+      "text": "Rosalind carries Tuning Fork (+2|+2, Lifesteal). When you cast a spell, grant your strongest ally +2|+2. Round End: The last note hangs: heal your Nexus 4 and your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -4252,6 +4261,23 @@
               "target": "strongest_ally",
               "power": 2,
               "health": 2,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
               "duration": "permanent"
             }
           ]

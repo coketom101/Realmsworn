@@ -37,6 +37,7 @@ static func reread():
 	_manifest = null
 	_index = null
 	_record = null
+	_short = null
 
 static func manifest() -> Dictionary:
 	if _manifest == null:
@@ -91,6 +92,33 @@ static func save_record(rec: Dictionary) -> void:
 	if f != null:
 		f.store_string(JSON.stringify(rec))
 		f.close()
+
+# ---------- pictures that came with the game ----------
+# A build with its pictures beside the .exe knows how many of each kind there should be (res://art_count.json, written
+# by tools/windows/pc_art_count.py). What is missing there: {"<kind>": how many}, {} when all is well or when this
+# build has no such list (phones, the editor, tools). A game started while the zip is still being unpacked (the card
+# pictures come out last), an unzip that stopped half way or an .exe moved away from its "art" folder leaves cards
+# without pictures, and the game had nothing to say about it (Thomas's 3.3 had none, 27 Dec 2026).
+const COUNTS = "res://art_count.json"
+static var counts_path = COUNTS   # tests point it elsewhere
+static var _short = null
+
+static func recount() -> void:
+	_short = null
+
+static func short_of() -> Dictionary:
+	if _short == null:
+		_short = {}
+		var want = _read_json(counts_path)
+		var art = dir_override if dir_override != "" else OS.get_executable_path().get_base_dir().path_join("art")
+		for kind in want:
+			var have = 0
+			for f in (DirAccess.get_files_at(art.path_join(kind)) if DirAccess.dir_exists_absolute(art.path_join(kind)) else []):
+				if f.get_extension().to_lower() in ["png", "jpg", "jpeg", "webp"]:
+					have += 1
+			if have < int(want[kind]):
+				_short[kind] = int(want[kind]) - have
+	return _short
 
 # ---------- status ----------
 static func status() -> String:

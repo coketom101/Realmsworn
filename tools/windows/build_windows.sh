@@ -45,11 +45,14 @@ URL_BASE=${ART_URL_BASE:-https://github.com/coketom101/Realmsworn/releases/downl
 PY="${PYTHON:-python3}"
 rm -rf "$DIR" "$OUT/$NAME.zip" "$APCK" "$AZIP"
 mkdir -p "$DIR"
+# The output folder usually sits inside the project, where the export's import step made an .import file beside every
+# picture in it (and spent minutes importing them): 16,449 useless files that took the 3.3 zip to 32,910 files.
+touch "$OUT/.gdignore"
 WORK=$(mktemp -d)
 cp export_presets.cfg "$WORK/export_presets.cfg"
 # The export filters, res://music_pack.json and res://pc_art*.json are only for this build: put them back whatever
 # happens.
-restore() { cp "$WORK/export_presets.cfg" export_presets.cfg; rm -f music_pack.json pc_art.json pc_art_index.json; rm -rf "$WORK"; }
+restore() { cp "$WORK/export_presets.cfg" export_presets.cfg; rm -f music_pack.json pc_art.json pc_art_index.json art_count.json; rm -rf "$WORK"; }
 trap restore EXIT
 if [ "$AUDIO" = split ]; then
   "$PY" tools/windows/pc_audio.py plan . "$WORK"
@@ -93,12 +96,16 @@ fi
 if [ "$ART" = split ]; then
   "$PY" tools/windows/pc_art_pack.py "$DIR/art" "$AZIP" . "$VERSION" "$URL_BASE"
 fi
+# How many pictures of each kind stand beside the game, so it can say so when an unpacking tool left some out
+# (PcArt.short_of; Thomas's 3.3 had no pictures at all).
+"$PY" tools/windows/pc_art_count.py write "$DIR/art" art_count.json
 "$GODOT" --headless --path . --export-release "Windows Desktop" "$DIR/Realmsworn.exe"
 test -s "$DIR/Realmsworn.exe" && test -s "$DIR/Realmsworn.pck"
 restore
 trap - EXIT
 sed "s/@VERSION@/$VERSION/g" tools/windows/HOW_TO_RUN.txt | sed 's/$/\r/' > "$DIR/HOW TO RUN.txt"
 cp assets/fonts/Cinzel-OFL.txt "$DIR/Cinzel-OFL.txt"
+"$PY" tools/windows/pc_art_count.py check "$DIR"
 (cd "$OUT" && rm -f "$NAME.zip" && zip -qr "$NAME.zip" "$NAME")
 echo "Built $OUT/$NAME.zip ($(du -h "$OUT/$NAME.zip" | cut -f1))"
 if [ "$ART" = split ]; then

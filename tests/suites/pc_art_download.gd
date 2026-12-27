@@ -269,3 +269,45 @@ func _find(node, name) -> Variant:
 		if f != null:
 			return f
 	return null
+
+# A build with its pictures inside says so when the folder beside the .exe lacks some, and takes them in when they
+# arrive (a game started while Windows is still unpacking).
+func test_missing_pictures_are_reported_on_the_home_screen():
+	var dir = _setup("short")
+	PcArt.counts_path = dir.path_join("art_count.json")
+	PcArt.reread()
+	check(PcArt.short_of().is_empty(), "a build without the list (phones, tools) never complains")
+	_save(PcArt.counts_path, {"cards": 2, "relics": 1})
+	DirAccess.make_dir_recursive_absolute(dir.path_join("art/cards"))
+	for f in ["a.webp", "a.webp.import", "b.webp.import"]:
+		FileAccess.open(dir.path_join("art/cards").path_join(f), FileAccess.WRITE).store_string("x")
+	PcArt.reread()
+	check(PcArt.short_of() == {"cards": 1, "relics": 1}, "one card and the relic are missing: %s" % PcArt.short_of())
+	var ui = load("res://src/ui/main.gd").new()
+	ui.save_root = "user://test_pc_art_menu"
+	ui.packs_root = "user://test_pc_art_menu_packs"
+	ui._ready()
+	ui.show_menu()
+	var panel = _find(ui.screen_root, "ArtMissing")
+	check(panel != null, "the home screen says that pictures are missing")
+	if panel != null:
+		var words = panel.find_children("*", "Label", true, false).map(func(l): return l.text)
+		check(words.any(func(w): return w.begins_with("2 pictures")), "and how many: %s" % str(words))
+		FileAccess.open(dir.path_join("art/cards/b.webp"), FileAccess.WRITE).store_string("x")
+		_find(panel, "ArtMissingTimer").timeout.emit()
+		words = panel.find_children("*", "Label", true, false).map(func(l): return l.text)
+		check(words.any(func(w): return w.begins_with("1 pictures")), "it counts again: %s" % str(words))
+		_find(panel, "ArtMissingLater").pressed.emit()
+		check(_find(ui.screen_root, "ArtMissing") == null, "Later puts it away")
+		ui.art_offer_hidden = false
+		ui.show_menu()
+		DirAccess.make_dir_recursive_absolute(dir.path_join("art/relics"))
+		FileAccess.open(dir.path_join("art/relics/c.webp"), FileAccess.WRITE).store_string("x")
+		_find(_find(ui.screen_root, "ArtMissing"), "ArtMissingTimer").timeout.emit()
+		check(PcArt.short_of().is_empty() and _find(ui.screen_root, "ArtMissing") == null, "all there: the notice goes")
+	ui.free()
+	PcArt.counts_path = PcArt.COUNTS
+	_teardown()
+	_remove_tree("user://test_pc_art_menu")
+	_remove_tree("user://test_pc_art_menu_packs")
+	completed = true

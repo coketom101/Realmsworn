@@ -113,6 +113,7 @@ jobs:
           if (Select-String -Path smoke_output.txt -Pattern "SCRIPT ERROR" -Quiet) { Write-Error "Script errors found"; exit 1 }
           # every picture is in the zip (art/ beside the exe), and the sounds and music are in the .pck
           if (-not (Select-String -Path smoke_output.txt -Pattern "SMOKE art pictures: ok" -Quiet)) { Write-Error "the build's pictures were not found"; exit 1 }
+          if (-not (Select-String -Path smoke_output.txt -Pattern "SMOKE art complete: ok" -Quiet)) { Write-Error "some of the build's pictures are missing beside the game"; exit 1 }
           if (-not (Select-String -Path smoke_output.txt -Pattern "SMOKE art loads: ok" -Quiet)) { Write-Error "the card art does not load"; exit 1 }
           if (-not (Select-String -Path smoke_output.txt -Pattern "SMOKE inside sounds: ok" -Quiet)) { Write-Error "the keyword/region/champion sounds are not in the build"; exit 1 }
       - name: In-game update swap on real Windows

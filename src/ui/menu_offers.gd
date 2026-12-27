@@ -123,6 +123,45 @@ func _pick_pack_file(kind):
 	host.ui.add_child(dialog)
 	dialog.popup_centered()
 
+# Pictures that should be beside the game are not there: say so, and what to do. While it stands there it counts again
+# every few seconds: a game started while Windows was still unpacking gets its pictures without a restart.
+func wants_art_missing() -> bool:
+	return not host.ui.PcArt.short_of().is_empty() and not host.ui.art_offer_hidden
+
+func _missing_words() -> String:
+	var short = host.ui.PcArt.short_of()
+	var n = 0
+	for kind in short:
+		n += int(short[kind])
+	return "%d pictures are not (yet) in the \"art\" folder beside Realmsworn.exe. If Windows is still unpacking the download, wait: they come in by themselves. If not, unzip the whole download again into a new, empty folder. Your saves are kept elsewhere." % n
+
+func _art_missing(parent):
+	var panel = PanelContainer.new()
+	panel.name = "ArtMissing"
+	panel.add_theme_stylebox_override("panel", Host.UITheme.panel_box(14))
+	_corner(parent).add_child(panel)
+	var v = VBoxContainer.new()
+	v.add_theme_constant_override("separation", 6)
+	panel.add_child(v)
+	Host.UITheme.heading(host.ui._add_label(v, "PICTURES ARE MISSING", 14), 14, Host.UITheme.GOLD, 3, 700)
+	var words = _wrapped(v, _missing_words())
+	var timer = Timer.new()
+	timer.name = "ArtMissingTimer"
+	timer.wait_time = 3.0
+	timer.autostart = true
+	timer.timeout.connect(func():
+		host.ui.PcArt.recount()
+		if host.ui.PcArt.short_of().is_empty():
+			host.ArtFolder.reset()
+			host.ui.CardWidget._textures = {}
+			host.show_menu()
+		else:
+			words.text = _missing_words())
+	panel.add_child(timer)
+	host.ui._add_button(v, "Later", func():
+		host.ui.art_offer_hidden = true
+		host.show_menu()).name = "ArtMissingLater"
+
 func _corner(page) -> VBoxContainer:
 	var col = page.get_node_or_null("CornerOffers")
 	if col == null:

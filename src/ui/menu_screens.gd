@@ -434,6 +434,8 @@ func show_menu():
 	_update_sig = update_signature()
 	if wants_update_offer() and not art_busy:
 		_update_offer(page)
+	elif _offers_part().wants_art_missing():
+		_offers_part()._art_missing(page)
 	elif pack_offer_kind() != "":
 		_pack_offer(page, pack_offer_kind())
 	ui.whats_new().on_home(page)

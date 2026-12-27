@@ -102,7 +102,7 @@ extends SceneTree
 # took you under half or a quarter, gross Nexus damage taken) and how many real choices you had (priority steps with
 # two or more different cards to play); tools/engagement_check.py reads these lines.
 # "rate" prints a line per run for tools/champion_ratings.py: "RATE <champion> <seed> <won> <battles won> <battles lost>
-# <average share of your Nexus left after a battle, percent>".
+# <average share of your Nexus left after a battle, percent>", and at the end "DRY <champion> <battles lost by running out of cards>".
 # "dark=0|1|2" plays the road as the Encroaching Dark holds it at Dusk, Night or Midnight (src/progression/encroaching_dark.gd;
 # its curses change with the seed, or dark_curse=<power id> after it for just that one). "dawn=1|2" gives each champion the perk of its own land at that rank.
 # "keep=1..5" plays with every room of the stronghold (src/progression/stronghold.gd) at that level; keep_nexus=,
@@ -337,6 +337,7 @@ func _initialize():
 	var bond_tiers = {}   # "<bond id> <tier>" -> runs that ended with that Deck Bond tier on ("bonds")
 	var decked_losses = 0
 	var decked_at = {}   # stop id -> battles lost there by running out of cards
+	var decked_by = {}   # champion -> the same
 	for deck in champs:
 		floors = 0
 		var won = 0
@@ -774,6 +775,7 @@ func _initialize():
 								lost_stops[ls] = int(lost_stops.get(ls, 0)) + 1
 								decked_losses += 1 if g.players[0]["decked"] else 0
 								if g.players[0]["decked"]:
+									decked_by[deck] = int(decked_by.get(deck, 0)) + 1
 									decked_at[str(run.state["node"])] = int(decked_at.get(str(run.state["node"]), 0)) + 1
 							if g.winner != 0 and verbose:
 								print("  lost %s round %d: nexus %d decked %s, enemy Nexus %d of %d, enemy %s, enemy deck left %d, effect %s" % [run.state["node"], g.round_num, g.players[0]["nexus"], g.players[0]["decked"], g.players[1]["nexus"], int(cfg["enemy"]["nexus"]), str(run.current_node()["enemy"].get("foe", cfg["enemy"].get("deck", "list"))), g.players[1]["deck"].size(), str(cfg.get("node_effect", ""))])
@@ -1003,6 +1005,9 @@ func _initialize():
 		print("giant %s met %d won %d parts %d" % [gk, giant_stats[gk][0], giant_stats[gk][1], giant_stats[gk][2]])
 	for mk in monster_stats:
 		print("monster %s met %d won %d player %d enemy %d" % ([mk] + monster_stats[mk]))
+	if args.has("rate"):
+		for d in decked_by:
+			print("DRY %s %d" % [d, decked_by[d]])
 	if args.has("trials"):
 		print("trials taken %d" % trials_taken)
 	if args.has("rounds"):

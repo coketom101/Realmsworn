@@ -511,7 +511,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_vosk",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Coolant Flask, or your Coolant Flask in hand costs 2 less. Every 3rd Overclock, a spare engine catches: summon a Spark Jockey.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Coolant Flask, or your Coolant Flask in hand costs 2 less. Every 3rd Overclock, a spare engine catches: summon a Spark Jockey. Round Start: A tinker reads the gauge: summon a Gauge Tinker.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -551,6 +551,15 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:gauge_tinker"
+            }
+          ]
         }
       ]
     },
@@ -588,7 +597,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_vosk",
-      "text": "Round End: Grant your allies with Redline Everywhere +2|+2.",
+      "text": "Round End: Grant your allies with Redline Everywhere +2|+2. Round Start: Coolant for all: your allies get +0|+2 and heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -603,6 +612,23 @@
               "everywhere": true
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
         }
       ]
     },
@@ -612,7 +638,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_vosk",
-      "text": "Vosk carries Overclock Gauntlet (+3|+1, Quick Attack). When an ally kills a unit, grant it +2|+0.",
+      "text": "Vosk carries Overclock Gauntlet (+3|+1, Quick Attack). When an ally kills a unit, grant it +2|+0. When an ally attacks, sparks off the rail: deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "ally_kills",
@@ -623,6 +649,26 @@
               "power": 2,
               "health": 0,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

@@ -620,7 +620,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_caldera",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Obsidian Skin, or your Obsidian Skin in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Obsidian Skin, or your Obsidian Skin in hand costs 2 less. Round Start: The crater spits out a hound: summon a Lava Hound.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -640,6 +640,15 @@
               "improve_cost": -2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:lava_hound"
+            }
+          ]
         }
       ]
     },
@@ -649,7 +658,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_caldera",
-      "text": "Round End: Grant your allies with Fireproof Everywhere +2|+2, then deal 2 to every enemy without Fireproof.",
+      "text": "Round End: Grant your allies with Fireproof Everywhere +2|+2, then deal 2 to every enemy without Fireproof. When an ally with Fireproof attacks, it leaves burning footprints: deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -668,6 +677,30 @@
               "target": "all_enemies",
               "amount": 2,
               "without_keyword": "expansion1:fireproof"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "expansion1:fireproof"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -719,7 +752,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_caldera",
-      "text": "Caldera carries Obsidian Mantle (+2|+4, Tough). Your Elemental allies get +2|+2 when summoned.",
+      "text": "Caldera carries Obsidian Mantle (+2|+4, Tough). Your Elemental allies get +2|+2 when summoned. Round Start: Hot stone, hard skin: your allies with Fireproof get +1|+2 Everywhere. Round Start: Lava finds a way: deal 2 to all enemies.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -738,6 +771,40 @@
               "subtype": "elemental"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent",
+              "with_keyword": "expansion1:fireproof",
+              "everywhere": true
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -747,7 +814,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_caldera",
-      "text": "Round End: Deal 3 more to every enemy without Fireproof.",
+      "text": "Round End: Deal 3 more to every enemy without Fireproof. Round End: Embers glow in the dark: summon a Cinder Priest and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -757,6 +824,20 @@
               "target": "all_enemies",
               "amount": 3,
               "without_keyword": "expansion1:fireproof"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:cinder_priest"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -813,7 +894,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_garn",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Tempered Axe, or your Tempered Axe in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Tempered Axe, or your Tempered Axe in hand costs 2 less. Round Start: The next shift reports: summon a Steam Smith.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -831,6 +912,15 @@
               "op": "create",
               "card": "expansion1:tempered_axe",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:steam_smith"
             }
           ]
         }
@@ -897,7 +987,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_garn",
-      "text": "When you Quench, Forge your strongest ally by 2. Every 3rd Quench, choose the edge.",
+      "text": "When you Quench, Forge your strongest ally by 2. Every 3rd Quench, choose the edge. Round End: Somebody keeps the forge in: summon a Forge Keeper and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -1008,6 +1098,20 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:hissing_forge_keeper"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            }
+          ]
         }
       ]
     },
@@ -1017,7 +1121,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_garn",
-      "text": "Garn carries Quenching Tongs (+3|+2, Overwhelm). Your Smith allies get +2|+2 when you equip an ally.",
+      "text": "Garn carries Quenching Tongs (+3|+2, Overwhelm). Your Smith allies get +2|+2 when you equip an ally. Round Start: Hot iron, cold water: your Smiths get +2|+1 Everywhere. Round Start: White heat: your allies get +1|+1 and deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -1031,6 +1135,37 @@
               "with_subtype": "smith"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "smith",
+              "everywhere": true
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -1040,7 +1175,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_garn",
-      "text": "When you equip an ally, grant it Overwhelm and +3|+0.",
+      "text": "When you equip an ally, grant it Overwhelm and +3|+0. When you equip an ally, the hiss scalds: deal 1 to all enemies and heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -1057,6 +1192,21 @@
               "power": 3,
               "health": 0,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
             }
           ]
         }
@@ -1230,7 +1380,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hulda",
-      "text": "Hulda carries Smelter's Ladle (+3|+2, Overwhelm). Your Smith allies get +2|+0 when an enemy dies.",
+      "text": "Hulda carries Smelter's Ladle (+3|+2, Overwhelm). Your Smith allies get +2|+0 when an enemy dies. Round Start: The foreman sends a hauler: summon an Ingot Hauler. Round Start: Muscle and slag: your Smiths get +1|+2 Everywhere.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -1244,6 +1394,29 @@
               "with_subtype": "smith"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:ingot_hauler"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent",
+              "with_subtype": "smith",
+              "everywhere": true
+            }
+          ]
         }
       ]
     },
@@ -1253,7 +1426,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hulda",
-      "text": "When you equip an ally, grant all equipped allies +2|+2 and Overwhelm.",
+      "text": "When you equip an ally, grant all equipped allies +2|+2 and Overwhelm. When a Smith attacks, molten drops fly: deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -1270,6 +1443,30 @@
               "target": "all_equipped_allies",
               "keyword": "overwhelm",
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "smith"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

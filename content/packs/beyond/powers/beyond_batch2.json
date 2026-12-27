@@ -54,7 +54,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_seskra",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Spore Lance, or your Spore Lance in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Spore Lance, or your Spore Lance in hand costs 2 less. Round Start: Spores settle and stand: summon a Spore Drifter.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -72,6 +72,15 @@
               "op": "create",
               "card": "beyond:spore_lance",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:spore_drifter"
             }
           ]
         }
@@ -112,7 +121,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_seskra",
-      "text": "When an infested enemy dies, summon one more Skitterling. Every 5th hatching, the hive decides.",
+      "text": "When an infested enemy dies, summon one more Skitterling. Every 5th hatching, the hive decides. Round Start: The nest is warm: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -176,6 +185,18 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -185,7 +206,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_seskra",
-      "text": "Seskra carries Spore Gland (+2|+2, Regeneration). When you summon an Alien ally, Infest the weakest enemy.",
+      "text": "Seskra carries Spore Gland (+2|+2, Regeneration). When you summon an Alien ally, Infest the weakest enemy. When an ally attacks, it leaves something behind: deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -202,6 +223,26 @@
               "type": "event_card_subtype",
               "subtype": "alien"
             },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
             {
               "type": "compare",
               "left": {
@@ -287,7 +328,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tomoe",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Thrown Gauntlet, or your Thrown Gauntlet in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Thrown Gauntlet, or your Thrown Gauntlet in hand costs 2 less. Round Start: A challenger bows at the bridge: summon a Crane Student.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -305,6 +346,15 @@
               "op": "create",
               "card": "beyond:thrown_gauntlet",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:crane_student"
             }
           ]
         }
@@ -396,7 +446,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tomoe",
-      "text": "Every ally you summon has Duel. A lone duellist fights harder: with 3 or fewer allies, it also gets +2|+2.",
+      "text": "Every ally you summon has Duel. A lone duellist fights harder: with 3 or fewer allies, it also gets +2|+2. When an ally wins a duel, the rest lose heart: deal 1 to all enemies and heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -430,6 +480,21 @@
               "right": 3
             }
           ]
+        },
+        {
+          "trigger": "ally_wins_duel",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 1
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
         }
       ]
     },
@@ -439,7 +504,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tomoe",
-      "text": "Tomoe carries Crane-Feather Blade (+2|+2, Tough). When an ally wins a duel, grant your Samurai allies +2|+0.",
+      "text": "Tomoe carries Crane-Feather Blade (+2|+2, Tough). When an ally wins a duel, grant your Samurai allies +2|+0. Round Start: White feathers, red silk: your Samurai get +1|+1 Everywhere.",
       "abilities": [
         {
           "trigger": "ally_wins_duel",
@@ -451,6 +516,20 @@
               "health": 0,
               "duration": "permanent",
               "with_subtype": "samurai"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "samurai",
+              "everywhere": true
             }
           ]
         }
@@ -561,7 +640,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_rin",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Knight's Leap, or your Knight's Leap in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Knight's Leap, or your Knight's Leap in hand costs 2 less. Round Start: White moves a pawn: summon a Silver General.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -579,6 +658,15 @@
               "op": "create",
               "card": "beyond:knights_leap",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:silver_general"
             }
           ]
         }
@@ -634,7 +722,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_rin",
-      "text": "When an ally strikes the enemy Nexus, it gets Promote again. It also takes a pawn: deal 2 to the weakest enemy.",
+      "text": "When an ally strikes the enemy Nexus, it gets Promote again. It also takes a pawn: deal 2 to the weakest enemy. Round Start: Think three moves ahead: deal 3 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "ally_strikes_nexus",
@@ -666,6 +754,26 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -675,7 +783,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_rin",
-      "text": "Rin carries Chess Club Pin (+2|+2, SpellShield). Your Student allies have Promote.",
+      "text": "Rin carries Chess Club Pin (+2|+2, SpellShield). Your Student allies have Promote. When a Student attacks, the file is open: it gets +2|+1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -686,6 +794,24 @@
               "keyword": "beyond:promote",
               "duration": "permanent",
               "with_subtype": "student"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "student"
             }
           ]
         }

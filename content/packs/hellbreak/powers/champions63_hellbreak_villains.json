@@ -58,7 +58,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_vaultmaw",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Small Print Clause, or your Small Print Clause in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Small Print Clause, or your Small Print Clause in hand costs 2 less. Round Start: Someone works off the interest: summon a Coin-Eyed Clerk.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -76,6 +76,15 @@
               "op": "create",
               "card": "hellbreak:fine_print",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "hellbreak:coin_eyed_clerk"
             }
           ]
         }
@@ -154,7 +163,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_vaultmaw",
-      "text": "When your opponent plays a card, give the strongest enemy 1 Debt. Every 4th one costs them more: a random card in their hand costs 2 more.",
+      "text": "When your opponent plays a card, give the strongest enemy 1 Debt. Every 4th one costs them more: a random card in their hand costs 2 more. Round Start: Bonuses are paid: your allies get +1|+2.",
       "abilities": [
         {
           "trigger": "enemy_plays",
@@ -207,6 +216,18 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -216,7 +237,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_vaultmaw",
-      "text": "Vaultmaw carries Gold Tooth (+1|+4, SpellShield, Tough). When an enemy with Debt dies, grant your allies +2|+0.",
+      "text": "Vaultmaw carries Gold Tooth (+1|+4, SpellShield, Tough). When an enemy with Debt dies, grant your allies +2|+0. When a Fiend attacks, collection day: it gets +1|+1 and deal 1 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -234,6 +255,29 @@
               "type": "event_unit_has_stacks",
               "keyword": "hellbreak:debt",
               "value": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "fiend"
             }
           ]
         }
@@ -582,7 +626,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_harrow",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Old Snare, or your Old Snare in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Old Snare, or your Old Snare in hand costs 2 less. Round Start: A ranger unlocks the gate: summon a Fallen Ranger.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -600,6 +644,15 @@
               "op": "create",
               "card": "hellbreak:old_snare",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "hellbreak:park_ranger"
             }
           ]
         }
@@ -674,7 +727,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_harrow",
-      "text": "When an ally attacks, make the strongest enemy Quarry. The pack leader grows bolder: the attacker gets +1|+0.",
+      "text": "When an ally attacks, make the strongest enemy Quarry. The pack leader grows bolder: the attacker gets +1|+0. Round Start: Meat on the hook: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -708,6 +761,18 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -717,7 +782,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_harrow",
-      "text": "Harrow carries Scarred Eye (+3|+2, Challenger, Overwhelm). When a Quarry dies, summon a Hunting Stag.",
+      "text": "Harrow carries Scarred Eye (+3|+2, Challenger, Overwhelm). When a Quarry dies, summon a Hunting Stag. When a Fiend attacks, the horn sounds: deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -731,6 +796,30 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "hellbreak:quarry"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "fiend"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -841,7 +930,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_velvetine",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Last Song, or your Last Song in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Last Song, or your Last Song in hand costs 2 less. Round Start: The rope is lifted: summon a Velvet Rope Guard.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -859,6 +948,15 @@
               "op": "create",
               "card": "hellbreak:last_song",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "hellbreak:velvet_rope_guard"
             }
           ]
         }
@@ -951,7 +1049,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_velvetine",
-      "text": "When a borrowed unit attacks, it gets +3|+0 this round.",
+      "text": "When a borrowed unit attacks, it gets +3|+0 this round. Round Start: Another round for the house: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -970,6 +1068,18 @@
               "keyword": "hellbreak:bewitched"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -979,7 +1089,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_velvetine",
-      "text": "Velvetine carries Red Lipstick (+2|+3, Elusive, Lifesteal). When you summon a Velvet Moth, grant it +2|+0.",
+      "text": "Velvetine carries Red Lipstick (+2|+3, Elusive, Lifesteal). When you summon a Velvet Moth, grant it +2|+0. When a Fiend attacks, the spotlight follows: it gets +2|+1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -996,6 +1106,24 @@
             {
               "type": "event_card_is",
               "card": "hellbreak:velvet_moth"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "fiend"
             }
           ]
         }
@@ -1098,7 +1226,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_gorrow",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Coupling, or your Coupling in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Coupling, or your Coupling in hand costs 2 less. Round Start: Tickets, please: summon a Ticket Inspector.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1116,6 +1244,15 @@
               "op": "create",
               "card": "hellbreak:coupling",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "hellbreak:ticket_inspector"
             }
           ]
         }
@@ -1185,7 +1322,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_gorrow",
-      "text": "When you summon a unit with Carriage, grant your strongest ally Tough. It also gets +1|+1.",
+      "text": "When you summon a unit with Carriage, grant your strongest ally Tough. It also gets +1|+1. Round Start: Next stop: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1221,6 +1358,18 @@
               "keyword": "hellbreak:carriage"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -1230,7 +1379,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_gorrow",
-      "text": "Gorrow carries Headlight Eye (+3|+4, Overwhelm, Tough). When you Graft, deal 2 to the weakest enemy.",
+      "text": "Gorrow carries Headlight Eye (+3|+4, Overwhelm, Tough). When you Graft, deal 2 to the weakest enemy. When a Fiend attacks, the whistle screams: it gets +2|+1.",
       "abilities": [
         {
           "trigger": "ally_grafted",
@@ -1249,6 +1398,24 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "fiend"
             }
           ]
         }

@@ -6560,3 +6560,12 @@ can't read. The installed version does the unpacking, so this helps from the nex
 - A champion of the day with a long name wrote it past the home window's edge (all layouts); it wraps now.
 - Against 3.2, phone size on the Mobile renderer through lavapipe, side by side (tools/frame_check.gd, ms a frame, 3.3 / 3.2): battle 172 / 168, adventure battle 158 / 161, map 160 / 160 (521 draw calls, was 635), home 217 / 228, champions 145 / 184, shop 175 / 182, reward 105 / 111, Get ready 148 / 142. Memory over the same phone walk (tools/memory_walk.gd phone): 1,377 MB at the end, 3.2 1,508 MB.
 - tools/hand_drag_check.gd reports "the 8-mana card trails behind" as failed on a slow cloud machine, in 3.2 as well (14 and 16 px of 25): it draws too few frames for the trail to build up.
+
+## Every champion above 7 (2026-12-27, thread "Strengthen the weakest champions")
+- Thomas: champions with a low rating get stronger until they rate above 7. 215 rated below 7 with their own star set and six stood at exactly 7.0; all 221 gained clauses on their stars (tools/star_dynamic/raise_a.py, raise_b.py, raise_c.py, written in the words of raise_core.py), nothing was taken from anybody. Measured in five rounds of rating runs on GitHub, on the scale kept since 25 December. Report docs/balance/above_seven_2026-12-27.md.
+- What did it: a unit of the champion's own kind each Round Start and Round End, a healed Nexus, a use for the bodies, and a refill of the deck for the 33 who ran out of cards.
+- Balanced (AdventureRun.OWN_SET_ANSWER): with all six of its own stars lit a champion meets enemies with 24% more Power and Health, because Balanced's roads had become too easy. Power Fantasy is as it was and its Nightmares are now nearly always won. Sims: `own_power=`.
+- "Best to start with" moved with the ratings: the own star set for most champions now.
+- tools/simulate_adventure.gd `rate` prints DRY for battles lost by an empty deck, and the rating runs warn about them.
+- tools/everywhere_pass.py no longer drops Everywhere from a star whose text grows past the card limit when a clause is added (its docstring always said stars were exempt); 16 older stars with room for it gained the word that way.
+- Not touched: the two spare star sets, most of which still rate below 7.

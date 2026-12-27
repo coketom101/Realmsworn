@@ -57,7 +57,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_silas",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Reload, or your Reload in hand costs 2 less. Every 5th shot, they dive for cover: Stun the strongest enemy.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Reload, or your Reload in hand costs 2 less. Every 5th shot, they dive for cover: Stun the strongest enemy. Round Start: A stranger buys a round: summon a Hired Gun.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -103,6 +103,15 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:gun_hand"
             }
           ]
         }
@@ -189,7 +198,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_silas",
-      "text": "Each time you Load Rounds, add 1 more. At 12 shots fired, they punch through: your allies get Overwhelm. When an ally blocks, it shoots back: Load 2 on it.",
+      "text": "Each time you Load Rounds, add 1 more. At 12 shots fired, they punch through: your allies get Overwhelm. When an ally blocks, it shoots back: Load 2 on it. Round Start: Clean guns, dry powder: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -230,6 +239,18 @@
               "amount": 2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -239,7 +260,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_silas",
-      "text": "Silas carries Gunbelt (+2|+2, Quick Attack). When you summon an Outlaw ally, Load 2 on it. Round Start: Payday: your Outlaws get +2|+2 Everywhere.",
+      "text": "Silas carries Gunbelt (+2|+2, Quick Attack). When you summon an Outlaw ally, Load 2 on it. Round Start: Payday: your Outlaws get +2|+2 Everywhere. When an Outlaw attacks, smoke and brass: deal 1 to the weakest enemy and it gets +1|+0.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -269,6 +290,29 @@
               "duration": "permanent",
               "with_subtype": "outlaw",
               "everywhere": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "outlaw"
             }
           ]
         }
@@ -313,7 +357,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ada",
-      "text": "Game Start: Add 2 Bounties toward my level-up. Round Start: Your strongest ally becomes a Challenger with +2|+0 this round. The town sends help: recruit 1 Lawman costing 3 or less.",
+      "text": "Game Start: Add 2 Bounties toward my level-up. Round Start: Your strongest ally becomes a Challenger with +2|+0 this round. The town sends help: recruit 1 Lawman costing 3 or less. Round Start: Drop it: Stun the strongest enemy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -353,6 +397,25 @@
               "subtype": "lawman"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -362,7 +425,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ada",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Tin-Star Deputy, or your Tin-Star Deputy in hand gets +2|+2.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Tin-Star Deputy, or your Tin-Star Deputy in hand gets +2|+2. Round Start: Word gets round town: summon a Bounty Tracker.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -383,6 +446,15 @@
               "improve_health": 2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:tracker_hound"
+            }
+          ]
         }
       ]
     },
@@ -392,7 +464,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ada",
-      "text": "When a Vulnerable enemy dies, grant your champions +2|+2. Draw 1 the first time each round.",
+      "text": "When a Vulnerable enemy dies, grant your champions +2|+2. Draw 1 the first time each round. Round End: Boots up on the porch: summon a Tin-Star Deputy and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -429,6 +501,20 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:tin_star_deputy"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
+            }
+          ]
         }
       ]
     },
@@ -438,7 +524,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ada",
-      "text": "Vulnerable enemies take 1 more damage from everything. Every 3rd one brought in, swear in the crowd: your allies get +1|+1.",
+      "text": "Vulnerable enemies take 1 more damage from everything. Every 3rd one brought in, swear in the crowd: your allies get +1|+1. Round Start: Coffee and cartridges: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -484,6 +570,18 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -493,7 +591,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ada",
-      "text": "Ada carries Sheriff's Star (+2|+2, Quick Attack). Your Lawman allies have Challenger. When a Lawman attacks, the badge does the talking: deal 2 to the strongest enemy.",
+      "text": "Ada carries Sheriff's Star (+2|+2, Quick Attack). Your Lawman allies have Challenger. When a Lawman attacks, the badge does the talking: deal 2 to the strongest enemy. When a Lawman attacks, hands where I can see them: it gets +1|+1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -530,6 +628,24 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "lawman"
+            }
+          ]
         }
       ]
     },
@@ -539,7 +655,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ada",
-      "text": "Round Start: Every enemy becomes Vulnerable. When a Vulnerable enemy dies, deal 2 to the enemy Nexus and gain 1 gold.",
+      "text": "Round Start: Every enemy becomes Vulnerable. When a Vulnerable enemy dies, deal 2 to the enemy Nexus and gain 1 gold. Round End: With 18 or fewer cards in your deck, riders join the posse: shuffle 18 of Tin-Star Deputy into it.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -569,6 +685,27 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "vulnerable"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "beyond:tin_star_deputy",
+              "count": 18,
+              "side": "own"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 18
             }
           ]
         }
@@ -618,7 +755,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hettie",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Travelling Barker, or your Travelling Barker in hand gets +2|+2.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Travelling Barker, or your Travelling Barker in hand gets +2|+2. Round Start: A satisfied customer comes back: summon a Tonic Taster.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -637,6 +774,15 @@
               "card": "beyond:travelling_barker",
               "improve_power": 2,
               "improve_health": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:tonic_taster"
             }
           ]
         }
@@ -679,7 +825,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hettie",
-      "text": "When you cast a Tonic, Brew: create a random Tonic in hand. Every 7th Tonic, shake the bottle.",
+      "text": "When you cast a Tonic, Brew: create a random Tonic in hand. Every 7th Tonic, shake the bottle. Round Start: One spoonful each: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -775,6 +921,18 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -784,7 +942,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hettie",
-      "text": "Hettie carries Medicine Satchel (+2|+2, Lifesteal). When you cast a Tonic, grant your Outlaw allies +2|+0 this round.",
+      "text": "Hettie carries Medicine Satchel (+2|+2, Lifesteal). When you cast a Tonic, grant your Outlaw allies +2|+0 this round. When an ally attacks, that's the good stuff: it gets +2|+1.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -802,6 +960,18 @@
             {
               "type": "event_card_subtype",
               "subtype": "tonic"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }

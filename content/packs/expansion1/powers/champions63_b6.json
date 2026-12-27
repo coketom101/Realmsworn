@@ -58,7 +58,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_grenna",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Bark Wall, or your Bark Wall in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Bark Wall, or your Bark Wall in hand costs 2 less. Round Start: Something green pushes through: summon a Seedling Druid.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -76,6 +76,15 @@
               "op": "create",
               "card": "expansion1:bark_wall",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:seedling_druid"
             }
           ]
         }
@@ -162,7 +171,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_grenna",
-      "text": "Rowanne carries Root-Mother's Staff (+1|+4, Regeneration). Round Start: If you have 10 mana gems, grant all allies +2|+2.",
+      "text": "Rowanne carries Root-Mother's Staff (+1|+4, Regeneration). Round Start: If you have 10 mana gems, grant all allies +2|+2. When a Treant attacks, roots go on ahead: deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -185,6 +194,30 @@
               "right": 10
             }
           ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "treant"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -194,7 +227,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_grenna",
-      "text": "With 3 Rings, you win. Each Ring thickens the bark: Round Start: grant all allies +0|+1 per Ring.",
+      "text": "With 3 Rings, you win. Each Ring thickens the bark: Round Start: grant all allies +0|+1 per Ring. Round Start: Rain on the canopy: your allies get +1|+1 and heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -254,6 +287,23 @@
               "value": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
         }
       ]
     },
@@ -263,7 +313,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_fen",
-      "text": "Game Start: Add 2 feedings toward my level-up. Create 2 Badger Treats in hand. When an ally with Companion survives damage, it bites back: +1|+1.",
+      "text": "Game Start: Add 2 feedings toward my level-up. Create 2 Badger Treats in hand. When an ally with Companion survives damage, it bites back: +1|+1. Round End: A nose at the door: summon a Village Dog and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -297,6 +347,20 @@
               "keyword": "expansion1:companion"
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:village_dog"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
+            }
+          ]
         }
       ]
     },
@@ -306,7 +370,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_fen",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Honeycomb, or your Honeycomb in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Honeycomb, or your Honeycomb in hand costs 2 less. Round Start: Somebody follows the honey: summon a Berry Picker.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -326,6 +390,15 @@
               "improve_cost": -2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:berry_picker"
+            }
+          ]
         }
       ]
     },
@@ -335,7 +408,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_fen",
-      "text": "When you play a Badger Treat, draw 1. Every 3rd treat is one for you: heal your Nexus 3.",
+      "text": "When you play a Badger Treat, draw 1. Every 3rd treat is one for you: heal your Nexus 3. Round Start: Good girl: your allies get +1|+1 and deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -388,6 +461,23 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -397,7 +487,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_fen",
-      "text": "When an ally with Companion attacks, Feed Bramble. When it kills an enemy, it brings you something: refill 1 mana.",
+      "text": "When an ally with Companion attacks, Feed Bramble. When it kills an enemy, it brings you something: refill 1 mana. Round Start: Supper on a stump: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -443,6 +533,18 @@
               "keyword": "expansion1:companion"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -452,7 +554,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_fen",
-      "text": "Fen carries Fen's Walking Stick (+2|+2, Challenger). Round Start: Grant all allies +1|+1 this round for every 5 times Bramble was fed this adventure.",
+      "text": "Fen carries Fen's Walking Stick (+2|+2, Challenger). Round Start: Grant all allies +1|+1 this round for every 5 times Bramble was fed this adventure. When an ally attacks, Bramble taught it that: it gets +1|+1 and deal 1 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -479,6 +581,23 @@
                 ]
               },
               "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
             }
           ]
         }
@@ -560,7 +679,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_morel",
-      "text": "Game Start: Add 4 Spores toward my level-up. Create 2 Spore Clouds in hand.",
+      "text": "Game Start: Add 4 Spores toward my level-up. Create 2 Spore Clouds in hand. Round End: It grew while you were talking: summon a Shelf Fungus Knight and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -576,6 +695,20 @@
               "count": 2
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:shelf_fungus_knight"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            }
+          ]
         }
       ]
     },
@@ -585,7 +718,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_morel",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Puffball, or your Puffball in hand gets +2|+2.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Puffball, or your Puffball in hand gets +2|+2. Round Start: A cap pushes up through the leaves: summon a Toadstool Guard.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -606,6 +739,15 @@
               "improve_health": 2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:toadstool_guard"
+            }
+          ]
         }
       ]
     },
@@ -615,7 +757,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_morel",
-      "text": "When a Spore dies, grant your weakest ally +2|+2.",
+      "text": "When a Spore dies, grant your weakest ally +2|+2. Round Start: Everything is a little rotten: all enemies get -1|-0 and your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -634,6 +776,25 @@
               "card": "expansion1:spore"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_enemies",
+              "power": -1,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -643,7 +804,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_morel",
-      "text": "When an ally dies, grant a random ally +2|+2.",
+      "text": "When an ally dies, grant a random ally +2|+2. When an ally attacks, spores drift: deal 2 to the weakest enemy. Round Start: Roots round their boots: Stun the strongest enemy.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -656,6 +817,45 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -665,7 +865,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_morel",
-      "text": "Morel carries Mushroom Cap Hat (+2|+3, Regeneration). When you summon a Spore, grant all allies +2|+0 this round.",
+      "text": "Morel carries Mushroom Cap Hat (+2|+3, Regeneration). When you summon a Spore, grant all allies +2|+0 this round. Round Start: Damp and dark: your allies get +1|+1 and heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -682,6 +882,23 @@
             {
               "type": "event_card_is",
               "card": "expansion1:spore"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
             }
           ]
         }

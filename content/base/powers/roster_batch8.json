@@ -39,7 +39,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_aldous",
-      "text": "Round End: If your Nexus has less Health than the enemy Nexus, drain 3 from it.",
+      "text": "Round End: If your Nexus has less Health than the enemy Nexus, drain 3 from it. Round Start: Black gloves, white candles: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -60,6 +60,18 @@
               "right": {
                 "nexus": "enemy"
               }
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }

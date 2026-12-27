@@ -177,7 +177,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_vessa",
-      "text": "When a Broodling dies, grant all allies +2|+0 this round.",
+      "text": "When a Broodling dies, grant all allies +2|+0 this round. Round Start: Webs across the path: Stun the strongest enemy and your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -194,6 +194,22 @@
             {
               "type": "event_card_is",
               "card": "base:broodling"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }
@@ -417,7 +433,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ebba",
-      "text": "Round Start: Grant your allies with 2 or less Power +2|+2.",
+      "text": "Round Start: Grant your allies with 2 or less Power +2|+2. Round End: The levy sleeps in the hall: summon a Militia Captain and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -431,6 +447,20 @@
               "max_power": 2
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:militia_captain"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            }
+          ]
         }
       ]
     },
@@ -440,7 +470,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ebba",
-      "text": "Round Start: Recruit units that cost 2 or less until you have 5 allies. With all 5, sound the horn: +2|+1 this round.",
+      "text": "Round Start: Recruit units that cost 2 or less until you have 5 allies. With all 5, sound the horn: +2|+1 this round. Round Start: Stand together: your allies get +1|+1 and deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -488,6 +518,23 @@
               },
               "op": ">=",
               "right": 5
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
             }
           ]
         }

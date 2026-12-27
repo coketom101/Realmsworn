@@ -62,7 +62,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_aisling",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Final Lament, or your Final Lament in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Final Lament, or your Final Lament in hand costs 2 less. Round Start: One more grey veil at the door: summon a Grieving Widow.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -80,6 +80,15 @@
               "op": "create",
               "card": "beyond:final_lament",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:grieving_widow"
             }
           ]
         }
@@ -165,7 +174,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_aisling",
-      "text": "Wail hits twice: when an ally with Wail dies, deal 2 more to all enemies.",
+      "text": "Wail hits twice: when an ally with Wail dies, deal 2 more to all enemies. Round Start: Hold hands: your allies get +0|+2 and heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -182,6 +191,23 @@
               "keyword": "beyond:wail"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -191,7 +217,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_aisling",
-      "text": "Aisling carries Mourning Veil (+2|+2, Elusive). Your Phantom allies have Wail.",
+      "text": "Aisling carries Mourning Veil (+2|+2, Elusive). Your Phantom allies have Wail. When a Phantom dies, the song swells: your allies get +1|+1. Round Start: A voice behind them: Stun the strongest enemy and your allies get +1|+0.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -204,6 +230,40 @@
               "with_subtype": "phantom"
             }
           ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "phantom"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -213,7 +273,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_aisling",
-      "text": "When an ally with Wail dies, deal 3 to the enemy Nexus and give all enemies -1|-0 for good.",
+      "text": "When an ally with Wail dies, deal 3 to the enemy Nexus and give all enemies -1|-0 for good. Round End: They sing you home: summon a Graveyard Mourner and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -235,6 +295,20 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "beyond:wail"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:graveyard_mourner"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -550,7 +624,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nell",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Peck, or your Peck in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Peck, or your Peck in hand costs 2 less. Round Start: One for sorrow, two for war: summon a Churchyard Raven.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -568,6 +642,15 @@
               "op": "create",
               "card": "beyond:peck_the_eyes",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:churchyard_raven"
             }
           ]
         }
@@ -629,7 +712,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nell",
-      "text": "When an enemy dies, your allies with Carrion get +0|+2 too.",
+      "text": "When an enemy dies, your allies with Carrion get +0|+2 too. Round Start: Feathers fall like soot: your Beasts get +1|+1 Everywhere.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -643,6 +726,20 @@
               "with_keyword": "beyond:carrion"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "beast",
+              "everywhere": true
+            }
+          ]
         }
       ]
     },
@@ -652,7 +749,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nell",
-      "text": "Nell carries Crow Feather Cloak (+2|+2, Quick Attack). Your Beast allies have Carrion.",
+      "text": "Nell carries Crow Feather Cloak (+2|+2, Quick Attack). Your Beast allies have Carrion. When a Beast attacks, beaks find the gaps: it gets +1|+1 and deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -663,6 +760,29 @@
               "keyword": "beyond:carrion",
               "duration": "permanent",
               "with_subtype": "beast"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "beast"
             }
           ]
         }
@@ -779,7 +899,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_grimwald",
-      "text": "Round Start: If you don't have the attack token, grant your allies +0|+3 this round and your allies with Vigil Everywhere +2|+0 for good.",
+      "text": "Round Start: If you don't have the attack token, grant your allies +0|+3 this round and your allies with Vigil Everywhere +2|+0 for good. Round End: One more on the ledge: summon a Bell-Tower Guardian and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -811,6 +931,20 @@
               "right": 0
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:bell_tower_guardian"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            }
+          ]
         }
       ]
     },
@@ -820,7 +954,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_grimwald",
-      "text": "Every ally you summon has Vigil. Every 4th block, a gargoyle opens its eyes: summon a Stone Imp.",
+      "text": "Every ally you summon has Vigil. Every 4th block, a gargoyle opens its eyes: summon a Stone Imp. Round Start: Stone wings unfold: summon a Cathedral Sentinel.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -862,6 +996,15 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:cathedral_sentinel"
+            }
+          ]
         }
       ]
     },
@@ -871,7 +1014,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_grimwald",
-      "text": "Grimwald carries Watchman's Lantern (+1|+4, Tough). When an ally blocks, deal 2 to the enemy Nexus.",
+      "text": "Grimwald carries Watchman's Lantern (+1|+4, Tough). When an ally blocks, deal 2 to the enemy Nexus. When an enemy attacks, claws of slate: deal 2 to it. Round Start: Stone does not tire: your allies get +1|+1 and deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "ally_blocks",
@@ -879,6 +1022,33 @@
             {
               "op": "damage",
               "target": "enemy_nexus",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "event_unit",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
               "amount": 2
             }
           ]
@@ -891,7 +1061,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_grimwald",
-      "text": "Round End: Deal 1 to all enemies for each time an ally blocked this round. If nobody attacked, the statues grow instead: grant all allies +1|+2.",
+      "text": "Round End: Deal 1 to all enemies for each time an ally blocked this round. If nobody attacked, the statues grow instead: grant all allies +1|+2. Round Start: Rain runs off them: your Sentinels get +1|+1 Everywhere.",
       "abilities": [
         {
           "trigger": "ally_blocks",
@@ -946,6 +1116,20 @@
               },
               "op": "==",
               "right": 0
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "sentinel",
+              "everywhere": true
             }
           ]
         }

@@ -37,7 +37,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_teremun",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Royal Decree, or your Royal Decree in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Royal Decree, or your Royal Decree in hand costs 2 less. Round Start: A scribe steps out of the wall: summon a Tax Scribe.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -57,6 +57,15 @@
               "improve_cost": -2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:tax_scribe"
+            }
+          ]
         }
       ]
     },
@@ -66,7 +75,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_teremun",
-      "text": "Round End: If the enemy holds 5 or more cards, drain 3 from the enemy Nexus and Tithe.",
+      "text": "Round End: If the enemy holds 5 or more cards, drain 3 from the enemy Nexus and Tithe. Round Start: The tribute is shared: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -95,6 +104,18 @@
               },
               "op": ">=",
               "right": 5
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }
@@ -160,7 +181,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_teremun",
-      "text": "Vizier carries Crook of Office (+2|+2, SpellShield). When the enemy plays a card that costs 5 or more, grant your allies +2|+2.",
+      "text": "Vizier carries Crook of Office (+2|+2, SpellShield). When the enemy plays a card that costs 5 or more, grant your allies +2|+2. When a Mummy attacks, by royal seal: it gets +2|+1.",
       "abilities": [
         {
           "trigger": "enemy_plays",
@@ -181,6 +202,24 @@
               },
               "op": ">=",
               "right": 5
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "mummy"
             }
           ]
         }
@@ -292,7 +331,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nefrekka",
-      "text": "When an ally refuses to die, deal 3 to the enemy Nexus. The curse settles on the strongest enemy: -2|-2.",
+      "text": "When an ally refuses to die, deal 3 to the enemy Nexus. The curse settles on the strongest enemy: -2|-2. Round Start: Sealed with her name: your allies get +1|+1 and Stun the strongest enemy.",
       "abilities": [
         {
           "trigger": "ally_refuses_death",
@@ -325,6 +364,22 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            }
+          ]
         }
       ]
     },
@@ -334,7 +389,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nefrekka",
-      "text": "When an ally refuses to die, heal it fully and grant your allies +2|+0.",
+      "text": "When an ally refuses to die, heal it fully and grant your allies +2|+0. When a Mummy attacks, the dead queen points: deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "ally_refuses_death",
@@ -352,6 +407,30 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "mummy"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -361,7 +440,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nefrekka",
-      "text": "Queen carries Golden Death Mask (+2|+2, SpellShield). Your Mummy allies have Deathless.",
+      "text": "Queen carries Golden Death Mask (+2|+2, SpellShield). Your Mummy allies have Deathless. Round Start: The honour guard rises: summon a Shabti Guard. Round Start: Gold does not rust: your Mummies get +1|+1 Everywhere.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -374,6 +453,29 @@
               "with_subtype": "mummy"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:shabti_guard"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "mummy",
+              "everywhere": true
+            }
+          ]
         }
       ]
     },
@@ -383,7 +485,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nefrekka",
-      "text": "When an ally refuses to die, it gets +2|+2. Your champions get Deathless again.",
+      "text": "When an ally refuses to die, it gets +2|+2. Your champions get Deathless again. Round End: The queen's guard never sleeps: summon a Royal Mummy Guard and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_refuses_death",
@@ -410,6 +512,20 @@
           "conditions": [
             {
               "type": "event_unit_is_champion"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:royal_guard_mummy"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -459,7 +575,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_takharu",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Dawn of Wings, or your Dawn of Wings in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Dawn of Wings, or your Dawn of Wings in hand costs 2 less. Round Start: Something digs its way up: summon a Scarab Roller.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -479,6 +595,15 @@
               "improve_cost": -2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:dung_roller"
+            }
+          ]
         }
       ]
     },
@@ -488,7 +613,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_takharu",
-      "text": "When you summon a Sacred Scarab, grant it Tough and +2|+0.",
+      "text": "When you summon a Sacred Scarab, grant it Tough and +2|+0. Round Start: Round and round it goes: your allies get +1|+1 and deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -513,6 +638,23 @@
               "card": "beyond:sacred_scarab"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -522,7 +664,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_takharu",
-      "text": "When a Sacred Scarab dies, another one crawls out: summon a Sacred Scarab. Every 6th Scarab lost, the sun rises: grant all allies +2|+2.",
+      "text": "When a Sacred Scarab dies, another one crawls out: summon a Sacred Scarab. Every 6th Scarab lost, the sun rises: grant all allies +2|+2. Round Start: The sun is rolled back up: your allies get +1|+1 and heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -577,6 +719,23 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
         }
       ]
     },
@@ -586,7 +745,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_takharu",
-      "text": "Takharu carries Scarab Amulet (+2|+2, Regeneration). When you summon a Sacred Scarab, grant your champions +2|+0.",
+      "text": "Takharu carries Scarab Amulet (+2|+2, Regeneration). When you summon a Sacred Scarab, grant your champions +2|+0. When a Vermin attacks, a tide of shells: your Vermin get +1|+0 and deal 1 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -605,6 +764,30 @@
               "card": "beyond:sacred_scarab"
             }
           ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent",
+              "with_subtype": "vermin"
+            },
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "vermin"
+            }
+          ]
         }
       ]
     },
@@ -614,7 +797,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_takharu",
-      "text": "Round Start: Summon a Sacred Scarab for every 3 Scarabs reborn (up to 3). Your Sacred Scarabs have Overwhelm.",
+      "text": "Round Start: Summon a Sacred Scarab for every 3 Scarabs reborn (up to 3). Your Sacred Scarabs have Overwhelm. Round End: The sand crawls: summon a Beetle Priest and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -659,6 +842,20 @@
             {
               "type": "event_card_is",
               "card": "beyond:sacred_scarab"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:beetle_priest"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }

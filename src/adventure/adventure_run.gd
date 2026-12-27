@@ -1773,6 +1773,12 @@ static var STARS_ANSWER = {
 # (docs/balance/star_sets_2026-12-24.md).
 static var SPARE_SET_ANSWER = {"boosted": {"normal": 0, "nightmare": 6}, "balanced": {"normal": 0, "nightmare": 16}}
 
+# And on top of it for a run with the champion's own six stars, since 215 champions were raised above a rating of 7 (Thomas,
+# 27 Dec 2026, docs/balance/above_seven_2026-12-27.md): percent more enemy Power and Health with all six lit. Only on
+# Balanced, whose roads had become too easy; Power Fantasy, on which the ratings are measured, has none. More
+# Nexus changed nothing here either.
+static var OWN_SET_ANSWER = {"boosted": {"normal": 0, "nightmare": 0}, "balanced": {"normal": 24, "nightmare": 24}}
+
 func stars_answer() -> Dictionary:
 	var out = {"nexus": 0, "power": 0}
 	if enemy_tuning() < STARS_TUNING:
@@ -1781,14 +1787,17 @@ func stars_answer() -> Dictionary:
 	for id in state.get("powers", []):
 		if db.power_kind(id) == "star":
 			lit += 1
-	var rows = STARS_ANSWER["boosted" if RunPressure.boosted(self) else "balanced"]
-	var row = rows.get(answer_row(), rows["nightmare" if adventure().get("nightmare", false) else "normal"])
+	var setting = "boosted" if RunPressure.boosted(self) else "balanced"
+	var plain = "nightmare" if adventure().get("nightmare", false) else "normal"
+	var rows = STARS_ANSWER[setting]
+	var row = rows.get(answer_row(), rows[plain])
 	var share = clampf(lit / 6.0, 0.0, 1.0)
 	for k in out:
 		out[k] = int(round(row[k] * share))
 	if not state.get("star_set", {}).is_empty() or not state.get("star_set2", {}).is_empty():
-		var spare = SPARE_SET_ANSWER["boosted" if RunPressure.boosted(self) else "balanced"]
-		out["power"] += int(round(spare["nightmare" if adventure().get("nightmare", false) else "normal"] * share))
+		out["power"] += int(round(SPARE_SET_ANSWER[setting][plain] * share))
+	else:
+		out["power"] += int(round(OWN_SET_ANSWER[setting][plain] * share))
 	return out
 
 func enemy_scaling():

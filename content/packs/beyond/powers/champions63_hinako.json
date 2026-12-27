@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hinako",
-      "text": "Game Start: Hinako's first two Trials start 1 step done. When she rises: Grant her Barrier and your other allies +2|+2.",
+      "text": "Game Start: Hinako's first two Trials start 1 step done. When she rises: Grant her Barrier and your other allies +2|+2. Round End: With 8 or fewer cards in your deck, the club takes new members: shuffle 8 of Sparring Partner into it.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -48,6 +48,27 @@
               "keyword": "beyond:godspark"
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "beyond:sparring_partner",
+              "count": 8,
+              "side": "own"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 8
+            }
+          ]
         }
       ]
     },
@@ -57,7 +78,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hinako",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Bento for Two, or your Bento for Two in hand costs 2 less. Round Start: Someone always walks her home: summon a Shrine Sweeper.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Bento for Two, or your Bento for Two in hand costs 2 less. Round Start: Someone always walks her home: summon a Shrine Sweeper. Round Start: Practice starts at six: summon a Cheer Squad.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -86,6 +107,15 @@
               "card": "beyond:shrine_sweeper"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:cheer_squad"
+            }
+          ]
         }
       ]
     },
@@ -95,7 +125,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hinako",
-      "text": "When an ally dies: Grant Hinako Everywhere +2|+2, and 1 Devotion if she is on the board.",
+      "text": "When an ally dies: Grant Hinako Everywhere +2|+2, and 1 Devotion if she is on the board. Round Start: She waves: your allies get +1|+1. Round End: A candle in the old shrine: summon an Old Shrine Keeper and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -140,6 +170,32 @@
                   ]
                 }
               ]
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:old_shrine_keeper"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -275,7 +331,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hinako",
-      "text": "Hinako carries Shrine Hair Cord (+2|+2, Tough). When you play a Devotion: Grant your other allies +2|+0. When Hinako attacks, her friends cheer: your allies get +2|+1.",
+      "text": "Hinako carries Shrine Hair Cord (+2|+2, Tough). When you play a Devotion: Grant your other allies +2|+0. When Hinako attacks, her friends cheer: your allies get +2|+1. When a Student attacks, for her: it gets +1|+1 and deal 1 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -310,6 +366,29 @@
           "conditions": [
             {
               "type": "event_unit_is_champion"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "student"
             }
           ]
         }

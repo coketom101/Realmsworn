@@ -1,10 +1,12 @@
 """Every star power is stronger than it was and many play differently (Thomas, 2026-12-24; tools/star_dynamic)."""
+import copy
 import json
 import os
 import sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, os.path.join(ROOT, "tools"))
+import everywhere_pass  # noqa: E402
 import star_dynamic  # noqa: E402
 import star_rewrite  # noqa: E402
 
@@ -70,8 +72,12 @@ def test_counters_a_star_reads_are_raised_somewhere():
     assert not dead, dead
 
 
-def test_the_weakest_champions_lifts_only_add():
-    from star_dynamic.lifts import LIFTS
+def test_the_weaker_champions_lifts_only_add():
+    more = {}  # champion id -> star -> the clauses added to it, in order
+    for source in star_dynamic.added():
+        for cid, stars in source.items():
+            for n, clause in stars.items():
+                more.setdefault(cid, {}).setdefault(n, []).append(clause.text)
     lifted = star_rewrite.designs()
     kept = star_dynamic.lift
     star_dynamic.lift = lambda designs: None
@@ -79,12 +85,16 @@ def test_the_weakest_champions_lifts_only_add():
         plain = star_rewrite.designs()
     finally:
         star_dynamic.lift = kept
-    for cid, stars in LIFTS.items():
+    for cid, stars in more.items():
         for n in range(1, 7):
             was, now = plain[cid].stars[n], lifted[cid].stars[n]
             if n not in stars:
                 assert now.text == was.text and now.abilities == was.abilities, (cid, n)
                 continue
-            assert now.text == was.text + " " + stars[n].text, (cid, n)
+            assert now.text == " ".join([was.text] + stars[n]), (cid, n)
             assert now.abilities[:len(was.abilities)] == was.abilities, (cid, n)
             assert len(now.abilities) > len(was.abilities), (cid, n)
+            # and what reached cards in hand and deck before still does (27 Dec 2026: eight stars had lost their Everywhere)
+            before, after = [everywhere_pass.convert({"id": cid, "kind": "star_power", "text": x.text, "abilities": copy.deepcopy(x.abilities)}, "powers")
+                             for x in (was, now)]
+            assert [a for a, b in zip(before["abilities"], after["abilities"]) if "everywhere" in json.dumps(a) and a != b] == [], (cid, n)

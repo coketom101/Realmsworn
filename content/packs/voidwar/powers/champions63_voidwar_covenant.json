@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_ostrag",
-      "text": "Game Start: Add 3 Heat toward my level-up. When an enemy attacks, give your champions 1 Heat. The hull glows: they also get +1|+0.",
+      "text": "Game Start: Add 3 Heat toward my level-up. When an enemy attacks, give your champions 1 Heat. The hull glows: they also get +1|+0. When an ally blocks, steam vents through the seams: deal 3 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -51,6 +51,26 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "ally_blocks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -60,7 +80,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_ostrag",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Coolant Flush, or your Coolant Flush in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Coolant Flush, or your Coolant Flush in hand costs 2 less. Round Start: The line re-forms: summon a Bulkhead Trooper.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -80,6 +100,15 @@
               "improve_cost": -2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:bulkhead_trooper"
+            }
+          ]
         }
       ]
     },
@@ -89,7 +118,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_ostrag",
-      "text": "When an ally blocks, your champions gain 2 Heat. Every 4th block vents the core: deal 3 to all enemies.",
+      "text": "When an ally blocks, your champions gain 2 Heat. Every 4th block vents the core: deal 3 to all enemies. Round Start: Pressure up: your allies get +1|+1 and deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "ally_blocks",
@@ -142,6 +171,23 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -151,7 +197,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_ostrag",
-      "text": "Round Start: Grant your allies with Heat Tough. With 10 Heat gained, the steel sings: +2|+1.",
+      "text": "Round Start: Grant your allies with Heat Tough. With 10 Heat gained, the steel sings: +2|+1. Round Start: Plates bolt on: your Iron Covenant get +1|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -184,6 +230,19 @@
               "value": 10
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent",
+              "with_subtype": "covenant"
+            }
+          ]
         }
       ]
     },
@@ -193,7 +252,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_ostrag",
-      "text": "Ostrag carries Crimson Reactor Gauntlet (+4|+3, Overwhelm). When you summon an ally, give it 2 Heat.",
+      "text": "Ostrag carries Crimson Reactor Gauntlet (+4|+3, Overwhelm). When you summon an ally, give it 2 Heat. Round End: Hot meals behind the wall: summon a Covenant Field Medic and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -213,6 +272,20 @@
                   "amount": 2
                 }
               ]
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:field_medic"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }
@@ -886,7 +959,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_kaela",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Thruster Burst, or your Thruster Burst in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Thruster Burst, or your Thruster Burst in hand costs 2 less. Round Start: A cadet falls in on your wing: summon a Jet Wing Cadet.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -904,6 +977,15 @@
               "op": "create",
               "card": "voidwar:thruster_burst",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:jet_wing_cadet"
             }
           ]
         }
@@ -954,7 +1036,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_kaela",
-      "text": "When your champion attacks, it deals its Airspeed to the strongest enemy. Every 4th pass, bank left or right.",
+      "text": "When your champion attacks, it deals its Airspeed to the strongest enemy. Every 4th pass, bank left or right. Round Start: Refuel and rearm: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -1030,6 +1112,18 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -1039,7 +1133,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_kaela",
-      "text": "Kaela carries Cobalt Propulsion Wings (+2|+2, Elusive). When you cast a spell, grant your Quick Attack allies +2|+0 this round.",
+      "text": "Kaela carries Cobalt Propulsion Wings (+2|+2, Elusive). When you cast a spell, grant your Quick Attack allies +2|+0 this round. When an Iron Covenant attacks, guns, guns, guns: deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -1051,6 +1145,30 @@
               "health": 0,
               "duration": "round",
               "with_keyword": "quick_attack"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "covenant"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -1143,7 +1261,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_orion",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Grav Anchor, or your Grav Anchor in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Grav Anchor, or your Grav Anchor in hand costs 2 less. Round Start: A tether goes taut: summon a Tether Drone.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1163,6 +1281,15 @@
               "improve_cost": -2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:tether_drone"
+            }
+          ]
         }
       ]
     },
@@ -1172,7 +1299,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_orion",
-      "text": "Round End: Give every enemy 1 Weighted. Every 3rd round, set the gravity.",
+      "text": "Round End: Give every enemy 1 Weighted. Every 3rd round, set the gravity. Round End: The heavy one walks in: summon a Graviton Shieldbearer and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -1248,6 +1375,20 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:graviton_shieldbearer"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            }
+          ]
         }
       ]
     },
@@ -1257,7 +1398,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_orion",
-      "text": "Round Start: Stun each enemy with 1 or less Power. Light-footed, your own rise: allies with 3 or less Power get +1|+1.",
+      "text": "Round Start: Stun each enemy with 1 or less Power. Light-footed, your own rise: allies with 3 or less Power get +1|+1. Round Start: Plates lock: your Iron Covenant get +1|+1 Everywhere.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1281,6 +1422,20 @@
               "max_power": 3
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "covenant",
+              "everywhere": true
+            }
+          ]
         }
       ]
     },
@@ -1290,7 +1445,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_orion",
-      "text": "Orion carries Emerald Graviton Lance (+3|+3, Challenger). When an enemy attacks, grant your allies +0|+2.",
+      "text": "Orion carries Emerald Graviton Lance (+3|+3, Challenger). When an enemy attacks, grant your allies +0|+2. When an Iron Covenant attacks, it falls sideways into them: it gets +2|+1.",
       "abilities": [
         {
           "trigger": "enemy_attacks",
@@ -1303,6 +1458,24 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "covenant"
+            }
+          ]
         }
       ]
     },
@@ -1312,7 +1485,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_orion",
-      "text": "Round End: Kill each enemy with 0 Power. Each death bends the field: grant all allies +1|+1.",
+      "text": "Round End: Kill each enemy with 0 Power. Each death bends the field: grant all allies +1|+1. Round Start: Everything weighs double: all enemies get -1|-0 and your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -1327,6 +1500,25 @@
         {
           "trigger": "enemy_dies",
           "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_enemies",
+              "power": -1,
+              "health": 0,
+              "duration": "permanent"
+            },
             {
               "op": "buff",
               "target": "all_allies",

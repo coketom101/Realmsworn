@@ -77,7 +77,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_vexis",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Rusted Fetters, or your Rusted Fetters in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Rusted Fetters, or your Rusted Fetters in hand costs 2 less. Round Start: The night shift takes the keys: summon a Gaol Warder.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -95,6 +95,15 @@
               "op": "create",
               "card": "astra_torment:rusted_fetters",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_torment:gaol_warder"
             }
           ]
         }
@@ -189,7 +198,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_vexis",
-      "text": "Round Start: Your Shackled enemies are Vulnerable this round. Every 5th Shackle locks the whole row: no enemy can block this round.",
+      "text": "Round Start: Your Shackled enemies are Vulnerable this round. Every 5th Shackle locks the whole row: no enemy can block this round. When an enemy attacks, the chain runs out: it gets -3|-0 this round.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -224,6 +233,18 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "enemy_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": -3,
+              "health": 0,
+              "duration": "round"
+            }
+          ]
         }
       ]
     },
@@ -233,7 +254,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_vexis",
-      "text": "Vexis carries Warden's Keyring (+2|+3, Tough). When a Tormentor ally attacks, Shackle the weakest enemy.",
+      "text": "Vexis carries Warden's Keyring (+2|+3, Tough). When a Tormentor ally attacks, Shackle the weakest enemy. Round Start: Iron discipline: your Tormentors get +1|+1 Everywhere.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -268,6 +289,20 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "tormentor",
+              "everywhere": true
             }
           ]
         }
@@ -322,7 +357,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_hollowmaw",
-      "text": "Game Start: Add 3 Offerings toward my level-up. Last Breath allies you summon get +2|+2.",
+      "text": "Game Start: Add 3 Offerings toward my level-up. Last Breath allies you summon get +2|+2. Round End: The choir hums: summon a Votive Bearer and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -351,6 +386,20 @@
               "keyword": "last_breath"
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_torment:votive_bearer"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            }
+          ]
         }
       ]
     },
@@ -360,7 +409,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_hollowmaw",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Blood Offering, or your Blood Offering in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Blood Offering, or your Blood Offering in hand costs 2 less. Round Start: The door of the shrine is never shut: summon a Bone Bearer.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -380,6 +429,15 @@
               "improve_cost": -2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_torment:reliquary_bearer"
+            }
+          ]
         }
       ]
     },
@@ -389,7 +447,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_hollowmaw",
-      "text": "When an ally with Last Breath dies, add 1 Offering and grant your Acolyte allies +2|+0.",
+      "text": "When an ally with Last Breath dies, add 1 Offering and grant your Acolyte allies +2|+0. Round Start: It is hungry: your allies get +1|+1 and deal 3 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -414,6 +472,23 @@
               "keyword": "last_breath"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 3
+            }
+          ]
         }
       ]
     },
@@ -423,7 +498,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_hollowmaw",
-      "text": "When an ally with Last Breath dies, summon a Lamb of the Altar. Every 5th Offering the flock is blessed: your allies get +2|+2.",
+      "text": "When an ally with Last Breath dies, summon a Lamb of the Altar. Every 5th Offering the flock is blessed: your allies get +2|+2. When an enemy attacks, teeth close on it: deal 3 to it.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -469,6 +544,16 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "enemy_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "event_unit",
+              "amount": 3
+            }
+          ]
         }
       ]
     },
@@ -478,7 +563,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_hollowmaw",
-      "text": "Hollowmaw carries Hollowmaw's Bone Knife (+2|+2, Last Breath). When an Acolyte ally dies, deal 2 to the enemy Nexus.",
+      "text": "Hollowmaw carries Hollowmaw's Bone Knife (+2|+2, Last Breath). When an Acolyte ally dies, deal 2 to the enemy Nexus. When an Acolyte dies, the altar gives back: your allies get +1|+1. Round End: With 18 or fewer cards in your deck, the faithful queue at the door: shuffle 18 of Votive Bearer into it.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -493,6 +578,45 @@
             {
               "type": "event_card_subtype",
               "subtype": "acolyte"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_dies",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "acolyte"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "astra_torment:votive_bearer",
+              "count": 18,
+              "side": "own"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 18
             }
           ]
         }
@@ -834,7 +958,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_dreadmaw",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Shadow Jackal, or your Shadow Jackal in hand gets +2|+2.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Shadow Jackal, or your Shadow Jackal in hand gets +2|+2. Round Start: A pup answers the howl: summon a Gloom Cur.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -853,6 +977,15 @@
               "card": "astra_torment:shadow_jackal",
               "improve_power": 2,
               "improve_health": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_torment:whimpering_cur"
             }
           ]
         }
@@ -927,7 +1060,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_dreadmaw",
-      "text": "When an ally with Terror attacks, enemies with Power equal to its own can't block this round either. With no blockers left, fear feeds: they get +2|+0 this round.",
+      "text": "When an ally with Terror attacks, enemies with Power equal to its own can't block this round either. With no blockers left, fear feeds: they get +2|+0 this round. Round Start: Fur stands on end: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -967,6 +1100,18 @@
               "keyword": "astra_torment:terror"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -976,7 +1121,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_dreadmaw",
-      "text": "Dreadmaw carries Dreadmaw's Black Fang (+3|+2, Overwhelm). Your Beasts have Terror.",
+      "text": "Dreadmaw carries Dreadmaw's Black Fang (+3|+2, Overwhelm). Your Beasts have Terror. When a Beast attacks, the dark bites with it: it gets +1|+1 and deal 1 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -986,6 +1131,29 @@
               "target": "event_unit",
               "keyword": "astra_torment:terror",
               "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "beast"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
             }
           ],
           "conditions": [

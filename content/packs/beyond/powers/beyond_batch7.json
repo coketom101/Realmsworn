@@ -37,7 +37,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ulshen",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Sample Capsule, or your Sample Capsule in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Sample Capsule, or your Sample Capsule in hand costs 2 less. Round Start: A colleague beams down: summon a Field Xenologist.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -55,6 +55,15 @@
               "op": "create",
               "card": "beyond:sample_capsule",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:field_xenologist"
             }
           ]
         }
@@ -135,7 +144,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ulshen",
-      "text": "When you summon an Alien ally, Study the strongest enemy. What it reads, it weakens: that enemy gets -1|-1.",
+      "text": "When you summon an Alien ally, Study the strongest enemy. What it reads, it weakens: that enemy gets -1|-1. Round Start: Data is shared: your Aliens get +1|+1 Everywhere.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -193,6 +202,20 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "alien",
+              "everywhere": true
+            }
+          ]
         }
       ]
     },
@@ -202,7 +225,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ulshen",
-      "text": "Ul-Shen carries Probe Lens (+2|+2, Elusive). When you summon an Alien ally, grant it +2|+0.",
+      "text": "Ul-Shen carries Probe Lens (+2|+2, Elusive). When you summon an Alien ally, grant it +2|+0. When an Alien attacks, the notes were right: deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -219,6 +242,30 @@
             {
               "type": "event_card_subtype",
               "subtype": "alien"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "alien"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -332,7 +379,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vrell",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Carapace Drone, or grant your Carapace Drone on the board +2|+2.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Carapace Drone, or grant your Carapace Drone on the board +2|+2. Round Start: The hive sends its thickest shell: summon a Plated Drone.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -353,6 +400,15 @@
               "improve_health": 2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:plated_drone"
+            }
+          ]
         }
       ]
     },
@@ -362,7 +418,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vrell",
-      "text": "When a Drone ally dies, draw 1 (once a round). Every 4th Drone lost hardens the rest: your Drones get +1|+2.",
+      "text": "When a Drone ally dies, draw 1 (once a round). Every 4th Drone lost hardens the rest: your Drones get +1|+2. Round Start: The mind mends itself: your Drones get +1|+1 Everywhere and heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -421,6 +477,25 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "drone",
+              "everywhere": true
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -473,7 +548,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_vrell",
-      "text": "Vrell carries Hive Crown (+2|+2, SpellShield). When an ally with Hive dies, grant your Drone allies +2|+2.",
+      "text": "Vrell carries Hive Crown (+2|+2, SpellShield). When an ally with Hive dies, grant your Drone allies +2|+2. When a Drone attacks, one thought, many claws: it gets +2|+1.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -491,6 +566,24 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "beyond:hive"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "drone"
             }
           ]
         }
@@ -604,7 +697,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_aunee",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Lift Up, or your Lift Up in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Lift Up, or your Lift Up in hand costs 2 less. Round Start: One more looks up: summon a Dawn Acolyte.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -624,6 +717,15 @@
               "improve_cost": -2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:dawn_acolyte"
+            }
+          ]
         }
       ]
     },
@@ -633,7 +735,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_aunee",
-      "text": "Round End: If your strongest ally has 8 or more Power, draw 1. If it doesn't, lift it: it gets +2|+2.",
+      "text": "Round End: If your strongest ally has 8 or more Power, draw 1. If it doesn't, lift it: it gets +2|+2. Round Start: Too bright to look at: Stun the strongest enemy and your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -677,6 +779,22 @@
               "right": 7
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -686,7 +804,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_aunee",
-      "text": "Round End: If your strongest ally has exactly 5 Power, it Ascends (Elusive and +0|+3).",
+      "text": "Round End: If your strongest ally has exactly 5 Power, it Ascends (Elusive and +0|+3). Round Start: The light holds you all: your Aliens get +1|+2 Everywhere.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -727,6 +845,20 @@
               "right": 5
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent",
+              "with_subtype": "alien",
+              "everywhere": true
+            }
+          ]
         }
       ]
     },
@@ -736,7 +868,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_aunee",
-      "text": "Aunee carries Star-Woven Halo (+2|+2, SpellShield). Round Start: Your Ascended allies get +2|+2 Everywhere.",
+      "text": "Aunee carries Star-Woven Halo (+2|+2, SpellShield). Round Start: Your Ascended allies get +2|+2 Everywhere. When an Alien attacks, it falls like a star: deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -751,6 +883,30 @@
               "everywhere": true
             }
           ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "alien"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -760,7 +916,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_aunee",
-      "text": "Round Start: Your Ascended allies get +3|+0 and Overwhelm this round. Deal 1 to the enemy Nexus for each Ascension.",
+      "text": "Round Start: Your Ascended allies get +3|+0 and Overwhelm this round. Deal 1 to the enemy Nexus for each Ascension. Round End: A glow over the hill: summon a Radiant Pilgrim and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -793,6 +949,20 @@
               "type": "counter_at_least",
               "counter": "ascended",
               "value": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:radiant_pilgrim"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }

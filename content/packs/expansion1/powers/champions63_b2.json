@@ -310,7 +310,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_brynja",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Hero Song, or your Hero Song in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Hero Song, or your Hero Song in hand costs 2 less. Round Start: A harp from the longhouse: summon a Drum Skald.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -330,6 +330,15 @@
               "improve_cost": -2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:drum_skald"
+            }
+          ]
         }
       ]
     },
@@ -339,7 +348,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_brynja",
-      "text": "Round End: If you cast a spell this round, grant your Rimeborn allies Everywhere +2|+2.",
+      "text": "Round End: If you cast a spell this round, grant your Rimeborn allies Everywhere +2|+2. Round Start: They will sing about this: your allies get +1|+1 and deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -361,6 +370,23 @@
               "value": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -370,7 +396,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_brynja",
-      "text": "Round End: If you cast 2 or more spells this round, grant all allies +2|+2.",
+      "text": "Round End: If you cast 2 or more spells this round, grant all allies +2|+2. Round Start: Mead goes round: your allies get +1|+1. Round End: The last song is a soft one: summon a Saga Singer and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -393,6 +419,32 @@
               "right": 2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:saga_singer"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
+            }
+          ]
         }
       ]
     },
@@ -402,7 +454,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_brynja",
-      "text": "Brynja carries Ashvoice Harp (+2|+2, SpellShield). Your Rimeborn allies have Saga.",
+      "text": "Brynja carries Ashvoice Harp (+2|+2, SpellShield). Your Rimeborn allies have Saga. When a Rimeborn attacks, the verse has its name in it: it gets +1|+1 and deal 1 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -412,6 +464,29 @@
               "target": "event_unit",
               "keyword": "expansion1:saga",
               "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "rimeborn"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
             }
           ],
           "conditions": [
@@ -548,7 +623,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_tharald",
-      "text": "Game Start: Gain 1 mana gem and create a Rune of Ice in hand. When you cast your first spell each round, heal your Nexus 2.",
+      "text": "Game Start: Gain 1 mana gem and create a Rune of Ice in hand. When you cast your first spell each round, heal your Nexus 2. Round Start: The stones call a singer: summon a Rune Seer.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -582,6 +657,15 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:rune_seer"
+            }
+          ]
         }
       ]
     },
@@ -591,7 +675,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_tharald",
-      "text": "When you cast a Rune, draw 1 (once a round). Every 5th Rune, carve deeper: choose its line.",
+      "text": "When you cast a Rune, draw 1 (once a round). Every 5th Rune, carve deeper: choose its line. Round End: The runes are read aloud: summon a Stone Circle Acolyte and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -712,6 +796,20 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:stone_circle_acolyte"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
+            }
+          ]
         }
       ]
     },
@@ -721,7 +819,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_tharald",
-      "text": "Round End: Grant all allies +2|+0 if 3 or more Runes are carved.",
+      "text": "Round End: Grant all allies +2|+0 if 3 or more Runes are carved. Round Start: An old line, cut deep: your allies get +1|+1 and deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -744,6 +842,23 @@
               "right": 3
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -753,7 +868,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_tharald",
-      "text": "Tharald carries Runecarver's Mallet (+2|+2, SpellShield). Your Rimeborn allies get +1|+1 for each Rune carved when summoned.",
+      "text": "Tharald carries Runecarver's Mallet (+2|+2, SpellShield). Your Rimeborn allies get +1|+1 for each Rune carved when summoned. Round Start: Old lines glow: your Rimeborn get +1|+2 Everywhere. Round End: With 14 or fewer cards in your deck, more stones are found under the turf: shuffle 14 of Stone Circle Acolyte into it.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -776,6 +891,41 @@
               "subtype": "rimeborn"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent",
+              "with_subtype": "rimeborn",
+              "everywhere": true
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:stone_circle_acolyte",
+              "count": 14,
+              "side": "own"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 14
+            }
+          ]
         }
       ]
     },
@@ -785,7 +935,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_tharald",
-      "text": "When you cast a Rune, grant all allies +2|+2.",
+      "text": "When you cast a Rune, grant all allies +2|+2. When an ally attacks, the mark burns: it gets +2|+0 and deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -823,6 +973,23 @@
                   "card": "expansion1:rune_of_star"
                 }
               ]
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
             }
           ]
         }
@@ -891,7 +1058,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ulla",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Hibernate, or your Hibernate in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Hibernate, or your Hibernate in hand costs 2 less. Round Start: The deep den stirs: summon a Den Mother.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -909,6 +1076,15 @@
               "op": "create",
               "card": "expansion1:hibernate",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:den_mother"
             }
           ]
         }
@@ -977,7 +1153,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ulla",
-      "text": "Round Start: Grant your allies with Slumber Everywhere +2|+2.",
+      "text": "Round Start: Grant your allies with Slumber Everywhere +2|+2. When an enemy attacks, never wake a mother: deal 2 to it. Round Start: Thick fur: your Beasts get +2|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -992,6 +1168,30 @@
               "everywhere": true
             }
           ]
+        },
+        {
+          "trigger": "enemy_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "event_unit",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent",
+              "with_subtype": "beast",
+              "everywhere": true
+            }
+          ]
         }
       ]
     },
@@ -1001,7 +1201,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ulla",
-      "text": "Ulla carries Antler Staff (+2|+3, Regeneration). Your Beast allies have Slumber.",
+      "text": "Ulla carries Antler Staff (+2|+3, Regeneration). Your Beast allies have Slumber. When a Beast attacks, warm fur, cold teeth: it gets +2|+1. Round End: Something big rolls over in its sleep: summon a Frost Bear.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1019,6 +1219,33 @@
               "subtype": "beast"
             }
           ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "beast"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:frost_bear"
+            }
+          ]
         }
       ]
     },
@@ -1028,7 +1255,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ulla",
-      "text": "Round End: Grant each Frostbitten or Stunned ally +3|+3 and Regeneration.",
+      "text": "Round End: Grant each Frostbitten or Stunned ally +3|+3 and Regeneration. Round Start: Deep winter: Stun the strongest enemy and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -1060,6 +1287,20 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            }
+          ]
         }
       ]
     },
@@ -1069,7 +1310,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sigrun",
-      "text": "Game Start: Add 4 Auguries. Round Start: Foresee 3. When you Foresee, the strongest enemy gets -1|-0 this round.",
+      "text": "Game Start: Add 4 Auguries. Round Start: Foresee 3. When you Foresee, the strongest enemy gets -1|-0 this round. Round End: The ravens settle: summon an Ice-Reader Novice and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1101,6 +1342,20 @@
               "duration": "round"
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:ice_reader_novice"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            }
+          ]
         }
       ]
     },
@@ -1110,7 +1365,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sigrun",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Glimpse, or your Glimpse in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Glimpse, or your Glimpse in hand costs 2 less. Round Start: A watcher comes in from the ice: summon a Mirror Lake Guard.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1130,6 +1385,15 @@
               "improve_cost": -2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:mirror_lake_guard"
+            }
+          ]
         }
       ]
     },
@@ -1139,7 +1403,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sigrun",
-      "text": "When you Foresee, draw 1 (once a round). Every 3rd vision shows a battle won: grant all allies +1|+1.",
+      "text": "When you Foresee, draw 1 (once a round). Every 3rd vision shows a battle won: grant all allies +1|+1. Round Start: You knew it would trip: Stun the strongest enemy and your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "foreseen",
@@ -1185,6 +1449,22 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -1194,7 +1474,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sigrun",
-      "text": "Round Start: If the top card of your deck is a unit, grant your allies +2|+0.",
+      "text": "Round Start: If the top card of your deck is a unit, grant your allies +2|+0. When a Rimeborn attacks, you saw where it would stand: deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1213,6 +1493,30 @@
               "card_type": "unit"
             }
           ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "rimeborn"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -1222,7 +1526,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sigrun",
-      "text": "Sigrun carries Disc of Clear Ice (+2|+2, SpellShield). Your Rimeborn allies get +2|+2 when summoned if the top card of your deck is a unit.",
+      "text": "Sigrun carries Disc of Clear Ice (+2|+2, SpellShield). Your Rimeborn allies get +2|+2 when summoned if the top card of your deck is a unit. Round Start: It was written: your Rimeborn get +1|+1 Everywhere.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1243,6 +1547,20 @@
             {
               "type": "top_card_type",
               "card_type": "unit"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "rimeborn",
+              "everywhere": true
             }
           ]
         }

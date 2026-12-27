@@ -112,7 +112,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_anselm",
-      "text": "Game Start: Add 2 Returns and create a Turning Tide in hand. When you summon another ally, grant it +2|+2.",
+      "text": "Game Start: Add 2 Returns and create a Turning Tide in hand. When you summon another ally, grant it +2|+2. Round End: The tide comes in: summon a Tide Courier and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -147,6 +147,20 @@
               }
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:tide_courier"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
+            }
+          ]
         }
       ]
     },
@@ -156,7 +170,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_anselm",
-      "text": "Round End: Recall your weakest follower. It costs 2 less and comes home +2|+2.",
+      "text": "Round End: Recall your weakest follower. It costs 2 less and comes home +2|+2. Round Start: Low water shows the rocks: deal 3 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -185,6 +199,26 @@
               },
               "op": ">=",
               "right": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -309,7 +343,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_oswin",
-      "text": "When an ally with Deep attacks, grant it +3|+0 and Overwhelm this round.",
+      "text": "When an ally with Deep attacks, grant it +3|+0 and Overwhelm this round. When a Deepkin attacks, the bell tolls under water: heal your Nexus 2 and deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -332,6 +366,27 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "deep"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            },
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "deepkin"
             }
           ]
         }

@@ -42,7 +42,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wenna",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Quiet Theft, or your Quiet Theft in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Quiet Theft, or your Quiet Theft in hand costs 2 less. Round Start: Soft shoes on the snow: summon a Hush Sentry.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -62,6 +62,15 @@
               "improve_cost": -2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:hush_sentry"
+            }
+          ]
         }
       ]
     },
@@ -71,7 +80,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wenna",
-      "text": "Round Start: The Wyrm stirs: the Din rises by 2. While it sleeps, its breath hides you: your Hushed allies get +1|+1 Everywhere.",
+      "text": "Round Start: The Wyrm stirs: the Din rises by 2. While it sleeps, its breath hides you: your Hushed allies get +1|+1 Everywhere. Round Start: Hold your breath: Stun the strongest enemy and your allies get +1|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -95,6 +104,22 @@
               "everywhere": true
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -104,7 +129,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wenna",
-      "text": "Round End: The Din rises by 1 for each enemy unit. Past 14, the walls shake: deal 1 to all enemies.",
+      "text": "Round End: The Din rises by 1 for each enemy unit. Past 14, the walls shake: deal 1 to all enemies. Round Start: Not a sound: your allies with Hushed get +1|+2 Everywhere.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -154,6 +179,20 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent",
+              "with_keyword": "hushed",
+              "everywhere": true
+            }
+          ]
         }
       ]
     },
@@ -163,7 +202,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wenna",
-      "text": "Wenna carries Wyrmscale Cloak (+2|+2, Regeneration). When you summon a Hushed ally, grant it +2|+2.",
+      "text": "Wenna carries Wyrmscale Cloak (+2|+2, Regeneration). When you summon a Hushed ally, grant it +2|+2. When an ally with Hushed attacks, nobody hears it coming: it gets +2|+1 and deal 1 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -182,6 +221,29 @@
               "keyword": "hushed"
             }
           ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "hushed"
+            }
+          ]
         }
       ]
     },
@@ -191,7 +253,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wenna",
-      "text": "When the Wyrm wakes on the enemy, it eats their strongest unit and Frostbites the rest. Fed and fond of you, it leaves your allies +2|+2.",
+      "text": "When the Wyrm wakes on the enemy, it eats their strongest unit and Frostbites the rest. Fed and fond of you, it leaves your allies +2|+2. Round End: Don't wake it: summon a Snowfield Decoy and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "wyrm_wakes_on_enemy",
@@ -215,6 +277,20 @@
               "power": 2,
               "health": 2,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:snowfield_decoy"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }
@@ -262,7 +338,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_corisande",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Pike Sergeant, or grant your Pike Sergeant on the board +2|+2.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Pike Sergeant, or grant your Pike Sergeant on the board +2|+2. Round Start: A decoy lights a second fire: summon a Decoy Captain.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -283,6 +359,15 @@
               "improve_health": 2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:decoy_captain"
+            }
+          ]
         }
       ]
     },
@@ -292,7 +377,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_corisande",
-      "text": "When one of your Gambits comes true, gain 1 mana gem. Every 3rd true call pays double: draw 2.",
+      "text": "When one of your Gambits comes true, gain 1 mana gem. Every 3rd true call pays double: draw 2. Round End: A second plan under the first: summon a Pike Sergeant and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "gambit_pays",
@@ -332,6 +417,20 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:pike_sergeant"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
+            }
+          ]
         }
       ]
     },
@@ -341,7 +440,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_corisande",
-      "text": "Your \"when a Gambit comes true\" effects go off twice. Round Start: You saw it coming: your weakest ally gets Barrier.",
+      "text": "Your \"when a Gambit comes true\" effects go off twice. Round Start: You saw it coming: your weakest ally gets Barrier. Round Start: The plan has a page for this: your allies get +1|+1 and deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -363,6 +462,23 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -372,7 +488,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_corisande",
-      "text": "Corisande carries Reader's Monocle (+2|+2, Challenger). When one of your Gambits comes true, grant your allies +2|+0 this round.",
+      "text": "Corisande carries Reader's Monocle (+2|+2, Challenger). When one of your Gambits comes true, grant your allies +2|+0 this round. When an ally attacks, exactly as drawn on the map: it gets +2|+1. Round End: With 18 or fewer cards in your deck, a third plan turns up: shuffle 18 of War Planner into it.",
       "abilities": [
         {
           "trigger": "gambit_pays",
@@ -385,6 +501,39 @@
               "duration": "round"
             }
           ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:war_planner",
+              "count": 18,
+              "side": "own"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 18
+            }
+          ]
         }
       ]
     },
@@ -394,7 +543,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_corisande",
-      "text": "Round Start: Make two more Gambits. Each that comes true deals 3 to the enemy's strongest unit and 2 to the enemy Nexus.",
+      "text": "Round Start: Make two more Gambits. Each that comes true deals 3 to the enemy's strongest unit and 2 to the enemy Nexus. Round Start: Exactly where you wanted them: Stun the strongest enemy.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -428,6 +577,25 @@
                   "amount": 3
                 }
               ]
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

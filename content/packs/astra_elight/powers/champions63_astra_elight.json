@@ -108,7 +108,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_odile",
-      "text": "When a Hallowed ally dies, the bell tolls again: add 1 toll, heal your Nexus 3 and draw 1 (draw once a round).",
+      "text": "When a Hallowed ally dies, the bell tolls again: add 1 toll, heal your Nexus 3 and draw 1 (draw once a round). Round Start: Evening prayer: your allies with Hallowed get +1|+1 Everywhere.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -148,6 +148,20 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "hallowed",
+              "everywhere": true
+            }
+          ]
         }
       ]
     },
@@ -205,7 +219,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_odile",
-      "text": "Odile carries Odile's Bell Rope (+2|+3, Tough). Your Templars have Hallowed. Round Start: Your Hallowed allies get +2|+0 Everywhere.",
+      "text": "Odile carries Odile's Bell Rope (+2|+3, Tough). Your Templars have Hallowed. Round Start: Your Hallowed allies get +2|+0 Everywhere. Round Start: A tower guard climbs down: summon a Belltower Guard. When a Templar attacks, bronze thunder: deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -235,6 +249,39 @@
               "duration": "permanent",
               "with_keyword": "hallowed",
               "everywhere": true
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_elight:belltower_guard"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "templar"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -299,7 +346,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_benedikt",
-      "text": "Game Start: Add 2 passes toward my level-up. Every ally you equip is blessed at the forge: +3|+3 and Reliquary.",
+      "text": "Game Start: Add 2 passes toward my level-up. Every ally you equip is blessed at the forge: +3|+3 and Reliquary. Round End: With 8 or fewer cards in your deck, the abbey sends novices: shuffle 8 of Abbey Squire into it.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -328,6 +375,27 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "astra_elight:abbey_squire",
+              "count": 8,
+              "side": "own"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 8
+            }
+          ]
         }
       ]
     },
@@ -337,7 +405,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_benedikt",
-      "text": "Game Start: Gain 1 mana gem and create a Lightforged Mace in hand. Round Start: The abbey prays: your equipped allies heal 3. A novice answers the bell: summon a Forge Novice.",
+      "text": "Game Start: Gain 1 mana gem and create a Lightforged Mace in hand. Round Start: The abbey prays: your equipped allies heal 3. A novice answers the bell: summon a Forge Novice. Round Start: A squire carries the tongs: summon an Abbey Squire.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -370,6 +438,15 @@
               "card": "astra_elight:forge_novice"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_elight:abbey_squire"
+            }
+          ]
         }
       ]
     },
@@ -379,7 +456,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_benedikt",
-      "text": "When you equip an ally, refill 1 mana and draw 1 (once a round). Every 4th equip, a saint's hand guides it: your equipped allies get +2|+2.",
+      "text": "When you equip an ally, refill 1 mana and draw 1 (once a round). Every 4th equip, a saint's hand guides it: your equipped allies get +2|+2. Round Start: Hammer, then hymn: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -427,6 +504,18 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }
@@ -491,7 +580,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_benedikt",
-      "text": "Benedikt carries Benedikt's Forge Hammer (+2|+2, Tough). Your Templars have Reliquary.",
+      "text": "Benedikt carries Benedikt's Forge Hammer (+2|+2, Tough). Your Templars have Reliquary. When an ally attacks, holy sparks: it gets +1|+1 and deal 1 to the weakest enemy. Round End: The anvil is blessed again: summon an Armourer of the Order and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -507,6 +596,37 @@
             {
               "type": "event_card_subtype",
               "subtype": "templar"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_elight:armourer_of_the_order"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -612,7 +732,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_ysmeine",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Canticle, or your Canticle in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Canticle, or your Canticle in hand costs 2 less. Round Start: A tenor clears their throat: summon a Precentor.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -630,6 +750,15 @@
               "op": "create",
               "card": "astra_elight:canticle",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_elight:precentor"
             }
           ]
         }
@@ -685,7 +814,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_ysmeine",
-      "text": "Round Start: Add a Verse. Every 4th Verse, choose the harmony: high, low or full.",
+      "text": "Round Start: Add a Verse. Every 4th Verse, choose the harmony: high, low or full. Round Start: In one breath: your allies get +1|+1 and heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -752,6 +881,23 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
         }
       ]
     },
@@ -761,7 +907,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_ysmeine",
-      "text": "Ysmeine carries Ysmeine's Baton (+2|+2, Barrier). When you summon a Pilgrim or a Templar, grant it +2|+2.",
+      "text": "Ysmeine carries Ysmeine's Baton (+2|+2, Barrier). When you summon a Pilgrim or a Templar, grant it +2|+2. When an ally with Hymn attacks, the high note shatters glass: deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -787,6 +933,30 @@
                   "subtype": "templar"
                 }
               ]
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_unit_has_keyword",
+              "keyword": "astra_elight:hymn"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -931,7 +1101,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_lumen",
-      "text": "Round End: Advance your Beacons 1, then your Knight allies get Everywhere +0|+3.",
+      "text": "Round End: Advance your Beacons 1, then your Knight allies get Everywhere +0|+3. Round End: Lights out, but one: summon a Lamplighter and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -951,6 +1121,20 @@
               "everywhere": true
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_elight:lamplighter"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            }
+          ]
         }
       ]
     },
@@ -960,7 +1144,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_lumen",
-      "text": "When a Beacon is lit, grant all allies Barrier this round. A lamp with nothing to shield burns: with 2 or fewer allies, it deals 3 to all enemies.",
+      "text": "When a Beacon is lit, grant all allies Barrier this round. A lamp with nothing to shield burns: with 2 or fewer allies, it deals 3 to all enemies. Round Start: Lamps along the wall: your Knights get +1|+1 Everywhere and heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",
@@ -992,6 +1176,25 @@
               "right": 2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "knight",
+              "everywhere": true
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -1001,7 +1204,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_lumen",
-      "text": "Lumen carries Lumen's Lantern (+2|+2, Barrier). Your Knights have Lightwatch.",
+      "text": "Lumen carries Lumen's Lantern (+2|+2, Barrier). Your Knights have Lightwatch. Round Start: Someone keeps the flame: summon a Night Patrol. When a Knight attacks, light runs down the blade: it gets +2|+1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1010,6 +1213,33 @@
               "op": "grant_keyword",
               "target": "event_unit",
               "keyword": "astra_elight:lightwatch",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "knight"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_elight:night_patrol"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 1,
               "duration": "permanent"
             }
           ],
@@ -1028,7 +1258,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_lumen",
-      "text": "When a Beacon is lit, grant all allies +2|+2 and play an Unlit Beacon.",
+      "text": "When a Beacon is lit, grant all allies +2|+2 and play an Unlit Beacon. Round Start: No shadow long enough: Stun the strongest enemy and your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",
@@ -1043,6 +1273,22 @@
             {
               "op": "summon",
               "card": "astra_elight:unlit_beacon"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }

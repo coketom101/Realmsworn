@@ -171,6 +171,8 @@ func test_a_star_that_hurts_you_keeps_its_price():
 # The enemies grow with the stars your champion has lit; your own side never changes (AdventureRun.STARS_ANSWER).
 func test_enemies_answer_the_stars():
 	var kept = AdventureRun.STARS_ANSWER
+	var kept_own = AdventureRun.OWN_SET_ANSWER   # tests/suites/star_sets.gd looks at that one
+	AdventureRun.OWN_SET_ANSWER = {"boosted": {"normal": 0, "nightmare": 0}, "balanced": {"normal": 0, "nightmare": 0}}
 	for setting in kept:
 		for row in kept[setting].values():
 			check(row["nexus"] >= 0 and row["power"] >= 0, "enemies only ever gain (%s)" % setting)
@@ -189,4 +191,5 @@ func test_enemies_answer_the_stars():
 			check(run.stars_answer() == {"nexus": 0, "power": 0}, "a battle saved before keeps its enemy")
 	check(answers == [{"nexus": 0, "power": 0}, {"nexus": 30, "power": 6}, {"nexus": 60, "power": 12}], "by the stars that are lit: " + str(answers))
 	AdventureRun.STARS_ANSWER = kept
+	AdventureRun.OWN_SET_ANSWER = kept_own
 	completed = true

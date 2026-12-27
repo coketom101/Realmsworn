@@ -43,7 +43,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ondine",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Willing Subject, or your Willing Subject in hand gets +2|+2.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Willing Subject, or your Willing Subject in hand gets +2|+2. Round Start: The vat spits one back out: summon a Vat Intern.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -64,6 +64,15 @@
               "improve_health": 2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:vat_intern"
+            }
+          ]
         }
       ]
     },
@@ -73,7 +82,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ondine",
-      "text": "Round End: Grant your constructs Everywhere +2|+2. If 2 or more allies have died, draw 1.",
+      "text": "Round End: Grant your constructs Everywhere +2|+2. If 2 or more allies have died, draw 1. Round Start: A stronger mixture: your allies get +1|+2 and deal 4 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -102,6 +111,23 @@
               ]
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 4
+            }
+          ]
         }
       ]
     },
@@ -111,7 +137,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ondine",
-      "text": "When an ally dies: Amalgam 3. Every 3rd body, the vat boils over: deal 2 to all enemies.",
+      "text": "When an ally dies: Amalgam 3. Every 3rd body, the vat boils over: deal 2 to all enemies. Round Start: Fresh stitches: your allies get +1|+1 and heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -153,6 +179,23 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
         }
       ]
     },
@@ -162,7 +205,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ondine",
-      "text": "Ondine carries Brass Stirring Paddle (+3|+3, Regeneration). When you summon a construct: Grant it +2|+2.",
+      "text": "Ondine carries Brass Stirring Paddle (+3|+3, Regeneration). When you summon a construct: Grant it +2|+2. When an ally attacks, acid first, questions later: deal 2 to the weakest enemy and it gets +1|+0.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -181,6 +224,23 @@
               "subtype": "construct"
             }
           ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -190,7 +250,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ondine",
-      "text": "Round Start: Amalgam 2. Your constructs have Overwhelm and +3|+0.",
+      "text": "Round Start: Amalgam 2. Your constructs have Overwhelm and +3|+0. Round End: Something in jar nine opens its eyes: summon an Acid Spitter and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -214,6 +274,20 @@
               "health": 0,
               "duration": "permanent",
               "with_subtype": "construct"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:acid_spitter"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }

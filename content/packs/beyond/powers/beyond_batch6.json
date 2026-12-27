@@ -79,7 +79,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_velorrun",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Event Horizon, or your Event Horizon in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Event Horizon, or your Event Horizon in hand costs 2 less. Round Start: Something slips into orbit: summon a Graviton Sentry.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -99,6 +99,15 @@
               "improve_cost": -2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:graviton_sentry"
+            }
+          ]
         }
       ]
     },
@@ -108,7 +117,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_velorrun",
-      "text": "Round End: Deal 3 to every enemy with 2 Power or less.",
+      "text": "Round End: Deal 3 to every enemy with 2 Power or less. When an Alien attacks, space folds in its way: it gets +2|+0.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -118,6 +127,24 @@
               "target": "all_enemies",
               "amount": 3,
               "max_power": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "alien"
             }
           ]
         }
@@ -159,7 +186,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_velorrun",
-      "text": "Vel-Orrun carries Gravity Core (+2|+3, Tough). When you summon an Alien ally, the strongest enemy loses 1 Power for good.",
+      "text": "Vel-Orrun carries Gravity Core (+2|+3, Tough). When you summon an Alien ally, the strongest enemy loses 1 Power for good. Round Start: Mass gathers mass: your Aliens get +1|+2 Everywhere.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -189,6 +216,20 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent",
+              "with_subtype": "alien",
+              "everywhere": true
             }
           ]
         }
@@ -319,7 +360,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_oxx",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Void Larva, or grant your Void Larva on the board +2|+2.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Void Larva, or grant your Void Larva on the board +2|+2. Round Start: A grazer drifts in: summon a Star Grazer.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -338,6 +379,15 @@
               "card": "beyond:void_larva",
               "improve_power": 2,
               "improve_health": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:star_grazer"
             }
           ]
         }
@@ -397,7 +447,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_oxx",
-      "text": "Round End: Grant your champions Everywhere +1|+1 for each unspent mana above 3. If none is left, the hunger bites back: deal 3 to the strongest enemy.",
+      "text": "Round End: Grant your champions Everywhere +1|+1 for each unspent mana above 3. If none is left, the hunger bites back: deal 3 to the strongest enemy. Round Start: Leftovers: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -463,6 +513,18 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -472,7 +534,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_oxx",
-      "text": "Oxx carries Void Maw (+2|+3, Lifesteal). Round End: If you have unspent mana, grant your Alien allies Everywhere +2|+0.",
+      "text": "Oxx carries Void Maw (+2|+3, Lifesteal). Round End: If you have unspent mana, grant your Alien allies Everywhere +2|+0. When an Alien attacks, it opens far too wide: it gets +1|+1 and deal 1 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -495,6 +557,29 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "alien"
             }
           ]
         }
@@ -655,7 +740,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kessa",
-      "text": "When an Ephemeral ally attacks, grant it +3|+0 this round. If it strikes the enemy Nexus, create a copy of it in hand.",
+      "text": "When an Ephemeral ally attacks, grant it +3|+0 this round. If it strikes the enemy Nexus, create a copy of it in hand. Round End: The next batch is drained: summon a Gene Sculptor and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -689,6 +774,20 @@
               "keyword": "ephemeral"
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:gene_sculptor"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            }
+          ]
         }
       ]
     },
@@ -698,7 +797,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kessa",
-      "text": "When you play a follower that costs 3 or less, summon one more Ephemeral clone of it. Every 4th clone comes out better: your Ephemeral allies get +2|+2.",
+      "text": "When you play a follower that costs 3 or less, summon one more Ephemeral clone of it. Every 4th clone comes out better: your Ephemeral allies get +2|+2. When an Alien attacks, you can't tell which one hit you: deal 1 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -757,6 +856,30 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "alien"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -766,7 +889,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kessa",
-      "text": "Kessa-9 carries Vat Badge (+2|+2, SpellShield). When an Ephemeral ally dies, grant your allies +2|+0. Spare parts for everyone: heal your Nexus 1.",
+      "text": "Kessa-9 carries Vat Badge (+2|+2, SpellShield). When an Ephemeral ally dies, grant your allies +2|+0. Spare parts for everyone: heal your Nexus 1. Round Start: Batch nine is stable: summon a Stable Clone. Round Start: Same face, same fists: your Aliens get +1|+1 Everywhere.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -801,6 +924,29 @@
               "keyword": "ephemeral"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:stable_clone"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "alien",
+              "everywhere": true
+            }
+          ]
         }
       ]
     },
@@ -810,7 +956,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kessa",
-      "text": "Round End: Your allies lose Ephemeral: clones stay for good. Side by side, they grow alike: all allies get +1|+1.",
+      "text": "Round End: Your allies lose Ephemeral: clones stay for good. Side by side, they grow alike: all allies get +1|+1. Round Start: Improved once more: your allies get +1|+1 and deal 3 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -831,6 +977,23 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 3
             }
           ]
         }

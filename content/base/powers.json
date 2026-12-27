@@ -730,7 +730,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_ysolde",
-      "text": "When you Frostbite an enemy, deal 2 to it.",
+      "text": "When you Frostbite an enemy, deal 2 to it. Round End: The fire is a small blue one: summon a Snowbound Seer and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "enemy_frostbitten",
@@ -739,6 +739,20 @@
               "op": "damage",
               "target": "event_unit",
               "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:snowbound_seer"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }
@@ -829,7 +843,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_tamsin",
-      "text": "When you cast your third spell each round, deal 4 to all enemies and gain 2 spell mana.",
+      "text": "When you cast your third spell each round, deal 4 to all enemies and gain 2 spell mana. Round Start: Revision two: your allies get +1|+2 and deal 3 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -854,6 +868,23 @@
               "right": 3
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 3
+            }
+          ]
         }
       ]
     },
@@ -863,7 +894,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_tamsin",
-      "text": "Each card you play adds 1 Hour, each spell 1 more. At 13 Hours, deal 15 to the enemy Nexus and the clock starts again.",
+      "text": "Each card you play adds 1 Hour, each spell 1 more. At 13 Hours, deal 15 to the enemy Nexus and the clock starts again. Round Start: A spanner in the works: Stun the strongest enemy.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -942,6 +973,25 @@
               "value": 13
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -951,7 +1001,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_corvin",
-      "text": "Game Start: Add 2 deaths of each side toward my level-up. When an ally dies, grant your strongest ally +2|+2. Round End: Summon a Bone Wisp.",
+      "text": "Game Start: Add 2 deaths of each side toward my level-up. When an ally dies, grant your strongest ally +2|+2. Round End: Summon a Bone Wisp. Round End: He lights the last lantern himself: summon a Lantern Keeper and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -988,6 +1038,20 @@
               "card": "base:bone_wisp"
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:lantern_keeper"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            }
+          ]
         }
       ]
     },
@@ -997,7 +1061,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_corvin",
-      "text": "Round Start: Kill your weakest follower and grant your champions Everywhere +3|+3.",
+      "text": "Round Start: Kill your weakest follower and grant your champions Everywhere +3|+3. Round Start: The fen remembers names: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1013,6 +1077,18 @@
               "health": 3,
               "duration": "permanent",
               "everywhere": true
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }
@@ -1344,7 +1420,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_kaito",
-      "text": "When you summon a Monk, grant it +2|+2 and add 1 Ascension.",
+      "text": "When you summon a Monk, grant it +2|+2 and add 1 Ascension. Round Start: Morning forms: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1366,6 +1442,18 @@
             {
               "type": "event_card_subtype",
               "subtype": "monk"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }
@@ -1589,7 +1677,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_gorm",
-      "text": "Game Start: Add 2 Morsels eaten toward my level-up. Round Start: Summon a Morsel. When a Morsel dies, grant your champions +2|+2.",
+      "text": "Game Start: Add 2 Morsels eaten toward my level-up. Round Start: Summon a Morsel. When a Morsel dies, grant your champions +2|+2. Round End: Seconds: summon a Rot Hound and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1625,6 +1713,20 @@
             {
               "type": "event_card_is",
               "card": "base:morsel"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:rot_hound"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }
@@ -2131,7 +2233,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_grask",
-      "text": "Game Start: Add 2 Rage. When an ally survives damage, grant it +2|+2 and Fury.",
+      "text": "Game Start: Add 2 Rage. When an ally survives damage, grant it +2|+2 and Fury. Round End: With 8 or fewer cards in your deck, the warband never stops growing: shuffle 8 of Rage Drummer into it.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2160,6 +2262,27 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "base:rage_drummer",
+              "count": 8,
+              "side": "own"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 8
+            }
+          ]
         }
       ]
     },
@@ -2169,7 +2292,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_grask",
-      "text": "When a champion of yours survives damage, deal 2 to all enemies and add 1 Rage.",
+      "text": "When a champion of yours survives damage, deal 2 to all enemies and add 1 Rage. Round End: Someone still wants to fight: summon a Rage Drummer and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_survives_damage",
@@ -2188,6 +2311,20 @@
           "conditions": [
             {
               "type": "event_unit_is_champion"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:rage_drummer"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -2862,7 +2999,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_rhoswen",
-      "text": "When an ally blocks, deal 2 to the enemy Nexus. The first time each round, also draw 1.",
+      "text": "When an ally blocks, deal 2 to the enemy Nexus. The first time each round, also draw 1. Round End: The squire takes the last watch: summon an Undying Squire and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_blocks",
@@ -2885,6 +3022,20 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:undying_squire"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            }
+          ]
         }
       ]
     },
@@ -2894,7 +3045,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_rhoswen",
-      "text": "When an ally blocks, heal your Nexus 2. When your allies have blocked 10 times, the night is over: you win.",
+      "text": "When an ally blocks, heal your Nexus 2. When your allies have blocked 10 times, the night is over: you win. Round Start: Nothing gets past: Stun the strongest enemy and your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "ally_blocks",
@@ -2919,6 +3070,22 @@
               "type": "counter_at_least",
               "counter": "blocks",
               "value": 10
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }
@@ -3491,7 +3658,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_oren",
-      "text": "When an ally with Quick Attack, Elusive or Tough attacks, grant it +2|+2 this round.",
+      "text": "When an ally with Quick Attack, Elusive or Tough attacks, grant it +2|+2 this round. Round Start: Wood, bone and bark: your allies get +0|+2.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -3521,6 +3688,18 @@
                   "keyword": "tough"
                 }
               ]
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 0,
+              "health": 2,
+              "duration": "permanent"
             }
           ]
         }
@@ -3929,7 +4108,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_sefa",
-      "text": "Game Start: Add 2 Rekindled. When an ally dies, heal your Nexus 2 and grant your champions +2|+0.",
+      "text": "Game Start: Add 2 Rekindled. When an ally dies, heal your Nexus 2 and grant your champions +2|+0. Round End: A wick catches: summon an Ember Returner and heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -3957,6 +4136,20 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:ember_returner"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
+            }
+          ]
         }
       ]
     },
@@ -3966,7 +4159,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_sefa",
-      "text": "Round Start: Revive your most recently dead ally. It is Ephemeral. Ephemeral allies you summon get +2|+0 for every 3 Rekindled.",
+      "text": "Round Start: Revive your most recently dead ally. It is Ephemeral. Ephemeral allies you summon get +2|+0 for every 3 Rekindled. Round Start: No flame goes out for good: heal your Nexus 4 and your allies get +2|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -4017,6 +4210,23 @@
               "keyword": "ephemeral"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -4026,7 +4236,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_sefa",
-      "text": "Round End: If 6 or more allies have died this battle, revive your 6 most recently dead allies (once a battle).",
+      "text": "Round End: If 6 or more allies have died this battle, revive your 6 most recently dead allies (once a battle). Round Start: The lantern swings: your Elementals get +1|+1 Everywhere.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -4054,6 +4264,20 @@
           "restriction": {
             "per_game": 1
           }
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "elemental",
+              "everywhere": true
+            }
+          ]
         }
       ]
     }

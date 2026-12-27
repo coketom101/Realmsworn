@@ -42,7 +42,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_maelis",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Fog Lookout, or your Fog Lookout in hand gets +2|+2.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Fog Lookout, or your Fog Lookout in hand gets +2|+2. Round Start: A shape in the fog raises a hand: summon a Greywater Spy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -63,6 +63,15 @@
               "improve_health": 2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:greywater_spy"
+            }
+          ]
         }
       ]
     },
@@ -72,7 +81,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_maelis",
-      "text": "When an ally unveils: Deal 3 to the strongest enemy and grant your champions +2|+0.",
+      "text": "When an ally unveils: Deal 3 to the strongest enemy and grant your champions +2|+0. Round End: A lantern, then no lantern: summon a Hooded Smuggler and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "ally_unveils",
@@ -90,6 +99,20 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:hooded_smuggler"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
+            }
+          ]
         }
       ]
     },
@@ -99,7 +122,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_maelis",
-      "text": "Round End: Unveil your leftmost ally for free if it is Veiled. Every 3rd unveiling, a purse goes missing: steal the top card of the enemy deck.",
+      "text": "Round End: Unveil your leftmost ally for free if it is Veiled. Every 3rd unveiling, a purse goes missing: steal the top card of the enemy deck. Round Start: The fog rolls in: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -140,6 +163,18 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -149,7 +184,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_maelis",
-      "text": "Maelis carries Fog-Grey Veil (+3|+3, Elusive). When an ally unveils: Grant your other allies +2|+0.",
+      "text": "Maelis carries Fog-Grey Veil (+3|+3, Elusive). When an ally unveils: Grant your other allies +2|+0. When a Pirate attacks, you hear it too late: it gets +2|+1. Round Start: They swing at fog: all enemies get -1|-0.",
       "abilities": [
         {
           "trigger": "ally_unveils",
@@ -160,6 +195,46 @@
               "power": 2,
               "health": 0,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "pirate"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_enemies",
+              "power": -1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

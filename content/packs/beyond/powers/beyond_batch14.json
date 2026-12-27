@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_linnet",
-      "text": "Game Start: Add 3 Curse strikes toward my level-up. Round End: Give the enemy two Cursed Dolls.",
+      "text": "Game Start: Add 3 Curse strikes toward my level-up. Round End: Give the enemy two Cursed Dolls. Round End: She winds the last one up: summon a Puppeteer and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -34,6 +34,20 @@
               "amount": 2
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:puppeteer"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            }
+          ]
         }
       ]
     },
@@ -43,7 +57,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_linnet",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Midnight Seamstress, or your Midnight Seamstress in hand gets +2|+2.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Midnight Seamstress, or your Midnight Seamstress in hand gets +2|+2. Round Start: Lights on in the workshop: summon a Doll Collector.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -64,6 +78,15 @@
               "improve_health": 2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:doll_collector"
+            }
+          ]
         }
       ]
     },
@@ -73,7 +96,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_linnet",
-      "text": "When a Cursed enemy dies, heal your Nexus 3. Draw 1 the first time each round.",
+      "text": "When a Cursed enemy dies, heal your Nexus 3. Draw 1 the first time each round. Round End: With 8 or fewer cards in your deck, the workshop finds more thread: shuffle 8 of Marionette into it.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -108,6 +131,27 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "beyond:marionette",
+              "count": 8,
+              "side": "own"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 8
+            }
+          ]
         }
       ]
     },
@@ -117,7 +161,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_linnet",
-      "text": "Round Start: Give the strongest enemy Cursed. Every 2nd Curse strike pulls a thread: the strongest enemy gets -2|-0 for good.",
+      "text": "Round Start: Give the strongest enemy Cursed. Every 2nd Curse strike pulls a thread: the strongest enemy gets -2|-0 for good. Round Start: Mended by candlelight: your allies get +1|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -170,6 +214,18 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -179,7 +235,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_linnet",
-      "text": "Linnet carries Pincushion Heart (+2|+2, SpellShield). When you summon a Phantom ally, give the enemy a Cursed Doll.",
+      "text": "Linnet carries Pincushion Heart (+2|+2, SpellShield). When you summon a Phantom ally, give the enemy a Cursed Doll. When a Phantom attacks, pins and needles: deal 2 to the weakest enemy. Game Start: Every seam is sewn twice: your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -202,6 +258,41 @@
               "subtype": "phantom"
             }
           ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "phantom"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -211,7 +302,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_linnet",
-      "text": "Round End: Every enemy gets Cursed. At 10 Curse strikes, the house wakes: Round Start: deal 2 to all enemies.",
+      "text": "Round End: Every enemy gets Cursed. At 10 Curse strikes, the house wakes: Round Start: deal 2 to all enemies. Round Start: The strings hold: your allies get +2|+2.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -246,6 +337,18 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
             }
           ]
         }
@@ -306,7 +409,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_thale",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Magnifying Glass, or your Magnifying Glass in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Magnifying Glass, or your Magnifying Glass in hand costs 2 less. Round Start: An old colleague drops by: summon a Night Watchman.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -324,6 +427,15 @@
               "op": "create",
               "card": "beyond:magnifying_glass",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:night_watchman"
             }
           ]
         }
@@ -377,7 +489,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_thale",
-      "text": "Every ally you summon has Clue. Every 4th Clue, name a suspect.",
+      "text": "Every ally you summon has Clue. Every 4th Clue, name a suspect. Round Start: Rounds are walked: your allies with Clue get +1|+1 Everywhere and heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -440,6 +552,25 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_keyword": "beyond:clue",
+              "everywhere": true
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -449,7 +580,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_thale",
-      "text": "Ambrose carries Deerstalker (+2|+2, Quick Attack). When you summon a Hunter ally, deal 2 to the strongest enemy.",
+      "text": "Ambrose carries Deerstalker (+2|+2, Quick Attack). When you summon a Hunter ally, deal 2 to the strongest enemy. When a Hunter attacks, the net closes: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -458,6 +589,24 @@
               "op": "damage",
               "target": "strongest_enemy",
               "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "hunter"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ],
           "conditions": [
@@ -620,7 +769,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_edmund",
-      "text": "When an ally with Feral survives damage, heal your Nexus 3.",
+      "text": "When an ally with Feral survives damage, heal your Nexus 3. Round Start: The pack comes over the moor: summon a Black Moor Hound.",
       "abilities": [
         {
           "trigger": "ally_survives_damage",
@@ -635,6 +784,15 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "beyond:feral"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:black_moor_hound"
             }
           ]
         }
@@ -715,7 +873,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_edmund",
-      "text": "When an ally with Feral survives damage, it gets Overwhelm and deals 2 to the enemy Nexus.",
+      "text": "When an ally with Feral survives damage, it gets Overwhelm and deals 2 to the enemy Nexus. Round End: They lick their wounds: heal your Nexus 4 and your Beasts get +1|+1 Everywhere.",
       "abilities": [
         {
           "trigger": "ally_survives_damage",
@@ -736,6 +894,25 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "beyond:feral"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "beast",
+              "everywhere": true
             }
           ]
         }

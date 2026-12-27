@@ -45,7 +45,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ivo",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Steam Recruit, or your Steam Recruit in hand gets +2|+2.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Steam Recruit, or your Steam Recruit in hand gets +2|+2. Round Start: Boots on the grating: summon a Stoker Sergeant.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -66,6 +66,15 @@
               "improve_health": 2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:stoker_sergeant"
+            }
+          ]
         }
       ]
     },
@@ -75,7 +84,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ivo",
-      "text": "When you play a Surged card: Grant your strongest ally +3|+2.",
+      "text": "When you play a Surged card: Grant your strongest ally +3|+2. Round End: The boiler ticks as it cools: summon a Pressure Trooper and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -93,6 +102,20 @@
               "type": "surged"
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:pressure_trooper"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
+            }
+          ]
         }
       ]
     },
@@ -102,7 +125,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ivo",
-      "text": "Round Start: If you have 5 or more mana gems, spill over 4.",
+      "text": "Round Start: If you have 5 or more mana gems, spill over 4. Round Start: Pressure holds: your allies get +1|+1 and heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -122,6 +145,23 @@
               ]
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
         }
       ]
     },
@@ -131,7 +171,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ivo",
-      "text": "Ivo carries Brass Boiler Heart (+3|+3, Overwhelm). When you play a Surged card: Grant your champions +2|+2.",
+      "text": "Ivo carries Brass Boiler Heart (+3|+3, Overwhelm). When you play a Surged card: Grant your champions +2|+2. When an ally attacks, the pistons fire: it gets +2|+1. Round End: With 14 or fewer cards in your deck, the next train brings a crew: shuffle 14 of Pressure Trooper into it.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -149,6 +189,39 @@
               "type": "surged"
             }
           ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "shuffle_into_deck",
+              "card": "expansion1:pressure_trooper",
+              "count": 14,
+              "side": "own"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "deck"
+              },
+              "op": "<=",
+              "right": 14
+            }
+          ]
         }
       ]
     },
@@ -158,7 +231,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ivo",
-      "text": "When you play a Surged card: Spill over 5. Every 3rd Surge blows a valve: deal 3 to all enemies.",
+      "text": "When you play a Surged card: Spill over 5. Every 3rd Surge blows a valve: deal 3 to all enemies. Round Start: Steam in their eyes: all enemies get -1|-0.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -204,6 +277,28 @@
               "left": {
                 "counter_steps": "ivo_valve",
                 "every": 3
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_enemies",
+              "power": -1,
+              "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
               },
               "op": ">=",
               "right": 1

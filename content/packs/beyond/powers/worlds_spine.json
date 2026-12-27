@@ -71,7 +71,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_ommu",
-   "text": "Round Start: Your Dormant allies get Tough this round. Every 3rd waking, the ground turns over: Stun all enemies.",
+   "text": "Round Start: Your Dormant allies get Tough this round. Every 3rd waking, the ground turns over: Stun all enemies. Round Start: Moss grows thick: your allies get +1|+2.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -104,6 +104,18 @@
        "right": 1
       }
      ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ]
     }
    ]
   },
@@ -113,7 +125,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_ommu",
-   "text": "When an ally with Dormant attacks, it gets +3|+0 this round.",
+   "text": "When an ally with Dormant attacks, it gets +3|+0 this round. Round Start: A hill rolls over: summon a Sleeping Hill.",
    "abilities": [
     {
      "trigger": "ally_attacks",
@@ -132,6 +144,15 @@
        "keyword": "beyond:dormant"
       }
      ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:sleeping_hill"
+      }
+     ]
     }
    ]
   },
@@ -141,7 +162,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_ommu",
-   "text": "Ommu carries Moss Mantle (+1|+4, Regeneration). Your Titan allies have Dormant.",
+   "text": "Ommu carries Moss Mantle (+1|+4, Regeneration). Your Titan allies have Dormant. When an ally attacks, the valley shakes: deal 1 to all enemies and it gets +1|+0.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -152,6 +173,23 @@
        "keyword": "beyond:dormant",
        "duration": "permanent",
        "with_subtype": "titan"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1
+      },
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 0,
+       "duration": "permanent"
       }
      ]
     }
@@ -279,7 +317,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_hrafa",
-   "text": "Game Start: Gain 1 mana gem. Round Start: Create a Static Charge, or your Static Charge in hand costs 2 less. If your enemy has more units, the eagle comes: summon a Storm Eagle.",
+   "text": "Game Start: Gain 1 mana gem. Round Start: Create a Static Charge, or your Static Charge in hand costs 2 less. If your enemy has more units, the eagle comes: summon a Storm Eagle. Round Start: A herald runs before the storm: summon a Thunder Herald.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -320,6 +358,15 @@
        }
       }
      ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:thunder_herald"
+      }
+     ]
     }
    ]
   },
@@ -329,7 +376,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_hrafa",
-   "text": "When an ally with Footfall attacks, thunder deals 2 to all enemies.",
+   "text": "When an ally with Footfall attacks, thunder deals 2 to all enemies. When an enemy attacks, lightning finds metal: deal 2 to it.",
    "abilities": [
     {
      "trigger": "ally_attacks",
@@ -344,6 +391,16 @@
       {
        "type": "event_unit_has_keyword",
        "keyword": "beyond:footfall"
+      }
+     ]
+    },
+    {
+     "trigger": "enemy_attacks",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "event_unit",
+       "amount": 2
       }
      ]
     }
@@ -439,7 +496,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_hrafa",
-   "text": "Hrafa carries Stormstride Boots (+3|+2, Quick Attack). Your Titan allies have Footfall. When a Titan attacks, the ground lifts it: +2|+2.",
+   "text": "Hrafa carries Stormstride Boots (+3|+2, Quick Attack). Your Titan allies have Footfall. When a Titan attacks, the ground lifts it: +2|+2. Round Start: The air smells of rain: your allies get +1|+1.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -468,6 +525,18 @@
       {
        "type": "event_card_subtype",
        "subtype": "titan"
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
       }
      ]
     }
@@ -556,7 +625,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_grenna",
-   "text": "Game Start: Gain 1 mana gem. Round Start: Create a Splitstone, or your Splitstone in hand costs 2 less.",
+   "text": "Game Start: Gain 1 mana gem. Round Start: Create a Splitstone, or your Splitstone in hand costs 2 less. Round Start: A chip off the mountain walks: summon a Shard Mother.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -576,6 +645,15 @@
        "improve_cost": -2
       }
      ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:shard_mother"
+      }
+     ]
     }
    ]
   },
@@ -585,7 +663,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_grenna",
-   "text": "When a Stone Shard dies, deal 2 to the strongest enemy.",
+   "text": "When a Stone Shard dies, deal 2 to the strongest enemy. Round End: The slope settles: summon a Cracked Colossus and heal your Nexus 4.",
    "abilities": [
     {
      "trigger": "ally_dies",
@@ -610,6 +688,20 @@
        "right": 1
       }
      ]
+    },
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:cracked_colossus"
+      },
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 4
+      }
+     ]
     }
    ]
   },
@@ -619,7 +711,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_grenna",
-   "text": "When a Stone Shard dies, grant your strongest ally +2|+2.",
+   "text": "When a Stone Shard dies, grant your strongest ally +2|+2. Round Start: Stone sits closer: your allies get +1|+1.",
    "abilities": [
     {
      "trigger": "ally_dies",
@@ -638,6 +730,18 @@
        "card": "beyond:stone_shard"
       }
      ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
     }
    ]
   },
@@ -647,7 +751,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_grenna",
-   "text": "Grenna carries Basalt Heart (+2|+3, Tough). Your Elemental allies have Splinter.",
+   "text": "Grenna carries Basalt Heart (+2|+3, Tough). Your Elemental allies have Splinter. When an Elemental attacks, splinters spray: deal 2 to the weakest enemy. Round Start: Bedrock: your allies get +1|+1 and deal 2 to the strongest enemy.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -658,6 +762,47 @@
        "keyword": "beyond:splinter",
        "duration": "permanent",
        "with_subtype": "elemental"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "elemental"
+      },
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 2
       }
      ]
     }
@@ -1207,7 +1352,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_ragna",
-   "text": "Game Start: Gain 1 mana gem and create a Boulder in hand. When you cast a Boulder, heal your Nexus 1.",
+   "text": "Game Start: Gain 1 mana gem and create a Boulder in hand. When you cast a Boulder, heal your Nexus 1. Round Start: Somebody has to carry the rocks: summon a Rock Hauler.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1237,6 +1382,15 @@
        "card": "beyond:boulder"
       }
      ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:rock_hauler"
+      }
+     ]
     }
    ]
   },
@@ -1246,7 +1400,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_ragna",
-   "text": "When you cast a Boulder, it also deals 3 to the strongest enemy.",
+   "text": "When you cast a Boulder, it also deals 3 to the strongest enemy. Round End: A hill you had not noticed gets up: summon a Mountain Slinger and heal your Nexus 5.",
    "abilities": [
     {
      "trigger": "spell_cast",
@@ -1271,6 +1425,20 @@
        "right": 1
       }
      ]
+    },
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:mountain_sling"
+      },
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 5
+      }
+     ]
     }
    ]
   },
@@ -1280,7 +1448,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_ragna",
-   "text": "When an ally with Hurl attacks, deal 2 to the strongest enemy too.",
+   "text": "When an ally with Hurl attacks, deal 2 to the strongest enemy too. When a Giant attacks, gravel rains: deal 1 to all enemies.",
    "abilities": [
     {
      "trigger": "ally_attacks",
@@ -1305,6 +1473,30 @@
        "right": 1
       }
      ]
+    },
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "all_enemies",
+       "amount": 1
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "giant"
+      },
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
+      }
+     ]
     }
    ]
   },
@@ -1314,7 +1506,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_ragna",
-   "text": "Ragna carries Horned Helm (+2|+3, Challenger). Your Giant allies have Hurl.",
+   "text": "Ragna carries Horned Helm (+2|+3, Challenger). Your Giant allies have Hurl. Round Start: Wide shoulders: your Giants get +1|+2 Everywhere.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -1327,6 +1519,20 @@
        "with_subtype": "giant"
       }
      ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 2,
+       "duration": "permanent",
+       "with_subtype": "giant",
+       "everywhere": true
+      }
+     ]
     }
    ]
   },
@@ -1336,7 +1542,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_ragna",
-   "text": "Round Start: If you've Hurled 10 or more times, deal 3 to all enemies.",
+   "text": "Round Start: If you've Hurled 10 or more times, deal 3 to all enemies. Round Start: Bigger rocks: your allies get +1|+1 and deal 2 to the strongest enemy.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -1360,6 +1566,23 @@
        },
        "op": ">=",
        "right": 1
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 2
       }
      ]
     }
@@ -1426,7 +1649,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_brunhar",
-   "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Stampede Calf, or grant your Stampede Calf on the board +2|+2.",
+   "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Stampede Calf, or grant your Stampede Calf on the board +2|+2. Round Start: The plains keep giving: summon a Plains Bison.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1445,6 +1668,15 @@
        "card": "beyond:stampede_calf",
        "improve_power": 2,
        "improve_health": 2
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:plains_bison"
       }
      ]
     }
@@ -1522,7 +1754,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_brunhar",
-   "text": "When an ally with Trample strikes the enemy Nexus, grant your other allies +2|+0.",
+   "text": "When an ally with Trample strikes the enemy Nexus, grant your other allies +2|+0. Round Start: Dust hides the herd: your allies get +1|+1.",
    "abilities": [
     {
      "trigger": "ally_strikes_nexus",
@@ -1541,6 +1773,18 @@
        "keyword": "beyond:trample"
       }
      ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
     }
    ]
   },
@@ -1550,7 +1794,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_brunhar",
-   "text": "Brunhar carries Iron Hooves (+3|+1, Overwhelm). Your Beast allies have Trample.",
+   "text": "Brunhar carries Iron Hooves (+3|+1, Overwhelm). Your Beast allies have Trample. When a Beast attacks, hooves like hammers: it gets +1|+2.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -1561,6 +1805,24 @@
        "keyword": "beyond:trample",
        "duration": "permanent",
        "with_subtype": "beast"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 2,
+       "duration": "permanent"
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "beast"
       }
      ]
     }
@@ -1652,7 +1914,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_gaurok",
-   "text": "Game Start: Gain 1 mana gem. Round Start: Summon an Ash Hound, or grant your Ash Hound on the board +2|+2.",
+   "text": "Game Start: Gain 1 mana gem. Round Start: Summon an Ash Hound, or grant your Ash Hound on the board +2|+2. Round Start: The slope coughs up a stone: summon an Echoing Crag.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1671,6 +1933,15 @@
        "card": "beyond:ash_hound",
        "improve_power": 2,
        "improve_health": 2
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:echoing_crag"
       }
      ]
     }
@@ -1708,7 +1979,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_gaurok",
-   "text": "When you summon an ally with Roar, grant your allies +0|+2 this round too.",
+   "text": "When you summon an ally with Roar, grant your allies +0|+2 this round too. Round Start: Lava in the veins: your allies get +1|+1.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -1727,6 +1998,18 @@
        "keyword": "beyond:roar"
       }
      ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
     }
    ]
   },
@@ -1736,7 +2019,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_gaurok",
-   "text": "Gaurok carries Lava Heart (+3|+3, Quick Attack). Your Elemental allies have Roar.",
+   "text": "Gaurok carries Lava Heart (+3|+3, Quick Attack). Your Elemental allies have Roar. When an Elemental attacks, its shout has teeth: deal 2 to the weakest enemy.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -1747,6 +2030,30 @@
        "keyword": "beyond:roar",
        "duration": "permanent",
        "with_subtype": "elemental"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "event_card_subtype",
+       "subtype": "elemental"
+      },
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }
@@ -1821,7 +2128,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_tiko",
-   "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Sprout Titan, or grant your Sprout Titan on the board +2|+2.",
+   "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Sprout Titan, or grant your Sprout Titan on the board +2|+2. Round Start: Somebody wants to play: summon a Playground Friend.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1840,6 +2147,15 @@
        "card": "beyond:sprout_titan",
        "improve_power": 2,
        "improve_health": 2
+      }
+     ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:playground_friend"
       }
      ]
     }
@@ -1895,7 +2211,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_tiko",
-   "text": "Your Titans have Growth Spurt Everywhere: in play, in hand and in your deck. With 3 or more allies, they lift each other: +1|+0.",
+   "text": "Your Titans have Growth Spurt Everywhere: in play, in hand and in your deck. With 3 or more allies, they lift each other: +1|+0. Round Start: Finish your greens: your allies get +1|+1.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1931,6 +2247,18 @@
        "right": 3
       }
      ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
     }
    ]
   },
@@ -1940,7 +2268,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_tiko",
-   "text": "Tiko carries Flower Crown (+2|+2, Regeneration). Your Giant allies have Growth Spurt.",
+   "text": "Tiko carries Flower Crown (+2|+2, Regeneration). Your Giant allies have Growth Spurt. When an ally attacks, whoops, big foot: deal 2 to the weakest enemy.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -1951,6 +2279,26 @@
        "keyword": "beyond:growth_spurt",
        "duration": "permanent",
        "with_subtype": "giant"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }
@@ -1997,7 +2345,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_vellka",
-   "text": "Game Start: Add 3 Parts toward my level-up. Round Start: Grant your strongest Titan +2|+3.",
+   "text": "Game Start: Add 3 Parts toward my level-up. Round Start: Grant your strongest Titan +2|+3. Round End: The night shift: summon a Forge Golem and heal your Nexus 4.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -2021,6 +2369,20 @@
        "with_subtype": "titan"
       }
      ]
+    },
+    {
+     "trigger": "round_end",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:forge_golem"
+      },
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 4
+      }
+     ]
     }
    ]
   },
@@ -2030,7 +2392,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_vellka",
-   "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Ridge Crew, or grant your Ridge Crew on the board +2|+2.",
+   "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Ridge Crew, or grant your Ridge Crew on the board +2|+2. Round Start: The crane swings one in: summon a Rope Crew.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -2051,6 +2413,15 @@
        "improve_health": 2
       }
      ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:rope_crew"
+      }
+     ]
     }
    ]
   },
@@ -2060,7 +2431,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_vellka",
-   "text": "When you summon a Titan, count 2 Parts. Every 4th Part, choose the fitting.",
+   "text": "When you summon a Titan, count 2 Parts. Every 4th Part, choose the fitting. Round Start: Scaffolding up: your allies get +1|+1 and deal 3 to the strongest enemy.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -2127,6 +2498,23 @@
        "right": 1
       }
      ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
+       "op": "damage",
+       "target": "strongest_enemy",
+       "amount": 3
+      }
+     ]
     }
    ]
   },
@@ -2136,7 +2524,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_vellka",
-   "text": "When you summon a Titan, grant it Tough and count a Part. It arrives polished: +1|+1.",
+   "text": "When you summon a Titan, grant it Tough and count a Part. It arrives polished: +1|+1. Round Start: Mortar sets: your allies get +1|+1.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -2177,6 +2565,18 @@
        "subtype": "titan"
       }
      ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "all_allies",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      }
+     ]
     }
    ]
   },
@@ -2186,7 +2586,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_vellka",
-   "text": "Vellka carries Bronze Hammer (+2|+3, Tough). Your Smith allies have Assemble.",
+   "text": "Vellka carries Bronze Hammer (+2|+3, Tough). Your Smith allies have Assemble. When an ally attacks, loose stone falls ahead of it: deal 2 to the weakest enemy.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -2197,6 +2597,26 @@
        "keyword": "beyond:assemble",
        "duration": "permanent",
        "with_subtype": "smith"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "damage",
+       "target": "weakest_enemy",
+       "amount": 2
+      }
+     ],
+     "conditions": [
+      {
+       "type": "compare",
+       "left": {
+        "count": "enemies"
+       },
+       "op": ">=",
+       "right": 1
       }
      ]
     }

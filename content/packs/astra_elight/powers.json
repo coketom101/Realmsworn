@@ -49,7 +49,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_elight_aurelian",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Mark of Judgement, or your Mark of Judgement in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Mark of Judgement, or your Mark of Judgement in hand costs 2 less. Round Start: Dawn sends a cleric: summon a Dawn Cleric.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -67,6 +67,15 @@
               "op": "create",
               "card": "astra_elight:elight_mark",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_elight:dawn_cleric"
             }
           ]
         }
@@ -143,7 +152,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_elight_aurelian",
-      "text": "Judgement strikes twice: when an ally with Judgement attacks, deal 2 more to the enemy Nexus. Every 6th verdict is final: Obliterate the weakest enemy.",
+      "text": "Judgement strikes twice: when an ally with Judgement attacks, deal 2 more to the enemy Nexus. Every 6th verdict is final: Obliterate the weakest enemy. Round Start: The court stands as one: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -206,6 +215,18 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -215,7 +236,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_elight_aurelian",
-      "text": "Aurelian carries Sunlit Halo (+2|+2, Lifesteal). Your Templar allies have Judgement.",
+      "text": "Aurelian carries Sunlit Halo (+2|+2, Lifesteal). Your Templar allies have Judgement. When a Templar attacks, the sentence is light: deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -226,6 +247,30 @@
               "keyword": "astra_elight:judgement_keyword",
               "duration": "permanent",
               "with_subtype": "templar"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "templar"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

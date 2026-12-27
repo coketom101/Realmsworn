@@ -305,7 +305,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_mordecai",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Marginalia, or your Marginalia in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Marginalia, or your Marginalia in hand costs 2 less. Round Start: The archive lends you a clerk: summon an Archive Clerk.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -325,6 +325,15 @@
               "improve_cost": -2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:archive_clerk"
+            }
+          ]
         }
       ]
     },
@@ -334,7 +343,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_mordecai",
-      "text": "Round End: If you have 5 or more Ink, draw 1.",
+      "text": "Round End: If you have 5 or more Ink, draw 1. When an ally attacks, a line is crossed out: deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -349,6 +358,26 @@
               "type": "counter_at_least",
               "counter": "ink",
               "value": 5
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -415,7 +444,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_mordecai",
-      "text": "Mordecai carries Oblivion Quill (+2|+2, SpellShield). When you cast a spell, grant your allies with Redact +2|+0.",
+      "text": "Mordecai carries Oblivion Quill (+2|+2, SpellShield). When you cast a spell, grant your allies with Redact +2|+0. Round Start: Fine print: your allies get +1|+2.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -427,6 +456,18 @@
               "health": 0,
               "duration": "permanent",
               "with_keyword": "expansion1:redact"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent"
             }
           ]
         }

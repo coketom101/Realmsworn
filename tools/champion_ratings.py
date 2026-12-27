@@ -76,6 +76,9 @@ GOAL_TESTS = {
 TIERS = [["S", 8.5], ["A", 7.0], ["B", 5.5], ["C", 4.0], ["D", 0.0]]
 
 
+DRY = re.compile(r"^DRY (\S+) (\d+)")
+
+
 def play_one(test, star_set, runs, shard, only):
     t = GOAL_TESTS.get(test) or ALL_TESTS[test]
     env = dict(os.environ, XDG_DATA_HOME=tempfile.mkdtemp(prefix="rate"))
@@ -86,14 +89,19 @@ def play_one(test, star_set, runs, shard, only):
     for line in done.stderr.splitlines():
         if line.startswith(("Chain cut off", "Battle stalled")):
             print(("::warning title=broken battle::" if os.environ.get("GITHUB_ACTIONS") else "") + test + ": " + line, flush=True)
-    out = {}
+    out, dry = {}, []
     for line in done.stdout.splitlines():
+        m = DRY.match(line)
+        if m:
+            dry.append(" ".join(m.groups()))
         m = RATE.match(line)
         if m:
             out.setdefault(m.group(1), []).append([int(x) for x in m.groups()[2:]])
         m = GOAL.match(line)
         if m:   # [an elite or boss, rounds, deed, clan, board, power]
             out.setdefault(m.group(1), []).append([int(m.group(2) != "encounter")] + [int(x) for x in m.groups()[2:]])
+    if dry:   # a champion that keeps drawing its deck empty needs a refill, not more strength (raise_core.py, restock)
+        print(("::warning title=broken battle::" if os.environ.get("GITHUB_ACTIONS") else "") + "%s/%d: battles lost by running out of cards: %s" % (test, star_set, ", ".join(dry)), flush=True)
     return {"%s/%d" % (test, star_set): out}
 
 

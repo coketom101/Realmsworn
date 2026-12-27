@@ -130,7 +130,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_torment_king",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Blood Toll, or your Blood Toll in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Blood Toll, or your Blood Toll in hand costs 2 less. Round Start: A tithe is paid in flesh: summon a Dread Tithe-Taker.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -150,6 +150,15 @@
               "improve_cost": -2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_torment:dread_tithe_taker"
+            }
+          ]
         }
       ]
     },
@@ -159,7 +168,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_torment_king",
-      "text": "When your opponent plays their second card in a round, Stun their strongest unit. Every 5th card they play tightens it further: drain 3 from their Nexus.",
+      "text": "When your opponent plays their second card in a round, Stun their strongest unit. Every 5th card they play tightens it further: drain 3 from their Nexus. Round Start: His word holds them up: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "enemy_plays",
@@ -216,6 +225,18 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ]
         }
@@ -300,7 +321,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_torment_king",
-      "text": "Malachar carries Crown of Thorns (+2|+2, Lifesteal). When your opponent draws a card, your Tormentor allies get +2|+0 this round.",
+      "text": "Malachar carries Crown of Thorns (+2|+2, Lifesteal). When your opponent draws a card, your Tormentor allies get +2|+0 this round. When a Tormentor attacks, the crown watches: it gets +1|+1 and deal 1 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "enemy_draws",
@@ -312,6 +333,29 @@
               "health": 0,
               "duration": "round",
               "with_subtype": "tormentor"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 1
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "tormentor"
             }
           ]
         }

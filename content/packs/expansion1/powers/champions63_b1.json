@@ -39,7 +39,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ruska",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Reaver Whelp, or your Reaver Whelp in hand gets +2|+2.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Reaver Whelp, or your Reaver Whelp in hand gets +2|+2. Round Start: Another longship lands: summon a Reaver Outrider.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -60,6 +60,15 @@
               "improve_health": 2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:reaver_outrider"
+            }
+          ]
         }
       ]
     },
@@ -69,7 +78,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ruska",
-      "text": "Round End: If an ally struck the enemy Nexus this round, grant your Bloodsworn allies Everywhere +2|+2.",
+      "text": "Round End: If an ally struck the enemy Nexus this round, grant your Bloodsworn allies Everywhere +2|+2. Round Start: Salt and iron: your Bloodsworn get +1|+1 Everywhere and heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -89,6 +98,25 @@
               "type": "counter_at_least",
               "counter": "nexus_strikes_round",
               "value": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "bloodsworn",
+              "everywhere": true
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
             }
           ]
         }
@@ -149,7 +177,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ruska",
-      "text": "Ruska carries Red Mane Warpaint (+2|+2, Overwhelm). Your Bloodsworn allies have Scout.",
+      "text": "Ruska carries Red Mane Warpaint (+2|+2, Overwhelm). Your Bloodsworn allies have Scout. When a Bloodsworn attacks, axes first: deal 2 to the weakest enemy and it gets +1|+1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -158,6 +186,29 @@
               "op": "grant_keyword",
               "target": "event_unit",
               "keyword": "scout",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "bloodsworn"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            },
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
               "duration": "permanent"
             }
           ],
@@ -236,7 +287,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_vexa",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Call the Bout, or your Call the Bout in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Call the Bout, or your Call the Bout in hand costs 2 less. Round Start: The gate goes up: summon a Crowd Favourite.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -256,6 +307,15 @@
               "improve_cost": -2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:crowd_favourite"
+            }
+          ]
         }
       ]
     },
@@ -265,7 +325,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_vexa",
-      "text": "When an ally with Challenger kills an enemy, add 2 Crowd and draw 1 (once a round). Every 3rd kill the crowd throws roses: your Gladiators get +2|+1.",
+      "text": "When an ally with Challenger kills an enemy, add 2 Crowd and draw 1 (once a round). Every 3rd kill the crowd throws roses: your Gladiators get +2|+1. Round Start: Wine and bandages: your Gladiators get +1|+1 Everywhere and heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "ally_kills",
@@ -321,6 +381,25 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "gladiator",
+              "everywhere": true
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
             }
           ]
         }
@@ -396,7 +475,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_vexa",
-      "text": "Vexa carries Pitcaller's Whip (+2|+3, Quick Attack). Your Gladiators have Challenger.",
+      "text": "Vexa carries Pitcaller's Whip (+2|+3, Quick Attack). Your Gladiators have Challenger. When a Gladiator attacks, the stands roar its name: it gets +2|+1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -405,6 +484,24 @@
               "op": "grant_keyword",
               "target": "event_unit",
               "keyword": "challenger",
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "gladiator"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 1,
               "duration": "permanent"
             }
           ],
@@ -520,7 +617,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hrodna",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Heavy Swing, or your Heavy Swing in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Heavy Swing, or your Heavy Swing in hand costs 2 less. Round Start: Somebody brought their own skulls: summon a Skull Collector.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -538,6 +635,15 @@
               "op": "create",
               "card": "expansion1:heavy_swing",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:skull_collector"
             }
           ]
         }
@@ -575,7 +681,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hrodna",
-      "text": "Your allies with Overwhelm also have Rampage. Every 3rd kill shakes the ground: grant all allies +1|+0 and Overwhelm.",
+      "text": "Your allies with Overwhelm also have Rampage. Every 3rd kill shakes the ground: grant all allies +1|+0 and Overwhelm. Round Start: Ale and bruises: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -632,6 +738,18 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -641,7 +759,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hrodna",
-      "text": "Hrodna carries Skull Maul (+3|+2, Overwhelm). Your Gladiators get +2|+0 and Rampage. When a Gladiator kills, the crowd roars: heal your Nexus 3.",
+      "text": "Hrodna carries Skull Maul (+3|+2, Overwhelm). Your Gladiators get +2|+0 and Rampage. When a Gladiator kills, the crowd roars: heal your Nexus 3. When a Gladiator attacks, bones snap: it gets +1|+1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -674,6 +792,24 @@
               "op": "heal",
               "target": "own_nexus",
               "amount": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "gladiator"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             }
           ],
           "conditions": [
@@ -764,7 +900,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ottavia",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Close Ranks, or your Close Ranks in hand costs 2 less. A recruit fills the gap: summon a Line Recruit.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Close Ranks, or your Close Ranks in hand costs 2 less. A recruit fills the gap: summon a Line Recruit. Round Start: The drum brings up the rear: summon a Legion Drummer.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -791,6 +927,15 @@
             {
               "op": "summon",
               "card": "expansion1:line_recruit"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:legion_drummer"
             }
           ]
         }
@@ -830,7 +975,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ottavia",
-      "text": "When you summon an ally, grant the allies beside it +2|+2.",
+      "text": "When you summon an ally, grant the allies beside it +2|+2. Round Start: Dress the line: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -843,6 +988,18 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -852,7 +1009,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ottavia",
-      "text": "Ottavia carries Marshal's Baton (+2|+3, Tough). Your Soldiers have Flank. When an ally with Flank attacks, the line advances: your allies get +1|+0.",
+      "text": "Ottavia carries Marshal's Baton (+2|+3, Tough). Your Soldiers have Flank. When an ally with Flank attacks, the line advances: your allies get +1|+0. When a Soldier attacks, spears over the shields: deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -886,6 +1043,30 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "expansion1:flank"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "soldier"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }
@@ -981,7 +1162,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_aldric",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Rally to the Banner, or your Rally to the Banner in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Rally to the Banner, or your Rally to the Banner in hand costs 2 less. Round Start: A pikeman steps up to the flag: summon an Iron Pikeman.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1001,6 +1182,15 @@
               "improve_cost": -2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:iron_pikeman"
+            }
+          ]
         }
       ]
     },
@@ -1010,7 +1200,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_aldric",
-      "text": "Round Start: Summon a Line Recruit. With 4 or more allies, form up: they get +0|+2 this round.",
+      "text": "Round Start: Summon a Line Recruit. With 4 or more allies, form up: they get +0|+2 this round. Round Start: Shields front: your allies get +1|+1 and deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1042,6 +1232,23 @@
               "right": 4
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -1051,7 +1258,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_aldric",
-      "text": "Allegiance needs only 2 Iron Dominion allies: Round Start, if you have 2, grant all allies +2|+0 this round.",
+      "text": "Allegiance needs only 2 Iron Dominion allies: Round Start, if you have 2, grant all allies +2|+0 this round. Round Start: Colours high: your allies get +1|+1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1074,6 +1281,18 @@
               "right": 2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            }
+          ]
         }
       ]
     },
@@ -1083,7 +1302,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_aldric",
-      "text": "Aldric carries Ensign's Banner (+2|+2, Tough). Your Soldiers get +2|+2.",
+      "text": "Aldric carries Ensign's Banner (+2|+2, Tough). Your Soldiers get +2|+2. When a Soldier attacks, for the Dominion: deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1102,6 +1321,30 @@
               "subtype": "soldier"
             }
           ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "soldier"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -1111,7 +1354,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_aldric",
-      "text": "Round Start: Grant all allies +1|+1 for each 4 Iron Dominion cards you played.",
+      "text": "Round Start: Grant all allies +1|+1 for each 4 Iron Dominion cards you played. Round End: The flag stays up at night: summon a Dominion Herald and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1145,6 +1388,20 @@
               "value": 4
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:dominion_herald"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
+            }
+          ]
         }
       ]
     },
@@ -1154,7 +1411,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_livia",
-      "text": "Game Start: Add 4 to the Treasury and 4 banked mana. Round End: Heal your Nexus 3 if you banked mana.",
+      "text": "Game Start: Add 4 to the Treasury and 4 banked mana. Round End: Heal your Nexus 3 if you banked mana. Round End: The books balance: summon a Vault Guard and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1190,6 +1447,20 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:vault_guard"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            }
+          ]
         }
       ]
     },
@@ -1199,7 +1470,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_livia",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Savings, or your Savings in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Savings, or your Savings in hand costs 2 less. Round Start: The levy pays for boots: summon a Tax Collector.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1217,6 +1488,15 @@
               "op": "create",
               "card": "expansion1:savings",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:tax_collector"
             }
           ]
         }
@@ -1270,7 +1550,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_livia",
-      "text": "Round Start: Add 1 to the Treasury for each 3 it holds. Round End: With 8 or fewer cards in your deck, you hire: shuffle 4 Vault Guards into it.",
+      "text": "Round Start: Add 1 to the Treasury for each 3 it holds. Round End: With 8 or fewer cards in your deck, you hire: shuffle 4 Vault Guards into it. Round Start: A small dividend: your allies get +1|+1 and heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1316,6 +1596,23 @@
               "right": 8
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
+            }
+          ]
         }
       ]
     },
@@ -1325,7 +1622,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_livia",
-      "text": "Livia carries Ledger of the Mint (+2|+3, SpellShield). Your Soldiers get +0|+3. Round Start: Wages: your Soldiers get +2|+0 Everywhere.",
+      "text": "Livia carries Ledger of the Mint (+2|+3, SpellShield). Your Soldiers get +0|+3. Round Start: Wages: your Soldiers get +2|+0 Everywhere. When a Soldier attacks, every arrow is accounted for: deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1358,6 +1655,30 @@
               "everywhere": true
             }
           ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "soldier"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ]
     },
@@ -1367,7 +1688,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_livia",
-      "text": "Round Start: If the Treasury holds 10, grant all allies +3|+3.",
+      "text": "Round Start: If the Treasury holds 10, grant all allies +3|+3. Round Start: A fine for loitering: deal 2 to the strongest enemy and your allies get +1|+0.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1385,6 +1706,23 @@
               "type": "counter_at_least",
               "counter": "treasury",
               "value": 10
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            },
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 0,
+              "duration": "permanent"
             }
           ]
         }
@@ -1796,7 +2134,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ulfra",
-      "text": "Round End: Add 1 Might for each ally with 5+ Power, Mighty or not. Every 8th Might tips the scales: deal 3 to the strongest enemy and it can't block this round.",
+      "text": "Round End: Add 1 Might for each ally with 5+ Power, Mighty or not. Every 8th Might tips the scales: deal 3 to the strongest enemy and it can't block this round. Round Start: Eat, lift, sleep: your allies get +1|+1 and heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -1854,6 +2192,23 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -1863,7 +2218,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ulfra",
-      "text": "Ulfra carries Gorehelm (+3|+3, Overwhelm). Your Soldiers get +3|+0.",
+      "text": "Ulfra carries Gorehelm (+3|+3, Overwhelm). Your Soldiers get +3|+0. Round Start: Bruisers queue at the gate: summon a Gorehelm Bruiser. When a Soldier attacks, the hill shakes: it gets +2|+1.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1873,6 +2228,33 @@
               "target": "event_unit",
               "power": 3,
               "health": 0,
+              "duration": "permanent"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "soldier"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:gorehelm_bruiser"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 1,
               "duration": "permanent"
             }
           ],

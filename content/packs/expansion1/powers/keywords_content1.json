@@ -156,7 +156,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_seren",
-      "text": "Round Start: Grant your champions Everywhere +1|+0 for every 4 Spectral Blades you have called. Every 6th blade called, the will cuts: deal 2 to the strongest enemy.",
+      "text": "Round Start: Grant your champions Everywhere +1|+0 for every 4 Spectral Blades you have called. Every 6th blade called, the will cuts: deal 2 to the strongest enemy. Round Start: The kata: your Blades get +1|+1 Everywhere.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -222,6 +222,20 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent",
+              "with_subtype": "blade",
+              "everywhere": true
             }
           ]
         }
@@ -317,7 +331,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_brannoc",
-      "text": "Round Start: Deal 1 to all enemies for every 3 keyword stacks your allies have gained this battle.",
+      "text": "Round Start: Deal 1 to all enemies for every 3 keyword stacks your allies have gained this battle. Round Start: Bank the fire: your allies get +1|+2.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -340,6 +354,18 @@
               "type": "counter_at_least",
               "counter": "stacks_added",
               "value": 3
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "all_allies",
+              "power": 1,
+              "health": 2,
+              "duration": "permanent"
             }
           ]
         }
@@ -435,7 +461,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_oriel",
-      "text": "When an enemy dies, grant your weakest ally 1 Bloom and +2|+2.",
+      "text": "When an enemy dies, grant your weakest ally 1 Bloom and +2|+2. When a Treant attacks, roots drag it down: deal 2 to the strongest enemy.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -452,6 +478,30 @@
               "power": 2,
               "health": 2,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "strongest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_subtype",
+              "subtype": "treant"
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

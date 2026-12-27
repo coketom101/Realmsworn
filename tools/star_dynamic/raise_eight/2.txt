@@ -34,7 +34,7 @@ base:kael 4 s1 3 off comes the chain
 base:kettu 5 p2 3 the larder is full
 base:liesl 6 s2 2 a button eye is sewn on
 base:lio 6 s2 3 the street picks up the tune
-base:maren 4 a2 3 the roots drink deep
+base:maren 4 a3 3x3 the roots drink deep
 base:mirela 6 p2 3 she saw where to stand
 base:oren 5 a2 2 antlers down
 base:orla 6 a2 5 the plate only dents
@@ -52,13 +52,13 @@ base:veyra 4 p2 3 the physician is pleased
 base:ysolde 5 p1 6 the garden drips
 beyond:aisling 6 p2 2 the children are asleep
 beyond:ashenti 6 p2 5 there was water here
-beyond:aunee 5 s2 2 one more comes along
+beyond:aunee 5 s3 2x3 one more comes along
 beyond:ayame 6 s2 2 the badge is straightened
 beyond:barnaby 6 s2 2 it wants to be held
 beyond:brakka 4 a1 3 the plate reads zero dents
 beyond:brunhar 4 s1 3 the herd closes round
 beyond:calliope 4 p2 3 sleep well
-beyond:chiyo 5 p2 2 the rings grow wider
+beyond:chiyo 5 p3 2x3 the rings grow wider
 beyond:corvo 4 a2 3 the star takes the spotlight
 beyond:durga 5 s2 2 it even fits the hatchling
 beyond:edmund 6 s2 3 a howl is answered
@@ -66,7 +66,7 @@ beyond:ezra 4 s1 3 the star is pinned on
 beyond:gaurok 4 p2 3 the valley says it again
 beyond:glimmerscale 5 p1 2 interest is due
 beyond:grady 4 a2 6 all morning, he said
-beyond:grenna 4 a2 6 the piece slides home
+beyond:grenna 4 a3 6x3 the piece slides home
 beyond:grimwald 5 s2 4 forty, thirty-nine, forty
 beyond:gutterlamp 5 p1 6 the lamp oil burns blue
 beyond:halden 5 p2 2 the trial renews itself
@@ -216,3 +216,10 @@ voidwar:seralyth 4 p1 3 good morning
 voidwar:vaelkor 4 p1 3 a door opens to last week
 voidwar:vorath 4 s1 3 she counts the teeth
 voidwar:xyra 6 s2 2 the meadow is soft
+beyond:odessa 4 p2 3 she corks the bottle
+beyond:oxx 4 a2 3 the shadow swallows the light
+beyond:saphiri 4 p2 3 the sun moves an inch
+base:vesna 5 p2 3 the smoke smells of old books
+beyond:hettie 4 p2 3 one spoonful for the horse
+base:caius 4 a2 3 the prism holds steady
+beyond:ragna 4 a2 3 that was a small hill

@@ -25,8 +25,8 @@ astra_torment:ysgarde 4 a1 2 a line is ruled through a name
 base:aldous 6 p1 3 a year changes hands
 base:anselm 4 s1 2 signed out and signed in
 base:corvin 3 s2 2 the soil shifts
-base:garrow 1 a0 - the roll is called
-base:gorm 2 s2 3 there is always room for more
+base:garrow 1 a3 - the roll is called
+base:gorm 2 s3 3x3 there is always room for more
 base:grask 6 a1 2 the pain feels good
 base:hesper 6 p2 2 the lamp drinks the lightning
 base:hessa 4 a1 2 the edge comes out brighter
@@ -45,7 +45,7 @@ base:rosalind 6 p2 3 the key changes
 base:sefa 6 s0 2 a second lantern is lit
 base:skarn 6 p2 3 somebody threw this away
 base:sorvane 5 a2 3 the legion closes the gap
-base:specimen_v 6 a2 5 the wound teaches it something
+base:specimen_v 6 a3 5x3 the wound teaches it something
 base:tibbet 3 s2 2 the piper finds a new tune
 base:tova 5 a2 6 the captain is already ahead
 base:varek 6 a2 3 pride goes first
@@ -62,12 +62,12 @@ beyond:barnaby 4 s2 3 a cage door swings
 beyond:brakka 6 a1 5 the chrome warms up
 beyond:brunhar 6 a2 3 the road gets wider
 beyond:calliope 6 p1 3 the organ takes a breath
-beyond:daigo 1 a2 3 the drum skips no beat
+beyond:daigo 1 a3 3x3 the drum skips no beat
 beyond:durga 4 a1 3 no scale is wasted
 beyond:gaurok 6 a1 4 the peak clears its throat
 beyond:glimmerscale 1 p1 6 another coin rolls home
 beyond:grady 3 p1 6 the fuse is trimmed
-beyond:grenna 4 a2 3 the crack fills with gold
+beyond:grenna 4 a3 3x3 the crack fills with gold
 beyond:grimwald 4 a1 2 stone wings creak
 beyond:gutterlamp 6 p2 3 he swallows the flame
 beyond:halden 5 s2 2 the patch goes live
@@ -84,19 +84,19 @@ beyond:ines 6 s2 2 stitched and sent back out
 beyond:ixa 6 s1 3 the spire hums
 beyond:juno 6 p1 3 the firewall holds
 beyond:kaiden 5 a0 2 the light on his chest steadies
-beyond:kaz 1 a0 - the engine never stopped
+beyond:kaz 1 a3 - the engine never stopped
 beyond:kenzo 6 p2 3 the pine puts out a bud
 beyond:kessa 2 s1 2 the vat drains
 beyond:kestrel 6 a1 4 the drake knows the way
 beyond:kuroha 6 a1 3 no footprints are left
 beyond:kyo 4 p1 6 he heard that coming
-beyond:lumen 6 p1 5 the arena sings it back
+beyond:lumen 6 p3 5x3 the arena sings it back
 beyond:mae 6 a2 4 the smoke is still rising
 beyond:mereku 5 s1 4 a jar is sealed
 beyond:mirthmaker 2 s0 3 the key goes round again
-beyond:morwen 6 s1 4 the Countess pours a glass
+beyond:morwen 6 s3 4x3 the Countess pours a glass
 beyond:moxie 6 s0 3 a knot is tied in the string
-beyond:nebkhet 6 s2 4 one more block is laid
+beyond:nebkhet 6 s3 4x3 one more block is laid
 beyond:nefrekka 4 s1 2 the linen is wound tighter
 beyond:nell 6 s2 4 the crows bring buttons
 beyond:nyx 4 s1 3 one more of her logs in
@@ -240,3 +240,11 @@ voidwar:sythrix 4 a2 3 it has already adapted
 voidwar:vaelkor 1 a1 3 the light bends round it
 voidwar:vorath 6 a1 3 the pack leader feeds
 voidwar:xyra 6 p2 3 the spores settle
+base:maren 6 p2 3 the bandage is changed
+beyond:kethra 5 p2 2 she tells the mountain thank you
+beyond:ourin 4 p2 3 the glass is turned
+beyond:chiyo 4 p2 5 a petal lands on her sleeve
+base:idris 4 p2 3 another page is blank
+beyond:jed 4 p2 6 something glints in the pan
+beyond:saphiri 6 p2 3 the light finds you
+base:caius 5 c2 2 the colours split again

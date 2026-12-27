@@ -2094,7 +2094,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_kaz",
-   "text": "Game Start: Add 2 Getaways toward my level-up. Round Start: Your weakest ally slips away (Elusive this round), and so does one random ally. When an ally strikes the enemy Nexus, shift up: it gets +1|+1. When an ally attacks, the engine never stopped: heal your Nexus 6.",
+   "text": "Game Start: Add 2 Getaways toward my level-up. Round Start: Your weakest ally slips away (Elusive this round), and so does one random ally. When an ally strikes the enemy Nexus, shift up: it gets +1|+1. When an ally attacks, the engine never stopped: it gets +3|+3 and heal your Nexus 8.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -2149,9 +2149,16 @@
      "trigger": "ally_attacks",
      "effects": [
       {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 3,
+       "health": 3,
+       "duration": "permanent"
+      },
+      {
        "op": "heal",
        "target": "own_nexus",
-       "amount": 6
+       "amount": 8
       }
      ]
     }
@@ -2700,7 +2707,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_lumen",
-   "text": "Lumen carries Stage Glow (+2|+2, SpellShield). Your Synth allies have Hype. Your Nexus takes 2 less damage from each hit.",
+   "text": "Lumen carries Stage Glow (+2|+2, SpellShield). Your Synth allies have Hype. Your Nexus takes 3 less damage from each hit.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -2721,7 +2728,7 @@
        "op": "keyword_rule",
        "keyword": "nexus",
        "rule": "tough",
-       "amount": 2
+       "amount": 3
       }
      ]
     }
@@ -2733,7 +2740,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_lumen",
-   "text": "When you play your 4th card in a round, grant your allies +3|+3. When you play a card, the arena sings it back: your strongest ally gets +1|+1 and heal your Nexus 3.",
+   "text": "When you play your 4th card in a round, grant your allies +3|+3. When you play a card, the arena sings it back: your strongest ally gets +3|+3 and heal your Nexus 7.",
    "abilities": [
     {
      "trigger": "card_played",
@@ -2763,14 +2770,14 @@
       {
        "op": "buff",
        "target": "strongest_ally",
-       "power": 1,
-       "health": 1,
+       "power": 3,
+       "health": 3,
        "duration": "permanent"
       },
       {
        "op": "heal",
        "target": "own_nexus",
-       "amount": 3
+       "amount": 7
       }
      ]
     }

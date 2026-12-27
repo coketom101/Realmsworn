@@ -7,14 +7,14 @@ astra_rev:ilyth 5 a1 2 it is still hungry
 astra_rev:kethra 4 p2 3 the feather wins
 astra_rev:morvath 6 p2 5 the rust pays its tithe
 astra_rev:orvanne 4 a2 6 the echo has practised
-astra_rev:thessilune 6 p1 2 mind the ceiling
+astra_rev:thessilune 6 p3 2x3 mind the ceiling
 astra_torment:dreadmaw 4 a1 3 it follows
 astra_torment:hollowmaw 5 a2 2 the baby has eaten
 astra_torment:seratha 5 p2 6 this may sting
 astra_torment:sorrowyn 4 p2 3 the choir weeps in tune
 astra_torment:vexis 2 p2 3 there is no such cell
 astra_torment:ysgarde 5 a1 3 it is your turn on the list
-base:aldous 4 a1 3 he comes up for air
+base:aldous 4 a3 3x3 he comes up for air
 base:anselm 4 p2 3 not him, he is crew
 base:caius 4 a1 3 the beam does not shake
 base:corra 6 a2 2 the ship rides higher
@@ -30,7 +30,7 @@ base:lio 5 a1 3 the windows rattle
 base:maren 4 p1 3 the measure is exact
 base:orla 5 a2 2 the song speeds up
 base:oswin 5 p1 4 nobody was using it
-base:rhoswen 4 a2 3 the first watch salutes
+base:rhoswen 4 a3 3x3 the first watch salutes
 base:sefa 6 s2 5 straight at the light
 base:skarn 4 p2 3 no refunds
 base:sorvane 4 a1 3 the road is clear
@@ -50,9 +50,9 @@ beyond:brunhar 5 a1 3 the wall gets out of his way
 beyond:calliope 4 p1 2 round it goes, faster
 beyond:chiyo 5 p2 2 do not touch
 beyond:corvo 4 p1 3 a purse goes missing
-beyond:daigo 4 a2 6 the heart keeps up
+beyond:daigo 4 a3 6x3 the heart keeps up
 beyond:durga 6 a2 4 she finds the thin spot
-beyond:edmund 4 p2 3 the chair is replaced
+beyond:edmund 4 p3 3x3 the chair is replaced
 beyond:gaurok 3 a2 5 he clears his throat
 beyond:glimmerscale 5 p2 2 backstroke
 beyond:grady 6 s2 3 they came by the crate
@@ -213,3 +213,7 @@ voidwar:nethryx 4 p2 5 the left hand salutes
 voidwar:orion 4 p2 3 everything falls in
 voidwar:ostrag 4 a1 5 the line moves forward
 voidwar:vaelkor 6 p1 2 not there either
+beyond:lucan 4 a2 3 the lantern does not flicker
+beyond:ezra 4 p2 3 the cell door shuts
+astra_elight:elight_aurelian 4 a2 3 the dawn keeps its appointment
+beyond:oxx 4 p2 2 nothing goes to waste

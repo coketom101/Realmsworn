@@ -116,10 +116,11 @@ def play(part, parts, out, jobs):
         plan = json.load(f)
     todo = []
     for s in plan["sets"]:
+        only = plan.get("only_sets", {}).get(str(s), plan["only"])
         for test, t in (GOAL_TESTS if plan.get("goals") else ALL_TESTS).items():
             if (s == 1 or not t.get("first_only")) and test in (plan.get("tests") or (GOAL_TESTS if plan.get("goals") else ALL_TESTS)):
                 for j in range(jobs):
-                    todo.append((test, s, plan["runs"], "%d/%d" % ((part - 1) * jobs + j + 1, parts * jobs), plan["only"]))
+                    todo.append((test, s, plan["runs"], "%d/%d" % ((part - 1) * jobs + j + 1, parts * jobs), only))
     res = {}
     with ThreadPoolExecutor(jobs) as pool:
         for got in pool.map(lambda a: play_one(*a), todo):

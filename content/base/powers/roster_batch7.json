@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_garrow",
-      "text": "Game Start: Add 2 Vigil. Round Start: If you have exactly 1 ally, grant it +4|+4. When you are outnumbered and an enemy attacks, the cold bites it first: deal 3 to it and it gets -3|-0 this round. When an ally attacks, the roll is called: heal your Nexus 6.",
+      "text": "Game Start: Add 2 Vigil. Round Start: If you have exactly 1 ally, grant it +4|+4. When you are outnumbered and an enemy attacks, the cold bites it first: deal 3 to it and it gets -3|-0 this round. When an ally attacks, the roll is called: it gets +3|+3 and heal your Nexus 8.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -74,9 +74,16 @@
           "trigger": "ally_attacks",
           "effects": [
             {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 3,
+              "health": 3,
+              "duration": "permanent"
+            },
+            {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 6
+              "amount": 8
             }
           ]
         }

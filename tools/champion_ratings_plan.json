@@ -1,5 +1,5 @@
 {
- "about": "What .github/workflows/champion-ratings.yml plays: pushing a change to this file on a branch starts the runs (tools/champion_ratings.py says what to do with the results). sets: the star sets to rate; runs: roads per champion and test; only: champion ids to rate again, [] = all.",
+ "about": "What .github/workflows/champion-ratings.yml plays: pushing a change to this file on a branch starts the runs (tools/champion_ratings.py says what to do with the results). sets: the star sets to rate; runs: roads per champion and test; only: champion ids to rate again, [] = all. only_sets: other lists for single sets, {\"2\": [ids]}.",
  "sets": [
   1,
   2,
@@ -7,9 +7,54 @@
  ],
  "runs": 12,
  "only": [],
- "why": "Every champion above 8, all three star sets, first round (27 Dec 2026)",
+ "why": "Every set above 8, second round: the ones the first half of the first round left short (27 Dec 2026)",
  "tests": [
   "nightmare",
   "crown"
- ]
+ ],
+ "only_sets": {
+  "1": [
+   "base:champ_caius",
+   "base:champ_garrow",
+   "base:champ_gorm",
+   "base:champ_idris",
+   "base:champ_maren",
+   "base:champ_specimen_v",
+   "beyond:champ_chiyo",
+   "beyond:champ_daigo",
+   "beyond:champ_grenna",
+   "beyond:champ_jed",
+   "beyond:champ_kaz",
+   "beyond:champ_kethra",
+   "beyond:champ_lumen",
+   "beyond:champ_morwen",
+   "beyond:champ_nebkhet",
+   "beyond:champ_ourin",
+   "beyond:champ_saphiri"
+  ],
+  "2": [
+   "base:champ_caius",
+   "base:champ_maren",
+   "base:champ_vesna",
+   "beyond:champ_aunee",
+   "beyond:champ_chiyo",
+   "beyond:champ_grenna",
+   "beyond:champ_hettie",
+   "beyond:champ_odessa",
+   "beyond:champ_oxx",
+   "beyond:champ_ragna",
+   "beyond:champ_saphiri"
+  ],
+  "3": [
+   "astra_elight:champ_elight_aurelian",
+   "astra_rev:champ_thessilune",
+   "base:champ_aldous",
+   "base:champ_rhoswen",
+   "beyond:champ_daigo",
+   "beyond:champ_edmund",
+   "beyond:champ_ezra",
+   "beyond:champ_lucan",
+   "beyond:champ_oxx"
+  ]
+ }
 }

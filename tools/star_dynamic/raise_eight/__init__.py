@@ -1,12 +1,13 @@
 """Every champion above 8 (Thomas, 27 December 2026), all three star sets: 1.txt, 2.txt and 3.txt hold a line for each set
 that rated 8 or lower.
 
-    base:gorm 6 s1 5 there is always room for more
+    base:gorm 6 s1 5x3 there is always room for more
 
 is the champion, the star that gains the clause, what sets it off (WHEN) with how strong it is (LEVELS), the star that
-thickens the walls of the Nexus (- for none) and the clause's own words. An 8 takes every Nightmare battle won with the
-Nexus nearly whole, so what these clauses do is keep it whole: healing in the fight and smaller hits, with a body that
-grows on top. Loaded by star_dynamic.added() (set 1) and star_sets.raised_clauses() (sets 2 and 3)."""
+thickens the walls of the Nexus (- for none; x3: by 3 instead of WALLS) and the clause's own words. An 8 takes every
+Nightmare battle won with the Nexus nearly whole, so what these clauses do is keep it whole: healing in the fight and
+smaller hits, with a body that grows on top. Loaded by star_dynamic.added() (set 1) and star_sets.raised_clauses()
+(sets 2 and 3)."""
 import os
 
 from star_dynamic.raise_core import GS, P, best, champion, it, mend, on, rule, spare
@@ -33,14 +34,15 @@ def lines(number):
         for line in f:
             if line.strip():
                 who, star, code, wall, says = line.strip().split(" ", 4)
-                yield who, int(star), code, None if wall == "-" else int(wall), says
+                at, _, thick = wall.partition("x")
+                yield who, int(star), code, None if at == "-" else (int(at), int(thick or WALLS)), says
 
 
 def load(number):
     for who, star, code, wall, says in lines(number):
         stars = {"s%d" % star: [clause(code, says)]}
         if wall:
-            stars.setdefault("s%d" % wall, []).append(walls(WALLS))
+            stars.setdefault("s%d" % wall[0], []).append(walls(wall[1]))
         champion(who, **stars) if number == 1 else spare(who, number, **stars)
 
 

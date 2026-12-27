@@ -1850,7 +1850,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_gorm",
-      "text": "Round End: Gorm eats every Morsel you have: heal your Nexus 1 for each, then they die. A full belly fights: grant him Everywhere +1|+1 for each. Your Nexus takes 2 less damage from each hit.",
+      "text": "Round End: Gorm eats every Morsel you have: heal your Nexus 1 for each, then they die. A full belly fights: grant him Everywhere +1|+1 for each. Your Nexus takes 3 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -1924,7 +1924,7 @@
               "op": "keyword_rule",
               "keyword": "nexus",
               "rule": "tough",
-              "amount": 2
+              "amount": 3
             }
           ]
         }
@@ -2337,7 +2337,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_specimen_v",
-      "text": "When an allied Construct dies, deal 3 to the enemy Nexus and summon a Lab Drone. When an ally attacks, the wound teaches it something: it gets +2|+2 and heal your Nexus 6.",
+      "text": "When an allied Construct dies, deal 3 to the enemy Nexus and summon a Lab Drone. When an ally attacks, the wound teaches it something: it gets +3|+3 and heal your Nexus 8.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -2365,14 +2365,14 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 2,
+              "power": 3,
+              "health": 3,
               "duration": "permanent"
             },
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 6
+              "amount": 8
             }
           ]
         }
@@ -4281,7 +4281,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_idris",
-      "text": "Round End: If your opponent holds 3 or more cards, they discard one at random.",
+      "text": "Round End: If your opponent holds 3 or more cards, they discard one at random. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -4301,6 +4301,17 @@
               },
               "op": ">=",
               "right": 3
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }

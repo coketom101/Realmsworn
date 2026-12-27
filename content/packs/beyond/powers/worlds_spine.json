@@ -719,7 +719,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_grenna",
-   "text": "When a Stone Shard dies, deal 2 to the strongest enemy. Round End: The slope settles: summon a Cracked Colossus and heal your Nexus 4. Your Nexus takes 2 less damage from each hit.",
+   "text": "When a Stone Shard dies, deal 2 to the strongest enemy. Round End: The slope settles: summon a Cracked Colossus and heal your Nexus 4. Your Nexus takes 3 less damage from each hit.",
    "abilities": [
     {
      "trigger": "ally_dies",
@@ -766,7 +766,7 @@
        "op": "keyword_rule",
        "keyword": "nexus",
        "rule": "tough",
-       "amount": 2
+       "amount": 3
       }
      ]
     }
@@ -778,7 +778,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_grenna",
-   "text": "When a Stone Shard dies, grant your strongest ally +2|+2. Round Start: Stone sits closer: your allies get +1|+1. When an ally attacks, the crack fills with gold: it gets +2|+2 and heal your Nexus 6.",
+   "text": "When a Stone Shard dies, grant your strongest ally +2|+2. Round Start: Stone sits closer: your allies get +1|+1. When an ally attacks, the crack fills with gold: it gets +3|+3 and heal your Nexus 8.",
    "abilities": [
     {
      "trigger": "ally_dies",
@@ -816,14 +816,14 @@
       {
        "op": "buff",
        "target": "event_unit",
-       "power": 2,
-       "health": 2,
+       "power": 3,
+       "health": 3,
        "duration": "permanent"
       },
       {
        "op": "heal",
        "target": "own_nexus",
-       "amount": 6
+       "amount": 8
       }
      ]
     }
@@ -981,7 +981,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_kethra",
-   "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Titan Calf, or grant your Titan Calf on the board +2|+2.",
+   "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Titan Calf, or grant your Titan Calf on the board +2|+2. Your Nexus takes 2 less damage from each hit.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1000,6 +1000,17 @@
        "card": "beyond:titan_calf",
        "improve_power": 2,
        "improve_health": 2
+      }
+     ]
+    },
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "keyword_rule",
+       "keyword": "nexus",
+       "rule": "tough",
+       "amount": 2
       }
      ]
     }
@@ -1112,7 +1123,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_kethra",
-   "text": "Kethra carries Herd Horn (+2|+3, Tough). Your Titan allies have Titanborn.",
+   "text": "Kethra carries Herd Horn (+2|+3, Tough). Your Titan allies have Titanborn. When you play a card, she tells the mountain thank you: your strongest ally gets +2|+2 and heal your Nexus 5.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -1123,6 +1134,23 @@
        "keyword": "beyond:titanborn",
        "duration": "permanent",
        "with_subtype": "titan"
+      }
+     ]
+    },
+    {
+     "trigger": "card_played",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      },
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 5
       }
      ]
     }

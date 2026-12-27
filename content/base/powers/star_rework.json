@@ -1608,7 +1608,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_gorm",
-      "text": "Game Start: Gain 1 mana gem. When an ally dies, heal your Nexus 2. Round Start: A herder brings the next course: summon a Morsel Herder. When you summon an ally, there is always room for more: it gets +2|+2 and heal your Nexus 6.",
+      "text": "Game Start: Gain 1 mana gem. When an ally dies, heal your Nexus 2. Round Start: A herder brings the next course: summon a Morsel Herder. When you summon an ally, there is always room for more: it gets +3|+3 and heal your Nexus 8.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1644,14 +1644,14 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 2,
+              "power": 3,
+              "health": 3,
               "duration": "permanent"
             },
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 6
+              "amount": 8
             }
           ]
         }
@@ -2014,7 +2014,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_specimen_v",
-      "text": "Specimen V carries Vat Heart (+2|+2, Lifesteal). Your Construct allies have Regeneration. Your Nexus takes 2 less damage from each hit.",
+      "text": "Specimen V carries Vat Heart (+2|+2, Lifesteal). Your Construct allies have Regeneration. Your Nexus takes 3 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -2035,7 +2035,7 @@
               "op": "keyword_rule",
               "keyword": "nexus",
               "rule": "tough",
-              "amount": 2
+              "amount": 3
             }
           ]
         }
@@ -3521,7 +3521,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_idris",
-      "text": "When your opponent draws a card, they discard their top card too. Every 4th card they draw comes back torn: deal 2 to all enemies.",
+      "text": "When your opponent draws a card, they discard their top card too. Every 4th card they draw comes back torn: deal 2 to all enemies. When you play a card, another page is blank: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "enemy_draws",
@@ -3566,6 +3566,23 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }
@@ -4067,7 +4084,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_caius",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Gain 2 spell mana.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Gain 2 spell mana. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -4083,6 +4100,17 @@
           "effects": [
             {
               "op": "gain_spell_mana",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
               "amount": 2
             }
           ]
@@ -4179,7 +4207,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_caius",
-      "text": "Caius carries Prism Lens (+2|+2, SpellShield). When you cast a spell, deal 2 to the enemy Nexus.",
+      "text": "Caius carries Prism Lens (+2|+2, SpellShield). When you cast a spell, deal 2 to the enemy Nexus. When you cast a spell, the colours split again: your strongest ally gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -4188,6 +4216,23 @@
               "op": "damage",
               "target": "enemy_nexus",
               "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }

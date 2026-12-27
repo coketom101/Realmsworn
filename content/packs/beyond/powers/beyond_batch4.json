@@ -137,7 +137,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_morwen",
-      "text": "Embrace raises champions too: when an enemy champion dies, it rises on your side as an Ephemeral thrall. Every 4th thrall, hold court. Your Nexus takes 2 less damage from each hit.",
+      "text": "Embrace raises champions too: when an enemy champion dies, it rises on your side as an Ephemeral thrall. Every 4th thrall, hold court. Your Nexus takes 3 less damage from each hit.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -212,7 +212,7 @@
               "op": "keyword_rule",
               "keyword": "nexus",
               "rule": "tough",
-              "amount": 2
+              "amount": 3
             }
           ]
         }
@@ -278,7 +278,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_morwen",
-      "text": "When an Ephemeral ally dies, deal 2 to the enemy Nexus and heal yours 1. When you summon an ally, the Countess pours a glass: it gets +1|+1 and heal your Nexus 4.",
+      "text": "When an Ephemeral ally dies, deal 2 to the enemy Nexus and heal yours 1. When you summon an ally, the Countess pours a glass: it gets +3|+3 and heal your Nexus 8.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -307,14 +307,14 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 3,
+              "health": 3,
               "duration": "permanent"
             },
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 4
+              "amount": 8
             }
           ]
         }

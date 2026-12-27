@@ -275,3 +275,17 @@ def champion(who, **stars):
         if int(s[1]) in mine:  # raise_c.py adds to what raise_a.py or raise_b.py gave
             done.insert(0, mine[int(s[1])])
         mine[int(s[1])] = P(" ".join(p.text for p in done), *[a for p in done for a in p.abilities])
+
+
+# {(champion id, 2 or 3): {star: P}}: the same for the spare star sets, read by tools/star_sets.py
+SPARE = {}
+
+
+def spare(who, number, **stars):
+    pack, name = who.split(":")
+    mine = SPARE.setdefault(("%s:champ_%s" % (pack, name), number), {})
+    for s, clauses in stars.items():
+        done = [c(pack) for c in (clauses if isinstance(clauses, list) else [clauses])]
+        if int(s[1]) in mine:
+            done.insert(0, mine[int(s[1])])
+        mine[int(s[1])] = P(" ".join(p.text for p in done), *[a for p in done for a in p.abilities])

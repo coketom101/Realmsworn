@@ -38,10 +38,12 @@ import star_rewrite as sr  # noqa: E402
 import star_text  # noqa: E402
 import synergy_buckets  # noqa: E402
 import uncap_pass  # noqa: E402
+from star_dynamic.core import flat  # noqa: E402
 
 DESIGNS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "star_set_designs")
 SETS = (2, 3)
 MAX_TEXT = 230
+MAX_RAISED = 250            # with a clause of tools/star_dynamic/raise_sets_*.py behind it
 FOCUS = ("swarm", "empower", "giants", "spells", "equipment", "healing", "bulwark", "assault", "evasion", "removal", "lockdown", "death", "engine", "discard",
          "landmarks", "thievery")
 HEAD = re.compile(r"^Game Start: (Add \d+ [^.]*? toward my level-up)\b")
@@ -394,6 +396,13 @@ def build_const(book, cid, s, stars, card):
             "focus": focus, "text": s.text, "deck": change, "nodes": nodes}
 
 
+def raised_clauses():
+    """{(champion id, set): {star: P}}: the clauses that brought the weak sets above 7 (tools/star_dynamic/raise_sets_*.py)."""
+    from star_dynamic import raise_sets_1, raise_sets_2, raise_sets_3  # noqa: F401  (they fill SPARE)
+    from star_dynamic.raise_core import SPARE
+    return SPARE
+
+
 def settle(entry, kind):
     """The game's own passes over a new entry: no once-a-round caps except on draws and loops (tools/uncap_pass.py),
     lasting buffs that reach Everywhere, plain wording."""
@@ -412,6 +421,10 @@ def build(book):
         if cid not in book.champs:
             problems.append("unknown champion " + cid)
     level_counters = set(re.findall(r'"([a-z_]+)"', open(os.path.join(sr.ROOT, "src", "content", "vocabulary.gd"), encoding="utf-8").read().split("const LEVEL_COUNTERS", 1)[1].split("]", 1)[0]))
+    more = raised_clauses()
+    for who, number in more:
+        if number not in designs.get(who, {}):
+            problems.append("clauses for %s set %s, which has no design" % (who, number))
     for cid, sets in designs.items():
         if cid not in book.champs:
             continue
@@ -464,6 +477,11 @@ def build(book):
                     problems.append("%s %s, %s: %d characters" % (where, cid, name, len(shown)))
                 if n == 5:
                     shown = sr.item_phrase(book.signature[cid], book.champs, book.names) + " " + shown
+                clause = more.get((cid, number), {}).get(n)
+                if clause:
+                    shown, abilities = shown + " " + clause.text, abilities + copy.deepcopy(flat(*clause.abilities))
+                    if len(shown) > MAX_RAISED:
+                        problems.append("%s, %s: %d characters with its extra clause" % (cid, name, len(shown)))
                 stars[n] = (name, pid)
                 powers[pid] = settle({"id": pid, "name": name, "rarity": "legendary", "kind": "star_power", "champion": cid,
                                                           "text": shown, "abilities": abilities, "star_set": number}, "powers")

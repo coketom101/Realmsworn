@@ -248,3 +248,111 @@ spare("expansion1:almer", 3,
       s4=at("Someone brings an armful of leaves", body("harvest_reveller")),
       s3=dusk("Warm hands, warm embers", mend(4), team(1, 1)),
       s2=refill("The trees drop some more", "harvest_reveller"))
+spare("expansion1:fen", 2,
+      s5=at("The badger has friends his own size", body("thicket_guard")),
+      s2=at("He was never small", team(1, 1)))
+spare("expansion1:cyrene", 2,
+      s3=at("The bailiff clears the room", body("bailiff")),
+      s2=dusk("The court will rise", mend(5), team(1, 1)),
+      s4=at("Overruled", hit(3)))
+spare("expansion1:dain", 2,
+      s3=at("A cousin nobody has met", body("sworn_challenger")),
+      s4=dusk("The feud pauses for supper", mend(4), team(1, 1)))
+spare("expansion1:hadda", 2,
+      s1=at("The whole batch is ready", team(1, 1)),
+      s6=dusk("One brick stayed too long in the fire", body("kiln_golem")))
+spare("expansion1:halja", 2,
+      s3=at("A warden for every lock", body("rune_warden")),
+      s4=dusk("She checks all five doors", mend(4), team(1, 1)),
+      s1=at("The draught gets in", hit(3)))
+spare("expansion1:isveig", 2,
+      s3=at("The herald holds the door", body("winter_herald")),
+      s4=dusk("The palace grows a wing", mend(4), team(1, 1)))
+spare("expansion1:merrit", 2,
+      s3=at("There are more rules now", team(1, 1), hit(3)))
+spare("expansion1:morel", 2,
+      s3=at("A guard for the pot", body("toadstool_guard")),
+      s4=dusk("Leave it to simmer", mend(5), team(1, 1)))
+spare("expansion1:hettle", 2,
+      s2=at("Everything grows better in it", team(1, 1), pick_off(3)))
+spare("expansion1:hilde", 2,
+      s2=at("Fire again", team(1, 1), sweep(1)))
+spare("expansion1:livia", 2,
+      s3=at("A sword with a receipt", body("vault_guard")),
+      s4=dusk("Wages, paid on time", mend(5), team(1, 1)))
+spare("expansion1:mabyn", 2,
+      s3=at("A henchman with lines of his own", body("gloaming_scribe")),
+      s4=dusk("The villain takes a bow", mend(4), team(1, 1)))
+spare("expansion1:maelis", 2,
+      s5=at("More lights along the shore", team(1, 1)),
+      s2=dusk("A spy rows home", body("greywater_spy")))
+spare("expansion1:ondine", 2,
+      s4=at("It has reached the stairs", team(1, 1), sweep(1)),
+      s3=dusk("It has grown arms", body("spare_parts_golem")))
+spare("expansion1:raskol", 2,
+      s2=at("Now it is moving", team(1, 1), hit(3)))
+spare("expansion1:ottoline", 2,
+      s1=at("Exactly on time", team(1, 1), hit(3)))
+spare("expansion1:selka", 2,
+      s3=at("A comet with a wet nose", body("comet_hound")),
+      s4=dusk("Wishes granted overnight", mend(5), team(1, 1)))
+spare("expansion1:severine", 2,
+      s3=at("Payment in advance", team(1, 1), hit(3)),
+      s2=dusk("A witch settles her account", body("market_witch")))
+spare("expansion1:tessaly", 2,
+      s3=at("Every end is tied to something", team(1, 1)))
+spare("expansion1:ulla", 2,
+      s2=dusk("A cave bear smells the milk", body("cave_bear")),
+      s5=at("They are bigger already", team(1, 1)))
+spare("expansion1:vessa", 2,
+      s2=at("The guests bring their children", team(1, 1), pick_off(2)))
+spare("expansion1:wynn", 2,
+      s1=at("The odds improve", team(1, 1)),
+      s6=dusk("Someone else sits down to play", body("high_roller")))
+spare("hellbreak:teo", 2,
+      s3=at("Someone pulls him out of the wreck", body("scrap_brawler")),
+      s4=dusk("Ice pack, plaster, bed", mend(5), team(1, 1)))
+spare("voidwar:xyra", 2,
+      s3=at("The meadow gets up", body("spore_hive")),
+      s4=dusk("Softer and softer", mend(3), team(1, 1)))
+spare("expansion1:ebba", 3,
+      s1=at("The candlemaker has the gate", body("militia_captain")),
+      s5=at("The wall has names on it", team(1, 1)))
+spare("expansion1:garn", 3,
+      s3=at("He remembers how it was done", team(1, 1), hit(3)),
+      s5=dusk("The apprentice wants to see it", body("steam_smith")))
+spare("expansion1:hadda", 3,
+      s1=at("The cracks make them stronger", team(1, 1)),
+      s2=dusk("One more off the shelf", body("brick_golem")))
+spare("expansion1:juniper", 3,
+      s1=at("Roof done, dragon next", team(1, 1), pick_off(3)))
+spare("expansion1:kesh", 3,
+      s2=at("Louder", team(1, 1), pick_off(3)))
+spare("expansion1:hilde", 3,
+      s1=at("The kitchen window opens and fires", team(1, 1), hit(3)))
+spare("expansion1:mabyn", 3,
+      s4=at("The knight in this one is real", body("patient_reader")),
+      s5=dusk("Just one more page", team(1, 1), hit(3)),
+      s6=on("ally_attacks", "and they were very brave", it(2, 1)))
+spare("expansion1:maelis", 3,
+      s5=at("Three admirals and one hat", team(1, 1)),
+      s1=dusk("The cook was not the cook either", body("hooded_smuggler")))
+spare("expansion1:ondine", 3,
+      s3=at("The bucket had a leak", team(1, 1), hit(3)),
+      s2=dusk("Something crawls out of the drain", body("spare_parts_golem")))
+spare("expansion1:raskol", 3,
+      s3=at("A herder comes down with the snow", body("valley_herder")),
+      s2=dusk("The wind drops when he says so", mend(4), team(1, 1)),
+      s4=at("Hail", sweep(1)))
+spare("expansion1:sabeth", 3,
+      s3=at("The line is drawn again", team(1, 1), hit(3)))
+spare("expansion1:ottavia", 3,
+      s3=at("Boots for one more", body("standard_bearer")),
+      s4=dusk("Hot soup, row by row", mend(4), team(1, 1)),
+      s1=at("Page nine, archers", hit(3)))
+spare("expansion1:severine", 3,
+      s2=at("A promise is a promise", team(1, 1), hit(3)))
+spare("expansion1:wynn", 3,
+      s1=at("Beginner's luck, again", team(1, 1), pick_off(3)))
+spare("forgotten:jalena", 3,
+      s2=at("Only the best for them as well", team(1, 1), hit(3)))

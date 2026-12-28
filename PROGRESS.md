@@ -6589,3 +6589,9 @@ can't read. The installed version does the unpacking, so this helps from the nex
 - Eleven sets lost one road in 24, always to the Long Night, which Frostbites every unit each Round Start: their units get Titanic now. Four that were run over in the first rounds get a guard and a Stun.
 - The rating runs count Eirlys' healthier throne, as the road does, and can play other champions per star set (`only_sets` in tools/champion_ratings_plan.json).
 - Balanced answers with stronger enemy units on Nightmares only (48% for the own set, 44% for the spare sets), never with more boss health. That does not bring its goals back: bots now win about 90% of Nightmare 8 (goal 55 to 75) and 86% of the Crown (goal 50 to 60).
+
+## The ten weakest champions reworked (2026-12-28, thread "Explain the ten weakest champions")
+- Thomas: "Ok rework these champions", about Hulda, Bridget, Thorvaxis, Ul-Shen, Cyrene, Ysmeine, Orla, Draxon, Pascal and Dreadmaw: strong with all six stars, but the worst with none to three. Each has a new rule on its own card from the first form on (tools/champion_rework_list.py) and nine a stronger first star (tools/star_dynamic/rework_ten.py); costs, stats, counters and level-up goals stay.
+- Bots, one star: 43 of 160 roads won before, 132 after; an ordinary champion wins about half. Three stars: 119 and 154. Report docs/balance/rework_ten_2026-12-28.md.
+- tools/champion_buffs.py lets two lists rework the same field: the later list patches what the earlier one leaves, and the earlier patch counts as done once the later one is in.
+- Bridget's puzzle was made afresh (her old one needed a gun that now goes to an ally by itself). Tests tests/suites/rework_ten.gd.

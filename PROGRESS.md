@@ -6595,3 +6595,7 @@ can't read. The installed version does the unpacking, so this helps from the nex
 - Bots, one star: 43 of 160 roads won before, 132 after; an ordinary champion wins about half. Three stars: 119 and 154. Report docs/balance/rework_ten_2026-12-28.md.
 - tools/champion_buffs.py lets two lists rework the same field: the later list patches what the earlier one leaves, and the earlier patch counts as done once the later one is in.
 - Bridget's puzzle was made afresh (her old one needed a gun that now goes to an ally by itself). Tests tests/suites/rework_ten.gd.
+
+## Release 3.4 (prepared 2026-12-28)
+- main.VERSION and project.godot config/version 3.4, notes in docs/releases/3.4.md, the tour's three pages in assets/whats_new/3.4 (the tour of 3.1 left the Guide, which keeps three). Holds everything merged since 3.3: the fast unpacking of Windows updates (PR 566), every champion above 7 and then every star set above 8 (567, 570), the notice about missing PC pictures and half the files in the zip (568), decks that never run out (569) and the ten reworked champions (571).
+- No picture, sound or music file changed since 3.3, so phones keep the card art and music they have.

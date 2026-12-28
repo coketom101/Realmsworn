@@ -31,7 +31,7 @@ renderer's times, and each one says so. The table at the end separates the two.
   1.40 GB). About 0.3 GB of that is graphics memory (on a separate graphics card it lives on the card) and about
   0.3 GB is the software Vulkan driver itself, which a real driver mostly does not need. Windows 10 uses about
   2 GB of its own, hence 4 GB minimum.
-- **Disk.** The 3.3 Windows zip is about 1,030 MB (pictures, music and sounds are inside it since PR 285) and takes
+- **Disk.** The 3.4 Windows zip is about 1,020 MB (pictures, music and sounds are inside it since PR 285) and takes
   about 1.03 GB unpacked (estimate: its pictures and music are already compressed). The in-game updater downloads the
   new zip into the game folder and unpacks it beside the old copy before swapping, so an update briefly needs about
   2.1 GB more. Saves and caches (`%APPDATA%\Realmsworn`) start at about 40 MB and grow with the pictures you look at,
@@ -68,7 +68,7 @@ renderer's times, and each one says so. The table at the end separates the two.
   Light engine peaked at 0.90 GB over the walk with battles. About 0.3 GB of the Mobile figures is the software
   Vulkan driver, and the runs used the full-size PC pictures, so expect roughly 0.9-1.1 GB on a real phone
   (estimate). Android closes big apps in the background on 2 GB phones, hence 3 GB minimum.
-- **Storage.** APK 91 MB + card art download 382 MB + music download 41 MB (3.3 sizes, the painted champion faces are new; the art was 91 MB until 3.0,
+- **Storage.** APK 91 MB + card art download 382 MB + music download 41 MB (3.4 sizes, the same as 3.3, which brought the painted champion faces; the art was 91 MB until 3.0,
   with blurry champions) = about 515 MB, plus saves and the picture cache (up to 200 MB). An update downloads a new APK
   (about 91 MB) and, when they changed, new packs before the old ones are removed, so keep about 1 GB free; 1.2 GB or
   more leaves room for the cache to grow.

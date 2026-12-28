@@ -96,7 +96,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_emberlyn",
-      "text": "When you summon a dog, give it 2 Devoted and grant it Tough. When a dog dies, the others howl: they get +2|+2.",
+      "text": "When you summon a dog, give it 2 Devoted and grant it Tough. When a dog dies, the others howl: they get +2|+2. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -137,6 +137,17 @@
             {
               "type": "event_card_subtype",
               "subtype": "dog"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -298,7 +309,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_emberlyn",
-      "text": "Round Start: Your dogs gain Devoted equal to the round, up to 4, and get Overwhelm. With 3 dogs or more, she walks tall: your champions get +2|+3.",
+      "text": "Round Start: Your dogs gain Devoted equal to the round, up to 4, and get Overwhelm. With 3 dogs or more, she walks tall: your champions get +2|+3. When you play a card, the tea is still hot: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -346,6 +357,23 @@
               },
               "op": ">=",
               "right": 3
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }
@@ -433,7 +461,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_tamlin",
-      "text": "When you summon another ally, grant it +2|+0 and heal your champions 2.",
+      "text": "When you summon another ally, grant it +2|+0 and heal your champions 2. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -454,6 +482,17 @@
           "conditions": [
             {
               "type": "event_is_other"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -558,7 +597,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_tamlin",
-      "text": "When the enemy plays a card, grant your allies +2|+0 this round and heal them 2.",
+      "text": "When the enemy plays a card, grant your allies +2|+0 this round and heal them 2. When you play a card, he brought spare plasters: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "enemy_plays",
@@ -574,6 +613,23 @@
               "op": "heal",
               "target": "all_allies",
               "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }
@@ -648,7 +704,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_tad",
-      "text": "When you summon a Gizmo, paint a random Design on it. Every 4th Gizmo, ask your brother what colour.",
+      "text": "When you summon a Gizmo, paint a random Design on it. Every 4th Gizmo, ask your brother what colour. Your Nexus takes 3 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -807,6 +863,17 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 3
+            }
+          ]
         }
       ]
     },
@@ -912,7 +979,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_tad",
-      "text": "Your Gizmos have Overwhelm Everywhere. Round End: Grant your Gizmos Everywhere +2|+2.",
+      "text": "Your Gizmos have Overwhelm Everywhere. Round End: Grant your Gizmos Everywhere +2|+2. When you summon an ally, the glue is almost dry: it gets +3|+3 and heal your Nexus 8.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -938,6 +1005,23 @@
               "duration": "permanent",
               "with_subtype": "gizmo",
               "everywhere": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 3,
+              "health": 3,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 8
             }
           ]
         }
@@ -1050,7 +1134,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_jalena",
-      "text": "When an Insisted enemy dies, draw 1 and grant your champions +2|+2. Round Start: Chin up, shoulders back: your allies get +1|+2.",
+      "text": "When an Insisted enemy dies, draw 1 and grant your champions +2|+2. Round Start: Chin up, shoulders back: your allies get +1|+2. When you play a card, she says it again, slower: your strongest ally gets +1|+1 and heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -1086,6 +1170,23 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
+            }
+          ]
         }
       ]
     },
@@ -1095,7 +1196,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_jalena",
-      "text": "Round Start: Give every enemy 1 Insisted. Every 3rd round, the kitchen table meeting. Round End: Drinks at hers: summon a Concierge and heal your Nexus 5.",
+      "text": "Round Start: Give every enemy 1 Insisted. Every 3rd round, the kitchen table meeting. Round End: Drinks at hers: summon a Concierge and heal your Nexus 5. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1192,6 +1293,17 @@
               "op": "heal",
               "target": "own_nexus",
               "amount": 5
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }

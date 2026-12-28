@@ -169,7 +169,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_aethurion",
-      "text": "When you create a Formation, reduce its cost by 1. When you cast one, your champions get +1|+0.",
+      "text": "When you create a Formation, reduce its cost by 1. When you cast one, your champions get +1|+0. When an ally attacks, the sixth blade circles back: it gets +3|+3 and heal your Nexus 8.",
       "abilities": [
         {
           "trigger": "card_created",
@@ -202,6 +202,23 @@
             {
               "type": "event_card_subtype",
               "subtype": "formation"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 3,
+              "health": 3,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 8
             }
           ]
         }
@@ -264,7 +281,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_aethurion",
-      "text": "Round End: Deal 1 to every enemy for each 2 Sunblades your champions have. With 8 Formations cast, the crown burns your foes' banners: enemies get -1|-0 for good.",
+      "text": "Round End: Deal 1 to every enemy for each 2 Sunblades your champions have. With 8 Formations cast, the crown burns your foes' banners: enemies get -1|-0 for good. Your Nexus takes 3 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -310,6 +327,17 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 3
+            }
+          ]
         }
       ]
     },
@@ -319,7 +347,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_vaelkor",
-      "text": "Game Start: Add 2 Riftstrikes toward my level-up and open a Rift. When a Rift's countdown ends, whoever waits behind it grows: your weakest ally gets +2|+1.",
+      "text": "Game Start: Add 2 Riftstrikes toward my level-up and open a Rift. When a Rift's countdown ends, whoever waits behind it grows: your weakest ally gets +2|+1. When an ally attacks, the light bends round it: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -344,6 +372,23 @@
               "power": 2,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -393,7 +438,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_vaelkor",
-      "text": "When a Rift's countdown ends, deal 3 to the strongest enemy. Round Start: The far side bleeds through: your allies get +1|+1 and deal 2 to the weakest enemy.",
+      "text": "When a Rift's countdown ends, deal 3 to the strongest enemy. Round Start: The far side bleeds through: your allies get +1|+1 and deal 2 to the weakest enemy. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",
@@ -432,6 +477,17 @@
             {
               "op": "damage",
               "target": "weakest_enemy",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
               "amount": 2
             }
           ]
@@ -815,7 +871,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_seralyth",
-      "text": "Round Start: Grow a Prism if you have fewer than 3. With 3 grown, they hum: heal your Nexus 3. Round Start: Facets catch the sun: your allies get +1|+1.",
+      "text": "Round Start: Grow a Prism if you have fewer than 3. With 3 grown, they hum: heal your Nexus 3. Round Start: Facets catch the sun: your allies get +1|+1. When you play a card, the crystals hum in tune: heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -867,6 +923,16 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }
@@ -938,7 +1004,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_seralyth",
-      "text": "Game Start: Your spells deal double damage this battle. When you cast your 3rd spell in a round, draw 1. Round Start: Caught in the glass: Stun the strongest enemy.",
+      "text": "Game Start: Your spells deal double damage this battle. When you cast your 3rd spell in a round, draw 1. Round Start: Caught in the glass: Stun the strongest enemy. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -986,6 +1052,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -1152,7 +1229,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_malzareth",
-      "text": "When an ally's Barrier breaks, it deals its Power to the strongest enemy. The shards stay in it: that ally gets +2|+0.",
+      "text": "When an ally's Barrier breaks, it deals its Power to the strongest enemy. The shards stay in it: that ally gets +2|+0. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_barrier_breaks",
@@ -1186,6 +1263,17 @@
               "power": 2,
               "health": 0,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -1242,7 +1330,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_malzareth",
-      "text": "When your champion's Barrier breaks, deal 4 to every enemy.",
+      "text": "When your champion's Barrier breaks, deal 4 to every enemy. When you play a card, another seal holds: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "ally_barrier_breaks",
@@ -1256,6 +1344,23 @@
           "conditions": [
             {
               "type": "event_unit_is_champion"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }
@@ -1352,7 +1457,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_chronvel",
-      "text": "Round End: Record your strongest ally. Every 3rd Replay, edit the past.",
+      "text": "Round End: Record your strongest ally. Every 3rd Replay, edit the past. Your Nexus takes 3 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -1410,6 +1515,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 3
             }
           ]
         }
@@ -1530,7 +1646,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_chronvel",
-      "text": "Round End: Record your allies. Each knows how this ends: they get +1|+1.",
+      "text": "Round End: Record your allies. Each knows how this ends: they get +1|+1. When you play a card, the bronze rings turn: your strongest ally gets +3|+3 and heal your Nexus 7.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -1552,6 +1668,23 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 3,
+              "health": 3,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 7
             }
           ]
         }

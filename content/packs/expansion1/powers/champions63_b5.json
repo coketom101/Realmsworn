@@ -301,7 +301,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_selka",
-      "text": "Game Start: Gain 1 mana gem. The Celestials in your hand cost 1 less. Round Start: Gain 1 spell mana.",
+      "text": "Game Start: Gain 1 mana gem. The Celestials in your hand cost 1 less. Round Start: Gain 1 spell mana. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -323,6 +323,17 @@
             {
               "op": "gain_spell_mana",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -443,7 +454,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_selka",
-      "text": "Selka carries Starwright's Shawl (+2|+3, Elusive). When you play a Celestial, grant all allies +2|+0.",
+      "text": "Selka carries Starwright's Shawl (+2|+3, Elusive). When you play a Celestial, grant all allies +2|+0. When you play a card, a star holds still for her: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -460,6 +471,23 @@
             {
               "type": "event_card_subtype",
               "subtype": "celestial"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }
@@ -515,7 +543,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_teodric",
-      "text": "Game Start: Add 3 Rebukes toward my level-up. Create 2 Mirror Novices in hand. When you cast a spell, grant your allies +2|+0.",
+      "text": "Game Start: Add 3 Rebukes toward my level-up. Create 2 Mirror Novices in hand. When you cast a spell, grant your allies +2|+0. When you cast a spell, the mirror hands it back: your strongest ally gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -541,6 +569,23 @@
               "power": 2,
               "health": 0,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -590,7 +635,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_teodric",
-      "text": "When the enemy casts a spell, heal your allies 2. Round End: The gate is polished every evening: summon a Mirror Initiate and heal your Nexus 5.",
+      "text": "When the enemy casts a spell, heal your allies 2. Round End: The gate is polished every evening: summon a Mirror Initiate and heal your Nexus 5. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "enemy_plays",
@@ -619,6 +664,17 @@
               "op": "heal",
               "target": "own_nexus",
               "amount": 5
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }

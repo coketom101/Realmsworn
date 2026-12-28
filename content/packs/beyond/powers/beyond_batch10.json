@@ -759,7 +759,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tokiko",
-      "text": "When an ally with Rewind dies, deal 2 to all enemies. Round End: You have all the time in the world: heal your Nexus 6 and summon a Clock-Tower Keeper.",
+      "text": "When an ally with Rewind dies, deal 2 to all enemies. Round End: You have all the time in the world: heal your Nexus 6 and summon a Clock-Tower Keeper. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -788,6 +788,17 @@
             {
               "op": "summon",
               "card": "beyond:clock_tower_keeper"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -889,7 +900,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tokiko",
-      "text": "When an ally with Rewind dies, deal 3 to the enemy Nexus and grant your allies +2|+2. Round Start: Hold that second: Stun the strongest enemy.",
+      "text": "When an ally with Rewind dies, deal 3 to the enemy Nexus and grant your allies +2|+2. Round Start: Hold that second: Stun the strongest enemy. When you play a card, she did this on Tuesday: your strongest ally gets +1|+1 and heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -930,6 +941,23 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
             }
           ]
         }

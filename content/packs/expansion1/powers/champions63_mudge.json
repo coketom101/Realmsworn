@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_mudge",
-      "text": "Game Start: Shuffle 2 Dollops into your deck. When one goes in: Grant your weakest ally +2|+2.",
+      "text": "Game Start: Shuffle 2 Dollops into your deck. When one goes in: Grant your weakest ally +2|+2. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -40,6 +40,17 @@
             {
               "type": "event_card_is",
               "card": "expansion1:dollop"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -227,7 +238,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_mudge",
-      "text": "Mudge carries A Boot, Slightly Digested (+2|+4, Regeneration). When a Dollop goes into your deck: Grant your champions +3|+2.",
+      "text": "Mudge carries A Boot, Slightly Digested (+2|+4, Regeneration). When a Dollop goes into your deck: Grant your champions +3|+2. When you summon an ally, another handful of mud: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "card_shuffled_in",
@@ -244,6 +255,23 @@
             {
               "type": "event_card_is",
               "card": "expansion1:dollop"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }

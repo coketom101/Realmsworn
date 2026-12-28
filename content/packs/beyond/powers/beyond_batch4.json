@@ -137,7 +137,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_morwen",
-      "text": "Embrace raises champions too: when an enemy champion dies, it rises on your side as an Ephemeral thrall. Every 4th thrall, hold court.",
+      "text": "Embrace raises champions too: when an enemy champion dies, it rises on your side as an Ephemeral thrall. Every 4th thrall, hold court. Your Nexus takes 3 less damage from each hit.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -204,6 +204,17 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 3
+            }
+          ]
         }
       ]
     },
@@ -267,7 +278,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_morwen",
-      "text": "When an Ephemeral ally dies, deal 2 to the enemy Nexus and heal yours 1.",
+      "text": "When an Ephemeral ally dies, deal 2 to the enemy Nexus and heal yours 1. When you summon an ally, the Countess pours a glass: it gets +3|+3 and heal your Nexus 8.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -287,6 +298,23 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "ephemeral"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 3,
+              "health": 3,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 8
             }
           ]
         }
@@ -353,7 +381,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ottilie",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Planchette, or your Planchette in hand costs 2 less. Round Start: A client stays for good: summon a Spirit Medium.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Planchette, or your Planchette in hand costs 2 less. Round Start: A client stays for good: summon a Spirit Medium. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -382,6 +410,17 @@
               "card": "beyond:spirit_medium"
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -391,7 +430,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ottilie",
-      "text": "When an Ephemeral ally dies, deal 2 to the strongest enemy. Round Start: The candles burn higher: your allies get +1|+1 and heal your Nexus 1.",
+      "text": "When an Ephemeral ally dies, deal 2 to the strongest enemy. Round Start: The candles burn higher: your allies get +1|+1 and heal your Nexus 1. When you summon an ally, the table rises an inch: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -431,6 +470,23 @@
               "op": "heal",
               "target": "own_nexus",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -768,7 +824,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_pike",
-      "text": "When an enemy dies, add 1 more Spare Part and grant your Construct allies +2|+0. Round Start: It lives, and it is cross: your allies get +1|+2 and deal 3 to the strongest enemy.",
+      "text": "When an enemy dies, add 1 more Spare Part and grant your Construct allies +2|+0. Round Start: It lives, and it is cross: your allies get +1|+2 and deal 3 to the strongest enemy. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -804,6 +860,17 @@
               "amount": 3
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -813,7 +880,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_pike",
-      "text": "Every ally death adds 1 more Spare Part. Every 3rd Horror stitched, it talks: your Constructs get +2|+2. When a Construct attacks, sparks jump: deal 2 to the strongest enemy.",
+      "text": "Every ally death adds 1 more Spare Part. Every 3rd Horror stitched, it talks: your Constructs get +2|+2. When a Construct attacks, sparks jump: deal 2 to the strongest enemy. When you summon an ally, the last stitch is the neatest: heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -870,6 +937,16 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }

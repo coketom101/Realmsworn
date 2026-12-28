@@ -101,7 +101,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_isveig",
-      "text": "When you Frostbite an enemy, give it 1 Rime. One that is already Frostbitten takes 2.",
+      "text": "When you Frostbite an enemy, give it 1 Rime. One that is already Frostbitten takes 2. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "enemy_frostbitten",
@@ -131,6 +131,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -192,7 +203,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_isveig",
-      "text": "Isveig carries Black Ice Crown (+2|+3, SpellShield). Your Rimeborn allies have Tough.",
+      "text": "Isveig carries Black Ice Crown (+2|+3, SpellShield). Your Rimeborn allies have Tough. When you play a card, the cold settles in: your strongest ally gets +1|+1 and heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -208,6 +219,23 @@
             {
               "type": "event_card_subtype",
               "subtype": "rimeborn"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
             }
           ]
         }
@@ -310,7 +338,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_brynja",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Hero Song, or your Hero Song in hand costs 2 less. Round Start: A harp from the longhouse: summon a Drum Skald.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Hero Song, or your Hero Song in hand costs 2 less. Round Start: A harp from the longhouse: summon a Drum Skald. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -337,6 +365,17 @@
             {
               "op": "summon",
               "card": "expansion1:drum_skald"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -504,7 +543,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_brynja",
-      "text": "For the rest of the battle, your When you cast a spell effects go off 1 more time. Every 8th spell is a chorus: grant all allies +3|+3.",
+      "text": "For the rest of the battle, your When you cast a spell effects go off 1 more time. Every 8th spell is a chorus: grant all allies +3|+3. When you cast a spell, the saga adds a verse: your strongest ally gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -546,6 +585,23 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -819,7 +875,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_tharald",
-      "text": "Round End: Grant all allies +2|+0 if 3 or more Runes are carved. Round Start: An old line, cut deep: your allies get +1|+1 and deal 2 to the strongest enemy.",
+      "text": "Round End: Grant all allies +2|+0 if 3 or more Runes are carved. Round Start: An old line, cut deep: your allies get +1|+1 and deal 2 to the strongest enemy. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -856,6 +912,17 @@
             {
               "op": "damage",
               "target": "strongest_enemy",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
               "amount": 2
             }
           ]
@@ -935,7 +1002,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_tharald",
-      "text": "When you cast a Rune, grant all allies +2|+2. When an ally attacks, the mark burns: it gets +2|+0 and deal 2 to the weakest enemy.",
+      "text": "When you cast a Rune, grant all allies +2|+2. When an ally attacks, the mark burns: it gets +2|+0 and deal 2 to the weakest enemy. When you cast a spell, the rune keeps its promise: your strongest ally gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -990,6 +1057,23 @@
               "op": "damage",
               "target": "weakest_enemy",
               "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -1096,7 +1180,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ulla",
-      "text": "When an ally with Slumber blocks, grant it +4|+0 this round. Every 5th Slumber, the den wakes: your allies get +2|+0 and Overwhelm.",
+      "text": "When an ally with Slumber blocks, grant it +4|+0 this round. Every 5th Slumber, the den wakes: your allies get +2|+0 and Overwhelm. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_blocks",
@@ -1142,6 +1226,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -1255,7 +1350,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ulla",
-      "text": "Round End: Grant each Frostbitten or Stunned ally +3|+3 and Regeneration. Round Start: Deep winter: Stun the strongest enemy and heal your Nexus 4.",
+      "text": "Round End: Grant each Frostbitten or Stunned ally +3|+3 and Regeneration. Round Start: Deep winter: Stun the strongest enemy and heal your Nexus 4. When you summon an ally, the barrow stirs: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -1294,6 +1389,23 @@
             {
               "op": "stun",
               "target": "strongest_enemy"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
             },
             {
               "op": "heal",
@@ -1474,7 +1586,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sigrun",
-      "text": "Round Start: If the top card of your deck is a unit, grant your allies +2|+0. When a Rimeborn attacks, you saw where it would stand: deal 2 to the weakest enemy.",
+      "text": "Round Start: If the top card of your deck is a unit, grant your allies +2|+0. When a Rimeborn attacks, you saw where it would stand: deal 2 to the weakest enemy. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1515,6 +1627,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -1572,7 +1695,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sigrun",
-      "text": "Round Start: If the top card of your deck is a spell, draw it and it costs 0 this round. If it is a unit, your allies get +1|+2 instead.",
+      "text": "Round Start: If the top card of your deck is a spell, draw it and it costs 0 this round. If it is a unit, your allies get +1|+2 instead. When you play a card, the ice said so: your strongest ally gets +1|+1 and heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1609,6 +1732,23 @@
             {
               "type": "top_card_type",
               "card_type": "unit"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
             }
           ]
         }

@@ -43,7 +43,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_maren",
-      "text": "Round Start: Heal your weakest ally fully, grant it +0|+3 and add 1 Mended.",
+      "text": "Round Start: Heal your weakest ally fully, grant it +0|+3 and add 1 Mended. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -76,6 +76,17 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -85,7 +96,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_maren",
-      "text": "When you heal, deal 2 to the enemy Nexus and grant your strongest ally +2|+0.",
+      "text": "When you heal, deal 2 to the enemy Nexus and grant your strongest ally +2|+0. When you play a card, the bandage is changed: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "you_heal",
@@ -101,6 +112,23 @@
               "power": 2,
               "health": 0,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }
@@ -302,7 +330,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_oswin",
-      "text": "Game Start: Toss 6. Round Start: If your deck has 15 or fewer cards, grant your strongest ally +3|+3.",
+      "text": "Game Start: Toss 6. Round Start: If your deck has 15 or fewer cards, grant your strongest ally +3|+3. When you play a card, the drowned bell tolls: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -332,6 +360,23 @@
               },
               "op": "<=",
               "right": 15
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }

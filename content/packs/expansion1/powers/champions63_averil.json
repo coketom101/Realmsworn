@@ -71,7 +71,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_averil",
-      "text": "When your Nexus takes damage: Charge your Ultimate 10%. At half health the steel turns white: charge 15% more.",
+      "text": "When your Nexus takes damage: Charge your Ultimate 10%. At half health the steel turns white: charge 15% more. Your Nexus takes 3 less damage from each hit.",
       "abilities": [
         {
           "trigger": "nexus_damaged",
@@ -107,6 +107,17 @@
               }
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 3
+            }
+          ]
         }
       ]
     },
@@ -116,7 +127,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_averil",
-      "text": "When you use your Ultimate: Rally. The metal keeps its heat: grant all allies +2|+1.",
+      "text": "When you use your Ultimate: Rally. The metal keeps its heat: grant all allies +2|+1. When an ally attacks, the steel spends a year: it gets +3|+3 and heal your Nexus 8.",
       "abilities": [
         {
           "trigger": "ultimate_used",
@@ -135,6 +146,23 @@
               "power": 2,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 3,
+              "health": 3,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 8
             }
           ]
         }

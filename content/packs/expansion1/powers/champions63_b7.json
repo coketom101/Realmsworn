@@ -343,7 +343,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_mordecai",
-      "text": "Round End: If you have 5 or more Ink, draw 1. When an ally attacks, a line is crossed out: deal 2 to the strongest enemy.",
+      "text": "Round End: If you have 5 or more Ink, draw 1. When an ally attacks, a line is crossed out: deal 2 to the strongest enemy. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -380,6 +380,17 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -389,7 +400,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_mordecai",
-      "text": "When you cast a spell, add 1 more Ink. A spell that costs 3 or more also grants your strongest ally +2|+0.",
+      "text": "When you cast a spell, add 1 more Ink. A spell that costs 3 or more also grants your strongest ally +2|+0. When you play a card, a line is crossed out: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -433,6 +444,23 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }
@@ -779,7 +807,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wrack",
-      "text": "When an Ephemeral ally dies, draw 1 (once a round). Every 4th wreck, the best plank floats: your strongest ally gets +3|+3.",
+      "text": "When an Ephemeral ally dies, draw 1 (once a round). Every 4th wreck, the best plank floats: your strongest ally gets +3|+3. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -831,6 +859,17 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -879,7 +918,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wrack",
-      "text": "Wrack carries Drowned Bell Clapper (+3|+2, Tough). Round End: Grant your Ephemeral allies Everywhere +2|+0.",
+      "text": "Wrack carries Drowned Bell Clapper (+3|+2, Tough). Round End: Grant your Ephemeral allies Everywhere +2|+0. When you summon an ally, the sea gives one back: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -892,6 +931,23 @@
               "duration": "permanent",
               "with_keyword": "ephemeral",
               "everywhere": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }

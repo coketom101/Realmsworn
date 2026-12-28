@@ -41,7 +41,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_ommu",
-   "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Pebble Sprite, or grant your Pebble Sprite on the board +2|+2.",
+   "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Pebble Sprite, or grant your Pebble Sprite on the board +2|+2. Your Nexus takes 2 less damage from each hit.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -60,6 +60,17 @@
        "card": "beyond:pebble_sprite",
        "improve_power": 2,
        "improve_health": 2
+      }
+     ]
+    },
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "keyword_rule",
+       "keyword": "nexus",
+       "rule": "tough",
+       "amount": 2
       }
      ]
     }
@@ -201,7 +212,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_ommu",
-   "text": "Round Start: If 6 or more allies have woken, grant all allies +3|+3 and Overwhelm.",
+   "text": "Round Start: If 6 or more allies have woken, grant all allies +3|+3 and Overwhelm. When an ally attacks, moss falls from its shoulders: it gets +1|+1 and heal your Nexus 4.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -225,6 +236,23 @@
        "type": "counter_at_least",
        "counter": "wakes",
        "value": 6
+      }
+     ]
+    },
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 4
       }
      ]
     }
@@ -412,7 +440,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_hrafa",
-   "text": "When an ally with Footfall attacks, Stun the weakest enemy. Every 5th Footfall, call the bolt.",
+   "text": "When an ally with Footfall attacks, Stun the weakest enemy. Every 5th Footfall, call the bolt. When an ally attacks, the thunder arrives late: it gets +2|+2 and heal your Nexus 6.",
    "abilities": [
     {
      "trigger": "ally_attacks",
@@ -487,6 +515,23 @@
        "right": 1
       }
      ]
+    },
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      },
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 6
+      }
+     ]
     }
    ]
   },
@@ -548,7 +593,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_hrafa",
-   "text": "Round Start: If your Footfalls have struck 8 or more times, deal 3 to all enemies and Stun the strongest enemy.",
+   "text": "Round Start: If your Footfalls have struck 8 or more times, deal 3 to all enemies and Stun the strongest enemy. Your Nexus takes 2 less damage from each hit.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -576,6 +621,17 @@
        },
        "op": ">=",
        "right": 1
+      }
+     ]
+    },
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "keyword_rule",
+       "keyword": "nexus",
+       "rule": "tough",
+       "amount": 2
       }
      ]
     }
@@ -663,7 +719,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_grenna",
-   "text": "When a Stone Shard dies, deal 2 to the strongest enemy. Round End: The slope settles: summon a Cracked Colossus and heal your Nexus 4.",
+   "text": "When a Stone Shard dies, deal 2 to the strongest enemy. Round End: The slope settles: summon a Cracked Colossus and heal your Nexus 4. Your Nexus takes 3 less damage from each hit.",
    "abilities": [
     {
      "trigger": "ally_dies",
@@ -702,6 +758,17 @@
        "amount": 4
       }
      ]
+    },
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "keyword_rule",
+       "keyword": "nexus",
+       "rule": "tough",
+       "amount": 3
+      }
+     ]
     }
    ]
   },
@@ -711,7 +778,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_grenna",
-   "text": "When a Stone Shard dies, grant your strongest ally +2|+2. Round Start: Stone sits closer: your allies get +1|+1.",
+   "text": "When a Stone Shard dies, grant your strongest ally +2|+2. Round Start: Stone sits closer: your allies get +1|+1. When an ally attacks, the crack fills with gold: it gets +3|+3 and heal your Nexus 8.",
    "abilities": [
     {
      "trigger": "ally_dies",
@@ -740,6 +807,23 @@
        "power": 1,
        "health": 1,
        "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 3,
+       "health": 3,
+       "duration": "permanent"
+      },
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 8
       }
      ]
     }
@@ -863,7 +947,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_kethra",
-   "text": "Game Start: Add 3 Titans toward my level-up. Round Start: Grant your Titans Everywhere +2|+2.",
+   "text": "Game Start: Add 3 Titans toward my level-up. Round Start: Grant your Titans Everywhere +2|+2. Round Start: Something large sits down in the way: summon a Sleeping Hill and Stun the strongest enemy.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -888,6 +972,19 @@
        "everywhere": true
       }
      ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:sleeping_hill"
+      },
+      {
+       "op": "stun",
+       "target": "strongest_enemy"
+      }
+     ]
     }
    ]
   },
@@ -897,7 +994,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_kethra",
-   "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Titan Calf, or grant your Titan Calf on the board +2|+2.",
+   "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Titan Calf, or grant your Titan Calf on the board +2|+2. Your Nexus takes 4 less damage from each hit.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -916,6 +1013,17 @@
        "card": "beyond:titan_calf",
        "improve_power": 2,
        "improve_health": 2
+      }
+     ]
+    },
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "keyword_rule",
+       "keyword": "nexus",
+       "rule": "tough",
+       "amount": 4
       }
      ]
     }
@@ -1028,7 +1136,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_kethra",
-   "text": "Kethra carries Herd Horn (+2|+3, Tough). Your Titan allies have Titanborn.",
+   "text": "Kethra carries Herd Horn (+2|+3, Tough). Your Titan allies have Titanborn. When you play a card, she tells the mountain thank you: your strongest ally gets +4|+4 and heal your Nexus 9.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -1039,6 +1147,23 @@
        "keyword": "beyond:titanborn",
        "duration": "permanent",
        "with_subtype": "titan"
+      }
+     ]
+    },
+    {
+     "trigger": "card_played",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 4,
+       "health": 4,
+       "duration": "permanent"
+      },
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 9
       }
      ]
     }
@@ -1182,7 +1307,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_uvvu",
-   "text": "Round End: If you have Engulfed 3 or more enemies, heal your Nexus 4.",
+   "text": "Round End: If you have Engulfed 3 or more enemies, heal your Nexus 4. Your Nexus takes 2 less damage from each hit.",
    "abilities": [
     {
      "trigger": "round_end",
@@ -1200,6 +1325,17 @@
        "value": 3
       }
      ]
+    },
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "keyword_rule",
+       "keyword": "nexus",
+       "rule": "tough",
+       "amount": 2
+      }
+     ]
     }
    ]
   },
@@ -1209,7 +1345,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_uvvu",
-   "text": "When an ally with Engulf is summoned, heal your Nexus 3 and grant it +2|+2.",
+   "text": "When an ally with Engulf is summoned, heal your Nexus 3 and grant it +2|+2. When you play a card, the dark swallows the noise: your strongest ally gets +1|+1 and heal your Nexus 3.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -1231,6 +1367,23 @@
       {
        "type": "event_unit_has_keyword",
        "keyword": "beyond:engulf"
+      }
+     ]
+    },
+    {
+     "trigger": "card_played",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "strongest_ally",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 3
       }
      ]
     }
@@ -1448,7 +1601,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_ragna",
-   "text": "When an ally with Hurl attacks, deal 2 to the strongest enemy too. When a Giant attacks, gravel rains: deal 1 to all enemies.",
+   "text": "When an ally with Hurl attacks, deal 2 to the strongest enemy too. When a Giant attacks, gravel rains: deal 1 to all enemies. When an ally attacks, the mountain gets shorter: it gets +1|+1 and heal your Nexus 4.",
    "abilities": [
     {
      "trigger": "ally_attacks",
@@ -1497,6 +1650,23 @@
        "right": 1
       }
      ]
+    },
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 4
+      }
+     ]
     }
    ]
   },
@@ -1506,7 +1676,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_ragna",
-   "text": "Ragna carries Horned Helm (+2|+3, Challenger). Your Giant allies have Hurl. Round Start: Wide shoulders: your Giants get +1|+2 Everywhere.",
+   "text": "Ragna carries Horned Helm (+2|+3, Challenger). Your Giant allies have Hurl. Round Start: Wide shoulders: your Giants get +1|+2 Everywhere. Your Nexus takes 2 less damage from each hit.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -1531,6 +1701,17 @@
        "duration": "permanent",
        "with_subtype": "giant",
        "everywhere": true
+      }
+     ]
+    },
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "keyword_rule",
+       "keyword": "nexus",
+       "rule": "tough",
+       "amount": 2
       }
      ]
     }
@@ -1688,7 +1869,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_brunhar",
-   "text": "Round Start: Your allies with Trample get Quick Attack this round. Every 3rd Trample, pick the path.",
+   "text": "Round Start: Your allies with Trample get Quick Attack this round. Every 3rd Trample, pick the path. Your Nexus takes 2 less damage from each hit.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -1743,6 +1924,17 @@
        },
        "op": ">=",
        "right": 1
+      }
+     ]
+    },
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "keyword_rule",
+       "keyword": "nexus",
+       "rule": "tough",
+       "amount": 2
       }
      ]
     }
@@ -1834,7 +2026,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_brunhar",
-   "text": "Round Start: If you've Trampled 8 or more times, grant all allies Trample, Overwhelm and +3|+0.",
+   "text": "Round Start: If you've Trampled 8 or more times, grant all allies Trample, Overwhelm and +3|+0. When an ally attacks, the road gets wider: it gets +2|+2 and heal your Nexus 6.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -1864,6 +2056,23 @@
        "type": "counter_at_least",
        "counter": "tramples",
        "value": 8
+      }
+     ]
+    },
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      },
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 6
       }
      ]
     }
@@ -1979,7 +2188,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_gaurok",
-   "text": "When you summon an ally with Roar, grant your allies +0|+2 this round too. Round Start: Lava in the veins: your allies get +1|+1.",
+   "text": "When you summon an ally with Roar, grant your allies +0|+2 this round too. Round Start: Lava in the veins: your allies get +1|+1. Your Nexus takes 2 less damage from each hit.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -2008,6 +2217,17 @@
        "power": 1,
        "health": 1,
        "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "keyword_rule",
+       "keyword": "nexus",
+       "rule": "tough",
+       "amount": 2
       }
      ]
     }
@@ -2065,7 +2285,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_gaurok",
-   "text": "Round Start: If you've Roared 10 or more times, grant all allies +3|+3.",
+   "text": "Round Start: If you've Roared 10 or more times, grant all allies +3|+3. When an ally attacks, the peak clears its throat: it gets +1|+1 and heal your Nexus 4.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -2083,6 +2303,23 @@
        "type": "counter_at_least",
        "counter": "roars",
        "value": 10
+      }
+     ]
+    },
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 1,
+       "health": 1,
+       "duration": "permanent"
+      },
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 4
       }
      ]
     }
@@ -2167,7 +2404,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_tiko",
-   "text": "Round End: Grant your weakest ally Growth Spurt. Every 5th spurt is a big one: your strongest ally gets +4|+4.",
+   "text": "Round End: Grant your weakest ally Growth Spurt. Every 5th spurt is a big one: your strongest ally gets +4|+4. Your Nexus takes 2 less damage from each hit.",
    "abilities": [
     {
      "trigger": "round_end",
@@ -2200,6 +2437,17 @@
        },
        "op": ">=",
        "right": 1
+      }
+     ]
+    },
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "keyword_rule",
+       "keyword": "nexus",
+       "rule": "tough",
+       "amount": 2
       }
      ]
     }
@@ -2310,7 +2558,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_tiko",
-   "text": "Round Start: If your allies have had 8 or more Growth Spurts, double my Power and Health.",
+   "text": "Round Start: If your allies have had 8 or more Growth Spurts, double my Power and Health. When an ally attacks, the old oak gets a wave: it gets +2|+2 and heal your Nexus 6.",
    "abilities": [
     {
      "trigger": "round_start",
@@ -2334,6 +2582,23 @@
        "type": "counter_at_least",
        "counter": "spurts",
        "value": 8
+      }
+     ]
+    },
+    {
+     "trigger": "ally_attacks",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      },
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 6
       }
      ]
     }
@@ -2524,7 +2789,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_vellka",
-   "text": "When you summon a Titan, grant it Tough and count a Part. It arrives polished: +1|+1. Round Start: Mortar sets: your allies get +1|+1.",
+   "text": "When you summon a Titan, grant it Tough and count a Part. It arrives polished: +1|+1. Round Start: Mortar sets: your allies get +1|+1. Your Nexus takes 2 less damage from each hit.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -2575,6 +2840,17 @@
        "power": 1,
        "health": 1,
        "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "keyword_rule",
+       "keyword": "nexus",
+       "rule": "tough",
+       "amount": 2
       }
      ]
     }
@@ -2628,7 +2904,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_vellka",
-   "text": "Round End: If you've counted 12 or more Parts, summon a Stone Colossus, then grant every Titan Everywhere +4|+4 and Tough.",
+   "text": "Round End: If you've counted 12 or more Parts, summon a Stone Colossus, then grant every Titan Everywhere +4|+4 and Tough. When you summon an ally, the mortar sets: it gets +2|+2 and heal your Nexus 6.",
    "abilities": [
     {
      "trigger": "round_end",
@@ -2660,6 +2936,23 @@
        "type": "counter_at_least",
        "counter": "parts",
        "value": 12
+      }
+     ]
+    },
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "buff",
+       "target": "event_unit",
+       "power": 2,
+       "health": 2,
+       "duration": "permanent"
+      },
+      {
+       "op": "heal",
+       "target": "own_nexus",
+       "amount": 6
       }
      ]
     }

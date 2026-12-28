@@ -171,7 +171,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_odile",
-      "text": "When a Hallowed ally dies, the bell also grants all allies +2|+0. Every 4th toll wakes the crypt: revive your 2 last dead allies.",
+      "text": "When a Hallowed ally dies, the bell also grants all allies +2|+0. Every 4th toll wakes the crypt: revive your 2 last dead allies. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -208,6 +208,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -293,7 +304,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_odile",
-      "text": "When a Hallowed ally dies, grant your weakest ally Hallowed and +3|+3. At 8 tolls, your Hallowed allies are Deathless.",
+      "text": "When a Hallowed ally dies, grant your weakest ally Hallowed and +3|+3. At 8 tolls, your Hallowed allies are Deathless. When an ally attacks, the great bell answers: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -335,6 +346,23 @@
               "type": "counter_at_least",
               "counter": "tolls",
               "value": 8
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }
@@ -527,7 +555,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_benedikt",
-      "text": "When you equip an ally, grant it Reliquary and grant your allies +2|+0. Round Start: With 3 heirlooms passed on, all allies get +1|+1 and Tough.",
+      "text": "When you equip an ally, grant it Reliquary and grant your allies +2|+0. Round Start: With 3 heirlooms passed on, all allies get +1|+1 and Tough. When an ally attacks, good steel sings: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -569,6 +597,23 @@
               "type": "counter_at_least",
               "counter": "equipment_passed",
               "value": 3
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -638,7 +683,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_benedikt",
-      "text": "Round Start: Grant your equipped allies +2|+2 and Barrier this round. When an equipped ally attacks, the saints strike first: deal 2 to the strongest enemy.",
+      "text": "Round Start: Grant your equipped allies +2|+2 and Barrier this round. When an equipped ally attacks, the saints strike first: deal 2 to the strongest enemy. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -685,6 +730,17 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -694,7 +750,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_ysmeine",
-      "text": "Game Start: Add 1 Crescendo toward my level-up. When you summon an ally with Hymn, grant it +3|+2.",
+      "text": "Game Start: Add 1 Crescendo toward my level-up. When you summon an ally with Hymn, grant it +3|+2. When you play a card, the choir rises a tone: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -721,6 +777,23 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "astra_elight:hymn"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }
@@ -770,7 +843,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_ysmeine",
-      "text": "Round End: Grant your Pilgrim allies +2|+2. When you summon an ally with Hymn, they sing along: Everywhere +2|+2.",
+      "text": "Round End: Grant your Pilgrim allies +2|+2. When you summon an ally with Hymn, they sing along: Everywhere +2|+2. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -803,6 +876,17 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "astra_elight:hymn"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -1072,7 +1156,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_lumen",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Kindle, or your Kindle in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Kindle, or your Kindle in hand costs 2 less. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1090,6 +1174,17 @@
               "op": "create",
               "card": "astra_elight:kindle",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -1258,7 +1353,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_elight:champ_lumen",
-      "text": "When a Beacon is lit, grant all allies +2|+2 and play an Unlit Beacon. Round Start: No shadow long enough: Stun the strongest enemy and your allies get +1|+1.",
+      "text": "When a Beacon is lit, grant all allies +2|+2 and play an Unlit Beacon. Round Start: No shadow long enough: Stun the strongest enemy and your allies get +1|+1. When an ally attacks, one more beacon catches: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",
@@ -1289,6 +1384,23 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }

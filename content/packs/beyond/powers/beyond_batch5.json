@@ -127,7 +127,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_teremun",
-      "text": "When the enemy plays a card, Tithe. Every 5th card they play fills the treasury: draw 1 and gain 1 adventure gold.",
+      "text": "When the enemy plays a card, Tithe. Every 5th card they play fills the treasury: draw 1 and gain 1 adventure gold. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "enemy_plays",
@@ -170,6 +170,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -231,7 +242,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_teremun",
-      "text": "When an ally strikes the enemy Nexus, shatter an enemy mana gem and deal 2 more.",
+      "text": "When an ally strikes the enemy Nexus, shatter an enemy mana gem and deal 2 more. When you play a card, the treasury takes its share: your strongest ally gets +1|+1 and heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "ally_strikes_nexus",
@@ -244,6 +255,23 @@
               "op": "damage",
               "target": "enemy_nexus",
               "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
             }
           ]
         }
@@ -302,7 +330,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nefrekka",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Linen Wrappings, or your Linen Wrappings in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Linen Wrappings, or your Linen Wrappings in hand costs 2 less. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -320,6 +348,17 @@
               "op": "create",
               "card": "beyond:linen_wrappings",
               "improve_cost": -2
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -389,7 +428,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_nefrekka",
-      "text": "When an ally refuses to die, heal it fully and grant your allies +2|+0. When a Mummy attacks, the dead queen points: deal 2 to the weakest enemy.",
+      "text": "When an ally refuses to die, heal it fully and grant your allies +2|+0. When a Mummy attacks, the dead queen points: deal 2 to the weakest enemy. When you summon an ally, the linen is wound tighter: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_refuses_death",
@@ -429,6 +468,23 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -537,7 +593,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_takharu",
-      "text": "Game Start: Add 3 reborn Scarabs toward my level-up. When a Sacred Scarab dies, grant your strongest ally +2|+2.",
+      "text": "Game Start: Add 3 reborn Scarabs toward my level-up. When a Sacred Scarab dies, grant your strongest ally +2|+2. When you summon an ally, the scarabs know the way home: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -564,6 +620,23 @@
             {
               "type": "event_card_is",
               "card": "beyond:sacred_scarab"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -613,7 +686,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_takharu",
-      "text": "When you summon a Sacred Scarab, grant it Tough and +2|+0. Round Start: Round and round it goes: your allies get +1|+1 and deal 2 to the strongest enemy.",
+      "text": "When you summon a Sacred Scarab, grant it Tough and +2|+0. Round Start: Round and round it goes: your allies get +1|+1 and deal 2 to the strongest enemy. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -652,6 +725,17 @@
             {
               "op": "damage",
               "target": "strongest_enemy",
+              "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
               "amount": 2
             }
           ]

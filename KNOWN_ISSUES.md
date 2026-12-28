@@ -789,3 +789,7 @@ check the code before relying on one.
 - The first win of an adventure, the win mark, the personal goal of the road and quests that name a champion count for the champion you picked first; the partner gets half the XP and mastery.
 - The synergy rating says how well two decks fit, not how often they win: bots won about as many runs with a champion's best matches as with its worst (83% and 81% of 52 runs each on the hardest Nightmare). A player who builds towards the shared plan may get more out of a good match; that is not measured.
 - 40 cards make a deck less steady than 20: a card of one champion you count on comes up half as often. That is the price of the mode, softened by the champion in the opening hand.
+
+## Every star set above 8 (2026-12-28)
+- With all six stars lit the Nightmares are easier than their goals on both settings: bots win every one on Power Fantasy and about 90% (Nightmare 8) and 86% (Crown of Ash) on Balanced. Stronger enemy units hardly change it, because the champions heal faster than they are hurt, and more boss health is ruled out (Thomas). If it should be harder again: healing worth less on Balanced, or enemies that weaken it.
+- On Balanced a bot that does nothing but pass wins 13 to 30% of the Ashen Road with a full star set.

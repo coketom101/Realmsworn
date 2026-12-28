@@ -6582,3 +6582,10 @@ can't read. The installed version does the unpacking, so this helps from the nex
 - On screen: "DECK REFILLED: 10 CARDS" with cards flying into your pile (after the round banner, and nobody waits for it), a line in the deck view and in the deck's tooltip, a page for What's new.
 - The AI knows it: your deck counts as endless (AIPlayer.cards_left), so the enemy no longer stalls against a thin deck and your bots no longer fear drawing.
 - Tests tests/suites/deck_top_up.gd. Numbers in docs/balance/deck_top_up_2026-12-27.md.
+
+## Every star set above 8 (2026-12-28, thread "Strengthen the weakest champions")
+- Thomas: "Thay should at least be over 8 every one of them". All 297 champions, each with its three star sets, on the scale kept since 25 December; nothing was taken from anybody. Report docs/balance/above_eight_2026-12-28.md, with every set before and after.
+- The second and third sets first got what the own sets got on 27 December (units that join each round, healing; raise_sets_1.py to raise_sets_4.py), then every set at 8 or lower a clause that heals in the fight and a Nexus that takes less from each hit (tools/star_dynamic/raise_eight).
+- Eleven sets lost one road in 24, always to the Long Night, which Frostbites every unit each Round Start: their units get Titanic now. Four that were run over in the first rounds get a guard and a Stun.
+- The rating runs count Eirlys' healthier throne, as the road does, and can play other champions per star set (`only_sets` in tools/champion_ratings_plan.json).
+- Balanced answers with stronger enemy units on Nightmares only (48% for the own set, 44% for the spare sets), never with more boss health. That does not bring its goals back: bots now win about 90% of Nightmare 8 (goal 55 to 75) and 86% of the Crown (goal 50 to 60).

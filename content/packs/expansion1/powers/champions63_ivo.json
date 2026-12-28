@@ -84,7 +84,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ivo",
-      "text": "When you play a Surged card: Grant your strongest ally +3|+2. Round End: The boiler ticks as it cools: summon a Pressure Trooper and heal your Nexus 5.",
+      "text": "When you play a Surged card: Grant your strongest ally +3|+2. Round End: The boiler ticks as it cools: summon a Pressure Trooper and heal your Nexus 5. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -116,6 +116,17 @@
               "amount": 5
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -125,7 +136,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ivo",
-      "text": "Round Start: If you have 5 or more mana gems, spill over 4. Round Start: Pressure holds: your allies get +1|+1 and heal your Nexus 1.",
+      "text": "Round Start: If you have 5 or more mana gems, spill over 4. Round Start: Pressure holds: your allies get +1|+1 and heal your Nexus 1. When you play a card, the valve lets go: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -160,6 +171,23 @@
               "op": "heal",
               "target": "own_nexus",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }

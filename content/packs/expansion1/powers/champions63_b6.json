@@ -96,7 +96,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_grenna",
-      "text": "Round End: Grant your Treant allies Everywhere +3|+3. With 10 mana gems, grant all allies +2|+2 too.",
+      "text": "Round End: Grant your Treant allies Everywhere +3|+3. With 10 mana gems, grant all allies +2|+2 too. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -133,6 +133,17 @@
               "right": 10
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -142,7 +153,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_grenna",
-      "text": "Round Start: If you have 8 mana gems, gain a Ring.",
+      "text": "Round Start: If you have 8 mana gems, gain a Ring. When you summon an ally, a root finds water: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -160,6 +171,23 @@
               },
               "op": ">=",
               "right": 8
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }
@@ -370,7 +398,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_fen",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Honeycomb, or your Honeycomb in hand costs 2 less. Round Start: Somebody follows the honey: summon a Berry Picker.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Honeycomb, or your Honeycomb in hand costs 2 less. Round Start: Somebody follows the honey: summon a Berry Picker. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -397,6 +425,17 @@
             {
               "op": "summon",
               "card": "expansion1:berry_picker"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -487,7 +526,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_fen",
-      "text": "When an ally with Companion attacks, Feed Bramble. When it kills an enemy, it brings you something: refill 1 mana. Round Start: Supper on a stump: your allies get +1|+1.",
+      "text": "When an ally with Companion attacks, Feed Bramble. When it kills an enemy, it brings you something: refill 1 mana. Round Start: Supper on a stump: your allies get +1|+1. When an ally attacks, Bramble is right behind it: heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -543,6 +582,16 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }
@@ -757,7 +806,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_morel",
-      "text": "When a Spore dies, grant your weakest ally +2|+2. Round Start: Everything is a little rotten: all enemies get -1|-0 and your allies get +1|+1.",
+      "text": "When a Spore dies, grant your weakest ally +2|+2. Round Start: Everything is a little rotten: all enemies get -1|-0 and your allies get +1|+1. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -793,6 +842,17 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -910,7 +970,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_morel",
-      "text": "Round Start: Grant all allies Sporeburst. When you summon an ally, grant it Sporeburst. Every 6th ally to die, the wood takes one of theirs: kill the weakest enemy.",
+      "text": "Round Start: Grant all allies Sporeburst. When you summon an ally, grant it Sporeburst. Every 6th ally to die, the wood takes one of theirs: kill the weakest enemy. When you summon an ally, the rot turns sweet: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -971,6 +1031,23 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }

@@ -1,0 +1,253 @@
+astra_elight:aldwin 6 a1 5 the wall walks with it
+astra_elight:benedikt 4 a1 6 good steel sings
+astra_elight:celestine 6 s1 3 her thumb leaves a mark of oil
+astra_elight:lumen 6 a2 2 one more beacon catches
+astra_elight:mirabel 1 p1 2 she gives a little away
+astra_elight:odile 6 a2 4 the great bell answers
+astra_elight:ysmeine 1 p2 3 the choir rises a tone
+astra_rev:ilyth 6 s2 2 something small opens its eyes
+astra_rev:kethra 6 p1 2 the scale settles your way
+astra_rev:morvath 3 p1 6 time looks away for a moment
+astra_rev:orvanne 6 a2 2 the fallen lean on its arm
+astra_rev:rev_eternus 6 p2 3 the end is put off
+astra_rev:thessilune 6 a1 3 the ground lets go
+astra_rev:unburdened 6 p2 6 one more thing is set down
+astra_rev:vaeth 5 p2 3 she has seen this part
+astra_torment:brask 4 a1 3 the evening comes closer
+astra_torment:casimir 6 s1 3 the understudy takes a bow
+astra_torment:dreadmaw 6 a2 2 a dream turns over
+astra_torment:grizelda 5 p1 2 the bog gives something back
+astra_torment:hollowmaw 6 s1 3 the altar licks its lips
+astra_torment:seratha 4 s2 3 the swarm finds a warm wall
+astra_torment:sorrowyn 6 p1 3 a vial is unstoppered
+astra_torment:vexis 6 p2 5 a key turns in the dark
+astra_torment:ysgarde 4 a1 2 a line is ruled through a name
+base:aldous 6 p1 3 a year changes hands
+base:anselm 4 s1 2 signed out and signed in
+base:corvin 3 s2 2 the soil shifts
+base:garrow 1 a3 - the roll is called
+base:gorm 2 s3 3x3 there is always room for more
+base:grask 6 a1 2 the pain feels good
+base:hesper 6 p2 2 the lamp drinks the lightning
+base:hessa 4 a1 2 the edge comes out brighter
+base:hollis 5 p2 2 another stone finds its place
+base:ilse 4 p2 3 the morning note rings on
+base:kael 6 a1 3 the crowd leans in
+base:kettu 5 p1 2 the old shell creaks
+base:liesl 4 s1 3 a new thread is pulled through
+base:lio 5 c1 3 the echo is kinder than the word
+base:mordaunt 5 a2 3 the flock follows its bell
+base:oren 6 a1 3 the mask smiles
+base:orla 4 a2 6 the forge breathes in
+base:oswin 1 p2 2 the drowned bell tolls
+base:rhoswen 4 a1 2 the watch is not over
+base:rosalind 6 p2 3 the key changes
+base:sefa 6 s0 2 a second lantern is lit
+base:skarn 6 p2 3 somebody threw this away
+base:sorvane 5 a2 3 the legion closes the gap
+base:specimen_v 6 a4 5x4 the wound teaches it something
+base:tibbet 3 s2 2 the piper finds a new tune
+base:tova 5 a2 6 the captain is already ahead
+base:varek 6 a2 3 pride goes first
+base:velzhar 6 p1 3 the rift sighs
+base:vesna 4 p1 3 the ash is warm
+base:ysolde 6 s1 3 frost seals the cracks
+beyond:abaket 6 a2 3 the temple cats look up
+beyond:ada 4 a0 2 the reward goes up
+beyond:aisling 4 p0 3 the last note hangs in the fog
+beyond:ashenti 6 a1 3 the sand closes behind it
+beyond:aunee 4 a1 2 a little light leaks out
+beyond:ayame 6 p1 4 a name is underlined
+beyond:barnaby 4 s2 3 a cage door swings
+beyond:brakka 6 a1 5 the chrome warms up
+beyond:brunhar 6 a2 3 the road gets wider
+beyond:calliope 6 p1 3 the organ takes a breath
+beyond:daigo 1 a4 3x4 the drum skips no beat
+beyond:durga 4 a1 3 no scale is wasted
+beyond:gaurok 6 a1 4 the peak clears its throat
+beyond:glimmerscale 1 p1 6 another coin rolls home
+beyond:grady 3 p1 6 the fuse is trimmed
+beyond:grenna 4 a3 3x3 the crack fills with gold
+beyond:grimwald 4 a1 2 stone wings creak
+beyond:gutterlamp 6 p2 3 he swallows the flame
+beyond:halden 5 s2 2 the patch goes live
+beyond:hanae 6 p1 4 the kettle is still warm
+beyond:haru 4 a2 3 somebody shouts his name
+beyond:hayato 2 a2 3 the rain hides the step
+beyond:hettie 6 c1 3 shake well before use
+beyond:hinako 4 p0 - the old steps remember her
+beyond:hisoka 5 p2 3 the wind is on your side
+beyond:hosea 4 a1 3 another mile of track
+beyond:hoshi 6 p0 2 a seal-card flutters shut
+beyond:hrafa 4 a2 6 the thunder arrives late
+beyond:ines 6 s2 2 stitched and sent back out
+beyond:ixa 6 s1 3 the spire hums
+beyond:juno 6 p1 3 the firewall holds
+beyond:kaiden 5 a0 2 the light on his chest steadies
+beyond:kaz 1 a4 4x3 the engine never stopped
+beyond:kenzo 6 p2 3 the pine puts out a bud
+beyond:kessa 2 s1 2 the vat drains
+beyond:kestrel 6 a1 4 the drake knows the way
+beyond:kuroha 6 a1 3 no footprints are left
+beyond:kyo 4 p1 6 he heard that coming
+beyond:lumen 6 p3 5x3 the arena sings it back
+beyond:mae 6 a2 4 the smoke is still rising
+beyond:mereku 5 s1 4 a jar is sealed
+beyond:mirthmaker 2 s0 3 the key goes round again
+beyond:morwen 6 s3 4x3 the Countess pours a glass
+beyond:moxie 6 s0 3 a knot is tied in the string
+beyond:nebkhet 6 s3 4x3 one more block is laid
+beyond:nefrekka 4 s1 2 the linen is wound tighter
+beyond:nell 6 s2 4 the crows bring buttons
+beyond:nyx 4 s1 3 one more of her logs in
+beyond:ommu 6 a1 2 moss falls from its shoulders
+beyond:ottilie 3 s1 2 the table rises an inch
+beyond:otto 6 a2 3 the crowd gasps
+beyond:oxx 3 p1 6 something is always left over
+beyond:ozzie 6 s1 3 it was a toaster yesterday
+beyond:pike 4 s0 3 the last stitch is the neatest
+beyond:pip_and_cinder 4 a2 3 Cinder copies the big ones
+beyond:ragna 4 a1 5 the mountain gets shorter
+beyond:rangva 6 a1 3 her mother sang this one
+beyond:reiko 6 p2 3 the motion is carried
+beyond:rin 6 a1 3 the piece turns over
+beyond:seskra 6 s2 3 the seeds take root
+beyond:sev 6 p2 3 the backup is clean
+beyond:silas 6 a2 3 the hammer clicks
+beyond:sumi 6 c1 5 the ink runs up the page
+beyond:takharu 1 s1 3 the scarabs know the way home
+beyond:tavi 4 a4 3x4 the air is thin and hers
+beyond:teremun 6 p1 4 the treasury takes its share
+beyond:thale 3 p1 6 that is a clue
+beyond:thorvaxis 6 p2 3 the sleeper smiles
+beyond:tiko 6 a2 3 the old oak gets a wave
+beyond:tokiko 6 p1 3 she did this on Tuesday
+beyond:tomoe 6 a1 3 the white crane bows
+beyond:tsubaki 6 p2 3 a paper lantern drifts past
+beyond:ulshen 6 p2 3 it writes that down
+beyond:uvvu 4 p1 3 the dark swallows the noise
+beyond:vashka 5 s2 4 the shell is still hot
+beyond:vellka 6 s2 4 the mortar sets
+beyond:velorrun 4 p2 3 space folds the other way
+beyond:vesper 6 a1 3 the wheel keeps turning
+beyond:vrell 6 s1 4 the hive hums a little lower
+beyond:vyrrith 3 p0 2 the old skin comes away
+beyond:warden 4 a2 3 the gate stays shut
+beyond:wren 6 a1 3 the herd moves as one
+beyond:ysra 4 a2 3 the fire knows her voice
+expansion1:agathe 1 s1 2 a lantern swings on the path
+expansion1:aldric 5 a1 4 the banner does not dip
+expansion1:annis 6 p2 3 the bowl shows a better day
+expansion1:aurenne 6 a2 4 the crown is a step nearer
+expansion1:aurick 4 a2 3 the whole crew joins in
+expansion1:averil 4 a3 3x3 the steel spends a year
+expansion1:brannoc 4 a1 6 the old scar glows
+expansion1:brea 6 p2 4 the snare is reset
+expansion1:brynja 6 c1 2 the saga adds a verse
+expansion1:caldera 4 p2 6 the mountain listens
+expansion1:celandine 4 p1 3 a chime finds the wind
+expansion1:cosimo 5 p2 2 the scales are nudged
+expansion1:cyrene 6 p2 2 so ordered
+expansion1:dace 6 p1 3 the next card slides out
+expansion1:dagny 5 a1 3 the horn is heard twice
+expansion1:dain 6 a1 3 the ninth generation remembers
+expansion1:dominy 3 p0 2 a stone leans on the next
+expansion1:dorrit 5 s1 3 the pane is still glowing
+expansion1:ebba 3 s3 5x3 another baker picks up a bow
+expansion1:eirlys 4 p3 3x3 the other throne thaws
+expansion1:fen 4 a0 2 Bramble is right behind it
+expansion1:garn 6 a1 3 the blade drinks and cools
+expansion1:gilda 4 s1 2 the last buckle is done up
+expansion1:grenna 4 s2 3 a root finds water
+expansion1:hadda 4 s2 2 the kiln door opens
+expansion1:hallam 5 s1 3 the oath is read aloud
+expansion1:hask 6 a1 5 wheel and go again
+expansion1:hettle 4 s1 6 the moss spreads
+expansion1:hilde 3 s1 4 the crew knows the drill
+expansion1:hrodna 6 a2 4 the swing carries on
+expansion1:hulda 4 p2 3 into the melt it goes
+expansion1:ignatia 4 c2 5 the margins catch fire
+expansion1:ilyo 4 p1 3 the open palm is enough
+expansion1:isveig 5 p1 3 the cold settles in
+expansion1:ivo 4 p2 3 the valve lets go
+expansion1:kesh 6 a1 3 it lands on the beat
+expansion1:kragmaw 6 a2 3 the ground complains
+expansion1:livia 3 p1 6 it is entered in the books
+expansion1:mabyn 5 p0 6 the ink is still wet
+expansion1:maelis 6 s1 3 another false name goes on the list
+expansion1:merrit 6 s1 3 they never go alone
+expansion1:mordecai 4 p2 3 a line is crossed out
+expansion1:morel 6 s1 3 the rot turns sweet
+expansion1:nim 1 s0 2 it borrows a smile
+expansion1:ondine 6 s2 4 waste not a drop
+expansion1:oriel 4 p2 6 it grows the other way too
+expansion1:orsolya 6 a2 3 Imre pumps the bellows
+expansion1:ottavia 6 a2 3 the Ninth keeps its step
+expansion1:ottoline 5 p2 3 tick goes the small one
+expansion1:pascal 4 p2 6 the crowd shouts for more
+expansion1:pell 5 s1 2 version two is better
+expansion1:peregrine 6 p2 2 there is a charm in the hem
+expansion1:quenna 6 p2 5 the poster comes down
+expansion1:raskol 4 p0 2 the valley changes its mind
+expansion1:ruska 6 a2 4 the oars are still wet
+expansion1:sabine 3 s1 5 another mask is tied on
+expansion1:seren 4 a1 6 the lake shows it twice
+expansion1:sigrun 6 p1 4 the ice said so
+expansion1:sola 1 s3 2x3 the graft takes
+expansion1:sorrel 6 p2 3 mind the thorns
+expansion1:tansy 4 p2 3 finders keepers
+expansion1:teodric 1 c1 3 the mirror hands it back
+expansion1:tessaly 6 p1 3 the knot holds
+expansion1:tharald 6 c1 4 the rune keeps its promise
+expansion1:thyra 5 p2 2 the ice sings low
+expansion1:twins 6 a1 3 the other half of the crown shines
+expansion1:ulfra 6 a1 2 the ground shakes for friends
+expansion1:ulla 6 s1 3 the barrow stirs
+expansion1:vessa 6 s2 3 the family grows
+expansion1:vexa 6 a1 4 the arena roars
+expansion1:vosk 4 p1 6 the needle passes red
+expansion1:wendell 6 a1 3 the marrows are safe
+expansion1:wilmot 5 p0 2 he pours another cup
+expansion1:wrack 5 s2 3 the sea gives one back
+expansion1:wynn 4 p1 2 the bones fall well
+forgotten:drystan 4 p1 6 that is the lesson
+forgotten:emberlyn 6 p2 3 the tea is still hot
+forgotten:jalena 3 p1 4 she says it again, slower
+forgotten:professor 6 p1 3 the notes agree
+forgotten:tad 6 s3 3x3 the glue is almost dry
+forgotten:tamlin 6 p2 3 he brought spare plasters
+hellbreak:ambrose 6 p2 4 three moves ahead
+hellbreak:bridget 6 a2 3 the brass hits the floor
+hellbreak:cressida 4 p3 5x3 the dose is doubled
+hellbreak:gorrow 4 a2 3 mind the gap
+hellbreak:harrow 6 a1 3 the forest hunts with it
+hellbreak:rhea 6 a1 3 it always comes back
+hellbreak:sol 4 a1 3 he winks at the wrong demon
+hellbreak:vaultmaw 6 p3 3x3 the interest is added
+hellbreak:velvetine 4 p3 3x3 the red smoke curls
+voidwar:aethurion 4 a3 6x3 the sixth blade circles back
+voidwar:chronvel 6 p3 3x3 the bronze rings turn
+voidwar:draxon 4 s2 3 the hatch opens again
+voidwar:gorvax 6 a1 2 the wall leans forward
+voidwar:kaela 6 a2 3 she was told not to
+voidwar:lyss 6 p1 3 the violet light goes out
+voidwar:malzareth 6 p2 4 another seal holds
+voidwar:nethryx 6 p2 3 a thousand eyes blink
+voidwar:orion 1 a2 2 gravity takes your side
+voidwar:ostrag 6 a1 4 the reactor purrs
+voidwar:seralyth 4 p0 6 the crystals hum in tune
+voidwar:sythrix 4 a2 3 it has already adapted
+voidwar:vaelkor 1 a1 3 the light bends round it
+voidwar:vorath 6 a1 3 the pack leader feeds
+voidwar:xyra 6 p2 3 the spores settle
+base:maren 6 p2 3 the bandage is changed
+beyond:kethra 5 p4 2x4 she tells the mountain thank you
+beyond:ourin 4 p2 3 the glass is turned
+beyond:chiyo 4 p3 5x3 a petal lands on her sleeve
+base:idris 4 p2 3 another page is blank
+beyond:jed 4 p2 6 something glints in the pan
+beyond:saphiri 6 p2 3 the light finds you
+base:caius 5 c2 2 the colours split again
+expansion1:juniper 6 p2 3 wound tight and ready
+expansion1:mudge 5 s2 1 another handful of mud
+expansion1:selka 5 p2 2 a star holds still for her

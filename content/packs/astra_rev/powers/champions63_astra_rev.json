@@ -325,7 +325,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_unburdened",
-      "text": "When you play a card that costs 0, deal 2 to all enemies.",
+      "text": "When you play a card that costs 0, deal 2 to all enemies. When you play a card, one more thing is set down: your strongest ally gets +2|+2 and heal your Nexus 5. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -344,6 +344,34 @@
               },
               "op": "==",
               "right": 0
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -804,7 +832,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_orvanne",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Remember Me, or your Remember Me in hand costs 2 less. Round Start: The vanguard is heard again: summon an Echo Warden.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Remember Me, or your Remember Me in hand costs 2 less. Round Start: The vanguard is heard again: summon an Echo Warden. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -831,6 +859,17 @@
             {
               "op": "summon",
               "card": "astra_rev:echo_warden"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -1046,7 +1085,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_orvanne",
-      "text": "When an ally Recurs, grant all allies +2|+0 and deal 2 to the enemy Nexus. Round Start: Names on the wind: your Heralds get +1|+1 Everywhere.",
+      "text": "When an ally Recurs, grant all allies +2|+0 and deal 2 to the enemy Nexus. Round Start: Names on the wind: your Heralds get +1|+1 Everywhere. When an ally attacks, the fallen lean on its arm: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "ally_recurs",
@@ -1076,6 +1115,23 @@
               "duration": "permanent",
               "with_subtype": "herald",
               "everywhere": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }
@@ -1148,7 +1204,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_kethra",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Even Footing, or your Even Footing in hand costs 2 less. Round Start: A weight is set down: summon a Counterweight.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create an Even Footing, or your Even Footing in hand costs 2 less. Round Start: A weight is set down: summon a Counterweight. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1175,6 +1231,17 @@
             {
               "op": "summon",
               "card": "astra_rev:counterweight"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -1400,7 +1467,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_rev:champ_kethra",
-      "text": "Round Start: Kill the weakest enemy for each unit the enemy has more than you. With the sides even, justice pays: grant all allies +2|+2.",
+      "text": "Round Start: Kill the weakest enemy for each unit the enemy has more than you. With the sides even, justice pays: grant all allies +2|+2. When you play a card, the scale settles your way: your strongest ally gets +1|+1 and heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1452,6 +1519,23 @@
               "right": {
                 "count": "enemies"
               }
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
             }
           ]
         }

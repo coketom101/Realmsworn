@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wynn",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Loaded Bone, or your Loaded Bone in hand costs 2 less. Round Start: A new face at the table: summon a House Banker.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Loaded Bone, or your Loaded Bone in hand costs 2 less. Round Start: A new face at the table: summon a House Banker. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -36,6 +36,17 @@
               "card": "expansion1:house_banker"
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -45,7 +56,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wynn",
-      "text": "Round End: If your Fortune is over 21, it drops to 18 instead of going Bust. At 17 or more, deal 3 to the strongest enemy.",
+      "text": "Round End: If your Fortune is over 21, it drops to 18 instead of going Bust. At 17 or more, deal 3 to the strongest enemy. When you play a card, the bones fall well: your strongest ally gets +1|+1 and heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -96,6 +107,23 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
             }
           ]
         }
@@ -888,7 +916,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_nim",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Kiln Lesson, or your Kiln Lesson in hand costs 2 less. Every 2nd enemy to die, a pupil climbs out of the kiln: summon a Clay Apprentice.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Kiln Lesson, or your Kiln Lesson in hand costs 2 less. Every 2nd enemy to die, a pupil climbs out of the kiln: summon a Clay Apprentice. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -936,6 +964,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -1254,7 +1293,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sola",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Budding Sapling, or grant your Budding Sapling on the board +2|+2.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Budding Sapling, or grant your Budding Sapling on the board +2|+2. Your Nexus takes 3 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1273,6 +1312,17 @@
               "card": "expansion1:budding_sapling",
               "improve_power": 2,
               "improve_health": 2
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 3
             }
           ]
         }
@@ -1475,7 +1525,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dagny",
-      "text": "Dagny carries Warhorn Strap (+2|+2, Quick Attack). Your Gladiator allies have Overwhelm.",
+      "text": "Dagny carries Warhorn Strap (+2|+2, Quick Attack). Your Gladiator allies have Overwhelm. When an ally attacks, the horn is heard twice: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1486,6 +1536,23 @@
               "keyword": "overwhelm",
               "duration": "permanent",
               "with_subtype": "gladiator"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -1631,7 +1698,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_quenna",
-      "text": "Quenna carries Brass Badge (+2|+2, Quick Attack). Your Hunter allies have Challenger. Round Start: Your Hunters smell blood: they get +2|+2.",
+      "text": "Quenna carries Brass Badge (+2|+2, Quick Attack). Your Hunter allies have Challenger. Round Start: Your Hunters smell blood: they get +2|+2. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1655,6 +1722,17 @@
               "health": 2,
               "duration": "permanent",
               "with_subtype": "hunter"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -1802,7 +1880,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_tansy",
-      "text": "When an ally strikes the enemy Nexus, steal the top card of the enemy deck. Every 4th theft, divide the spoils.",
+      "text": "When an ally strikes the enemy Nexus, steal the top card of the enemy deck. Every 4th theft, divide the spoils. When you play a card, finders keepers: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "ally_strikes_nexus",
@@ -1868,6 +1946,23 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }
@@ -1939,7 +2034,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_seren",
-      "text": "Your Spectral Blades have Impact. When one dies, your champions get +1|+0.",
+      "text": "Your Spectral Blades have Impact. When one dies, your champions get +1|+0. When an ally attacks, the lake shows it twice: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1973,6 +2068,23 @@
             {
               "type": "event_card_subtype",
               "subtype": "blade"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -2067,7 +2179,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_brannoc",
-      "text": "Each time an ally gains Ember, it gains 1 more. Every 5th time, the coals burst: deal 2 to all enemies.",
+      "text": "Each time an ally gains Ember, it gains 1 more. Every 5th time, the coals burst: deal 2 to all enemies. When an ally attacks, the old scar glows: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2108,6 +2220,23 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -2205,7 +2334,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_oriel",
-      "text": "Wither takes 1 more from enemies. What it takes, your garden gets: when an enemy dies, grant all allies +0|+1.",
+      "text": "Wither takes 1 more from enemies. What it takes, your garden gets: when an enemy dies, grant all allies +0|+1. When you play a card, it grows the other way too: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2228,6 +2357,23 @@
               "power": 0,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }
@@ -2638,7 +2784,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hallam",
-      "text": "Hallam carries Oak Signet (+2|+2, Challenger). Your Knight allies have Oathbound.",
+      "text": "Hallam carries Oak Signet (+2|+2, Challenger). Your Knight allies have Oathbound. When you summon an ally, the oath is read aloud: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -2649,6 +2795,23 @@
               "keyword": "oathbound",
               "duration": "permanent",
               "with_subtype": "knight"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -2789,7 +2952,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ebba",
-      "text": "Ebba carries Marshal's Sash (+2|+2, Tough). Round Start: If you have 3 or more allies, grant them +2|+2. When a Soldier attacks, pitchforks and prayers: deal 2 to the weakest enemy.",
+      "text": "Ebba carries Marshal's Sash (+2|+2, Tough). Round Start: If you have 3 or more allies, grant them +2|+2. When a Soldier attacks, pitchforks and prayers: deal 2 to the weakest enemy. Your Nexus takes 3 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -2834,6 +2997,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 3
             }
           ]
         }

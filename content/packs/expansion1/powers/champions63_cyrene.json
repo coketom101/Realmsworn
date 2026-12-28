@@ -61,7 +61,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_cyrene",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Court Scribe, or your Court Scribe in hand gets +2|+2. Round Start: A witness takes the stand: summon an Oathbound Witness.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Court Scribe, or your Court Scribe in hand gets +2|+2. Round Start: A witness takes the stand: summon an Oathbound Witness. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -89,6 +89,17 @@
             {
               "op": "summon",
               "card": "expansion1:oathbound_witness"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -249,7 +260,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_cyrene",
-      "text": "Round Start: Unweave and Silence all enemies. Then sentence them: deal 1 to all enemies for every 3 spells you cast this battle (up to 4).",
+      "text": "Round Start: Unweave and Silence all enemies. Then sentence them: deal 1 to all enemies for every 3 spells you cast this battle (up to 4). When you play a card, so ordered: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -297,6 +308,23 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }

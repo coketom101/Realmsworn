@@ -96,7 +96,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tsubaki",
-      "text": "Round Start: Enemies with Foxfire get -1|-0 this round. Every 3rd enemy to burn out, a tail grows: your Yokai get +2|+1.",
+      "text": "Round Start: Enemies with Foxfire get -1|-0 this round. Every 3rd enemy to burn out, a tail grows: your Yokai get +2|+1. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -142,6 +142,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -275,7 +286,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tsubaki",
-      "text": "Each time you light Foxfire, light 1 more. When an enemy with Foxfire dies, deal 3 to the enemy Nexus.",
+      "text": "Each time you light Foxfire, light 1 more. When an enemy with Foxfire dies, deal 3 to the enemy Nexus. When you play a card, a paper lantern drifts past: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -302,6 +313,23 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "beyond:foxfire"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }
@@ -517,7 +545,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hanae",
-      "text": "When an ally with Serenity attacks, grant it +3|+0 this round. When an ally attacks, still water breaks: it gets +2|+1.",
+      "text": "When an ally with Serenity attacks, grant it +3|+0 this round. When an ally attacks, still water breaks: it gets +2|+1. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -546,6 +574,17 @@
               "power": 2,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -596,7 +635,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hanae",
-      "text": "Round End: If you didn't attack this round, deal 3 to all enemies and the enemy Nexus.",
+      "text": "Round End: If you didn't attack this round, deal 3 to all enemies and the enemy Nexus. When you play a card, the kettle is still warm: your strongest ally gets +1|+1 and heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -620,6 +659,23 @@
                 "counter": "attacks_round",
                 "value": 1
               }
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
             }
           ]
         }
@@ -741,7 +797,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kenzo",
-      "text": "When an ally with Regeneration attacks, Prune it: deal 2 to it, then grant it +3|+3.",
+      "text": "When an ally with Regeneration attacks, Prune it: deal 2 to it, then grant it +3|+3. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -763,6 +819,17 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "regeneration"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -885,7 +952,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kenzo",
-      "text": "Round Start: Grant all your allies +2|+3 and Regeneration, then deal 1 to each.",
+      "text": "Round Start: Grant all your allies +2|+3 and Regeneration, then deal 1 to each. When you play a card, the pine puts out a bud: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -912,6 +979,23 @@
               "op": "add_counter",
               "counter": "pruned",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }

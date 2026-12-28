@@ -68,7 +68,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_eirlys",
-      "text": "Round Start: On the Stone Throne, heal your Nexus 4. On the Glass Throne, deal 2 to all enemies.",
+      "text": "Round Start: On the Stone Throne, heal your Nexus 4. On the Glass Throne, deal 2 to all enemies. Your Nexus takes 3 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -96,6 +96,17 @@
               ]
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 3
+            }
+          ]
         }
       ]
     },
@@ -105,7 +116,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_eirlys",
-      "text": "Round End: Change thrones. When you change thrones, choose the decree.",
+      "text": "Round End: Change thrones. When you change thrones, choose the decree. When you play a card, the other throne thaws: your strongest ally gets +3|+3 and heal your Nexus 7.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -145,6 +156,23 @@
                 ]
               ],
               "labels": "Mercy: Heal your Nexus 3.\nMuster: Grant all allies +1|+1.\nFrost: Frostbite the strongest enemy."
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 3,
+              "health": 3,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 7
             }
           ]
         }

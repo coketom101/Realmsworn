@@ -82,7 +82,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_merrit",
-      "text": "When Kindred wake: Create a Pine Kit in hand and grant your Kindred +2|+0. Round Start: The whole wood is watching: all enemies get -1|-0 and your allies get +1|+1.",
+      "text": "When Kindred wake: Create a Pine Kit in hand and grant your Kindred +2|+0. Round Start: The whole wood is watching: all enemies get -1|-0 and your allies get +1|+1. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_coalesces",
@@ -117,6 +117,17 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -220,7 +231,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_merrit",
-      "text": "Round Start: Summon a Waking Stag. Your Kindred wake with Overwhelm. Every 3rd waking calls the forest: grant all allies +3|+3.",
+      "text": "Round Start: Summon a Waking Stag. Your Kindred wake with Overwhelm. Every 3rd waking calls the forest: grant all allies +3|+3. When you summon an ally, they never go alone: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -272,6 +283,23 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }

@@ -39,7 +39,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_aldous",
-      "text": "Round End: If your Nexus has less Health than the enemy Nexus, drain 3 from it. Round Start: Black gloves, white candles: your allies get +1|+1.",
+      "text": "Round End: If your Nexus has less Health than the enemy Nexus, drain 3 from it. Round Start: Black gloves, white candles: your allies get +1|+1. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -74,6 +74,17 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -83,7 +94,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_aldous",
-      "text": "Round End: Drain 1 from the enemy Nexus for every 3 Toll you have paid this battle. At 15 Toll the ledger closes: Round End: the enemy pays 3 more.",
+      "text": "Round End: Drain 1 from the enemy Nexus for every 3 Toll you have paid this battle. At 15 Toll the ledger closes: Round End: the enemy pays 3 more. When you play a card, a year changes hands: your strongest ally gets +1|+1 and heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -123,6 +134,23 @@
               "type": "counter_at_least",
               "counter": "toll",
               "value": 15
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
             }
           ]
         }
@@ -189,7 +217,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_mordaunt",
-      "text": "Round End: Deal 3 to every Stunned enemy.",
+      "text": "Round End: Deal 3 to every Stunned enemy. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -198,6 +226,17 @@
               "op": "damage",
               "target": "stunned_enemies",
               "amount": 3
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -437,7 +476,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_liesl",
-      "text": "When you create a card, grant it +2|+2 if it is a unit.",
+      "text": "When you create a card, grant it +2|+2 if it is a unit. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "card_created",
@@ -453,6 +492,17 @@
             {
               "type": "event_card_type",
               "card_type": "unit"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }

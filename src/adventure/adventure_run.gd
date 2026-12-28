@@ -1775,14 +1775,14 @@ static var STARS_ANSWER = {
 
 # On top of that for a run with one of a champion's two spare star sets (state["star_set"]), whose decks and cards are
 # built around their stars: percent more enemy Power and Health with all six lit. More Nexus changed nothing here
-# (docs/balance/star_sets_2026-12-24.md).
-static var SPARE_SET_ANSWER = {"boosted": {"normal": 0, "nightmare": 6}, "balanced": {"normal": 0, "nightmare": 16}}
+# (docs/balance/star_sets_2026-12-24.md). Balanced's was 16 before the spare sets were raised above 8.
+static var SPARE_SET_ANSWER = {"boosted": {"normal": 0, "nightmare": 6}, "balanced": {"normal": 0, "nightmare": 44}}
 
-# And on top of it for a run with the champion's own six stars, since 215 champions were raised above a rating of 7 (Thomas,
-# 27 Dec 2026, docs/balance/above_seven_2026-12-27.md): percent more enemy Power and Health with all six lit. Only on
-# Balanced, whose roads had become too easy; Power Fantasy, on which the ratings are measured, has none. More
-# Nexus changed nothing here either.
-static var OWN_SET_ANSWER = {"boosted": {"normal": 0, "nightmare": 0}, "balanced": {"normal": 24, "nightmare": 24}}
+# And on top of it for a run with the champion's own six stars, since every champion was raised, first above a rating of 7
+# and then with all three star sets above 8 (Thomas, 27 Dec 2026, docs/balance/above_eight_2026-12-28.md): percent more
+# enemy Power and Health with all six lit. Only on Balanced, whose roads had become too easy; Power Fantasy, on which the
+# ratings are measured, has none. Never answered with more Nexus: Thomas finds the bosses' health too much already.
+static var OWN_SET_ANSWER = {"boosted": {"normal": 0, "nightmare": 0}, "balanced": {"normal": 24, "nightmare": 48}}
 
 func stars_answer() -> Dictionary:
 	var out = {"nexus": 0, "power": 0}

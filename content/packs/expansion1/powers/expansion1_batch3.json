@@ -43,7 +43,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dagny",
-      "text": "Round End: If you attacked this round, add 1 Gallop and grant your allies +2|+0.",
+      "text": "Round End: If you attacked this round, add 1 Gallop and grant your allies +2|+0. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -66,6 +66,17 @@
               "type": "counter_at_least",
               "counter": "attacks_round",
               "value": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -242,7 +253,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_quenna",
-      "text": "Round Start: Mark every enemy. When a marked enemy dies, deal 2 to the enemy Nexus.",
+      "text": "Round Start: Mark every enemy. When a marked enemy dies, deal 2 to the enemy Nexus. When you play a card, the poster comes down: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -268,6 +279,23 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "vulnerable"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }
@@ -325,7 +353,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_juniper",
-      "text": "When you play your 3rd card in a round, refill 1 mana and grant your allies +2|+2 this round.",
+      "text": "When you play your 3rd card in a round, refill 1 mana and grant your allies +2|+2 this round. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -352,6 +380,17 @@
               "right": 3
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -361,7 +400,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_juniper",
-      "text": "When you play your 5th card in a round, refill 3 mana, deal 4 to the enemy Nexus and draw 2.",
+      "text": "When you play your 5th card in a round, refill 3 mana, deal 4 to the enemy Nexus and draw 2. When you play a card, wound tight and ready: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -388,6 +427,23 @@
               },
               "op": "==",
               "right": 5
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }

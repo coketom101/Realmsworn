@@ -103,7 +103,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hilde",
-      "text": "When you summon a construct: Take 1 Crew off it and grant it +2|+2. Round Start: Range found: deal 4 to the strongest enemy and your allies get +1|+2.",
+      "text": "When you summon a construct: Take 1 Crew off it and grant it +2|+2. Round Start: Range found: deal 4 to the strongest enemy and your allies get +1|+2. When you summon an ally, the crew knows the drill: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -145,6 +145,23 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
+            }
+          ]
         }
       ]
     },
@@ -154,7 +171,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hilde",
-      "text": "Round Start: Take 1 Crew off your allies. With 4 or more allies, also fire: deal 2 to the strongest enemy. Round Start: Grease and good chain: your allies get +1|+1.",
+      "text": "Round Start: Take 1 Crew off your allies. With 4 or more allies, also fire: deal 2 to the strongest enemy. Round Start: Grease and good chain: your allies get +1|+1. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -204,6 +221,17 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }

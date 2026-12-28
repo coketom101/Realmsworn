@@ -92,7 +92,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_seskra",
-      "text": "When an infested enemy dies, grant your Alien allies +2|+2.",
+      "text": "When an infested enemy dies, grant your Alien allies +2|+2. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -110,6 +110,17 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "beyond:infest"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -261,7 +272,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_seskra",
-      "text": "Round Start: Deal 2 to every infested enemy and grant your Broodling allies Everywhere +2|+2.",
+      "text": "Round Start: Deal 2 to every infested enemy and grant your Broodling allies Everywhere +2|+2. When you summon an ally, the seeds take root: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -280,6 +291,23 @@
               "duration": "permanent",
               "with_subtype": "broodling",
               "everywhere": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }
@@ -366,7 +394,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tomoe",
-      "text": "When you summon a Samurai ally, it duels the weakest enemy. Every 3rd duel won, name the next one: the strongest enemy gets -3|-0 for good.",
+      "text": "When you summon a Samurai ally, it duels the weakest enemy. Every 3rd duel won, name the next one: the strongest enemy gets -3|-0 for good. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -435,6 +463,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -541,7 +580,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tomoe",
-      "text": "When an ally wins a duel, grant your champions +2|+2. When your allies have won 10 duels, you win.",
+      "text": "When an ally wins a duel, grant your champions +2|+2. When your allies have won 10 duels, you win. When an ally attacks, the white crane bows: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_wins_duel",
@@ -568,6 +607,23 @@
               "type": "counter_at_least",
               "counter": "duels_won",
               "value": 10
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -678,7 +734,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_rin",
-      "text": "When an ally strikes the enemy Nexus, grant your weakest ally Promote. Every 4th promotion crowns a queen: your strongest ally gets +3|+3.",
+      "text": "When an ally strikes the enemy Nexus, grant your weakest ally Promote. Every 4th promotion crowns a queen: your strongest ally gets +3|+3. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_strikes_nexus",
@@ -711,6 +767,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -823,7 +890,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_rin",
-      "text": "When an ally strikes the enemy Nexus, deal 2 more to it. When your units have promoted 8 times, you win.",
+      "text": "When an ally strikes the enemy Nexus, deal 2 more to it. When your units have promoted 8 times, you win. When an ally attacks, the piece turns over: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_strikes_nexus",
@@ -848,6 +915,23 @@
               "type": "counter_at_least",
               "counter": "promotions",
               "value": 8
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }

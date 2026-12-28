@@ -111,8 +111,8 @@ def apply(designs):
 
 def added():
     """The clauses added on top, in order: the weakest 30 (lifts.py), then everybody below 7 (raise_a.py, raise_b.py,
-    raise_c.py)."""
-    from star_dynamic import raise_a, raise_b, raise_c  # noqa: F401  (they fill RAISE)
+    raise_c.py), then everybody at 8 or lower (raise_eight)."""
+    from star_dynamic import raise_a, raise_b, raise_c, raise_eight  # noqa: F401  (they fill RAISE)
     from star_dynamic.lifts import LIFTS
     from star_dynamic.raise_core import RAISE
     return [LIFTS, RAISE]

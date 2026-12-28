@@ -183,7 +183,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ayame",
-      "text": "When an enemy is Stunned, it takes 2 damage. It writes lines, too: -1|-0 for good.",
+      "text": "When an enemy is Stunned, it takes 2 damage. It writes lines, too: -1|-0 for good. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -216,6 +216,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -267,7 +278,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ayame",
-      "text": "Round End: Every Stunned enemy gets Detention again and takes 2 damage.",
+      "text": "Round End: Every Stunned enemy gets Detention again and takes 2 damage. When you play a card, a name is underlined: your strongest ally gets +1|+1 and heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -282,6 +293,23 @@
               "op": "damage",
               "target": "stunned_enemies",
               "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
             }
           ]
         }
@@ -456,7 +484,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kyo",
-      "text": "When you summon an ally with Psi, the strongest enemy also gets -1|-0 for good. Every 5th Psi turns the thought around: your allies get +2|+0.",
+      "text": "When you summon an ally with Psi, the strongest enemy also gets -1|-0 for good. Every 5th Psi turns the thought around: your allies get +2|+0. When you play a card, he heard that coming: your strongest ally gets +1|+1 and heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -496,6 +524,23 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
             }
           ]
         }
@@ -549,7 +594,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kyo",
-      "text": "When you summon an ally with Psi, Stun the strongest enemy and deal 3 to it. Round Start: A headache for everybody: all enemies get -1|-0 and your allies get +1|+1.",
+      "text": "When you summon an ally with Psi, Stun the strongest enemy and deal 3 to it. Round Start: A headache for everybody: all enemies get -1|-0 and your allies get +1|+1. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -595,6 +640,17 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -683,7 +739,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_reiko",
-      "text": "Round End: Grant your Council allies Everywhere +0|+3.",
+      "text": "Round End: Grant your Council allies Everywhere +0|+3. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -701,6 +757,17 @@
               "op": "add_counter",
               "counter": "votes",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -839,7 +906,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_reiko",
-      "text": "Round Start: Grant your Council allies Everywhere +2|+2. When your Council allies have grown 25 times, you win.",
+      "text": "Round Start: Grant your Council allies Everywhere +2|+2. When your Council allies have grown 25 times, you win. When you play a card, the motion is carried: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -868,6 +935,23 @@
               "type": "counter_at_least",
               "counter": "votes",
               "value": 25
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }

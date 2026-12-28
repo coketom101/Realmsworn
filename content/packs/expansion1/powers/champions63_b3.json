@@ -113,7 +113,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ignatia",
-      "text": "When you cast your second spell each round, deal 2 to all enemies.",
+      "text": "When you cast your second spell each round, deal 2 to all enemies. When you cast a spell, the margins catch fire: your strongest ally gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -134,6 +134,23 @@
               "right": 2
             }
           ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
+            }
+          ]
         }
       ]
     },
@@ -143,7 +160,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ignatia",
-      "text": "Ignatia carries Burning Quill (+2|+2, SpellShield). Your Mage allies get +2|+0 when you cast a spell.",
+      "text": "Ignatia carries Burning Quill (+2|+2, SpellShield). Your Mage allies get +2|+0 when you cast a spell. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -155,6 +172,17 @@
               "health": 0,
               "duration": "permanent",
               "with_subtype": "mage"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -268,7 +296,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hadda",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Glaze, or your Glaze in hand costs 2 less. The offcuts get up and walk: summon a Pot-Shard Sprite.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Glaze, or your Glaze in hand costs 2 less. The offcuts get up and walk: summon a Pot-Shard Sprite. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -295,6 +323,17 @@
             {
               "op": "summon",
               "card": "expansion1:pot_shard_sprite"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -379,7 +418,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hadda",
-      "text": "When you summon a Construct, grant it Tough. Tough blocks 1 more damage. When a Construct survives damage, it hardens: +1|+1.",
+      "text": "When you summon a Construct, grant it Tough. Tough blocks 1 more damage. When a Construct survives damage, it hardens: +1|+1. When you summon an ally, the kiln door opens: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -424,6 +463,23 @@
             {
               "type": "event_card_subtype",
               "subtype": "construct"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }
@@ -712,7 +768,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_caldera",
-      "text": "Your allies have Fireproof Everywhere: in play, in hand and in your deck. When one survives damage, the rock cools harder: it gets +1|+1.",
+      "text": "Your allies have Fireproof Everywhere: in play, in hand and in your deck. When one survives damage, the rock cools harder: it gets +1|+1. When you play a card, the mountain listens: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -741,6 +797,23 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "expansion1:fireproof"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }
@@ -814,7 +887,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_caldera",
-      "text": "Round End: Deal 3 more to every enemy without Fireproof. Round End: Embers glow in the dark: summon a Cinder Priest and heal your Nexus 4.",
+      "text": "Round End: Deal 3 more to every enemy without Fireproof. Round End: Embers glow in the dark: summon a Cinder Priest and heal your Nexus 4. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -838,6 +911,17 @@
               "op": "heal",
               "target": "own_nexus",
               "amount": 4
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -932,7 +1016,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_garn",
-      "text": "When you cast a spell, Forge your strongest ally 1. Every 4th Forge vents steam: deal 1 to all enemies and draw 1.",
+      "text": "When you cast a spell, Forge your strongest ally 1. Every 4th Forge vents steam: deal 1 to all enemies and draw 1. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -976,6 +1060,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -1175,7 +1270,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_garn",
-      "text": "When you equip an ally, grant it Overwhelm and +3|+0. When you equip an ally, the hiss scalds: deal 1 to all enemies and heal your Nexus 1.",
+      "text": "When you equip an ally, grant it Overwhelm and +3|+0. When you equip an ally, the hiss scalds: deal 1 to all enemies and heal your Nexus 1. When an ally attacks, the blade drinks and cools: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -1207,6 +1302,23 @@
               "op": "heal",
               "target": "own_nexus",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -1311,7 +1423,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hulda",
-      "text": "When an enemy dies, smelt 1 Ingot and your strongest ally gets +2|+0.",
+      "text": "When an enemy dies, smelt 1 Ingot and your strongest ally gets +2|+0. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -1329,6 +1441,17 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -1338,7 +1461,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hulda",
-      "text": "When an enemy dies, grant your equipped allies +2|+2. Round Start: The furnace spits: deal 3 to the weakest enemy.",
+      "text": "When an enemy dies, grant your equipped allies +2|+2. Round Start: The furnace spits: deal 3 to the weakest enemy. When you play a card, into the melt it goes: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -1369,6 +1492,23 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }

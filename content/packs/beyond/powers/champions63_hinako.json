@@ -207,7 +207,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hinako",
-      "text": "Round Start: If Hinako has risen and isn't on the board, summon her in her highest form. Once per battle. The others kept her seat: Round Start: your weakest ally gets +1|+1.",
+      "text": "Round Start: If Hinako has risen and isn't on the board, summon her in her highest form. Once per battle. The others kept her seat: Round Start: your weakest ally gets +1|+1. When you play a card, the old steps remember her: heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -320,6 +320,16 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }

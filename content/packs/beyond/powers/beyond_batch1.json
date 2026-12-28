@@ -103,7 +103,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ixa",
-      "text": "When an allied countdown ends, draw 1 (once a round). Every 3rd signal, choose your reply.",
+      "text": "When an allied countdown ends, draw 1 (once a round). Every 3rd signal, choose your reply. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",
@@ -168,6 +168,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -248,7 +259,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ixa",
-      "text": "Round Start: Advance your landmarks 1. When 5 countdowns have ended, the sky-ship lands: you win.",
+      "text": "Round Start: Advance your landmarks 1. When 5 countdowns have ended, the sky-ship lands: you win. When you summon an ally, the spire hums: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -273,6 +284,23 @@
               "type": "counter_at_least",
               "counter": "countdowns_completed",
               "value": 5
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -1536,7 +1564,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hayato",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Rain Ronin, or grant your Rain Ronin on the board +2|+2.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Rain Ronin, or grant your Rain Ronin on the board +2|+2. When an ally attacks, the rain hides the step: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1557,6 +1585,23 @@
               "improve_health": 2
             }
           ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
+            }
+          ]
         }
       ]
     },
@@ -1566,7 +1611,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hayato",
-      "text": "When an ally blocks, grant it +2|+2 and Quick Attack this round. Round Start: Still water, steady hands: heal your Nexus 4 and your Samurai get +1|+2 Everywhere.",
+      "text": "When an ally blocks, grant it +2|+2 and Quick Attack this round. Round Start: Still water, steady hands: heal your Nexus 4 and your Samurai get +1|+2 Everywhere. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_blocks",
@@ -1602,6 +1647,17 @@
               "duration": "permanent",
               "with_subtype": "samurai",
               "everywhere": true
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -1926,7 +1982,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_chiyo",
-      "text": "When an ally with Blossom dies, deal 2 to the strongest enemy too.",
+      "text": "When an ally with Blossom dies, deal 2 to the strongest enemy too. When you play a card, a petal lands on her sleeve: your strongest ally gets +3|+3 and heal your Nexus 7.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -1943,6 +1999,23 @@
               "keyword": "beyond:blossom"
             }
           ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 3,
+              "health": 3,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 7
+            }
+          ]
         }
       ]
     },
@@ -1952,7 +2025,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_chiyo",
-      "text": "Chiyo carries Cherry Hairpin (+2|+2, Elusive). Your Yokai allies have Blossom.",
+      "text": "Chiyo carries Cherry Hairpin (+2|+2, Elusive). Your Yokai allies have Blossom. Your Nexus takes 3 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1965,6 +2038,17 @@
               "with_subtype": "yokai"
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 3
+            }
+          ]
         }
       ]
     },
@@ -1974,7 +2058,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_chiyo",
-      "text": "When an ally with Blossom dies, summon a Petal Spirit and grant your allies +2|+0 this round.",
+      "text": "When an ally with Blossom dies, summon a Petal Spirit and grant your allies +2|+0 this round. When you summon an ally, it bows to no frost: it gets Titanic.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -1995,6 +2079,17 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "beyond:blossom"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "titanic",
+              "duration": "permanent"
             }
           ]
         }
@@ -2075,7 +2170,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kuroha",
-      "text": "When an ally with Lurk attacks, it springs the ambush: deal 2 to all enemies, then 1 more to the weakest for every 2 Power it has.",
+      "text": "When an ally with Lurk attacks, it springs the ambush: deal 2 to all enemies, then 1 more to the weakest for every 2 Power it has. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -2131,6 +2226,17 @@
               },
               "op": ">=",
               "right": 2
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -2268,7 +2374,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kuroha",
-      "text": "When an ally strikes the enemy Nexus, grant the units in your hand +2|+2 and deal 2 to all enemies.",
+      "text": "When an ally strikes the enemy Nexus, grant the units in your hand +2|+2 and deal 2 to all enemies. When an ally attacks, no footprints are left: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_strikes_nexus",
@@ -2283,6 +2389,23 @@
               "op": "damage",
               "target": "all_enemies",
               "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -2352,7 +2475,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hoshi",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Binding Circle, or your Binding Circle in hand costs 2 less. Round Start: Detention is over: summon a Library Aide.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Binding Circle, or your Binding Circle in hand costs 2 less. Round Start: Detention is over: summon a Library Aide. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2379,6 +2502,17 @@
             {
               "op": "summon",
               "card": "beyond:library_aide"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -2550,7 +2684,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hoshi",
-      "text": "Round Start: Every card in your hand costs 1 less. When an ally kills a unit, grant your allies +2|+0 this round. Round Start: Homework is done: your Students get +1|+1 Everywhere.",
+      "text": "Round Start: Every card in your hand costs 1 less. When an ally kills a unit, grant your allies +2|+0 this round. Round Start: Homework is done: your Students get +1|+1 Everywhere. When you play a card, a seal-card flutters shut: heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -2585,6 +2719,16 @@
               "duration": "permanent",
               "with_subtype": "student",
               "everywhere": true
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }
@@ -2688,7 +2832,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_haru",
-      "text": "When you summon an ally with Bonded, grant it Barrier this round. Draw 1 the first time each round. Every 4th Bond, nobody sits alone: grant all allies +1|+2.",
+      "text": "When you summon an ally with Bonded, grant it Barrier this round. Draw 1 the first time each round. Every 4th Bond, nobody sits alone: grant all allies +1|+2. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -2753,6 +2897,17 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -2762,7 +2917,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_haru",
-      "text": "Bonds count double: when you summon an ally with Bonded, it and your champions get +2|+2 more. Round Start: Walk home together: your allies get +1|+1.",
+      "text": "Bonds count double: when you summon an ally with Bonded, it and your champions get +2|+2 more. Round Start: Walk home together: your allies get +1|+1. When an ally attacks, somebody shouts his name: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -2803,6 +2958,23 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }
@@ -3007,7 +3179,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kaiden",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Light Signal, or your Light Signal in hand costs 2 less. Round Start: A cadet salutes, badly: summon a Signal Cadet.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Light Signal, or your Light Signal in hand costs 2 less. Round Start: A cadet salutes, badly: summon a Signal Cadet. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -3034,6 +3206,17 @@
             {
               "op": "summon",
               "card": "beyond:signal_cadet"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -3181,7 +3364,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_kaiden",
-      "text": "Kaiden carries Defence Force Badge (+2|+3, Tough). When you summon a Student ally, gain 1 Light. When a Student attacks, the beam cuts wide: deal 2 to the weakest enemy.",
+      "text": "Kaiden carries Defence Force Badge (+2|+3, Tough). When you summon a Student ally, gain 1 Light. When a Student attacks, the beam cuts wide: deal 2 to the weakest enemy. When an ally attacks, the light on his chest steadies: heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -3220,6 +3403,16 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }

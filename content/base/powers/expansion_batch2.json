@@ -206,7 +206,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_vesna",
-      "text": "When you discard a spell, deal 2 to all enemies. Round Start: The embers stay lit: your allies get +1|+1.",
+      "text": "When you discard a spell, deal 2 to all enemies. Round Start: The embers stay lit: your allies get +1|+1. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "card_discarded",
@@ -233,6 +233,17 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -463,7 +474,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_tibbet",
-      "text": "When a Thistling dies, grant your Thistlings +2|+2. Round Start: Dew on the thistles: your allies get +1|+1.",
+      "text": "When a Thistling dies, grant your Thistlings +2|+2. Round Start: Dew on the thistles: your allies get +1|+1. When you summon an ally, the piper finds a new tune: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -493,6 +504,23 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }

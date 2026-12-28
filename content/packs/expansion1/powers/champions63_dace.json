@@ -85,7 +85,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dace",
-      "text": "When you play a card from an edge of your hand: Grant the cards at the edges of your hand +2|+2.",
+      "text": "When you play a card from an edge of your hand: Grant the cards at the edges of your hand +2|+2. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -100,6 +100,17 @@
           "conditions": [
             {
               "type": "played_from_edge"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -228,7 +239,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_dace",
-      "text": "When you play a card from an edge of your hand: Deal 2 to all enemies.",
+      "text": "When you play a card from an edge of your hand: Deal 2 to all enemies. When you play a card, the next card slides out: your strongest ally gets +1|+1 and heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -242,6 +253,23 @@
           "conditions": [
             {
               "type": "played_from_edge"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
             }
           ]
         }

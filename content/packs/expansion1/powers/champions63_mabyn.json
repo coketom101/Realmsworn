@@ -230,7 +230,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_mabyn",
-      "text": "Mabyn carries Starlit Quill (+2|+3, Barrier). When a Chronicle of yours ends: Grant your strongest ally +3|+3. When a Mage attacks, it is written so: it gets +2|+1.",
+      "text": "Mabyn carries Starlit Quill (+2|+3, Barrier). When a Chronicle of yours ends: Grant your strongest ally +3|+3. When a Mage attacks, it is written so: it gets +2|+1. When you play a card, the ink is still wet: heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",
@@ -267,6 +267,16 @@
               "subtype": "mage"
             }
           ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
+            }
+          ]
         }
       ]
     },
@@ -276,7 +286,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_mabyn",
-      "text": "When your fifth Chronicle ends: You win. Every one before it: deal 2 to all enemies. Round Start: Turn the page: your allies get +1|+1 and deal 3 to the strongest enemy.",
+      "text": "When your fifth Chronicle ends: You win. Every one before it: deal 2 to all enemies. Round Start: Turn the page: your allies get +1|+1 and deal 3 to the strongest enemy. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_countdown_completes",
@@ -325,6 +335,17 @@
               "op": "damage",
               "target": "strongest_enemy",
               "amount": 3
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }

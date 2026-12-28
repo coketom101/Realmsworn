@@ -52,7 +52,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wilmot",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Long Fuse, or your Long Fuse in hand costs 2 less. Round Start: Somebody brings the tea: summon a Tea Boy.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Long Fuse, or your Long Fuse in hand costs 2 less. Round Start: Somebody brings the tea: summon a Tea Boy. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -79,6 +79,17 @@
             {
               "op": "summon",
               "card": "expansion1:tea_boy"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -190,7 +201,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wilmot",
-      "text": "Wilmot carries Smouldering Teacup (+3|+3, Tough). When you cast a spell: Grant your weakest ally +2|+2. When an ally attacks, worth the wait: it gets +2|+1.",
+      "text": "Wilmot carries Smouldering Teacup (+3|+3, Tough). When you cast a spell: Grant your weakest ally +2|+2. When an ally attacks, worth the wait: it gets +2|+1. When you play a card, he pours another cup: heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -213,6 +224,16 @@
               "power": 2,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }

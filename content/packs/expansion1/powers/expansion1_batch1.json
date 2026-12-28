@@ -422,7 +422,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_twins",
-      "text": "Round End: Heal your champions fully and grant them Everywhere +0|+3. Round End: With 8 or fewer cards in your deck, both villages send more: shuffle 8 of Twinholt Squire into it.",
+      "text": "Round End: Heal your champions fully and grant them Everywhere +0|+3. Round End: With 8 or fewer cards in your deck, both villages send more: shuffle 8 of Twinholt Squire into it. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -462,6 +462,17 @@
               "right": 8
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -471,7 +482,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_twins",
-      "text": "Round Start: If both twins are on the board, grant your champions Everywhere +3|+3 and Double Attack this round.",
+      "text": "Round Start: If both twins are on the board, grant your champions Everywhere +3|+3 and Double Attack this round. When an ally attacks, the other half of the crown shines: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -525,6 +536,23 @@
                   "card": "expansion1:ilka_3"
                 }
               ]
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }

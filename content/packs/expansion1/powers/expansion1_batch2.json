@@ -504,7 +504,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_nim",
-      "text": "Game Start: Nim learns Tough, Quick Attack and Overwhelm. When an enemy dies, grant your champions +2|+0. When an enemy attacks, clay doesn't bleed: it gets -2|-0 this round.",
+      "text": "Game Start: Nim learns Tough, Quick Attack and Overwhelm. When an enemy dies, grant your champions +2|+0. When an enemy attacks, clay doesn't bleed: it gets -2|-0 this round. When you summon an ally, it borrows a smile: heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -631,6 +631,16 @@
               "power": -2,
               "health": 0,
               "duration": "round"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }
@@ -923,7 +933,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sola",
-      "text": "Game Start: Create a Grafting Knife in hand and add 2 Grafts. When you Graft, grant the receiver +2|+2.",
+      "text": "Game Start: Create a Grafting Knife in hand and add 2 Grafts. When you Graft, grant the receiver +2|+2. When you summon an ally, the graft takes: it gets +3|+3 and heal your Nexus 8.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -948,6 +958,23 @@
               "power": 2,
               "health": 2,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 3,
+              "health": 3,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 8
             }
           ]
         }

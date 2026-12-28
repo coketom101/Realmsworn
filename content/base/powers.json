@@ -529,7 +529,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_orla",
-      "text": "When you equip an ally, grant it Tough and it strikes the weakest enemy for its Power. After 10 equips the forge roars: allies you equip also get Double Attack.",
+      "text": "When you equip an ally, grant it Tough and it strikes the weakest enemy for its Power. After 10 equips the forge roars: allies you equip also get Double Attack. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_equipped",
@@ -582,6 +582,17 @@
               "value": 10
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -618,7 +629,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_kael",
-      "text": "When an enemy dies, grant your champions +2|+0. When an ally kills a unit, heal your Nexus 2.",
+      "text": "When an enemy dies, grant your champions +2|+0. When an ally kills a unit, heal your Nexus 2. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -641,6 +652,17 @@
               "amount": 2
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -650,7 +672,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_kael",
-      "text": "When an ally kills a unit, grant your champions +2|+0. When your allies have killed 8 units, the crowd crowns you: you win.",
+      "text": "When an ally kills a unit, grant your champions +2|+0. When your allies have killed 8 units, the crowd crowns you: you win. When an ally attacks, the crowd leans in: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_kills",
@@ -677,6 +699,23 @@
               "type": "counter_at_least",
               "counter": "ally_kills",
               "value": 8
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -730,7 +769,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_ysolde",
-      "text": "When you Frostbite an enemy, deal 2 to it. Round End: The fire is a small blue one: summon a Snowbound Seer and heal your Nexus 5.",
+      "text": "When you Frostbite an enemy, deal 2 to it. Round End: The fire is a small blue one: summon a Snowbound Seer and heal your Nexus 5. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "enemy_frostbitten",
@@ -755,6 +794,17 @@
               "amount": 5
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -764,7 +814,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_ysolde",
-      "text": "A Frostbitten enemy that is dealt any damage shatters (it dies). When an enemy shatters or dies, its shards deal 1 to all enemies.",
+      "text": "A Frostbitten enemy that is dealt any damage shatters (it dies). When an enemy shatters or dies, its shards deal 1 to all enemies. When you summon an ally, frost seals the cracks: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -795,6 +845,23 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -1061,7 +1128,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_corvin",
-      "text": "Round Start: Kill your weakest follower and grant your champions Everywhere +3|+3. Round Start: The fen remembers names: your allies get +1|+1.",
+      "text": "Round Start: Kill your weakest follower and grant your champions Everywhere +3|+3. Round Start: The fen remembers names: your allies get +1|+1. When you summon an ally, the soil shifts: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1089,6 +1156,23 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }
@@ -1573,7 +1657,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_varek",
-      "text": "Round Start: Your strongest ally duels the strongest enemy. If it wins, add 1 Pride. Every 4th Pride, grant your champions +2|+1.",
+      "text": "Round Start: Your strongest ally duels the strongest enemy. If it wins, add 1 Pride. Every 4th Pride, grant your champions +2|+1. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1624,6 +1708,17 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -1633,7 +1728,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_varek",
-      "text": "Round Start: With 5 or more Pride, your champions have Double Attack this round. When a champion kills a unit, Rally (once a round).",
+      "text": "Round Start: With 5 or more Pride, your champions have Double Attack this round. When a champion kills a unit, Rally (once a round). When an ally attacks, pride goes first: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1668,6 +1763,23 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
+            }
+          ]
         }
       ]
     },
@@ -1738,7 +1850,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_gorm",
-      "text": "Round End: Gorm eats every Morsel you have: heal your Nexus 1 for each, then they die. A full belly fights: grant him Everywhere +1|+1 for each.",
+      "text": "Round End: Gorm eats every Morsel you have: heal your Nexus 1 for each, then they die. A full belly fights: grant him Everywhere +1|+1 for each. Your Nexus takes 3 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -1802,6 +1914,17 @@
               },
               "duration": "permanent",
               "everywhere": true
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 3
             }
           ]
         }
@@ -1925,7 +2048,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_sorvane",
-      "text": "When an ally dies, deal 3 to the strongest enemy and grant your Soldier allies +2|+0.",
+      "text": "When an ally dies, deal 3 to the strongest enemy and grant your Soldier allies +2|+0. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -1978,6 +2101,17 @@
                 "op": ">=",
                 "right": 1
               }
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -2203,7 +2337,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_specimen_v",
-      "text": "When an allied Construct dies, deal 3 to the enemy Nexus and summon a Lab Drone.",
+      "text": "When an allied Construct dies, deal 3 to the enemy Nexus and summon a Lab Drone. When an ally attacks, the wound teaches it something: it gets +4|+4 and heal your Nexus 10.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -2222,6 +2356,23 @@
             {
               "type": "event_card_subtype",
               "subtype": "construct"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 4,
+              "health": 4,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 10
             }
           ]
         }
@@ -2336,7 +2487,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_grask",
-      "text": "Round Start: Grant all allies +2|+2, then deal 1 to them. With 10 or more Rage, they also get +4|+0 and Overwhelm this round.",
+      "text": "Round Start: Grant all allies +2|+2, then deal 1 to them. With 10 or more Rage, they also get +4|+0 and Overwhelm this round. When an ally attacks, the pain feels good: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -2377,6 +2528,23 @@
               "type": "counter_at_least",
               "counter": "rage",
               "value": 10
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -2441,7 +2609,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_velzhar",
-      "text": "Round Start: Corrupted enemies get -1|-0 for good, and your allies get +1|+0 for it.",
+      "text": "Round Start: Corrupted enemies get -1|-0 for good, and your allies get +1|+0 for it. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -2462,6 +2630,17 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -2471,7 +2650,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_velzhar",
-      "text": "Round Start: Corrupt all enemies. When a Corrupted enemy dies, drain 3 from the enemy Nexus.",
+      "text": "Round Start: Corrupt all enemies. When a Corrupted enemy dies, drain 3 from the enemy Nexus. When you play a card, the rift sighs: your strongest ally gets +1|+1 and heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -2497,6 +2676,23 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "corrupted"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
             }
           ]
         }
@@ -2875,7 +3071,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_lio",
-      "text": "When you cast your second spell each round, grant your champions +3|+3.",
+      "text": "When you cast your second spell each round, grant your champions +3|+3. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "spell_cast",
@@ -2896,6 +3092,17 @@
               },
               "op": "==",
               "right": 2
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -3198,7 +3405,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_tova",
-      "text": "When your allies have dealt 6 or more to the enemy Nexus in a round, Rally (once a round).",
+      "text": "When your allies have dealt 6 or more to the enemy Nexus in a round, Rally (once a round). Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_strikes_nexus",
@@ -3245,6 +3452,17 @@
                   -1
                 ]
               }
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -3300,7 +3518,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_skarn",
-      "text": "When you discard a card, grant your strongest ally +1|+0 for each mana it cost. Every 4th discard turns up a find: Conjure a unit that costs 4 or less. It costs 2 less.",
+      "text": "When you discard a card, grant your strongest ally +1|+0 for each mana it cost. Every 4th discard turns up a find: Conjure a unit that costs 4 or less. It costs 2 less. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "card_discarded",
@@ -3351,6 +3569,17 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -3360,7 +3589,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_skarn",
-      "text": "When you discard a unit, it crawls out of the heap: summon a copy of it. The whole heap stirs with it: grant all allies +1|+0.",
+      "text": "When you discard a unit, it crawls out of the heap: summon a copy of it. The whole heap stirs with it: grant all allies +1|+0. When you play a card, somebody threw this away: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "card_discarded",
@@ -3391,6 +3620,23 @@
             {
               "type": "event_card_type",
               "card_type": "unit"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }
@@ -3658,7 +3904,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_oren",
-      "text": "When an ally with Quick Attack, Elusive or Tough attacks, grant it +2|+2 this round. Round Start: Wood, bone and bark: your allies get +0|+2.",
+      "text": "When an ally with Quick Attack, Elusive or Tough attacks, grant it +2|+2 this round. Round Start: Wood, bone and bark: your allies get +0|+2. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -3702,6 +3948,17 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -3711,7 +3968,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_oren",
-      "text": "Round Start: Your allies wear Oren's mask this round. Stag: Quick Attack. Serpent: Elusive. Bear: +0|+3 and Tough.",
+      "text": "Round Start: Your allies wear Oren's mask this round. Stag: Quick Attack. Serpent: Elusive. Bear: +0|+3 and Tough. When an ally attacks, the mask smiles: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -3807,6 +4064,23 @@
                   "card": "base:oren_3"
                 }
               ]
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -4007,7 +4281,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_idris",
-      "text": "Round End: If your opponent holds 3 or more cards, they discard one at random.",
+      "text": "Round End: If your opponent holds 3 or more cards, they discard one at random. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -4027,6 +4301,17 @@
               },
               "op": ">=",
               "right": 3
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -4236,7 +4521,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_sefa",
-      "text": "Round End: If 6 or more allies have died this battle, revive your 6 most recently dead allies (once a battle). Round Start: The lantern swings: your Elementals get +1|+1 Everywhere.",
+      "text": "Round End: If 6 or more allies have died this battle, revive your 6 most recently dead allies (once a battle). Round Start: The lantern swings: your Elementals get +1|+1 Everywhere. When you summon an ally, a second lantern is lit: heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -4276,6 +4561,16 @@
               "duration": "permanent",
               "with_subtype": "elemental",
               "everywhere": true
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }

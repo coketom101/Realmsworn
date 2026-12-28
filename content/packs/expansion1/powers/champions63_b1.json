@@ -128,7 +128,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ruska",
-      "text": "Round Start: Bloodrush is on from the start of the round. Every 4th hit on the enemy Nexus, the pack runs again: Rally.",
+      "text": "Round Start: Bloodrush is on from the start of the round. Every 4th hit on the enemy Nexus, the pack runs again: Rally. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -166,6 +166,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -227,7 +238,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ruska",
-      "text": "When an ally strikes the enemy Nexus, grant all allies +2|+0.",
+      "text": "When an ally strikes the enemy Nexus, grant all allies +2|+0. When an ally attacks, the oars are still wet: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "ally_strikes_nexus",
@@ -238,6 +249,23 @@
               "power": 2,
               "health": 0,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }
@@ -411,7 +439,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_vexa",
-      "text": "Every ally has Spectacle: when an ally kills an enemy, add 1 Crowd. Every 6th Crowd, give them what they came for.",
+      "text": "Every ally has Spectacle: when an ally kills an enemy, add 1 Crowd. Every 6th Crowd, give them what they came for. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_kills",
@@ -464,6 +492,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -520,7 +559,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_vexa",
-      "text": "Round Start: Grant all allies +1|+1 for each 4 Crowd.",
+      "text": "Round Start: Grant all allies +1|+1 for each 4 Crowd. When an ally attacks, the arena roars: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -552,6 +591,23 @@
               "type": "counter_at_least",
               "counter": "crowd",
               "value": 4
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -681,7 +737,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hrodna",
-      "text": "Your allies with Overwhelm also have Rampage. Every 3rd kill shakes the ground: grant all allies +1|+0 and Overwhelm. Round Start: Ale and bruises: your allies get +1|+1.",
+      "text": "Your allies with Overwhelm also have Rampage. Every 3rd kill shakes the ground: grant all allies +1|+0 and Overwhelm. Round Start: Ale and bruises: your allies get +1|+1. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -748,6 +804,17 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -827,7 +894,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hrodna",
-      "text": "Your allies have Rampage. When an ally kills an enemy, deal 3 to the strongest other enemy.",
+      "text": "Your allies have Rampage. When an ally kills an enemy, deal 3 to the strongest other enemy. When an ally attacks, the swing carries on: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -857,6 +924,23 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }
@@ -947,7 +1031,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ottavia",
-      "text": "When you summon an ally with Flank, grant your allies +0|+2.",
+      "text": "When you summon an ally with Flank, grant your allies +0|+2. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -964,6 +1048,17 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "expansion1:flank"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -1078,7 +1173,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ottavia",
-      "text": "Round Start: Grant all allies +2|+2, and the ends of the line another +2|+2.",
+      "text": "Round Start: Grant all allies +2|+2, and the ends of the line another +2|+2. When an ally attacks, the Ninth keeps its step: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1113,6 +1208,23 @@
               },
               "op": ">=",
               "right": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }
@@ -1258,7 +1370,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_aldric",
-      "text": "Allegiance needs only 2 Iron Dominion allies: Round Start, if you have 2, grant all allies +2|+0 this round. Round Start: Colours high: your allies get +1|+1.",
+      "text": "Allegiance needs only 2 Iron Dominion allies: Round Start, if you have 2, grant all allies +2|+0 this round. Round Start: Colours high: your allies get +1|+1. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1293,6 +1405,17 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -1302,7 +1425,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_aldric",
-      "text": "Aldric carries Ensign's Banner (+2|+2, Tough). Your Soldiers get +2|+2. When a Soldier attacks, for the Dominion: deal 2 to the weakest enemy.",
+      "text": "Aldric carries Ensign's Banner (+2|+2, Tough). Your Soldiers get +2|+2. When a Soldier attacks, for the Dominion: deal 2 to the weakest enemy. When an ally attacks, the banner does not dip: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1343,6 +1466,23 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -1508,7 +1648,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_livia",
-      "text": "Round Start: If the Treasury holds 5 or more, draw 1. If it holds 6 or more, hire a guard: summon a Vault Guard.",
+      "text": "Round Start: If the Treasury holds 5 or more, draw 1. If it holds 6 or more, hire a guard: summon a Vault Guard. When you play a card, it is entered in the books: your strongest ally gets +1|+1 and heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1539,6 +1679,23 @@
               "type": "counter_at_least",
               "counter": "treasury",
               "value": 6
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
             }
           ]
         }
@@ -1688,7 +1845,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_livia",
-      "text": "Round Start: If the Treasury holds 10, grant all allies +3|+3. Round Start: A fine for loitering: deal 2 to the strongest enemy and your allies get +1|+0.",
+      "text": "Round Start: If the Treasury holds 10, grant all allies +3|+3. Round Start: A fine for loitering: deal 2 to the strongest enemy and your allies get +1|+0. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1723,6 +1880,17 @@
               "power": 1,
               "health": 0,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -1944,7 +2112,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hask",
-      "text": "Hask carries Sergeant's Whistle (+2|+2, Quick Attack). Your Soldiers get +2|+0 and Drill.",
+      "text": "Hask carries Sergeant's Whistle (+2|+2, Quick Attack). Your Soldiers get +2|+0 and Drill. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1969,6 +2137,17 @@
               "subtype": "soldier"
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -1978,7 +2157,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hask",
-      "text": "Your allies have Drill. When an ally attacks, grant it +2|+2.",
+      "text": "Your allies have Drill. When an ally attacks, grant it +2|+2. When an ally attacks, wheel and go again: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -2000,6 +2179,23 @@
               "power": 2,
               "health": 2,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -2059,7 +2255,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ulfra",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Test of Strength, or your Test of Strength in hand costs 2 less. Every 5th Might, a youngster wants to train: summon an Iron Whelp.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Test of Strength, or your Test of Strength in hand costs 2 less. Every 5th Might, a youngster wants to train: summon an Iron Whelp. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2097,6 +2293,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -2273,7 +2480,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ulfra",
-      "text": "Round Start: If you have 3+ allies with 5+ Power, grant all allies +3|+3. With fewer, the mountain waits: grant all allies +1|+2.",
+      "text": "Round Start: If you have 3+ allies with 5+ Power, grant all allies +3|+3. With fewer, the mountain waits: grant all allies +1|+2. When an ally attacks, the ground shakes for friends: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -2316,6 +2523,23 @@
               },
               "op": "<",
               "right": 3
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }

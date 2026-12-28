@@ -77,7 +77,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wendell",
-      "text": "When I level up: Deal 3 to all enemies. Round Start: He is trying to stay calm: deal 3 to the weakest enemy.",
+      "text": "When I level up: Deal 3 to all enemies. Round Start: He is trying to stay calm: deal 3 to the weakest enemy. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "champion_levels_up",
@@ -106,6 +106,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -221,7 +232,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_wendell",
-      "text": "Every second time I level up in a battle: Rally. Every 3rd time, the street clears: Stun all enemies.",
+      "text": "Every second time I level up in a battle: Rally. Every 3rd time, the street clears: Stun all enemies. When an ally attacks, the marrows are safe: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "champion_levels_up",
@@ -273,6 +284,23 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }

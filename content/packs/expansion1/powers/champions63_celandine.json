@@ -116,7 +116,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_celandine",
-      "text": "When a Chime rings: Grant the units in your hand +2|+2.",
+      "text": "When a Chime rings: Grant the units in your hand +2|+2. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "chime_rung",
@@ -128,6 +128,17 @@
               "health": 2
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -137,7 +148,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_celandine",
-      "text": "Every Chime gives a second blessing at random. Every 6th Chime, name the note yourself.",
+      "text": "Every Chime gives a second blessing at random. Every 6th Chime, name the note yourself. When you play a card, a chime finds the wind: your strongest ally gets +1|+1 and heal your Nexus 3.",
       "abilities": [
         {
           "trigger": "chime_rung",
@@ -320,6 +331,23 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
             }
           ]
         }

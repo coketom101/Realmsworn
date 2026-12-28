@@ -129,7 +129,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_mae",
-      "text": "Allies without Quickdraw shoot too: when you summon one, deal 2 to the weakest enemy. When an enemy attacks, six guns answer: deal 3 to it.",
+      "text": "Allies without Quickdraw shoot too: when you summon one, deal 2 to the weakest enemy. When an enemy attacks, six guns answer: deal 3 to it. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -170,6 +170,17 @@
               "op": "damage",
               "target": "event_unit",
               "amount": 3
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -217,7 +228,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_mae",
-      "text": "Round Start: Deal 1 to all enemies and the enemy Nexus for every 3 Quickdraw shots fired.",
+      "text": "Round Start: Deal 1 to all enemies and the enemy Nexus for every 3 Quickdraw shots fired. When an ally attacks, the smoke is still rising: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -252,6 +263,23 @@
               "type": "counter_at_least",
               "counter": "shots",
               "value": 3
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }
@@ -346,7 +374,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_wren",
-      "text": "When an ally with Overwhelm strikes the enemy Nexus, draw 1 (once a round). Every 4th hit tramples the fence: your Beasts get +1|+1.",
+      "text": "When an ally with Overwhelm strikes the enemy Nexus, draw 1 (once a round). Every 4th hit tramples the fence: your Beasts get +1|+1. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_strikes_nexus",
@@ -397,6 +425,17 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -513,7 +552,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_wren",
-      "text": "When an ally attacks, it gets +2|+2 and deals 2 to the enemy Nexus.",
+      "text": "When an ally attacks, it gets +2|+2 and deals 2 to the enemy Nexus. When an ally attacks, the herd moves as one: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -529,6 +568,23 @@
               "op": "damage",
               "target": "enemy_nexus",
               "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -927,7 +983,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hosea",
-      "text": "When you play a unit that costs 5 or more, draw 1 and refill 1 mana (once a round). Every 3rd whistle, the whole train moves: grant all allies +2|+2.",
+      "text": "When you play a unit that costs 5 or more, draw 1 and refill 1 mana (once a round). Every 3rd whistle, the whole train moves: grant all allies +2|+2. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -1005,6 +1061,17 @@
               "right": 1
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -1014,7 +1081,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_hosea",
-      "text": "When you play a card that costs 5 or more, grant your allies +2|+2 and heal your Nexus 2. Round Start: Coal for everybody: your allies get +1|+1.",
+      "text": "When you play a card that costs 5 or more, grant your allies +2|+2 and heal your Nexus 2. Round Start: Coal for everybody: your allies get +1|+1. When an ally attacks, another mile of track: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -1052,6 +1119,23 @@
               "power": 1,
               "health": 1,
               "duration": "permanent"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }

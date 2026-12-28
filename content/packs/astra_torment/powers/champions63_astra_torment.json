@@ -254,7 +254,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_vexis",
-      "text": "Vexis carries Warden's Keyring (+2|+3, Tough). When a Tormentor ally attacks, Shackle the weakest enemy. Round Start: Iron discipline: your Tormentors get +1|+1 Everywhere.",
+      "text": "Vexis carries Warden's Keyring (+2|+3, Tough). When a Tormentor ally attacks, Shackle the weakest enemy. Round Start: Iron discipline: your Tormentors get +1|+1 Everywhere. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_attacks",
@@ -305,6 +305,17 @@
               "everywhere": true
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -314,7 +325,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_vexis",
-      "text": "When a Shackled enemy dies, Shackle the strongest enemy and deal 3 to the enemy Nexus.",
+      "text": "When a Shackled enemy dies, Shackle the strongest enemy and deal 3 to the enemy Nexus. When you play a card, a key turns in the dark: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -346,6 +357,23 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "astra_torment:shackle"
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }
@@ -447,7 +475,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_hollowmaw",
-      "text": "When an ally with Last Breath dies, add 1 Offering and grant your Acolyte allies +2|+0. Round Start: It is hungry: your allies get +1|+1 and deal 3 to the strongest enemy.",
+      "text": "When an ally with Last Breath dies, add 1 Offering and grant your Acolyte allies +2|+0. Round Start: It is hungry: your allies get +1|+1 and deal 3 to the strongest enemy. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -487,6 +515,17 @@
               "op": "damage",
               "target": "strongest_enemy",
               "amount": 3
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -628,7 +667,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_hollowmaw",
-      "text": "Your Last Breath effects go off twice. With 10 allies dead, the Maw rises: Round End: drain 4 from the enemy Nexus.",
+      "text": "Your Last Breath effects go off twice. With 10 allies dead, the Maw rises: Round End: drain 4 from the enemy Nexus. When you summon an ally, the altar licks its lips: it gets +1|+1 and heal your Nexus 4.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -657,6 +696,23 @@
               },
               "op": ">=",
               "right": 10
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 1,
+              "health": 1,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 4
             }
           ]
         }
@@ -754,7 +810,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_seratha",
-      "text": "When an enemy with Contagion dies, heal your Nexus 3 and draw 1 (once a round).",
+      "text": "When an enemy with Contagion dies, heal your Nexus 3 and draw 1 (once a round). Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "enemy_dies",
@@ -778,6 +834,17 @@
           "restriction": {
             "per_round": 1
           }
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -787,7 +854,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_seratha",
-      "text": "Round Start: Deal 2 more to each enemy with Contagion.",
+      "text": "Round Start: Deal 2 more to each enemy with Contagion. When you summon an ally, the swarm finds a warm wall: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -797,6 +864,23 @@
               "target": "all_enemies",
               "amount": 2,
               "with_keyword": "astra_torment:contagion"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }
@@ -958,7 +1042,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_dreadmaw",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Shadow Jackal, or your Shadow Jackal in hand gets +2|+2. Round Start: A pup answers the howl: summon a Gloom Cur.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Shadow Jackal, or your Shadow Jackal in hand gets +2|+2. Round Start: A pup answers the howl: summon a Gloom Cur. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -986,6 +1070,17 @@
             {
               "op": "summon",
               "card": "astra_torment:whimpering_cur"
+            }
+          ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
             }
           ]
         }
@@ -1171,7 +1266,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_dreadmaw",
-      "text": "Your allies have Terror. The first time an ally strikes the enemy Nexus each round, Rally. At 10 Nexus strikes the night never lifts: Terror allies have Double Attack.",
+      "text": "Your allies have Terror. The first time an ally strikes the enemy Nexus each round, Rally. At 10 Nexus strikes the night never lifts: Terror allies have Double Attack. When an ally attacks, a dream turns over: it gets +2|+2 and heal your Nexus 6.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -1210,6 +1305,23 @@
               "type": "counter_at_least",
               "counter": "nexus_strikes",
               "value": 10
+            }
+          ]
+        },
+        {
+          "trigger": "ally_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 6
             }
           ]
         }

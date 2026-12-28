@@ -6,9 +6,9 @@ the marks stay on the scale kept since 25 December, so a set climbs only by play
 
 | Star set | Rated 8 or lower before | Now | Average before | Average now | Lowest now |
 | --- | --- | --- | --- | --- | --- |
-| Own set | 242 | 7 | 7.7 | 9.0 | 7.3 |
-| Second set | 256 | 6 | 6.4 | 9.4 | 7.3 |
-| Third set | 265 | 5 | 6.2 | 9.4 | 7.5 |
+| Own set | 242 | 0 | 7.7 | 9.1 | 8.1 |
+| Second set | 256 | 0 | 6.4 | 9.5 | 8.1 |
+| Third set | 265 | 0 | 6.2 | 9.5 | 8.1 |
 
 The second and third sets first went above 7 (raise_sets_1.py to raise_sets_4.py, the same way as the own sets in
 above_seven_2026-12-27.md) and then above 8 with the rest.
@@ -44,7 +44,7 @@ Trials on eight champions:
 | Before | 128 of 891 |
 | After the first two rounds | 839 |
 | After more for the last 52 | 873 |
-| After an answer for the last 18 | 873 |
+| After an answer for the last 18 | 891 |
 
 ## What it did to the adventures
 
@@ -65,13 +65,16 @@ Every feature on, every star, tools/balance_recheck.py. Runs won by bots:
 
 - **Balanced is easier than its goals say**, by choice. A champion that hardly loses Nexus on Power Fantasy hardly loses it
   on Balanced either. Its Nightmare enemies got 48% more Power and Health against the own set (was 24%) and 44% against
-  the spare sets (was 16%; AdventureRun.OWN_SET_ANSWER, SPARE_SET_ANSWER). 60% instead of 48% moved the Nightmares by one to three points,
-  so strength alone does not bring the goals back.
+  the spare sets (was 16%; AdventureRun.OWN_SET_ANSWER, SPARE_SET_ANSWER). 60% instead of 48% moved the
+  Nightmares by one to three points, so strength alone does not bring the goals back.
 - **No boss got more health.** Thomas finds the boss Nexus too much already.
 - The other roads of Balanced and all of Power Fantasy keep their enemies as they were. The ratings are measured on Power
   Fantasy, so tougher enemies there would pull every mark down again.
 - What would make the Nightmares hard again without more boss health: enemies that weaken healing, or fewer points of
   healing on Balanced only. Not done, because nobody asked for it.
+
+- 26 sets that were above 8 already read a little lower than before and are still above it (none of them lost a star's words
+  or numbers). Since 27 December an empty deck is topped up, which plays some of their battles out differently.
 
 ## Every star set
 
@@ -116,7 +119,7 @@ Before and after, own set, second set, third set.
 | Captain Wrack of the Drowned Bell | 7.1 to 9.3 | 7.7 to 10.0 | 6.0 to 9.1 |
 | Casimir | 7.5 to 8.8 | 8.8 to 8.8 | 9.5 to 9.4 |
 | Celandine Galefair | 7.5 to 9.5 | 7.4 to 9.7 | 8.6 to 10.0 |
-| Chiyo Hanabira | 8.2 to 8.0 | 6.9 to 7.3 | 6.6 to 9.0 |
+| Chiyo Hanabira | 8.2 to 10.0 | 6.9 to 10.0 | 6.6 to 9.0 |
 | Chron'Vel | 7.3 to 9.7 | 10.0 to 8.4 | 6.1 to 10.0 |
 | Corisande Pike | 8.1 to 8.1 | 4.8 to 10.0 | 2.0 to 8.1 |
 | Corra Tallowmere | 10.0 to 10.0 | 5.7 to 8.4 | 6.0 to 10.0 |
@@ -128,7 +131,7 @@ Before and after, own set, second set, third set.
 | Cyrene Stillword | 7.1 to 9.1 | 7.2 to 10.0 | 5.2 to 8.8 |
 | Dace Edgewise | 7.7 to 9.4 | 7.8 to 9.5 | 7.5 to 9.7 |
 | Dagny Hornblow | 7.9 to 9.4 | 10.0 to 10.0 | 7.1 to 9.7 |
-| Daigo Raikō | 7.1 to 7.5 | 3.1 to 8.5 | 6.8 to 7.7 |
+| Daigo Raikō | 7.1 to 10.0 | 3.1 to 8.5 | 6.8 to 10.0 |
 | Dain Corrowmark | 7.7 to 9.5 | 7.7 to 10.0 | 6.2 to 10.0 |
 | Domina Vexa Pitcaller | 7.5 to 9.5 | 6.0 to 8.2 | 5.0 to 9.0 |
 | Dominy Fallstone | 7.5 to 8.1 | 8.4 to 10.0 | 8.4 to 10.0 |
@@ -140,7 +143,7 @@ Before and after, own set, second set, third set.
 | Durga Scale-Smith | 7.5 to 9.7 | 7.5 to 9.3 | 3.1 to 10.0 |
 | Ebba Stonemarch | 7.3 to 8.6 | 6.7 to 9.7 | 5.2 to 8.4 |
 | Edmund Gray | 9.4 to 9.4 | 7.0 to 10.0 | 6.8 to 8.1 |
-| Eirlys Highmere | 7.4 to 7.3 | 7.6 to 8.0 | 6.6 to 7.5 |
+| Eirlys Highmere | 7.4 to 10.0 | 7.6 to 10.0 | 6.6 to 10.0 |
 | Emberlyn Hushwood | 7.1 to 9.1 | 10.0 to 10.0 | 7.3 to 8.7 |
 | Empress Sorvane | 7.4 to 9.7 | 7.1 to 10.0 | 7.8 to 10.0 |
 | Ensign Aldric Banneret | 7.8 to 9.5 | 5.6 to 10.0 | 5.9 to 10.0 |
@@ -175,7 +178,7 @@ Before and after, own set, second set, third set.
 | Hessa Brightanvil | 7.5 to 9.0 | 6.7 to 9.4 | 5.2 to 10.0 |
 | Hettie Brine | 7.5 to 9.1 | 5.6 to 10.0 | 9.0 to 10.0 |
 | Hettle Mossbrood | 7.6 to 8.4 | 6.9 to 9.3 | 6.6 to 10.0 |
-| Hilde Gantry | 7.5 to 9.3 | 6.2 to 7.5 | 5.8 to 9.7 |
+| Hilde Gantry | 7.5 to 9.3 | 6.2 to 10.0 | 5.8 to 9.7 |
 | Hinako Sorano | 7.7 to 8.4 | 6.2 to 10.0 | 1.3 to 10.0 |
 | Hisoka Tsumuji | 7.2 to 9.5 | 7.4 to 10.0 | 6.6 to 10.0 |
 | Hollis Cairnwright | 7.4 to 8.4 | 7.2 to 9.7 | 7.4 to 8.6 |
@@ -196,19 +199,19 @@ Before and after, own set, second set, third set.
 | Jalena Goldcrest | 7.8 to 9.0 | 6.4 to 10.0 | 6.4 to 10.0 |
 | Jarek Hearthwell | 8.1 to 8.1 | 7.7 to 10.0 | 7.2 to 9.2 |
 | Jed Cole | 8.2 to 9.3 | 7.5 to 10.0 | 6.9 to 10.0 |
-| Juleth Hearthwell | 8.1 to 8.1 | 8.0 to 9.5 | 8.1 to 7.6 |
+| Juleth Hearthwell | 8.1 to 8.1 | 8.0 to 9.5 | 8.1 to 10.0 |
 | Juniper Quickwick | 8.1 to 10.0 | 6.9 to 10.0 | 6.0 to 10.0 |
 | Juno Kessler | 7.7 to 10.0 | 10.0 to 9.5 | 5.9 to 9.7 |
 | Kael, Pit Hunter | 7.8 to 9.5 | 7.4 to 8.8 | 4.2 to 10.0 |
 | Kaela | 7.2 to 9.3 | 2.9 to 8.8 | 6.5 to 9.5 |
 | Kaiden Hoshiro | 7.7 to 9.1 | 5.3 to 8.4 | 5.5 to 9.5 |
 | Kaito, Wandering Fist | 8.1 to 8.1 | 5.7 to 10.0 | 5.0 to 10.0 |
-| Kaz Moreno | 7.2 to 7.7 | 4.3 to 10.0 | 6.5 to 10.0 |
+| Kaz Moreno | 7.2 to 10.0 | 4.3 to 10.0 | 6.5 to 10.0 |
 | Kenzo Matsuda | 7.3 to 9.5 | 5.8 to 9.3 | 7.8 to 9.5 |
 | Kesh Thrumhollow | 7.5 to 9.4 | 3.3 to 10.0 | 6.3 to 8.9 |
 | Kessa-9 | 7.5 to 8.2 | 6.0 to 9.4 | 6.6 to 9.7 |
 | Kestrel Ashwing | 7.8 to 9.1 | 6.1 to 10.0 | 7.2 to 8.8 |
-| Kethra Spinecaller | 8.5 to 7.7 | 5.2 to 10.0 | 5.9 to 9.0 |
+| Kethra Spinecaller | 8.5 to 9.7 | 5.2 to 10.0 | 5.9 to 9.0 |
 | Kethra, the Final Scale | 7.5 to 9.1 | 4.8 to 10.0 | 7.4 to 10.0 |
 | Kilnmother Hadda | 7.1 to 8.1 | 5.2 to 10.0 | 5.8 to 8.2 |
 | Koharu Ibuki | 8.1 to 8.1 | 7.5 to 10.0 | 5.9 to 9.5 |
@@ -255,7 +258,7 @@ Before and after, own set, second set, third set.
 | Nnel the Many | 9.1 to 9.1 | 8.1 to 10.0 | 4.3 to 8.5 |
 | Null, the Unmaker | 8.1 to 8.1 | 7.1 to 10.0 | 7.0 to 8.4 |
 | Nyx-7 | 7.5 to 8.8 | 6.3 to 10.0 | 5.6 to 10.0 |
-| Odessa Wick | 8.1 to 8.1 | 8.8 to 7.6 | 7.8 to 10.0 |
+| Odessa Wick | 8.1 to 8.1 | 8.8 to 10.0 | 7.8 to 10.0 |
 | Odran Rimeborn | 8.1 to 8.1 | 7.4 to 8.1 | 6.3 to 10.0 |
 | Old Kettu | 7.6 to 9.0 | 7.6 to 10.0 | 4.5 to 8.8 |
 | Ommu | 7.7 to 9.5 | 7.4 to 10.0 | 5.8 to 8.6 |
@@ -288,7 +291,7 @@ Before and after, own set, second set, third set.
 | Raskol Deepfield | 7.3 to 8.8 | 5.6 to 10.0 | 7.2 to 9.3 |
 | Reiko Shirogane | 7.2 to 8.4 | 5.8 to 8.2 | 4.9 to 9.5 |
 | Rhea Brandt | 7.7 to 10.0 | 4.4 to 10.0 | 4.4 to 10.0 |
-| Rhoswen of the Last Watch | 7.8 to 9.7 | 6.4 to 10.0 | 3.1 to 7.7 |
+| Rhoswen of the Last Watch | 7.8 to 9.7 | 6.4 to 10.0 | 3.1 to 10.0 |
 | Rin Kagehara | 7.5 to 9.1 | 6.2 to 8.6 | 7.1 to 10.0 |
 | Ringmaster Corvo Lurch | 9.5 to 9.3 | 7.3 to 9.7 | 7.6 to 8.7 |
 | Rosalind Vey | 7.1 to 9.3 | 6.7 to 8.6 | 5.8 to 8.4 |
@@ -319,16 +322,16 @@ Before and after, own set, second set, third set.
 | Sol Gallagher | 7.6 to 9.7 | 3.6 to 9.7 | 1.7 to 10.0 |
 | Sola Brindlethorn | 7.5 to 8.9 | 10.0 to 9.4 | 5.9 to 8.2 |
 | Sorrel Blackthorn | 7.3 to 8.8 | 6.1 to 10.0 | 5.5 to 9.7 |
-| Specimen V | 7.3 to 7.9 | 6.0 to 10.0 | 7.1 to 8.7 |
+| Specimen V | 7.3 to 9.5 | 6.0 to 10.0 | 7.1 to 8.7 |
 | Sumi Kurogane | 7.7 to 9.1 | 7.0 to 9.4 | 8.6 to 10.0 |
 | Sythrix | 7.4 to 8.6 | 5.0 to 9.5 | 4.3 to 8.4 |
 | Tad Hearthwell | 7.4 to 8.7 | 6.9 to 8.8 | 6.8 to 9.7 |
 | Takharu | 7.8 to 8.8 | 5.6 to 10.0 | 5.4 to 8.4 |
-| Takumi Seno | 8.1 to 8.1 | 6.1 to 7.5 | 6.1 to 10.0 |
+| Takumi Seno | 8.1 to 8.1 | 6.1 to 10.0 | 6.1 to 10.0 |
 | Tamlin Hearthwell | 7.4 to 9.5 | 3.6 to 8.8 | 7.4 to 10.0 |
 | Tamsin, Clockwright | 8.1 to 8.1 | 5.2 to 9.1 | 7.3 to 9.5 |
 | Tansy Gallowglass | 7.3 to 9.5 | 7.1 to 10.0 | 7.7 to 10.0 |
-| Tavi Skyclaw | 7.8 to 7.8 | 6.7 to 8.4 | 6.2 to 10.0 |
+| Tavi Skyclaw | 7.8 to 9.7 | 6.7 to 8.4 | 6.2 to 10.0 |
 | Teo Brannick | 8.1 to 8.1 | 7.7 to 10.0 | 6.7 to 8.9 |
 | Tessaly Hitch | 7.8 to 9.5 | 3.4 to 10.0 | 1.7 to 8.1 |
 | Tharald Runecarver | 7.9 to 9.4 | 1.3 to 10.0 | 6.0 to 10.0 |
@@ -340,7 +343,7 @@ Before and after, own set, second set, third set.
 | Tibbet Moorwhistle | 7.1 to 8.9 | 5.7 to 10.0 | 10.0 to 10.0 |
 | Tiko | 7.4 to 8.9 | 7.3 to 8.1 | 5.6 to 9.3 |
 | Tilda Tumble | 8.1 to 8.1 | 10.0 to 10.0 | 6.6 to 8.1 |
-| Tokiko Minase | 7.8 to 9.1 | 5.7 to 7.8 | 5.8 to 7.8 |
+| Tokiko Minase | 7.8 to 9.1 | 5.7 to 10.0 | 5.8 to 10.0 |
 | Tomoe Shirasagi | 7.5 to 8.8 | 1.3 to 8.6 | 7.0 to 8.1 |
 | Treasurer Livia Coinwright | 7.9 to 9.3 | 7.1 to 9.1 | 5.3 to 8.4 |
 | Tsubaki | 7.4 to 9.4 | 8.4 to 10.0 | 8.4 to 10.0 |

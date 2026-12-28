@@ -1,38 +1,7 @@
 {
- "about": "What .github/workflows/champion-ratings.yml plays: pushing a change to this file on a branch starts the runs (tools/champion_ratings.py says what to do with the results). sets: the star sets to rate; runs: roads per champion and test; only: champion ids to rate again, [] = all. only_sets: other lists for single sets, {\"2\": [ids]}.",
- "sets": [
-  1,
-  2,
-  3
- ],
- "runs": 12,
- "only": [],
- "why": "The last 18 star sets below 8 (28 Dec 2026): units no frost can hold, guards for the first rounds, Eirlys' second throne counted",
- "tests": [],
- "only_sets": {
-  "1": [
-   "base:champ_specimen_v",
-   "beyond:champ_chiyo",
-   "beyond:champ_daigo",
-   "beyond:champ_kaz",
-   "beyond:champ_kethra",
-   "beyond:champ_tavi",
-   "expansion1:champ_eirlys"
-  ],
-  "2": [
-   "beyond:champ_chiyo",
-   "beyond:champ_odessa",
-   "beyond:champ_takumi",
-   "beyond:champ_tokiko",
-   "expansion1:champ_eirlys",
-   "expansion1:champ_hilde"
-  ],
-  "3": [
-   "base:champ_rhoswen",
-   "beyond:champ_daigo",
-   "beyond:champ_tokiko",
-   "expansion1:champ_eirlys",
-   "forgotten:champ_juleth"
-  ]
- }
+  "about": "What .github/workflows/champion-ratings.yml plays: pushing a change to this file on a branch starts the runs (tools/champion_ratings.py says what to do with the results). sets: the star sets to rate; runs: roads per champion and test; only: champion ids to rate again, [] = all.",
+  "sets": [2, 3],
+  "runs": 12,
+  "only": [],
+  "why": "The two new star sets of all 297 champions (PR 524, 25 Dec 2026)"
 }

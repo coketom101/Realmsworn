@@ -49,4 +49,29 @@ badly on purpose. Roads won, before and after:
 For comparison, 24 champions picked at random won 24 of 50 roads with one star and 43 of 48 with three. A road more or
 less for one champion is luck (Ysmeine, Pascal).
 
-RATINGS_HERE
+## The ratings afterwards
+
+The ten were rated again with all three star sets (12 roads each, Champion ratings run 52236072470). With six stars all of them still
+win every Nightmare, so the marks hardly move; every set stays above 8 (lowest 8.1: Thorvaxis' third and Ul-Shen's second).
+
+| Champion | Overall power, sets 1 / 2 / 3 before | after | Early roads won with the own set, before → after | Nightmare without stars, before → after |
+|---|---|---|---|---|
+| Hulda | 9.5 / 10 / 10 | 10 / 10 / 10 | 38% → 92% | 1 → 2 of 12 |
+| Bridget | 9.5 / 10 / 9.7 | 9.7 / 10 / 9.1 | 38% → 92% | 2 → 3 |
+| Thorvaxis | 9.1 / 9.5 / 8.1 | 9.5 / 9.5 / 8.1 | 58% → 83% | 2 → 2 |
+| Ul-Shen | 8.4 / 8.2 / 10 | 8.8 / 8.1 / 10 | 54% → 83% | 4 → 7 |
+| Cyrene | 9.1 / 10 / 8.8 | 9.4 / 10 / 8.9 | 54% → 83% | 5 → 8 |
+| Ysmeine | 9.5 / 10 / 10 | 9.5 / 10 / 10 | 96% → 96% | 5 → 9 |
+| Orla | 10 / 10 / 10 | 10 / 10 / 10 | 33% → 92% | 3 → 1 |
+| Draxon | 9.7 / 10 / 8.5 | 9.7 / 10 / 8.6 | 46% → 100% | 5 → 5 |
+| Pascal | 9.5 / 10 / 10 | 9.5 / 10 / 10 | 62% → 83% | 4 → 3 |
+| Dreadmaw | 9.5 / 9.1 / 9.7 | 10 / 9.3 / 9.7 | 21% → 88% | 4 → 5 |
+
+"Early roads" are the one- and three-star tests together. "Best to start with" is now the own
+set for eight of the ten (Thorvaxis' and Ul-Shen's are as good as level with a spare one); before, it was a spare set for nine.
+
+Orla and Pascal seemed worse on a Nightmare without any stars, so those two were played 48 times each on the same seeds:
+Orla 10 before and 8 after (6.0 and 6.1 stops far), Pascal 12 and 15 (7.1 and 8.1 stops far). That is luck for Orla, and she has not
+become better there either: a Nightmare without stars stays out of her reach most of the time.
+
+The star power marks (how much the stars add) fall for Ysmeine, Ul-Shen and Cyrene, because the champions are stronger without them.

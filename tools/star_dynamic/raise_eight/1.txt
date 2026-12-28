@@ -116,7 +116,7 @@ beyond:sev 6 p2 3 the backup is clean
 beyond:silas 6 a2 3 the hammer clicks
 beyond:sumi 6 c1 5 the ink runs up the page
 beyond:takharu 1 s1 3 the scarabs know the way home
-beyond:tavi 4 a3 3x3 the air is thin and hers
+beyond:tavi 4 a4 3x4 the air is thin and hers
 beyond:teremun 6 p1 4 the treasury takes its share
 beyond:thale 3 p1 6 that is a clue
 beyond:thorvaxis 6 p2 3 the sleeper smiles
@@ -241,7 +241,7 @@ voidwar:vaelkor 1 a1 3 the light bends round it
 voidwar:vorath 6 a1 3 the pack leader feeds
 voidwar:xyra 6 p2 3 the spores settle
 base:maren 6 p2 3 the bandage is changed
-beyond:kethra 5 p3 2x3 she tells the mountain thank you
+beyond:kethra 5 p4 2x4 she tells the mountain thank you
 beyond:ourin 4 p2 3 the glass is turned
 beyond:chiyo 4 p3 5x3 a petal lands on her sleeve
 base:idris 4 p2 3 another page is blank

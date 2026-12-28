@@ -2033,7 +2033,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tavi",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Sky Lift, or your Sky Lift in hand costs 2 less.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Create a Sky Lift, or your Sky Lift in hand costs 2 less. Round Start: A sister lands in front of her: summon a Shieldscale Drake and Stun the strongest enemy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -2053,6 +2053,19 @@
               "improve_cost": -2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:shieldscale_drake"
+            },
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
+            }
+          ]
         }
       ]
     },
@@ -2062,7 +2075,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tavi",
-      "text": "When you summon a drake, grant it Elusive this round and +2|+0. Your Nexus takes 3 less damage from each hit.",
+      "text": "When you summon a drake, grant it Elusive this round and +2|+0. Your Nexus takes 4 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -2098,7 +2111,7 @@
               "op": "keyword_rule",
               "keyword": "nexus",
               "rule": "tough",
-              "amount": 3
+              "amount": 4
             }
           ]
         }
@@ -2110,7 +2123,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tavi",
-      "text": "When you summon an ally that costs 1 or less, grant it +2|+2. When an ally attacks, the air is thin and hers: it gets +3|+3 and heal your Nexus 8.",
+      "text": "When you summon an ally that costs 1 or less, grant it +2|+2. When an ally attacks, the air is thin and hers: it gets +4|+4 and heal your Nexus 10.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -2141,14 +2154,14 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 3,
-              "health": 3,
+              "power": 4,
+              "health": 4,
               "duration": "permanent"
             },
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 8
+              "amount": 10
             }
           ]
         }

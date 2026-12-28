@@ -2233,7 +2233,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_kaz",
-   "text": "When an ally with Getaway strikes the enemy Nexus, refill 1 mana. Every 3rd Getaway pays out: draw 1 and gain 1 adventure gold. Round Start: Tuned and fuelled: your allies get +1|+1. Round Start: Nitro: your allies get +1|+2.",
+   "text": "When an ally with Getaway strikes the enemy Nexus, refill 1 mana. Every 3rd Getaway pays out: draw 1 and gain 1 adventure gold. Round Start: Tuned and fuelled: your allies get +1|+1. Round Start: Nitro: your allies get +1|+2. When you summon an ally, the heater is on: it gets Titanic.",
    "abilities": [
     {
      "trigger": "ally_strikes_nexus",
@@ -2294,6 +2294,17 @@
        "target": "all_allies",
        "power": 1,
        "health": 2,
+       "duration": "permanent"
+      }
+     ]
+    },
+    {
+     "trigger": "ally_summoned",
+     "effects": [
+      {
+       "op": "grant_keyword",
+       "target": "event_unit",
+       "keyword": "titanic",
        "duration": "permanent"
       }
      ]

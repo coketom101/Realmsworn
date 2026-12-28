@@ -7,7 +7,7 @@ is the champion, the star that gains the clause, what sets it off (WHEN) with ho
 thickens the walls of the Nexus (- for none; x3: by 3 instead of WALLS) and the clause's own words. An 8 takes every
 Nightmare battle won with the Nexus nearly whole, so what these clauses do is keep it whole: healing in the fight and
 smaller hits, with a body that grows on top. Loaded by star_dynamic.added() (set 1) and star_sets.raised_clauses()
-(sets 2 and 3)."""
+(sets 2 and 3). last.py: what the last few sets needed besides."""
 import os
 
 from star_dynamic.raise_core import GS, P, best, champion, it, mend, on, rule, spare
@@ -48,3 +48,5 @@ def load(number):
 
 for _n in (1, 2, 3):
     load(_n)
+
+from star_dynamic.raise_eight import last  # noqa: E402,F401  (after the lines: it adds to them)

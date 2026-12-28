@@ -2058,7 +2058,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_chiyo",
-      "text": "When an ally with Blossom dies, summon a Petal Spirit and grant your allies +2|+0 this round.",
+      "text": "When an ally with Blossom dies, summon a Petal Spirit and grant your allies +2|+0 this round. When you summon an ally, it bows to no frost: it gets Titanic.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -2079,6 +2079,17 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "beyond:blossom"
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "titanic",
+              "duration": "permanent"
             }
           ]
         }

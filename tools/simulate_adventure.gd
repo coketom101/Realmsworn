@@ -117,6 +117,7 @@ const CardDB = preload("res://src/engine/card_db.gd")
 const Combat = preload("res://src/engine/combat.gd")
 const AIPlayer = preload("res://src/ai/ai_player.gd")
 const AdventureRun = preload("res://src/adventure/adventure_run.gd")
+const SmallLands = preload("res://src/engine/small_lands.gd")
 const Progression = preload("res://src/progression/progression.gd")
 const SaveSystem = preload("res://src/save/save_system.gd")
 const Modes = preload("res://src/adventure/modes.gd")
@@ -767,7 +768,7 @@ func _initialize():
 								ms[2 + int(g.monster["by"])] += 1
 							monster_stats[g.monster["id"]] = ms
 						rate[0 if g.winner == 0 else 1] += 1
-						rate[2] += clampf(float(g.players[0]["nexus"]) / max(1, start_nexus), 0.0, 1.0)
+						rate[2] += clampf(float(SmallLands.nexus_after(g.players[0])) / max(1, start_nexus), 0.0, 1.0)   # as the road counts it: the healthier of two thrones
 						if g.chains_cut > 0:
 							printerr("Chain cut off: %s seed %d at %s (%d times)" % [deck, seed_value, run.state["node"], g.chains_cut])
 						var rf = refills.get(_kind_of(run.current_node()), [0, 0, 0, 0])

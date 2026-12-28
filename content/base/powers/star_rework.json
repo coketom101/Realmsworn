@@ -1938,7 +1938,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_specimen_v",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Lab Drone, or grant your Lab Drone on the board +2|+2.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Lab Drone, or grant your Lab Drone on the board +2|+2. Round Start: A tank swings open: summon a Vat Automaton and Stun the strongest enemy.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1957,6 +1957,19 @@
               "card": "base:lab_drone",
               "improve_power": 2,
               "improve_health": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:vat_automaton"
+            },
+            {
+              "op": "stun",
+              "target": "strongest_enemy"
             }
           ]
         }

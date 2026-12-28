@@ -221,4 +221,4 @@ beyond:tsubaki 4 p2 3 the bride lifts her veil
 expansion1:celandine 4 p2 3 the smallest chime answers
 expansion1:dominy 4 p2 2 the row stands up again
 expansion1:halja 4 p2 2 a key is turned back
-forgotten:juleth 4 p2 3 folded, stacked and counted
+forgotten:juleth 4 p4 3x4 folded, stacked and counted

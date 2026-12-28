@@ -947,7 +947,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_kethra",
-   "text": "Game Start: Add 3 Titans toward my level-up. Round Start: Grant your Titans Everywhere +2|+2.",
+   "text": "Game Start: Add 3 Titans toward my level-up. Round Start: Grant your Titans Everywhere +2|+2. Round Start: Something large sits down in the way: summon a Sleeping Hill and Stun the strongest enemy.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -972,6 +972,19 @@
        "everywhere": true
       }
      ]
+    },
+    {
+     "trigger": "round_start",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "beyond:sleeping_hill"
+      },
+      {
+       "op": "stun",
+       "target": "strongest_enemy"
+      }
+     ]
     }
    ]
   },
@@ -981,7 +994,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_kethra",
-   "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Titan Calf, or grant your Titan Calf on the board +2|+2. Your Nexus takes 3 less damage from each hit.",
+   "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Titan Calf, or grant your Titan Calf on the board +2|+2. Your Nexus takes 4 less damage from each hit.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1010,7 +1023,7 @@
        "op": "keyword_rule",
        "keyword": "nexus",
        "rule": "tough",
-       "amount": 3
+       "amount": 4
       }
      ]
     }
@@ -1123,7 +1136,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_kethra",
-   "text": "Kethra carries Herd Horn (+2|+3, Tough). Your Titan allies have Titanborn. When you play a card, she tells the mountain thank you: your strongest ally gets +3|+3 and heal your Nexus 7.",
+   "text": "Kethra carries Herd Horn (+2|+3, Tough). Your Titan allies have Titanborn. When you play a card, she tells the mountain thank you: your strongest ally gets +4|+4 and heal your Nexus 9.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -1143,14 +1156,14 @@
       {
        "op": "buff",
        "target": "strongest_ally",
-       "power": 3,
-       "health": 3,
+       "power": 4,
+       "health": 4,
        "duration": "permanent"
       },
       {
        "op": "heal",
        "target": "own_nexus",
-       "amount": 7
+       "amount": 9
       }
      ]
     }

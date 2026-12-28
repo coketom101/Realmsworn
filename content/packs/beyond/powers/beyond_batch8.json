@@ -352,7 +352,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_daigo",
-      "text": "Round End: Beat 1 on every ally. If you attacked this round, make it 2 on your Samurai and heal them 1. Your Nexus takes 4 less damage from each hit.",
+      "text": "Round End: Beat 1 on every ally. If you attacked this round, make it 2 on your Samurai and heal them 1. Your Nexus takes 4 less damage from each hit. When you summon an ally, the beat keeps it warm: it gets Titanic.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -399,6 +399,17 @@
               "keyword": "nexus",
               "rule": "tough",
               "amount": 4
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "grant_keyword",
+              "target": "event_unit",
+              "keyword": "titanic",
+              "duration": "permanent"
             }
           ]
         }

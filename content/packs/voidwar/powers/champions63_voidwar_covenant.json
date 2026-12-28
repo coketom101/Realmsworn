@@ -702,7 +702,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_draxon",
-      "text": "Game Start: Add 3 Grafts toward my level-up. When you summon an Automaton, grant it +0|+2.",
+      "text": "Game Start: Add 3 Grafts toward my level-up. When you summon an Automaton, grant it +0|+2. Round End: With 3 or fewer allies, the night crew bolts one together: summon a Calibration Bot. When you Graft, the seams hold: heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -729,6 +729,35 @@
             {
               "type": "event_card_subtype",
               "subtype": "automaton"
+            }
+          ]
+        },
+        {
+          "trigger": "round_end",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "voidwar:calibration_bot"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "<=",
+              "right": 3
+            }
+          ]
+        },
+        {
+          "trigger": "ally_grafted",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
             }
           ]
         }
@@ -769,7 +798,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_draxon",
-      "text": "Round End: Summon a Scrap Drone. Every 3rd shift, a quota: your Automatons get +2|+1. Your Nexus takes 2 less damage from each hit.",
+      "text": "Round End: Summon a Scrap Drone. Every 3rd shift, a quota: your Automatons get +2|+1. Your Nexus takes 2 less damage from each hit. When you Graft, welding sparks fly: deal 2 to the weakest enemy.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -822,6 +851,26 @@
               "keyword": "nexus",
               "rule": "tough",
               "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_grafted",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
             }
           ]
         }

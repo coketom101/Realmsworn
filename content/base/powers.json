@@ -437,7 +437,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_orla",
-      "text": "Game Start: Add 2 equips toward my level-up and create an Iron Edge in hand. When you equip an ally, grant it +3|+2, and +2|+2 more if it's a Smith.",
+      "text": "Game Start: Add 2 equips toward my level-up and create an Iron Edge in hand. When you equip an ally, grant it +3|+2, and +2|+2 more if it's a Smith. Round Start: With 3 or fewer allies, an apprentice holds the tongs: summon a Kiln Guard.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -475,6 +475,25 @@
               "health": 2,
               "duration": "permanent",
               "with_subtype": "smith"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "base:kiln_guard"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "<=",
+              "right": 3
             }
           ]
         }

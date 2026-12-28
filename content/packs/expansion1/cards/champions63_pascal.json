@@ -22,9 +22,29 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ],
-      "text": "When summoned: Reprise your last spell, costing 1 less. Level up: You have Reprised 3 spells.",
+      "text": "When summoned: Reprise your last spell, costing 1 less. Spells: 2 to the weakest enemy. Level up: 3 Reprises.",
       "level_up": {
         "counter": "reprises",
         "at_least": 3,
@@ -71,9 +91,29 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ],
-      "text": "When summoned and Round Start: Reprise your last spell, costing 1 less. Level up: You have Reprised 6 spells.",
+      "text": "Summoned, Round Start: Reprise your last spell, 1 cheaper. Spells: 2 to the weakest enemy. Level up: 6 Reprises.",
       "level_up": {
         "counter": "reprises",
         "at_least": 6,
@@ -124,9 +164,29 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "spell_cast",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "weakest_enemy",
+              "amount": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ],
-      "text": "Round Start: Reprise your last 2 spells, costing 1 less. When you cast a spell: I get +1|+0.",
+      "text": "Round Start: Reprise your last 2 spells, costing 1 less. Spells: I get +1|+0, 3 to the weakest enemy.",
       "subtypes": [
         "pirate"
       ],

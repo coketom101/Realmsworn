@@ -177,9 +177,120 @@
               "right": 0
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:iron_edge"
+            },
+            {
+              "op": "equip_from_hand",
+              "target": "weakest_other_ally",
+              "pick": "newest"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "mod": [
+                  {
+                    "round": true
+                  },
+                  3
+                ]
+              },
+              "op": "==",
+              "right": 1
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:hearthsteel_hammer"
+            },
+            {
+              "op": "equip_from_hand",
+              "target": "weakest_other_ally",
+              "pick": "newest"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "mod": [
+                  {
+                    "round": true
+                  },
+                  3
+                ]
+              },
+              "op": "==",
+              "right": 2
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:oath_plate"
+            },
+            {
+              "op": "equip_from_hand",
+              "target": "weakest_other_ally",
+              "pick": "newest"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "mod": [
+                  {
+                    "round": true
+                  },
+                  3
+                ]
+              },
+              "op": "==",
+              "right": 0
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
         }
       ],
-      "text": "Round Start: Equipped allies +2|+1; arm your strongest from the rack. Equip: Quick Attack, first a round draws 1.",
+      "text": "Round Start: Equipped allies +2|+1; arm your strongest and weakest. Equip: Quick Attack, first a round draws 1.",
       "champion": true,
       "token": true,
       "art": {

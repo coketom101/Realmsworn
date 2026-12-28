@@ -1745,9 +1745,18 @@
        "card": "voidwar:scrap_drone"
       }
      ]
+    },
+    {
+     "trigger": "ally_grafted",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "voidwar:scrap_drone"
+      }
+     ]
     }
    ],
-   "text": "Round Start: Summon a Scrap Drone. Level up: 4 Grafts.",
+   "text": "Round Start: Summon a Scrap Drone. When you Graft: Summon another one. Level up: 4 Grafts.",
    "level_up": {
     "counter": "grafts",
     "at_least": 4,
@@ -1793,9 +1802,18 @@
        "duration": "permanent"
       }
      ]
+    },
+    {
+     "trigger": "ally_grafted",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "voidwar:scrap_drone"
+      }
+     ]
     }
    ],
-   "text": "Round Start: Summon 2 Scrap Drones. When you Graft, grant the receiver +1|+1. Level up: 11 Grafts.",
+   "text": "Round Start: Summon 2 Scrap Drones. Graft: The receiver gets +1|+1, summon a Scrap Drone. Level up: 11 Grafts.",
    "level_up": {
     "counter": "grafts",
     "at_least": 11,
@@ -1850,9 +1868,18 @@
        "duration": "permanent"
       }
      ]
+    },
+    {
+     "trigger": "ally_grafted",
+     "effects": [
+      {
+       "op": "summon",
+       "card": "voidwar:scrap_drone"
+      }
+     ]
     }
    ],
-   "text": "Round Start: Summon 2 Scrap Drones. When you Graft, grant the receiver +2|+2 and Overwhelm.",
+   "text": "Round Start: Summon 2 Scrap Drones. Graft: The receiver gets +2|+2 and Overwhelm, summon a Scrap Drone.",
    "subtypes": [
     "covenant"
    ],

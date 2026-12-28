@@ -2000,9 +2000,20 @@
               "subtype": "gun"
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "equip_from_hand",
+              "target": "weakest_ally",
+              "pick": "costliest",
+              "subtype": "gun"
+            }
+          ]
         }
       ],
-      "text": "When you equip a gun, deal 1 to the strongest enemy. Level up: You've equipped 3 guns.",
+      "text": "Round Start: Your weakest ally takes a gun from hand. Equip a gun: 1 to the strongest enemy. Level up: 3 guns.",
       "level_up": {
         "counter": "guns_equipped",
         "at_least": 3,
@@ -2060,9 +2071,20 @@
               "fleeting": true
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "equip_from_hand",
+              "target": "weakest_ally",
+              "pick": "costliest",
+              "subtype": "gun"
+            }
+          ]
         }
       ],
-      "text": "Equip a gun: 2 to the strongest enemy. Round Start: Create Fleeting Twinbore Pistols. Level up: Equip 7 guns.",
+      "text": "Round Start: Twinbore Pistols; your weakest ally takes a gun. Equip: 2 to the strongest enemy. Level up: 7 guns.",
       "level_up": {
         "counter": "guns_equipped",
         "at_least": 7,
@@ -2126,9 +2148,20 @@
               "fleeting": true
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "equip_from_hand",
+              "target": "weakest_ally",
+              "pick": "costliest",
+              "subtype": "gun"
+            }
+          ]
         }
       ],
-      "text": "Equip a gun: 2 to the strongest enemy, 1 to the others. Round Start: Create Fleeting Twinbore Pistols.",
+      "text": "Equip a gun: 2 to the strongest enemy, 1 to all. Round Start: Twinbore Pistols; your weakest ally takes a gun.",
       "subtypes": [
         "hunter"
       ],

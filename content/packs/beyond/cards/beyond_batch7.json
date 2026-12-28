@@ -212,6 +212,18 @@
               "op": "add_counter",
               "counter": "studied",
               "amount": 1
+            },
+            {
+              "op": "reduce_cost",
+              "cards": "newest_hand_card",
+              "amount": 1
+            },
+            {
+              "op": "buff",
+              "target": "strongest_enemy",
+              "power": -1,
+              "health": -1,
+              "duration": "permanent"
             }
           ],
           "conditions": [
@@ -226,7 +238,7 @@
           ]
         }
       ],
-      "text": "Round Start: Study again. Level up: you've Studied 4 enemies.",
+      "text": "Round Start: Study again: that enemy gets -1|-1, the copy costs 1 less. Level up: you've Studied 4 enemies.",
       "champion": true,
       "level_up": {
         "counter": "studied",
@@ -265,7 +277,14 @@
             {
               "op": "reduce_cost",
               "cards": "newest_hand_card",
-              "amount": 1
+              "amount": 2
+            },
+            {
+              "op": "buff",
+              "target": "strongest_enemy",
+              "power": -2,
+              "health": -2,
+              "duration": "permanent"
             }
           ],
           "conditions": [
@@ -280,7 +299,7 @@
           ]
         }
       ],
-      "text": "Round Start: Study the strongest enemy; the copy costs 1 less. Level up: you've Studied 9 enemies.",
+      "text": "Round Start: Study the strongest enemy: it gets -2|-2, the copy costs 2 less. Level up: you've Studied 9.",
       "champion": true,
       "token": true,
       "level_up": {
@@ -320,7 +339,7 @@
             {
               "op": "reduce_cost",
               "cards": "newest_hand_card",
-              "amount": 1
+              "amount": 2
             },
             {
               "op": "create_copy",
@@ -334,7 +353,21 @@
             {
               "op": "reduce_cost",
               "cards": "newest_hand_card",
-              "amount": 1
+              "amount": 2
+            },
+            {
+              "op": "buff",
+              "target": "strongest_enemy",
+              "power": -2,
+              "health": -2,
+              "duration": "permanent"
+            },
+            {
+              "op": "buff",
+              "target": "weakest_enemy",
+              "power": -2,
+              "health": -2,
+              "duration": "permanent"
             }
           ],
           "conditions": [
@@ -349,7 +382,7 @@
           ]
         }
       ],
-      "text": "Round Start: Study the strongest and the weakest enemy; both copies cost 1 less.",
+      "text": "Round Start: Study the strongest and the weakest enemy: they get -2|-2, the copies cost 2 less.",
       "champion": true,
       "token": true,
       "art": {

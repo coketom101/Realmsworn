@@ -1246,9 +1246,29 @@
               "everywhere": true
             }
           ]
+        },
+        {
+          "trigger": "on_summon",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "enemies"
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ],
-      "text": "When summoned: Grant your other drakes Everywhere +1|+1. Level up: Wyrmcall has gone off 6 times.",
+      "text": "When summoned: Deal 2 to all enemies, your other drakes get Everywhere +1|+1. Level up: 6 Wyrmcalls.",
       "level_up": {
         "counter": "wyrmcalls",
         "at_least": 6,
@@ -1298,9 +1318,18 @@
               "amount": 1
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:ridge_drake"
+            }
+          ]
         }
       ],
-      "text": "Attack: Other drakes +2|+0 this round. Round Start: Costliest unit in hand costs 1 less. Level up: 12 Wyrmcalls.",
+      "text": "Attack: Other drakes +2|+0. Round Start: A Ridge Drake, costliest unit costs 1 less. Level up: 12 Wyrmcalls.",
       "level_up": {
         "counter": "wyrmcalls",
         "at_least": 12,
@@ -1356,9 +1385,18 @@
               "amount": 2
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:ridge_drake"
+            }
+          ]
         }
       ],
-      "text": "Attack: Other attackers +3|+0 and Overwhelm this round. Round Start: Costliest unit in hand costs 2 less.",
+      "text": "Attack: Attackers +3|+0, Overwhelm this round. Round Start: A Ridge Drake, costliest unit in hand costs 2 less.",
       "subtypes": [
         "drake"
       ],

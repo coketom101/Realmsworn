@@ -29,8 +29,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 from champion_buffs_list import PATCHES as BUFFS  # noqa: E402  (the buffs; this file is the machinery)
 from champion_identity_list import PATCHES as IDENTITY_2026_12_11  # noqa: E402  (identity reworks, 2026-12-11)
 from champion_swaps_list import PATCHES as SWAPS  # noqa: E402  (playstyle swaps, 2026-12-18)
+from champion_rework_list import PATCHES as REWORKS  # noqa: E402  (the ten weakest reworked, 2026-12-28)
 
-IDENTITY = list(IDENTITY_2026_12_11) + list(SWAPS)
+IDENTITY = list(IDENTITY_2026_12_11) + list(SWAPS) + list(REWORKS)
 
 # Identity reworks (tools/champion_identity_list.py) replace whole fields (abilities, text, level_up, effects, deck
 # cards). Their "before" values are too long to write by hand, so `--stamp` stores each field's current value in
@@ -44,15 +45,18 @@ def _stamps():
 
 
 def _resolve(patches, stamps):
-    out = []
+    out, latest = [], {}
     for cid, path, before, after in patches:
-        if before == STAMPED:
-            before = stamps.get(cid, {}).get(path, STAMPED)
+        if before == STAMPED:  # a field two lists rework: the later one starts from what the earlier one wrote
+            before = latest.get((cid, path), stamps.get(cid, {}).get(path, STAMPED))
+        latest[(cid, path)] = after
         out.append((cid, path, before, after))
     return out
 
 
 PATCHES = list(BUFFS) + _resolve(IDENTITY, _stamps())
+# A field that two lists patch (Orla's text: a swap, then a rework): once the later patch is in, the earlier one is over.
+LAST = {(cid, path): after for cid, path, _, after in PATCHES if not path.endswith(".+")}
 
 
 # ------------------------------------------------------------------------------------------------------- machinery
@@ -174,6 +178,9 @@ def run(write):
         for card in [e for kind in KINDS for e in data.get(kind, [])]:
             for path, before, after in by_id.get(card.get("id"), []):
                 found.add(card["id"])
+                last = LAST.get((card["id"], path), after)
+                if last != after and state(card, path, before, last) == "done":
+                    continue
                 s = state(card, path, before, after)
                 if s == "drift":
                     drift.append("%s %s: expected %r or %r" % (card["id"], path, before, after))

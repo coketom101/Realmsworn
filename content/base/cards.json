@@ -703,9 +703,120 @@
               "right": 0
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:iron_edge"
+            },
+            {
+              "op": "equip_from_hand",
+              "target": "weakest_other_ally",
+              "pick": "newest"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "mod": [
+                  {
+                    "round": true
+                  },
+                  3
+                ]
+              },
+              "op": "==",
+              "right": 1
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:hearthsteel_hammer"
+            },
+            {
+              "op": "equip_from_hand",
+              "target": "weakest_other_ally",
+              "pick": "newest"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "mod": [
+                  {
+                    "round": true
+                  },
+                  3
+                ]
+              },
+              "op": "==",
+              "right": 2
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:oath_plate"
+            },
+            {
+              "op": "equip_from_hand",
+              "target": "weakest_other_ally",
+              "pick": "newest"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "mod": [
+                  {
+                    "round": true
+                  },
+                  3
+                ]
+              },
+              "op": "==",
+              "right": 0
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
         }
       ],
-      "text": "Play: Create an Iron Edge. Round Start: Arm your strongest ally with the next rack weapon. Level up: equip 3 times.",
+      "text": "Play: Create an Iron Edge. Round Start: The rack arms your strongest and weakest ally. Level up: equip 3 times.",
       "champion": true,
       "level_up": {
         "counter": "allies_equipped",
@@ -827,9 +938,120 @@
               "right": 0
             }
           ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:iron_edge"
+            },
+            {
+              "op": "equip_from_hand",
+              "target": "weakest_other_ally",
+              "pick": "newest"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "mod": [
+                  {
+                    "round": true
+                  },
+                  3
+                ]
+              },
+              "op": "==",
+              "right": 1
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:hearthsteel_hammer"
+            },
+            {
+              "op": "equip_from_hand",
+              "target": "weakest_other_ally",
+              "pick": "newest"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "mod": [
+                  {
+                    "round": true
+                  },
+                  3
+                ]
+              },
+              "op": "==",
+              "right": 2
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "create",
+              "card": "base:oath_plate"
+            },
+            {
+              "op": "equip_from_hand",
+              "target": "weakest_other_ally",
+              "pick": "newest"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "mod": [
+                  {
+                    "round": true
+                  },
+                  3
+                ]
+              },
+              "op": "==",
+              "right": 0
+            },
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": ">=",
+              "right": 2
+            }
+          ]
         }
       ],
-      "text": "Round Start: Equipped allies +1|+1, arm your strongest with the next rack weapon. Level up: equip 7 times.",
+      "text": "Round Start: Equipped allies +1|+1; the rack arms your strongest and weakest ally. Level up: equip 7 times.",
       "champion": true,
       "token": true,
       "art": {

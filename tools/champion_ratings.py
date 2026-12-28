@@ -12,7 +12,8 @@ simulated runs, so a rating is a measurement and not an opinion.
     python tools/champion_ratings.py --check                                     every champion rated (in the tests)
 
 How to re-rate: change tools/champion_ratings_plan.json on a branch and push it. .github/workflows/champion-ratings.yml
-plays it on GitHub (about four hours for everybody with all three sets, 12 jobs at a time), then `fetch` and `build`. `build` keeps the results of earlier files in
+plays it on GitHub (about four hours for everybody with all three sets, 12 jobs at a time), then `fetch` and `build`. `only_sets` in
+the plan, {"2": [champion ids]}, names other champions for single star sets. `build` keeps the results of earlier files in
 tools/champion_ratings_runs.json and replaces only the champions, sets and tests it was given.
 
 A mark is a champion's place on a fixed scale: the roster as it was measured on 24 Dec 2026

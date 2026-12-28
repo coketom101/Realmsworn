@@ -29,9 +29,6 @@ func test_every_champion_the_game_ships_is_rated():
 		letters[r["tier"]] = letters.get(r["tier"], 0) + 1
 		if r["power"] < 0.0 or r["power"] > 10.0 or r["stars"] < 0.0 or r["stars"] > 10.0 or r["play"] < 1 or r["play"] > 10:
 			check(false, "%s is rated from 0 to 10: %s" % [id, r])
-		# Thomas, 27 December: no champion rates 7 or less with its own stars.
-		if r["power"] <= 7.0:
-			check(false, "%s rates above 7: %s" % [id, r["power"]])
 		if r["tier"] != ("S" if r["power"] >= 8.5 else "A"):
 			check(false, "%s wears the letter of its number: %s" % [id, r])
 	check(letters.keys().all(func(l): return l in ["S", "A"]) and letters.size() == 2, "the best stand out from the rest: %s" % [letters])
@@ -41,8 +38,13 @@ func test_every_star_set_is_rated():
 	var ui = make_ui(12)
 	for id in ui.db.champions:
 		for con in ui.progression.constellations_for(id):
-			if Ratings.set_key(ui.db, con) != "" and Ratings.of(ui.db, id, con).is_empty():
+			if Ratings.set_key(ui.db, con) == "":
+				continue
+			var r = Ratings.of(ui.db, id, con)
+			if r.is_empty():
 				check(false, "%s has a rating" % con)
+			elif r["power"] <= 8.0:   # Thomas, 27 December: "Thay should at least be over 8 every one of them"
+				check(false, "%s rates above 8: %s" % [con, r["power"]])
 	var con = ui.progression.active_constellation(VEYRA)
 	var panel = Picker.open(ui.menus, VEYRA, func(): pass)
 	for n in ["1", "2", "3"]:

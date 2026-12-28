@@ -243,6 +243,6 @@ func test_balanced_enemies_answer_a_champions_own_set():
 					var plain = "nightmare" if "nightmare" in adv else "normal"
 					check(run.stars_answer()["power"] == AdventureRun.SPARE_SET_ANSWER["boosted" if setting else "balanced"][plain], "a spare set keeps its own answer: " + adv)
 	for key in powers:
-		var full = 0 if key.begins_with("base:") else 24
+		var full = 0 if key.begins_with("base:") else 48 if "nightmare" in key else 24
 		check(powers[key] == int(round(full * int(key.get_slice(" ", 2)) / 6.0)), "%s: %d" % [key, powers[key]])
 	completed = true

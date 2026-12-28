@@ -500,7 +500,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ebba",
-      "text": "Round Start: Grant your allies with 2 or less Power +2|+2. Round End: The levy sleeps in the hall: summon a Militia Captain and heal your Nexus 4. When you summon an ally, another baker picks up a bow: it gets +2|+2 and heal your Nexus 6.",
+      "text": "Round Start: Grant your allies with 2 or less Power +2|+2. Round End: The levy sleeps in the hall: summon a Militia Captain and heal your Nexus 4. When you summon an ally, another baker picks up a bow: it gets +3|+3 and heal your Nexus 8.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -535,14 +535,14 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 2,
+              "power": 3,
+              "health": 3,
               "duration": "permanent"
             },
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 6
+              "amount": 8
             }
           ]
         }

@@ -45,7 +45,7 @@ base:rosalind 6 p2 3 the key changes
 base:sefa 6 s0 2 a second lantern is lit
 base:skarn 6 p2 3 somebody threw this away
 base:sorvane 5 a2 3 the legion closes the gap
-base:specimen_v 6 a3 5x3 the wound teaches it something
+base:specimen_v 6 a4 5x4 the wound teaches it something
 base:tibbet 3 s2 2 the piper finds a new tune
 base:tova 5 a2 6 the captain is already ahead
 base:varek 6 a2 3 pride goes first
@@ -62,7 +62,7 @@ beyond:barnaby 4 s2 3 a cage door swings
 beyond:brakka 6 a1 5 the chrome warms up
 beyond:brunhar 6 a2 3 the road gets wider
 beyond:calliope 6 p1 3 the organ takes a breath
-beyond:daigo 1 a3 3x3 the drum skips no beat
+beyond:daigo 1 a4 3x4 the drum skips no beat
 beyond:durga 4 a1 3 no scale is wasted
 beyond:gaurok 6 a1 4 the peak clears its throat
 beyond:glimmerscale 1 p1 6 another coin rolls home
@@ -84,7 +84,7 @@ beyond:ines 6 s2 2 stitched and sent back out
 beyond:ixa 6 s1 3 the spire hums
 beyond:juno 6 p1 3 the firewall holds
 beyond:kaiden 5 a0 2 the light on his chest steadies
-beyond:kaz 1 a3 - the engine never stopped
+beyond:kaz 1 a4 4x3 the engine never stopped
 beyond:kenzo 6 p2 3 the pine puts out a bud
 beyond:kessa 2 s1 2 the vat drains
 beyond:kestrel 6 a1 4 the drake knows the way
@@ -116,7 +116,7 @@ beyond:sev 6 p2 3 the backup is clean
 beyond:silas 6 a2 3 the hammer clicks
 beyond:sumi 6 c1 5 the ink runs up the page
 beyond:takharu 1 s1 3 the scarabs know the way home
-beyond:tavi 4 a1 3 the air is thin and hers
+beyond:tavi 4 a3 3x3 the air is thin and hers
 beyond:teremun 6 p1 4 the treasury takes its share
 beyond:thale 3 p1 6 that is a clue
 beyond:thorvaxis 6 p2 3 the sleeper smiles
@@ -140,7 +140,7 @@ expansion1:aldric 5 a1 4 the banner does not dip
 expansion1:annis 6 p2 3 the bowl shows a better day
 expansion1:aurenne 6 a2 4 the crown is a step nearer
 expansion1:aurick 4 a2 3 the whole crew joins in
-expansion1:averil 4 a1 3 the steel spends a year
+expansion1:averil 4 a3 3x3 the steel spends a year
 expansion1:brannoc 4 a1 6 the old scar glows
 expansion1:brea 6 p2 4 the snare is reset
 expansion1:brynja 6 c1 2 the saga adds a verse
@@ -153,8 +153,8 @@ expansion1:dagny 5 a1 3 the horn is heard twice
 expansion1:dain 6 a1 3 the ninth generation remembers
 expansion1:dominy 3 p0 2 a stone leans on the next
 expansion1:dorrit 5 s1 3 the pane is still glowing
-expansion1:ebba 3 s2 5 another baker picks up a bow
-expansion1:eirlys 4 p2 3 the other throne thaws
+expansion1:ebba 3 s3 5x3 another baker picks up a bow
+expansion1:eirlys 4 p3 3x3 the other throne thaws
 expansion1:fen 4 a0 2 Bramble is right behind it
 expansion1:garn 6 a1 3 the blade drinks and cools
 expansion1:gilda 4 s1 2 the last buckle is done up
@@ -193,7 +193,7 @@ expansion1:ruska 6 a2 4 the oars are still wet
 expansion1:sabine 3 s1 5 another mask is tied on
 expansion1:seren 4 a1 6 the lake shows it twice
 expansion1:sigrun 6 p1 4 the ice said so
-expansion1:sola 1 s1 2 the graft takes
+expansion1:sola 1 s3 2x3 the graft takes
 expansion1:sorrel 6 p2 3 mind the thorns
 expansion1:tansy 4 p2 3 finders keepers
 expansion1:teodric 1 c1 3 the mirror hands it back
@@ -214,19 +214,19 @@ forgotten:drystan 4 p1 6 that is the lesson
 forgotten:emberlyn 6 p2 3 the tea is still hot
 forgotten:jalena 3 p1 4 she says it again, slower
 forgotten:professor 6 p1 3 the notes agree
-forgotten:tad 6 s2 3 the glue is almost dry
+forgotten:tad 6 s3 3x3 the glue is almost dry
 forgotten:tamlin 6 p2 3 he brought spare plasters
 hellbreak:ambrose 6 p2 4 three moves ahead
 hellbreak:bridget 6 a2 3 the brass hits the floor
-hellbreak:cressida 4 p2 5 the dose is doubled
+hellbreak:cressida 4 p3 5x3 the dose is doubled
 hellbreak:gorrow 4 a2 3 mind the gap
 hellbreak:harrow 6 a1 3 the forest hunts with it
 hellbreak:rhea 6 a1 3 it always comes back
 hellbreak:sol 4 a1 3 he winks at the wrong demon
-hellbreak:vaultmaw 6 p1 3 the interest is added
-hellbreak:velvetine 4 p2 3 the red smoke curls
-voidwar:aethurion 4 a2 6 the sixth blade circles back
-voidwar:chronvel 6 p2 3 the bronze rings turn
+hellbreak:vaultmaw 6 p3 3x3 the interest is added
+hellbreak:velvetine 4 p3 3x3 the red smoke curls
+voidwar:aethurion 4 a3 6x3 the sixth blade circles back
+voidwar:chronvel 6 p3 3x3 the bronze rings turn
 voidwar:draxon 4 s2 3 the hatch opens again
 voidwar:gorvax 6 a1 2 the wall leans forward
 voidwar:kaela 6 a2 3 she was told not to
@@ -241,10 +241,13 @@ voidwar:vaelkor 1 a1 3 the light bends round it
 voidwar:vorath 6 a1 3 the pack leader feeds
 voidwar:xyra 6 p2 3 the spores settle
 base:maren 6 p2 3 the bandage is changed
-beyond:kethra 5 p2 2 she tells the mountain thank you
+beyond:kethra 5 p3 2x3 she tells the mountain thank you
 beyond:ourin 4 p2 3 the glass is turned
-beyond:chiyo 4 p2 5 a petal lands on her sleeve
+beyond:chiyo 4 p3 5x3 a petal lands on her sleeve
 base:idris 4 p2 3 another page is blank
 beyond:jed 4 p2 6 something glints in the pan
 beyond:saphiri 6 p2 3 the light finds you
 base:caius 5 c2 2 the colours split again
+expansion1:juniper 6 p2 3 wound tight and ready
+expansion1:mudge 5 s2 1 another handful of mud
+expansion1:selka 5 p2 2 a star holds still for her

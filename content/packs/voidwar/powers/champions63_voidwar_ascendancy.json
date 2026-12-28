@@ -169,7 +169,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_aethurion",
-      "text": "When you create a Formation, reduce its cost by 1. When you cast one, your champions get +1|+0. When an ally attacks, the sixth blade circles back: it gets +2|+2 and heal your Nexus 6.",
+      "text": "When you create a Formation, reduce its cost by 1. When you cast one, your champions get +1|+0. When an ally attacks, the sixth blade circles back: it gets +3|+3 and heal your Nexus 8.",
       "abilities": [
         {
           "trigger": "card_created",
@@ -211,14 +211,14 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 2,
+              "power": 3,
+              "health": 3,
               "duration": "permanent"
             },
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 6
+              "amount": 8
             }
           ]
         }
@@ -281,7 +281,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_aethurion",
-      "text": "Round End: Deal 1 to every enemy for each 2 Sunblades your champions have. With 8 Formations cast, the crown burns your foes' banners: enemies get -1|-0 for good. Your Nexus takes 2 less damage from each hit.",
+      "text": "Round End: Deal 1 to every enemy for each 2 Sunblades your champions have. With 8 Formations cast, the crown burns your foes' banners: enemies get -1|-0 for good. Your Nexus takes 3 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -335,7 +335,7 @@
               "op": "keyword_rule",
               "keyword": "nexus",
               "rule": "tough",
-              "amount": 2
+              "amount": 3
             }
           ]
         }
@@ -1457,7 +1457,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_chronvel",
-      "text": "Round End: Record your strongest ally. Every 3rd Replay, edit the past. Your Nexus takes 2 less damage from each hit.",
+      "text": "Round End: Record your strongest ally. Every 3rd Replay, edit the past. Your Nexus takes 3 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -1525,7 +1525,7 @@
               "op": "keyword_rule",
               "keyword": "nexus",
               "rule": "tough",
-              "amount": 2
+              "amount": 3
             }
           ]
         }
@@ -1646,7 +1646,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "voidwar:champ_chronvel",
-      "text": "Round End: Record your allies. Each knows how this ends: they get +1|+1. When you play a card, the bronze rings turn: your strongest ally gets +2|+2 and heal your Nexus 5.",
+      "text": "Round End: Record your allies. Each knows how this ends: they get +1|+1. When you play a card, the bronze rings turn: your strongest ally gets +3|+3 and heal your Nexus 7.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -1677,14 +1677,14 @@
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 2,
-              "health": 2,
+              "power": 3,
+              "health": 3,
               "duration": "permanent"
             },
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 5
+              "amount": 7
             }
           ]
         }

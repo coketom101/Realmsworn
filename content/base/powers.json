@@ -2337,7 +2337,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_specimen_v",
-      "text": "When an allied Construct dies, deal 3 to the enemy Nexus and summon a Lab Drone. When an ally attacks, the wound teaches it something: it gets +3|+3 and heal your Nexus 8.",
+      "text": "When an allied Construct dies, deal 3 to the enemy Nexus and summon a Lab Drone. When an ally attacks, the wound teaches it something: it gets +4|+4 and heal your Nexus 10.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -2365,14 +2365,14 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 3,
-              "health": 3,
+              "power": 4,
+              "health": 4,
               "duration": "permanent"
             },
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 8
+              "amount": 10
             }
           ]
         }

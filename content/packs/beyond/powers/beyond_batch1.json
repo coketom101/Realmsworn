@@ -1982,7 +1982,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_chiyo",
-      "text": "When an ally with Blossom dies, deal 2 to the strongest enemy too. When you play a card, a petal lands on her sleeve: your strongest ally gets +2|+2 and heal your Nexus 5.",
+      "text": "When an ally with Blossom dies, deal 2 to the strongest enemy too. When you play a card, a petal lands on her sleeve: your strongest ally gets +3|+3 and heal your Nexus 7.",
       "abilities": [
         {
           "trigger": "ally_dies",
@@ -2006,14 +2006,14 @@
             {
               "op": "buff",
               "target": "strongest_ally",
-              "power": 2,
-              "health": 2,
+              "power": 3,
+              "health": 3,
               "duration": "permanent"
             },
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 5
+              "amount": 7
             }
           ]
         }
@@ -2025,7 +2025,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_chiyo",
-      "text": "Chiyo carries Cherry Hairpin (+2|+2, Elusive). Your Yokai allies have Blossom. Your Nexus takes 2 less damage from each hit.",
+      "text": "Chiyo carries Cherry Hairpin (+2|+2, Elusive). Your Yokai allies have Blossom. Your Nexus takes 3 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -2046,7 +2046,7 @@
               "op": "keyword_rule",
               "keyword": "nexus",
               "rule": "tough",
-              "amount": 2
+              "amount": 3
             }
           ]
         }

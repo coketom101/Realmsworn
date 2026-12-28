@@ -58,7 +58,7 @@ beyond:barnaby 6 s2 2 it wants to be held
 beyond:brakka 4 a1 3 the plate reads zero dents
 beyond:brunhar 4 s1 3 the herd closes round
 beyond:calliope 4 p2 3 sleep well
-beyond:chiyo 5 p3 2x3 the rings grow wider
+beyond:chiyo 5 p4 2x4 the rings grow wider
 beyond:corvo 4 a2 3 the star takes the spotlight
 beyond:durga 5 s2 2 it even fits the hatchling
 beyond:edmund 6 s2 3 a howl is answered
@@ -110,13 +110,13 @@ beyond:sev 4 p2 3 gone, and not in the bin
 beyond:silas 4 a2 6 the barrel is still warm
 beyond:sumi 5 a1 2 the tail needs another sheet
 beyond:takharu 4 a2 2 the boulder gathers speed
-beyond:takumi 6 s2 5 the wrench goes round
+beyond:takumi 6 s3 5x3 the wrench goes round
 beyond:tavi 4 a1 2 he lets go
 beyond:teremun 5 a2 4 the oars rise together
 beyond:thale 5 s2 2 there is one on that corner
 beyond:thorvaxis 5 p1 2 a village waves
 beyond:tiko 4 s2 3 this one is called Dot
-beyond:tokiko 5 p2 3 still eleven fifty-nine
+beyond:tokiko 5 p3 3x3 still eleven fifty-nine
 beyond:vashka 5 a1 3 she counts the eggs
 beyond:vellka 5 s2 4 one verse, again
 beyond:velorrun 5 a2 3 the moon comes along
@@ -134,14 +134,14 @@ expansion1:aurick 5 p1 2 the rocks say thank you
 expansion1:brea 5 p2 6 all present
 expansion1:brynja 6 a1 5 it does rhyme
 expansion1:caldera 5 p2 2 the coast moves out
-expansion1:celandine 4 p2 3 she hits it harder
+expansion1:celandine 4 p3 3x3 she hits it harder
 expansion1:corisande 6 p1 3 keep reading
 expansion1:cyrene 6 p2 3 the case is closed
 expansion1:dace 4 p1 3 that one is yours
 expansion1:dain 5 s2 2 this is cousin Wat
-expansion1:dorrit 4 p2 3 the pane bends, not breaks
-expansion1:ebba 5 p2 2 two apples for a bow
-expansion1:eirlys 4 a1 3 the speech is short
+expansion1:dorrit 4 p3 3x3 the pane bends, not breaks
+expansion1:ebba 5 p3 2x3 two apples for a bow
+expansion1:eirlys 4 a3 3x3 the speech is short
 expansion1:fen 4 a2 6 there is a picture of this
 expansion1:garn 4 a2 5 hiss, says the blade
 expansion1:gilda 4 a1 6 the visor fits as well
@@ -151,7 +151,7 @@ expansion1:halja 5 p2 2 the bolt slides home
 expansion1:hallam 4 a1 2 the table does not wobble
 expansion1:hask 4 p2 3 dig a better one
 expansion1:hettle 6 p2 3 it all goes back in
-expansion1:hilde 4 p2 6 reload, says somebody
+expansion1:hilde 4 p3 6x3 reload, says somebody
 expansion1:hrodna 4 a2 3 the floor needed doing
 expansion1:hulda 5 a1 2 even the goose is safe
 expansion1:ilyo 5 p1 2 the tea is ready
@@ -165,13 +165,13 @@ expansion1:maelis 6 p2 4 the lamps are moved
 expansion1:merrit 6 a2 5 that was the only rule
 expansion1:morel 6 p2 2 everybody had seconds
 expansion1:nim 4 s1 3 that one is Nim as well
-expansion1:odran 4 s2 3 twelve sets of prints
+expansion1:odran 4 s3 3x3 twelve sets of prints
 expansion1:ondine 6 s2 2 it serves one more
 expansion1:oriel 4 a1 2 the roof goes up again
 expansion1:orrin 4 c1 3 page ten is worse
 expansion1:orsolya 4 a1 5 the grudge is still hot
 expansion1:ottavia 4 a1 5 the middle steps back
-expansion1:ottoline 4 p2 5 it does not tick
+expansion1:ottoline 4 p3 5x3 it does not tick
 expansion1:pell 4 s2 3 the queue moves up
 expansion1:quenna 4 p2 2 quiet pays triple
 expansion1:raskol 6 a2 3 the glacier is late for something
@@ -203,8 +203,8 @@ hellbreak:gorrow 4 a1 3 the brakes are decorative
 hellbreak:rhea 4 a2 6 this is one of the good ones
 hellbreak:sol 5 p1 4 he takes that as a yes
 hellbreak:teo 6 a2 2 nine out of ten
-hellbreak:vaultmaw 6 a2 2 the vault goes down whole
-hellbreak:velvetine 4 p1 3 one more song
+hellbreak:vaultmaw 6 a3 2x3 the vault goes down whole
+hellbreak:velvetine 4 p3 3x3 one more song
 voidwar:draxon 5 s2 4 nine seconds are up
 voidwar:gorvax 3 p2 4 the lighthouse blinks
 voidwar:lyss 4 p1 2 she breathes out
@@ -216,10 +216,14 @@ voidwar:seralyth 4 p1 3 good morning
 voidwar:vaelkor 4 p1 3 a door opens to last week
 voidwar:vorath 4 s1 3 she counts the teeth
 voidwar:xyra 6 s2 2 the meadow is soft
-beyond:odessa 4 p2 3 she corks the bottle
+beyond:odessa 4 p3 3x3 she corks the bottle
 beyond:oxx 4 a2 3 the shadow swallows the light
 beyond:saphiri 4 p2 3 the sun moves an inch
 base:vesna 5 p2 3 the smoke smells of old books
 beyond:hettie 4 p2 3 one spoonful for the horse
 base:caius 4 a2 3 the prism holds steady
 beyond:ragna 4 a2 3 that was a small hill
+beyond:tsubaki 4 p2 3 the fox bows and is gone
+expansion1:berengar 4 a2 3 the walls close ranks
+expansion1:dominy 4 p2 3 nobody pushes this one
+forgotten:emberlyn 4 p2 2 the blanket is still warm

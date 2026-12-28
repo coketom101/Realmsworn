@@ -260,7 +260,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_daigo",
-      "text": "Game Start: Add 4 spent Drumbeats toward my level-up. When you summon a Samurai ally, Beat 2 on it. When an ally attacks, the drum skips no beat: it gets +3|+3 and heal your Nexus 8.",
+      "text": "Game Start: Add 4 spent Drumbeats toward my level-up. When you summon a Samurai ally, Beat 2 on it. When an ally attacks, the drum skips no beat: it gets +4|+4 and heal your Nexus 10.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -295,14 +295,14 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 3,
-              "health": 3,
+              "power": 4,
+              "health": 4,
               "duration": "permanent"
             },
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 8
+              "amount": 10
             }
           ]
         }
@@ -352,7 +352,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_daigo",
-      "text": "Round End: Beat 1 on every ally. If you attacked this round, make it 2 on your Samurai and heal them 1. Your Nexus takes 3 less damage from each hit.",
+      "text": "Round End: Beat 1 on every ally. If you attacked this round, make it 2 on your Samurai and heal them 1. Your Nexus takes 4 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_end",
@@ -398,7 +398,7 @@
               "op": "keyword_rule",
               "keyword": "nexus",
               "rule": "tough",
-              "amount": 3
+              "amount": 4
             }
           ]
         }

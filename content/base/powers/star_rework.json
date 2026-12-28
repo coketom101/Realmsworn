@@ -2014,7 +2014,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "base:champ_specimen_v",
-      "text": "Specimen V carries Vat Heart (+2|+2, Lifesteal). Your Construct allies have Regeneration. Your Nexus takes 3 less damage from each hit.",
+      "text": "Specimen V carries Vat Heart (+2|+2, Lifesteal). Your Construct allies have Regeneration. Your Nexus takes 4 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -2035,7 +2035,7 @@
               "op": "keyword_rule",
               "keyword": "nexus",
               "rule": "tough",
-              "amount": 3
+              "amount": 4
             }
           ]
         }

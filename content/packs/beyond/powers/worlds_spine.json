@@ -981,7 +981,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_kethra",
-   "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Titan Calf, or grant your Titan Calf on the board +2|+2. Your Nexus takes 2 less damage from each hit.",
+   "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Titan Calf, or grant your Titan Calf on the board +2|+2. Your Nexus takes 3 less damage from each hit.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -1010,7 +1010,7 @@
        "op": "keyword_rule",
        "keyword": "nexus",
        "rule": "tough",
-       "amount": 2
+       "amount": 3
       }
      ]
     }
@@ -1123,7 +1123,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_kethra",
-   "text": "Kethra carries Herd Horn (+2|+3, Tough). Your Titan allies have Titanborn. When you play a card, she tells the mountain thank you: your strongest ally gets +2|+2 and heal your Nexus 5.",
+   "text": "Kethra carries Herd Horn (+2|+3, Tough). Your Titan allies have Titanborn. When you play a card, she tells the mountain thank you: your strongest ally gets +3|+3 and heal your Nexus 7.",
    "abilities": [
     {
      "trigger": "ally_summoned",
@@ -1143,14 +1143,14 @@
       {
        "op": "buff",
        "target": "strongest_ally",
-       "power": 2,
-       "health": 2,
+       "power": 3,
+       "health": 3,
        "duration": "permanent"
       },
       {
        "op": "heal",
        "target": "own_nexus",
-       "amount": 5
+       "amount": 7
       }
      ]
     }

@@ -1293,7 +1293,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sola",
-      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Budding Sapling, or grant your Budding Sapling on the board +2|+2. Your Nexus takes 2 less damage from each hit.",
+      "text": "Game Start: Gain 1 mana gem. Round Start: Summon a Budding Sapling, or grant your Budding Sapling on the board +2|+2. Your Nexus takes 3 less damage from each hit.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1322,7 +1322,7 @@
               "op": "keyword_rule",
               "keyword": "nexus",
               "rule": "tough",
-              "amount": 2
+              "amount": 3
             }
           ]
         }
@@ -2952,7 +2952,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_ebba",
-      "text": "Ebba carries Marshal's Sash (+2|+2, Tough). Round Start: If you have 3 or more allies, grant them +2|+2. When a Soldier attacks, pitchforks and prayers: deal 2 to the weakest enemy. Your Nexus takes 2 less damage from each hit.",
+      "text": "Ebba carries Marshal's Sash (+2|+2, Tough). Round Start: If you have 3 or more allies, grant them +2|+2. When a Soldier attacks, pitchforks and prayers: deal 2 to the weakest enemy. Your Nexus takes 3 less damage from each hit.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -3007,7 +3007,7 @@
               "op": "keyword_rule",
               "keyword": "nexus",
               "rule": "tough",
-              "amount": 2
+              "amount": 3
             }
           ]
         }

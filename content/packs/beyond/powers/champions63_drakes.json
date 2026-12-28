@@ -2062,7 +2062,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tavi",
-      "text": "When you summon a drake, grant it Elusive this round and +2|+0. Your Nexus takes 2 less damage from each hit.",
+      "text": "When you summon a drake, grant it Elusive this round and +2|+0. Your Nexus takes 3 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -2098,7 +2098,7 @@
               "op": "keyword_rule",
               "keyword": "nexus",
               "rule": "tough",
-              "amount": 2
+              "amount": 3
             }
           ]
         }
@@ -2110,7 +2110,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_tavi",
-      "text": "When you summon an ally that costs 1 or less, grant it +2|+2. When an ally attacks, the air is thin and hers: it gets +1|+1 and heal your Nexus 4.",
+      "text": "When you summon an ally that costs 1 or less, grant it +2|+2. When an ally attacks, the air is thin and hers: it gets +3|+3 and heal your Nexus 8.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -2141,14 +2141,14 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 3,
+              "health": 3,
               "duration": "permanent"
             },
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 4
+              "amount": 8
             }
           ]
         }

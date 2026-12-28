@@ -2094,7 +2094,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_kaz",
-   "text": "Game Start: Add 2 Getaways toward my level-up. Round Start: Your weakest ally slips away (Elusive this round), and so does one random ally. When an ally strikes the enemy Nexus, shift up: it gets +1|+1. When an ally attacks, the engine never stopped: it gets +3|+3 and heal your Nexus 8.",
+   "text": "Game Start: Add 2 Getaways toward my level-up. Round Start: Your weakest ally slips away (Elusive this round), and so does one random ally. When an ally strikes the enemy Nexus, shift up: it gets +1|+1. When an ally attacks, the engine never stopped: it gets +4|+4 and heal your Nexus 10.",
    "abilities": [
     {
      "trigger": "game_start",
@@ -2151,14 +2151,14 @@
       {
        "op": "buff",
        "target": "event_unit",
-       "power": 3,
-       "health": 3,
+       "power": 4,
+       "health": 4,
        "duration": "permanent"
       },
       {
        "op": "heal",
        "target": "own_nexus",
-       "amount": 8
+       "amount": 10
       }
      ]
     }
@@ -2306,7 +2306,7 @@
    "rarity": "legendary",
    "kind": "star_power",
    "champion": "beyond:champ_kaz",
-   "text": "When an ally with Getaway strikes the enemy Nexus, deal 2 more to the enemy Nexus. Round Start: The crew picks you up: summon a Bike Courier. Round End: The van takes the corner on two wheels: summon an Armoured Hauler.",
+   "text": "When an ally with Getaway strikes the enemy Nexus, deal 2 more to the enemy Nexus. Round Start: The crew picks you up: summon a Bike Courier. Round End: The van takes the corner on two wheels: summon an Armoured Hauler. Your Nexus takes 3 less damage from each hit.",
    "abilities": [
     {
      "trigger": "ally_strikes_nexus",
@@ -2339,6 +2339,17 @@
       {
        "op": "summon",
        "card": "beyond:armoured_hauler"
+      }
+     ]
+    },
+    {
+     "trigger": "game_start",
+     "effects": [
+      {
+       "op": "keyword_rule",
+       "keyword": "nexus",
+       "rule": "tough",
+       "amount": 3
       }
      ]
     }

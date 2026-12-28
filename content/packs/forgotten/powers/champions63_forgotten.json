@@ -704,7 +704,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_tad",
-      "text": "When you summon a Gizmo, paint a random Design on it. Every 4th Gizmo, ask your brother what colour. Your Nexus takes 2 less damage from each hit.",
+      "text": "When you summon a Gizmo, paint a random Design on it. Every 4th Gizmo, ask your brother what colour. Your Nexus takes 3 less damage from each hit.",
       "abilities": [
         {
           "trigger": "ally_summoned",
@@ -871,7 +871,7 @@
               "op": "keyword_rule",
               "keyword": "nexus",
               "rule": "tough",
-              "amount": 2
+              "amount": 3
             }
           ]
         }
@@ -979,7 +979,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "forgotten:champ_tad",
-      "text": "Your Gizmos have Overwhelm Everywhere. Round End: Grant your Gizmos Everywhere +2|+2. When you summon an ally, the glue is almost dry: it gets +2|+2 and heal your Nexus 6.",
+      "text": "Your Gizmos have Overwhelm Everywhere. Round End: Grant your Gizmos Everywhere +2|+2. When you summon an ally, the glue is almost dry: it gets +3|+3 and heal your Nexus 8.",
       "abilities": [
         {
           "trigger": "round_start",
@@ -1014,14 +1014,14 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 2,
-              "health": 2,
+              "power": 3,
+              "health": 3,
               "duration": "permanent"
             },
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 6
+              "amount": 8
             }
           ]
         }

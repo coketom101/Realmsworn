@@ -933,7 +933,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_sola",
-      "text": "Game Start: Create a Grafting Knife in hand and add 2 Grafts. When you Graft, grant the receiver +2|+2. When you summon an ally, the graft takes: it gets +1|+1 and heal your Nexus 4.",
+      "text": "Game Start: Create a Grafting Knife in hand and add 2 Grafts. When you Graft, grant the receiver +2|+2. When you summon an ally, the graft takes: it gets +3|+3 and heal your Nexus 8.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -967,14 +967,14 @@
             {
               "op": "buff",
               "target": "event_unit",
-              "power": 1,
-              "health": 1,
+              "power": 3,
+              "health": 3,
               "duration": "permanent"
             },
             {
               "op": "heal",
               "target": "own_nexus",
-              "amount": 4
+              "amount": 8
             }
           ]
         }

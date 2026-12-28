@@ -353,7 +353,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_juniper",
-      "text": "When you play your 3rd card in a round, refill 1 mana and grant your allies +2|+2 this round.",
+      "text": "When you play your 3rd card in a round, refill 1 mana and grant your allies +2|+2 this round. Your Nexus takes 2 less damage from each hit.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -380,6 +380,17 @@
               "right": 3
             }
           ]
+        },
+        {
+          "trigger": "game_start",
+          "effects": [
+            {
+              "op": "keyword_rule",
+              "keyword": "nexus",
+              "rule": "tough",
+              "amount": 2
+            }
+          ]
         }
       ]
     },
@@ -389,7 +400,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_juniper",
-      "text": "When you play your 5th card in a round, refill 3 mana, deal 4 to the enemy Nexus and draw 2.",
+      "text": "When you play your 5th card in a round, refill 3 mana, deal 4 to the enemy Nexus and draw 2. When you play a card, wound tight and ready: your strongest ally gets +2|+2 and heal your Nexus 5.",
       "abilities": [
         {
           "trigger": "card_played",
@@ -416,6 +427,23 @@
               },
               "op": "==",
               "right": 5
+            }
+          ]
+        },
+        {
+          "trigger": "card_played",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "strongest_ally",
+              "power": 2,
+              "health": 2,
+              "duration": "permanent"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 5
             }
           ]
         }

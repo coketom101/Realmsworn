@@ -944,7 +944,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "hellbreak:champ_bridget",
-      "text": "Game Start: Add 2 guns toward my level-up. Each gun you equip gives its wielder +2|+2 and deals 2 to the weakest enemy.",
+      "text": "Game Start: Add 2 guns toward my level-up. Each gun you equip gives its wielder +2|+2 and deals 2 to the weakest enemy. Round Start: With 3 or fewer allies, somebody signs for a gun: summon a Range Officer.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -976,6 +976,25 @@
             {
               "type": "event_card_subtype",
               "subtype": "gun"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "hellbreak:range_officer"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "<=",
+              "right": 3
             }
           ]
         }

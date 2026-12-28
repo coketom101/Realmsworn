@@ -997,7 +997,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "astra_torment:champ_dreadmaw",
-      "text": "Game Start: Add 3 Nexus strikes toward my level-up. When an ally with Terror attacks, grant it +2|+0 and give the strongest enemy -1|-0 for good.",
+      "text": "Game Start: Add 3 Nexus strikes toward my level-up. When an ally with Terror attacks, grant it +2|+0 and give the strongest enemy -1|-0 for good. Round Start: With 3 or fewer allies, a shape slips out of the closet: summon a Shadow Jackal. When an enemy attacks, it meets his eyes: it gets -2|-0 this round.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1031,6 +1031,37 @@
             {
               "type": "event_unit_has_keyword",
               "keyword": "astra_torment:terror"
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "astra_torment:shadow_jackal"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "<=",
+              "right": 3
+            }
+          ]
+        },
+        {
+          "trigger": "enemy_attacks",
+          "effects": [
+            {
+              "op": "buff",
+              "target": "event_unit",
+              "power": -2,
+              "health": 0,
+              "duration": "round"
             }
           ]
         }

@@ -1,7 +1,8 @@
 {
   "about": "What .github/workflows/champion-ratings.yml plays: pushing a change to this file on a branch starts the runs (tools/champion_ratings.py says what to do with the results). sets: the star sets to rate; runs: roads per champion and test; only: champion ids to rate again, [] = all.",
-  "sets": [2, 3],
+  "sets": [1, 2, 3],
   "runs": 12,
-  "only": [],
-  "why": "The two new star sets of all 297 champions (PR 524, 25 Dec 2026)"
+  "only": ["expansion1:champ_hulda", "hellbreak:champ_bridget", "beyond:champ_thorvaxis", "beyond:champ_ulshen", "expansion1:champ_cyrene", "astra_elight:champ_ysmeine", "base:champ_orla", "voidwar:champ_draxon", "expansion1:champ_pascal", "astra_torment:champ_dreadmaw"],
+  "tests": [],
+  "why": "The ten reworked champions (28 Dec 2026)"
 }

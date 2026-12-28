@@ -1425,9 +1425,30 @@
               "fleeting": true
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "crescendos",
+                "every": 1
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ],
-      "text": "Round Start: Create a Fleeting Opening Note. Level up: Sing 2 Crescendos.",
+      "text": "Round Start: Create a Fleeting Opening Note. Crescendo: Deal 2 to all enemies. Level up: Sing 2 Crescendos.",
       "level_up": {
         "counter": "crescendos",
         "at_least": 2,
@@ -1470,9 +1491,30 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 2
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "crescendos",
+                "every": 1
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ],
-      "text": "Round Start: Create a Fleeting Opening Note and I get +1|+1. Level up: Sing 5 Crescendos.",
+      "text": "Round Start: Create a Fleeting Opening Note, I get +1|+1. Crescendo: 2 to all enemies. Level up: Sing 5 Crescendos.",
       "level_up": {
         "counter": "crescendos",
         "at_least": 5,
@@ -1513,9 +1555,30 @@
               "fleeting": true
             }
           ]
+        },
+        {
+          "trigger": "counter_added",
+          "effects": [
+            {
+              "op": "damage",
+              "target": "all_enemies",
+              "amount": 3
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "counter_steps": "crescendos",
+                "every": 1
+              },
+              "op": ">=",
+              "right": 1
+            }
+          ]
         }
       ],
-      "text": "Round Start: Create a Fleeting Opening Note and a Fleeting Rising Note in hand.",
+      "text": "Round Start: Create a Fleeting Opening Note and Rising Note in hand. Crescendo: Deal 3 to all enemies.",
       "subtypes": [
         "pilgrim"
       ],

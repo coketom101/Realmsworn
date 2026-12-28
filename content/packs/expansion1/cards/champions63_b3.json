@@ -2364,9 +2364,24 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:smelting_apprentice"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "expansion1:ingot"
+            }
+          ]
         }
       ],
-      "text": "When an enemy dies: I get +1|+0. Level up: Smelt 3 Ingots.",
+      "text": "When an enemy dies: I get +1|+0. Equip an Ingot: Summon a Smelting Apprentice. Level up: Smelt 3 Ingots.",
       "level_up": {
         "counter": "ingots",
         "at_least": 3,
@@ -2414,9 +2429,24 @@
               "card": "expansion1:ingot"
             }
           ]
+        },
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:smelting_apprentice"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "expansion1:ingot"
+            }
+          ]
         }
       ],
-      "text": "When an enemy dies: I get +1|+0. Round Start: Create an Ingot. Level up: Smelt 7 Ingots.",
+      "text": "Round Start: Create an Ingot. Equip one: Summon a Smelting Apprentice. Enemy dies: I get +1|+0. Level up: Smelt 7.",
       "level_up": {
         "counter": "ingots",
         "at_least": 7,
@@ -2462,9 +2492,24 @@
               "card": "expansion1:ingot"
             }
           ]
+        },
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:slag_pit_worker"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "event_card_is",
+              "card": "expansion1:ingot"
+            }
+          ]
         }
       ],
-      "text": "When an enemy dies: Create an Ingot. Round Start: Create an Ingot.",
+      "text": "When an enemy dies and Round Start: Create an Ingot. When you equip one: Summon a Slag Pit Worker.",
       "subtypes": [
         "smith"
       ],

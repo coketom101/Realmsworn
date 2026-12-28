@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_ulshen",
-      "text": "Game Start: Add 3 Studies toward my level-up. Round Start: The newest card in your hand costs 2 less.",
+      "text": "Game Start: Add 3 Studies toward my level-up. Round Start: The newest card in your hand costs 2 less. Round Start: With 3 or fewer allies, a lens drifts down: summon a Probe Drone. When you summon an ally, the notes come home: heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -26,6 +26,35 @@
               "op": "reduce_cost",
               "cards": "newest_hand_card",
               "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:probe_drone"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "<=",
+              "right": 3
+            }
+          ]
+        },
+        {
+          "trigger": "ally_summoned",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
             }
           ]
         }

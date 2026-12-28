@@ -2729,9 +2729,19 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
         }
       ],
-      "text": "Round Start: I get +1|+0. Level up: Allies have struck the enemy Nexus 4 times.",
+      "text": "Round Start: I get +1|+0. When an ally strikes their Nexus: Heal yours 2. Level up: 4 ally Nexus hits.",
       "level_up": {
         "counter": "nexus_strikes",
         "at_least": 4,
@@ -2782,9 +2792,19 @@
               "with_keyword": "astra_torment:terror"
             }
           ]
+        },
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
+            }
+          ]
         }
       ],
-      "text": "Round Start: Allies get +1|+0. Nexus Strike: Terror allies get +1|+1. Level up: 10 ally Nexus hits.",
+      "text": "Round Start: Allies +1|+0. Nexus Strike: Terror allies +1|+1. Ally Nexus hits heal yours 2. Level up: 10 hits.",
       "level_up": {
         "counter": "nexus_strikes",
         "at_least": 10,
@@ -2834,9 +2854,19 @@
               "duration": "permanent"
             }
           ]
+        },
+        {
+          "trigger": "ally_strikes_nexus",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 3
+            }
+          ]
         }
       ],
-      "text": "Round Start: Grant all allies +2|+0. When you summon an ally, grant it Terror.",
+      "text": "Round Start: Grant all allies +2|+0. You summon an ally: It gets Terror. Ally Nexus hits heal yours 3.",
       "subtypes": [
         "beast"
       ],

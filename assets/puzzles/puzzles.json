@@ -25757,55 +25757,50 @@
 			"id": "puzzle_hellbreak_champ_bridget",
 			"champion": "hellbreak:champ_bridget",
 			"name": "Bridget Kane: The Long Reach",
-			"seed": 1004,
-			"rules": 6,
+			"seed": 1003,
+			"rules": 9,
 			"player": {
 				"gems": 9,
-				"spell_mana": 2,
+				"spell_mana": 1,
 				"nexus": 10,
 				"board": [
 					"hellbreak:bridget_2",
-					"hellbreak:rooftop_spotter"
+					"hellbreak:hellfire_gunslinger",
+					"hellbreak:shell_caster"
 				],
 				"hand": [
 					"hellbreak:lock_and_load",
-					"hellbreak:snub_revolver",
 					"hellbreak:twinbore_pistols",
-					"hellbreak:covering_fire",
-					"hellbreak:rattle_gun"
+					"hellbreak:rattle_gun",
+					"hellbreak:range_officer",
+					"hellbreak:rooftop_spotter"
 				],
 				"cards": []
 			},
 			"enemy": {
 				"gems": 1,
-				"nexus": 12,
+				"nexus": 23,
 				"board": [
-					"base:temple_guard",
-					"base:drill_yard_sergeant",
-					"base:ranger",
-					"base:novice_stargazer"
+					"base:horror",
+					"base:star_novice",
+					"base:tidepool_mimic"
 				],
 				"cards": [
-					"base:colossus",
-					"base:colossus",
-					"base:colossus",
-					"base:colossus",
-					"base:colossus",
-					"base:colossus"
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan",
+					"base:blood_arena_titan"
 				]
 			},
-			"difficulty": 2,
+			"difficulty": 3,
 			"solution": [
 				{
 					"type": "play",
 					"player": 0,
-					"index": 1,
+					"index": 4,
 					"target": 2
-				},
-				{
-					"type": "play",
-					"player": 0,
-					"index": 0
 				},
 				{
 					"type": "play",
@@ -25816,8 +25811,17 @@
 				{
 					"type": "play",
 					"player": 0,
-					"index": 1,
-					"target": 2
+					"index": 1
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 0
+				},
+				{
+					"type": "play",
+					"player": 0,
+					"index": 0
 				},
 				{
 					"type": "attack",
@@ -25828,6 +25832,15 @@
 						},
 						{
 							"attacker": 2
+						},
+						{
+							"attacker": 3
+						},
+						{
+							"attacker": 7
+						},
+						{
+							"attacker": 8
 						}
 					]
 				},
@@ -25837,11 +25850,12 @@
 				}
 			],
 			"steps": [
-				"Play Snub Revolver on your Rooftop Spotter",
+				"Play Twinbore Pistols on your Hellfire Gunslinger",
+				"Play Twinbore Pistols on your Bridget, Fully Loaded",
+				"Play Range Officer",
 				"Play Lock and Load",
-				"Play Covering Fire on your Bridget, Fully Loaded",
-				"Play Twinbore Pistols on your Rooftop Spotter",
-				"Attack with Bridget, Fully Loaded, Rooftop Spotter",
+				"Play Rooftop Spotter",
+				"Attack with Bridget, Fully Loaded, Hellfire Gunslinger, Shell Caster, Range Officer, Rooftop Spotter",
 				"Pass to let it resolve"
 			]
 		},

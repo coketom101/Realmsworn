@@ -1330,7 +1330,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_hulda",
-      "text": "Game Start: Add 2 Ingots smelted and create 2 Ingots in hand. When an enemy dies, its scrap is worth 1 spell mana.",
+      "text": "Game Start: Add 2 Ingots smelted and create 2 Ingots in hand. When an enemy dies, its scrap is worth 1 spell mana. Round Start: With 2 or fewer allies, the first shift clocks in: summon a Smelting Apprentice. When you equip an ally, the furnace glows: heal your Nexus 2.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -1353,6 +1353,35 @@
             {
               "op": "gain_spell_mana",
               "amount": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:smelting_apprentice"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "<=",
+              "right": 2
+            }
+          ]
+        },
+        {
+          "trigger": "ally_equipped",
+          "effects": [
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 2
             }
           ]
         }

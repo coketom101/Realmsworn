@@ -7,7 +7,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "expansion1:champ_cyrene",
-      "text": "Game Start: Create an Unweave in hand. Cyrene counts 1 Unweave toward her level-up. When you cast your first spell each round, the weakest enemy gets -1|-1.",
+      "text": "Game Start: Create an Unweave in hand. Cyrene counts 1 Unweave toward her level-up. When you cast your first spell each round, the weakest enemy gets -1|-1. Round Start: With 3 or fewer allies, the clerk takes the front bench: summon a Silent Clerk.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -50,6 +50,25 @@
               },
               "op": ">=",
               "right": 1
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "expansion1:silent_clerk"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "compare",
+              "left": {
+                "count": "allies"
+              },
+              "op": "<=",
+              "right": 3
             }
           ]
         }

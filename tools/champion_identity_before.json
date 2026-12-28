@@ -1,4 +1,13 @@
 {
+ "astra_elight:ysmeine": {
+  "text": "Round Start: Create a Fleeting Opening Note. Level up: Sing 2 Crescendos."
+ },
+ "astra_elight:ysmeine_2": {
+  "text": "Round Start: Create a Fleeting Opening Note and I get +1|+1. Level up: Sing 5 Crescendos."
+ },
+ "astra_elight:ysmeine_3": {
+  "text": "Round Start: Create a Fleeting Opening Note and a Fleeting Rising Note in hand."
+ },
  "astra_rev:ilyth": {
   "abilities": [],
   "text": "Level up: your Gestate units have grown 8 times."
@@ -55,6 +64,15 @@
    "removal",
    "defence"
   ]
+ },
+ "astra_torment:dreadmaw": {
+  "text": "Round Start: I get +1|+0. Level up: Allies have struck the enemy Nexus 4 times."
+ },
+ "astra_torment:dreadmaw_2": {
+  "text": "Round Start: Allies get +1|+0. Nexus Strike: Terror allies get +1|+1. Level up: 10 ally Nexus hits."
+ },
+ "astra_torment:dreadmaw_3": {
+  "text": "Round Start: Grant all allies +2|+0. When you summon an ally, grant it Terror."
  },
  "astra_torment:seratha": {
   "abilities": [
@@ -897,6 +915,15 @@
   ],
   "text": "Round Start: Load 2 on every ally."
  },
+ "beyond:thorvaxis": {
+  "text": "When summoned: Grant your other drakes Everywhere +1|+1. Level up: Wyrmcall has gone off 6 times."
+ },
+ "beyond:thorvaxis_2": {
+  "text": "Attack: Other drakes +2|+0 this round. Round Start: Costliest unit in hand costs 1 less. Level up: 12 Wyrmcalls."
+ },
+ "beyond:thorvaxis_3": {
+  "text": "Attack: Other attackers +3|+0 and Overwhelm this round. Round Start: Costliest unit in hand costs 2 less."
+ },
  "beyond:tsubaki": {
   "abilities": [
    {
@@ -1011,6 +1038,117 @@
   ],
   "text": "Round Start: 1 Foxfire on every enemy, 1 more on the strongest. When an enemy dies, heal your Nexus 1."
  },
+ "beyond:ulshen": {
+  "abilities": [
+   {
+    "conditions": [
+     {
+      "left": {
+       "count": "enemies"
+      },
+      "op": ">=",
+      "right": 1,
+      "type": "compare"
+     }
+    ],
+    "effects": [
+     {
+      "op": "create_copy",
+      "target": "strongest_enemy"
+     },
+     {
+      "amount": 1,
+      "counter": "studied",
+      "op": "add_counter"
+     }
+    ],
+    "trigger": "round_start"
+   }
+  ],
+  "text": "Round Start: Study again. Level up: you've Studied 4 enemies."
+ },
+ "beyond:ulshen_2": {
+  "abilities": [
+   {
+    "conditions": [
+     {
+      "left": {
+       "count": "enemies"
+      },
+      "op": ">=",
+      "right": 1,
+      "type": "compare"
+     }
+    ],
+    "effects": [
+     {
+      "op": "create_copy",
+      "target": "strongest_enemy"
+     },
+     {
+      "amount": 1,
+      "counter": "studied",
+      "op": "add_counter"
+     },
+     {
+      "amount": 1,
+      "cards": "newest_hand_card",
+      "op": "reduce_cost"
+     }
+    ],
+    "trigger": "round_start"
+   }
+  ],
+  "text": "Round Start: Study the strongest enemy; the copy costs 1 less. Level up: you've Studied 9 enemies."
+ },
+ "beyond:ulshen_3": {
+  "abilities": [
+   {
+    "conditions": [
+     {
+      "left": {
+       "count": "enemies"
+      },
+      "op": ">=",
+      "right": 1,
+      "type": "compare"
+     }
+    ],
+    "effects": [
+     {
+      "op": "create_copy",
+      "target": "strongest_enemy"
+     },
+     {
+      "amount": 1,
+      "counter": "studied",
+      "op": "add_counter"
+     },
+     {
+      "amount": 1,
+      "cards": "newest_hand_card",
+      "op": "reduce_cost"
+     },
+     {
+      "op": "create_copy",
+      "target": "weakest_enemy"
+     },
+     {
+      "amount": 1,
+      "counter": "studied",
+      "op": "add_counter"
+     },
+     {
+      "amount": 1,
+      "cards": "newest_hand_card",
+      "op": "reduce_cost"
+     }
+    ],
+    "trigger": "round_start"
+   }
+  ],
+  "text": "Round Start: Study the strongest and the weakest enemy; both copies cost 1 less."
+ },
  "beyond:wren": {
   "abilities": [],
   "text": "Level up: Stampede has charged 3 times."
@@ -1066,6 +1204,17 @@
    "removal",
    "growth"
   ]
+ },
+ "expansion1:cyrene": {
+  "text": "When summoned: Create a Snip the Thread. Level up: You've Unwoven or Silenced 3 times."
+ },
+ "expansion1:cyrene_2": {
+  "abilities.1.effects.0.amount": 1,
+  "text": "Round Start: Create a Fleeting Snip the Thread. Spells: 1 to the strongest enemy and their Nexus. Level up: 7 Unweaves."
+ },
+ "expansion1:cyrene_3": {
+  "abilities.1.effects.0.amount": 1,
+  "text": "Round Start: Create a Fleeting Unweave; Silence the strongest enemy. Spells: 1 to all enemies and their Nexus."
  },
  "expansion1:dagny": {
   "text": "Attack: Grant your allies +1|+0 this round and add 1 Gallop. Level up: 2 Gallops."
@@ -1163,6 +1312,24 @@
    "count": "enemies"
   },
   "text": "Attack: Grant all attackers Rampage and +1|+0 this round per enemy."
+ },
+ "expansion1:hulda": {
+  "text": "When an enemy dies: I get +1|+0. Level up: Smelt 3 Ingots."
+ },
+ "expansion1:hulda_2": {
+  "text": "When an enemy dies: I get +1|+0. Round Start: Create an Ingot. Level up: Smelt 7 Ingots."
+ },
+ "expansion1:hulda_3": {
+  "text": "When an enemy dies: Create an Ingot. Round Start: Create an Ingot."
+ },
+ "expansion1:pascal": {
+  "text": "When summoned: Reprise your last spell, costing 1 less. Level up: You have Reprised 3 spells."
+ },
+ "expansion1:pascal_2": {
+  "text": "When summoned and Round Start: Reprise your last spell, costing 1 less. Level up: You have Reprised 6 spells."
+ },
+ "expansion1:pascal_3": {
+  "text": "Round Start: Reprise your last 2 spells, costing 1 less. When you cast a spell: I get +1|+0."
  },
  "expansion1:vexa": {
   "abilities": [
@@ -1264,6 +1431,15 @@
   ],
   "text": "Attack: Attackers get Challenger, +2|+0 this round. An ally kills an enemy: 1 Crowd. Round Start: Rally."
  },
+ "hellbreak:bridget": {
+  "text": "When you equip a gun, deal 1 to the strongest enemy. Level up: You've equipped 3 guns."
+ },
+ "hellbreak:bridget_2": {
+  "text": "Equip a gun: 2 to the strongest enemy. Round Start: Create Fleeting Twinbore Pistols. Level up: Equip 7 guns."
+ },
+ "hellbreak:bridget_3": {
+  "text": "Equip a gun: 2 to the strongest enemy, 1 to the others. Round Start: Create Fleeting Twinbore Pistols."
+ },
  "hellbreak:velvetine_2": {
   "abilities": [
    {
@@ -1351,6 +1527,15 @@
    "removal",
    "death"
   ]
+ },
+ "voidwar:draxon": {
+  "text": "Round Start: Summon a Scrap Drone. Level up: 4 Grafts."
+ },
+ "voidwar:draxon_2": {
+  "text": "Round Start: Summon 2 Scrap Drones. When you Graft, grant the receiver +1|+1. Level up: 11 Grafts."
+ },
+ "voidwar:draxon_3": {
+  "text": "Round Start: Summon 2 Scrap Drones. When you Graft, grant the receiver +2|+2 and Overwhelm."
  },
  "voidwar:lyss": {
   "text": "When summoned: Lock On the strongest enemy. Nexus Strike: Summon a Phantom Decoy. Level up: Summon 4 Holograms."

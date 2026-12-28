@@ -629,7 +629,7 @@
       "rarity": "legendary",
       "kind": "star_power",
       "champion": "beyond:champ_thorvaxis",
-      "text": "Game Start: Add 3 Wyrmcalls toward my level-up. The costliest unit in your hand costs 2 less.",
+      "text": "Game Start: Add 3 Wyrmcalls toward my level-up. The costliest unit in your hand costs 2 less. Round Start: A hatchling answers his snore: summon a Ridge Whelp and heal your Nexus 1.",
       "abilities": [
         {
           "trigger": "game_start",
@@ -643,6 +643,20 @@
               "op": "reduce_cost",
               "cards": "costliest_hand_unit",
               "amount": 2
+            }
+          ]
+        },
+        {
+          "trigger": "round_start",
+          "effects": [
+            {
+              "op": "summon",
+              "card": "beyond:ridge_whelp"
+            },
+            {
+              "op": "heal",
+              "target": "own_nexus",
+              "amount": 1
             }
           ]
         }
